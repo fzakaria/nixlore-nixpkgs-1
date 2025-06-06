@@ -1,26 +1,27 @@
-From: "wgordon17" <wgordon17@users.noreply.github.com>
+From: "alkasm" <alkasm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: vllm
-Date: Fri, 06 Jun 2025 16:41:01 +0000
-Message-ID: <413831.c2949835522@nixpkgs.nixlore.dev>
-In-Reply-To: <413831@nixpkgs.nixlore.dev>
-References: <413831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python312Packages: init nominal and dependencies
+Date: Fri, 06 Jun 2025 16:50:59 +0000
+Message-ID: <413747.rc2132534124@nixpkgs.nixlore.dev>
+In-Reply-To: <413747.rc2132242596@nixpkgs.nixlore.dev>
+References: <413747@nixpkgs.nixlore.dev> <413747.rc2132242596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/413831#issuecomment-2949835522
-X-GitHub-Login: wgordon17
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413747#discussion_r2132534124
+X-GitHub-Login: alkasm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ooJaan using
+> diff --git a/pkgs/development/python-modules/conjure-python-client/default.nix b/pkgs/development/python-modules/conjure-python-client/default.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +  requests,
+> +}:
+> +buildPythonPackage rec {
+> +  version = "3.0.0";
+> +  pname = "conjure-python-client";
+> +  pyproject = true;
+> +
+> +  src = fetchPypi {
 
-```
-nixpkgs.config.cudaSupport = true;
-environment.systemPackages = [
-    pkgs.vllm
-];
-```
-
-Is at least _attempting_ to build now (however, I can't seem to get past it freezing on `rustc --crate-name rustls`, but I think that's more of an issue of low compute resources than something _actually_ wrong in the `vllm` package).
-
-Is this resolved for you now?
+Thanks for the offer! I got it to work though.

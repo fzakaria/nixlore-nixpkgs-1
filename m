@@ -1,10 +1,10 @@
 From: "nPrevail" <nPrevail@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: GxMatchEQ
-Date: Fri, 06 Jun 2025 03:30:01 +0000
-Message-ID: <414413@nixpkgs.nixlore.dev>
+Subject: Build failure: obs-studio-plugins.obs-nvfbc
+Date: Fri, 06 Jun 2025 03:38:20 +0000
+Message-ID: <414414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/414413
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/414414
 X-GitHub-Login: nPrevail
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,7 +16,7 @@ Content-Transfer-Encoding: 8bit
 
 ### Steps to reproduce
 
-`pkgs.gxmatcheq-lv2` fails to build when inputted into the nix configuration file.
+`pkgs.obs-studio-plugins.obs-nvfbc` fails to build when inputted in the nix configuration file.
 
 ### Can Hydra reproduce this build failure?
 
@@ -29,27 +29,13 @@ _No response_
 ### Relevant log output
 
 ```console
-copying path '/nix/store/3f5adc5ygjllrbgm913gabzf9afmkh7s-curl-8.13.0' from 'https://cache.nixos.org'...
-copying path '/nix/store/dd8qw391ljsri9mkx07mihb1ap0g52mp-krb5-1.21.3' from 'https://cache.nixos.org'...
-gui/gx_matcheq_x11ui.c:329:46: warning: 'struct _LV2UI_Descriptor' declared inside parameter list will not be visible outside of this definition or declaration
-  329 | static LV2UI_Handle instantiate(const struct _LV2UI_Descriptor * descriptor,
-      |                                              ^~~~~~~~~~~~~~~~~
-In file included from gui/gx_matcheq_x11ui.c:18:
-gui/gx_matcheq_x11ui.c: In function 'instantiate':
-gui/gx_matcheq_x11ui.c:359:27: error: implicit declaration of function 'XrmUniqueQuark' []
-  359 |     ui->widgets_context = XUniqueContext();
-      |                           ^~~~~~~~~~~~~~
-gui/gx_matcheq_x11ui.c: At top level:
-gui/gx_matcheq_x11ui.c:2165:5: error: initialization of 'void * (*)(const struct LV2UI_Descriptor *, const char *, const char *, void (*)(void *, uint32_t,  uint32_t,  uint32_t,  const void *), void *, void **, const LV2_Feature * const*)' {aka 'void * (*)(const struct LV2UI_Descriptor *, const char *, const char *, void (*)(void *, unsigned int,  unsigned int,  unsigned int,  const void *), void *, void **, const LV2_Feature * const*)'} from incompatible pointer type 'void * (*)(const struct _LV2UI_Descriptor *, const char *, const char *, void (*)(void *, uint32_t,  uint32_t,  uint32_t,  const void *), void *, void **, const LV2_Feature * const*)' {aka 'void * (*)(const struct _LV2UI_Descriptor *, const char *, const char *, void (*)(void *, unsigned int,  unsigned int,  unsigned int,  const void *), void *, void **, const LV2_Feature * const*)'} []
- 2165 |     instantiate,
-      |     ^~~~~~~~~~~
-gui/gx_matcheq_x11ui.c:2165:5: note: (near initialization for 'descriptor.instantiate')
-make: *** [Makefile:114: gx_matcheq] Error 1
-error: builder for '/nix/store/v7kci9vmnixwsqw3k80cw06jvn714lgv-GxMatchEQ.lv2-0.1.drv' failed with exit code 2
-error: 1 dependencies of derivation '/nix/store/5jqlcjhrr9dv05jxhj9d869a36a2p353-system-path.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/8qhrppdx0n6a5iq5d0ghznpzd595akpc-system-path.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/k3y9qq77drjpkmzgccazzhkf3kzfnp15-system-path.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/s5r64rzi7j0r729qg6jgmg8z4fmbg1ws-nixos-system-nixos-25.05.803471.4792576cb003.drv' failed to build
+copying dependency: /nix/store/1bsxxdrk4604ham71jfhfp2gf6sqbc2p-linux-6.14.10-modules/lib/modules/6.14.10/kernel/drivers/ata/sata_sis.ko.xz
+error: builder for '/nix/store/qhhi8ajinvcbs8vfra6i41qjz6783lsg-obs-nvfbc-0.0.7.drv' failed with exit code 1
+error: 1 dependencies of derivation '/nix/store/4jrnm1ccfxsy6fari9gzy2aynfriw95w-wrapped-obs-studio-31.0.3.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/43c1zpdjx25491y8g61d92g5pwip7kzp-system-path.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/cd819kara57mpjmxfj8y5hrc3x9b5n16-system-path.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/nsy82bl3v06rmzz45zbv6096dbydqk7r-system-path.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/b45v5n515spkl7sgs3gnzqn15wfzbw97-nixos-system-nixos-25.05.803471.4792576cb003.drv' failed to build
 ```
 
 ### Additional context
@@ -69,7 +55,7 @@ _No response_
 
 ### Notify maintainers
 
-@magnetophon 
+@babbaj 
 
 ---
 
@@ -90,4 +76,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/414413
+GitHub: https://github.com/NixOS/nixpkgs/issues/414414

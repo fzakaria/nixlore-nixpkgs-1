@@ -1,21 +1,34 @@
-From: "jadewilk" <jadewilk@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] navidrome: create music folder with systemd.tmpfiles
-Date: Fri, 06 Jun 2025 12:02:48 +0000
-Message-ID: <385295.c2949038997@nixpkgs.nixlore.dev>
-In-Reply-To: <385295@nixpkgs.nixlore.dev>
-References: <385295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discrete-scroll: minor fixes
+Date: Fri, 06 Jun 2025 17:31:13 +0000
+Message-ID: <385412.c2949964903@nixpkgs.nixlore.dev>
+In-Reply-To: <385412@nixpkgs.nixlore.dev>
+References: <385412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385295#issuecomment-2949038997
-X-GitHub-Login: jadewilk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385412#issuecomment-2949964903
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just as a note for others, this does in fact break existing setups if you are using a MusicFolder that isn't /var/lib.. need to add it to your serviceConfig ReadOnlyPaths now.
+## `nixpkgs-review` result
 
-```
-systemd.services.navidrome.serviceConfig.ReadOnlyPaths = [
-      config.services.navidrome.settings.MusicFolder
-];
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 385412`
+Commit: `9aaef07c4dbac7f9c9718bf2fde345e3de6ff694`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- discrete-scroll
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- discrete-scroll

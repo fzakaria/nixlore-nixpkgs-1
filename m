@@ -1,31 +1,30 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "robert-elles" <robert-elles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python3Packages.fastapi-mcp: fix tests on darwin
-Date: Fri, 06 Jun 2025 08:42:17 +0000
-Message-ID: <414458.patch.3f4e9687719b@nixpkgs.nixlore.dev>
-In-Reply-To: <414458@nixpkgs.nixlore.dev>
-References: <414458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.granian: don't force a custom allocator
+Date: Fri, 06 Jun 2025 08:42:32 +0000
+Message-ID: <414234.c2948526252@nixpkgs.nixlore.dev>
+In-Reply-To: <414234@nixpkgs.nixlore.dev>
+References: <414234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414458/commits/3f4e9687719bb2eeede3738d9de74b0778e10d78
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414234#issuecomment-2948526252
+X-GitHub-Login: robert-elles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/fastapi-mcp/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/development/python-modules/fastapi-mcp/default.nix b/pkgs/development/python-modules/fastapi-mcp/default.nix
-index 60ec0fa3f8ec..2d6e76197162 100644
---- a/pkgs/development/python-modules/fastapi-mcp/default.nix
-+++ b/pkgs/development/python-modules/fastapi-mcp/default.nix
-@@ -64,6 +64,8 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ];
- 
-+  __darwinAllowLocalNetworking = true;
-+
-   meta = {
-     description = "Expose your FastAPI endpoints as Model Context Protocol (MCP) tools, with Auth";
-     homepage = "https://github.com/tadata-org/fastapi_mcp";
+when trying to apply this patch on latest nixpks unstable i get:
+```
+       error: builder for '/nix/store/wayp2if4h5wm5g4ys5z20f3cn24xsdm2-nixpkgs-patched.drv' failed with exit code 1;
+       last 11 log lines:
+       > Running phase: unpackPhase
+       > unpacking source archive /nix/store/1zw47fx5h4x65n914j4b9iz0j3v17aw0-source
+       > source root is source
+       > Running phase: patchPhase
+       > applying patch /nix/store/5id8m1p7xls62zdk2wkwpy881zbim4q7-414234.patch
+       > patching file pkgs/development/python-modules/granian/default.nix
+       > Reversed (or previously applied) patch detected!  Assume -R? [n]
+       > Apply anyway? [n]
+       > Skipping patch.
+       > 4 out of 4 hunks ignored -- saving rejects to file pkgs/development/python-modules/granian/default.nix.rej
+       > patching file pkgs/development/python-modules/granian/no-alloc.patch
+```

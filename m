@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "chetgurevitch" <chetgurevitch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: add quotes around Dawn for mightyiam
-Date: Fri, 06 Jun 2025 06:42:49 +0000
-Message-ID: <414440.merged.1749192169@nixpkgs.nixlore.dev>
-In-Reply-To: <414440@nixpkgs.nixlore.dev>
-References: <414440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] util-linux: restrict X-mount.subdir to real mounts
+Date: Fri, 06 Jun 2025 06:44:38 +0000
+Message-ID: <414405.c2948264617@nixpkgs.nixlore.dev>
+In-Reply-To: <414405@nixpkgs.nixlore.dev>
+References: <414405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414440
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414405#issuecomment-2948264617
+X-GitHub-Login: chetgurevitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 70d6e8072f33bb6e3c70109a7ee3322f7e52abd1.
+@vcunat I had staging and staging-next mixed up, retargeted 👍

@@ -1,49 +1,31 @@
-From: "Andrew Benbow" <andrew.benbow@posteo.com>
+From: "baileylu121" <baileylu121@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/drupal: bugfix postsInstall hook and options
-Date: Fri, 06 Jun 2025 21:42:37 +0000
-Message-ID: <414592.patch.51e0229d2dda@nixpkgs.nixlore.dev>
-In-Reply-To: <414592@nixpkgs.nixlore.dev>
-References: <414592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcp-grafana: init at 0.4.2
+Date: Fri, 06 Jun 2025 21:43:20 +0000
+Message-ID: <414556.rc2132941955@nixpkgs.nixlore.dev>
+In-Reply-To: <414556.patch.231e7bf148b4@nixpkgs.nixlore.dev>
+References: <414556@nixpkgs.nixlore.dev> <414556.patch.231e7bf148b4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414592/commits/51e0229d2ddafb59792ef3c4f92be129ba6c1980
-X-GitHub-Login: OulipianSummer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414556#discussion_r2132941955
+X-GitHub-Login: baileylu121
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/web-apps/drupal.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/by-name/mc/mcp-grafana/package.nix b/pkgs/by-name/mc/mcp-grafana/package.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +buildGoModule (finalAttrs: {
+> +  pname = "mcp-grafana";
+> +  version = "0.4.2";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "grafana";
+> +    repo = "mcp-grafana";
+> +    rev = "v${finalAttrs.version}";
 
-diff --git a/nixos/modules/services/web-apps/drupal.nix b/nixos/modules/services/web-apps/drupal.nix
-index 3d6726c7393b..8e4b1bf1dc0d 100644
---- a/nixos/modules/services/web-apps/drupal.nix
-+++ b/nixos/modules/services/web-apps/drupal.nix
-@@ -50,7 +50,7 @@ let
-         runHook postInstall
-       '';
- 
--      postInstallPhase = ''
-+      postInstall = ''
-         ln -s ${cfg.filesDir} $out/share/php/drupal/sites/default/files
-         ln -s ${cfg.stateDir}/sites/default/settings.php $out/share/php/drupal/sites/default/settings.php
-         ln -s ${cfg.modulesDir} $out/share/php/drupal/modules
-@@ -91,14 +91,14 @@ let
-           type = types.path;
-           default = "/var/lib/drupal/${name}/modules";
-           defaultText = "/var/lib/drupal/<name>/modules";
--          description = "The location of Drupal modules.";
-+          description = "The location for users to install Drupal modules.";
-         };
- 
-         themesDir = mkOption {
-           type = types.path;
-           default = "/var/lib/drupal/${name}/themes";
--          defaultText = "/varlib/drupal/<name>/themes";
--          description = "The location of Drupal themes.";
-+          defaultText = "/var/lib/drupal/<name>/themes";
-+          description = "The location for users to install Drupal themes.";
-         };
- 
-         phpOptions = mkOption {
+`tag` is usually preferred for `fetchFromGithub` over `rev` where applicable to avoid accidentally fetching a branch of the same name
+
+```nix
+tag = "v${finalAttrs.version}";
+```

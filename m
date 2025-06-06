@@ -1,15 +1,37 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "alienzj" <alienzj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amnezia-vpn: 4.8.6.0 -> 4.8.7.2
-Date: Fri, 06 Jun 2025 01:24:49 +0000
-Message-ID: <409251.c2947608626@nixpkgs.nixlore.dev>
-In-Reply-To: <409251@nixpkgs.nixlore.dev>
-References: <409251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lan-mouse: install desktop and icon file
+Date: Fri, 06 Jun 2025 02:23:02 +0000
+Message-ID: <409262.rc2131362800@nixpkgs.nixlore.dev>
+In-Reply-To: <409262.rc2104144365@nixpkgs.nixlore.dev>
+References: <409262@nixpkgs.nixlore.dev> <409262.rc2104144365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409251#issuecomment-2947608626
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409262#discussion_r2131362800
+X-GitHub-Login: alienzj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-please mark broken on darwin
+> diff --git a/pkgs/by-name/la/lan-mouse/package.nix b/pkgs/by-name/la/lan-mouse/package.nix
+> @@ -45,11 +46,22 @@ rustPlatform.buildRustPackage rec {
+> [...]
+> +  postInstall = ''
+> +    install -Dm444 de.feschber.LanMouse.desktop -t $out/share/applications
+> +    install -Dm444 lan-mouse-gtk/resources/de.feschber.LanMouse.svg -t $out/share/icons/hicolor/scalable/apps
+> +  '';
+> +
+> +  # enable support for SVG icons in GTK
+> +  preFixup = ''
+> +    gappsWrapperArgs+=(--set GDK_PIXBUF_MODULE_FILE "$GDK_PIXBUF_MODULE_FILE")
+
+How did you make this output?
+
+```
+makeCWrapper '/nix/store/q04hb1kpkxa1vpkzk78hsx87d4v53p2l-lan-mouse-0.10.0/bin/.lan-mouse-wrapped' \
+    --inherit-argv0 \
+    --prefix 'GIO_EXTRA_MODULES' ':' '/nix/store/0rq9g4rvssd2ldp9x854h49fn0gb2l43-dconf-0.40.0-lib/lib/gio/modules' \
+    --set 'GDK_PIXBUF_MODULE_FILE' '/nix/store/14spdmgq38vmzywkkm65s65ab6923y6p-librsvg-2.60.0/lib/gdk-pixbuf-2.0/2.10.0/loaders.cache' \
+    --prefix 'XDG_DATA_DIRS' ':' '/nix/store/qs0qccw02m0jmf8m1i6f274v3cyni56z-gsettings-desktop-schemas-48.0/share/gsettings-schemas/gsettings-desktop-schemas-48.0:/nix/store/c32l5amwpibpjsiymkzysfgxq4r9xi41-gtk4-4.18.5/share/gsettings-schemas/gtk4-4.18.5' \
+    --prefix 'XDG_DATA_DIRS' ':' '/nix/store/q04hb1kpkxa1vpkzk78hsx87d4v53p2l-lan-mouse-0.10.0/share' \
+    --set 'GDK_PIXBUF_MODULE_FILE' '/nix/store/14spdmgq38vmzywkkm65s65ab6923y6p-librsvg-2.60.0/lib/gdk-pixbuf-2.0/2.10.0/loaders.cache'
+ ```

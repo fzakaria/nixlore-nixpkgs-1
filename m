@@ -1,16 +1,15 @@
-From: "jonocodes" <jonocodes@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cursor 0.50 crashes on aarch64-linux
-Date: Fri, 06 Jun 2025 05:10:46 +0000
-Message-ID: <414139.c2948113477@nixpkgs.nixlore.dev>
-In-Reply-To: <414139@nixpkgs.nixlore.dev>
-References: <414139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.protobuf: 6.31.0 -> 6.31.1
+Date: Fri, 06 Jun 2025 05:11:06 +0000
+Message-ID: <414300.merged.1749186666@nixpkgs.nixlore.dev>
+In-Reply-To: <414300@nixpkgs.nixlore.dev>
+References: <414300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/414139#issuecomment-2948113477
-X-GitHub-Login: jonocodes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414300
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, just tested with 1.0 from master.
-Still crashes the same way.
+Merged into staging-next as 5e14c6a9fc561db0f800a0f4b549a924c1aa5e8a.

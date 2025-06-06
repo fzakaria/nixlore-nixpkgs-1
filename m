@@ -1,27 +1,19 @@
-From: "felbinger" <felbinger@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] netcap: init at 0.6.11
-Date: Fri, 06 Jun 2025 22:55:09 +0000
-Message-ID: <414553.rc2133029625@nixpkgs.nixlore.dev>
-In-Reply-To: <414553.rc2132838914@nixpkgs.nixlore.dev>
-References: <414553@nixpkgs.nixlore.dev> <414553.rc2132838914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] framework-tool: 0.4.2 -> 0.4.3
+Date: Fri, 06 Jun 2025 22:55:19 +0000
+Message-ID: <414461.r2906361728@nixpkgs.nixlore.dev>
+In-Reply-To: <414461@nixpkgs.nixlore.dev>
+References: <414461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414553#discussion_r2133029625
-X-GitHub-Login: felbinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414461#pullrequestreview-2906361728
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ne/netcap/ndpi_4_0.nix b/pkgs/by-name/ne/netcap/ndpi_4_0.nix
-> @@ -0,0 +1,22 @@
-> [...]
-> +    sha256 = "0snzvlracc6s7r2pgdn0jqcc7nxjxzcivsa579h90g5ibhhplv5x";
-> +  };
-> +  configureScript = "./autogen.sh";
-> +  nativeBuildInputs = (builtins.filter (x: x != autoreconfHook) finalAttrs.nativeBuildInputs) ++ [
-> +    autoconf
-> +    automake
-> +  ];
-> +})
+Approved.
 
-Thanks to @defelo for fixing it
+Works for me.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

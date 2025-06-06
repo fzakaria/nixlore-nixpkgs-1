@@ -1,40 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.globus-sdk: 3.56.1 -> 3.57.0
-Date: Fri, 06 Jun 2025 03:27:40 +0000
-Message-ID: <414412.patch.77ae1ddf3adc@nixpkgs.nixlore.dev>
-In-Reply-To: <414412@nixpkgs.nixlore.dev>
-References: <414412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] telegram-desktop: 5.14.3 -> 5.15.2
+Date: Fri, 06 Jun 2025 03:29:06 +0000
+Message-ID: <414062.rc2131435615@nixpkgs.nixlore.dev>
+In-Reply-To: <414062.rc2130913130@nixpkgs.nixlore.dev>
+References: <414062@nixpkgs.nixlore.dev> <414062.rc2130913130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414412/commits/77ae1ddf3adcec0c2d33514573bd550f90977988
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414062#discussion_r2131435615
+X-GitHub-Login: ilya-fedin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/globus-sdk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
+> @@ -98,6 +102,13 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>        (tdlib.override { tde2eOnly = true; })
+> +      # even though the last 3 dependencies are already in `kimageformats`,
+> +      # because of a logic error in the cmake files, in td 5.15.{1,2} it
+> +      # doesn't link when you don't add them explicitly
+> +      kimageformats
+> +      libavif
+> +      libheif
+> +      libjxl
 
-diff --git a/pkgs/development/python-modules/globus-sdk/default.nix b/pkgs/development/python-modules/globus-sdk/default.nix
-index 2f3eab1ca574..0ac0cabdaef1 100644
---- a/pkgs/development/python-modules/globus-sdk/default.nix
-+++ b/pkgs/development/python-modules/globus-sdk/default.nix
-@@ -15,7 +15,7 @@
- 
- buildPythonPackage rec {
-   pname = "globus-sdk";
--  version = "3.56.1";
-+  version = "3.57.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-     owner = "globus";
-     repo = "globus-sdk-python";
-     tag = version;
--    hash = "sha256-M7ZOtj8zekKrouiipOafKBQP/EhPY4hGODXAovBF5ew=";
-+    hash = "sha256-pwAr8Z8Qoc+LjRtF2NRu4lAN/7ha7jogw1RnDhuobZs=";
-   };
- 
-   build-system = [ setuptools ];
+> but according to Github 5.15.1 got released slightly later than 5.15.1
+
+I bet preston ran release scripts simultaneously and the one releasing 5.15.1 has ended later

@@ -1,29 +1,17 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] ocamlPackages.smtml: init at 0.7.0
-Date: Fri, 06 Jun 2025 06:04:54 +0000
-Message-ID: <414281.rc2131565219@nixpkgs.nixlore.dev>
-In-Reply-To: <414281.rc2130146435@nixpkgs.nixlore.dev>
-References: <414281@nixpkgs.nixlore.dev> <414281.rc2130146435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/refind: init module
+Date: Fri, 06 Jun 2025 06:04:57 +0000
+Message-ID: <414394.rc2131565286@nixpkgs.nixlore.dev>
+In-Reply-To: <414394.patch.779372437189@nixpkgs.nixlore.dev>
+References: <414394@nixpkgs.nixlore.dev> <414394.patch.779372437189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414281#discussion_r2131565219
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414394#discussion_r2131565286
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/hc/default.nix b/pkgs/development/ocaml-modules/hc/default.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +
-> +buildDunePackage rec {
-> +  pname = "hc";
-> +  version = "0.5";
-> +
-> +  # upstream git server is misconfigured and cannot be cloned
-> +  src = fetchurl {
-> +    url = "https://git.zapashcanon.fr/zapashcanon/hc/archive/${version}.tar.gz";
+> diff --git a/nixos/modules/system/boot/loader/refind/refind-install.py b/nixos/modules/system/boot/loader/refind/refind-install.py
 
-It is not about `fetchurl` but rather about the web server you are downloading from. If you download this twice (say today and next year), will you get identical responses? For instance, it is known that github and gitlab do not have this property: the `.tar.gz` archive is generated on demand and cached only for some time, meaning that when the archive is regenerated, its predicted hash is wrong.
-
-To avoid this issue, `fetchzip` unpacks the archive and normalizes some file meta-data before computing the hash: so two archive with the same contents will have the same hash when using `fetchzip` but may have different hashes when using `fetchurl`.
+I haven't cloned this branch in my machine yet. But presumably this suffers from the same typesafety issue as Limine install script.

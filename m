@@ -1,46 +1,69 @@
-From: "lorenzleutgeb" <lorenzleutgeb@users.noreply.github.com>
+From: "Lorenz Leutgeb" <lorenz@leutgeb.xyz>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_radicle-{explorer,httpd}:_0.18.2_=E2=86=92_0.19.1?=
-Date: Fri, 06 Jun 2025 12:05:52 +0000
-Message-ID: <414501@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_radicle-{explorer,httpd}:_0.18.2_=E2=86=92_0.19.1?=
+Date: Fri, 06 Jun 2025 12:05:53 +0000
+Message-ID: <414501.patch.d0a93ecbda81@nixpkgs.nixlore.dev>
+In-Reply-To: <414501@nixpkgs.nixlore.dev>
+References: <414501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414501
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414501/commits/d0a93ecbda813d2e80afa5b15d63dc3c74c14514
 X-GitHub-Login: lorenzleutgeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ra/radicle-explorer/package.nix | 4 ++--
+ pkgs/by-name/ra/radicle-httpd/package.nix    | 6 +++---
+ 2 files changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/414501
-base-commit: 68b142284d0a32a1315fdc46e70ee610c5a1f62b
+diff --git a/pkgs/by-name/ra/radicle-explorer/package.nix b/pkgs/by-name/ra/radicle-explorer/package.nix
+index a6eb1001ea5e..6c467f96b1e1 100644
+--- a/pkgs/by-name/ra/radicle-explorer/package.nix
++++ b/pkgs/by-name/ra/radicle-explorer/package.nix
+@@ -63,7 +63,7 @@ lib.fix (
+   self:
+   lib.makeOverridable (
+     {
+-      npmDepsHash ? "sha256-pPbN/goBsRHGAnDzof50PlQtS0RMux4dq1b8Gn5jEP4=",
++      npmDepsHash ? "sha256-7/DH0p66FTfC0N42FhWTqehg5m/yq929ANhL4jAt7Ss=",
+       patches ? [ ],
+     }@args:
+     buildNpmPackage {
+@@ -77,7 +77,7 @@ lib.fix (
+       # separate hash.
+       src = fetchgit {
+         inherit (radicle-httpd.src) url rev;
+-        hash = "sha256-jxiGL9gEbl4n+GmFeRc8cVljfD8hrFRfSrA9GnOeE40=";
++        hash = "sha256-HRSrLdiDETTWNF+Rzvlg1XQerXcCE2xaY+6Xbq5pItI=";
+       };
+ 
+       postPatch = ''
+diff --git a/pkgs/by-name/ra/radicle-httpd/package.nix b/pkgs/by-name/ra/radicle-httpd/package.nix
+index 23be36f33645..365992ca2b1f 100644
+--- a/pkgs/by-name/ra/radicle-httpd/package.nix
++++ b/pkgs/by-name/ra/radicle-httpd/package.nix
+@@ -12,20 +12,20 @@
+ }:
+ rustPlatform.buildRustPackage rec {
+   pname = "radicle-httpd";
+-  version = "0.18.2";
++  version = "0.19.1";
+   env.RADICLE_VERSION = version;
+ 
+   # You must update the radicle-explorer source hash when changing this.
+   src = fetchgit {
+     url = "https://seed.radicle.xyz/z4V1sjrXqjvFdnCUbxPFqd5p4DtH5.git";
+     rev = "refs/namespaces/z6MkkfM3tPXNPrPevKr3uSiQtHPuwnNhu2yUVjgd2jXVsVz5/refs/tags/v${version}";
+-    hash = "sha256-s4QZi3/EEKzlvfhlU9KMuSeH8Al4kFnhADk10WLUilA=";
++    hash = "sha256-RDF36bEJg54DG/YgORGo+BwrHMfmd12FRCrP6fVvHPg=";
+     sparseCheckout = [ "radicle-httpd" ];
+   };
+ 
+   sourceRoot = "${src.name}/radicle-httpd";
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-ILsrDrpBMY8X3ZpfyUdf342agP6E8d32LEQTYtV869o=";
++  cargoHash = "sha256-wSz0kM2XU717A0+mU+3eOHJWlRGdG9KjvfUkUq5bv14=";
+ 
+   nativeBuildInputs = [
+     asciidoctor

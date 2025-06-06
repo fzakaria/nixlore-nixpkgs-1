@@ -1,31 +1,30 @@
 From: "Jeremy Baxter" <jeremy@baxters.nz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] chawan: orphan
-Date: Fri, 06 Jun 2025 22:36:33 +0000
-Message-ID: <414602.patch.d8021655aaa1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] soju: remove jtbx from meta.maintainers
+Date: Fri, 06 Jun 2025 22:36:34 +0000
+Message-ID: <414602.patch.9d0f4b82ff2c@nixpkgs.nixlore.dev>
 In-Reply-To: <414602@nixpkgs.nixlore.dev>
 References: <414602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414602/commits/d8021655aaa12fd0f86ce98dec939837a0414bf1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414602/commits/9d0f4b82ff2c0472dc6929fc40cddc5a54c1e0b2
 X-GitHub-Login: jtbx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ch/chawan/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/so/soju/package.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/by-name/ch/chawan/package.nix b/pkgs/by-name/ch/chawan/package.nix
-index 612e33636346..46cfb239cd66 100644
---- a/pkgs/by-name/ch/chawan/package.nix
-+++ b/pkgs/by-name/ch/chawan/package.nix
-@@ -80,7 +80,7 @@ stdenv.mkDerivation {
-     homepage = "https://sr.ht/~bptato/chawan/";
-     license = lib.licenses.publicDomain;
-     platforms = lib.platforms.unix;
--    maintainers = with lib.maintainers; [ jtbx ];
-+    maintainers = with lib.maintainers; [ ];
-     mainProgram = "cha";
+diff --git a/pkgs/by-name/so/soju/package.nix b/pkgs/by-name/so/soju/package.nix
+index 8f8bc8458959..1b5af7fb121d 100644
+--- a/pkgs/by-name/so/soju/package.nix
++++ b/pkgs/by-name/so/soju/package.nix
+@@ -60,7 +60,6 @@ buildGoModule rec {
+     maintainers = with maintainers; [
+       azahi
+       malte-v
+-      jtbx
+     ];
+     mainProgram = "sojuctl";
    };
- }

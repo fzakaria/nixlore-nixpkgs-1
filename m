@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: paperless-ngx
-Date: Thu, 05 Jun 2025 14:00:17 +0000
-Message-ID: <361006.c2944539373@nixpkgs.nixlore.dev>
-In-Reply-To: <361006@nixpkgs.nixlore.dev>
-References: <361006@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_dorion_5.0.1_=E2=86=92_6.2.0?=
+Date: Fri, 06 Jun 2025 11:36:22 +0000
+Message-ID: <360644.closed.1749209782@nixpkgs.nixlore.dev>
+In-Reply-To: <360644@nixpkgs.nixlore.dev>
+References: <360644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/361006#issuecomment-2944539373
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/360644
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Isn't the nix-daemon already increasing that via LimitNOFILE?
+Closed.

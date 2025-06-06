@@ -1,48 +1,78 @@
-From: "wspyams" <wspyams@users.noreply.github.com>
+From: "vys" <hey@vyslix.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] osu-lazer{,-bin}: 2025.605.3 -> 2025.607.0
-Date: Fri, 06 Jun 2025 21:59:07 +0000
-Message-ID: <414596@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] osu-lazer{,-bin}: 2025.605.3 -> 2025.607.0
+Date: Fri, 06 Jun 2025 21:59:08 +0000
+Message-ID: <414596.patch.6686a3e463cf@nixpkgs.nixlore.dev>
+In-Reply-To: <414596@nixpkgs.nixlore.dev>
+References: <414596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414596
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414596/commits/6686a3e463cf1615d8ea6d6560b69b6509594684
 X-GitHub-Login: wspyams
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release: https://github.com/ppy/osu/releases/tag/2025.607.0
+osu-lazer: 2025.605.3 -> 2025.607.0
 
-## Things done
+osu-lazer-bin: 2025.605.3 -> 2025.607.0
 
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+chore: formatted files
 
+fixed review conflicts
 ---
+ pkgs/by-name/os/osu-lazer-bin/package.nix | 8 ++++----
+ pkgs/by-name/os/osu-lazer/package.nix     | 4 ++--
+ 2 files changed, 6 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/414596
-base-commit: d2efacc2fdaaa7f145e31ddba8f3748a85b99d32
+diff --git a/pkgs/by-name/os/osu-lazer-bin/package.nix b/pkgs/by-name/os/osu-lazer-bin/package.nix
+index 78aeecb40979..de1fa81330ee 100644
+--- a/pkgs/by-name/os/osu-lazer-bin/package.nix
++++ b/pkgs/by-name/os/osu-lazer-bin/package.nix
+@@ -10,23 +10,23 @@
+ 
+ let
+   pname = "osu-lazer-bin";
+-  version = "2025.605.3";
++  version = "2025.607.0";
+ 
+   src =
+     {
+       aarch64-darwin = fetchzip {
+         url = "https://github.com/ppy/osu/releases/download/${version}/osu.app.Apple.Silicon.zip";
+-        hash = "sha256-TN0TnwY4lXsKHeCYBKmYSenuBZIt0n0bbEw1BVWwDZc=";
++        hash = "sha256-rfWP6vF68mE+pnKvJjSgkxzTBj3sWDRlB9NZZkPOYOE=";
+         stripRoot = false;
+       };
+       x86_64-darwin = fetchzip {
+         url = "https://github.com/ppy/osu/releases/download/${version}/osu.app.Intel.zip";
+-        hash = "sha256-vFqow+G8Ebzgnau9c6TYit7SKDMIeJJOKI0DXAevBXY=";
++        hash = "sha256-FpMugHVyhpyzCRp+EH/RSQDsgoUEQrAuIVCaMTucz88=";
+         stripRoot = false;
+       };
+       x86_64-linux = fetchurl {
+         url = "https://github.com/ppy/osu/releases/download/${version}/osu.AppImage";
+-        hash = "sha256-k09fyaSfGZgC7VoDp68+xb5wxiXGQllXKqCpz+7k0So=";
++        hash = "sha256-jG3KedllnVNd5TLSkKYae2V8CzN90g5lJhT4EKI+nuk=";
+       };
+     }
+     .${stdenvNoCC.system} or (throw "osu-lazer-bin: ${stdenvNoCC.system} is unsupported.");
+diff --git a/pkgs/by-name/os/osu-lazer/package.nix b/pkgs/by-name/os/osu-lazer/package.nix
+index 49bff7b68c97..057b16df671e 100644
+--- a/pkgs/by-name/os/osu-lazer/package.nix
++++ b/pkgs/by-name/os/osu-lazer/package.nix
+@@ -22,13 +22,13 @@
+ 
+ buildDotnetModule rec {
+   pname = "osu-lazer";
+-  version = "2025.605.3";
++  version = "2025.607.0";
+ 
+   src = fetchFromGitHub {
+     owner = "ppy";
+     repo = "osu";
+     tag = version;
+-    hash = "sha256-hzD2OX+bnJ4cvq09wXQ1rINZ3DI97BwSrZ/yxyjWKoM=";
++    hash = "sha256-qAKtINbWbC76a4vhEFIE6WnEtn/0brcIPp5WXBGQoEI=";
+   };
+ 
+   projectFile = "osu.Desktop/osu.Desktop.csproj";

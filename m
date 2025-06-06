@@ -1,50 +1,39 @@
-From: "Josh Hoffer" <jhoffer@sansorgan.es>
+From: "JuliusFreudenberger" <julius+git@jfreudenberger.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] sqlite: add CVE-2025-29087 patch
-Date: Fri, 06 Jun 2025 14:43:03 +0000
-Message-ID: <414533.patch.2a9e62e8516d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] teleport_15: 15.4.33 -> 15.5.2
+Date: Fri, 06 Jun 2025 14:43:04 +0000
+Message-ID: <414533.patch.455eb44488c1@nixpkgs.nixlore.dev>
 In-Reply-To: <414533@nixpkgs.nixlore.dev>
 References: <414533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414533/commits/2a9e62e8516d381927baf8e197e11512276e646a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414533/commits/455eb44488c16dc38b82c10f194d92b319eabe49
 X-GitHub-Login: JuliusFreudenberger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/libraries/sqlite/CVE-2025-29087.patch | 11 +++++++++++
- pkgs/development/libraries/sqlite/default.nix         |  2 ++
- 2 files changed, 13 insertions(+)
- create mode 100644 pkgs/development/libraries/sqlite/CVE-2025-29087.patch
+ pkgs/servers/teleport/15/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/libraries/sqlite/CVE-2025-29087.patch b/pkgs/development/libraries/sqlite/CVE-2025-29087.patch
-new file mode 100644
-index 000000000000..23adde7123a4
---- /dev/null
-+++ b/pkgs/development/libraries/sqlite/CVE-2025-29087.patch
-@@ -0,0 +1,11 @@
-+--- 1/sqlite3.c
-++++ 2/sqlite3.c
-+@@ -130218,7 +130218,7 @@ static void concatFuncCore(
-+   for(i=0; i<argc; i++){
-+     n += sqlite3_value_bytes(argv[i]);
-+   }
-+-  n += (argc-1)*nSep;
-++  n += (argc-1)*(i64)nSep;
-+   z = sqlite3_malloc64(n+1);
-+   if( z==0 ){
-+     sqlite3_result_error_nomem(context);
-diff --git a/pkgs/development/libraries/sqlite/default.nix b/pkgs/development/libraries/sqlite/default.nix
-index c31cb5f6d04c..0639a2f3de66 100644
---- a/pkgs/development/libraries/sqlite/default.nix
-+++ b/pkgs/development/libraries/sqlite/default.nix
-@@ -39,6 +39,8 @@ stdenv.mkDerivation rec {
-     hash = "sha256-6WkTH5PKefvGTVdyShA1c1iBVVpSYA2+acaeq3LJ/NE=";
-   };
+diff --git a/pkgs/servers/teleport/15/default.nix b/pkgs/servers/teleport/15/default.nix
+index 9c88e4c51f69..afbd2caaa48e 100644
+--- a/pkgs/servers/teleport/15/default.nix
++++ b/pkgs/servers/teleport/15/default.nix
+@@ -2,11 +2,11 @@
+ import ../generic.nix (
+   args
+   // {
+-    version = "15.4.33";
+-    hash = "sha256-glf0JCsUZD0o3C+3lJ9V2wvamZa8bKySVi/sLo11Mvk=";
+-    vendorHash = "sha256-J4N2VbiIzfyZJtFvmwW6xZLxB2F9bDRRDfOaWLoHT/4=";
+-    yarnHash = "sha256-3Ady46LXa3TSSwmWY+GDiS1j5qR5VIuJ5Z+iW5g0SAA=";
+-    cargoHash = "sha256-aXKrUo+Q9gK09TP9W2PQ3TjDwBtIlUopZL6AJVAiszE=";
++    version = "15.5.2";
++    hash = "sha256-+6+OTQ7G3c4xYhTqJIYuV95xjlBjSw7lnts/7/lXXzM=";
++    vendorHash = "sha256-DNyC5duFufWBk0F2mMAMHHTVusCbNKVtZG2UOUQfZMI=";
++    yarnHash = "sha256-TOWqpMaZLGhdUaN3r3fGgviKi9BbZHoLcu3d7oLr2gk=";
++    cargoHash = "sha256-aXKrUo+Q9gK09TP9W2PQ3TjDwBtIlUopZL6AJVAiszE";
  
-+  patches = [ ./CVE-2025-29087.patch ];
-+
-   outputs = [
-     "bin"
-     "dev"
+     wasm-bindgen-cli = wasm-bindgen-cli.override {
+       version = "0.2.100";

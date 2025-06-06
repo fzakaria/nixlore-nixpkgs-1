@@ -1,15 +1,29 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] meraki-cli: modernize, fix cross build
-Date: Fri, 06 Jun 2025 22:28:37 +0000
-Message-ID: <414154.merged.1749248917@nixpkgs.nixlore.dev>
-In-Reply-To: <414154@nixpkgs.nixlore.dev>
-References: <414154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] netcap: init at 0.6.11
+Date: Fri, 06 Jun 2025 22:32:26 +0000
+Message-ID: <414553.rc2132980051@nixpkgs.nixlore.dev>
+In-Reply-To: <414553.rc2132838914@nixpkgs.nixlore.dev>
+References: <414553@nixpkgs.nixlore.dev> <414553.rc2132838914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414154
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414553#discussion_r2132980051
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b91b3c88549c0b6feb2e6f3081bcd2c584276ccd.
+> diff --git a/pkgs/by-name/ne/netcap/ndpi_4_0.nix b/pkgs/by-name/ne/netcap/ndpi_4_0.nix
+> @@ -0,0 +1,22 @@
+> [...]
+> +    sha256 = "0snzvlracc6s7r2pgdn0jqcc7nxjxzcivsa579h90g5ibhhplv5x";
+> +  };
+> +  configureScript = "./autogen.sh";
+> +  nativeBuildInputs = (builtins.filter (x: x != autoreconfHook) finalAttrs.nativeBuildInputs) ++ [
+> +    autoconf
+> +    automake
+> +  ];
+> +})
+
+> Running phase: autoreconfPhase
+autoreconf: export WARNINGS=
+autoreconf: error: 'configure.ac' is required

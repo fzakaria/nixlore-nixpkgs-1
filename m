@@ -1,38 +1,58 @@
-From: "Tom Vincent" <github@tlvince.com>
+From: "momeemt" <momeemt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/btrbk: add ssh authorized_keys restrictions
-Date: Fri, 06 Jun 2025 14:38:55 +0000
-Message-ID: <414531.patch.8d8b8d23ad0f@nixpkgs.nixlore.dev>
-In-Reply-To: <414531@nixpkgs.nixlore.dev>
-References: <414531@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ocamlPackages.encore: 0.8 -> 0.8.1
+Date: Fri, 06 Jun 2025 14:42:29 +0000
+Message-ID: <414532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414531/commits/8d8b8d23ad0ff81e4e1c541fbceb2b19b13623a3
-X-GitHub-Login: tlvince
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414532
+X-GitHub-Login: momeemt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds `restrict` option:
+Diff: https://github.com/mirage/encore@v0.8...v0.8.1
+Changelog: https://github.com/mirage/encore/releases/tag/v0.8.1
 
-> Enable all restrictions, i.e. disable port, agent and X11 forwarding, as well as disabling PTY allocation and execution of ~/.ssh/rc. If any future restriction capabilities are added to authorized_keys files, they will be included in this set.
+I ran "nix-shell -p nixpkgs-review --run 'nixpkgs-review rev HEAD'" and received the following error: The build failure of ocaml5.3.0-mirage-crypto-rng caused it, however. Updating this package should be irrelevant.
+```
+--------- Report for 'aarch64-darwin' ---------
+8 packages failed to build:
+ocamlPackages.git-mirage ocamlPackages.git-paf ocamlPackages.git-unix ocamlPackages.irmin-git ocamlPackages.irmin-graphql ocamlPackages.irmin-mirage-git ocamlPackages.irmin-mirage-graphql ocamlPackages.plotkicadsch
 
---- [sshd(8)](https://man.archlinux.org/man/sshd.8#restrict)
+2 packages built:
+ocamlPackages.encore ocamlPackages.git
+```
+## Things done
 
-This is also given in the [ssh_filter_btrbk(1)](https://digint.ch/btrbk/doc/ssh_filter_btrbk.1.html) example and makes sense as a default.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- nixos/modules/services/backup/btrbk.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/backup/btrbk.nix b/nixos/modules/services/backup/btrbk.nix
-index 9e39bb8ed4bb..1c9dbbcffafa 100644
---- a/nixos/modules/services/backup/btrbk.nix
-+++ b/nixos/modules/services/backup/btrbk.nix
-@@ -336,7 +336,7 @@ in
-         in
-         ''command="${pkgs.util-linux}/bin/ionice -t -c ${toString ioniceClass} ${
-           optionalString (cfg.niceness >= 1) "${pkgs.coreutils}/bin/nice -n ${toString cfg.niceness}"
--        } ${pkgs.btrbk}/share/btrbk/scripts/ssh_filter_btrbk.sh ${sudo_doas_flag} ${options}" ${v.key}''
-+        } ${pkgs.btrbk}/share/btrbk/scripts/ssh_filter_btrbk.sh ${sudo_doas_flag} ${options}",restrict ${v.key}''
-       ) cfg.sshAccess;
-     };
-     users.groups.btrbk = { };
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/414532
+base-commit: d6fea41bd1ec66e09c2ac225175756501ebb9b05

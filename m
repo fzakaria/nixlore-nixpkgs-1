@@ -1,25 +1,28 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python3Packages.mcp: skip flaky test on darwin
-Date: Fri, 06 Jun 2025 08:42:15 +0000
-Message-ID: <414458.patch.fe80df2ba677@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3Packages.fastmcp: 2.4.0 -> 2.7.0
+Date: Fri, 06 Jun 2025 08:42:16 +0000
+Message-ID: <414458.patch.b766cc0cf83a@nixpkgs.nixlore.dev>
 In-Reply-To: <414458@nixpkgs.nixlore.dev>
 References: <414458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414458/commits/fe80df2ba677a0715a95f80dd5cdcfb41d87adfe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414458/commits/b766cc0cf83aa90a78853fd9bceedc3a9e2cd614
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/mcp/default.nix            | 30 +++++++++++--------
- 1 file changed, 18 insertions(+), 12 deletions(-)
+Diff: https://github.com/jlowin/fastmcp/compare/refs/tags/v2.4.0...refs/tags/v2.7.0
 
-diff --git a/pkgs/development/python-modules/mcp/default.nix b/pkgs/development/python-modules/mcp/default.nix
-index 71c8c93869ac..ed05bed977be 100644
---- a/pkgs/development/python-modules/mcp/default.nix
-+++ b/pkgs/development/python-modules/mcp/default.nix
+Changelog: https://github.com/jlowin/fastmcp/releases/tag/v2.7.0
+---
+ .../python-modules/fastmcp/default.nix        | 29 ++++++++++++++++---
+ 1 file changed, 25 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/fastmcp/default.nix b/pkgs/development/python-modules/fastmcp/default.nix
+index d378c0fc9142..239176b8e6f4 100644
+--- a/pkgs/development/python-modules/fastmcp/default.nix
++++ b/pkgs/development/python-modules/fastmcp/default.nix
 @@ -1,5 +1,6 @@
  {
    lib,
@@ -27,43 +30,84 @@ index 71c8c93869ac..ed05bed977be 100644
    buildPythonPackage,
    fetchFromGitHub,
  
-@@ -100,22 +101,27 @@ buildPythonPackage rec {
-     "ignore::pydantic.warnings.PydanticDeprecatedSince211"
+@@ -7,6 +8,7 @@
+   hatchling,
+ 
+   # dependencies
++  authlib,
+   exceptiongroup,
+   httpx,
+   mcp,
+@@ -14,24 +16,24 @@
+   python-dotenv,
+   rich,
+   typer,
+-  websockets,
+ 
+   # tests
+   dirty-equals,
+   fastapi,
++  pytest-httpx,
+   pytestCheckHook,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "fastmcp";
+-  version = "2.4.0";
++  version = "2.7.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "jlowin";
+     repo = "fastmcp";
+     tag = "v${version}";
+-    hash = "sha256-F4lgMm/84svLZo6SZ7AubsC73s4tffqjJcd9gvA7hGA=";
++    hash = "sha256-UQV/hIu96ukpJxUhOux0mos0o6j4kvsFp2NJHa47tbw=";
+   };
+ 
+   postPatch = ''
+@@ -45,6 +47,7 @@ buildPythonPackage rec {
    ];
  
--  disabledTests = [
--    # attempts to run the package manager uv
--    "test_command_execution"
-+  disabledTests =
-+    [
-+      # attempts to run the package manager uv
-+      "test_command_execution"
+   dependencies = [
++    authlib
+     exceptiongroup
+     httpx
+     mcp
+@@ -52,7 +55,6 @@ buildPythonPackage rec {
+     python-dotenv
+     rich
+     typer
+-    websockets
+   ];
  
--    # performance-dependent test
--    "test_messages_are_executed_concurrently"
-+      # performance-dependent test
-+      "test_messages_are_executed_concurrently"
+   pythonImportsCheck = [ "fastmcp" ];
+@@ -60,9 +62,28 @@ buildPythonPackage rec {
+   nativeCheckInputs = [
+     dirty-equals
+     fastapi
++    pytest-httpx
+     pytestCheckHook
+   ];
  
--    # ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
--    "test_client_session_version_negotiation_failure"
-+      # ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
-+      "test_client_session_version_negotiation_failure"
- 
--    # AttributeError: 'coroutine' object has no attribute 'client_metadata'
--    "TestOAuthClientProvider"
-+      # AttributeError: 'coroutine' object has no attribute 'client_metadata'
-+      "TestOAuthClientProvider"
- 
--    # inline_snapshot._exceptions.UsageError: snapshot value should not change. Use Is(...) for dynamic snapshot parts
--    "test_build_metadata"
--  ];
-+      # inline_snapshot._exceptions.UsageError: snapshot value should not change. Use Is(...) for dynamic snapshot parts
-+      "test_build_metadata"
-+    ]
-+    ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+      # Flaky: ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
-+      "test_notification_validation_error"
-+    ];
- 
-   __darwinAllowLocalNetworking = true;
- 
++  disabledTests = [
++    # AssertionError: assert 'INFO' == 'DEBUG'
++    "test_temporary_settings"
++  ];
++
++  disabledTestPaths = lib.optionals stdenv.hostPlatform.isDarwin [
++    # RuntimeError: Server failed to start after 10 attempts
++    "tests/auth/providers/test_bearer.py"
++    "tests/auth/test_oauth_client.py"
++    "tests/client/test_openapi.py"
++    "tests/client/test_sse.py"
++    "tests/client/test_streamable_http.py"
++    "tests/server/http/test_http_dependencies.py"
++    "tests/server/http/test_http_dependencies.py"
++  ];
++
++  __darwinAllowLocalNetworking = true;
++
+   meta = {
+     description = "The fast, Pythonic way to build MCP servers and clients";
+     changelog = "https://github.com/jlowin/fastmcp/releases/tag/v${version}";

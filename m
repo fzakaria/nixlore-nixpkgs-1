@@ -1,19 +1,19 @@
-From: "kimburgess" <kimburgess@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] tree-sitter-grammars: refactor grammar sources
-Date: Fri, 06 Jun 2025 00:22:07 +0000
-Message-ID: <408414.c2947209524@nixpkgs.nixlore.dev>
+Date: Fri, 06 Jun 2025 00:48:03 +0000
+Message-ID: <408414.c2947385339@nixpkgs.nixlore.dev>
 In-Reply-To: <408414@nixpkgs.nixlore.dev>
 References: <408414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408414#issuecomment-2947209524
-X-GitHub-Login: kimburgess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408414#issuecomment-2947385339
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Just double checking - are there further steps needed on this pull request before we can move forward? I'd like to avoid having it sit for so long and not get merged!
+> I have a script that automates the re-write from the old JSON definitions to what's included in this PR so rework to update is minimal
 
-Yes sorry - I've had a few things happening in personal life since raising that have blocked further dev. Hoping to get back onto it this week. Let me flag this as draft until that is resolved.
+That makes me happy. I just submitted a PR today that does a whole bunch of updates (`tree-sitter` itself, grammars, a couple of `python3Packages`). I was afraid that, since our branches obviously conflict, your work might go to waste. But this way, should my PR or that testing PR get merged first, you could just rebase onto latest staging and run your script so that nothing is lost, correct?
 
-This will also conflict with the work in #391520. Getting tests working and marking grammars as broken where appropriate are both good things IMO. If that's approaching mergable state happy to for it to sequence first, then I can integrate those same changes in what's defined here. Likewise for other grammar updates. I have a script that automates the re-write from the old JSON definitions to what's included in this PR so rework to update is minimal. Please don't let the presence of this block other maintenance and updates.
+Also, with 3 big `tree-sitter` refactoring PRs that I'm aware of, you might want to change your title, like "tree-sitter: refactor the way grammars are defined" or some title with "API" in it, so that it is more clear what kind of refactoring this is.

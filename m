@@ -1,71 +1,26 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "gi0baro" <gi0baro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: mnist: src is no longer available
-Date: Fri, 06 Jun 2025 10:23:25 +0000
-Message-ID: <414486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.granian: don't force a custom allocator
+Date: Fri, 06 Jun 2025 10:24:20 +0000
+Message-ID: <414234.c2948807063@nixpkgs.nixlore.dev>
+In-Reply-To: <414234@nixpkgs.nixlore.dev>
+References: <414234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/414486
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414234#issuecomment-2948807063
+X-GitHub-Login: gi0baro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+> The problem isn't the build process, it's that Granian simply crashes if something uses the system allocator, then gets jemalloc'd.
 
-- Unstable (25.11)
+As I said
+> Also, not sure why the patch for disabling the initial tls exec was applied on aarch64 target only, given the original cfg does that also on x86: https://github.com/emmett-framework/granian/blob/master/Cargo.toml#L60
 
-### Describe the bug
+So I think you're not looking at the root cause for this, but rather trying to solve a side effect. IMHO the change @pbsds proposed actually tackle the real issue here.
+On aarch64 the only thing left at that point is to set the correct page size, as I stated few lines above:
+> On aarch64 the page size patch should be done in addition (https://github.com/emmett-framework/granian/blob/master/.github/workflows/release.yml#L112-L115).
 
-The directory the files were previously fetched from is empty: http://yann.lecun.com/exdb/mnist/
-Is there a new source for these files?
+When you launch whatever application with Granian, Granian itself is the entry point, thus having whatever allocator on its side should be perfectly fine.
 
-### Steps to reproduce
-
-Try to build `mnist` without the FOD cache.
-
-### Expected behaviour
-
-builds
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
-N/A
-
-### Notify maintainers
-
-@CMCDragonkai
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/414486
+If you just don't want to deal with it, again, the only thing I can do to simplify downstream management is to gate the jemalloc thing behind a feature in 2.4. but for 2.3, correctly configuring jemalloc should just work.

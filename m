@@ -1,56 +1,48 @@
-From: "Tristan Ross" <tristan.ross@midstall.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] blackshades: use zig deps fetcher
-Date: Fri, 06 Jun 2025 18:36:34 +0000
-Message-ID: <414567.patch.a496f8c24eac@nixpkgs.nixlore.dev>
-In-Reply-To: <414567@nixpkgs.nixlore.dev>
-References: <414567@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] detach: init at 0.2.3
+Date: Fri, 06 Jun 2025 18:39:44 +0000
+Message-ID: <414568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414567/commits/a496f8c24eac8a549953223238a0454dacbaa034
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414568
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bl/blackshades/package.nix | 27 ++++++++-----------------
- 1 file changed, 8 insertions(+), 19 deletions(-)
+https://inglorion.net/software/detach/
 
-diff --git a/pkgs/by-name/bl/blackshades/package.nix b/pkgs/by-name/bl/blackshades/package.nix
-index ec2bdfe33d4e..137c4c902555 100644
---- a/pkgs/by-name/bl/blackshades/package.nix
-+++ b/pkgs/by-name/bl/blackshades/package.nix
-@@ -25,25 +25,14 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   postUnpack = ''
-     ln -s ${
--      runCommand "${finalAttrs.finalPackage.name}-zig-deps"
--        {
--          inherit (finalAttrs) src;
--
--          nativeBuildInputs = [ zig_0_14 ];
--
--          outputHashAlgo = null;
--          outputHashMode = "recursive";
--          outputHash = "sha256-wBIfLeaKtTow2Z7gjEgIFmqcTGWgpRWI+k0t294BslM=";
--        }
--        ''
--          export ZIG_GLOBAL_CACHE_DIR=$(mktemp -d)
--
--          runHook unpackPhase
--          cd $sourceRoot
--
--          zig build --fetch
--          mv $ZIG_GLOBAL_CACHE_DIR/p $out
--        ''
-+      zig_0_14.fetchDeps {
-+        inherit (finalAttrs)
-+          src
-+          pname
-+          version
-+          ;
-+        hash = "sha256-wBIfLeaKtTow2Z7gjEgIFmqcTGWgpRWI+k0t294BslM=";
-+      }
-     } $ZIG_GLOBAL_CACHE_DIR/p
-   '';
- 
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/414568
+base-commit: 1f423f1276f62275b6ebce5259b5112d097a707b

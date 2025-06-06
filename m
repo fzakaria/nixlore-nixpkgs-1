@@ -1,17 +1,27 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/filesystems: chore replace 'with' statements
-Date: Fri, 06 Jun 2025 12:07:43 +0000
-Message-ID: <414466.r2904725279@nixpkgs.nixlore.dev>
-In-Reply-To: <414466@nixpkgs.nixlore.dev>
-References: <414466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] telegram-desktop: 5.14.3 -> 5.15.2
+Date: Fri, 06 Jun 2025 12:08:34 +0000
+Message-ID: <414062.rc2132076282@nixpkgs.nixlore.dev>
+In-Reply-To: <414062.rc2130913130@nixpkgs.nixlore.dev>
+References: <414062@nixpkgs.nixlore.dev> <414062.rc2130913130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414466#pullrequestreview-2904725279
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414062#discussion_r2132076282
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
+> @@ -98,6 +102,13 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>        (tdlib.override { tde2eOnly = true; })
+> +      # even though the last 3 dependencies are already in `kimageformats`,
+> +      # because of a logic error in the cmake files, in td 5.15.{1,2} it
+> +      # doesn't link when you don't add them explicitly
+> +      kimageformats
+> +      libavif
+> +      libheif
+> +      libjxl
 
-Reviewed-by: r-vdp <r-vdp@users.noreply.github.com>
+Yeah no worries, @nickcao they fixed it on trunk, so this could be removed next time. Added a note.

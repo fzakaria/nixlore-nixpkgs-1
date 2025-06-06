@@ -1,12 +1,12 @@
 From: "alkasm" <alkasm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] python312Packages: init nominal and dependencies
-Date: Fri, 06 Jun 2025 17:16:21 +0000
-Message-ID: <413747.rc2132573312@nixpkgs.nixlore.dev>
-In-Reply-To: <413747.rc2132566583@nixpkgs.nixlore.dev>
-References: <413747@nixpkgs.nixlore.dev> <413747.rc2132566583@nixpkgs.nixlore.dev>
+Date: Fri, 06 Jun 2025 17:17:06 +0000
+Message-ID: <413747.rc2132574311@nixpkgs.nixlore.dev>
+In-Reply-To: <413747.rc2132566311@nixpkgs.nixlore.dev>
+References: <413747@nixpkgs.nixlore.dev> <413747.rc2132566311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413747#discussion_r2132573312
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413747#discussion_r2132574311
 X-GitHub-Login: alkasm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,12 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,32 @@
 > [...]
 > +
+> +  dependencies = [ protobuf ];
+> +
 > +  pythonImportsCheck = [ "nominal_api_protos" ];
 > +
 > +  meta = {
 > +    description = "Generated protobuf client for the Nominal API";
 > +    homepage = "https://github.com/nominal-io/nominal-client";
-> +    maintainers = with lib.maintainers; [ alkasm ];
-> +    license = lib.licenses.mit;
 
-Got it. MIT is ultimately correct here, but since it's not distributed with a license file currently, I can keep this as unfree for now.
+There isn't a homepage or anything for this otherwise; they all relate back to this one client lib. Should I remove, or  point to PyPI?

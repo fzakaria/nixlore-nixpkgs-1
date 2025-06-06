@@ -1,27 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_lazpaint:_7.2.2-unstable-2024-01-23_=E2=86=92_7?= =?utf-8?q?.3?=
-Date: Fri, 06 Jun 2025 17:38:05 +0000
-Message-ID: <412180.rc2132602089@nixpkgs.nixlore.dev>
-In-Reply-To: <412180.rc2131482164@nixpkgs.nixlore.dev>
-References: <412180@nixpkgs.nixlore.dev> <412180.rc2131482164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_20: 20.1.5 -> 20.1.6
+Date: Fri, 06 Jun 2025 18:32:25 +0000
+Message-ID: <412518.merged.1749234745@nixpkgs.nixlore.dev>
+In-Reply-To: <412518@nixpkgs.nixlore.dev>
+References: <412518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412180#discussion_r2132602089
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412518
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/la/lazpaint/package.nix b/pkgs/by-name/la/lazpaint/package.nix
-> @@ -14,25 +14,25 @@ let
-> [...]
->    bgracontrols = fetchFromGitHub {
->      owner = "bgrabitmap";
->      repo = "bgracontrols";
-> -    rev = "v8.0";
-> -    hash = "sha256-5L05eGVN+xncd0/0XLFN6EL2ux4aAOsiU0BMoy0dKgg=";
-> +    tag = "v9.0.2";
-> +    hash = "sha256-HqX9n4VpOyMwTz3fTweTTqzW+jA2BU62mm/X7Iwjd/8=";
->    };
-
-I'm not sure what is "best practice" in such case.
+Merged into master as 1f423f1276f62275b6ebce5259b5112d097a707b.

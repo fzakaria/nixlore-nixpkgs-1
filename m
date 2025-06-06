@@ -1,37 +1,23 @@
-From: "FliegendeWurst" <arne.keller@posteo.de>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] graphhopper: fix and enable strictDeps
-Date: Fri, 06 Jun 2025 21:06:47 +0000
-Message-ID: <414587.patch.ac3378365628@nixpkgs.nixlore.dev>
-In-Reply-To: <414587@nixpkgs.nixlore.dev>
-References: <414587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pdoc: 15.0.3 -> 15.0.4
+Date: Fri, 06 Jun 2025 21:12:09 +0000
+Message-ID: <414572.rc2132914612@nixpkgs.nixlore.dev>
+In-Reply-To: <414572.patch.edbdd9612234@nixpkgs.nixlore.dev>
+References: <414572@nixpkgs.nixlore.dev> <414572.patch.edbdd9612234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414587/commits/ac3378365628e229737c15ec03f84fc72a1037a7
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414572#discussion_r2132914612
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gr/graphhopper/package.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/development/python-modules/pdoc/default.nix b/pkgs/development/python-modules/pdoc/default.nix
+> @@ -24,7 +24,7 @@ buildPythonPackage rec {
+>      owner = "mitmproxy";
+>      repo = "pdoc";
+>      rev = "v${version}";
 
-diff --git a/pkgs/by-name/gr/graphhopper/package.nix b/pkgs/by-name/gr/graphhopper/package.nix
-index 95d3e7e3b4ff..b4dd2b989b11 100644
---- a/pkgs/by-name/gr/graphhopper/package.nix
-+++ b/pkgs/by-name/gr/graphhopper/package.nix
-@@ -68,11 +68,13 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   version = version.patch;
- 
--  buildInputs = [
-+  nativeBuildInputs = [
-     makeWrapper
-     maven
-   ];
- 
-+  strictDeps = true;
-+
-   configurePhase = ''
-     runHook preConfigure
- 
+```suggestion
+    tag = "v${version}";
+```

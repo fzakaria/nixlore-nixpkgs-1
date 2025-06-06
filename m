@@ -1,15 +1,27 @@
-From: "kradalby" <kradalby@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] headscale: 0.26.0 -> 0.26.1
-Date: Fri, 06 Jun 2025 16:32:16 +0000
-Message-ID: <414539.c2949814474@nixpkgs.nixlore.dev>
-In-Reply-To: <414539@nixpkgs.nixlore.dev>
-References: <414539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flexoptix-app: 5.21.2-latest -> 5.43.0-latest
+Date: Fri, 06 Jun 2025 16:32:59 +0000
+Message-ID: <414546.rc2132505700@nixpkgs.nixlore.dev>
+In-Reply-To: <414546.rc2132481963@nixpkgs.nixlore.dev>
+References: <414546@nixpkgs.nixlore.dev> <414546.rc2132481963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414539#issuecomment-2949814474
-X-GitHub-Login: kradalby
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414546#discussion_r2132505700
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh I was a bit quick, you need to update the hash
+> diff --git a/pkgs/by-name/fl/flexoptix-app/package.nix b/pkgs/by-name/fl/flexoptix-app/package.nix
+> @@ -3,26 +3,31 @@
+> [...]
+>  
+>    appimageContents = (appimageTools.extract { inherit pname version src; }).overrideAttrs (oA: {
+>      buildCommand = ''
+>        ${oA.buildCommand}
+>  
+> +      # Remove left-over node-gyp executable symlinks
+> +      # https://github.com/nodejs/node-gyp/issues/2713
+> +      find $out/ -type l -name python3 -exec ln -sf ${python3.interpreter} {} \;
+
+And yet it wasn't vibecoded :shrug:

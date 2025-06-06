@@ -1,27 +1,19 @@
-From: "TornaxO7" <TornaxO7@users.noreply.github.com>
+From: "jerith666" <jerith666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crowdsec-firewall-bouncer: init at 0.0.33
-Date: Fri, 06 Jun 2025 17:18:56 +0000
-Message-ID: <412880.rc2132576603@nixpkgs.nixlore.dev>
-In-Reply-To: <412880.rc2131511030@nixpkgs.nixlore.dev>
-References: <412880@nixpkgs.nixlore.dev> <412880.rc2131511030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vpnc-scripts: fix static
+Date: Fri, 06 Jun 2025 17:23:05 +0000
+Message-ID: <412936.r2905574559@nixpkgs.nixlore.dev>
+In-Reply-To: <412936@nixpkgs.nixlore.dev>
+References: <412936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412880#discussion_r2132576603
-X-GitHub-Login: TornaxO7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412936#pullrequestreview-2905574559
+X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cr/crowdsec-firewall-bouncer/package.nix b/pkgs/by-name/cr/crowdsec-firewall-bouncer/package.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +      CrowdSec Remediation Component written in golang for firewalls.
-> +
-> +      crowdsec-firewall-bouncer will fetch new and old decisions from a
-> +      CrowdSec API and add them to a blocklist used by supported firewalls.
-> +    '';
-> +    license = licenses.mit;
-> +    mainProgram = "cs-firewall-bouncer";
-> +``1
+Approved.
 
-hehe, happens :)
+Yes, that's great, thank you!
+
+Reviewed-by: jerith666 <jerith666@users.noreply.github.com>

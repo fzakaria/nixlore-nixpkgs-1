@@ -1,35 +1,23 @@
-From: "pelikanade" <pelikanade@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sqlitestudio: include official plugins
-Date: Fri, 06 Jun 2025 07:37:06 +0000
-Message-ID: <413765.c2948373778@nixpkgs.nixlore.dev>
-In-Reply-To: <413765@nixpkgs.nixlore.dev>
-References: <413765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] gentium: 6.200 -> 7.000
+Date: Fri, 06 Jun 2025 07:47:25 +0000
+Message-ID: <414001.r2904083544@nixpkgs.nixlore.dev>
+In-Reply-To: <414001@nixpkgs.nixlore.dev>
+References: <414001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413765#issuecomment-2948373778
-X-GitHub-Login: pelikanade
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414001#pullrequestreview-2904083544
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Could you measure the closure size change with this (`nix-build -A sqlitestudio` with and without, `nix path-info -hS ./result` and `nix path-info -hs ./result`)
+Maybe I misunderstood this PR.. Is it intentional that there are now both a `gentium` and a `gentium-plus` packages (and a `gentium-book`)? If so, why not simply make the PR have the following commits:
 
 ```
-With plugins:
-❯ nix path-info -hS ./result
-/nix/store/br8mqk4y2c064bz6hz3dm82pqvh6115g-sqlitestudio-3.4.17	 632.6 MiB
-❯ nix path-info -hs ./result
-/nix/store/br8mqk4y2c064bz6hz3dm82pqvh6115g-sqlitestudio-3.4.17	  13.8 MiB
-
-Without plugins:
-❯ nix path-info -hS ./result
-/nix/store/pa2whq570wm5g4xdv6w0hhng9mkdhzmi-sqlitestudio-3.4.17	 506.4 MiB
-❯ nix path-info -hs ./result
-/nix/store/pa2whq570wm5g4xdv6w0hhng9mkdhzmi-sqlitestudio-3.4.17	  13.8 MiB
-
-Plugin:
-❯ nix path-info -hS ./result
-/nix/store/aa4nfbvj1ald3g6yfn0n0nmbkq7y8sq2-sqlitestudio-plugins-3.4.17	 392.9 MiB
-❯ nix path-info -hs ./result
-/nix/store/aa4nfbvj1ald3g6yfn0n0nmbkq7y8sq2-sqlitestudio-plugins-3.4.17	   7.6 MiB
+gentium: 6.200 -> 7.000
+gentium-plus: init at 7.000
+gentium-book: init at 7.000
 ```
+
+And if you think a package like `sile` should use `gentium-plus` and not `gentium` from some reason, do that in a separate commit per package, and explain why. The renaming intention here is simply unclear to me.

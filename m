@@ -1,69 +1,56 @@
 From: "Tristan Ross" <tristan.ross@midstall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] zig: add fetcher
-Date: Fri, 06 Jun 2025 18:36:33 +0000
-Message-ID: <414567.patch.9a060b90c1df@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] blackshades: use zig deps fetcher
+Date: Fri, 06 Jun 2025 18:36:34 +0000
+Message-ID: <414567.patch.a496f8c24eac@nixpkgs.nixlore.dev>
 In-Reply-To: <414567@nixpkgs.nixlore.dev>
 References: <414567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414567/commits/9a060b90c1dfa5e0e65f981f57b23d3a894fb2d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414567/commits/a496f8c24eac8a549953223238a0454dacbaa034
 X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/zig/fetcher.nix  | 32 +++++++++++++++++++++
- pkgs/development/compilers/zig/passthru.nix |  2 ++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/development/compilers/zig/fetcher.nix
+ pkgs/by-name/bl/blackshades/package.nix | 27 ++++++++-----------------
+ 1 file changed, 8 insertions(+), 19 deletions(-)
 
-diff --git a/pkgs/development/compilers/zig/fetcher.nix b/pkgs/development/compilers/zig/fetcher.nix
-new file mode 100644
-index 000000000000..abb8acaa0838
---- /dev/null
-+++ b/pkgs/development/compilers/zig/fetcher.nix
-@@ -0,0 +1,32 @@
-+{
-+  lib,
-+  zig,
-+  runCommand,
-+}:
-+{
-+  pname,
-+  version,
-+  name ? "${pname}-${version}",
-+  src,
-+  hash ? lib.fakeHash,
-+}@args:
-+runCommand "${name}-zig-deps"
-+  {
-+    inherit (args) src;
-+
-+    nativeBuildInputs = [ zig ];
-+
-+    outputHashAlgo = null;
-+    outputHashMode = "recursive";
-+    outputHash = hash;
-+  }
-+  ''
-+    export ZIG_GLOBAL_CACHE_DIR=$(mktemp -d)
-+
-+    runHook unpackPhase
-+
-+    cd $sourceRoot
-+    zig build --fetch
-+
-+    mv $ZIG_GLOBAL_CACHE_DIR/p $out
-+  ''
-diff --git a/pkgs/development/compilers/zig/passthru.nix b/pkgs/development/compilers/zig/passthru.nix
-index cdd4d574a763..094142fbc16e 100644
---- a/pkgs/development/compilers/zig/passthru.nix
-+++ b/pkgs/development/compilers/zig/passthru.nix
-@@ -30,4 +30,6 @@
-   };
+diff --git a/pkgs/by-name/bl/blackshades/package.nix b/pkgs/by-name/bl/blackshades/package.nix
+index ec2bdfe33d4e..137c4c902555 100644
+--- a/pkgs/by-name/bl/blackshades/package.nix
++++ b/pkgs/by-name/bl/blackshades/package.nix
+@@ -25,25 +25,14 @@ stdenv.mkDerivation (finalAttrs: {
  
-   stdenv = overrideCC stdenv zig.cc;
-+
-+  fetchDeps = callPackage ./fetcher.nix { inherit zig; };
- }
+   postUnpack = ''
+     ln -s ${
+-      runCommand "${finalAttrs.finalPackage.name}-zig-deps"
+-        {
+-          inherit (finalAttrs) src;
+-
+-          nativeBuildInputs = [ zig_0_14 ];
+-
+-          outputHashAlgo = null;
+-          outputHashMode = "recursive";
+-          outputHash = "sha256-wBIfLeaKtTow2Z7gjEgIFmqcTGWgpRWI+k0t294BslM=";
+-        }
+-        ''
+-          export ZIG_GLOBAL_CACHE_DIR=$(mktemp -d)
+-
+-          runHook unpackPhase
+-          cd $sourceRoot
+-
+-          zig build --fetch
+-          mv $ZIG_GLOBAL_CACHE_DIR/p $out
+-        ''
++      zig_0_14.fetchDeps {
++        inherit (finalAttrs)
++          src
++          pname
++          version
++          ;
++        hash = "sha256-wBIfLeaKtTow2Z7gjEgIFmqcTGWgpRWI+k0t294BslM=";
++      }
+     } $ZIG_GLOBAL_CACHE_DIR/p
+   '';
+ 

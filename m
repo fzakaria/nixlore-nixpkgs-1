@@ -1,13 +1,13 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "dwt" <dwt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] doom64ex-minus: init at 1
-Date: Fri, 06 Jun 2025 13:41:26 +0000
-Message-ID: <303690.rc2132224505@nixpkgs.nixlore.dev>
+Date: Fri, 06 Jun 2025 14:23:08 +0000
+Message-ID: <303690.rc2132297152@nixpkgs.nixlore.dev>
 In-Reply-To: <303690.rc2130291085@nixpkgs.nixlore.dev>
 References: <303690@nixpkgs.nixlore.dev> <303690.rc2130291085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303690#discussion_r2132224505
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303690#discussion_r2132297152
+X-GitHub-Login: dwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +      ```
 > +    '';
 
-Are there any example packages I could reference where the input is optional? I understand the convenience of including the WAD as an input, but requiring the game data when it's not necessary to actually build also requires the user to `nix-store --add-fixed sha256` the file. If there's a middle-ground where the user can choose what to do, I think that's best.
+[Something like this perhaps](https://github.com/NixOS/nixpkgs/pull/388021/commits/518e9cad92e4fd8c9f0e88242a59b07defc4bb8b?diff=unified&w=0)?
+
+To me, if this file is required to run the binary, it very much belongs into the build. But I would especially value to have the hash (and it's check) of said data file be part of the derivation, to ensure that I as the user have an untampered version.

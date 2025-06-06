@@ -1,8 +1,8 @@
 From: "pilz0" <pilz0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] terraform-mcp-server: init at 0.2.2
-Date: Fri, 06 Jun 2025 21:16:27 +0000
-Message-ID: <414579.closed.1749244587@nixpkgs.nixlore.dev>
+Date: Fri, 06 Jun 2025 21:18:21 +0000
+Message-ID: <414579.reopened.1749244701@nixpkgs.nixlore.dev>
 In-Reply-To: <414579@nixpkgs.nixlore.dev>
 References: <414579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

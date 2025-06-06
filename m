@@ -1,29 +1,125 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.rq: disable tests on x86_64-darwin
-Date: Fri, 06 Jun 2025 09:32:44 +0000
-Message-ID: <414468.rc2131867959@nixpkgs.nixlore.dev>
-In-Reply-To: <414468.patch.2960a92abf7f@nixpkgs.nixlore.dev>
-References: <414468@nixpkgs.nixlore.dev> <414468.patch.2960a92abf7f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mumps: 5.7.3->5.8.0
+Date: Fri, 06 Jun 2025 09:40:44 +0000
+Message-ID: <414327.c2948677201@nixpkgs.nixlore.dev>
+In-Reply-To: <414327@nixpkgs.nixlore.dev>
+References: <414327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414468#discussion_r2131867959
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414327#issuecomment-2948677201
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/rq/default.nix b/pkgs/development/python-modules/rq/default.nix
-> @@ -57,6 +57,10 @@ buildPythonPackage rec {
->      "test_suspend_worker_execution"
->    ];
->  
-> +  # Hangs forever:
-> +  # Could not connect to Valkey at /private/tmp/nix-build-python3.12-rq-2.3.3.drv-1/run/redis.sock: No such file or directory
+## `nixpkgs-review` result
 
-That means nothing. The `redisTestHook` always prints that.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-```
-rq> starting redis
-rq> waiting for redis to be ready
-rq> Could not connect to Valkey at /build/run/redis.sock: No such file or directory
-rq> pytest flags: -m pytest
+Command: `nixpkgs-review pr 414327`
+
+Logs: https://github.com/qbisi/nixpkgs-review-gha/actions/runs/15485769574
+
+---
+### `aarch64-darwin` (sandbox = false)
+
+  :x: 59 packages failed to build:
+
+- aligator
+- aligator.doc
+- bonmin
+- casadi
+- crocoddyl
+- crocoddyl.doc
+- haskellPackages.casadi-bindings-internal
+- haskellPackages.casadi-bindings-internal.doc
+- mim-solvers
+- ndcurves
+- ndcurves.doc
+- pinocchio
+- pinocchio.doc
+- proxsuite-nlp
+- proxsuite-nlp.doc
+- python312Packages.aerosandbox
+- python312Packages.aerosandbox.dist
+- python312Packages.aligator
+- python312Packages.aligator.doc
+- python312Packages.casadi
+- python312Packages.crocoddyl
+- python312Packages.crocoddyl.doc
+- python312Packages.example-robot-data
+- python312Packages.example-robot-data.doc
+- python312Packages.mim-solvers
+- python312Packages.ndcurves
+- python312Packages.ndcurves.doc
+- python312Packages.neuralfoil
+- python312Packages.neuralfoil.dist
+- python312Packages.pinocchio
+- python312Packages.pinocchio.doc
+- python312Packages.proxsuite-nlp
+- python312Packages.proxsuite-nlp.doc
+- python312Packages.tsid
+- python312Packages.tsid.doc
+- python313Packages.aerosandbox
+- python313Packages.aerosandbox.dist
+- python313Packages.aligator
+- python313Packages.aligator.doc
+- python313Packages.casadi
+- python313Packages.crocoddyl
+- python313Packages.crocoddyl.doc
+- python313Packages.example-robot-data
+- python313Packages.example-robot-data.doc
+- python313Packages.mim-solvers
+- python313Packages.ndcurves
+- python313Packages.ndcurves.doc
+- python313Packages.neuralfoil
+- python313Packages.neuralfoil.dist
+- python313Packages.pinocchio
+- python313Packages.pinocchio.doc
+- python313Packages.proxsuite-nlp
+- python313Packages.proxsuite-nlp.doc
+- python313Packages.tsid
+- python313Packages.tsid.doc
+- scipopt-scip
+- scipopt-ug
+- tsid
+- tsid.doc
+
+  :white_check_mark: 36 packages built:
+
+- dartsim
+- dolfinx
+- ipopt
+- mumps
+- mumps-mpi
+- openturns
+- petsc
+- pflotran
+- precice
+- python312Packages.cyipopt
+- python312Packages.cyipopt.dist
+- python312Packages.dartsim
+- python312Packages.fenics-dolfinx
+- python312Packages.fenics-dolfinx.dist
+- python312Packages.firedrake
+- python312Packages.firedrake.dist
+- python312Packages.openturns
+- python312Packages.petsc4py
+- python312Packages.pygmo
+- python312Packages.pyprecice
+- python312Packages.pyprecice.dist
+- python312Packages.slepc4py
+- python313Packages.cyipopt
+- python313Packages.cyipopt.dist
+- python313Packages.dartsim
+- python313Packages.fenics-dolfinx
+- python313Packages.fenics-dolfinx.dist
+- python313Packages.firedrake
+- python313Packages.firedrake.dist
+- python313Packages.openturns
+- python313Packages.petsc4py
+- python313Packages.pygmo
+- python313Packages.pyprecice
+- python313Packages.pyprecice.dist
+- python313Packages.slepc4py
+- slepc

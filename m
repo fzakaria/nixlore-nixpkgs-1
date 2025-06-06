@@ -1,17 +1,24 @@
-From: "Eliot00" <Eliot00@users.noreply.github.com>
+From: "axelkar" <axelkar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typescript-go: init at 0-unstable-2025-05-23
-Date: Fri, 06 Jun 2025 08:43:48 +0000
-Message-ID: <410902.r2904240524@nixpkgs.nixlore.dev>
-In-Reply-To: <410902@nixpkgs.nixlore.dev>
-References: <410902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glight: init at 0.9.2
+Date: Fri, 06 Jun 2025 09:08:55 +0000
+Message-ID: <410800.c2948596705@nixpkgs.nixlore.dev>
+In-Reply-To: <410800@nixpkgs.nixlore.dev>
+References: <410800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410902#pullrequestreview-2904240524
-X-GitHub-Login: Eliot00
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410800#issuecomment-2948596705
+X-GitHub-Login: axelkar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Eliot00 <Eliot00@users.noreply.github.com>
+I get these logs, but it seems to work perfectly, though I haven't tested OLA. @aroffringa is this normal?
+```
+common/network/TCPSocket.cpp:158: connect(127.0.0.1:9010): Connection refused
+ALSA lib pcm.c:2793:(snd_pcm_open_noupdate) Unknown PCM pulse
+Could not open alsa device: beat finder is not working.
+ola/AutoStart.cpp:118: Failed to exec: No such file or directory
+common/network/TCPSocket.cpp:158: connect(127.0.0.1:9010): Connection refused
+DMX device threw exception: Setup of OLA client failed
+No DMX device found, switching to dummy output.
+```

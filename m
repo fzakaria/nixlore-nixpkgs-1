@@ -1,27 +1,29 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python3Packages.spherogram: init at 2.2.1
-Date: Fri, 06 Jun 2025 19:28:27 +0000
-Message-ID: <414273.rc2132800641@nixpkgs.nixlore.dev>
-In-Reply-To: <414273.rc2130767760@nixpkgs.nixlore.dev>
-References: <414273@nixpkgs.nixlore.dev> <414273.rc2130767760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] netcap: init at 0.6.11
+Date: Fri, 06 Jun 2025 19:38:13 +0000
+Message-ID: <414553.rc2132813249@nixpkgs.nixlore.dev>
+In-Reply-To: <414553.patch.1fc7dddb9af2@nixpkgs.nixlore.dev>
+References: <414553@nixpkgs.nixlore.dev> <414553.patch.1fc7dddb9af2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414273#discussion_r2132800641
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414553#discussion_r2132813249
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/cypari/default.nix b/pkgs/development/python-modules/cypari/default.nix
-> @@ -0,0 +1,80 @@
+> diff --git a/pkgs/by-name/li/libflowmanager/package.nix b/pkgs/by-name/li/libflowmanager/package.nix
+> @@ -0,0 +1,39 @@
 > [...]
-> +    hash = "sha256-RJ9O1KsDHmMkTCIFUrcSUkA5ijTsxmoI939QCsCib0Y=";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "LibtraceTeam";
+> +    repo = "libflowmanager";
+> +    tag = finalAttrs.version;
+> +    hash = "sha256-lQo8F4w+tu0DZgt0pnbEpwcL6buVbAuFoxtwGFXuGX4";
 > +  };
 > +
-> +  postPatch = ''
-> +    substituteInPlace ./setup.py \
-> +      --replace-fail "/bin/bash" "${lib.getExe bash}"
-> +    substituteInPlace ./cypari/handle_error.pyx \
-> +      --replace-fail "not a function in function call" "not a function in function cal"
 
-Please add a comment.
+```suggestion
+strictDeps = true;
+```

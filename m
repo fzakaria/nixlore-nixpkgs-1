@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "JuliusFreudenberger" <JuliusFreudenberger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.detachhead.basedpyright: init at 1.29.2
-Date: Fri, 06 Jun 2025 20:14:59 +0000
-Message-ID: <413088.r2906060343@nixpkgs.nixlore.dev>
-In-Reply-To: <413088@nixpkgs.nixlore.dev>
-References: <413088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] packet: init at 0.3.4
+Date: Fri, 06 Jun 2025 21:57:16 +0000
+Message-ID: <413357.c2950907599@nixpkgs.nixlore.dev>
+In-Reply-To: <413357@nixpkgs.nixlore.dev>
+References: <413357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413088#pullrequestreview-2906060343
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413357#issuecomment-2950907599
+X-GitHub-Login: JuliusFreudenberger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It would be nice to move this extension in its own file, it's easier for the automatic updates. Get some inspiration at https://github.com/NixOS/nixpkgs/pull/407727
+Maybe this is also a good opportunity to adapt the PR title.

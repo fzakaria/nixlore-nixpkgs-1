@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dbeaver-bin: 25.0.5 -> 25.1.0
-Date: Fri, 06 Jun 2025 08:18:53 +0000
-Message-ID: <414411.c2948466482@nixpkgs.nixlore.dev>
-In-Reply-To: <414411@nixpkgs.nixlore.dev>
-References: <414411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] setup-hooks: init parallelRun and parallelMap
+Date: Fri, 06 Jun 2025 08:19:12 +0000
+Message-ID: <414284.c2948467176@nixpkgs.nixlore.dev>
+In-Reply-To: <414284@nixpkgs.nixlore.dev>
+References: <414284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414411#issuecomment-2948466482
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414284#issuecomment-2948467176
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Was able to build hello on top of this.

@@ -1,29 +1,27 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] python312Packages: init nominal and dependencies
-Date: Fri, 06 Jun 2025 18:57:25 +0000
-Message-ID: <413747.rc2132732801@nixpkgs.nixlore.dev>
-In-Reply-To: <413747.patch.4ad7d58513de@nixpkgs.nixlore.dev>
-References: <413747@nixpkgs.nixlore.dev> <413747.patch.4ad7d58513de@nixpkgs.nixlore.dev>
+Date: Fri, 06 Jun 2025 19:00:21 +0000
+Message-ID: <413747.rc2132740023@nixpkgs.nixlore.dev>
+In-Reply-To: <413747.patch.20058c63c0a9@nixpkgs.nixlore.dev>
+References: <413747@nixpkgs.nixlore.dev> <413747.patch.20058c63c0a9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413747#discussion_r2132732801
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413747#discussion_r2132740023
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/conjure-python-client/default.nix b/pkgs/development/python-modules/conjure-python-client/default.nix
-> @@ -0,0 +1,54 @@
+> diff --git a/pkgs/development/python-modules/nominal/default.nix b/pkgs/development/python-modules/nominal/default.nix
+> @@ -0,0 +1,72 @@
 > [...]
-> +    owner = "palantir";
-> +    repo = "conjure-python-client";
-> +    tag = "${version}";
-> +    hash = "sha256-Ux4yn/fvfiW1mPir1lT+l9bKUnh7CNU6qNTac046H74=";
-> +  };
+> +    click
+> +    pyyaml
+> +    tabulate
+> +    ffmpeg-python
+> +  ];
 > +
-> +  # https://github.com/palantir/conjure-python-client/blob/3.0.0/setup.py#L57
-> +  configurePhase = ''
+> +  nativeCheckInputs = [
+> +    coverage
 
-```suggestion
-  postPatch = ''
-```
+This is a runtime dependency.

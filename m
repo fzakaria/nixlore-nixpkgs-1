@@ -1,23 +1,15 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] solarus{,-quest-editor}: update, modernize and adopt; solarus-launcher: init at 2.0.0
-Date: Thu, 05 Jun 2025 23:35:39 +0000
-Message-ID: <411457.c2946940654@nixpkgs.nixlore.dev>
-In-Reply-To: <411457@nixpkgs.nixlore.dev>
-References: <411457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] render50: init at 9.2.7
+Date: Fri, 06 Jun 2025 00:32:45 +0000
+Message-ID: <411292.c2947296420@nixpkgs.nixlore.dev>
+In-Reply-To: <411292@nixpkgs.nixlore.dev>
+References: <411292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411457#issuecomment-2946940654
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411292#issuecomment-2947296420
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ```
-> [nix-shell:~/.cache/nixpkgs-review/pr-411457]$ results/solarus-launcher-x86_64-linux/bin/solarus-launcher
-> results/solarus-launcher-x86_64-linux/bin/solarus-launcher: error while loading shared libraries: libQt6Svg.so.6: cannot open shared object file: No such file or directory
-> 
-> [nix-shell:~/.cache/nixpkgs-review/pr-411457]$ results/solarus-quest-editor-x86_64-linux/bin/solarus-editor
-> results/solarus-quest-editor-x86_64-linux/bin/solarus-editor: error while loading shared libraries: libQt6Svg.so.6: cannot open shared object file: No such file or directory
-> ```
-
-I've messed that up during refactoring, should be fixed now.
+I have too. Just force pushed that rebase. Still works for me :shrug: Same binary path as well. `/nix/store/isb8z4pf2wvr8g42c9hbc7290jbs9i0v-render50-9.2.8/bin/render50`

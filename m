@@ -1,19 +1,33 @@
-From: "eyJhb" <eyJhb@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nixos/nextcloud: use LoadCredential to read secrets
-Date: Sat, 31 May 2025 12:01:05 +0000
-Message-ID: <367433.c2925079360@nixpkgs.nixlore.dev>
-In-Reply-To: <367433@nixpkgs.nixlore.dev>
-References: <367433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] gpu-screen-recorder{,-gtk}: add passthru.updateScript, update
+Date: Fri, 06 Jun 2025 00:23:35 +0000
+Message-ID: <367552.c2947221425@nixpkgs.nixlore.dev>
+In-Reply-To: <367552@nixpkgs.nixlore.dev>
+References: <367552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367433#issuecomment-2925079360
-X-GitHub-Login: eyJhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367552#issuecomment-2947221425
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR breaks the following use-case [here](https://git.fricloud.dk/fricloud/server-configs/src/commit/eb034b35d9d28c576f367f1d0ef62f707f8d26b9/machines/gerd/services/nextcloud.nix#L93-L97), where I utilize `nextcloud-setup` to reset the admin users password. I can't even do it by hand anymore, as the `OC_PASS` is no longer being preserved.
+## `nixpkgs-review` result
 
-Are there any good ways to mitigate this?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-EDIT: I've made a issue here https://github.com/NixOS/nixpkgs/issues/412675
+Command: `nixpkgs-review pr 367552`
+Commit: `110d7b29b30208a6aaa4e95b8c878e3d6e4c0709`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 2 packages built:
+
+- gpu-screen-recorder
+- gpu-screen-recorder-gtk

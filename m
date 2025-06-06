@@ -1,17 +1,25 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins: update on 2025-06-05
-Date: Fri, 06 Jun 2025 13:36:58 +0000
-Message-ID: <414296.c2949300195@nixpkgs.nixlore.dev>
-In-Reply-To: <414296@nixpkgs.nixlore.dev>
-References: <414296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] sdl{2-compat,3}: clean up dependencies
+Date: Fri, 06 Jun 2025 13:38:08 +0000
+Message-ID: <414472.rc2132218736@nixpkgs.nixlore.dev>
+In-Reply-To: <414472.rc2132080878@nixpkgs.nixlore.dev>
+References: <414472@nixpkgs.nixlore.dev> <414472.rc2132080878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414296#issuecomment-2949300195
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414472#discussion_r2132218736
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> nvim-treesitter grammars?
+> diff --git a/pkgs/by-name/sd/sdl3/package.nix b/pkgs/by-name/sd/sdl3/package.nix
+> @@ -51,23 +51,30 @@
+>    libudevSupport ? stdenv.hostPlatform.isLinux && !stdenv.hostPlatform.isAndroid,
+>    sndioSupport ? false,
+>    testSupport ? true,
+> +  traySupport ? true,
+>    waylandSupport ? stdenv.hostPlatform.isLinux && !stdenv.hostPlatform.isAndroid,
+>    x11Support ? !stdenv.hostPlatform.isAndroid && !stdenv.hostPlatform.isWindows,
+> +  zenitySupport ? false, # sdl3 will default to dbus and fail gracefully if zenity is not available.
 
-We only have it setup to do that when `nvim-treesitter` is bumped. With that said, do we want to change that?
+valid argument, done.

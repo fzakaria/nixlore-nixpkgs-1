@@ -1,48 +1,33 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] detach: init at 0.2.3
-Date: Fri, 06 Jun 2025 18:45:41 +0000
-Message-ID: <414568.c2950170716@nixpkgs.nixlore.dev>
-In-Reply-To: <414568@nixpkgs.nixlore.dev>
-References: <414568@nixpkgs.nixlore.dev>
+Subject: Feature Request: localized meta
+Date: Fri, 06 Jun 2025 18:46:55 +0000
+Message-ID: <414570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414568#issuecomment-2950170716
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/414570
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+I've noticed that a couple repos in NUR add a Chinese translation of the description  to the end of the description. It would be great if we could add a `localeOverrides` meta-attribute with the following semantics:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 414568 --extra-nixpkgs-config '{  }'`
-Commit: `cb742cea3fc1de19ee8aed81b1083620d010e9f0`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- detach
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- detach
+```nix
+description = "a package";
+longDescription = ''
+  a long description of the package
+'';
+...
+localeOverrides = {
+  fr = {
+    # Sorry if my French here is rusty,  it's been a while since I've practiced
+    description = "un paquet";
+    longDescription = ''
+      une description du paquet
+    '';
+  };
+};
+```
 
 ---
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- detach
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- detach
+GitHub: https://github.com/NixOS/nixpkgs/issues/414570

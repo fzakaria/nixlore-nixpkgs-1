@@ -1,27 +1,48 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] ocamlPackages.smtml: init at 0.7.0
-Date: Fri, 06 Jun 2025 00:40:19 +0000
-Message-ID: <414281.rc2131122804@nixpkgs.nixlore.dev>
-In-Reply-To: <414281.rc2130152405@nixpkgs.nixlore.dev>
-References: <414281@nixpkgs.nixlore.dev> <414281.rc2130152405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] code-cursor: 0.50.5 -> 1.0.0
+Date: Fri, 06 Jun 2025 00:40:30 +0000
+Message-ID: <414117.c2947344855@nixpkgs.nixlore.dev>
+In-Reply-To: <414117@nixpkgs.nixlore.dev>
+References: <414117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414281#discussion_r2131122804
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414117#issuecomment-2947344855
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/patricia-tree/default.nix b/pkgs/development/ocaml-modules/patricia-tree/default.nix
-> @@ -0,0 +1,61 @@
-> [...]
-> +    owner = "codex-semantics-library";
-> +    repo = "patricia-tree";
-> +    tag = "v${version}";
-> +    hash = "sha256-lpmU0KhsyIHxPBiw38ssA7XFEMsRvOT03MByoJG88Xs=";
-> +  };
-> +
-> +  strictDeps = true;
-> +
+## `nixpkgs-review` result
 
-Why? I have it in all the other new packages.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 414117`
+Commit: `67ec01ff282fecf7d2ae8e1086fb88a7159dc6b7`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- code-cursor
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- code-cursor
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- code-cursor
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- code-cursor

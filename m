@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ipyvuetify: 1.11.1 -> 1.11.2
-Date: Fri, 06 Jun 2025 22:16:50 +0000
-Message-ID: <414465.merged.1749248210@nixpkgs.nixlore.dev>
-In-Reply-To: <414465@nixpkgs.nixlore.dev>
-References: <414465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python312Packages.mypy-boto3-*: updates
+Date: Fri, 06 Jun 2025 22:21:53 +0000
+Message-ID: <414519.r2906273491@nixpkgs.nixlore.dev>
+In-Reply-To: <414519@nixpkgs.nixlore.dev>
+References: <414519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414465
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414519#pullrequestreview-2906273491
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2ed6a91d0b0c0c0c256825f0a1c76d1dad0c8cc6.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

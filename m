@@ -1,19 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "sincorchetes" <sincorchetes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: use https when meta.homepage redirects to https
-Date: Fri, 06 Jun 2025 09:15:30 +0000
-Message-ID: <413687.r2904337265@nixpkgs.nixlore.dev>
-In-Reply-To: <413687@nixpkgs.nixlore.dev>
-References: <413687@nixpkgs.nixlore.dev>
+Subject: Re: vscode.fhs: Transparent window
+Date: Fri, 06 Jun 2025 09:25:32 +0000
+Message-ID: <414012.c2948641055@nixpkgs.nixlore.dev>
+In-Reply-To: <414012@nixpkgs.nixlore.dev>
+References: <414012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413687#pullrequestreview-2904337265
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/414012#issuecomment-2948641055
+X-GitHub-Login: sincorchetes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM but there is a merge conflict
-
-Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
+This happend with NVIDIA because with Intel graphics does not happend.

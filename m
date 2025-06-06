@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "daspk04" <daspk04@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exercise-timer: 1.8.1 -> 1.8.4
-Date: Fri, 06 Jun 2025 05:00:25 +0000
-Message-ID: <413646.merged.1749186025@nixpkgs.nixlore.dev>
-In-Reply-To: <413646@nixpkgs.nixlore.dev>
-References: <413646@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: otb (OTBMosaicHeaderTest1.cxx.o)
+Date: Fri, 06 Jun 2025 05:16:37 +0000
+Message-ID: <413822.c2948123577@nixpkgs.nixlore.dev>
+In-Reply-To: <413822@nixpkgs.nixlore.dev>
+References: <413822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413646
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/413822#issuecomment-2948123577
+X-GitHub-Login: daspk04
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7d99d3667d633e1c3de48832f13e6d4c42cfacce.
+> [@daspk04](https://github.com/daspk04) maybe we can contact upstream otb to fix this problem by adopting patch in [#410844](https://github.com/NixOS/nixpkgs/pull/410844). The problem is how to reproduce the build failure and convince the developer that the issue actually exists.
+
+@qbisi We can contact upstream but then have to have some idea what is causing the issue. As you mentioned it's because of file system listing. I have tested my system which is ext4 with no error but then @imincik is using ext4 and still gets error which is strange.

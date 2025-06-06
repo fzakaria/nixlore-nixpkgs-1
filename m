@@ -1,50 +1,41 @@
 From: "aleksana" <me@aleksana.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/16] openvpn3: pin to asio_1_32_0
-Date: Fri, 06 Jun 2025 09:54:21 +0000
-Message-ID: <414478.patch.9f5a65aa12d9@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/16] pc-ble-driver: pin to asio_1_32_0
+Date: Fri, 06 Jun 2025 09:54:22 +0000
+Message-ID: <414478.patch.f23cd25c107a@nixpkgs.nixlore.dev>
 In-Reply-To: <414478@nixpkgs.nixlore.dev>
 References: <414478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414478/commits/9f5a65aa12d9a560a22a932fb825fede6afab54b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414478/commits/f23cd25c107a69f9213a2ec6fb1a23d6dd5b36be
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/op/openvpn3/package.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/by-name/pc/pc-ble-driver/package.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/op/openvpn3/package.nix b/pkgs/by-name/op/openvpn3/package.nix
-index 10560959b300..c4223f7a93d3 100644
---- a/pkgs/by-name/op/openvpn3/package.nix
-+++ b/pkgs/by-name/op/openvpn3/package.nix
-@@ -2,7 +2,7 @@
-   lib,
-   stdenv,
+diff --git a/pkgs/by-name/pc/pc-ble-driver/package.nix b/pkgs/by-name/pc/pc-ble-driver/package.nix
+index 24b6ae8b58ae..cfa299a04036 100644
+--- a/pkgs/by-name/pc/pc-ble-driver/package.nix
++++ b/pkgs/by-name/pc/pc-ble-driver/package.nix
+@@ -5,7 +5,7 @@
    fetchFromGitHub,
+   cmake,
+   git,
 -  asio,
 +  asio_1_32_0,
-   glib,
-   jsoncpp,
-   libcap_ng,
-@@ -81,7 +81,8 @@ stdenv.mkDerivation rec {
+   catch2,
+   spdlog,
+   udev,
+@@ -47,7 +47,8 @@ stdenv.mkDerivation rec {
+     git
    ];
- 
    buildInputs = [
 -    asio
 +    # Depends on io_service
 +    asio_1_32_0
-     glib
-     jsoncpp
-     libcap_ng
-@@ -101,7 +102,7 @@ stdenv.mkDerivation rec {
-     (lib.mesonOption "bash-completion" "enabled")
-     (lib.mesonOption "test_programs" "disabled")
-     (lib.mesonOption "unit_tests" "disabled")
--    (lib.mesonOption "asio_path" "${asio}")
-+    (lib.mesonOption "asio_path" "${asio_1_32_0}")
-     (lib.mesonOption "dbus_policy_dir" "${placeholder "out"}/share/dbus-1/system.d")
-     (lib.mesonOption "dbus_system_service_dir" "${placeholder "out"}/share/dbus-1/system-services")
-     (lib.mesonOption "systemd_system_unit_dir" "${placeholder "out"}/lib/systemd/system")
+     catch2
+     spdlog
+   ];

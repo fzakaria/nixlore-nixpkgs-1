@@ -1,16 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] electron{-source,-bin,-chromedriver}: updates
-Date: Fri, 06 Jun 2025 13:42:05 +0000
-Message-ID: <413995.c2949313694@nixpkgs.nixlore.dev>
-In-Reply-To: <413995@nixpkgs.nixlore.dev>
-References: <413995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python312Packages: init nominal and dependencies
+Date: Fri, 06 Jun 2025 13:51:52 +0000
+Message-ID: <413747.rc2132242596@nixpkgs.nixlore.dev>
+In-Reply-To: <413747.patch.4ad7d58513de@nixpkgs.nixlore.dev>
+References: <413747@nixpkgs.nixlore.dev> <413747.patch.4ad7d58513de@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413995#issuecomment-2949313694
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413747#discussion_r2132242596
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This most likely also resolves https://hydra.nixos.org/build/299188034/nixlog/2/tail
-/cc #412425
+> diff --git a/pkgs/development/python-modules/conjure-python-client/default.nix b/pkgs/development/python-modules/conjure-python-client/default.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +  requests,
+> +}:
+> +buildPythonPackage rec {
+> +  version = "3.0.0";
+> +  pname = "conjure-python-client";
+> +  pyproject = true;
+> +
+> +  src = fetchPypi {
+
+`fetchFromGitHub` is preferred

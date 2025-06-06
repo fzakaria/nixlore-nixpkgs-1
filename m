@@ -1,54 +1,192 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] wild: init at 0.7.0
-Date: Fri, 06 Jun 2025 17:44:57 +0000
-Message-ID: <414558@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] wild: init at 0.7.0
+Date: Fri, 06 Jun 2025 17:44:58 +0000
+Message-ID: <414558.patch.5a4feee1826a@nixpkgs.nixlore.dev>
+In-Reply-To: <414558@nixpkgs.nixlore.dev>
+References: <414558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414558
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414558/commits/5a4feee1826a89ea169ec34af480607650ea9d4e
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-1. Add Wild package
-2. Add stdenv adapter for Wild
-3. Tests for adapter
-
-Works, see https://github.com/davidlattimore/wild/actions/runs/17930736759
-
-Closes #337924
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/wi/wild/adapterTest.nix | 99 ++++++++++++++++++++++++++++
+ pkgs/by-name/wi/wild/package.nix     | 60 +++++++++++++++++
+ 2 files changed, 159 insertions(+)
+ create mode 100644 pkgs/by-name/wi/wild/adapterTest.nix
+ create mode 100644 pkgs/by-name/wi/wild/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/414558
-base-commit: de9f13345a05cad31cc934b76a101d48f7445d00
+diff --git a/pkgs/by-name/wi/wild/adapterTest.nix b/pkgs/by-name/wi/wild/adapterTest.nix
+new file mode 100644
+index 000000000000..db334485cd80
+--- /dev/null
++++ b/pkgs/by-name/wi/wild/adapterTest.nix
+@@ -0,0 +1,99 @@
++{
++  lib,
++  stdenv,
++  makeBinaryWrapper,
++  gcc,
++  wild,
++  binutils-unwrapped-all-targets,
++  clang,
++  lld,
++  clang-tools,
++}:
++let
++  # These wrappers are REQUIRED for the Wild test suite to pass
++  #
++  # Write a wrapper for GCC that passes -B to *unwrapped* binutils.
++  # This ensures that if -fuse-ld=bfd is used, gcc picks up unwrapped ld.bfd
++  # instead of the hardcoded wrapper search directory.
++  # We pass it last because apparently gcc likes picking ld from the *first* -B,
++  # which we want our wild target directory to be if passed.
++  gccWrapper = stdenv.mkDerivation {
++    inherit (gcc) name;
++    dontUnpack = true;
++    dontConfigure = true;
++    dontInstall = true;
++
++    buildInputs = [ makeBinaryWrapper ];
++    buildPhase = ''
++      runHook preBuild
++
++      makeWrapper ${lib.getExe gcc} $out/bin/gcc \
++        --append-flag -B${binutils-unwrapped-all-targets}/bin
++
++      runHook postBuild
++    '';
++
++  };
++
++  gppWrapper = stdenv.mkDerivation {
++    dontUnpack = true;
++    dontConfigure = true;
++    dontInstall = true;
++
++    name = "g++-wrapped";
++    buildInputs = [ makeBinaryWrapper ];
++    buildPhase = ''
++      runHook preBuild
++
++      makeWrapper ${lib.getExe' gcc "g++"} $out/bin/g++ \
++        --append-flag -B${binutils-unwrapped-all-targets}/bin
++
++      runHook postBuild
++    '';
++  };
++in
++{
++  testWild = wild.overrideAttrs {
++    pname = "wild-tests";
++    doCheck = true;
++    doInstallCheck = false;
++    dontBuild = true;
++    buildType = "debug";
++
++    checkInputs = [
++      stdenv.cc.libc.out
++      stdenv.cc.libc.static
++    ];
++
++    # https://github.com/davidlattimore/wild/discussions/832#discussioncomment-14482948
++    checkFlags = lib.optionals stdenv.hostPlatform.isAarch64 [
++      "--skip=integration_test::program_name_71___unresolved_symbols_object_c__"
++    ];
++
++    # wild's tests compare the outputs of several different linkers. nixpkgs's
++    # patching and wrappers change the output behavior, so we must make sure
++    # that their behavior is compatible.
++    #
++    # Does not work if they are put in nativeCheckInputs or checkInputs
++    preCheck = ''
++      export LD_LIBRARY_PATH=${
++        lib.makeLibraryPath [
++          stdenv.cc.cc.lib
++        ]
++      }:$LD_LIBRARY_PATH
++
++      export PATH=${
++        lib.makeBinPath [
++          binutils-unwrapped-all-targets
++          clang
++          gccWrapper
++          gppWrapper
++          lld
++          clang-tools
++        ]
++      }:$PATH
++    '';
++
++    installPhase = "touch $out";
++  };
++}
+diff --git a/pkgs/by-name/wi/wild/package.nix b/pkgs/by-name/wi/wild/package.nix
+new file mode 100644
+index 000000000000..544a56eebabf
+--- /dev/null
++++ b/pkgs/by-name/wi/wild/package.nix
+@@ -0,0 +1,60 @@
++{
++  lib,
++  fetchFromGitHub,
++  callPackage,
++  versionCheckHook,
++  rustPlatform,
++  pkg-config,
++  zstd,
++  nix-update-script,
++}:
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "wild";
++  version = "0.7.0";
++
++  src = fetchFromGitHub {
++    owner = "davidlattimore";
++    repo = "wild";
++    tag = finalAttrs.version;
++    hash = "sha256-x0IZuWjj0LRMj4pu2FVaD8SENm/UVtE1e4rl0EOZZZM=";
++  };
++
++  cargoHash = "sha256-5s0qS8y0+EH+R1tgN2W5/+t+GdjbQdRVLlcA2KjpHsE=";
++
++  cargoBuildFlags = [ "-p wild-linker" ];
++
++  strictDeps = true;
++  nativeBuildInputs = [
++    pkg-config
++  ];
++  buildInputs = [
++    zstd
++  ];
++
++  env.ZSTD_SYS_USE_PKG_CONFIG = true;
++
++  doCheck = false; # Tests are ran in passthru tests
++
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  versionCheckProgramArg = "--version";
++
++  passthru = {
++    updateScript = nix-update-script { };
++
++    tests = callPackage ./adapterTest.nix { wild = finalAttrs.finalPackage; };
++  };
++
++  meta = {
++    description = "Very fast linker for Linux";
++    homepage = "https://github.com/davidlattimore/wild";
++    changelog = "https://github.com/davidlattimore/wild/blob/${finalAttrs.version}/CHANGELOG.md";
++    license = [
++      lib.licenses.asl20 # or
++      lib.licenses.mit
++    ];
++    mainProgram = "wild";
++    maintainers = with lib.maintainers; [ RossSmyth ];
++    platforms = lib.platforms.linux;
++  };
++})

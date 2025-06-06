@@ -1,13 +1,13 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] lib.modules: init types checkAndMerge to allow adding 'valueMeta'
-Date: Thu, 05 Jun 2025 13:59:35 +0000
-Message-ID: <391544.rc2128933302@nixpkgs.nixlore.dev>
+Date: Fri, 06 Jun 2025 11:03:26 +0000
+Message-ID: <391544.rc2131993804@nixpkgs.nixlore.dev>
 In-Reply-To: <391544.rc2118149839@nixpkgs.nixlore.dev>
 References: <391544@nixpkgs.nixlore.dev> <391544.rc2118149839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391544#discussion_r2128933302
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391544#discussion_r2131993804
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +              checkedAndMerged;
 > +          };
 
-@roberth I don't think that's worth it, because we want to have the new merge function on all types and deprecate the old one at some point. We shouldn't think of it as the fast and slow versions, but rather old and new. The new functionality inevitably comes with a bit of a performance penalty, but it's not much, the performance report shows about 0.1% more allocations (albeit the focus is on packages, not modules). Would be good if @hsjobeki could make a more targeted performance check.
+I have added an additional manually created performance report for a **nixos evaluation** in the PR description now.
+
+I think we can optimize a bit, but i dont think this change should contribute much to the overall change.
+
+Numbers are not final yet, i will try to further optimize, by applying your suggestions, to inline things, etc ...

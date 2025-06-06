@@ -1,15 +1,15 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "make-42" <make-42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lon: 0.5.0 -> 0.7.0
-Date: Fri, 06 Jun 2025 16:49:11 +0000
-Message-ID: <413405.merged.1749228551@nixpkgs.nixlore.dev>
-In-Reply-To: <413405@nixpkgs.nixlore.dev>
-References: <413405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] packet: init at 0.3.4
+Date: Fri, 06 Jun 2025 18:02:31 +0000
+Message-ID: <413357.c2950034833@nixpkgs.nixlore.dev>
+In-Reply-To: <413357@nixpkgs.nixlore.dev>
+References: <413357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413405
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413357#issuecomment-2950034833
+X-GitHub-Login: make-42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 942715cca8aef433764fd9dbb405ea5ecdb1b391.
+done

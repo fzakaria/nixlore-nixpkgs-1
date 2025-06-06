@@ -1,19 +1,17 @@
-From: "daspk04" <daspk04@users.noreply.github.com>
+From: "mynameisbogdan" <mynameisbogdan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: otb (OTBMosaicHeaderTest1.cxx.o)
-Date: Fri, 06 Jun 2025 10:31:46 +0000
-Message-ID: <413822.c2948824645@nixpkgs.nixlore.dev>
-In-Reply-To: <413822@nixpkgs.nixlore.dev>
-References: <413822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] prowlarr: build from sources
+Date: Fri, 06 Jun 2025 11:10:06 +0000
+Message-ID: <413906.c2948913618@nixpkgs.nixlore.dev>
+In-Reply-To: <413906@nixpkgs.nixlore.dev>
+References: <413906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/413822#issuecomment-2948824645
-X-GitHub-Login: daspk04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413906#issuecomment-2948913618
+X-GitHub-Login: mynameisbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> [@daspk04](https://github.com/daspk04) i catch the generated test cxx file via nix develop on btrfs filesystem, maybe you can reproduce this build failure on btrfs volume via nix develop. Also, nix build its drv on /tmp, it depends if you mount tmpfs on /tmp. I guess [@imincik](https://github.com/imincik) mount tmpfs on /tmp.
+> Wait for this PR to be merged : [Prowlarr/Prowlarr#2399](https://github.com/Prowlarr/Prowlarr/pull/2399)
 
-Thanks @qbisi!
-
-Indeed this makes sense.
+FYI This should happen very soon, as we don't have any breaking changes for Prowlarr to release with v2 other than the .NET bump.

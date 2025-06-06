@@ -1,15 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-mutants: 25.0.1 -> 25.1.0
-Date: Fri, 06 Jun 2025 21:56:17 +0000
-Message-ID: <414335.merged.1749246977@nixpkgs.nixlore.dev>
-In-Reply-To: <414335@nixpkgs.nixlore.dev>
-References: <414335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] netcap: init at 0.6.11
+Date: Fri, 06 Jun 2025 21:57:29 +0000
+Message-ID: <414553.rc2132953308@nixpkgs.nixlore.dev>
+In-Reply-To: <414553.rc2132838914@nixpkgs.nixlore.dev>
+References: <414553@nixpkgs.nixlore.dev> <414553.rc2132838914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414335
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414553#discussion_r2132953308
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d696b6381afc7d2691fdde054d29da881910adc1.
+> diff --git a/pkgs/by-name/ne/netcap/ndpi_4_0.nix b/pkgs/by-name/ne/netcap/ndpi_4_0.nix
+> @@ -0,0 +1,22 @@
+> [...]
+> +    sha256 = "0snzvlracc6s7r2pgdn0jqcc7nxjxzcivsa579h90g5ibhhplv5x";
+> +  };
+> +  configureScript = "./autogen.sh";
+> +  nativeBuildInputs = (builtins.filter (x: x != autoreconfHook) finalAttrs.nativeBuildInputs) ++ [
+> +    autoconf
+> +    automake
+> +  ];
+> +})
+
+didn't build

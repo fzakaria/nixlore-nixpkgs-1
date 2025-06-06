@@ -1,15 +1,27 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] code-cursor: use generic vscode package builder
-Date: Fri, 06 Jun 2025 16:14:46 +0000
-Message-ID: <413785.c2949771954@nixpkgs.nixlore.dev>
-In-Reply-To: <413785@nixpkgs.nixlore.dev>
-References: <413785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python312Packages: init nominal and dependencies
+Date: Fri, 06 Jun 2025 16:24:47 +0000
+Message-ID: <413747.rc2132494288@nixpkgs.nixlore.dev>
+In-Reply-To: <413747.rc2132242596@nixpkgs.nixlore.dev>
+References: <413747@nixpkgs.nixlore.dev> <413747.rc2132242596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413785#issuecomment-2949771954
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413747#discussion_r2132494288
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've asked @SuperSandro2000 to take a look due to the changes in the generic vscode builder.
+> diff --git a/pkgs/development/python-modules/conjure-python-client/default.nix b/pkgs/development/python-modules/conjure-python-client/default.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +  requests,
+> +}:
+> +buildPythonPackage rec {
+> +  version = "3.0.0";
+> +  pname = "conjure-python-client";
+> +  pyproject = true;
+> +
+> +  src = fetchPypi {
+
+Sure, maybe I can help make it work.

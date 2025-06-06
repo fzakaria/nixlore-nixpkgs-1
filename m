@@ -1,12 +1,12 @@
 From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] expo-orbit: init at 2.0.4
-Date: Fri, 06 Jun 2025 13:58:54 +0000
-Message-ID: <413657.rc2132255008@nixpkgs.nixlore.dev>
+Date: Fri, 06 Jun 2025 14:00:11 +0000
+Message-ID: <413657.rc2132257397@nixpkgs.nixlore.dev>
 In-Reply-To: <413657.patch.f85ca20785a6@nixpkgs.nixlore.dev>
 References: <413657@nixpkgs.nixlore.dev> <413657.patch.f85ca20785a6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413657#discussion_r2132255008
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413657#discussion_r2132257397
 X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,17 +15,16 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/ex/expo-orbit/package.nix b/pkgs/by-name/ex/expo-orbit/package.nix
 > @@ -0,0 +1,114 @@
 > [...]
-> +      mv usr/lib/expo-orbit $out/share/
+> +    xorg.libXrandr
+> +    xorg.libxcb
+> +  ];
 > +
-> +      ln -s $out/share/expo-orbit/expo-orbit $out/bin/
+> +  version = "2.0.4";
 > +
-> +      wrapProgram $out/bin/expo-orbit \
-> +        --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--enable-features=UseOzonePlatform --ozone-platform=wayland --enable-wayland-ime=true}}"
-> +
-> +      sed -i "s|Exec.*$|Exec=expo-orbit %U|" $out/share/applications/expo-orbit.desktop
+> +  selectSystem = attrs:
+> +    attrs.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
 
-There's actually this cool tool called `desktop-file-edit` (available under `desktop-file-utils`) that can do this more easily than sed
+The `throw` is unnecessary as evaluation would fail far earlier than this on unsupported systems
 ```suggestion
-      desktop-file-edit $out/share/applications/expo-orbit.desktop \
-        --set-key=Exec --set-value="expo-orbit %U"
+    attrs.${stdenv.hostPlatform.system};
 ```

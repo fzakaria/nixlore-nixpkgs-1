@@ -1,15 +1,17 @@
-From: "jnsgruk" <jnsgruk@users.noreply.github.com>
+From: "ulic-youthlic" <ulic-youthlic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snapcraft: pin Python 3.12
-Date: Fri, 06 Jun 2025 12:16:40 +0000
-Message-ID: <414493.merged.1749212200@nixpkgs.nixlore.dev>
-In-Reply-To: <414493@nixpkgs.nixlore.dev>
-References: <414493@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_radicle-{explorer,httpd}:_0.18.2_=E2=86=92_0.19?= =?utf-8?q?.1?=
+Date: Fri, 06 Jun 2025 12:17:14 +0000
+Message-ID: <414501.r2904749168@nixpkgs.nixlore.dev>
+In-Reply-To: <414501@nixpkgs.nixlore.dev>
+References: <414501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414493
-X-GitHub-Login: jnsgruk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414501#pullrequestreview-2904749168
+X-GitHub-Login: ulic-youthlic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 20eb58b22b125ba723fe776df3e11db4873a1dae.
+Approved.
+
+Reviewed-by: ulic-youthlic <ulic-youthlic@users.noreply.github.com>

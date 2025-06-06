@@ -1,77 +1,39 @@
-From: "felbinger" <felbinger@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] netcap: init at 0.6.11
-Date: Fri, 06 Jun 2025 18:55:18 +0000
-Message-ID: <414553.c2950211753@nixpkgs.nixlore.dev>
-In-Reply-To: <414553@nixpkgs.nixlore.dev>
-References: <414553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] uds: init at 0.27.6
+Date: Fri, 06 Jun 2025 18:55:56 +0000
+Message-ID: <414375.rc2132728181@nixpkgs.nixlore.dev>
+In-Reply-To: <414375.rc2132423518@nixpkgs.nixlore.dev>
+References: <414375@nixpkgs.nixlore.dev> <414375.rc2132423518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414553#issuecomment-2950211753
-X-GitHub-Login: felbinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414375#discussion_r2132728181
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While trying to integrate this into existing ndpi package it's broken again...
+> diff --git a/pkgs/by-name/ud/uds/package.nix b/pkgs/by-name/ud/uds/package.nix
+> @@ -0,0 +1,88 @@
+> [...]
+> +
+> +  env = {
+> +    CGO_ENABLED = if stdenv.hostPlatform.isDarwin then "1" else "0";
+> +  };
+> +
+> +  ldflags =
+> +    let
+> +      # Get versions from go.sum file
 
-```
-Running phase: unpackPhase
-@nix { "action": "setPhase", "phase": "unpackPhase" }
-unpacking source archive /nix/store/d4zm1ai776dml44qf1axlhv1r9zfps4k-source
-source root is source
-Running phase: patchPhase
-@nix { "action": "setPhase", "phase": "patchPhase" }
-Running phase: updateAutotoolsGnuConfigScriptsPhase
-@nix { "action": "setPhase", "phase": "updateAutotoolsGnuConfigScriptsPhase" }
-Running phase: configurePhase
-@nix { "action": "setPhase", "phase": "configurePhase" }
-Running phase: buildPhase
-@nix { "action": "setPhase", "phase": "buildPhase" }
-Building subPackage ./cmd
-# github.com/dreadl0ck/go-dpi/modules/wrappers
-nDPI_wrapper_impl.c: In function 'ndpiInitialize':
-nDPI_wrapper_impl.c:60:44: error: 'ndpi_no_prefs' undeclared (first use in this function)
-   60 |   ndpi_struct = ndpi_init_detection_module(ndpi_no_prefs);
-Running phase: unpackPhase
-@nix { "action": "setPhase", "phase": "unpackPhase" }
-unpacking source archive /nix/store/d4zm1ai776dml44qf1axlhv1r9zfps4k-source
-source root is source
-Running phase: patchPhase
-@nix { "action": "setPhase", "phase": "patchPhase" }
-Running phase: updateAutotoolsGnuConfigScriptsPhase
-@nix { "action": "setPhase", "phase": "updateAutotoolsGnuConfigScriptsPhase" }
-Running phase: configurePhase
-@nix { "action": "setPhase", "phase": "configurePhase" }
-Running phase: buildPhase
-@nix { "action": "setPhase", "phase": "buildPhase" }
-Building subPackage ./cmd
-# github.com/dreadl0ck/go-dpi/modules/wrappers
-nDPI_wrapper_impl.c: In function 'ndpiInitialize':
-nDPI_wrapper_impl.c:60:44: error: 'ndpi_no_prefs' undeclared (first use in this function)
-   60 |   ndpi_struct = ndpi_init_detection_module(ndpi_no_prefs);
-      |                                            ^~~~~~~~~~~~~
-nDPI_wrapper_impl.c:60:44: note: each undeclared identifier is reported only once for each function it appears in
-nDPI_wrapper_impl.c:70:20: error: implicit declaration of function 'ndpi_detection_get_sizeof_ndpi_id_struct'; did you mean 'ndpi_detection_get_sizeof_ndpi_flow_struct'? [-Wimplicit-function-declaration]
-   70 |   size_id_struct = ndpi_detection_get_sizeof_ndpi_id_struct();
-      |                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-      |                    ndpi_detection_get_sizeof_ndpi_flow_struct
-nDPI_wrapper_impl.c: In function 'packet_processing':
-nDPI_wrapper_impl.c:209:115: error: passing argument 6 of 'ndpi_detection_process_packet' from incompatible pointer type [-Wincompatible-pointer-types]
-  209 |     ndpi_protocol detected = ndpi_detection_process_packet(ndpi_struct, ndpi_flow, (uint8_t *) iph, ipsize, time, src, dst);
-      |                                                                                                                   ^~~
-      |                                                                                                                   |
-      |                                                                                                                   struct ndpi_id_struct *
-In file included from /nix/store/dxi1qd4g3qszrf4h1774zkfqmpib8s3d-ndpi-4.0/include/ndpi/ndpi_main.h:35,
-                 from nDPI_wrapper_impl.h:3,
-                 from nDPI_wrapper_impl.c:18:
-/nix/store/dxi1qd4g3qszrf4h1774zkfqmpib8s3d-ndpi-4.0/include/ndpi/ndpi_api.h:357:82: note: expected 'const struct ndpi_flow_input_info *' but argument is of type 'struct ndpi_id_struct *'
-  357 |                                               const struct ndpi_flow_input_info *input_info);
-      |                                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~
-nDPI_wrapper_impl.c:209:30: error: too many arguments to function 'ndpi_detection_process_packet'
-  209 |     ndpi_protocol detected = ndpi_detection_process_packet(ndpi_struct, ndpi_flow, (uint8_t *) iph, ipsize, time, src, dst);
-      |                              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/nix/store/dxi1qd4g3qszrf4h1774zkfqmpib8s3d-ndpi-4.0/include/ndpi/ndpi_api.h:352:17: note: declared here
-  352 |   ndpi_protocol ndpi_detection_process_packet(struct ndpi_detection_module_struct *ndpi_struct,
-      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-```
-I've spend too much time with these issues, so if you have an idea feel free to improve this
+> If I were to move it to any phase prior to the buildPhase (preConfigure, preBuild, postConfigure), it wouldn't be an issue, correct?
+
+It would still constitute as an IFD, because the derivation still won't have a fully known value when first evaluated. Instead you need to avoid doing `readFile` from `src` entirely.
+
+> It makes sense to me that the source code of the go module has to be read during build time in order to build the code, but the nix expression I wrote only reads from the source code.
+
+There's two layers going on here - *evaluation time* and *build time*. The way Nix works is that the Nix file is first evaluated, and it creates a "derivation" - a plan for the *builder* who actually runs some Bash scripts and build the final package. The reason why IFD is problematic is because you need to first evaluate the main package, stop evaluating it, evaluate the inner package (`src`), get the result from it by reading the outputted `go.sum`, and then evaluation of the main package can continue, which eventually produces the build plan for the builder, which actually builds the main package. Because Nixpkgs has hundreds of thousands of packages we can't afford to have this pause at all, and therefore we ban it outright.
+
+> I was surprised that there didn't appear to be a standard method for passing ldflags with script-generated values 
+
+`ldflags` is exactly for that. Note that it's perfectly valid to generate ldflags using purely evaluation-time known expressions, like say `map`ping over a list into a list of flags or even getting the metadata from another package, it's just not possible to derive the result that can only be known from *building* a package and reading the contents of its outputs.
+
+This is a very, very common problem throughout Nixpkgs, and the only workaround is to precompute the values into a source that does *not* require reading outputs from another package, such as locally storing a lockfile or a generated Nix expression. You don't see this elsewhere because other toolchains don't suffer nearly as much from the problem of sheer scale as Nixpkgs. (And of course, most of them aren't driven using a lazy-evaluation based meta-DSL that generates reproducible build instructions.)

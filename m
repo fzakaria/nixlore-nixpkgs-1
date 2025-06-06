@@ -1,52 +1,75 @@
-From: "wamserma" <wamserma@users.noreply.github.com>
+From: "Markus S. Wamser" <github-dev@mail2013.wamser.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] ly: 1.0.3 -> 1.1.0
-Date: Fri, 06 Jun 2025 10:37:06 +0000
-Message-ID: <414490@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] ly: fetch from codeberg
+Date: Fri, 06 Jun 2025 10:37:07 +0000
+Message-ID: <414490.patch.333e82a0cd34@nixpkgs.nixlore.dev>
+In-Reply-To: <414490@nixpkgs.nixlore.dev>
+References: <414490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414490
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414490/commits/333e82a0cd347b15dd39953f2f162fd83113ce33
 X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Regular version bump with a lot of improvements on upstream, see Changelog at https://codeberg.org/AnErrupTion/ly/releases/tag/v1.1.0
+As announced in the original repo[1], the project moved to Codeberg.
 
-This also moves Ly to Zig 0.14 (as only supported version).
+Future releases will only be made on Codeberg.
 
-Includes (as separate [commit](e195c0a27978898816dca632f6a88e8c4b69ff1b)) fetching the source from Codeberg instead of GitHub, as the project moved there. I double checked the output has for the source, it was the same whether fetching from GH or Codeberg.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+[1] https://github.com/fairyglade/ly/releases/tag/v1.0.3
 ---
+ pkgs/by-name/ly/ly/package.nix | 23 ++++++++++++-----------
+ 1 file changed, 12 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/414490
-base-commit: 77215bbae4a3847d2aa39d9a164ca1c0a84d7be7
+diff --git a/pkgs/by-name/ly/ly/package.nix b/pkgs/by-name/ly/ly/package.nix
+index dcd17d426390..cb68aff5c7cf 100644
+--- a/pkgs/by-name/ly/ly/package.nix
++++ b/pkgs/by-name/ly/ly/package.nix
+@@ -1,7 +1,7 @@
+ {
+   stdenv,
+   lib,
+-  fetchFromGitHub,
++  fetchFromGitea,
+   linux-pam,
+   libxcb,
+   makeBinaryWrapper,
+@@ -10,14 +10,15 @@
+   nixosTests,
+ }:
+ 
+-stdenv.mkDerivation {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "ly";
+   version = "1.0.3";
+ 
+-  src = fetchFromGitHub {
+-    owner = "fairyglade";
++  src = fetchFromGitea {
++    domain = "codeberg.org";
++    owner = "AnErrupTion";
+     repo = "ly";
+-    rev = "v1.0.3";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-TsEn0kH7j4myjjgwHnbOUmIZjHn8A1d/7IjamoWxpXQ=";
+   };
+ 
+@@ -40,12 +41,12 @@ stdenv.mkDerivation {
+ 
+   passthru.tests = { inherit (nixosTests) ly; };
+ 
+-  meta = with lib; {
++  meta = {
+     description = "TUI display manager";
+-    license = licenses.wtfpl;
+-    homepage = "https://github.com/fairyglade/ly";
+-    maintainers = [ maintainers.vidister ];
+-    platforms = platforms.linux;
++    license = lib.licenses.wtfpl;
++    homepage = "https://codeberg.org/AnErrupTion/ly";
++    maintainers = [ lib.maintainers.vidister ];
++    platforms = lib.platforms.linux;
+     mainProgram = "ly";
+   };
+-}
++})

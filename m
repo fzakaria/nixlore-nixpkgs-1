@@ -1,34 +1,34 @@
 From: "Kerstin Humm" <kerstin@erictapen.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] mastodon: don't use nixfmt in update script for now
-Date: Fri, 06 Jun 2025 12:15:58 +0000
-Message-ID: <414502.patch.276c1c563282@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/mastodon: remove services.mastodon.otpSecretFile option
+Date: Fri, 06 Jun 2025 12:15:59 +0000
+Message-ID: <414502.patch.704a7b9372e8@nixpkgs.nixlore.dev>
 In-Reply-To: <414502@nixpkgs.nixlore.dev>
 References: <414502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414502/commits/276c1c5632824364d54bdbdcb398c6246d07c85b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414502/commits/704a7b9372e838825b0145fcc124cca434d0c6ae
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/mastodon/update.sh | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ nixos/modules/services/web-apps/mastodon.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/servers/mastodon/update.sh b/pkgs/servers/mastodon/update.sh
-index 98d62e34443e..6874b8223c3b 100755
---- a/pkgs/servers/mastodon/update.sh
-+++ b/pkgs/servers/mastodon/update.sh
-@@ -1,5 +1,5 @@
- #!/usr/bin/env nix-shell
--#! nix-shell -i bash -p bundix coreutils diffutils nix-prefetch-github gnused jq yarn-berry_4.yarn-berry-fetcher nixfmt-rfc-style
-+#! nix-shell -i bash -p bundix coreutils diffutils nix-prefetch-github gnused jq yarn-berry_4.yarn-berry-fetcher
- set -e
+diff --git a/nixos/modules/services/web-apps/mastodon.nix b/nixos/modules/services/web-apps/mastodon.nix
+index 7ab912f2e00d..97831f494d13 100644
+--- a/nixos/modules/services/web-apps/mastodon.nix
++++ b/nixos/modules/services/web-apps/mastodon.nix
+@@ -254,6 +254,11 @@ in
+       "mastodon"
+       "streamingPort"
+     ] "Mastodon currently doesn't support streaming via TCP ports. Please open a PR if you need this.")
++    (lib.mkRemovedOptionModule [
++      "services"
++      "mastodon"
++      "otpSecretFile"
++    ] "The OTP_SECRET option was removed from Mastodon in version 4.4.0")
+   ];
  
- OWNER=mastodon
-@@ -116,4 +116,3 @@ yarn-berry-fetcher missing-hashes "$SOURCE_DIR/yarn.lock" > missing-hashes.json
- YARN_HASH="$(yarn-berry-fetcher prefetch "$SOURCE_DIR/yarn.lock" 2>/dev/null)"
- sed -i "s;sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=;$YARN_HASH;g" source.nix
- 
--nixfmt .
+   options = {

@@ -1,49 +1,190 @@
-From: "momeemt" <momeemt@users.noreply.github.com>
+From: "Mutsuha Asada" <me@momee.mt>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] ocamlPackages.mirage-crypto: 1.2.0 -> 2.0.1
-Date: Fri, 06 Jun 2025 15:08:17 +0000
-Message-ID: <414541@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] ocamlPackages.mirage-crypto: 1.2.0 -> 2.0.1 Diff: https://github.com/mirage/mirage-crypto/compare/v1.2.0...v2.0.1 Changelog: https://github.com/mirage/mirage-crypto/releases/tag/v2.0.1
+Date: Fri, 06 Jun 2025 15:08:18 +0000
+Message-ID: <414541.patch.e9978a1d7008@nixpkgs.nixlore.dev>
+In-Reply-To: <414541@nixpkgs.nixlore.dev>
+References: <414541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414541
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414541/commits/e9978a1d7008b08c16f5153ac7806adaccc9637b
 X-GitHub-Login: momeemt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/mirage/mirage-crypto@v1.2.0...v2.0.1
-Changelog: https://github.com/mirage/mirage-crypto/releases/tag/v2.0.1
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../ocaml-modules/mirage-crypto/default.nix   |  4 +--
+ .../ocaml-modules/mirage-crypto/rng-async.nix | 33 -------------------
+ .../ocaml-modules/mirage-crypto/rng-eio.nix   | 26 ---------------
+ .../ocaml-modules/mirage-crypto/rng-lwt.nix   | 26 ---------------
+ .../mirage-crypto/rng-mirage.nix              |  8 ++---
+ pkgs/top-level/ocaml-packages.nix             |  6 ----
+ 6 files changed, 6 insertions(+), 97 deletions(-)
+ delete mode 100644 pkgs/development/ocaml-modules/mirage-crypto/rng-async.nix
+ delete mode 100644 pkgs/development/ocaml-modules/mirage-crypto/rng-eio.nix
+ delete mode 100644 pkgs/development/ocaml-modules/mirage-crypto/rng-lwt.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/414541
-base-commit: 067a39e41a125985e061199452c900b0305f4c42
+diff --git a/pkgs/development/ocaml-modules/mirage-crypto/default.nix b/pkgs/development/ocaml-modules/mirage-crypto/default.nix
+index 99c71786d448..21932dea220c 100644
+--- a/pkgs/development/ocaml-modules/mirage-crypto/default.nix
++++ b/pkgs/development/ocaml-modules/mirage-crypto/default.nix
+@@ -14,11 +14,11 @@ buildDunePackage rec {
+   minimalOCamlVersion = "4.13";
+ 
+   pname = "mirage-crypto";
+-  version = "1.2.0";
++  version = "2.0.1";
+ 
+   src = fetchurl {
+     url = "https://github.com/mirage/mirage-crypto/releases/download/v${version}/mirage-crypto-${version}.tbz";
+-    hash = "sha256-CVQrzZbB02j/m6iFMQX0wXgdjJTCQA3586wGEO4H5n4=";
++    hash = "sha256-VDDOPD5AYn0tZ6jez1ZaH2EtOb2zP5t2fDvbYB/1oZY=";
+   };
+ 
+   doCheck = true;
+diff --git a/pkgs/development/ocaml-modules/mirage-crypto/rng-async.nix b/pkgs/development/ocaml-modules/mirage-crypto/rng-async.nix
+deleted file mode 100644
+index b5d5acc232ac..000000000000
+--- a/pkgs/development/ocaml-modules/mirage-crypto/rng-async.nix
++++ /dev/null
+@@ -1,33 +0,0 @@
+-{
+-  buildDunePackage,
+-  mirage-crypto,
+-  mirage-crypto-rng,
+-  dune-configurator,
+-  async,
+-  logs,
+-  ohex,
+-}:
+-
+-buildDunePackage {
+-  pname = "mirage-crypto-rng-async";
+-
+-  inherit (mirage-crypto) version src;
+-
+-  buildInputs = [
+-    dune-configurator
+-  ];
+-
+-  propagatedBuildInputs = [
+-    async
+-    logs
+-    mirage-crypto
+-    mirage-crypto-rng
+-  ];
+-
+-  doCheck = true;
+-  checkInputs = [ ohex ];
+-
+-  meta = mirage-crypto.meta // {
+-    description = "Feed the entropy source in an Async-friendly way";
+-  };
+-}
+diff --git a/pkgs/development/ocaml-modules/mirage-crypto/rng-eio.nix b/pkgs/development/ocaml-modules/mirage-crypto/rng-eio.nix
+deleted file mode 100644
+index c36dd79745ce..000000000000
+--- a/pkgs/development/ocaml-modules/mirage-crypto/rng-eio.nix
++++ /dev/null
+@@ -1,26 +0,0 @@
+-{
+-  buildDunePackage,
+-  mirage-crypto-rng,
+-  eio,
+-  eio_main,
+-  ohex,
+-}:
+-
+-buildDunePackage {
+-  pname = "mirage-crypto-rng-eio";
+-
+-  inherit (mirage-crypto-rng) version src;
+-
+-  doCheck = true;
+-  checkInputs = [
+-    eio_main
+-    ohex
+-  ];
+-
+-  propagatedBuildInputs = [
+-    mirage-crypto-rng
+-    eio
+-  ];
+-
+-  meta = mirage-crypto-rng.meta;
+-}
+diff --git a/pkgs/development/ocaml-modules/mirage-crypto/rng-lwt.nix b/pkgs/development/ocaml-modules/mirage-crypto/rng-lwt.nix
+deleted file mode 100644
+index d36595708a9d..000000000000
+--- a/pkgs/development/ocaml-modules/mirage-crypto/rng-lwt.nix
++++ /dev/null
+@@ -1,26 +0,0 @@
+-{
+-  buildDunePackage,
+-  mirage-crypto-rng,
+-  duration,
+-  logs,
+-  mtime,
+-  lwt,
+-}:
+-
+-buildDunePackage {
+-  pname = "mirage-crypto-rng-lwt";
+-
+-  inherit (mirage-crypto-rng) version src;
+-
+-  doCheck = true;
+-
+-  propagatedBuildInputs = [
+-    mirage-crypto-rng
+-    duration
+-    logs
+-    mtime
+-    lwt
+-  ];
+-
+-  meta = mirage-crypto-rng.meta;
+-}
+diff --git a/pkgs/development/ocaml-modules/mirage-crypto/rng-mirage.nix b/pkgs/development/ocaml-modules/mirage-crypto/rng-mirage.nix
+index 8265808c5732..b974a6adc0f7 100644
+--- a/pkgs/development/ocaml-modules/mirage-crypto/rng-mirage.nix
++++ b/pkgs/development/ocaml-modules/mirage-crypto/rng-mirage.nix
+@@ -3,8 +3,8 @@
+   mirage-crypto-rng,
+   duration,
+   mirage-runtime,
+-  mirage-time,
+-  mirage-clock,
++  mirage-mtime,
++  mirage-sleep,
+   mirage-unix,
+   mirage-time-unix,
+   mirage-clock-unix,
+@@ -30,8 +30,8 @@ buildDunePackage {
+     duration
+     mirage-crypto-rng
+     mirage-runtime
+-    mirage-time
+-    mirage-clock
++    mirage-mtime
++    mirage-sleep
+     logs
+     lwt
+   ];
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index 215827d0b2c4..83707c4f1ebd 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -1284,12 +1284,6 @@ let
+ 
+         mirage-crypto-rng = callPackage ../development/ocaml-modules/mirage-crypto/rng.nix { };
+ 
+-        mirage-crypto-rng-async = callPackage ../development/ocaml-modules/mirage-crypto/rng-async.nix { };
+-
+-        mirage-crypto-rng-eio = callPackage ../development/ocaml-modules/mirage-crypto/rng-eio.nix { };
+-
+-        mirage-crypto-rng-lwt = callPackage ../development/ocaml-modules/mirage-crypto/rng-lwt.nix { };
+-
+         mirage-crypto-rng-mirage =
+           callPackage ../development/ocaml-modules/mirage-crypto/rng-mirage.nix
+             { };

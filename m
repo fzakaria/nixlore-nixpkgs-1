@@ -1,17 +1,20 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Revert "libfaketime: 0.9.10 -> 0.9.11"
-Date: Fri, 06 Jun 2025 11:14:27 +0000
-Message-ID: <414065.c2948923518@nixpkgs.nixlore.dev>
-In-Reply-To: <414065@nixpkgs.nixlore.dev>
-References: <414065@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] homebank: 5.9.1 -> 5.9.2
+Date: Fri, 06 Jun 2025 11:14:52 +0000
+Message-ID: <414497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414065#issuecomment-2948923518
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414497
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, I have to give up on nixpkgs-review. Had to retry several times already, lowering --cores because oom, so its slower and slower, and I have to restart it again, but it wont finish before I have to disconnect for WE.
+Bot-based backport to `release-25.05`, triggered by a label in #414144.
 
-I wish I could configure a max --cores for some specific packages.
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/414497
+base-commit: 26e2ab55d019a0ada73ac90ebdea52fc3bb2bdc8

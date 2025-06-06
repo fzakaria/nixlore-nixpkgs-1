@@ -1,50 +1,27 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "noiioiu" <noiioiu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers/scripts/copy-tarballs.pl: fix compat with new perl bindings
-Date: Fri, 06 Jun 2025 01:59:33 +0000
-Message-ID: <414397.patch.580d38bb615e@nixpkgs.nixlore.dev>
-In-Reply-To: <414397@nixpkgs.nixlore.dev>
-References: <414397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python3Packages.spherogram: init at 2.2.1
+Date: Fri, 06 Jun 2025 02:01:24 +0000
+Message-ID: <414273.rc2131328711@nixpkgs.nixlore.dev>
+In-Reply-To: <414273.rc2130767760@nixpkgs.nixlore.dev>
+References: <414273@nixpkgs.nixlore.dev> <414273.rc2130767760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414397/commits/580d38bb615efe3ded145fc2ce7b1aab92b82ab2
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414273#discussion_r2131328711
+X-GitHub-Login: noiioiu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It now supports multiple stores, so an unqualified call does not work
-anymore.
----
- maintainers/scripts/copy-tarballs.pl | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/python-modules/cypari/default.nix b/pkgs/development/python-modules/cypari/default.nix
+> @@ -0,0 +1,80 @@
+> [...]
+> +    hash = "sha256-RJ9O1KsDHmMkTCIFUrcSUkA5ijTsxmoI939QCsCib0Y=";
+> +  };
+> +
+> +  postPatch = ''
+> +    substituteInPlace ./setup.py \
+> +      --replace-fail "/bin/bash" "${lib.getExe bash}"
+> +    substituteInPlace ./cypari/handle_error.pyx \
+> +      --replace-fail "not a function in function call" "not a function in function cal"
 
-diff --git a/maintainers/scripts/copy-tarballs.pl b/maintainers/scripts/copy-tarballs.pl
-index 30fbac6f002d..9309b1569063 100755
---- a/maintainers/scripts/copy-tarballs.pl
-+++ b/maintainers/scripts/copy-tarballs.pl
-@@ -22,7 +22,9 @@ use JSON;
- use Net::Amazon::S3;
- use Nix::Store;
- 
--isValidPath("/nix/store/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-foo"); # FIXME: forces Nix::Store initialisation
-+my $MACHINE_LOCAL_STORE = Nix::Store->new();
-+
-+$MACHINE_LOCAL_STORE->isValidPath("/nix/store/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-foo"); # FIXME: forces Nix::Store initialisation
- 
- sub usage {
-     die "Syntax: $0 [--dry-run] [--exclude REGEXP] [--expr EXPR | --file FILES...]\n";
-@@ -216,12 +218,12 @@ elsif (defined $expr) {
-             }
- 
-             # Substitute the output.
--            if (!isValidPath($storePath)) {
-+            if (!$MACHINE_LOCAL_STORE->isValidPath($storePath)) {
-                 system("nix-store", "-r", $storePath);
-             }
- 
-             # Otherwise download the file using nix-prefetch-url.
--            if (!isValidPath($storePath)) {
-+            if (!$MACHINE_LOCAL_STORE->isValidPath($storePath)) {
-                 $ENV{QUIET} = 1;
-                 $ENV{PRINT_PATH} = 1;
-                 my $fh;
+I don't know why, but the final character is removed from every PARI error message. The pypi wheel doesn't have this bug.

@@ -1,70 +1,25 @@
-From: "Jakob Leifhelm" <jakob.leifhelm@gmail.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ubootVisionFive2: init
-Date: Fri, 06 Jun 2025 20:20:25 +0000
-Message-ID: <414583.patch.319feec0a2c7@nixpkgs.nixlore.dev>
-In-Reply-To: <414583@nixpkgs.nixlore.dev>
-References: <414583@nixpkgs.nixlore.dev>
+Subject: Re: Feature Request: localized meta
+Date: Fri, 06 Jun 2025 20:28:41 +0000
+Message-ID: <414570.c2950723360@nixpkgs.nixlore.dev>
+In-Reply-To: <414570@nixpkgs.nixlore.dev>
+References: <414570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414583/commits/319feec0a2c71f9bba3aa7e1cd53c99cdacd3a53
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/414570#issuecomment-2950723360
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/uboot/default.nix     | 21 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix |  1 +
- 2 files changed, 22 insertions(+)
+Localization in general in Nixpkgs is a mess... I suppose we could introduce a mechanism just for derivations first, and then extend it to modules, error messages, docs, etc. 
 
-diff --git a/pkgs/misc/uboot/default.nix b/pkgs/misc/uboot/default.nix
-index ba433461bd19..13320be7065b 100644
---- a/pkgs/misc/uboot/default.nix
-+++ b/pkgs/misc/uboot/default.nix
-@@ -27,6 +27,7 @@
-   armTrustedFirmwareRK3568,
-   armTrustedFirmwareRK3588,
-   armTrustedFirmwareS905,
-+  opensbi,
-   buildPackages,
- }@pkgs:
- 
-@@ -808,6 +809,26 @@ in
-     # sf probe; sf update $loadaddr 0 80000
-   };
- 
-+  ubootVisionFive2 =
-+    let
-+      opensbi_vf2 = opensbi.overrideAttrs (attrs: {
-+        makeFlags = attrs.makeFlags ++ [
-+          # Matches u-boot documentation: https://docs.u-boot.org/en/latest/board/starfive/visionfive2.html
-+          "FW_TEXT_START=0x40000000"
-+          "FW_OPTIONS=0"
-+        ];
-+      });
-+    in
-+    buildUBoot {
-+      defconfig = "starfive_visionfive2_defconfig";
-+      extraMeta.platforms = [ "riscv64-linux" ];
-+      OPENSBI = "${opensbi_vf2}/share/opensbi/lp64/generic/firmware/fw_dynamic.bin";
-+      filesToInstall = [
-+        "spl/u-boot-spl.bin.normal.out"
-+        "u-boot.itb"
-+      ];
-+    };
-+
-   ubootWandboard = buildUBoot {
-     defconfig = "wandboard_defconfig";
-     extraMeta.platforms = [ "armv7l-linux" ];
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 09c32d2f97c2..7e2916fc55b2 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -11552,6 +11552,7 @@ with pkgs;
-     ubootSopine
-     ubootTuringRK1
-     ubootUtilite
-+    ubootVisionFive2
-     ubootWandboard
-     ;
- 
+Perhaps we could allow each field in meta to become an attrset with the different languages' locale code as the key, somewhat similar to how localizations are handled in desktop files?
+
+```nix
+description = {
+  en_US = "Sample package";
+  zh_CN = "软件包样例";
+  de_DE = "Paketmuster";
+};
+```

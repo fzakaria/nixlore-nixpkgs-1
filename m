@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] sdl{2-compat,3}: clean up dependencies
-Date: Fri, 06 Jun 2025 09:45:08 +0000
-Message-ID: <414472.reopened.1749203108@nixpkgs.nixlore.dev>
-In-Reply-To: <414472@nixpkgs.nixlore.dev>
-References: <414472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pywal16: 3.8.6 -> 3.8.9
+Date: Fri, 06 Jun 2025 09:45:15 +0000
+Message-ID: <414451.c2948689188@nixpkgs.nixlore.dev>
+In-Reply-To: <414451@nixpkgs.nixlore.dev>
+References: <414451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414472
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414451#issuecomment-2948689188
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+@NixOS/nixpkgs-merge-bot merge

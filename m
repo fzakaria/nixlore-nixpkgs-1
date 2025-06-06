@@ -1,15 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xurls: 2.5.0-unstable-2024-11-03 -> 2.6.0
-Date: Fri, 06 Jun 2025 21:43:25 +0000
-Message-ID: <414291.r2906224042@nixpkgs.nixlore.dev>
-In-Reply-To: <414291@nixpkgs.nixlore.dev>
-References: <414291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] sdl{2-compat,3}: clean up dependencies
+Date: Fri, 06 Jun 2025 21:43:26 +0000
+Message-ID: <414472.rc2132942191@nixpkgs.nixlore.dev>
+In-Reply-To: <414472.patch.9149a3a6ed14@nixpkgs.nixlore.dev>
+References: <414472@nixpkgs.nixlore.dev> <414472.patch.9149a3a6ed14@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414291#pullrequestreview-2906224042
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414472#discussion_r2132942191
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff link broken, should be https://github.com/mvdan/xurls/compare/7c973a26c7bd6ecd8d86bb435d93ff98df2710fa...v2.6.0, otherwise LGTM.
+> diff --git a/pkgs/by-name/sd/sdl3/package.nix b/pkgs/by-name/sd/sdl3/package.nix
+> @@ -78,13 +84,19 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>      # Tests timeout on Darwin
+> +    # `testtray` loads assets from a relative path, which we are patching to be absolute
+>      lib.optionalString testSupport ''
+>        substituteInPlace test/CMakeLists.txt \
+>          --replace-fail 'set(noninteractive_timeout 10)' 'set(noninteractive_timeout 30)'
+> +
+> +      substituteInPlace test/testtray.c \
+> +        --replace-warn '../test/' '${placeholder "installedTests"}/share/assets/'
+
+What's the reason for using `--replace-warn` instead of `--replace-fail` here?

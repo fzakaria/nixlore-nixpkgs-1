@@ -1,23 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "pilz0" <pilz0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shadow: unbreak cross eval
-Date: Fri, 06 Jun 2025 20:04:11 +0000
-Message-ID: <414576.rc2132844879@nixpkgs.nixlore.dev>
-In-Reply-To: <414576.patch.1e5032d31aa8@nixpkgs.nixlore.dev>
-References: <414576@nixpkgs.nixlore.dev> <414576.patch.1e5032d31aa8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcp-grafana: init at 0.4.2
+Date: Fri, 06 Jun 2025 20:05:15 +0000
+Message-ID: <414556.c2950671100@nixpkgs.nixlore.dev>
+In-Reply-To: <414556@nixpkgs.nixlore.dev>
+References: <414556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414576#discussion_r2132844879
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414556#issuecomment-2950671100
+X-GitHub-Login: pilz0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sh/shadow/package.nix b/pkgs/by-name/sh/shadow/package.nix
-> @@ -22,7 +22,7 @@
->    tcb,
->  }:
->  let
-
-Actually you can delete all this and just unconditionally use `glibc`.
-
-that should work today, but it especially should work after #414573
+i tested the server with cursor-code and it work without any issues (AMD64). Builds on ARM64 too.

@@ -1,18 +1,27 @@
-From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] heroic-unwrapped: 2.16.1 -> 2.17.1
-Date: Fri, 06 Jun 2025 14:14:05 +0000
-Message-ID: <414388.c2949399001@nixpkgs.nixlore.dev>
-In-Reply-To: <414388@nixpkgs.nixlore.dev>
-References: <414388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] inngest: init at 1.11.13
+Date: Fri, 06 Jun 2025 14:15:37 +0000
+Message-ID: <414522.rc2132283787@nixpkgs.nixlore.dev>
+In-Reply-To: <414522.rc2132239937@nixpkgs.nixlore.dev>
+References: <414522@nixpkgs.nixlore.dev> <414522.rc2132239937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414388#issuecomment-2949399001
-X-GitHub-Login: NyCodeGHG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414522#discussion_r2132283787
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You seem to have messed up the commit messages.
+> diff --git a/pkgs/by-name/in/inngest/package.nix b/pkgs/by-name/in/inngest/package.nix
+> @@ -0,0 +1,88 @@
+> [...]
+> +    owner = "inngest";
+> +    repo = "inngest";
+> +    tag = "v${version}";
+> +    hash = "sha256-6K8Tshdg0WjQ2yWMY6bLKJOzY0H+vwrLyLQvN2D4758=";
+> +  };
+> +
+> +  pnpm = pnpm_8.override {
+> +    version = "8.15.8";
 
-A local nixpkgs-review also fails for me because it tries to merge it into the master branch (which is wrong).
-But `nixpkgs-review pr 414388` works.
+Then the package.json should be changed to relax that requirement (e.g. by using `jq` in a `postPatch` hook)

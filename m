@@ -1,31 +1,38 @@
-From: "aescalera-defenseunicorns" <aescalera-defenseunicorns@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] uds: init at 0.27.6
-Date: Fri, 06 Jun 2025 16:43:05 +0000
-Message-ID: <414375.rc2132522001@nixpkgs.nixlore.dev>
-In-Reply-To: <414375.rc2132423518@nixpkgs.nixlore.dev>
-References: <414375@nixpkgs.nixlore.dev> <414375.rc2132423518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kew: 3.3.2 -> 3.3.3
+Date: Fri, 06 Jun 2025 16:46:00 +0000
+Message-ID: <414485.r2905475614@nixpkgs.nixlore.dev>
+In-Reply-To: <414485@nixpkgs.nixlore.dev>
+References: <414485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414375#discussion_r2132522001
-X-GitHub-Login: aescalera-defenseunicorns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414485#pullrequestreview-2905475614
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ud/uds/package.nix b/pkgs/by-name/ud/uds/package.nix
-> @@ -0,0 +1,88 @@
-> [...]
-> +
-> +  env = {
-> +    CGO_ENABLED = if stdenv.hostPlatform.isDarwin then "1" else "0";
-> +  };
-> +
-> +  ldflags =
-> +    let
-> +      # Get versions from go.sum file
+Approved.
 
-> Maybe, why do you need to do this?
+## `nixpkgs-review` result
 
-uds embeds other CLI tools like zarf and k9s, both of which need to be aware of things like the `k8s.io/client-go` package version for k8s compatibility.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-An alternative approach would be for me to make a template that we maintain on the uds repo which renders this `package.nix` with hard-coded versions. That might simplify my PR automation as well.
+Command: `nixpkgs-review pr 414485`
+Commit: `78aa5d766be4a1024f40fb105c769256c0bd84bc`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- kew
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- kew
+
+Reviewed-by: matteo-pacini <matteo-pacini@users.noreply.github.com>

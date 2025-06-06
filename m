@@ -1,15 +1,28 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "priegger" <priegger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] gopher: 3.0.17 -> 3.0.19
-Date: Fri, 06 Jun 2025 10:18:07 +0000
-Message-ID: <414251.merged.1749205087@nixpkgs.nixlore.dev>
-In-Reply-To: <414251@nixpkgs.nixlore.dev>
-References: <414251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] factorio, factorio-experimental: 2.0.{43,45} -> 2.0.55
+Date: Fri, 06 Jun 2025 10:20:35 +0000
+Message-ID: <414381.c2948796626@nixpkgs.nixlore.dev>
+In-Reply-To: <414381@nixpkgs.nixlore.dev>
+References: <414381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414251
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414381#issuecomment-2948796626
+X-GitHub-Login: priegger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 26e2ab55d019a0ada73ac90ebdea52fc3bb2bdc8.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 414381`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- factorio (factorio-experimental)
+- factorio-headless (factorio-headless-experimental)
+- factorio-space-age (factorio-space-age-experimental)

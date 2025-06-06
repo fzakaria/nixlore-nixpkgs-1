@@ -1,17 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python312Packages: init nominal and dependencies
-Date: Fri, 06 Jun 2025 20:03:47 +0000
-Message-ID: <413747.rc2132844483@nixpkgs.nixlore.dev>
-In-Reply-To: <413747.rc2132798623@nixpkgs.nixlore.dev>
-References: <413747@nixpkgs.nixlore.dev> <413747.rc2132798623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.ms-dotnettools.csdevkit: 1.19.63 -> 1.20.35
+Date: Fri, 06 Jun 2025 20:04:28 +0000
+Message-ID: <413712.merged.1749240268@nixpkgs.nixlore.dev>
+In-Reply-To: <413712@nixpkgs.nixlore.dev>
+References: <413712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413747#discussion_r2132844483
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413712
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/nominal/default.nix b/pkgs/development/python-modules/nominal/default.nix
-
-You can add a comment about nptdms
+Merged into master as d69b13df8e30541c3bde7d9458887126d7889146.

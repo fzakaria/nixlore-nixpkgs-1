@@ -1,17 +1,16 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] element-{web-unwrapped,desktop}: 1.11.100 -> 1.11.102
-Date: Fri, 06 Jun 2025 10:43:01 +0000
-Message-ID: <410555.c2948848917@nixpkgs.nixlore.dev>
-In-Reply-To: <410555@nixpkgs.nixlore.dev>
-References: <410555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mupdf: 1.25.3 -> 1.26.1; python3Packages.pymupdf: 1.25.2 -> 1.26.0
+Date: Fri, 06 Jun 2025 13:04:54 +0000
+Message-ID: <410552.c2949216619@nixpkgs.nixlore.dev>
+In-Reply-To: <410552@nixpkgs.nixlore.dev>
+References: <410552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410555#issuecomment-2948848917
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410552#issuecomment-2949216619
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased it as the eval had failed previously due to a GitHub issue.
-
-https://github.com/NixOS/nixpkgs/pull/412304 should probably be taken a look as well.
+Looks like it broke on *-darwin, e.g.
+https://hydra.nixos.org/build/298923995/nixlog/1/tail

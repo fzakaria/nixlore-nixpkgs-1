@@ -1,28 +1,66 @@
 From: "aleksana" <me@aleksana.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/16] asio_1_10: drop
-Date: Fri, 06 Jun 2025 09:54:08 +0000
-Message-ID: <414478.patch.dcb2cf19eea0@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/16] asio: move to by-name
+Date: Fri, 06 Jun 2025 09:54:09 +0000
+Message-ID: <414478.patch.3363ffb29fd9@nixpkgs.nixlore.dev>
 In-Reply-To: <414478@nixpkgs.nixlore.dev>
 References: <414478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414478/commits/dcb2cf19eea0e15d8ea5de025552663b4f15a831
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414478/commits/3363ffb29fd9a190964c10ec97f027150164ddcb
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/asio/1.10.nix | 9 ---------
- pkgs/top-level/aliases.nix               | 1 +
- pkgs/top-level/all-packages.nix          | 1 -
- 3 files changed, 1 insertion(+), 10 deletions(-)
- delete mode 100644 pkgs/development/libraries/asio/1.10.nix
+ pkgs/by-name/as/asio/package.nix            | 29 +++++++++++++++++++
+ pkgs/development/libraries/asio/default.nix |  9 ------
+ pkgs/development/libraries/asio/generic.nix | 32 ---------------------
+ pkgs/top-level/all-packages.nix             |  2 --
+ 4 files changed, 29 insertions(+), 43 deletions(-)
+ create mode 100644 pkgs/by-name/as/asio/package.nix
+ delete mode 100644 pkgs/development/libraries/asio/default.nix
+ delete mode 100644 pkgs/development/libraries/asio/generic.nix
 
-diff --git a/pkgs/development/libraries/asio/1.10.nix b/pkgs/development/libraries/asio/1.10.nix
+diff --git a/pkgs/by-name/as/asio/package.nix b/pkgs/by-name/as/asio/package.nix
+new file mode 100644
+index 000000000000..b03afc10624b
+--- /dev/null
++++ b/pkgs/by-name/as/asio/package.nix
+@@ -0,0 +1,29 @@
++{
++  lib,
++  stdenv,
++  fetchurl,
++  boost,
++  openssl,
++}:
++
++stdenv.mkDerivation rec {
++  pname = "asio";
++  version = "1.24.0";
++
++  src = fetchurl {
++    url = "mirror://sourceforge/asio/asio-${version}.tar.bz2";
++    hash = "sha256-iXaBLCShGGAPb88HGiBgZjCmmv5MCr7jsN6lKOaCxYU=";
++  };
++
++  propagatedBuildInputs = [ boost ];
++
++  buildInputs = [ openssl ];
++
++  meta = with lib; {
++    homepage = "http://asio.sourceforge.net/";
++    description = "Cross-platform C++ library for network and low-level I/O programming";
++    license = licenses.boost;
++    broken = stdenv.hostPlatform.isDarwin && lib.versionOlder version "1.16.1";
++    platforms = platforms.unix;
++  };
++}
+diff --git a/pkgs/development/libraries/asio/default.nix b/pkgs/development/libraries/asio/default.nix
 deleted file mode 100644
-index 1a283bc77f1e..000000000000
---- a/pkgs/development/libraries/asio/1.10.nix
+index 5508f848cc68..000000000000
+--- a/pkgs/development/libraries/asio/default.nix
 +++ /dev/null
 @@ -1,9 +0,0 @@
 -{ callPackage, ... }@args:
@@ -30,31 +68,58 @@ index 1a283bc77f1e..000000000000
 -callPackage ./generic.nix (
 -  args
 -  // {
--    version = "1.10.8";
--    sha256 = "0jgdl4fxw0hwy768rl3lhdc0czz7ak7czf3dg10j21pdpfpfvpi6";
+-    version = "1.24.0";
+-    sha256 = "sha256-iXaBLCShGGAPb88HGiBgZjCmmv5MCr7jsN6lKOaCxYU=";
 -  }
 -)
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index c6db26d29989..a0f6589ce0b1 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -309,6 +309,7 @@ mapAliases {
-   artichoke = throw "artichoke has been removed due to being archived upstream."; # Added 2025-11-04
-   artim-dark = aritim-dark; # Added 2025-07-27
-   aseprite-unfree = throw "'aseprite-unfree' has been renamed to/replaced by 'aseprite'"; # Converted to throw 2025-10-27
-+  asio_1_10 = throw "'asio_1_10' has been removed as it is outdated and unused. Use 'asio' instead"; # Added 2025-12-03
-   asitop = throw "'asitop' has been renamed to/replaced by 'macpm'"; # Converted to throw 2025-10-27
-   asterisk_18 = throw "asterisk_18: Asterisk 18 is end of life and has been removed"; # Added 2025-10-19
-   atlassian-cli = appfire-cli; # Added 2025-09-29
+diff --git a/pkgs/development/libraries/asio/generic.nix b/pkgs/development/libraries/asio/generic.nix
+deleted file mode 100644
+index d3ab8aa40038..000000000000
+--- a/pkgs/development/libraries/asio/generic.nix
++++ /dev/null
+@@ -1,32 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchurl,
+-  boost,
+-  openssl,
+-  version,
+-  sha256,
+-  ...
+-}:
+-
+-stdenv.mkDerivation {
+-  pname = "asio";
+-  inherit version;
+-
+-  src = fetchurl {
+-    url = "mirror://sourceforge/asio/asio-${version}.tar.bz2";
+-    inherit sha256;
+-  };
+-
+-  propagatedBuildInputs = [ boost ];
+-
+-  buildInputs = [ openssl ];
+-
+-  meta = with lib; {
+-    homepage = "http://asio.sourceforge.net/";
+-    description = "Cross-platform C++ library for network and low-level I/O programming";
+-    license = licenses.boost;
+-    broken = stdenv.hostPlatform.isDarwin && lib.versionOlder version "1.16.1";
+-    platforms = platforms.unix;
+-  };
+-}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index eb80334a36b6..3cc8d77307c0 100644
+index 3cc8d77307c0..b8c57614c51d 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -6850,7 +6850,6 @@ with pkgs;
+@@ -6850,8 +6850,6 @@ with pkgs;
  
    argparse-manpage = with python3Packages; toPythonApplication argparse-manpage;
  
--  asio_1_10 = callPackage ../development/libraries/asio/1.10.nix { };
-   asio = callPackage ../development/libraries/asio { };
- 
+-  asio = callPackage ../development/libraries/asio { };
+-
    aspell = callPackage ../development/libraries/aspell { };
+ 
+   aspellDicts = recurseIntoAttrs (callPackages ../development/libraries/aspell/dictionaries.nix { });

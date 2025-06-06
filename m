@@ -1,12 +1,12 @@
 From: =?utf-8?q?Marcel_M=C3=BCller?= <neikos@neikos.email>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add hemera
-Date: Fri, 06 Jun 2025 14:02:29 +0000
-Message-ID: <414527.patch.a92970f85f1f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.cddlparser: init at 0.5.0
+Date: Fri, 06 Jun 2025 14:02:30 +0000
+Message-ID: <414527.patch.d5c08a2e53ff@nixpkgs.nixlore.dev>
 In-Reply-To: <414527@nixpkgs.nixlore.dev>
 References: <414527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414527/commits/a92970f85f1f3d472d750ab54933d7babd132178
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414527/commits/d5c08a2e53ffb2cec243268ed46678febae47306
 X-GitHub-Login: TheNeikos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,23 +14,64 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Marcel Müller <neikos@neikos.email>
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ .../python-modules/cddlparser/default.nix     | 37 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/development/python-modules/cddlparser/default.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 7837ef5e0448..0b8c7ce90964 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -9862,6 +9862,12 @@
-     githubId = 155722885;
-     name = "Joachim Ernst";
-   };
-+  hemera = {
-+    email = "neikos@neikos.email";
-+    github = "TheNeikos";
-+    githubId = 1631166;
-+    name = "Marcel Müller";
+diff --git a/pkgs/development/python-modules/cddlparser/default.nix b/pkgs/development/python-modules/cddlparser/default.nix
+new file mode 100644
+index 000000000000..1737f4b85b48
+--- /dev/null
++++ b/pkgs/development/python-modules/cddlparser/default.nix
+@@ -0,0 +1,37 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  # dependencies
++  setuptools,
++}:
++
++buildPythonPackage rec {
++  pname = "cddlparser";
++  version = "0.5.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "tidoust";
++    repo = pname;
++    tag = "v${version}";
++    sha256 = "sha256-Hrf6u5HeCICffgPAOcbb1FhybEVhgre7EXzQZhS8D9o=";
 +  };
-   henkery = {
-     email = "jim@reupload.nl";
-     github = "henkery";
++
++  build-system = [
++    setuptools
++  ];
++
++  meta = {
++    homepage = "https://github.com/tidoust/cddlparser";
++    downloadPage = "https://github.com/tidoust/cddlparser/releases";
++    description = "Concise data definition language (RFC 8610) parser implementation in Python";
++    longDescription = ''
++      A CDDL parser in Python
++
++      Concise data definition language (RFC 8610) parser implementation in Python.
++    '';
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ hemera ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index c4a7afaf3dfc..921d4577177d 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2314,6 +2314,8 @@ self: super: with self; {
+ 
+   cdcs = callPackage ../development/python-modules/cdcs { };
+ 
++  cddlparser = callPackage ../development/python-modules/cddlparser { };
++
+   celery = callPackage ../development/python-modules/celery { };
+ 
+   celery-batches = callPackage ../development/python-modules/celery-batches { };

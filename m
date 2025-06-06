@@ -1,19 +1,17 @@
-From: "josh" <josh@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.mcp: 1.9.1 -> 1.9.3
-Date: Fri, 06 Jun 2025 17:47:07 +0000
-Message-ID: <414458.r2905624887@nixpkgs.nixlore.dev>
-In-Reply-To: <414458@nixpkgs.nixlore.dev>
-References: <414458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libcCross: Remove!
+Date: Fri, 06 Jun 2025 18:10:12 +0000
+Message-ID: <414321.r2905672452@nixpkgs.nixlore.dev>
+In-Reply-To: <414321@nixpkgs.nixlore.dev>
+References: <414321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414458#pullrequestreview-2905624887
-X-GitHub-Login: josh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414321#pullrequestreview-2905672452
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Thank you!
-
-Reviewed-by: josh <josh@users.noreply.github.com>
+Reviewed-by: RossComputerGuy <RossComputerGuy@users.noreply.github.com>

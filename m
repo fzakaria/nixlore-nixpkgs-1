@@ -1,15 +1,20 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zipline: 4.1.0 -> 4.1.1
-Date: Fri, 06 Jun 2025 15:28:37 +0000
-Message-ID: <414509.merged.1749223717@nixpkgs.nixlore.dev>
-In-Reply-To: <414509@nixpkgs.nixlore.dev>
-References: <414509@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] zipline: 4.1.0 -> 4.1.1
+Date: Fri, 06 Jun 2025 15:29:14 +0000
+Message-ID: <414544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414509
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414544
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dcce6ae1dbd389bbdb04ef05608476f2ff23ad8c.
+Bot-based backport to `release-25.05`, triggered by a label in #414509.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/414544
+base-commit: 901c0f7a317ca926aecbcd2bd6c4ac49903265e1

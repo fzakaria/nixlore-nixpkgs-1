@@ -1,20 +1,38 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-25.05] go_1_24: 1.24.3 -> 1.24.4
-Date: Fri, 06 Jun 2025 05:50:16 +0000
-Message-ID: <414434@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] go_1_24: 1.24.3 -> 1.24.4
+Date: Fri, 06 Jun 2025 05:50:17 +0000
+Message-ID: <414434.patch.57ddceca92ca@nixpkgs.nixlore.dev>
+In-Reply-To: <414434@nixpkgs.nixlore.dev>
+References: <414434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414434
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414434/commits/57ddceca92caf377ef20a5fafc6ad1ebecf6d672
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-25.05`, triggered by a label in #414366.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+Changelog: https://go.dev/doc/devel/release#go1.24
+(cherry picked from commit bef47710e4d3b228c2434c3304a78e00320ff2fb)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/414434
-base-commit: f8350ac88f96b88cc8cd3af30d1a39dc9f6d86ac
+ pkgs/development/compilers/go/1.24.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/go/1.24.nix b/pkgs/development/compilers/go/1.24.nix
+index 51cdecec738c..b6b7e1788485 100644
+--- a/pkgs/development/compilers/go/1.24.nix
++++ b/pkgs/development/compilers/go/1.24.nix
+@@ -27,11 +27,11 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "go";
+-  version = "1.24.3";
++  version = "1.24.4";
+ 
+   src = fetchurl {
+     url = "https://go.dev/dl/go${finalAttrs.version}.src.tar.gz";
+-    hash = "sha256-IpwItgCxRGeYEJ+uH1aSKBAshHPKuoEEtkGMtbwDKHg=";
++    hash = "sha256-WoaoOjH5+oFJC4xUIKw4T9PZWj5x+6Zlx7P5XR3+8rQ=";
+   };
+ 
+   strictDeps = true;

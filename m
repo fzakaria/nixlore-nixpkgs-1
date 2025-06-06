@@ -1,99 +1,63 @@
-From: "emenel" <emenel@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: openrazer with kernel 6.15
-Date: Fri, 06 Jun 2025 22:47:29 +0000
-Message-ID: <414604@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] treewide: remove with lib Part 4
+Date: Fri, 06 Jun 2025 22:49:21 +0000
+Message-ID: <414605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/414604
-X-GitHub-Login: emenel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414605
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+This PR has been splitted in multiple PRs addressing the same issue in order to facilitate the review process.
 
-- Unstable (25.11)
+**Related to  :**
 
-### Steps to reproduce
+https://github.com/NixOS/nixpkgs/pull/412535
+https://github.com/NixOS/nixpkgs/pull/413589
+https://github.com/NixOS/nixpkgs/pull/414003
 
-rebuild with hardware.openrazer enabled and linuxPackages_latest kernel
+**Info :**
 
-### Can Hydra reproduce this build failure?
+This PR removes `meta = with lib` pattern when `version` is used within `changelog`. It was inspired from this discussion about maintenance pitfalls of `meta = with lib;`: https://github.com/NixOS/nixpkgs/issues/292468#issuecomment-2016454242
 
-Yes, Hydra can reproduce this build failure.
+- Remove `with lib` only from meta (#208242)
+- Fix `finalAttrs` when is missing
 
-### Link to Hydra build job
+This PR is fully scripted.
 
-https://hydra.nixos.org/job/nixos/release-25.05/nixpkgs.linuxKernel.packages.linux_6_15.openrazer.x86_64-linux
+## Things done
 
-### Relevant log output
-
-```console
-error: builder for '/nix/store/rbd4qf4i3nz7wvxr9b8h3s3jxlxj0xc2-openrazer-3.10.1-6.15.1.drv' failed with exit code 2;
-       last 25 log lines:
-       >
-       > :: Compiling OpenRazer kernel modules
-       > ========================================
-       > make -C /nix/store/iivvm6wf6qxvb6l6xlcip4g4b8q7152d-linux-6.15.1-dev/lib/modules/6.15.1/build M=/build/source/driver modules
-       > make[1]: Entering directory '/nix/store/iivvm6wf6qxvb6l6xlcip4g4b8q7152d-linux-6.15.1-dev/lib/modules/6.15.1/build'
-       > make[2]: Entering directory '/build/source/driver'
-       >   CC [M]  razerkbd_driver.o
-       >   CC [M]  razercommon.o
-       >   CC [M]  razerchromacommon.o
-       >   CC [M]  razermouse_driver.o
-       >   CC [M]  razerkraken_driver.o
-       >   CC [M]  razeraccessory_driver.o
-       > razermouse_driver.c: In function 'razer_mouse_init':
-       > razermouse_driver.c:4940:5: error: implicit declaration of function 'hrtimer_init'; did you mean 'hrtimers_init'? [-Wimplicit-function-declaration]
-       >  4940 |     hrtimer_init(&dev->repeat_timer, CLOCK_MONOTONIC, HRTIMER_MODE_REL);
-       >       |     ^~~~~~~~~~~~
-       >       |     hrtimers_init
-       > make[4]: *** [/nix/store/iivvm6wf6qxvb6l6xlcip4g4b8q7152d-linux-6.15.1-dev/lib/modules/6.15.1/source/scripts/Makefile.build:203: razermouse_driver.o] Error 1
-       > make[4]: *** Waiting for unfinished jobs....
-       > make[3]: *** [/nix/store/iivvm6wf6qxvb6l6xlcip4g4b8q7152d-linux-6.15.1-dev/lib/modules/6.15.1/source/Makefile:2003: .] Error 2
-       > make[2]: *** [/nix/store/iivvm6wf6qxvb6l6xlcip4g4b8q7152d-linux-6.15.1-dev/lib/modules/6.15.1/source/Makefile:248: __sub-make] Error 2
-       > make[2]: Leaving directory '/build/source/driver'
-       > make[1]: *** [/nix/store/iivvm6wf6qxvb6l6xlcip4g4b8q7152d-linux-6.15.1-dev/lib/modules/6.15.1/source/Makefile:248: __sub-make] Error 2
-       > make[1]: Leaving directory '/nix/store/iivvm6wf6qxvb6l6xlcip4g4b8q7152d-linux-6.15.1-dev/lib/modules/6.15.1/build'
-       > make: *** [Makefile:38: driver] Error 2
-       For full logs, run:
-         nix log /nix/store/rbd4qf4i3nz7wvxr9b8h3s3jxlxj0xc2-openrazer-3.10.1-6.15.1.drv
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.14.10, NixOS, 25.11 (Xantusia), 25.11.20250605.d3d2d80`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.28.3`
- - nixpkgs: `/nix/store/yq3hi63knlj4sgzl9hi6hnzrjmz9swkb-source`
-
-### Notify maintainers
-
-@evanjs @roelvandijk @Lucus16 
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/414604
+GitHub: https://github.com/NixOS/nixpkgs/pull/414605
+base-commit: d308aa977281307f7bd45d2ae6939d082bdc7367

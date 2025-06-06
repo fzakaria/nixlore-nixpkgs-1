@@ -1,173 +1,46 @@
-From: "Nico Felbinger" <nico@felbinger.eu>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] netcap: init at 0.6.11
-Date: Fri, 06 Jun 2025 16:47:38 +0000
-Message-ID: <414553.patch.b59f175fc8c5@nixpkgs.nixlore.dev>
-In-Reply-To: <414553@nixpkgs.nixlore.dev>
-References: <414553@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] debian-devscripts: 2.25.10 -> 2.25.14
+Date: Fri, 06 Jun 2025 16:48:43 +0000
+Message-ID: <414554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414553/commits/b59f175fc8c5302971f7d583045d42f4ea66c111
-X-GitHub-Login: felbinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414554
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ne/netcap/ndpi_4_0.nix | 32 ++++++++++
- pkgs/by-name/ne/netcap/package.nix  | 92 +++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix     |  4 ++
- 3 files changed, 128 insertions(+)
- create mode 100644 pkgs/by-name/ne/netcap/ndpi_4_0.nix
- create mode 100644 pkgs/by-name/ne/netcap/package.nix
+## Things done
 
-diff --git a/pkgs/by-name/ne/netcap/ndpi_4_0.nix b/pkgs/by-name/ne/netcap/ndpi_4_0.nix
-new file mode 100644
-index 000000000000..8f63ddcc337a
---- /dev/null
-+++ b/pkgs/by-name/ne/netcap/ndpi_4_0.nix
-@@ -0,0 +1,32 @@
-+{
-+  ndpi,
-+  fetchFromGitHub,
-+  lib,
-+  stdenv,
-+  autoreconfHook,
-+  autoconf,
-+  automake,
-+  fixDarwinDylibNames,
-+}:
-+
-+ndpi.overrideAttrs (
-+  finalAttrs: prevAttrs: {
-+    version = "4.0";
-+
-+    src = fetchFromGitHub {
-+      inherit (prevAttrs.src) owner repo;
-+      tag = finalAttrs.version;
-+      hash = "sha256-vWx6IVyxPJBgOkXpHdnvstvDGJbAtndFPtowpjLd32o=";
-+    };
-+
-+    configureScript = "./autogen.sh";
-+
-+    nativeBuildInputs =
-+      lib.remove autoreconfHook prevAttrs.nativeBuildInputs
-+      ++ [
-+        autoconf
-+        automake
-+      ]
-+      ++ lib.optionals stdenv.hostPlatform.isDarwin [ fixDarwinDylibNames ];
-+  }
-+)
-diff --git a/pkgs/by-name/ne/netcap/package.nix b/pkgs/by-name/ne/netcap/package.nix
-new file mode 100644
-index 000000000000..04e4ff6fce22
---- /dev/null
-+++ b/pkgs/by-name/ne/netcap/package.nix
-@@ -0,0 +1,92 @@
-+{
-+  lib,
-+  callPackage,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  withDpi ? true,
-+  libpcap,
-+  libprotoident,
-+  libflowmanager,
-+  libtrace,
-+  versionCheckHook,
-+  nix-update-script,
-+}:
-+let
-+  ndpi = callPackage ./ndpi_4_0.nix { };
-+in
-+buildGoModule (finalAttrs: {
-+  pname = "netcap";
-+  version = "0.6.11";
-+
-+  src = fetchFromGitHub {
-+    owner = "dreadl0ck";
-+    repo = "netcap";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-SCBKOIC/s+rfrVWmryp9EBp7ARpZZcxymsnZWtEHrhk=";
-+  };
-+
-+  vendorHash = "sha256-MvHrJLhcFA0fEgK+YT0rwI6wIwTGMcLWQt6AYkx1eZM=";
-+
-+  subPackages = [ "cmd" ];
-+
-+  buildInputs =
-+    [
-+      libpcap
-+    ]
-+    ++ lib.optionals withDpi [
-+      ndpi
-+      libprotoident
-+      libflowmanager
-+      libtrace
-+    ];
-+
-+  ldflags = [
-+    "-s -w"
-+  ];
-+
-+  tags = lib.optionals (!withDpi) [
-+    "nodpi"
-+  ];
-+
-+  CGO_LDFLAGS = lib.optionalString withDpi ''
-+    -L${ndpi}/lib -lndpi
-+    -L${libprotoident}/lib -lndpi
-+  '';
-+
-+  CGO_CFLAGS = lib.optionalString withDpi ''
-+    -I${ndpi}/include
-+    -I${libprotoident}/include
-+  '';
-+
-+  postInstall = ''
-+    mv $out/bin/cmd $out/bin/net
-+  '';
-+
-+  checkFlags =
-+    let
-+      skippedTests = [
-+        # couldn't open packet socket: operation not permitted
-+        "TestCaptureLive"
-+        # requires local test data
-+        "TestCapturePCAP"
-+      ];
-+    in
-+    [ "-skip=^${builtins.concatStringsSep "$|^" skippedTests}$" ];
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  versionCheckProgram = "${placeholder "out"}/bin/net";
-+  versionCheckProgramArg = "--version";
-+  doInstallCheck = true;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Framework for secure and scalable network traffic analysis";
-+    homepage = "https://netcap.io";
-+    downloadPage = "https://github.com/dreadl0ck/netcap";
-+    changelog = "https://github.com/dreadl0ck/netcap/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.gpl3Only;
-+    maintainers = with lib.maintainers; [ felbinger ];
-+    mainProgram = "net";
-+  };
-+})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 339dc8a399fe..4d49ceab29b3 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3826,6 +3826,10 @@ with pkgs;
-   # Not in aliases because it wouldn't get picked up by callPackage
-   netbox = netbox_4_2;
- 
-+  netcap-nodpi = callPackage ../by-name/ne/netcap/package.nix {
-+    withDpi = false;
-+  };
-+
-   netcat = libressl.nc.overrideAttrs (old: {
-     meta = old.meta // {
-       description = "Utility which reads and writes data across network connections — LibreSSL implementation";
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/414554
+base-commit: ba171fcce275cc8179eaf22eb34c9a6e79fb02f3

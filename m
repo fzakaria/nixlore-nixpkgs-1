@@ -1,95 +1,88 @@
-From: "tarunbod" <tarunbod@users.noreply.github.com>
+From: "Tarun Boddupalli" <tarunbod@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rocmPackages: add gfx1200 and gfx1201 to gpuTargets
-Date: Fri, 06 Jun 2025 23:27:20 +0000
-Message-ID: <414610@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rocmPackages: add gfx1200 and gfx1201 to gpuTargets
+Date: Fri, 06 Jun 2025 23:27:21 +0000
+Message-ID: <414610.patch.0ba3f03439eb@nixpkgs.nixlore.dev>
+In-Reply-To: <414610@nixpkgs.nixlore.dev>
+References: <414610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414610
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414610/commits/0ba3f03439ebf27b90d8d28b49a0595b166d1a6b
 X-GitHub-Login: tarunbod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add support for the Radeon RX 9070 and 9070 XT GPUs to the rocmPackages packages.
-
-I have been using the following overlay with no issues for a few weeks now as my system flake configuration, meaning rocm 6.3.3 does support gfx1201 (it was also added in the [build scripts for rocm 6.3.3](https://github.com/ROCm/ROCm/pull/4162/files#diff-bb9131461b56379a142cae8958dc5cea8245394518316bc09561c79ee7265fbdR9), but not documented):
-```nix
-unstable = import nixpkgs-unstable {
-  inherit system;
-  overlays = [
-    (final: prev: {
-      rocmPackages = prev.rocmPackages // rec {
-        clr = (prev.rocmPackages.clr.override {
-          localGpuTargets = [ "gfx1201" ];
-        }).overrideAttrs (oldAttrs: {
-          passthru = oldAttrs.passthru // {
-            gpuTargets = oldAttrs.passthru.gpuTargets ++ [ "gfx1201" ];
-          };
-        });
-
-        rocminfo = (prev.rocmPackages.rocminfo.override {
-          clr = clr;
-        });
-
-        rocblas = (prev.rocmPackages.rocblas.override {
-          clr = clr;
-        });
-
-        rocsparse = (prev.rocmPackages.rocsparse.override {
-          clr = clr;
-        });
-
-        rocsolver = (prev.rocmPackages.rocsolver.override {
-          clr = clr;
-        });
-
-        hipblas = (prev.rocmPackages.hipblas.override {
-          clr = clr;
-        });
-
-        hipblaslt = (prev.rocmPackages.hipblaslt.override {
-          clr = clr;
-        });
-      };
-    })
-  ];
-
-  config.allowUnfree = true;
-};
-```
-I figured I would make the changes in nixpkgs as well.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Add support for the Radeon RX 9070 and 9070 XT GPUs to the rocmPackages.
 ---
+ pkgs/development/rocm-modules/6/clr/default.nix            | 2 ++
+ pkgs/development/rocm-modules/6/composable_kernel/base.nix | 2 ++
+ pkgs/development/rocm-modules/6/default.nix                | 4 ++++
+ pkgs/development/rocm-modules/6/rocblas/default.nix        | 2 ++
+ pkgs/development/rocm-modules/6/rocsolver/default.nix      | 2 ++
+ 5 files changed, 12 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/414610
-base-commit: c4599bbc37c8f558e093a0da8ab08fcce67054f6
+diff --git a/pkgs/development/rocm-modules/6/clr/default.nix b/pkgs/development/rocm-modules/6/clr/default.nix
+index dca39f5be407..1644cd122c95 100644
+--- a/pkgs/development/rocm-modules/6/clr/default.nix
++++ b/pkgs/development/rocm-modules/6/clr/default.nix
+@@ -237,6 +237,8 @@ stdenv.mkDerivation (finalAttrs: {
+         "1100"
+         "1101"
+         "1102"
++        "1200" # RX 9070
++        "1201" # RX 9070 XT
+       ] (target: "gfx${target}");
+ 
+       inherit hipClangPath;
+diff --git a/pkgs/development/rocm-modules/6/composable_kernel/base.nix b/pkgs/development/rocm-modules/6/composable_kernel/base.nix
+index 2ed9532ff3e5..29fa699e97e4 100644
+--- a/pkgs/development/rocm-modules/6/composable_kernel/base.nix
++++ b/pkgs/development/rocm-modules/6/composable_kernel/base.nix
+@@ -25,6 +25,8 @@
+       "gfx1100"
+       "gfx1101"
+       "gfx1102"
++      "gfx1200"
++      "gfx1201"
+     ]
+   ),
+ }:
+diff --git a/pkgs/development/rocm-modules/6/default.nix b/pkgs/development/rocm-modules/6/default.nix
+index 91ea23d7781f..19a8baa1b27b 100644
+--- a/pkgs/development/rocm-modules/6/default.nix
++++ b/pkgs/development/rocm-modules/6/default.nix
+@@ -501,4 +501,8 @@ outer
+     "gfx1101"
+     "gfx1102"
+   ];
++  gfx12 = scopeForArches [
++    "gfx1200"
++    "gfx1201"
++  ];
+ }
+diff --git a/pkgs/development/rocm-modules/6/rocblas/default.nix b/pkgs/development/rocm-modules/6/rocblas/default.nix
+index 2b110e0f127f..110b96ec118b 100644
+--- a/pkgs/development/rocm-modules/6/rocblas/default.nix
++++ b/pkgs/development/rocm-modules/6/rocblas/default.nix
+@@ -52,6 +52,8 @@
+       "gfx1100"
+       "gfx1101"
+       "gfx1102"
++      "gfx1200"
++      "gfx1201"
+     ]
+   ),
+ }:
+diff --git a/pkgs/development/rocm-modules/6/rocsolver/default.nix b/pkgs/development/rocm-modules/6/rocsolver/default.nix
+index a9e06550a8ed..317690b40e8b 100644
+--- a/pkgs/development/rocm-modules/6/rocsolver/default.nix
++++ b/pkgs/development/rocm-modules/6/rocsolver/default.nix
+@@ -27,6 +27,8 @@
+       "gfx1100"
+       "gfx1101"
+       "gfx1102"
++      "gfx1200"
++      "gfx1201"
+     ]
+   ),
+ }:

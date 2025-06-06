@@ -1,24 +1,37 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: call out 'src' should ideally point to sources
-Date: Fri, 06 Jun 2025 07:47:48 +0000
-Message-ID: <413559.rc2131694450@nixpkgs.nixlore.dev>
-In-Reply-To: <413559.patch.d311c0eaeb6e@nixpkgs.nixlore.dev>
-References: <413559@nixpkgs.nixlore.dev> <413559.patch.d311c0eaeb6e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sqlitestudio: include official plugins
+Date: Fri, 06 Jun 2025 07:53:14 +0000
+Message-ID: <413765.rc2131702234@nixpkgs.nixlore.dev>
+In-Reply-To: <413765.patch.58cbbb741369@nixpkgs.nixlore.dev>
+References: <413765@nixpkgs.nixlore.dev> <413765.patch.58cbbb741369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413559#discussion_r2131694450
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413765#discussion_r2131702234
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/stdenv/stdenv.chapter.md b/doc/stdenv/stdenv.chapter.md
-> @@ -599,6 +599,8 @@ Additional file types can be supported by setting the `unpackCmd` variable (see
->  
->  The list of source files or directories to be unpacked or copied. One of these must be set. Note that if you use `srcs`, you should also set `sourceRoot` or `setSourceRoot`.
->  
-> +These should ideally actually be sources and licensed under an free license.  If you have to use a binary upstream release or package non-free software, make sure you correctly mark your derivation as such in the [`sourceProvenance`](#var-meta-sourceProvenance) and [`license`](#sec-meta-license) fields of the [`meta`](#chap-meta) section.
+> diff --git a/pkgs/by-name/sq/sqlitestudio-plugins/package.nix b/pkgs/by-name/sq/sqlitestudio-plugins/package.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +  meta = {
+> +    description = "Official plugins for SQLiteStudio, a free, open source, multi-platform SQLite database manager";
+> +    homepage = "https://sqlitestudio.pl/";
+> +    license = lib.licenses.gpl3;
+> +    platforms = lib.platforms.linux;
+> +    badPlatforms = [ lib.systems.inspect.platformPatterns.isStatic ];
+> +    maintainers = with lib.maintainers; [ asterismono ];
+> +  };
+
+You can
 
 ```suggestion
-These should ideally actually be sources and licensed under a free license.  If you have to use a binary upstream release or package non-free software, make sure you correctly mark your derivation as such in the [`sourceProvenance`](#var-meta-sourceProvenance) and [`license`](#sec-meta-license) fields of the [`meta`](#chap-meta) section.
+  meta = sqlitestudio.meta // {
+    description = "Official plugins for SQLiteStudio, a free, open source, multi-platform SQLite database manager";
+    badPlatforms = [ lib.systems.inspect.platformPatterns.isStatic ];
+  };
 ```
+
+
+While the license should be `gpl3Only` as the author doesn't state "or any later versions" but explicitly mentioned the version elsewhere. This can be changed in `sqlitestudio`.

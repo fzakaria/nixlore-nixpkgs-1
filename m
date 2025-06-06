@@ -1,50 +1,63 @@
-From: "pilz0" <pilz0@users.noreply.github.com>
+From: "pilz0" <marie0@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mcp-grafana: init at 0.4.2
-Date: Fri, 06 Jun 2025 17:11:26 +0000
-Message-ID: <414556@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mcp-grafana: init at 0.4.2
+Date: Fri, 06 Jun 2025 17:11:27 +0000
+Message-ID: <414556.patch.231e7bf148b4@nixpkgs.nixlore.dev>
+In-Reply-To: <414556@nixpkgs.nixlore.dev>
+References: <414556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414556
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414556/commits/231e7bf148b44158b432bbfc8b029d9da45feeb1
 X-GitHub-Login: pilz0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-Grafana MCP server
-
-A [Model Context Protocol](https://modelcontextprotocol.io/) (MCP) server for Grafana.
-This provides access to your Grafana instance and the surrounding ecosystem.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/mc/mcp-grafana/package.nix | 38 +++++++++++++++++++++++++
+ 1 file changed, 38 insertions(+)
+ create mode 100644 pkgs/by-name/mc/mcp-grafana/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/414556
-base-commit: c1da900e73bb674160d0e538621a4f9ee392c072
+diff --git a/pkgs/by-name/mc/mcp-grafana/package.nix b/pkgs/by-name/mc/mcp-grafana/package.nix
+new file mode 100644
+index 000000000000..8c484ab118f1
+--- /dev/null
++++ b/pkgs/by-name/mc/mcp-grafana/package.nix
+@@ -0,0 +1,38 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++}:
++
++buildGoModule (finalAttrs: {
++  pname = "mcp-grafana";
++  version = "0.4.2";
++
++  src = fetchFromGitHub {
++    owner = "grafana";
++    repo = "mcp-grafana";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-3w6xnDAcuDMZPr6lGGh0FpcyG2fRpkeVcJlZMdszu/g=";
++  };
++
++  vendorHash = "sha256-61nn/p6Un+uHuPK4hipJ3A2DhAEqpWTGefM8ENAOP1E=";
++
++  ldflags = [
++    "-s"
++    "-w"
++  ];
++
++  postInstall = ''
++    rm $out/bin/jsonschema
++  '';
++
++  __darwinAllowLocalNetworking = true;
++
++  meta = {
++    description = "MCP server for Grafana";
++    homepage = "https://github.com/grafana/mcp-grafana";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ pilz ];
++    mainProgram = "mcp-grafana";
++  };
++})

@@ -1,55 +1,29 @@
-From: "Conroy Cheers" <conroy@corncheese.org>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.bitsandbytes: 0.45.1 -> 0.46.0
-Date: Fri, 06 Jun 2025 01:02:25 +0000
-Message-ID: <414382.patch.c5c1e712ee7b@nixpkgs.nixlore.dev>
-In-Reply-To: <414382@nixpkgs.nixlore.dev>
-References: <414382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] telegram-desktop: 5.14.3 -> 5.15.2
+Date: Fri, 06 Jun 2025 01:08:02 +0000
+Message-ID: <414062.rc2131208815@nixpkgs.nixlore.dev>
+In-Reply-To: <414062.rc2130913130@nixpkgs.nixlore.dev>
+References: <414062@nixpkgs.nixlore.dev> <414062.rc2130913130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414382/commits/c5c1e712ee7b0626857264c45af419bf91181e45
-X-GitHub-Login: conroy-cheers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414062#discussion_r2131208815
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/bitsandbytes/default.nix            | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+> diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
+> @@ -98,6 +102,13 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>        (tdlib.override { tde2eOnly = true; })
+> +      # even though the last 3 dependencies are already in `kimageformats`,
+> +      # because of a logic error in the cmake files, in td 5.15.{1,2} it
+> +      # doesn't link when you don't add them explicitly
+> +      kimageformats
+> +      libavif
+> +      libheif
+> +      libjxl
 
-diff --git a/pkgs/development/python-modules/bitsandbytes/default.nix b/pkgs/development/python-modules/bitsandbytes/default.nix
-index 49bc8150d6e4..14299f664c4b 100644
---- a/pkgs/development/python-modules/bitsandbytes/default.nix
-+++ b/pkgs/development/python-modules/bitsandbytes/default.nix
-@@ -11,7 +11,7 @@
- 
- let
-   pname = "bitsandbytes";
--  version = "0.45.1";
-+  version = "0.46.0";
- 
-   inherit (torch) cudaPackages cudaSupport;
-   inherit (cudaPackages) cudaMajorMinorVersion;
-@@ -54,10 +54,10 @@ buildPythonPackage {
-   pyproject = true;
- 
-   src = fetchFromGitHub {
--    owner = "TimDettmers";
-+    owner = "bitsandbytes-foundation";
-     repo = "bitsandbytes";
-     tag = version;
--    hash = "sha256-MZ+3mUXaAhRb+rBtE+eQqT3XdtFxlWJc/CmTEwQkKSA=";
-+    hash = "sha256-q1ltNYO5Ex6F2bfCcsekdsWjzXoal7g4n/LIHVGuj+k=";
-   };
- 
-   # By default, which library is loaded depends on the result of `torch.cuda.is_available()`.
-@@ -112,8 +112,8 @@ buildPythonPackage {
- 
-   meta = {
-     description = "8-bit CUDA functions for PyTorch";
--    homepage = "https://github.com/TimDettmers/bitsandbytes";
--    changelog = "https://github.com/TimDettmers/bitsandbytes/releases/tag/${version}";
-+    homepage = "https://github.com/bitsandbytes-foundation/bitsandbytes";
-+    changelog = "https://github.com/bitsandbytes-foundation/bitsandbytes/releases/tag/${version}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ bcdarwin ];
-   };
+What I do know is that I have a working build this way, and otherwise it does not work.
+
+They seemed to have pushed a `tsetup` tarball with no problems, but they are using an ubuntu-based environment, in which they globally pull in `libheif-dev` and friends (https://github.com/telegramdesktop/tdesktop/blame/dev/snap/snapcraft.yaml#L97) so they have been doing the same for 3 years now...

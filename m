@@ -1,24 +1,15 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse: 1.130.0 -> 1.131.0
-Date: Fri, 06 Jun 2025 08:35:49 +0000
-Message-ID: <413629.c2948509314@nixpkgs.nixlore.dev>
-In-Reply-To: <413629@nixpkgs.nixlore.dev>
-References: <413629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atf: fix cross build
+Date: Fri, 06 Jun 2025 08:42:33 +0000
+Message-ID: <414036.closed.1749199353@nixpkgs.nixlore.dev>
+In-Reply-To: <414036@nixpkgs.nixlore.dev>
+References: <414036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413629#issuecomment-2948509314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414036
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.05
-git worktree add -d .worktree/backport-413629-to-release-25.05 origin/release-25.05
-cd .worktree/backport-413629-to-release-25.05
-git switch --create backport-413629-to-release-25.05
-git cherry-pick -x 9b9b529bfa166922a672c7c13ffe872475d90ed1
-```
+Closed without merging.

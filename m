@@ -1,40 +1,44 @@
 From: "Mutsuha Asada" <me@momee.mt>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ocamlPackages.encore: 0.8 -> 0.8.1 Diff: https://github.com/mirage/encore/compare/v0.8...v0.8.1 Changelog: https://github.com/mirage/encore/releases/tag/v0.8.1
-Date: Fri, 06 Jun 2025 14:42:30 +0000
-Message-ID: <414532.patch.1ec11cdc0c39@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ocamlPackages.encore: modernized derivation - Removed duneVersion - Added longDescription and changelog
+Date: Fri, 06 Jun 2025 14:42:31 +0000
+Message-ID: <414532.patch.b3e492dea1ff@nixpkgs.nixlore.dev>
 In-Reply-To: <414532@nixpkgs.nixlore.dev>
 References: <414532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414532/commits/1ec11cdc0c39b5b0a9ca595ebbc0264a629e98f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414532/commits/b3e492dea1ff696ff5e6c8565ffd3e13cc1d4c57
 X-GitHub-Login: momeemt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/encore/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/ocaml-modules/encore/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/ocaml-modules/encore/default.nix b/pkgs/development/ocaml-modules/encore/default.nix
-index e360b0004a6a..cf0d6ed394f5 100644
+index cf0d6ed394f5..0932d3cdf726 100644
 --- a/pkgs/development/ocaml-modules/encore/default.nix
 +++ b/pkgs/development/ocaml-modules/encore/default.nix
-@@ -10,13 +10,13 @@
- 
- buildDunePackage rec {
-   pname = "encore";
--  version = "0.8";
-+  version = "0.8.1";
- 
--  minimalOCamlVersion = "4.08";
-+  minimalOCamlVersion = "4.07";
- 
-   src = fetchurl {
--    url = "https://github.com/mirage/encore/releases/download/v${version}/encore-v${version}.tbz";
--    sha256 = "a406bc9863b04bb424692045939d6c170a2bb65a98521ae5608d25b0559344f6";
-+    url = "https://github.com/mirage/encore/releases/download/v${version}/encore-${version}.tbz";
-+    hash = "sha256-qg6heSBc6OSfb7vZxEi4rrKh+nx+ffnsCfVvhVR3yY0=";
+@@ -19,8 +19,6 @@ buildDunePackage rec {
+     hash = "sha256-qg6heSBc6OSfb7vZxEi4rrKh+nx+ffnsCfVvhVR3yY0=";
    };
  
-   duneVersion = "3";
+-  duneVersion = "3";
+-
+   propagatedBuildInputs = [
+     angstrom
+     fmt
+@@ -32,6 +30,12 @@ buildDunePackage rec {
+   meta = {
+     homepage = "https://github.com/mirage/encore";
+     description = "Library to generate encoder/decoder which ensure isomorphism";
++    longDescription = ''
++      Encore is a little library to provide an interface to generate an angstrom decoder and
++      an internal encoder from a shared description. The goal is to ensure a dual isomorphism
++      between them.
++    '';
++    changelog = "https://raw.githubusercontent.com/mirage/encore/refs/tags/v${version}/CHANGES.md";
+     license = lib.licenses.mit;
+     maintainers = [ lib.maintainers.vbgl ];
+   };

@@ -1,35 +1,67 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "FliegendeWurst" <arne.keller@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] snapcraft: pin Python 3.12
-Date: Fri, 06 Jun 2025 10:48:07 +0000
-Message-ID: <414493@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] snapcraft: pin Python 3.12
+Date: Fri, 06 Jun 2025 10:48:08 +0000
+Message-ID: <414493.patch.1ec5ab7f1a97@nixpkgs.nixlore.dev>
+In-Reply-To: <414493@nixpkgs.nixlore.dev>
+References: <414493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414493
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414493/commits/1ec5ab7f1a97d7d7681b3317067c05da4a5a14d0
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Snapcraft uses paths as context manager here: https://github.com/canonical/snapcraft/blob/8.9.2/snapcraft/providers.py#L115-L117
-This functionality was removed in Python 3.13.
-
-Did not find an upstream issue about this.
-
-staging-next currently defaults to Python 3.13.
-
-On Python 3.12, the tests print:
-```
-tests/unit/test_providers.py::test_capture_logs_from_instance
-  /build/source/snapcraft/providers.py:115: DeprecationWarning: pathlib.Path.__enter__() is deprecated and scheduled for removal in Python 3.13; Path objects as a context manager is a no-op
-    with instance.temporarily_pull_file(
-```
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Using paths as context managers was removed in Python 3.13.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/414493
-base-commit: 8b4e41e5e8c6589fe3511980ae0be7ec111b674f
+ pkgs/by-name/sn/snapcraft/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/sn/snapcraft/package.nix b/pkgs/by-name/sn/snapcraft/package.nix
+index de6d5b213dd4..633803f16bee 100644
+--- a/pkgs/by-name/sn/snapcraft/package.nix
++++ b/pkgs/by-name/sn/snapcraft/package.nix
+@@ -5,14 +5,14 @@
+   lib,
+   makeWrapper,
+   nix-update-script,
+-  python3Packages,
++  python312Packages,
+   squashfsTools,
+   cacert,
+   stdenv,
+   writableTmpDirAsHomeHook,
+ }:
+ 
+-python3Packages.buildPythonApplication rec {
++python312Packages.buildPythonApplication rec {
+   pname = "snapcraft";
+   version = "8.8.1";
+ 
+@@ -58,7 +58,7 @@ python3Packages.buildPythonApplication rec {
+ 
+   nativeBuildInputs = [ makeWrapper ];
+ 
+-  dependencies = with python3Packages; [
++  dependencies = with python312Packages; [
+     attrs
+     catkin-pkg
+     click
+@@ -102,7 +102,7 @@ python3Packages.buildPythonApplication rec {
+     validators
+   ];
+ 
+-  build-system = with python3Packages; [ setuptools-scm ];
++  build-system = with python312Packages; [ setuptools-scm ];
+ 
+   pythonRelaxDeps = [
+     "click"
+@@ -125,7 +125,7 @@ python3Packages.buildPythonApplication rec {
+   '';
+ 
+   nativeCheckInputs =
+-    with python3Packages;
++    with python312Packages;
+     [
+       pytest-check
+       pytest-cov-stub

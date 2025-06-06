@@ -1,43 +1,48 @@
-From: "daspk04" <daspk04@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] otb: enable VNL_CONFIG_LEGACY_METHODS
-Date: Fri, 06 Jun 2025 08:13:13 +0000
-Message-ID: <414430.c2948453089@nixpkgs.nixlore.dev>
-In-Reply-To: <414430@nixpkgs.nixlore.dev>
-References: <414430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.avante-nvim: 0.0.23-unstable-2025-06-02 -> 0.0.24-unstable-2025-06-05
+Date: Fri, 06 Jun 2025 08:17:00 +0000
+Message-ID: <414421.c2948461801@nixpkgs.nixlore.dev>
+In-Reply-To: <414421@nixpkgs.nixlore.dev>
+References: <414421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414430#issuecomment-2948453089
-X-GitHub-Login: daspk04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414421#issuecomment-2948461801
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 414430`
-
-Logs: https://github.com/daspk04/nixpkgs-review-gha/actions/runs/15484185074
-
----
-### `x86_64-linux` (sandbox = true)
-
-  :white_check_mark: 5 packages built:
-
-- otb
-- python312Packages.pyotb
-- python312Packages.pyotb.dist
-- python313Packages.pyotb
-- python313Packages.pyotb.dist
+Command: `nixpkgs-review pr 414421`
+Commit: `1308f9d9b806771f3534418757100d1c28a5860b`
 
 ---
-### `aarch64-linux` (sandbox = true)
+### `x86_64-linux`
 
-  :white_check_mark: 5 packages built:
+  :white_check_mark: 1 package built:
 
-- otb
-- python312Packages.pyotb
-- python312Packages.pyotb.dist
-- python313Packages.pyotb
-- python313Packages.pyotb.dist
+- vimPlugins.avante-nvim
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.avante-nvim
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.avante-nvim
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.avante-nvim

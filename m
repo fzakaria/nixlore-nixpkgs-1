@@ -1,36 +1,17 @@
-From: "gravndal" <gravndal@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/man-db: build cache per package
-Date: Fri, 06 Jun 2025 01:24:20 +0000
-Message-ID: <414076.rc2131260652@nixpkgs.nixlore.dev>
-In-Reply-To: <414076.patch.5a60010f3893@nixpkgs.nixlore.dev>
-References: <414076@nixpkgs.nixlore.dev> <414076.patch.5a60010f3893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wikiman: package sources
+Date: Fri, 06 Jun 2025 01:24:23 +0000
+Message-ID: <414346.rc2131260783@nixpkgs.nixlore.dev>
+In-Reply-To: <414346.rc2130599167@nixpkgs.nixlore.dev>
+References: <414346@nixpkgs.nixlore.dev> <414346.rc2130599167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414076#discussion_r2131260652
-X-GitHub-Login: gravndal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414346#discussion_r2131260783
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/misc/man-db.nix b/nixos/modules/misc/man-db.nix
-> @@ -69,14 +69,89 @@ in
-> [...]
-> -              mandb -C man.conf -psc >/dev/null 2>&1
-> +              # don't fail if there are no man pages
-> +              mkdir -p $out
-> +
-> +              for in in $packages; do
-> +                find "$in" -type f -name index.db -printf '%P\n' | while IFS="" read -r db; do
-> +                  mkdir -p "$out/$(dirname $db)"
-> +                  gdbm_dump "$in/$db" | gdbm_load --update --replace --no-meta - "$out/$db"
+> diff --git a/pkgs/by-name/wi/wikiman/update.nu b/pkgs/by-name/wi/wikiman/update.nu
 
-This doesn't work as it will replace entries with the same name in different sections if they're from different packages, e.g:
-```
-tee\000 \ttee\t1\ttee\t2\000
-tee\t1\000 -\t1\t1\t1\t0\tB\t-\t-\tgz\tread from standard input and write to standard output and files\000
-tee\t2\000 -\t2\t2\t1\t0\tB\t-\t-\tgz\tduplicating pipe content\000
-```
-Ends up looking like
-```
-tee\000 -\t1\t1\t1\t0\tA\t-\t-\tgz\tread from standard input and write to standard output and files\000
-```
+Nothing a little `xargs -I{} sh -c 'printf "{\"name\": \"xyz\", \"url\": \"%s\", \"hash\": \"%s\"}" "$(frobulate {})" "$(frobulate2 {})"'` can't fix 😆 I think I did something like that here: https://github.com/dtomvan/nixpkgs/blob/a1e5499e518356ecdb72e5c27cbd83ec08f78e47/pkgs/by-name/el/element-desktop/update.sh#L48

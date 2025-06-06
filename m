@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.influxdb-client: 1.48.0 -> 1.49.0
-Date: Fri, 06 Jun 2025 13:33:59 +0000
-Message-ID: <410819.merged.1749216839@nixpkgs.nixlore.dev>
-In-Reply-To: <410819@nixpkgs.nixlore.dev>
-References: <410819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] high-tide: 0-unstable-2025-05-01 -> 0.1.5
+Date: Fri, 06 Jun 2025 13:59:02 +0000
+Message-ID: <410827.r2905019385@nixpkgs.nixlore.dev>
+In-Reply-To: <410827@nixpkgs.nixlore.dev>
+References: <410827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410819
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410827#pullrequestreview-2905019385
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8de0a35cb805ed90e05f97334e2f0337312b27e6.
+Approved.
+
+Reviewed-by: andresilva <andresilva@users.noreply.github.com>

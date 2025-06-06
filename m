@@ -1,35 +1,28 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/kanidm: make db_path option writeable
-Date: Thu, 05 Jun 2025 23:26:48 +0000
-Message-ID: <407768.c2946894516@nixpkgs.nixlore.dev>
-In-Reply-To: <407768@nixpkgs.nixlore.dev>
-References: <407768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] adw-gtk3: 5.10 -> 6.2
+Date: Fri, 06 Jun 2025 00:55:48 +0000
+Message-ID: <407739.c2947439445@nixpkgs.nixlore.dev>
+In-Reply-To: <407739@nixpkgs.nixlore.dev>
+References: <407739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407768#issuecomment-2946894516
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407739#issuecomment-2947439445
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->  it's quite trivial on ZFS, yes, but not everyone uses that
+## `nixpkgs-review` result
 
-Bind mounts are trivial on every filesystem and don't require ZFS. 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-> Not everyone is familiar with bind mounts either
+Command: `nixpkgs-review pr 407739`
+Commit: `1228b36dbf39428356553f19db23c2e152e99885`
 
-The concept is simple enough. 
+---
+### `x86_64-linux`
 
-1. Create a directory at the location you actually want to store the data at
-2. Set up a mount configuration for `/var/lib/kanidm` backed by directory created in step 1 and use the `bind` option.
+  :white_check_mark: 2 packages built:
 
-```nix
-  fileSystems."/var/lib/kanidm" = {
-    device = "/mnt/storage/kanidm";
-    options = [ "bind" ];
-  };
-```
-
-You'll find this kind of set up with various different services in nixpkgs.
-
-Anyway, I'm shutting up now.
+- adw-gtk3
+- cosmic-settings-daemon

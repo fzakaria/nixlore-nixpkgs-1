@@ -1,27 +1,28 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "noiioiu" <noiioiu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] netcap: init at 0.6.11
-Date: Fri, 06 Jun 2025 19:38:36 +0000
-Message-ID: <414553.rc2132813723@nixpkgs.nixlore.dev>
-In-Reply-To: <414553.patch.b139e8d93333@nixpkgs.nixlore.dev>
-References: <414553@nixpkgs.nixlore.dev> <414553.patch.b139e8d93333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python3Packages.spherogram: init at 2.2.1
+Date: Fri, 06 Jun 2025 19:39:14 +0000
+Message-ID: <414273.rc2132814434@nixpkgs.nixlore.dev>
+In-Reply-To: <414273.rc2130767760@nixpkgs.nixlore.dev>
+References: <414273@nixpkgs.nixlore.dev> <414273.rc2130767760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414553#discussion_r2132813723
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414273#discussion_r2132814434
+X-GitHub-Login: noiioiu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libtrace/package.nix b/pkgs/by-name/li/libtrace/package.nix
-> @@ -0,0 +1,49 @@
+> diff --git a/pkgs/development/python-modules/cypari/default.nix b/pkgs/development/python-modules/cypari/default.nix
+> @@ -0,0 +1,80 @@
 > [...]
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "LibtraceTeam";
-> +    repo = "libtrace";
-> +    tag = finalAttrs.version;
-> +    hash = "sha256-impZrZOOORsQaUz04pkCXGxJkXGaCBcJD390hm74peA=";
+> +    hash = "sha256-RJ9O1KsDHmMkTCIFUrcSUkA5ijTsxmoI939QCsCib0Y=";
 > +  };
 > +
+> +  postPatch = ''
+> +    substituteInPlace ./setup.py \
+> +      --replace-fail "/bin/bash" "${lib.getExe bash}"
+> +    substituteInPlace ./cypari/handle_error.pyx \
+> +      --replace-fail "not a function in function call" "not a function in function cal"
 
-above
+It should already be there:
+`    # final character is stripped from PARI error messages for some reason`

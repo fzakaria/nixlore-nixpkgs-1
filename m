@@ -1,30 +1,55 @@
-From: "robert-elles" <robert-elles@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.granian: don't force a custom allocator
-Date: Fri, 06 Jun 2025 08:42:32 +0000
-Message-ID: <414234.c2948526252@nixpkgs.nixlore.dev>
-In-Reply-To: <414234@nixpkgs.nixlore.dev>
-References: <414234@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] artichoke: init at 0-unstable-2025-06-01
+Date: Fri, 06 Jun 2025 08:46:04 +0000
+Message-ID: <414459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414234#issuecomment-2948526252
-X-GitHub-Login: robert-elles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414459
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-when trying to apply this patch on latest nixpks unstable i get:
+[Artichoke](https://github.com/artichoke/artichoke) is a Ruby implementation written in Rust and Ruby.
+This package builds two executables, `artichoke` and `airb`, which are likely related to Ruby and IRB.
+```console
+> tree result/
+result/
+└── bin
+    ├── airb
+    └── artichoke
 ```
-       error: builder for '/nix/store/wayp2if4h5wm5g4ys5z20f3cn24xsdm2-nixpkgs-patched.drv' failed with exit code 1;
-       last 11 log lines:
-       > Running phase: unpackPhase
-       > unpacking source archive /nix/store/1zw47fx5h4x65n914j4b9iz0j3v17aw0-source
-       > source root is source
-       > Running phase: patchPhase
-       > applying patch /nix/store/5id8m1p7xls62zdk2wkwpy881zbim4q7-414234.patch
-       > patching file pkgs/development/python-modules/granian/default.nix
-       > Reversed (or previously applied) patch detected!  Assume -R? [n]
-       > Apply anyway? [n]
-       > Skipping patch.
-       > 4 out of 4 hunks ignored -- saving rejects to file pkgs/development/python-modules/granian/default.nix.rej
-       > patching file pkgs/development/python-modules/granian/no-alloc.patch
-```
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [x] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/414459
+base-commit: f82944b519957c6e2171a02ecf1110cbb65a1efa

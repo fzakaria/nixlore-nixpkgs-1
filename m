@@ -1,15 +1,15 @@
-From: "setchy" <setchy@users.noreply.github.com>
+From: "lorenzleutgeb" <lorenzleutgeb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gitify: update metadata
-Date: Fri, 06 Jun 2025 11:38:45 +0000
-Message-ID: <413598.c2948980775@nixpkgs.nixlore.dev>
-In-Reply-To: <413598@nixpkgs.nixlore.dev>
-References: <413598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radicle-httpd: 0.18.2 -> 0.19.0
+Date: Fri, 06 Jun 2025 12:08:39 +0000
+Message-ID: <413900.c2949052707@nixpkgs.nixlore.dev>
+In-Reply-To: <413900@nixpkgs.nixlore.dev>
+References: <413900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413598#issuecomment-2948980775
-X-GitHub-Login: setchy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413900#issuecomment-2949052707
+X-GitHub-Login: lorenzleutgeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pineapplehunter checks are now passing
+Superseded by #414501.

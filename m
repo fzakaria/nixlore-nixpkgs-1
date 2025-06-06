@@ -1,15 +1,20 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: Jack_Rack
-Date: Fri, 06 Jun 2025 16:28:52 +0000
-Message-ID: <414410.c2949806348@nixpkgs.nixlore.dev>
-In-Reply-To: <414410@nixpkgs.nixlore.dev>
-References: <414410@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/9] [Backport release-25.05] electron{-source,-bin,-chromedriver}: updates
+Date: Fri, 06 Jun 2025 16:29:55 +0000
+Message-ID: <414550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/414410#issuecomment-2949806348
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414550
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Part of https://github.com/NixOS/nixpkgs/issues/388196.
+Bot-based backport to `release-25.05`, triggered by a label in #413995.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/414550
+base-commit: f5a819e1ab284b30229bc5a1eb05fbb0ddac0da0

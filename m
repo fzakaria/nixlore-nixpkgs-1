@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/stage-1: always include util-linux mount
-Date: Fri, 06 Jun 2025 07:45:19 +0000
-Message-ID: <414391.rc2131691076@nixpkgs.nixlore.dev>
+Date: Fri, 06 Jun 2025 07:46:55 +0000
+Message-ID: <414391.rc2131693280@nixpkgs.nixlore.dev>
 In-Reply-To: <414391.rc2131690588@nixpkgs.nixlore.dev>
 References: <414391@nixpkgs.nixlore.dev> <414391.rc2131690588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414391#discussion_r2131691076
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414391#discussion_r2131693280
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >          }
 > +        ${optionalString zfsRequiresMountHelper ''
 
-config.boot.initrd.extraUtilsCommandsTest
+we also do this for multipath...

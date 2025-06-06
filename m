@@ -1,24 +1,15 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "returntoreality" <returntoreality@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] softhsm: fix and enable strictDeps
-Date: Fri, 06 Jun 2025 13:13:02 +0000
-Message-ID: <413602.r2904884901@nixpkgs.nixlore.dev>
-In-Reply-To: <413602@nixpkgs.nixlore.dev>
-References: <413602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stellarsolver: 2.6 -> 2.7
+Date: Fri, 06 Jun 2025 13:21:58 +0000
+Message-ID: <413820.c2949260262@nixpkgs.nixlore.dev>
+In-Reply-To: <413820@nixpkgs.nixlore.dev>
+References: <413820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413602#pullrequestreview-2904884901
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413820#issuecomment-2949260262
+X-GitHub-Login: returntoreality
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Tested by building on x86_64-linux
-- [X] pkgs.softhsm
-- [X] pkgsCross.riscv64.softhsm
-- [X] pkgsCross.riscv64.openssh (on top of staging-next)
-
-openssh now depends on this package: https://github.com/NixOS/nixpkgs/pull/407077
-
-Reviewed-by: misuzu <misuzu@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge

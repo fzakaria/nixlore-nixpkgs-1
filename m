@@ -1,134 +1,65 @@
 From: "qbisi" <qbisicwate@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/9] adios2: doCheck with ctestCheckHook
-Date: Fri, 06 Jun 2025 21:59:43 +0000
-Message-ID: <414597.patch.edf7a1922ea5@nixpkgs.nixlore.dev>
+Subject: [PATCH 9/9] adios2: build with catalyst support
+Date: Fri, 06 Jun 2025 21:59:44 +0000
+Message-ID: <414597.patch.cda68052152b@nixpkgs.nixlore.dev>
 In-Reply-To: <414597@nixpkgs.nixlore.dev>
 References: <414597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414597/commits/edf7a1922ea57e6c15002a2e0336fa491971b4ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414597/commits/cda68052152b5cf88ad30c9a8628ca423cdd3a1b
 X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ad/adios2/package.nix | 72 +++++++++++++++++++++---------
- 1 file changed, 50 insertions(+), 22 deletions(-)
+ pkgs/by-name/ad/adios2/package.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/ad/adios2/package.nix b/pkgs/by-name/ad/adios2/package.nix
-index d3d0d7087b68..154df8be5a33 100644
+index 154df8be5a33..57a752309cea 100644
 --- a/pkgs/by-name/ad/adios2/package.nix
 +++ b/pkgs/by-name/ad/adios2/package.nix
-@@ -24,6 +24,8 @@
-   yaml-cpp,
-   nlohmann_json,
-   llvmPackages,
-+  ctestCheckHook,
-+  mpiCheckPhaseHook,
-   testers,
-   mpiSupport ? true,
-   pythonSupport ? false,
-@@ -51,7 +53,8 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   postPatch =
-     ''
--      patchShebangs cmake/install/post/generate-adios2-config.sh.in
-+      chmod +x cmake/install/post/adios2-config.pre.sh.in
-+      patchShebangs cmake/install/post/{generate-adios2-config,adios2-config.pre}.sh.in
-     ''
-     # Dynamic cast to nullptr on darwin platform, switch to unsafe reinterpret cast.
-     + lib.optionalString stdenv.hostPlatform.isDarwin ''
-@@ -135,10 +138,19 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -9,6 +9,7 @@
+   pkg-config,
+   python3Packages,
+   mpi,
++  catalyst,
+   bzip2,
+   c-blosc2,
+   hdf5,
+@@ -37,6 +38,9 @@ let
+       inherit mpi mpiSupport;
+       cppSupport = !mpiSupport;
+     };
++    catalyst = catalyst.override {
++      inherit mpi mpiSupport pythonSupport;
++    };
+     mpi4py = python3Packages.mpi4py.override { inherit mpi; };
+   };
+ in
+@@ -80,6 +84,7 @@ stdenv.mkDerivation (finalAttrs: {
+     [
+       bzip2
+       c-blosc2
++      adios2Packages.catalyst
+       adios2Packages.hdf5
+       libfabric
+       libpng
+@@ -95,7 +100,6 @@ stdenv.mkDerivation (finalAttrs: {
+       # Todo: add these optional dependencies in nixpkgs.
+       # sz
+       # mgard
+-      # catalyst
+     ]
+     ++ lib.optional (lib.meta.availableOn stdenv.hostPlatform ucx) ucx
+     # openmp required by zfp
+@@ -134,7 +138,7 @@ stdenv.mkDerivation (finalAttrs: {
+     (lib.cmakeBool "ADIOS2_USE_Fortran" true)
+     (lib.cmakeBool "ADIOS2_USE_UCX" (lib.meta.availableOn stdenv.hostPlatform ucx))
+     (lib.cmakeBool "ADIOS2_USE_Sodium" true)
+-    (lib.cmakeBool "ADIOS2_USE_Catalyst" false)
++    (lib.cmakeBool "ADIOS2_USE_Catalyst" true)
      (lib.cmakeBool "ADIOS2_USE_Campaign" true)
      (lib.cmakeBool "ADIOS2_USE_AWSSDK" false)
  
-+    # use vendored gtest as nixpkgs#gtest does not include <iomanip> in <gtest/gtest.h>
-+    (lib.cmakeBool "ADIOS2_USE_EXTERNAL_GTEST" false)
-+    (lib.cmakeBool "BUILD_TESTING" finalAttrs.finalPackage.doCheck)
-+    # higher MPIEXEC_MAX_NUMPROCS>8 might cause tests failure in
-+    #   - Engine.BP.BPJoinedArray.MultiBlock.BP4.MPI
-+    #   - Engine.BP.BPJoinedArray.MultiBlock.BP5.MPI
-+    #   - Bindings.Fortran.BPWriteReadHeatMap6D.MPI
-+    # due to insufficiently robust data generation and comparison for larger MPI sizes.
-+    (lib.cmakeFeature "MPIEXEC_MAX_NUMPROCS" "4")
-+
-     # Enable support for Little/Big Endian Interoperability
-     (lib.cmakeBool "ADIOS2_USE_Endian_Reverse" true)
- 
--    (lib.cmakeBool "BUILD_TESTING" false)
-     (lib.cmakeBool "ADIOS2_BUILD_EXAMPLES" withExamples)
-     (lib.cmakeFeature "CMAKE_INSTALL_BINDIR" "bin")
-     (lib.cmakeFeature "CMAKE_INSTALL_LIBDIR" "lib")
-@@ -146,35 +158,51 @@ stdenv.mkDerivation (finalAttrs: {
-     (lib.cmakeFeature "CMAKE_INSTALL_PYTHONDIR" python3Packages.python.sitePackages)
-   ];
- 
--  # required for finding the generated adios2-config.cmake file
--  preInstall = ''
--    export adios2_DIR=$out/lib/cmake/adios2
-+  # Tests are time-consuming and moved to passthru.tests.withCheck.
-+  doCheck = false;
-+  dontUseNinjaCheck = true;
-+
-+  preCheck = ''
-+    export adios2_DIR=$PWD
-   '';
- 
--  # Ctest takes too much time, so we only perform some smoke Python tests.
--  doInstallCheck = pythonSupport;
-+  enableParallelChecking = false;
- 
--  preCheck =
--    ''
--      export PYTHONPATH=$out/${python3Packages.python.sitePackages}:$PYTHONPATH
--    ''
--    + lib.optionalString (stdenv.hostPlatform.system == "aarch64-linux") ''
--      rm ../testing/adios2/python/TestBPWriteTypesHighLevelAPI.py
--    '';
-+  __darwinAllowLocalNetworking = finalAttrs.finalPackage.doCheck && mpiSupport;
- 
--  pytestFlagsArray = [
--    "../testing/adios2/python/Test*.py"
-+  nativeCheckInputs = [
-+    python3Packages.python
-+    ctestCheckHook
-+    mpiCheckPhaseHook
-   ];
- 
-+  # required for finding the generated adios2-config.cmake file
-+  preInstall = ''
-+    export adios2_DIR=$out/lib/cmake/adios2
-+  '';
-+
-   pythonImportsCheck = [ "adios2" ];
- 
--  nativeInstallCheckInputs = lib.optionals pythonSupport [
--    python3Packages.pytestCheckHook
--  ];
-+  passthru.tests = {
-+    withCheck = finalAttrs.finalPackage.overrideAttrs {
-+      doCheck = true;
-+
-+      disabledTests = lib.optionals stdenv.hostPlatform.isDarwin [
-+        # TypeError: cannot pickle 'TextIOWrapper' instances
-+        "Test.Engine.DataMan1xN.Serial"
-+        "Test.Engine.DataManSingleValues"
-+        # The test assumed to always contain n*64 byte-length records. Right now the length of index buffer is 71 bytes.
-+        "Staging.1x1.Local2.BPS.BB.BP4_stream"
-+        # Timeout
-+        "Staging.3x5LockGeometry.FS.BB.FileStream"
-+        "Engine.Staging.TestOnDemandMPI.ADIOS2OnDemandMPI.SST.MPI"
-+      ];
-+    };
- 
--  passthru.tests.cmake-config = testers.hasCmakeConfigModules {
--    moduleNames = [ "adios2" ];
--    package = finalAttrs.finalPackage;
-+    cmake-config = testers.hasCmakeConfigModules {
-+      moduleNames = [ "adios2" ];
-+      package = finalAttrs.finalPackage;
-+    };
-   };
- 
-   meta = {

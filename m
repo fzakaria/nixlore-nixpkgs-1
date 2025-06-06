@@ -1,15 +1,27 @@
-From: "daspk04" <daspk04@users.noreply.github.com>
+From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] otb: enable VNL_CONFIG_LEGACY_METHODS
-Date: Fri, 06 Jun 2025 10:46:08 +0000
-Message-ID: <414430.closed.1749206768@nixpkgs.nixlore.dev>
-In-Reply-To: <414430@nixpkgs.nixlore.dev>
-References: <414430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/newt: init
+Date: Fri, 06 Jun 2025 10:46:52 +0000
+Message-ID: <414337.rc2131971835@nixpkgs.nixlore.dev>
+In-Reply-To: <414337.rc2131555826@nixpkgs.nixlore.dev>
+References: <414337@nixpkgs.nixlore.dev> <414337.rc2131555826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414430
-X-GitHub-Login: daspk04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414337#discussion_r2131971835
+X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/nixos/modules/services/networking/newt.nix b/nixos/modules/services/networking/newt.nix
+> @@ -0,0 +1,74 @@
+> [...]
+> +
+> +    systemd.services.newt = {
+> +      description = "Newt Service";
+> +      wantedBy = [ "multi-user.target" ];
+> +      after = [ "network.target" ];
+> +      serviceConfig = {
+> +        User = "newt";
+> +        Group = "newt";
+
+sure, fixed!

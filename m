@@ -1,65 +1,48 @@
-From: "azahi" <azat@bahawi.net>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.mdutils: 1.6.0 -> 1.7.0
-Date: Sat, 07 Jun 2025 11:57:46 +0000
-Message-ID: <414723.patch.8e20e430ec5e@nixpkgs.nixlore.dev>
-In-Reply-To: <414723@nixpkgs.nixlore.dev>
-References: <414723@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/dhcpcd: specify withUdev when overriding the package for no udev
+Date: Sat, 07 Jun 2025 12:01:30 +0000
+Message-ID: <414724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414723/commits/8e20e430ec5ec73197f89eb3b96e190d2b523ad8
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414724
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/mdutils/default.nix           | 16 +++++++++-------
- 1 file changed, 9 insertions(+), 7 deletions(-)
+Without this any builds of NixOS with `boot.isContainer = true` fail.
 
-diff --git a/pkgs/development/python-modules/mdutils/default.nix b/pkgs/development/python-modules/mdutils/default.nix
-index d6ff38e1a6ed..5e74b92cc54a 100644
---- a/pkgs/development/python-modules/mdutils/default.nix
-+++ b/pkgs/development/python-modules/mdutils/default.nix
-@@ -3,25 +3,27 @@
-   buildPythonPackage,
-   fetchFromGitHub,
-   unittestCheckHook,
-+  setuptools,
- }:
--
- buildPythonPackage rec {
-   pname = "mdutils";
--  version = "1.6.0";
--  format = "setuptools";
-+  version = "1.7.0";
-+  pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "didix21";
-     repo = "mdutils";
-     tag = "v${version}";
--    hash = "sha256-xF6z63CjL/qSBQsm/fSTQhwpg9yJU4qrY06cjn1PbCk=";
-+    hash = "sha256-3/rqcRdyReQnllgVe0/KzwpcFdgHN0K6afisV4dj+Y8=";
-   };
- 
-+  build-system = [ setuptools ];
-+
-   nativeCheckInputs = [ unittestCheckHook ];
- 
-   pythonImportsCheck = [ "mdutils" ];
- 
--  meta = with lib; {
-+  meta = {
-     description = "Set of basic tools that can help to create Markdown files";
-     longDescription = ''
-       This Python package contains a set of basic tools that can help to create
-@@ -32,7 +34,7 @@ buildPythonPackage rec {
-     '';
-     homepage = "https://github.com/didix21/mdutils";
-     changelog = "https://github.com/didix21/mdutils/releases/tag/v${version}";
--    license = licenses.mit;
--    maintainers = with maintainers; [ azahi ];
-+    license = lib.licenses.mit;
-+    maintainers = [ lib.maintainers.azahi ];
-   };
- }
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/414724
+base-commit: 65953062ad4575480fb0bfd398529a4ace338949

@@ -1,17 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "Brisingr05" <Brisingr05@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] zed-editor: 0.176.2 -> 0.176.3
-Date: Thu, 05 Jun 2025 23:23:12 +0000
-Message-ID: <387808.c2946878351@nixpkgs.nixlore.dev>
-In-Reply-To: <387808@nixpkgs.nixlore.dev>
-References: <387808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mullvad: 2025.3 -> 2025.5
+Date: Sat, 07 Jun 2025 01:02:29 +0000
+Message-ID: <387819.c2951351355@nixpkgs.nixlore.dev>
+In-Reply-To: <387819@nixpkgs.nixlore.dev>
+References: <387819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387808#issuecomment-2946878351
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387819#issuecomment-2951351355
+X-GitHub-Login: Brisingr05
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> humm, `finalAttrs.finalPackage`, doesn't provide `override` or `overrideAttrs` instance. CC @drupol @philiptaron is this a feature or a bug?
-
-It is not a bug -- that functionality is provided at a higher layer. The other way (accept `zed-editor` as an input) works in that case.
+Superseded by https://github.com/NixOS/nixpkgs/pull/413876.

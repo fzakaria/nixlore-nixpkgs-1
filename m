@@ -1,45 +1,81 @@
-From: "Ryan Horiguchi" <ryan.horiguchi@gmail.com>
+From: "eljamm" <fedi.jamoussi@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] prowlarr: 1.35.1.5034 -> 1.36.3.5071
-Date: Sat, 07 Jun 2025 21:07:42 +0000
-Message-ID: <414844.patch.a1773745e5de@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] nixos/taler: explicitly specify configFile
+Date: Sat, 07 Jun 2025 21:07:43 +0000
+Message-ID: <414844.patch.5735c3c3b447@nixpkgs.nixlore.dev>
 In-Reply-To: <414844@nixpkgs.nixlore.dev>
 References: <414844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414844/commits/a1773745e5dedda61184665c621d926c07401ce4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414844/commits/5735c3c3b447d7112c9a1f8fbd38e5d849ad4320
 X-GitHub-Login: skeet70
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 76e2bfa1dc649ee41637a17cafe1bbbf5f0fb9e6)
----
- pkgs/by-name/pr/prowlarr/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+else the executables fail to work.
 
-diff --git a/pkgs/by-name/pr/prowlarr/package.nix b/pkgs/by-name/pr/prowlarr/package.nix
-index 85180da593bf..2368d0d7eea7 100644
---- a/pkgs/by-name/pr/prowlarr/package.nix
-+++ b/pkgs/by-name/pr/prowlarr/package.nix
-@@ -37,16 +37,16 @@ let
- 
-   hash =
-     {
--      aarch64-darwin = "sha256-zHaYgR9UXKnyikt5z3UUmh6oTNoNv5mqtnAId9kCzgE=";
--      aarch64-linux = "sha256-xChYbzs4zTWe71xwn3TfUZHGTOHHjzDwbkzPgQEfQZk=";
--      x86_64-darwin = "sha256-mual72UuFh9h7Hc/hHqSUeFInwm09f+UptX8jqknXlg=";
--      x86_64-linux = "sha256-UCiHeg46ncRQA6rDW4uxoFRqC7cuwMdr33OrN7yj51o=";
-+      aarch64-darwin = "sha256-IkFkQoEPVaV+eVp2DkZECXTkzJyyNYTUBsCBdXCBZC8=";
-+      aarch64-linux = "sha256-uwg5Ec9MC6jLwNdauF1tj2gSkhWdyhvWnUTLt8P1OZw=";
-+      x86_64-darwin = "sha256-mdDZvKyhKXnHEKvZRH8Di6dZP80AEktnkMOnIZW+Gik=";
-+      x86_64-linux = "sha256-N0KDb6MsGAJKSh5GSm7aiamjflHRXb06fL1KM2T1+bg=";
-     }
-     .${stdenv.hostPlatform.system} or unsupported;
+(cherry picked from commit 5db5bd097c8602f5362fea980ff1ce63cbd6391e)
+---
+ nixos/modules/services/finance/taler/exchange.nix | 6 ++++--
+ nixos/modules/services/finance/taler/merchant.nix | 6 ++++--
+ 2 files changed, 8 insertions(+), 4 deletions(-)
+
+diff --git a/nixos/modules/services/finance/taler/exchange.nix b/nixos/modules/services/finance/taler/exchange.nix
+index 16428a43d78d..4a940cddb104 100644
+--- a/nixos/modules/services/finance/taler/exchange.nix
++++ b/nixos/modules/services/finance/taler/exchange.nix
+@@ -25,6 +25,8 @@ let
+     "secmod-eddsa"
+     "secmod-rsa"
+   ];
++
++  configFile = config.environment.etc."taler/taler.conf".source;
  in
- stdenv.mkDerivation rec {
-   inherit pname;
--  version = "1.35.1.5034";
-+  version = "1.36.3.5071";
  
-   src = fetchurl {
-     url = "https://github.com/Prowlarr/Prowlarr/releases/download/v${version}/Prowlarr.master.${version}.${os}-core-${arch}.tar.gz";
+ {
+@@ -140,14 +142,14 @@ in
+           lib.pipe servicesDB [
+             (map (name: ''
+               GRANT SELECT,INSERT,UPDATE${deletePerm name} ON ALL TABLES IN SCHEMA exchange TO "taler-exchange-${name}";
+-              GRANT USAGE ON SCHEMA exchange TO "taler-exchange-${name}";
++              GRANT USAGE ON ALL SEQUENCES IN SCHEMA exchange TO "taler-exchange-${name}";
+             ''))
+             lib.concatStrings
+           ]
+         );
+       in
+       ''
+-        ${lib.getExe' cfg.package "taler-exchange-dbinit"}
++        ${lib.getExe' cfg.package "taler-exchange-dbinit"} -c ${configFile}
+         psql -U taler-exchange-httpd -f ${dbScript}
+       '';
+   };
+diff --git a/nixos/modules/services/finance/taler/merchant.nix b/nixos/modules/services/finance/taler/merchant.nix
+index e5a2f2ce5d10..1426882ac050 100644
+--- a/nixos/modules/services/finance/taler/merchant.nix
++++ b/nixos/modules/services/finance/taler/merchant.nix
+@@ -19,6 +19,8 @@ let
+     "depositcheck"
+     "exchange"
+   ];
++
++  configFile = config.environment.etc."taler/taler.conf".source;
+ in
+ {
+   imports = [
+@@ -95,13 +97,13 @@ in
+           lib.concatStrings (
+             map (name: ''
+               GRANT SELECT,INSERT,UPDATE,DELETE ON ALL TABLES IN SCHEMA merchant TO "taler-merchant-${name}";
+-              GRANT USAGE ON SCHEMA merchant TO "taler-merchant-${name}";
++              GRANT USAGE ON ALL SEQUENCES IN SCHEMA merchant TO "taler-merchant-${name}";
+             '') servicesDB
+           )
+         );
+       in
+       ''
+-        ${lib.getExe' cfg.package "taler-merchant-dbinit"}
++        ${lib.getExe' cfg.package "taler-merchant-dbinit"} -c ${configFile}
+         psql -U taler-${talerComponent}-httpd -f ${dbScript}
+       '';
+   };

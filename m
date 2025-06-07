@@ -1,86 +1,104 @@
 From: "Sizhe Zhao" <prc.zhao@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 34/35] nixosTests.fsck{,-systemd-stage-1}: handleTest -> runTest
-Date: Sat, 07 Jun 2025 10:25:23 +0000
-Message-ID: <414711.patch.bc32ab809c27@nixpkgs.nixlore.dev>
+Subject: [PATCH 35/35] nixosTests.gemstash: handleTest -> runTest
+Date: Sat, 07 Jun 2025 10:25:24 +0000
+Message-ID: <414711.patch.503a6ed79d37@nixpkgs.nixlore.dev>
 In-Reply-To: <414711@nixpkgs.nixlore.dev>
 References: <414711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414711/commits/bc32ab809c27f95b05b240c94e1eb303d2325df8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414711/commits/503a6ed79d37f625343cd1ee4d4b0fce3493ca53
 X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/all-tests.nix | 10 ++++++++--
- nixos/tests/fsck.nix      | 31 ++++++++++++-------------------
- 2 files changed, 20 insertions(+), 21 deletions(-)
+ nixos/tests/all-tests.nix |  2 +-
+ nixos/tests/gemstash.nix  | 48 +++++++++++++--------------------------
+ 2 files changed, 17 insertions(+), 33 deletions(-)
 
 diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index d2940b2c437f..df73a3b2a930 100644
+index df73a3b2a930..bc9d058e78c7 100644
 --- a/nixos/tests/all-tests.nix
 +++ b/nixos/tests/all-tests.nix
-@@ -557,8 +557,14 @@ in
-   froide-govplan = runTest ./web-apps/froide-govplan.nix;
-   frp = runTest ./frp.nix;
-   frr = runTest ./frr.nix;
--  fsck = handleTest ./fsck.nix { };
--  fsck-systemd-stage-1 = handleTest ./fsck.nix { systemdStage1 = true; };
-+  fsck = runTest {
-+    imports = [ ./fsck.nix ];
-+    _module.args.systemdStage1 = false;
-+  };
-+  fsck-systemd-stage-1 = runTest {
-+    imports = [ ./fsck.nix ];
-+    _module.args.systemdStage1 = true;
-+  };
-   ft2-clone = runTest ./ft2-clone.nix;
-   legit = runTest ./legit.nix;
-   mimir = runTest ./mimir.nix;
-diff --git a/nixos/tests/fsck.nix b/nixos/tests/fsck.nix
-index a5c4ba581305..c5fcf80699e3 100644
---- a/nixos/tests/fsck.nix
-+++ b/nixos/tests/fsck.nix
-@@ -1,29 +1,22 @@
+@@ -580,7 +580,7 @@ in
+   };
+   gatus = runTest ./gatus.nix;
+   getaddrinfo = runTest ./getaddrinfo.nix;
+-  gemstash = handleTest ./gemstash.nix { };
++  gemstash = import ./gemstash.nix { inherit pkgs runTest; };
+   geoclue2 = runTest ./geoclue2.nix;
+   geoserver = runTest ./geoserver.nix;
+   gerrit = runTest ./gerrit.nix;
+diff --git a/nixos/tests/gemstash.nix b/nixos/tests/gemstash.nix
+index 1b87228e9e63..a654e895debe 100644
+--- a/nixos/tests/gemstash.nix
++++ b/nixos/tests/gemstash.nix
+@@ -1,29 +1,15 @@
 -{
 -  system ? builtins.currentSystem,
 -  config ? { },
 -  pkgs ? import ../.. { inherit system config; },
--  systemdStage1 ? false,
 -}:
-+{ systemdStage1, ... }:
- 
--import ./make-test-python.nix {
-+{
-   name = "fsck";
- 
--  nodes.machine =
--    { lib, ... }:
--    {
--      virtualisation.emptyDiskImages = [ 1 ];
-+  nodes.machine = {
-+    virtualisation.emptyDiskImages = [ 1 ];
- 
--      virtualisation.fileSystems = {
--        "/mnt" = {
--          device = "/dev/vdb";
--          fsType = "ext4";
--          autoFormat = true;
--        };
-+    virtualisation.fileSystems = {
-+      "/mnt" = {
-+        device = "/dev/vdb";
-+        fsType = "ext4";
-+        autoFormat = true;
-       };
 -
--      boot.initrd.systemd.enable = systemdStage1;
-     };
+-with import ../lib/testing-python.nix { inherit system pkgs; };
+-with pkgs.lib;
+-
++{ runTest, pkgs }:
+ let
+-  common_meta = {
+-    maintainers = [ maintainers.viraptor ];
+-  };
++  inherit (pkgs) lib;
+ in
+ {
+-  gemstash_works = makeTest {
++  gemstash_works = runTest {
+     name = "gemstash-works";
+-    meta = common_meta;
++    meta.maintainers = with lib.maintainers; [ viraptor ];
  
-+    boot.initrd.systemd.enable = systemdStage1;
-+  };
-+
-   testScript =
-     { nodes, ... }:
-     let
+-    nodes.machine =
+-      { config, pkgs, ... }:
+-      {
+-        services.gemstash = {
+-          enable = true;
+-        };
+-      };
++    nodes.machine = {
++      services.gemstash.enable = true;
++    };
+ 
+     # gemstash responds to http requests
+     testScript = ''
+@@ -34,21 +20,19 @@ in
+     '';
+   };
+ 
+-  gemstash_custom_port = makeTest {
++  gemstash_custom_port = runTest {
+     name = "gemstash-custom-port";
+-    meta = common_meta;
++    meta.maintainers = with lib.maintainers; [ viraptor ];
+ 
+-    nodes.machine =
+-      { config, pkgs, ... }:
+-      {
+-        services.gemstash = {
+-          enable = true;
+-          openFirewall = true;
+-          settings = {
+-            bind = "tcp://0.0.0.0:12345";
+-          };
++    nodes.machine = {
++      services.gemstash = {
++        enable = true;
++        openFirewall = true;
++        settings = {
++          bind = "tcp://0.0.0.0:12345";
+         };
+       };
++    };
+ 
+     # gemstash responds to http requests
+     testScript = ''

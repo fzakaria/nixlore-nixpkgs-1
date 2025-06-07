@@ -1,23 +1,29 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/pretalx: nginx.enable causes error "HTTP 403: CSRF" on all login attempts under /<eventname>/login/
-Date: Sat, 07 Jun 2025 16:22:14 +0000
-Message-ID: <414776.c2952725343@nixpkgs.nixlore.dev>
-In-Reply-To: <414776@nixpkgs.nixlore.dev>
-References: <414776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] debianutils: 5.22 -> 5.23.1
+Date: Sat, 07 Jun 2025 16:24:44 +0000
+Message-ID: <414738.c2952727334@nixpkgs.nixlore.dev>
+In-Reply-To: <414738@nixpkgs.nixlore.dev>
+References: <414738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/414776#issuecomment-2952725343
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414738#issuecomment-2952727334
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> If used via HTTP intentionally, it shoud be possible to allow these requests. Extending CSRF_TRUSTED_ORIGINS may be an option.
+## `nixpkgs-review` result
 
-This variable is also configured to the value of `services.pretalx.settings.site.url` and not a configuration supported by Pretalx itself.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-https://github.com/pretalx/pretalx/blob/f23056c3322bcef91f658b02229e510132846395/src/pretalx/settings.py#L155
+Command: `nixpkgs-review pr 414738`
+Commit: `a202cd1d896471088835841e69d1b43977bef228`
 
-https://github.com/pretalx/pretalx/blob/f23056c3322bcef91f658b02229e510132846395/src/pretalx/settings.py#L116
+---
+### `x86_64-darwin`
 
-https://github.com/pretalx/pretalx/blob/f814ae6b4ea5dfe44d66f41793726930464dc616/src/pretalx/common/settings/config.py#L29-L32
+  :white_check_mark: 3 packages built:
+
+- debianutils
+- debianutils.man
+- ntfy-sh

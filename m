@@ -1,48 +1,46 @@
-From: "frozolotl" <frozolotl@users.noreply.github.com>
+From: "frozolotl" <frozolotl@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vpv: 0.8.2 -> 0.9.0
-Date: Sat, 07 Jun 2025 09:23:13 +0000
-Message-ID: <414693@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vpv: 0.8.2 -> 0.9.0
+Date: Sat, 07 Jun 2025 09:23:14 +0000
+Message-ID: <414693.patch.ce18e7d34e28@nixpkgs.nixlore.dev>
+In-Reply-To: <414693@nixpkgs.nixlore.dev>
+References: <414693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414693
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414693/commits/ce18e7d34e287375814a3657879b55c1e0714efb
 X-GitHub-Login: frozolotl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/kidanger/vpv/releases/tag/v0.9.0
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/vp/vpv/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/414693
-base-commit: e147acaaad6951700004a5b704fcf16bbc756960
+diff --git a/pkgs/by-name/vp/vpv/package.nix b/pkgs/by-name/vp/vpv/package.nix
+index 434de05c90ce..fdc6315d5364 100644
+--- a/pkgs/by-name/vp/vpv/package.nix
++++ b/pkgs/by-name/vp/vpv/package.nix
+@@ -17,20 +17,20 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "vpv";
+-  version = "0.8.2";
++  version = "0.9.0";
+ 
+   src = fetchFromGitHub {
+     owner = "kidanger";
+     repo = "vpv";
+     rev = "v${finalAttrs.version}";
+-    sha256 = "sha256-mlBceYMfsAE7MI6J7xnkJHBJ8RInePooXH5YW9I47YM=";
++    sha256 = "sha256-eyfRMoocKEt0VezDRm5Tq7CjpEyfrcEb6WcUSO5M1Og=";
+   };
+ 
+   cargoRoot = "src/fuzzy-finder";
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     src = finalAttrs.src;
+     sourceRoot = "${finalAttrs.src.name}/src/fuzzy-finder";
+-    hash = "sha256-5QjKvndExImVn+w6OZNSD5n7K3C+tmN2jJOcDCVEW8I=";
++    hash = "sha256-4XxhKzrfTulAnLvlzRCrxSxuR+Nl/ANqcUem0YqCQ0Y=";
+   };
+ 
+   nativeBuildInputs = [

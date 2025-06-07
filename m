@@ -1,15 +1,17 @@
-From: "notjiatan" <notjiatan@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: KRunner fails to find installed dictionaries
-Date: Thu, 05 Jun 2025 10:54:50 +0000
-Message-ID: <356113.c2943715680@nixpkgs.nixlore.dev>
-In-Reply-To: <356113@nixpkgs.nixlore.dev>
-References: <356113@nixpkgs.nixlore.dev>
+Subject: Re: nixos-rebuild output within nixos-enter is confusing
+Date: Sat, 07 Jun 2025 15:28:59 +0000
+Message-ID: <356432.c2952663186@nixpkgs.nixlore.dev>
+In-Reply-To: <356432@nixpkgs.nixlore.dev>
+References: <356432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356113#issuecomment-2943715680
-X-GitHub-Login: notjiatan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356432#issuecomment-2952663186
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am encountering this issue again on 25.05
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/multi-boot-with-encryption-grub-broken/65328/6

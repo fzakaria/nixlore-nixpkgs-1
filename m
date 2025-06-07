@@ -1,54 +1,163 @@
 From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] rstudio: 2025.05.0+496 -> 2025.05.1+513, unlock jdk version
-Date: Sat, 07 Jun 2025 17:07:40 +0000
-Message-ID: <414793.patch.bc42fc0684e5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] rstudio: do minor cleanup
+Date: Sat, 07 Jun 2025 17:07:41 +0000
+Message-ID: <414793.patch.77e50143bbbb@nixpkgs.nixlore.dev>
 In-Reply-To: <414793@nixpkgs.nixlore.dev>
 References: <414793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414793/commits/bc42fc0684e568768575a095894b2954da845c6a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414793/commits/77e50143bbbbc3bdbd4dc2197f563fe59a7f92e5
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/rstudio/default.nix | 4 ++--
- pkgs/top-level/all-packages.nix               | 4 +---
- 2 files changed, 3 insertions(+), 5 deletions(-)
+ pkgs/applications/editors/rstudio/default.nix | 96 +++++++++----------
+ 1 file changed, 47 insertions(+), 49 deletions(-)
 
 diff --git a/pkgs/applications/editors/rstudio/default.nix b/pkgs/applications/editors/rstudio/default.nix
-index 8ba7f9df78f5..89fb17197e4a 100644
+index 89fb17197e4a..758428d1f05a 100644
 --- a/pkgs/applications/editors/rstudio/default.nix
 +++ b/pkgs/applications/editors/rstudio/default.nix
-@@ -79,13 +79,13 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "RStudio";
--  version = "2025.05.0+496";
-+  version = "2025.05.1+513";
+@@ -224,7 +224,7 @@ stdenv.mkDerivation rec {
+   '';
  
-   src = fetchFromGitHub {
-     owner = "rstudio";
-     repo = "rstudio";
-     tag = "v${version}";
--    hash = "sha256-yZy/fEYln/jGxErwJiWFgr9w0GvwtMwzpmmHf71chBQ=";
-+    hash = "sha256-KaolU82bxzAlYl+aYwlFljqsmNv0dn8XP1llaLK3LQE=";
+   yarnOfflineCache = fetchYarnDeps {
+-    yarnLock = quartoSrc + "/yarn.lock";
++    src = quartoSrc;
+     hash = "sha256-F+gqVNNhLmyrC+tJuElw7cpx5z/WLHOiYow/y86KR5c=";
    };
  
-   # sources fetched into _deps via cmake's FetchContent
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9465ef1cb5d8..a809497a65de 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -13875,9 +13875,7 @@ with pkgs;
-     backend = "wayland";
+@@ -244,41 +244,43 @@ stdenv.mkDerivation rec {
+     hash = "sha256-ispV6FJdtOELtFNIZDn1lKbwvO/iTO8mrZ8nIOs2uhs=";
    };
  
--  rstudio = callPackage ../applications/editors/rstudio {
--    jdk = jdk8;
--  };
-+  rstudio = callPackage ../applications/editors/rstudio { };
+-  preConfigure = ''
+-    # populate the directories used by cmake's FetchContent
+-    mkdir -p build/_deps
+-    cp -r "$extSrcs"/* build/_deps
+-    chmod -R u+w build/_deps
+-
+-    # set up node_modules directory inside quarto so that panmirror can be built
+-    mkdir src/gwt/lib/quarto
+-    cp -r --no-preserve=all ${quartoSrc}/* src/gwt/lib/quarto
+-    pushd src/gwt/lib/quarto
+-    yarnConfigHook
+-    popd
+-
+-    ### set up dependencies that will be copied into the result
+-    # note: only the directory names have to match upstream, the actual versions don't
+-    # note: symlinks are preserved
+-
+-    mkdir dependencies/dictionaries
+-    for dict in ${builtins.concatStringsSep " " dictionaries}; do
+-      for i in "$dict/share/hunspell/"*; do
+-        ln -s $i dependencies/dictionaries/
++  preConfigure =
++    ''
++      # populate the directories used by cmake's FetchContent
++      mkdir -p build/_deps
++      cp -r "$extSrcs"/* build/_deps
++      chmod -R u+w build/_deps
++
++      # set up node_modules directory inside quarto so that panmirror can be built
++      mkdir src/gwt/lib/quarto
++      cp -r --no-preserve=all ${quartoSrc}/* src/gwt/lib/quarto
++      pushd src/gwt/lib/quarto
++      yarnConfigHook
++      popd
++
++      ### set up dependencies that will be copied into the result
++      # note: only the directory names have to match upstream, the actual versions don't
++      # note: symlinks are preserved
++
++      mkdir dependencies/dictionaries
++      for dict in ${builtins.concatStringsSep " " dictionaries}; do
++        for i in "$dict/share/hunspell/"*; do
++          ln -s $i dependencies/dictionaries/
++        done
+       done
+-    done
  
-   rstudio-server = rstudio.override { server = true; };
+-    ln -s ${quartoWrapper} dependencies/quarto
++      ln -s ${quartoWrapper} dependencies/quarto
  
+-    # version in dependencies/common/install-mathjax
+-    ln -s ${mathJaxSrc} dependencies/mathjax-27
++      # version in dependencies/common/install-mathjax
++      ln -s ${mathJaxSrc} dependencies/mathjax-27
+ 
+-    mkdir -p dependencies/common/node
+-    # node used by cmake
+-    # version in cmake/globals.cmake (RSTUDIO_NODE_VERSION)
+-    ln -s ${nodejs} dependencies/common/node/22.13.1
++      mkdir -p dependencies/common/node
++      # node used by cmake
++      # version in cmake/globals.cmake (RSTUDIO_NODE_VERSION)
++      ln -s ${nodejs} dependencies/common/node/22.13.1
+ 
+-    ${lib.optionalString (!server) ''
++    ''
++    + lib.optionalString (!server) ''
+       pushd $npmRoot
+ 
+       substituteInPlace package.json \
+@@ -308,23 +310,22 @@ stdenv.mkDerivation rec {
+       # Work around known nan issue for electron_33 and above
+       # https://github.com/nodejs/nan/issues/978
+       substituteInPlace node_modules/nan/nan.h \
+-          --replace-fail '#include "nan_scriptorigin.h"' ""
++        --replace-fail '#include "nan_scriptorigin.h"' ""
+ 
+       # now that we patched everything, we still have to run the scripts we ignored with --ignore-scripts
+       npm rebuild
+ 
+       popd
+-    ''}
+-  '';
+-
+-  postInstall = ''
+-    mkdir -p $out/bin
++    '';
+ 
+-    ${lib.optionalString (server && stdenv.hostPlatform.isLinux) ''
++  postInstall =
++    ''
++      mkdir -p $out/bin
++    ''
++    + lib.optionalString (server && stdenv.hostPlatform.isLinux) ''
+       ln -s $out/lib/rstudio/bin/{crash-handler-proxy,postback,r-ldpath,rpostback,rserver,rserver-pam,rsession,rstudio-server} $out/bin
+-    ''}
+-
+-    ${lib.optionalString (!server && stdenv.hostPlatform.isLinux) ''
++    ''
++    + lib.optionalString (!server && stdenv.hostPlatform.isLinux) ''
+       # remove unneeded electron files, since we'll wrap the app with our own electron
+       shopt -s extglob
+       rm -r $out/lib/rstudio/!(locales|resources|resources.pak)
+@@ -335,19 +336,16 @@ stdenv.mkDerivation rec {
+         --suffix PATH : ${lib.makeBinPath [ gnumake ]}
+ 
+       ln -s $out/lib/rstudio/resources/app/bin/{diagnostics,rpostback} $out/bin
+-    ''}
+-
+-    ${lib.optionalString (server && stdenv.hostPlatform.isDarwin) ''
++    ''
++    + lib.optionalString (server && stdenv.hostPlatform.isDarwin) ''
+       ln -s $out/Applications/RStudio.app/Contents/MacOS/{crash-handler-proxy,postback,r-ldpath,rpostback,rserver,rserver-pam,rsession,rstudio-server} $out/bin
+-    ''}
+-
+-    ${lib.optionalString (!server && stdenv.hostPlatform.isDarwin) ''
++    ''
++    + lib.optionalString (!server && stdenv.hostPlatform.isDarwin) ''
+       # electron can't find its files if we use a symlink here
+       makeWrapper $out/Applications/RStudio.app/Contents/MacOS/RStudio $out/bin/rstudio
+ 
+       ln -s $out/Applications/RStudio.app/Contents/Resources/app/bin/{diagnostics,rpostback} $out/bin
+-    ''}
+-  '';
++    '';
+ 
+   passthru = {
+     inherit server;

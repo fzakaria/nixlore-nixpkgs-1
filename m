@@ -1,48 +1,69 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pngpaste: refactor package.nix and hardcode repo.
-Date: Sat, 07 Jun 2025 15:06:23 +0000
-Message-ID: <414766@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pngpaste: refactor package.nix and hardcode repo.
+Date: Sat, 07 Jun 2025 15:06:24 +0000
+Message-ID: <414766.patch.34a118f784b8@nixpkgs.nixlore.dev>
+In-Reply-To: <414766@nixpkgs.nixlore.dev>
+References: <414766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414766
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414766/commits/34a118f784b8e408046ff2369aeddfcc083f2b53
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Refactor package.nix and hardcode repo from pname and change rev -> tag, and apply nixpkgs-hammering fixes.
+pngpaste: switch to finalAttrs
 
-## Things done
+pngpaste: simplify installPhase logic
 
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Sam W <sam@wlcx.cc>
 ---
+ pkgs/by-name/pn/pngpaste/package.nix | 19 +++++++++----------
+ 1 file changed, 9 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/414766
-base-commit: 32e3db8294211e008f4ca9ee20e01d11a45861af
+diff --git a/pkgs/by-name/pn/pngpaste/package.nix b/pkgs/by-name/pn/pngpaste/package.nix
+index eb558b1bb6e8..53ef54ea5099 100644
+--- a/pkgs/by-name/pn/pngpaste/package.nix
++++ b/pkgs/by-name/pn/pngpaste/package.nix
+@@ -4,22 +4,21 @@
+   fetchFromGitHub,
+ }:
+ 
+-let
++stdenv.mkDerivation (finalAttrs: {
+   pname = "pngpaste";
+   version = "0.2.3";
+-in
+-stdenv.mkDerivation {
+-  inherit pname version;
++
+   src = fetchFromGitHub {
+     owner = "jcsalterego";
+-    repo = pname;
+-    rev = version;
++    repo = "pngpaste";
++    tag = finalAttrs.version;
+     sha256 = "uvajxSelk1Wfd5is5kmT2fzDShlufBgC0PDCeabEOSE=";
+   };
+ 
+   installPhase = ''
+-    mkdir -p $out/bin
+-    cp pngpaste $out/bin
++    runHook preInstall
++    install -Dm555 pngpaste $out/bin
++    runHook postInstall
+   '';
+ 
+   meta = {
+@@ -32,9 +31,9 @@ stdenv.mkDerivation {
+       falling back to PNG.
+     '';
+     homepage = "https://github.com/jcsalterego/pngpaste";
+-    changelog = "https://github.com/jcsalterego/pngpaste/raw/${version}/CHANGELOG.md";
++    changelog = "https://github.com/jcsalterego/pngpaste/raw/${finalAttrs.version}/CHANGELOG.md";
+     platforms = lib.platforms.darwin;
+     license = lib.licenses.bsd2;
+     maintainers = with lib.maintainers; [ samw ];
+   };
+-}
++})

@@ -1,27 +1,15 @@
-From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gradia: init at v1.4.0
+Subject: Re: btop: Doesn't properly show fractional part of memory usage of processes
 Date: Sat, 07 Jun 2025 19:46:14 +0000
-Message-ID: <414826.rc2134106960@nixpkgs.nixlore.dev>
-In-Reply-To: <414826.rc2134103378@nixpkgs.nixlore.dev>
-References: <414826@nixpkgs.nixlore.dev> <414826.rc2134103378@nixpkgs.nixlore.dev>
+Message-ID: <414830.c2952934320@nixpkgs.nixlore.dev>
+In-Reply-To: <414830@nixpkgs.nixlore.dev>
+References: <414830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414826#discussion_r2134106960
-X-GitHub-Login: Henry-Hiles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/414830#issuecomment-2952934320
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gr/gradia/package.nix b/pkgs/by-name/gr/gradia/package.nix
-> @@ -0,0 +1,64 @@
-> [...]
-> +  buildInputs = [
-> +    glib
-> +    gtk4
-> +    libadwaita
-> +    libportal
-> +  ];
-> +
-> +  passthru.updateScript = nix-update-script { };
-
-Update script works as is :)
+Not able to reproduce with my local install, or `nix run nixpkgs#btop`

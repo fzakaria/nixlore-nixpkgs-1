@@ -1,13 +1,13 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] libx{dmcp,au,cb,11,ext}: refactor and move to pkgs/by-name from xorg namespace
-Date: Sat, 07 Jun 2025 10:37:07 +0000
-Message-ID: <402103.rc2133727187@nixpkgs.nixlore.dev>
-In-Reply-To: <402103.patch.34f8d0118fd9@nixpkgs.nixlore.dev>
-References: <402103@nixpkgs.nixlore.dev> <402103.patch.34f8d0118fd9@nixpkgs.nixlore.dev>
+Date: Sat, 07 Jun 2025 16:14:27 +0000
+Message-ID: <402103.rc2133968589@nixpkgs.nixlore.dev>
+In-Reply-To: <402103.rc2133727187@nixpkgs.nixlore.dev>
+References: <402103@nixpkgs.nixlore.dev> <402103.rc2133727187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402103#discussion_r2133727187
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402103#discussion_r2133968589
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    buildPackages.stdenv.cc
 > +  ] ++ lib.optional stdenv.hostPlatform.isStatic (buildPackages.stdenv.cc.libc.static or null);
 
-This seems odd to me, because we're checking the host platform but then adding inputs for the build platform. I know it was previously xorg.buildPackages.stdenv, so maybe buildPackages.stdenv is something else? Have you tried a static build? I'd expect it to be 
+Wouldn't `depsBuildBuild` have to come from `pkgsBuildBuild` and not `buildPackages` which according to the nixpkgs-manual is an alias to `pkgsBuildHost`?
 
-```suggestion
-  ] ++ lib.optional stdenv.hostPlatform.isStatic (stdenv.cc.libc.static or null);
-```
+https://nixos.org/manual/nixpkgs/unstable/#ssec-cross-dependency-implementation

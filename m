@@ -1,34 +1,40 @@
-From: "eljamm" <fedi.jamoussi@protonmail.ch>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] doc/rl-2505: add GNU Taler entry
-Date: Sat, 07 Jun 2025 21:07:59 +0000
-Message-ID: <414844.patch.23b73f36c686@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] mapproxy: 4.1.1 -> 4.1.2
+Date: Sat, 07 Jun 2025 21:08:00 +0000
+Message-ID: <414844.patch.587478e09ec9@nixpkgs.nixlore.dev>
 In-Reply-To: <414844@nixpkgs.nixlore.dev>
 References: <414844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414844/commits/23b73f36c6868277768b198a0ccf1efa0f871ed8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414844/commits/587478e09ec9311bb2ba7fbb8ef5e03278c37847
 X-GitHub-Login: skeet70
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit db0b526f9698cb7db9852b73d949bb63f22c8edd)
+(cherry picked from commit 198bdbc88819d2d5f8e8fde923ce2ec6b5f09b17)
 ---
- doc/release-notes/rl-2505.section.md | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/by-name/ma/mapproxy/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/doc/release-notes/rl-2505.section.md b/doc/release-notes/rl-2505.section.md
-index 8a395089426d..73bfea0370de 100644
---- a/doc/release-notes/rl-2505.section.md
-+++ b/doc/release-notes/rl-2505.section.md
-@@ -28,6 +28,10 @@
-   - Applications linked against different Mesa versions than installed on the system should now work correctly going forward (however, applications against older Mesa, e.g. from Nixpkgs releases before 25.05, remain broken)
-   - Packages that used to depend on Mesa for libgbm or libdri should use `libgbm` or `dri-pkgconfig-stub` as inputs, respectively
+diff --git a/pkgs/by-name/ma/mapproxy/package.nix b/pkgs/by-name/ma/mapproxy/package.nix
+index 1afe2d500365..c59573b4bb09 100644
+--- a/pkgs/by-name/ma/mapproxy/package.nix
++++ b/pkgs/by-name/ma/mapproxy/package.nix
+@@ -7,14 +7,14 @@
  
-+- GNU Taler has been updated to version 1.0.
-+  This marks a significant milestone as the GNU Taler payment system is now available in Swiss Francs for individuals and businesses in Switzerland.
-+  For more details, see the [upstream release notes](https://www.taler.net/en/news/2025-01.html).
-+
- - OpenSSH has been updated from 9.9p2 to 10.0p2, dropping support for DSA keys and adding a new `ssh-auth` binary to handle user authentication in a different address space from unauthenticated sessions. See the [full changelog](https://www.openwall.com/lists/oss-security/2025/04/09/1) for more details.
+ python3Packages.buildPythonApplication rec {
+   pname = "mapproxy";
+-  version = "4.1.1";
++  version = "4.1.2";
+   disabled = python3Packages.pythonOlder "3.8";
  
- - Emacs has been updated to 30.1.
+   src = fetchFromGitHub {
+     owner = "mapproxy";
+     repo = "mapproxy";
+     tag = version;
+-    hash = "sha256-rsravNSmvx1/291VvfRm0Yx1eg32UJd+egeG4S2SNnk=";
++    hash = "sha256-sh0kViv1Ax/2YPL2ON+X03d5Moa2oPWhb4Rp6Ni5AAY=";
+   };
+ 
+   prePatch = ''

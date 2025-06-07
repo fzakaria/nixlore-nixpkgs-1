@@ -1,52 +1,84 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "Freed-Wu" <Freed-Wu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zed-editor: 0.188.3 -> 0.189.5
-Date: Sat, 07 Jun 2025 18:17:07 +0000
-Message-ID: <414810.patch.9e783da4169c@nixpkgs.nixlore.dev>
-In-Reply-To: <414810@nixpkgs.nixlore.dev>
-References: <414810@nixpkgs.nixlore.dev>
+Subject: neocmakelsp: miss dependency cmake
+Date: Sat, 07 Jun 2025 18:21:53 +0000
+Message-ID: <414811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414810/commits/9e783da4169c27243a2234a459f25583273a52f6
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/414811
+X-GitHub-Login: Freed-Wu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/zed-industries/zed/compare/refs/tags/v0.188.3...v0.189.5
+### Nixpkgs version
 
-Changelog: https://github.com/zed-industries/zed/releases/tag/v0.189.5
+- Unstable (25.11)
+
+### Describe the bug
+
+https://github.com/neocmakelsp/neocmakelsp/discussions/167
+
+neocmakelsp depends on cmake.
+
+### Steps to reproduce
+
+Just install neocmakelsp, don't install cmake. then edit a cmake file, you can see completion, hover, ... will not work.
+
+if cmake cannot be found by neocmakelsp, its feature cannot work.
+So perhaps it should create a shell wrapper to let neocmakelsp can have a `$PATH` contains cmake.
+
+### Expected behaviour
+
+Can work
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.15.0, NixOS, 25.11 (Xantusia), 25.11pre808478.910796cabe43`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.3`
+ - channels(wzy): `"json-c-0.16, librime-1.8.5"`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/store/vjlm88100jbf6glw52c3czcs8dzfz480-nixos/nixos`
+
+
+
+### Notify maintainers
+
+@rewine @multivac61
+
 ---
- pkgs/by-name/ze/zed-editor/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ze/zed-editor/package.nix b/pkgs/by-name/ze/zed-editor/package.nix
-index 1730a70423c0..9a0787af7f57 100644
---- a/pkgs/by-name/ze/zed-editor/package.nix
-+++ b/pkgs/by-name/ze/zed-editor/package.nix
-@@ -99,7 +99,7 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "zed-editor";
--  version = "0.188.3";
-+  version = "0.189.5";
- 
-   outputs =
-     [ "out" ]
-@@ -111,7 +111,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "zed-industries";
-     repo = "zed";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ZyKFzb6/kVw/uLTmhnyrwmgyTHTwgu/WbOga409eZvg=";
-+    hash = "sha256-d1d3WgUVamrYWVosljQiEPZGNNDldtM1YwZhxseX4+w=";
-   };
- 
-   patches = [
-@@ -138,7 +138,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     '';
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-0Nwdw20YdezGvUCkFw6ZV55qsebIhtnIoPoHd4tgIyA=";
-+  cargoHash = "sha256-YhdwCNTbBphWugguoWQqrGf2fRB5Jv40MElW6hbcxtk=";
- 
-   nativeBuildInputs =
-     [
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/414811

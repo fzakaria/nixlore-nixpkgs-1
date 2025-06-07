@@ -1,15 +1,23 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "mfocko" <mfocko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/kanidm: Fix bind paths
-Date: Fri, 06 Jun 2025 12:35:49 +0000
-Message-ID: <409310.merged.1749213349@nixpkgs.nixlore.dev>
-In-Reply-To: <409310@nixpkgs.nixlore.dev>
-References: <409310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lima: 1.0.7 -> 1.1.1
+Date: Sat, 07 Jun 2025 08:49:15 +0000
+Message-ID: <409399.rc2133659003@nixpkgs.nixlore.dev>
+In-Reply-To: <409399.rc2100715385@nixpkgs.nixlore.dev>
+References: <409399@nixpkgs.nixlore.dev> <409399.rc2100715385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409310
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409399#discussion_r2133659003
+X-GitHub-Login: mfocko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a4ff0e3c64846abea89662bfbacf037ef4b34207.
+> diff --git a/pkgs/applications/virtualization/lima/default.nix b/pkgs/applications/virtualization/lima/default.nix
+> @@ -14,16 +14,16 @@
+>  
+>  buildGoModule rec {
+>    pname = "lima";
+> -  version = "1.0.7";
+> +  version = "1.1.0";
+
+If I get it right, the update (and thus PR) is blocked on splitting the `additional-guestagents`?

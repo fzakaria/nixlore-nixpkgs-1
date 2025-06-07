@@ -1,49 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.python-bsblan: 1.2.2 -> 2.1.0
-Date: Sat, 07 Jun 2025 19:17:45 +0000
-Message-ID: <414828.patch.69cc10fe0c1c@nixpkgs.nixlore.dev>
-In-Reply-To: <414828@nixpkgs.nixlore.dev>
-References: <414828@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] asdf_2_26: fix build
+Date: Sat, 07 Jun 2025 19:21:09 +0000
+Message-ID: <414829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414828/commits/69cc10fe0c1cc1396b5260f3612a345069729ce7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414829
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/python-bsblan/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This was introduced in https://github.com/NixOS/nixpkgs/commit/623a46965380ac6c04a418e03d891e47e19361b9 but this version doesn't have the file.
 
-diff --git a/pkgs/development/python-modules/python-bsblan/default.nix b/pkgs/development/python-modules/python-bsblan/default.nix
-index 53967ac7a55d..a69e49c94890 100644
---- a/pkgs/development/python-modules/python-bsblan/default.nix
-+++ b/pkgs/development/python-modules/python-bsblan/default.nix
-@@ -20,7 +20,7 @@
- 
- buildPythonPackage rec {
-   pname = "python-bsblan";
--  version = "1.2.2";
-+  version = "2.1.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.12";
-@@ -29,7 +29,7 @@ buildPythonPackage rec {
-     owner = "liudger";
-     repo = "python-bsblan";
-     tag = "v${version}";
--    hash = "sha256-qzQP77bfV21g7DIdZfJCyv9FN/U6aQk9wWV9xPZFolk=";
-+    hash = "sha256-HaB1ypC2IkSEnM5Ek583CFvwWt1nm1gWUdoh5MH09YQ=";
-   };
- 
-   postPatch = ''
-@@ -65,7 +65,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Module to control and monitor an BSBLan device programmatically";
-     homepage = "https://github.com/liudger/python-bsblan";
--    changelog = "https://github.com/liudger/python-bsblan/releases/tag/v${version}";
-+    changelog = "https://github.com/liudger/python-bsblan/releases/tag/${src.tag}";
-     license = licenses.mit;
-     maintainers = with maintainers; [ fab ];
-   };
+Thus it causes the build to fail with
+```
+ERROR: noBrokenSymlinks: the symlink /nix/store/16m0sgcg5rgca71g4ikq7fq4d25j9n8p-asdf-2.26/lib/common-lisp/uiop points to a missing target: /nix/store/16m0sgcg5rgca71g4ikq7fq4d25j9n8p-asdf-2.26/lib/common-lisp/asdf/uiop
+ERROR: noBrokenSymlinks: found 1 dangling symlinks, 0 reflexive symlinks and 0 unreadable symlinks
+```
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/414829
+base-commit: 637d900e333c7d2c95274a059459f5b4bcb6accd

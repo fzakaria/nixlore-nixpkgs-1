@@ -1,17 +1,28 @@
 From: "kilyanni" <kilyanni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kopia-ui: 0.20.0 -> 0.20.1
-Date: Sat, 07 Jun 2025 11:47:30 +0000
-Message-ID: <414529.r2907301890@nixpkgs.nixlore.dev>
-In-Reply-To: <414529@nixpkgs.nixlore.dev>
-References: <414529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kopia: 0.19.0 -> 0.20.1
+Date: Sat, 07 Jun 2025 11:52:04 +0000
+Message-ID: <414524.c2952394848@nixpkgs.nixlore.dev>
+In-Reply-To: <414524@nixpkgs.nixlore.dev>
+References: <414524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414529#pullrequestreview-2907301890
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414524#issuecomment-2952394848
 X-GitHub-Login: kilyanni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: kilyanni <kilyanni@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 414524`
+Commit: `a01df6c4372a476af4e0d52c635638b68d12ae52`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- kopia
+- kopia-ui

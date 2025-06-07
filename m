@@ -1,15 +1,15 @@
-From: "farahfinn" <farahfinn@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS 24.11 Plasma6 ISO is broken
-Date: Tue, 03 Jun 2025 03:14:27 +0000
-Message-ID: <363797.c2933236267@nixpkgs.nixlore.dev>
-In-Reply-To: <363797@nixpkgs.nixlore.dev>
-References: <363797@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Newelle
+Date: Sat, 07 Jun 2025 02:27:36 +0000
+Message-ID: <363990.closed.1749263256@nixpkgs.nixlore.dev>
+In-Reply-To: <363990@nixpkgs.nixlore.dev>
+References: <363990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/363797#issuecomment-2933236267
-X-GitHub-Login: farahfinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/363990
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like the issue is not fixed yet. I'm running the latest unstable version of nixos and kde plasma 6
+Closed.

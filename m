@@ -1,15 +1,15 @@
-From: "schonfinkel" <schonfinkel@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.omnigres: 0-unstable-2025-05-16 -> pg_yregress/v0.3.0-unstable-2025-06-03
-Date: Sat, 07 Jun 2025 01:01:20 +0000
-Message-ID: <410685.closed.1749258080@nixpkgs.nixlore.dev>
-In-Reply-To: <410685@nixpkgs.nixlore.dev>
-References: <410685@nixpkgs.nixlore.dev>
+Subject: Re: miniaudio: unexported header.
+Date: Sat, 07 Jun 2025 07:00:23 +0000
+Message-ID: <410998.closed.1749279623@nixpkgs.nixlore.dev>
+In-Reply-To: <410998@nixpkgs.nixlore.dev>
+References: <410998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410685
-X-GitHub-Login: schonfinkel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/410998
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.

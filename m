@@ -1,70 +1,15 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/version: validate system.stateVersion
-Date: Sat, 10 May 2025 18:37:40 +0000
-Message-ID: <351158.rc2083264921@nixpkgs.nixlore.dev>
-In-Reply-To: <351158.rc2083264167@nixpkgs.nixlore.dev>
-References: <351158@nixpkgs.nixlore.dev> <351158.rc2083264167@nixpkgs.nixlore.dev>
+Subject: Re: Package request: freedv (prerelease)
+Date: Sat, 07 Jun 2025 17:57:08 +0000
+Message-ID: <351264.c2952813200@nixpkgs.nixlore.dev>
+In-Reply-To: <351264@nixpkgs.nixlore.dev>
+References: <351264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351158#discussion_r2083264921
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/351264#issuecomment-2952813200
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/misc/version.nix b/nixos/modules/misc/version.nix
-> @@ -65,6 +65,108 @@ let
-> [...]
-> +      # find the versioning pattern that applies by looking for the first
-> +      # major version newer than `majorVersion`, and picking the previous pattern
-> +      patternIndex = lib.lists.findFirstIndex (
-> +        { fromMajor, ... }: fromMajor > majorVersion
-> +      ) (lib.length versionPatterns) versionPatterns;
-> +
-> +      validMinorVersions =
-> +        if patternIndex == 0 then [ ] else (lib.elemAt versionPatterns (patternIndex - 1)).minor;
-
-Better, taking the union of regular and irregular releases makes (at least to me) the irregularity of `17.10` and `21.03` more obvious:
-```suggestion
-      irregularMinorVersions = {
-        "13" = [
-          "07"
-          "09"
-          "10"
-        ];
-        "14" = [
-          "02"
-          "04"
-          "10"
-          "11"
-          "12"
-        ];
-        "15" = [
-          "04"
-          "05"
-          "06"
-          "07"
-          "08"
-          "09"
-        ];
-        "17" = [ "10" ];
-        "21" = [ "03" ];
-      };
-
-      validMinorVersions =
-        (irregularMinorVersions.${lib.head parts} or [ ])
-        ++ (
-          if majorVersion >= 21 then
-            [
-              "05"
-              "11"
-            ]
-          else if majorVersion >= 16 then
-            [
-              "03"
-              "09"
-            ]
-          else
-            [ ]
-        );
-```
+Closing this in favour of #414805, now that version 2.0.0 has been released.

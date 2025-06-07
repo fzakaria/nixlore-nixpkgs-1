@@ -1,107 +1,48 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "averyvigolo" <averyvigolo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hdf5-blosc: 1.0.0 -> 1.0.1
-Date: Sat, 07 Jun 2025 17:02:05 +0000
-Message-ID: <414791.c2952755484@nixpkgs.nixlore.dev>
-In-Reply-To: <414791@nixpkgs.nixlore.dev>
-References: <414791@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pihole-web: 6.1 -> 6.2.1
+Date: Sat, 07 Jun 2025 17:04:36 +0000
+Message-ID: <414792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414791#issuecomment-2952755484
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414792
+X-GitHub-Login: averyvigolo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result for [#414791](https://github.com/NixOS/nixpkgs/pull/414791)
+And add homepage & changelog as requested by @dotlambda
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 414791 `
-
-Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/15509858750
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-414791-x86_64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
-  ' \
-  /nix/store/vzwbj6gndnfrk9v11wx1z8p6bya1l5g8-hdf5-blosc-1.0.1 \
-  /nix/store/adydjaxjwcymi859bw1klzvyyhz12c4j-hdf5-blosc-1.0.1-dev \
-  /nix/store/kvd60ajys7qm333fbqjas7jf8yvabg69-hdf5-blosc-1.0.1-plugin
-```
-- `aarch64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-414791-aarch64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
-  ' \
-  /nix/store/mmkilsihlkp0l330gv9j9zgpgs2m89wh-hdf5-blosc-1.0.1 \
-  /nix/store/wgmyqfbds2yahi4gsnsha4j02hdn2d28-hdf5-blosc-1.0.1-dev \
-  /nix/store/dabqbx2qc7zir219aczh9437mb8rsjl4-hdf5-blosc-1.0.1-plugin
-```
-- `x86_64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-414791-x86_64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
-  ' \
-  /nix/store/3597zs1wrdpgslccn5ynd1pnbizplq5g-hdf5-blosc-1.0.1 \
-  /nix/store/vf787kvwwiwyv2kl10kkk45p68y0mazh-hdf5-blosc-1.0.1-dev \
-  /nix/store/n26x62kpspa0v55lfgb1b02jjg3p04zg-hdf5-blosc-1.0.1-plugin
-```
-- `aarch64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-414791-aarch64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
-  ' \
-  /nix/store/d1qydyari350q0fg34wlfvlddjqc2hyx-hdf5-blosc-1.0.1 \
-  /nix/store/fcqs4ml27zhpiqahpnxx4x48dfjqd27i-hdf5-blosc-1.0.1-dev \
-  /nix/store/q0rii71ppxdymrpxhr5wl0wdzl7hpzna-hdf5-blosc-1.0.1-plugin
-```
----
-### `x86_64-linux` (sandbox = true)
-
-  :white_check_mark: 3 packages built:
-
-- hdf5-blosc
-- hdf5-blosc.dev
-- hdf5-blosc.plugin
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `aarch64-linux` (sandbox = true)
 
-  :white_check_mark: 3 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- hdf5-blosc
-- hdf5-blosc.dev
-- hdf5-blosc.plugin
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 3 packages built:
-
-- hdf5-blosc
-- hdf5-blosc.dev
-- hdf5-blosc.plugin
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 3 packages built:
-
-- hdf5-blosc
-- hdf5-blosc.dev
-- hdf5-blosc.plugin
+GitHub: https://github.com/NixOS/nixpkgs/pull/414792
+base-commit: 9dd76978b846b1ffb420ef254a746aee98d13ceb

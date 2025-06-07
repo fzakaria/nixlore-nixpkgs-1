@@ -1,48 +1,100 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "aleksana" <me@aleksana.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gtkdialog: 0.8.3 -> 0.8.5e
-Date: Sat, 07 Jun 2025 08:11:01 +0000
-Message-ID: <414676@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gtkdialog: 0.8.3 -> 0.8.5e
+Date: Sat, 07 Jun 2025 08:11:02 +0000
+Message-ID: <414676.patch.ad5cb190a1ca@nixpkgs.nixlore.dev>
+In-Reply-To: <414676@nixpkgs.nixlore.dev>
+References: <414676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414676
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414676/commits/ad5cb190a1cad7456e2b027c6047fc8477285a60
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Supersedes https://github.com/NixOS/nixpkgs/pull/398551
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/gt/gtkdialog/package.nix | 60 +++++++++++++++++----------
+ 1 file changed, 39 insertions(+), 21 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/414676
-base-commit: a6dc557dac385657b0df13e99cb14bcdf68b0e5a
+diff --git a/pkgs/by-name/gt/gtkdialog/package.nix b/pkgs/by-name/gt/gtkdialog/package.nix
+index 4de4f9929fb9..95be71d2f6e0 100644
+--- a/pkgs/by-name/gt/gtkdialog/package.nix
++++ b/pkgs/by-name/gt/gtkdialog/package.nix
+@@ -1,38 +1,56 @@
+ {
+   lib,
+   stdenv,
+-  fetchurl,
+-  fetchpatch,
+-  gtk2,
++  fetchFromGitHub,
++  bison,
++  flex,
++  gtk3,
++  gtk-layer-shell,
++  meson,
++  ninja,
+   pkg-config,
++  vte,
++  wrapGAppsHook3,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "gtkdialog";
+-  version = "0.8.3";
++  version = "0.8.5e";
+ 
+-  src = fetchurl {
+-    url = "https://storage.googleapis.com/google-code-archive-downloads/v2/code.google.com/${pname}/${pname}-${version}.tar.gz";
+-    sha256 = "ff89d2d7f1e6488e5df5f895716ac1d4198c2467a2a5dc1f51ab408a2faec38e";
++  src = fetchFromGitHub {
++    owner = "puppylinux-woof-CE";
++    repo = "gtkdialog";
++    tag = finalAttrs.version;
++    hash = "sha256-VaKyR7KJOAHzZ3YrTVDN7DssRNQeWhZExiY79eEZNP4=";
+   };
+-  patches = [
+-    # Pull Gentoo patch for -fno-common toolchain fix.
+-    (fetchpatch {
+-      name = "fno-common.patch";
+-      url = "https://gitweb.gentoo.org/repo/gentoo.git/plain/x11-misc/gtkdialog/files/gtkdialog-0.8.3-fno-common.patch?id=98692e4c4ad494b88c4902ca1ab3e6541190bbe8";
+-      sha256 = "1mh01krzpfy7lbbqx3xm71xsiqqgg67w4snv794wspfqkk2hicvz";
+-    })
++
++  nativeBuildInputs = [
++    bison
++    flex
++    meson
++    ninja
++    pkg-config
++    wrapGAppsHook3
++  ];
++
++  buildInputs = [
++    gtk3
++    gtk-layer-shell
++    vte
+   ];
+ 
+-  nativeBuildInputs = [ pkg-config ];
+-  buildInputs = [ gtk2 ];
++  mesonFlags = [ (lib.mesonBool "docs" true) ];
++
++  # make it a little bit easier to run examples
++  postInstall = ''
++    find $out/share/doc/examples -type f -exec sed -i "s|GTKDIALOG=gtkdialog|GTKDIALOG=$out/bin/gtkdialog|g" {} +
++  '';
+ 
+   meta = {
+-    homepage = "https://code.google.com/archive/p/gtkdialog/";
+-    # community links: http://murga-linux.com/puppy/viewtopic.php?t=111923 -> https://github.com/01micko/gtkdialog
++    homepage = "https://github.com/puppylinux-woof-CE/gtkdialog";
+     description = "Small utility for fast and easy GUI building from many scripted and compiled languages";
+     mainProgram = "gtkdialog";
+     license = lib.licenses.gpl2Plus;
+-    platforms = lib.platforms.linux;
++    platforms = lib.platforms.unix;
+   };
+-}
++})

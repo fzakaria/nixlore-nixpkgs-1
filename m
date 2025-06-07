@@ -1,15 +1,27 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] claude-code: 1.0.11 -> 1.0.17
-Date: Sat, 07 Jun 2025 05:57:55 +0000
-Message-ID: <414599.c2951912692@nixpkgs.nixlore.dev>
-In-Reply-To: <414599@nixpkgs.nixlore.dev>
-References: <414599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/drupal: bugfix postInstall hook and options
+Date: Sat, 07 Jun 2025 05:59:40 +0000
+Message-ID: <414592.rc2133434652@nixpkgs.nixlore.dev>
+In-Reply-To: <414592.patch.51e0229d2dda@nixpkgs.nixlore.dev>
+References: <414592@nixpkgs.nixlore.dev> <414592.patch.51e0229d2dda@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414599#issuecomment-2951912692
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414592#discussion_r2133434652
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you and congratulations for your first PR!
+> diff --git a/nixos/modules/services/web-apps/drupal.nix b/nixos/modules/services/web-apps/drupal.nix
+> @@ -76,29 +76,29 @@ let
+> [...]
+>          };
+> 
+>          stateDir = mkOption {
+>            type = types.path;
+>            default = "/var/lib/drupal/${name}";
+>            defaultText = "/var/lib/drupal/<name>";
+> -          description = "The location of the Drupal site state directory.";
+> +          description = "The location of the Drupal site state directory. Stores files that developers can edit and interact with.";
+
+This description feels really weird. Why would we need to edit or interact with these files ?

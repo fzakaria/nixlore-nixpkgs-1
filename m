@@ -1,19 +1,19 @@
-From: "k0ral" <k0ral@users.noreply.github.com>
+From: "bertof" <bertof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] home-assistant-custom-components.ntfy: 1.2.0-pre.2 -> 1.2.0
-Date: Sat, 07 Jun 2025 21:10:35 +0000
-Message-ID: <414536.c2953040905@nixpkgs.nixlore.dev>
-In-Reply-To: <414536@nixpkgs.nixlore.dev>
-References: <414536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] onedrive: 2.5.5 -> 2.5.6
+Date: Sat, 07 Jun 2025 21:15:57 +0000
+Message-ID: <414545.r2907783782@nixpkgs.nixlore.dev>
+In-Reply-To: <414545@nixpkgs.nixlore.dev>
+References: <414545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414536#issuecomment-2953040905
-X-GitHub-Login: k0ral
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414545#pullrequestreview-2907783782
+X-GitHub-Login: bertof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good to me :+1: .
+Approved.
 
-> Are you still maintaining this package?
+Looks good to me
 
-I'm still willing to, when time permits.
+Reviewed-by: bertof <bertof@users.noreply.github.com>

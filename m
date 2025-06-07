@@ -1,27 +1,17 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_lazpaint:_7.2.2-unstable-2024-01-23_=E2=86=92_7?= =?utf-8?q?.3?=
-Date: Sat, 07 Jun 2025 14:27:42 +0000
-Message-ID: <412180.rc2133863599@nixpkgs.nixlore.dev>
-In-Reply-To: <412180.rc2131482164@nixpkgs.nixlore.dev>
-References: <412180@nixpkgs.nixlore.dev> <412180.rc2131482164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] flutter332: 3.32.0 -> 3.32.2
+Date: Sat, 07 Jun 2025 18:45:13 +0000
+Message-ID: <412226.c2952868434@nixpkgs.nixlore.dev>
+In-Reply-To: <412226@nixpkgs.nixlore.dev>
+References: <412226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412180#discussion_r2133863599
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412226#issuecomment-2952868434
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/la/lazpaint/package.nix b/pkgs/by-name/la/lazpaint/package.nix
-> @@ -14,25 +14,25 @@ let
-> [...]
->    bgracontrols = fetchFromGitHub {
->      owner = "bgrabitmap";
->      repo = "bgracontrols";
-> -    rev = "v8.0";
-> -    hash = "sha256-5L05eGVN+xncd0/0XLFN6EL2ux4aAOsiU0BMoy0dKgg=";
-> +    tag = "v9.0.2";
-> +    hash = "sha256-HqX9n4VpOyMwTz3fTweTTqzW+jA2BU62mm/X7Iwjd/8=";
->    };
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-OK, done
+https://discourse.nixos.org/t/asking-for-advice-building-a-flutter332-application/65339/1

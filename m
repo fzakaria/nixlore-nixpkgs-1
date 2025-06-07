@@ -1,20 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] uudeview: 0.5.20 -> 0.5.20-unstable-2025-03-20, update repo, fixes build
-Date: Sat, 07 Jun 2025 06:04:19 +0000
-Message-ID: <414659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xed: 2024.02.22 -> 2025.03.02
+Date: Sat, 07 Jun 2025 06:04:20 +0000
+Message-ID: <414637.rc2133439625@nixpkgs.nixlore.dev>
+In-Reply-To: <414637.patch.10606ff13f72@nixpkgs.nixlore.dev>
+References: <414637@nixpkgs.nixlore.dev> <414637.patch.10606ff13f72@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414659
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414637#discussion_r2133439625
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #411084.
+> diff --git a/pkgs/by-name/xe/xed/package.nix b/pkgs/by-name/xe/xed/package.nix
+> @@ -4,56 +4,92 @@
+> [...]
+> +
+> +    runHook postCheck
+> +  '';
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +
+> +    installBin obj/wkit/examples/obj/xed
 
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/414659
-base-commit: 8217c6edf391991f07ecacf3d31ba6eb01d733b1
+installBin ? TIL!

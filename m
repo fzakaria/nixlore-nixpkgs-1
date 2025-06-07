@@ -1,34 +1,15 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: "skeet70" <skeet70@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] ci/codeowners-validator: fix typo in comment
-Date: Sat, 07 Jun 2025 21:08:07 +0000
-Message-ID: <414844.patch.5891d3e457c1@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_065/100]_[Backport_release-25.05]_ci/codeowners-validato?= =?utf-8?q?r:_fix_typo_in_comment=E2=80=A6?=
+Date: Sat, 07 Jun 2025 21:08:08 +0000
+Message-ID: <414844.patch.98a9ede80ed2@nixpkgs.nixlore.dev>
 In-Reply-To: <414844@nixpkgs.nixlore.dev>
 References: <414844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414844/commits/5891d3e457c1baf119f178bdd9af6bb39657720f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414844/commits/98a9ede80ed2fa9c6db7c5d631dde3d36810cf77
 X-GitHub-Login: skeet70
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-split of from https://github.com/NixOS/nixpkgs/pull/413240 to avoid backporting that PR
-
-(cherry picked from commit c106a5bc279406a70b74c064549e785ca51c13b1)
----
- ci/codeowners-validator/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/ci/codeowners-validator/default.nix b/ci/codeowners-validator/default.nix
-index 5c2d5335c35e..76638c6ac116 100644
---- a/ci/codeowners-validator/default.nix
-+++ b/ci/codeowners-validator/default.nix
-@@ -20,7 +20,7 @@ buildGoModule {
-     })
-     # Undoes part of the above PR: We don't want to require write access
-     # to the repository, that's only needed for GitHub's native CODEOWNERS.
--    # Furthermore, it removes an unneccessary check from the code
-+    # Furthermore, it removes an unnecessary check from the code
-     # that breaks tokens generated for GitHub Apps.
-     ./permissions.patch
-     # Allows setting a custom CODEOWNERS path using the OWNERS_FILE env var
+[nixlore: commit 98a9ede80ed2fa9c6db7c5d631dde3d36810cf77 is a merge and has no patch of its own.]

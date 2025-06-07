@@ -1,40 +1,44 @@
 From: "Sizhe Zhao" <prc.zhao@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/35] nixosTests.ceph-single-node: handleTest -> runTest
-Date: Sat, 07 Jun 2025 10:24:56 +0000
-Message-ID: <414711.patch.9206b0adec59@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/35] nixosTests.ceph-single-node-bluestore: handleTest -> runTest
+Date: Sat, 07 Jun 2025 10:24:57 +0000
+Message-ID: <414711.patch.644443d59a71@nixpkgs.nixlore.dev>
 In-Reply-To: <414711@nixpkgs.nixlore.dev>
 References: <414711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414711/commits/9206b0adec594ea5a382d757c3756d475bdabff9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414711/commits/644443d59a7167b18963fa8a28e16b435fee7b8a
 X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/all-tests.nix        |   2 +-
- nixos/tests/ceph-single-node.nix | 472 +++++++++++++++----------------
- 2 files changed, 234 insertions(+), 240 deletions(-)
+ nixos/tests/all-tests.nix                  |   4 +-
+ nixos/tests/ceph-single-node-bluestore.nix | 444 ++++++++++-----------
+ 2 files changed, 221 insertions(+), 227 deletions(-)
 
 diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 3fdb0db728c0..8387462e5786 100644
+index 8387462e5786..ba7cafd2bdd5 100644
 --- a/nixos/tests/all-tests.nix
 +++ b/nixos/tests/all-tests.nix
-@@ -296,7 +296,7 @@ in
-   };
+@@ -297,10 +297,10 @@ in
    centrifugo = runTest ./centrifugo.nix;
    ceph-multi-node = runTestOn [ "aarch64-linux" "x86_64-linux" ] ./ceph-multi-node.nix;
--  ceph-single-node = handleTestOn [ "aarch64-linux" "x86_64-linux" ] ./ceph-single-node.nix { };
-+  ceph-single-node = runTestOn [ "aarch64-linux" "x86_64-linux" ] ./ceph-single-node.nix;
-   ceph-single-node-bluestore = handleTestOn [
+   ceph-single-node = runTestOn [ "aarch64-linux" "x86_64-linux" ] ./ceph-single-node.nix;
+-  ceph-single-node-bluestore = handleTestOn [
++  ceph-single-node-bluestore = runTestOn [
      "aarch64-linux"
      "x86_64-linux"
-diff --git a/nixos/tests/ceph-single-node.nix b/nixos/tests/ceph-single-node.nix
-index de926d4729f6..b83eeaaed66c 100644
---- a/nixos/tests/ceph-single-node.nix
-+++ b/nixos/tests/ceph-single-node.nix
-@@ -1,250 +1,244 @@
+-  ] ./ceph-single-node-bluestore.nix { };
++  ] ./ceph-single-node-bluestore.nix;
+   ceph-single-node-bluestore-dmcrypt = handleTestOn [
+     "aarch64-linux"
+     "x86_64-linux"
+diff --git a/nixos/tests/ceph-single-node-bluestore.nix b/nixos/tests/ceph-single-node-bluestore.nix
+index 3fcc65feaa8c..6665a586e8a8 100644
+--- a/nixos/tests/ceph-single-node-bluestore.nix
++++ b/nixos/tests/ceph-single-node-bluestore.nix
+@@ -1,236 +1,230 @@
 -import ./make-test-python.nix (
 -  { pkgs, lib, ... }:
 -
@@ -160,7 +164,14 @@ index de926d4729f6..b83eeaaed66c 100644
 -          address = cfg.monA.ip;
 -          prefixLength = 24;
 -        }
--      ];
++      networking = networkConfig;
++
++      environment.systemPackages = with pkgs; [
++        bash
++        sudo
++        ceph
++        xfsprogs
+       ];
 -    };
 -    cephConfigMonA = generateCephConfig {
 -      daemonConfig = {
@@ -182,7 +193,6 @@ index de926d4729f6..b83eeaaed66c 100644
 -        };
 -      };
 -    };
-+      networking = networkConfig;
  
 -    # Following deployment is based on the manual deployment described here:
 -    # https://docs.ceph.com/docs/master/install/manual-deployment/
@@ -224,15 +234,15 @@ index de926d4729f6..b83eeaaed66c 100644
 -
 -        # Bootstrap OSDs
 -        monA.succeed(
--            "mkfs.xfs /dev/vdb",
--            "mkfs.xfs /dev/vdc",
--            "mkfs.xfs /dev/vdd",
 -            "mkdir -p /var/lib/ceph/osd/ceph-${cfg.osd0.name}",
--            "mount /dev/vdb /var/lib/ceph/osd/ceph-${cfg.osd0.name}",
+-            "echo bluestore > /var/lib/ceph/osd/ceph-${cfg.osd0.name}/type",
+-            "ln -sf /dev/vdb /var/lib/ceph/osd/ceph-${cfg.osd0.name}/block",
 -            "mkdir -p /var/lib/ceph/osd/ceph-${cfg.osd1.name}",
--            "mount /dev/vdc /var/lib/ceph/osd/ceph-${cfg.osd1.name}",
+-            "echo bluestore > /var/lib/ceph/osd/ceph-${cfg.osd1.name}/type",
+-            "ln -sf /dev/vdc /var/lib/ceph/osd/ceph-${cfg.osd1.name}/block",
 -            "mkdir -p /var/lib/ceph/osd/ceph-${cfg.osd2.name}",
--            "mount /dev/vdd /var/lib/ceph/osd/ceph-${cfg.osd2.name}",
+-            "echo bluestore > /var/lib/ceph/osd/ceph-${cfg.osd2.name}/type",
+-            "ln -sf /dev/vdd /var/lib/ceph/osd/ceph-${cfg.osd2.name}/block",
 -            "ceph-authtool --create-keyring /var/lib/ceph/osd/ceph-${cfg.osd0.name}/keyring --name osd.${cfg.osd0.name} --add-key ${cfg.osd0.key}",
 -            "ceph-authtool --create-keyring /var/lib/ceph/osd/ceph-${cfg.osd1.name}/keyring --name osd.${cfg.osd1.name} --add-key ${cfg.osd1.key}",
 -            "ceph-authtool --create-keyring /var/lib/ceph/osd/ceph-${cfg.osd2.name}/keyring --name osd.${cfg.osd2.name} --add-key ${cfg.osd2.key}",
@@ -302,32 +312,12 @@ index de926d4729f6..b83eeaaed66c 100644
 -        monA.wait_until_succeeds("ceph osd stat | grep -e '3 osds: 3 up[^,]*, 3 in'")
 -        monA.wait_until_succeeds("ceph -s | grep 'mgr: ${cfg.monA.name}(active,'")
 -        monA.wait_until_succeeds("ceph -s | grep 'HEALTH_OK'")
--
--        # Enable the dashboard and recheck health
--        monA.succeed(
--            "ceph mgr module enable dashboard",
--            "ceph config set mgr mgr/dashboard/ssl false",
--            # default is 8080 but it's better to be explicit
--            "ceph config set mgr mgr/dashboard/server_port 8080",
--        )
--        monA.wait_for_open_port(8080)
--        monA.wait_until_succeeds("curl -q --fail http://localhost:8080")
--        monA.wait_until_succeeds("ceph -s | grep 'HEALTH_OK'")
 -      '';
 -  in
 -  {
--    name = "basic-single-node-ceph-cluster";
+-    name = "basic-single-node-ceph-cluster-bluestore";
 -    meta = with pkgs.lib.maintainers; {
--      maintainers = [
--        lejonet
--        johanot
-+      environment.systemPackages = with pkgs; [
-+        bash
-+        sudo
-+        ceph
-+        xfsprogs
-       ];
-+
+-      maintainers = [ lukegb ];
 +      boot.kernelModules = [ "xfs" ];
 +
 +      services.ceph = cephConfig;
@@ -406,15 +396,15 @@ index de926d4729f6..b83eeaaed66c 100644
 +
 +    # Bootstrap OSDs
 +    monA.succeed(
-+        "mkfs.xfs /dev/vdb",
-+        "mkfs.xfs /dev/vdc",
-+        "mkfs.xfs /dev/vdd",
 +        "mkdir -p /var/lib/ceph/osd/ceph-${cfg.osd0.name}",
-+        "mount /dev/vdb /var/lib/ceph/osd/ceph-${cfg.osd0.name}",
++        "echo bluestore > /var/lib/ceph/osd/ceph-${cfg.osd0.name}/type",
++        "ln -sf /dev/vdb /var/lib/ceph/osd/ceph-${cfg.osd0.name}/block",
 +        "mkdir -p /var/lib/ceph/osd/ceph-${cfg.osd1.name}",
-+        "mount /dev/vdc /var/lib/ceph/osd/ceph-${cfg.osd1.name}",
++        "echo bluestore > /var/lib/ceph/osd/ceph-${cfg.osd1.name}/type",
++        "ln -sf /dev/vdc /var/lib/ceph/osd/ceph-${cfg.osd1.name}/block",
 +        "mkdir -p /var/lib/ceph/osd/ceph-${cfg.osd2.name}",
-+        "mount /dev/vdd /var/lib/ceph/osd/ceph-${cfg.osd2.name}",
++        "echo bluestore > /var/lib/ceph/osd/ceph-${cfg.osd2.name}/type",
++        "ln -sf /dev/vdd /var/lib/ceph/osd/ceph-${cfg.osd2.name}/block",
 +        "ceph-authtool --create-keyring /var/lib/ceph/osd/ceph-${cfg.osd0.name}/keyring --name osd.${cfg.osd0.name} --add-key ${cfg.osd0.key}",
 +        "ceph-authtool --create-keyring /var/lib/ceph/osd/ceph-${cfg.osd1.name}/keyring --name osd.${cfg.osd1.name} --add-key ${cfg.osd1.key}",
 +        "ceph-authtool --create-keyring /var/lib/ceph/osd/ceph-${cfg.osd2.name}/keyring --name osd.${cfg.osd2.name} --add-key ${cfg.osd2.key}",
@@ -484,26 +474,12 @@ index de926d4729f6..b83eeaaed66c 100644
 +    monA.wait_until_succeeds("ceph osd stat | grep -e '3 osds: 3 up[^,]*, 3 in'")
 +    monA.wait_until_succeeds("ceph -s | grep 'mgr: ${cfg.monA.name}(active,'")
 +    monA.wait_until_succeeds("ceph -s | grep 'HEALTH_OK'")
-+
-+    # Enable the dashboard and recheck health
-+    monA.succeed(
-+        "ceph mgr module enable dashboard",
-+        "ceph config set mgr mgr/dashboard/ssl false",
-+        # default is 8080 but it's better to be explicit
-+        "ceph config set mgr mgr/dashboard/server_port 8080",
-+    )
-+    monA.wait_for_open_port(8080)
-+    monA.wait_until_succeeds("curl -q --fail http://localhost:8080")
-+    monA.wait_until_succeeds("ceph -s | grep 'HEALTH_OK'")
 +  '';
 +in
 +{
-+  name = "basic-single-node-ceph-cluster";
++  name = "basic-single-node-ceph-cluster-bluestore";
 +  meta = with lib.maintainers; {
-+    maintainers = [
-+      lejonet
-+      johanot
-+    ];
++    maintainers = [ lukegb ];
 +  };
 +
 +  nodes = {

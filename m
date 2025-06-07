@@ -1,23 +1,28 @@
-From: "Titaniumtown" <Titaniumtown@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fwupd-efi: 1.6 -> 1.7
-Date: Sat, 07 Jun 2025 22:02:15 +0000
-Message-ID: <414593.rc2134180324@nixpkgs.nixlore.dev>
-In-Reply-To: <414593.patch.2c8348cc4abf@nixpkgs.nixlore.dev>
-References: <414593@nixpkgs.nixlore.dev> <414593.patch.2c8348cc4abf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-cli: 0.13.15 -> 0.13.16
+Date: Sat, 07 Jun 2025 22:07:29 +0000
+Message-ID: <414821.c2953150048@nixpkgs.nixlore.dev>
+In-Reply-To: <414821@nixpkgs.nixlore.dev>
+References: <414821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414593#discussion_r2134180324
-X-GitHub-Login: Titaniumtown
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414821#issuecomment-2953150048
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fw/fwupd-efi/package.nix b/pkgs/by-name/fw/fwupd-efi/package.nix
-> @@ -10,13 +10,13 @@
->    python3Packages,
->  }:
->  
-> -stdenv.mkDerivation rec {
-> +stdenv.mkDerivation (finalAttrs: {
+## `nixpkgs-review` result
 
-You need a closing parens at the end of the file to match this one.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 414821`
+Commit: `14c3dfe2098cae0f5a8a280b2c897ae3e2a3aaa5`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- scli
+- signal-cli

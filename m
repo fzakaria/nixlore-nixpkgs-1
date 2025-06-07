@@ -1,27 +1,15 @@
-From: "pilz0" <pilz0@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mcp-grafana: init at 0.4.2
-Date: Sat, 07 Jun 2025 13:39:08 +0000
-Message-ID: <414556.rc2133838665@nixpkgs.nixlore.dev>
-In-Reply-To: <414556.rc2132941955@nixpkgs.nixlore.dev>
-References: <414556@nixpkgs.nixlore.dev> <414556.rc2132941955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/pdns-recursor: reload service on config change
+Date: Sat, 07 Jun 2025 13:40:16 +0000
+Message-ID: <414732.c2952500907@nixpkgs.nixlore.dev>
+In-Reply-To: <414732@nixpkgs.nixlore.dev>
+References: <414732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414556#discussion_r2133838665
-X-GitHub-Login: pilz0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414732#issuecomment-2952500907
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mc/mcp-grafana/package.nix b/pkgs/by-name/mc/mcp-grafana/package.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +buildGoModule (finalAttrs: {
-> +  pname = "mcp-grafana";
-> +  version = "0.4.2";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "grafana";
-> +    repo = "mcp-grafana";
-> +    rev = "v${finalAttrs.version}";
-
-Thanks for the review, i changed it to `tag=`.
+This slipped through my tests, thank you!

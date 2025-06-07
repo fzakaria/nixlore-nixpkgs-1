@@ -1,35 +1,23 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Florz" <Florz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pngpaste: refactor package.nix and hardcode repo.
-Date: Sat, 07 Jun 2025 16:31:41 +0000
-Message-ID: <414766.c2952730780@nixpkgs.nixlore.dev>
-In-Reply-To: <414766@nixpkgs.nixlore.dev>
-References: <414766@nixpkgs.nixlore.dev>
+Subject: Re: nixos/pretalx: nginx.enable causes error "HTTP 403: CSRF" on all login attempts under /<eventname>/login/
+Date: Sat, 07 Jun 2025 16:34:29 +0000
+Message-ID: <414776.c2952732174@nixpkgs.nixlore.dev>
+In-Reply-To: <414776@nixpkgs.nixlore.dev>
+References: <414776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414766#issuecomment-2952730780
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/414776#issuecomment-2952732174
+X-GitHub-Login: Florz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> > I didn't find a way to configure our domains http only in pretalx.
+> 
+> The module allows writing all config values, even if they're not documented, e.g.:
+> 
+> services.pretalx.settings.site.https = false;
+> 
+> I don't have experience with stacking reverse proxies like in your setup, so I can't give any guidance.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 414766`
-
-Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/15509649828
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- pngpaste
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- pngpaste
+I don't see that option documented under https://docs.pretalx.org/administrator/configure/#the-site-section and unfortunately it does not prevent the error message when sending the login form.

@@ -1,127 +1,110 @@
 From: "Sizhe Zhao" <prc.zhao@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/35] nixosTests.cntr: handleTest -> runTest
-Date: Sat, 07 Jun 2025 10:25:05 +0000
-Message-ID: <414711.patch.9b445d35967b@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/35] nixosTests.cockroachdb: handleTest -> runTest
+Date: Sat, 07 Jun 2025 10:25:06 +0000
+Message-ID: <414711.patch.9a02037834a6@nixpkgs.nixlore.dev>
 In-Reply-To: <414711@nixpkgs.nixlore.dev>
 References: <414711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414711/commits/9b445d35967b84d9fa106ee3f38fc4019f424599
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414711/commits/9a02037834a662d7b15be4acbe46c3d4c660aabc
 X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/all-tests.nix |  8 +++++-
- nixos/tests/cntr.nix      | 60 ++++++++++++++++-----------------------
- 2 files changed, 31 insertions(+), 37 deletions(-)
+ nixos/tests/all-tests.nix   |  2 +-
+ nixos/tests/cockroachdb.nix | 52 +++++++++++++++++--------------------
+ 2 files changed, 25 insertions(+), 29 deletions(-)
 
 diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 8535c8d10062..9ef6c07f82fb 100644
+index 9ef6c07f82fb..2e46b0d01b14 100644
 --- a/nixos/tests/all-tests.nix
 +++ b/nixos/tests/all-tests.nix
-@@ -321,7 +321,13 @@ in
-   cloud-init = runTest ./cloud-init.nix;
-   cloud-init-hostname = runTest ./cloud-init-hostname.nix;
-   cloudlog = runTest ./cloudlog.nix;
--  cntr = handleTestOn [ "aarch64-linux" "x86_64-linux" ] ./cntr.nix { };
-+  cntr = import ./cntr.nix {
-+    inherit (pkgs) lib;
-+    runTest = runTestOn [
-+      "aarch64-linux"
-+      "x86_64-linux"
-+    ];
-+  };
+@@ -329,7 +329,7 @@ in
+     ];
+   };
    cockpit = runTest ./cockpit.nix;
-   cockroachdb = handleTestOn [ "x86_64-linux" ] ./cockroachdb.nix { };
+-  cockroachdb = handleTestOn [ "x86_64-linux" ] ./cockroachdb.nix { };
++  cockroachdb = runTestOn [ "x86_64-linux" ] ./cockroachdb.nix;
    code-server = runTest ./code-server.nix;
-diff --git a/nixos/tests/cntr.nix b/nixos/tests/cntr.nix
-index 33c21dd2252d..87abf97ed776 100644
---- a/nixos/tests/cntr.nix
-+++ b/nixos/tests/cntr.nix
-@@ -1,41 +1,31 @@
- # Test for cntr tool
--{
--  system ? builtins.currentSystem,
--  config ? { },
--  pkgs ? import ../.. { inherit system config; },
--  lib ? pkgs.lib,
--}:
+   coder = runTest ./coder.nix;
+   collectd = runTest ./collectd.nix;
+diff --git a/nixos/tests/cockroachdb.nix b/nixos/tests/cockroachdb.nix
+index 6a9bfd99949f..cc1392195c6a 100644
+--- a/nixos/tests/cockroachdb.nix
++++ b/nixos/tests/cockroachdb.nix
+@@ -45,8 +45,9 @@
+ #     requirements, but would probably allow both aarch64/x86_64 to work.
+ #
  
 -let
--  inherit (import ../lib/testing-python.nix { inherit system pkgs; }) makeTest;
-+{ runTest, lib }:
++{ lib, ... }:
  
 +let
-   mkOCITest =
-     backend:
--    makeTest {
-+    runTest {
-       name = "cntr-${backend}";
- 
--      meta = {
--        maintainers = with lib.maintainers; [
--          sorki
--          mic92
--        ];
--      };
-+      meta.maintainers = with lib.maintainers; [
-+        sorki
-+        mic92
-+      ];
- 
--      nodes = {
--        ${backend} =
--          { pkgs, ... }:
--          {
--            environment.systemPackages = [ pkgs.cntr ];
--            virtualisation.oci-containers = {
--              inherit backend;
--              containers.nginx = {
--                image = "nginx-container";
--                imageStream = pkgs.dockerTools.examples.nginxStream;
--                ports = [ "8181:80" ];
--              };
-+      nodes.${backend} =
-+        { pkgs, ... }:
-+        {
-+          environment.systemPackages = [ pkgs.cntr ];
-+          virtualisation.oci-containers = {
-+            inherit backend;
-+            containers.nginx = {
-+              image = "nginx-container";
-+              imageStream = pkgs.dockerTools.examples.nginxStream;
-+              ports = [ "8181:80" ];
-             };
-           };
--      };
-+        };
- 
-       testScript = ''
-         start_all()
-@@ -53,18 +43,16 @@ let
+   # Creates a node. If 'joinNode' parameter, a string containing an IP address,
+   # is non-null, then the CockroachDB server will attempt to join/connect to
+   # the cluster node specified at that address.
+@@ -59,7 +60,6 @@ let
+       config,
+       ...
+     }:
+-
+     {
+       # Bank/TPC-C benchmarks take some memory to complete
+       virtualisation.memorySize = 2048;
+@@ -103,32 +103,28 @@ let
+         ${pkgs.chrony}/bin/chronyc waitsync
        '';
      };
+-
+ in
+-import ./make-test-python.nix (
+-  { pkgs, ... }:
+-  {
+-    name = "cockroachdb";
+-    meta.maintainers = with pkgs.lib.maintainers; [ thoughtpolice ];
++{
++  name = "cockroachdb";
++  meta.maintainers = with lib.maintainers; [ thoughtpolice ];
  
--  mkContainersTest = makeTest {
-+  mkContainersTest = runTest {
-     name = "cntr-containers";
- 
--    meta = with pkgs.lib.maintainers; {
--      maintainers = [
--        sorki
--        mic92
--      ];
+-    nodes = {
+-      node1 = makeNode "country=us,region=east,dc=1" "192.168.1.1" null;
+-      node2 = makeNode "country=us,region=west,dc=2b" "192.168.1.2" "192.168.1.1";
+-      node3 = makeNode "country=eu,region=west,dc=2" "192.168.1.3" "192.168.1.1";
 -    };
-+    meta.maintainers = with lib.maintainers; [
-+      sorki
-+      mic92
-+    ];
++  nodes = {
++    node1 = makeNode "country=us,region=east,dc=1" "192.168.1.1" null;
++    node2 = makeNode "country=us,region=west,dc=2b" "192.168.1.2" "192.168.1.1";
++    node3 = makeNode "country=eu,region=west,dc=2" "192.168.1.3" "192.168.1.1";
++  };
  
-     nodes.machine =
--      { lib, ... }:
-+      { pkgs, ... }:
-       {
-         environment.systemPackages = [ pkgs.cntr ];
-         containers.test = {
+-    # NOTE: All the nodes must start in order and you must NOT use startAll, because
+-    # there's otherwise no way to guarantee that node1 will start before the others try
+-    # to join it.
+-    testScript = ''
+-      for node in node1, node2, node3:
+-          node.start()
+-          node.wait_for_unit("cockroachdb")
+-      node1.succeed(
+-          "cockroach sql --host=192.168.1.1 --insecure -e 'SHOW ALL CLUSTER SETTINGS' 2>&1",
+-          "cockroach workload init bank 'postgresql://root@192.168.1.1:26257?sslmode=disable'",
+-          "cockroach workload run bank --duration=1m 'postgresql://root@192.168.1.1:26257?sslmode=disable'",
+-      )
+-    '';
+-  }
+-)
++  # NOTE: All the nodes must start in order and you must NOT use startAll, because
++  # there's otherwise no way to guarantee that node1 will start before the others try
++  # to join it.
++  testScript = ''
++    for node in node1, node2, node3:
++        node.start()
++        node.wait_for_unit("cockroachdb")
++    node1.succeed(
++        "cockroach sql --host=192.168.1.1 --insecure -e 'SHOW ALL CLUSTER SETTINGS' 2>&1",
++        "cockroach workload init bank 'postgresql://root@192.168.1.1:26257?sslmode=disable'",
++        "cockroach workload run bank --duration=1m 'postgresql://root@192.168.1.1:26257?sslmode=disable'",
++    )
++  '';
++}

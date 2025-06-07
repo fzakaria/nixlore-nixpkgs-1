@@ -1,13 +1,13 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "OulipianSummer" <OulipianSummer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] seppo: init at 0-unstable-2025-06-03
-Date: Sat, 07 Jun 2025 21:40:20 +0000
-Message-ID: <414848.r2907817443@nixpkgs.nixlore.dev>
-In-Reply-To: <414848@nixpkgs.nixlore.dev>
-References: <414848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] drupal: 11.1.7 -> 10.4.8
+Date: Sat, 07 Jun 2025 21:40:26 +0000
+Message-ID: <414623.r2907388751@nixpkgs.nixlore.dev>
+In-Reply-To: <414623@nixpkgs.nixlore.dev>
+References: <414623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414848#pullrequestreview-2907817443
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414623#pullrequestreview-2907388751
+X-GitHub-Login: OulipianSummer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit

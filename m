@@ -1,32 +1,42 @@
-From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
+From: "Seth Flynn" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] libcs50: remove dangling symlink
-Date: Sat, 07 Jun 2025 21:07:22 +0000
-Message-ID: <414844.patch.73440ada91cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] garnet: 1.0.65 -> 1.0.69
+Date: Sat, 07 Jun 2025 21:07:23 +0000
+Message-ID: <414844.patch.c6c44a1634f3@nixpkgs.nixlore.dev>
 In-Reply-To: <414844@nixpkgs.nixlore.dev>
 References: <414844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414844/commits/73440ada91cf991a0777acb103b49ae02d9621de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414844/commits/c6c44a1634f3a1beb01c2b06cf577ae4192fef2f
 X-GitHub-Login: skeet70
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
-(cherry picked from commit 381e571376148819cacccd25765c128017d81419)
----
- pkgs/by-name/li/libcs50/package.nix | 1 -
- 1 file changed, 1 deletion(-)
+Diff: https://github.com/microsoft/garnet/compare/v1.0.65...v1.0.69
 
-diff --git a/pkgs/by-name/li/libcs50/package.nix b/pkgs/by-name/li/libcs50/package.nix
-index becca7221ef6..9c02ac605816 100644
---- a/pkgs/by-name/li/libcs50/package.nix
-+++ b/pkgs/by-name/li/libcs50/package.nix
-@@ -20,7 +20,6 @@ stdenv.mkDerivation (finalAttrs: {
-     mkdir $out
-     cp -R build/lib $out/lib
-     cp -R build/include $out/include
--    ln -sf $out/lib/libcs50.so.11.0.3 $out/lib/libcs50.so.11
-     runHook postInstall
-   '';
+CHangelog: https://github.com/microsoft/garnet/releases/tag/v1.0.69
+(cherry picked from commit a24b70a1e55d27fd4a0bc5cf0b13316792f5e241)
+---
+ pkgs/by-name/ga/garnet/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ga/garnet/package.nix b/pkgs/by-name/ga/garnet/package.nix
+index 48ff8f1b767d..babed86be830 100644
+--- a/pkgs/by-name/ga/garnet/package.nix
++++ b/pkgs/by-name/ga/garnet/package.nix
+@@ -8,13 +8,13 @@
  
+ buildDotnetModule rec {
+   pname = "garnet";
+-  version = "1.0.65";
++  version = "1.0.69";
+ 
+   src = fetchFromGitHub {
+     owner = "microsoft";
+     repo = "garnet";
+     tag = "v${version}";
+-    hash = "sha256-Gebd0dj5VbUiYPTmOlkDQEiIDjflV02GLHCEIjh4S04=";
++    hash = "sha256-U90y8VxGrRgXTdrusImNK2kRO+Tw9uiXoMiEb3YgaBM=";
+   };
+ 
+   projectFile = "main/GarnetServer/GarnetServer.csproj";

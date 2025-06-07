@@ -1,98 +1,118 @@
 From: "usertam" <code@usertam.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] libfaketime: 0.9.11 (linux), 0.9.10 (darwin) -> 0.9.12
-Date: Sat, 07 Jun 2025 15:56:20 +0000
-Message-ID: <414782.patch.d3adf723bbca@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] libfaketime: refactor to postPatch, makeFlags and preCheck
+Date: Sat, 07 Jun 2025 15:56:21 +0000
+Message-ID: <414782.patch.b7751352ec7f@nixpkgs.nixlore.dev>
 In-Reply-To: <414782@nixpkgs.nixlore.dev>
 References: <414782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414782/commits/d3adf723bbcaa4fa9d5ca1697b52dbca7b5541f4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414782/commits/b7751352ec7f7e85f4fd844daf5fb2e070bbda84
 X-GitHub-Login: usertam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Finally we can remove those patches for good.
+No need to use a patch when it can be done with substituteInPlace.
 ---
- .../0001-Remove-unsupported-clang-flags.patch | 13 -------
- pkgs/by-name/li/libfaketime/package.nix       | 34 +++----------------
- 2 files changed, 5 insertions(+), 42 deletions(-)
- delete mode 100644 pkgs/by-name/li/libfaketime/0001-Remove-unsupported-clang-flags.patch
+ .../li/libfaketime/nix-store-date.patch       | 29 ----------------
+ pkgs/by-name/li/libfaketime/package.nix       | 34 ++++++++++++-------
+ 2 files changed, 21 insertions(+), 42 deletions(-)
+ delete mode 100644 pkgs/by-name/li/libfaketime/nix-store-date.patch
 
-diff --git a/pkgs/by-name/li/libfaketime/0001-Remove-unsupported-clang-flags.patch b/pkgs/by-name/li/libfaketime/0001-Remove-unsupported-clang-flags.patch
+diff --git a/pkgs/by-name/li/libfaketime/nix-store-date.patch b/pkgs/by-name/li/libfaketime/nix-store-date.patch
 deleted file mode 100644
-index 7dfad4978005..000000000000
---- a/pkgs/by-name/li/libfaketime/0001-Remove-unsupported-clang-flags.patch
+index e93a7ec76507..000000000000
+--- a/pkgs/by-name/li/libfaketime/nix-store-date.patch
 +++ /dev/null
-@@ -1,13 +0,0 @@
--diff --git a/src/Makefile b/src/Makefile
--index 2af4804..bcff809 100644
----- a/src/Makefile
--+++ b/src/Makefile
--@@ -80,7 +80,7 @@ PREFIX ?= /usr/local
-- LIBDIRNAME ?= /lib/faketime
-- PLATFORM ?=$(shell uname)
+@@ -1,29 +0,0 @@
+-From abd7dd05b440e3dc9621a1579e4afb0267897d9c Mon Sep 17 00:00:00 2001
+-From: Finn Behrens <me@kloenk.de>
+-Date: Fri, 5 Mar 2021 21:58:57 +0100
+-Subject: [PATCH] use nix date path
+-
+----
+- src/faketime.c | 6 +-----
+- 1 file changed, 1 insertion(+), 5 deletions(-)
+-
+-diff --git a/src/faketime.c b/src/faketime.c
+-index af618f2..48e47da 100644
+---- a/src/faketime.c
+-+++ b/src/faketime.c
+-@@ -50,11 +50,7 @@
 - 
---CFLAGS += -std=gnu99 -Wall -Wextra -Werror -Wno-nonnull-compare -DFAKE_PTHREAD -DFAKE_STAT -DFAKE_UTIME -DFAKE_SLEEP -DFAKE_TIMERS -DFAKE_INTERNAL_CALLS -fPIC -DPREFIX='"'$(PREFIX)'"' -DLIBDIRNAME='"'$(LIBDIRNAME)'"' $(FAKETIME_COMPILE_CFLAGS)
--+CFLAGS += -std=gnu99 -Wall -Wextra -DFAKE_PTHREAD -DFAKE_STAT -DFAKE_UTIME -DFAKE_SLEEP -DFAKE_TIMERS -DFAKE_INTERNAL_CALLS -fPIC -DPREFIX='"'$(PREFIX)'"' -DLIBDIRNAME='"'$(LIBDIRNAME)'"' $(FAKETIME_COMPILE_CFLAGS)
-- ifeq ($(PLATFORM),SunOS)
-- CFLAGS += -D__EXTENSIONS__ -D_XOPEN_SOURCE=600
-- endif
+- const char version[] = "0.9.10";
+- 
+--#if (defined __APPLE__) || (defined __sun)
+--static const char *date_cmd = "gdate";
+--#else
+--static const char *date_cmd = "date";
+--#endif
+-+static const char *date_cmd = "@DATE_CMD@";
+- 
+- #define PATH_BUFSIZE 4096
+- 
+--- 
+-2.24.3 (Apple Git-128)
+-
 diff --git a/pkgs/by-name/li/libfaketime/package.nix b/pkgs/by-name/li/libfaketime/package.nix
-index 029a24c29398..bf97892dbe2c 100644
+index bf97892dbe2c..72601edd0ef7 100644
 --- a/pkgs/by-name/li/libfaketime/package.nix
 +++ b/pkgs/by-name/li/libfaketime/package.nix
-@@ -2,48 +2,24 @@
+@@ -2,8 +2,8 @@
    lib,
    stdenv,
    fetchFromGitHub,
--  fetchpatch,
-   perl,
+-  perl,
    coreutils,
++  perl,
  }:
--let
--  hashes = {
--    "0.9.10" = "sha256-DYRuQmIhQu0CNEboBAtHOr/NnWxoXecuPMSR/UQ/VIQ=";
--    "0.9.11" = "sha256-a0TjHYzwbkRQyvr9Sj/DqjgLBnE1Z8kjsTQxTfGqLjE=";
--  };
--in
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "libfaketime";
--  # 0.9.10 break dict-db-wiktionary and quartus-prime-lite on linux,
--  # and 0.9.11 break everything on darwin
--  version = if stdenv.hostPlatform.isDarwin then "0.9.10" else "0.9.11";
-+  version = "0.9.12";
- 
-   src = fetchFromGitHub {
-     owner = "wolfcw";
-     repo = "libfaketime";
-     tag = "v${finalAttrs.version}";
--    hash = hashes.${finalAttrs.version};
-+    hash = "sha256-Hd59b7pc6GIDvRR6EEosr/f8sKuV2q7RU7gDSaGFp3Y=";
+@@ -17,20 +17,22 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-Hd59b7pc6GIDvRR6EEosr/f8sKuV2q7RU7gDSaGFp3Y=";
    };
  
--  patches =
--    [
--      ./nix-store-date.patch
--    ]
--    ++ lib.optionals stdenv.hostPlatform.isDarwin [
--      (fetchpatch {
--        name = "0001-libfaketime.c-wrap-timespec_get-in-TIME_UTC-macro.patch";
--        url = "https://github.com/wolfcw/libfaketime/commit/e0e6b79568d36a8fd2b3c41f7214769221182128.patch";
--        sha256 = "sha256-KwwP76v0DXNW73p/YBvwUOPdKMAcVdbQSKexD/uFOYo=";
--      })
--      (fetchpatch {
--        name = "LFS64.patch";
--        url = "https://github.com/wolfcw/libfaketime/commit/f32986867addc9d22b0fab29c1c927f079d44ac1.patch";
--        hash = "sha256-fIXuxxcV9J2IcgwcwSrMo4maObkH9WYv1DC/wdtbq/g=";
--      })
--      # https://github.com/wolfcw/libfaketime/issues/277
--      ./0001-Remove-unsupported-clang-flags.patch
--    ];
-+  patches = [
-+    ./nix-store-date.patch
+-  patches = [
+-    ./nix-store-date.patch
+-  ];
++  buildInputs = [ coreutils ];
+ 
+-  postPatch = ''
+-    patchShebangs test src
+-    substituteInPlace test/functests/test_exclude_mono.sh src/faketime.c \
+-      --replace-fail /bin/bash ${stdenv.shell}
+-    substituteInPlace src/faketime.c \
+-      --replace-fail @DATE_CMD@ ${lib.getExe' coreutils "date"}
+-  '';
++  postPatch =
++    let
++      dateCmd = lib.getExe' coreutils "date";
++    in
++    ''
++      substituteInPlace src/faketime.c \
++        --replace-fail 'date_cmd = "date"' 'date_cmd = "${dateCmd}"' \
++        --replace-fail 'date_cmd = "gdate"' 'date_cmd = "${dateCmd}"'
++    '';
+ 
+-  PREFIX = placeholder "out";
+-  LIBDIRNAME = "/lib";
++  makeFlags = [
++    "PREFIX=${placeholder "out"}"
++    "LIBDIRNAME=/lib"
 +  ];
  
-   postPatch = ''
-     patchShebangs test src
+   env.NIX_CFLAGS_COMPILE = toString (
+     lib.optionals stdenv.cc.isClang [
+@@ -47,6 +49,12 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   doCheck = true;
+ 
++  preCheck = ''
++    patchShebangs test
++    substituteInPlace test/functests/test_exclude_mono.sh \
++      --replace-fail '/bin/bash' '$0'
++  '';
++
+   meta = {
+     description = "Report faked system time to programs without having to change the system-wide time";
+     homepage = "https://github.com/wolfcw/libfaketime/";

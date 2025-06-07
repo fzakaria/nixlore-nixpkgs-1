@@ -1,32 +1,31 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] code-cursor: use generic vscode package builder
-Date: Sat, 07 Jun 2025 20:19:20 +0000
-Message-ID: <413785.rc2134121375@nixpkgs.nixlore.dev>
-In-Reply-To: <413785.rc2132504132@nixpkgs.nixlore.dev>
-References: <413785@nixpkgs.nixlore.dev> <413785.rc2132504132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gradia: init at 1.4.3
+Date: Sat, 07 Jun 2025 20:31:34 +0000
+Message-ID: <414010.rc2134138470@nixpkgs.nixlore.dev>
+In-Reply-To: <414010.patch.ffbd6bdb409c@nixpkgs.nixlore.dev>
+References: <414010@nixpkgs.nixlore.dev> <414010.patch.ffbd6bdb409c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413785#discussion_r2134121375
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414010#discussion_r2134138470
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/code-cursor/package.nix b/pkgs/by-name/co/code-cursor/package.nix
-> @@ -73,115 +32,41 @@ let
+> diff --git a/pkgs/by-name/gr/gradia/package.nix b/pkgs/by-name/gr/gradia/package.nix
+> @@ -0,0 +1,63 @@
 > [...]
-> -      cp -r bin $out/bin
-> -      # mkdir -p $out/share/cursor
-> -      # cp -ar ${appimageContents}/usr/share $out/
-> +  src =
-> +    if hostPlatform.isLinux then
-> +      appimageTools.extract {
-> +        inherit pname version;
-> +        src = source;
+> +    pillow
+> +  ];
+> +
+> +  dontWrapGApps = true;
+> +
+> +  preFixup = ''
+> +    makeWrapperArgs+=("''${gappsWrapperArgs[@]}") # prevent double wrapping
+> +  '';
 
-This should be multiple commits. At a minimum:
-1. Patching the vscode generic builder to bypass the wrapper script conditionally
-2. Replacing the Linux build with the generic vscode package builder
-3. Replacing the darwin build (if you are able)
-
-Its extremely hard to follow in its current form.
+Nit:
+```suggestion
+  makeWrapperArgs = [ "\${gappsWrapperArgs[@]}" ];
+```
+Should probably use the list syntax here

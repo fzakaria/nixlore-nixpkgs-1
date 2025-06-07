@@ -1,27 +1,61 @@
-From: "JuliusFreudenberger" <JuliusFreudenberger@users.noreply.github.com>
+From: "BachErik" <BachErik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mfaomp: init at 0.4.2
-Date: Sat, 07 Jun 2025 19:53:57 +0000
-Message-ID: <414760.rc2134108390@nixpkgs.nixlore.dev>
-In-Reply-To: <414760.patch.6c0dee3d65c4@nixpkgs.nixlore.dev>
-References: <414760@nixpkgs.nixlore.dev> <414760.patch.6c0dee3d65c4@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_`rpi-imager`_`1.9.0`_=E2=86=92_`1.9.4`?=
+Date: Sat, 07 Jun 2025 19:54:49 +0000
+Message-ID: <414835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414760#discussion_r2134108390
-X-GitHub-Login: JuliusFreudenberger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/414835
+X-GitHub-Login: BachErik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mf/mfaomp/package.nix b/pkgs/by-name/mf/mfaomp/package.nix
-> @@ -0,0 +1,60 @@
-> [...]
-> +  version = "0.4.2";
-> +  libvlcppSrc = fetchFromGitHub {
-> +    owner = "videolan";
-> +    repo = "libvlcpp";
-> +    rev = "master";
-> +    #      sha256 = pkgs.lib.fakeSha256;
-> +    sha256 = "sha256-nnS4DMz/2VciCrhOBGRb1+kDbxj+ZOnEtQmzs/TJ870=";
-> +  };
+### Nixpkgs version
 
-Could you also use the [already packaged `libvlcpp`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/li/libvlcpp/package.nix)?
+- Unstable (25.11)
+
+### Package name
+
+rpi-imager
+
+### Upstream version
+
+1.9.4
+
+### Nixpkgs version
+
+1.9.0
+
+### Changelog
+
+https://github.com/raspberrypi/rpi-imager/releases/tag/v1.9.4
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@ymarkus 
+@anthonyroussel
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/414835

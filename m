@@ -1,36 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "JuliusFreudenberger" <JuliusFreudenberger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maptool: 1.14.3 -> 1.17.0
-Date: Sat, 07 Jun 2025 19:49:11 +0000
-Message-ID: <414834.patch.8a0971022d22@nixpkgs.nixlore.dev>
-In-Reply-To: <414834@nixpkgs.nixlore.dev>
-References: <414834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mfaomp: init at 0.4.2
+Date: Sat, 07 Jun 2025 19:49:15 +0000
+Message-ID: <414760.rc2134107359@nixpkgs.nixlore.dev>
+In-Reply-To: <414760.patch.6c0dee3d65c4@nixpkgs.nixlore.dev>
+References: <414760@nixpkgs.nixlore.dev> <414760.patch.6c0dee3d65c4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414834/commits/8a0971022d22887c139eef254ff3b0fdbba9ae05
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414760#discussion_r2134107359
+X-GitHub-Login: JuliusFreudenberger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/maptool/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/mf/mfaomp/package.nix b/pkgs/by-name/mf/mfaomp/package.nix
+> @@ -0,0 +1,60 @@
+> +{ lib, stdenv, fetchFromGitHub, cmake, pkg-config, qt6, libvlc }:
+> +
+> +let
+> +  version = "0.4.2";
+> +  libvlcppSrc = fetchFromGitHub {
+> +    owner = "videolan";
+> +    repo = "libvlcpp";
+> +    rev = "master";
 
-diff --git a/pkgs/games/maptool/default.nix b/pkgs/games/maptool/default.nix
-index 3e57c7055367..2ea65778e1d5 100644
---- a/pkgs/games/maptool/default.nix
-+++ b/pkgs/games/maptool/default.nix
-@@ -13,11 +13,11 @@
- }:
- let
-   pname = "maptool";
--  version = "1.14.3";
-+  version = "1.17.0";
-   repoBase = "https://github.com/RPTools/maptool";
-   src = fetchurl {
-     url = "${repoBase}/releases/download/${version}/maptool-${version}-x86_64.pkg.tar.zst";
--    hash = "sha256-KjP6zugQw9r1hvdxqOgTrt4hYMYg+lgjkgkj3tfb38s=";
-+    hash = "sha256-EyzHRc3k7mAh5C9AM4L5/ItrxeCUWuWeW1SuJrOh4Xo=";
-   };
- 
-   meta = with lib; {
+Please specify at least a commit in the repo or even better use `tag` to fetch the tag of the specified version.

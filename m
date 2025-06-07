@@ -1,27 +1,19 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: remove with lib Part 4
-Date: Sat, 07 Jun 2025 12:16:01 +0000
-Message-ID: <414605.rc2133791473@nixpkgs.nixlore.dev>
-In-Reply-To: <414605.rc2133791127@nixpkgs.nixlore.dev>
-References: <414605@nixpkgs.nixlore.dev> <414605.rc2133791127@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: virtualbox-modules
+Date: Sat, 07 Jun 2025 12:18:17 +0000
+Message-ID: <414725.c2952423453@nixpkgs.nixlore.dev>
+In-Reply-To: <414725@nixpkgs.nixlore.dev>
+References: <414725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414605#discussion_r2133791473
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/414725#issuecomment-2952423453
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gn/gnucap/modelgen-verilog.nix b/pkgs/by-name/gn/gnucap/modelgen-verilog.nix
-> @@ -35,13 +35,13 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
->    '';
->  
-> -  meta = with lib; {
-> +  meta = {
->      description = "gnucap modelgen to preprocess, parse and dump vams files";
->      homepage = "http://www.gnucap.org/";
-> -    changelog = "https://git.savannah.gnu.org/cgit/gnucap.git/plain/NEWS?h=v${version}";
-> +    changelog = "https://git.savannah.gnu.org/cgit/gnucap.git/plain/NEWS?h=v${finalAttrs.version}";
+VirtualBox 7.1.10 is the first version to support Linux kernel 6.15.
 
-Merci :)
+Update to version 7.1.10 is already in `master` (see https://github.com/NixOS/nixpkgs/pull/414106), so it should only be a matter of time until it reaches `nixos-unstable`.
+
+Related: https://github.com/NixOS/nixpkgs/issues/412144

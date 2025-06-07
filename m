@@ -1,56 +1,97 @@
-From: "Winter" <winter@winter.cafe>
+From: "kuromedayo" <kuromedayo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] glibc: allow easier overriding of linux headers package
-Date: Sat, 07 Jun 2025 12:46:06 +0000
-Message-ID: <414739.patch.2bc40404a154@nixpkgs.nixlore.dev>
-In-Reply-To: <414739@nixpkgs.nixlore.dev>
-References: <414739@nixpkgs.nixlore.dev>
+Subject: catppuccin-fcitx5: Fail to build when `withRoundedCorners = true;`
+Date: Sat, 07 Jun 2025 12:48:03 +0000
+Message-ID: <414740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414739/commits/2bc40404a154bfbe2b9eac5763d5c7187340ab5d
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/414740
+X-GitHub-Login: kuromedayo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Before this change, one would have to `callPackage` `common.nix` manually,
-but now this can be done via `glibc.override`.
+### Nixpkgs version
 
-(cherry picked from commit 05482c6b799344b813a4b55dd6ebb402c61b28b7)
+- Unstable (25.11)
+
+### Describe the bug
+
+When I set an argument `withRoundedCorners = true;` and build, the build fails with the following log (in NixOS):
+
+```
+error: builder for '/nix/store/bnmhr9hl52qf1k11fmx8icrdz6mra69i-catppuccin-fcitx5-0-unstable-2025-05-16.drv' failed with exit code 1;
+       last 7 log lines:
+       > Running phase: unpackPhase
+       > unpacking source archive /nix/store/lvp91k766mdji2ap7ck8b4mwjkilcf1j-source
+       > source root is source
+       > Running phase: patchPhase
+       > Running phase: updateAutotoolsGnuConfigScriptsPhase
+       > Running phase: installPhase
+       > sed: -e expression #1, char 38: invalid reference \1 on `s' command's RHS
+       For full logs, run:
+         nix log /nix/store/bnmhr9hl52qf1k11fmx8icrdz6mra69i-catppuccin-fcitx5-0-unstable-2025-05-16.drv
+```
+Substituting the sed command seems to work, but I'm not sure if this is a good solution:
+```
+find src -name theme.conf -exec sed -i 's/^# \(Image=\(panel\|highlight\).svg\)/\1/' {} +
+```
+
+### Steps to reproduce
+
+in configuration.nix, install a package:
+```
+(catppuccin-fcitx5.override { withRoundedCorners = true; })
+```
+
+### Expected behaviour
+
+build successfully
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.31, NixOS, 25.11 (Xantusia), 25.11.20250605.d3d2d80`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.3`
+ - nixpkgs: `/nix/store/yq3hi63knlj4sgzl9hi6hnzrjmz9swkb-source`
+
+
+### Notify maintainers
+
+@pluiedev 
+@Guanran928 
 ---
- pkgs/development/libraries/glibc/common.nix  | 1 +
- pkgs/development/libraries/glibc/default.nix | 3 ++-
- 2 files changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/glibc/common.nix b/pkgs/development/libraries/glibc/common.nix
-index 5117d420463b..18e7d84477f7 100644
---- a/pkgs/development/libraries/glibc/common.nix
-+++ b/pkgs/development/libraries/glibc/common.nix
-@@ -260,6 +260,7 @@ stdenv.mkDerivation (
- 
-   // (removeAttrs args [
-     "withLinuxHeaders"
-+    "linuxHeaders"
-     "withGd"
-     "enableCET"
-     "postInstall"
-diff --git a/pkgs/development/libraries/glibc/default.nix b/pkgs/development/libraries/glibc/default.nix
-index d165cb8fff62..fc76ebe9ae05 100644
---- a/pkgs/development/libraries/glibc/default.nix
-+++ b/pkgs/development/libraries/glibc/default.nix
-@@ -3,6 +3,7 @@
-   stdenv,
-   callPackage,
-   withLinuxHeaders ? true,
-+  linuxHeaders ? null,
-   profilingLibraries ? false,
-   withGd ? false,
-   enableCET ? if stdenv.hostPlatform.isx86_64 then "permissive" else false,
-@@ -19,7 +20,7 @@ let
-   ];
- in
- 
--(callPackage ./common.nix { inherit stdenv; } {
-+(callPackage ./common.nix { inherit stdenv linuxHeaders; } {
-   inherit
-     withLinuxHeaders
-     withGd
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/414740

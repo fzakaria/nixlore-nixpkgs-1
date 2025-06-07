@@ -1,27 +1,33 @@
 From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] lib.modules: init types checkAndMerge to allow adding 'valueMeta'
-Date: Fri, 06 Jun 2025 23:57:13 +0000
-Message-ID: <391544.rc2133084143@nixpkgs.nixlore.dev>
+Date: Sat, 07 Jun 2025 00:00:52 +0000
+Message-ID: <391544.rc2133085191@nixpkgs.nixlore.dev>
 In-Reply-To: <391544.patch.bb0bd3d41349@nixpkgs.nixlore.dev>
 References: <391544@nixpkgs.nixlore.dev> <391544.patch.bb0bd3d41349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391544#discussion_r2133084143
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391544#discussion_r2133085191
 X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/lib/modules.nix b/lib/modules.nix
-> @@ -652,11 +652,11 @@ let
-> [...]
-> -      # context on the explicit arguments of "args" too. This update
-> -      # operator is used to make the "args@{ ... }: with args.lib;" notation
-> -      # works.
->      in
-> +    # Note: we append in the opposite order such that we can add an error
-> +    # context on the explicit arguments of "args" too. This update
-> +    # operator is used to make the "args@{ ... }: with args.lib;" notation
-> +    # works.
+> @@ -1130,7 +1131,14 @@ let
+>      # Type-check the remaining definitions, and merge them. Or throw if no definitions.
+>      mergedValue =
+>        if isDefined then
+> -        if all (def: type.check def.value) defsFinal then
+> +        if type.merge ? v2 then
+> +          # check and merge share the same closure
+> +          # .headError is either non-present null or an error describing string
 
-Was this comment moved intentionally? Seems like an unrelated change.
+Would something like this flow better?
+
+```suggestion
+          # .headError is either not-present, null, or a string describing the error
+```
+
+```suggestion
+          # .headError, if present, can be null or a string describing the error
+```

@@ -1,23 +1,28 @@
-From: "JuliusFreudenberger" <JuliusFreudenberger@users.noreply.github.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mfaomp: init at 0.4.2
-Date: Sat, 07 Jun 2025 20:09:18 +0000
-Message-ID: <414760.r2907719233@nixpkgs.nixlore.dev>
-In-Reply-To: <414760@nixpkgs.nixlore.dev>
-References: <414760@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_alsa-ucm-conf:_1.2.12_=E2=86=92_1.2.14?=
+Date: Sat, 07 Jun 2025 20:13:17 +0000
+Message-ID: <414818.c2952962020@nixpkgs.nixlore.dev>
+In-Reply-To: <414818@nixpkgs.nixlore.dev>
+References: <414818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414760#pullrequestreview-2907719233
-X-GitHub-Login: JuliusFreudenberger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414818#issuecomment-2952962020
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Welcome to nixpkgs and thank you for your contribution!
+## `nixpkgs-review` result
 
-I have some comments regarding your derivation.
-Also I have some concerns that the package is too niche currently (0 stars, 0 issues, first commit last week). I cannot draw an ultimate conclusion on this, someone else will have to do this.
-This is not meant to discourage you, on contrary, we value new contributors! But nixpkgs also has to remain maintainable and as such has setup [contribution guidelines for adding new packages](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/li/libvlcpp/package.nix).
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-One suggestion from my side is to add a `default.nix` or `flake.nix` in your repository to ease installation without inclusion in nixpkgs. If you attract more users, an addition could of course be reconsidered.
+Command: `nixpkgs-review pr 414818 --package alsa-ucm-conf --package alsa-lib`
 
-But let's wait for a second opinion on this.
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- alsa-lib
+- alsa-lib.dev (alsa-lib.dev.dev)
+- alsa-ucm-conf

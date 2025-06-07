@@ -1,15 +1,17 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gsl-lite: 0.43.0 -> 1.0.1
-Date: Sat, 07 Jun 2025 11:59:57 +0000
-Message-ID: <412352.merged.1749297597@nixpkgs.nixlore.dev>
-In-Reply-To: <412352@nixpkgs.nixlore.dev>
-References: <412352@nixpkgs.nixlore.dev>
+Subject: Re: Update Request: Steam; Add XDG Background Portal
+Date: Sat, 07 Jun 2025 12:12:49 +0000
+Message-ID: <412212.c2952415999@nixpkgs.nixlore.dev>
+In-Reply-To: <412212@nixpkgs.nixlore.dev>
+References: <412212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412352
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/412212#issuecomment-2952415999
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b932c31ba4889ce9b4197065eb4b1530a0d5dd4d.
+Okay. Are you on GNOME or KDE then (or atomic desktop?)? Because if you chose the GNOME desktop I think you can still repro the issue with the [detsys nix installer](https://github.com/DeterminateSystems/nix-installer?tab=readme-ov-file#determinate-nix-installer).
+
+The new version of steam is in unstable now, so you could try with `nix run github:numtide/nixpkgs-unfree/nixos-unstable#steam`

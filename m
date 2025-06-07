@@ -1,15 +1,17 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asdf_2_26: fix build
-Date: Sat, 07 Jun 2025 19:41:38 +0000
-Message-ID: <414829.c2952931730@nixpkgs.nixlore.dev>
-In-Reply-To: <414829@nixpkgs.nixlore.dev>
-References: <414829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gradia: init at v1.4.0
+Date: Sat, 07 Jun 2025 19:41:46 +0000
+Message-ID: <414826.r2907713587@nixpkgs.nixlore.dev>
+In-Reply-To: <414826@nixpkgs.nixlore.dev>
+References: <414826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414829#issuecomment-2952931730
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414826#pullrequestreview-2907713587
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+Changes requested.
+
+Looking at upstream, this should almost certainly be packaged and built as a python application.

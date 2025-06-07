@@ -1,76 +1,39 @@
-From: "Al2Klimov" <Al2Klimov@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] pihole: init at various
-Date: Thu, 05 Jun 2025 18:55:44 +0000
-Message-ID: <361571.c2945710813@nixpkgs.nixlore.dev>
-In-Reply-To: <361571@nixpkgs.nixlore.dev>
-References: <361571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] copy-tarballs: drop perl bindings
+Date: Sat, 07 Jun 2025 14:37:59 +0000
+Message-ID: <361700.c2952587039@nixpkgs.nixlore.dev>
+In-Reply-To: <361700@nixpkgs.nixlore.dev>
+References: <361700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361571#issuecomment-2945710813
-X-GitHub-Login: Al2Klimov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361700#issuecomment-2952587039
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That much for an adblocker? Hold my beer. :)
+Tested and runs into the following error on 4792576cb003c994bd7cc1edada3129def20b27d
 
-## With own resolver
-
-```nix
-{ ... }:
-{
-  services.bind = {
-    enable = true;
-    listenOn = [ ];
-    listenOnIpv6 = [ ];
-    extraOptions = "listen-on port 553 { any; };";
-  };
-
-  services.dnsmasq = {
-    enable = true;
-    resolveLocalQueries = false;
-    settings = {
-      no-hosts = true;
-      no-resolv = true;
-      no-poll = true;
-      server = [ "127.0.0.1#553" ];
-
-      addn-hosts = (fetchGit {
-        url = "https://github.com/StevenBlack/hosts.git";
-      }) + "/hosts";
-    };
-  };
-
-  networking.firewall = {
-    allowedTCPPorts = [ 53 ];
-    allowedUDPPorts = [ 53 ];
-  };
-}
 ```
-
-## With external resolver
-
-```nix
-{ ... }:
-{
-  services.dnsmasq = {
-    enable = true;
-    resolveLocalQueries = false;
-    settings = {
-      no-hosts = true;
-      no-resolv = true;
-      no-poll = true;
-      server = [ "9.9.9.9" ];
-
-      addn-hosts = (fetchGit {
-        url = "https://github.com/StevenBlack/hosts.git";
-      }) + "/hosts";
-    };
-  };
-
-  networking.firewall = {
-    allowedTCPPorts = [ 53 ];
-    allowedUDPPorts = [ 53 ];
-  };
-}
+error:
+       … while calling the 'map' builtin
+         at /home/tarball-mirror/nixpkgs/maintainers/scripts/find-tarballs.nix:26:17:
+           25|
+           26|   uniqueFiles = map (x: x.file) (genericClosure {
+             |                 ^
+           27|     startSet = map (file: {
+       … while calling the 'genericClosure' builtin
+         at /home/tarball-mirror/nixpkgs/maintainers/scripts/find-tarballs.nix:26:34:
+           25|
+           26|   uniqueFiles = map (x: x.file) (genericClosure {
+             |                                  ^
+           27|     startSet = map (file: {
+       (stack trace truncated; use '--show-trace' to show the full, detailed trace)
+       error: attribute 'outputHashAlgo' missing
+       at /home/tarball-mirror/nixpkgs/maintainers/scripts/find-tarballs.nix:38:12:
+           37|     isPatch = (drv ? postFetch && drv.postFetch != "");
+           38|     type = drv.outputHashAlgo;
+             |            ^
+           39|     name = drv.name;
+./maintainers/scripts/copy-tarballs.pl: evaluation failed
 ```

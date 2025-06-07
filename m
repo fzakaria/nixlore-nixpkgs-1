@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [release-25.05] rke2_1_29: mark as vulnerable due to EOL
-Date: Sat, 07 Jun 2025 06:09:49 +0000
-Message-ID: <414009.merged.1749276589@nixpkgs.nixlore.dev>
-In-Reply-To: <414009@nixpkgs.nixlore.dev>
-References: <414009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.11] linux_xanmod, linux_xanmod_latest: 2025-05-29
+Date: Sat, 07 Jun 2025 06:45:46 +0000
+Message-ID: <413847.c2951969119@nixpkgs.nixlore.dev>
+In-Reply-To: <413847@nixpkgs.nixlore.dev>
+References: <413847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414009
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413847#issuecomment-2951969119
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 1a95f2e84fe77dc79f453b1fdfea83f8612e577f.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2415

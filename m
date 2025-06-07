@@ -1,15 +1,15 @@
-From: "benoitdr" <benoitdr@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: melonDS: fails to resolve audio backends when launched on NixOS due to missing `pipewire-0.3` symbols
-Date: Sat, 07 Jun 2025 09:59:33 +0000
-Message-ID: <409850.c2952273936@nixpkgs.nixlore.dev>
-In-Reply-To: <409850@nixpkgs.nixlore.dev>
-References: <409850@nixpkgs.nixlore.dev>
+Subject: Re: nixos/roundcube: error change maxAttachmentSize
+Date: Sat, 07 Jun 2025 10:26:39 +0000
+Message-ID: <409665.c2952299168@nixpkgs.nixlore.dev>
+In-Reply-To: <409665@nixpkgs.nixlore.dev>
+References: <409665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/409850#issuecomment-2952273936
-X-GitHub-Login: benoitdr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/409665#issuecomment-2952299168
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have the same error with Kate ! Probably all qt apps are impacted.
+One possible approach would be to work with `builtins.ceil`, however we'll need minver to be Nix 2.4 for that.

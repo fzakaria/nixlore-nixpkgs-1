@@ -1,12 +1,12 @@
 From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gradia: init at v1.4.0
-Date: Sat, 07 Jun 2025 19:56:04 +0000
-Message-ID: <414826.rc2134108933@nixpkgs.nixlore.dev>
-In-Reply-To: <414826.rc2134104408@nixpkgs.nixlore.dev>
-References: <414826@nixpkgs.nixlore.dev> <414826.rc2134104408@nixpkgs.nixlore.dev>
+Date: Sat, 07 Jun 2025 19:56:11 +0000
+Message-ID: <414826.rc2134108981@nixpkgs.nixlore.dev>
+In-Reply-To: <414826.rc2134102906@nixpkgs.nixlore.dev>
+References: <414826@nixpkgs.nixlore.dev> <414826.rc2134102906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414826#discussion_r2134108933
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414826#discussion_r2134108981
 X-GitHub-Login: Henry-Hiles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/gr/gradia/package.nix b/pkgs/by-name/gr/gradia/package.nix
 > @@ -0,0 +1,64 @@
 > [...]
-> +  wrapGAppsHook4,
-> +  fetchFromGitHub,
-> +  nix-update-script,
-> +  blueprint-compiler,
-> +  desktop-file-utils,
-> +  gobject-introspection,
 > +}:
 > +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "gradia";
+> +  version = "1.4.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "AlexanderVanhee";
+> +    repo = finalAttrs.pname;
 
 Done!

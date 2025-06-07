@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Rhys-T" <Rhys-T@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libraw: 0.21.3 -> 0.21.4
-Date: Wed, 04 Jun 2025 10:48:05 +0000
-Message-ID: <398358.c2939537167@nixpkgs.nixlore.dev>
-In-Reply-To: <398358@nixpkgs.nixlore.dev>
-References: <398358@nixpkgs.nixlore.dev>
+Subject: Re: `ldc` and all other Dlang programs: SIGSEGV on macOS 15.4 (fixed upstream; released as beta, but see notes)
+Date: Sat, 07 Jun 2025 04:12:11 +0000
+Message-ID: <398443.c2951668691@nixpkgs.nixlore.dev>
+In-Reply-To: <398443@nixpkgs.nixlore.dev>
+References: <398443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398358#issuecomment-2939537167
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/398443#issuecomment-2951668691
+X-GitHub-Login: Rhys-T
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #413868
+LDC 1.41.0 is out now, and has fixed the official binaries.

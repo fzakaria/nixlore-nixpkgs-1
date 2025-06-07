@@ -1,87 +1,17 @@
-From: "averyv" <avery@averyv.me>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] pihole-ftl: Add patch to fix #435150
-Date: Sat, 07 Jun 2025 17:17:53 +0000
-Message-ID: <414796.patch.0fbe24f8e5f0@nixpkgs.nixlore.dev>
-In-Reply-To: <414796@nixpkgs.nixlore.dev>
-References: <414796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anyrun: 0-unstable-2025-05-19 -> 0-unstable-2025-05-27
+Date: Sat, 07 Jun 2025 17:18:33 +0000
+Message-ID: <414795.r2907616400@nixpkgs.nixlore.dev>
+In-Reply-To: <414795@nixpkgs.nixlore.dev>
+References: <414795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414796/commits/0fbe24f8e5f0a07eb72fc47bb31828a9b07577c0
-X-GitHub-Login: averyvigolo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414795#pullrequestreview-2907616400
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../pi/pihole-ftl/disable-redirect-root.patch | 45 +++++++++++++++++++
- pkgs/by-name/pi/pihole-ftl/package.nix        |  5 +++
- 2 files changed, 50 insertions(+)
- create mode 100644 pkgs/by-name/pi/pihole-ftl/disable-redirect-root.patch
+Approved.
 
-diff --git a/pkgs/by-name/pi/pihole-ftl/disable-redirect-root.patch b/pkgs/by-name/pi/pihole-ftl/disable-redirect-root.patch
-new file mode 100644
-index 000000000000..e2e1b96b8bdc
---- /dev/null
-+++ b/pkgs/by-name/pi/pihole-ftl/disable-redirect-root.patch
-@@ -0,0 +1,45 @@
-+From 14311f18ae9427a0baa1e0cb67198580d9d2dc69 Mon Sep 17 00:00:00 2001
-+From: averyvigolo <avery@averyv.me>
-+Date: Sun, 24 Aug 2025 18:35:37 +0100
-+Subject: [PATCH] Only use redirect_root_handler if webhome is set (fixes
-+ #2518)
-+
-+This fixes an infinite redirect on the home page when authentication is enabled.
-+The redirects are caused by XHR calls to the API, which receive a 401 response, and
-+the error handlers simply reload the page.
-+
-+If webhome is not set, the default request handler should be used to properly
-+handle authentication. So, conditionally enable redirect_root_handler, if
-+webhome is not empty or `/`. This fixes the problem, as there's an immediate
-+redirect to /login, before any XHR calls.
-+
-+Remove the initial fix in https://github.com/pi-hole/FTL/pull/2521, as it is no
-+longer necessary. That fix involved checking in redirect_root_handler, if the
-+redirect destination is the same as the request URI.
-+
-+Signed-off-by: averyvigolo <avery@averyv.me>
-+---
-+ src/webserver/webserver.c | 15 ++++++++-------
-+ 1 file changed, 8 insertions(+), 7 deletions(-)
-+
-+diff --git a/src/webserver/webserver.c b/src/webserver/webserver.c
-+index e0999d230..c3e32a35c 100644
-+--- a/src/webserver/webserver.c
-++++ b/src/webserver/webserver.c
-+@@ -720,7 +714,14 @@ void http_init(void)
-+ 	// prefix should be stripped away by the reverse proxy
-+ 	mg_set_request_handler(ctx, "/api", api_handler, NULL);
-+ 
-+-	mg_set_request_handler(ctx, "/$", redirect_root_handler, NULL);
-++	if(strcmp(prefix_webhome, "/") == 0 || strlen(prefix_webhome) == 0)
-++	{
-++		log_debug(DEBUG_API, "Not redirecting root since webhome is '%s'",
-++			  prefix_webhome);
-++	} else {
-++		// Redirect requests to / to the webhome path.
-++		mg_set_request_handler(ctx, "/$", redirect_root_handler, NULL);
-++	}
-+ 
-+ 	if(strcmp(config.webserver.paths.webhome.v.s, "/") == 0 &&
-+ 	   config.dns.blocking.mode.v.blocking_mode == MODE_IP)
-+
-diff --git a/pkgs/by-name/pi/pihole-ftl/package.nix b/pkgs/by-name/pi/pihole-ftl/package.nix
-index 855e3d01087e..6999dc989e1b 100644
---- a/pkgs/by-name/pi/pihole-ftl/package.nix
-+++ b/pkgs/by-name/pi/pihole-ftl/package.nix
-@@ -26,6 +26,11 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-d1kpkBKuc30oIT1dRac8gkzh36Yyg80cizNRbyZ4424=";
-   };
- 
-+  patches = [
-+    # https://github.com/pi-hole/FTL/pull/2610: Fix authentication redirect when webhome is /
-+    ./disable-redirect-root.patch
-+  ];
-+
-   nativeBuildInputs = [
-     cmake
-     xxd
+Reviewed-by: NotAShelf <NotAShelf@users.noreply.github.com>

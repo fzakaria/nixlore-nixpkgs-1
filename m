@@ -1,17 +1,27 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "Cameo007" <Cameo007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tp_smapi: 0.43 -> 0.44-unstable-2025-05-26; remove update script
-Date: Sat, 07 Jun 2025 20:52:41 +0000
-Message-ID: <414031.r2907766257@nixpkgs.nixlore.dev>
-In-Reply-To: <414031@nixpkgs.nixlore.dev>
-References: <414031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gradia: init at 1.4.3
+Date: Sat, 07 Jun 2025 20:54:26 +0000
+Message-ID: <414010.rc2134147802@nixpkgs.nixlore.dev>
+In-Reply-To: <414010.rc2134139430@nixpkgs.nixlore.dev>
+References: <414010@nixpkgs.nixlore.dev> <414010.rc2134139430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414031#pullrequestreview-2907766257
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414010#discussion_r2134147802
+X-GitHub-Login: Cameo007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/gr/gradia/package.nix b/pkgs/by-name/gr/gradia/package.nix
+> @@ -0,0 +1,63 @@
+> [...]
+> +  buildInputs = [
+> +    libadwaita
+> +    libportal-gtk4
+> +  ];
+> +
+> +  dependencies = with python3Packages; [
+> +    pygobject3
+> +    pillow
 
-Reviewed-by: donovanglover <donovanglover@users.noreply.github.com>
+For me it does not run without the `pygobject3` dependency

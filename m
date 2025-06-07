@@ -1,35 +1,18 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "JuliusFreudenberger" <JuliusFreudenberger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gradia: init at v1.4.0
-Date: Sat, 07 Jun 2025 19:31:59 +0000
-Message-ID: <414826.rc2134103378@nixpkgs.nixlore.dev>
-In-Reply-To: <414826.patch.7715d4a90898@nixpkgs.nixlore.dev>
-References: <414826@nixpkgs.nixlore.dev> <414826.patch.7715d4a90898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] svtplay-dl: 4.109 -> 4.113
+Date: Sat, 07 Jun 2025 19:32:18 +0000
+Message-ID: <414562.c2952921049@nixpkgs.nixlore.dev>
+In-Reply-To: <414562@nixpkgs.nixlore.dev>
+References: <414562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414826#discussion_r2134103378
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414562#issuecomment-2952921049
+X-GitHub-Login: JuliusFreudenberger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gr/gradia/package.nix b/pkgs/by-name/gr/gradia/package.nix
-> @@ -0,0 +1,64 @@
-> [...]
-> +  buildInputs = [
-> +    glib
-> +    gtk4
-> +    libadwaita
-> +    libportal
-> +  ];
-> +
-> +  passthru.updateScript = nix-update-script { };
+Welcome to nixpkgs and thank you for your contribution!
 
-```suggestion
-  passthru.updateScript = nix-update-script {
-      extraArgs = [
-        "--version-regex"
-        "v([0-9.]+)"
-      ];
-    };
-```
-Not sure here - do test, but i think you need a version regex to strip away the v prefix
+This package currently is unmaintained in nixpkgs. Do you want to become a maintainer for this package?
+I will start a run of nixpkgs-review now.

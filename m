@@ -1,42 +1,27 @@
-From: "Matt Field" <matt@mild.systems>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fluxcd-operator: 0.21.0 -> 0.22.0
-Date: Sat, 07 Jun 2025 09:25:39 +0000
-Message-ID: <414694.patch.2067857ffe71@nixpkgs.nixlore.dev>
-In-Reply-To: <414694@nixpkgs.nixlore.dev>
-References: <414694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] air-formatter: 0.6.0 -> 0.7.0
+Date: Sat, 07 Jun 2025 09:26:52 +0000
+Message-ID: <414590.rc2133684093@nixpkgs.nixlore.dev>
+In-Reply-To: <414590.rc2133033171@nixpkgs.nixlore.dev>
+References: <414590@nixpkgs.nixlore.dev> <414590.rc2133033171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414694/commits/2067857ffe71cc7a4cd6439c185534bed7c52900
-X-GitHub-Login: mattfield
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414590#discussion_r2133684093
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fl/fluxcd-operator/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/ai/air-formatter/package.nix b/pkgs/by-name/ai/air-formatter/package.nix
+> @@ -7,20 +7,20 @@
+> [...]
+>      repo = "air";
+>      tag = finalAttrs.version;
+> -    hash = "sha256-32/wdz4CFYM/PFVSQiqYErXGHHn2KJyreiQq48vQryY=";
+> +    hash = "sha256-jFOhTol5e3TcU217HgcCKutydTePmc5/viilgiJqpqE=";
+>    };
+>  
+>    # Remove duplicate entries from cargo lock
+>    cargoPatches = [ ./cargo-lock.patch ];
 
-diff --git a/pkgs/by-name/fl/fluxcd-operator/package.nix b/pkgs/by-name/fl/fluxcd-operator/package.nix
-index 256bd60429cb..3950922faf9a 100644
---- a/pkgs/by-name/fl/fluxcd-operator/package.nix
-+++ b/pkgs/by-name/fl/fluxcd-operator/package.nix
-@@ -9,16 +9,16 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "fluxcd-operator";
--  version = "0.21.0";
-+  version = "0.22.0";
- 
-   src = fetchFromGitHub {
-     owner = "controlplaneio-fluxcd";
-     repo = "fluxcd-operator";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-SszWTuK3HVsyc669NThQn5VAVwD/7JQtKtqBJD6cTT0=";
-+    hash = "sha256-fpqioVo9UtuyiXUOpHQmsrkssDaseUjllBmsQ7r39Ww=";
-   };
- 
--  vendorHash = "sha256-5uT/pcfXrinyJ1hXmQ+vmWNuyO33c6d5PAjm6kwOZmY=";
-+  vendorHash = "sha256-uR8FpJTzexFCM5M9K0h+80wlFnC0qNvQ/NMFnrVQWAo=";
- 
-   ldflags = [
-     "-s"
+This is necessary until https://github.com/NixOS/nixpkgs/pull/387337 is merged.

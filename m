@@ -1,50 +1,96 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wpgtk: 6.5.9 -> 6.7.0
-Date: Sat, 07 Jun 2025 09:31:42 +0000
-Message-ID: <414696@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wpgtk: 6.5.9 -> 6.7.0
+Date: Sat, 07 Jun 2025 09:31:43 +0000
+Message-ID: <414696.patch.749f29911a93@nixpkgs.nixlore.dev>
+In-Reply-To: <414696@nixpkgs.nixlore.dev>
+References: <414696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414696
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414696/commits/749f29911a93f3e3808cdb58f7155da72e165d60
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/deviantfero/wpgtk/compare/6.5.9...6.7.0
-
-close #351070
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/wp/wpgtk/package.nix | 30 +++++++++++++++++-------------
+ 1 file changed, 17 insertions(+), 13 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/414696
-base-commit: e147acaaad6951700004a5b704fcf16bbc756960
+diff --git a/pkgs/by-name/wp/wpgtk/package.nix b/pkgs/by-name/wp/wpgtk/package.nix
+index 4cf918c52012..de3c7f8cc78e 100644
+--- a/pkgs/by-name/wp/wpgtk/package.nix
++++ b/pkgs/by-name/wp/wpgtk/package.nix
+@@ -7,45 +7,49 @@
+   gtk3,
+   wrapGAppsHook3,
+   adwaita-icon-theme,
++  writableTmpDirAsHomeHook,
+ }:
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "wpgtk";
+-  version = "6.5.9";
++  version = "6.7.0";
++  pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "deviantfero";
+     repo = "wpgtk";
+-    rev = version;
+-    sha256 = "sha256-NlJG9d078TW1jcnVrpBORIIwDUGIAGWZoDbXp9/qRr4=";
++    tag = version;
++    hash = "sha256-X7KKXPNKqs0pVRrR04ZrJgCTDZUj3lcFKnwSaX4/RAM=";
+   };
+ 
++  build-system = with python3Packages; [ setuptools ];
++
+   nativeBuildInputs = [
+     gobject-introspection
++    wrapGAppsHook3
++    writableTmpDirAsHomeHook # The $HOME variable must be set to build the package. A "permission denied" error will occur otherwise
+   ];
+ 
+   buildInputs = [
+-    wrapGAppsHook3
+     gtk3
+     adwaita-icon-theme
+     libxslt
+   ];
+ 
+-  propagatedBuildInputs = with python3Packages; [
++  dependencies = with python3Packages; [
+     pygobject3
+     pillow
+     pywal
+   ];
+ 
+-  # The $HOME variable must be set to build the package. A "permission denied" error will occur otherwise
+-  preBuild = ''
+-    export HOME=$(pwd)
+-  '';
++  dontWrapGApps = true;
++
++  makeWrapperArgs = [ "\${gappsWrapperArgs[@]}" ];
+ 
+   # No test exist
+   doCheck = false;
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Template based wallpaper/colorscheme generator and manager";
+     longDescription = ''
+       In short, wpgtk is a colorscheme/wallpaper manager with a template system attached which lets you create templates from any textfile and will replace keywords on it on the fly, allowing for great styling and theming possibilities.
+@@ -55,9 +59,9 @@ python3Packages.buildPythonApplication rec {
+       INFO: To work properly, this tool needs "programs.dconf.enable = true" on nixos or dconf installed. A reboot may be required after installing dconf.
+     '';
+     homepage = "https://github.com/deviantfero/wpgtk";
+-    license = licenses.gpl2Only;
+-    platforms = platforms.linux;
+-    maintainers = with maintainers; [
++    license = lib.licenses.gpl2Only;
++    platforms = lib.platforms.linux;
++    maintainers = with lib.maintainers; [
+       melkor333
+       cafkafk
+     ];

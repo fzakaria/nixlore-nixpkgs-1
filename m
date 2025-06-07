@@ -2,14 +2,14 @@ From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gradia: init at v1.4.0
 Date: Sat, 07 Jun 2025 20:30:48 +0000
-Message-ID: <414826.c2952985252@nixpkgs.nixlore.dev>
+Message-ID: <414826.closed.1749328248@nixpkgs.nixlore.dev>
 In-Reply-To: <414826@nixpkgs.nixlore.dev>
 References: <414826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414826#issuecomment-2952985252
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414826
 X-GitHub-Login: Henry-Hiles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll close this in favor of #414010.
+Closed without merging.

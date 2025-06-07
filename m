@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafana-image-renderer: 3.12.5 -> 3.12.6
-Date: Sat, 07 Jun 2025 09:37:12 +0000
-Message-ID: <412200.c2952257466@nixpkgs.nixlore.dev>
-In-Reply-To: <412200@nixpkgs.nixlore.dev>
-References: <412200@nixpkgs.nixlore.dev>
+Subject: Re: grafana: cross-compilation x86-64 -> aarch64 fails
+Date: Sat, 07 Jun 2025 10:47:17 +0000
+Message-ID: <412386.c2952347507@nixpkgs.nixlore.dev>
+In-Reply-To: <412386@nixpkgs.nixlore.dev>
+References: <412386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412200#issuecomment-2952257466
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/412386#issuecomment-2952347507
+X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #414698
+`passthru` is fine, but the scope in `pkgs/by-name/ya/yarn-berry/fetcher/default.nix` is not spliced correctly
+
+This is above my paygrade 😅

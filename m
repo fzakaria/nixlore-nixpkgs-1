@@ -1,33 +1,44 @@
-From: "qubitnano" <146656568+qubitnano@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mongodb-6_0: 6.0.23 -> 6.0.24
-Date: Sat, 07 Jun 2025 14:38:54 +0000
-Message-ID: <414757.patch.57de197aada4@nixpkgs.nixlore.dev>
-In-Reply-To: <414757@nixpkgs.nixlore.dev>
-References: <414757@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] cie-middleware-linux: 1.5.6 -> 1.5.9
+Date: Sat, 07 Jun 2025 14:40:51 +0000
+Message-ID: <414758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414757/commits/57de197aada4a9fce214a70460743fef3b13a1e2
-X-GitHub-Login: qubitnano
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414758
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/nosql/mongodb/6.0.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Version bump, fix #412822
 
-diff --git a/pkgs/servers/nosql/mongodb/6.0.nix b/pkgs/servers/nosql/mongodb/6.0.nix
-index cc99fa2d4fae..5bd6cf943af8 100644
---- a/pkgs/servers/nosql/mongodb/6.0.nix
-+++ b/pkgs/servers/nosql/mongodb/6.0.nix
-@@ -20,8 +20,8 @@ let
- in
- buildMongoDB {
-   inherit avxSupport;
--  version = "6.0.23";
--  sha256 = "sha256-E87l73bA2i/wEPkzYBX70UptX7tWqBRyhb4fIyrwHZk=";
-+  version = "6.0.24";
-+  sha256 = "sha256-5Ip7uulbdb1rTzDWkPQjra035hA01bltPfvqnTm3tDw=";
-   patches = [
-     # Patches a bug that it couldn't build MongoDB 6.0 on gcc 13 because a include in ctype.h was missing
-     ./fix-gcc-13-ctype-6_0.patch
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- Tested
+  - [x] logging into http://www.cartaidentita.interno.gov.it
+  - [x] signing a file (CAdES)
+  - [x] signing a PDF (PAdES)
+  - [x] verifying a signature (CAdES)
+  - [ ] building on darwin
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/414758
+base-commit: 65953062ad4575480fb0bfd398529a4ace338949

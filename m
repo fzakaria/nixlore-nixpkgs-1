@@ -1,43 +1,29 @@
-From: "Sizhe Zhao" <prc.zhao@outlook.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] uv: 0.7.11 -> 0.7.12
-Date: Sat, 07 Jun 2025 05:33:20 +0000
-Message-ID: <414650.patch.7243228aef57@nixpkgs.nixlore.dev>
-In-Reply-To: <414650@nixpkgs.nixlore.dev>
-References: <414650@nixpkgs.nixlore.dev>
+Subject: Tracking: drop deprecated Yubico packages
+Date: Sat, 07 Jun 2025 05:34:18 +0000
+Message-ID: <414651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414650/commits/7243228aef57e1ebd9a93f1af8c41cd82f903e2e
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/414651
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/uv/uv/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+These packages have been archived by upstream.
 
-diff --git a/pkgs/by-name/uv/uv/package.nix b/pkgs/by-name/uv/uv/package.nix
-index 9b474a97c1ec..7e99995299bc 100644
---- a/pkgs/by-name/uv/uv/package.nix
-+++ b/pkgs/by-name/uv/uv/package.nix
-@@ -18,17 +18,17 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "uv";
--  version = "0.7.11";
-+  version = "0.7.12";
- 
-   src = fetchFromGitHub {
-     owner = "astral-sh";
-     repo = "uv";
-     tag = finalAttrs.version;
--    hash = "sha256-kDcB1uH5cOjPkSb1NrKBkoHYdE6/V6xaZn8c7QzQQxY=";
-+    hash = "sha256-0ZgsGADMTjVgKUKriBkq0AEldpFxmo/5MPLoShzREO4=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-9O7XSicZwEuuT3dlaUPHx9he1kBFlZW5EK6FZPJ53uA=";
-+  cargoHash = "sha256-uvJQlTJrD5ZEbZykllBm/7LLdqOYFvkdNEZpSyVqct0=";
- 
-   buildInputs = [
-     rust-jemalloc-sys
+- [ ] [libykclient](https://search.nixos.org/packages?channel=unstable&show=libykclient&from=0&size=50&sort=relevance&type=packages&query=libykclient) https://github.com/NixOS/nixpkgs/pull/469246
+- [ ] [libyubikey](https://search.nixos.org/packages?channel=unstable&show=libyubikey&from=0&size=50&sort=relevance&type=packages&query=yubico) https://github.com/pwsafe/pwsafe/issues/1515
+- [ ] [python3Packages.yubico](https://search.nixos.org/packages?channel=unstable&show=python313Packages.yubico&from=0&size=50&sort=relevance&type=packages&query=yubico) https://gitlab.gnome.org/World/secrets/-/issues/633
+- [ ] [yubico-pam](https://search.nixos.org/packages?channel=unstable&show=yubico-pam&from=0&size=50&sort=relevance&type=packages&query=yubico) (with module) (yubikey-personalization depend on this?) https://github.com/NixOS/nixpkgs/pull/469246
+- [x] [yubikey-manager-qt](https://search.nixos.org/packages?channel=unstable&show=yubikey-manager-qt&from=0&size=50&sort=relevance&type=packages&query=yubikey-manager) https://github.com/NixOS/nixpkgs/pull/414645
+- [ ] [yubikey-personalization](https://search.nixos.org/packages?channel=unstable&show=yubikey-personalization&from=0&size=50&sort=relevance&type=packages&query=yubikey-) https://github.com/pwsafe/pwsafe/issues/1515
+- [x] [yubikey-personalization-gui](https://search.nixos.org/packages?channel=unstable&show=yubikey-personalization-gui&from=0&size=50&sort=relevance&type=packages&query=yubikey-) https://github.com/NixOS/nixpkgs/pull/414645
+
+These are not dropped and can be used as alternative:
+
+[yubioath-flutter](https://search.nixos.org/packages?channel=unstable&show=yubioath-flutter&from=0&size=50&sort=relevance&type=packages&query=yubioath)
+[yubikey-manager](https://search.nixos.org/packages?channel=unstable&show=yubikey-manager&from=0&size=50&sort=relevance&type=packages&query=yubikey-manager)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/414651

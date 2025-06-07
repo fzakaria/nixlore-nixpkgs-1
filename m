@@ -1,19 +1,35 @@
-From: "momeemt" <momeemt@users.noreply.github.com>
+From: "PatrickDaG" <PatrickDaG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.dns:_10.0.0_=E2=86=92_10.1.0?=
-Date: Sat, 07 Jun 2025 08:45:47 +0000
-Message-ID: <414156.r2907154504@nixpkgs.nixlore.dev>
-In-Reply-To: <414156@nixpkgs.nixlore.dev>
-References: <414156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firezone-gateway: 1.4.9 -> 1.4.10
+Date: Sat, 07 Jun 2025 09:39:46 +0000
+Message-ID: <414330.c2952259339@nixpkgs.nixlore.dev>
+In-Reply-To: <414330@nixpkgs.nixlore.dev>
+References: <414330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414156#pullrequestreview-2907154504
-X-GitHub-Login: momeemt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414330#issuecomment-2952259339
+X-GitHub-Login: PatrickDaG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-LGTM
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Reviewed-by: momeemt <momeemt@users.noreply.github.com>
+Command: `nixpkgs-review pr 414330`
+
+Logs: https://github.com/PatrickDaG/nixpkgs-review-gha/actions/runs/15506322640
+
+---
+### `x86_64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- firezone-gateway
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- firezone-gateway

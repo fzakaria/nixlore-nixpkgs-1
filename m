@@ -1,15 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: debian-devscripts: devscripts_2.25.10.tar.xz error: cannot download devscripts_2.25.10.tar.xz from any mirror
-Date: Sat, 07 Jun 2025 18:03:46 +0000
-Message-ID: <414165.c2952817423@nixpkgs.nixlore.dev>
-In-Reply-To: <414165@nixpkgs.nixlore.dev>
-References: <414165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] xsimd: 13.0.0 -> 13.2.0
+Date: Sat, 07 Jun 2025 18:29:21 +0000
+Message-ID: <414349.r2907662303@nixpkgs.nixlore.dev>
+In-Reply-To: <414349@nixpkgs.nixlore.dev>
+References: <414349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/414165#issuecomment-2952817423
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414349#pullrequestreview-2907662303
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I could observe the issue locally by forbidding the cache, and the update done by @emaryn should make things better at least for some time…
+Approved.
+
+Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>

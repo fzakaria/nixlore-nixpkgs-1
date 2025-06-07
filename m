@@ -1,16 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] whisky: init at 2.3.2
-Date: Sat, 07 Jun 2025 22:38:52 +0000
-Message-ID: <326659.c2953163579@nixpkgs.nixlore.dev>
+Date: Sat, 07 Jun 2025 22:44:51 +0000
+Message-ID: <326659.c2953173163@nixpkgs.nixlore.dev>
 In-Reply-To: <326659@nixpkgs.nixlore.dev>
 References: <326659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326659#issuecomment-2953163579
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326659#issuecomment-2953173163
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The app is mark as unmaintained: https://github.com/Whisky-App/Whisky.
-Maybe we should not add it in nixpkgs?
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 326659`
+Commit: `837312f307b9dcb29fcba4e6692961cac4b508bd`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- whisky

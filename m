@@ -1,23 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/drupal: bugfix postInstall hook and options
-Date: Sat, 07 Jun 2025 06:58:48 +0000
-Message-ID: <414592.rc2133491252@nixpkgs.nixlore.dev>
-In-Reply-To: <414592.patch.51e0229d2dda@nixpkgs.nixlore.dev>
-References: <414592@nixpkgs.nixlore.dev> <414592.patch.51e0229d2dda@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] n2048: drop
+Date: Sat, 07 Jun 2025 07:07:01 +0000
+Message-ID: <414619.c2951999656@nixpkgs.nixlore.dev>
+In-Reply-To: <414619@nixpkgs.nixlore.dev>
+References: <414619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414592#discussion_r2133491252
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414619#issuecomment-2951999656
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/drupal.nix b/nixos/modules/services/web-apps/drupal.nix
-> @@ -50,7 +50,7 @@ let
->          runHook postInstall
->        '';
->  
-> -      postInstallPhase = ''
-> +      postInstall = ''
+On the one hand, it's true that 2048-in-terminal is a bit better. On the other hand, a terminal implementation of 2048 is _supposed to be done correctly then finished_. 
 
-This issue should have been caught when running the tests, doesn't it ?
+_What_ change a reasonable person would expect from a new release??

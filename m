@@ -1,52 +1,81 @@
-From: "averyvigolo" <averyvigolo@users.noreply.github.com>
+From: "williamvds" <william@williamvds.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pihole-ftl: 6.1 -> 6.2.2
-Date: Sat, 07 Jun 2025 16:49:32 +0000
-Message-ID: <414788@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pihole-ftl: update 6.1 -> 6.2.2
+Date: Sat, 07 Jun 2025 16:49:33 +0000
+Message-ID: <414788.patch.e8b98ec7094e@nixpkgs.nixlore.dev>
+In-Reply-To: <414788@nixpkgs.nixlore.dev>
+References: <414788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414788
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414788/commits/e8b98ec7094ec3467efcb72c59ffdfdd1daac2d0
 X-GitHub-Login: averyvigolo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Apply some review suggestions by @dotlambda
-
-Updated pihole-ftl to 6.2.2 and applied some review feedback from @dotlambda from https://github.com/NixOS/nixpkgs/pull/361571
-
-Replaces https://github.com/NixOS/nixpkgs/pull/414020
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../services/networking/pihole-ftl-setup-script.nix      | 4 ++--
+ pkgs/by-name/pi/pihole-ftl/package.nix                   | 9 +++++----
+ 2 files changed, 7 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/414788
-base-commit: f98ba0c33117a7369df21bfc537d98dbe82bc5a2
+diff --git a/nixos/modules/services/networking/pihole-ftl-setup-script.nix b/nixos/modules/services/networking/pihole-ftl-setup-script.nix
+index 50236a9a49e2..e5d0644c2f82 100644
+--- a/nixos/modules/services/networking/pihole-ftl-setup-script.nix
++++ b/nixos/modules/services/networking/pihole-ftl-setup-script.nix
+@@ -26,7 +26,7 @@ in
+   if [ ! -f '${cfg.stateDirectory}'/gravity.db ]; then
+     $pihole -g
+     # Send SIGRTMIN to FTL, which makes it reload the database, opening the newly created one
+-    ${pkgs.procps}/bin/kill -s SIGRTMIN $(systemctl show --property MainPID --value ${config.systemd.services.pihole-ftl.name})
++    ${lib.getExe' pkgs.procps "kill"} -s SIGRTMIN $(systemctl show --property MainPID --value ${config.systemd.services.pihole-ftl.name})
+   fi
+ 
+   source ${pihole}/usr/share/pihole/advanced/Scripts/api.sh
+@@ -61,7 +61,7 @@ in
+   for i in 1 2 3; do
+     (TestAPIAvailability) && break
+     echo "Retrying API shortly..."
+-    ${pkgs.coreutils}/bin/sleep .5s
++    ${lib.getExe' pkgs.coreutils "sleep"} .5s
+   done;
+ 
+   LoginAPI
+diff --git a/pkgs/by-name/pi/pihole-ftl/package.nix b/pkgs/by-name/pi/pihole-ftl/package.nix
+index 281d5231fbf0..1f9d054cfb7f 100644
+--- a/pkgs/by-name/pi/pihole-ftl/package.nix
++++ b/pkgs/by-name/pi/pihole-ftl/package.nix
+@@ -17,13 +17,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "pihole-ftl";
+-  version = "6.1";
++  version = "6.2.2";
+ 
+   src = fetchFromGitHub {
+     owner = "pi-hole";
+     repo = "FTL";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-b3/kyDQa6qDK2avvDObWLvwUpAn6TFr1ZBdQC9AZWa4=";
++    hash = "sha256-VFoltLlzKJCeJWQ2SzbvQxcYNBhZtWqFjzO3rjuBAdE=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -60,8 +60,8 @@ stdenv.mkDerivation (finalAttrs: {
+       --replace-fail "execv" "execvp"
+ 
+     substituteInPlace src/database/network-table.c \
+-      --replace-fail "ip neigh show" "${iproute2}/bin/ip neigh show" \
+-      --replace-fail "ip address show" "${iproute2}/bin/ip address show"
++      --replace-fail "ip neigh show" "${lib.getExe' iproute2 "ip"} neigh show" \
++      --replace-fail "ip address show" "${lib.getExe' iproute2 "ip"} address show"
+   '';
+ 
+   installPhase = ''
+@@ -77,6 +77,7 @@ stdenv.mkDerivation (finalAttrs: {
+   meta = {
+     description = "Pi-hole FTL engine";
+     homepage = "https://github.com/pi-hole/FTL";
++    changelog = "https://github.com/pi-hole/FTL/releases/tag/v${finalAttrs.version}";
+     license = lib.licenses.eupl12;
+     maintainers = with lib.maintainers; [ averyvigolo ];
+     platforms = lib.platforms.linux;

@@ -1,15 +1,15 @@
-From: "caffineehacker" <caffineehacker@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprlandPlugins.hyprsplit: 0.48.1-unstable-2025-05-03 -> 0.49.0
-Date: Fri, 06 Jun 2025 16:18:40 +0000
-Message-ID: <409902.c2949783679@nixpkgs.nixlore.dev>
-In-Reply-To: <409902@nixpkgs.nixlore.dev>
-References: <409902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] newelle: init at 0.9.7
+Date: Sat, 07 Jun 2025 02:11:59 +0000
+Message-ID: <409626.c2951476984@nixpkgs.nixlore.dev>
+In-Reply-To: <409626@nixpkgs.nixlore.dev>
+References: <409626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409902#issuecomment-2949783679
-X-GitHub-Login: caffineehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409626#issuecomment-2951476984
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks like @fufexan updated this package in #405365 which changed the ref using version to a rev (looks like this was necessary to get a version that would build with the upgraded Hyprland version). It'll need a manual update to restore that behavior. I'll try to create a PR if I get time today.
+Do you want to skip packaging `python3Packages.gpt4all` (https://pypi.org/project/gpt4all) as of now?

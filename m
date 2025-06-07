@@ -1,15 +1,15 @@
-From: "Jappie3" <Jappie3@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nginx: allow Nginx w/ ACME certs & only proxyprotocol listeners
-Date: Sat, 07 Jun 2025 10:36:52 +0000
-Message-ID: <414331.c2952319590@nixpkgs.nixlore.dev>
-In-Reply-To: <414331@nixpkgs.nixlore.dev>
-References: <414331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "level-zero: 1.21.9 -> 1.22.3"
+Date: Sat, 07 Jun 2025 10:42:55 +0000
+Message-ID: <414215.merged.1749292975@nixpkgs.nixlore.dev>
+In-Reply-To: <414215@nixpkgs.nixlore.dev>
+References: <414215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414331#issuecomment-2952319590
-X-GitHub-Login: Jappie3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414215
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-just ran all of the nginx tests locally, everything seems ok
+Merged into master as 68f6944b2016b7ba57bd50d0aabad4bf9c1d609a.

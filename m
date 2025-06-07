@@ -1,25 +1,33 @@
-From: "Florz" <Florz@users.noreply.github.com>
+From: "pilz0" <pilz0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/pretalx: nginx.enable causes error "HTTP 403: CSRF" on all login attempts under /<eventname>/login/
-Date: Sat, 07 Jun 2025 16:36:36 +0000
-Message-ID: <414776.c2952733492@nixpkgs.nixlore.dev>
-In-Reply-To: <414776@nixpkgs.nixlore.dev>
-References: <414776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kagiapi: init at 0.2.1-unstable-2025-04-18
+Date: Sat, 07 Jun 2025 16:38:20 +0000
+Message-ID: <414783.r2907560106@nixpkgs.nixlore.dev>
+In-Reply-To: <414783@nixpkgs.nixlore.dev>
+References: <414783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/414776#issuecomment-2952733492
-X-GitHub-Login: Florz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414783#pullrequestreview-2907560106
+X-GitHub-Login: pilz0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > If used via HTTP intentionally, it shoud be possible to allow these requests. Extending CSRF_TRUSTED_ORIGINS may be an option.
-> 
-> This variable is also configured to the value of `services.pretalx.settings.site.url` and not a configuration supported by Pretalx itself.
-> 
-> https://github.com/pretalx/pretalx/blob/f23056c3322bcef91f658b02229e510132846395/src/pretalx/settings.py#L155
-> 
-> https://github.com/pretalx/pretalx/blob/f23056c3322bcef91f658b02229e510132846395/src/pretalx/settings.py#L116
-> 
-> https://github.com/pretalx/pretalx/blob/f814ae6b4ea5dfe44d66f41793726930464dc616/src/pretalx/common/settings/config.py#L29-L32
+Approved.
 
-That sounds interesting. How would I list multiple URLs? So far I have my primary domain and the event domain comes from the configuration done inside the pretalx interface.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 414783`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.kagiapi
+- python312Packages.kagiapi.dist
+- python313Packages.kagiapi
+- python313Packages.kagiapi.dist
+
+Reviewed-by: pilz0 <pilz0@users.noreply.github.com>

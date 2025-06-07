@@ -1,36 +1,32 @@
-From: "justinkb" <justinkb@users.noreply.github.com>
+From: "ravenjoad" <ravenjoad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocmPackages.hiprt: init at 2.5.a21e075.3
-Date: Sat, 07 Jun 2025 19:42:41 +0000
-Message-ID: <411736.c2952932048@nixpkgs.nixlore.dev>
-In-Reply-To: <411736@nixpkgs.nixlore.dev>
-References: <411736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildOctavePackage: add passthru tests
+Date: Sat, 07 Jun 2025 20:35:06 +0000
+Message-ID: <411718.c2952990934@nixpkgs.nixlore.dev>
+In-Reply-To: <411718@nixpkgs.nixlore.dev>
+References: <411718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411736#issuecomment-2952932048
-X-GitHub-Login: justinkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411718#issuecomment-2952990934
+X-GitHub-Login: ravenjoad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, you need to patch hiprtew.cc so it can find the library. Once hiprt
-is in tree, I'll submit a PR for that
+@doronbehar 
 
-On Sat, Jun 7, 2025, 7:12 PM Mk Safavi ***@***.***> wrote:
+The `buildPhase` of `buildOctavePackage` just uses `octave` to build the add-on package (compiling C/C++/Fortran) and copying `.m` files to their final location, before `tar`-ing them up into Octave's preferred installation format, giving us the output tarball we get in `$out`.
 
-> *mksafavi* left a comment (NixOS/nixpkgs#411736)
-> <https://github.com/NixOS/nixpkgs/pull/411736#issuecomment-2952771551>
->
-> Hi @justinkb <https://github.com/justinkb>
-> Did you try blender with hip-rt? I built it with hip-rt but it crashes
-> when you switch the render engine.
-> but I suppose we should discuss this in a separate PR?
->
-> —
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/pull/411736#issuecomment-2952771551>,
-> or unsubscribe
-> <https://github.com/notifications/unsubscribe-auth/AABVHKBSEYC2VKALDFU6QOT3CMMPRAVCNFSM6AAAAAB6C5ANAOVHI2DSMVQWIX3LMV43OSLTON2WKQ3PNVWWK3TUHMZDSNJSG43TCNJVGE>
-> .
-> You are receiving this because you were mentioned.Message ID:
-> ***@***.***>
->
+> Do you think it would be possible to use add (by default) a checkPhase that would check that would run a pkg install?
+
+That would be possible, but like I said earlier in this thread, performing a `pkg install` does not actually reveal any useful information. The `pkg install` step literally just un-tar's the `octavePackages` `$out` tarball and copies the contents. If we *did* do this, then we would either see:
+  1. Fail before the `pkg install` because the code that needs compilation (C/C++/Fortran) cannot be compiled. CI would catch this.
+  2. Fail after the `pkg install` because there are errors in the compiled artifact or the interpreted Octave/Matlab code. Nix would *not* catch this, and this is the one we face more often than not.
+
+Ideally, if we added a `checkPhase` to `buildOctavePackage`, we would have it not only install the package, but also run `pkg test`. That what I would have liked to do. I don't immediately see a reason why such a `checkPhase` could not exist, but it gets quite complicated quite quickly. The tricky part lies in building the environment where Octave can find these external add-ons so that we can invoke Octave's `pkg install` or `pkg test`.
+
+To have the `checkPhase` run `pkg install` and `pkg test`, we have to do the same work as when someone uses `octave.withPackages`. If you take a look at `octave/build-env.nix` and `octave/wrap.sh` for this, we have to do a bunch of work to tell Octave _where_ to install the requested package and how to find the installed package. Roughly, we have to do this:
+  1. Wrap Octave so that `OCTAVE_SITE_INITFILE` points to something we can control.
+  2. Use the list of 3rd party `octavePackages` provided in the `withPackages` list and install them, putting them in a well-known location. This is what creates a package list that we point to with the init-file in the next step.
+  3. Create the site init-file that points to the list of locally installed packages. Octave makes the distinction between globally and locally installed packages, where globally-installed ones are installed by the system administrator. We only ever do local installations, since those can be overridden with the init file.
+ 
+Most of that work is to work around the (frankly) baroque package setup that Octave uses. Octave has no environment variables to specify where packages are located.

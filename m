@@ -1,12 +1,12 @@
 From: "Sizhe Zhao" <prc.zhao@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/35] nixosTests.chrony-ptp: handleTest -> runTest
-Date: Sat, 07 Jun 2025 10:25:02 +0000
-Message-ID: <414711.patch.950a25abb6b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/35] nixosTests.cloud-init: handleTest -> runTest
+Date: Sat, 07 Jun 2025 10:25:03 +0000
+Message-ID: <414711.patch.3faac88ef380@nixpkgs.nixlore.dev>
 In-Reply-To: <414711@nixpkgs.nixlore.dev>
 References: <414711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414711/commits/950a25abb6b14be1582b3c547350acd342b8ab2e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414711/commits/3faac88ef380cb7ead365f33cc984e261cd10eb6
 X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,74 +14,78 @@ Content-Transfer-Encoding: 8bit
 
 ---
  nixos/tests/all-tests.nix  |  2 +-
- nixos/tests/chrony-ptp.nix | 44 ++++++++++++++++----------------------
- 2 files changed, 19 insertions(+), 27 deletions(-)
+ nixos/tests/cloud-init.nix | 39 +++++++++++++++-----------------------
+ 2 files changed, 16 insertions(+), 25 deletions(-)
 
 diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 97b5eb9f3ca4..1d31318a6dc3 100644
+index 1d31318a6dc3..838a04b0577b 100644
 --- a/nixos/tests/all-tests.nix
 +++ b/nixos/tests/all-tests.nix
-@@ -312,7 +312,7 @@ in
-   chromadb = runTest ./chromadb.nix;
-   chromium = (handleTestOn [ "aarch64-linux" "x86_64-linux" ] ./chromium.nix { }).stable or { };
-   chrony = runTestOn [ "aarch64-linux" "x86_64-linux" ] ./chrony.nix;
--  chrony-ptp = handleTestOn [ "aarch64-linux" "x86_64-linux" ] ./chrony-ptp.nix { };
-+  chrony-ptp = runTestOn [ "aarch64-linux" "x86_64-linux" ] ./chrony-ptp.nix;
-   cinnamon = runTest ./cinnamon.nix;
-   cinnamon-wayland = runTest ./cinnamon-wayland.nix;
+@@ -318,7 +318,7 @@ in
    cjdns = runTest ./cjdns.nix;
-diff --git a/nixos/tests/chrony-ptp.nix b/nixos/tests/chrony-ptp.nix
-index f4e23e61b0a3..d4ecc4e9e9c9 100644
---- a/nixos/tests/chrony-ptp.nix
-+++ b/nixos/tests/chrony-ptp.nix
-@@ -1,32 +1,24 @@
--import ./make-test-python.nix (
--  { lib, ... }:
--  {
--    name = "chrony-ptp";
-+{ lib, ... }:
+   clatd = runTest ./clatd.nix;
+   clickhouse = import ./clickhouse { inherit runTest; };
+-  cloud-init = handleTest ./cloud-init.nix { };
++  cloud-init = runTest ./cloud-init.nix;
+   cloud-init-hostname = handleTest ./cloud-init-hostname.nix { };
+   cloudlog = runTest ./cloudlog.nix;
+   cntr = handleTestOn [ "aarch64-linux" "x86_64-linux" ] ./cntr.nix { };
+diff --git a/nixos/tests/cloud-init.nix b/nixos/tests/cloud-init.nix
+index 8ab0bbbd9851..7c8b1c80e251 100644
+--- a/nixos/tests/cloud-init.nix
++++ b/nixos/tests/cloud-init.nix
+@@ -1,11 +1,4 @@
+-{
+-  system ? builtins.currentSystem,
+-  config ? { },
+-  pkgs ? import ../.. { inherit system config; },
+-}:
+-
+-with import ../lib/testing-python.nix { inherit system pkgs; };
+-with pkgs.lib;
++{ lib, pkgs, ... }:
+ 
+ let
+   inherit (import ./ssh-keys.nix pkgs)
+@@ -61,27 +54,25 @@ let
+   };
+ 
+ in
+-makeTest {
 +{
-+  name = "chrony-ptp";
- 
--    meta = {
--      maintainers = with lib.maintainers; [ gkleen ];
--    };
-+  meta.maintainers = with lib.maintainers; [ gkleen ];
- 
--    nodes = {
--      qemuGuest =
--        { lib, ... }:
--        {
--          boot.kernelModules = [ "ptp_kvm" ];
-+  nodes.qemuGuest = {
-+    boot.kernelModules = [ "ptp_kvm" ];
- 
--          services.chrony = {
--            enable = true;
--            extraConfig = ''
--              refclock PHC /dev/ptp_kvm poll 2 dpoll -2 offset 0 stratum 3
--            '';
--          };
--        };
-+    services.chrony = {
+   name = "cloud-init";
+-  meta.maintainers = with pkgs.lib.maintainers; [
++  meta.maintainers = with lib.maintainers; [
+     lewo
+     illustris
+   ];
+-  nodes.machine =
+-    { ... }:
+-    {
+-      virtualisation.qemu.options = [
+-        "-cdrom"
+-        "${metadataDrive}/metadata.iso"
+-      ];
+-      services.cloud-init = {
+-        enable = true;
+-        network.enable = true;
+-      };
+-      services.openssh.enable = true;
+-      networking.hostName = "";
+-      networking.useDHCP = false;
++  nodes.machine = {
++    virtualisation.qemu.options = [
++      "-cdrom"
++      "${metadataDrive}/metadata.iso"
++    ];
++    services.cloud-init = {
 +      enable = true;
-+      extraConfig = ''
-+        refclock PHC /dev/ptp_kvm poll 2 dpoll -2 offset 0 stratum 3
-+      '';
++      network.enable = true;
      };
++    services.openssh.enable = true;
++    networking.hostName = "";
++    networking.useDHCP = false;
 +  };
- 
--    testScript = ''
--      start_all()
-+  testScript = ''
-+    start_all()
- 
--      qemuGuest.wait_for_unit('multi-user.target')
--      qemuGuest.succeed('systemctl is-active chronyd.service')
--    '';
--  }
--)
-+    qemuGuest.wait_for_unit('multi-user.target')
-+    qemuGuest.succeed('systemctl is-active chronyd.service')
-+  '';
-+}
+   testScript = ''
+     # To wait until cloud-init terminates its run
+     unnamed.wait_for_unit("cloud-init-local.service")

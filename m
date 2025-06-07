@@ -1,24 +1,15 @@
-From: "ereslibre" <ereslibre@users.noreply.github.com>
+From: "emberdart" <emberdart@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nvidia-container-toolkit's cdi not completing before docker.service leading to failing containers which require nvidia gpu on boot
-Date: Sat, 31 May 2025 07:44:49 +0000
-Message-ID: <353059.c2924607490@nixpkgs.nixlore.dev>
-In-Reply-To: <353059@nixpkgs.nixlore.dev>
-References: <353059@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_freedv:_clean_up_and_add_pre=E2=80=90release_ve?= =?utf-8?q?rsion?=
+Date: Sat, 07 Jun 2025 18:08:22 +0000
+Message-ID: <353355.c2952820660@nixpkgs.nixlore.dev>
+In-Reply-To: <353355@nixpkgs.nixlore.dev>
+References: <353355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353059#issuecomment-2924607490
-X-GitHub-Login: ereslibre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353355#issuecomment-2952820660
+X-GitHub-Login: emberdart
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-More versions have been tagged.
-
-```
-❯ git tag --contains 8e57a019dc72e03ffaa24c15f317f6eeef1e1d85
-v28.2.0
-v28.2.0-rc.1
-v28.2.0-rc.2
-v28.2.1
-v28.2.2
-```
+Is the RADE included or does it have another ticket?

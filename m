@@ -1,27 +1,30 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] anki: add withAddons
-Date: Sat, 07 Jun 2025 06:00:46 +0000
-Message-ID: <404045.rc2133436724@nixpkgs.nixlore.dev>
-In-Reply-To: <404045.patch.133b3319e54d@nixpkgs.nixlore.dev>
-References: <404045@nixpkgs.nixlore.dev> <404045.patch.133b3319e54d@nixpkgs.nixlore.dev>
+Date: Sat, 07 Jun 2025 06:01:24 +0000
+Message-ID: <404045.rc2133438145@nixpkgs.nixlore.dev>
+In-Reply-To: <404045.patch.6eebb20365bf@nixpkgs.nixlore.dev>
+References: <404045@nixpkgs.nixlore.dev> <404045.patch.6eebb20365bf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404045#discussion_r2133436724
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404045#discussion_r2133438145
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/anki/addons/reviewer-refocus-card/default.nix b/pkgs/games/anki/addons/reviewer-refocus-card/default.nix
-> @@ -0,0 +1,30 @@
+> diff --git a/pkgs/games/anki/addons/yomichan-forvo-server/default.nix b/pkgs/games/anki/addons/yomichan-forvo-server/default.nix
+> @@ -0,0 +1,25 @@
 > [...]
-> +  src = fetchFromGitHub {
-> +    owner = "glutanimate";
-> +    repo = "anki-addons-misc";
-> +    rev = "7b981836e0a6637a1853f3e8d73d022ab95fed31";
-> +    sparseCheckout = [ "src/reviewer_refocus_card" ];
-> +    hash = "sha256-181hyc4ED+0lBzn1FnrBvNIYIUQF8xEDB3uHK6SkpHw=";
+> +    rev = "364fc6d5d10969f516e0fa283460dfaf08c98e15";
+> +    hash = "sha256-Jpee9hkXCiBmSW7hzJ1rAg45XVIiLC8WENc09+ySFVI=";
 > +  };
-> +  sourceRoot = "source/src/reviewer_refocus_card";
+> +  passthru.updateScript = nix-update-script {
+> +    extraArgs = [ "--version=branch" ];
+> +  };
+> +  meta = {
+> +    description = "An audio server for yomichan that scrapes forvo for audio files";
 
-Same here
+```suggestion
+    description = "Audio server for yomichan that scrapes forvo for audio files";
+```
+https://nixos.org/manual/nixpkgs/unstable/#var-meta-description

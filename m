@@ -1,27 +1,27 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_lazpaint:_7.2.2-unstable-2024-01-23_=E2=86=92_7?= =?utf-8?q?.3?=
-Date: Sat, 07 Jun 2025 06:56:29 +0000
-Message-ID: <412180.rc2133484752@nixpkgs.nixlore.dev>
-In-Reply-To: <412180.rc2131482164@nixpkgs.nixlore.dev>
-References: <412180@nixpkgs.nixlore.dev> <412180.rc2131482164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/jenkins: Introduce javaPackage option; Bump Java version to 21
+Date: Sat, 07 Jun 2025 07:03:59 +0000
+Message-ID: <412480.rc2133502675@nixpkgs.nixlore.dev>
+In-Reply-To: <412480.patch.d1f0807db5ba@nixpkgs.nixlore.dev>
+References: <412480@nixpkgs.nixlore.dev> <412480.patch.d1f0807db5ba@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412180#discussion_r2133484752
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412480#discussion_r2133502675
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/la/lazpaint/package.nix b/pkgs/by-name/la/lazpaint/package.nix
-> @@ -14,25 +14,25 @@ let
+> diff --git a/nixos/modules/services/continuous-integration/jenkins/default.nix b/nixos/modules/services/continuous-integration/jenkins/default.nix
+> @@ -89,11 +83,13 @@ in
 > [...]
->    bgracontrols = fetchFromGitHub {
->      owner = "bgrabitmap";
->      repo = "bgracontrols";
-> -    rev = "v8.0";
-> -    hash = "sha256-5L05eGVN+xncd0/0XLFN6EL2ux4aAOsiU0BMoy0dKgg=";
-> +    tag = "v9.0.2";
-> +    hash = "sha256-HqX9n4VpOyMwTz3fTweTTqzW+jA2BU62mm/X7Iwjd/8=";
->    };
+> +      javaPackage = lib.mkPackageOption pkgs "jdk21" { };
+> +
+>        packages = lib.mkOption {
+>          default = [
+>            pkgs.stdenv
+>            pkgs.git
+> -          pkgs.jdk17
+> +          pkgs.jdk21
 
-They can't be overridden if put outside
+i am no expert here. but does it make sense to use the `cfg.javaPackage` ?

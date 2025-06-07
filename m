@@ -1,37 +1,64 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mattermostLatest: 10.8.1 -> 10.9.1
-Date: Sat, 07 Jun 2025 17:25:50 +0000
-Message-ID: <414797.patch.b0cb2096e7d9@nixpkgs.nixlore.dev>
-In-Reply-To: <414797@nixpkgs.nixlore.dev>
-References: <414797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] postgresqlPackages.pg_net: 0.14.0 -> 0.15.1
+Date: Sat, 07 Jun 2025 17:28:00 +0000
+Message-ID: <414794.c2952784368@nixpkgs.nixlore.dev>
+In-Reply-To: <414794@nixpkgs.nixlore.dev>
+References: <414794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414797/commits/b0cb2096e7d984cd1b9dcf3c912d6c774c1903d3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414794#issuecomment-2952784368
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/mattermostLatest/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ma/mattermostLatest/package.nix b/pkgs/by-name/ma/mattermostLatest/package.nix
-index 1a79e395ed91..b669edf643b0 100644
---- a/pkgs/by-name/ma/mattermostLatest/package.nix
-+++ b/pkgs/by-name/ma/mattermostLatest/package.nix
-@@ -11,10 +11,10 @@ mattermost.override {
-     # and make sure the version regex is up to date here.
-     # Ensure you also check ../mattermost/package.nix for ESR releases.
-     regex = "^v(10\\.[0-9]+\\.[0-9]+)$";
--    version = "10.8.1";
--    srcHash = "sha256-bgXdLCH/lL9LFPfFk5uwdd61+fnG/WrzftWWH+BNcTY=";
--    vendorHash = "sha256-OJCVcD/k3AuZJzsJsayw413mTwIaodd+iHqy5akNDSw=";
--    npmDepsHash = "sha256-iddiDUXW9o6bCvswxCQTk9GbaZ1Kk0RN7RY9dPrClXQ=";
-+    version = "10.9.1";
-+    srcHash = "sha256-U9PbI2rzoMW48cDFJuhHrL7BWFrqTN7lgTbeL1N0dpQ=";
-+    vendorHash = "sha256-+wmemZZyuz90VCXjO0ekplxdkv2p0s5h4qUObAA0XwU=";
-+    npmDepsHash = "sha256-uAB599r3ZWjnt+jwk7sjSiPsc/tUyiBZzGqLZxuU3xE=";
-     lockfileOverlay = ''
-       unlock(.; "@floating-ui/react"; "channels/node_modules/@floating-ui/react")
-     '';
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 414794`
+Commit: `f5da24ea3d4cf4051234406339242001d11f096b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- postgresql13Packages.pg_net
+- postgresql14Packages.pg_net
+- postgresql15Packages.pg_net
+- postgresql16Packages.pg_net
+- postgresqlPackages.pg_net (postgresql17Packages.pg_net)
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- postgresql13Packages.pg_net
+- postgresql14Packages.pg_net
+- postgresql15Packages.pg_net
+- postgresql16Packages.pg_net
+- postgresqlPackages.pg_net (postgresql17Packages.pg_net)
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 5 packages built:
+
+- postgresql13Packages.pg_net
+- postgresql14Packages.pg_net
+- postgresql15Packages.pg_net
+- postgresql16Packages.pg_net
+- postgresqlPackages.pg_net (postgresql17Packages.pg_net)
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 5 packages built:
+
+- postgresql13Packages.pg_net
+- postgresql14Packages.pg_net
+- postgresql15Packages.pg_net
+- postgresql16Packages.pg_net
+- postgresqlPackages.pg_net (postgresql17Packages.pg_net)

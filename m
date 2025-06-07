@@ -1,15 +1,17 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buttplug-mcp: init at v0.0.1
-Date: Sat, 07 Jun 2025 08:27:23 +0000
-Message-ID: <413212.c2952156226@nixpkgs.nixlore.dev>
-In-Reply-To: <413212@nixpkgs.nixlore.dev>
-References: <413212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.05] linuxKernel.kernels.linux_zen: 6.14.7-zen1 -> 6.14.9-zen1, linuxKernel.kernels.linux_lqx: 6.14.7-lqx1 -> 6.14.9-lqx1
+Date: Sat, 07 Jun 2025 09:21:07 +0000
+Message-ID: <413520.r2907183984@nixpkgs.nixlore.dev>
+In-Reply-To: <413520@nixpkgs.nixlore.dev>
+References: <413520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413212#issuecomment-2952156226
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413520#pullrequestreview-2907183984
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I will keep that in mind, thanks.
+Approved.
+
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>

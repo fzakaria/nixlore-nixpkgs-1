@@ -1,376 +1,366 @@
 From: "Sizhe Zhao" <prc.zhao@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/35] nixosTests.etcd-cluster: handleTest -> runTest
-Date: Sat, 07 Jun 2025 10:25:17 +0000
-Message-ID: <414711.patch.748a3d52661f@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/35] nixosTests.fcitx5: handleTest -> runTest
+Date: Sat, 07 Jun 2025 10:25:18 +0000
+Message-ID: <414711.patch.a5e74df22d3f@nixpkgs.nixlore.dev>
 In-Reply-To: <414711@nixpkgs.nixlore.dev>
 References: <414711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414711/commits/748a3d52661f932fb4531ace0af05fc22305ff3c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414711/commits/a5e74df22d3f719dcec00b8b946cf61feeb69004
 X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/all-tests.nix         |   2 +-
- nixos/tests/etcd/etcd-cluster.nix | 327 +++++++++++++++---------------
- 2 files changed, 162 insertions(+), 167 deletions(-)
+ nixos/tests/all-tests.nix      |   2 +-
+ nixos/tests/fcitx5/default.nix | 322 ++++++++++++++++-----------------
+ 2 files changed, 161 insertions(+), 163 deletions(-)
 
 diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 4bdee73b6f27..53e78330d67c 100644
+index 53e78330d67c..d042d51dccf3 100644
 --- a/nixos/tests/all-tests.nix
 +++ b/nixos/tests/all-tests.nix
-@@ -474,7 +474,7 @@ in
-   activation-etc-overlay-immutable = runTest ./activation/etc-overlay-immutable.nix;
-   activation-perlless = runTest ./activation/perlless.nix;
-   etcd = runTestOn [ "aarch64-linux" "x86_64-linux" ] ./etcd/etcd.nix;
--  etcd-cluster = handleTestOn [ "aarch64-linux" "x86_64-linux" ] ./etcd/etcd-cluster.nix { };
-+  etcd-cluster = runTestOn [ "aarch64-linux" "x86_64-linux" ] ./etcd/etcd-cluster.nix;
-   etebase-server = runTest ./etebase-server.nix;
-   etesync-dav = runTest ./etesync-dav.nix;
-   evcc = runTest ./evcc.nix;
-diff --git a/nixos/tests/etcd/etcd-cluster.nix b/nixos/tests/etcd/etcd-cluster.nix
-index 7ab3e4342593..aa66c8498356 100644
---- a/nixos/tests/etcd/etcd-cluster.nix
-+++ b/nixos/tests/etcd/etcd-cluster.nix
-@@ -1,178 +1,173 @@
- # This test runs simple etcd cluster
- 
+@@ -482,7 +482,7 @@ in
+   fakeroute = runTest ./fakeroute.nix;
+   fancontrol = runTest ./fancontrol.nix;
+   fanout = runTest ./fanout.nix;
+-  fcitx5 = handleTest ./fcitx5 { };
++  fcitx5 = runTest ./fcitx5;
+   fedimintd = runTest ./fedimintd.nix;
+   fenics = runTest ./fenics.nix;
+   ferm = runTest ./ferm.nix;
+diff --git a/nixos/tests/fcitx5/default.nix b/nixos/tests/fcitx5/default.nix
+index 44fc4913e28d..b66638efa741 100644
+--- a/nixos/tests/fcitx5/default.nix
++++ b/nixos/tests/fcitx5/default.nix
+@@ -1,169 +1,167 @@
 -import ../make-test-python.nix (
--  { pkgs, ... }:
--  let
+-  { lib, ... }:
+-  rec {
+-    name = "fcitx5";
+-    meta.maintainers = with lib.maintainers; [ nevivurn ];
 -
--    runWithOpenSSL =
--      file: cmd:
--      pkgs.runCommand file {
--        buildInputs = [ pkgs.openssl ];
--      } cmd;
+-    nodes.machine =
+-      { pkgs, ... }:
+-      {
+-        imports = [
+-          ../common/user-account.nix
+-        ];
 -
--    ca_key = runWithOpenSSL "ca-key.pem" "openssl genrsa -out $out 2048";
--    ca_pem = runWithOpenSSL "ca.pem" ''
--      openssl req \
--        -x509 -new -nodes -key ${ca_key} \
--        -days 10000 -out $out -subj "/CN=etcd-ca"
--    '';
--    etcd_key = runWithOpenSSL "etcd-key.pem" "openssl genrsa -out $out 2048";
--    etcd_csr = runWithOpenSSL "etcd.csr" ''
--      openssl req \
--         -new -key ${etcd_key} \
--         -out $out -subj "/CN=etcd" \
--         -config ${openssl_cnf}
--    '';
--    etcd_cert = runWithOpenSSL "etcd.pem" ''
--      openssl x509 \
--        -req -in ${etcd_csr} \
--        -CA ${ca_pem} -CAkey ${ca_key} \
--        -CAcreateserial -out $out \
--        -days 365 -extensions v3_req \
--        -extfile ${openssl_cnf}
--    '';
+-        environment.systemPackages = [
+-          # To avoid clashing with xfce4-terminal
+-          pkgs.alacritty
+-        ];
 -
--    etcd_client_key = runWithOpenSSL "etcd-client-key.pem" "openssl genrsa -out $out 2048";
--
--    etcd_client_csr = runWithOpenSSL "etcd-client-key.pem" ''
--      openssl req \
--        -new -key ${etcd_client_key} \
--        -out $out -subj "/CN=etcd-client" \
--        -config ${client_openssl_cnf}
--    '';
--
--    etcd_client_cert = runWithOpenSSL "etcd-client.crt" ''
--      openssl x509 \
--        -req -in ${etcd_client_csr} \
--        -CA ${ca_pem} -CAkey ${ca_key} -CAcreateserial \
--        -out $out -days 365 -extensions v3_req \
--        -extfile ${client_openssl_cnf}
--    '';
--
--    openssl_cnf = pkgs.writeText "openssl.cnf" ''
--      ions = v3_req
--      distinguished_name = req_distinguished_name
--      [req_distinguished_name]
--      [ v3_req ]
--      basicConstraints = CA:FALSE
--      keyUsage = digitalSignature, keyEncipherment
--      extendedKeyUsage = serverAuth, clientAuth
--      subjectAltName = @alt_names
--      [alt_names]
--      DNS.1 = node1
--      DNS.2 = node2
--      DNS.3 = node3
--      IP.1 = 127.0.0.1
--    '';
--
--    client_openssl_cnf = pkgs.writeText "client-openssl.cnf" ''
--      ions = v3_req
--      distinguished_name = req_distinguished_name
--      [req_distinguished_name]
--      [ v3_req ]
--      basicConstraints = CA:FALSE
--      keyUsage = digitalSignature, keyEncipherment
--      extendedKeyUsage = clientAuth
--    '';
--
--    nodeConfig = {
--      services = {
--        etcd = {
+-        services.displayManager.autoLogin = {
 -          enable = true;
--          keyFile = etcd_key;
--          certFile = etcd_cert;
--          trustedCaFile = ca_pem;
--          clientCertAuth = true;
--          listenClientUrls = [ "https://127.0.0.1:2379" ];
--          listenPeerUrls = [ "https://0.0.0.0:2380" ];
+-          user = "alice";
 -        };
--      };
--
--      environment.variables = {
--        ETCD_CERT_FILE = "${etcd_client_cert}";
--        ETCD_KEY_FILE = "${etcd_client_key}";
--        ETCD_CA_FILE = "${ca_pem}";
--        ETCDCTL_ENDPOINTS = "https://127.0.0.1:2379";
--        ETCDCTL_CACERT = "${ca_pem}";
--        ETCDCTL_CERT = "${etcd_cert}";
--        ETCDCTL_KEY = "${etcd_key}";
-+{ lib, pkgs, ... }:
-+let
-+  runWithOpenSSL =
-+    file: cmd:
-+    pkgs.runCommand file {
-+      buildInputs = [ pkgs.openssl ];
-+    } cmd;
++{ lib, ... }:
++{
++  name = "fcitx5";
++  meta.maintainers = with lib.maintainers; [ nevivurn ];
 +
-+  ca_key = runWithOpenSSL "ca-key.pem" "openssl genrsa -out $out 2048";
-+  ca_pem = runWithOpenSSL "ca.pem" ''
-+    openssl req \
-+      -x509 -new -nodes -key ${ca_key} \
-+      -days 10000 -out $out -subj "/CN=etcd-ca"
-+  '';
-+  etcd_key = runWithOpenSSL "etcd-key.pem" "openssl genrsa -out $out 2048";
-+  etcd_csr = runWithOpenSSL "etcd.csr" ''
-+    openssl req \
-+       -new -key ${etcd_key} \
-+       -out $out -subj "/CN=etcd" \
-+       -config ${openssl_cnf}
-+  '';
-+  etcd_cert = runWithOpenSSL "etcd.pem" ''
-+    openssl x509 \
-+      -req -in ${etcd_csr} \
-+      -CA ${ca_pem} -CAkey ${ca_key} \
-+      -CAcreateserial -out $out \
-+      -days 365 -extensions v3_req \
-+      -extfile ${openssl_cnf}
-+  '';
++  nodes.machine =
++    { pkgs, ... }:
++    {
++      imports = [
++        ../common/user-account.nix
++      ];
 +
-+  etcd_client_key = runWithOpenSSL "etcd-client-key.pem" "openssl genrsa -out $out 2048";
++      environment.systemPackages = [
++        # To avoid clashing with xfce4-terminal
++        pkgs.alacritty
++      ];
 +
-+  etcd_client_csr = runWithOpenSSL "etcd-client-key.pem" ''
-+    openssl req \
-+      -new -key ${etcd_client_key} \
-+      -out $out -subj "/CN=etcd-client" \
-+      -config ${client_openssl_cnf}
-+  '';
-+
-+  etcd_client_cert = runWithOpenSSL "etcd-client.crt" ''
-+    openssl x509 \
-+      -req -in ${etcd_client_csr} \
-+      -CA ${ca_pem} -CAkey ${ca_key} -CAcreateserial \
-+      -out $out -days 365 -extensions v3_req \
-+      -extfile ${client_openssl_cnf}
-+  '';
-+
-+  openssl_cnf = pkgs.writeText "openssl.cnf" ''
-+    ions = v3_req
-+    distinguished_name = req_distinguished_name
-+    [req_distinguished_name]
-+    [ v3_req ]
-+    basicConstraints = CA:FALSE
-+    keyUsage = digitalSignature, keyEncipherment
-+    extendedKeyUsage = serverAuth, clientAuth
-+    subjectAltName = @alt_names
-+    [alt_names]
-+    DNS.1 = node1
-+    DNS.2 = node2
-+    DNS.3 = node3
-+    IP.1 = 127.0.0.1
-+  '';
-+
-+  client_openssl_cnf = pkgs.writeText "client-openssl.cnf" ''
-+    ions = v3_req
-+    distinguished_name = req_distinguished_name
-+    [req_distinguished_name]
-+    [ v3_req ]
-+    basicConstraints = CA:FALSE
-+    keyUsage = digitalSignature, keyEncipherment
-+    extendedKeyUsage = clientAuth
-+  '';
-+
-+  nodeConfig = {
-+    services = {
-+      etcd = {
++      services.displayManager.autoLogin = {
 +        enable = true;
-+        keyFile = etcd_key;
-+        certFile = etcd_cert;
-+        trustedCaFile = ca_pem;
-+        clientCertAuth = true;
-+        listenClientUrls = [ "https://127.0.0.1:2379" ];
-+        listenPeerUrls = [ "https://0.0.0.0:2380" ];
++        user = "alice";
++      };
+ 
+-        services.xserver = {
+-          enable = true;
+-          displayManager.lightdm.enable = true;
+-          desktopManager.xfce.enable = true;
+-        };
++      services.xserver = {
++        enable = true;
++        displayManager.lightdm.enable = true;
++        desktopManager.xfce.enable = true;
++      };
+ 
+-        i18n.inputMethod = {
+-          enable = true;
+-          type = "fcitx5";
+-          fcitx5.addons = [
+-            pkgs.fcitx5-chinese-addons
+-            pkgs.fcitx5-hangul
+-            pkgs.fcitx5-m17n
+-            pkgs.fcitx5-mozc
+-          ];
+-          fcitx5.settings = {
+-            globalOptions = {
+-              "Hotkey"."EnumerateSkipFirst" = "False";
+-              "Hotkey/TriggerKeys"."0" = "Control+space";
+-              "Hotkey/EnumerateForwardKeys"."0" = "Alt+Shift_L";
+-              "Hotkey/EnumerateBackwardKeys"."0" = "Alt+Shift_R";
++      i18n.inputMethod = {
++        enable = true;
++        type = "fcitx5";
++        fcitx5.addons = [
++          pkgs.fcitx5-chinese-addons
++          pkgs.fcitx5-hangul
++          pkgs.fcitx5-m17n
++          pkgs.fcitx5-mozc
++        ];
++        fcitx5.settings = {
++          globalOptions = {
++            "Hotkey"."EnumerateSkipFirst" = "False";
++            "Hotkey/TriggerKeys"."0" = "Control+space";
++            "Hotkey/EnumerateForwardKeys"."0" = "Alt+Shift_L";
++            "Hotkey/EnumerateBackwardKeys"."0" = "Alt+Shift_R";
++          };
++          inputMethod = {
++            "GroupOrder" = {
++              "0" = "NixOS_test";
++            };
++            "Groups/0" = {
++              "Default Layout" = "us";
++              "DefaultIM" = "wbx";
++              "Name" = "NixOS_test";
++            };
++            "Groups/0/Items/0" = {
++              "Name" = "keyboard-us";
+             };
+-            inputMethod = {
+-              "GroupOrder" = {
+-                "0" = "NixOS_test";
+-              };
+-              "Groups/0" = {
+-                "Default Layout" = "us";
+-                "DefaultIM" = "wbx";
+-                "Name" = "NixOS_test";
+-              };
+-              "Groups/0/Items/0" = {
+-                "Name" = "keyboard-us";
+-              };
+-              "Groups/0/Items/1" = {
+-                "Layout" = "us";
+-                "Name" = "wbx";
+-              };
+-              "Groups/0/Items/2" = {
+-                "Layout" = "us";
+-                "Name" = "hangul";
+-              };
+-              "Groups/0/Items/3" = {
+-                "Layout" = "us";
+-                "Name" = "m17n_sa_harvard-kyoto";
+-              };
+-              "Groups/0/Items/4" = {
+-                "Layout" = "us";
+-                "Name" = "mozc";
+-              };
++            "Groups/0/Items/1" = {
++              "Layout" = "us";
++              "Name" = "wbx";
++            };
++            "Groups/0/Items/2" = {
++              "Layout" = "us";
++              "Name" = "hangul";
++            };
++            "Groups/0/Items/3" = {
++              "Layout" = "us";
++              "Name" = "m17n_sa_harvard-kyoto";
++            };
++            "Groups/0/Items/4" = {
++              "Layout" = "us";
++              "Name" = "mozc";
+             };
+           };
+         };
        };
 -
--      networking.firewall.allowedTCPPorts = [ 2380 ];
-     };
--  in
--  {
--    name = "etcd-cluster";
- 
--    meta = with pkgs.lib.maintainers; {
--      maintainers = [ offline ];
-+    environment.variables = {
-+      ETCD_CERT_FILE = "${etcd_client_cert}";
-+      ETCD_KEY_FILE = "${etcd_client_key}";
-+      ETCD_CA_FILE = "${ca_pem}";
-+      ETCDCTL_ENDPOINTS = "https://127.0.0.1:2379";
-+      ETCDCTL_CACERT = "${ca_pem}";
-+      ETCDCTL_CERT = "${etcd_cert}";
-+      ETCDCTL_KEY = "${etcd_key}";
-     };
- 
--    nodes = {
--      node1 =
--        { ... }:
--        {
--          require = [ nodeConfig ];
--          services.etcd = {
--            initialCluster = [
--              "node1=https://node1:2380"
--              "node2=https://node2:2380"
--            ];
--            initialAdvertisePeerUrls = [ "https://node1:2380" ];
--          };
-+    networking.firewall.allowedTCPPorts = [ 2380 ];
-+  };
-+in
-+{
-+  name = "etcd-cluster";
-+
-+  meta.maintainers = with lib.maintainers; [ offline ];
-+
-+  nodes = {
-+    node1 =
-+      { ... }:
-+      {
-+        require = [ nodeConfig ];
-+        services.etcd = {
-+          initialCluster = [
-+            "node1=https://node1:2380"
-+            "node2=https://node2:2380"
-+          ];
-+          initialAdvertisePeerUrls = [ "https://node1:2380" ];
-         };
-+      };
- 
--      node2 =
--        { ... }:
--        {
--          require = [ nodeConfig ];
--          services.etcd = {
--            initialCluster = [
--              "node1=https://node1:2380"
--              "node2=https://node2:2380"
--            ];
--            initialAdvertisePeerUrls = [ "https://node2:2380" ];
--          };
-+    node2 =
-+      { ... }:
-+      {
-+        require = [ nodeConfig ];
-+        services.etcd = {
-+          initialCluster = [
-+            "node1=https://node1:2380"
-+            "node2=https://node2:2380"
-+          ];
-+          initialAdvertisePeerUrls = [ "https://node2:2380" ];
-         };
-+      };
- 
--      node3 =
--        { ... }:
--        {
--          require = [ nodeConfig ];
--          services.etcd = {
--            initialCluster = [
--              "node1=https://node1:2380"
--              "node2=https://node2:2380"
--              "node3=https://node3:2380"
--            ];
--            initialAdvertisePeerUrls = [ "https://node3:2380" ];
--            initialClusterState = "existing";
--          };
-+    node3 =
-+      { ... }:
-+      {
-+        require = [ nodeConfig ];
-+        services.etcd = {
-+          initialCluster = [
-+            "node1=https://node1:2380"
-+            "node2=https://node2:2380"
-+            "node3=https://node3:2380"
-+          ];
-+          initialAdvertisePeerUrls = [ "https://node3:2380" ];
-+          initialClusterState = "existing";
-         };
--    };
+-    testScript =
+-      { nodes, ... }:
+-      let
+-        user = nodes.machine.users.users.alice;
+-        xauth = "${user.home}/.Xauthority";
+-      in
+-      ''
+-        start_all()
 -
--    testScript = ''
--      with subtest("should start etcd cluster"):
--          node1.start()
--          node2.start()
--          node1.wait_for_unit("etcd.service")
--          node2.wait_for_unit("etcd.service")
--          node2.wait_until_succeeds("etcdctl endpoint status")
--          node1.succeed("etcdctl put /foo/bar 'Hello world'")
--          node2.succeed("etcdctl get /foo/bar | grep 'Hello world'")
+-        machine.wait_for_x()
+-        machine.wait_for_file("${xauth}")
+-        machine.succeed("xauth merge ${xauth}")
+-        machine.sleep(5)
 -
--      with subtest("should add another member"):
--          node1.wait_until_succeeds("etcdctl member add node3 --peer-urls=https://node3:2380")
--          node3.start()
--          node3.wait_for_unit("etcd.service")
--          node3.wait_until_succeeds("etcdctl member list | grep 'node3'")
--          node3.succeed("etcdctl endpoint status")
+-        machine.wait_until_succeeds("pgrep fcitx5")
+-        machine.succeed("su - ${user.name} -c 'kill $(pgrep fcitx5)'")
+-        machine.sleep(1)
 -
--      with subtest("should survive member crash"):
--          node3.crash()
--          node1.succeed("etcdctl endpoint status")
--          node1.succeed("etcdctl put /foo/bar 'Hello degraded world'")
--          node1.succeed("etcdctl get /foo/bar | grep 'Hello degraded world'")
--    '';
+-        machine.succeed("su - ${user.name} -c 'alacritty >&2 &'")
+-        machine.wait_for_window("alice@machine")
+-
+-        machine.succeed("su - ${user.name} -c 'fcitx5 >&2 &'")
+-        machine.sleep(10)
+-
+-        ### Type on terminal
+-        machine.send_chars("echo ")
+-        machine.sleep(1)
+-
+-        ### Start fcitx Unicode input
+-        machine.send_key("ctrl-alt-shift-u")
+-        machine.sleep(1)
+-
+-        ### Search for smiling face
+-        machine.send_chars("smil")
+-        machine.sleep(1)
+-
+-        ### Navigate to the second one
+-        machine.send_key("tab")
+-        machine.sleep(1)
+-
+-        ### Choose it
+-        machine.send_key("\n")
+-        machine.sleep(1)
+-
+-        ### Start fcitx language input
+-        machine.send_key("ctrl-spc")
+-        machine.sleep(1)
+-
+-        ### Default wubi, enter 一下
+-        machine.send_chars("gggh ")
+-        machine.sleep(1)
+-
+-        ### Switch to Hangul
+-        machine.send_key("alt-shift")
+-        machine.sleep(1)
+-
+-        ### Enter 한
+-        machine.send_chars("gks")
+-        machine.sleep(1)
+-
+-        ### Switch to Harvard Kyoto
+-        machine.send_key("alt-shift")
+-        machine.sleep(1)
+-
+-        ### Enter क
+-        machine.send_chars("ka")
+-        machine.sleep(1)
+-
+-        ### Switch to Mozc
+-        machine.send_key("alt-shift")
+-        machine.sleep(1)
+-
+-        ### Enter か
+-        machine.send_chars("ka\n")
+-        machine.sleep(1)
+-
+-        ### Turn off Fcitx
+-        machine.send_key("ctrl-spc")
+-        machine.sleep(1)
+-
+-        ### Redirect typed characters to a file
+-        machine.send_chars(" > fcitx_test.out\n")
+-        machine.sleep(1)
+-        machine.screenshot("terminal_chars")
+-
+-        ### Verify that file contents are as expected
+-        file_content = machine.succeed("cat ${user.home}/fcitx_test.out")
+-        assert file_content == "☺一下한कか\n", f'output does not match input:\n{file_content}'
+-      '';
 -  }
 -)
-+      };
-+  };
++    };
 +
-+  testScript = ''
-+    with subtest("should start etcd cluster"):
-+        node1.start()
-+        node2.start()
-+        node1.wait_for_unit("etcd.service")
-+        node2.wait_for_unit("etcd.service")
-+        node2.wait_until_succeeds("etcdctl endpoint status")
-+        node1.succeed("etcdctl put /foo/bar 'Hello world'")
-+        node2.succeed("etcdctl get /foo/bar | grep 'Hello world'")
++  testScript =
++    { nodes, ... }:
++    let
++      user = nodes.machine.users.users.alice;
++      xauth = "${user.home}/.Xauthority";
++    in
++    ''
++      start_all()
 +
-+    with subtest("should add another member"):
-+        node1.wait_until_succeeds("etcdctl member add node3 --peer-urls=https://node3:2380")
-+        node3.start()
-+        node3.wait_for_unit("etcd.service")
-+        node3.wait_until_succeeds("etcdctl member list | grep 'node3'")
-+        node3.succeed("etcdctl endpoint status")
++      machine.wait_for_x()
++      machine.wait_for_file("${xauth}")
++      machine.succeed("xauth merge ${xauth}")
++      machine.sleep(5)
 +
-+    with subtest("should survive member crash"):
-+        node3.crash()
-+        node1.succeed("etcdctl endpoint status")
-+        node1.succeed("etcdctl put /foo/bar 'Hello degraded world'")
-+        node1.succeed("etcdctl get /foo/bar | grep 'Hello degraded world'")
-+  '';
++      machine.wait_until_succeeds("pgrep fcitx5")
++      machine.succeed("su - ${user.name} -c 'kill $(pgrep fcitx5)'")
++      machine.sleep(1)
++
++      machine.succeed("su - ${user.name} -c 'alacritty >&2 &'")
++      machine.wait_for_window("alice@machine")
++
++      machine.succeed("su - ${user.name} -c 'fcitx5 >&2 &'")
++      machine.sleep(10)
++
++      ### Type on terminal
++      machine.send_chars("echo ")
++      machine.sleep(1)
++
++      ### Start fcitx Unicode input
++      machine.send_key("ctrl-alt-shift-u")
++      machine.sleep(1)
++
++      ### Search for smiling face
++      machine.send_chars("smil")
++      machine.sleep(1)
++
++      ### Navigate to the second one
++      machine.send_key("tab")
++      machine.sleep(1)
++
++      ### Choose it
++      machine.send_key("\n")
++      machine.sleep(1)
++
++      ### Start fcitx language input
++      machine.send_key("ctrl-spc")
++      machine.sleep(1)
++
++      ### Default wubi, enter 一下
++      machine.send_chars("gggh ")
++      machine.sleep(1)
++
++      ### Switch to Hangul
++      machine.send_key("alt-shift")
++      machine.sleep(1)
++
++      ### Enter 한
++      machine.send_chars("gks")
++      machine.sleep(1)
++
++      ### Switch to Harvard Kyoto
++      machine.send_key("alt-shift")
++      machine.sleep(1)
++
++      ### Enter क
++      machine.send_chars("ka")
++      machine.sleep(1)
++
++      ### Switch to Mozc
++      machine.send_key("alt-shift")
++      machine.sleep(1)
++
++      ### Enter か
++      machine.send_chars("ka\n")
++      machine.sleep(1)
++
++      ### Turn off Fcitx
++      machine.send_key("ctrl-spc")
++      machine.sleep(1)
++
++      ### Redirect typed characters to a file
++      machine.send_chars(" > fcitx_test.out\n")
++      machine.sleep(1)
++      machine.screenshot("terminal_chars")
++
++      ### Verify that file contents are as expected
++      file_content = machine.succeed("cat ${user.home}/fcitx_test.out")
++      assert file_content == "☺一下한कか\n", f'output does not match input:\n{file_content}'
++    '';
 +}

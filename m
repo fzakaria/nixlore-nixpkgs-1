@@ -1,27 +1,24 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ci/eval/compare/get-nixos-module-maintainers.nix: init
-Date: Sat, 07 Jun 2025 16:02:20 +0000
-Message-ID: <413097.rc2133959791@nixpkgs.nixlore.dev>
-In-Reply-To: <413097.rc2133857366@nixpkgs.nixlore.dev>
-References: <413097@nixpkgs.nixlore.dev> <413097.rc2133857366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flake-checker: 0.2.6 -> 0.2.7
+Date: Sat, 07 Jun 2025 17:27:52 +0000
+Message-ID: <413534.c2952784322@nixpkgs.nixlore.dev>
+In-Reply-To: <413534@nixpkgs.nixlore.dev>
+References: <413534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413097#discussion_r2133959791
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413534#issuecomment-2952784322
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/ci/eval/compare/get-nixos-module-maintainers.nix b/ci/eval/compare/get-nixos-module-maintainers.nix
-> @@ -0,0 +1,55 @@
-> [...]
-> +  This script is a best-effort evaluation and makes no guarantee of being able to extract the maintainers from all files.
-> +
-> +  Usage:
-> +
-> +    ./ci/eval/compare/get-nixos-module-maintainers.nix --arg moduleFname nixos/modules/<SOME_MODULE>
-> +  or
-> +    ./ci/eval/compare/get-nixos-module-maintainers.nix --arg moduleFname nixos/modules/<SOME_MODULE> | jq '.maintainers + [.teams[].members[]] | .[] | .github' -r
-> +*/
+Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
 
-Also see https://github.com/NixOS/ofborg/pull/641, which tried to do the same thing when `maintainers.nix` was still part of ofborg.
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-24.11
+git worktree add -d .worktree/backport-413534-to-release-24.11 origin/release-24.11
+cd .worktree/backport-413534-to-release-24.11
+git switch --create backport-413534-to-release-24.11
+git cherry-pick -x 6333a028bb6813fc84a19ca34f9539630815f9dd
+```

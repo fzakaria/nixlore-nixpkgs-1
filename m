@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] podofo: adopt, clean up version names, change default version, init 1.0, 0.10.4 -> 0.10.5, etc
-Date: Sat, 07 Jun 2025 12:52:45 +0000
-Message-ID: <412792.c2952454436@nixpkgs.nixlore.dev>
-In-Reply-To: <412792@nixpkgs.nixlore.dev>
-References: <412792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cup-docker{,-noserver}: init at 3.4.0
+Date: Sat, 07 Jun 2025 12:55:28 +0000
+Message-ID: <412710.c2952455611@nixpkgs.nixlore.dev>
+In-Reply-To: <412710@nixpkgs.nixlore.dev>
+References: <412710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412792#issuecomment-2952454436
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412710#issuecomment-2952455611
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,4 +14,4 @@ Content-Transfer-Encoding: 8bit
 
 This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5549
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5550

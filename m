@@ -1,19 +1,15 @@
-From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gradia: init at 1.4.3
-Date: Sat, 07 Jun 2025 22:23:42 +0000
-Message-ID: <414010.r2907833475@nixpkgs.nixlore.dev>
-In-Reply-To: <414010@nixpkgs.nixlore.dev>
-References: <414010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] gentium: 6.200 -> 7.000
+Date: Sat, 07 Jun 2025 22:31:46 +0000
+Message-ID: <414001.c2953159985@nixpkgs.nixlore.dev>
+In-Reply-To: <414001@nixpkgs.nixlore.dev>
+References: <414001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414010#pullrequestreview-2907833475
-X-GitHub-Login: Henry-Hiles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414001#issuecomment-2953159985
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM, tested and good
-
-Reviewed-by: Henry-Hiles <Henry-Hiles@users.noreply.github.com>
+I added release notes in the last force push.

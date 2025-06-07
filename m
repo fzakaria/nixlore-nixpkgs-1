@@ -1,76 +1,54 @@
-From: "Neurofibromin" <125222560+Neurofibromin@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mfaomp: init at 0.4.3
-Date: Sat, 07 Jun 2025 14:48:39 +0000
-Message-ID: <414760.patch.6c0dee3d65c4@nixpkgs.nixlore.dev>
-In-Reply-To: <414760@nixpkgs.nixlore.dev>
-References: <414760@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gmnisrv: drop
+Date: Sat, 07 Jun 2025 14:50:23 +0000
+Message-ID: <414761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414760/commits/6c0dee3d65c4c02f935b7d42af3422a2022a59c8
-X-GitHub-Login: Neurofibromin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414761
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mf/mfaomp/package.nix | 51 ++++++++++++++++++++++++++++++
- 1 file changed, 51 insertions(+)
- create mode 100644 pkgs/by-name/mf/mfaomp/package.nix
+Fails to build with gcc 14, unmaintained upstream for 2 years.
 
-diff --git a/pkgs/by-name/mf/mfaomp/package.nix b/pkgs/by-name/mf/mfaomp/package.nix
-new file mode 100644
-index 000000000000..967c771c20f9
---- /dev/null
-+++ b/pkgs/by-name/mf/mfaomp/package.nix
-@@ -0,0 +1,51 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  cmake,
-+  pkg-config,
-+  qt6,
-+  libvlc,
-+  libvlcpp,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "mfaomp";
-+  version = "0.4.3";
-+
-+  src = fetchFromGitHub {
-+    owner = "Neurofibromin";
-+    repo = "mfaomp";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-b8eIG5UC1i4yfHSStNwhgIttTS+g511RmFJ5OYxeYvM=";
-+  };
-+
-+  nativeBuildInputs = [
-+    cmake
-+    pkg-config
-+    qt6.wrapQtAppsHook
-+  ];
-+
-+  buildInputs = [
-+    qt6.qtbase
-+    qt6.qtmultimedia
-+    qt6.qtwebengine
-+    qt6.qtsvg
-+    libvlc
-+    libvlcpp
-+  ];
-+
-+  cmakeFlags = [
-+    (lib.cmakeBool "USE_SYSTEM_PROVIDED_LIBVLCPP" true)
-+    (lib.cmakeBool "USE_FETCHED_LIBVLCPP" false)
-+  ];
-+
-+  meta = {
-+    description = "Multiple Files At Once Media Player";
-+    homepage = "https://github.com/Neurofibromin/mfaomp";
-+    license = lib.licenses.gpl3Plus;
-+    maintainers = with lib.maintainers; [ neurofibromin ];
-+    platforms = lib.platforms.linux;
-+    mainProgram = "mfaomp";
-+  };
-+})
+Link to upstream: https://git.sr.ht/~sircmpwn/gmnisrv
+
+Tracking: #388196 #356812
+
+Cc maintainers: @bsima @jb55
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/414761
+base-commit: dd90a8666b501e6068a1d56fe6f0b1da85ccac06

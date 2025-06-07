@@ -1,64 +1,20 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] postgresqlPackages.pg_net: 0.14.0 -> 0.15.1
-Date: Sat, 07 Jun 2025 17:28:00 +0000
-Message-ID: <414794.c2952784368@nixpkgs.nixlore.dev>
-In-Reply-To: <414794@nixpkgs.nixlore.dev>
-References: <414794@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] flake-checker: 0.2.6 -> 0.2.7
+Date: Sat, 07 Jun 2025 17:28:06 +0000
+Message-ID: <414798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414794#issuecomment-2952784368
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414798
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.05`, triggered by a label in #413534.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 414794`
-Commit: `f5da24ea3d4cf4051234406339242001d11f096b`
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- postgresql13Packages.pg_net
-- postgresql14Packages.pg_net
-- postgresql15Packages.pg_net
-- postgresql16Packages.pg_net
-- postgresqlPackages.pg_net (postgresql17Packages.pg_net)
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- postgresql13Packages.pg_net
-- postgresql14Packages.pg_net
-- postgresql15Packages.pg_net
-- postgresql16Packages.pg_net
-- postgresqlPackages.pg_net (postgresql17Packages.pg_net)
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 5 packages built:
-
-- postgresql13Packages.pg_net
-- postgresql14Packages.pg_net
-- postgresql15Packages.pg_net
-- postgresql16Packages.pg_net
-- postgresqlPackages.pg_net (postgresql17Packages.pg_net)
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 5 packages built:
-
-- postgresql13Packages.pg_net
-- postgresql14Packages.pg_net
-- postgresql15Packages.pg_net
-- postgresql16Packages.pg_net
-- postgresqlPackages.pg_net (postgresql17Packages.pg_net)
+GitHub: https://github.com/NixOS/nixpkgs/pull/414798
+base-commit: 156833a8d6a8f71d9ec05ccb58d4bdbeb5ea5ea4

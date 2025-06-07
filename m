@@ -1,36 +1,60 @@
-From: "DeftDawg" <deftdawg@gmail.com>
+From: "tajo48" <tajo48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] perlPackages.IOPty: 1.16 -> 1.20
-Date: Sat, 07 Jun 2025 10:37:21 +0000
-Message-ID: <414715.patch.c320d509035e@nixpkgs.nixlore.dev>
-In-Reply-To: <414715@nixpkgs.nixlore.dev>
-References: <414715@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_zed-editor_0.187.4_=E2=86=92_0.189.5?=
+Date: Sat, 07 Jun 2025 10:41:37 +0000
+Message-ID: <414716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414715/commits/c320d509035ec6eeaff069942f3fd46e625a24c1
-X-GitHub-Login: deftdawg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/414716
+X-GitHub-Login: tajo48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/perl-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 56bfd093fdd4..43a2f6db3d2e 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -12881,10 +12881,10 @@ with self; {
- 
-   IOPty = buildPerlModule {
-     pname = "IO-Pty";
--    version = "1.16";
-+    version = "1.20";
-     src = fetchurl {
--      url = "mirror://cpan/authors/id/T/TO/TODDR/IO-Tty-1.16.tar.gz";
--      hash = "sha256-jxoJwHBzitxpXfkD8uf3QwjdjZkbkUwLw5Cg5gISlN0=";
-+      url = "mirror://cpan/authors/id/T/TO/TODDR/IO-Tty-1.20.tar.gz";
-+      hash = "sha256-sVMJ/IViOJMonLmyuI36ntHmkVa3XymThVOkW+bXMK8=";
-     };
-     buildPhase = "make";
-     checkPhase = "make test";
+- Unstable (25.11)
+
+### Package name
+
+zed-editor
+
+### Upstream version
+
+0.189.5
+
+### Nixpkgs version
+
+0.187.4
+
+### Changelog
+
+_No response_
+
+### Additional context
+
+https://github.com/zed-industries/zed/releases/tag/v0.189.5
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/414716

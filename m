@@ -1,39 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pycron: 3.1.2 -> 3.2.0
-Date: Sat, 07 Jun 2025 12:11:40 +0000
-Message-ID: <414727.patch.4110183daeb6@nixpkgs.nixlore.dev>
-In-Reply-To: <414727@nixpkgs.nixlore.dev>
-References: <414727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: remove with lib Part 4
+Date: Sat, 07 Jun 2025 12:14:57 +0000
+Message-ID: <414605.rc2133791127@nixpkgs.nixlore.dev>
+In-Reply-To: <414605.patch.c6729488de63@nixpkgs.nixlore.dev>
+References: <414605@nixpkgs.nixlore.dev> <414605.patch.c6729488de63@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414727/commits/4110183daeb6f12a1155e1bcd96288034b668b04
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414605#discussion_r2133791127
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pycron/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/gn/gnucap/modelgen-verilog.nix b/pkgs/by-name/gn/gnucap/modelgen-verilog.nix
+> @@ -35,13 +35,13 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>    '';
+>  
+> -  meta = with lib; {
+> +  meta = {
+>      description = "gnucap modelgen to preprocess, parse and dump vams files";
+>      homepage = "http://www.gnucap.org/";
+> -    changelog = "https://git.savannah.gnu.org/cgit/gnucap.git/plain/NEWS?h=v${version}";
+> +    changelog = "https://git.savannah.gnu.org/cgit/gnucap.git/plain/NEWS?h=v${finalAttrs.version}";
 
-diff --git a/pkgs/development/python-modules/pycron/default.nix b/pkgs/development/python-modules/pycron/default.nix
-index 121f69d3803d..a31c54f1758f 100644
---- a/pkgs/development/python-modules/pycron/default.nix
-+++ b/pkgs/development/python-modules/pycron/default.nix
-@@ -13,14 +13,14 @@
- 
- buildPythonPackage rec {
-   pname = "pycron";
--  version = "3.1.2";
-+  version = "3.2.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "kipe";
-     repo = "pycron";
-     tag = version;
--    hash = "sha256-WnaQfS3VzF9fZHX9eNRjih/U7SgWeWVynLdwPZgF950=";
-+    hash = "sha256-AuDqElqu/cbTASHQfWM85JHu8DvkwArZ2leMZSB+XVM=";
-   };
- 
-   build-system = [ poetry-core ];
+I just want to take a moment and thank @liberodark and also @drupol for the swift response and merge. 
+
+Without their efforts, a lot of the package metadata would have still pointed to wrong changelog link.

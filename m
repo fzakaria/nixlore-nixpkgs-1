@@ -1,27 +1,19 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildOctavePackage: add passthru tests
-Date: Sat, 07 Jun 2025 19:30:40 +0000
-Message-ID: <411718.rc2134102928@nixpkgs.nixlore.dev>
-In-Reply-To: <411718.rc2134073621@nixpkgs.nixlore.dev>
-References: <411718@nixpkgs.nixlore.dev> <411718.rc2134073621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] d2hs: init at v4.1
+Date: Sat, 07 Jun 2025 19:31:18 +0000
+Message-ID: <412049.r2907713770@nixpkgs.nixlore.dev>
+In-Reply-To: <412049@nixpkgs.nixlore.dev>
+References: <412049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411718#discussion_r2134102928
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412049#pullrequestreview-2907713770
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/octave/build-octave-package.nix b/pkgs/development/interpreters/octave/build-octave-package.nix
-> @@ -82,63 +89,64 @@ let
-> [...]
-> -in
-> -stdenv.mkDerivation (
-> -  {
-> -    packageName = "${fullLibName}";
-> -    # The name of the octave package ends up being
-> -    # "octave-version-package-version"
-> -    name = "${octave.pname}-${octave.version}-${fullLibName}";
-> +  self = stdenv.mkDerivation (
+Approved.
 
-But I can switch to `finalAttrs` instead of `self` :+1:
+Much better. Thank you!
+
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>

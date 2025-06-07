@@ -1,19 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] d2hs: init at v4.1
-Date: Sat, 07 Jun 2025 19:31:18 +0000
-Message-ID: <412049.r2907713770@nixpkgs.nixlore.dev>
-In-Reply-To: <412049@nixpkgs.nixlore.dev>
-References: <412049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildOctavePackage: add passthru tests
+Date: Sat, 07 Jun 2025 19:36:54 +0000
+Message-ID: <411718.c2952925264@nixpkgs.nixlore.dev>
+In-Reply-To: <411718@nixpkgs.nixlore.dev>
+References: <411718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412049#pullrequestreview-2907713770
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411718#issuecomment-2952925264
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Much better. Thank you!
-
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+If constructing an octave env or `checkPhase` proves too difficult we could pivot to a two-stage build where the second stage has access to the `octave.withPackages` env and simply outputs a symlink to the first stage store path

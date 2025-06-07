@@ -1,50 +1,34 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] aliases: make aliases supported for 2 years/4 releases
-Date: Sat, 07 Jun 2025 06:00:24 +0000
-Message-ID: <414656@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] aliases: make aliases supported for 2 years/4 releases
+Date: Sat, 07 Jun 2025 06:00:25 +0000
+Message-ID: <414656.patch.30588d2e6300@nixpkgs.nixlore.dev>
+In-Reply-To: <414656@nixpkgs.nixlore.dev>
+References: <414656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414656
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414656/commits/30588d2e6300ec17835e317c49efdc994515ab93
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There seems to be no set expectations on how long an alias is supposed to be supported, and some are dang near ancient. Dropping aliases is however scary since most downstream users use `allowAliases=true` and thus see no warning that the attribute they rely on is technically deprecated. So when aliases finally do get dropped it "comes out of nowhere" for most users _(the post-merge reactions in https://github.com/NixOS/nixpkgs/pull/349431 still stick with me...)_.
-
-https://github.com/NixOS/nixpkgs/pull/414658 however fixes that, so **conditioned on it being merged** I propose 2-year (or possibly shorter) support for aliases.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/aliases.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/414656
-base-commit: 927735a56efe049979b92b30893c49cb1fea57ba
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index e34f83d9ce72..ffc9929d8eaa 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -10,6 +10,11 @@ lib: self: super:
+ 
+ # A script to convert old aliases to throws and remove old
+ # throws can be found in './maintainers/scripts/remove-old-aliases.py'.
++# We aim to run it after each nixos release branchoff. Feel free to
++# convert aliases 2-years older than the next nixos release to throws:
++#     major=$(nix eval --impure --expr 'with import ./lib; versions.major version' --raw)
++#     minor=$(nix eval --impure --expr 'with import ./lib; versions.minor version' --raw)
++#     echo ./maintainers/scripts/remove-old-aliases.py --year $(("20$major" - 2)) --month "$minor" --file ./pkgs/top-level/aliases.nix
+ 
+ # Add 'preserve, reason: reason why' after the date if the alias should not be removed.
+ # Try to keep them to a minimum.

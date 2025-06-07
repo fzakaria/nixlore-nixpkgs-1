@@ -1,68 +1,192 @@
-From: "phanirithvij" <phanirithvij2000@gmail.com>
+From: "Jairo Llopis" <jairo@moduon.team>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] rsshub: minor cleanup
-Date: Sat, 07 Jun 2025 21:08:23 +0000
-Message-ID: <414844.patch.92735fbfbd61@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] copier: convert to python package instead of application
+Date: Sat, 07 Jun 2025 21:08:24 +0000
+Message-ID: <414844.patch.f7a923cc165a@nixpkgs.nixlore.dev>
 In-Reply-To: <414844@nixpkgs.nixlore.dev>
 References: <414844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414844/commits/92735fbfbd61ba160e01f9bb5409ac14b75b2bba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414844/commits/f7a923cc165a728e877d17a40d90998b9e53bca5
 X-GitHub-Login: skeet70
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
-(cherry picked from commit 80a434df3193af314ba31c5ea592d122bdec6077)
+(cherry picked from commit d85f21672d87dc5a323d88475c59a567a92cf081)
 ---
- pkgs/by-name/rs/rsshub/package.nix | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
+ pkgs/by-name/co/copier/package.nix            | 62 +-------------
+ .../python-modules/copier/default.nix         | 82 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 3 files changed, 86 insertions(+), 60 deletions(-)
+ create mode 100644 pkgs/development/python-modules/copier/default.nix
 
-diff --git a/pkgs/by-name/rs/rsshub/package.nix b/pkgs/by-name/rs/rsshub/package.nix
-index 82279ca1b697..159dee479fd0 100644
---- a/pkgs/by-name/rs/rsshub/package.nix
-+++ b/pkgs/by-name/rs/rsshub/package.nix
-@@ -7,6 +7,9 @@
-   replaceVars,
-   stdenv,
+diff --git a/pkgs/by-name/co/copier/package.nix b/pkgs/by-name/co/copier/package.nix
+index 80e24c2f99b1..2c63d67dcb76 100644
+--- a/pkgs/by-name/co/copier/package.nix
++++ b/pkgs/by-name/co/copier/package.nix
+@@ -1,62 +1,4 @@
+ {
+-  lib,
+-  git,
+-  python3,
+-  fetchFromGitHub,
++  python3Packages,
  }:
-+let
-+  pnpm = pnpm_9;
-+in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "rsshub";
-   version = "0-unstable-2025-05-31";
-@@ -25,7 +28,7 @@ stdenv.mkDerivation (finalAttrs: {
-     ./0002-fix-network-call.patch
-   ];
- 
--  pnpmDeps = pnpm_9.fetchDeps {
-+  pnpmDeps = pnpm.fetchDeps {
-     inherit (finalAttrs) pname version src;
-     hash = "sha256-7qh6YZbIH/kHVssDZxHY7X8bytrnMcUq0MiJzWZYItc=";
-   };
-@@ -33,23 +36,19 @@ stdenv.mkDerivation (finalAttrs: {
-   nativeBuildInputs = [
-     makeBinaryWrapper
-     nodejs
--    pnpm_9.configHook
-+    pnpm.configHook
-   ];
- 
-   buildPhase = ''
-     runHook preBuild
 -
-     pnpm build
+-python3.pkgs.buildPythonApplication rec {
+-  pname = "copier";
+-  version = "9.6.0";
+-  pyproject = true;
 -
-     runHook postBuild
-   '';
+-  src = fetchFromGitHub {
+-    owner = "copier-org";
+-    repo = "copier";
+-    tag = "v${version}";
+-    # Conflict on APFS on darwin
+-    postFetch = ''
+-      rm $out/tests/demo/doc/ma*ana.txt
+-    '';
+-    hash = "sha256-mezmXrOvfqbZGZadNZklQZt/OEKqRYnwugNkZc88t6o=";
+-  };
+-
+-  POETRY_DYNAMIC_VERSIONING_BYPASS = version;
+-
+-  build-system = with python3.pkgs; [
+-    poetry-core
+-    poetry-dynamic-versioning
+-  ];
+-
+-  dependencies = with python3.pkgs; [
+-    colorama
+-    decorator
+-    dunamai
+-    funcy
+-    iteration-utilities
+-    jinja2
+-    jinja2-ansible-filters
+-    mkdocs-material
+-    mkdocs-mermaid2-plugin
+-    mkdocstrings
+-    packaging
+-    pathspec
+-    plumbum
+-    pydantic
+-    pygments
+-    pyyaml
+-    pyyaml-include
+-    questionary
+-  ];
+-
+-  makeWrapperArgs = [ "--suffix PATH : ${lib.makeBinPath [ git ]}" ];
+-
+-  meta = {
+-    description = "Library and command-line utility for rendering projects templates";
+-    homepage = "https://copier.readthedocs.io";
+-    changelog = "https://github.com/copier-org/copier/blob/v${version}/CHANGELOG.md";
+-    license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ greg ];
+-    mainProgram = "copier";
+-  };
+-}
++python3Packages.toPythonApplication python3Packages.copier
+diff --git a/pkgs/development/python-modules/copier/default.nix b/pkgs/development/python-modules/copier/default.nix
+new file mode 100644
+index 000000000000..5a6bc6244477
+--- /dev/null
++++ b/pkgs/development/python-modules/copier/default.nix
+@@ -0,0 +1,82 @@
++{
++  buildPythonPackage,
++  colorama,
++  decorator,
++  dunamai,
++  fetchFromGitHub,
++  funcy,
++  git,
++  iteration-utilities,
++  jinja2,
++  jinja2-ansible-filters,
++  lib,
++  mkdocs-material,
++  mkdocs-mermaid2-plugin,
++  mkdocstrings,
++  packaging,
++  pathspec,
++  plumbum,
++  poetry-core,
++  poetry-dynamic-versioning,
++  pydantic,
++  pygments,
++  pyyaml,
++  pyyaml-include,
++  questionary,
++}:
++
++buildPythonPackage rec {
++  pname = "copier";
++  version = "9.6.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "copier-org";
++    repo = "copier";
++    tag = "v${version}";
++    # Conflict on APFS on darwin
++    postFetch = ''
++      rm $out/tests/demo/doc/ma*ana.txt
++    '';
++    hash = "sha256-mezmXrOvfqbZGZadNZklQZt/OEKqRYnwugNkZc88t6o=";
++  };
++
++  POETRY_DYNAMIC_VERSIONING_BYPASS = version;
++
++  build-system = [
++    poetry-core
++    poetry-dynamic-versioning
++  ];
++
++  dependencies = [
++    colorama
++    decorator
++    dunamai
++    funcy
++    iteration-utilities
++    jinja2
++    jinja2-ansible-filters
++    mkdocs-material
++    mkdocs-mermaid2-plugin
++    mkdocstrings
++    packaging
++    pathspec
++    plumbum
++    pydantic
++    pygments
++    pyyaml
++    pyyaml-include
++    questionary
++  ];
++
++  makeWrapperArgs = [ "--suffix PATH : ${lib.makeBinPath [ git ]}" ];
++
++  meta = {
++    description = "Library and command-line utility for rendering projects templates";
++    homepage = "https://copier.readthedocs.io";
++    changelog = "https://github.com/copier-org/copier/blob/v${version}/CHANGELOG.md";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ greg ];
++    mainProgram = "copier";
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index e78c2ec7366d..1f183e538345 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2859,6 +2859,8 @@ self: super: with self; {
  
-   installPhase = ''
-     runHook preInstall
--
-     mkdir -p $out/bin $out/lib/rsshub
-     cp -r lib node_modules assets api package.json tsconfig.json $out/lib/rsshub
--
-     runHook postInstall
-   '';
+   coordinates = callPackage ../development/python-modules/coordinates { };
  
++  copier = callPackage ../development/python-modules/copier { };
++
+   copykitten = callPackage ../development/python-modules/copykitten { };
+ 
+   coqpit = callPackage ../development/python-modules/coqpit { };

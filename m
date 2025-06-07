@@ -1,36 +1,93 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jbrowse: 3.5.0 -> 3.5.1
-Date: Sat, 07 Jun 2025 23:14:36 +0000
-Message-ID: <414868.patch.e3608d850f01@nixpkgs.nixlore.dev>
-In-Reply-To: <414868@nixpkgs.nixlore.dev>
-References: <414868@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] applyPatches: passthru outputHashAlog
+Date: Sat, 07 Jun 2025 23:22:47 +0000
+Message-ID: <414869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414868/commits/e3608d850f01a1755fe71eb3ab538812dd5543cd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414869
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/jb/jbrowse/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Fixes evaluation of the find-tarballs.nix script used in the tarballs mirror pipeline.
+```
+$ nix-instantiate --eval --json --strict maintainers/scripts/find-tarballs.nix --arg expr 'import maintainers/scripts/all-tarballs.nix' --show-trace
+[...]
+error:
+       … while calling anonymous lambda
+         at maintainers/scripts/find-tarballs.nix:3:1:
+            2|
+            3| {
+             | ^
+            4|   expr,
 
-diff --git a/pkgs/by-name/jb/jbrowse/package.nix b/pkgs/by-name/jb/jbrowse/package.nix
-index fdc5c8e88d9d..89257e37f013 100644
---- a/pkgs/by-name/jb/jbrowse/package.nix
-+++ b/pkgs/by-name/jb/jbrowse/package.nix
-@@ -6,11 +6,11 @@
- 
- let
-   pname = "jbrowse";
--  version = "3.5.0";
-+  version = "3.5.1";
- 
-   src = fetchurl {
-     url = "https://github.com/GMOD/jbrowse-components/releases/download/v${version}/jbrowse-desktop-v${version}-linux.AppImage";
--    sha256 = "sha256-UAuKbfvJuCDIaERFVYo6rdhBG2ycp87ZnCrVPLDDv9g=";
-+    sha256 = "sha256-1swQIG9rCzk2wP7apYo4UjUE+enMK/ZrMu1q4/ahfjA=";
-   };
- 
-   appimageContents = appimageTools.extractType2 {
+       … while evaluating uniqueFiles
+         at maintainers/scripts/find-tarballs.nix:105:1:
+          104| in
+          105| uniqueFiles
+             | ^
+          106|
+
+       … while calling the 'map' builtin
+         at maintainers/scripts/find-tarballs.nix:26:17:
+           25|
+           26|   uniqueFiles = map (x: x.file) (genericClosure {
+             |                 ^
+           27|     startSet = map (file: {
+
+       … while calling the 'genericClosure' builtin
+         at maintainers/scripts/find-tarballs.nix:26:34:
+           25|
+           26|   uniqueFiles = map (x: x.file) (genericClosure {
+             |                                  ^
+           27|     startSet = map (file: {
+
+       … while evaluating type
+         at maintainers/scripts/find-tarballs.nix:28:28:
+           27|     startSet = map (file: {
+           28|       key = with file; (if type == null then "" else type + "+") + hash;
+             |                            ^
+           29|       inherit file;
+
+       error: attribute 'outputHashAlgo' missing
+       at maintainers/scripts/find-tarballs.nix:38:16:
+           37|     isPatch = (drv ? postFetch && drv.postFetch != "");
+           38|     type = drv.outputHashAlgo;
+             |                ^
+           39|     name = drv.name;
+```
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/414869
+base-commit: 4e83c8182d6e1cb025ac859ec33f27d343f5dad5

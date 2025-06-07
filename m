@@ -1,19 +1,22 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] python3Packages.chromadb: fixes
-Date: Sat, 07 Jun 2025 22:23:41 +0000
-Message-ID: <412528.r2907833469@nixpkgs.nixlore.dev>
+Date: Sat, 07 Jun 2025 22:33:22 +0000
+Message-ID: <412528.rc2134187002@nixpkgs.nixlore.dev>
 In-Reply-To: <412528@nixpkgs.nixlore.dev>
 References: <412528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412528#pullrequestreview-2907833469
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412528#discussion_r2134187002
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/doc/release-notes/rl-2505.section.md b/doc/release-notes/rl-2505.section.md
+> @@ -523,6 +523,9 @@
+>  
+>  - In `dovecot` package removed hard coding path to module directory.
+>  
+> +- `python3Packages.chromadb` has been bumped to > 1.0.0. `python3Packages.chromadb_0` contains the latest
 
-Thanks @sarahec! I think this can be merged.
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+should this go to 25.11 release notes?

@@ -1,49 +1,82 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "aleksana" <me@aleksana.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Revert "n2048: drop"
-Date: Sat, 07 Jun 2025 07:34:49 +0000
-Message-ID: <414672@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Revert "n2048: drop"
+Date: Sat, 07 Jun 2025 07:34:50 +0000
+Message-ID: <414672.patch.e77069c4f154@nixpkgs.nixlore.dev>
+In-Reply-To: <414672@nixpkgs.nixlore.dev>
+References: <414672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414672
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414672/commits/e77069c4f1542c7d0a58aaa4d8116362d46aebb6
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts https://github.com/NixOS/nixpkgs/pull/414619
-The maintainer doesn't want to drop the package.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This reverts commit ba4aba08b3631a74a0fa09415837560fa3d87c92.
 ---
+ pkgs/by-name/n2/n2048/package.nix | 43 +++++++++++++++++++++++++++++++
+ pkgs/top-level/aliases.nix        |  1 -
+ 2 files changed, 43 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/by-name/n2/n2048/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/414672
-base-commit: a6dc557dac385657b0df13e99cb14bcdf68b0e5a
+diff --git a/pkgs/by-name/n2/n2048/package.nix b/pkgs/by-name/n2/n2048/package.nix
+new file mode 100644
+index 000000000000..e28b685d9f52
+--- /dev/null
++++ b/pkgs/by-name/n2/n2048/package.nix
+@@ -0,0 +1,43 @@
++{
++  lib,
++  stdenv,
++  fetchurl,
++  ncurses,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "n2048";
++  version = "0.1";
++
++  src = fetchurl {
++    url = "http://www.dettus.net/n2048/n2048_v${finalAttrs.version}.tar.gz";
++    hash = "sha256-c4bHWmdQuwyRXIm/sqw3p71pMv6VLAzIuUTaDHIWn6A=";
++  };
++
++  env = {
++    NIX_CFLAGS_COMPILE = toString [
++      "-Wno-error=implicit-function-declaration"
++    ];
++  };
++
++  buildInputs = [
++    ncurses
++  ];
++
++  makeFlags = [
++    "DESTDIR=$(out)"
++  ];
++
++  preInstall = ''
++    mkdir -p "$out"/{share/man,bin}
++  '';
++
++  meta = {
++    description = "Console implementation of 2048 game";
++    mainProgram = "n2048";
++    license = lib.licenses.bsd2;
++    maintainers = with lib.maintainers; [ raskin ];
++    platforms = lib.platforms.linux;
++    homepage = "http://www.dettus.net/n2048/";
++  };
++})
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 81a23b6edbdc..c0da1d75fe1c 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1286,7 +1286,6 @@ mapAliases {
+ 
+   ### N ###
+ 
+-  n2048 = throw "'n2048' has been removed due to lack of maintenance upstream. Consider using '_2048-in-terminal'."; # Added 2025-06-07
+   ncdu_2 = ncdu; # Added 2022-07-22
+   neocities-cli = neocities; # Added 2024-07-31
+   neocomp = throw "neocomp has been remove because it fails to build and was unmaintained upstream"; # Added 2025-04-28

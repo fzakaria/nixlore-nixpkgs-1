@@ -1,52 +1,29 @@
 From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] fwupd-efi: 1.6 -> 1.7
-Date: Sat, 07 Jun 2025 19:03:51 +0000
-Message-ID: <414593.c2952882187@nixpkgs.nixlore.dev>
-In-Reply-To: <414593@nixpkgs.nixlore.dev>
-References: <414593@nixpkgs.nixlore.dev>
+Date: Sat, 07 Jun 2025 19:04:47 +0000
+Message-ID: <414593.rc2134081041@nixpkgs.nixlore.dev>
+In-Reply-To: <414593.patch.2c8348cc4abf@nixpkgs.nixlore.dev>
+References: <414593@nixpkgs.nixlore.dev> <414593.patch.2c8348cc4abf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414593#issuecomment-2952882187
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414593#discussion_r2134081041
 X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/fw/fwupd-efi/package.nix b/pkgs/by-name/fw/fwupd-efi/package.nix
+> @@ -12,11 +12,11 @@
+> [...]
+>    pname = "fwupd-efi";
+> -  version = "1.6";
+> +  version = "1.7";
+>  
+>    src = fetchurl {
+> -    url = "https://github.com/fwupd/fwupd-efi/releases/download/${version}/fwupd-efi-${version}.tar.xz";
+> -    hash = "sha256-r9CAWirQgafK/y71vABM46AUe1OAFejsqWY0FxaxJg4=";
+> +    url = "https://github.com/fwupd/fwupd-efi/archive/refs/tags/${version}.tar.gz";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 414593`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 27 packages built:
-
-- fwupd
-- fwupd-efi
-- fwupd.debug
-- fwupd.dev
-- fwupd.devdoc
-- fwupd.installedTests
-- fwupd.lib
-- fwupd.man
-- gnome-firmware
-- gnome-software
-- kdePackages.discover
-- kdePackages.discover.debug
-- kdePackages.discover.dev
-- kdePackages.discover.devtools
-- libsForQt5.kinfocenter (plasma5Packages.kinfocenter)
-- pantheon.elementary-greeter
-- pantheon.elementary-onboarding
-- pantheon.elementary-settings-daemon
-- pantheon.switchboard-plug-about
-- pantheon.switchboard-plug-pantheon-shell
-- pantheon.switchboard-plug-power
-- pantheon.switchboard-plug-security-privacy
-- pantheon.switchboard-with-plugs
-- pantheon.wingpanel-applications-menu
-- pantheon.wingpanel-indicator-power
-- pantheon.wingpanel-quick-settings
-- pantheon.wingpanel-with-indicators
+```suggestion
+    url = "https://github.com/fwupd/fwupd-efi/archive/refs/tags/${finalAttrs.version}.tar.gz";
+```

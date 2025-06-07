@@ -1,17 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ci/eval/compare/get-nixos-module-maintainers.nix: init
-Date: Sat, 07 Jun 2025 14:19:16 +0000
-Message-ID: <413097.c2952540419@nixpkgs.nixlore.dev>
-In-Reply-To: <413097@nixpkgs.nixlore.dev>
-References: <413097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] c3c: 0.7.1 -> 0.7.2
+Date: Sat, 07 Jun 2025 15:34:45 +0000
+Message-ID: <413263.c2952672240@nixpkgs.nixlore.dev>
+In-Reply-To: <413263@nixpkgs.nixlore.dev>
+References: <413263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413097#issuecomment-2952540419
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413263#issuecomment-2952672240
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> outweights any benefit a `module-list.nix` presence check would bring.
+## `nixpkgs-review` result
 
-If we integrate this in CI, we can't afford throwing an error for non-module-nix-files. The intent to add a `module-list.nix` check was to prevent the CI job from failing - what's the alternative?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 413263`
+Commit: `bd8e3683cb1151859407e02eac0a97c0302e44fb`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- c3c

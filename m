@@ -1,33 +1,15 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "ser" <ser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] peertube: 7.0.1 -> 7.2.1
-Date: Thu, 05 Jun 2025 21:05:20 +0000
-Message-ID: <397648.rc2130377950@nixpkgs.nixlore.dev>
-In-Reply-To: <397648.rc2129946793@nixpkgs.nixlore.dev>
-References: <397648@nixpkgs.nixlore.dev> <397648.rc2129946793@nixpkgs.nixlore.dev>
+Subject: Re: technitium-dns-server: libmsquic not recognised
+Date: Sat, 07 Jun 2025 10:25:20 +0000
+Message-ID: <397623.c2952298226@nixpkgs.nixlore.dev>
+In-Reply-To: <397623@nixpkgs.nixlore.dev>
+References: <397623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397648#discussion_r2130377950
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/397623#issuecomment-2952298226
+X-GitHub-Login: ser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pe/peertube/package.nix b/pkgs/by-name/pe/peertube/package.nix
-> @@ -106,6 +106,42 @@ stdenv.mkDerivation rec {
-> [...]
-> +          ln -s "../../../../../../sass/sass.js" "$sass_bin"
-> +          ;;
-> +        "node_modules/@vitejs/plugin-basic-ssl/node_modules/vite/node_modules/.bin/sass")
-> +          ln -s "../../../../../../sass/sass.js" "$sass_bin"
-> +          ;;
-> +      esac
-> +    fi
-> +    done
-
-Hi,
-
-Yep sass-embedded is new add from 7.1.0
-And is really a pain i don't like this workaround.
-So if @dotlambda have better idea that great for improve this package.
-
-Best Regards
+I am linking @corngood as main dotnet specialist, is it seems it's related to dotnet packaging in general, according to https://www.reddit.com/r/technitium/comments/1l5bvqk/nixos_technitium_package_problems_with_libmsquic/

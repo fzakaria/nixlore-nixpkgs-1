@@ -1,51 +1,85 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "aleksana" <me@aleksana.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] {yubico-pam,libykclient}: drop
-Date: Sat, 07 Jun 2025 03:20:26 +0000
-Message-ID: <414629@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] yubico-pam: drop
+Date: Sat, 07 Jun 2025 03:20:27 +0000
+Message-ID: <414629.patch.232dae0876ec@nixpkgs.nixlore.dev>
+In-Reply-To: <414629@nixpkgs.nixlore.dev>
+References: <414629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414629
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414629/commits/232dae0876ec02f114a97e57400513bf0ffb561c
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Both are archived upstream and unmaintained in nixpkgs
-
-https://github.com/Yubico/yubico-pam
-https://github.com/Yubico/yubico-c-client
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/yu/yubico-pam/package.nix | 47 --------------------------
+ pkgs/top-level/aliases.nix             |  1 +
+ 2 files changed, 1 insertion(+), 47 deletions(-)
+ delete mode 100644 pkgs/by-name/yu/yubico-pam/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/414629
-base-commit: 067a39e41a125985e061199452c900b0305f4c42
+diff --git a/pkgs/by-name/yu/yubico-pam/package.nix b/pkgs/by-name/yu/yubico-pam/package.nix
+deleted file mode 100644
+index 482b27fdebe9..000000000000
+--- a/pkgs/by-name/yu/yubico-pam/package.nix
++++ /dev/null
+@@ -1,47 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchFromGitHub,
+-  autoreconfHook,
+-  pkg-config,
+-  asciidoc,
+-  libxslt,
+-  docbook_xsl,
+-  pam,
+-  yubikey-personalization,
+-  libyubikey,
+-  libykclient,
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "yubico-pam";
+-  version = "2.27";
+-  src = fetchFromGitHub {
+-    owner = "Yubico";
+-    repo = "yubico-pam";
+-    rev = version;
+-    sha256 = "0hb773zlf11xz4bwmsqv2mq5d4aq2g0crdr5cp9xwc4ivi5gd4kg";
+-  };
+-
+-  nativeBuildInputs = [
+-    autoreconfHook
+-    pkg-config
+-    asciidoc
+-    libxslt
+-    docbook_xsl
+-  ];
+-  buildInputs = [
+-    pam
+-    yubikey-personalization
+-    libyubikey
+-    libykclient
+-  ];
+-
+-  meta = with lib; {
+-    description = "Yubico PAM module";
+-    mainProgram = "ykpamcfg";
+-    homepage = "https://developers.yubico.com/yubico-pam";
+-    license = licenses.bsd2;
+-    maintainers = [ ];
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 096df1a9a019..3c2d6af9e37e 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -2107,6 +2107,7 @@ mapAliases {
+   yandex-browser-corporate = throw "'yandex-browser-corporate' has been removed, as it was broken and unmaintained"; # Added 2025-04-17
+   youtrack_2022_3 = throw "'youtrack_2022_3' has been removed as it was deprecated. Please update to the 'youtrack' package."; # Added 2024-10-17
+   yrd = throw "'yrd' has been removed, as it was broken and unmaintained"; # added 2024-05-27
++  yubico-pam = throw "'yubico-pam' has been removed due to archived upstream. Consider using 'pam_u2f' instead."; # Added 2025-06-07
+   yuzu-ea = throw "yuzu-ea has been removed from nixpkgs, as it has been taken down upstream"; # Added 2024-03-04
+   yuzu-early-access = throw "yuzu-early-access has been removed from nixpkgs, as it has been taken down upstream"; # Added 2024-03-04
+   yuzu = throw "yuzu has been removed from nixpkgs, as it has been taken down upstream"; # Added 2024-03-04

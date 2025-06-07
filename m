@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Rishabh5321" <Rishabh5321@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gtkdialog: 0.8.3 -> 0.8.5e
-Date: Sat, 07 Jun 2025 15:17:33 +0000
-Message-ID: <414676.c2952644055@nixpkgs.nixlore.dev>
-In-Reply-To: <414676@nixpkgs.nixlore.dev>
-References: <414676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: 0.188.3 -> 0.189.5
+Date: Sat, 07 Jun 2025 15:24:41 +0000
+Message-ID: <414767.closed.1749309881@nixpkgs.nixlore.dev>
+In-Reply-To: <414767@nixpkgs.nixlore.dev>
+References: <414767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414676#issuecomment-2952644055
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414767
+X-GitHub-Login: Rishabh5321
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tracking: #388196 #356812
+Closed without merging.

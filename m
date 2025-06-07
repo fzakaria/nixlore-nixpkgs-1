@@ -1,15 +1,22 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.bitsandbytes: 0.45.1 -> 0.46.0
-Date: Sat, 07 Jun 2025 01:33:01 +0000
-Message-ID: <414382.r2906541964@nixpkgs.nixlore.dev>
-In-Reply-To: <414382@nixpkgs.nixlore.dev>
-References: <414382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/refind: init module
+Date: Sat, 07 Jun 2025 01:37:35 +0000
+Message-ID: <414394.rc2133178041@nixpkgs.nixlore.dev>
+In-Reply-To: <414394.rc2131741890@nixpkgs.nixlore.dev>
+References: <414394@nixpkgs.nixlore.dev> <414394.rc2131741890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414382#pullrequestreview-2906541964
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414394#discussion_r2133178041
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please also update `meta.homepage` and `meta.changelog`.
+> diff --git a/pkgs/by-name/re/refind/package.nix b/pkgs/by-name/re/refind/package.nix
+> @@ -153,6 +153,7 @@ stdenv.mkDerivation rec {
+>  
+>    passthru.tests = {
+>      uefiCdrom = nixosTests.boot.uefiCdrom;
+> +    refind = nixosTests.refind;
+
+Done

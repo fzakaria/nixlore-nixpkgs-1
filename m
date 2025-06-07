@@ -1,33 +1,30 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "JuliusFreudenberger" <JuliusFreudenberger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gradia: init at v1.4.0
-Date: Sat, 07 Jun 2025 19:38:40 +0000
-Message-ID: <414826.rc2134104408@nixpkgs.nixlore.dev>
-In-Reply-To: <414826.patch.7715d4a90898@nixpkgs.nixlore.dev>
-References: <414826@nixpkgs.nixlore.dev> <414826.patch.7715d4a90898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kagiapi: init at 0.2.1-unstable-2025-04-18
+Date: Sat, 07 Jun 2025 19:40:16 +0000
+Message-ID: <414783.rc2134105724@nixpkgs.nixlore.dev>
+In-Reply-To: <414783.patch.9567cd118141@nixpkgs.nixlore.dev>
+References: <414783@nixpkgs.nixlore.dev> <414783.patch.9567cd118141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414826#discussion_r2134104408
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414783#discussion_r2134105724
+X-GitHub-Login: JuliusFreudenberger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gr/gradia/package.nix b/pkgs/by-name/gr/gradia/package.nix
-> @@ -0,0 +1,64 @@
+> diff --git a/pkgs/development/python-modules/kagiapi/default.nix b/pkgs/development/python-modules/kagiapi/default.nix
+> @@ -0,0 +1,42 @@
 > [...]
-> +  wrapGAppsHook4,
-> +  fetchFromGitHub,
-> +  nix-update-script,
-> +  blueprint-compiler,
-> +  desktop-file-utils,
-> +  gobject-introspection,
-> +}:
-> +stdenv.mkDerivation (finalAttrs: {
+> +  ];
+> +
+> +  pythonImportsCheck = [
+> +    "kagiapi"
+> +  ];
+> +
+> +  meta = {
+> +    description = "A Python package for Kagi Search API";
 
 ```suggestion
-python3Packages.buildPythonApplication {
-  format = "other";
+    description = "Python package for Kagi Search API";
 ```
-This almost certainly should be packaged as a python application!
-If you set `"other"` format, `buildPythonApplication`can use meson too.
-See e.g. the `refine` package for example: https://github.com/NixOS/nixpkgs/blob/0e9e520ad13e41b04e90db358f0bba0970c42180/pkgs/by-name/re/refine/package.nix#L1
+The description should [not start with an article](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-naming).

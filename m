@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib.evalModules: add graph attribute
-Date: Sat, 07 Jun 2025 07:56:40 +0000
-Message-ID: <403839.c2952129278@nixpkgs.nixlore.dev>
-In-Reply-To: <403839@nixpkgs.nixlore.dev>
-References: <403839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gn: 2168 -> 2233 (2024-05-03 -> 2025-04-28)
+Date: Sat, 07 Jun 2025 16:21:55 +0000
+Message-ID: <403859.merged.1749313315@nixpkgs.nixlore.dev>
+In-Reply-To: <403859@nixpkgs.nixlore.dev>
+References: <403859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403839#issuecomment-2952129278
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403859
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5547
+Merged into staging as 2a923be0efdf330568e344eb0ccb391a41fb3eaf.

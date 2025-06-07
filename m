@@ -1,56 +1,19 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "eetwas" <eetwas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] hdf5-blosc: add passthru.updateScript, cleanup, add test
-Date: Sat, 07 Jun 2025 16:55:10 +0000
-Message-ID: <414791.patch.519c9061deb8@nixpkgs.nixlore.dev>
-In-Reply-To: <414791@nixpkgs.nixlore.dev>
-References: <414791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-mcp-server: init at 0.2.2
+Date: Sat, 07 Jun 2025 16:58:59 +0000
+Message-ID: <414579.r2907587899@nixpkgs.nixlore.dev>
+In-Reply-To: <414579@nixpkgs.nixlore.dev>
+References: <414579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414791/commits/519c9061deb8acf08fc3f46c976e6d136c89cbaa
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414579#pullrequestreview-2907587899
+X-GitHub-Login: eetwas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hd/hdf5-blosc/package.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/by-name/hd/hdf5-blosc/package.nix b/pkgs/by-name/hd/hdf5-blosc/package.nix
-index 3df9bcdd11c0..d0eb807a72a3 100644
---- a/pkgs/by-name/hd/hdf5-blosc/package.nix
-+++ b/pkgs/by-name/hd/hdf5-blosc/package.nix
-@@ -5,6 +5,7 @@
-   cmake,
-   hdf5,
-   fetchFromGitHub,
-+  nix-update-script,
- }:
- 
- stdenv.mkDerivation rec {
-@@ -33,12 +34,13 @@ stdenv.mkDerivation rec {
-   ];
- 
-   preConfigure = ''
--    substituteInPlace CMakeLists.txt --replace 'set(BLOSC_INSTALL_DIR "''${CMAKE_CURRENT_BINARY_DIR}/blosc")' 'set(BLOSC_INSTALL_DIR "${c-blosc}")'
-+    substituteInPlace CMakeLists.txt --replace-fail 'set(BLOSC_INSTALL_DIR "''${CMAKE_CURRENT_BINARY_DIR}/blosc")' 'set(BLOSC_INSTALL_DIR "${c-blosc}")'
-   '';
- 
-   cmakeFlags = [
-     "-DPLUGIN_INSTALL_PATH=${placeholder "plugin"}/hdf5/lib/plugin"
-     "-DCMAKE_INSTALL_LIBDIR=lib"
-+    "-DBUILD_TESTS=ON"
-   ];
- 
-   postInstall = ''
-@@ -46,6 +48,10 @@ stdenv.mkDerivation rec {
-     substituteAll ${./blosc_filter.pc.in} $out/lib/pkgconfig/blosc_filter.pc
-   '';
- 
-+  doCheck = true;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-   meta = with lib; {
-     description = "Filter for HDF5 that uses the Blosc compressor";
-     homepage = "https://github.com/Blosc/hdf5-blosc";
+lgtm; builds, runs
+
+Reviewed-by: eetwas <eetwas@users.noreply.github.com>

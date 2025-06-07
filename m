@@ -1,148 +1,56 @@
-From: "emaryn" <emaryn@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] x2goclient: 4.1.2.2 -> 4.1.2.3
-Date: Sat, 07 Jun 2025 06:31:01 +0000
-Message-ID: <414663.patch.16cc3b2548d5@nixpkgs.nixlore.dev>
-In-Reply-To: <414663@nixpkgs.nixlore.dev>
-References: <414663@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] maintainers/scripts/remove-old-aliases: handle more complex cases
+Date: Sat, 07 Jun 2025 06:37:40 +0000
+Message-ID: <414664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414663/commits/16cc3b2548d5094e2dea9314af9c898a90d0d01c
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414664
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/remote/x2goclient/default.nix  | 63 ++++++++++---------
- pkgs/top-level/all-packages.nix               |  2 +-
- 2 files changed, 35 insertions(+), 30 deletions(-)
+- **maintainers/scripts/remove-old-aliases: detect and avoid more complex cases**
+- **maintainers/scripts/remove-old-aliases: handle `inherit (x) y;`**
+- **aliases: fix typos**
 
-diff --git a/pkgs/applications/networking/remote/x2goclient/default.nix b/pkgs/applications/networking/remote/x2goclient/default.nix
-index 6500d65151c9..93d118d415a9 100644
---- a/pkgs/applications/networking/remote/x2goclient/default.nix
-+++ b/pkgs/applications/networking/remote/x2goclient/default.nix
-@@ -1,57 +1,54 @@
- {
--  stdenv,
-   lib,
-+  stdenv,
-   fetchurl,
-+  libsForQt5,
-+  pkg-config,
-+  bash,
-   cups,
--  libssh,
-   libXpm,
-+  libssh,
-   nx-libs,
-   openldap,
-   openssh,
--  qt5,
--  qtbase,
--  qtsvg,
--  qtx11extras,
--  qttools,
--  phonon,
--  pkg-config,
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "x2goclient";
--  version = "4.1.2.2";
-+  version = "4.1.2.3";
- 
-   src = fetchurl {
--    url = "https://code.x2go.org/releases/source/${pname}/${pname}-${version}.tar.gz";
--    sha256 = "yZUyZ8QPpnEZrZanO6yx8mYZbaIFnwzc0bjVGZQh0So=";
-+    url = "https://code.x2go.org/releases/source/x2goclient/x2goclient-${finalAttrs.version}.tar.gz";
-+    hash = "sha256-q4uzx40xYlx0nkLxX4EP49JCknoVKYMIwT3qO5Fayjw=";
-   };
- 
-   buildInputs = [
-     cups
--    libssh
-     libXpm
-+    libssh
-+    libsForQt5.phonon
-+    libsForQt5.qtbase
-+    libsForQt5.qtsvg
-+    libsForQt5.qttools
-+    libsForQt5.qtx11extras
-     nx-libs
-     openldap
-     openssh
--    qtbase
--    qtsvg
--    qtx11extras
--    qttools
--    phonon
-   ];
- 
-   nativeBuildInputs = [
-     pkg-config
--    qt5.wrapQtAppsHook
-+    libsForQt5.wrapQtAppsHook
-   ];
- 
-   postPatch = ''
--    substituteInPlace src/onmainwindow.cpp --replace "/usr/sbin/sshd" "${openssh}/bin/sshd"
-+    substituteInPlace src/onmainwindow.cpp \
-+      --replace-fail "/usr/sbin/sshd" "${lib.getExe' openssh "sshd"}"
-     substituteInPlace Makefile \
--      --replace "SHELL=/bin/bash" "SHELL=$SHELL" \
--      --replace "lrelease-qt4" "${qttools.dev}/bin/lrelease" \
--      --replace "qmake-qt4" "${qtbase.dev}/bin/qmake" \
--      --replace "-o root -g root" ""
-+      --replace-fail "SHELL=/bin/bash" "SHELL ?= ${lib.getExe bash}" \
-+      --replace-fail "lrelease-qt4" "${lib.getExe' libsForQt5.qttools.dev "lrelease"}" \
-+      --replace-fail "qmake-qt4" "${lib.getExe' libsForQt5.qtbase.dev "qmake"}" \
-+      --replace-fail "-o root -g root" ""
-   '';
- 
-   makeFlags = [
-@@ -59,6 +56,10 @@ stdenv.mkDerivation rec {
-     "ETCDIR=$(out)/etc"
-     "build_client"
-     "build_man"
-+    # No rule to make target 'SHELL'
-+    "MAKEOVERRIDES="
-+    ".MAKEOVERRIDES="
-+    ".MAKEFLAGS="
-   ];
- 
-   installTargets = [
-@@ -71,12 +72,16 @@ stdenv.mkDerivation rec {
-     "--set QT_QPA_PLATFORM xcb"
-   ];
- 
--  meta = with lib; {
-+  meta = {
-     description = "Graphical NoMachine NX3 remote desktop client";
-     mainProgram = "x2goclient";
-     homepage = "http://x2go.org/";
-     maintainers = [ ];
--    license = licenses.gpl2;
--    platforms = platforms.linux;
-+    license = with lib.licenses; [
-+      agpl3Plus
-+      mit
-+      free
-+    ]; # Some X2Go components are licensed under some license (MIT X11, BSD, etc.)
-+    platforms = lib.platforms.linux;
-   };
--}
-+})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b20f87db9d05..bfcadad816ca 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -14509,7 +14509,7 @@ with pkgs;
-     autoconf = buildPackages.autoconf269;
-   };
- 
--  x2goclient = libsForQt5.callPackage ../applications/networking/remote/x2goclient { };
-+  x2goclient = callPackage ../applications/networking/remote/x2goclient { };
- 
-   x32edit = callPackage ../applications/audio/midas/x32edit.nix { };
- 
+This PR started as a `"aliases: throw aliases before 2023"` but as i dug more and more i figured that we don't have a established schedule for _when_ to drop aliases, nor do we communicate _which_ attributes are at risk of being dropped to the end user. That chain of thought resulted in https://github.com/NixOS/nixpkgs/pull/414658 and the two other PRs it links to.
+
+Not feeling like I can safely any drop aliases in this current situation I instead pivoted this PR to just upstream the quick fixes I made to `maintainers/scripts/remove-old-aliases.py`.
+
+This script is really not _nice_, I'd love to rewrite it but I have more pressing matters.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/414664
+base-commit: d8d5ae444365b750fdd2f9de7a2a65373c9ab4b1

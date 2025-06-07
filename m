@@ -1,45 +1,47 @@
-From: "Dominic" <email@dwrege.de>
+From: "Arjan Schrijver" <github@anymore.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] librewolf-bin: 138.0.4-1 -> 139.0-1
-Date: Sat, 07 Jun 2025 21:07:24 +0000
-Message-ID: <414844.patch.3b888e7461b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] burp: backport fix for resuming backups
+Date: Sat, 07 Jun 2025 21:07:25 +0000
+Message-ID: <414844.patch.e35442197f71@nixpkgs.nixlore.dev>
 In-Reply-To: <414844@nixpkgs.nixlore.dev>
 References: <414844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414844/commits/3b888e7461b16929ba01451712515cd6fdd35535
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414844/commits/e35442197f71cdb17870ae761e9452e514dc47d7
 X-GitHub-Login: skeet70
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 040eb3dd9e281c925407aaa97b9427ff13f7d84d)
+(cherry picked from commit c41d67c5a938ff808b1fb63a11aefc27ef57c839)
 ---
- pkgs/by-name/li/librewolf-bin-unwrapped/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/bu/burp/package.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/li/librewolf-bin-unwrapped/package.nix b/pkgs/by-name/li/librewolf-bin-unwrapped/package.nix
-index 72ddc32becc6..fd1e5e3268de 100644
---- a/pkgs/by-name/li/librewolf-bin-unwrapped/package.nix
-+++ b/pkgs/by-name/li/librewolf-bin-unwrapped/package.nix
-@@ -37,7 +37,7 @@ let
- 
-   pname = "librewolf-bin-unwrapped";
- 
--  version = "138.0.4-1";
-+  version = "139.0-1";
- in
- 
- stdenv.mkDerivation {
-@@ -47,9 +47,9 @@ stdenv.mkDerivation {
-     url = "https://gitlab.com/api/v4/projects/44042130/packages/generic/librewolf/${version}/librewolf-${version}-${arch}-package.tar.xz";
-     hash =
-       {
--        i686-linux = "sha256-9lHQQ9DGfIIjMhvtorrFTHjjt+qCFRdhgLmkDYn5/sI=";
--        x86_64-linux = "sha256-N4MmZgYtezRzofuxPreWM+MrPZbgrh/jhBtDqHndFzw=";
--        aarch64-linux = "sha256-y4wR6RgtEesvogy+fRtVwY6dMMrrC/bPjH35N/ARI2U=";
-+        i686-linux = "sha256-nWJRYEmjX8aE9zSuLU1FMg4FeZuDiC1eu+nxIRPhlNE=";
-+        x86_64-linux = "sha256-2PmN18Rda0KeguQRsd5sZr3TRS8cEkTY21WhxxahCFc=";
-+        aarch64-linux = "sha256-EzgGhIrS/D6IEylrhX0uvpSkWte/mHMyUYjXsm0PUn8=";
-       }
-       .${stdenv.hostPlatform.system} or throwSystem;
+diff --git a/pkgs/by-name/bu/burp/package.nix b/pkgs/by-name/bu/burp/package.nix
+index 6479c15eeb76..a37ca2faac41 100644
+--- a/pkgs/by-name/bu/burp/package.nix
++++ b/pkgs/by-name/bu/burp/package.nix
+@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
+     owner = "grke";
+     repo = "burp";
+     rev = version;
+-    sha256 = "sha256-y6kRd1jD6t+Q6d5t7W9MDuk+m2Iq1THQkP50PJwI7Nc=";
++    hash = "sha256-y6kRd1jD6t+Q6d5t7W9MDuk+m2Iq1THQkP50PJwI7Nc=";
    };
+ 
+   patches = [
+@@ -29,7 +29,13 @@ stdenv.mkDerivation rec {
+     (fetchpatch {
+       name = "ncurses-6.3.patch";
+       url = "https://github.com/grke/burp/commit/1d6c931af7c11f164cf7ad3479781e8f03413496.patch";
+-      sha256 = "14sfbfahlankz3xg6v10i8fnmpnmqpp73q9xm0l0hnjh25igv6bl";
++      hash = "sha256-dJn9YhFQWggoqD3hce7F1d5qHYogbPP6+NMqCpVbTpM=";
++    })
++    # Pull upstream fix for backup resuming
++    (fetchpatch {
++      name = "fix-resume.patch";
++      url = "https://github.com/grke/burp/commit/b5ed667f73805b5af9842bb0351f5af95d4d50b3.patch";
++      hash = "sha256-MT9D2thLgV4nT3LsIDHZp8sWQF2GlOENj0nkOQXZKuk=";
+     })
+   ];
+ 

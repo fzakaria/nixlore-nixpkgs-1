@@ -1,33 +1,19 @@
-From: "pilz0" <pilz0@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kagiapi: init at 0.2.1-unstable-2025-04-18
-Date: Sat, 07 Jun 2025 16:38:20 +0000
-Message-ID: <414783.r2907560106@nixpkgs.nixlore.dev>
-In-Reply-To: <414783@nixpkgs.nixlore.dev>
-References: <414783@nixpkgs.nixlore.dev>
+Subject: Re: nixos/pretalx: nginx.enable causes error "HTTP 403: CSRF" on all login attempts under /<eventname>/login/
+Date: Sat, 07 Jun 2025 16:39:13 +0000
+Message-ID: <414776.c2952735684@nixpkgs.nixlore.dev>
+In-Reply-To: <414776@nixpkgs.nixlore.dev>
+References: <414776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414783#pullrequestreview-2907560106
-X-GitHub-Login: pilz0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/414776#issuecomment-2952735684
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Probably a legacy flag, given that pretalx is supposed to raise an error when the site url does not use https.
 
-## `nixpkgs-review` result
+https://github.com/pretalx/pretalx/blob/f814ae6b4ea5dfe44d66f41793726930464dc616/src/pretalx/common/checks.py#L133-L141
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 414783`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.kagiapi
-- python312Packages.kagiapi.dist
-- python313Packages.kagiapi
-- python313Packages.kagiapi.dist
-
-Reviewed-by: pilz0 <pilz0@users.noreply.github.com>
+Can I ask, what is your upstream proxy? And can you proxy TCP instead of HTTP?

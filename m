@@ -1,48 +1,54 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] rstudio: 2025.05.0+496 -> 2025.05.1+513, unlock jdk version, do minor cleanup, move to pkgs/by-name
-Date: Sat, 07 Jun 2025 17:07:39 +0000
-Message-ID: <414793@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] rstudio: 2025.05.0+496 -> 2025.05.1+513, unlock jdk version
+Date: Sat, 07 Jun 2025 17:07:40 +0000
+Message-ID: <414793.patch.bc42fc0684e5@nixpkgs.nixlore.dev>
+In-Reply-To: <414793@nixpkgs.nixlore.dev>
+References: <414793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414793
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414793/commits/bc42fc0684e568768575a095894b2954da845c6a
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since the version bump was very trivial, I also included some other changes I've wanted to make to the package.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/rstudio/default.nix | 4 ++--
+ pkgs/top-level/all-packages.nix               | 4 +---
+ 2 files changed, 3 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/414793
-base-commit: 93ae12cf2d3d93b7a822cc6bf48f0e02da1c7c60
+diff --git a/pkgs/applications/editors/rstudio/default.nix b/pkgs/applications/editors/rstudio/default.nix
+index 8ba7f9df78f5..89fb17197e4a 100644
+--- a/pkgs/applications/editors/rstudio/default.nix
++++ b/pkgs/applications/editors/rstudio/default.nix
+@@ -79,13 +79,13 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "RStudio";
+-  version = "2025.05.0+496";
++  version = "2025.05.1+513";
+ 
+   src = fetchFromGitHub {
+     owner = "rstudio";
+     repo = "rstudio";
+     tag = "v${version}";
+-    hash = "sha256-yZy/fEYln/jGxErwJiWFgr9w0GvwtMwzpmmHf71chBQ=";
++    hash = "sha256-KaolU82bxzAlYl+aYwlFljqsmNv0dn8XP1llaLK3LQE=";
+   };
+ 
+   # sources fetched into _deps via cmake's FetchContent
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9465ef1cb5d8..a809497a65de 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13875,9 +13875,7 @@ with pkgs;
+     backend = "wayland";
+   };
+ 
+-  rstudio = callPackage ../applications/editors/rstudio {
+-    jdk = jdk8;
+-  };
++  rstudio = callPackage ../applications/editors/rstudio { };
+ 
+   rstudio-server = rstudio.override { server = true; };
+ 

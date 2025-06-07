@@ -1,12 +1,12 @@
 From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] meowlnir: init service
-Date: Sat, 07 Jun 2025 12:58:41 +0000
-Message-ID: <389114.rc2133818517@nixpkgs.nixlore.dev>
+Date: Sat, 07 Jun 2025 13:00:23 +0000
+Message-ID: <389114.rc2133819349@nixpkgs.nixlore.dev>
 In-Reply-To: <389114.patch.9d8e600b9dd9@nixpkgs.nixlore.dev>
 References: <389114@nixpkgs.nixlore.dev> <389114.patch.9d8e600b9dd9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389114#discussion_r2133818517
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389114#discussion_r2133819349
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,7 +21,11 @@ Content-Transfer-Encoding: 8bit
 > +      '';
 > +    };
 > +
-> +    registration = lib.mkOption rec {
-> +      apply = lib.recursiveUpdate default;
+> +    dataDir = lib.mkOption {
+> +      type = lib.types.path;
 
-Is it expected here that adding another entry to `namespaces.users` would discard the default? If so, this should be reflected in the option's description IMHO.
+`lib.types.path` is a bit of a footgun: when somebody places a paht literal here, the directory will be copied into the store (given we do `"${cfg.dataDir}"` below.
+
+These days we have `pathWith { inStore = false; absolute = true; }` for this use-case.
+
+This also applies to environmentFile.

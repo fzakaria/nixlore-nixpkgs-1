@@ -1,48 +1,121 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pre-commit: cleanup
-Date: Sat, 07 Jun 2025 22:16:46 +0000
-Message-ID: <414859@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pre-commit: cleanup
+Date: Sat, 07 Jun 2025 22:16:47 +0000
+Message-ID: <414859.patch.381050065b4d@nixpkgs.nixlore.dev>
+In-Reply-To: <414859@nixpkgs.nixlore.dev>
+References: <414859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414859
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414859/commits/381050065b4d373570f9930674e9fb91683e6504
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-cc @borisbabic
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/pr/pre-commit/package.nix | 46 +++++++++++++++-----------
+ 1 file changed, 26 insertions(+), 20 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/414859
-base-commit: a65cc51f49de5046552cc32e511d48c137d6fb97
+diff --git a/pkgs/by-name/pr/pre-commit/package.nix b/pkgs/by-name/pr/pre-commit/package.nix
+index a0a067bf295c..d3fe6c9f57ce 100644
+--- a/pkgs/by-name/pr/pre-commit/package.nix
++++ b/pkgs/by-name/pr/pre-commit/package.nix
+@@ -1,28 +1,33 @@
+ {
+   lib,
+-  fetchFromGitHub,
++  stdenv,
+   python3Packages,
++  fetchFromGitHub,
++  julia,
++  julia-bin,
++
++  # tests
++  cabal-install,
+   cargo,
+-  coursier,
+-  dotnet-sdk,
+   gitMinimal,
+   go,
+-  nodejs,
+   perl,
+-  cabal-install,
+-  julia,
+-  julia-bin,
+-  pre-commit,
+   versionCheckHook,
+   writableTmpDirAsHomeHook,
++  coursier,
++  dotnet-sdk,
++  nodejs,
++
++  # passthru
++  callPackage,
++  pre-commit,
+ }:
+ 
+-with python3Packages;
+ let
+   i686Linux = stdenv.buildPlatform.system == "i686-linux";
+   julia' = if lib.meta.availableOn stdenv.hostPlatform julia then julia else julia-bin;
+ in
+-buildPythonApplication rec {
++python3Packages.buildPythonApplication rec {
+   pname = "pre-commit";
+   version = "4.2.0";
+   pyproject = true;
+@@ -40,11 +45,11 @@ buildPythonApplication rec {
+     ./pygrep-pythonpath.patch
+   ];
+ 
+-  build-system = [
++  build-system = with python3Packages; [
+     setuptools
+   ];
+ 
+-  dependencies = [
++  dependencies = with python3Packages; [
+     cfgv
+     identify
+     nodeenv
+@@ -55,21 +60,22 @@ buildPythonApplication rec {
+ 
+   nativeCheckInputs =
+     [
++      cabal-install
+       cargo
+       gitMinimal
+       go
+-      # libiconv # For rust tests on Darwin
++      julia'
+       perl
++      versionCheckHook
++      writableTmpDirAsHomeHook
++    ]
++    ++ (with python3Packages; [
+       pytest-env
+       pytest-forked
+       pytest-xdist
+       pytestCheckHook
+       re-assert
+-      cabal-install
+-      julia'
+-      versionCheckHook
+-      writableTmpDirAsHomeHook
+-    ]
++    ])
+     ++ lib.optionals (!i686Linux) [
+       # coursier can be moved back to the main nativeCheckInputs list once we’re able to bootstrap a
+       # JRE on i686-linux: <https://github.com/NixOS/nixpkgs/issues/314873>. When coursier gets
+@@ -90,9 +96,9 @@ buildPythonApplication rec {
+     substituteInPlace pre_commit/resources/hook-tmpl \
+       --subst-var-by pre-commit $out
+     substituteInPlace pre_commit/languages/python.py \
+-      --subst-var-by virtualenv ${virtualenv}
++      --subst-var-by virtualenv ${python3Packages.virtualenv}
+     substituteInPlace pre_commit/languages/node.py \
+-      --subst-var-by nodeenv ${nodeenv}
++      --subst-var-by nodeenv ${python3Packages.nodeenv}
+ 
+     patchShebangs pre_commit/resources/hook-tmpl
+   '';

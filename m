@@ -1,25 +1,30 @@
 From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] ly: 1.0.3 -> 1.1.0
-Date: Sat, 07 Jun 2025 16:55:58 +0000
-Message-ID: <414490.rc2133994960@nixpkgs.nixlore.dev>
+Date: Sat, 07 Jun 2025 16:56:27 +0000
+Message-ID: <414490.rc2133995707@nixpkgs.nixlore.dev>
 In-Reply-To: <414490.patch.17260c31264e@nixpkgs.nixlore.dev>
 References: <414490@nixpkgs.nixlore.dev> <414490.patch.17260c31264e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414490#discussion_r2133994960
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414490#discussion_r2133995707
 X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/ly/ly/package.nix b/pkgs/by-name/ly/ly/package.nix
-> @@ -33,7 +34,7 @@ stdenv.mkDerivation {
->    postPatch = ''
+> @@ -1,29 +1,30 @@
+> [...]
+> +  fetchFromGitea,
+>    linux-pam,
+>    libxcb,
+>    makeBinaryWrapper,
+> -  zig_0_13,
+> +  zig_0_14,
+>    callPackage,
+>    nixosTests,
 
 ```suggestion
-  zigBuildFlags = [
-    "-Denable_x11_support=${lib.boolToString x11Support}"
-  ];
-
-  postPatch = ''
+  nixosTests,
+  x11Support ? true,
 ```

@@ -1,15 +1,22 @@
-From: "skeet70" <skeet70@users.noreply.github.com>
+From: "nix-owners" <nix-owners@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_100/100]_[Backport_release-25.05]_workflows/check-cherry?= =?utf-8?q?-picks:_minimize_more_=E2=80=A6?=
-Date: Sat, 07 Jun 2025 21:08:43 +0000
-Message-ID: <414844.patch.abb6d4944958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] isponsorblocktv: add darwin to supported platforms
+Date: Sat, 07 Jun 2025 21:08:48 +0000
+Message-ID: <414844.c2953039789@nixpkgs.nixlore.dev>
 In-Reply-To: <414844@nixpkgs.nixlore.dev>
 References: <414844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414844/commits/abb6d4944958f46f14c1e64ca97c478f775b873f
-X-GitHub-Login: skeet70
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414844#issuecomment-2953039789
+X-GitHub-Login: nix-owners
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit abb6d4944958f46f14c1e64ca97c478f775b873f is a merge and has no patch of its own.]
+The PR's base branch is set to master, but 1941 commits from the release-25.05 branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the release-25.05 branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to release-25.05
+- If the changes should go to the master branch, rebase your PR onto the merge base with the master branch:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/master HEAD) $(git merge-base upstream/release-25.05 HEAD)
+  git rebase --onto b965e4c283060415956ccd39eee4ca34a6a56cf8 4792576cb003c994bd7cc1edada3129def20b27d
+  git push --force-with-lease
+  ```

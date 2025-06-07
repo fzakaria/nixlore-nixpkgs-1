@@ -1,27 +1,21 @@
-From: "euank" <euank@users.noreply.github.com>
+From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tic-80: update to git HEAD and fix build
-Date: Sat, 07 Jun 2025 12:25:15 +0000
-Message-ID: <414270.rc2133794095@nixpkgs.nixlore.dev>
-In-Reply-To: <414270.rc2133434584@nixpkgs.nixlore.dev>
-References: <414270@nixpkgs.nixlore.dev> <414270.rc2133434584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] telegram-desktop: 5.14.3 -> 5.15.2
+Date: Sat, 07 Jun 2025 12:35:18 +0000
+Message-ID: <414062.c2952435190@nixpkgs.nixlore.dev>
+In-Reply-To: <414062@nixpkgs.nixlore.dev>
+References: <414062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414270#discussion_r2133794095
-X-GitHub-Login: euank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414062#issuecomment-2952435190
+X-GitHub-Login: ilya-fedin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ti/tic-80/package.nix b/pkgs/by-name/ti/tic-80/package.nix
-> @@ -72,7 +79,18 @@ stdenv.mkDerivation rec {
-> [...]
-> +    "-DBUILD_WITH_FENNEL=On"
-> +    "-DBUILD_WITH_JANET=On"
-> +    "-DBUILD_WITH_JS=On"
-> +    "-DBUILD_WITH_LUA=On"
-> +    "-DBUILD_WITH_RUBY=On"
-> +    "-DBUILD_WITH_SCHEME=On"
-> +    "-DBUILD_WITH_SQUIRREL=On"
-> +  ];
+> since they also did the rename for that platform
 
-I updated em all to use `cmakeBool`, thanks!
+Other platforms didn't change binary name. `telegram-desktop` was linux-with-non-hardcoded-path-mode-specific.
+
+> which references mainProgram, which might be a bad thing
+
+This feels natural, that way you don't have to change multiple places

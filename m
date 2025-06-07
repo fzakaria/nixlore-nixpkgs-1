@@ -1,15 +1,17 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/draupnir: init, nixosTests.draupnir: init
-Date: Fri, 06 Jun 2025 23:41:13 +0000
-Message-ID: <400194.c2951229669@nixpkgs.nixlore.dev>
-In-Reply-To: <400194@nixpkgs.nixlore.dev>
-References: <400194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mysql-shell: 8.4.4 -> 8.4.5, mysql-shell-innovation: 9.2.0 -> 9.3.0
+Date: Sat, 07 Jun 2025 08:22:38 +0000
+Message-ID: <400229.c2952153332@nixpkgs.nixlore.dev>
+In-Reply-To: <400229@nixpkgs.nixlore.dev>
+References: <400229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400194#issuecomment-2951229669
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400229#issuecomment-2952153332
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just wanted to again thank everyone involved in the past two years for getting this from https://github.com/NixOS/nixpkgs/pull/222939 to merged.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5548

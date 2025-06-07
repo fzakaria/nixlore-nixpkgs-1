@@ -1,18 +1,15 @@
-From: "alper-han" <alper-han@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package Request: Python3Packages.paddlepaddle-gpu
-Date: Sat, 07 Jun 2025 01:42:43 +0000
-Message-ID: <414306.c2951433602@nixpkgs.nixlore.dev>
-In-Reply-To: <414306@nixpkgs.nixlore.dev>
-References: <414306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustic: simplify shell completion installation
+Date: Sat, 07 Jun 2025 02:07:28 +0000
+Message-ID: <414282.merged.1749262048@nixpkgs.nixlore.dev>
+In-Reply-To: <414282@nixpkgs.nixlore.dev>
+References: <414282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/414306#issuecomment-2951433602
-X-GitHub-Login: alper-han
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414282
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Isn't this already covered by `paddlepaddle.override { cudaSupport = true; }`?
-
-Maybe some people want to use it externally.
-also paddlepaddle is out of date
+Merged into master as 29b0d553e858f04d308a04aa16c40df3f1e23737.

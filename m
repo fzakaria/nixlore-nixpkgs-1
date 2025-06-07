@@ -1,29 +1,46 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Tracking: drop deprecated Yubico packages
-Date: Sat, 07 Jun 2025 05:34:18 +0000
-Message-ID: <414651@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hath-rust: init at 1.11.0
+Date: Sat, 07 Jun 2025 05:35:22 +0000
+Message-ID: <414652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/414651
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414652
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These packages have been archived by upstream.
+## Things done
 
-- [ ] [libykclient](https://search.nixos.org/packages?channel=unstable&show=libykclient&from=0&size=50&sort=relevance&type=packages&query=libykclient) https://github.com/NixOS/nixpkgs/pull/469246
-- [ ] [libyubikey](https://search.nixos.org/packages?channel=unstable&show=libyubikey&from=0&size=50&sort=relevance&type=packages&query=yubico) https://github.com/pwsafe/pwsafe/issues/1515
-- [ ] [python3Packages.yubico](https://search.nixos.org/packages?channel=unstable&show=python313Packages.yubico&from=0&size=50&sort=relevance&type=packages&query=yubico) https://gitlab.gnome.org/World/secrets/-/issues/633
-- [ ] [yubico-pam](https://search.nixos.org/packages?channel=unstable&show=yubico-pam&from=0&size=50&sort=relevance&type=packages&query=yubico) (with module) (yubikey-personalization depend on this?) https://github.com/NixOS/nixpkgs/pull/469246
-- [x] [yubikey-manager-qt](https://search.nixos.org/packages?channel=unstable&show=yubikey-manager-qt&from=0&size=50&sort=relevance&type=packages&query=yubikey-manager) https://github.com/NixOS/nixpkgs/pull/414645
-- [ ] [yubikey-personalization](https://search.nixos.org/packages?channel=unstable&show=yubikey-personalization&from=0&size=50&sort=relevance&type=packages&query=yubikey-) https://github.com/pwsafe/pwsafe/issues/1515
-- [x] [yubikey-personalization-gui](https://search.nixos.org/packages?channel=unstable&show=yubikey-personalization-gui&from=0&size=50&sort=relevance&type=packages&query=yubikey-) https://github.com/NixOS/nixpkgs/pull/414645
-
-These are not dropped and can be used as alternative:
-
-[yubioath-flutter](https://search.nixos.org/packages?channel=unstable&show=yubioath-flutter&from=0&size=50&sort=relevance&type=packages&query=yubioath)
-[yubikey-manager](https://search.nixos.org/packages?channel=unstable&show=yubikey-manager&from=0&size=50&sort=relevance&type=packages&query=yubikey-manager)
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/414651
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/414652
+base-commit: 11cfe3f84d268bf98d0fc810a608344c04f928c8

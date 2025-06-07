@@ -1,25 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: importNpmLock config hook fails because "cache mode is 'only-if-cached' but no cached response is available"
-Date: Fri, 06 Jun 2025 21:56:57 +0000
-Message-ID: <408720.c2950907278@nixpkgs.nixlore.dev>
-In-Reply-To: <408720@nixpkgs.nixlore.dev>
-References: <408720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] SDL2_classic{,_ttf,_image,_mixer}: drop
+Date: Sat, 07 Jun 2025 22:23:56 +0000
+Message-ID: <409013.c2953156790@nixpkgs.nixlore.dev>
+In-Reply-To: <409013@nixpkgs.nixlore.dev>
+References: <409013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/408720#issuecomment-2950907278
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409013#issuecomment-2953156790
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think I observed the same symptom while trying to switch https://github.com/nix-community/authentik-nix/ to buildNpmPackage while trying to update to 2025.6.
-
-Disclaimer: I don't know much about NPM internals.
-
-My understanding is that the fetcher generates a cache which is essentially a bunch of cached requests against the registry. However it only caches the requests serving the tarballs for the locked dependencies.
-
-For some reason, NPM tries to request e.g. https://registry.npmjs.org/@intlify%2fmessage-compiler though which seems to be a listing of available dependencies.
-
-In authentik I ran into the same problem with the dependency `node_modules/docusaurus-theme-openapi-docs/node_modules/unist-util-visit`. Interestingly the entry got locked to 4.1.2 even though `node_modules/docusaurus-theme-openapi-docs` has listed `^5.0.0` in its `dependencies`. Maybe you have the same symptom in your lockfile?
-
-cc @winterqt
+Given that there are still outstanding known incompatibilities https://github.com/libsdl-org/sdl2-compat/issues/476 https://github.com/libsdl-org/sdl2-compat/issues/425 , was it a good idea to drop it? If anything, makes checking _if_ the issue is just because of sdl2-compat harder.

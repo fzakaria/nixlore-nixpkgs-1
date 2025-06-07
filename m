@@ -1,56 +1,93 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] maintainers/scripts/remove-old-aliases: handle more complex cases
-Date: Sat, 07 Jun 2025 06:37:40 +0000
-Message-ID: <414664@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers/scripts/remove-old-aliases: detect and avoid more complex cases
+Date: Sat, 07 Jun 2025 06:37:41 +0000
+Message-ID: <414664.patch.47163866d838@nixpkgs.nixlore.dev>
+In-Reply-To: <414664@nixpkgs.nixlore.dev>
+References: <414664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414664
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414664/commits/47163866d838b2b6affa8f804295cae58a9a9109
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- **maintainers/scripts/remove-old-aliases: detect and avoid more complex cases**
-- **maintainers/scripts/remove-old-aliases: handle `inherit (x) y;`**
-- **aliases: fix typos**
-
-This PR started as a `"aliases: throw aliases before 2023"` but as i dug more and more i figured that we don't have a established schedule for _when_ to drop aliases, nor do we communicate _which_ attributes are at risk of being dropped to the end user. That chain of thought resulted in https://github.com/NixOS/nixpkgs/pull/414658 and the two other PRs it links to.
-
-Not feeling like I can safely any drop aliases in this current situation I instead pivoted this PR to just upstream the quick fixes I made to `maintainers/scripts/remove-old-aliases.py`.
-
-This script is really not _nice_, I'd love to rewrite it but I have more pressing matters.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/scripts/remove-old-aliases.py | 29 +++++++++++++++++++----
+ 1 file changed, 24 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/414664
-base-commit: d8d5ae444365b750fdd2f9de7a2a65373c9ab4b1
+diff --git a/maintainers/scripts/remove-old-aliases.py b/maintainers/scripts/remove-old-aliases.py
+index 3c5f8edc50ad..0f72730f119b 100755
+--- a/maintainers/scripts/remove-old-aliases.py
++++ b/maintainers/scripts/remove-old-aliases.py
+@@ -42,11 +42,12 @@ def process_args() -> argparse.Namespace:
+ 
+ def get_date_lists(
+     txt: list[str], cutoffdate: datetimedate, only_throws: bool
+-) -> tuple[list[str], list[str], list[str]]:
++) -> tuple[list[str], list[str], list[str], list[str]]:
+     """get a list of lines in which the date is older than $cutoffdate"""
+     date_older_list: list[str] = []
+     date_older_throw_list: list[str] = []
+     date_sep_line_list: list[str] = []
++    date_too_complex_list: list[str] = []
+ 
+     for lineno, line in enumerate(txt, start=1):
+         line = line.rstrip()
+@@ -70,11 +71,17 @@ def get_date_lists(
+             continue
+ 
+         if "=" not in line:
+-            date_sep_line_list.append(f"{lineno} {line}")
++            date_sep_line_list.append(f"{lineno:>5} {line}")
+         # 'if' lines could be complicated
+         elif "if " in line and "if =" not in line:
+-            print(f"RESOLVE MANUALLY {line}")
+-        elif "throw" in line:
++            date_too_complex_list.append(f"{lineno:>5} {line}")
++        elif "= with " in line:
++            date_too_complex_list.append(f"{lineno:>5} {line}")
++        elif "lib.warnOnInstantiate" in line:
++            date_too_complex_list.append(f"{lineno:>5} {line}")
++        elif '"' in line:
++            date_too_complex_list.append(f"{lineno:>5} {line}")
++        elif " = throw" in line:
+             date_older_throw_list.append(line)
+         elif not only_throws:
+             date_older_list.append(line)
+@@ -82,6 +89,7 @@ def get_date_lists(
+     return (
+         date_older_list,
+         date_sep_line_list,
++        date_too_complex_list,
+         date_older_throw_list,
+     )
+ 
+@@ -180,8 +188,14 @@ def main() -> None:
+     date_older_list: list[str] = []
+     date_sep_line_list: list[str] = []
+     date_older_throw_list: list[str] = []
++    date_too_complex_list: list[str] = []
+ 
+-    date_older_list, date_sep_line_list, date_older_throw_list = get_date_lists(
++    (
++        date_older_list,
++        date_sep_line_list,
++        date_too_complex_list,
++        date_older_throw_list
++    ) = get_date_lists(
+         txt, cutoffdate, only_throws
+     )
+ 
+@@ -197,6 +211,11 @@ def main() -> None:
+         for l_n in date_older_throw_list:
+             print(l_n)
+ 
++    if date_too_complex_list:
++        print(" Too complex, resolve manually. ".center(100, "-"))
++        for l_n in date_too_complex_list:
++            print(l_n)
++
+     if date_sep_line_list:
+         print(" On separate line, resolve manually. ".center(100, "-"))
+         for l_n in date_sep_line_list:

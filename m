@@ -1,17 +1,15 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox-beta-bin, firefox-devedition-bin: remove
-Date: Sat, 07 Jun 2025 00:15:44 +0000
-Message-ID: <414510.c2951275306@nixpkgs.nixlore.dev>
-In-Reply-To: <414510@nixpkgs.nixlore.dev>
-References: <414510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docs/language-frameworks/python: don't test coverage etc
+Date: Sat, 07 Jun 2025 00:17:36 +0000
+Message-ID: <414551.merged.1749255456@nixpkgs.nixlore.dev>
+In-Reply-To: <414551@nixpkgs.nixlore.dev>
+References: <414551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414510#issuecomment-2951275306
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414551
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Should we update the packages until 25.11?
-
-One option is to make the -bin versions an alias for the source version, if those will be maintained going forward.
+Merged into master as 703f47030fc84150b771d2555c0fbe545db49ba9.

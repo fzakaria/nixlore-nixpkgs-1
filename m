@@ -1,15 +1,15 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] gentium: 6.200 -> 7.000
-Date: Sat, 07 Jun 2025 22:31:46 +0000
-Message-ID: <414001.c2953159985@nixpkgs.nixlore.dev>
+Date: Sat, 07 Jun 2025 22:31:52 +0000
+Message-ID: <414001.c2953160011@nixpkgs.nixlore.dev>
 In-Reply-To: <414001@nixpkgs.nixlore.dev>
 References: <414001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414001#issuecomment-2953159985
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414001#issuecomment-2953160011
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I added release notes in the last force push.
+Will merge when CI is green.

@@ -1,17 +1,15 @@
-From: "mksafavi" <mksafavi@users.noreply.github.com>
+From: "aroffringa" <aroffringa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blender: fix hip support
-Date: Sat, 07 Jun 2025 17:16:59 +0000
-Message-ID: <410748.r2907612077@nixpkgs.nixlore.dev>
-In-Reply-To: <410748@nixpkgs.nixlore.dev>
-References: <410748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glight: init at 0.9.2
+Date: Sat, 07 Jun 2025 18:15:48 +0000
+Message-ID: <410800.c2952847659@nixpkgs.nixlore.dev>
+In-Reply-To: <410800@nixpkgs.nixlore.dev>
+References: <410800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410748#pullrequestreview-2907612077
-X-GitHub-Login: mksafavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410800#issuecomment-2952847659
+X-GitHub-Login: aroffringa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: mksafavi <mksafavi@users.noreply.github.com>
+In the Glight code I've changed the default alsa audio device for input and output now to 'default', and it is now also configurable (MR here: https://github.com/aroffringa/glight/pull/490 ).

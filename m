@@ -1,19 +1,24 @@
-From: "JerrySM64" <JerrySM64@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.11] linuxKernel.kernels.linux_zen: 6.14.7-zen1 -> 6.14.9-zen1, linuxKernel.kernels.linux_lqx: 6.14.7-lqx1 -> 6.14.9-lqx1
-Date: Sat, 07 Jun 2025 00:37:58 +0000
-Message-ID: <413819.r2906483142@nixpkgs.nixlore.dev>
-In-Reply-To: <413819@nixpkgs.nixlore.dev>
-References: <413819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bruno: fix build
+Date: Sat, 07 Jun 2025 01:47:03 +0000
+Message-ID: <413721.rc2133186386@nixpkgs.nixlore.dev>
+In-Reply-To: <413721.patch.9832a4c0ff11@nixpkgs.nixlore.dev>
+References: <413721@nixpkgs.nixlore.dev> <413721.patch.9832a4c0ff11@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413819#pullrequestreview-2906483142
-X-GitHub-Login: JerrySM64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413721#discussion_r2133186386
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/br/bruno/package.nix b/pkgs/by-name/br/bruno/package.nix
+> @@ -73,8 +71,8 @@ buildNpmPackage rec {
+>        --replace-fail "useTelemetry({ version });" ""
+>  
+>      # fix version reported in sidebar and about page
+> -    jq '.version |= "${version}"' packages/bruno-electron/package.json | sponge packages/bruno-electron/package.json
+> -    jq '.version |= "${version}"' packages/bruno-app/package.json | sponge packages/bruno-app/package.json
+> +    ${jq}/bin/jq '.version |= "${version}"' packages/bruno-electron/package.json | ${moreutils}/bin/sponge packages/bruno-electron/package.json
 
-LGTM
-
-Reviewed-by: JerrySM64 <JerrySM64@users.noreply.github.com>
+`buildPackages`?

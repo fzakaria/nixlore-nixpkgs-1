@@ -1,80 +1,51 @@
 From: "Mutsuha Asada" <me@momee.mt>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] ocamlPackages.mirage-crypto-rng-miou-unit: init at 2.0.1
-Date: Sat, 07 Jun 2025 04:31:25 +0000
-Message-ID: <414639.patch.03f33489e53a@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] ocamlPackages.awa: 0.5.1 -> 0.5.2 Diff: https://github.com/mirage/awa-ssh/compare/v0.5.1...v0.5.2 Changelog: https://github.com/mirage/awa-ssh/releases/tag/v0.5.2
+Date: Sat, 07 Jun 2025 04:31:26 +0000
+Message-ID: <414639.patch.7d700131d48c@nixpkgs.nixlore.dev>
 In-Reply-To: <414639@nixpkgs.nixlore.dev>
 References: <414639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414639/commits/03f33489e53ac1f6ca41796e4db6d15978ad83f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414639/commits/7d700131d48cd55b528f1e134e6db57780efb185
 X-GitHub-Login: momeemt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../mirage-crypto/rng-miou-unix.nix           | 39 +++++++++++++++++++
- pkgs/top-level/ocaml-packages.nix             |  4 ++
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/mirage-crypto/rng-miou-unix.nix
+ pkgs/development/ocaml-modules/awa/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/mirage-crypto/rng-miou-unix.nix b/pkgs/development/ocaml-modules/mirage-crypto/rng-miou-unix.nix
-new file mode 100644
-index 000000000000..ec4d18a9597f
---- /dev/null
-+++ b/pkgs/development/ocaml-modules/mirage-crypto/rng-miou-unix.nix
-@@ -0,0 +1,39 @@
-+{
-+  buildDunePackage,
-+  mirage-crypto-rng,
-+  miou,
-+  logs,
-+  duration,
-+  mtime,
-+  digestif,
-+  ohex,
-+}:
-+
-+buildDunePackage {
-+  pname = "mirage-crypto-rng-miou-unix";
-+
-+  inherit (mirage-crypto-rng) version src;
-+
-+  doCheck = true;
-+  checkInputs = [
-+
-+  ];
-+
-+  propagatedBuildInputs = [
-+    miou
-+    logs
-+    mirage-crypto-rng
-+    duration
-+    mtime
-+    digestif
-+    ohex
-+  ];
-+
-+  meta = mirage-crypto-rng.meta // {
-+    description = "Feed the entropy source in an miou.unix-friendly way";
-+    longDescription = ''
-+      Mirage-crypto-rng-miou-unix feeds the entropy source for Mirage_crypto_rng-based
-+      random number generator implementations, in an miou.unix-friendly way.
-+    '';
-+  };
-+}
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 83707c4f1ebd..fbfa6c3f3f64 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -1288,6 +1288,10 @@ let
-           callPackage ../development/ocaml-modules/mirage-crypto/rng-mirage.nix
-             { };
+diff --git a/pkgs/development/ocaml-modules/awa/default.nix b/pkgs/development/ocaml-modules/awa/default.nix
+index 5f563725ed9b..7ef7f917d77b 100644
+--- a/pkgs/development/ocaml-modules/awa/default.nix
++++ b/pkgs/development/ocaml-modules/awa/default.nix
+@@ -16,17 +16,18 @@
+   cmdliner,
+   base64,
+   zarith,
++  mirage-mtime,
+ }:
  
-+        mirage-crypto-rng-miou-unix =
-+          callPackage ../development/ocaml-modules/mirage-crypto/rng-miou-unix.nix
-+            { };
-+
-         mirage-device = callPackage ../development/ocaml-modules/mirage-device { };
+ buildDunePackage rec {
+   pname = "awa";
+-  version = "0.5.1";
++  version = "0.5.2";
  
-         mirage-flow = callPackage ../development/ocaml-modules/mirage-flow { };
+   minimalOCamlVersion = "4.10";
+ 
+   src = fetchurl {
+     url = "https://github.com/mirage/awa-ssh/releases/download/v${version}/awa-${version}.tbz";
+-    hash = "sha256-bd6vBgUwJh1MUlrgbdbBVTZMd3gcJGIX8EEJ5872n14=";
++    hash = "sha256-64gloekVN0YsBwUodrJc6QaNU3PGKMIZMPJWvBfzaj0=";
+   };
+ 
+   propagatedBuildInputs = [
+@@ -48,6 +49,7 @@ buildDunePackage rec {
+     cstruct-unix
+     cmdliner
+     fmt
++    mirage-mtime
+   ];
+ 
+   meta = with lib; {

@@ -1,35 +1,15 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "skeet70" <skeet70@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] labels: remove automatic backport for CI
-Date: Sat, 07 Jun 2025 21:08:18 +0000
-Message-ID: <414844.patch.60083e618dea@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_076/100]_[Backport_release-25.05]_beam26Packages.rebar3:?= =?utf-8?q?_3.24.0_->_3.25.0_(#41=E2=80=A6?=
+Date: Sat, 07 Jun 2025 21:08:19 +0000
+Message-ID: <414844.patch.af8d8ffb97e0@nixpkgs.nixlore.dev>
 In-Reply-To: <414844@nixpkgs.nixlore.dev>
 References: <414844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414844/commits/60083e618deaf3b4e265d95f7effcf6804f22994
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414844/commits/af8d8ffb97e00bf3cfd2ea16f9815ef26ac5a525
 X-GitHub-Login: skeet70
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This will be done from master directly now.
----
- .github/labeler-no-sync.yml | 7 -------
- 1 file changed, 7 deletions(-)
-
-diff --git a/.github/labeler-no-sync.yml b/.github/labeler-no-sync.yml
-index f47b3aaece59..daffb16e30ae 100644
---- a/.github/labeler-no-sync.yml
-+++ b/.github/labeler-no-sync.yml
-@@ -22,11 +22,4 @@
-         - doc/**/*
-         - nixos/doc/**/*
- 
--"backport release-24.11":
--  - any:
--    - changed-files:
--      - any-glob-to-any-file:
--        - .github/workflows/*
--        - ci/**/*.*
--
- # keep-sorted end
+[nixlore: commit af8d8ffb97e00bf3cfd2ea16f9815ef26ac5a525 is a merge and has no patch of its own.]

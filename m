@@ -1,15 +1,35 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.endec-nvim: init at 2025-04-07
-Date: Sun, 08 Jun 2025 14:08:27 +0000
-Message-ID: <415024.merged.1749391707@nixpkgs.nixlore.dev>
-In-Reply-To: <415024@nixpkgs.nixlore.dev>
-References: <415024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mapnik: 4.0.7 -> 4.1.0
+Date: Sun, 08 Jun 2025 14:09:03 +0000
+Message-ID: <414803.c2954099040@nixpkgs.nixlore.dev>
+In-Reply-To: <414803@nixpkgs.nixlore.dev>
+References: <414803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415024
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414803#issuecomment-2954099040
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8676d1b1a2afee34e7343129d18c16846df18605.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 414803`
+Commit: `38839a0aba3250c63e8a392ca9c34c23494da9a4`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 9 packages built:
+
+- mapnik
+- perl538Packages.Tirex
+- perl538Packages.Tirex.devdoc
+- perl540Packages.Tirex
+- perl540Packages.Tirex.devdoc
+- python312Packages.python-mapnik
+- python312Packages.python-mapnik.dist
+- python313Packages.python-mapnik
+- python313Packages.python-mapnik.dist

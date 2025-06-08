@@ -1,15 +1,17 @@
-From: "wlcx" <wlcx@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pngpaste: refactor package.nix and hardcode repo.
-Date: Sun, 08 Jun 2025 15:04:01 +0000
-Message-ID: <414766.c2954125512@nixpkgs.nixlore.dev>
+Date: Sun, 08 Jun 2025 15:04:05 +0000
+Message-ID: <414766.c2954125564@nixpkgs.nixlore.dev>
 In-Reply-To: <414766@nixpkgs.nixlore.dev>
 References: <414766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414766#issuecomment-2954125512
-X-GitHub-Login: wlcx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414766#issuecomment-2954125564
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+@wlcx merge not permitted (#305350): 
+CommitterPR: pr author is not committer
+R-Ryantm Maintainer merge: pr author is not r-ryantm

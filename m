@@ -1,114 +1,129 @@
 From: "e0" <eliasoderso@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] nixos/kutt: optimized module
-Date: Sun, 08 Jun 2025 16:14:17 +0000
-Message-ID: <415055.patch.7e3b4741c7a1@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] nixos/kutt: rewrite options
+Date: Sun, 08 Jun 2025 16:14:18 +0000
+Message-ID: <415055.patch.34abdc3a2b50@nixpkgs.nixlore.dev>
 In-Reply-To: <415055@nixpkgs.nixlore.dev>
 References: <415055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415055/commits/7e3b4741c7a17bec60f421e89142b3b665ecadfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415055/commits/34abdc3a2b509f583314f2e68bc450755b6c8bb3
 X-GitHub-Login: e042
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/web-apps/kutt.nix | 37 +++++-------------------
- 1 file changed, 8 insertions(+), 29 deletions(-)
+ nixos/modules/services/web-apps/kutt.nix | 83 +++++++++++++++---------
+ 1 file changed, 51 insertions(+), 32 deletions(-)
 
 diff --git a/nixos/modules/services/web-apps/kutt.nix b/nixos/modules/services/web-apps/kutt.nix
-index a78f73e862f4..c1bfccbe84dc 100644
+index c1bfccbe84dc..18dbcadd0ee7 100644
 --- a/nixos/modules/services/web-apps/kutt.nix
 +++ b/nixos/modules/services/web-apps/kutt.nix
-@@ -7,29 +7,6 @@
- 
+@@ -8,21 +8,23 @@
  let
    cfg = config.services.kutt;
--  kutt = pkgs.buildNpmPackage (finalAttrs: {
--    pname = "kutt";
--    version = "3.2.3";
--
--    src = pkgs.fetchFromGitHub {
--      owner = "thedevs-network";
--      repo = "kutt";
--      tag = "v${finalAttrs.version}";
--      hash = "sha256-mBfwgSTyE8qGdPLrR0w9yBgs/KL+rJ/EmepHJMpGF6Y=";
--    };
--
--    npmDepsHash = "sha256-6TCPP8CNcDfVYFt0/dkL/TZ/H2ATJJDCbx8LiGCEvsc=";
--
--    dontNpmBuild = true;
--    npmPackFlags = [ "--ignore-scripts" ];
--
--    meta = {
--      description = "Free Modern URL Shortener.";
--      homepage = "https://kutt.it";
--      license = lib.licenses.mit;
--      maintainers = with lib.maintainers; [ e0 ];
--    };
--  });
  
-   settings = lib.mkMerge ([
-     cfg.settings
-@@ -54,6 +31,7 @@ in
-       inherit (lib)
-         mkEnableOption
-         mkOption
-+        mkPackageOption
-         types
-         literalExpression
-         ;
-@@ -61,9 +39,10 @@ in
-     {
-       enable = mkEnableOption "Kutt, a free modern URL shortener";
+-  settings = lib.mkMerge ([
+-    cfg.settings
+-    (lib.optionalAttrs cfg.configureRedis {
+-      REDIS_ENABLED = "true";
+-    })
+-    (lib.optionalAttrs cfg.configureNginx {
+-      TRUST_PROXY = "true";
+-    })
+-    (lib.optionalAttrs cfg.configurePostgres {
+-      DB_CLIENT = "pg";
+-      DB_HOST = "/run/postgresql";
+-      DB_NAME = cfg.user;
+-      DB_USER = cfg.user;
+-    })
+-  ]);
++  settings = lib.attrsets.mapAttrs (name: value: toString value) (
++    lib.mkMerge ([
++      cfg.settings
++      (lib.optionalAttrs cfg.configureRedis {
++        REDIS_ENABLED = "true";
++      })
++      (lib.optionalAttrs cfg.configureNginx {
++        TRUST_PROXY = "true";
++      })
++      (lib.optionalAttrs cfg.configurePostgres {
++        DB_CLIENT = "pg";
++        DB_HOST = "/run/postgresql";
++        DB_NAME = cfg.user;
++        DB_USER = cfg.user;
++      })
++    ])
++  );
  
-+      package = mkPackageOption pkgs "kutt" { };
-       nodePackage = mkOption {
-         type = types.package;
--        default = pkgs.nodejs_24;
-+        default = pkgs.nodejs_22;
-         defaultText = literalExpression "pkgs.nodejs_24";
-         description = "Node.js package to use.";
-       };
-@@ -92,7 +71,7 @@ in
+ in
+ {
+@@ -71,19 +73,43 @@ in
          description = "Group account under which the Kutt service runs.";
        };
  
--      configureRedis = mkEnableOption "Whether to configure kutt to use the a local redis server";
-+      configureRedis = mkEnableOption "Whether to configure kutt to use a local Redis server";
-       configurePostgres = mkEnableOption "Whether to configure kutt to use the the local postgresql server";
-       configureNginx = mkEnableOption "Whether to configure kutt to use nginx as reverse proxy";
+-      configureRedis = mkEnableOption "Whether to configure kutt to use a local Redis server";
+-      configurePostgres = mkEnableOption "Whether to configure kutt to use the the local postgresql server";
+-      configureNginx = mkEnableOption "Whether to configure kutt to use nginx as reverse proxy";
++      configureRedis = mkEnableOption "Whether to configure Kutt to use a local Redis server";
++      configurePostgres = mkEnableOption "Whether to configure Kutt to use the the local postgresql server";
++      configureNginx = mkEnableOption "Whether to configure Kutt to use nginx as reverse proxy";
  
-@@ -110,12 +89,12 @@ in
+       settings = mkOption {
+-        type = with types; attrsOf str;
+         default = { };
+-        example = {
+-          PORT = "3000";
+-          SITE_NAME = "Kutt";
+-          DEFAULT_DOMAIN = "kutt.example.org";
+-          LINK_LENGTH = "6";
+-        };
++        type =
++          with types;
++          (submodule {
++            freeformType = attrsOf (oneOf [
++              str
++              int
++              bool
++            ]);
++            options = {
++              PORT = mkOption {
++                type = port;
++                default = 3000;
++                description = "The port on which Kutt should listen";
++              };
++              SITE_NAME = mkOption {
++                type = str;
++                default = "Kutt";
++                description = "The site name for the Kutt instance";
++              };
++              DEFAULT_DOMAIN = mkOption {
++                type = str;
++                default = "localhost:3000";
++                description = "The domain that Kutt should use";
++              };
++              LINK_LENGTH = mkOption {
++                type = int;
++                default = 6;
++                description = "The length for shortened links";
++              };
++            };
++          });
+         description = "Configuration for Kutt, see <https://github.com/thedevs-network/kutt?tab=readme-ov-file#configuration>";
+       };
      };
+@@ -96,13 +122,6 @@ in
  
-   config = lib.mkIf cfg.enable {
--    users.users.${cfg.user} = {
-+    users.users.kutt = lib.mkIf (cfg.user == "kutt") {
-       isSystemUser = true;
-       group = cfg.group;
-     };
+     users.groups.kutt = lib.mkIf (cfg.group == "kutt") { };
  
--    users.groups.${cfg.group} = { };
-+    users.groups.kutt = lib.mkIf (cfg.group == "kutt") { };
- 
-     services.kutt.settings = with lib; {
-       PORT = mkDefault "3000";
-@@ -133,7 +112,7 @@ in
-       wants = [ "postgresql.service" ];
-       wantedBy = [ "multi-user.target" ];
- 
--      preStart = "${kutt}/lib/node_modules/kutt/node_modules/.bin/knex migrate:latest";
-+      preStart = "${cfg.package}/lib/node_modules/kutt/node_modules/.bin/knex migrate:latest";
-       script = "${cfg.nodePackage}/bin/node server/server.js --production";
- 
-       environment = settings;
-@@ -142,7 +121,7 @@ in
-         Type = "simple";
-         User = cfg.user;
-         Group = cfg.group;
--        WorkingDirectory = "${kutt}/lib/node_modules/kutt";
-+        WorkingDirectory = "${cfg.package}/lib/node_modules/kutt";
-         EnvironmentFile = cfg.environmentFile;
-         Restart = "always";
- 
+-    services.kutt.settings = with lib; {
+-      PORT = mkDefault "3000";
+-      SITE_NAME = mkDefault "Kutt";
+-      DEFAULT_DOMAIN = mkDefault "kutt.example.org";
+-      LINK_LENGTH = mkDefault "6";
+-    };
+-
+     systemd.services.kutt = {
+       description = "Kutt URL Shortener Service";
+       after = [

@@ -1,15 +1,16 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/olivetin: use yq-go to merge config files
-Date: Sun, 08 Jun 2025 21:41:32 +0000
-Message-ID: <415106.merged.1749418892@nixpkgs.nixlore.dev>
+Date: Sun, 08 Jun 2025 21:42:08 +0000
+Message-ID: <415106.c2954289155@nixpkgs.nixlore.dev>
 In-Reply-To: <415106@nixpkgs.nixlore.dev>
 References: <415106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415106
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415106#issuecomment-2954289155
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c736ff24eb207acb0d415be67edc7f9656ad2844.
+Successfully created backport PR for `release-25.05`:
+- #415121

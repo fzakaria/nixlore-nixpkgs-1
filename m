@@ -1,25 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.skorch: disable package on darwin
-Date: Sun, 08 Jun 2025 23:06:25 +0000
-Message-ID: <415117.rc2134850485@nixpkgs.nixlore.dev>
-In-Reply-To: <415117.rc2134849331@nixpkgs.nixlore.dev>
-References: <415117@nixpkgs.nixlore.dev> <415117.rc2134849331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sslh: 2.2.3 -> 2.2.4
+Date: Sun, 08 Jun 2025 23:14:45 +0000
+Message-ID: <415111.c2954323525@nixpkgs.nixlore.dev>
+In-Reply-To: <415111@nixpkgs.nixlore.dev>
+References: <415111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415117#discussion_r2134850485
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415111#issuecomment-2954323525
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/skorch/default.nix b/pkgs/development/python-modules/skorch/default.nix
-> @@ -96,5 +96,10 @@ buildPythonPackage rec {
->      changelog = "https://github.com/skorch-dev/skorch/blob/master/CHANGES.md";
->      license = lib.licenses.bsd3;
->      maintainers = with lib.maintainers; [ bcdarwin ];
-> +    badPlatforms = [
-> +      # Most tests fail with:
-> +      # skorch/tests/callbacks/test_lr_scheduler.py
+## `nixpkgs-review` result
 
-This was a mistake when I copied from my terminal.
-Fixed.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 415111`
+Commit: `1af0a950e5fec769215e0c0f249fc53607a4bfb8`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- sslh

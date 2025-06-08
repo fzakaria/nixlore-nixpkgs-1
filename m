@@ -1,19 +1,31 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.granian: don't force a custom allocator
-Date: Sun, 08 Jun 2025 02:59:47 +0000
-Message-ID: <414234.r2908060022@nixpkgs.nixlore.dev>
-In-Reply-To: <414234@nixpkgs.nixlore.dev>
-References: <414234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.cddlparser: init at 0.5.0
+Date: Sun, 08 Jun 2025 03:04:45 +0000
+Message-ID: <414527.rc2134363140@nixpkgs.nixlore.dev>
+In-Reply-To: <414527.patch.d5c08a2e53ff@nixpkgs.nixlore.dev>
+References: <414527@nixpkgs.nixlore.dev> <414527.patch.d5c08a2e53ff@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414234#pullrequestreview-2908060022
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414527#discussion_r2134363140
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/cddlparser/default.nix b/pkgs/development/python-modules/cddlparser/default.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +  # dependencies
+> +  setuptools,
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "cddlparser";
+> +  version = "0.5.0";
+> +  format = "pyproject";
 
-https://github.com/NixOS/nixpkgs/pull/414852#issuecomment-2953463481
+`format = "..."` has been replaced with the following:
 
-Reviewed-by: pbsds <pbsds@users.noreply.github.com>
+```suggestion
+  pyproject = true;
+```

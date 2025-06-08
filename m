@@ -1,16 +1,15 @@
-From: "alper-han" <alper-han@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] video-subtitle-extractor: init at 2.2.0
-Date: Sun, 08 Jun 2025 03:18:24 +0000
-Message-ID: <413855.c2953474965@nixpkgs.nixlore.dev>
-In-Reply-To: <413855@nixpkgs.nixlore.dev>
-References: <413855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] gentium: 6.200 -> 7.000
+Date: Sun, 08 Jun 2025 05:05:28 +0000
+Message-ID: <414001.merged.1749359128@nixpkgs.nixlore.dev>
+In-Reply-To: <414001@nixpkgs.nixlore.dev>
+References: <414001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413855#issuecomment-2953474965
-X-GitHub-Login: alper-han
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414001
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll do some editing.
-I'll tell you when it's ready.
+Merged into master as ecb8f8a922a2a281058495491fc76c30e1fb17bc.

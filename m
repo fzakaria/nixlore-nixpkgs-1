@@ -1,51 +1,69 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "Flakebi" <flakebi@t-online.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [25.05] nixos/kanidm: merge recursively with extraJsonFile, Fix bind paths
-Date: Sun, 08 Jun 2025 18:00:47 +0000
-Message-ID: <415078@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/kanidm: Fix bind paths
+Date: Sun, 08 Jun 2025 18:00:48 +0000
+Message-ID: <415078.patch.481131b7f475@nixpkgs.nixlore.dev>
+In-Reply-To: <415078@nixpkgs.nixlore.dev>
+References: <415078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415078
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415078/commits/481131b7f475ebd2174bf931b855bec71d93ea64
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Manual backport of:
-- https://github.com/NixOS/nixpkgs/pull/411439
-- https://github.com/NixOS/nixpkgs/pull/409310
+1. We bound the directory of certificates, this lead to forced read-only
+   binds of these directories, even if they should have been bound
+   read-write for other files in there. Looking at the history, there
+   seems to be no compelling reason for this, so switch to binding
+   the files directly.
+2. `/run/kanidmd` is configured as `RuntimeDirectory` so bound
+   automatically and we don’t need to specify it explicitly.
 
-Cherry pick conflicts are because of https://github.com/NixOS/nixpkgs/commit/f34483be5ee2418a563545a56743b7b59c549935.
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit c4f052c08ae5724614fda2913280233cb3c142f0)
 ---
+ nixos/modules/services/security/kanidm.nix | 17 +++++------------
+ 1 file changed, 5 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/415078
-base-commit: fde827f6e6b05ab238d5da8d87d4ccbcfe7a5523
+diff --git a/nixos/modules/services/security/kanidm.nix b/nixos/modules/services/security/kanidm.nix
+index 67b219595458..9e624abf599b 100644
+--- a/nixos/modules/services/security/kanidm.nix
++++ b/nixos/modules/services/security/kanidm.nix
+@@ -54,15 +54,10 @@ let
+     ++ optional (cfg.provision.extraJsonFile != null) cfg.provision.extraJsonFile
+     ++ mapAttrsToList (_: x: x.basicSecretFile) cfg.provision.systems.oauth2
+   );
+-  secretDirectories = unique (
+-    map builtins.dirOf (
+-      [
+-        cfg.serverSettings.tls_chain
+-        cfg.serverSettings.tls_key
+-      ]
+-      ++ optionals cfg.provision.enable provisionSecretFiles
+-    )
+-  );
++  secretPaths = [
++    cfg.serverSettings.tls_chain
++    cfg.serverSettings.tls_key
++  ] ++ optionals cfg.provision.enable provisionSecretFiles;
+ 
+   # Merge bind mount paths and remove paths where a prefix is already mounted.
+   # This makes sure that if e.g. the tls_chain is in the nix store and /nix/store is already in the mount
+@@ -881,7 +876,7 @@ in
+         (
+           defaultServiceConfig
+           // {
+-            BindReadOnlyPaths = mergePaths (defaultServiceConfig.BindReadOnlyPaths ++ secretDirectories);
++            BindReadOnlyPaths = mergePaths (defaultServiceConfig.BindReadOnlyPaths ++ secretPaths);
+           }
+         )
+         {
+@@ -895,8 +890,6 @@ in
+ 
+           BindPaths =
+             [
+-              # To create the socket
+-              "/run/kanidmd:/run/kanidmd"
+               # To store backups
+               cfg.serverSettings.online_backup.path
+             ]

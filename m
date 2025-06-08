@@ -1,13 +1,13 @@
-From: "Cryolitia" <Cryolitia@users.noreply.github.com>
+From: "make-42" <make-42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] packet: init at 0.3.4
-Date: Sun, 08 Jun 2025 11:07:12 +0000
-Message-ID: <413357.rc2134629562@nixpkgs.nixlore.dev>
+Date: Sun, 08 Jun 2025 11:09:02 +0000
+Message-ID: <413357.rc2134629979@nixpkgs.nixlore.dev>
 In-Reply-To: <413357.rc2131651329@nixpkgs.nixlore.dev>
 References: <413357@nixpkgs.nixlore.dev> <413357.rc2131651329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413357#discussion_r2134629562
-X-GitHub-Login: Cryolitia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413357#discussion_r2134629979
+X-GitHub-Login: make-42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  cargoDeps = rustPlatform.fetchCargoVendor {
 > +    inherit (finalAttrs) src;
 
-@make-42  You haven't made these changes yet. Any objections on this?
+Oh I just hadn't seen, sorry

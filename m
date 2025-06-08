@@ -1,16 +1,20 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/olivetin: use yq-go to merge config files
+Subject: [PATCH 0/1] [Backport release-25.05] nixos/olivetin: use yq-go to merge config files
 Date: Sun, 08 Jun 2025 21:42:08 +0000
-Message-ID: <415106.c2954289155@nixpkgs.nixlore.dev>
-In-Reply-To: <415106@nixpkgs.nixlore.dev>
-References: <415106@nixpkgs.nixlore.dev>
+Message-ID: <415121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415106#issuecomment-2954289155
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415121
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #415121
+Bot-based backport to `release-25.05`, triggered by a label in #415106.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/415121
+base-commit: 3f2e2a09cf01a84bc6371c050493be5a0f770faa

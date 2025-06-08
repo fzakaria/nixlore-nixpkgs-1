@@ -1,106 +1,187 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "Zitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] {ico,lib{applewm,dmx,fontenc,fs}}: refactor and move to pkgs/by-name from xorg namespace
-Date: Sun, 08 Jun 2025 14:10:07 +0000
-Message-ID: <415036@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] ico: refactor and move to pkgs/by-name from xorg namespace
+Date: Sun, 08 Jun 2025 14:10:08 +0000
+Message-ID: <415036.patch.61b1d30e5530@nixpkgs.nixlore.dev>
+In-Reply-To: <415036@nixpkgs.nixlore.dev>
+References: <415036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415036
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415036/commits/61b1d30e553048da697e3b755ab099288725ce36
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-my plan is to migrate all packages from xorg to pkgs/by-name
-in this iteration i will make several PRs that should be able to get merged separately without merge conflicts
-it looks like chunks of 5 packages seem ok small chunks
-
-this is the script i use to get the packages that don't depend on other xorg packages:
-```nix
-let
-  inherit (import <nixpkgs> { }) lib;
-
-  done = import ./pkgs/servers/x11/xorg/default.nix |> lib.functionArgs |> lib.attrNames;
-
-  pkgs =
-    (import ./default.nix { }).xorg
-    |> lib.filterAttrs (
-      n: v:
-      lib.isAttrs v
-      && v ? pname
-      && !lib.elem n done
-      && !lib.elem n (map (lib.replaceStrings [ "-" ] [ "" ]) done)
-      && !lib.elem v.pname done
-      && !lib.elem v.pname (map (lib.replaceStrings [ "-" ] [ "" ]) done)
-      && !lib.elem (lib.toLower n) done
-      && !lib.elem (lib.toLower n) (map (lib.replaceStrings [ "-" ] [ "" ]) done)
-      # && !v.meta.unfree
-      # && !v.meta.broken
-      # && !v.meta.unsupported
-      # && !lib.hasPrefix "font" n
-      # && !lib.hasPrefix "xf86" n
-    );
-
-  pnames = lib.mapAttrsToList (_: v: v.pname) pkgs;
-in
-pkgs
-# get deps
-|> lib.mapAttrs (
-  _: v:
-  v.buildInputs ++ v.nativeBuildInputs ++ v.propagatedBuildInputs ++ v.propagatedNativeBuildInputs
-)
-# filter deps for xorg packages
-|> lib.mapAttrs (_: v: lib.filter (x: x ? pname && lib.elem x.pname pnames) v)
-# map deps to list and count
-|> lib.mapAttrsToList (
-  name: value: {
-    inherit name;
-    deps = map (x: x.pname or "error") value |> lib.unique;
-    count = lib.length value;
-  }
-)
-# sort
-|> lib.sort (
-  x: y: x.count < y.count || (x.count == y.count && (lib.toLower x.name) > (lib.toLower y.name))
-)
-|> lib.reverseList
-# represent as string
-|> map (x: "${toString x.count} - ${toString x.name}: ${lib.concatStringsSep " " x.deps}")
-```
-you can call it like this to get a nice output:
-```sh
-nix eval --json --file ./xorg-nodepends.nix | jq .[] --raw-output
-```
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ic/ico/package.nix               | 51 +++++++++++++++++++
+ pkgs/servers/x11/xorg/default.nix             | 38 +-------------
+ .../x11/xorg/generate-expr-from-tarballs.pl   |  2 +
+ pkgs/servers/x11/xorg/overrides.nix           |  1 -
+ pkgs/servers/x11/xorg/tarballs.list           |  1 -
+ 5 files changed, 55 insertions(+), 38 deletions(-)
+ create mode 100644 pkgs/by-name/ic/ico/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/415036
-base-commit: 3d00bd70aaf43901fc44887e9737c7a17f35c55a
+diff --git a/pkgs/by-name/ic/ico/package.nix b/pkgs/by-name/ic/ico/package.nix
+new file mode 100644
+index 000000000000..ad1f3cd95c88
+--- /dev/null
++++ b/pkgs/by-name/ic/ico/package.nix
+@@ -0,0 +1,51 @@
++{
++  lib,
++  stdenv,
++  fetchurl,
++  pkg-config,
++  libX11,
++  xorgproto,
++  writeScript,
++}:
++stdenv.mkDerivation (finalAttrs: {
++  pname = "ico";
++  version = "1.0.6";
++
++  src = fetchurl {
++    url = "mirror://xorg/individual/app/ico-${finalAttrs.version}.tar.xz";
++    hash = "sha256-OPNp1DHnUygP3nD6SJzJTOIE+fjqvS9J/H0yr6afRAU=";
++  };
++
++  strictDeps = true;
++
++  nativeBuildInputs = [ pkg-config ];
++
++  buildInputs = [
++    libX11
++    xorgproto
++  ];
++
++  passthru = {
++    updateScript = writeScript "update-${finalAttrs.pname}" ''
++      #!/usr/bin/env nix-shell
++      #!nix-shell -i bash -p common-updater-scripts
++      version="$(list-directory-versions --pname ${finalAttrs.pname} \
++        --url https://xorg.freedesktop.org/releases/individual/app/ \
++        | sort -V | tail -n1)"
++      update-source-version ${finalAttrs.pname} "$version"
++    '';
++  };
++
++  meta = {
++    description = "Simple animation program that may be used for testing various X11 operations and extensions";
++    homepage = "https://gitlab.freedesktop.org/xorg/app/ico";
++    license = with lib.licenses; [
++      x11
++      hpnd
++      hpndSellVariant
++    ];
++    mainProgram = "ico";
++    maintainers = [ ];
++    platforms = lib.platforms.unix;
++  };
++})
+diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
+index dab99654eb6e..40c84a7e3037 100644
+--- a/pkgs/servers/x11/xorg/default.nix
++++ b/pkgs/servers/x11/xorg/default.nix
+@@ -5,6 +5,7 @@
+   font-alias,
+   font-util,
+   gccmakedep,
++  ico,
+   imake,
+   libpciaccess,
+   libpthread-stubs,
+@@ -35,6 +36,7 @@ self: with self; {
+   inherit
+     bdftopcf
+     gccmakedep
++    ico
+     imake
+     libpciaccess
+     libxcb
+@@ -1697,42 +1699,6 @@ self: with self; {
+     })
+   ) { };
+ 
+-  # THIS IS A GENERATED FILE.  DO NOT EDIT!
+-  ico = callPackage (
+-    {
+-      stdenv,
+-      pkg-config,
+-      fetchurl,
+-      libX11,
+-      xorgproto,
+-      testers,
+-    }:
+-    stdenv.mkDerivation (finalAttrs: {
+-      pname = "ico";
+-      version = "1.0.6";
+-      builder = ./builder.sh;
+-      src = fetchurl {
+-        url = "mirror://xorg/individual/app/ico-1.0.6.tar.xz";
+-        sha256 = "01a4kykayckxzi4jzggaz3wh9qjcr6f4iykhvq7jhlz767a6kwrq";
+-      };
+-      hardeningDisable = [
+-        "bindnow"
+-        "relro"
+-      ];
+-      strictDeps = true;
+-      nativeBuildInputs = [ pkg-config ];
+-      buildInputs = [
+-        libX11
+-        xorgproto
+-      ];
+-      passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+-      meta = {
+-        pkgConfigModules = [ ];
+-        platforms = lib.platforms.unix;
+-      };
+-    })
+-  ) { };
+-
+   # THIS IS A GENERATED FILE.  DO NOT EDIT!
+   libAppleWM = callPackage (
+     {
+diff --git a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
+index 2515d4bd7e24..09d6b18544ba 100755
+--- a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
++++ b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
+@@ -290,6 +290,7 @@ print OUT <<EOF;
+   font-alias,
+   font-util,
+   gccmakedep,
++  ico,
+   imake,
+   libpciaccess,
+   libpthread-stubs,
+@@ -320,6 +321,7 @@ self: with self; {
+   inherit
+     bdftopcf
+     gccmakedep
++    ico
+     imake
+     libpciaccess
+     libxcb
+diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
+index 8416c836dd66..47732e5f5e77 100644
+--- a/pkgs/servers/x11/xorg/overrides.nix
++++ b/pkgs/servers/x11/xorg/overrides.nix
+@@ -147,7 +147,6 @@ self: super:
+   });
+ 
+   iceauth = addMainProgram super.iceauth { };
+-  ico = addMainProgram super.ico { };
+ 
+   mkfontdir = xorg.mkfontscale;
+ 
+diff --git a/pkgs/servers/x11/xorg/tarballs.list b/pkgs/servers/x11/xorg/tarballs.list
+index 059b308c7ed7..6182b6d065d8 100644
+--- a/pkgs/servers/x11/xorg/tarballs.list
++++ b/pkgs/servers/x11/xorg/tarballs.list
+@@ -9,7 +9,6 @@ mirror://xorg/individual/app/bitmap-1.1.1.tar.xz
+ mirror://xorg/individual/app/editres-1.0.9.tar.xz
+ mirror://xorg/individual/app/fonttosfnt-1.2.4.tar.xz
+ mirror://xorg/individual/app/iceauth-1.0.10.tar.xz
+-mirror://xorg/individual/app/ico-1.0.6.tar.xz
+ mirror://xorg/individual/app/listres-1.0.6.tar.xz
+ mirror://xorg/individual/app/mkfontscale-1.2.3.tar.xz
+ mirror://xorg/individual/app/oclock-1.0.6.tar.xz

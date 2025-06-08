@@ -1,19 +1,20 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] root5: fix building with python 3.13
-Date: Sun, 08 Jun 2025 03:15:17 +0000
-Message-ID: <414801.r2908064300@nixpkgs.nixlore.dev>
-In-Reply-To: <414801@nixpkgs.nixlore.dev>
-References: <414801@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] [Backport release-25.05] python312Packages.rucio: init at 32.8.6
+Date: Sun, 08 Jun 2025 03:16:25 +0000
+Message-ID: <414903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414801#pullrequestreview-2908064300
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414903
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-25.05`, triggered by a label in #410379.
 
-LGTM
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Reviewed-by: veprbl <veprbl@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/414903
+base-commit: b2875393f672e6b116cf7c60237d0db19341d92d

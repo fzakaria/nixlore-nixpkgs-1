@@ -1,15 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "erichelgeson" <erichelgeson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sane-backends: 1.3.1 -> 1.4.0
-Date: Sun, 08 Jun 2025 14:53:59 +0000
-Message-ID: <414114.c2954120812@nixpkgs.nixlore.dev>
-In-Reply-To: <414114@nixpkgs.nixlore.dev>
-References: <414114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] heroic-unwrapped: 2.16.1 -> 2.17.1
+Date: Sun, 08 Jun 2025 15:08:33 +0000
+Message-ID: <414388.c2954127831@nixpkgs.nixlore.dev>
+In-Reply-To: <414388@nixpkgs.nixlore.dev>
+References: <414388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414114#issuecomment-2954120812
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414388#issuecomment-2954127831
+X-GitHub-Login: erichelgeson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-will test next week
+Someone else can pick this up.

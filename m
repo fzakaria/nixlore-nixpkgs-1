@@ -1,36 +1,52 @@
-From: "yzx9" <yzx9@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] msedit: init at 1.2.0
-Date: Sun, 08 Jun 2025 15:05:25 +0000
-Message-ID: <409075.rc2134731578@nixpkgs.nixlore.dev>
-In-Reply-To: <409075.rc2134411507@nixpkgs.nixlore.dev>
-References: <409075@nixpkgs.nixlore.dev> <409075.rc2134411507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] patool: 3.1.0 -> 4.0.1
+Date: Sun, 08 Jun 2025 16:26:48 +0000
+Message-ID: <409216.c2954162931@nixpkgs.nixlore.dev>
+In-Reply-To: <409216@nixpkgs.nixlore.dev>
+References: <409216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409075#discussion_r2134731578
-X-GitHub-Login: yzx9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409216#issuecomment-2954162931
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mi/microsoft-edit/package.nix b/pkgs/by-name/mi/microsoft-edit/package.nix
-> @@ -0,0 +1,58 @@
-> [...]
-> +      unfamiliar with terminals can easily use.
-> +    '';
-> +    mainProgram = "edit";
-> +    homepage = "https://github.com/microsoft/edit";
-> +    changelog = "https://github.com/microsoft/edit/releases/tag/v${finalAttrs.version}";
-> +    license = lib.licenses.mit;
-> +    maintainers = with lib.maintainers; [ RossSmyth ];
-> +  };
+## `nixpkgs-review` result
 
-I was able to successfully build on `aarch64-darwin` after removing `patchelf`:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-```patch
-- postFixup = ''
-+ postFixup = stdenv.hostPlatform.isLinux ''
-```
+Command: `nixpkgs-review pr 409216`
+Commit: `0235c3f34bb3e4cda745e43fab256c496027bf4b`
 
-Most functionality works, but Ctrl-F is currently broken since upstream isn’t fully ready. I noticed that the [upstream hardcodes `load_library(c"libicuuc.so")`](https://github.com/microsoft/edit/blob/5c5471e9443353b0f60c5380e515c4559e0316b1/src/sys/unix.rs#L462-L468), but on Darwin it should be loading a `.dylib` instead. (microsoft/edit#443)
+---
+### `x86_64-linux`
 
-I’d prefer to just leave a comment there and wait for someone who needs the functionality to come along and address it.
+  :white_check_mark: 26 packages built:
+
+- bottles
+- bottles-unwrapped
+- datalad (python312Packages.datalad)
+- datalad-gooey (python312Packages.datalad-gooey)
+- datalad-gooey.dist (python312Packages.datalad-gooey.dist)
+- datalad.dist (python312Packages.datalad.dist)
+- patool (python312Packages.patool)
+- patool.dist (python312Packages.patool.dist)
+- portmod
+- portmod.dist
+- python312Packages.datalad-next
+- python312Packages.datalad-next.dist
+- python312Packages.heudiconv
+- python312Packages.heudiconv.dist
+- python312Packages.pyunpack
+- python312Packages.pyunpack.dist
+- python313Packages.datalad
+- python313Packages.datalad-gooey
+- python313Packages.datalad-gooey.dist
+- python313Packages.datalad-next
+- python313Packages.datalad-next.dist
+- python313Packages.datalad.dist
+- python313Packages.patool
+- python313Packages.patool.dist
+- python313Packages.pyunpack
+- python313Packages.pyunpack.dist

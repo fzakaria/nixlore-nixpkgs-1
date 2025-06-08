@@ -1,30 +1,21 @@
 From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] libx{dmcp,au,cb,11,ext}: refactor and move to pkgs/by-name from xorg namespace
-Date: Sun, 08 Jun 2025 12:51:54 +0000
-Message-ID: <402103.rc2134685917@nixpkgs.nixlore.dev>
-In-Reply-To: <402103.rc2133727187@nixpkgs.nixlore.dev>
-References: <402103@nixpkgs.nixlore.dev> <402103.rc2133727187@nixpkgs.nixlore.dev>
+Date: Sun, 08 Jun 2025 13:48:56 +0000
+Message-ID: <402103.c2954089744@nixpkgs.nixlore.dev>
+In-Reply-To: <402103@nixpkgs.nixlore.dev>
+References: <402103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402103#discussion_r2134685917
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402103#issuecomment-2954089744
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libx11/package.nix b/pkgs/by-name/li/libx11/package.nix
-> @@ -0,0 +1,100 @@
-> [...]
-> +    hash = "sha256-+gJvm7AST01sgI+a70BXqtZeezXY/0OVHO8Kvga7mpo=";
-> +  };
-> +
-> +  strictDeps = true;
-> +
-> +  depsBuildBuild = [
-> +    buildPackages.stdenv.cc
-> +  ] ++ lib.optional stdenv.hostPlatform.isStatic (buildPackages.stdenv.cc.libc.static or null);
+The builds:
+```
+nom build .#{,pkgsStatic.,pkgsCross.aarch64-multiplatform{,-musl}.}libx{dmcp,au,cb,11,ext}
+```
+when cherry-picked on a bit outdated master.
 
-since `xorg.buildPackages` doesn't exist, `xorg.buildPackages.libc.static or null` evaluates to `null`
-so the the line didn't do anything
-
-adding `libc.static` actually breaks the static build in a way i can't explain
+All succeed on my `x86_64-linux` system.

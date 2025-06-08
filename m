@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.yte: 1.7.0 -> 1.8.0
-Date: Sun, 08 Jun 2025 05:41:41 +0000
-Message-ID: <414925.patch.0b78cff04b07@nixpkgs.nixlore.dev>
-In-Reply-To: <414925@nixpkgs.nixlore.dev>
-References: <414925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python312Packages.rbtools: fix
+Date: Sun, 08 Jun 2025 05:48:15 +0000
+Message-ID: <414886.rc2134432349@nixpkgs.nixlore.dev>
+In-Reply-To: <414886.patch.47362b472a7a@nixpkgs.nixlore.dev>
+References: <414886@nixpkgs.nixlore.dev> <414886.patch.47362b472a7a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414925/commits/0b78cff04b075d46d784d311eb31744bb85a89c7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414886#discussion_r2134432349
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/yte/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/pydiffx/default.nix b/pkgs/development/python-modules/pydiffx/default.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +
+> +  # AttributeError: 'GetUnifiedDiffHunksTests' object has no attribute 'assertRaisesRegexp'
+> +  doCheck = false;
+> +
+> +  nativeCheckInputs = [
+> +    pytestCheckHook
+> +    kgb
+> +  ];
 
-diff --git a/pkgs/development/python-modules/yte/default.nix b/pkgs/development/python-modules/yte/default.nix
-index 91f5cd0c3809..b42cab1b9ee4 100644
---- a/pkgs/development/python-modules/yte/default.nix
-+++ b/pkgs/development/python-modules/yte/default.nix
-@@ -13,7 +13,7 @@
- 
- buildPythonPackage rec {
-   pname = "yte";
--  version = "1.7.0";
-+  version = "1.8.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "koesterlab";
-     repo = "yte";
-     tag = "v${version}";
--    hash = "sha256-W9t2BlBp947Rwnq+IKbL5aJqauZmYQOzuBIstw6hHQY=";
-+    hash = "sha256-C4yhHT+7B0Gncqj/fKKtBpsO4TxImfEMbEkuwC5uSgw=";
-   };
- 
-   build-system = [ poetry-core ];
+Is this needed when doCheck is set to false?

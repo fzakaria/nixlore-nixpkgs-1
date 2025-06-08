@@ -1,89 +1,157 @@
 From: "nothingnesses" <18732253+nothingnesses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] subtitle-parser: init at version 2.0.1
-Date: Sun, 08 Jun 2025 16:35:20 +0000
-Message-ID: <415063.patch.1e876541a85b@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] lute3: init at version 3.10.1
+Date: Sun, 08 Jun 2025 16:35:21 +0000
+Message-ID: <415063.patch.7edfb3e7724c@nixpkgs.nixlore.dev>
 In-Reply-To: <415063@nixpkgs.nixlore.dev>
 References: <415063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415063/commits/1e876541a85b986a46a187648a6a18fe4b7c6dda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415063/commits/7edfb3e7724c1e3d6e63413613636546bf55bd5c
 X-GitHub-Login: nothingnesses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../subtitle-parser/default.nix               | 50 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 52 insertions(+)
- create mode 100644 pkgs/development/python-modules/subtitle-parser/default.nix
+ pkgs/by-name/lu/lute3/package.nix | 132 ++++++++++++++++++++++++++++++
+ 1 file changed, 132 insertions(+)
+ create mode 100644 pkgs/by-name/lu/lute3/package.nix
 
-diff --git a/pkgs/development/python-modules/subtitle-parser/default.nix b/pkgs/development/python-modules/subtitle-parser/default.nix
+diff --git a/pkgs/by-name/lu/lute3/package.nix b/pkgs/by-name/lu/lute3/package.nix
 new file mode 100644
-index 000000000000..95405f31ed55
+index 000000000000..8abeb7d031db
 --- /dev/null
-+++ b/pkgs/development/python-modules/subtitle-parser/default.nix
-@@ -0,0 +1,50 @@
++++ b/pkgs/by-name/lu/lute3/package.nix
+@@ -0,0 +1,132 @@
 +{
 +  lib,
-+  buildPythonPackage,
++  python3,
 +  fetchFromGitHub,
-+  poetry-core,
-+  chardet,
-+  pytestCheckHook,
++  fetchPypi,
++  japaneseSupport ? true,
++  mecab,
 +}:
 +let
-+  version = "2.0.1";
++  version = "3.10.1";
++  python = python3.override {
++    packageOverrides = after: before: {
++      platformdirs = before.platformdirs.overridePythonAttrs (
++        oldAttrs:
++        let
++          version = "3.11.0";
++        in
++        {
++          inherit version;
++          src = fetchFromGitHub {
++            owner = "platformdirs";
++            repo = "platformdirs";
++            tag = version;
++            hash = "sha256-E3qwAczUzJOYO4IDul9uO6K6wowOtYpQ7Q76TA+lIho=";
++          };
++        }
++      );
++
++      waitress = before.waitress.overridePythonAttrs (
++        oldAttrs:
++        let
++          version = "2.1.2";
++        in
++        {
++          inherit version;
++          src = fetchPypi {
++            inherit version;
++            pname = "waitress";
++            hash = "sha256-eApAgsX7wP3movz+Xibm78Ho9CVzCGPAQIV2l4H1Hro=";
++          };
++        }
++      );
++    };
++  };
++  python3Packages = python.pkgs;
++  src = fetchFromGitHub {
++    owner = "LuteOrg";
++    repo = "lute-v3";
++    tag = version;
++    hash = "sha256-ZeMXFky/MBW/nce+aUDYerh/9LHBDjl/Eh4f/4obXs8=";
++    fetchSubmodules = true;
++    # Rewrite the submodule's SSH URL so the fetcher can resolve it in the sandbox.
++    preFetch = ''
++      export GIT_CONFIG_COUNT=1
++      export GIT_CONFIG_KEY_0=url.https://github.com/.insteadOf
++      export GIT_CONFIG_VALUE_0=git@github.com:
++    '';
++  };
 +in
-+buildPythonPackage {
-+  inherit version;
-+  pname = "subtitle-parser";
++python3Packages.buildPythonApplication {
++  inherit src version;
++  pname = "lute3";
 +  pyproject = true;
 +
-+  src = fetchFromGitHub {
-+    owner = "remram44";
-+    repo = "subtitle-parser";
-+    tag = "v${version}";
-+    hash = "sha256-uqMedb/WSUaXUHccNTiin3S7V5dDMEaAxla/evIKU1E=";
-+  };
-+
-+  build-system = [
-+    poetry-core
-+  ];
++  build-system = [ python3Packages.flit-core ];
 +
 +  dependencies = [
-+    chardet
++    python3Packages.flask-sqlalchemy
++    python3Packages.flask-wtf
++    python3Packages.natto-py
++    python3Packages.jaconv
++    python3Packages.platformdirs
++    python3Packages.beautifulsoup4
++    python3Packages.toml
++    python3Packages.waitress
++    python3Packages.openepub
++    python3Packages.pyparsing
++    python3Packages.pypdf
++    python3Packages.subtitle-parser
++    python3Packages.ahocorapy
++    python3Packages.requests
++    python3Packages.pyyaml
 +  ];
++
++  makeWrapperArgs =
++    let
++      packagesToBinPath = lib.optionals japaneseSupport [ mecab ];
++    in
++    [
++      "--prefix"
++      "PATH"
++      ":"
++      (lib.makeBinPath packagesToBinPath)
++    ];
++
++  propagatedBuildInputs = lib.optionals japaneseSupport [ mecab ];
 +
 +  nativeCheckInputs = [
-+    pytestCheckHook
++    python3Packages.pytestCheckHook
++    mecab
 +  ];
 +
-+  enabledTestPaths = [
-+    "tests.py"
-+  ];
++  preCheck = ''
++    echo "ENV: prod
++    DBNAME: test_lute.db
++    DATAPATH: $(mktemp -d)" > lute/config/config.yml;
++    export MECAB_PATH="${mecab}/lib/libmecab.so";
++  '';
 +
-+  pythonImportsCheck = [ "subtitle_parser" ];
++  disabledTestPaths = [
++    "tests/features/test_rendering.py"
++    "tests/features/test_term_import.py"
++  ];
 +
 +  meta = {
-+    homepage = "https://github.com/remram44/subtitle-parser";
-+    changelog = "https://raw.githubusercontent.com/remram44/subtitle-parser/refs/tags/v${version}/CHANGELOG.md";
-+    description = "Parser for SRT and WebVTT subtitle files";
-+    longDescription = "This is a simple Python library for parsing subtitle files in SRT or WebVTT format.";
++    homepage = "https://github.com/LuteOrg/lute-v3";
++    description = "LUTE = Learning Using Texts: learn languages through reading.";
++    longDescription = ''
++      LUTE (Learning Using Texts) is a standalone web application that you install on your computer and read texts with.
++
++      Lute contains the core features you need for learning through reading:
++
++      * defining languages and dictionaries
++      * creating and editing texts
++      * creating terms and multi-word terms
++    '';
++    changelog = "https://raw.githubusercontent.com/LuteOrg/lute-v3/refs/tags/${version}/docs/CHANGELOG.md";
 +    license = lib.licenses.mit;
 +    maintainers = [ ];
++    mainProgram = "lute";
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 67816e883f4d..0b336ba854e7 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -18691,6 +18691,8 @@ self: super: with self; {
- 
-   subprocess-tee = callPackage ../development/python-modules/subprocess-tee { };
- 
-+  subtitle-parser = callPackage ../development/python-modules/subtitle-parser { };
-+
-   subunit = callPackage ../development/python-modules/subunit {
-     inherit (pkgs) subunit cppunit check;
-   };

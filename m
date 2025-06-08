@@ -1,16 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ocamlPackages.decoders: init at 1.0.0 with dependencies
-Date: Sun, 08 Jun 2025 10:02:14 +0000
-Message-ID: <409636.c2953856891@nixpkgs.nixlore.dev>
-In-Reply-To: <409636@nixpkgs.nixlore.dev>
-References: <409636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains.*: Don't remove shell scripts, they are invoked by JetBrains Gateway
+Date: Sun, 08 Jun 2025 11:08:18 +0000
+Message-ID: <409655.r2908385679@nixpkgs.nixlore.dev>
+In-Reply-To: <409655@nixpkgs.nixlore.dev>
+References: <409655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409636#issuecomment-2953856891
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409655#pullrequestreview-2908385679
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #414967
+Approved.
+
+Tested CLion and Rider.
+
+Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>

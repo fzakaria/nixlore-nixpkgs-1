@@ -1,39 +1,20 @@
-From: "Ryan Horiguchi" <ryan.horiguchi@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] netdata: 2.5.2 -> 2.5.3
-Date: Sun, 08 Jun 2025 16:28:59 +0000
-Message-ID: <415060.patch.5725fe623ff9@nixpkgs.nixlore.dev>
-In-Reply-To: <415060@nixpkgs.nixlore.dev>
-References: <415060@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.05] home-assistant-custom-components.ntfy: 1.2.0-pre.2 -> 1.2.0
+Date: Sun, 08 Jun 2025 16:29:23 +0000
+Message-ID: <415061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415060/commits/5725fe623ff9a88db0f28e5d79b4123c76220d7b
-X-GitHub-Login: rhoriguchi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415061
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/netdata/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #414536.
 
-diff --git a/pkgs/tools/system/netdata/default.nix b/pkgs/tools/system/netdata/default.nix
-index 127f52d8669c..165b273e8b73 100644
---- a/pkgs/tools/system/netdata/default.nix
-+++ b/pkgs/tools/system/netdata/default.nix
-@@ -57,14 +57,14 @@
-   withML ? true,
- }:
- stdenv.mkDerivation (finalAttrs: {
--  version = "2.5.2";
-+  version = "2.5.3";
-   pname = "netdata";
- 
-   src = fetchFromGitHub {
-     owner = "netdata";
-     repo = "netdata";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-QsExU7/fdDHekNa+7WnWGiAKAsR1mqyJU34OXA1vB7c=";
-+    hash = "sha256-OdH6cQ2dYvbeLh9ljaqmdr02VN2qbvNUXbPNCEkNzxc=";
-     fetchSubmodules = true;
-   };
- 
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/415061
+base-commit: fd714b47c7714eb693cad62dfe9875ee27a00c23

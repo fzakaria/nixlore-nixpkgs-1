@@ -1,44 +1,101 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "petrzjunior" <petrzjunior@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fish-lsp: 1.0.9-1 -> 1.0.9
-Date: Sun, 08 Jun 2025 21:35:32 +0000
-Message-ID: <415120.patch.8d7aedee9e59@nixpkgs.nixlore.dev>
-In-Reply-To: <415120@nixpkgs.nixlore.dev>
-References: <415120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] unnethack: 5.3.2 -> 6.0.14
+Date: Sun, 08 Jun 2025 21:39:15 +0000
+Message-ID: <415119.c2954288181@nixpkgs.nixlore.dev>
+In-Reply-To: <415119@nixpkgs.nixlore.dev>
+References: <415119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415120/commits/8d7aedee9e59cd2d275ef90d3f489e6651632760
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415119#issuecomment-2954288181
+X-GitHub-Login: petrzjunior
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fi/fish-lsp/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/fi/fish-lsp/package.nix b/pkgs/by-name/fi/fish-lsp/package.nix
-index 52f6af662810..d641245d7a42 100644
---- a/pkgs/by-name/fi/fish-lsp/package.nix
-+++ b/pkgs/by-name/fi/fish-lsp/package.nix
-@@ -15,18 +15,18 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "fish-lsp";
--  version = "1.0.9-1";
-+  version = "1.0.9";
- 
-   src = fetchFromGitHub {
-     owner = "ndonfris";
-     repo = "fish-lsp";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-NyEhvW5NMqvESdbauxur7xWAzQiQdTVklGMYhckNAnw=";
-+    hash = "sha256-8Rt9BTeDhF/UbkGdRODF0477YCmTDjjUL11545uYyAI=";
-   };
- 
-   yarnOfflineCache = fetchYarnDeps {
-     yarnLock = finalAttrs.src + "/yarn.lock";
--    hash = "sha256-xB4kWpPQbA1OkXNr5sozPIP96dLJhwoDUpesE6DORzg=";
-+    hash = "sha256-fe6aUesx6bgwPXSykugdVLHnHwDlHROFjtEQyxIwtvY=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 415119`
+
+Logs: https://github.com/petrzjunior/nixpkgs-review-gha/actions/runs/15522755789
+
+---
+### `x86_64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- unnethack
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- unnethack
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- unnethack
+
+---
+
+Error logs: `x86_64-darwin`
+
+unnethack
+<pre>checking for valid window system configuration... yes
+checking for inttypes.h... (cached) yes
+checking for stdint.h... (cached) yes
+checking for unistd.h... (cached) yes
+checking for string.h... (cached) yes
+checking for utime.h... yes
+checking for regex.h... yes
+checking for clang options needed to detect all undeclared functions... none needed
+checking whether regcomp is declared... yes
+checking whether strncmpi is declared... no
+checking whether strnicmp is declared... no
+checking for msleep... no
+checking for usleep... yes
+checking for fcntl... yes
+checking for uint32_t... yes
+checking for uint64_t... yes
+checking for nroff... no
+checking for tbl... no
+checking for col... no
+configure: error: Couldn't find 'col'</pre>
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- unnethack
+
+---
+
+Error logs: `aarch64-darwin`
+
+unnethack
+<pre>checking for valid window system configuration... yes
+checking for inttypes.h... (cached) yes
+checking for stdint.h... (cached) yes
+checking for unistd.h... (cached) yes
+checking for string.h... (cached) yes
+checking for utime.h... yes
+checking for regex.h... yes
+checking for clang options needed to detect all undeclared functions... none needed
+checking whether regcomp is declared... yes
+checking whether strncmpi is declared... no
+checking whether strnicmp is declared... no
+checking for msleep... no
+checking for usleep... yes
+checking for fcntl... yes
+checking for uint32_t... yes
+checking for uint64_t... yes
+checking for nroff... no
+checking for tbl... no
+checking for col... no
+configure: error: Couldn't find 'col'</pre>

@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] packet: init at 0.3.4
-Date: Sun, 08 Jun 2025 13:07:29 +0000
-Message-ID: <413357.merged.1749388049@nixpkgs.nixlore.dev>
-In-Reply-To: <413357@nixpkgs.nixlore.dev>
-References: <413357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wsdd: 0.8 -> 0.9
+Date: Sun, 08 Jun 2025 13:34:35 +0000
+Message-ID: <413101.r2908477254@nixpkgs.nixlore.dev>
+In-Reply-To: <413101@nixpkgs.nixlore.dev>
+References: <413101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413357
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413101#pullrequestreview-2908477254
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b612bbedf7bf2e6b8f69419727e838ceffc0e60a.
+Approved.
+
+Reviewed-by: Izorkin <Izorkin@users.noreply.github.com>

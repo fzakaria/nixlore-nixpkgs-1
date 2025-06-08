@@ -1,27 +1,15 @@
 From: "bugarela" <bugarela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] quint: init at 0.25.1
-Date: Sun, 08 Jun 2025 23:01:05 +0000
-Message-ID: <414584.rc2134849603@nixpkgs.nixlore.dev>
-In-Reply-To: <414584.patch.0bc7143c2c7c@nixpkgs.nixlore.dev>
-References: <414584@nixpkgs.nixlore.dev> <414584.patch.0bc7143c2c7c@nixpkgs.nixlore.dev>
+Date: Sun, 08 Jun 2025 23:04:25 +0000
+Message-ID: <414584.c2954319312@nixpkgs.nixlore.dev>
+In-Reply-To: <414584@nixpkgs.nixlore.dev>
+References: <414584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414584#discussion_r2134849603
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414584#issuecomment-2954319312
 X-GitHub-Login: bugarela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/qu/quint/package.nix b/pkgs/by-name/qu/quint/package.nix
-> @@ -0,0 +1,108 @@
-> [...]
-> +    src = "${quintSrc}/evaluator";
-> +
-> +    # Skip tests during build, as many rust tests rely on the Quint CLI
-> +    doCheck = false;
-> +
-> +    useFetchCargoVendor = true;
-> +    cargoHash = "sha256-beWqUDaWWCbGL+V1LNtf35wZrIqWCCbFLYo5HCZF7FI=";
-> +  };
-
-I've added the full meta for each of them. Let me know if you want me to keep the license only.
+Thank you for the careful review @emaryn! I believe I addressed all of your comments. I can squash the package-related (not the `maintainers:` one) commits into one after we're done iterating - don't want to cause confusion with force-pushes at this point.

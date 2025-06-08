@@ -1,15 +1,17 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] opensnitch: 1.6.9 -> 1.7.0.0
-Date: Sat, 07 Jun 2025 22:44:08 +0000
-Message-ID: <412616.c2953171441@nixpkgs.nixlore.dev>
-In-Reply-To: <412616@nixpkgs.nixlore.dev>
-References: <412616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTests.ngingx-http3: fix race condition
+Date: Sun, 08 Jun 2025 01:23:40 +0000
+Message-ID: <412954.r2908003503@nixpkgs.nixlore.dev>
+In-Reply-To: <412954@nixpkgs.nixlore.dev>
+References: <412954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412616#issuecomment-2953171441
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412954#pullrequestreview-2908003503
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream fixed the regression, this should be good now. Tests pass for real now!
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

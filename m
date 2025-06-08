@@ -1,31 +1,27 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/kutt: init module
-Date: Sun, 08 Jun 2025 16:47:26 +0000
-Message-ID: <415055.rc2134765974@nixpkgs.nixlore.dev>
-In-Reply-To: <415055.patch.a3ea2d87e74c@nixpkgs.nixlore.dev>
-References: <415055@nixpkgs.nixlore.dev> <415055.patch.a3ea2d87e74c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcphost: 0.7.1 -> 0.8.0
+Date: Sun, 08 Jun 2025 16:47:52 +0000
+Message-ID: <415031.c2954171645@nixpkgs.nixlore.dev>
+In-Reply-To: <415031@nixpkgs.nixlore.dev>
+References: <415031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415055#discussion_r2134765974
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415031#issuecomment-2954171645
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/kutt.nix b/nixos/modules/services/web-apps/kutt.nix
-> @@ -0,0 +1,203 @@
-> [...]
-> +
-> +    npmDepsHash = "sha256-6TCPP8CNcDfVYFt0/dkL/TZ/H2ATJJDCbx8LiGCEvsc=";
-> +
-> +    dontNpmBuild = true;
-> +    npmPackFlags = [ "--ignore-scripts" ];
-> +
-> +    meta = {
-> +      description = "Free Modern URL Shortener.";
+## `nixpkgs-review` result
 
-Description should not contain final punctuation 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-```suggestion
-      description = "Free modern URL shortener";
-```
+Command: `nixpkgs-review pr 415031`
+Commit: `e23215d5df03f4dbd678dc6aaf43c0f4fd5054e4`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- mcphost

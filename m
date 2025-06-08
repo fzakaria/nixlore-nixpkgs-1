@@ -1,42 +1,35 @@
-From: "baileylu121" <baileylu121@users.noreply.github.com>
+From: "petrzjunior" <petrzjunior@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pkgs/build-support/node: add fetchBunDeps and bun build hooks
-Date: Sun, 08 Jun 2025 21:10:43 +0000
-Message-ID: <414837.rc2134827902@nixpkgs.nixlore.dev>
-In-Reply-To: <414837.patch.a59d2ae679c4@nixpkgs.nixlore.dev>
-References: <414837@nixpkgs.nixlore.dev> <414837.patch.a59d2ae679c4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scite: 5.5.6 -> 5.5.7
+Date: Sun, 08 Jun 2025 21:11:26 +0000
+Message-ID: <415010.c2954278002@nixpkgs.nixlore.dev>
+In-Reply-To: <415010@nixpkgs.nixlore.dev>
+References: <415010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414837#discussion_r2134827902
-X-GitHub-Login: baileylu121
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415010#issuecomment-2954278002
+X-GitHub-Login: petrzjunior
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/node/fetch-bun-deps/bun-build-hook.sh b/pkgs/build-support/node/fetch-bun-deps/bun-build-hook.sh
-> @@ -0,0 +1,30 @@
-> [...]
-> +        echo "bunConfigHook WARNING: a node interpreter was not added to the build, and is probably required to run 'bun $bunBuildScript'. A common symptom of this is getting 'command not found' errors for Nodejs related tools."
-> +    fi
-> +
-> +    # shellcheck disable=SC2154
-> +    # SC2154: bunBuildFlags is referenced but not assigned
-> +    # This variable is provided by the Nix build environment, not assigned in this script
-> +    if [[ -n "${bunBuildFlags-}" ]]; then
-> +        bun run "$bunBuildScript" "${bunBuildFlags[@]}"
+## `nixpkgs-review` result
 
-```suggestion
-        bun "$bunBuildScript" "${bunBuildFlags[@]}"
-```
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Bun actually doesn't need the run prefix and will look for scripts in your package json if it is not a built in command
+Command: `nixpkgs-review pr 415010`
 
-i.e.
-```
-bun run xyz
-```
+Logs: https://github.com/petrzjunior/nixpkgs-review-gha/actions/runs/15522534400
 
-is equal to
+---
+### `x86_64-linux` (sandbox = true)
 
-```
-bun xyz
-```
+  :white_check_mark: 1 package built:
+
+- scite
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- scite

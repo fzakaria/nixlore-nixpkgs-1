@@ -1,15 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] newsraft: 0.30 -> 0.31; newsraft: refactor
-Date: Sun, 08 Jun 2025 15:33:29 +0000
-Message-ID: <415045.c2954139468@nixpkgs.nixlore.dev>
-In-Reply-To: <415045@nixpkgs.nixlore.dev>
-References: <415045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kanidm-provision: 1.2.1 -> 1.3.0
+Date: Sun, 08 Jun 2025 15:36:03 +0000
+Message-ID: <414697.merged.1749396963@nixpkgs.nixlore.dev>
+In-Reply-To: <414697@nixpkgs.nixlore.dev>
+References: <414697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415045#issuecomment-2954139468
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414697
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please fix meta.homepage: https://codeberg.org/newsraft/newsraft
+Merged into master as 26e20f3310b2846aed7029165dbc1795ae017c28.

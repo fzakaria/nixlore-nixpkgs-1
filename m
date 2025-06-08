@@ -1,15 +1,27 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dn42-cacert: init at 0-unstable-2016-01-16
-Date: Sun, 08 Jun 2025 16:39:07 +0000
-Message-ID: <415051.c2954168076@nixpkgs.nixlore.dev>
-In-Reply-To: <415051@nixpkgs.nixlore.dev>
-References: <415051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/kutt: init module
+Date: Sun, 08 Jun 2025 16:45:11 +0000
+Message-ID: <415055.rc2134765467@nixpkgs.nixlore.dev>
+In-Reply-To: <415055.patch.a3ea2d87e74c@nixpkgs.nixlore.dev>
+References: <415055@nixpkgs.nixlore.dev> <415055.patch.a3ea2d87e74c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415051#issuecomment-2954168076
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415055#discussion_r2134765467
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wait, isn't @Mic92 in our community? I checked their name... Ah... I have no idea
+> diff --git a/nixos/modules/services/web-apps/kutt.nix b/nixos/modules/services/web-apps/kutt.nix
+> @@ -0,0 +1,203 @@
+> [...]
+> +
+> +    meta = {
+> +      description = "Free Modern URL Shortener.";
+> +      homepage = "https://kutt.it";
+> +      license = lib.licenses.mit;
+> +      maintainers = with lib.maintainers; [ e0 ];
+> +    };
+> +  });
+
+This should be moved under pkgs/by-name and made available globally

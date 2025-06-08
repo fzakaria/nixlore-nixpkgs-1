@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flyctl: 0.3.132 -> 0.3.140
-Date: Sun, 08 Jun 2025 21:00:04 +0000
-Message-ID: <415113.patch.8f831c7ef45d@nixpkgs.nixlore.dev>
-In-Reply-To: <415113@nixpkgs.nixlore.dev>
-References: <415113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyopencl: 2025.2 -> 2025.2.1
+Date: Sun, 08 Jun 2025 21:07:18 +0000
+Message-ID: <415102.r2908637231@nixpkgs.nixlore.dev>
+In-Reply-To: <415102@nixpkgs.nixlore.dev>
+References: <415102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415113/commits/8f831c7ef45df7b3fe7f60d62bc596ea4c21ce72
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415102#pullrequestreview-2908637231
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fl/flyctl/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/fl/flyctl/package.nix b/pkgs/by-name/fl/flyctl/package.nix
-index 3315d731f91a..7b47ed95911a 100644
---- a/pkgs/by-name/fl/flyctl/package.nix
-+++ b/pkgs/by-name/fl/flyctl/package.nix
-@@ -9,16 +9,16 @@
- 
- buildGoModule rec {
-   pname = "flyctl";
--  version = "0.3.132";
-+  version = "0.3.140";
- 
-   src = fetchFromGitHub {
-     owner = "superfly";
-     repo = "flyctl";
-     rev = "v${version}";
--    hash = "sha256-xuPcJchATGlGZR4dwWKp5GXlo7O1Xv2u+gDzgn1668I=";
-+    hash = "sha256-YlpK0gRHk9LbzDwSSJAc05ZYHRWPZ67Qi6SxImNzUTE=";
-   };
- 
--  vendorHash = "sha256-9E6Kd9TV8TplL4KU47hhOIPuO/hm0T3aaMK/rEMBUU4=";
-+  vendorHash = "sha256-mOPOVVG7c3PI/ltlwHBzNGqSyj6nMIvemYObrWezrqQ=";
- 
-   subPackages = [ "." ];
- 
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>

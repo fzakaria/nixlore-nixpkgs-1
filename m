@@ -1,108 +1,22 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] workflows/eval: use consistent naming with the other 3 PR workflows
-Date: Sun, 08 Jun 2025 12:36:25 +0000
-Message-ID: <415006.patch.c08b86e962a6@nixpkgs.nixlore.dev>
-In-Reply-To: <415006@nixpkgs.nixlore.dev>
-References: <415006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] workflows/{pr,push}: init
+Date: Sun, 08 Jun 2025 12:38:18 +0000
+Message-ID: <415006.rc2134678804@nixpkgs.nixlore.dev>
+In-Reply-To: <415006.patch.c08b86e962a6@nixpkgs.nixlore.dev>
+References: <415006@nixpkgs.nixlore.dev> <415006.patch.c08b86e962a6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415006/commits/c08b86e962a69868205a8936c9326634f1c43c05
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415006#discussion_r2134678804
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The overall idea is to use names short enough to fit into the status
-checks list without shortening. This change mostly happened in the
-commits before, here we just follow the same pattern for the remaining
-workflows.
----
- .github/workflows/eval.yml      | 10 ++++------
- .github/workflows/labels.yml    |  5 ++---
- .github/workflows/reviewers.yml |  1 -
- 3 files changed, 6 insertions(+), 10 deletions(-)
+> diff --git a/.github/workflows/eval.yml b/.github/workflows/eval.yml
+> @@ -9,6 +9,30 @@ on:
+>  permissions: {}
+>  
+>  jobs:
+> +  other:
 
-diff --git a/.github/workflows/eval.yml b/.github/workflows/eval.yml
-index 5649e01df5b5..f7ce71e4dde1 100644
---- a/.github/workflows/eval.yml
-+++ b/.github/workflows/eval.yml
-@@ -14,7 +14,6 @@ defaults:
- 
- jobs:
-   prepare:
--    name: Prepare
-     runs-on: ubuntu-24.04-arm
-     outputs:
-       mergedSha: ${{ steps.get-merge-commit.outputs.mergedSha }}
-@@ -35,14 +34,14 @@ jobs:
-         run: |
-           echo "systems=$(jq -c <ci/supportedSystems.json)" >> "$GITHUB_OUTPUT"
- 
--  outpaths:
--    name: Outpaths
-+  eval:
-     runs-on: ubuntu-24.04-arm
-     needs: [prepare]
-     strategy:
-       fail-fast: false
-       matrix:
-         system: ${{ fromJSON(needs.prepare.outputs.systems) }}
-+    name: ${{ matrix.system }}
-     steps:
-       - name: Enable swap
-         run: |
-@@ -147,9 +146,8 @@ jobs:
-           path: diff/*
- 
-   compare:
--    name: Comparison
-     runs-on: ubuntu-24.04-arm
--    needs: [prepare, outpaths]
-+    needs: [prepare, eval]
-     if: needs.prepare.outputs.targetSha
-     permissions:
-       issues: write # needed to create *new* labels
-@@ -248,7 +246,7 @@ jobs:
-     # No dependency on "compare", so that it can start at the same time.
-     # We only wait for the "comparison" artifact to be available, which makes the start-to-finish time
-     # for the eval workflow considerably faster.
--    needs: [prepare, outpaths]
-+    needs: [prepare, eval]
-     if: needs.prepare.outputs.targetSha
-     uses: ./.github/workflows/reviewers.yml
-     secrets:
-diff --git a/.github/workflows/labels.yml b/.github/workflows/labels.yml
-index afc18b5e542b..2966ebfe031f 100644
---- a/.github/workflows/labels.yml
-+++ b/.github/workflows/labels.yml
-@@ -3,7 +3,7 @@
- # access to the GitHub API. This means that it should not evaluate user input in
- # a way that allows code injection.
- 
--name: "Label PR"
-+name: Labels
- 
- on:
-   schedule:
-@@ -33,8 +33,7 @@ defaults:
-     shell: bash
- 
- jobs:
--  labels:
--    name: label-pr
-+  update:
-     runs-on: ubuntu-24.04-arm
-     if: github.event_name != 'schedule' || github.repository_owner == 'NixOS'
-     steps:
-diff --git a/.github/workflows/reviewers.yml b/.github/workflows/reviewers.yml
-index b79e3a589250..4beb755e2b64 100644
---- a/.github/workflows/reviewers.yml
-+++ b/.github/workflows/reviewers.yml
-@@ -26,7 +26,6 @@ defaults:
- 
- jobs:
-   request:
--    name: Request
-     runs-on: ubuntu-24.04-arm
-     steps:
-       - name: Check out the PR at the base commit
+This job was called "Eval aliases" before, but that doesn't fit, because we eval aliases **and** we run `nix flake check` in this job. I have a really hard time coming up with a good name for this job. Right now it's "PR / Eval / other", but that looks confusing next to "PR / Eval / x86_64-linux" & Co... as if we were eval'ing other systems here.

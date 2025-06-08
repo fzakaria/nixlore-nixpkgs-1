@@ -1,38 +1,76 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sslh: 2.2.3 -> 2.2.4
-Date: Sun, 08 Jun 2025 20:35:14 +0000
-Message-ID: <415111.patch.1af0a950e5fe@nixpkgs.nixlore.dev>
-In-Reply-To: <415111@nixpkgs.nixlore.dev>
-References: <415111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyopencl: 2025.2 -> 2025.2.1
+Date: Sun, 08 Jun 2025 20:41:32 +0000
+Message-ID: <415102.c2954267819@nixpkgs.nixlore.dev>
+In-Reply-To: <415102@nixpkgs.nixlore.dev>
+References: <415102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415111/commits/1af0a950e5fec769215e0c0f249fc53607a4bfb8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415102#issuecomment-2954267819
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ss/sslh/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ss/sslh/package.nix b/pkgs/by-name/ss/sslh/package.nix
-index 0c70cbb07023..9ec5ecf2b212 100644
---- a/pkgs/by-name/ss/sslh/package.nix
-+++ b/pkgs/by-name/ss/sslh/package.nix
-@@ -13,13 +13,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "sslh";
--  version = "2.2.3";
-+  version = "2.2.4";
- 
-   src = fetchFromGitHub {
-     owner = "yrutschle";
-     repo = "sslh";
-     rev = "v${version}";
--    hash = "sha256-SWkhTgJM6s89mgvJbqa+N75+0TYCvlEH1NQgaKjocFo=";
-+    hash = "sha256-jG2+CT+Zcfkp+RLKcVfCTozgNuldfxKw7YaJLGKIZzE=";
-   };
- 
-   postPatch = "patchShebangs *.sh";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 415102`
+Commit: `3006036843a144ac590b4d05d5a4a2310ba96fc7`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.pyopencl
+- python312Packages.pyopencl.dist
+- python312Packages.reikna
+- python312Packages.reikna.dist
+- python313Packages.pyopencl
+- python313Packages.pyopencl.dist
+- python313Packages.reikna
+- python313Packages.reikna.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.pyopencl
+- python312Packages.pyopencl.dist
+- python312Packages.reikna
+- python312Packages.reikna.dist
+- python313Packages.pyopencl
+- python313Packages.pyopencl.dist
+- python313Packages.reikna
+- python313Packages.reikna.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.pyopencl
+- python312Packages.pyopencl.dist
+- python312Packages.reikna
+- python312Packages.reikna.dist
+- python313Packages.pyopencl
+- python313Packages.pyopencl.dist
+- python313Packages.reikna
+- python313Packages.reikna.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.pyopencl
+- python312Packages.pyopencl.dist
+- python312Packages.reikna
+- python312Packages.reikna.dist
+- python313Packages.pyopencl
+- python313Packages.pyopencl.dist
+- python313Packages.reikna
+- python313Packages.reikna.dist

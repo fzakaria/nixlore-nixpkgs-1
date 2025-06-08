@@ -1,27 +1,19 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pkgs/build-support/node: add fetchBunDeps and bun build hooks
-Date: Sun, 08 Jun 2025 17:32:51 +0000
-Message-ID: <414837.rc2134780874@nixpkgs.nixlore.dev>
-In-Reply-To: <414837.patch.a59d2ae679c4@nixpkgs.nixlore.dev>
-References: <414837@nixpkgs.nixlore.dev> <414837.patch.a59d2ae679c4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] palemoon-bin: 33.7.1 -> 33.7.2
+Date: Sun, 08 Jun 2025 17:36:57 +0000
+Message-ID: <414764.r2908588413@nixpkgs.nixlore.dev>
+In-Reply-To: <414764@nixpkgs.nixlore.dev>
+References: <414764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414837#discussion_r2134780874
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414764#pullrequestreview-2908588413
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/node/fetch-bun-deps/default.nix b/pkgs/build-support/node/fetch-bun-deps/default.nix
-> @@ -0,0 +1,190 @@
-> [...]
-> +  fetchBunDeps =
-> +    let
-> +      f =
-> +        {
-> +          name ? "offline",
-> +          src ? null,
-> +          hash ? "",
-> +          sha256 ? "",
+Approved.
 
-I think I would remove `sha256`, `hash` is enough.
+Browsed a few pages with on a Linux x86_64, no visible issue.
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>

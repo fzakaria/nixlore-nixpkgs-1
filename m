@@ -1,15 +1,17 @@
-From: "mjoerg" <mjoerg@users.noreply.github.com>
+From: "devusb" <devusb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_radicle-node:_1.1_=E2=86=92_1.2?=
-Date: Sun, 08 Jun 2025 17:59:48 +0000
-Message-ID: <413302.r2908594024@nixpkgs.nixlore.dev>
-In-Reply-To: <413302@nixpkgs.nixlore.dev>
-References: <413302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubectl-gadget: 0.40.0 -> 0.41.0
+Date: Sun, 08 Jun 2025 19:14:12 +0000
+Message-ID: <413236.r2908610671@nixpkgs.nixlore.dev>
+In-Reply-To: <413236@nixpkgs.nixlore.dev>
+References: <413236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413302#pullrequestreview-2908594024
-X-GitHub-Login: mjoerg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413236#pullrequestreview-2908610671
+X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We could also preserve the committer date, as upstream does.  This is accessible using `rad --version --json`.
+Approved.
+
+Reviewed-by: devusb <devusb@users.noreply.github.com>

@@ -1,15 +1,17 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dqlite: fix build
-Date: Sun, 08 Jun 2025 11:49:02 +0000
-Message-ID: <414922.merged.1749383342@nixpkgs.nixlore.dev>
-In-Reply-To: <414922@nixpkgs.nixlore.dev>
-References: <414922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] podman-tui: 1.6.0 -> 1.6.1
+Date: Sun, 08 Jun 2025 11:49:25 +0000
+Message-ID: <414986.r2908417406@nixpkgs.nixlore.dev>
+In-Reply-To: <414986@nixpkgs.nixlore.dev>
+References: <414986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414922
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414986#pullrequestreview-2908417406
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 79bd3e9c48b26697c0b6ef4ec3b736e0de62b0be.
+Approved.
+
+Reviewed-by: sikmir <sikmir@users.noreply.github.com>

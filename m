@@ -1,106 +1,111 @@
-From: "Jake Waksbaum" <jake.waksbaum@gmail.com>
+From: =?utf-8?q?=D0=A1=D1=83=D1=85=D0=B0=D1=80=D0=B8=D0=BA?= <65870+suhr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] opensmalltalk-vm: 202206021410 -> 202312181441
-Date: Sun, 08 Jun 2025 16:59:01 +0000
-Message-ID: <415067.patch.ab6ff2254774@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] opensmalltalk-vm: fix build
+Date: Sun, 08 Jun 2025 16:59:02 +0000
+Message-ID: <415067.patch.a20d8382222c@nixpkgs.nixlore.dev>
 In-Reply-To: <415067@nixpkgs.nixlore.dev>
 References: <415067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415067/commits/ab6ff2254774bf5096ca4f8f3d16ba35c73f4911
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415067/commits/a20d8382222c8b63afa7fe125065f13d4f23380a
 X-GitHub-Login: suhr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../compilers/opensmalltalk-vm/default.nix    | 15 ++++++++---
- .../opensmalltalk-vm/printOptionStrings.patch | 26 +++++++++++++++++++
- 2 files changed, 38 insertions(+), 3 deletions(-)
- create mode 100644 pkgs/development/compilers/opensmalltalk-vm/printOptionStrings.patch
+ .../compilers/opensmalltalk-vm/default.nix    | 30 +++++--------------
+ 1 file changed, 8 insertions(+), 22 deletions(-)
 
 diff --git a/pkgs/development/compilers/opensmalltalk-vm/default.nix b/pkgs/development/compilers/opensmalltalk-vm/default.nix
-index 357ffecc6c53..9e9c6656db6a 100644
+index 9e9c6656db6a..d0a787da0832 100644
 --- a/pkgs/development/compilers/opensmalltalk-vm/default.nix
 +++ b/pkgs/development/compilers/opensmalltalk-vm/default.nix
-@@ -16,6 +16,7 @@
-   pango,
-   pkg-config,
-   xorg,
-+  libGL,
- }:
- let
-   buildVM =
-@@ -31,8 +32,8 @@ let
-       src = fetchFromGitHub {
-         owner = "OpenSmalltalk";
-         repo = "opensmalltalk-vm";
--        tag = "202206021410";
--        hash = "sha256-QqElPiJuqD5svFjWrLz1zL0Tf+pHxQ2fPvkVRn2lyBI=";
-+        tag = "202312181441";
-+        hash = "sha256-j8fVL8072ccdaRyW5sPDcYXxMcIZIvSFJ+4Q1+41ey0=";
+@@ -84,7 +84,7 @@ let
+         "all"
+       ];
+ 
+-      enableParallelBuilding = true;
++      enableParallelBuilding = false;
+ 
+       nativeBuildInputs = [
+         file
+@@ -115,7 +115,7 @@ let
+       '';
+ 
+       meta = {
+-        description = "Cross-platform virtual machine for Squeak, Pharo, Cuis, and Newspeak";
++        description = "Cross-platform virtual machine for Squeak, Pharo, and Cuis";
+         mainProgram = scriptName;
+         homepage = "https://opensmalltalk.org/";
+         license = with lib.licenses; [ mit ];
+@@ -132,7 +132,7 @@ let
+         scriptName = "squeak";
+         configureFlagsArray = ''
+           (
+-            CFLAGS="-DNDEBUG -DDEBUGVM=0 -DMUSL -D_GNU_SOURCE -DUSEEVDEV -DCOGMTVM=0 -DDUAL_MAPPED_CODE_ZONE=1"
++            CFLAGS="-fpermissive -DNDEBUG -DDEBUGVM=0 -DMUSL -D_GNU_SOURCE -DUSEEVDEV -DCOGMTVM=0 -DDUAL_MAPPED_CODE_ZONE=1"
+             LIBS="-lrt"
+           )
+         '';
+@@ -141,6 +141,7 @@ let
+           "--with-src=src/spur64.cog"
+           "--without-npsqueak"
+           "--enable-fast-bitblt"
++          "--disable-dynamicopenssl"
+         ];
        };
-     in
-     stdenv.mkDerivation {
-@@ -45,6 +46,10 @@ let
  
-       inherit src;
+@@ -150,7 +151,7 @@ let
+         scriptName = "squeak";
+         configureFlagsArray = ''
+           (
+-            CFLAGS="-DNDEBUG -DDEBUGVM=0 -DMUSL -D_GNU_SOURCE -DUSEEVDEV -D__ARM_ARCH_ISA_A64 -DARM64 -D__arm__ -D__arm64__ -D__aarch64__"
++            CFLAGS="-fpermissive -DNDEBUG -DDEBUGVM=0 -DMUSL -D_GNU_SOURCE -DUSEEVDEV -D__ARM_ARCH_ISA_A64 -DARM64 -D__arm__ -D__arm64__ -D__aarch64__"
+           )
+         '';
+         configureFlags = [
+@@ -158,41 +159,26 @@ let
+           "--with-src=src/spur64.stack"
+           "--disable-cogit"
+           "--without-npsqueak"
++          "--disable-dynamicopenssl"
+         ];
+       };
+     };
  
-+      # Fixes build errors triggered by the format-security compiler flag
-+      # and caused by passing non-literals as the first argument to printf.
-+      patches = [ ./printOptionStrings.patch ];
-+
-       postPatch = ''
-         vmVersionFiles=$(sed -n 's/^versionfiles="\(.*\)"/\1/p' ./scripts/updateSCCSVersions)
-         for vmVersionFile in $vmVersionFiles; do
-@@ -74,7 +79,10 @@ let
- 
-       configureFlags = [ "--with-scriptname=${scriptName}" ] ++ configureFlags;
- 
--      buildFlags = [ "all" ];
-+      buildFlags = [
-+        "getversion"
-+        "all"
-+      ];
- 
-       enableParallelBuilding = true;
- 
-@@ -86,6 +94,7 @@ let
-       buildInputs = [
-         alsa-lib
-         freetype
-+        libGL
-         libpulseaudio
-         libtool
-         libuuid
-diff --git a/pkgs/development/compilers/opensmalltalk-vm/printOptionStrings.patch b/pkgs/development/compilers/opensmalltalk-vm/printOptionStrings.patch
-new file mode 100644
-index 000000000000..3a8f7e992c55
---- /dev/null
-+++ b/pkgs/development/compilers/opensmalltalk-vm/printOptionStrings.patch
-@@ -0,0 +1,26 @@
-+diff --git a/platforms/iOS/vm/OSX/sqSqueakOSXApplication.m b/platforms/iOS/vm/OSX/sqSqueakOSXApplication.m
-+index d248e9fd0..0ae695061 100644
-+--- a/platforms/iOS/vm/OSX/sqSqueakOSXApplication.m
-++++ b/platforms/iOS/vm/OSX/sqSqueakOSXApplication.m
-+@@ -559,7 +559,7 @@ printOptionStrings()
-+ 			sizeof(char *),
-+ 			(int (*)(const void*,const void*))sortStrings);
-+ 	while (--count >= 0)
-+-		printf(optionStrings[count]);
-++		printf("%s", optionStrings[count]);
-+ }
-+ 
-+ - (void) printUsage {
-+diff --git a/platforms/unix/vm/sqUnixMain.c b/platforms/unix/vm/sqUnixMain.c
-+index 4795563f5..419f527e3 100644
-+--- a/platforms/unix/vm/sqUnixMain.c
-++++ b/platforms/unix/vm/sqUnixMain.c
-+@@ -1829,7 +1829,7 @@ printOptionStrings()
-+ 			sizeof(char *),
-+ 			(int (*)(const void*,const void*))sortStrings);
-+ 	while (--count >= 0)
-+-		printf(optionStrings[count]);
-++		printf("%s", optionStrings[count]);
-+ }
-+ 
-+ void
+     "x86_64-linux" = {
+-      "newspeak-cog-spur" = buildVM {
+-        platformDir = "linux64x64";
+-        vmName = "newspeak.cog.spur";
+-        scriptName = "newspeak";
+-        configureFlagsArray = ''
+-          (
+-            CFLAGS="-DNDEBUG -DDEBUGVM=0"
+-          )
+-        '';
+-        configureFlags = [
+-          "--with-vmversion=5.0"
+-          "--with-src=src/spur64.cog.newspeak"
+-          "--without-vm-display-fbdev"
+-          "--without-npsqueak"
+-        ];
+-      };
+-
+       "squeak-cog-spur" = buildVM {
+         platformDir = "linux64x64";
+         vmName = "squeak.cog.spur";
+         scriptName = "squeak";
+         configureFlagsArray = ''
+           (
+-            CFLAGS="-DNDEBUG -DDEBUGVM=0 -DCOGMTVM=0"
++            CFLAGS="-fpermissive -DNDEBUG -DDEBUGVM=0 -DCOGMTVM=0"
+           )
+         '';
+         configureFlags = [
+           "--with-vmversion=5.0"
+           "--with-src=src/spur64.cog"
+           "--without-npsqueak"
++          "--disable-dynamicopenssl"
+         ];
+       };
+     };

@@ -1,42 +1,48 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mcat-unwrapped: add shell completions
-Date: Sun, 08 Jun 2025 14:06:48 +0000
-Message-ID: <415029.rc2134712999@nixpkgs.nixlore.dev>
-In-Reply-To: <415029.patch.71f3ac41e777@nixpkgs.nixlore.dev>
-References: <415029@nixpkgs.nixlore.dev> <415029.patch.71f3ac41e777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.patterns-nvim: init at 2025-05-12
+Date: Sun, 08 Jun 2025 14:06:55 +0000
+Message-ID: <415022.c2954098179@nixpkgs.nixlore.dev>
+In-Reply-To: <415022@nixpkgs.nixlore.dev>
+References: <415022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415029#discussion_r2134712999
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415022#issuecomment-2954098179
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mc/mcat-unwrapped/package.nix b/pkgs/by-name/mc/mcat-unwrapped/package.nix
-> @@ -2,20 +2,33 @@
-> [...]
-> +  ];
-> +
-> +  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-> +    installShellCompletion --cmd mcat \
-> +      --bash <($out/bin/mcat --generate bash) \
-> +      --fish <($out/bin/mcat --generate fish) \
-> +      --zsh <($out/bin/mcat --generate zsh)
-> +  '';
+## `nixpkgs-review` result
 
-```suggestion
-  postInstall =
-    let
-      mcat =
-        if stdenv.buildPlatform.canExecute stdenv.hostPlatform then
-          placeholder "out"
-        else
-          buildPackages.mcat;
-    in
-    ''
-      installShellCompletion --cmd mcat \
-        --bash <(${mcat}/bin/mcat --generate bash) \
-        --fish <(${mcat}/bin/mcat --generate fish) \
-        --zsh <(${mcat}/bin/mcat --generate zsh)
-    '';
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 415022 --package vimPlugins.patterns-nvim`
+Commit: `a77ca15ec68056e8205bbb693f0767529585aa6a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.patterns-nvim
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.patterns-nvim
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.patterns-nvim
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.patterns-nvim

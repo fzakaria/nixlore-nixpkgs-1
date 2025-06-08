@@ -1,19 +1,15 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kanidm-provision: 1.2.1 -> 1.3.0
-Date: Sun, 08 Jun 2025 14:14:17 +0000
-Message-ID: <414697.r2908494027@nixpkgs.nixlore.dev>
-In-Reply-To: <414697@nixpkgs.nixlore.dev>
-References: <414697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] libxml2: bump to tip of 2.14 branch
+Date: Sun, 08 Jun 2025 14:14:33 +0000
+Message-ID: <414734.merged.1749392073@nixpkgs.nixlore.dev>
+In-Reply-To: <414734@nixpkgs.nixlore.dev>
+References: <414734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414697#pullrequestreview-2908494027
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414734
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-tested on `x86_64-linux`
-
-Reviewed-by: Defelo <Defelo@users.noreply.github.com>
+Merged into staging-next as ed49431a6860961d7d536df172f27c61d3d50dd8.

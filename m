@@ -1,33 +1,40 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "Zaczero" <Zaczero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gradia: init at 1.4.3
-Date: Sun, 08 Jun 2025 08:06:22 +0000
-Message-ID: <414010.r2908246263@nixpkgs.nixlore.dev>
-In-Reply-To: <414010@nixpkgs.nixlore.dev>
-References: <414010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] code-cursor: use generic vscode package builder
+Date: Sun, 08 Jun 2025 09:20:14 +0000
+Message-ID: <413785.rc2134562953@nixpkgs.nixlore.dev>
+In-Reply-To: <413785.rc2132504132@nixpkgs.nixlore.dev>
+References: <413785@nixpkgs.nixlore.dev> <413785.rc2132504132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414010#pullrequestreview-2908246263
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413785#discussion_r2134562953
+X-GitHub-Login: Zaczero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/co/code-cursor/package.nix b/pkgs/by-name/co/code-cursor/package.nix
+> @@ -73,115 +32,41 @@ let
+> [...]
+> -      cp -r bin $out/bin
+> -      # mkdir -p $out/share/cursor
+> -      # cp -ar ${appimageContents}/usr/share $out/
+> +  src =
+> +    if hostPlatform.isLinux then
+> +      appimageTools.extract {
+> +        inherit pname version;
+> +        src = source;
 
-Package works. Builds on `x86_64-linux` and `aarch64-linux`, as well as cross for both of those platforms.
+I have specified **vscodeVersion** that guides the generic builder on how to work with the unpacked code. This affects this conditional that caused the ripgrep patch failure:
 
-On x86_64, both the native and cross builds work, supporting screenshots, clipboard and everything. I am honestly a bit surprised, usually these break hard outside flatpak on sway....
-
-One thing i found: The "move" tool to move things you have drawn will spam the log with the following:
 ```
-Traceback (most recent call last):
-  File "/nix/store/3rw1qlb0dqwy0ybwzhffr1z62h7ns9h9-gradia-1.4.0/share/gradia/gradia/overlay/drawing_overlay.py", line 538, in _on_draw
-    self._draw_selection_box(cr, scale)
-  File "/nix/store/3rw1qlb0dqwy0ybwzhffr1z62h7ns9h9-gradia-1.4.0/share/gradia/gradia/overlay/drawing_overlay.py", line 194, in _draw_selection_box
-    cr.set_source_rgba(*accent)
-TypeError: Context.set_source_rgba() argument after * must be an iterable, not RGBA
+vscodeRipgrep =
+  if stdenv.hostPlatform.isDarwin then
+    if lib.versionAtLeast vscodeVersion "1.94.0" then
+      "Contents/Resources/app/node_modules/@vscode/ripgrep/bin/rg"
+    else
+      "Contents/Resources/app/node_modules.asar.unpacked/@vscode/ripgrep/bin/rg"
+  else
+    "resources/app/node_modules/@vscode/ripgrep/bin/rg";
 ```
-However, this might well be an upstream bug, and it does seam to work.
-Overall, lgtm!
 
-Reviewed-by: GrimmTheShrimp <GrimmTheShrimp@users.noreply.github.com>
+https://github.com/NixOS/nixpkgs/compare/994a8c0869e6b815149eebad32f2e6c1b1f4ada3..8f156e3a5c4df23218c2ebffd9e4ba8735a4e0e7

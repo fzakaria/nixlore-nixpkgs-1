@@ -1,17 +1,15 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fwupd: 2.0.9 -> 2.0.12
-Date: Sun, 08 Jun 2025 16:14:59 +0000
-Message-ID: <409742.c2954158197@nixpkgs.nixlore.dev>
-In-Reply-To: <409742@nixpkgs.nixlore.dev>
-References: <409742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libdiscid: 0.6.4 -> 0.6.5
+Date: Sun, 08 Jun 2025 16:50:33 +0000
+Message-ID: <409699.merged.1749401433@nixpkgs.nixlore.dev>
+In-Reply-To: <409699@nixpkgs.nixlore.dev>
+References: <409699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409742#issuecomment-2954158197
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409699
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Maybe we should just skip the test in question.
-
-I just worry that there is an actual issue with our packaging. I'm not sure tbh.
+Merged into master as 08fcb0dcb59df0344652b38ea6326a2d8271baff.

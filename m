@@ -1,74 +1,54 @@
-From: "Pokey" <79169880+Pokeylooted@users.noreply.github.com>
+From: "MakiseKurisu" <MakiseKurisu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] sbctl: 0.16 -> 0.17, adoption
-Date: Sun, 08 Jun 2025 16:21:46 +0000
-Message-ID: <415056.patch.5ed5fb6b9f2a@nixpkgs.nixlore.dev>
-In-Reply-To: <415056@nixpkgs.nixlore.dev>
-References: <415056@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/incus: fix AppArmor issue
+Date: Sun, 08 Jun 2025 16:25:25 +0000
+Message-ID: <415057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415056/commits/5ed5fb6b9f2ad316b75318db6cfff6d2a5e6fc1c
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415057
+X-GitHub-Login: MakiseKurisu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Updated version to 0.17
-- Fixed `hash` and `vendorHash`
-- Removed nested `with` usage
-- Set `mainProgram`
-- Minor formatting cleanup
+Newer version of Incus and AppArmor causes existing AA profile to not work.
 
-Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
-(cherry picked from commit 442d5ac1f026add7a791905386ced53e62572013)
+Fix AA profile, and add a test to verify.
+
+Currently only tested with `nix-build -A nixosTests.incus.appArmor`, not on real machine.
+
+Fixes #386060
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/by-name/sb/sbctl/package.nix | 17 +++++++++--------
- 1 file changed, 9 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/by-name/sb/sbctl/package.nix b/pkgs/by-name/sb/sbctl/package.nix
-index a9b33ea9f479..8f971ca08294 100644
---- a/pkgs/by-name/sb/sbctl/package.nix
-+++ b/pkgs/by-name/sb/sbctl/package.nix
-@@ -11,16 +11,16 @@
- 
- buildGoModule rec {
-   pname = "sbctl";
--  version = "0.16";
-+  version = "0.17";
- 
-   src = fetchFromGitHub {
-     owner = "Foxboron";
-     repo = "sbctl";
-     tag = version;
--    hash = "sha256-BLSvjo6GCqpECJPJtQ6C2zEz1p03uyvxTYa+DoxZ78s=";
-+    hash = "sha256-7dCaWemkus2GHxILBEx5YvzdAmv89JfcPbqZZ6QwriI";
-   };
- 
--  vendorHash = "sha256-srfZ+TD93szabegwtzLTjB+uo8aj8mB4ecQ9m8er00A=";
-+  vendorHash = "sha256-gpHEJIbLnB0OiYB00rHK6OwrnHTHCj/tTVlUzuFjFKY=";
- 
-   ldflags = [
-     "-s"
-@@ -57,17 +57,18 @@ buildGoModule rec {
- 
-   passthru.updateScript = nix-update-script { };
- 
--  meta = with lib; {
-+  meta = {
-     description = "Secure Boot key manager";
-     mainProgram = "sbctl";
-     homepage = "https://github.com/Foxboron/sbctl";
--    license = licenses.mit;
--    maintainers = with maintainers; [
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [
-+      Pokeylooted
-       raitobezarius
-       Scrumplex
-     ];
--    # go-uefi do not support darwin at the moment:
-+    # go-uefi does not support darwin at the moment:
-     # see upstream on https://github.com/Foxboron/go-uefi/issues/13
--    platforms = platforms.linux;
-+    platforms = lib.platforms.linux;
-   };
- }
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/415057
+base-commit: 348f7770e222c3422cdb93ab1f9acbb7f1c168a9

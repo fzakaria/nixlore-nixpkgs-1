@@ -1,50 +1,143 @@
-From: "petrzjunior" <petrzjunior@users.noreply.github.com>
+From: "Petr Zahradnik" <junior@zahradnik.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] eukleides: unbreak, switch to mirror; texinfo4: drop
-Date: Sun, 08 Jun 2025 12:46:12 +0000
-Message-ID: <415009@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] eukleides: unbreak, switch to mirror
+Date: Sun, 08 Jun 2025 12:46:13 +0000
+Message-ID: <415009.patch.055b892a4fbb@nixpkgs.nixlore.dev>
+In-Reply-To: <415009@nixpkgs.nixlore.dev>
+References: <415009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415009
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415009/commits/055b892a4fbb765e16cee86281e28f6f8e5cf3a3
 X-GitHub-Login: petrzjunior
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Eukleides [upstream](http://www.eukleides.org/) is dead, Debian is maintaining a [mirror](https://salsa.debian.org/georgesk/eukleides).
-
-By applying one of the [patches](https://salsa.debian.org/georgesk/eukleides/-/blob/master/debian/patches/old-patches.diff?ref_type=heads) found in Debian, `texinfo` compatibility can be fixed. Since this is the last package depending on `texinfo4` (build broken), it can be dropped.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/eu/eukleides/package.nix         | 38 ++++++++++++++-----
+ .../by-name/eu/eukleides/texinfo-escape.patch | 19 ++++++++++
+ 2 files changed, 47 insertions(+), 10 deletions(-)
+ create mode 100644 pkgs/by-name/eu/eukleides/texinfo-escape.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/415009
-base-commit: 4440221965aeacf5844b473085e331f34a280a7e
+diff --git a/pkgs/by-name/eu/eukleides/package.nix b/pkgs/by-name/eu/eukleides/package.nix
+index 039c43921bfb..c36f0e313a86 100644
+--- a/pkgs/by-name/eu/eukleides/package.nix
++++ b/pkgs/by-name/eu/eukleides/package.nix
+@@ -1,23 +1,28 @@
+ {
+   lib,
+   stdenv,
+-  fetchurl,
++  fetchFromGitLab,
+   bison,
+   flex,
+   makeWrapper,
+-  texinfo4,
+   getopt,
+   readline,
++  texinfo,
+   texlive,
++  versionCheckHook,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "eukleides";
+   version = "1.5.4";
+ 
+-  src = fetchurl {
+-    url = "http://www.eukleides.org/files/eukleides-${finalAttrs.version}.tar.bz2";
+-    sha256 = "0s8cyh75hdj89v6kpm3z24i48yzpkr8qf0cwxbs9ijxj1i38ki0q";
++  src = fetchFromGitLab {
++    # official upstream www.eukleides.org is down
++    domain = "salsa.debian.org";
++    owner = "georgesk";
++    repo = "eukleides";
++    rev = "upstream/${finalAttrs.version}";
++    hash = "sha256-keX7k14X/97zHh87A/7vUsfGc/S6fByd+rewW+LkJeM=";
+   };
+ 
+   patches = [
+@@ -25,12 +30,14 @@ stdenv.mkDerivation (finalAttrs: {
+     ./use-CC.patch
+     # allow PostScript transparency in epstopdf call
+     ./gs-allowpstransparency.patch
++    # fix curly brace escaping in eukleides.texi for newer texinfo compatiblity
++    ./texinfo-escape.patch
+   ];
+ 
+   nativeBuildInputs = [
+     bison
+     flex
+-    texinfo4
++    texinfo
+     makeWrapper
+   ];
+ 
+@@ -41,14 +48,14 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   preConfigure = ''
+     substituteInPlace Makefile \
+-      --replace mktexlsr true
++      --replace-fail mktexlsr true
+ 
+     substituteInPlace doc/Makefile \
+-      --replace ginstall-info install-info
++      --replace-fail ginstall-info install-info
+ 
+     substituteInPlace Config \
+-      --replace '/usr/local' "$out" \
+-      --replace '$(SHARE_DIR)/texmf' "$tex"
++      --replace-fail '/usr/local' "$out" \
++      --replace-fail '$(SHARE_DIR)/texmf' "$tex"
+   '';
+ 
+   # Workaround build failure on -fno-common toolchains like upstream
+@@ -57,6 +64,13 @@ stdenv.mkDerivation (finalAttrs: {
+   #     eukleides_build/quadrilateral.o:(.bss+0x18): first defined here
+   env.NIX_CFLAGS_COMPILE = "-fcommon";
+ 
++  preBuild = ''
++    mkdir build/eukleides_build
++    mkdir build/euktopst_build
++  '';
++
++  enableParallelBuilding = true;
++
+   preInstall = ''
+     mkdir -p $out/bin
+   '';
+@@ -84,6 +98,10 @@ stdenv.mkDerivation (finalAttrs: {
+     pkgs = [ finalAttrs.finalPackage.tex ];
+   };
+ 
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  versionCheckProgramArg = "--version";
++
+   meta = {
+     description = "Geometry Drawing Language";
+     homepage = "http://www.eukleides.org/";
+diff --git a/pkgs/by-name/eu/eukleides/texinfo-escape.patch b/pkgs/by-name/eu/eukleides/texinfo-escape.patch
+new file mode 100644
+index 000000000000..548ee6b8b56a
+--- /dev/null
++++ b/pkgs/by-name/eu/eukleides/texinfo-escape.patch
+@@ -0,0 +1,19 @@
++--- a/doc/eukleides.texi
+++++ b/doc/eukleides.texi
++@@ -6,12 +6,12 @@
++ 
++ % ------------------------------------------------------------------------------
++ 
++-\def\LaTeX{L\kern-.34em\raise.49ex\hbox{\sevenrm A}\kern-.18em\TeX}
++-\def\mdeg{$^\circ$}
+++\def\LaTeX@{L\kern-.34em\raise.49ex\hbox@{\sevenrm A@}\kern-.18em\TeX@}
+++\def\mdeg@{$^\circ$@}
++ \font\degfont=cmtt8
++-\def\deg{\raise.7ex\hbox{\degfont o}}
++-\def\exm#1{\noindent{\textit Example:}\quad{\texttt #1}}
++-\def\exmp{\noindent{\textit Example:}}
+++\def\deg@{\raise.7ex\hbox@{\degfont o@}@}
+++\def\exm#1@{\noindent@{\textit Example:@}\quad@{\texttt #1@}@}
+++\def\exmp@{\noindent@{\textit Example:@}@}
++ 
++ % ------------------------------------------------------------------------------

@@ -1,27 +1,34 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gradle-dependency-tree-diff: init at 1.2.1
-Date: Sun, 08 Jun 2025 20:03:19 +0000
-Message-ID: <394440.rc2134814344@nixpkgs.nixlore.dev>
-In-Reply-To: <394440.rc2134811968@nixpkgs.nixlore.dev>
-References: <394440@nixpkgs.nixlore.dev> <394440.rc2134811968@nixpkgs.nixlore.dev>
+Date: Sun, 08 Jun 2025 20:07:41 +0000
+Message-ID: <394440.c2954253466@nixpkgs.nixlore.dev>
+In-Reply-To: <394440@nixpkgs.nixlore.dev>
+References: <394440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394440#discussion_r2134814344
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394440#issuecomment-2954253466
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gr/gradle-dependency-tree-diff/package.nix b/pkgs/by-name/gr/gradle-dependency-tree-diff/package.nix
-> @@ -0,0 +1,66 @@
-> [...]
-> +      fromSource
-> +      binaryBytecode
-> +    ];
-> +    license = lib.licenses.asl20;
-> +    maintainers = [ lib.maintainers.progrm_jarvis ];
-> +    inherit (jre_headless.meta) platforms;
-> +    # Currently fails to build on Darwin due to `Could not connect to the Gradle daemon.` error.
-> +    broken = stdenv.hostPlatform.isDarwin;
+## `nixpkgs-review` result
 
-Thanks!
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 394440`
+Commit: `562ce93844573d0807d9b0b62f73bc48249c6ddf`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gradle-dependency-tree-diff
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gradle-dependency-tree-diff

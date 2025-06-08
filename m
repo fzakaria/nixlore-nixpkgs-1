@@ -1,38 +1,19 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] SDL2_classic{,_ttf,_image,_mixer}: drop
-Date: Sun, 08 Jun 2025 08:06:55 +0000
-Message-ID: <409013.c2953715669@nixpkgs.nixlore.dev>
+Date: Sun, 08 Jun 2025 08:42:52 +0000
+Message-ID: <409013.c2953765666@nixpkgs.nixlore.dev>
 In-Reply-To: <409013@nixpkgs.nixlore.dev>
 References: <409013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409013#issuecomment-2953715669
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409013#issuecomment-2953765666
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> We can't put a warning in aliases.nix for SDL2_classic and then have SDL2_classic_mixer depend on SDL2_classic, as eval will fail.
-```
-knownVulnerabilities = ["unmaintained-upstream"];
-maintainers = [];
-```
-should work fine, no? And then it's hard to miss. 
+Not sure how i feel about abusing known vulns to deprecate packages, but i suppose that could have worked.
 
-> old versions of nixpkgs
+> when Nixpkgs dropping gets too eager
 
-It does create a dependency square (you can only compare SDL2's with older other deps) in the sense that if something breaks now, you need to rebuild it twice not once. True that older other deps are fine for everything depending on actual SDL2, of course.
-
-I guess I will just have to port SDL2_classic forward inside my configuration, as I sometimes have to do when Nixpkgs dropping gets too eager.
-
-> I don't think it is entirely fair to use an issue that was opened by a person that enabled and approved this very PR to then claim the PR was a bad idea.
-
-What is unfair about «Aren't you underweighting implications of the facts you already agree with?» 
-
-> Arguably, less buggy than legacy SDL.
-
-Not in the practical sense: legacy SDL2 is what the games have been tested against, so avoiding its bugs' triggers is a common practice; new bugs are new and couldn't be predicted before SDL3 existed.
-
-> At least those issues are actively being fixed!!
-
-How the choice between «maintained» and «currently working» is «obviously the former»? «Currently working» is nice too.
+Not sure this applies here. sdl2 was unmaintained basically since Torres dropped a bunch of maintenance, and even before then it was not super well maintained. We drop unused unmaintained packages. If you actually need SDL2_classic for something, you could have stepped up years ago. As it stands, there is no known hard breaks with sdl2-compat, and a couple weird behaviors that are half fixed already and/or don't impact many users (or packages). If you do have an issue, open an issue a report - now that sdl has maintainers, it might even be fixed! But unless you have an actual hard example of a break, i don't think it is ever too early to remove an unmaintained unused library package with no value of its own.

@@ -1,15 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zoekt: 3.7.2-2-unstable-2025-05-21 -> 3.7.2-2-unstable-2025-06-04
-Date: Sun, 08 Jun 2025 14:55:55 +0000
-Message-ID: <414861.merged.1749394555@nixpkgs.nixlore.dev>
-In-Reply-To: <414861@nixpkgs.nixlore.dev>
-References: <414861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fwupd-efi: 1.6 -> 1.7
+Date: Sun, 08 Jun 2025 14:56:05 +0000
+Message-ID: <414593.rc2134729292@nixpkgs.nixlore.dev>
+In-Reply-To: <414593.patch.2c8348cc4abf@nixpkgs.nixlore.dev>
+References: <414593@nixpkgs.nixlore.dev> <414593.patch.2c8348cc4abf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414861
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414593#discussion_r2134729292
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1a3cfe4e66aed35b718c871a940527dae89c0518.
+> diff --git a/pkgs/by-name/fw/fwupd-efi/package.nix b/pkgs/by-name/fw/fwupd-efi/package.nix
+> @@ -10,13 +10,13 @@
+> [...]
+> +  version = "1.7";
+>  
+>    src = fetchurl {
+> -    url = "https://github.com/fwupd/fwupd-efi/releases/download/${version}/fwupd-efi-${version}.tar.xz";
+> -    hash = "sha256-r9CAWirQgafK/y71vABM46AUe1OAFejsqWY0FxaxJg4=";
+> +    url = "https://github.com/fwupd/fwupd-efi/archive/refs/tags/${finalAttrs.version}.tar.gz";
+> +    hash = "sha256-ltT8RUZxWbJmTOhu59UDDiZf201KTXdAgGVNL1sVYf8=";
+>    };
+
+I think this is equivalent with `fetchFromGitHub`, please use it instead

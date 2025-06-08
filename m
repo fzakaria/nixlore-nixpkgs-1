@@ -1,17 +1,19 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.django-crispy-bootstrap5: 2025.4 -> 2025.6
-Date: Sun, 08 Jun 2025 11:11:32 +0000
-Message-ID: <414954.r2908386593@nixpkgs.nixlore.dev>
-In-Reply-To: <414954@nixpkgs.nixlore.dev>
-References: <414954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kanidm-provision: 1.2.1 -> 1.3.0
+Date: Sun, 08 Jun 2025 11:13:55 +0000
+Message-ID: <414697.r2908391879@nixpkgs.nixlore.dev>
+In-Reply-To: <414697@nixpkgs.nixlore.dev>
+References: <414697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414954#pullrequestreview-2908386593
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414697#pullrequestreview-2908391879
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: sikmir <sikmir@users.noreply.github.com>
+Nice, thank you.
+
+Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>

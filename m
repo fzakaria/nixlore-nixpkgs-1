@@ -1,13 +1,13 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] lib.evalModules: add graph attribute
-Date: Sun, 08 Jun 2025 09:50:46 +0000
-Message-ID: <403839.rc2134579286@nixpkgs.nixlore.dev>
+Date: Sun, 08 Jun 2025 10:49:01 +0000
+Message-ID: <403839.rc2134620771@nixpkgs.nixlore.dev>
 In-Reply-To: <403839.patch.5186921dedc5@nixpkgs.nixlore.dev>
 References: <403839@nixpkgs.nixlore.dev> <403839.patch.5186921dedc5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403839#discussion_r2134579286
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403839#discussion_r2134620771
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,22 +15,20 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/lib/modules.nix b/lib/modules.nix
 > @@ -483,44 +511,44 @@ let
 > [...]
->        #
-> -      # Filters a structure as emitted by collectStructuredModules by removing all disabled
-> +      # Filters a `[ StructuredModule ]` by removing all disabled
->        # modules recursively. It returns the final list of unique-by-key modules
->        filterModules =
-> -        modulesPath:
-> -        { disabled, modules }:
-> +        isDisabled: structuredModules:
+> +
+>      in
+>      modulesPath: initialModules: args:
+> -    filterModules modulesPath (collectStructuredModules unknownModule "" initialModules args);
+> +    let
+> +      inherit (collectStructuredModules unknownModule "" initialModules args) disabled modules;
+> +      isDisabled' = isDisabled modulesPath disabled;
+> +    in
 
-I think naming this parameter `isDisabled` is very misleading since you are: 
+These bindings leak during normal operation, as `graph` will not be evaluated.
+It might be better to re-run `collectStructuredModules` from scratch in each of the attributes below.
 
-- Shadowing the `isDisabled` of the outer scope
-- it is not the function you introduced as `isDisabled` but instead the curried `isDisabled path disabledList` 
+>  evaluation design/refactor analysis purposes
 
-I'd suggest using different parameter names for `mkGraph` and `filterModules` to avoid shadowing and making it clear that the function is not `isDisabled`  but something else.
+A bit of duplicate computation is ok for that. `graph` should be quick to compute.
 
-```
-isDisbledModule: structuredModules:
-```
+If `graph` gets used as part of normal evaluation, we may consider to share the computation of the intermediate results `disabled`, `modules` and `isDisabled'`.

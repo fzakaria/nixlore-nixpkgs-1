@@ -1,30 +1,56 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "nicomem" <nicomem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] svtplay-dl: 4.109 -> 4.113
-Date: Sun, 08 Jun 2025 07:21:46 +0000
-Message-ID: <414562.c2953666536@nixpkgs.nixlore.dev>
-In-Reply-To: <414562@nixpkgs.nixlore.dev>
-References: <414562@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] [Backport release-25.05] zed-editor: 0.186.8 -> 0.189.5
+Date: Sun, 08 Jun 2025 07:22:25 +0000
+Message-ID: <414934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414562#issuecomment-2953666536
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414934
+X-GitHub-Login: nicomem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kolmodin Thanks for the contribution. I can't recall why I removed myself as maintainer for svtplay-dl in particular, I still use it and do basic version updates as I get notifications. For some reason I haven't received a notification for this new version however so thanks for the update :-)
+Backport of multiple PRs from `master` to `release-25.05`:
+- #407702
+- #409539
+- #411515
+- #412047
+- #414810
 
-As for testing I usually try downloading something to verify that it basically works. For example for this release I did
+Looking at all release notes between 0.186.8 and 0.189.5, there does not seem to be any breaking change.
+Tested on my NixOS 20.05 machine that had the previous `zed-editor` version: it works fine.
 
-``` console
-$ nix build -f. -L svtplay-dl
-…
-$ ./result/bin/svtplay-dl -S https://www.svtplay.se/video/jGavXA9/kokvinnorna
-…
-```
+## Things done
 
-and it worked well.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-I agree about the passthrough script, maybe it is necessary to add it but it has worked without it previously, e.g. in https://github.com/NixOS/nixpkgs/pull/321926. I'll create a PR to add it…
+---
 
-Generally speaking maintaining a package like svtplay-dl is a very low work load.
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/414934
+base-commit: 33a3dfecfeeb89bfaaf0fbd7045abcaf8742b27e

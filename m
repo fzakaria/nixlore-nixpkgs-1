@@ -1,38 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rutorrent: 5.2.6 -> 5.2.8
-Date: Sun, 08 Jun 2025 08:46:39 +0000
-Message-ID: <414952.patch.3b069058d29c@nixpkgs.nixlore.dev>
-In-Reply-To: <414952@nixpkgs.nixlore.dev>
-References: <414952@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/lib/testing: fix network module
+Date: Sun, 08 Jun 2025 08:49:31 +0000
+Message-ID: <414953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414952/commits/3b069058d29cde7551c72289c56516be7c345361
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414953
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ru/rutorrent/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This fixes acme tests.
 
-diff --git a/pkgs/by-name/ru/rutorrent/package.nix b/pkgs/by-name/ru/rutorrent/package.nix
-index cf67d46571b5..2c41cbc808c2 100644
---- a/pkgs/by-name/ru/rutorrent/package.nix
-+++ b/pkgs/by-name/ru/rutorrent/package.nix
-@@ -6,13 +6,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "rutorrent";
--  version = "5.2.6";
-+  version = "5.2.8";
- 
-   src = fetchFromGitHub {
-     owner = "Novik";
-     repo = "ruTorrent";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-AoCS7LiCKB1lGvXaabXk8dqsqU9WL95XuEcddvl22ug=";
-+    hash = "sha256-+HvWjValI80lUJJo5ohDMU1NUnmkD6Utif4oOnUKZyg=";
-   };
- 
-   installPhase = ''
+Addresses https://github.com/NixOS/nixpkgs/pull/414780#issuecomment-2953676065
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/414953
+base-commit: 4aaa94e14a1fbc249ae704e5fada9e47082d18fa

@@ -1,35 +1,75 @@
 From: "loner" <2788892716@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add lonerOrz
-Date: Sun, 08 Jun 2025 05:27:54 +0000
-Message-ID: <414920.patch.db803769e15d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] mpv-handler: init at 0.3.16
+Date: Sun, 08 Jun 2025 05:27:55 +0000
+Message-ID: <414920.patch.80f7a889ec92@nixpkgs.nixlore.dev>
 In-Reply-To: <414920@nixpkgs.nixlore.dev>
 References: <414920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414920/commits/db803769e15db53d8779ced96b176d8f7c1ea385
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414920/commits/80f7a889ec92ead5357cb354087a630c7465ea47
 X-GitHub-Login: lonerOrz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/mp/mpv-handler/package.nix | 50 +++++++++++++++++++++++++
+ 1 file changed, 50 insertions(+)
+ create mode 100644 pkgs/by-name/mp/mpv-handler/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index be7941a57f06..75286308e72d 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -14345,6 +14345,12 @@
-     name = "legendofmiracles";
-     keys = [ { fingerprint = "CC50 F82C 985D 2679 0703  AF15 19B0 82B3 DEFE 5451"; } ];
-   };
-+  lonerOrz = {
-+    email = "2788892716@qq.com";
-+    name = "lonerOrz";
-+    github = "lonerOrz";
-+    githubId = 68736947;
+diff --git a/pkgs/by-name/mp/mpv-handler/package.nix b/pkgs/by-name/mp/mpv-handler/package.nix
+new file mode 100644
+index 000000000000..389c9bb96357
+--- /dev/null
++++ b/pkgs/by-name/mp/mpv-handler/package.nix
+@@ -0,0 +1,50 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  makeWrapper,
++  mpv,
++  yt-dlp,
++  nix-update-script,
++}:
++rustPlatform.buildRustPackage rec {
++  pname = "mpv-handler";
++  version = "0.3.16";
++
++  src = fetchFromGitHub {
++    owner = "akiirui";
++    repo = "mpv-handler";
++    tag = "v${version}";
++    hash = "sha256-RpfHUVZmhtneeu8PIfxinYG3/groJPA9QveDSvzU6Zo=";
 +  };
-   longer = {
-     email = "michal@mieszczak.com.pl";
-     name = "Michał Mieszczak";
++
++  cargoHash = "sha256-FrE1PSRc7GTNUum05jNgKnzpDUc3FiS5CEM18It0lYY=";
++  useFetchCargoVendor = true;
++
++  passthru.updateScript = nix-update-script { };
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  postInstall = ''
++    install -Dm644 share/linux/mpv-handler.desktop -t $out/share/applications/
++    install -Dm644 share/linux/mpv-handler-debug.desktop -t $out/share/applications/
++    install -Dm644 share/linux/config.toml -t $out/share/doc/mpv-handler/
++
++    wrapProgram $out/bin/mpv-handler \
++      --prefix PATH : ${
++        lib.makeBinPath [
++          mpv
++          yt-dlp
++        ]
++      }
++  '';
++
++  meta = {
++    description = "Play website videos and songs with mpv & yt-dlp";
++    homepage = "https://github.com/akiirui/mpv-handler";
++    mainProgram = "mpv-handler";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ lonerOrz ];
++    platforms = lib.platforms.linux;
++  };
++}

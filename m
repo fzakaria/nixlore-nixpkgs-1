@@ -1,20 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Pokey" <79169880+Pokeylooted@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.05] sbctl: 0.16 -> 0.17, adoption
-Date: Sun, 08 Jun 2025 16:21:44 +0000
-Message-ID: <415056@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add Pokeylooted
+Date: Sun, 08 Jun 2025 16:21:45 +0000
+Message-ID: <415056.patch.b556a2848511@nixpkgs.nixlore.dev>
+In-Reply-To: <415056@nixpkgs.nixlore.dev>
+References: <415056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415056
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415056/commits/b556a2848511750baffb04077119a8228c9270e2
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #406002.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
+(cherry picked from commit 113b5ea334d76f72548e0c0a578e41d749f5dd20)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/415056
-base-commit: 46fbd45234c3048aff3811fd4c1be111889df836
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 88c090f9dc0e..010c97ab4f87 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -19671,6 +19671,12 @@
+     githubId = 38314551;
+     name = "Peter Okelmann";
+   };
++  Pokeylooted = {
++    email = "pokeyrandomgaming@gmail.com";
++    github = "Pokeylooted";
++    githubId = 79169880;
++    name = "Dani Barton";
++  };
+   pokon548 = {
+     email = "nix@bukn.uk";
+     github = "pokon548";

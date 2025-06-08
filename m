@@ -1,15 +1,23 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.trimesh: 4.6.10 -> 4.6.11
-Date: Sun, 08 Jun 2025 19:57:55 +0000
-Message-ID: <414564.c2954249677@nixpkgs.nixlore.dev>
-In-Reply-To: <414564@nixpkgs.nixlore.dev>
-References: <414564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pdoc: 15.0.3 -> 15.0.4
+Date: Sun, 08 Jun 2025 19:59:09 +0000
+Message-ID: <414572.rc2134813541@nixpkgs.nixlore.dev>
+In-Reply-To: <414572.rc2132914612@nixpkgs.nixlore.dev>
+References: <414572@nixpkgs.nixlore.dev> <414572.rc2132914612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414564#issuecomment-2954249677
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414572#discussion_r2134813541
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-People often forget to set `self = myOwnPython` when doing `myOwnPython = python3.override { ... }`. In that case `python` will still refer to `python3`.
+> diff --git a/pkgs/development/python-modules/pdoc/default.nix b/pkgs/development/python-modules/pdoc/default.nix
+> @@ -24,7 +24,7 @@ buildPythonPackage rec {
+>      owner = "mitmproxy";
+>      repo = "pdoc";
+>      rev = "v${version}";
+
+> tested with `--check`
+
+What's that?

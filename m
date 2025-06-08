@@ -1,13 +1,13 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] msedit: init at 1.2.0
-Date: Sun, 08 Jun 2025 11:58:36 +0000
-Message-ID: <409075.rc2134656222@nixpkgs.nixlore.dev>
+Date: Sun, 08 Jun 2025 12:30:14 +0000
+Message-ID: <409075.rc2134673183@nixpkgs.nixlore.dev>
 In-Reply-To: <409075.rc2134411507@nixpkgs.nixlore.dev>
 References: <409075@nixpkgs.nixlore.dev> <409075.rc2134411507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409075#discussion_r2134656222
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409075#discussion_r2134673183
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    maintainers = with lib.maintainers; [ RossSmyth ];
 > +  };
 
-I don't have access to darwin to test, but if it doesn't work on darwin, we should set `meta.badPlatforms` instead, unless upstream itself doesn't support darwin
+Looks like upstream doesn't support it explicitly, which is mainly to say it is not tested in CI, but it should build and work to some extent (microsoft/edit#72). I'll push something that should fix it I believe later today (I don't know much about Darwin's toolchain so I'm learning as I go).

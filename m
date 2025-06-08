@@ -1,15 +1,29 @@
-From: "andrew-field" <andrew-field@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] alterware-launcher: init at 0.11.2
-Date: Sun, 08 Jun 2025 08:51:34 +0000
-Message-ID: <392449.c2953775629@nixpkgs.nixlore.dev>
-In-Reply-To: <392449@nixpkgs.nixlore.dev>
-References: <392449@nixpkgs.nixlore.dev>
+Date: Sun, 08 Jun 2025 12:26:48 +0000
+Message-ID: <392449.rc2134671395@nixpkgs.nixlore.dev>
+In-Reply-To: <392449.patch.4dcf0974507e@nixpkgs.nixlore.dev>
+References: <392449@nixpkgs.nixlore.dev> <392449.patch.4dcf0974507e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392449#issuecomment-2953775629
-X-GitHub-Login: andrew-field
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392449#discussion_r2134671395
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@prophetarmed @awwpotato Thank you very much for your reviews. Do you know how I could get this merged? Thanks
+> diff --git a/pkgs/by-name/al/alterware-launcher/package.nix b/pkgs/by-name/al/alterware-launcher/package.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +  fetchFromGitHub,
+> +  rustPlatform,
+> +  perl,
+> +}:
+> +
+> +rustPlatform.buildRustPackage (finalAttrs: {
+> +  pname = "alterware-launcher";
+> +  version = "0.10.2";
+
+```suggestion
+  version = "0.10.6";
+```

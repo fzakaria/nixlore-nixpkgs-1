@@ -1,48 +1,44 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_nixos/man-db:_fix_cross=E2=80=90compilation?=
-Date: Sun, 08 Jun 2025 15:04:35 +0000
-Message-ID: <415044@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_nixos/man-db:_fix_cross=E2=80=90compilation?=
+Date: Sun, 08 Jun 2025 15:04:36 +0000
+Message-ID: <415044.patch.cfcdbad6375b@nixpkgs.nixlore.dev>
+In-Reply-To: <415044@nixpkgs.nixlore.dev>
+References: <415044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415044
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415044/commits/cfcdbad6375bc115b1cf09b98c38f0cb2703c209
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 I don’t love this, but it seems to be the best we can do.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/misc/man-db.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/415044
-base-commit: bfc88aeca81acded31c55f879d7df9f986d81e29
+diff --git a/nixos/modules/misc/man-db.nix b/nixos/modules/misc/man-db.nix
+index 56b935c97597..dc6af4fe9692 100644
+--- a/nixos/modules/misc/man-db.nix
++++ b/nixos/modules/misc/man-db.nix
+@@ -69,10 +69,19 @@ in
+     environment.systemPackages = [ cfg.package ];
+     environment.etc."man_db.conf".text =
+       let
++        # We unfortunately can’t use the customized `cfg.package` when
++        # cross‐compiling. Instead we detect that situation and work
++        # around it by using the vanilla one, like the OpenSSH module.
++        buildPackage =
++          if pkgs.stdenv.buildPlatform.canExecute pkgs.stdenv.hostPlatform then
++            cfg.package
++          else
++            pkgs.buildPackages.man-db;
++
+         manualCache =
+           pkgs.runCommand "man-cache"
+             {
+-              nativeBuildInputs = [ cfg.package ];
++              nativeBuildInputs = [ buildPackage ];
+             }
+             ''
+               echo "MANDB_MAP ${cfg.manualPages}/share/man $out" > man.conf

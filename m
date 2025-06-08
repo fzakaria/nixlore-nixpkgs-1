@@ -1,27 +1,31 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "baileylu121" <baileylu121@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/vintagestory: init at 1.20.11
-Date: Sun, 08 Jun 2025 20:48:11 +0000
-Message-ID: <414845.rc2134823289@nixpkgs.nixlore.dev>
-In-Reply-To: <414845.rc2134773379@nixpkgs.nixlore.dev>
-References: <414845@nixpkgs.nixlore.dev> <414845.rc2134773379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pulsemeeter: init at 1.2.14
+Date: Sun, 08 Jun 2025 20:50:06 +0000
+Message-ID: <415035.rc2134823676@nixpkgs.nixlore.dev>
+In-Reply-To: <415035.patch.9b1400ac9990@nixpkgs.nixlore.dev>
+References: <415035@nixpkgs.nixlore.dev> <415035.patch.9b1400ac9990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414845#discussion_r2134823289
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415035#discussion_r2134823676
+X-GitHub-Login: baileylu121
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/games/vintagestory.nix b/nixos/modules/services/games/vintagestory.nix
-> @@ -0,0 +1,118 @@
+> diff --git a/pkgs/by-name/pu/pulsemeeter/package.nix b/pkgs/by-name/pu/pulsemeeter/package.nix
+> @@ -0,0 +1,54 @@
 > [...]
-> +        ${lib.getExe pkgs.socat} -u STDIN PIPE:/run/vintagestory.socket
+> +python3Packages.buildPythonApplication rec {
+> +  pname = "pulsemeeter";
+> +  version = "1.2.14";
 > +
-> +        kill $pid
-> +      '')
-> +    ];
-> +
-> +    networking.firewall.allowedUDPPorts = lib.optionals cfg.openFirewall [ cfg.port ];
-> +    networking.firewall.allowedTCPPorts = lib.optionals cfg.openFirewall [ cfg.port ];
+> +  src = fetchFromGitHub {
+> +    owner = "theRealCarneiro";
+> +    repo = "pulsemeeter";
+> +    rev = "v${version}";
 
-It's mostly personal preference to be honest. For me I only use optional when I know that there's no possibility more elements will be added to it
+```suggestion
+    tag= "v${finalAttrs.version}";
+```
+
+`tag` is usually used over `rev` in order to not accidentally fetch a branch when looking for a fixed release

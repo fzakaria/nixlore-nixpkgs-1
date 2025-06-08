@@ -1,15 +1,19 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mini-calc: 3.4.2 -> 4.0.0
-Date: Sun, 08 Jun 2025 03:12:02 +0000
-Message-ID: <414885.merged.1749352322@nixpkgs.nixlore.dev>
-In-Reply-To: <414885@nixpkgs.nixlore.dev>
-References: <414885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] root5: fix building with python 3.13
+Date: Sun, 08 Jun 2025 03:15:17 +0000
+Message-ID: <414801.r2908064300@nixpkgs.nixlore.dev>
+In-Reply-To: <414801@nixpkgs.nixlore.dev>
+References: <414801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414885
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414801#pullrequestreview-2908064300
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8589aab2abed3ab6d1e1ecb8daa3c75d47591768.
+Approved.
+
+LGTM
+
+Reviewed-by: veprbl <veprbl@users.noreply.github.com>

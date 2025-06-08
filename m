@@ -1,60 +1,43 @@
-From: "Eric Park" <me@ericswpark.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tor-browser: optionally enable IPC for Tor service (#414877)
-Date: Sun, 08 Jun 2025 11:38:01 +0000
-Message-ID: <414991.patch.735e05670d11@nixpkgs.nixlore.dev>
-In-Reply-To: <414991@nixpkgs.nixlore.dev>
-References: <414991@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xfce.libxfce4windowing: 4.20.2 -> 4.20.3
+Date: Sun, 08 Jun 2025 11:39:27 +0000
+Message-ID: <414992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414991/commits/735e05670d1173b36410ae8d8c7ae3307aa6eb18
-X-GitHub-Login: ericswpark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414992
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The default behavior on other OSes and distributions is to use
-port 9150 to host the Tor service so that other applications may
-use it. While using IPC may have benefits it breaks the existing
-default behavior and causes the package Nixpkgs ships to have
-an opinionated default that cannot be easily disabled.
+https://gitlab.xfce.org/xfce/libxfce4windowing/-/compare/libxfce4windowing-4.20.2...libxfce4windowing-4.20.3
 
-This commit gates the config lines behind `useIPCTorService`
-so that users who are unaffected by this and wish to use it can
-toggle it on.
+I was confused by [the budgie-desktop PR](https://github.com/BuddiesOfBudgie/budgie-desktop/pulls?q=deps%3A+Update+libxfce4windowing+VAPI) but in the end I found 4.20.3 has nothing to do with that PR...
 
-Fixes #414877
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/by-name/to/tor-browser/package.nix | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/by-name/to/tor-browser/package.nix b/pkgs/by-name/to/tor-browser/package.nix
-index 8982061c2f66..86d18be0fa64 100644
---- a/pkgs/by-name/to/tor-browser/package.nix
-+++ b/pkgs/by-name/to/tor-browser/package.nix
-@@ -60,6 +60,8 @@
-   # Whether to use graphene-hardened-malloc
-   useHardenedMalloc ? null,
- 
-+  # Whether to use IPC for communicating with Tor
-+  useIPCTorService ? false,
-   # Whether to disable multiprocess support
-   disableContentSandbox ? false,
- 
-@@ -261,11 +263,13 @@ lib.warnIf (useHardenedMalloc != null)
-         lockPref("extensions.torlauncher.torrc-defaults_path", "$TBB_IN_STORE/TorBrowser/Data/Tor/torrc-defaults");
-         lockPref("extensions.torlauncher.tor_path", "$TBB_IN_STORE/TorBrowser/Tor/tor");
- 
--        // Insist on using IPC for communicating with Tor
-+        // Optionally use IPC for communicating with Tor
-         //
--        // Defaults to creating \$XDG_RUNTIME_DIR/Tor/{socks,control}.socket
--        lockPref("extensions.torlauncher.control_port_use_ipc", true);
--        lockPref("extensions.torlauncher.socks_port_use_ipc", true);
-+        // Sockets are created at \$XDG_RUNTIME_DIR/Tor/{socks,control}.socket
-+        ${lib.optionalString useIPCTorService ''
-+          lockPref("extensions.torlauncher.control_port_use_ipc", true);
-+          lockPref("extensions.torlauncher.socks_port_use_ipc", true);
-+        ''}
- 
-         // Optionally disable multiprocess support.  We always set this to ensure that
-         // toggling the pref takes effect.
+GitHub: https://github.com/NixOS/nixpkgs/pull/414992
+base-commit: b7f30c488085e187ca57e91dafaf4d2f7c746a52

@@ -1,88 +1,108 @@
 From: "e0" <eliasoderso@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] nixos/kutt: use wrapper for kutt & knex
-Date: Sun, 08 Jun 2025 16:14:19 +0000
-Message-ID: <415055.patch.790741401982@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] nixos/kutt: suggestions added
+Date: Sun, 08 Jun 2025 16:14:20 +0000
+Message-ID: <415055.patch.a3ea2d87e74c@nixpkgs.nixlore.dev>
 In-Reply-To: <415055@nixpkgs.nixlore.dev>
 References: <415055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415055/commits/790741401982fb123369934cc5e97cf97524d963
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415055/commits/a3ea2d87e74ceaa56a1023c3bd27a6b70616f9e9
 X-GitHub-Login: e042
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/web-apps/kutt.nix | 11 ++---------
- pkgs/by-name/ku/kutt/package.nix         | 11 +++++++----
- 2 files changed, 9 insertions(+), 13 deletions(-)
+ nixos/modules/services/web-apps/kutt.nix | 45 ++++++++++++------------
+ pkgs/by-name/ku/kutt/package.nix         |  8 +++--
+ 2 files changed, 29 insertions(+), 24 deletions(-)
 
 diff --git a/nixos/modules/services/web-apps/kutt.nix b/nixos/modules/services/web-apps/kutt.nix
-index 18dbcadd0ee7..53fd2635f3ff 100644
+index 53fd2635f3ff..38d5a72e1427 100644
 --- a/nixos/modules/services/web-apps/kutt.nix
 +++ b/nixos/modules/services/web-apps/kutt.nix
-@@ -42,12 +42,6 @@ in
-       enable = mkEnableOption "Kutt, a free modern URL shortener";
+@@ -8,23 +8,24 @@
+ let
+   cfg = config.services.kutt;
  
-       package = mkPackageOption pkgs "kutt" { };
--      nodePackage = mkOption {
--        type = types.package;
--        default = pkgs.nodejs_22;
--        defaultText = literalExpression "pkgs.nodejs_24";
--        description = "Node.js package to use.";
--      };
+-  settings = lib.attrsets.mapAttrs (name: value: toString value) (
+-    lib.mkMerge ([
+-      cfg.settings
+-      (lib.optionalAttrs cfg.configureRedis {
+-        REDIS_ENABLED = "true";
+-      })
+-      (lib.optionalAttrs cfg.configureNginx {
+-        TRUST_PROXY = "true";
+-      })
+-      (lib.optionalAttrs cfg.configurePostgres {
+-        DB_CLIENT = "pg";
+-        DB_HOST = "/run/postgresql";
+-        DB_NAME = cfg.user;
+-        DB_USER = cfg.user;
+-      })
+-    ])
+-  );
++  settings =
++    lib.attrsets.mapAttrs
++      (name: value: if (builtins.typeOf value == "bool") then lib.boolToString value else toString value)
++      (
++        cfg.settings
++        // lib.optionalAttrs cfg.configureRedis {
++          REDIS_ENABLED = "true";
++        }
++        // lib.optionalAttrs cfg.configureNginx {
++          TRUST_PROXY = "true";
++        }
++        // lib.optionalAttrs cfg.configurePostgres {
++          DB_CLIENT = "pg";
++          DB_HOST = "/run/postgresql";
++          DB_NAME = cfg.user;
++          DB_USER = cfg.user;
++        }
++      );
  
-       environmentFile = mkOption {
-         type = types.path;
-@@ -131,8 +125,8 @@ in
+ in
+ {
+@@ -67,9 +68,9 @@ in
+         description = "Group account under which the Kutt service runs.";
+       };
+ 
+-      configureRedis = mkEnableOption "Whether to configure Kutt to use a local Redis server";
+-      configurePostgres = mkEnableOption "Whether to configure Kutt to use the the local postgresql server";
+-      configureNginx = mkEnableOption "Whether to configure Kutt to use nginx as reverse proxy";
++      configureRedis = mkEnableOption "the use of a local Redis server with Kutt";
++      configurePostgres = mkEnableOption "the use of a local PostgreSQL database with Kutt";
++      configureNginx = mkEnableOption "the use of Nginx as a reverse proxy for Kutt";
+ 
+       settings = mkOption {
+         default = { };
+@@ -125,8 +126,8 @@ in
        wants = [ "postgresql.service" ];
        wantedBy = [ "multi-user.target" ];
  
--      preStart = "${cfg.package}/lib/node_modules/kutt/node_modules/.bin/knex migrate:latest";
--      script = "${cfg.nodePackage}/bin/node server/server.js --production";
-+      preStart = "${cfg.package}/bin/kutt-knex migrate:latest";
-+      script = "${cfg.package}/bin/kutt --production";
+-      preStart = "${cfg.package}/bin/kutt-knex migrate:latest";
+-      script = "${cfg.package}/bin/kutt --production";
++      preStart = "${lib.getExe' cfg.package "kutt-knex"} migrate:latest";
++      script = "${lib.getExe cfg.package} --production";
  
        environment = settings;
  
-@@ -140,7 +134,6 @@ in
-         Type = "simple";
-         User = cfg.user;
-         Group = cfg.group;
--        WorkingDirectory = "${cfg.package}/lib/node_modules/kutt";
-         EnvironmentFile = cfg.environmentFile;
-         Restart = "always";
- 
 diff --git a/pkgs/by-name/ku/kutt/package.nix b/pkgs/by-name/ku/kutt/package.nix
-index 8548ab7e9764..6c64491cc6e0 100644
+index 6c64491cc6e0..6a92e415b78c 100644
 --- a/pkgs/by-name/ku/kutt/package.nix
 +++ b/pkgs/by-name/ku/kutt/package.nix
-@@ -2,10 +2,7 @@
-   buildNpmPackage,
-   fetchFromGitHub,
-   lib,
--  pkg-config,
--  python3,
--  stdenv,
--  nodejs_22,
-+  pkgs,
- }:
- buildNpmPackage (finalAttrs: {
-   pname = "kutt";
-@@ -23,10 +20,16 @@ buildNpmPackage (finalAttrs: {
-   dontNpmBuild = true;
+@@ -21,8 +21,12 @@ buildNpmPackage (finalAttrs: {
    npmPackFlags = [ "--ignore-scripts" ];
  
-+  postInstall = ''
-+    makeWrapper ${pkgs.nodejs_22}/bin/node $out/bin/kutt --chdir $out/lib/node_modules/kutt --add-flag server/server.js
-+    makeWrapper $out/lib/node_modules/kutt/node_modules/.bin/knex $out/bin/kutt-knex --chdir $out/lib/node_modules/kutt
-+  '';
+   postInstall = ''
+-    makeWrapper ${pkgs.nodejs_22}/bin/node $out/bin/kutt --chdir $out/lib/node_modules/kutt --add-flag server/server.js
+-    makeWrapper $out/lib/node_modules/kutt/node_modules/.bin/knex $out/bin/kutt-knex --chdir $out/lib/node_modules/kutt
++    makeWrapper ${lib.getExe pkgs.nodejs} $out/bin/kutt \
++      --chdir $out/lib/node_modules/kutt \
++      --add-flag server/server.js
 +
++    makeWrapper $out/lib/node_modules/kutt/node_modules/.bin/knex $out/bin/kutt-knex \
++      --chdir $out/lib/node_modules/kutt
+   '';
+ 
    meta = {
-     description = "Free modern URL shortener";
-     homepage = "https://kutt.it";
-     license = lib.licenses.mit;
-+    mainProgram = "kutt";
-     maintainers = with lib.maintainers; [ e0 ];
-   };
- })

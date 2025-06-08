@@ -1,13 +1,13 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/system-path: add overrides
-Date: Sun, 08 Jun 2025 19:26:01 +0000
-Message-ID: <415090.rc2134805079@nixpkgs.nixlore.dev>
-In-Reply-To: <415090.patch.b3455e4e52dc@nixpkgs.nixlore.dev>
-References: <415090@nixpkgs.nixlore.dev> <415090.patch.b3455e4e52dc@nixpkgs.nixlore.dev>
+Date: Sun, 08 Jun 2025 19:28:27 +0000
+Message-ID: <415090.rc2134805653@nixpkgs.nixlore.dev>
+In-Reply-To: <415090.rc2134805079@nixpkgs.nixlore.dev>
+References: <415090@nixpkgs.nixlore.dev> <415090.rc2134805079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415090#discussion_r2134805079
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415090#discussion_r2134805653
+X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +          else
 > +            requiredPackagesPriority
 
-https://nix.dev/manual/nix/2.28/language/operators#attribute-selection
-
-But:
-1. only works with full attrpaths, can't be used for single variables
-2. I MISUNDERSTOOD, it only check for defined/undefined, not null/non-null or truthy/falsy. Ignore my suggestion, I apologize for misinformation
+That's alright :)
+I assume this thread is resolved?

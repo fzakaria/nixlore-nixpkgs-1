@@ -1,71 +1,61 @@
 From: "Martin Joerg" <martin.joerg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] magic-wormhole: 0.18.0 -> 0.19.2
-Date: Sun, 08 Jun 2025 13:55:28 +0000
-Message-ID: <415033.patch.7582e9565b29@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] tahoe-lafs: pin magic-wormhole to version 0.18.0
+Date: Sun, 08 Jun 2025 13:55:29 +0000
+Message-ID: <415033.patch.fed6847c2227@nixpkgs.nixlore.dev>
 In-Reply-To: <415033@nixpkgs.nixlore.dev>
 References: <415033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415033/commits/7582e9565b299e96e1d034272b6c90bff3b00299
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415033/commits/fed6847c22279a54681731a004fab0c130299296
 X-GitHub-Login: mjoerg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/magic-wormhole/magic-wormhole/blob/refs/tags/0.19.2/NEWS.md
-https://github.com/magic-wormhole/magic-wormhole/compare/refs/tags/0.18.0...refs/tags/0.19.2
 ---
- .../python-modules/magic-wormhole/default.nix          | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ pkgs/by-name/ta/tahoe-lafs/package.nix | 28 +++++++++++++++++++++++++-
+ 1 file changed, 27 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/magic-wormhole/default.nix b/pkgs/development/python-modules/magic-wormhole/default.nix
-index 99d4b10751a9..0d32ac8bcbbf 100644
---- a/pkgs/development/python-modules/magic-wormhole/default.nix
-+++ b/pkgs/development/python-modules/magic-wormhole/default.nix
-@@ -34,20 +34,21 @@
-   magic-wormhole-transit-relay,
-   magic-wormhole-mailbox-server,
-   pytestCheckHook,
-+  pytest-twisted,
- 
-   gitUpdater,
+diff --git a/pkgs/by-name/ta/tahoe-lafs/package.nix b/pkgs/by-name/ta/tahoe-lafs/package.nix
+index 207c585f297a..b761c484062d 100644
+--- a/pkgs/by-name/ta/tahoe-lafs/package.nix
++++ b/pkgs/by-name/ta/tahoe-lafs/package.nix
+@@ -1,11 +1,37 @@
+ {
+   lib,
+-  python3Packages,
++  python3,
+   fetchFromGitHub,
+   texinfo,
+   versionCheckHook,
  }:
  
- buildPythonPackage rec {
-   pname = "magic-wormhole";
--  version = "0.18.0";
-+  version = "0.19.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "magic-wormhole";
-     repo = "magic-wormhole";
-     tag = version;
--    hash = "sha256-FQ7m6hkJcFZaE+ptDALq/gijn/RcAM1Zvzi2+xpoXBU=";
-+    hash = "sha256-5Tipcood5RktXY05p20hQpWhSMMnZm67I4iybjV8TcA=";
-   };
- 
-   postPatch =
-@@ -100,10 +101,13 @@ buildPythonPackage rec {
-       magic-wormhole-mailbox-server
-       magic-wormhole-transit-relay
-       pytestCheckHook
-+      pytest-twisted
-     ]
-     ++ optional-dependencies.dilation
-     ++ lib.optionals stdenv.hostPlatform.isDarwin [ unixtools.locale ];
- 
-+  pytestFlagsArray = [ "src/wormhole/test" ];
++let
++  python = python3.override {
++    self = python;
++    packageOverrides = self: super: {
++      # tahoe-lafs is incompatible with magic-wormhole >= 0.19.0
++      # TODO: unpin, when https://tahoe-lafs.org/trac/tahoe-lafs/ticket/4180 is fixed
++      magic-wormhole = super.magic-wormhole.overridePythonAttrs (oldAttrs: rec {
++        version = "0.18.0";
 +
-   __darwinAllowLocalNetworking = true;
- 
-   postInstall = ''
-@@ -119,7 +123,7 @@ buildPythonPackage rec {
-   meta = {
-     changelog = "https://github.com/magic-wormhole/magic-wormhole/blob/${version}/NEWS.md";
-     description = "Securely transfer data between computers";
--    homepage = "https://github.com/magic-wormhole/magic-wormhole";
-+    homepage = "https://magic-wormhole.readthedocs.io/";
-     license = lib.licenses.mit;
-     maintainers = [ lib.maintainers.mjoerg ];
-     mainProgram = "wormhole";
++        src = fetchFromGitHub {
++          owner = "magic-wormhole";
++          repo = "magic-wormhole";
++          tag = version;
++          hash = "sha256-FQ7m6hkJcFZaE+ptDALq/gijn/RcAM1Zvzi2+xpoXBU=";
++        };
++
++        nativeCheckInputs = lib.filter (
++          input: (input.pname or null) != "pytest-twisted"
++        ) oldAttrs.nativeCheckInputs;
++
++        pytestFlagsArray = null;
++      });
++    };
++  };
++  python3Packages = python.pkgs;
++in
+ python3Packages.buildPythonApplication rec {
+   pname = "tahoe-lafs";
+   version = "1.20.0";

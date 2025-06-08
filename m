@@ -1,22 +1,35 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "petrzjunior" <petrzjunior@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode: 1.100.2 -> 1.100.3
-Date: Sun, 08 Jun 2025 16:05:17 +0000
-Message-ID: <415034.c2954154144@nixpkgs.nixlore.dev>
-In-Reply-To: <415034@nixpkgs.nixlore.dev>
-References: <415034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uae: unbreak
+Date: Sun, 08 Jun 2025 16:06:05 +0000
+Message-ID: <415052.c2954154455@nixpkgs.nixlore.dev>
+In-Reply-To: <415052@nixpkgs.nixlore.dev>
+References: <415052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415034#issuecomment-2954154144
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415052#issuecomment-2954154455
+X-GitHub-Login: petrzjunior
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:D sorry I didn't wait more than 90 days to merge this
+## `nixpkgs-review` result
 
-Actually I had a [GHA Nixpkgs-job](
-https://github.com/JohnRTitor/nixpkgs-review-gha/actions/runs/15519252380) running a few hours ago
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-It didn't unfortunately finish so I ran a build locally and kinda forgot about it :) I get a push notification in my phone just now from your review and just merged in then and then
+Command: `nixpkgs-review pr 415052`
 
-Sorry for stealing your chance to merge this :P
+Logs: https://github.com/petrzjunior/nixpkgs-review-gha/actions/runs/15520189565
+
+---
+### `x86_64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- uae
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- uae

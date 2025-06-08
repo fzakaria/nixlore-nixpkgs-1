@@ -1,48 +1,27 @@
-From: "Sizhe Zhao" <prc.zhao@outlook.com>
+From: "eetwas" <eetwas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] dsf2flac: unstable-2021-07-31 -> 0-unstable-2025-01-31
-Date: Sun, 08 Jun 2025 05:51:22 +0000
-Message-ID: <414926.patch.4285cec612d1@nixpkgs.nixlore.dev>
-In-Reply-To: <414926@nixpkgs.nixlore.dev>
-References: <414926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kagiapi: init at 0.2.1-unstable-2025-04-18
+Date: Sun, 08 Jun 2025 05:52:47 +0000
+Message-ID: <414783.rc2134437810@nixpkgs.nixlore.dev>
+In-Reply-To: <414783.rc2134105724@nixpkgs.nixlore.dev>
+References: <414783@nixpkgs.nixlore.dev> <414783.rc2134105724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414926/commits/4285cec612d16e515d5463e0389ca5ccb45d33cd
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414783#discussion_r2134437810
+X-GitHub-Login: eetwas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ds/dsf2flac/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/development/python-modules/kagiapi/default.nix b/pkgs/development/python-modules/kagiapi/default.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +  ];
+> +
+> +  pythonImportsCheck = [
+> +    "kagiapi"
+> +  ];
+> +
+> +  meta = {
+> +    description = "A Python package for Kagi Search API";
 
-diff --git a/pkgs/by-name/ds/dsf2flac/package.nix b/pkgs/by-name/ds/dsf2flac/package.nix
-index 1f94ca04820d..f690db195c8b 100644
---- a/pkgs/by-name/ds/dsf2flac/package.nix
-+++ b/pkgs/by-name/ds/dsf2flac/package.nix
-@@ -13,13 +13,13 @@
- 
- stdenv.mkDerivation {
-   pname = "dsf2flac";
--  version = "unstable-2021-07-31";
-+  version = "0-unstable-2025-01-31";
- 
-   src = fetchFromGitHub {
-     owner = "hank";
-     repo = "dsf2flac";
--    rev = "6b109cd276ec7c7901f96455c77cf2d2ebfbb181";
--    sha256 = "sha256-VlXfywgYhI2QuGQvpD33BspTTgT0jOKUV3gENq4HiBU=";
-+    rev = "39d43901ce27d0cc53b5a4eb277a65082e9906f0";
-+    hash = "sha256-I8BupNE49+9oExR/GhoZUVbCHhDJEz3hhvQnbi8ZVGs=";
-   };
- 
-   buildInputs = [
-@@ -46,7 +46,7 @@ stdenv.mkDerivation {
-   meta = {
-     description = "DSD to FLAC transcoding tool";
-     homepage = "https://github.com/hank/dsf2flac";
--    license = lib.licenses.gpl2;
-+    license = lib.licenses.gpl2Plus;
-     maintainers = with lib.maintainers; [ artemist ];
-     platforms = [ "x86_64-linux" ];
-     mainProgram = "dsf2flac";
+Thanks for the review! I'll remove that article there.

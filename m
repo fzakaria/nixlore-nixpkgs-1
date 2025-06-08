@@ -1,35 +1,68 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "karstx" <karstx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.omnigres: 0-unstable-2025-05-16 -> 0-unstable-2025-06-03
-Date: Sun, 08 Jun 2025 08:45:31 +0000
-Message-ID: <414586.rc2134542817@nixpkgs.nixlore.dev>
-In-Reply-To: <414586.patch.d6b530cc9c1b@nixpkgs.nixlore.dev>
-References: <414586@nixpkgs.nixlore.dev> <414586.patch.d6b530cc9c1b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pygreat: 2024.0.3 -> 2024.0.5
+Date: Sun, 08 Jun 2025 08:46:13 +0000
+Message-ID: <414948.c2953772383@nixpkgs.nixlore.dev>
+In-Reply-To: <414948@nixpkgs.nixlore.dev>
+References: <414948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414586#discussion_r2134542817
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414948#issuecomment-2953772383
+X-GitHub-Login: karstx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/postgresql/ext/omnigres.nix b/pkgs/servers/sql/postgresql/ext/omnigres.nix
-> @@ -75,6 +78,14 @@ postgresqlBuildExtension (finalAttrs: {
-> [...]
->  
-> +  passthru.updateScript = unstableGitUpdater {
-> +    branch = "master";
-> +    tagConverter = writeShellScript "tag-converter.sh" ''
-> +      suffix=$(${lib.getExe git} show -s --date=format:'%Y-%m-%d' --format=%cd)
-> +      echo "0-unstable-$suffix"
-> +    '';
-> +  };
+## `nixpkgs-review` result
 
-I tried the update script, but it sets the version as this:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-```
-  version = "0-unstable-2025-06-03-unstable-2025-06-03";
-```
+Command: `nixpkgs-review pr 414948`
+Commit: `a176b8295b0e65c2110b974e55267f4c2afe0cdd`
 
-Did you try the update script before? You can do so with `nix-shell maintainers/scripts/update.nix --argstr package postgresqlPackages.omnigres`.
+---
+### `x86_64-linux`
 
-For this purpose it would also be much better to split this into two commits: First commit adds the update script, second commit does the update. Then you can just drop the second commit and recreate it with the update script to test.
+  :white_check_mark: 6 packages built:
+
+- cynthion (python312Packages.cynthion)
+- cynthion.dist (python312Packages.cynthion.dist)
+- python312Packages.greatfet
+- python312Packages.greatfet.dist
+- python312Packages.pygreat
+- python312Packages.pygreat.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- cynthion (python312Packages.cynthion)
+- cynthion.dist (python312Packages.cynthion.dist)
+- python312Packages.greatfet
+- python312Packages.greatfet.dist
+- python312Packages.pygreat
+- python312Packages.pygreat.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 6 packages built:
+
+- cynthion (python312Packages.cynthion)
+- cynthion.dist (python312Packages.cynthion.dist)
+- python312Packages.greatfet
+- python312Packages.greatfet.dist
+- python312Packages.pygreat
+- python312Packages.pygreat.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 6 packages built:
+
+- cynthion (python312Packages.cynthion)
+- cynthion.dist (python312Packages.cynthion.dist)
+- python312Packages.greatfet
+- python312Packages.greatfet.dist
+- python312Packages.pygreat
+- python312Packages.pygreat.dist

@@ -1,102 +1,68 @@
 From: "Petr Zahradnik" <junior@zahradnik.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] unnethack: 5.3.2 -> 6.0.14
-Date: Sun, 08 Jun 2025 21:32:54 +0000
-Message-ID: <415119.patch.4fe48a575887@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] unnethack: fix Darwin build
+Date: Sun, 08 Jun 2025 21:32:55 +0000
+Message-ID: <415119.patch.db7b5f2b6470@nixpkgs.nixlore.dev>
 In-Reply-To: <415119@nixpkgs.nixlore.dev>
 References: <415119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415119/commits/4fe48a575887e0a00f3c3f70d38d8b5524a94989
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415119/commits/db7b5f2b6470c564602c9737033688bd7e0f06e8
 X-GitHub-Login: petrzjunior
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/un/unnethack/package.nix | 42 +++++++++------------------
- 1 file changed, 14 insertions(+), 28 deletions(-)
+ .../un/unnethack/disable-col-check.patch      | 25 +++++++++++++++++++
+ pkgs/by-name/un/unnethack/package.nix         |  6 +++++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/by-name/un/unnethack/disable-col-check.patch
 
+diff --git a/pkgs/by-name/un/unnethack/disable-col-check.patch b/pkgs/by-name/un/unnethack/disable-col-check.patch
+new file mode 100644
+index 000000000000..99ce396c4a72
+--- /dev/null
++++ b/pkgs/by-name/un/unnethack/disable-col-check.patch
+@@ -0,0 +1,25 @@
++diff --git a/configure b/configure
++index 8fca0b9cb..5d9ee20ac 100755
++--- a/configure
+++++ b/configure
++@@ -8239,13 +8239,13 @@ printf '%s\n' "no" >&6; }
++ fi
++ 
++ 
++-if test "$HAVE_COL" != "yes" ; then
++-        if test $host_os != mingw32; then
++-                as_fn_error $? "Couldn't find 'col'" "$LINENO" 5
++-        else
++-                as_fn_error $? "Couldn't find 'col' (install 'util-linux' in Cygwin)" "$LINENO" 5
++-        fi
++-fi
+++#if test "$HAVE_COL" != "yes" ; then
+++#        if test $host_os != mingw32; then
+++#                as_fn_error $? "Couldn't find 'col'" "$LINENO" 5
+++#        else
+++#                as_fn_error $? "Couldn't find 'col' (install 'util-linux' in Cygwin)" "$LINENO" 5
+++#        fi
+++#fi
++ 
++ if test $host_os != mingw32; then
++     { printf '%s\n' "$as_me:${as_lineno-$LINENO}: checking for pseudo random number device" >&5
 diff --git a/pkgs/by-name/un/unnethack/package.nix b/pkgs/by-name/un/unnethack/package.nix
-index ec6637926b84..d4462e8c0d19 100644
+index d4462e8c0d19..cb24d0e987b3 100644
 --- a/pkgs/by-name/un/unnethack/package.nix
 +++ b/pkgs/by-name/un/unnethack/package.nix
-@@ -2,26 +2,29 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
--  fetchpatch,
-   util-linux,
-   ncurses,
-   flex,
-   bison,
-+  lua5_4,
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation {
-   pname = "unnethack";
--  version = "5.3.2";
-+  version = "6.0.14";
- 
-   src = fetchFromGitHub {
--    name = "UnNetHack";
-     owner = "UnNetHack";
-     repo = "UnNetHack";
--    rev = version;
--    sha256 = "1rg0mqyplgn3dfh3wz09a600qxk7aidqw4d84kyiincljvhyb7ps";
-+    # releases are not tagged
-+    rev = "c8c1a467bb114fc7cb9967d20ebf389e11e1e7fd";
-+    hash = "sha256-45sybOM2zCPCCuHGZ5sEeJzkgcwvi3MhgOC1v1kRwWg=";
+@@ -21,6 +21,12 @@ stdenv.mkDerivation {
+     hash = "sha256-45sybOM2zCPCCuHGZ5sEeJzkgcwvi3MhgOC1v1kRwWg=";
    };
  
--  buildInputs = [ ncurses ];
-+  buildInputs = [
-+    ncurses
-+    lua5_4
++  patches = [
++    # util-linux does not contains "col" binary on Darwin. Only needed for documentation build.
++    # https://github.com/util-linux/util-linux/commit/8886d84e25a457702b45194d69a47313f76dc6bc
++    ./disable-col-check.patch
 +  ];
- 
-   nativeBuildInputs = [
-     util-linux
-@@ -38,25 +41,8 @@ stdenv.mkDerivation rec {
-   ];
- 
-   makeFlags = [ "GAMEPERM=744" ];
--  patches = [
--    # fix regression with bison, merged in master
--    (fetchpatch {
--      name = "fix-bison.patch";
--      url = "https://github.com/UnNetHack/UnNetHack/commit/04f0a3a850a94eb8837ddcef31303968240d1c31.patch";
--      sha256 = "1zblbwqqz9nx16k6n31wi2hdvz775lvzmkjblmrx18nbm4ylj0n9";
--    })
--  ];
--
--  # Fails at startup due to off-by-one:
--  #   https://github.com/NixOS/nixpkgs/issues/292113#issuecomment-1969989058
--  # TODO: drop it once 6.x branch releases.
--  hardeningDisable = [ "fortify3" ];
- 
--  # Fails the build occasionally due to missing build depends:
--  #   ./../sys/unix/unixmain.c:9:10: fatal error: date.h: No such file or directory
--  # TODO: remove once upstream issue is fixed:
--  #   https://github.com/UnNetHack/UnNetHack/issues/56
--  enableParallelBuilding = false;
-+  enableParallelBuilding = true;
- 
-   postInstall = ''
-     cp -r /tmp/unnethack $out/share/unnethack/profile
-@@ -81,12 +67,12 @@ stdenv.mkDerivation rec {
-     chmod +x $out/bin/unnethack
-   '';
- 
--  meta = with lib; {
-+  meta = {
-     description = "Fork of NetHack";
-     mainProgram = "unnethack";
-     homepage = "https://unnethack.wordpress.com/";
-     license = "nethack";
--    platforms = platforms.all;
--    maintainers = with maintainers; [ abbradar ];
-+    platforms = lib.platforms.all;
-+    maintainers = with lib.maintainers; [ abbradar ];
-   };
- }
++
+   buildInputs = [
+     ncurses
+     lua5_4

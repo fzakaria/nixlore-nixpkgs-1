@@ -1,352 +1,46 @@
-From: "Moraxyc" <i@qaq.li>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] command-not-found: migrate to pkgs/by-name
-Date: Sun, 08 Jun 2025 17:08:21 +0000
-Message-ID: <415070.patch.c5111a0be207@nixpkgs.nixlore.dev>
-In-Reply-To: <415070@nixpkgs.nixlore.dev>
-References: <415070@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] gtkd: clean-up and 3.10.0 -> 3.11.0, tilix: fix build
+Date: Sun, 08 Jun 2025 17:09:59 +0000
+Message-ID: <415071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415070/commits/c5111a0be2074450472d946c44b1bdd234299ad5
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415071
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Migrated command-not-found to pkgs/by-name
-- Introduced the `programs.command-not-found.package` option
-  to allow users to override the default package
----
- .../command-not-found/command-not-found.nix   | 46 ++++-----
- .../command-not-found/command-not-found.pl    | 95 -------------------
- .../co/command-not-found/command-not-found.pl | 95 +++++++++++++++++++
- pkgs/by-name/co/command-not-found/package.nix | 29 ++++++
- 4 files changed, 144 insertions(+), 121 deletions(-)
- delete mode 100644 nixos/modules/programs/command-not-found/command-not-found.pl
- create mode 100644 pkgs/by-name/co/command-not-found/command-not-found.pl
- create mode 100644 pkgs/by-name/co/command-not-found/package.nix
+## Things done
 
-diff --git a/nixos/modules/programs/command-not-found/command-not-found.nix b/nixos/modules/programs/command-not-found/command-not-found.nix
-index 40ee958a0a49..b2464280073c 100644
---- a/nixos/modules/programs/command-not-found/command-not-found.nix
-+++ b/nixos/modules/programs/command-not-found/command-not-found.nix
-@@ -12,23 +12,18 @@
- 
- let
-   cfg = config.programs.command-not-found;
--  commandNotFound = pkgs.replaceVarsWith {
--    name = "command-not-found";
--    dir = "bin";
--    src = ./command-not-found.pl;
--    isExecutable = true;
--    replacements = {
--      inherit (cfg) dbPath;
--      perl = pkgs.perl.withPackages (p: [
--        p.DBDSQLite
--        p.StringShellQuote
--      ]);
--    };
--  };
--
- in
--
- {
-+  imports = [
-+    (lib.mkRemovedOptionModule
-+      [
-+        "programs"
-+        "command-not-found"
-+        "dbPath"
-+      ]
-+      "Use programs.command-not-found.package = pkgs.command-not-found.override { dbPath = \"\"; } instead."
-+    )
-+  ];
-   options.programs.command-not-found = {
- 
-     enable = lib.mkOption {
-@@ -46,39 +41,38 @@ in
-       '';
-     };
- 
--    dbPath = lib.mkOption {
--      default = "/nix/var/nix/profiles/per-user/root/channels/nixos/programs.sqlite";
--      description = ''
--        Absolute path to programs.sqlite.
-+    package = lib.mkPackageOption pkgs "command-not-found" {
-+      extraDescription = ''
-+        To specify a custom `programs.sqlite` file, you can override the package as follows:
-+
-+        package = pkgs.command-not-found.override { dbPath = "/absolute/path/to/programs.sqlite"; };
- 
--        By default this file will be provided by your channel
--        (nixexprs.tar.xz).
-+        By default, this file is provided by your channel via `nixexprs.tar.xz`.
-       '';
--      type = lib.types.path;
-     };
-   };
- 
-   config = lib.mkIf cfg.enable {
-     programs.bash.interactiveShellInit = ''
-       command_not_found_handle() {
--        '${commandNotFound}/bin/command-not-found' "$@"
-+        '${lib.getExe cfg.package}' "$@"
-       }
-     '';
- 
-     programs.zsh.interactiveShellInit = ''
-       command_not_found_handler() {
--        '${commandNotFound}/bin/command-not-found' "$@"
-+        '${lib.getExe cfg.package}' "$@"
-       }
-     '';
- 
-     # NOTE: Fish by itself checks for nixos command-not-found, let's instead makes it explicit.
-     programs.fish.interactiveShellInit = ''
-       function fish_command_not_found
--         "${commandNotFound}/bin/command-not-found" $argv
-+         "${lib.getExe cfg.package}" $argv
-       end
-     '';
- 
--    environment.systemPackages = [ commandNotFound ];
-+    environment.systemPackages = [ cfg.package ];
-   };
- 
- }
-diff --git a/nixos/modules/programs/command-not-found/command-not-found.pl b/nixos/modules/programs/command-not-found/command-not-found.pl
-deleted file mode 100644
-index 64f0f1a49877..000000000000
---- a/nixos/modules/programs/command-not-found/command-not-found.pl
-+++ /dev/null
-@@ -1,95 +0,0 @@
--#! @perl@/bin/perl -w
--
--use strict;
--use DBI;
--use DBD::SQLite;
--use String::ShellQuote;
--use Config;
--
--my $program = $ARGV[0];
--
--my $dbPath = "@dbPath@";
--
--if (! -e $dbPath) {
--    print STDERR "$program: command not found\n";
--    print STDERR "\n";
--    print STDERR "command-not-found: Missing package database\n";
--    print STDERR "command-not-found is a tool for searching for missing packages.\n";
--    print STDERR "No database was found, this likely means the database hasn't been generated yet.\n";
--    print STDERR "This tool requires nix-channels to generate the database for the `nixos` channel.\n";
--    print STDERR "\n";
--    print STDERR "If you are using nix-channels you can run:\n";
--    print STDERR "    sudo nix-channels --update\n";
--    print STDERR "\n";
--    print STDERR "If you are using flakes, see nix-index and nix-index-database.\n";
--    print STDERR "\n";
--    print STDERR "If you would like to disable this message you can set:\n";
--    print STDERR "    programs.command-not-found.enable = false;\n";
--    exit 127;
--}
--
--my $dbh = DBI->connect("dbi:SQLite:dbname=$dbPath", "", "")
--    or die "cannot open database `$dbPath'";
--$dbh->{RaiseError} = 0;
--$dbh->{PrintError} = 0;
--
--my $system = $ENV{"NIX_SYSTEM"} // $Config{myarchname};
--
--my $res = $dbh->selectall_arrayref(
--    "select package from Programs where system = ? and name = ?",
--    { Slice => {} }, $system, $program);
--
--my $len = !defined $res ? 0 : scalar @$res;
--
--if ($len == 0) {
--    print STDERR "$program: command not found\n";
--} elsif ($len == 1) {
--    my $package = @$res[0]->{package};
--    if ($ENV{"NIX_AUTO_RUN"} // "") {
--        if ($ENV{"NIX_AUTO_RUN_INTERACTIVE"} // "") {
--            while (1) {
--                print STDERR "'$program' from package '$package' will be run, confirm? [yn]: ";
--                chomp(my $comfirm = <STDIN>);
--                if (lc $comfirm eq "n") {
--                    exit 0;
--                } elsif (lc $comfirm eq "y") {
--                    last;
--                }
--            }
--        }
--        exec("nix-shell", "-p", $package, "--run", shell_quote("exec", @ARGV));
--    } else {
--        print STDERR <<EOF;
--The program '$program' is not in your PATH. You can make it available in an
--ephemeral shell by typing:
--  nix-shell -p $package
--EOF
--    }
--} else {
--    if ($ENV{"NIX_AUTO_RUN"} // "") {
--        print STDERR "Select a package that provides '$program':\n";
--        for my $i (0 .. $len - 1) {
--            print STDERR "  [", $i + 1, "]: @$res[$i]->{package}\n";
--        }
--        my $choice = 0;
--        while (1) { # exec will break this loop
--            no warnings "numeric";
--            print STDERR "Your choice [1-${len}]: ";
--            # 0 can be invalid user input like non-number string
--            # so we start from 1
--            $choice = <STDIN> + 0;
--            if (1 <= $choice && $choice <= $len) {
--                exec("nix-shell", "-p", @$res[$choice - 1]->{package},
--                    "--run", shell_quote("exec", @ARGV));
--            }
--        }
--    } else {
--        print STDERR <<EOF;
--The program '$program' is not in your PATH. It is provided by several packages.
--You can make it available in an ephemeral shell by typing one of the following:
--EOF
--        print STDERR "  nix-shell -p $_->{package}\n" foreach @$res;
--    }
--}
--
--exit 127;
-diff --git a/pkgs/by-name/co/command-not-found/command-not-found.pl b/pkgs/by-name/co/command-not-found/command-not-found.pl
-new file mode 100644
-index 000000000000..64f0f1a49877
---- /dev/null
-+++ b/pkgs/by-name/co/command-not-found/command-not-found.pl
-@@ -0,0 +1,95 @@
-+#! @perl@/bin/perl -w
-+
-+use strict;
-+use DBI;
-+use DBD::SQLite;
-+use String::ShellQuote;
-+use Config;
-+
-+my $program = $ARGV[0];
-+
-+my $dbPath = "@dbPath@";
-+
-+if (! -e $dbPath) {
-+    print STDERR "$program: command not found\n";
-+    print STDERR "\n";
-+    print STDERR "command-not-found: Missing package database\n";
-+    print STDERR "command-not-found is a tool for searching for missing packages.\n";
-+    print STDERR "No database was found, this likely means the database hasn't been generated yet.\n";
-+    print STDERR "This tool requires nix-channels to generate the database for the `nixos` channel.\n";
-+    print STDERR "\n";
-+    print STDERR "If you are using nix-channels you can run:\n";
-+    print STDERR "    sudo nix-channels --update\n";
-+    print STDERR "\n";
-+    print STDERR "If you are using flakes, see nix-index and nix-index-database.\n";
-+    print STDERR "\n";
-+    print STDERR "If you would like to disable this message you can set:\n";
-+    print STDERR "    programs.command-not-found.enable = false;\n";
-+    exit 127;
-+}
-+
-+my $dbh = DBI->connect("dbi:SQLite:dbname=$dbPath", "", "")
-+    or die "cannot open database `$dbPath'";
-+$dbh->{RaiseError} = 0;
-+$dbh->{PrintError} = 0;
-+
-+my $system = $ENV{"NIX_SYSTEM"} // $Config{myarchname};
-+
-+my $res = $dbh->selectall_arrayref(
-+    "select package from Programs where system = ? and name = ?",
-+    { Slice => {} }, $system, $program);
-+
-+my $len = !defined $res ? 0 : scalar @$res;
-+
-+if ($len == 0) {
-+    print STDERR "$program: command not found\n";
-+} elsif ($len == 1) {
-+    my $package = @$res[0]->{package};
-+    if ($ENV{"NIX_AUTO_RUN"} // "") {
-+        if ($ENV{"NIX_AUTO_RUN_INTERACTIVE"} // "") {
-+            while (1) {
-+                print STDERR "'$program' from package '$package' will be run, confirm? [yn]: ";
-+                chomp(my $comfirm = <STDIN>);
-+                if (lc $comfirm eq "n") {
-+                    exit 0;
-+                } elsif (lc $comfirm eq "y") {
-+                    last;
-+                }
-+            }
-+        }
-+        exec("nix-shell", "-p", $package, "--run", shell_quote("exec", @ARGV));
-+    } else {
-+        print STDERR <<EOF;
-+The program '$program' is not in your PATH. You can make it available in an
-+ephemeral shell by typing:
-+  nix-shell -p $package
-+EOF
-+    }
-+} else {
-+    if ($ENV{"NIX_AUTO_RUN"} // "") {
-+        print STDERR "Select a package that provides '$program':\n";
-+        for my $i (0 .. $len - 1) {
-+            print STDERR "  [", $i + 1, "]: @$res[$i]->{package}\n";
-+        }
-+        my $choice = 0;
-+        while (1) { # exec will break this loop
-+            no warnings "numeric";
-+            print STDERR "Your choice [1-${len}]: ";
-+            # 0 can be invalid user input like non-number string
-+            # so we start from 1
-+            $choice = <STDIN> + 0;
-+            if (1 <= $choice && $choice <= $len) {
-+                exec("nix-shell", "-p", @$res[$choice - 1]->{package},
-+                    "--run", shell_quote("exec", @ARGV));
-+            }
-+        }
-+    } else {
-+        print STDERR <<EOF;
-+The program '$program' is not in your PATH. It is provided by several packages.
-+You can make it available in an ephemeral shell by typing one of the following:
-+EOF
-+        print STDERR "  nix-shell -p $_->{package}\n" foreach @$res;
-+    }
-+}
-+
-+exit 127;
-diff --git a/pkgs/by-name/co/command-not-found/package.nix b/pkgs/by-name/co/command-not-found/package.nix
-new file mode 100644
-index 000000000000..105af6176b65
---- /dev/null
-+++ b/pkgs/by-name/co/command-not-found/package.nix
-@@ -0,0 +1,29 @@
-+{
-+  replaceVarsWith,
-+  perl,
-+  dbPath ? "/nix/var/nix/profiles/per-user/root/channels/nixos/programs.sqlite",
-+}:
-+replaceVarsWith {
-+  name = "command-not-found";
-+  dir = "bin";
-+
-+  src = ./command-not-found.pl;
-+  isExecutable = true;
-+
-+  replacements = {
-+    inherit dbPath;
-+    perl = perl.withPackages (p: [
-+      p.DBDSQLite
-+      p.StringShellQuote
-+    ]);
-+  };
-+
-+  passthru = {
-+    inherit dbPath;
-+  };
-+
-+  meta = {
-+    description = "Provides package suggestions when a command is not found";
-+    mainProgram = "command-not-found";
-+  };
-+}
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/415071
+base-commit: 2ac2ae76dfd241b7c2e212c6200268e9f8237b63

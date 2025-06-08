@@ -1,58 +1,68 @@
-From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/lib/testing: fix network module
-Date: Sun, 08 Jun 2025 08:49:32 +0000
-Message-ID: <414953.patch.35fb55d21b14@nixpkgs.nixlore.dev>
-In-Reply-To: <414953@nixpkgs.nixlore.dev>
-References: <414953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.timescaledb-apache: 2.20.1 -> 2.20.2
+Date: Sun, 08 Jun 2025 08:51:54 +0000
+Message-ID: <414867.c2953775741@nixpkgs.nixlore.dev>
+In-Reply-To: <414867@nixpkgs.nixlore.dev>
+References: <414867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414953/commits/35fb55d21b14456e25e677be57ca99d6ae031acf
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414867#issuecomment-2953775741
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes acme tests.
+## `nixpkgs-review` result
 
-Signed-off-by: John Titor <50095635+JohnRTitor@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 414867`
+Commit: `b6286021a21e42d213d29feba713ebbbe86910c9`
+
 ---
- nixos/lib/testing/network.nix | 15 +++++++++------
- 1 file changed, 9 insertions(+), 6 deletions(-)
+### `x86_64-linux`
 
-diff --git a/nixos/lib/testing/network.nix b/nixos/lib/testing/network.nix
-index 2a188e480ecb..ce019bf27b4d 100644
---- a/nixos/lib/testing/network.nix
-+++ b/nixos/lib/testing/network.nix
-@@ -13,6 +13,7 @@ let
-     nameValuePair
-     optionalAttrs
-     optionalString
-+    optionals
-     range
-     toLower
-     types
-@@ -95,16 +96,18 @@ let
-           name: config:
-           let
-             hostnames =
--              optionalString (
--                config.networking.domain != null
--              ) "${config.networking.hostName}.${config.networking.domain} "
--              + "${config.networking.hostName}\n";
-+              [
-+                "${config.networking.hostName}"
-+              ]
-+              ++ optionals (config.networking.domain != null) [
-+                "${config.networking.hostName}.${config.networking.domain}"
-+              ];
-           in
-           optionalAttrs (config.networking.primaryIPAddress != "") {
--            "${config.networking.primaryIPAddress}" = [ hostnames ];
-+            "${config.networking.primaryIPAddress}" = hostnames;
-           }
-           // optionalAttrs (config.networking.primaryIPv6Address != "") {
--            "${config.networking.primaryIPv6Address}" = [ hostnames ];
-+            "${config.networking.primaryIPv6Address}" = hostnames;
-           }
-         ) nodes;
- 
+  :white_check_mark: 6 packages built:
+
+- postgresql15Packages.timescaledb
+- postgresql15Packages.timescaledb-apache
+- postgresql16Packages.timescaledb
+- postgresql16Packages.timescaledb-apache
+- postgresqlPackages.timescaledb (postgresql17Packages.timescaledb)
+- postgresqlPackages.timescaledb-apache (postgresql17Packages.timescaledb-apache)
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- postgresql15Packages.timescaledb
+- postgresql15Packages.timescaledb-apache
+- postgresql16Packages.timescaledb
+- postgresql16Packages.timescaledb-apache
+- postgresqlPackages.timescaledb (postgresql17Packages.timescaledb)
+- postgresqlPackages.timescaledb-apache (postgresql17Packages.timescaledb-apache)
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 6 packages built:
+
+- postgresql15Packages.timescaledb
+- postgresql15Packages.timescaledb-apache
+- postgresql16Packages.timescaledb
+- postgresql16Packages.timescaledb-apache
+- postgresqlPackages.timescaledb (postgresql17Packages.timescaledb)
+- postgresqlPackages.timescaledb-apache (postgresql17Packages.timescaledb-apache)
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 6 packages built:
+
+- postgresql15Packages.timescaledb
+- postgresql15Packages.timescaledb-apache
+- postgresql16Packages.timescaledb
+- postgresql16Packages.timescaledb-apache
+- postgresqlPackages.timescaledb (postgresql17Packages.timescaledb)
+- postgresqlPackages.timescaledb-apache (postgresql17Packages.timescaledb-apache)

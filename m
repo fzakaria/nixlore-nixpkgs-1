@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] updatecli: 0.100.0 -> 0.101.0
-Date: Sun, 08 Jun 2025 19:23:27 +0000
-Message-ID: <414836.c2954236179@nixpkgs.nixlore.dev>
-In-Reply-To: <414836@nixpkgs.nixlore.dev>
-References: <414836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.coverage: 7.8.0 -> 7.8.2
+Date: Sun, 08 Jun 2025 19:53:17 +0000
+Message-ID: <414571.closed.1749412397@nixpkgs.nixlore.dev>
+In-Reply-To: <414571@nixpkgs.nixlore.dev>
+References: <414571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414836#issuecomment-2954236179
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414571
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Closed without merging.

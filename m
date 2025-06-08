@@ -1,32 +1,32 @@
 From: "Zitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] libxcursor: refactor and migrate to pkgs/by-name from xorg.libXcursor
-Date: Sun, 08 Jun 2025 15:30:10 +0000
-Message-ID: <415049.patch.aae6be8d50e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] libxrandr: refactor and migrate to pkgs/by-name from xorg.libXrandr
+Date: Sun, 08 Jun 2025 15:30:11 +0000
+Message-ID: <415049.patch.21144d55a93d@nixpkgs.nixlore.dev>
 In-Reply-To: <415049@nixpkgs.nixlore.dev>
 References: <415049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415049/commits/aae6be8d50e058c9344b6c66129f25534f16d6a1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415049/commits/21144d55a93da9e66b3151b9136b5b8742f72386
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libxcursor/package.nix        | 58 +++++++++++++++++++
- pkgs/servers/x11/xorg/default.nix             | 42 +-------------
+ pkgs/by-name/li/libxrandr/package.nix         | 64 +++++++++++++++++++
+ pkgs/servers/x11/xorg/default.nix             | 42 +-----------
  .../x11/xorg/generate-expr-from-tarballs.pl   |  3 +
- pkgs/servers/x11/xorg/overrides.nix           |  7 ---
+ pkgs/servers/x11/xorg/overrides.nix           |  9 ---
  pkgs/servers/x11/xorg/tarballs.list           |  1 -
- 5 files changed, 63 insertions(+), 48 deletions(-)
- create mode 100644 pkgs/by-name/li/libxcursor/package.nix
+ 5 files changed, 69 insertions(+), 50 deletions(-)
+ create mode 100644 pkgs/by-name/li/libxrandr/package.nix
 
-diff --git a/pkgs/by-name/li/libxcursor/package.nix b/pkgs/by-name/li/libxcursor/package.nix
+diff --git a/pkgs/by-name/li/libxrandr/package.nix b/pkgs/by-name/li/libxrandr/package.nix
 new file mode 100644
-index 000000000000..0a7cbcbfe3a5
+index 000000000000..93a575ce705b
 --- /dev/null
-+++ b/pkgs/by-name/li/libxcursor/package.nix
-@@ -0,0 +1,58 @@
++++ b/pkgs/by-name/li/libxrandr/package.nix
+@@ -0,0 +1,64 @@
 +{
 +  lib,
 +  stdenv,
@@ -34,14 +34,14 @@ index 000000000000..0a7cbcbfe3a5
 +  pkg-config,
 +  xorgproto,
 +  libx11,
-+  libxfixes,
++  libxext,
 +  libxrender,
 +  writeScript,
 +  testers,
 +}:
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "libxcursor";
-+  version = "1.2.3";
++  pname = "libxrandr";
++  version = "1.5.4";
 +
 +  outputs = [
 +    "out"
@@ -49,8 +49,8 @@ index 000000000000..0a7cbcbfe3a5
 +  ];
 +
 +  src = fetchurl {
-+    url = "mirror://xorg/individual/lib/libXcursor-${finalAttrs.version}.tar.xz";
-+    hash = "sha256-/elALdTP552nHi2Wu5gK/F5v9Pin10wVnhlmr7KywsA=";
++    url = "mirror://xorg/individual/lib/libXrandr-${finalAttrs.version}.tar.xz";
++    hash = "sha256-GtWwZTdfSoWRWqYGEcxkB8BgSSohTX+dryFL51LDtNM=";
 +  };
 +
 +  strictDeps = true;
@@ -60,15 +60,21 @@ index 000000000000..0a7cbcbfe3a5
 +  buildInputs = [
 +    xorgproto
 +    libx11
-+    libxfixes
++    libxext
 +    libxrender
 +  ];
++
++  propagatedBuildInputs = [ libxrender ];
++
++  configureFlags = lib.optional (
++    stdenv.hostPlatform != stdenv.buildPlatform
++  ) "--enable-malloc0returnsnull";
 +
 +  passthru = {
 +    updateScript = writeScript "update-${finalAttrs.pname}" ''
 +      #!/usr/bin/env nix-shell
 +      #!nix-shell -i bash -p common-updater-scripts
-+      version="$(list-directory-versions --pname libXcursor \
++      version="$(list-directory-versions --pname libXrandr \
 +        --url https://xorg.freedesktop.org/releases/individual/lib/ \
 +        | sort -V | tail -n1)"
 +      update-source-version ${finalAttrs.pname} "$version"
@@ -77,57 +83,57 @@ index 000000000000..0a7cbcbfe3a5
 +  };
 +
 +  meta = {
-+    description = "X11 Cursor management library";
-+    homepage = "https://gitlab.freedesktop.org/xorg/lib/libxcursor";
++    description = "Xlib Resize, Rotate and Reflection (RandR) extension library";
++    homepage = "https://gitlab.freedesktop.org/xorg/lib/libxrandr";
 +    license = lib.licenses.hpndSellVariant;
 +    maintainers = [ ];
-+    pkgConfigModules = [ "xcursor" ];
++    pkgConfigModules = [ "xrandr" ];
 +    platforms = lib.platforms.unix;
 +  };
 +})
 diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
-index 39b840db9307..348d0c7a4db5 100644
+index 348d0c7a4db5..b5062bf24e0f 100644
 --- a/pkgs/servers/x11/xorg/default.nix
 +++ b/pkgs/servers/x11/xorg/default.nix
-@@ -12,6 +12,7 @@
-   libxau,
-   libxcb,
-   libxcvt,
-+  libxcursor,
+@@ -16,6 +16,7 @@
    libxdmcp,
    libxext,
    libxfixes,
-@@ -56,6 +57,7 @@ self: with self; {
-   libpthreadstubs = libpthread-stubs;
-   libX11 = libx11;
-   libXau = libxau;
-+  libXcursor = libxcursor;
++  libxrandr,
+   libxrender,
+   libxv,
+   lndir,
+@@ -61,6 +62,7 @@ self: with self; {
    libXdmcp = libxdmcp;
    libXext = libxext;
    libXfixes = libxfixes;
-@@ -2088,46 +2090,6 @@ self: with self; {
++  libXrandr = libxrandr;
+   libXrender = libxrender;
+   libXv = libxv;
+   utilmacros = util-macros;
+@@ -2501,46 +2503,6 @@ self: with self; {
      })
    ) { };
  
 -  # THIS IS A GENERATED FILE.  DO NOT EDIT!
--  libXcursor = callPackage (
+-  libXrandr = callPackage (
 -    {
 -      stdenv,
 -      pkg-config,
 -      fetchurl,
 -      xorgproto,
 -      libX11,
--      libXfixes,
+-      libXext,
 -      libXrender,
 -      testers,
 -    }:
 -    stdenv.mkDerivation (finalAttrs: {
--      pname = "libXcursor";
--      version = "1.2.3";
+-      pname = "libXrandr";
+-      version = "1.5.4";
 -      builder = ./builder.sh;
 -      src = fetchurl {
--        url = "mirror://xorg/individual/lib/libXcursor-1.2.3.tar.xz";
--        sha256 = "1h62narayrhrkqalrmx7z3s6yppw1acbp5id3skrvrygshnl1sgx";
+-        url = "mirror://xorg/individual/lib/libXrandr-1.5.4.tar.xz";
+-        sha256 = "1lxlqd9ffjr1myfpyk91594n1h07ck6121m6ba8qajjz6xjv1m8s";
 -      };
 -      hardeningDisable = [
 -        "bindnow"
@@ -138,75 +144,77 @@ index 39b840db9307..348d0c7a4db5 100644
 -      buildInputs = [
 -        xorgproto
 -        libX11
--        libXfixes
+-        libXext
 -        libXrender
 -      ];
 -      passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
 -      meta = {
--        pkgConfigModules = [ "xcursor" ];
+-        pkgConfigModules = [ "xrandr" ];
 -        platforms = lib.platforms.unix;
 -      };
 -    })
 -  ) { };
 -
    # THIS IS A GENERATED FILE.  DO NOT EDIT!
-   libXdamage = callPackage (
+   libXres = callPackage (
      {
 diff --git a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-index 073baffba74b..58e4a71397dc 100755
+index 58e4a71397dc..3a85296e2596 100755
 --- a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
 +++ b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-@@ -44,6 +44,7 @@ $pcMap{"x11-xcb"} = "libX11";
- $pcMap{"xau"} = "libXau";
- $pcMap{"xbitmaps"} = "xbitmaps";
- $pcMap{"xcb-proto"} = "xcbproto";
-+$pcMap{"xcursor"} = "libXcursor";
+@@ -48,6 +48,7 @@ $pcMap{"xcursor"} = "libXcursor";
  $pcMap{"xdmcp"} = "libXdmcp";
  $pcMap{"xext"} = "libXext";
  $pcMap{"xfixes"} = "libXfixes";
-@@ -300,6 +301,7 @@ print OUT <<EOF;
-   libxau,
-   libxcb,
-   libxcvt,
-+  libxcursor,
++$pcMap{"xrandr"} = "libXrandr";
+ $pcMap{"xrender"} = "libXrender";
+ $pcMap{"xtrans"} = "xtrans";
+ $pcMap{"xv"} = "libXv";
+@@ -305,6 +306,7 @@ print OUT <<EOF;
    libxdmcp,
    libxext,
    libxfixes,
-@@ -344,6 +346,7 @@ self: with self; {
-   libpthreadstubs = libpthread-stubs;
-   libX11 = libx11;
-   libXau = libxau;
-+  libXcursor = libxcursor;
++  libxrandr,
+   libxrender,
+   libxv,
+   lndir,
+@@ -350,6 +352,7 @@ self: with self; {
    libXdmcp = libxdmcp;
    libXext = libxext;
    libXfixes = libxfixes;
++  libXrandr = libxrandr;
+   libXrender = libxrender;
+   libXv = libxv;
+   utilmacros = util-macros;
 diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
-index e9ec5564ab43..84d19d1caeb2 100644
+index 84d19d1caeb2..78614285a41c 100644
 --- a/pkgs/servers/x11/xorg/overrides.nix
 +++ b/pkgs/servers/x11/xorg/overrides.nix
-@@ -281,13 +281,6 @@ self: super:
-     propagatedBuildInputs = attrs.propagatedBuildInputs or [ ] ++ [ xorg.libXmu ];
+@@ -344,15 +344,6 @@ self: super:
+     buildFlags = [ "BITMAP_DEFINES='-DBITMAPDIR=\"/no-such-path\"'" ];
    });
  
--  libXcursor = super.libXcursor.overrideAttrs (attrs: {
+-  libXrandr = super.libXrandr.overrideAttrs (attrs: {
 -    outputs = [
 -      "out"
 -      "dev"
 -    ];
+-    configureFlags = attrs.configureFlags or [ ] ++ malloc0ReturnsNullCrossFlag;
+-    propagatedBuildInputs = attrs.propagatedBuildInputs or [ ] ++ [ xorg.libXrender ];
 -  });
 -
-   libXdamage = super.libXdamage.overrideAttrs (attrs: {
+   libSM = super.libSM.overrideAttrs (attrs: {
      outputs = [
        "out"
 diff --git a/pkgs/servers/x11/xorg/tarballs.list b/pkgs/servers/x11/xorg/tarballs.list
-index 21a9f8f57b1b..4eca06e71905 100644
+index 4eca06e71905..6a88c77a930d 100644
 --- a/pkgs/servers/x11/xorg/tarballs.list
 +++ b/pkgs/servers/x11/xorg/tarballs.list
-@@ -163,7 +163,6 @@ mirror://xorg/individual/lib/libSM-1.2.6.tar.xz
- mirror://xorg/individual/lib/libWindowsWM-1.0.1.tar.bz2
- mirror://xorg/individual/lib/libXaw-1.0.16.tar.xz
- mirror://xorg/individual/lib/libXcomposite-0.4.6.tar.xz
--mirror://xorg/individual/lib/libXcursor-1.2.3.tar.xz
- mirror://xorg/individual/lib/libXdamage-1.1.6.tar.xz
- mirror://xorg/individual/lib/libXfont-1.5.4.tar.bz2
- mirror://xorg/individual/lib/libXfont2-2.0.7.tar.xz
+@@ -174,7 +174,6 @@ mirror://xorg/individual/lib/libXmu-1.2.1.tar.xz
+ mirror://xorg/individual/lib/libXp-1.0.4.tar.xz
+ mirror://xorg/individual/lib/libXpm-3.5.17.tar.xz
+ mirror://xorg/individual/lib/libXpresent-1.0.1.tar.xz
+-mirror://xorg/individual/lib/libXrandr-1.5.4.tar.xz
+ mirror://xorg/individual/lib/libXres-1.2.2.tar.xz
+ mirror://xorg/individual/lib/libXScrnSaver-1.2.4.tar.xz
+ mirror://xorg/individual/lib/libxshmfence-1.3.3.tar.xz

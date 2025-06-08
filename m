@@ -1,15 +1,17 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "jcumming" <jcumming@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.huggingface-hub: 0.31.4 -> 0.32.3
-Date: Sun, 08 Jun 2025 14:16:33 +0000
-Message-ID: <413250.merged.1749392193@nixpkgs.nixlore.dev>
-In-Reply-To: <413250@nixpkgs.nixlore.dev>
-References: <413250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] openttd: clean up derivation, fix cross-compilation
+Date: Sun, 08 Jun 2025 17:51:57 +0000
+Message-ID: <413072.r2908592534@nixpkgs.nixlore.dev>
+In-Reply-To: <413072@nixpkgs.nixlore.dev>
+References: <413072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413250
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413072#pullrequestreview-2908592534
+X-GitHub-Login: jcumming
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1e1162daa39e21df69d460a48465abf948f0c5f7.
+Approved.
+
+Reviewed-by: jcumming <jcumming@users.noreply.github.com>

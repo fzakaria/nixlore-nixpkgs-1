@@ -1,27 +1,15 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] rofi-{emoji,rbw}: move to pkgs/by-name, update and remove some antipatterns
-Date: Sun, 08 Jun 2025 18:14:58 +0000
-Message-ID: <410737.rc2134789793@nixpkgs.nixlore.dev>
-In-Reply-To: <410737.rc2133757022@nixpkgs.nixlore.dev>
-References: <410737@nixpkgs.nixlore.dev> <410737.rc2133757022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.aiohttp: 3.11.18 -> 3.12.10
+Date: Sun, 08 Jun 2025 18:21:49 +0000
+Message-ID: <410940.c2954211975@nixpkgs.nixlore.dev>
+In-Reply-To: <410940@nixpkgs.nixlore.dev>
+References: <410940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410737#discussion_r2134789793
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410940#issuecomment-2954211975
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ro/rofi-emoji-wayland/package.nix b/pkgs/by-name/ro/rofi-emoji-wayland/package.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +  wl-clipboard,
-> +  wtype,
-> +}:
-> +
-> +(rofi-emoji.override {
-> +  rofi-unwrapped = rofi-wayland-unwrapped;
-> +  xclip = wl-clipboard;
-> +  xdotool = wtype;
-
-Yup, just checked out v4 on X11, works flawlessly
+We can land this in the current staging-next, since that was restarted earlier today.

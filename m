@@ -1,19 +1,50 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust-analyzer-unwrapped: 2025-05-12 -> 2025-06-02
+Subject: [PATCH 1/1] python312Packages.numpy: 2.2.6 -> 2.3.0
 Date: Sun, 08 Jun 2025 10:38:55 +0000
-Message-ID: <414947.r2908366161@nixpkgs.nixlore.dev>
-In-Reply-To: <414947@nixpkgs.nixlore.dev>
-References: <414947@nixpkgs.nixlore.dev>
+Message-ID: <414977.patch.12eec2b53da8@nixpkgs.nixlore.dev>
+In-Reply-To: <414977@nixpkgs.nixlore.dev>
+References: <414977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414947#pullrequestreview-2908366161
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414977/commits/12eec2b53da8d36ec6b2194b7172d118c05f8fa9
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changelog: https://github.com/numpy/numpy/releases/tag/v2.3.0
+---
+ pkgs/development/python-modules/numpy/2.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-Changes LGTM. Tested with neovim/coc.nvim and vscodium.
-
-Reviewed-by: oxalica <oxalica@users.noreply.github.com>
+diff --git a/pkgs/development/python-modules/numpy/2.nix b/pkgs/development/python-modules/numpy/2.nix
+index e2326dd23642..e0856c05ca5c 100644
+--- a/pkgs/development/python-modules/numpy/2.nix
++++ b/pkgs/development/python-modules/numpy/2.nix
+@@ -59,7 +59,7 @@ let
+ in
+ buildPythonPackage rec {
+   pname = "numpy";
+-  version = "2.2.6";
++  version = "2.3.0";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.10";
+@@ -67,7 +67,7 @@ buildPythonPackage rec {
+   src = fetchPypi {
+     inherit pname version;
+     extension = "tar.gz";
+-    hash = "sha256-4pVU4r71SpCqXMB9ps6VWsy4PyGrXeAaYshHiJeyZP0=";
++    hash = "sha256-WB+H+enp2yy6IUFADhYOndZE7iSHiNb5BjbuuP2SYKY=";
+   };
+ 
+   patches = lib.optionals python.hasDistutilsCxxPatch [
+@@ -122,6 +122,8 @@ buildPythonPackage rec {
+ 
+   preCheck = ''
+     pushd $out
++    # For numpy-config executable to be available during tests
++    export PATH=$PATH:$out/bin
+   '';
+ 
+   postCheck = ''

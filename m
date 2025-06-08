@@ -1,19 +1,15 @@
-From: "evolutics" <evolutics@users.noreply.github.com>
+From: "andrew-field" <andrew-field@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages.prettier-plugin-toml: drop
-Date: Sat, 07 Jun 2025 13:41:29 +0000
-Message-ID: <392478.c2952501703@nixpkgs.nixlore.dev>
-In-Reply-To: <392478@nixpkgs.nixlore.dev>
-References: <392478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] alterware-launcher: init at 0.11.2
+Date: Sun, 08 Jun 2025 08:51:34 +0000
+Message-ID: <392449.c2953775629@nixpkgs.nixlore.dev>
+In-Reply-To: <392449@nixpkgs.nixlore.dev>
+References: <392449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392478#issuecomment-2952501703
-X-GitHub-Login: evolutics
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392449#issuecomment-2953775629
+X-GitHub-Login: andrew-field
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If anyone is looking for an alternative and isn't tied to Prettier, then [Taplo](https://taplo.tamasfe.dev/) might be worth a try.
-
-Taplo is included in Nixpkgs. It can be used directly with `taplo fmt` or indirectly via [`treefmt-nix`](https://github.com/numtide/treefmt-nix).
-
-Under the hood, `prettier-plugin-toml` uses Taplo anyway, so this shouldn't change the TOML code formatting.
+@prophetarmed @awwpotato Thank you very much for your reviews. Do you know how I could get this merged? Thanks

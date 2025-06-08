@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jbang: 0.126.1 -> 0.126.2
-Date: Sun, 08 Jun 2025 14:50:56 +0000
-Message-ID: <414741.merged.1749394256@nixpkgs.nixlore.dev>
-In-Reply-To: <414741@nixpkgs.nixlore.dev>
-References: <414741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teapot: refactor package definitions
+Date: Sun, 08 Jun 2025 14:51:23 +0000
+Message-ID: <415038.r2908509959@nixpkgs.nixlore.dev>
+In-Reply-To: <415038@nixpkgs.nixlore.dev>
+References: <415038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414741
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415038#pullrequestreview-2908509959
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 75a0c861f3f0b98f2425560d801dc6f0d08f1c94.
+Approved.
+
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>

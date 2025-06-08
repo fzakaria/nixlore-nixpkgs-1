@@ -1,17 +1,32 @@
-From: "jerith666" <jerith666@users.noreply.github.com>
+From: "xokdvium" <xokdvium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cnijfilter_2_80 cause local compilation of gcc13
-Date: Sun, 08 Jun 2025 21:28:03 +0000
-Message-ID: <414958.c2954284075@nixpkgs.nixlore.dev>
-In-Reply-To: <414958@nixpkgs.nixlore.dev>
-References: <414958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] adios2: doCheck with ctestCheckHook
+Date: Sun, 08 Jun 2025 21:30:07 +0000
+Message-ID: <414597.rc2134831647@nixpkgs.nixlore.dev>
+In-Reply-To: <414597.patch.cda68052152b@nixpkgs.nixlore.dev>
+References: <414597@nixpkgs.nixlore.dev> <414597.patch.cda68052152b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/414958#issuecomment-2954284075
-X-GitHub-Login: jerith666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414597#discussion_r2134831647
+X-GitHub-Login: xokdvium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, thanks for the report.  Do you have any explanation why that overlay gets a cache git for gcc 13 but there's a cache miss without it?
+> diff --git a/pkgs/by-name/ad/adios2/package.nix b/pkgs/by-name/ad/adios2/package.nix
+> @@ -88,47 +101,106 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +    (lib.cmakeBool "ADIOS2_USE_Catalyst" false)
+> +    (lib.cmakeBool "ADIOS2_USE_Campaign" true)
+> +    (lib.cmakeBool "ADIOS2_USE_AWSSDK" false)
+> +
+>      (lib.cmakeBool "BUILD_TESTING" false)
+> +    # use vendored gtest as nixpkgs#gtest does not include <iomanip> in <gtest/gtest.h>
+> +    (lib.cmakeBool "ADIOS2_USE_EXTERNAL_GTEST" false)
+> +    (lib.cmakeBool "BUILD_TESTING" finalAttrs.finalPackage.doCheck)
 
-Only thing I could dig up was #376924, but no mention there of having to build GCC locally.
+Why disable `BUILD_TESTING` and then reenable it conditionally? Can't this just be this:
+```suggestion
+    # use vendored gtest as nixpkgs#gtest does not include <iomanip> in <gtest/gtest.h>
+    (lib.cmakeBool "ADIOS2_USE_EXTERNAL_GTEST" false)
+    (lib.cmakeBool "BUILD_TESTING" finalAttrs.finalPackage.doCheck)
+```

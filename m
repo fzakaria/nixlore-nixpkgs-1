@@ -1,58 +1,17 @@
-From: "Mutsuha Asada" <me@momee.mt>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ocamlPackages.{landmarks, landmarks-ppx}: modernized derivation - Removed with lib; - Added meta.homepage, meta.longDescription, and meta.changelog
-Date: Sun, 08 Jun 2025 23:41:24 +0000
-Message-ID: <415138.patch.3f38c4095931@nixpkgs.nixlore.dev>
-In-Reply-To: <415138@nixpkgs.nixlore.dev>
-References: <415138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] guileImportsCheckHook: init
+Date: Sun, 08 Jun 2025 23:44:32 +0000
+Message-ID: <415132.c2954335265@nixpkgs.nixlore.dev>
+In-Reply-To: <415132@nixpkgs.nixlore.dev>
+References: <415132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415138/commits/3f38c4095931ab8372e7f38bf97b91a57b4944d6
-X-GitHub-Login: momeemt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415132#issuecomment-2954335265
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ocaml-modules/landmarks-ppx/default.nix        |  4 ++++
- .../ocaml-modules/landmarks/default.nix            | 14 +++++++++++---
- 2 files changed, 15 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/ocaml-modules/landmarks-ppx/default.nix b/pkgs/development/ocaml-modules/landmarks-ppx/default.nix
-index 8025fb90303c..f6676696bb9a 100644
---- a/pkgs/development/ocaml-modules/landmarks-ppx/default.nix
-+++ b/pkgs/development/ocaml-modules/landmarks-ppx/default.nix
-@@ -19,5 +19,9 @@ buildDunePackage {
- 
-   meta = landmarks.meta // {
-     description = "Preprocessor instrumenting code using the landmarks library";
-+    longDescription = ''
-+      Automatically or semi-automatically instrument your code using
-+      landmarks library.
-+    '';
-   };
- }
-diff --git a/pkgs/development/ocaml-modules/landmarks/default.nix b/pkgs/development/ocaml-modules/landmarks/default.nix
-index b1b8e2911e71..40375794fd0c 100644
---- a/pkgs/development/ocaml-modules/landmarks/default.nix
-+++ b/pkgs/development/ocaml-modules/landmarks/default.nix
-@@ -19,9 +19,17 @@ buildDunePackage rec {
- 
-   doCheck = lib.versionAtLeast ocaml.version "4.08" && lib.versionOlder ocaml.version "5.0";
- 
--  meta = with lib; {
-+  meta = {
-+    inherit (src.meta) homepage;
-     description = "Simple Profiling Library for OCaml";
--    maintainers = [ maintainers.kenran ];
--    license = licenses.mit;
-+    longDescription = ''
-+      Landmarks is a simple profiling library for OCaml. It provides
-+      primitives to measure time spent in portion of instrumented code. The
-+      instrumentation of the code may either done by hand, automatically or
-+      semi-automatically using the ppx pepreprocessor (see landmarks-ppx package).
-+    '';
-+    changelog = "https://raw.githubusercontent.com/LexiFi/landmarks/refs/tags/v${version}/CHANGES.md";
-+    maintainers = with lib.maintainers; [ kenran ];
-+    license = lib.licenses.mit;
-   };
- }
+Hi, a couple of points:
+* can you add documentation?
+* can you migrate two packages (one with and one without `__structuredAttrs`) in this PR to use this hook as both a test and as examples?

@@ -1,48 +1,20 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.live-share-nvim: init at 2025-05-03
-Date: Sun, 08 Jun 2025 12:26:31 +0000
-Message-ID: <414998.c2954029773@nixpkgs.nixlore.dev>
-In-Reply-To: <414998@nixpkgs.nixlore.dev>
-References: <414998@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-25.05] curlMinimal: 8.14.0 -> 8.14.1
+Date: Sun, 08 Jun 2025 12:26:38 +0000
+Message-ID: <415002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414998#issuecomment-2954029773
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415002
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `staging-25.05`, triggered by a label in #413896.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 414998 --package vimPlugins.live-share-nvim`
-Commit: `f07fa971de954dd6afa3811987fa54d0a20c93a8`
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- vimPlugins.live-share-nvim
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- vimPlugins.live-share-nvim
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- vimPlugins.live-share-nvim
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- vimPlugins.live-share-nvim
+GitHub: https://github.com/NixOS/nixpkgs/pull/415002
+base-commit: adac6fe7ed41ed6c89d0d3111ffcb6405a585e4e

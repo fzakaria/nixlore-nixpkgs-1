@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-ios: 1.0.176 -> 1.0.177
-Date: Sun, 08 Jun 2025 14:38:40 +0000
-Message-ID: <414687.merged.1749393520@nixpkgs.nixlore.dev>
-In-Reply-To: <414687@nixpkgs.nixlore.dev>
-References: <414687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ripsecrets: 0.1.9 -> 0.1.11
+Date: Sun, 08 Jun 2025 14:38:58 +0000
+Message-ID: <414685.merged.1749393538@nixpkgs.nixlore.dev>
+In-Reply-To: <414685@nixpkgs.nixlore.dev>
+References: <414685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414687
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414685
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b05860bb0ce66c458ca142573ac948b8ff7f1f1b.
+Merged into master as ed63a6e1708c35239e06876441440132fb3ab7d2.

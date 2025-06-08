@@ -1,53 +1,288 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] workflows/{pr,push}: init
-Date: Sun, 08 Jun 2025 12:36:22 +0000
-Message-ID: <415006@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] workflows/{pr,push}: init
+Date: Sun, 08 Jun 2025 12:36:23 +0000
+Message-ID: <415006.patch.959eed1f2ac3@nixpkgs.nixlore.dev>
+In-Reply-To: <415006@nixpkgs.nixlore.dev>
+References: <415006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415006/commits/959eed1f2ac3a848dfeefe7dbbde869ddef53b53
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This series of commits introduces two wrapper workflows `pr` and `push`, which call most of the other workflows.
-
-The primary goal here is, to give us a good base to enable "required status checks". Those work by looking for specific job names. With the old structure, we would have to add all the required jobs to the respective branch protection rule separately - and whenever we added or removed a job or just changed a required job's name, we'd risk blocking PRs from merging entirely. Those would always have to be kept in-sync. With the single "PR" workflow that is introduced here, there is another option: We can then just add a single job `required-to-merge` at the end of this new workflow. This would depend on all other jobs in there and thus only pass when all others do. We can then set up this single job for the branch protection rule. A loud enough comment near that job should prevent accidental renames. And we can easily add or remove jobs from the list of required jobs by adding `needs` to that job - without needing to touch the branch protection rules. Neither this "required to merge" job nor branch protection rules are introduced in this PR, yet.
-
-There is also another future benefit that we can take advantage of: With this base, we can implement something to solve https://github.com/NixOS/nixpkgs/pull/406825#issuecomment-2888568813 without artifact hackery.
-
-On its own, this PR doesn't give us much except some cosmetics:
-- I decided to split all the jobs up into 4 main groups:
-  - Check: Not looking at the code at all, just at git stuff: Right target branch? Good cherry picks? Potentially also commit messages etc.
-  - Lint: Static code analysis / formatting: treefmt, nixpkgs-vet, nix parse check.
-  - Eval: Everything that evals, but doesn't build, yet.
-  - Build: Everything that actually builds something. Manuals, lib-tests, shell.nix.
-  
-  This split gives us a nice consistent UI (see screenshot below). The status check names are prefixed accordingly and the summary page has collapsed items.
-- In some cases, much shorter job names, which display much nicer in the graphical display in the summary page.
-- A single summary page with all artifacts and all jobs listed - much better experience for PR authors. They don't need to click on the right job details, because almost all of them will lead them to the right page. Also easier to see from those summary pages which jobs for that PR failed together.
-
-![2025-06-08T14:08:43,488858777+02:00](https://github.com/user-attachments/assets/17c5783b-4c97-493d-88ea-aeb520478535)
-
-This also has one downside: It's harder to go through the "Actions" tab and search for failures of specific workflows. They are all grouped in the "PR" workflow now. I think this is outweighed by the ability to use required status checks, though. Heavily so.
-
-The first commit is taken out of #414800 to ease rebasing once that's merged. 
-
-TODO:
-- [x] This needs adjustments in `nixpkgs-review`, because the `Eval` workflow to fetch the artifacts from is now `PR`. https://github.com/Mic92/nixpkgs-review/pull/500
-
-## Things done
-
-- [x] Tested in my fork.
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Those two workflows bundle all the main jobs in two event-specific
+wrapper workflows. This enables us to do two things later on:
+- Synchronize the merge commits between most of the jobs run in a PR.
+- Create a single "required" job to be targeted by GitHub's "required
+status checks to pass" feature.
 ---
+ .github/workflows/README.md     |  2 +-
+ .github/workflows/build.yml     | 12 +++------
+ .github/workflows/check.yml     |  9 +------
+ .github/workflows/eval.yml      | 29 ++++++--------------
+ .github/workflows/labels.yml    |  2 +-
+ .github/workflows/lint.yml      |  9 +------
+ .github/workflows/pr.yml        | 47 +++++++++++++++++++++++++++++++++
+ .github/workflows/push.yml      | 29 ++++++++++++++++++++
+ .github/workflows/reviewers.yml |  5 +++-
+ 9 files changed, 96 insertions(+), 48 deletions(-)
+ create mode 100644 .github/workflows/pr.yml
+ create mode 100644 .github/workflows/push.yml
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/415006
-base-commit: 7837dfcd8243c6ce017b140ce7d49e7f74f36620
+diff --git a/.github/workflows/README.md b/.github/workflows/README.md
+index 78303c2c64b8..e3be33ae6456 100644
+--- a/.github/workflows/README.md
++++ b/.github/workflows/README.md
+@@ -29,7 +29,7 @@ Thus, it is important how to construct the group keys:
+ 
+ - We don't want workflows of different Pull Requests to cancel each other, so we include `github.event.pull_request.number`. The [GitHub docs](https://docs.github.com/en/actions/writing-workflows/choosing-what-your-workflow-does/control-the-concurrency-of-workflows-and-jobs#example-using-a-fallback-value) show using `github.head_ref` for this purpose, but this doesn't work well with forks: Different users could have the same head branch name in their forks and run CI for their PRs at the same time.
+ 
+-- Sometimes, there is no `pull_request.number`. That's the case for `push` or `workflow_run` events. To ensure non-PR runs are never cancelled, we add a fallback of `github.run_id`. This is a unique value for each workflow run.
++- Sometimes, there is no `pull_request.number`. To ensure non-PR runs are never cancelled, we add a fallback of `github.run_id`. This is a unique value for each workflow run.
+ 
+ - Of course, we run multiple workflows at the same time, so we add `github.workflow` to the key. Otherwise workflows would cancel each other.
+ 
+diff --git a/.github/workflows/build.yml b/.github/workflows/build.yml
+index a9efff4d4a8f..897bde43b645 100644
+--- a/.github/workflows/build.yml
++++ b/.github/workflows/build.yml
+@@ -1,14 +1,10 @@
+ name: Build
+ 
+ on:
+-  pull_request:
+-    paths:
+-      - .github/workflows/build.yml
+-  pull_request_target:
+-
+-concurrency:
+-  group: build-${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
+-  cancel-in-progress: true
++  workflow_call:
++    secrets:
++      CACHIX_AUTH_TOKEN:
++        required: true
+ 
+ permissions: {}
+ 
+diff --git a/.github/workflows/check.yml b/.github/workflows/check.yml
+index dfe5999df23f..966e0f5c0d52 100644
+--- a/.github/workflows/check.yml
++++ b/.github/workflows/check.yml
+@@ -1,14 +1,7 @@
+ name: Check
+ 
+ on:
+-  pull_request:
+-    paths:
+-      - .github/workflows/check.yml
+-  pull_request_target:
+-
+-concurrency:
+-  group: check-${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
+-  cancel-in-progress: true
++  workflow_call:
+ 
+ permissions: {}
+ 
+diff --git a/.github/workflows/eval.yml b/.github/workflows/eval.yml
+index ea96f792c294..7edac16fe2c3 100644
+--- a/.github/workflows/eval.yml
++++ b/.github/workflows/eval.yml
+@@ -1,24 +1,10 @@
+ name: Eval
+ 
+ on:
+-  pull_request:
+-    paths:
+-      - .github/workflows/eval.yml
+-      - .github/workflows/reviewers.yml # needs eval results from the same event type
+-  pull_request_target:
+-  push:
+-    # Keep this synced with ci/request-reviews/dev-branches.txt
+-    branches:
+-      - master
+-      - staging
+-      - release-*
+-      - staging-*
+-      - haskell-updates
+-      - python-updates
+-
+-concurrency:
+-  group: eval-${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
+-  cancel-in-progress: true
++  workflow_call:
++    secrets:
++      OWNER_APP_PRIVATE_KEY:
++        required: false
+ 
+ permissions: {}
+ 
+@@ -109,12 +95,12 @@ jobs:
+               run_id = (await github.rest.actions.listWorkflowRuns({
+                 owner: context.repo.owner,
+                 repo: context.repo.repo,
+-                workflow_id: 'eval.yml',
++                workflow_id: 'push.yml',
+                 event: 'push',
+                 head_sha: targetSha
+               })).data.workflow_runs[0].id
+             } catch {
+-              throw new Error(`Could not find an eval.yml workflow run for ${targetSha}.`)
++              throw new Error(`Could not find an push.yml workflow run for ${targetSha}.`)
+             }
+ 
+             core.setOutput('targetRunId', run_id)
+@@ -265,4 +251,5 @@ jobs:
+     needs: [prepare, outpaths]
+     if: needs.prepare.outputs.targetSha
+     uses: ./.github/workflows/reviewers.yml
+-    secrets: inherit
++    secrets:
++      OWNER_APP_PRIVATE_KEY: ${{ secrets.OWNER_APP_PRIVATE_KEY }}
+diff --git a/.github/workflows/labels.yml b/.github/workflows/labels.yml
+index 2ae77cf01421..afc18b5e542b 100644
+--- a/.github/workflows/labels.yml
++++ b/.github/workflows/labels.yml
+@@ -147,7 +147,7 @@ jobs:
+ 
+                   const run_id = (await github.rest.actions.listWorkflowRuns({
+                     ...context.repo,
+-                    workflow_id: 'eval.yml',
++                    workflow_id: 'pr.yml',
+                     event: 'pull_request_target',
+                     // For PR events, the workflow run is still in progress with this job itself.
+                     status: prEventCondition ? 'in_progress' : 'success',
+diff --git a/.github/workflows/lint.yml b/.github/workflows/lint.yml
+index 2c2401ecdfff..19540306148a 100644
+--- a/.github/workflows/lint.yml
++++ b/.github/workflows/lint.yml
+@@ -1,14 +1,7 @@
+ name: Lint
+ 
+ on:
+-  pull_request:
+-    paths:
+-      - .github/workflows/lint.yml
+-  pull_request_target:
+-
+-concurrency:
+-  group: lint-${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
+-  cancel-in-progress: true
++  workflow_call:
+ 
+ permissions: {}
+ 
+diff --git a/.github/workflows/pr.yml b/.github/workflows/pr.yml
+new file mode 100644
+index 000000000000..924a60d3752d
+--- /dev/null
++++ b/.github/workflows/pr.yml
+@@ -0,0 +1,47 @@
++name: PR
++
++on:
++  pull_request:
++    paths:
++      - .github/workflows/build.yml
++      - .github/workflows/check.yml
++      - .github/workflows/eval.yml
++      - .github/workflows/lint.yml
++      - .github/workflows/pr.yml
++      - .github/workflows/reviewers.yml # needs eval results from the same event type
++  pull_request_target:
++
++concurrency:
++  group: pr-${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
++  cancel-in-progress: true
++
++permissions: {}
++
++jobs:
++  check:
++    name: Check
++    uses: ./.github/workflows/check.yml
++    permissions:
++      # cherry-picks
++      pull-requests: write
++
++  lint:
++    name: Lint
++    uses: ./.github/workflows/lint.yml
++
++  eval:
++    name: Eval
++    uses: ./.github/workflows/eval.yml
++    permissions:
++      # compare
++      issues: write
++      pull-requests: write
++      statuses: write
++    secrets:
++      OWNER_APP_PRIVATE_KEY: ${{ secrets.OWNER_APP_PRIVATE_KEY }}
++
++  build:
++    name: Build
++    uses: ./.github/workflows/build.yml
++    secrets:
++      CACHIX_AUTH_TOKEN: ${{ secrets.CACHIX_AUTH_TOKEN }}
+diff --git a/.github/workflows/push.yml b/.github/workflows/push.yml
+new file mode 100644
+index 000000000000..a6836b186e06
+--- /dev/null
++++ b/.github/workflows/push.yml
+@@ -0,0 +1,29 @@
++name: Push
++
++on:
++  pull_request:
++    paths:
++      - .github/workflows/push.yml
++      # eval is tested via pr.yml
++  push:
++    # Keep this synced with ci/request-reviews/dev-branches.txt
++    branches:
++      - master
++      - staging
++      - release-*
++      - staging-*
++      - haskell-updates
++      - python-updates
++
++permissions: {}
++
++jobs:
++  eval:
++    name: Eval
++    uses: ./.github/workflows/eval.yml
++    # Those are not actually used on push, but will throw an error if not set.
++    permissions:
++      # compare
++      issues: write
++      pull-requests: write
++      statuses: write
+diff --git a/.github/workflows/reviewers.yml b/.github/workflows/reviewers.yml
+index 894da05c32e1..b79e3a589250 100644
+--- a/.github/workflows/reviewers.yml
++++ b/.github/workflows/reviewers.yml
+@@ -10,6 +10,9 @@ on:
+   pull_request_target:
+     types: [ready_for_review]
+   workflow_call:
++    secrets:
++      OWNER_APP_PRIVATE_KEY:
++        required: true
+ 
+ concurrency:
+   group: reviewers-${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
+@@ -63,7 +66,7 @@ jobs:
+             const run_id = (await github.rest.actions.listWorkflowRuns({
+               owner: context.repo.owner,
+               repo: context.repo.repo,
+-              workflow_id: 'eval.yml',
++              workflow_id: 'pr.yml',
+               event: context.eventName,
+               head_sha: context.payload.pull_request.head.sha
+             })).data.workflow_runs[0].id

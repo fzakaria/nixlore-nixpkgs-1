@@ -1,31 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] newsraft: 0.30 -> 0.31; newsraft: refactor
-Date: Sun, 08 Jun 2025 18:48:39 +0000
-Message-ID: <415045.r2908605417@nixpkgs.nixlore.dev>
-In-Reply-To: <415045@nixpkgs.nixlore.dev>
-References: <415045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/dhcpcd: fix udev override
+Date: Sun, 08 Jun 2025 18:53:17 +0000
+Message-ID: <414944.c2954224649@nixpkgs.nixlore.dev>
+In-Reply-To: <414944@nixpkgs.nixlore.dev>
+References: <414944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415045#pullrequestreview-2908605417
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414944#issuecomment-2954224649
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 415045`
-Commit: `42aa57c539c59a9bc8c6c5f4abe26131cef2e9e0`
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- newsraft
-
-Reviewed-by: sikmir <sikmir@users.noreply.github.com>
+I did find the issue, but I failed to understand that this fix is relevant to the discussion there! Keeping track of stuff is just hard at the Nixpkgs scale, I guess.

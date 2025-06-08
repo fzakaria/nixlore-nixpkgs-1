@@ -1,48 +1,82 @@
-From: "hraban" <hraban@users.noreply.github.com>
+From: "Hraban Luyat" <hraban@0brg.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sbcl: 2.5.4 -> 2.5.5
-Date: Sun, 08 Jun 2025 18:27:08 +0000
-Message-ID: <415084@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sbcl: 2.5.4 -> 2.5.5
+Date: Sun, 08 Jun 2025 18:27:09 +0000
+Message-ID: <415084.patch.95825b452b86@nixpkgs.nixlore.dev>
+In-Reply-To: <415084@nixpkgs.nixlore.dev>
+References: <415084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415084
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415084/commits/95825b452b868d54056b74736e556db208d7996c
 X-GitHub-Login: hraban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://sourceforge.net/p/sbcl/mailman/message/59189799/
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/sbcl/default.nix | 16 ++++------------
+ pkgs/top-level/all-packages.nix             | 10 +++++-----
+ 2 files changed, 9 insertions(+), 17 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/415084
-base-commit: 8d9ab52107e4c4ac8904f7c20a8c9e3ec100a8d1
+diff --git a/pkgs/development/compilers/sbcl/default.nix b/pkgs/development/compilers/sbcl/default.nix
+index 26ff6f45891d..d1a5e9bd3928 100644
+--- a/pkgs/development/compilers/sbcl/default.nix
++++ b/pkgs/development/compilers/sbcl/default.nix
+@@ -24,21 +24,13 @@
+ let
+   versionMap = {
+     # Necessary for Nyxt
+-    "2.4.6" = {
+-      sha256 = "sha256-pImQeELa4JoXJtYphb96VmcKrqLz7KH7cCO8pnw/MJE=";
+-    };
++    "2.4.6".sha256 = "sha256-pImQeELa4JoXJtYphb96VmcKrqLz7KH7cCO8pnw/MJE=";
+     # Necessary for stumpwm
+-    "2.4.10" = {
+-      sha256 = "sha256-zus5a2nSkT7uBIQcKva+ylw0LOFGTD/j5FPy3hDF4vg=";
+-    };
++    "2.4.10".sha256 = "sha256-zus5a2nSkT7uBIQcKva+ylw0LOFGTD/j5FPy3hDF4vg=";
+     # By unofficial and very loose convention we keep the latest version of
+     # SBCL, and the previous one in case someone quickly needs to roll back.
+-    "2.5.2" = {
+-      sha256 = "sha256-XcJ+un3aQz31P9dEHeixFHSoLNrBaJwfbOVfoGXWX6w=";
+-    };
+-    "2.5.4" = {
+-      sha256 = "sha256-XxS07ZKUKp44dZT6wAC5bbdGfpzlYTBn/8CSPfPsIHI=";
+-    };
++    "2.5.4".sha256 = "sha256-XxS07ZKUKp44dZT6wAC5bbdGfpzlYTBn/8CSPfPsIHI=";
++    "2.5.5".sha256 = "sha256-ZQJnCvs2G6m+RKL6/pr5tZ57JK5QmnkaZrVIHylVlQs=";
+   };
+   # Collection of pre-built SBCL binaries for platforms that need them for
+   # bootstrapping. Ideally these are to be avoided.  If ECL (or any other
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c4c22adf0c47..cc8464533694 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10053,23 +10053,23 @@ with pkgs;
+       "3000"
+     ];
+   };
+-  sbcl_2_5_2 = wrapLisp {
+-    pkg = callPackage ../development/compilers/sbcl { version = "2.5.2"; };
++  sbcl_2_5_4 = wrapLisp {
++    pkg = callPackage ../development/compilers/sbcl { version = "2.5.4"; };
+     faslExt = "fasl";
+     flags = [
+       "--dynamic-space-size"
+       "3000"
+     ];
+   };
+-  sbcl_2_5_4 = wrapLisp {
+-    pkg = callPackage ../development/compilers/sbcl { version = "2.5.4"; };
++  sbcl_2_5_5 = wrapLisp {
++    pkg = callPackage ../development/compilers/sbcl { version = "2.5.5"; };
+     faslExt = "fasl";
+     flags = [
+       "--dynamic-space-size"
+       "3000"
+     ];
+   };
+-  sbcl = sbcl_2_5_4;
++  sbcl = sbcl_2_5_5;
+ 
+   sbclPackages = recurseIntoAttrs sbcl.pkgs;
+ 

@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.11] firefox-beta-bin-unwrapped: 140.0b3 -> 140.0b6
-Date: Sun, 08 Jun 2025 11:18:14 +0000
-Message-ID: <414985.reopened.1749381494@nixpkgs.nixlore.dev>
-In-Reply-To: <414985@nixpkgs.nixlore.dev>
-References: <414985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.django-crispy-bootstrap5: 2025.4 -> 2025.6
+Date: Sun, 08 Jun 2025 11:20:18 +0000
+Message-ID: <414954.merged.1749381618@nixpkgs.nixlore.dev>
+In-Reply-To: <414954@nixpkgs.nixlore.dev>
+References: <414954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414985
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414954
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into master as ee76f43023a62868c3e08ecf691ce2193d151c23.

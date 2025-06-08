@@ -1,143 +1,80 @@
 From: "Petr Zahradnik" <junior@zahradnik.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] eukleides: unbreak, switch to mirror
-Date: Sun, 08 Jun 2025 12:46:13 +0000
-Message-ID: <415009.patch.055b892a4fbb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] texinfo4: drop
+Date: Sun, 08 Jun 2025 12:46:14 +0000
+Message-ID: <415009.patch.a4ad6a26860d@nixpkgs.nixlore.dev>
 In-Reply-To: <415009@nixpkgs.nixlore.dev>
 References: <415009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415009/commits/055b892a4fbb765e16cee86281e28f6f8e5cf3a3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415009/commits/a4ad6a26860de4e93cc67e3d106b059c4279057e
 X-GitHub-Login: petrzjunior
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/eu/eukleides/package.nix         | 38 ++++++++++++++-----
- .../by-name/eu/eukleides/texinfo-escape.patch | 19 ++++++++++
- 2 files changed, 47 insertions(+), 10 deletions(-)
- create mode 100644 pkgs/by-name/eu/eukleides/texinfo-escape.patch
+ .../tools/misc/texinfo/packages.nix           | 19 -------------------
+ pkgs/top-level/aliases.nix                    |  1 +
+ pkgs/top-level/all-packages.nix               |  2 --
+ 3 files changed, 1 insertion(+), 21 deletions(-)
 
-diff --git a/pkgs/by-name/eu/eukleides/package.nix b/pkgs/by-name/eu/eukleides/package.nix
-index 039c43921bfb..c36f0e313a86 100644
---- a/pkgs/by-name/eu/eukleides/package.nix
-+++ b/pkgs/by-name/eu/eukleides/package.nix
-@@ -1,23 +1,28 @@
+diff --git a/pkgs/development/tools/misc/texinfo/packages.nix b/pkgs/development/tools/misc/texinfo/packages.nix
+index 7cda7d1b58cc..f9d5bab6d10a 100644
+--- a/pkgs/development/tools/misc/texinfo/packages.nix
++++ b/pkgs/development/tools/misc/texinfo/packages.nix
+@@ -69,25 +69,6 @@ let
+   };
+ in
  {
-   lib,
-   stdenv,
--  fetchurl,
-+  fetchFromGitLab,
-   bison,
-   flex,
-   makeWrapper,
--  texinfo4,
-   getopt,
-   readline,
-+  texinfo,
-   texlive,
-+  versionCheckHook,
- }:
+-  texinfo413 = stdenv.mkDerivation (finalAttrs: {
+-    pname = "texinfo";
+-    version = "4.13a";
+-
+-    src = fetchurl {
+-      url = "mirror://gnu/texinfo/texinfo-${finalAttrs.version}.tar.lzma";
+-      hash = "sha256-bSiwzq6GbjU2FC/FUuejvJ+EyDAxGcJXMbJHju9kyeU=";
+-    };
+-
+-    buildInputs = [ ncurses ];
+-    nativeBuildInputs = [ xz ];
+-
+-    # Disabled because we don't have zdiff in the stdenv bootstrap.
+-    #doCheck = true;
+-
+-    meta = meta // {
+-      branch = finalAttrs.version;
+-    };
+-  });
+   texinfo6_5 = buildTexinfo {
+     version = "6.5";
+     hash = "sha256-d3dLP0oGwgcFzC7xyASGRCLjz5UjXpZbHwCkbffaX2I=";
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index e6767dd00258..c44896da9818 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1896,6 +1896,7 @@ mapAliases {
+   tepl = libgedit-tepl; # Added 2024-04-29
+   termplay = throw "'termplay' has been removed due to lack of maintenance upstream"; # Added 2025-01-25
+   testVersion = testers.testVersion; # Added 2022-04-20
++  texinfo4 = throw "'texinfo4' has been removed in favor of the latest version"; # Added 2025-06-08
+   tezos-rust-libs = ligo; # Added 2025-06-03
+   tfplugindocs = terraform-plugin-docs; # Added 2023-11-01
+   thiefmd = throw "'thiefmd' has been removed due to lack of maintenance upstream and incompatible with newer Pandoc. Please use 'apostrophe' or 'folio' instead"; # Added 2025-02-20
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c4c22adf0c47..6053c678e1cb 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7689,13 +7689,11 @@ with pkgs;
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "eukleides";
-   version = "1.5.4";
+   texinfoPackages = callPackages ../development/tools/misc/texinfo/packages.nix { };
+   inherit (texinfoPackages)
+-    texinfo413
+     texinfo6_5 # needed for allegro
+     texinfo6_7 # needed for gpm, iksemel and fwknop
+     texinfo6
+     texinfo7
+     ;
+-  texinfo4 = texinfo413; # needed for eukleides and singular
+   texinfo = texinfo7;
+   texinfoInteractive = texinfo.override { interactive = true; };
  
--  src = fetchurl {
--    url = "http://www.eukleides.org/files/eukleides-${finalAttrs.version}.tar.bz2";
--    sha256 = "0s8cyh75hdj89v6kpm3z24i48yzpkr8qf0cwxbs9ijxj1i38ki0q";
-+  src = fetchFromGitLab {
-+    # official upstream www.eukleides.org is down
-+    domain = "salsa.debian.org";
-+    owner = "georgesk";
-+    repo = "eukleides";
-+    rev = "upstream/${finalAttrs.version}";
-+    hash = "sha256-keX7k14X/97zHh87A/7vUsfGc/S6fByd+rewW+LkJeM=";
-   };
- 
-   patches = [
-@@ -25,12 +30,14 @@ stdenv.mkDerivation (finalAttrs: {
-     ./use-CC.patch
-     # allow PostScript transparency in epstopdf call
-     ./gs-allowpstransparency.patch
-+    # fix curly brace escaping in eukleides.texi for newer texinfo compatiblity
-+    ./texinfo-escape.patch
-   ];
- 
-   nativeBuildInputs = [
-     bison
-     flex
--    texinfo4
-+    texinfo
-     makeWrapper
-   ];
- 
-@@ -41,14 +48,14 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   preConfigure = ''
-     substituteInPlace Makefile \
--      --replace mktexlsr true
-+      --replace-fail mktexlsr true
- 
-     substituteInPlace doc/Makefile \
--      --replace ginstall-info install-info
-+      --replace-fail ginstall-info install-info
- 
-     substituteInPlace Config \
--      --replace '/usr/local' "$out" \
--      --replace '$(SHARE_DIR)/texmf' "$tex"
-+      --replace-fail '/usr/local' "$out" \
-+      --replace-fail '$(SHARE_DIR)/texmf' "$tex"
-   '';
- 
-   # Workaround build failure on -fno-common toolchains like upstream
-@@ -57,6 +64,13 @@ stdenv.mkDerivation (finalAttrs: {
-   #     eukleides_build/quadrilateral.o:(.bss+0x18): first defined here
-   env.NIX_CFLAGS_COMPILE = "-fcommon";
- 
-+  preBuild = ''
-+    mkdir build/eukleides_build
-+    mkdir build/euktopst_build
-+  '';
-+
-+  enableParallelBuilding = true;
-+
-   preInstall = ''
-     mkdir -p $out/bin
-   '';
-@@ -84,6 +98,10 @@ stdenv.mkDerivation (finalAttrs: {
-     pkgs = [ finalAttrs.finalPackage.tex ];
-   };
- 
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  versionCheckProgramArg = "--version";
-+
-   meta = {
-     description = "Geometry Drawing Language";
-     homepage = "http://www.eukleides.org/";
-diff --git a/pkgs/by-name/eu/eukleides/texinfo-escape.patch b/pkgs/by-name/eu/eukleides/texinfo-escape.patch
-new file mode 100644
-index 000000000000..548ee6b8b56a
---- /dev/null
-+++ b/pkgs/by-name/eu/eukleides/texinfo-escape.patch
-@@ -0,0 +1,19 @@
-+--- a/doc/eukleides.texi
-++++ b/doc/eukleides.texi
-+@@ -6,12 +6,12 @@
-+ 
-+ % ------------------------------------------------------------------------------
-+ 
-+-\def\LaTeX{L\kern-.34em\raise.49ex\hbox{\sevenrm A}\kern-.18em\TeX}
-+-\def\mdeg{$^\circ$}
-++\def\LaTeX@{L\kern-.34em\raise.49ex\hbox@{\sevenrm A@}\kern-.18em\TeX@}
-++\def\mdeg@{$^\circ$@}
-+ \font\degfont=cmtt8
-+-\def\deg{\raise.7ex\hbox{\degfont o}}
-+-\def\exm#1{\noindent{\textit Example:}\quad{\texttt #1}}
-+-\def\exmp{\noindent{\textit Example:}}
-++\def\deg@{\raise.7ex\hbox@{\degfont o@}@}
-++\def\exm#1@{\noindent@{\textit Example:@}\quad@{\texttt #1@}@}
-++\def\exmp@{\noindent@{\textit Example:@}@}
-+ 
-+ % ------------------------------------------------------------------------------

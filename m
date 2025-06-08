@@ -1,19 +1,25 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode: 1.100.2 -> 1.100.3
-Date: Sun, 08 Jun 2025 15:44:44 +0000
-Message-ID: <415034.r2908539052@nixpkgs.nixlore.dev>
-In-Reply-To: <415034@nixpkgs.nixlore.dev>
-References: <415034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.ms-vscode.remote-explorer: init at 0.5.0
+Date: Sun, 08 Jun 2025 15:44:54 +0000
+Message-ID: <414942.r2908539098@nixpkgs.nixlore.dev>
+In-Reply-To: <414942@nixpkgs.nixlore.dev>
+References: <414942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415034#pullrequestreview-2908539052
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414942#pullrequestreview-2908539098
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Hello,
 
-Diff LGTM
+Thanks for the PR.
 
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+It could be merged as-is, true. However, it order to improve the automated update mechanism with nix-update works out of the box, the extension needs to live in its own file.
+
+Could you please make that change?
+
+Here's a couple of PRs to get some inspiration:
+
+https://github.com/NixOS/nixpkgs/pull/406449, https://github.com/NixOS/nixpkgs/pull/405090.

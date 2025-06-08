@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox-beta-bin, firefox-devedition-bin: remove
-Date: Sun, 08 Jun 2025 16:26:01 +0000
-Message-ID: <414510.r2908558905@nixpkgs.nixlore.dev>
-In-Reply-To: <414510@nixpkgs.nixlore.dev>
-References: <414510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] home-assistant-custom-components.ntfy: 1.2.0-pre.2 -> 1.2.0
+Date: Sun, 08 Jun 2025 16:28:46 +0000
+Message-ID: <414536.merged.1749400126@nixpkgs.nixlore.dev>
+In-Reply-To: <414536@nixpkgs.nixlore.dev>
+References: <414536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414510#pullrequestreview-2908558905
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414536
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Merged into master as 348f7770e222c3422cdb93ab1f9acbb7f1c168a9.

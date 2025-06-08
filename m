@@ -1,20 +1,35 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "aleksana" <me@aleksana.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] clapper: fix opening files
-Date: Sun, 08 Jun 2025 10:06:53 +0000
-Message-ID: <414969@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] clapper: fix opening files
+Date: Sun, 08 Jun 2025 10:06:54 +0000
+Message-ID: <414969.patch.ef54e8654c7a@nixpkgs.nixlore.dev>
+In-Reply-To: <414969@nixpkgs.nixlore.dev>
+References: <414969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414969
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414969/commits/ef54e8654c7a768aa0e081ffa1720b5536f8588f
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #414535.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 83e1d008b8b4506fd6a8f72498c53af20cc934c3)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/414969
-base-commit: 6a8d437617048567166f83b32d07ba73aeb2d125
+ pkgs/by-name/cl/clapper/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/by-name/cl/clapper/package.nix b/pkgs/by-name/cl/clapper/package.nix
+index 596b03a94cd0..e1c0393e23ea 100644
+--- a/pkgs/by-name/cl/clapper/package.nix
++++ b/pkgs/by-name/cl/clapper/package.nix
+@@ -29,6 +29,11 @@ stdenvNoCC.mkDerivation {
+ 
+     mkdir -p $out
+     lndir $src $out
++    dbusfile=share/dbus-1/services/com.github.rafostar.Clapper.service
++    rm $out/$dbusfile
++    cp $src/$dbusfile $out/$dbusfile
++    substituteInPlace $out/$dbusfile \
++      --replace-fail $src/bin/clapper $out/bin/clapper
+ 
+     runHook postInstall
+   '';

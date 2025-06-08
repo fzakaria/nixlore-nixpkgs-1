@@ -1,15 +1,16 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nekoray: sing-box TUN doesn't work
-Date: Sun, 01 Jun 2025 03:19:50 +0000
-Message-ID: <337578.closed.1748747990@nixpkgs.nixlore.dev>
-In-Reply-To: <337578@nixpkgs.nixlore.dev>
-References: <337578@nixpkgs.nixlore.dev>
+Subject: Re: Package request: wild
+Date: Sun, 08 Jun 2025 01:27:58 +0000
+Message-ID: <337924.c2953371456@nixpkgs.nixlore.dev>
+In-Reply-To: <337924@nixpkgs.nixlore.dev>
+References: <337924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/337578
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/337924#issuecomment-2953371456
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+There is also upstream Nix support now
+https://github.com/davidlattimore/wild?tab=readme-ov-file#nix

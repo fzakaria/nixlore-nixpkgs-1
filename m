@@ -1,73 +1,48 @@
-From: "Petr Zahradnik" <junior@zahradnik.cz>
+From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] socklog: 2.1.0 -> 2.1.1
-Date: Sun, 08 Jun 2025 10:45:20 +0000
-Message-ID: <414979.patch.30a989774a67@nixpkgs.nixlore.dev>
-In-Reply-To: <414979@nixpkgs.nixlore.dev>
-References: <414979@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] iptables: add meta.mainProgram
+Date: Sun, 08 Jun 2025 10:45:46 +0000
+Message-ID: <414980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414979/commits/30a989774a67f59381dbb4077619a796017f73dd
-X-GitHub-Login: petrzjunior
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414980
+X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/so/socklog/package.nix | 25 ++++++++++---------------
- 1 file changed, 10 insertions(+), 15 deletions(-)
+Add meta.mainProgram to avoid nasty evaluation warning when calling lib.getExe on pkgs.iptables
 
-diff --git a/pkgs/by-name/so/socklog/package.nix b/pkgs/by-name/so/socklog/package.nix
-index 1a50a47c4012..868bbca5aa5c 100644
---- a/pkgs/by-name/so/socklog/package.nix
-+++ b/pkgs/by-name/so/socklog/package.nix
-@@ -4,16 +4,16 @@
-   fetchurl,
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "socklog";
--  version = "2.1.0";
-+  version = "2.1.1";
- 
-   src = fetchurl {
--    url = "https://smarden.org/socklog/socklog-${version}.tar.gz";
--    sha256 = "0mdlmhiq2j2fip7c4l669ams85yc3c1s1d89am7dl170grw9m1ma";
-+    url = "https://smarden.org/socklog/socklog-${finalAttrs.version}.tar.gz";
-+    hash = "sha256-6xk3JB1seyoEArSf/evwIrsvzaPgDBsaF66Lzx5KObo=";
-   };
- 
--  sourceRoot = "admin/socklog-${version}";
-+  sourceRoot = "admin/socklog-${finalAttrs.version}";
- 
-   outputs = [
-     "out"
-@@ -24,11 +24,6 @@ stdenv.mkDerivation rec {
-   postPatch = ''
-     # Fails to run as user without supplementary groups
-     echo "int main() { return 0; }" >src/chkshsgr.c
--
--    # Fixup implicit function declarations
--    sed -i src/pathexec_run.c -e '1i#include <unistd.h>'
--    sed -i src/prot.c -e '1i#include <unistd.h>' -e '2i#include <grp.h>'
--    sed -i src/seek_set.c -e '1i#include <unistd.h>'
-   '';
- 
-   configurePhase = ''
-@@ -55,11 +50,11 @@ stdenv.mkDerivation rec {
- 
-   doCheck = true;
- 
--  meta = with lib; {
-+  meta = {
-     description = "System and kernel logging services";
-     homepage = "https://smarden.org/socklog/";
--    license = licenses.publicDomain;
--    platforms = platforms.unix;
--    maintainers = [ maintainers.joachifm ];
-+    license = lib.licenses.publicDomain;
-+    platforms = lib.platforms.unix;
-+    maintainers = with lib.maintainers; [ joachifm ];
-   };
--}
-+})
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/414980
+base-commit: 4a842aed37f00e3bbf9f9ab542d8d1fc3ea0f434

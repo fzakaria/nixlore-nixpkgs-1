@@ -1,15 +1,15 @@
-From: "BeatLink" <BeatLink@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] trilium-next-{desktop,server}: 0.93.0 -> 0.95.0
-Date: Sun, 08 Jun 2025 14:34:26 +0000
-Message-ID: <415039.c2954111432@nixpkgs.nixlore.dev>
-In-Reply-To: <415039@nixpkgs.nixlore.dev>
-References: <415039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luau: 0.676 -> 0.677
+Date: Sun, 08 Jun 2025 14:36:12 +0000
+Message-ID: <414648.c2954112382@nixpkgs.nixlore.dev>
+In-Reply-To: <414648@nixpkgs.nixlore.dev>
+References: <414648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415039#issuecomment-2954111432
-X-GitHub-Login: BeatLink
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414648#issuecomment-2954112382
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@eliandoran @fliegendewurst
+Thanks!

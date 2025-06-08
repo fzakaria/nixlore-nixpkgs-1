@@ -1,19 +1,15 @@
-From: "bpeetz" <bpeetz@users.noreply.github.com>
+From: "adithyagenie" <adithyagenie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] sharkey: init at 2025.4.3
-Date: Sun, 08 Jun 2025 06:50:58 +0000
-Message-ID: <411635.r2908184571@nixpkgs.nixlore.dev>
-In-Reply-To: <411635@nixpkgs.nixlore.dev>
-References: <411635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] feishin: 0.12.6 -> 0.13.0
+Date: Sun, 08 Jun 2025 06:57:56 +0000
+Message-ID: <412033.c2953646495@nixpkgs.nixlore.dev>
+In-Reply-To: <412033@nixpkgs.nixlore.dev>
+References: <412033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411635#pullrequestreview-2908184571
-X-GitHub-Login: bpeetz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412033#issuecomment-2953646495
+X-GitHub-Login: adithyagenie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: bpeetz <bpeetz@users.noreply.github.com>
+I have pushed it to v0.14.0 directly: #414929

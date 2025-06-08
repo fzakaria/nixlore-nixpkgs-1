@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "mdarocha" <mdarocha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xdg-desktop-portal-gnome: add missing nautilus dependency
-Date: Thu, 05 Jun 2025 20:09:51 +0000
-Message-ID: <360101.c2946012024@nixpkgs.nixlore.dev>
-In-Reply-To: <360101@nixpkgs.nixlore.dev>
-References: <360101@nixpkgs.nixlore.dev>
+Subject: Re: openra depends on insecure dotnet-runtime-wrapped-6.0.36
+Date: Sun, 08 Jun 2025 16:02:52 +0000
+Message-ID: <360335.c2954153077@nixpkgs.nixlore.dev>
+In-Reply-To: <360335@nixpkgs.nixlore.dev>
+References: <360335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360101#issuecomment-2946012024
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/360335#issuecomment-2954153077
+X-GitHub-Login: mdarocha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Note that since #395209 got merged, you should now be able to use the `bleed` release of openra (`openraPackages.engines.bleed`), which uses .NET 8, and should no cause the security error.
 
-https://discourse.nixos.org/t/how-to-use-nautilus-as-the-file-picker-dialog-portal/63490/2
+I'll leave this issue open until `openra` updates the `release` version to .NET 8.

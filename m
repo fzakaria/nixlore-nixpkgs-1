@@ -1,35 +1,15 @@
-From: "petrzjunior" <petrzjunior@users.noreply.github.com>
+From: "DADA30000" <DADA30000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uae: unbreak
-Date: Sun, 08 Jun 2025 16:06:05 +0000
-Message-ID: <415052.c2954154455@nixpkgs.nixlore.dev>
-In-Reply-To: <415052@nixpkgs.nixlore.dev>
-References: <415052@nixpkgs.nixlore.dev>
+Subject: Re: btop: Doesn't properly show fractional part of memory usage of processes
+Date: Sun, 08 Jun 2025 16:06:14 +0000
+Message-ID: <414830.c2954154511@nixpkgs.nixlore.dev>
+In-Reply-To: <414830@nixpkgs.nixlore.dev>
+References: <414830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415052#issuecomment-2954154455
-X-GitHub-Login: petrzjunior
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/414830#issuecomment-2954154511
+X-GitHub-Login: DADA30000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 415052`
-
-Logs: https://github.com/petrzjunior/nixpkgs-review-gha/actions/runs/15520189565
-
----
-### `x86_64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- uae
-
----
-### `aarch64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- uae
+running from nix inside distrobox - same issue

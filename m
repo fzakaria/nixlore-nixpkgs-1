@@ -1,15 +1,15 @@
-From: "Golbinex" <Golbinex@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] home-assistant-custom-components.ntfy: 1.2.0-pre.2 -> 1.2.0
-Date: Sun, 08 Jun 2025 15:32:55 +0000
-Message-ID: <414536.c2954139238@nixpkgs.nixlore.dev>
-In-Reply-To: <414536@nixpkgs.nixlore.dev>
-References: <414536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.zcc-helper: init at 3.5.2
+Date: Sun, 08 Jun 2025 15:37:13 +0000
+Message-ID: <414110.merged.1749397033@nixpkgs.nixlore.dev>
+In-Reply-To: <414110@nixpkgs.nixlore.dev>
+References: <414110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414536#issuecomment-2954139238
-X-GitHub-Login: Golbinex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414110
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mweinelt Done
+Merged into master as 70543b7ff7536219f74204279bea1a7feef8215f.

@@ -1,15 +1,15 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "llakala" <llakala@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [Backport release-25.05] mergiraf: cleanup, modernize, adopt
-Date: Sun, 08 Jun 2025 21:51:55 +0000
-Message-ID: <415112.merged.1749419515@nixpkgs.nixlore.dev>
-In-Reply-To: <415112@nixpkgs.nixlore.dev>
-References: <415112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fish-lsp: 1.0.9-1 -> 1.0.9
+Date: Sun, 08 Jun 2025 21:53:58 +0000
+Message-ID: <415120.c2954293137@nixpkgs.nixlore.dev>
+In-Reply-To: <415120@nixpkgs.nixlore.dev>
+References: <415120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415112
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415120#issuecomment-2954293137
+X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 116f56b3794d0cbddc525044808750b5e4cc2c53.
+Nope! Already updated manually.

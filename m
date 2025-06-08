@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "NobbZ" <NobbZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.debugmaster-nvim: init at 2025-05-26
-Date: Sun, 08 Jun 2025 12:59:48 +0000
-Message-ID: <415012.merged.1749387588@nixpkgs.nixlore.dev>
-In-Reply-To: <415012@nixpkgs.nixlore.dev>
-References: <415012@nixpkgs.nixlore.dev>
+Subject: Re: Packaging Request: rustic-server 0.4.4
+Date: Sun, 08 Jun 2025 13:00:39 +0000
+Message-ID: <414785.c2954060095@nixpkgs.nixlore.dev>
+In-Reply-To: <414785@nixpkgs.nixlore.dev>
+References: <414785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415012
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/414785#issuecomment-2954060095
+X-GitHub-Login: NobbZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 65cd5cc453faef9eb342e79febdeadd87b618ea7.
+Please feel free to create an PR with the package definition you already have, but adjust the list of maintainers.
+
+I can *not* currently handle much more of active maintainership.

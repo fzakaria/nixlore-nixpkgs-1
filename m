@@ -1,15 +1,15 @@
-From: "ocfox" <ocfox@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] showmethekey: 1.18.2 -> 1.18.3
-Date: Sun, 08 Jun 2025 09:25:11 +0000
-Message-ID: <414959.c2953809172@nixpkgs.nixlore.dev>
+Date: Sun, 08 Jun 2025 09:25:18 +0000
+Message-ID: <414959.merged.1749374718@nixpkgs.nixlore.dev>
 In-Reply-To: <414959@nixpkgs.nixlore.dev>
 References: <414959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414959#issuecomment-2953809172
-X-GitHub-Login: ocfox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414959
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 1984225a14ce146b90a80e2507c57acc5999585a.

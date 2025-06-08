@@ -1,75 +1,49 @@
-From: "Mutsuha Asada" <me@momee.mt>
+From: "momeemt" <momeemt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.kcas: 0.6.1 -> 0.7.0
-Date: Sun, 08 Jun 2025 23:23:14 +0000
-Message-ID: <415137.patch.1b6b03c650bd@nixpkgs.nixlore.dev>
-In-Reply-To: <415137@nixpkgs.nixlore.dev>
-References: <415137@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ocamlPackages.{landmarks, landmarks-ppx}: 1.4 -> 1.5
+Date: Sun, 08 Jun 2025 23:41:22 +0000
+Message-ID: <415138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415137/commits/1b6b03c650bd54789504239e59fb9999829f452d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415138
 X-GitHub-Login: momeemt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ocaml-multicore/kcas/compare/0.6.1...0.7.0
-Changelog: https://github.com/ocaml-multicore/kcas/releases/tag/0.7.0
+Changelog: https://github.com/LexiFi/landmarks/releases/tag/v1.5
+Diff: https://github.com/LexiFi/landmarks@v1.4...v1.5
 
-ocamlPackages.kcas: add meta.longDescription and meta.changelog
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../ocaml-modules/kcas/default.nix            | 23 ++++++++++++++++---
- 1 file changed, 20 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/kcas/default.nix b/pkgs/development/ocaml-modules/kcas/default.nix
-index 7f7a12258baf..f1945790168c 100644
---- a/pkgs/development/ocaml-modules/kcas/default.nix
-+++ b/pkgs/development/ocaml-modules/kcas/default.nix
-@@ -5,28 +5,45 @@
-   domain-local-await,
-   domain-local-timeout,
-   alcotest,
-+  multicore-magic,
-+  backoff,
-+  domain_shims,
-+  mdx,
- }:
- 
- buildDunePackage rec {
-   pname = "kcas";
--  version = "0.6.1";
-+  version = "0.7.0";
-+
-+  minimalOCamlVersion = "4.13.0";
- 
-   src = fetchurl {
-     url = "https://github.com/ocaml-multicore/kcas/releases/download/${version}/kcas-${version}.tbz";
--    hash = "sha256-u3Z8uAvITRUhOcB2EUYjWtpxIFJMvm2O/kyNr/AELWI=";
-+    hash = "sha256-mo/otnkB79QdyVgLw1sZFfkR/Z/l15cRVfEYPPd6H5E=";
-   };
- 
-   propagatedBuildInputs = [
-     domain-local-await
-     domain-local-timeout
-+    multicore-magic
-+    backoff
-   ];
- 
-   doCheck = true;
--  checkInputs = [ alcotest ];
-+  nativeCheckInputs = [ mdx.bin ];
-+  checkInputs = [
-+    alcotest
-+    domain_shims
-+    mdx
-+  ];
- 
-   meta = {
-     homepage = "https://github.com/ocaml-multicore/kcas";
-     description = "STM based on lock-free MCAS";
-+    longDescription = ''
-+      A software transactional memory (STM) implementation based on an atomic lock-free multi-word compare-and-set (MCAS) algorithm enhanced with read-only compare operations and ability to block awaiting for changes.
-+    '';
-+    changelog = "https://raw.githubusercontent.com/ocaml-multicore/kcas/refs/tags/${version}/CHANGES.md";
-     license = lib.licenses.isc;
-     maintainers = [ lib.maintainers.vbgl ];
-   };
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/415138
+base-commit: 1bebb6ee89a51ac1357798d4a72e745279f10484

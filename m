@@ -1,15 +1,17 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mapnik: 4.0.7 -> 4.1.0
-Date: Sun, 08 Jun 2025 09:14:16 +0000
-Message-ID: <414803.c2953798825@nixpkgs.nixlore.dev>
-In-Reply-To: <414803@nixpkgs.nixlore.dev>
-References: <414803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pcsx2: 2.3.39 -> 2.3.407
+Date: Sun, 08 Jun 2025 09:16:51 +0000
+Message-ID: <414762.r2908299844@nixpkgs.nixlore.dev>
+In-Reply-To: <414762@nixpkgs.nixlore.dev>
+References: <414762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414803#issuecomment-2953798825
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414762#pullrequestreview-2908299844
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build mapnik
+Approved.
+
+Reviewed-by: illdefined <illdefined@users.noreply.github.com>

@@ -1,31 +1,34 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mfaomp: init at 0.4.2
-Date: Sun, 08 Jun 2025 17:39:40 +0000
-Message-ID: <414760.rc2134782370@nixpkgs.nixlore.dev>
-In-Reply-To: <414760.patch.6c0dee3d65c4@nixpkgs.nixlore.dev>
-References: <414760@nixpkgs.nixlore.dev> <414760.patch.6c0dee3d65c4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] teleport_16: 16.5.10 -> 16.5.11
+Date: Sun, 08 Jun 2025 17:40:28 +0000
+Message-ID: <414755.r2908589661@nixpkgs.nixlore.dev>
+In-Reply-To: <414755@nixpkgs.nixlore.dev>
+References: <414755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414760#discussion_r2134782370
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414755#pullrequestreview-2908589661
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mf/mfaomp/package.nix b/pkgs/by-name/mf/mfaomp/package.nix
-> @@ -0,0 +1,70 @@
-> [...]
-> +  inherit version;
-> +  inherit pname;
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "Neurofibromin";
-> +    repo = "mfaomp";
-> +    rev = "v${version}";
-> +    hash = "sha256-nh7prQzqPbRQUYzJUZ4cAILdn2ElRdEkiRXyJdrtf9A=";
+Approved.
 
-```
-error: hash mismatch in fixed-output derivation '/nix/store/573n7ka0176l96wv8b7324qsap0k21vd-source.drv':
-         specified: sha256-nh7prQzqPbRQUYzJUZ4cAILdn2ElRdEkiRXyJdrtf9A=
-            got:    sha256-fNk7d3DfpVNmpI6t7BV0RO+ic9BPDlKtjAPN5ZP3P4E=
-```
+nixpkgs-review is happy and tests are passing.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 414755`
+Commit: `011a4662a7b23fba4296fa51e834b4c7db84cadc`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- teleport_16
+- teleport_16.client
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>

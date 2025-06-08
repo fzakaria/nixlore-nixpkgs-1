@@ -1,39 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] boinc: 8.2.2 -> 8.2.4
-Date: Sun, 08 Jun 2025 12:47:31 +0000
-Message-ID: <415011.patch.f6449470d818@nixpkgs.nixlore.dev>
-In-Reply-To: <415011@nixpkgs.nixlore.dev>
-References: <415011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prowler: 5.7.2 -> 5.7.3
+Date: Sun, 08 Jun 2025 12:48:15 +0000
+Message-ID: <415004.c2954050781@nixpkgs.nixlore.dev>
+In-Reply-To: <415004@nixpkgs.nixlore.dev>
+References: <415004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415011/commits/f6449470d81806fec7e1c9bb74688121e5322457
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415004#issuecomment-2954050781
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/misc/boinc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/science/misc/boinc/default.nix b/pkgs/applications/science/misc/boinc/default.nix
-index c9e047fba632..cdf2609e6372 100644
---- a/pkgs/applications/science/misc/boinc/default.nix
-+++ b/pkgs/applications/science/misc/boinc/default.nix
-@@ -28,14 +28,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "boinc";
--  version = "8.2.2";
-+  version = "8.2.4";
- 
-   src = fetchFromGitHub {
-     name = "${pname}-${version}-src";
-     owner = "BOINC";
-     repo = "boinc";
-     rev = "client_release/${lib.versions.majorMinor version}/${version}";
--    hash = "sha256-Q++34JKmJCciK53fmMPUxOPr35+Nd7YPYR4SwKOldQA=";
-+    hash = "sha256-VRYkh7MM8Oq1/alSbZL1w76DtUc0731VAMLUZW32rA8=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 415004`
+Commit: `8cf5bf456120711bbd21d298f6beb2efd1748b1c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- prowler
+- prowler.dist

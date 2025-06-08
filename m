@@ -1,27 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/22] python313Packages.atopile: 0.2.69 -> 0.11.2
-Date: Sun, 08 Jun 2025 05:04:46 +0000
-Message-ID: <393261.rc2134414578@nixpkgs.nixlore.dev>
-In-Reply-To: <393261.rc2117173205@nixpkgs.nixlore.dev>
-References: <393261@nixpkgs.nixlore.dev> <393261.rc2117173205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codec2: mark cross as broken
+Date: Sun, 08 Jun 2025 10:40:14 +0000
+Message-ID: <393389.c2953905188@nixpkgs.nixlore.dev>
+In-Reply-To: <393389@nixpkgs.nixlore.dev>
+References: <393389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393261#discussion_r2134414578
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393389#issuecomment-2953905188
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/atopile/default.nix b/pkgs/development/python-modules/atopile/default.nix
-> @@ -2,59 +2,67 @@
-> [...]
-> -  attrs,
-> +  atopile-easyeda2ato,
-> +  black,
->    case-converter,
-> -  cattrs,
-> -  click,
-> -  deepdiff,
-> -  easyeda2ato,
-
-well i replaced it in this diff?
+reverting this works as of today #414971

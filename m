@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "euank" <euank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] home-assistant-custom-components.ntfy: 1.2.0-pre.2 -> 1.2.0
-Date: Sun, 08 Jun 2025 16:29:23 +0000
-Message-ID: <414536.c2954163988@nixpkgs.nixlore.dev>
-In-Reply-To: <414536@nixpkgs.nixlore.dev>
-References: <414536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tic-80: update to git HEAD and fix build
+Date: Sun, 08 Jun 2025 17:10:59 +0000
+Message-ID: <414270.c2954181899@nixpkgs.nixlore.dev>
+In-Reply-To: <414270@nixpkgs.nixlore.dev>
+References: <414270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414536#issuecomment-2954163988
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414270#issuecomment-2954181899
+X-GitHub-Login: euank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #415061
+Appreciate the review, thank you!
+
+I've incorporated those changes with the only change being that `libGL` is still needed since tic-80's building `sdlgpu`, and that depends on it.

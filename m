@@ -1,48 +1,56 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "Sizhe Zhao" <prc.zhao@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gluesql: clean up & 0.14.0 -> 0.16.3
-Date: Sun, 08 Jun 2025 09:11:05 +0000
-Message-ID: <414957@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gluesql: 0.14.0 -> 0.16.3
+Date: Sun, 08 Jun 2025 09:11:06 +0000
+Message-ID: <414957.patch.d09d94e5334c@nixpkgs.nixlore.dev>
+In-Reply-To: <414957@nixpkgs.nixlore.dev>
+References: <414957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414957
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414957/commits/d09d94e5334c02bffe884e14ed0b6b706f0db28e
 X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes: https://github.com/gluesql/gluesql/releases/tag/v0.16.3
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/gl/gluesql/package.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/414957
-base-commit: 80b9b2bc72a6e1e8dad9272fb5df946b904f90fc
+diff --git a/pkgs/by-name/gl/gluesql/package.nix b/pkgs/by-name/gl/gluesql/package.nix
+index c6bd7d8cb2bf..6cad50c9ae1e 100644
+--- a/pkgs/by-name/gl/gluesql/package.nix
++++ b/pkgs/by-name/gl/gluesql/package.nix
+@@ -1,13 +1,14 @@
+ {
+   lib,
+   fetchFromGitHub,
++  python3,
+   rustPlatform,
+   nix-update-script,
+ }:
+ 
+ let
+   pname = "gluesql";
+-  version = "0.14.0";
++  version = "0.16.3";
+ in
+ rustPlatform.buildRustPackage {
+   inherit pname version;
+@@ -16,11 +17,15 @@ rustPlatform.buildRustPackage {
+     owner = "gluesql";
+     repo = "gluesql";
+     rev = "v${version}";
+-    hash = "sha256-z2fpyPJfyPtO13Ly7XRmMW3rp6G3jNLsMMFz83Wmr0E=";
++    hash = "sha256-3A/Lru03cO14aKIFS+fu6O8LxF1+tYK+7w97v1PbgyU=";
+   };
+ 
++  nativeBuildInputs = [
++    python3
++  ];
++
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-QITNkSB/IneKj0w12FCKV1Y0vRAlOfENs8BpFbDpK2M=";
++  cargoHash = "sha256-MVp3QMF9qXy0P72bOXsRbiV5+k497JjKLNRTjB75kww=";
+ 
+   passthru.updateScript = nix-update-script { };
+ 

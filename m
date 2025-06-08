@@ -1,17 +1,31 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] postgresql.withPackages.pg_config: fix paths
-Date: Sun, 08 Jun 2025 08:57:47 +0000
-Message-ID: <407920.c2953781271@nixpkgs.nixlore.dev>
+Date: Sun, 08 Jun 2025 09:13:57 +0000
+Message-ID: <407920.c2953798623@nixpkgs.nixlore.dev>
 In-Reply-To: <407920@nixpkgs.nixlore.dev>
 References: <407920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407920#issuecomment-2953781271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407920#issuecomment-2953798623
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> After having thought about this for a while, I think we can just add to `pathsToLink` as mentioned above, this should be fine. `/share/postgresql/extension` is already a real directory and not symlinked, because this is where the extensions are "bundled" by `withPackages`. If, in theory, an extension would provide `timezonesets` or `tsearch_data` (not sure whether any do, ever) then it would "heal" itself as well, for those. So we can just force creating the directory there.
+Hm, omnigres on darwin is still broken with this now:
 
-Did that. This makes Omnigres build. I still think that their build system should do better there, though.
+```
+[ 28%] Building C object _deps/h2o-build/CMakeFiles/libh2o-evloop.dir/deps/cloexec/cloexec.c.o
+Undefined symbols for architecture arm64:
+  "_BlessTupleDesc", referenced from:
+      _execute_parameterized in omni_sql.c.o
+
+[... lots of others ...]
+
+  "_work_mem", referenced from:
+      _raw_statements in omni_sql.c.o
+ld: symbol(s) not found for architecture arm64
+clang: error: linker command failed with exit code 1 (use -v to see invocation)
+make[2]: *** [extensions/omni_httpc/omni_sql/CMakeFiles/omni_sql.dir/build.make:102: extensions/omni_httpc/omni_sql/omni_sql--0.5.1.so] Error 1
+make[1]: *** [CMakeFiles/Makefile2:5109: extensions/omni_httpc/omni_sql/CMakeFiles/omni_sql.dir/all] Error 2
+```

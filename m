@@ -1,55 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lblasc" <lblasc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] memos: 0.24.3 -> 0.24.4
-Date: Sun, 08 Jun 2025 09:49:22 +0000
-Message-ID: <414964.patch.a64351a4d502@nixpkgs.nixlore.dev>
-In-Reply-To: <414964@nixpkgs.nixlore.dev>
-References: <414964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/dhcpcd: specify withUdev when overriding the package for no udev
+Date: Sun, 08 Jun 2025 09:49:31 +0000
+Message-ID: <414724.r2908320262@nixpkgs.nixlore.dev>
+In-Reply-To: <414724@nixpkgs.nixlore.dev>
+References: <414724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414964/commits/a64351a4d502e4063be87ad5fdfeb4704f3d049f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414724#pullrequestreview-2908320262
+X-GitHub-Login: lblasc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/me/memos/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/me/memos/package.nix b/pkgs/by-name/me/memos/package.nix
-index 7a0ca3298dc1..f5285035ad3a 100644
---- a/pkgs/by-name/me/memos/package.nix
-+++ b/pkgs/by-name/me/memos/package.nix
-@@ -14,12 +14,12 @@
-   protoc-gen-validate,
- }:
- let
--  version = "0.24.3";
-+  version = "0.24.4";
-   src = fetchFromGitHub {
-     owner = "usememos";
-     repo = "memos";
-     rev = "v${version}";
--    hash = "sha256-lTMHUVrg3JzTneBh874tr0mbQPp7X3rMKrkOe+wcOL4=";
-+    hash = "sha256-Vimc9Z6X1+UBm2UnNnlsYqXEnOV3JcEPm9SD3obKkLc=";
-   };
- 
-   memos-protobuf-gen = stdenvNoCC.mkDerivation {
-@@ -61,7 +61,7 @@ let
-     pnpmDeps = pnpm.fetchDeps {
-       inherit (finalAttrs) pname version src;
-       sourceRoot = "${finalAttrs.src.name}/web";
--      hash = "sha256-ooiH13yzMTCSqzmZVvVy2jWoIfJecMlE6JkwcG5EV5k=";
-+      hash = "sha256-AyQYY1vtBB6DTcieC7nw5aOOVuwESJSDs8qU6PGyaTw=";
-     };
-     pnpmRoot = "web";
-     nativeBuildInputs = [
-@@ -92,7 +92,7 @@ buildGoModule {
-     memos-protobuf-gen
-     ;
- 
--  vendorHash = "sha256-SWpnsTdti3hD1alvItpXllTJHGxeKP8q7WD2nBzFG7o=";
-+  vendorHash = "sha256-EzVgQpWJJA7EUKdnnnCIvecaOXg856f/WQyfV/WuWFU=";
- 
-   preBuild = ''
-     rm -rf server/router/frontend/dist
+Reviewed-by: lblasc <lblasc@users.noreply.github.com>

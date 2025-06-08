@@ -1,19 +1,15 @@
-From: "kuflierl" <kuflierl@users.noreply.github.com>
+From: "Lcchy" <Lcchy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hylafaxplus: 7.0.10 -> 7.0.11
-Date: Sat, 07 Jun 2025 13:11:59 +0000
-Message-ID: <401960.r2907364814@nixpkgs.nixlore.dev>
-In-Reply-To: <401960@nixpkgs.nixlore.dev>
-References: <401960@nixpkgs.nixlore.dev>
+Subject: Re: rofi and rofi-wayland: Regression: Alt key not working in keybinds.
+Date: Sun, 08 Jun 2025 17:08:39 +0000
+Message-ID: <402031.c2954180999@nixpkgs.nixlore.dev>
+In-Reply-To: <402031@nixpkgs.nixlore.dev>
+References: <402031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401960#pullrequestreview-2907364814
-X-GitHub-Login: kuflierl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/402031#issuecomment-2954180999
+X-GitHub-Login: Lcchy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM at first glance
-
-Reviewed-by: kuflierl <kuflierl@users.noreply.github.com>
+For me the issue is fixed with rofi-wayland 1.7.9 as merged in https://github.com/NixOS/nixpkgs/pull/411264

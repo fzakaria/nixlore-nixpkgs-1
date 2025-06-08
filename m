@@ -1,37 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dpkg: 1.22.19 -> 1.22.20
-Date: Sun, 08 Jun 2025 11:47:09 +0000
-Message-ID: <414995.patch.ce93cb704fc0@nixpkgs.nixlore.dev>
-In-Reply-To: <414995@nixpkgs.nixlore.dev>
-References: <414995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] podman-tui: 1.6.0 -> 1.6.1
+Date: Sun, 08 Jun 2025 11:47:42 +0000
+Message-ID: <414986.c2953991295@nixpkgs.nixlore.dev>
+In-Reply-To: <414986@nixpkgs.nixlore.dev>
+References: <414986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414995/commits/ce93cb704fc0942a4e440010a2f36248d0b5e60b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414986#issuecomment-2953991295
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/dp/dpkg/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/dp/dpkg/package.nix b/pkgs/by-name/dp/dpkg/package.nix
-index b5e9ca516b20..c8b0adb974dd 100644
---- a/pkgs/by-name/dp/dpkg/package.nix
-+++ b/pkgs/by-name/dp/dpkg/package.nix
-@@ -19,12 +19,12 @@
- 
- stdenv.mkDerivation rec {
-   pname = "dpkg";
--  version = "1.22.19";
-+  version = "1.22.20";
- 
-   src = fetchgit {
-     url = "https://git.launchpad.net/ubuntu/+source/dpkg";
-     rev = "applied/${version}";
--    hash = "sha256-lSuq5VqBj5yKusZaT50sOf82/wd2FeS4g2ILaZT0HPM=";
-+    hash = "sha256-Sw4darMZNFWwvDVBuf0EEdG5Qo2ceiooBrbXWJfCw4o=";
-   };
- 
-   configureFlags = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 414986`
+Commit: `06ea360c1d891cec5cf61253d47fe1d6516c8199`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- podman-tui

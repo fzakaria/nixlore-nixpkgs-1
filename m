@@ -1,75 +1,74 @@
 From: "Infinidoge" <infinidoge@inx.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] ocamlPackages.cbor: init at 0.5
-Date: Sun, 08 Jun 2025 10:02:14 +0000
-Message-ID: <414967.patch.96723827998e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] ocamlPackages.bencode: init at 2.0
+Date: Sun, 08 Jun 2025 10:02:15 +0000
+Message-ID: <414967.patch.10b3164145bd@nixpkgs.nixlore.dev>
 In-Reply-To: <414967@nixpkgs.nixlore.dev>
 References: <414967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414967/commits/96723827998e4653c5439d03c4ec1e5dfcbcebf3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414967/commits/10b3164145bd9b432fcfe791a9974b17952bf784
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7baddbc4fdabc865e2c875b36614269e107c10ea)
+(cherry picked from commit e016599ff52c42f9f853f345be4b2d50f9738c31)
 ---
- .../ocaml-modules/cbor/default.nix            | 35 +++++++++++++++++++
+ .../ocaml-modules/bencode/default.nix         | 34 +++++++++++++++++++
  pkgs/top-level/ocaml-packages.nix             |  2 ++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/cbor/default.nix
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/bencode/default.nix
 
-diff --git a/pkgs/development/ocaml-modules/cbor/default.nix b/pkgs/development/ocaml-modules/cbor/default.nix
+diff --git a/pkgs/development/ocaml-modules/bencode/default.nix b/pkgs/development/ocaml-modules/bencode/default.nix
 new file mode 100644
-index 000000000000..09287676de68
+index 000000000000..310d7f24d006
 --- /dev/null
-+++ b/pkgs/development/ocaml-modules/cbor/default.nix
-@@ -0,0 +1,35 @@
++++ b/pkgs/development/ocaml-modules/bencode/default.nix
+@@ -0,0 +1,34 @@
 +{
 +  lib,
 +  buildDunePackage,
-+  fetchurl,
-+  ocplib-endian,
-+  yojson,
++  fetchFromGitHub,
++  ounit,
++  qcheck,
 +}:
 +
 +buildDunePackage rec {
-+  pname = "cbor";
-+  version = "0.5";
++  pname = "bencode";
++  version = "2.0";
++  minimalOCamlVersion = "4.02.0";
 +
-+  minimalOCamlVersion = "4.07.0";
-+
-+  src = fetchurl {
-+    url = "https://github.com/ygrek/ocaml-cbor/releases/download/${version}/ocaml-cbor-${version}.tar.gz";
-+    hash = "sha256-4mpm/fv9X5uFRQO8XqBhOpxYwZreEtJ3exIwN6YulKM=";
++  src = fetchFromGitHub {
++    owner = "rgrinberg";
++    repo = "bencode";
++    tag = version;
++    hash = "sha256-sEMS9oBOPeFX1x7cHjbQhCD2QI5yqC+550pPqqMsVws=";
 +  };
-+
-+  propagatedBuildInputs = [
-+    ocplib-endian
-+  ];
 +
 +  doCheck = true;
 +  checkInputs = [
-+    yojson
++    ounit
++    qcheck
 +  ];
 +
 +  meta = {
-+    description = "CBOR encoder/decoder (RFC 7049) - native OCaml implementation";
-+    homepage = "https://github.com/ygrek/ocaml-cbor";
++    description = "Bencode (.torrent file format) reader/writer in OCaml ";
++    homepage = "https://github.com/rgrinberg/bencode";
++    changelog = "https://github.com/rgrinberg/bencode/blob/${version}/Changelog.md";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ infinidoge ];
 +  };
 +}
 diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 087745078bc6..d300bcd8249a 100644
+index d300bcd8249a..5767b891fd49 100644
 --- a/pkgs/top-level/ocaml-packages.nix
 +++ b/pkgs/top-level/ocaml-packages.nix
-@@ -202,6 +202,8 @@ let
-           git-binary = pkgs.git;
-         };
+@@ -88,6 +88,8 @@ let
  
-+        cbor = callPackage ../development/ocaml-modules/cbor { };
+         benchmark = callPackage ../development/ocaml-modules/benchmark { };
+ 
++        bencode = callPackage ../development/ocaml-modules/bencode { };
 +
-         cfstream = callPackage ../development/ocaml-modules/cfstream { };
+         bheap = callPackage ../development/ocaml-modules/bheap { };
  
-         chacha = callPackage ../development/ocaml-modules/chacha { };
+         bigarray-compat = callPackage ../development/ocaml-modules/bigarray-compat { };

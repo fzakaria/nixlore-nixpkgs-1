@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.coverage: 7.8.0 -> 7.8.2
-Date: Sun, 08 Jun 2025 20:22:42 +0000
-Message-ID: <414571.merged.1749414162@nixpkgs.nixlore.dev>
-In-Reply-To: <414571@nixpkgs.nixlore.dev>
-References: <414571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.numpy: 2.2.6 -> 2.3.0
+Date: Sun, 08 Jun 2025 20:24:04 +0000
+Message-ID: <414977.closed.1749414244@nixpkgs.nixlore.dev>
+In-Reply-To: <414977@nixpkgs.nixlore.dev>
+References: <414977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414571
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414977
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 46d385b56eed36ba5c7e8484893e4a78869b79a1.
+Closed without merging.

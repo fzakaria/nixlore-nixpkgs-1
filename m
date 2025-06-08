@@ -1,95 +1,125 @@
 From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python312Packages.pydiffx: init at 1.1
-Date: Sun, 08 Jun 2025 00:56:27 +0000
-Message-ID: <414886.patch.47362b472a7a@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python312Packages.rbtools: fix
+Date: Sun, 08 Jun 2025 00:56:28 +0000
+Message-ID: <414886.patch.ecfff3680244@nixpkgs.nixlore.dev>
 In-Reply-To: <414886@nixpkgs.nixlore.dev>
 References: <414886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414886/commits/47362b472a7a1c04ff372d3d6fa6f5ac7b42d646
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414886/commits/ecfff3680244b47bee62560f39659e82221ea90b
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pydiffx/default.nix        | 47 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  4 ++
- 2 files changed, 51 insertions(+)
- create mode 100644 pkgs/development/python-modules/pydiffx/default.nix
+ .../python-modules/rbtools/default.nix        | 74 +++++++++++++++----
+ 1 file changed, 59 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pydiffx/default.nix b/pkgs/development/python-modules/pydiffx/default.nix
-new file mode 100644
-index 000000000000..a9f48efd2dd2
---- /dev/null
-+++ b/pkgs/development/python-modules/pydiffx/default.nix
-@@ -0,0 +1,47 @@
-+{
-+  lib,
-+  buildPythonPackage,
+diff --git a/pkgs/development/python-modules/rbtools/default.nix b/pkgs/development/python-modules/rbtools/default.nix
+index 9b244c769e03..3ce319fe3786 100644
+--- a/pkgs/development/python-modules/rbtools/default.nix
++++ b/pkgs/development/python-modules/rbtools/default.nix
+@@ -1,43 +1,87 @@
+ {
+   lib,
+   buildPythonPackage,
+-  fetchurl,
 +  fetchFromGitHub,
-+  setuptools,
-+  six,
+   isPy3k,
+   setuptools,
+   colorama,
+-  six,
+   texttable,
+   tqdm,
++  certifi,
++  housekeeping,
++  puremagic,
++  pydiffx,
++  typing-extensions,
++  importlib-metadata,
++  importlib-resources,
++  packaging,
 +  pytestCheckHook,
++  pytest-env,
 +  kgb,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "pydiffx";
-+  version = "1.1";
++  gitSetupHook,
++  gitFull,
++  subversion,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "rbtools";
+   version = "5.2.1";
+-  format = "setuptools";
+-
 +  pyproject = true;
-+
+   disabled = !isPy3k;
+ 
+-  src = fetchurl {
+-    url = "https://downloads.reviewboard.org/releases/RBTools/${lib.versions.majorMinor version}/RBTools-${version}.tar.gz";
+-    sha256 = "f2863515ef6ff1cfcd3905d5f409ab8c4d12878b364d6f805ba848dcaecb97f2";
 +  src = fetchFromGitHub {
-+    owner = "beanbaginc";
-+    repo = "diffx";
-+    tag = "pydiffx/release-${version}";
-+    hash = "sha256-oJjHrg1X02SmNJKbWbTPc0kycI+jLj0C4eUFFXwb+TA=";
-+  };
-+
-+  sourceRoot = "${src.name}/python";
-+
-+  postPatch = ''
-+    substituteInPlace pydiffx/tests/testcases.py \
-+      --replace-fail "assertRaisesRegexp" "assertRaisesRegex"
-+  '';
-+
++    owner = "reviewboard";
++    repo = "rbtools";
++    tag = "release-${version}";
++    hash = "sha256-Ci9lHlP2X95y7ldHBbqb5qWozPj3TJ0AxeVhqzVsdFA=";
+   };
+ 
+-  propagatedBuildInputs = [
+-    six
 +  build-system = [ setuptools ];
 +
-+  dependencies = [ six ];
++  dependencies = [
+     texttable
+     tqdm
+     colorama
+-    setuptools
++    certifi
++    housekeeping
++    puremagic
++    pydiffx
++    typing-extensions
++    importlib-metadata
++    importlib-resources
++    packaging
++  ];
 +
-+  pythonImportsCheck = [ "pydiffx" ];
++  pythonRelaxDeps = [ "pydiffx" ];
 +
 +  nativeCheckInputs = [
 +    pytestCheckHook
++    pytest-env
 +    kgb
++    gitSetupHook
++    gitFull
++    subversion
+   ];
+ 
+-  # The kgb test dependency is not in nixpkgs
+-  doCheck = false;
++  disabledTestPaths = [
++    "rbtools/utils/tests/test_repository.py::RepositoryMatchTests::test_find_matching_server_repository_no_match" # AttributeError: 'APICache' object has no attribute 'db'
++    # kgb.errors.ExistingSpyError
++    "rbtools/utils/tests/test_repository.py::RepositoryMatchTests::test_find_matching_server_repository_with_mirror_path_match"
++    "rbtools/utils/tests/test_repository.py::RepositoryMatchTests::test_find_matching_server_repository_with_multiple_matches"
++    "rbtools/utils/tests/test_repository.py::RepositoryMatchTests::test_find_matching_server_repository_with_path_match"
++    "rbtools/diffs/tests/test_apple_diff_tool.py::AppleDiffToolTests::test_run_diff_file_with_text_differences" # AssertionError: b'---[38 chars]0000 +0000\n+++ /path2.txt\t2022-09-26 10:20:3[42 chars]ar\n' != b'---[38 chars]0000 -0700\n+++ /path2.txt\t2022-09-26 10:20:3[42 chars]ar\n'
++    # rbtools.utils.process.RunProcessError: Unexpected error executing the command: svn co file:///build/source/rbtools/clients/tests/testdata/svn-repo /build/rbtools._bw2ih4g/working/svn-repo
++    "rbtools/clients/tests/test_svn.py"
++    "rbtools/utils/tests/test_source_tree.py"
++    "rbtools/clients/tests/test_scanning.py::ScanningTests::test_scanning_nested_repos_1"
++    "rbtools/clients/tests/test_scanning.py::ScanningTests::test_scanning_nested_repos_2"
 +  ];
-+
+ 
+-  meta = with lib; {
 +  meta = {
-+    description = "DiffX file format and utilities";
-+    homepage = "https://github.com/beanbaginc/diffx";
+     homepage = "https://www.reviewboard.org/docs/rbtools/dev/";
+     description = "RBTools is a set of command line tools for working with Review Board and RBCommons";
+     mainProgram = "rbt";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ domenkozar ];
 +    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ emaryn ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ee66b803a3c0..670c7b30b00a 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -6482,6 +6482,8 @@ self: super: with self; {
- 
-   horizon-eda = callPackage ../development/python-modules/horizon-eda { inherit (pkgs) horizon-eda; };
- 
-+  housekeeping = callPackage ../development/python-modules/housekeeping { };
-+
-   howdoi = callPackage ../development/python-modules/howdoi { };
- 
-   hpack = callPackage ../development/python-modules/hpack { };
-@@ -12377,6 +12379,8 @@ self: super: with self; {
- 
-   pydicom-seg = callPackage ../development/python-modules/pydicom-seg { };
- 
-+  pydiffx = callPackage ../development/python-modules/pydiffx { };
-+
-   pydigiham = callPackage ../development/python-modules/pydigiham { };
- 
-   pydiscourse = callPackage ../development/python-modules/pydiscourse { };
++    maintainers = with lib.maintainers; [ domenkozar ];
+   };
+ }

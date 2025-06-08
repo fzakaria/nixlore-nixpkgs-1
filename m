@@ -1,15 +1,17 @@
-From: "baileylu121" <baileylu121@users.noreply.github.com>
+From: "jerith666" <jerith666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pkgs/build-support/node: add fetchBunDeps and bun build hooks
-Date: Sun, 08 Jun 2025 21:23:41 +0000
-Message-ID: <414837.r2908636651@nixpkgs.nixlore.dev>
-In-Reply-To: <414837@nixpkgs.nixlore.dev>
-References: <414837@nixpkgs.nixlore.dev>
+Subject: Re: cnijfilter_2_80 cause local compilation of gcc13
+Date: Sun, 08 Jun 2025 21:28:03 +0000
+Message-ID: <414958.c2954284075@nixpkgs.nixlore.dev>
+In-Reply-To: <414958@nixpkgs.nixlore.dev>
+References: <414958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414837#pullrequestreview-2908636651
-X-GitHub-Login: baileylu121
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/414958#issuecomment-2954284075
+X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, very solid looking implementation, I just have a couple comments about things I learned working on [a similar implementation outside of nixpkgs](https://github.com/baileyluTCD/bun2nix).
+Okay, thanks for the report.  Do you have any explanation why that overlay gets a cache git for gcc 13 but there's a cache miss without it?
+
+Only thing I could dig up was #376924, but no mention there of having to build GCC locally.

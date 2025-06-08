@@ -1,127 +1,106 @@
-From: "Felix Kimmel" <felix.kimmel@web.de>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pulsemeeter: init at 1.2.14
-Date: Sun, 08 Jun 2025 14:10:05 +0000
-Message-ID: <415035.patch.9b1400ac9990@nixpkgs.nixlore.dev>
-In-Reply-To: <415035@nixpkgs.nixlore.dev>
-References: <415035@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] {ico,lib{applewm,dmx,fontenc,fs}}: refactor and move to pkgs/by-name from xorg namespace
+Date: Sun, 08 Jun 2025 14:10:07 +0000
+Message-ID: <415036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415035/commits/9b1400ac99907af3aef7cdc8e9dcb3b5a40b4873
-X-GitHub-Login: TheRobot2105
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415036
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pu/pulsemeeter/package.nix      | 61 ++++++++++++++++++++
- pkgs/by-name/pu/pulsemeeter/version-test.nix | 33 +++++++++++
- 2 files changed, 94 insertions(+)
- create mode 100644 pkgs/by-name/pu/pulsemeeter/package.nix
- create mode 100644 pkgs/by-name/pu/pulsemeeter/version-test.nix
+my plan is to migrate all packages from xorg to pkgs/by-name
+in this iteration i will make several PRs that should be able to get merged separately without merge conflicts
+it looks like chunks of 5 packages seem ok small chunks
 
-diff --git a/pkgs/by-name/pu/pulsemeeter/package.nix b/pkgs/by-name/pu/pulsemeeter/package.nix
-new file mode 100644
-index 000000000000..ad05055892ad
---- /dev/null
-+++ b/pkgs/by-name/pu/pulsemeeter/package.nix
-@@ -0,0 +1,61 @@
-+{
-+  lib,
-+  python3Packages,
-+  fetchFromGitHub,
-+  libpulseaudio,
-+  libappindicator,
-+  gobject-introspection,
-+  wrapGAppsHook3,
-+  callPackage,
-+  bash,
-+}:
-+python3Packages.buildPythonApplication rec {
-+  pname = "pulsemeeter";
-+  version = "1.2.14";
-+
-+  src = fetchFromGitHub {
-+    owner = "theRealCarneiro";
-+    repo = "pulsemeeter";
-+    tag = "v${version}";
-+    hash = "sha256-QTXVE5WvunsjLS8I1rgX34BW1mT1UY+cRxURwXiQp5A=";
-+  };
-+
-+  build-system = with python3Packages; [
-+    setuptools
-+  ];
-+
-+  dependencies = with python3Packages; [
-+    pulsectl
-+    pygobject3
-+  ];
-+
-+  nativeBuildInputs = [
-+    wrapGAppsHook3
-+    gobject-introspection
-+  ];
-+
-+  buildInputs = [
-+    libappindicator
-+    libpulseaudio
-+    bash
-+  ];
-+
-+  makeWrapperArgs = [
-+    "\${gappsWrapperArgs[@]}"
-+  ];
-+
-+  dontWrapGApps = true;
-+
-+  passthru.tests.version = callPackage ./version-test.nix { inherit version; };
-+
-+  meta = {
-+    description = "Frontend of pulseaudio's routing capabilities, mimicking voicemeeter's workflow";
-+    license = lib.licenses.mit;
-+    homepage = "https://github.com/theRealCarneiro/pulsemeeter";
-+    maintainers = with lib.maintainers; [
-+      therobot2105
-+    ];
-+    mainProgram = "pulsemeeter";
-+    platforms = lib.platforms.linux;
-+  };
-+}
-diff --git a/pkgs/by-name/pu/pulsemeeter/version-test.nix b/pkgs/by-name/pu/pulsemeeter/version-test.nix
-new file mode 100644
-index 000000000000..4561918f144c
---- /dev/null
-+++ b/pkgs/by-name/pu/pulsemeeter/version-test.nix
-@@ -0,0 +1,33 @@
-+{
-+  pkgs,
-+  version,
-+}:
-+pkgs.testers.runNixOSTest {
-+  name = "pulsemeeter-version";
-+
-+  nodes.machine =
-+    { config, pkgs, ... }:
-+    {
-+      services.pulseaudio.enable = true;
-+      services.pulseaudio.systemWide = true;
-+      users.users.alice = {
-+        isNormalUser = true;
-+        password = "foo";
-+        extraGroups = [
-+          "wheel"
-+          "pulse-access"
-+        ];
-+        packages = with pkgs; [
-+          pulsemeeter
-+        ];
-+      };
-+    };
-+
-+  testScript = ''
-+    machine.wait_for_unit("default.target")
-+    machine.succeed("su -- root -c 'systemctl start pulseaudio'")
-+    machine.succeed("su -- alice -c 'mkdir -p /home/alice/.config/pulsemeeter'")
-+    version = machine.execute("su -- alice -c 'pulsemeeter -s | head -n 4 | tail -n 1'")
-+    assert version == (0, 'Pulsemeeter version: \x1b[1m${version}\x1b[0m\n')
-+  '';
-+}
+this is the script i use to get the packages that don't depend on other xorg packages:
+```nix
+let
+  inherit (import <nixpkgs> { }) lib;
+
+  done = import ./pkgs/servers/x11/xorg/default.nix |> lib.functionArgs |> lib.attrNames;
+
+  pkgs =
+    (import ./default.nix { }).xorg
+    |> lib.filterAttrs (
+      n: v:
+      lib.isAttrs v
+      && v ? pname
+      && !lib.elem n done
+      && !lib.elem n (map (lib.replaceStrings [ "-" ] [ "" ]) done)
+      && !lib.elem v.pname done
+      && !lib.elem v.pname (map (lib.replaceStrings [ "-" ] [ "" ]) done)
+      && !lib.elem (lib.toLower n) done
+      && !lib.elem (lib.toLower n) (map (lib.replaceStrings [ "-" ] [ "" ]) done)
+      # && !v.meta.unfree
+      # && !v.meta.broken
+      # && !v.meta.unsupported
+      # && !lib.hasPrefix "font" n
+      # && !lib.hasPrefix "xf86" n
+    );
+
+  pnames = lib.mapAttrsToList (_: v: v.pname) pkgs;
+in
+pkgs
+# get deps
+|> lib.mapAttrs (
+  _: v:
+  v.buildInputs ++ v.nativeBuildInputs ++ v.propagatedBuildInputs ++ v.propagatedNativeBuildInputs
+)
+# filter deps for xorg packages
+|> lib.mapAttrs (_: v: lib.filter (x: x ? pname && lib.elem x.pname pnames) v)
+# map deps to list and count
+|> lib.mapAttrsToList (
+  name: value: {
+    inherit name;
+    deps = map (x: x.pname or "error") value |> lib.unique;
+    count = lib.length value;
+  }
+)
+# sort
+|> lib.sort (
+  x: y: x.count < y.count || (x.count == y.count && (lib.toLower x.name) > (lib.toLower y.name))
+)
+|> lib.reverseList
+# represent as string
+|> map (x: "${toString x.count} - ${toString x.name}: ${lib.concatStringsSep " " x.deps}")
+```
+you can call it like this to get a nice output:
+```sh
+nix eval --json --file ./xorg-nodepends.nix | jq .[] --raw-output
+```
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/415036
+base-commit: 3d00bd70aaf43901fc44887e9737c7a17f35c55a

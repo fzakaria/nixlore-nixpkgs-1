@@ -1,27 +1,60 @@
-From: "make-42" <make-42@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] packet: init at 0.3.4
-Date: Sun, 08 Jun 2025 11:12:05 +0000
-Message-ID: <413357.rc2134631017@nixpkgs.nixlore.dev>
-In-Reply-To: <413357.rc2131651809@nixpkgs.nixlore.dev>
-References: <413357@nixpkgs.nixlore.dev> <413357.rc2131651809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.huggingface-hub: 0.31.4 -> 0.32.3
+Date: Sun, 08 Jun 2025 12:47:48 +0000
+Message-ID: <413250.c2954050562@nixpkgs.nixlore.dev>
+In-Reply-To: <413250@nixpkgs.nixlore.dev>
+References: <413250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413357#discussion_r2134631017
-X-GitHub-Login: make-42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413250#issuecomment-2954050562
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pa/packet/package.nix b/pkgs/by-name/pa/packet/package.nix
-> @@ -0,0 +1,73 @@
-> [...]
-> +    protobuf
-> +    rustPlatform.cargoSetupHook
-> +    rustc
-> +    wrapGAppsHook4
-> +    blueprint-compiler
-> +    desktop-file-utils
-> +    glib
-> +    gtk4
+## `nixpkgs-review` result
 
-@pluiedev told me to add these though: "Nitpick: these should also be in nativeBuildInputs since both glib-compile-resources and gtk4-update-icon-cache are used as command-line tools."
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 413250 --package python3Packages.transformers --package python3Packages.huggingface-hub`
+Commit: `93ee7a92325523726ef49c02aaf6bbebfe67dcd7`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python3Packages.huggingface-hub
+- python3Packages.huggingface-hub.dist (python3Packages.huggingface-hub.dist.dist)
+- python3Packages.transformers
+- python3Packages.transformers.dist (python3Packages.transformers.dist.dist)
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python3Packages.huggingface-hub
+- python3Packages.huggingface-hub.dist (python3Packages.huggingface-hub.dist.dist)
+- python3Packages.transformers
+- python3Packages.transformers.dist (python3Packages.transformers.dist.dist)
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python3Packages.huggingface-hub
+- python3Packages.huggingface-hub.dist (python3Packages.huggingface-hub.dist.dist)
+- python3Packages.transformers
+- python3Packages.transformers.dist (python3Packages.transformers.dist.dist)
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python3Packages.huggingface-hub
+- python3Packages.huggingface-hub.dist (python3Packages.huggingface-hub.dist.dist)
+- python3Packages.transformers
+- python3Packages.transformers.dist (python3Packages.transformers.dist.dist)

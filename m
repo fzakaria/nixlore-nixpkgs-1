@@ -1,32 +1,39 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] woodpecker: 3.6.0 -> 3.7.0
-Date: Sun, 08 Jun 2025 00:59:37 +0000
-Message-ID: <414888.patch.3d5dfe75587f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] woodpecker: make update script less noisy
+Date: Sun, 08 Jun 2025 00:59:38 +0000
+Message-ID: <414888.patch.bf361c304a45@nixpkgs.nixlore.dev>
 In-Reply-To: <414888@nixpkgs.nixlore.dev>
 References: <414888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414888/commits/3d5dfe75587fb80d6c2b746cdbeec29fd14c3569
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414888/commits/bf361c304a45f9e76a15c81cc6cc42ad3fff02b8
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tools/continuous-integration/woodpecker/common.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../tools/continuous-integration/woodpecker/update.sh         | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/continuous-integration/woodpecker/common.nix b/pkgs/development/tools/continuous-integration/woodpecker/common.nix
-index ce8da507630c..e3cba7ead56d 100644
---- a/pkgs/development/tools/continuous-integration/woodpecker/common.nix
-+++ b/pkgs/development/tools/continuous-integration/woodpecker/common.nix
-@@ -1,7 +1,7 @@
- { lib, fetchzip }:
- let
--  version = "3.6.0";
--  srcHash = "sha256-/vBWuCHvVaFqCbwZAXgkHpfAQaOt4dtqeCXmDuQzBoc=";
-+  version = "3.7.0";
-+  srcHash = "sha256-5EmvmfkAUMkmImS37jAPOoEADYeAzQgV6zhpRbP9FVk=";
-   # The tarball contains vendored dependencies
-   vendorHash = null;
- in
+diff --git a/pkgs/development/tools/continuous-integration/woodpecker/update.sh b/pkgs/development/tools/continuous-integration/woodpecker/update.sh
+index 4ee52f9aded2..a52906ac8c98 100755
+--- a/pkgs/development/tools/continuous-integration/woodpecker/update.sh
++++ b/pkgs/development/tools/continuous-integration/woodpecker/update.sh
+@@ -13,15 +13,13 @@ if [[ $# -gt 1 || $1 == -* ]]; then
+     exit 1
+ fi
+ 
+-set -x
+-
+ cd "$(dirname "$0")"
+ version="$1"
+ 
+ set -euo pipefail
+ 
+ if [ -z "$version" ]; then
+-    version="$(wget -O- "${TOKEN_ARGS[@]}" "https://api.github.com/repos/woodpecker-ci/woodpecker/releases?per_page=1" | jq -r '.[0].tag_name')"
++    version="$(wget -q -O- "${TOKEN_ARGS[@]}" "https://api.github.com/repos/woodpecker-ci/woodpecker/releases?per_page=1" | jq -r '.[0].tag_name')"
+ fi
+ 
+ # strip leading "v"

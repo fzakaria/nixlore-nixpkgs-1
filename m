@@ -1,15 +1,31 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zenergy: 0-unstable-2024-10-10 -> 0-unstable-2025-04-15
-Date: Sun, 08 Jun 2025 15:48:38 +0000
-Message-ID: <404039.merged.1749397718@nixpkgs.nixlore.dev>
-In-Reply-To: <404039@nixpkgs.nixlore.dev>
-References: <404039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib.evalModules: add graph attribute
+Date: Sun, 08 Jun 2025 15:49:43 +0000
+Message-ID: <403839.rc2134748897@nixpkgs.nixlore.dev>
+In-Reply-To: <403839.patch.5186921dedc5@nixpkgs.nixlore.dev>
+References: <403839@nixpkgs.nixlore.dev> <403839.patch.5186921dedc5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404039
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403839#discussion_r2134748897
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2238323ca8fe17511318bfa62fb071ba3a78f1b0.
+> diff --git a/lib/modules.nix b/lib/modules.nix
+> @@ -483,44 +511,44 @@ let
+> [...]
+>          in
+>          map (attrs: attrs.module) (genericClosure {
+> -          startSet = keyFilter modules;
+> +          startSet = keyFilter structuredModules;
+>            operator = attrs: keyFilter attrs.modules;
+>          });
+>  
+> +      mkGraph =
+
+Personal nitpick, far from widely known: `mk` is for (somewhat dumb) constructor-like functions whereas this one defines a transformation between two shapes.
+
+```suggestion
+      toGraph =
+```

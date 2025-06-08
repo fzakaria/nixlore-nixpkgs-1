@@ -1,15 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.osprofiler: 4.2.0 -> 4.3.0
-Date: Sun, 08 Jun 2025 01:23:07 +0000
-Message-ID: <414475.merged.1749345787@nixpkgs.nixlore.dev>
-In-Reply-To: <414475@nixpkgs.nixlore.dev>
-References: <414475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox-beta-bin, firefox-devedition-bin: remove
+Date: Sun, 08 Jun 2025 02:44:27 +0000
+Message-ID: <414510.rc2134355953@nixpkgs.nixlore.dev>
+In-Reply-To: <414510.rc2134088363@nixpkgs.nixlore.dev>
+References: <414510@nixpkgs.nixlore.dev> <414510.rc2134088363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414475
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414510#discussion_r2134355953
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 90a3aedcc284af368df9417657c5f961eb4f26c3.
+> diff --git a/doc/release-notes/rl-2511.section.md b/doc/release-notes/rl-2511.section.md
+> @@ -17,6 +17,8 @@
+>  
+>  - `base16-builder` node package has been removed due to lack of upstream maintenance.
+>  
+> +- `firefox-beta-bin` and `firefox-devedition-bin` are removed. Use `firefox-beta`, ``firefox-devedition`, or `firefox-bin` instead.
+
+Fixed.

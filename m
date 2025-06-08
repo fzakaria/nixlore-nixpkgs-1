@@ -1,22 +1,17 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/cosmic-greeter: allow users to set a custom background
-Date: Sun, 08 Jun 2025 11:11:10 +0000
-Message-ID: <403219.c2953947729@nixpkgs.nixlore.dev>
-In-Reply-To: <403219@nixpkgs.nixlore.dev>
-References: <403219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openbooks: init at 4.5.0
+Date: Sun, 08 Jun 2025 11:44:13 +0000
+Message-ID: <403408.c2953989569@nixpkgs.nixlore.dev>
+In-Reply-To: <403408@nixpkgs.nixlore.dev>
+References: <403408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/403219#issuecomment-2953947729
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403408#issuecomment-2953989569
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unfortunately no.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-```
-❯  sudo cat /var/lib/cosmic-greeter/.config/cosmic/com.system76.CosmicComp/v1/keyboard_config
-(
-  numlock_state: BootOn,
-)
-```
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5553

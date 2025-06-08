@@ -1,44 +1,17 @@
-From: "Sizhe Zhao" <prc.zhao@outlook.com>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ats2: fix build
-Date: Sun, 08 Jun 2025 08:43:13 +0000
-Message-ID: <414951.patch.617a1010b506@nixpkgs.nixlore.dev>
-In-Reply-To: <414951@nixpkgs.nixlore.dev>
-References: <414951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] nixosTests.ngingx-http3: fix race condition
+Date: Sun, 08 Jun 2025 08:45:16 +0000
+Message-ID: <414891.r2908276551@nixpkgs.nixlore.dev>
+In-Reply-To: <414891@nixpkgs.nixlore.dev>
+References: <414891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414951/commits/617a1010b506fb99bfc77358d1173be627dc2564
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414891#pullrequestreview-2908276551
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/at/ats2/package.nix | 15 ++++++++++++---
- 1 file changed, 12 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/at/ats2/package.nix b/pkgs/by-name/at/ats2/package.nix
-index dfe6fe406525..8a648c98238d 100644
---- a/pkgs/by-name/at/ats2/package.nix
-+++ b/pkgs/by-name/at/ats2/package.nix
-@@ -37,9 +37,18 @@ stdenv.mkDerivation rec {
-     hash = "sha256-UWgDjFojPBYgykrCrJyYvVWY+Gc5d4aRGjTWjc528AM=";
-   };
- 
--  postPatch = lib.optionalString stdenv.cc.isClang ''
--    sed -i 's/gcc/clang/g' utils/*/DATS/atscc_util.dats
--  '';
-+  postPatch =
-+    ''
-+      for i in cstream intinf libgmp libjson-c libpcre; do
-+        ln -sf ../../../../../share/Makefile.gen contrib/atscntrb/atscntrb-hx-$i/SATS/DOCUGEN/Makefile.gen
-+      done
-+      for i in libcairo libsdl2; do
-+        ln -sf ../../../../../../share/Makefile.gen npm-utils/contrib/atscntrb/atscntrb-hx-$i/SATS/DOCUGEN/Makefile.gen
-+      done
-+    ''
-+    + lib.optionalString stdenv.cc.isClang ''
-+      sed -i 's/gcc/clang/g' utils/*/DATS/atscc_util.dats
-+    '';
- 
-   buildInputs = [ gmp ];
- 
+Reviewed-by: wamserma <wamserma@users.noreply.github.com>

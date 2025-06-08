@@ -1,68 +1,40 @@
-From: "mjoerg" <mjoerg@users.noreply.github.com>
+From: "Martin Joerg" <martin.joerg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] magic-wormhole: 0.18.0 -> 0.19.2
-Date: Sun, 08 Jun 2025 13:55:26 +0000
-Message-ID: <415033@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] magic-wormhole: add updateScript
+Date: Sun, 08 Jun 2025 13:55:27 +0000
+Message-ID: <415033.patch.cd927bba62eb@nixpkgs.nixlore.dev>
+In-Reply-To: <415033@nixpkgs.nixlore.dev>
+References: <415033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415033
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415033/commits/cd927bba62eb66f98bdc732991c71b51ca7bcaba
 X-GitHub-Login: mjoerg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/magic-wormhole/magic-wormhole/blob/refs/tags/0.19.2/NEWS.md
-https://github.com/magic-wormhole/magic-wormhole/compare/refs/tags/0.18.0...refs/tags/0.19.2
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review`
-Commit: `fed6847c22279a54681731a004fab0c130299296`
-
 ---
-### `x86_64-linux`
+ pkgs/development/python-modules/magic-wormhole/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-  :white_check_mark: 6 packages built:
-
-- gnome-keysign
-- gnome-keysign.dist
-- magic-wormhole (python312Packages.magic-wormhole)
-- magic-wormhole.dist (python312Packages.magic-wormhole.dist)
-- python313Packages.magic-wormhole
-- python313Packages.magic-wormhole.dist
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
----
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/415033
-base-commit: 06ca2caa63920ed39e1180b6895024adf39a40c7
+diff --git a/pkgs/development/python-modules/magic-wormhole/default.nix b/pkgs/development/python-modules/magic-wormhole/default.nix
+index d4cc8603e4cf..99d4b10751a9 100644
+--- a/pkgs/development/python-modules/magic-wormhole/default.nix
++++ b/pkgs/development/python-modules/magic-wormhole/default.nix
+@@ -34,6 +34,8 @@
+   magic-wormhole-transit-relay,
+   magic-wormhole-mailbox-server,
+   pytestCheckHook,
++
++  gitUpdater,
+ }:
+ 
+ buildPythonPackage rec {
+@@ -112,6 +114,8 @@ buildPythonPackage rec {
+       --zsh wormhole_complete.zsh
+   '';
+ 
++  passthru.updateScript = gitUpdater { };
++
+   meta = {
+     changelog = "https://github.com/magic-wormhole/magic-wormhole/blob/${version}/NEWS.md";
+     description = "Securely transfer data between computers";

@@ -1,61 +1,50 @@
 From: "petrzjunior" <petrzjunior@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] unicon: 11.7 -> 13.2-unstable-2025-06-02
-Date: Sun, 08 Jun 2025 21:26:53 +0000
-Message-ID: <415118.c2954283649@nixpkgs.nixlore.dev>
-In-Reply-To: <415118@nixpkgs.nixlore.dev>
-References: <415118@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] unnethack: 5.3.2 -> 6.0.14
+Date: Sun, 08 Jun 2025 21:32:53 +0000
+Message-ID: <415119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415118#issuecomment-2954283649
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415119
 X-GitHub-Login: petrzjunior
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Upgraded to 6.0.14 which fixes many build errors. Tested the game for a few minutes and it seems to run fine.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+-  #388196
 
-Command: `nixpkgs-review pr 415118`
+## Things done
 
-Logs: https://github.com/petrzjunior/nixpkgs-review-gha/actions/runs/15522630300
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `x86_64-linux` (sandbox = true)
 
-  :white_check_mark: 1 package built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- unicon-lang
-
----
-### `aarch64-linux` (sandbox = true)
-
-  :x: 1 package failed to build:
-
-- unicon-lang
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-
-Error logs: `aarch64-linux`
-
-unicon-lang
-<pre>< ran 2 tests in 0.000140s
----
-> ran 2 tests in 0.000073s
-24c24
-< ran 1 tests in 2.001025s
----
-> ran 1 tests in 2.002242s
-43c43
-< ran 3 tests in 0.000441s
----
-> ran 3 tests in 0.000144s
-84c84
-< ran 20 tests in 2.003867s
----
-> ran 20 tests in 2.003353s
-[Test unittest] Ignored
-make[2]: Leaving directory '/build/source/tests/lib'
-make[1]: *** [Makefile:15: Test] Error 2
-make[1]: Leaving directory '/build/source/tests'
-make: *** [Makefile:387: Test] Error 2</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/415119
+base-commit: 27d6791b2e2a167105e8545fc92ee0edabe4a9e5

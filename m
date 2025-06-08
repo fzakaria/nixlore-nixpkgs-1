@@ -1,62 +1,30 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] applyPatches: passthru common src attributes
-Date: Sat, 07 Jun 2025 23:11:31 +0000
-Message-ID: <404702.c2953198238@nixpkgs.nixlore.dev>
-In-Reply-To: <404702@nixpkgs.nixlore.dev>
-References: <404702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.typedload: init at 2.37
+Date: Sun, 08 Jun 2025 05:32:54 +0000
+Message-ID: <405037.rc2134425681@nixpkgs.nixlore.dev>
+In-Reply-To: <405037.patch.c82059a33556@nixpkgs.nixlore.dev>
+References: <405037@nixpkgs.nixlore.dev> <405037.patch.c82059a33556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404702#issuecomment-2953198238
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405037#discussion_r2134425681
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this change broke the tarballs mirror pipeline we run on infra, because now `outputHashAlgo` is not accessible anymore.
+> diff --git a/pkgs/development/python-modules/typedload/default.nix b/pkgs/development/python-modules/typedload/default.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +  setuptools,
+> +}:
+> +
+> +let
+> +  typedload = buildPythonPackage rec {
+> +    pname = "typedload";
+> +    version = "2.37";
+> +    format = "pyproject";
 
-```
-$ nix-instantiate --eval --json --strict maintainers/scripts/find-tarballs.nix --arg expr 'import maintainers/scripts/all-tarballs.nix' --show-trace
-[...]
-error:
-       … while calling anonymous lambda
-         at /home/hexa/git/nixos/bisect2/maintainers/scripts/find-tarballs.nix:3:1:
-            2|
-            3| {
-             | ^
-            4|   expr,
-
-       … while evaluating uniqueFiles
-         at /home/hexa/git/nixos/bisect2/maintainers/scripts/find-tarballs.nix:105:1:
-          104| in
-          105| uniqueFiles
-             | ^
-          106|
-
-       … while calling the 'map' builtin
-         at /home/hexa/git/nixos/bisect2/maintainers/scripts/find-tarballs.nix:26:17:
-           25|
-           26|   uniqueFiles = map (x: x.file) (genericClosure {
-             |                 ^
-           27|     startSet = map (file: {
-
-       … while calling the 'genericClosure' builtin
-         at /home/hexa/git/nixos/bisect2/maintainers/scripts/find-tarballs.nix:26:34:
-           25|
-           26|   uniqueFiles = map (x: x.file) (genericClosure {
-             |                                  ^
-           27|     startSet = map (file: {
-
-       … while evaluating type
-         at /home/hexa/git/nixos/bisect2/maintainers/scripts/find-tarballs.nix:28:28:
-           27|     startSet = map (file: {
-           28|       key = with file; (if type == null then "" else type + "+") + hash;
-             |                            ^
-           29|       inherit file;
-
-       error: attribute 'outputHashAlgo' missing
-       at /home/hexa/git/nixos/bisect2/maintainers/scripts/find-tarballs.nix:38:16:
-           37|     isPatch = (drv ? postFetch && drv.postFetch != "");
-           38|     type = drv.outputHashAlgo;
-             |                ^
-           39|     name = drv.name;
+This has been replaced with:
+```suggestion
+    pyproject = true;
 ```

@@ -1,15 +1,19 @@
-From: "illdefined" <illdefined@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: freedv (prerelease)
-Date: Sat, 07 Jun 2025 17:57:08 +0000
-Message-ID: <351264.c2952813200@nixpkgs.nixlore.dev>
-In-Reply-To: <351264@nixpkgs.nixlore.dev>
-References: <351264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] noto-fonts-cjk-serif-static: init at Serif2.003
+Date: Sun, 08 Jun 2025 14:18:45 +0000
+Message-ID: <351316.r2908495275@nixpkgs.nixlore.dev>
+In-Reply-To: <351316@nixpkgs.nixlore.dev>
+References: <351316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/351264#issuecomment-2952813200
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351316#pullrequestreview-2908495275
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closing this in favour of #414805, now that version 2.0.0 has been released.
+Approved.
+
+Reviewed together in-person, looking good! :D
+
+Reviewed-by: infinisil <infinisil@users.noreply.github.com>

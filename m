@@ -1,17 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Package request: zluda-lshqqytiger
-Date: Sat, 07 Jun 2025 15:39:53 +0000
-Message-ID: <312502.c2952683347@nixpkgs.nixlore.dev>
+Date: Sun, 08 Jun 2025 02:12:01 +0000
+Message-ID: <312502.c2953423081@nixpkgs.nixlore.dev>
 In-Reply-To: <312502@nixpkgs.nixlore.dev>
 References: <312502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312502#issuecomment-2952683347
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312502#issuecomment-2953423081
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This branch is [122 commits ahead of](https://github.com/lshqqytiger/ZLUDA/compare/vosen%3AZLUDA%3Amaster...master), [187 commits behind](https://github.com/lshqqytiger/ZLUDA/compare/master...vosen%3AZLUDA%3Amaster) vosen/ZLUDA:master.
+> I don't think that panned out.
 
-I don't think that panned out.
+Fair enough, but both are still actively maintained and I do believe lshqqytiger's fork has better compatibility.

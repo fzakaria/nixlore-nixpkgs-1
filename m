@@ -1,29 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] lib.modules: init types checkAndMerge to allow adding 'valueMeta'
-Date: Sat, 07 Jun 2025 12:25:42 +0000
-Message-ID: <391544.rc2133794384@nixpkgs.nixlore.dev>
-In-Reply-To: <391544.rc2118149839@nixpkgs.nixlore.dev>
-References: <391544@nixpkgs.nixlore.dev> <391544.rc2118149839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.opensnitch-ebpf: remove linux.dev references
+Date: Sun, 08 Jun 2025 10:57:25 +0000
+Message-ID: <391352.c2953936626@nixpkgs.nixlore.dev>
+In-Reply-To: <391352@nixpkgs.nixlore.dev>
+References: <391352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391544#discussion_r2133794384
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391352#issuecomment-2953936626
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/types.nix b/lib/types.nix
-> @@ -1387,17 +1418,48 @@ let
-> [...]
-> +                        inherit headError;
-> +                      };
-> +                      headError = "The option `${showOption loc}` is neither a value of type `${t1.description}` nor `${t2.description}`, Definition values: ${showDefs defs}";
-> +                      value = null;
-> +                    };
-> +              in
-> +              checkedAndMerged;
-> +          };
-
-Thanks! I had the ofborg reports in mind still.
-
-This makes me much more positive about actually migrating.
+@K900 any remaining feedback?

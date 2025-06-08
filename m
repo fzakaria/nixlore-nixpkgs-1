@@ -1,19 +1,15 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "eilvelia" <eilvelia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codec2: revert mark cross as broken
-Date: Sun, 08 Jun 2025 10:17:02 +0000
-Message-ID: <414971.c2953872495@nixpkgs.nixlore.dev>
-In-Reply-To: <414971@nixpkgs.nixlore.dev>
-References: <414971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] check-sieve: 0.10-unstable-2025-05-06 -> 0.10
+Date: Sun, 08 Jun 2025 10:18:08 +0000
+Message-ID: <414931.closed.1749377888@nixpkgs.nixlore.dev>
+In-Reply-To: <414931@nixpkgs.nixlore.dev>
+References: <414931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414971#issuecomment-2953872495
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414931
+X-GitHub-Login: eilvelia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```console
-$ nom build -L -f . pkgsCross.aarch64-multiplatform.codec2 --print-out-paths
-Finished at 15:46:39 after 12s
-/nix/store/m5x1c826zf10w2384q3gdrdv32bw500a-codec2-aarch64-unknown-linux-gnu-1.2.0
-```
+Closed without merging.

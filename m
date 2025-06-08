@@ -1,15 +1,27 @@
-From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fosrl-gerbil: init at 1.0.0
-Date: Sun, 08 Jun 2025 10:53:14 +0000
-Message-ID: <414975.c2953931139@nixpkgs.nixlore.dev>
-In-Reply-To: <414975@nixpkgs.nixlore.dev>
-References: <414975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rqlite: 8.37.1 -> 8.37.4
+Date: Sun, 08 Jun 2025 10:58:23 +0000
+Message-ID: <414864.c2953938527@nixpkgs.nixlore.dev>
+In-Reply-To: <414864@nixpkgs.nixlore.dev>
+References: <414864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414975#issuecomment-2953931139
-X-GitHub-Login: jackrosenberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414864#issuecomment-2953938527
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-depends on https://github.com/NixOS/nixpkgs/pull/414980 to pass eval
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 414864`
+Commit: `4ed39bce588feaf01e928aa9c0d5aa138ce75367`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rqlite

@@ -1,15 +1,19 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "nilathedragon" <nilathedragon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blender: fix hip support
-Date: Sun, 08 Jun 2025 03:17:55 +0000
-Message-ID: <410748.merged.1749352675@nixpkgs.nixlore.dev>
-In-Reply-To: <410748@nixpkgs.nixlore.dev>
-References: <410748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] high-tide: 0-unstable-2025-05-01 -> 0.1.5
+Date: Sun, 08 Jun 2025 11:13:45 +0000
+Message-ID: <410827.c2953952396@nixpkgs.nixlore.dev>
+In-Reply-To: <410827@nixpkgs.nixlore.dev>
+References: <410827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410748
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410827#issuecomment-2953952396
+X-GitHub-Login: nilathedragon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as af9ffbb640bc2d815e36d3a1cab63766d96f356e.
+> > 0.1.6 has already been released in the meantime.
+> 
+> This can be handled in a new PR (didn't want to block this further).
+
+I will happily get on it once I have access to my nix system :) Thank you!

@@ -1,95 +1,89 @@
 From: "nothingnesses" <18732253+nothingnesses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] openepub: init at version 0.0.9
-Date: Sun, 08 Jun 2025 16:35:19 +0000
-Message-ID: <415063.patch.080b4b6af87c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] subtitle-parser: init at version 2.0.1
+Date: Sun, 08 Jun 2025 16:35:20 +0000
+Message-ID: <415063.patch.1e876541a85b@nixpkgs.nixlore.dev>
 In-Reply-To: <415063@nixpkgs.nixlore.dev>
 References: <415063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415063/commits/080b4b6af87c5c741accc48eab02833e55eff830
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415063/commits/1e876541a85b986a46a187648a6a18fe4b7c6dda
 X-GitHub-Login: nothingnesses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/openepub/default.nix       | 56 +++++++++++++++++++
+ .../subtitle-parser/default.nix               | 50 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 58 insertions(+)
- create mode 100644 pkgs/development/python-modules/openepub/default.nix
+ 2 files changed, 52 insertions(+)
+ create mode 100644 pkgs/development/python-modules/subtitle-parser/default.nix
 
-diff --git a/pkgs/development/python-modules/openepub/default.nix b/pkgs/development/python-modules/openepub/default.nix
+diff --git a/pkgs/development/python-modules/subtitle-parser/default.nix b/pkgs/development/python-modules/subtitle-parser/default.nix
 new file mode 100644
-index 000000000000..cd2c6a37f424
+index 000000000000..95405f31ed55
 --- /dev/null
-+++ b/pkgs/development/python-modules/openepub/default.nix
-@@ -0,0 +1,56 @@
++++ b/pkgs/development/python-modules/subtitle-parser/default.nix
+@@ -0,0 +1,50 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
-+  hatchling,
-+  beautifulsoup4,
-+  xmltodict,
++  poetry-core,
++  chardet,
 +  pytestCheckHook,
 +}:
 +let
-+  version = "0.0.9";
++  version = "2.0.1";
 +in
 +buildPythonPackage {
 +  inherit version;
-+  pname = "openepub";
++  pname = "subtitle-parser";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "sakolkar";
-+    repo = "openepub";
++    owner = "remram44";
++    repo = "subtitle-parser";
 +    tag = "v${version}";
-+    hash = "sha256-rk9tM2cC78O9icFpVu5ZH5RI4sbZXWlYOGWOSvwqhDU=";
++    hash = "sha256-uqMedb/WSUaXUHccNTiin3S7V5dDMEaAxla/evIKU1E=";
 +  };
 +
 +  build-system = [
-+    hatchling
++    poetry-core
 +  ];
 +
-+  pythonRelaxDeps = [ "xmltodict" ];
-+
 +  dependencies = [
-+    beautifulsoup4
-+    xmltodict
++    chardet
 +  ];
 +
 +  nativeCheckInputs = [
 +    pytestCheckHook
 +  ];
 +
-+  disabledTests = [
-+    "test_epub_get_text"
-+    "test_epub_get_text_2"
-+    "test_open_epub_from_stream"
-+    "test_open_get_epub_obj_valid_path"
++  enabledTestPaths = [
++    "tests.py"
 +  ];
 +
-+  pythonImportsCheck = [ "openepub" ];
++  pythonImportsCheck = [ "subtitle_parser" ];
 +
 +  meta = {
-+    homepage = "https://github.com/sakolkar/openepub";
-+    changelog = "https://github.com/sakolkar/openepub/releases/tag/v${version}";
-+    description = "Python library to interact with EPUB files.";
-+    license = lib.licenses.unlicense;
++    homepage = "https://github.com/remram44/subtitle-parser";
++    changelog = "https://raw.githubusercontent.com/remram44/subtitle-parser/refs/tags/v${version}/CHANGELOG.md";
++    description = "Parser for SRT and WebVTT subtitle files";
++    longDescription = "This is a simple Python library for parsing subtitle files in SRT or WebVTT format.";
++    license = lib.licenses.mit;
 +    maintainers = [ ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 93047feac0ca..67816e883f4d 100644
+index 67816e883f4d..0b336ba854e7 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -11562,6 +11562,8 @@ self: super: with self; {
+@@ -18691,6 +18691,8 @@ self: super: with self; {
  
-   opendal = callPackage ../development/python-modules/opendal { };
+   subprocess-tee = callPackage ../development/python-modules/subprocess-tee { };
  
-+  openepub = callPackage ../development/python-modules/openepub { };
++  subtitle-parser = callPackage ../development/python-modules/subtitle-parser { };
 +
-   openerz-api = callPackage ../development/python-modules/openerz-api { };
- 
-   openevsewifi = callPackage ../development/python-modules/openevsewifi { };
+   subunit = callPackage ../development/python-modules/subunit {
+     inherit (pkgs) subunit cppunit check;
+   };

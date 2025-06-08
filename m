@@ -1,13 +1,13 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.skorch: disable package on darwin
-Date: Sun, 08 Jun 2025 22:59:19 +0000
-Message-ID: <415117.rc2134849331@nixpkgs.nixlore.dev>
-In-Reply-To: <415117.patch.5c4ede54b491@nixpkgs.nixlore.dev>
-References: <415117@nixpkgs.nixlore.dev> <415117.patch.5c4ede54b491@nixpkgs.nixlore.dev>
+Date: Sun, 08 Jun 2025 23:06:25 +0000
+Message-ID: <415117.rc2134850485@nixpkgs.nixlore.dev>
+In-Reply-To: <415117.rc2134849331@nixpkgs.nixlore.dev>
+References: <415117@nixpkgs.nixlore.dev> <415117.rc2134849331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415117#discussion_r2134849331
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415117#discussion_r2134850485
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,5 @@ Content-Transfer-Encoding: 8bit
 > +      # Most tests fail with:
 > +      # skorch/tests/callbacks/test_lr_scheduler.py
 
-I don't exactly understand the comment - most tests in this file fail, or what?
+This was a mistake when I copied from my terminal.
+Fixed.

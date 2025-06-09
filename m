@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] insync-emblem-icons: drop
-Date: Mon, 09 Jun 2025 18:07:59 +0000
-Message-ID: <407124.c2956551025@nixpkgs.nixlore.dev>
-In-Reply-To: <407124@nixpkgs.nixlore.dev>
-References: <407124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ibus-engines.chewing (ibus-chewing): init at 2.1.4
+Date: Mon, 09 Jun 2025 19:26:06 +0000
+Message-ID: <407171.merged.1749497166@nixpkgs.nixlore.dev>
+In-Reply-To: <407171@nixpkgs.nixlore.dev>
+References: <407171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407124#issuecomment-2956551025
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407171
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@hellwolf So is this related to dropping the icon package?
+Merged into master as 8829f4799c345536dea7b08931562a999d305ab2.

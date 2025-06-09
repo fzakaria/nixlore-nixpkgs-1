@@ -1,49 +1,20 @@
-From: "Anderssorby" <Anderssorby@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Module Request: nixos/python3Packages.pennylane
-Date: Mon, 09 Jun 2025 11:24:54 +0000
-Message-ID: <415267@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] ci/check-cherry-picks: fix indent of truncation marker
+Date: Mon, 09 Jun 2025 11:25:07 +0000
+Message-ID: <415268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/415267
-X-GitHub-Login: Anderssorby
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415268
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Bot-based backport to `release-24.11`, triggered by a label in #415221.
 
-- Unstable (25.11)
-
-### Describe the proposed module
-
-Package Request: Python3Packages.pennylane
-PennyLane is a library for programming Quantum Curcuits https://pennylane.ai/
-
-### Additional context
-
-_No response_
-
-### Notify maintainers
-
-@mweinelt @natsukium
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
 ---
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this module does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+module+%28new%29%22) or in [NixOS Unstable](https://search.nixos.org/options?channel=unstable).
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+module+%28new%29%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/415267
+GitHub: https://github.com/NixOS/nixpkgs/pull/415268
+base-commit: 89880116a8526a1d3e96403382605271c069eaec

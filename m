@@ -1,21 +1,21 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "tetov" <tetov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iwmenu: init at 0.2.0
-Date: Mon, 09 Jun 2025 19:00:09 +0000
-Message-ID: <412301.c2956677471@nixpkgs.nixlore.dev>
-In-Reply-To: <412301@nixpkgs.nixlore.dev>
-References: <412301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] karakeep: module tweaks and added module test
+Date: Mon, 09 Jun 2025 20:10:24 +0000
+Message-ID: <412414.c2956905447@nixpkgs.nixlore.dev>
+In-Reply-To: <412414@nixpkgs.nixlore.dev>
+References: <412414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412301#issuecomment-2956677471
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412414#issuecomment-2956905447
+X-GitHub-Login: tetov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Honestly I was not aware of that, but sure can do.
+@HritwikSinghal, @three:
 
-thank you very much!
+I'll update it, no problem. I want to do it in a separate PR though.
 
-> Also just learned there is also a `pwmenu` for pipewire in the works.
+Also, I'm preparing another PR targeting the package to fix the process trying to write to `.next/cache` in /nix/store..
 
-awesome! @e-tho writes such awesome launcher based software! :rocket:
+But let's keep it module focused in this one :).

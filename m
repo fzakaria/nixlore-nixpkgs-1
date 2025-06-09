@@ -1,34 +1,60 @@
-From: "Edgar Vincent" <e-v@posteo.net>
+From: "darkylein" <darkylein@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/pipewire: remove obsolete comment
-Date: Mon, 09 Jun 2025 15:35:56 +0000
-Message-ID: <415344.patch.76dd00a305db@nixpkgs.nixlore.dev>
-In-Reply-To: <415344@nixpkgs.nixlore.dev>
-References: <415344@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_sway_1.10.1_=E2=86=92_1.11?=
+Date: Mon, 09 Jun 2025 15:36:39 +0000
+Message-ID: <415345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415344/commits/76dd00a305dbe83e74f43848e2fe0e009de205a1
-X-GitHub-Login: edgar-vincent
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/415345
+X-GitHub-Login: darkylein
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since 05b4964, the pipewire-pulse system service and socket are
-enabled when the `systemWide' option is set to `true'.
----
- nixos/modules/services/desktops/pipewire/pipewire.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/nixos/modules/services/desktops/pipewire/pipewire.nix b/nixos/modules/services/desktops/pipewire/pipewire.nix
-index 5f1de7e63f3f..6e90855114e0 100644
---- a/nixos/modules/services/desktops/pipewire/pipewire.nix
-+++ b/nixos/modules/services/desktops/pipewire/pipewire.nix
-@@ -359,8 +359,7 @@ in
-     systemd.services.pipewire.bindsTo = [ "dbus.service" ];
-     systemd.user.services.pipewire.bindsTo = [ "dbus.service" ];
- 
--    # Enable either system or user units.  Note that for pipewire-pulse there
--    # are only user units, which work in both cases.
-+    # Enable either system or user units.
-     systemd.sockets.pipewire.enable = cfg.systemWide;
-     systemd.services.pipewire.enable = cfg.systemWide;
-     systemd.user.sockets.pipewire.enable = !cfg.systemWide;
+- Unstable (25.11)
+
+### Package name
+
+sway
+
+### Upstream version
+
+1.11
+
+### Nixpkgs version
+
+1.10.1
+
+### Changelog
+
+https://github.com/swaywm/sway/releases/tag/1.11
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@primeos @Synthetica9
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/415345

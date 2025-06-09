@@ -1,15 +1,24 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyngrok: 7.2.9 -> 7.2.11
-Date: Mon, 09 Jun 2025 15:03:36 +0000
-Message-ID: <415176.merged.1749481416@nixpkgs.nixlore.dev>
-In-Reply-To: <415176@nixpkgs.nixlore.dev>
-References: <415176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] command-not-found: migrate to pkgs/by-name
+Date: Mon, 09 Jun 2025 15:04:22 +0000
+Message-ID: <415070.rc2135898858@nixpkgs.nixlore.dev>
+In-Reply-To: <415070.patch.c5111a0be207@nixpkgs.nixlore.dev>
+References: <415070@nixpkgs.nixlore.dev> <415070.patch.c5111a0be207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415176
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415070#discussion_r2135898858
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fa9f1ccb6b23409eb2901051c4b4a2ded6de50cf.
+> diff --git a/pkgs/by-name/co/command-not-found/package.nix b/pkgs/by-name/co/command-not-found/package.nix
+> @@ -0,0 +1,27 @@
+> +{
+> +  replaceVarsWith,
+> +  perl,
+> +  dbPath ? null,
+> +}:
+> +replaceVarsWith rec {
+
+Do you think we could get rid of `rec` and use `let/in` here?

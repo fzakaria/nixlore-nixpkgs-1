@@ -1,29 +1,17 @@
 From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/refind: init module
-Date: Mon, 09 Jun 2025 10:08:42 +0000
-Message-ID: <414394.rc2135448385@nixpkgs.nixlore.dev>
-In-Reply-To: <414394.rc2131569255@nixpkgs.nixlore.dev>
-References: <414394@nixpkgs.nixlore.dev> <414394.rc2131569255@nixpkgs.nixlore.dev>
+Date: Mon, 09 Jun 2025 10:09:27 +0000
+Message-ID: <414394.rc2135449264@nixpkgs.nixlore.dev>
+In-Reply-To: <414394.rc2131565286@nixpkgs.nixlore.dev>
+References: <414394@nixpkgs.nixlore.dev> <414394.rc2131565286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414394#discussion_r2135448385
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414394#discussion_r2135449264
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/system/boot/loader/refind/refind-install.py b/nixos/modules/system/boot/loader/refind/refind-install.py
-> @@ -0,0 +1,344 @@
-> [...]
-> +
-> +
-> +refind_dir = None
-> +libc = ctypes.CDLL("libc.so.6")
-> +install_config = json.load(open('@configPath@', 'r'))
-> +
-> +
-> +def config(*path: List[str]) -> Optional[Any]:
 
-No sure.....
-
-Wish we had a proper JSON/recursive types :)
+Let's test and merge if things are okay. Then minor fixes like these can be applied in future PRs.

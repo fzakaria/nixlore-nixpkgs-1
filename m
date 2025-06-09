@@ -1,91 +1,54 @@
-From: "Yueh-Shun Li" <shamrocklee@posteo.net>
+From: "starius" <starius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ibus-engines.chewing: init at 2.1.4
-Date: Mon, 09 Jun 2025 19:26:46 +0000
-Message-ID: <415391.patch.a2d101d9c3f9@nixpkgs.nixlore.dev>
-In-Reply-To: <415391@nixpkgs.nixlore.dev>
-References: <415391@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] flutter: do not log /etc/os-release read error
+Date: Mon, 09 Jun 2025 19:32:06 +0000
+Message-ID: <415392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415391/commits/a2d101d9c3f9541ab2e543f63df9ec00b9808150
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415392
+X-GitHub-Login: starius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit bfa36019b94e1a452161b97dc9e42d1e65223f6a)
----
- .../ibus-engines/ibus-chewing/default.nix     | 51 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 53 insertions(+)
- create mode 100644 pkgs/tools/inputmethods/ibus-engines/ibus-chewing/default.nix
+Apps using flutter may fail to build with this error: Failed obtaining PRETTY_NAME for Linux: PathNotFoundException: Cannot open file, path = '/usr/lib/os-release' (OS Error: No such file or directory, errno = 2)
 
-diff --git a/pkgs/tools/inputmethods/ibus-engines/ibus-chewing/default.nix b/pkgs/tools/inputmethods/ibus-engines/ibus-chewing/default.nix
-new file mode 100644
-index 000000000000..392406b32eec
---- /dev/null
-+++ b/pkgs/tools/inputmethods/ibus-engines/ibus-chewing/default.nix
-@@ -0,0 +1,51 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  cmake,
-+  pkg-config,
-+  wrapGAppsHook4,
-+  glib,
-+  gtk4,
-+  ibus,
-+  libadwaita,
-+  libchewing,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "ibus-chewing";
-+  version = "2.1.4";
-+
-+  src = fetchFromGitHub {
-+    owner = "chewing";
-+    repo = "ibus-chewing";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-l2sXjXpiParDslVDG1mXmtGNj6qcLJMPxeaBYNQkqZA=";
-+  };
-+
-+  nativeBuildInputs = [
-+    cmake
-+    pkg-config
-+    wrapGAppsHook4
-+  ];
-+
-+  buildInputs = [
-+    glib
-+    gtk4
-+    ibus
-+    libadwaita
-+    libchewing
-+  ];
-+
-+  enableParallelBuilding = true;
-+
-+  meta = {
-+    isIbusEngine = true;
-+    description = "Chewing engine for IBus";
-+    homepage = "https://github.com/chewing/ibus-chewing";
-+    changelog = "https://github.com/chewing/ibus-chewing/blob/${finalAttrs.src.rev}/CHANGELOG.md";
-+    license = lib.licenses.gpl2Plus;
-+    maintainers = with lib.maintainers; [ ShamrockLee ];
-+    platforms = lib.platforms.linux;
-+  };
-+})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3a450f761cef..4277ea8d4bbe 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2629,6 +2629,8 @@ with pkgs;
- 
-     cangjie = callPackage ../tools/inputmethods/ibus-engines/ibus-cangjie { };
- 
-+    chewing = callPackage ../tools/inputmethods/ibus-engines/ibus-chewing { };
-+
-     hangul = callPackage ../tools/inputmethods/ibus-engines/ibus-hangul { };
- 
-     kkc = callPackage ../tools/inputmethods/ibus-engines/ibus-kkc { };
+Nix build sandbox doesn't have /usr/lib/os-release and /etc/os-release files, so the log line was removed.
+
+An example of failure fixed by this PR: https://gist.github.com/starius/511443a9fa209cb8e4c89e7672e0217c
+
+See https://github.com/NixOS/nixpkgs/pull/415100#discussion_r2136306513
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/415392
+base-commit: d4fb843e999600b9ed674be9c0d9d81b76ebea21

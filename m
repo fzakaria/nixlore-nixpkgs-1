@@ -1,29 +1,27 @@
-From: "paumr" <paumr@users.noreply.github.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] init: icann-rdap
-Date: Mon, 09 Jun 2025 17:15:28 +0000
-Message-ID: <415265.rc2136120519@nixpkgs.nixlore.dev>
-In-Reply-To: <415265.rc2135886334@nixpkgs.nixlore.dev>
-References: <415265@nixpkgs.nixlore.dev> <415265.rc2135886334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvidia-vaapi-driver: 0.0.13 -> 0.0.14
+Date: Mon, 09 Jun 2025 17:16:01 +0000
+Message-ID: <415161.c2956415892@nixpkgs.nixlore.dev>
+In-Reply-To: <415161@nixpkgs.nixlore.dev>
+References: <415161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415265#discussion_r2136120519
-X-GitHub-Login: paumr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415161#issuecomment-2956415892
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ic/icann-rdap/package.nix b/pkgs/by-name/ic/icann-rdap/package.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +
-> +  nativeBuildInputs = [ perl ];
-> +
-> +  meta = with lib; {
-> +    description = "Official ICANN RDAP tools, containing cli client and server";
-> +    mainProgram = "rdap";
-> +    homepage = "https://github.com/icann/icann-rdap";
-> +    license = licenses.mit;
+## `nixpkgs-review` result
 
-Is the changelog entry now required? If not I'd rather not have to maintain it.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reasoning: this could be automatically set/maintained by querying our single `src` of truth.
+Command: `nixpkgs-review pr 415161 --checkout commit`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- nixpkgs-manual
+- nvidia-vaapi-driver

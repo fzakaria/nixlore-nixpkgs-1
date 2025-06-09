@@ -1,49 +1,108 @@
-From: "yzx9" <yzx9@users.noreply.github.com>
+From: "Zexin Yuan" <git@yzx9.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.tree-sitter-language-pack: 0.7.3 -> 0.8.0
-Date: Mon, 09 Jun 2025 05:43:39 +0000
-Message-ID: <415199@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.tree-sitter-language-pack: 0.7.3 -> 0.8.0
+Date: Mon, 09 Jun 2025 05:43:40 +0000
+Message-ID: <415199.patch.3136a57347a9@nixpkgs.nixlore.dev>
+In-Reply-To: <415199@nixpkgs.nixlore.dev>
+References: <415199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415199
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415199/commits/3136a57347a9ec4648013d72ffa06f2bd1078685
 X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Release: https://github.com/Goldziher/tree-sitter-language-pack/releases/tag/v0.8.0
-- Diff: https://github.com/Goldziher/tree-sitter-language-pack/compare/v0.7.3...v0.8.0
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../tree-sitter-language-pack/default.nix     | 51 ++++++++-----------
+ 1 file changed, 20 insertions(+), 31 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/415199
-base-commit: 2382728eaf6b93fb1e20fb9e778f5ec907d333e4
+diff --git a/pkgs/development/python-modules/tree-sitter-language-pack/default.nix b/pkgs/development/python-modules/tree-sitter-language-pack/default.nix
+index 2bdfbf2efca4..be1a41e8b307 100644
+--- a/pkgs/development/python-modules/tree-sitter-language-pack/default.nix
++++ b/pkgs/development/python-modules/tree-sitter-language-pack/default.nix
+@@ -2,7 +2,7 @@
+   lib,
+   buildPythonPackage,
+   fetchPypi,
+-  python,
++  pytestCheckHook,
+   nix-update-script,
+ 
+   # build-system
+@@ -19,18 +19,27 @@
+ 
+ buildPythonPackage rec {
+   pname = "tree-sitter-language-pack";
+-  version = "0.7.3";
++  version = "0.8.0";
+   pyproject = true;
+ 
+-  # Using the GitHub sources necessitates fetching the treesitter grammar parsers by using a vendored script:
+-  # https://github.com/Goldziher/tree-sitter-language-pack/blob/main/scripts/clone_vendors.py
++  # Using the GitHub sources necessitates fetching the treesitter grammar parsers by using a vendored script.
+   # The pypi archive has the benefit of already vendoring those dependencies which makes packaging easier on our side
++  # See: https://github.com/Goldziher/tree-sitter-language-pack/blob/main/scripts/clone_vendors.py
+   src = fetchPypi {
+     pname = "tree_sitter_language_pack";
+     inherit version;
+-    hash = "sha256-SROctgfYE1LTOtGOV1IPwQV6AJlVyczO1WYHzBjmo/0=";
++    hash = "sha256-Sar+Mi61nvTURXV3IQ+yDBjFU1saQrjnU6ppntO/nu0=";
+   };
+ 
++  # Upstream bumped the setuptools and typing-extensions dependencies, but we can still use older versions
++  # since the newer ones aren’t packaged in nixpkgs. We can't use pythonRelaxDepsHook here because it runs
++  # in postBuild, while the dependency check occurs during the build phase.
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail "setuptools>=80.9.0" "setuptools>=78.1.0" \
++      --replace-fail "typing-extensions>=4.14.0" "typing-extensions>=4.13.2"
++  '';
++
+   build-system = [
+     cython
+     setuptools
+@@ -44,38 +53,18 @@ buildPythonPackage rec {
+     tree-sitter-yaml
+   ];
+ 
+-  prePatch = ''
+-    # Remove the packaged bindings, which only work on Linux and prevent the build from succeeding
+-    # https://github.com/Goldziher/tree-sitter-language-pack/issues/46
+-    rm -rf tree_sitter_language_pack/bindings/*.so
+-  '';
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
+ 
+   pythonImportsCheck = [
+     "tree_sitter_language_pack"
+     "tree_sitter_language_pack.bindings"
+   ];
+ 
+-  # No tests in the pypi archive, we add a test to check that all bindings can be imported
+-  checkPhase = ''
+-    runHook preCheck
+-
+-    cat <<EOF > test-import-bindings.py
+-    import sys
+-    import os
+-    if (cwd := os.getcwd()) in sys.path:
+-      # remove current working directory from sys.path, use PYTHONPATH instead
+-      sys.path.remove(cwd)
+-
+-    from typing import get_args
+-    from tree_sitter_language_pack import SupportedLanguage, get_binding
+-
+-    for lang in get_args(SupportedLanguage):
+-      get_binding(lang)
+-    EOF
+-
+-    ${python.interpreter} test-import-bindings.py
+-
+-    runHook postCheck
++  preCheck = ''
++    # make sure import the built version, not the source one
++    rm -r tree_sitter_language_pack
+   '';
+ 
+   passthru.updateScript = nix-update-script { };

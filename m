@@ -1,13 +1,13 @@
-From: "mksafavi" <mksafavi@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] turnon: 2.6.3 -> 2.7.4
-Date: Mon, 09 Jun 2025 15:29:14 +0000
-Message-ID: <412512.rc2135945101@nixpkgs.nixlore.dev>
+Date: Mon, 09 Jun 2025 15:36:25 +0000
+Message-ID: <412512.rc2135956807@nixpkgs.nixlore.dev>
 In-Reply-To: <412512.rc2135879974@nixpkgs.nixlore.dev>
 References: <412512@nixpkgs.nixlore.dev> <412512.rc2135879974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412512#discussion_r2135945101
-X-GitHub-Login: mksafavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412512#discussion_r2135956807
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,5 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    runHook postInstall
 > +  '';
 
-I tried that but it didn't work.
-I think `buildRustPackage` will run `cargoInstallHook` , So I need to add the `make install` command.
+`dontCargoInstall = true;`
+
+This is not documented 😅

@@ -1,50 +1,166 @@
-From: "blitz" <blitz@users.noreply.github.com>
+From: "Julian Stecklina" <julian.stecklina@cyberus-technology.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] git-machete: move to pkgs/by-name
-Date: Mon, 09 Jun 2025 09:16:14 +0000
-Message-ID: <415240@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] git-machete: move to pkgs/by-name
+Date: Mon, 09 Jun 2025 09:16:15 +0000
+Message-ID: <415240.patch.853e5dd9210b@nixpkgs.nixlore.dev>
+In-Reply-To: <415240@nixpkgs.nixlore.dev>
+References: <415240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415240
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415240/commits/853e5dd9210bbb352b96065fafdfca16c5a1f621
 X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Move `git-machete` to pkgs/by-name. This doesn't change the derivation.
-
-While I was here, I also reformatted the derivation using `nixfmt`.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../git-machete/default.nix                   | 59 ------------------
+ pkgs/by-name/gi/git-machete/package.nix       | 60 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 60 insertions(+), 61 deletions(-)
+ delete mode 100644 pkgs/applications/version-management/git-machete/default.nix
+ create mode 100644 pkgs/by-name/gi/git-machete/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/415240
-base-commit: 2616ef39dbee537453e2e331e7bc5668367105af
+diff --git a/pkgs/applications/version-management/git-machete/default.nix b/pkgs/applications/version-management/git-machete/default.nix
+deleted file mode 100644
+index 5b9db51a215f..000000000000
+--- a/pkgs/applications/version-management/git-machete/default.nix
++++ /dev/null
+@@ -1,59 +0,0 @@
+-{
+-  lib,
+-  buildPythonApplication,
+-  pytest-mock,
+-  pytestCheckHook,
+-  fetchFromGitHub,
+-  installShellFiles,
+-  git,
+-  nix-update-script,
+-}:
+-
+-buildPythonApplication rec {
+-  pname = "git-machete";
+-  version = "3.34.1";
+-
+-  src = fetchFromGitHub {
+-    owner = "virtuslab";
+-    repo = pname;
+-    rev = "v${version}";
+-    hash = "sha256-CllaviW7pqLD9XD4oSHyW2nG4lObkPWFseXZbtkNUQI=";
+-  };
+-
+-  nativeBuildInputs = [ installShellFiles ];
+-
+-  nativeCheckInputs = [
+-    git
+-    pytest-mock
+-    pytestCheckHook
+-  ];
+-
+-  disabledTests = [
+-    # Requires fully functioning shells including zsh modules and bash
+-    # completion.
+-    "completion_e2e"
+-  ];
+-
+-  postInstall = ''
+-    installShellCompletion --bash --name git-machete completion/git-machete.completion.bash
+-    installShellCompletion --zsh --name _git-machete completion/git-machete.completion.zsh
+-    installShellCompletion --fish completion/git-machete.fish
+-  '';
+-
+-  postInstallCheck = ''
+-    test "$($out/bin/git-machete version)" = "git-machete version ${version}"
+-  '';
+-
+-  passthru = {
+-    updateScript = nix-update-script { };
+-  };
+-
+-  meta = {
+-    homepage = "https://github.com/VirtusLab/git-machete";
+-    description = "Git repository organizer and rebase/merge workflow automation tool";
+-    changelog = "https://github.com/VirtusLab/git-machete/releases/tag/v${version}";
+-    license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ blitz ];
+-    mainProgram = "git-machete";
+-  };
+-}
+diff --git a/pkgs/by-name/gi/git-machete/package.nix b/pkgs/by-name/gi/git-machete/package.nix
+new file mode 100644
+index 000000000000..6dc30fe03830
+--- /dev/null
++++ b/pkgs/by-name/gi/git-machete/package.nix
+@@ -0,0 +1,60 @@
++{
++  lib,
++  python3,
++  fetchFromGitHub,
++  installShellFiles,
++  git,
++  nix-update-script,
++}:
++
++python3.pkgs.buildPythonApplication rec {
++  pname = "git-machete";
++  version = "3.34.1";
++
++  src = fetchFromGitHub {
++    owner = "virtuslab";
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-CllaviW7pqLD9XD4oSHyW2nG4lObkPWFseXZbtkNUQI=";
++  };
++
++  nativeBuildInputs = [ installShellFiles ];
++
++  nativeCheckInputs =
++    [
++      git
++    ]
++    ++ (with python3.pkgs; [
++      pytest-mock
++      pytestCheckHook
++    ]);
++
++  disabledTests = [
++    # Requires fully functioning shells including zsh modules and bash
++    # completion.
++    "completion_e2e"
++  ];
++
++  postInstall = ''
++    installShellCompletion --bash --name git-machete completion/git-machete.completion.bash
++    installShellCompletion --zsh --name _git-machete completion/git-machete.completion.zsh
++    installShellCompletion --fish completion/git-machete.fish
++  '';
++
++  postInstallCheck = ''
++    test "$($out/bin/git-machete version)" = "git-machete version ${version}"
++  '';
++
++  passthru = {
++    updateScript = nix-update-script { };
++  };
++
++  meta = {
++    homepage = "https://github.com/VirtusLab/git-machete";
++    description = "Git repository organizer and rebase/merge workflow automation tool";
++    changelog = "https://github.com/VirtusLab/git-machete/releases/tag/v${version}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ blitz ];
++    mainProgram = "git-machete";
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9465ef1cb5d8..31f5b7fe7c9e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1307,8 +1307,6 @@ with pkgs;
+ 
+   git-imerge = python3Packages.callPackage ../applications/version-management/git-imerge { };
+ 
+-  git-machete = python3Packages.callPackage ../applications/version-management/git-machete { };
+-
+   git-publish = python3Packages.callPackage ../applications/version-management/git-publish { };
+ 
+   git-recent = callPackage ../applications/version-management/git-recent {

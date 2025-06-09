@@ -1,17 +1,22 @@
-From: "bugarela" <bugarela@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] quint: init at 0.25.1
-Date: Mon, 09 Jun 2025 02:09:05 +0000
-Message-ID: <414584.c2954453099@nixpkgs.nixlore.dev>
-In-Reply-To: <414584@nixpkgs.nixlore.dev>
-References: <414584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pdoc: 15.0.3 -> 15.0.4
+Date: Mon, 09 Jun 2025 02:41:36 +0000
+Message-ID: <414572.rc2134945198@nixpkgs.nixlore.dev>
+In-Reply-To: <414572.rc2132914612@nixpkgs.nixlore.dev>
+References: <414572@nixpkgs.nixlore.dev> <414572.rc2132914612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414584#issuecomment-2954453099
-X-GitHub-Login: bugarela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414572#discussion_r2134945198
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Will setting $QUINT_HOME have any side effects?
+> diff --git a/pkgs/development/python-modules/pdoc/default.nix b/pkgs/development/python-modules/pdoc/default.nix
+> @@ -24,7 +24,7 @@ buildPythonPackage rec {
+>      owner = "mitmproxy";
+>      repo = "pdoc";
+>      rev = "v${version}";
 
-Not any undesirable ones. I've added this env var to Quint only for the nix package to be able to set it
+I thought you were talking about some flag for pdoc :)
+Yeah, running `nix-build --check` makes sense here.

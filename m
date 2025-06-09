@@ -1,103 +1,193 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "Zitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] xw{info,ud}: refactor and migrate to pkgs/by-name from xorg namespace
-Date: Mon, 09 Jun 2025 01:55:28 +0000
-Message-ID: <415160@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] xwininfo: refactor and migrate to pkgs/by-name from xorg namespace
+Date: Mon, 09 Jun 2025 01:55:29 +0000
+Message-ID: <415160.patch.2f91c6aa23df@nixpkgs.nixlore.dev>
+In-Reply-To: <415160@nixpkgs.nixlore.dev>
+References: <415160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415160
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415160/commits/2f91c6aa23df10a90ea37995863e9c86d229856b
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-my plan is to migrate all packages from xorg to pkgs/by-name
-in this iteration there are several PRs with one or more packages that should be able to get merged independently
-
-this is the script i use to get the packages that don't depend on other xorg packages:
-```nix
-let
-  inherit (import <nixpkgs> { }) lib;
-
-  done = import ./pkgs/servers/x11/xorg/default.nix |> lib.functionArgs |> lib.attrNames;
-
-  pkgs =
-    (import ./default.nix { }).xorg
-    |> lib.filterAttrs (
-      n: v:
-      lib.isAttrs v
-      && v ? pname
-      && !lib.elem n done
-      && !lib.elem n (map (lib.replaceStrings [ "-" ] [ "" ]) done)
-      && !lib.elem v.pname done
-      && !lib.elem v.pname (map (lib.replaceStrings [ "-" ] [ "" ]) done)
-      && !lib.elem (lib.toLower n) done
-      && !lib.elem (lib.toLower n) (map (lib.replaceStrings [ "-" ] [ "" ]) done)
-      # && !v.meta.unfree
-      # && !v.meta.broken
-      # && !v.meta.unsupported
-      # && !lib.hasPrefix "font" n
-      # && !lib.hasPrefix "xf86" n
-    );
-
-  pnames = lib.mapAttrsToList (_: v: v.pname) pkgs;
-in
-pkgs
-# get deps
-|> lib.mapAttrs (
-  _: v:
-  v.buildInputs ++ v.nativeBuildInputs ++ v.propagatedBuildInputs ++ v.propagatedNativeBuildInputs
-)
-# filter deps for xorg packages
-|> lib.mapAttrs (_: v: lib.filter (x: x ? pname && lib.elem x.pname pnames) v)
-# map deps to list and count
-|> lib.mapAttrsToList (
-  name: value: {
-    inherit name;
-    deps = map (x: x.pname or "error") value |> lib.unique;
-    count = lib.length value;
-  }
-)
-# sort
-|> lib.sort (x: y: x.count < y.count || (x.count == y.count && x.name > y.name))
-|> lib.reverseList
-# represent as string
-|> map (x: "${toString x.count} - ${toString x.name}: ${lib.concatStringsSep " " x.deps}")
-```
-you can call it like this to get a nice output:
-```sh
-nix eval --json --file ./xorg-nodepends.nix | jq .[] --raw-output
-```
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/xw/xwininfo/package.nix          | 55 +++++++++++++++++++
+ pkgs/servers/x11/xorg/default.nix             | 40 +-------------
+ .../x11/xorg/generate-expr-from-tarballs.pl   |  2 +
+ pkgs/servers/x11/xorg/overrides.nix           |  1 -
+ pkgs/servers/x11/xorg/tarballs.list           |  1 -
+ 5 files changed, 59 insertions(+), 40 deletions(-)
+ create mode 100644 pkgs/by-name/xw/xwininfo/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/415160
-base-commit: c4e95c2026202ddba9736109735e088528fdbe6c
+diff --git a/pkgs/by-name/xw/xwininfo/package.nix b/pkgs/by-name/xw/xwininfo/package.nix
+new file mode 100644
+index 000000000000..f34aee5c7b17
+--- /dev/null
++++ b/pkgs/by-name/xw/xwininfo/package.nix
+@@ -0,0 +1,55 @@
++{
++  lib,
++  stdenv,
++  fetchurl,
++  pkg-config,
++  libx11,
++  libxcb,
++  xorgproto,
++  writeScript,
++}:
++stdenv.mkDerivation (finalAttrs: {
++  pname = "xwininfo";
++  version = "1.1.6";
++
++  src = fetchurl {
++    url = "mirror://xorg/individual/app/xwininfo-${finalAttrs.version}.tar.xz";
++    hash = "sha256-NRiJfBdEjfm6ma1tm7HKDxe8DtfA/WEoGzTO7SmpJT8=";
++  };
++
++  strictDeps = true;
++
++  nativeBuildInputs = [ pkg-config ];
++
++  buildInputs = [
++    libx11
++    libxcb
++    xorgproto
++  ];
++
++  passthru = {
++    updateScript = writeScript "update-${finalAttrs.pname}" ''
++      #!/usr/bin/env nix-shell
++      #!nix-shell -i bash -p common-updater-scripts
++      version="$(list-directory-versions --pname ${finalAttrs.pname} \
++        --url https://xorg.freedesktop.org/releases/individual/app/ \
++        | sort -V | tail -n1)"
++      update-source-version ${finalAttrs.pname} "$version"
++    '';
++  };
++
++  meta = {
++    description = "Utility to print information about windows on an X server";
++    homepage = "https://gitlab.freedesktop.org/xorg/app/xwininfo";
++    license = with lib.licenses; [
++      mit
++      # mit-open-group with icu disclaimer ?!
++      # close enough to mit-open-group
++      mitOpenGroup
++      hpndSellVariant
++    ];
++    mainProgram = "xwininfo";
++    maintainers = [ ];
++    platforms = lib.platforms.unix;
++  };
++})
+diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
+index dab99654eb6e..156feb26f737 100644
+--- a/pkgs/servers/x11/xorg/default.nix
++++ b/pkgs/servers/x11/xorg/default.nix
+@@ -28,6 +28,7 @@
+   xorgproto,
+   xorg-sgml-doctools,
+   xtrans,
++  xwininfo,
+ }:
+ 
+ self: with self; {
+@@ -47,6 +48,7 @@ self: with self; {
+     xbitmaps
+     xorgproto
+     xtrans
++    xwininfo
+     ;
+   fontalias = font-alias;
+   fontutil = font-util;
+@@ -7738,44 +7740,6 @@ self: with self; {
+     })
+   ) { };
+ 
+-  # THIS IS A GENERATED FILE.  DO NOT EDIT!
+-  xwininfo = callPackage (
+-    {
+-      stdenv,
+-      pkg-config,
+-      fetchurl,
+-      libX11,
+-      libxcb,
+-      xorgproto,
+-      testers,
+-    }:
+-    stdenv.mkDerivation (finalAttrs: {
+-      pname = "xwininfo";
+-      version = "1.1.6";
+-      builder = ./builder.sh;
+-      src = fetchurl {
+-        url = "mirror://xorg/individual/app/xwininfo-1.1.6.tar.xz";
+-        sha256 = "0gr5m4lyvkil3cl63zf0sw7bq5qgraqrnvddk6xgk3a42xy8j61m";
+-      };
+-      hardeningDisable = [
+-        "bindnow"
+-        "relro"
+-      ];
+-      strictDeps = true;
+-      nativeBuildInputs = [ pkg-config ];
+-      buildInputs = [
+-        libX11
+-        libxcb
+-        xorgproto
+-      ];
+-      passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+-      meta = {
+-        pkgConfigModules = [ ];
+-        platforms = lib.platforms.unix;
+-      };
+-    })
+-  ) { };
+-
+   # THIS IS A GENERATED FILE.  DO NOT EDIT!
+   xwud = callPackage (
+     {
+diff --git a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
+index 2515d4bd7e24..d7e0297c320a 100755
+--- a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
++++ b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
+@@ -313,6 +313,7 @@ print OUT <<EOF;
+   xorgproto,
+   xorg-sgml-doctools,
+   xtrans,
++  xwininfo,
+ }:
+ 
+ self: with self; {
+@@ -332,6 +333,7 @@ self: with self; {
+     xbitmaps
+     xorgproto
+     xtrans
++    xwininfo
+     ;
+   fontalias = font-alias;
+   fontutil = font-util;
+diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
+index 8416c836dd66..89dfdb6cdb98 100644
+--- a/pkgs/servers/x11/xorg/overrides.nix
++++ b/pkgs/servers/x11/xorg/overrides.nix
+@@ -1238,7 +1238,6 @@ self: super:
+   xsm = addMainProgram super.xsm { };
+   xstdcmap = addMainProgram super.xstdcmap { };
+   xwd = addMainProgram super.xwd { };
+-  xwininfo = addMainProgram super.xwininfo { };
+   xwud = addMainProgram super.xwud { };
+ 
+   # convert Type1 vector fonts to OpenType fonts
+diff --git a/pkgs/servers/x11/xorg/tarballs.list b/pkgs/servers/x11/xorg/tarballs.list
+index 059b308c7ed7..5f35df1d84fa 100644
+--- a/pkgs/servers/x11/xorg/tarballs.list
++++ b/pkgs/servers/x11/xorg/tarballs.list
+@@ -66,7 +66,6 @@ mirror://xorg/individual/app/xstdcmap-1.0.5.tar.xz
+ mirror://xorg/individual/app/xtrap-1.0.3.tar.bz2
+ mirror://xorg/individual/app/xvinfo-1.1.5.tar.xz
+ mirror://xorg/individual/app/xwd-1.0.9.tar.xz
+-mirror://xorg/individual/app/xwininfo-1.1.6.tar.xz
+ mirror://xorg/individual/app/xwud-1.0.7.tar.xz
+ mirror://xorg/individual/data/xcursor-themes-1.0.7.tar.xz
+ mirror://xorg/individual/driver/xf86-input-evdev-2.11.0.tar.xz

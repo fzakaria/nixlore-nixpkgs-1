@@ -1,17 +1,20 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] osu-lazer-bin: 2025.607.0 -> 2025.607.1
-Date: Mon, 09 Jun 2025 22:16:29 +0000
-Message-ID: <415338.c2957158348@nixpkgs.nixlore.dev>
-In-Reply-To: <415338@nixpkgs.nixlore.dev>
-References: <415338@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-25.05] libuv: 1.50.0 -> 1.51.0
+Date: Mon, 09 Jun 2025 22:20:26 +0000
+Message-ID: <415428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415338#issuecomment-2957158348
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415428
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think it's better to update `osu-lazer` and `osu-lazer-bin` at the same time
+Bot-based backport to `staging-25.05`, triggered by a label in #401771.
 
-Also it's a prerelease with no code changes, in game notification says 2025.607.0 is the latest and not this
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/415428
+base-commit: c024f20e576751d12f1744822c2cc857f3615dc0

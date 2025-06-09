@@ -1,15 +1,18 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "jue89" <jue89@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] artichoke: init at 0-unstable-2025-06-01
-Date: Mon, 09 Jun 2025 15:53:45 +0000
-Message-ID: <414459.c2956204411@nixpkgs.nixlore.dev>
-In-Reply-To: <414459@nixpkgs.nixlore.dev>
-References: <414459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] horizon-eda: 2.6.0 -> 2.7.0
+Date: Mon, 09 Jun 2025 16:05:33 +0000
+Message-ID: <414276.c2956236399@nixpkgs.nixlore.dev>
+In-Reply-To: <414276@nixpkgs.nixlore.dev>
+References: <414276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414459#issuecomment-2956204411
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414276#issuecomment-2956236399
+X-GitHub-Login: jue89
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for review and merge 🙏
+> This would still need to be squashed down into a single commit
+
+Sure, I could do this, but could you explain why?
+Keeping the commits like this would make `git blame` more useful.

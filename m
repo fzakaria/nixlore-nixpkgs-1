@@ -1,27 +1,17 @@
-From: "Infinidoge" <Infinidoge@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] seppo: init at 0-unstable-2025-06-03
-Date: Mon, 09 Jun 2025 22:06:15 +0000
-Message-ID: <414848.rc2136577274@nixpkgs.nixlore.dev>
-In-Reply-To: <414848.rc2136562921@nixpkgs.nixlore.dev>
-References: <414848@nixpkgs.nixlore.dev> <414848.rc2136562921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uae: unbreak
+Date: Mon, 09 Jun 2025 22:20:31 +0000
+Message-ID: <415052.c2957166271@nixpkgs.nixlore.dev>
+In-Reply-To: <415052@nixpkgs.nixlore.dev>
+References: <415052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414848#discussion_r2136577274
-X-GitHub-Login: Infinidoge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415052#issuecomment-2957166271
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/se/seppo/package.nix b/pkgs/by-name/se/seppo/package.nix
-> @@ -0,0 +1,68 @@
-> [...]
-> +    x509
-> +    xmlm
-> +  ];
-> +
-> +  meta = {
-> +    homepage = "https://seppo.mro.name";
-> +    description = "Personal Social Web";
-> +    license = lib.licenses.gpl3;
+> Unbreak uae on GCC 14. The package is unmaintained and pulled from archive.org, but the compilation works with a few flags disabled. Ideally we should package some modern fork (such as [FS-UAE](https://fs-uae.net/)) and drop this.
 
-`gpl3Plus`, apparently
+It looks like we do package FS-UAE ([link](https://search.nixos.org/packages?channel=25.05&show=fsuae&from=0&size=50&sort=relevance&type=packages&query=fsuae)), and it seems that no package depends on this one. So perhaps we can just drop this?

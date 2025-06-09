@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "rogeruiz" <rogeruiz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] trgui-ng: init at 1.4.0-unstable-2025-05-18
-Date: Sun, 08 Jun 2025 11:44:14 +0000
-Message-ID: <408232.c2953989581@nixpkgs.nixlore.dev>
-In-Reply-To: <408232@nixpkgs.nixlore.dev>
-References: <408232@nixpkgs.nixlore.dev>
+Subject: Re: podman: broken on x86_64-darwin
+Date: Mon, 09 Jun 2025 00:41:48 +0000
+Message-ID: <408192.c2954374014@nixpkgs.nixlore.dev>
+In-Reply-To: <408192@nixpkgs.nixlore.dev>
+References: <408192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408232#issuecomment-2953989581
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/408192#issuecomment-2954374014
+X-GitHub-Login: rogeruiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Thanks @al3xtjames this overlay may help anyone who got stuck like I did before the PR gets merged in.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5553
+Flake.nix example with overlay:  https://paste.sr.ht/~rogeruiz/590f591da76f42935f46ac0ab2836f60f1d58c98

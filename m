@@ -1,35 +1,127 @@
-From: "tuxy" <lastpass7565@gmail.com>
+From: "Binh Nguyen" <lastpass7565@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add tuxy
-Date: Mon, 09 Jun 2025 07:02:42 +0000
-Message-ID: <415209.patch.2b6a57710bc9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] xenia-canary: init at 0-unstable-2025-06-07
+Date: Mon, 09 Jun 2025 07:02:43 +0000
+Message-ID: <415209.patch.5616ef6f54ea@nixpkgs.nixlore.dev>
 In-Reply-To: <415209@nixpkgs.nixlore.dev>
 References: <415209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415209/commits/2b6a57710bc97721f8d70d09788038033f9bc1e5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415209/commits/5616ef6f54ea500dbc1ca9e89d265bae4f5cee69
 X-GitHub-Login: tuxy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/xe/xenia-canary/package.nix | 102 +++++++++++++++++++++++
+ 1 file changed, 102 insertions(+)
+ create mode 100644 pkgs/by-name/xe/xenia-canary/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 58cf591b197f..5ec7309025c3 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -25572,6 +25572,12 @@
-     name = "Denny Schäfer";
-     keys = [ { fingerprint = "C752 0E49 4D92 1740 D263  C467 B057 455D 1E56 7270"; } ];
-   };
-+  tuxy = {
-+    email = "lastpass7565@gmail.com";
-+    github = "tuxy";
-+    githubId = 57819359;
-+    name = "Binh Nguyen";
+diff --git a/pkgs/by-name/xe/xenia-canary/package.nix b/pkgs/by-name/xe/xenia-canary/package.nix
+new file mode 100644
+index 000000000000..d76e2a4eef9a
+--- /dev/null
++++ b/pkgs/by-name/xe/xenia-canary/package.nix
+@@ -0,0 +1,102 @@
++{
++  lib,
++  python3,
++  gtk3,
++  lz4,
++  SDL2,
++  pkg-config,
++  vulkan-loader,
++  ninja,
++  cmake,
++  libuuid,
++  wrapGAppsHook3,
++  makeDesktopItem,
++  copyDesktopItems,
++  llvmPackages_18,
++  autoPatchelfHook,
++  unstableGitUpdater,
++  fetchFromGitHub,
++}:
++llvmPackages_18.stdenv.mkDerivation {
++  pname = "xenia-canary";
++  version = "0-unstable-2025-06-07";
++
++  src = fetchFromGitHub {
++    owner = "xenia-canary";
++    repo = "xenia-canary";
++    fetchSubmodules = true;
++    rev = "422517c673bba086c2b857946ae5a37ee35b8e50";
++    hash = "sha256-88GHKXURfN8vaVNN7wKn562b6FvsIm/sTcUgtuhvVxM=";
 +  };
-   tv = {
-     email = "tv@krebsco.de";
-     github = "4z3";
++
++  dontConfigure = true;
++
++  nativeBuildInputs = [
++    python3
++    pkg-config
++    ninja
++    cmake
++    wrapGAppsHook3
++    copyDesktopItems
++    autoPatchelfHook
++    libuuid
++  ];
++
++  NIX_CFLAGS_COMPILE = [
++    "-Wno-error=unused-result"
++  ];
++
++  buildInputs = [
++    gtk3
++    lz4
++    SDL2
++  ];
++
++  buildPhase = ''
++    runHook preBuild
++    python3 xenia-build setup
++    python3 xenia-build build --config=release -j $NIX_BUILD_CORES
++    runHook postBuild
++  '';
++
++  runtimeDependencies = [
++    vulkan-loader
++  ];
++
++  desktopItems = [
++    (makeDesktopItem {
++      name = "xenia_canary";
++      desktopName = "Xenia Canary";
++      genericName = "Xbox 360 Emulator";
++      exec = "xenia_canary";
++      comment = "Xbox 360 Emulator Research Project";
++      icon = "xenia-canary";
++      startupWMClass = "Xenia_canary";
++      categories = [
++        "Game"
++        "Emulator"
++      ];
++      keywords = [ "xbox" ];
++    })
++  ];
++
++  installPhase = ''
++    runHook preInstall
++    find ./build/bin -mindepth 3 -maxdepth 3 -type f -executable -exec install -Dm755 {} -t $out/bin \;
++    for width in 16 32 48 64 128 256; do
++      install -Dm644 assets/icon/$width.png $out/share/icons/hicolor/''${width}x''${width}/apps/xenia-canary.png
++    done
++    runHook postInstall
++  '';
++
++  passthru.updateScript = unstableGitUpdater { };
++
++  meta = {
++    description = "Xbox 360 Emulator Research Project";
++    homepage = "https://github.com/xenia-canary/xenia-canary";
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [ tuxy ];
++    mainProgram = "xenia_canary";
++    platforms = [ "x86_64-linux" ];
++  };
++}

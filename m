@@ -1,15 +1,17 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ci/nixpkgs-vet: fix random errors
-Date: Mon, 09 Jun 2025 16:10:09 +0000
-Message-ID: <413239.c2956248298@nixpkgs.nixlore.dev>
-In-Reply-To: <413239@nixpkgs.nixlore.dev>
-References: <413239@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_radicle-node:_1.1_=E2=86=92_1.2?=
+Date: Mon, 09 Jun 2025 16:18:07 +0000
+Message-ID: <413302.r2910571417@nixpkgs.nixlore.dev>
+In-Reply-To: <413302@nixpkgs.nixlore.dev>
+References: <413302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413239#issuecomment-2956248298
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413302#pullrequestreview-2910571417
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unfortunate. I wonder if the shenanigans we use to invoke Nix as a tool vs. as a builder are the ones that trigger this unfortunate behavior. Because it's so inconsistent, it has to be a race somewhere with something, I would think.
+Approved.
+
+Reviewed-by: Defelo <Defelo@users.noreply.github.com>

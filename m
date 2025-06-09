@@ -1,60 +1,54 @@
 From: "Zitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] xdriinfo: 1.0.7 -> 1.0.8, refactor and migrate to pkgs/by-name from xorg namespace
-Date: Mon, 09 Jun 2025 00:32:58 +0000
-Message-ID: <415148.patch.81e10b98d139@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] xlsatoms: refactor and migrate to pkgs/by-name from xorg namespace
+Date: Mon, 09 Jun 2025 00:32:59 +0000
+Message-ID: <415148.patch.b91f8ce4289b@nixpkgs.nixlore.dev>
 In-Reply-To: <415148@nixpkgs.nixlore.dev>
 References: <415148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415148/commits/81e10b98d139814b8a66cacdd8c9dbf7bc4a9229
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415148/commits/b91f8ce4289b8bda8ce420ccaaebb92fd568629c
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/xd/xdriinfo/package.nix          | 49 +++++++++++++++++++
- pkgs/servers/x11/xorg/default.nix             | 40 +--------------
+ pkgs/by-name/xl/xlsatoms/package.nix          | 43 +++++++++++++++++++
+ pkgs/servers/x11/xorg/default.nix             | 34 +--------------
  .../x11/xorg/generate-expr-from-tarballs.pl   |  2 +
- pkgs/servers/x11/xorg/overrides.nix           |  7 ---
+ pkgs/servers/x11/xorg/overrides.nix           |  1 -
  pkgs/servers/x11/xorg/tarballs.list           |  1 -
- 5 files changed, 53 insertions(+), 46 deletions(-)
- create mode 100644 pkgs/by-name/xd/xdriinfo/package.nix
+ 5 files changed, 47 insertions(+), 34 deletions(-)
+ create mode 100644 pkgs/by-name/xl/xlsatoms/package.nix
 
-diff --git a/pkgs/by-name/xd/xdriinfo/package.nix b/pkgs/by-name/xd/xdriinfo/package.nix
+diff --git a/pkgs/by-name/xl/xlsatoms/package.nix b/pkgs/by-name/xl/xlsatoms/package.nix
 new file mode 100644
-index 000000000000..9b53f106ece0
+index 000000000000..708710b177cd
 --- /dev/null
-+++ b/pkgs/by-name/xd/xdriinfo/package.nix
-@@ -0,0 +1,49 @@
++++ b/pkgs/by-name/xl/xlsatoms/package.nix
+@@ -0,0 +1,43 @@
 +{
 +  lib,
 +  stdenv,
 +  fetchurl,
 +  pkg-config,
-+  libGL,
-+  xorgproto,
-+  libx11,
++  libxcb,
 +  writeScript,
 +}:
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "xdriinfo";
-+  version = "1.0.8";
++  pname = "xlsatoms";
++  version = "1.1.4";
 +
 +  src = fetchurl {
-+    url = "mirror://xorg/individual/app/xdriinfo-${finalAttrs.version}.tar.xz";
-+    hash = "sha256-AEYwVkNbgiYcInrQ3hhz/UU2EBYH+8V1QOKOSgqbcfc=";
++    url = "mirror://xorg/individual/app/xlsatoms-${finalAttrs.version}.tar.xz";
++    hash = "sha256-9L+hX1bAZtMmpdWykmRnCPJbkkdQaEC5BHzSaH3Mcbc=";
 +  };
 +
 +  strictDeps = true;
 +
 +  nativeBuildInputs = [ pkg-config ];
 +
-+  buildInputs = [
-+    libGL
-+    xorgproto
-+    libx11
-+  ];
++  buildInputs = [ libxcb ];
 +
 +  passthru = {
 +    updateScript = writeScript "update-${finalAttrs.pname}" ''
@@ -68,56 +62,54 @@ index 000000000000..9b53f106ece0
 +  };
 +
 +  meta = {
-+    description = "Utility to query configuration information of X11 DRI drivers";
-+    homepage = "https://gitlab.freedesktop.org/xorg/app/xdriinfo";
-+    license = lib.licenses.mit;
-+    mainProgram = "xdriinfo";
++    description = "Utility to list interned atoms defined on X server";
++    homepage = "https://gitlab.freedesktop.org/xorg/app/xlsatoms";
++    license = lib.licenses.mitOpenGroup;
++    mainProgram = "xlsatoms";
 +    maintainers = [ ];
 +    platforms = lib.platforms.unix;
 +  };
 +})
 diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
-index 5f50f64073ea..7af2c8f03b00 100644
+index 7af2c8f03b00..15291853e339 100644
 --- a/pkgs/servers/x11/xorg/default.nix
 +++ b/pkgs/servers/x11/xorg/default.nix
-@@ -23,6 +23,7 @@
-   xbitmaps,
-   xcb-proto,
+@@ -25,6 +25,7 @@
    xcmsdb,
-+  xdriinfo,
+   xdriinfo,
    xkeyboard-config,
++  xlsatoms,
    xorg-cf-files,
    xorg-docs,
-@@ -47,6 +48,7 @@ self: with self; {
-     sessreg
+   xorgproto,
+@@ -49,6 +50,7 @@ self: with self; {
      xbitmaps
      xcmsdb
-+    xdriinfo
+     xdriinfo
++    xlsatoms
      xorgproto
      xtrans
      ;
-@@ -4244,44 +4246,6 @@ self: with self; {
+@@ -6878,38 +6880,6 @@ self: with self; {
      })
    ) { };
  
 -  # THIS IS A GENERATED FILE.  DO NOT EDIT!
--  xdriinfo = callPackage (
+-  xlsatoms = callPackage (
 -    {
 -      stdenv,
 -      pkg-config,
 -      fetchurl,
--      libGL,
--      xorgproto,
--      libX11,
+-      libxcb,
 -      testers,
 -    }:
 -    stdenv.mkDerivation (finalAttrs: {
--      pname = "xdriinfo";
--      version = "1.0.7";
+-      pname = "xlsatoms";
+-      version = "1.1.4";
 -      builder = ./builder.sh;
 -      src = fetchurl {
--        url = "mirror://xorg/individual/app/xdriinfo-1.0.7.tar.xz";
--        sha256 = "0d7p9fj3znq0av9pjgi2kphqaz5w7b9hxlz63zbxs69bknp8p0yx";
+-        url = "mirror://xorg/individual/app/xlsatoms-1.1.4.tar.xz";
+-        sha256 = "1dviriynilkw0jwl0s2h8y95pwh8cxj95cnmllkd6rn0args3gzl";
 -      };
 -      hardeningDisable = [
 -        "bindnow"
@@ -125,11 +117,7 @@ index 5f50f64073ea..7af2c8f03b00 100644
 -      ];
 -      strictDeps = true;
 -      nativeBuildInputs = [ pkg-config ];
--      buildInputs = [
--        libGL
--        xorgproto
--        libX11
--      ];
+-      buildInputs = [ libxcb ];
 -      passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
 -      meta = {
 -        pkgConfigModules = [ ];
@@ -139,55 +127,49 @@ index 5f50f64073ea..7af2c8f03b00 100644
 -  ) { };
 -
    # THIS IS A GENERATED FILE.  DO NOT EDIT!
-   xev = callPackage (
+   xlsclients = callPackage (
      {
 diff --git a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-index 789739daf78b..6825ab76399b 100755
+index 6825ab76399b..80bc58fb98f8 100755
 --- a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
 +++ b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-@@ -308,6 +308,7 @@ print OUT <<EOF;
-   xbitmaps,
-   xcb-proto,
+@@ -310,6 +310,7 @@ print OUT <<EOF;
    xcmsdb,
-+  xdriinfo,
+   xdriinfo,
    xkeyboard-config,
++  xlsatoms,
    xorg-cf-files,
    xorg-docs,
-@@ -332,6 +333,7 @@ self: with self; {
-     sessreg
+   xorgproto,
+@@ -334,6 +335,7 @@ self: with self; {
      xbitmaps
      xcmsdb
-+    xdriinfo
+     xdriinfo
++    xlsatoms
      xorgproto
      xtrans
      ;
 diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
-index d8c1095aa7d1..d8fa5544bef3 100644
+index d8fa5544bef3..9e88be8f2fa5 100644
 --- a/pkgs/servers/x11/xorg/overrides.nix
 +++ b/pkgs/servers/x11/xorg/overrides.nix
-@@ -745,13 +745,6 @@ self: super:
-     };
-   });
- 
--  xdriinfo = super.xdriinfo.overrideAttrs (attrs: {
--    buildInputs = attrs.buildInputs ++ [ libGL ];
--    meta = attrs.meta // {
--      mainProgram = "xdriinfo";
--    };
--  });
--
-   xev = addMainProgram super.xev { };
-   xeyes = addMainProgram super.xeyes { };
- 
+@@ -1198,7 +1198,6 @@ self: super:
+   xkbprint = addMainProgram super.xkbprint { };
+   xkill = addMainProgram super.xkill { };
+   xload = addMainProgram super.xload { };
+-  xlsatoms = addMainProgram super.xlsatoms { };
+   xlsclients = addMainProgram super.xlsclients { };
+   xmag = addMainProgram super.xmag { };
+   xmessage = addMainProgram super.xmessage { };
 diff --git a/pkgs/servers/x11/xorg/tarballs.list b/pkgs/servers/x11/xorg/tarballs.list
-index 0fd4db7a5d6b..5d7c155a9c78 100644
+index 5d7c155a9c78..29566530d875 100644
 --- a/pkgs/servers/x11/xorg/tarballs.list
 +++ b/pkgs/servers/x11/xorg/tarballs.list
-@@ -28,7 +28,6 @@ mirror://xorg/individual/app/xconsole-1.1.0.tar.xz
- mirror://xorg/individual/app/xcursorgen-1.0.9.tar.xz
- mirror://xorg/individual/app/xdm-1.1.17.tar.xz
- mirror://xorg/individual/app/xdpyinfo-1.3.4.tar.xz
--mirror://xorg/individual/app/xdriinfo-1.0.7.tar.xz
- mirror://xorg/individual/app/xev-1.2.6.tar.xz
- mirror://xorg/individual/app/xeyes-1.3.0.tar.xz
- mirror://xorg/individual/app/xfd-1.1.4.tar.xz
+@@ -45,7 +45,6 @@ mirror://xorg/individual/app/xkbprint-1.0.7.tar.xz
+ mirror://xorg/individual/app/xkbutils-1.0.6.tar.xz
+ mirror://xorg/individual/app/xkill-1.0.6.tar.xz
+ mirror://xorg/individual/app/xload-1.2.0.tar.xz
+-mirror://xorg/individual/app/xlsatoms-1.1.4.tar.xz
+ mirror://xorg/individual/app/xlsclients-1.1.5.tar.xz
+ mirror://xorg/individual/app/xlsfonts-1.0.8.tar.xz
+ mirror://xorg/individual/app/xmag-1.0.8.tar.xz

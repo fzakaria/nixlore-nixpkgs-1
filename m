@@ -1,57 +1,20 @@
-From: "natsukium" <tomoya.otabi@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] python3Packages.cogapp: enable tests
-Date: Mon, 09 Jun 2025 11:51:48 +0000
-Message-ID: <415283.patch.fb66f87e49bd@nixpkgs.nixlore.dev>
-In-Reply-To: <415283@nixpkgs.nixlore.dev>
-References: <415283@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] vesktop: 1.5.6 -> 1.5.7
+Date: Mon, 09 Jun 2025 11:51:55 +0000
+Message-ID: <415284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415283/commits/fb66f87e49bde6cb859f7b49351e627571282230
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415284
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/cogapp/default.nix | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #415263.
 
-diff --git a/pkgs/development/python-modules/cogapp/default.nix b/pkgs/development/python-modules/cogapp/default.nix
-index 6824e486355d..3f9d7ae238c5 100644
---- a/pkgs/development/python-modules/cogapp/default.nix
-+++ b/pkgs/development/python-modules/cogapp/default.nix
-@@ -1,8 +1,9 @@
- {
-   lib,
-   buildPythonPackage,
--  fetchPypi,
-+  fetchFromGitHub,
-   setuptools,
-+  pytestCheckHook,
- }:
- 
- buildPythonPackage rec {
-@@ -10,17 +11,18 @@ buildPythonPackage rec {
-   version = "3.5.0";
-   pyproject = true;
- 
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-8ZDEoPBLs4kyCmaLxxsTsLiGwKoc+o56lb1++RLg47E=";
-+  src = fetchFromGitHub {
-+    owner = "nedbat";
-+    repo = "cog";
-+    tag = "v${version}";
-+    hash = "sha256-jmHAHBzUw8VLCudT8slisCJ7yOUTVrrLiUbEiiTcfew=";
-   };
- 
-   build-system = [ setuptools ];
- 
-   pythonImportsCheck = [ "cogapp" ];
- 
--  # there are no tests
--  doCheck = false;
-+  nativeCheckInputs = [ pytestCheckHook ];
- 
-   meta = {
-     description = "Code generator for executing Python snippets in source files";
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/415284
+base-commit: 89880116a8526a1d3e96403382605271c069eaec

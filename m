@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.aioimmich: 0.9.0 -> 0.9.1
-Date: Mon, 09 Jun 2025 01:36:01 +0000
-Message-ID: <415158.patch.2c0310577ed6@nixpkgs.nixlore.dev>
-In-Reply-To: <415158@nixpkgs.nixlore.dev>
-References: <415158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aioamazondevices: 3.0.5 -> 3.0.6
+Date: Mon, 09 Jun 2025 01:38:12 +0000
+Message-ID: <415153.merged.1749433092@nixpkgs.nixlore.dev>
+In-Reply-To: <415153@nixpkgs.nixlore.dev>
+References: <415153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415158/commits/2c0310577ed6ba332b84c013354c489ead13cc89
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415153
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aioimmich/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/aioimmich/default.nix b/pkgs/development/python-modules/aioimmich/default.nix
-index fcb666d1357c..e57b44334620 100644
---- a/pkgs/development/python-modules/aioimmich/default.nix
-+++ b/pkgs/development/python-modules/aioimmich/default.nix
-@@ -13,14 +13,14 @@
- 
- buildPythonPackage rec {
-   pname = "aioimmich";
--  version = "0.9.0";
-+  version = "0.9.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "mib1185";
-     repo = "aioimmich";
-     tag = "v${version}";
--    hash = "sha256-s2W/Z/psCLvd7zMsaaYi3ZIcEuuRSpyRSvUUfIPe8a4=";
-+    hash = "sha256-bEbWvDNcKH/9Mtr3fZMk7+Qa41suSUpVAGAsnCmzGaY=";
-   };
- 
-   postPatch = ''
+Merged into master as b5ebffa131cfb7c6959d57ae17186cb86cca457f.

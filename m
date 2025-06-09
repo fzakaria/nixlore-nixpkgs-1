@@ -1,68 +1,17 @@
-From: "VuiMuich" <vuimuich@quantentunnel.de>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bzmenu: init at 0.2.1
-Date: Mon, 09 Jun 2025 20:28:19 +0000
-Message-ID: <415411.patch.56aee41960cb@nixpkgs.nixlore.dev>
-In-Reply-To: <415411@nixpkgs.nixlore.dev>
-References: <415411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] victoriametrics: 1.118.0 -> 1.119.0
+Date: Mon, 09 Jun 2025 20:28:52 +0000
+Message-ID: <415390.r2911269909@nixpkgs.nixlore.dev>
+In-Reply-To: <415390@nixpkgs.nixlore.dev>
+References: <415390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415411/commits/56aee41960cbb19b0074fa6f13beaaff99a70159
-X-GitHub-Login: VuiMuich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415390#pullrequestreview-2911269909
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bz/bzmenu/package.nix | 43 ++++++++++++++++++++++++++++++
- 1 file changed, 43 insertions(+)
- create mode 100644 pkgs/by-name/bz/bzmenu/package.nix
+Approved.
 
-diff --git a/pkgs/by-name/bz/bzmenu/package.nix b/pkgs/by-name/bz/bzmenu/package.nix
-new file mode 100644
-index 000000000000..a6f89e8e8f16
---- /dev/null
-+++ b/pkgs/by-name/bz/bzmenu/package.nix
-@@ -0,0 +1,43 @@
-+{
-+  dbus,
-+  fetchFromGitHub,
-+  lib,
-+  pkg-config,
-+  rustPlatform,
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "bzmenu";
-+  version = "0.2.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "e-tho";
-+    repo = "bzmenu";
-+    tag = "v${version}";
-+    hash = "sha256-42ZiENkqFXFhtqn26r9AIsG9sE+W0nGxm2zKdcbY5ss=";
-+  };
-+
-+  cargoHash = "sha256-DvnWw4yH4ghFb368cms981pENez0zTgvpMghDTrah50=";
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    dbus
-+  ];
-+
-+  meta = {
-+    homepage = "https://github.com/e-tho/bzmenu";
-+    description = "Launcher-driven Bluetooth manager for Linux";
-+    longDescription = ''
-+      Use `bzmenu --launcher <launcher command>`
-+      Supported launchers are: `dmenu`, `fuzzel`, `rofi`, `walker` and `custom` with `stdin`
-+      for details refer to https://github.com/e-tho/bzmenu/blob/main/README.md#usage
-+    '';
-+    mainProgram = "bzmenu";
-+    platforms = lib.platforms.linux;
-+    license = lib.licenses.gpl3Plus;
-+    maintainers = with lib.maintainers; [ vuimuich ];
-+  };
-+}
+Reviewed-by: Shawn8901 <Shawn8901@users.noreply.github.com>

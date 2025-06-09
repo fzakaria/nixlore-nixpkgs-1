@@ -1,68 +1,24 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.vllm: 0.8.3 -> 0.9.0.1
-Date: Mon, 09 Jun 2025 08:14:51 +0000
-Message-ID: <414949.c2955032178@nixpkgs.nixlore.dev>
-In-Reply-To: <414949@nixpkgs.nixlore.dev>
-References: <414949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyfa: 2.63.0 -> 2.63.1
+Date: Mon, 09 Jun 2025 08:14:59 +0000
+Message-ID: <414935.c2955032486@nixpkgs.nixlore.dev>
+In-Reply-To: <414935@nixpkgs.nixlore.dev>
+References: <414935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414949#issuecomment-2955032178
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414935#issuecomment-2955032486
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 414949`
-Commit: `1cf4b5ef9fdb85bfa54be27ed158025a47d0996d`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 18 packages built:
-
-- python312Packages.bitsandbytes
-- python312Packages.bitsandbytes.dist
-- python312Packages.kserve
-- python312Packages.kserve.dist
-- python312Packages.mmcv
-- python312Packages.mmcv.dist
-- python312Packages.mmengine
-- python312Packages.mmengine.dist
-- python312Packages.unsloth
-- python312Packages.unsloth.dist
-- vllm (python312Packages.vllm)
-- vllm.dist (python312Packages.vllm.dist)
-- python313Packages.bitsandbytes
-- python313Packages.bitsandbytes.dist
-- python313Packages.kserve
-- python313Packages.kserve.dist
-- python313Packages.vllm
-- python313Packages.vllm.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 18 packages built:
-
-- python312Packages.bitsandbytes
-- python312Packages.bitsandbytes.dist
-- python312Packages.kserve
-- python312Packages.kserve.dist
-- python312Packages.mmcv
-- python312Packages.mmcv.dist
-- python312Packages.mmengine
-- python312Packages.mmengine.dist
-- python312Packages.unsloth
-- python312Packages.unsloth.dist
-- vllm (python312Packages.vllm)
-- vllm.dist (python312Packages.vllm.dist)
-- python313Packages.bitsandbytes
-- python313Packages.bitsandbytes.dist
-- python313Packages.kserve
-- python313Packages.kserve.dist
-- python313Packages.vllm
-- python313Packages.vllm.dist
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.05
+git worktree add -d .worktree/backport-414935-to-release-25.05 origin/release-25.05
+cd .worktree/backport-414935-to-release-25.05
+git switch --create backport-414935-to-release-25.05
+git cherry-pick -x 5c695bad7863dfa391de5b72c77ced715913e456
+```

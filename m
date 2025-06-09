@@ -1,17 +1,26 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "becknik" <becknik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mbzero: init at 0.4
-Date: Mon, 09 Jun 2025 01:04:50 +0000
-Message-ID: <365120.c2954393902@nixpkgs.nixlore.dev>
-In-Reply-To: <365120@nixpkgs.nixlore.dev>
-References: <365120@nixpkgs.nixlore.dev>
+Subject: Re: [bug] `protonmail-desktop`: segfault on open
+Date: Mon, 09 Jun 2025 11:25:08 +0000
+Message-ID: <365156.c2955509674@nixpkgs.nixlore.dev>
+In-Reply-To: <365156@nixpkgs.nixlore.dev>
+References: <365156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365120#issuecomment-2954393902
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/365156#issuecomment-2955509674
+X-GitHub-Login: becknik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5556
+Here's a quickfix:
+```nix
+  protonmail-desktop-fix = prev.protonmail-desktop.overrideAttrs (oldAttrs: {
+    postInstall =
+      (oldAttrs.postInstall or "")
+      + ''
+        sed -i \
+          's|^Exec=proton-mail %U$|Exec=env XDG_SESSION_TYPE=x11 proton-mail %U|' \
+          usr/share/applications/proton-mail.desktop
+      '';
+  });
+```

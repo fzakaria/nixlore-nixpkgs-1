@@ -1,46 +1,45 @@
-From: "Lite5h4dow" <Lite5h4dow@users.noreply.github.com>
+From: "litelotus" <mail@litelot.us>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] basalt-monado: fix build with cuda
-Date: Mon, 09 Jun 2025 11:14:35 +0000
-Message-ID: <415264@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] adding basalt-monado cuda fix
+Date: Mon, 09 Jun 2025 11:14:36 +0000
+Message-ID: <415264.patch.03331b75e3b1@nixpkgs.nixlore.dev>
+In-Reply-To: <415264@nixpkgs.nixlore.dev>
+References: <415264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415264
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415264/commits/03331b75e3b1a44cad0e538bb6b5bc485c2a5918
 X-GitHub-Login: Lite5h4dow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ba/basalt-monado/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/415264
-base-commit: e837c2193c0112d84c20b76545a72346b434626a
+diff --git a/pkgs/by-name/ba/basalt-monado/package.nix b/pkgs/by-name/ba/basalt-monado/package.nix
+index c7dedf44679d..c0dc8992b955 100644
+--- a/pkgs/by-name/ba/basalt-monado/package.nix
++++ b/pkgs/by-name/ba/basalt-monado/package.nix
+@@ -1,4 +1,5 @@
+ {
++  config,
+   autoPatchelfHook,
+   boost,
+   bzip2,
+@@ -21,6 +22,8 @@
+   stdenv,
+   tbb,
+   xorg,
++  cudaPackages,
++  enableCuda ? config.cudaSupport,
+ }:
+ stdenv.mkDerivation {
+   pname = "basalt-monado";
+@@ -63,6 +66,7 @@ stdenv.mkDerivation {
+     (lib.cmakeBool "BASALT_INSTANTIATIONS_DOUBLE" false)
+     (lib.cmakeBool "BUILD_TESTS" false)
+     (lib.cmakeFeature "EIGEN_ROOT" "${eigen}/include/eigen3")
++    (lib.optionals enableCuda "-DCUDA_TOOLKIT_ROOT_DIR=${cudaPackages.cudatoolkit}")
+   ];
+ 
+   passthru.updateScript = nix-update-script { };

@@ -1,17 +1,30 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uae: unbreak
-Date: Mon, 09 Jun 2025 22:20:31 +0000
-Message-ID: <415052.c2957166271@nixpkgs.nixlore.dev>
-In-Reply-To: <415052@nixpkgs.nixlore.dev>
-References: <415052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/kutt: init module
+Date: Mon, 09 Jun 2025 22:41:24 +0000
+Message-ID: <415055.rc2136611710@nixpkgs.nixlore.dev>
+In-Reply-To: <415055.patch.a3ea2d87e74c@nixpkgs.nixlore.dev>
+References: <415055@nixpkgs.nixlore.dev> <415055.patch.a3ea2d87e74c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415052#issuecomment-2957166271
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415055#discussion_r2136611710
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Unbreak uae on GCC 14. The package is unmaintained and pulled from archive.org, but the compilation works with a few flags disabled. Ideally we should package some modern fork (such as [FS-UAE](https://fs-uae.net/)) and drop this.
+> diff --git a/nixos/modules/services/web-apps/kutt.nix b/nixos/modules/services/web-apps/kutt.nix
+> @@ -0,0 +1,194 @@
+> [...]
+> +  pkgs,
+> +  ...
+> +}:
+> +
+> +let
+> +  cfg = config.services.kutt;
+> +
+> +  settings = lib.attrsets.mapAttrs (name: value: toString value) (
 
-It looks like we do package FS-UAE ([link](https://search.nixos.org/packages?channel=25.05&show=fsuae&from=0&size=50&sort=relevance&type=packages&query=fsuae)), and it seems that no package depends on this one. So perhaps we can just drop this?
+`value: toString value` is just `toString` (eta-reduction), though note that when a boolean value is passed to `toString` it does *not* do what you think it does (`toString false == ""`, `toString true == "1"`) so you might want to use `lib.boolToString` instead for boolean values
+```suggestion
+  settings = lib.attrsets.mapAttrs (_: toString) (
+```

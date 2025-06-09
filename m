@@ -1,48 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.ts-autotag-nvim: init at 2025-01-15
-Date: Mon, 09 Jun 2025 11:59:10 +0000
-Message-ID: <415280.c2955583510@nixpkgs.nixlore.dev>
-In-Reply-To: <415280@nixpkgs.nixlore.dev>
-References: <415280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] ci/check-cherry-picks: fix indent of truncation marker
+Date: Mon, 09 Jun 2025 12:06:42 +0000
+Message-ID: <415268.merged.1749470802@nixpkgs.nixlore.dev>
+In-Reply-To: <415268@nixpkgs.nixlore.dev>
+References: <415268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415280#issuecomment-2955583510
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415268
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 415280 --package vimPlugins.ts-autotag-nvim`
-Commit: `f2df03f8b8ffac490d56b08a0c8a0a3b1a93a02d`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- vimPlugins.ts-autotag-nvim
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- vimPlugins.ts-autotag-nvim
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- vimPlugins.ts-autotag-nvim
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- vimPlugins.ts-autotag-nvim
+Merged into release-24.11 as 3edb593375b1ce697f9269acec9b85c403768533.

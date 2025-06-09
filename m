@@ -1,17 +1,31 @@
-From: "leguteape" <leguteape@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wrapNeovimUnstable: configure plugins via lua code instead of vimL
-Date: Sat, 07 Jun 2025 10:24:56 +0000
-Message-ID: <402968.c2952298004@nixpkgs.nixlore.dev>
-In-Reply-To: <402968@nixpkgs.nixlore.dev>
-References: <402968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maintainers: add martinhrvn gosearch: init at 0-unstable-2024-04-28
+Date: Mon, 09 Jun 2025 13:57:55 +0000
+Message-ID: <402643.rc2135777004@nixpkgs.nixlore.dev>
+In-Reply-To: <402643.patch.500b8db5a635@nixpkgs.nixlore.dev>
+References: <402643@nixpkgs.nixlore.dev> <402643.patch.500b8db5a635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/402968#issuecomment-2952298004
-X-GitHub-Login: leguteape
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402643#discussion_r2135777004
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am also very interested in this feature. I like @lucc's suggestion of having some feature to easily manipulate files in the `runtimepath` as well.
+> diff --git a/pkgs/by-name/go/gosearch/package.nix b/pkgs/by-name/go/gosearch/package.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +  lib,
+> +  buildGoModule,
+> +  fetchFromGitHub,
+> +}:
+> +
+> +buildGoModule rec {
+> +  pname = "gosearch";
+> +  version = "0-unstable-2024-04-28";
 
-So, if there's anything that I can help with, please let me know.
+```suggestion
+  version = "0-unstable-2025-04-28";
+```
+
+I feel that everyone's timeline is confused after COVID... Also, it's better to update it if possible

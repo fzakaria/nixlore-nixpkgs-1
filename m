@@ -1,51 +1,77 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python313Packages.pyside6-fluent-widgets: init at 1.8.1
-Date: Mon, 09 Jun 2025 23:35:51 +0000
-Message-ID: <415446@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python313Packages.pysidesix-frameless-window: init at 0.7.3
+Date: Mon, 09 Jun 2025 23:35:52 +0000
+Message-ID: <415446.patch.58ba18419829@nixpkgs.nixlore.dev>
+In-Reply-To: <415446@nixpkgs.nixlore.dev>
+References: <415446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415446
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415446/commits/58ba1841982939d6d62bd50627916b3e863ff00f
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolves #414304
-Resolves #414305
-
-fetchPypi doesn't seem to be able to download files whose file names and package names are inconsistent
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ .../pysidesix-frameless-window/default.nix    | 36 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  4 +++
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pysidesix-frameless-window/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/415446
-base-commit: 09d6d4ea27ca3e62e0ef0d553fcf9a69404b342c
+diff --git a/pkgs/development/python-modules/pysidesix-frameless-window/default.nix b/pkgs/development/python-modules/pysidesix-frameless-window/default.nix
+new file mode 100644
+index 000000000000..a0fa029b0816
+--- /dev/null
++++ b/pkgs/development/python-modules/pysidesix-frameless-window/default.nix
+@@ -0,0 +1,36 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchPypi,
++  setuptools,
++  pyside6,
++}:
++
++buildPythonPackage rec {
++  pname = "pysidesix-frameless-window";
++  version = "0.7.3";
++  pyproject = true;
++
++  src = fetchPypi {
++    pname = "pysidesix_frameless_window";
++    inherit version;
++    hash = "sha256-6a9xyTQOYIo0WWuLXVrOvYGAdoFXJNbR21q4FLyDKEQ=";
++  };
++
++  build-system = [ setuptools ];
++
++  dependencies = [ pyside6 ];
++
++  # no tests
++  doCheck = false;
++
++  pythonImportsCheck = [ "qframelesswindow" ];
++
++  meta = {
++    description = "Frameless window based on PySide6";
++    homepage = "https://github.com/zhiyiYo/PyQt-Frameless-Window";
++    platforms = lib.platforms.linux;
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [ emaryn ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index d3161910845f..11b8e4a6e67a 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -13634,6 +13634,10 @@ self: super: with self; {
+ 
+   pyside6-qtads = callPackage ../development/python-modules/pyside6-qtads { };
+ 
++  pysidesix-frameless-window =
++    callPackage ../development/python-modules/pysidesix-frameless-window
++      { };
++
+   pysigma = callPackage ../development/python-modules/pysigma { };
+ 
+   pysigma-backend-elasticsearch =

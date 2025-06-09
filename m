@@ -1,19 +1,24 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] workflows/{pr,push}: init
-Date: Mon, 09 Jun 2025 11:01:57 +0000
-Message-ID: <415006.r2909726717@nixpkgs.nixlore.dev>
-In-Reply-To: <415006@nixpkgs.nixlore.dev>
-References: <415006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/gitea: fix using sendmail
+Date: Mon, 09 Jun 2025 11:02:53 +0000
+Message-ID: <414965.rc2135520469@nixpkgs.nixlore.dev>
+In-Reply-To: <414965.rc2135494118@nixpkgs.nixlore.dev>
+References: <414965@nixpkgs.nixlore.dev> <414965.rc2135494118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415006#pullrequestreview-2909726717
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414965#discussion_r2135520469
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/misc/gitea.nix b/nixos/modules/services/misc/gitea.nix
+> @@ -388,9 +397,11 @@ in
+>              };
+>              mailer = {
+>                ENABLED = true;
+> -              MAILER_TYPE = "sendmail";
+> -              FROM = "do-not-reply@example.org";
+> -              SENDMAIL_PATH = "''${pkgs.system-sendmail}/bin/sendmail";
 
-I **haven't** yet gone through the diff in detail, but the concept LGTM
-
-Reviewed-by: MattSturgeon <MattSturgeon@users.noreply.github.com>
+The current variant is not working, so I prescribed another variant.

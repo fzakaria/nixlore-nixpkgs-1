@@ -1,17 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] setup-hooks: init parallelRun and parallelMap
-Date: Mon, 09 Jun 2025 14:48:12 +0000
-Message-ID: <414284.c2956023956@nixpkgs.nixlore.dev>
-In-Reply-To: <414284@nixpkgs.nixlore.dev>
-References: <414284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/refind: init module
+Date: Mon, 09 Jun 2025 14:54:57 +0000
+Message-ID: <414394.rc2135879636@nixpkgs.nixlore.dev>
+In-Reply-To: <414394.rc2131565286@nixpkgs.nixlore.dev>
+References: <414394@nixpkgs.nixlore.dev> <414394.rc2131565286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414284#issuecomment-2956023956
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414394#discussion_r2135879636
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe an issue with the lock: https://github.com/NixOS/nixpkgs/pull/414284/files#diff-f7178afd7e5cae4085ebc2e943ef4628533916c00567422adf7c0bffe38a340fR26
+> diff --git a/nixos/modules/system/boot/loader/refind/refind-install.py b/nixos/modules/system/boot/loader/refind/refind-install.py
 
-The alternative might be flock, but don't know if we have this in this function at our disposal.
+So we'll have your limine PR get merged and tested, then apply those changes here and we should be good?

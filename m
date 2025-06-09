@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] niri: generate completions
-Date: Mon, 09 Jun 2025 17:02:30 +0000
-Message-ID: <415348.merged.1749488550@nixpkgs.nixlore.dev>
-In-Reply-To: <415348@nixpkgs.nixlore.dev>
-References: <415348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [25.05] haskellPackages.adblock2privoxy: unbreak
+Date: Mon, 09 Jun 2025 17:03:10 +0000
+Message-ID: <415318.c2956377150@nixpkgs.nixlore.dev>
+In-Reply-To: <415318@nixpkgs.nixlore.dev>
+References: <415318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415348
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415318#issuecomment-2956377150
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 65e806326eb069eddc8641a7ef9af47d52192e3c.
+Let's merge the other one first, and then do a proper backport.

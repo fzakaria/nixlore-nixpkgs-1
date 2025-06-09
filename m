@@ -1,32 +1,15 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] fwupd-efi: avoid using pname
-Date: Mon, 09 Jun 2025 15:35:19 +0000
-Message-ID: <415343.patch.b9dead1e8b3b@nixpkgs.nixlore.dev>
-In-Reply-To: <415343@nixpkgs.nixlore.dev>
-References: <415343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] python314: address CVE-2025-4517, CVE-2025-4330, CVE-2025-4138, CVE-2024-12718, CVE-2025-4435
+Date: Mon, 09 Jun 2025 15:35:21 +0000
+Message-ID: <415333.merged.1749483321@nixpkgs.nixlore.dev>
+In-Reply-To: <415333@nixpkgs.nixlore.dev>
+References: <415333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415343/commits/b9dead1e8b3bb1063675cbbe46123b9761f70639
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415333
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2c8348cc4abfa26f32eec690e6cf1ad2c0964e62)
----
- pkgs/by-name/fw/fwupd-efi/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/fw/fwupd-efi/package.nix b/pkgs/by-name/fw/fwupd-efi/package.nix
-index 4bbde1a88689..8e6427d6fa39 100644
---- a/pkgs/by-name/fw/fwupd-efi/package.nix
-+++ b/pkgs/by-name/fw/fwupd-efi/package.nix
-@@ -16,7 +16,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchFromGitHub {
-     owner = "fwupd";
--    repo = "${finalAttrs.pname}";
-+    repo = "fwupd-efi";
-     rev = "${finalAttrs.version}";
-     hash = "sha256-PcVqnnFrxedkhYgm+8EUF2I65R5gTXqbVrk69Pw1m1g=";
-   };
+Merged into release-25.05 as a1502653d8fe102e0f5c9c113b2e45dc5e8b7d53.

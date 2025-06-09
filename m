@@ -1,12 +1,12 @@
 From: "litelotus" <mail@litelot.us>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] adding basalt-monado cuda fix
-Date: Mon, 09 Jun 2025 11:14:36 +0000
-Message-ID: <415264.patch.03331b75e3b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] basalt-monado: fix build with cuda
+Date: Mon, 09 Jun 2025 11:14:37 +0000
+Message-ID: <415264.patch.764cc9b68797@nixpkgs.nixlore.dev>
 In-Reply-To: <415264@nixpkgs.nixlore.dev>
 References: <415264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415264/commits/03331b75e3b1a44cad0e538bb6b5bc485c2a5918
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415264/commits/764cc9b687979fe04a2a42c86fbe59049c19445a
 X-GitHub-Login: Lite5h4dow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

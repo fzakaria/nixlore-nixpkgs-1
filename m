@@ -1,15 +1,27 @@
-From: "janvogt" <janvogt@users.noreply.github.com>
+From: "qbit" <qbit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghcWithPackages: check for existence of dylib dir before find
-Date: Mon, 09 Jun 2025 14:02:35 +0000
-Message-ID: <414242.r2910169640@nixpkgs.nixlore.dev>
-In-Reply-To: <414242@nixpkgs.nixlore.dev>
-References: <414242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ladybird: 0-unstable-2025-05-24 -> 0-unstable-2025-06-03
+Date: Mon, 09 Jun 2025 14:31:57 +0000
+Message-ID: <414211.c2955976593@nixpkgs.nixlore.dev>
+In-Reply-To: <414211@nixpkgs.nixlore.dev>
+References: <414211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414242#pullrequestreview-2910169640
-X-GitHub-Login: janvogt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414211#issuecomment-2955976593
+X-GitHub-Login: qbit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 414211`
+Commit: `11930b4e1eea595b9ff130cb573816e8c6399a5b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ladybird

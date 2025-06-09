@@ -1,22 +1,15 @@
-From: "tahlonbrahic" <tahlonbrahic@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot `run-nixos-vm`: "version `GLIBC_2.38` not found".
-Date: Tue, 03 Jun 2025 19:24:30 +0000
-Message-ID: <281326.c2936846244@nixpkgs.nixlore.dev>
-In-Reply-To: <281326@nixpkgs.nixlore.dev>
-References: <281326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fwknop: pull fix snprintf buffer length when using gpg
+Date: Mon, 09 Jun 2025 01:18:38 +0000
+Message-ID: <281409.c2954405390@nixpkgs.nixlore.dev>
+In-Reply-To: <281409@nixpkgs.nixlore.dev>
+References: <281409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/281326#issuecomment-2936846244
-X-GitHub-Login: tahlonbrahic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281409#issuecomment-2954405390
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This bug has recently affected me with the following:
-`/nix/store/46fqv09wg9z7qvavf917263v8sbq9xk3-qemu-host-cpu-only-8.2.4/bin/qemu-kvm: symbol lookup error: /nix/store/pp3p58f2xp8h3jf0qiwagkpazhmg5xr4-pipewire-1.2.7-jack/lib/libjack.so.0: undefined symbol: pw_log_topic_register`
-
-It works when running
-`set LD_LIBRARY_PATH= ''`
-like @nfroger mentioned above.
-
-I've researched this a bit and I am not sure where it is coming from...
+I required the update for fwknop in #415152 to drop an old version of texinfo.

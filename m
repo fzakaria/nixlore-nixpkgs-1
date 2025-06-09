@@ -1,27 +1,39 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wpcleaner: init at 2.0.5-unstable-2025-04-25
-Date: Mon, 09 Jun 2025 20:47:07 +0000
-Message-ID: <406968.rc2136485764@nixpkgs.nixlore.dev>
-In-Reply-To: <406968.patch.6bacd9dad549@nixpkgs.nixlore.dev>
-References: <406968@nixpkgs.nixlore.dev> <406968.patch.6bacd9dad549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] {_cuda.extensions,pkgsCuda,pkgsForCudaArch}: init
+Date: Mon, 09 Jun 2025 21:28:31 +0000
+Message-ID: <406568.c2957079490@nixpkgs.nixlore.dev>
+In-Reply-To: <406568@nixpkgs.nixlore.dev>
+References: <406568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406968#discussion_r2136485764
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406568#issuecomment-2957079490
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wp/wpcleaner/package.nix b/pkgs/by-name/wp/wpcleaner/package.nix
-> @@ -0,0 +1,124 @@
-> [...]
-> +    hash = "sha256-iaAP/5Z+ghvMAn4ke7lhRqKov/3jXr0LMwbPDZ052j0=";
-> +  };
-> +
-> +  extraJavaArgs = [
-> +    "-Dawt.useSystemAAFontSettings=lcd"
-> +    "-Xms1g"
-> +    "-Xmx8g"
-> +  ];
+## `nixpkgs-review` result
 
-This can also be moved in the `let/in` clause, they do not belong to `mkDerivation`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 406568 --extra-nixpkgs-config '{
+  allowAliases = false;
+  allowBroken = false;
+  allowUnfree = true;
+  checkMeta = true;
+  contentAddressedByDefault = false;
+  cudaCapabilities = [ "8.9" ];
+  cudaSupport = true;
+}'`
+Commit: `0500b6b25b93692efa4bb2b1ff00088a69fb78f7`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- cudaPackages.nsight_systems
+- cudaPackages.nsight_systems.bin
+- cudaPackages_11.nsight_systems
+- cudaPackages_11.nsight_systems.bin
+- nixpkgs-manual

@@ -1,27 +1,15 @@
-From: "exploitoverload" <exploitoverload@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] psudohash: 1.0.2 -> 1.1.0
-Date: Mon, 09 Jun 2025 10:37:29 +0000
-Message-ID: <415257.c2955402306@nixpkgs.nixlore.dev>
-In-Reply-To: <415257@nixpkgs.nixlore.dev>
-References: <415257@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-25.05]_llvmPackages=5Fgit:_21?= =?utf-8?q?.0.0-unstable-2025-06-06_->_21.0.0-unstable-2025-=E2=80=A6?=
+Date: Mon, 09 Jun 2025 10:38:46 +0000
+Message-ID: <415253.merged.1749465526@nixpkgs.nixlore.dev>
+In-Reply-To: <415253@nixpkgs.nixlore.dev>
+References: <415253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415257#issuecomment-2955402306
-X-GitHub-Login: exploitoverload
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415253
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 415257`
-Commit: `42680527c075f0650e43521633fb4f412b3f6bc9`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- psudohash
+Merged into release-25.05 as d3903f05e749a2d7a7c67d2d90a62fed1201e2a7.

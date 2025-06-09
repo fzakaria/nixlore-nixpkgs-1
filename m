@@ -1,27 +1,30 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xenia-canary: init at 0-unstable-2025-06-07
-Date: Mon, 09 Jun 2025 07:42:10 +0000
-Message-ID: <415209.rc2135219143@nixpkgs.nixlore.dev>
-In-Reply-To: <415209.patch.5616ef6f54ea@nixpkgs.nixlore.dev>
-References: <415209@nixpkgs.nixlore.dev> <415209.patch.5616ef6f54ea@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ci/check-cherry-picks: fix indent of truncation marker
+Date: Mon, 09 Jun 2025 07:44:54 +0000
+Message-ID: <415221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415209#discussion_r2135219143
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415221
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/xe/xenia-canary/package.nix b/pkgs/by-name/xe/xenia-canary/package.nix
-> @@ -0,0 +1,79 @@
-> [...]
-> +  cmake,
-> +  libuuid,
-> +  makeWrapper,
-> +  llvmPackages_18,
-> +  unstableGitUpdater,
-> +  fetchFromGitHub,
-> +}:
-> +llvmPackages_18.stdenv.mkDerivation rec {
+This needs to be indented the same way as the remaining code-block, otherwise the `` is not rendered correctly.
 
-`rec` is now unused.
+Effect can be seen in https://github.com/NixOS/nixpkgs/pull/414985#pullrequestreview-2908396271.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/415221
+base-commit: db1256acbb138246e2b3d1beac808de7af23a968

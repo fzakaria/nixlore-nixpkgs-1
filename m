@@ -1,52 +1,39 @@
 From: "ruffsl" <ruffsl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] wifiman: init at 1.2.8
-Date: Mon, 09 Jun 2025 00:24:27 +0000
-Message-ID: <371556.c2954359243@nixpkgs.nixlore.dev>
+Date: Mon, 09 Jun 2025 22:33:40 +0000
+Message-ID: <371556.c2957188638@nixpkgs.nixlore.dev>
 In-Reply-To: <371556@nixpkgs.nixlore.dev>
 References: <371556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371556#issuecomment-2954359243
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371556#issuecomment-2957188638
 X-GitHub-Login: ruffsl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried to rebase this from head of master, update the package version, then tweak the nix a little:
+Ok, I now have the desktop GUI running and connecting to the background service when launched manually.
+So far it looks like wifi scanning and unifi discovery is mostly working. Despite having an Intel Wifi 6E card, 5Ghz toggle is not selectable. Also seems there is no local speed test option with discovred unifi routers - vs current the Android app. Auto detection of system's color theme (i.e. light vs dark mode), doesn't seem to work as well.
 
 - https://github.com/NixOS/nixpkgs/compare/master...ruffsl:pkg-wifiman-2
-- fc1e26950e8ca56de2da3d02792ac9d457e41242
+- 7fb8aefc6bcf0bb0dd600cc8218dced02bfa3c95
 
-But no luck in resolving this runtime error, or missing file. Any ideas?
 ```shell
-[~/git/NixOS/nixpkgs/pkgs/by-name/wi/wifiman]$ export RUST_BACKTRACE=full
-[~/git/NixOS/nixpkgs/pkgs/by-name/wi/wifiman]$ nix run .#wifiman
+[~/git/NixOS/nixpkgs/pkgs/by-name/wi/wifiman]$ nix develop .
+[~/git/NixOS/nixpkgs/pkgs/by-name/wi/wifiman]$ wi-fiman-desktop 
 
-** (wi-fiman-desktop:1716404): WARNING **: 19:15:40.910: webkit_settings_set_enable_offline_web_application_cache is deprecated and does nothing.
-thread 'main' panicked at src/main.rs:233:14:
-called `Result::unwrap()` on an `Err` value: Os { code: 2, kind: NotFound, message: "No such file or directory" }
-stack backtrace:
-   0:     0x564bcb132f9a - <std::sys::backtrace::BacktraceLock::print::DisplayBacktrace as core::fmt::Display>::fmt::h5b6bd5631a6d1f6b
-   1:     0x564bcb15d443 - core::fmt::write::h7550c97b06c86515
-   2:     0x564bcb12eae3 - std::io::Write::write_fmt::h7b09c64fe0be9c84
-   3:     0x564bcb132de2 - std::sys::backtrace::BacktraceLock::print::h2395ccd2c84ba3aa
-   4:     0x564bcb13406c - std::panicking::default_hook::{{closure}}::he19d4c7230e07961
-   5:     0x564bcb133eb2 - std::panicking::default_hook::hf614597d3c67bbdb
-   6:     0x564bcb134647 - std::panicking::rust_panic_with_hook::h8942133a8b252070
-   7:     0x564bcb1344da - std::panicking::begin_panic_handler::{{closure}}::hb5f5963570096b29
-   8:     0x564bcb133479 - std::sys::backtrace::__rust_end_short_backtrace::h6208cedc1922feda
-   9:     0x564bcb13416c - rust_begin_unwind
-  10:     0x564bcab7c3d0 - core::panicking::panic_fmt::h0c3082644d1bf418
-  11:     0x564bcab7c816 - core::result::unwrap_failed::hd20b4aa073bda1e2
-  12:     0x564bcac25b0f - core::ops::function::FnOnce::call_once{{vtable.shim}}::h03883d7941d01358
-  13:     0x564bcac3c9ae - tauri::app::Builder<R>::build::h028341ee01b24a9f
-  14:     0x564bcac9301a - wifiman_desktop_tauri::main::hb5125e050b4c48a6
-  15:     0x564bcabe8b03 - std::sys::backtrace::__rust_begin_short_backtrace::h5d5c9afc0f121ef7
-  16:     0x564bcac43ab9 - std::rt::lang_start::{{closure}}::he016567ef74d68f9
-  17:     0x564bcb12732e - std::rt::lang_start_internal::h1c66660c99c8424c
-  18:     0x564bcac967c5 - main
-  19:     0x7fa5a5c2a47e - __libc_start_call_main
-  20:     0x7fa5a5c2a539 - __libc_start_main_impl
-  21:     0x564bcab7cd85 - _start
-  22:                0x0 - <unknown>
+** (wi-fiman-desktop:1919721): WARNING **: 17:21:42.727: webkit_settings_set_enable_offline_web_application_cache is deprecated and does nothing.
+/run/current-system/sw/bin/xdg-mime: line 863: qtpaths: command not found
+```
+
+```
+[~/git/NixOS/nixpkgs/pkgs/by-name/wi/wifiman]$ nix develop .
+[~/git/NixOS/nixpkgs/pkgs/by-name/wi/wifiman]$ sudo wifiman-desktopd 
+2025-06-09T17:21:32-05:00 WARNING: Error opening or creating file:open /nix/store/kb5laskg3g8algwr95gi50vmmd7jdg4g-wifiman-1.1.3/lib/wi-fiman-desktop/wifiman-desktop.log: read-only file system
+2025-06-09T17:21:32-05:00 INFO: Logger level:
+2025-06-09T17:21:32-05:00 INFO: Is logger in dev mode (logging to console):false
+2025-06-09T17:21:32-05:00 INFO: Starting cleaning cron
+2025-06-09T17:21:32-05:00 INFO: Running Go service version 1.1.3-production
+2025-06-09T17:21:32-05:00 INFO: Date: 2025-06-09T17:21:32-05:00
+...
 ```

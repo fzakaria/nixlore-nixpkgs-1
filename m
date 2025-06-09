@@ -1,15 +1,17 @@
-From: "emilioziniades" <emilioziniades@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] microsoft-identity-broker: fix runtime link errors, add sensible JVM memory & GC-options
-Date: Mon, 09 Jun 2025 09:20:28 +0000
-Message-ID: <413017.c2955192618@nixpkgs.nixlore.dev>
-In-Reply-To: <413017@nixpkgs.nixlore.dev>
-References: <413017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] glueviz: init at 1.4.0
+Date: Mon, 09 Jun 2025 10:22:22 +0000
+Message-ID: <412734.c2955368021@nixpkgs.nixlore.dev>
+In-Reply-To: <412734@nixpkgs.nixlore.dev>
+References: <412734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413017#issuecomment-2955192618
-X-GitHub-Login: emilioziniades
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412734#issuecomment-2955368021
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also built locally and tested, seems to be working as expected
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5558

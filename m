@@ -1,44 +1,89 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] home-assistant-custom-lovelace-modules.universal-remote-card: 4.5.3 -> 4.5.4
-Date: Mon, 09 Jun 2025 11:20:52 +0000
-Message-ID: <415265.patch.de60eeb9dbf3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] python3Packages.islpy: 2025.1.5 -> 2025.2
+Date: Mon, 09 Jun 2025 11:20:53 +0000
+Message-ID: <415265.patch.951c0389e572@nixpkgs.nixlore.dev>
 In-Reply-To: <415265@nixpkgs.nixlore.dev>
 References: <415265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415265/commits/de60eeb9dbf3909c71c66315edbff5dc7df78174
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415265/commits/951c0389e572c25228858ed14014895155ba2673
 X-GitHub-Login: paumr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../universal-remote-card/package.nix                       | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Diff: https://github.com/inducer/islpy/compare/refs/tags/v2025.1.5...refs/tags/v2025.2
 
-diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/universal-remote-card/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/universal-remote-card/package.nix
-index 847e8209fa87..cfa2a9a62368 100644
---- a/pkgs/servers/home-assistant/custom-lovelace-modules/universal-remote-card/package.nix
-+++ b/pkgs/servers/home-assistant/custom-lovelace-modules/universal-remote-card/package.nix
-@@ -6,18 +6,18 @@
+Changelog: https://github.com/inducer/islpy/releases/tag/v2025.2
+---
+ .../python-modules/islpy/default.nix          | 30 +++++++++++--------
+ 1 file changed, 18 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/python-modules/islpy/default.nix b/pkgs/development/python-modules/islpy/default.nix
+index c7f6c53cb1bc..a996731db987 100644
+--- a/pkgs/development/python-modules/islpy/default.nix
++++ b/pkgs/development/python-modules/islpy/default.nix
+@@ -8,10 +8,11 @@
+   nanobind,
+   ninja,
+   pcpp,
+-  scikit-build,
+-  setuptools,
++  scikit-build-core,
++  typing-extensions,
  
- buildNpmPackage rec {
-   pname = "universal-remote-card";
--  version = "4.5.3";
-+  version = "4.5.4";
+   # buildInputs
++  imath,
+   isl,
+ 
+   # tests
+@@ -20,14 +21,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "islpy";
+-  version = "2025.1.5";
++  version = "2025.2";
+   pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "Nerwyn";
-     repo = "android-tv-card";
-     rev = version;
--    hash = "sha256-AxPpKp7SjeSB8VqclDJgkArC9zmjIkLQx+RBWQX0sLM=";
-+    hash = "sha256-WRDeHUp+uLBbPRNvIuRNXhm+yAgG1hwZiO0S0FLDOFY=";
+     owner = "inducer";
+     repo = "islpy";
+     tag = "v${version}";
+-    hash = "sha256-hzqxVLNKm63XliX5rDB54f6n1nJPVJJSAMmNTInbOEE=";
++    hash = "sha256-RMqqnhW8MibGhAhJZF/EjycFJ7E3j4aur0a6UaPyeIs=";
    };
  
-   patches = [ ./dont-call-git.patch ];
+   build-system = [
+@@ -35,19 +36,24 @@ buildPythonPackage rec {
+     nanobind
+     ninja
+     pcpp
+-    scikit-build
+-    setuptools
++    scikit-build-core
++    typing-extensions
+   ];
  
--  npmDepsHash = "sha256-KFgo1sKwCLmW0Il4tK2L+giF3th+YvVUWG3n+3HkRg4=";
-+  npmDepsHash = "sha256-F1j7/QvP3rJTFLdOdF2/0Jf6sVLZ2EUwkbtNB5/6OBE=";
+-  buildInputs = [ isl ];
++  buildInputs = [
++    imath
++    isl
++  ];
  
-   installPhase = ''
-     runHook preInstall
+   dontUseCmakeConfigure = true;
+ 
+-  preConfigure = ''
+-    python ./configure.py \
+-        --no-use-shipped-isl \
+-        --isl-inc-dir=${lib.getDev isl}/include \
+-  '';
++  pypaBuildFlags = [
++    "--config-setting=cmake.define.USE_SHIPPED_ISL=OFF"
++    "--config-setting=cmake.define.USE_SHIPPED_IMATH=OFF"
++    "--config-setting=cmake.define.USE_BARVINOK=OFF"
++    "--config-setting=cmake.define.ISL_INC_DIRS:LIST='${lib.getDev isl}/include'"
++    "--config-setting=cmake.define.ISL_LIB_DIRS:LIST='${lib.getLib isl}/lib'"
++  ];
+ 
+   # Force resolving the package from $out to make generated ext files usable by tests
+   preCheck = ''

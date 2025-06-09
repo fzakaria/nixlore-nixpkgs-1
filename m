@@ -1,17 +1,27 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] linuxPackages.rtl8852bu: unstable-2024-05-25 -> unstable-2025-05-18; unbreak
-Date: Mon, 09 Jun 2025 05:23:22 +0000
-Message-ID: <410551.c2954671838@nixpkgs.nixlore.dev>
-In-Reply-To: <410551@nixpkgs.nixlore.dev>
-References: <410551@nixpkgs.nixlore.dev>
+Date: Mon, 09 Jun 2025 05:27:24 +0000
+Message-ID: <410551.rc2135052236@nixpkgs.nixlore.dev>
+In-Reply-To: <410551.patch.623aad6e2338@nixpkgs.nixlore.dev>
+References: <410551@nixpkgs.nixlore.dev> <410551.patch.623aad6e2338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410551#issuecomment-2954671838
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410551#discussion_r2135052236
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We've disabled aarch64 support for rtl8852au in https://github.com/NixOS/nixpkgs/pull/410672. Not sure if it's applicable on this package.
+> diff --git a/pkgs/os-specific/linux/rtl8852bu/default.nix b/pkgs/os-specific/linux/rtl8852bu/default.nix
+> @@ -7,15 +7,15 @@
+>    nukeReferences,
+>  }:
+>  
+> -stdenv.mkDerivation rec {
+> +stdenv.mkDerivation (finalAttrs: {
+>    pname = "rtl8852bu";
+>    version = "${kernel.version}-unstable-2024-05-25";
 
-Also pinged @eljamm. I would be grateful if you can review the diff 🙂‍↕
+```suggestion
+  version = "${kernel.version}-unstable-2025-05-18";
+```

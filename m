@@ -1,30 +1,33 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ci/check-cherry-picks: fix indent of truncation marker
-Date: Mon, 09 Jun 2025 07:44:54 +0000
-Message-ID: <415221@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ci/check-cherry-picks: fix indent of truncation marker
+Date: Mon, 09 Jun 2025 07:44:55 +0000
+Message-ID: <415221.patch.ca5775952eec@nixpkgs.nixlore.dev>
+In-Reply-To: <415221@nixpkgs.nixlore.dev>
+References: <415221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415221/commits/ca5775952eec82b3510fc17969d8e26cdd1767fb
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This needs to be indented the same way as the remaining code-block, otherwise the `` is not rendered correctly.
-
-Effect can be seen in https://github.com/NixOS/nixpkgs/pull/414985#pullrequestreview-2908396271.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This needs to be indented the same way as the remaining code-block,
+otherwise the `</details>` is not rendered correctly.
 ---
+ ci/check-cherry-picks.sh | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/415221
-base-commit: db1256acbb138246e2b3d1beac808de7af23a968
+diff --git a/ci/check-cherry-picks.sh b/ci/check-cherry-picks.sh
+index 6036d5a1529a..51efb543ad3f 100755
+--- a/ci/check-cherry-picks.sh
++++ b/ci/check-cherry-picks.sh
+@@ -121,7 +121,7 @@ while read -r new_commit_sha ; do
+           # consider this too unlikely to happen, to deal with explicitly.
+           max_length=10000
+           if [ "${#diff}" -gt $max_length ]; then
+-            printf -v diff "%s\n\n[...truncated...]" "$(echo "$diff" | head -c $max_length | head -n-1)"
++            printf -v diff "%s\n>\n> [...truncated...]" "$(echo "$diff" | head -c $max_length | head -n-1)"
+           fi
+           echo "$diff" >> $markdown_file
+           echo '> ```' >> $markdown_file

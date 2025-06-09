@@ -1,29 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ameba-ls: init at 0.1.0
-Date: Mon, 09 Jun 2025 14:56:23 +0000
-Message-ID: <413869.rc2135883335@nixpkgs.nixlore.dev>
-In-Reply-To: <413869.patch.82ad9c579791@nixpkgs.nixlore.dev>
-References: <413869@nixpkgs.nixlore.dev> <413869.patch.82ad9c579791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python314: address CVE-2025-4517, CVE-2025-4330, CVE-2025-4138, CVE-2024-12718, CVE-2025-4435
+Date: Mon, 09 Jun 2025 15:01:00 +0000
+Message-ID: <413689.merged.1749481260@nixpkgs.nixlore.dev>
+In-Reply-To: <413689@nixpkgs.nixlore.dev>
+References: <413689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413869#discussion_r2135883335
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413689
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/am/ameba-ls/package.nix b/pkgs/by-name/am/ameba-ls/package.nix
-> @@ -0,0 +1,61 @@
-> [...]
-> +  # There are no actual tests
-> +  doCheck = false;
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +
-> +    mkdir -p "$out/bin"
-> +    install -Dm555 bin/ameba-ls "$out/bin/"
-
-```suggestion
-    install -Dm555 bin/ameba-ls -t "$out/bin/"
-```
+Merged into master as bcf803244deaedf9d836054cf31b7f2df5ff606d.

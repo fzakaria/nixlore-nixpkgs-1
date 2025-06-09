@@ -1,24 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/gitea: fix using sendmail
-Date: Mon, 09 Jun 2025 12:00:45 +0000
-Message-ID: <414965.rc2135592495@nixpkgs.nixlore.dev>
-In-Reply-To: <414965.rc2135494118@nixpkgs.nixlore.dev>
-References: <414965@nixpkgs.nixlore.dev> <414965.rc2135494118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] workflows/backport: cancel concurrent runs
+Date: Mon, 09 Jun 2025 12:07:28 +0000
+Message-ID: <414800.merged.1749470848@nixpkgs.nixlore.dev>
+In-Reply-To: <414800@nixpkgs.nixlore.dev>
+References: <414800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414965#discussion_r2135592495
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414800
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/gitea.nix b/nixos/modules/services/misc/gitea.nix
-> @@ -388,9 +397,11 @@ in
->              };
->              mailer = {
->                ENABLED = true;
-> -              MAILER_TYPE = "sendmail";
-> -              FROM = "do-not-reply@example.org";
-> -              SENDMAIL_PATH = "''${pkgs.system-sendmail}/bin/sendmail";
-
-Then please update your commit message to explain what you have actually done, and why.
+Merged into master as e95f67081efb889916e8d7ea3fcb010052de4470.

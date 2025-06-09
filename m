@@ -1,16 +1,19 @@
-From: "kuflierl" <kuflierl@users.noreply.github.com>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] memos: 0.24.3 -> 0.24.4
-Date: Mon, 09 Jun 2025 21:10:05 +0000
-Message-ID: <414964.c2957043443@nixpkgs.nixlore.dev>
-In-Reply-To: <414964@nixpkgs.nixlore.dev>
-References: <414964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stalwart-mail-webadmin: 0.1.26 -> 0.1.27
+Date: Mon, 09 Jun 2025 21:16:44 +0000
+Message-ID: <414911.r2911390891@nixpkgs.nixlore.dev>
+In-Reply-To: <414911@nixpkgs.nixlore.dev>
+References: <414911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414964#issuecomment-2957043443
-X-GitHub-Login: kuflierl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414911#pullrequestreview-2911390891
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Waiting for Tests to pass for aarch64 linux.
-I have no clue why it was stuck in the queue
+Approved.
+
+runs fine on my "backup" mail server
+
+Reviewed-by: Shawn8901 <Shawn8901@users.noreply.github.com>

@@ -1,15 +1,15 @@
-From: "tetov" <tetov@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] karakeep: module tweaks and added module test
-Date: Mon, 09 Jun 2025 04:40:41 +0000
-Message-ID: <412414.c2954610770@nixpkgs.nixlore.dev>
-In-Reply-To: <412414@nixpkgs.nixlore.dev>
-References: <412414@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_lazpaint:_7.2.2-unstable-2024-01-23_=E2=86=92_7?= =?utf-8?q?.3?=
+Date: Mon, 09 Jun 2025 05:13:43 +0000
+Message-ID: <412180.merged.1749446023@nixpkgs.nixlore.dev>
+In-Reply-To: <412180@nixpkgs.nixlore.dev>
+References: <412180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412414#issuecomment-2954610770
-X-GitHub-Login: tetov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412180
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I need to add descriptions to all options, I'll do that today.
+Merged into master as 5fe0b01c64a4928f0477d5a22e551f61b0f780c5.

@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python314: address CVE-2025-4517, CVE-2025-4330, CVE-2025-4138, CVE-2024-12718, CVE-2025-4435
-Date: Mon, 09 Jun 2025 15:01:54 +0000
-Message-ID: <413689.c2956062838@nixpkgs.nixlore.dev>
-In-Reply-To: <413689@nixpkgs.nixlore.dev>
-References: <413689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brave: set CHROME_WRAPPER to brave
+Date: Mon, 09 Jun 2025 15:25:20 +0000
+Message-ID: <413874.merged.1749482720@nixpkgs.nixlore.dev>
+In-Reply-To: <413874@nixpkgs.nixlore.dev>
+References: <413874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413689#issuecomment-2956062838
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413874
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #415333
+Merged into master as 2d88dff59036a810dd25f863ac09a942e974c4ee.

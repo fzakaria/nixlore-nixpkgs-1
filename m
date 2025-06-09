@@ -1,15 +1,15 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libxml2: 2.13.8 -> 2.14.3
-Date: Sun, 08 Jun 2025 07:11:05 +0000
-Message-ID: <396195.c2953657922@nixpkgs.nixlore.dev>
-In-Reply-To: <396195@nixpkgs.nixlore.dev>
-References: <396195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] freedownloadmanager: init at 6.26.1.6177
+Date: Mon, 09 Jun 2025 18:59:07 +0000
+Message-ID: <396271.c2956675156@nixpkgs.nixlore.dev>
+In-Reply-To: <396271@nixpkgs.nixlore.dev>
+References: <396271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396195#issuecomment-2953657922
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396271#issuecomment-2956675156
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Broke ldc: https://github.com/NixOS/nixpkgs/pull/414928
+Why must upstream by so adamant on not providing a versioned link... 🫤

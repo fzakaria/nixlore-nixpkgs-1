@@ -1,39 +1,20 @@
-From: "misilelab" <misileminecord@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mpg123: 1.32.10 -> 1.33.0
-Date: Mon, 09 Jun 2025 15:01:42 +0000
-Message-ID: <415332.patch.5cba0f25cb8c@nixpkgs.nixlore.dev>
-In-Reply-To: <415332@nixpkgs.nixlore.dev>
-References: <415332@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] python314: address CVE-2025-4517, CVE-2025-4330, CVE-2025-4138, CVE-2024-12718, CVE-2025-4435
+Date: Mon, 09 Jun 2025 15:01:53 +0000
+Message-ID: <415333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415332/commits/5cba0f25cb8cf8f12924e317cdc9052efec46652
-X-GitHub-Login: MisileLab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415333
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.mpg123.de/cgi-bin/news.cgi#2025-06-07
+Bot-based backport to `release-25.05`, triggered by a label in #413689.
 
-Signed-off-by: misilelab <misileminecord@gmail.com>
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
 ---
- pkgs/applications/audio/mpg123/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/audio/mpg123/default.nix b/pkgs/applications/audio/mpg123/default.nix
-index a919a0d98c4f..f92c58b93c71 100644
---- a/pkgs/applications/audio/mpg123/default.nix
-+++ b/pkgs/applications/audio/mpg123/default.nix
-@@ -21,11 +21,11 @@ assert withConplay -> !libOnly;
- 
- stdenv.mkDerivation rec {
-   pname = "${lib.optionalString libOnly "lib"}mpg123";
--  version = "1.32.10";
-+  version = "1.33.0";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/mpg123/mpg123-${version}.tar.bz2";
--    hash = "sha256-h7LBf+DJedPvOO7O/2Nis1sorIWJ+/GFS1vnXJq2VXw=";
-+    hash = "sha256-IpDjrt5vTRY+GhdFIWWvM8qtS18JSPmUKc+i2Dhfqp0=";
-   };
- 
-   outputs = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/415333
+base-commit: 4924364b2647adc57e9192e675463ef1b6f71ed5

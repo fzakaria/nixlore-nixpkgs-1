@@ -1,28 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "r4v3n6101" <r4v3n6101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] arrayUtilities: init
-Date: Mon, 09 Jun 2025 18:30:38 +0000
-Message-ID: <385960.rc2136249031@nixpkgs.nixlore.dev>
-In-Reply-To: <385960.rc2094201507@nixpkgs.nixlore.dev>
-References: <385960@nixpkgs.nixlore.dev> <385960.rc2094201507@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_bettercap:_2.32.0_=E2=86=92_2.41.0?=
+Date: Mon, 09 Jun 2025 18:59:01 +0000
+Message-ID: <385937.r2911011938@nixpkgs.nixlore.dev>
+In-Reply-To: <385937@nixpkgs.nixlore.dev>
+References: <385937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385960#discussion_r2136249031
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385937#pullrequestreview-2911011938
+X-GitHub-Login: r4v3n6101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/setup-hooks/arrayUtilities/sortArray/sortArray.bash b/pkgs/build-support/setup-hooks/arrayUtilities/sortArray/sortArray.bash
-> @@ -0,0 +1,43 @@
-> +# shellcheck shell=bash
-> +
-> +# sortArray
-> +# Sorts inputArrRef and stores the result in outputArrRef.
-> +#
-> +# Arguments:
-> +# - inputArrRef: a reference to an array (not mutated, may alias outputArrRef)
-> +# - outputArrRef: a reference to an array (mutated only by appending, may alias inputArrRef)
-
-> "appending a sorted something to something else that exists, without promising anything about the overall sorting property of the result"
-
-I think this still needs to be discussed. I can't see the usefulness of it.
+I guess you still have to squash commits into the one, so it can be merged according to nixos packages' conventions.

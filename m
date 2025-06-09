@@ -1,13 +1,13 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/postgresql: move postStart into separate unit
-Date: Mon, 09 Jun 2025 10:03:11 +0000
-Message-ID: <403645.rc2135437967@nixpkgs.nixlore.dev>
+Date: Mon, 09 Jun 2025 10:16:54 +0000
+Message-ID: <403645.rc2135459576@nixpkgs.nixlore.dev>
 In-Reply-To: <403645.rc2090626333@nixpkgs.nixlore.dev>
 References: <403645@nixpkgs.nixlore.dev> <403645.rc2090626333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403645#discussion_r2135437967
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403645#discussion_r2135459576
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +          while ! check-connection 2> /dev/null; do
 > +              if ! systemctl is-active --quiet postgresql.service; then exit 1; fi
 
-> This error indicates that we're not running as root
+The `systemctl` call needs to run as root. It doesn't, right now, because we run this service with `serviceConfig.User = "postgres";`. We'll need to remove that and make it a service run as root, otherwise we hit the error above.
 
-I'm not sure if I follow, but when is this supposed to run as root at all?
+Ofc, there could be another solution as well, but I didn't find any, yet.

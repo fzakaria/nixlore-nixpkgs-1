@@ -1,31 +1,60 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "PassiveLemon" <PassiveLemon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.snappy: init at 3.2
-Date: Mon, 09 Jun 2025 05:14:23 +0000
-Message-ID: <415184.rc2135042017@nixpkgs.nixlore.dev>
-In-Reply-To: <415184.patch.6b27e449f90d@nixpkgs.nixlore.dev>
-References: <415184@nixpkgs.nixlore.dev> <415184.patch.6b27e449f90d@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_lite-xl_2.1.7_=E2=86=92_2.1.8?=
+Date: Mon, 09 Jun 2025 05:14:26 +0000
+Message-ID: <415192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415184#discussion_r2135042017
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/415192
+X-GitHub-Login: PassiveLemon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/snappy/default.nix b/pkgs/development/python-modules/snappy/default.nix
-> @@ -0,0 +1,106 @@
-> [...]
-> +
-> +  optional-dependencies.snappy-15-knots = [ snappy-15-knots ];
-> +
-> +  pythonImportsCheck = [ "snappy" ];
-> +
-> +  checkPhase = ''
-> +    runHook preCheck
-> +    ${python.interpreter} setup.py test
+### Nixpkgs version
 
-Does
-```suggestion
-    ${python.interpreter} -m snappy.test
-```
-work, analogous to https://github.com/3-manifolds/SnapPy/blob/f8e47b45a5e17cc06db43c64f680aced8ecd7807/.github/workflows/sage_test.yml#L50?
+- Unstable (25.11)
+
+### Package name
+
+lite-xl
+
+### Upstream version
+
+2.1.8
+
+### Nixpkgs version
+
+2.1.7
+
+### Changelog
+
+https://github.com/lite-xl/lite-xl/releases/tag/v2.1.8
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@sefidel 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/415192

@@ -1,47 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "cig0" <cig0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ast-grep: 0.38.3 -> 0.38.5
-Date: Mon, 09 Jun 2025 12:23:08 +0000
-Message-ID: <415292.patch.6805ef7d8876@nixpkgs.nixlore.dev>
-In-Reply-To: <415292@nixpkgs.nixlore.dev>
-References: <415292@nixpkgs.nixlore.dev>
+Subject: Re: programs.yazi: Duplicate yazi-25.5.28 derivations when enabling programs.yazi.enable in NixOS 25.05
+Date: Mon, 09 Jun 2025 12:23:29 +0000
+Message-ID: <415094.c2955639995@nixpkgs.nixlore.dev>
+In-Reply-To: <415094@nixpkgs.nixlore.dev>
+References: <415094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415292/commits/6805ef7d88766eac252ff5a37da48eb35015dc54
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/415094#issuecomment-2955639995
+X-GitHub-Login: cig0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/as/ast-grep/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> It's because of
+> 
+> [nixpkgs/nixos/modules/programs/yazi.nix](https://github.com/NixOS/nixpkgs/blob/3e3afe5174c561dee0df6f2c2b2236990146329f/nixos/modules/programs/yazi.nix#L109)
+> 
+> Line 109 in [3e3afe5](/NixOS/nixpkgs/commit/3e3afe5174c561dee0df6f2c2b2236990146329f)
+> 
+>  (cfg.package.override {
 
-diff --git a/pkgs/by-name/as/ast-grep/package.nix b/pkgs/by-name/as/ast-grep/package.nix
-index c1eb9312b0a4..9dbcbeea123c 100644
---- a/pkgs/by-name/as/ast-grep/package.nix
-+++ b/pkgs/by-name/as/ast-grep/package.nix
-@@ -11,13 +11,13 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "ast-grep";
--  version = "0.38.3";
-+  version = "0.38.5";
- 
-   src = fetchFromGitHub {
-     owner = "ast-grep";
-     repo = "ast-grep";
-     tag = finalAttrs.version;
--    hash = "sha256-KTgpcuojg9sNTTqd8+qp+QIn3bZyNg3Rv/QlkoFGUHg=";
-+    hash = "sha256-yI3uAdP7x1zYMtRz4ppG4ySH/xmfQlnUlmJKoN/6Cw4=";
-   };
- 
-   # error: linker `aarch64-linux-gnu-gcc` not found
-@@ -26,7 +26,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   '';
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-UR+5vW6C6nivX2++QcIO/XAvuL869IYzCxtAkN+eUU8=";
-+  cargoHash = "sha256-Idd/vrnj6XJYahmmHgGWPoMCmH7hkJFeWhV8YEo41rM=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+I'll take a look--thank you!

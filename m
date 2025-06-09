@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.botocore: 1.38.9 -> 1.38.32
-Date: Mon, 09 Jun 2025 17:04:08 +0000
-Message-ID: <415166.c2956379338@nixpkgs.nixlore.dev>
-In-Reply-To: <415166@nixpkgs.nixlore.dev>
-References: <415166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvidia-vaapi-driver: 0.0.13 -> 0.0.14
+Date: Mon, 09 Jun 2025 17:10:28 +0000
+Message-ID: <415161.r2910700861@nixpkgs.nixlore.dev>
+In-Reply-To: <415161@nixpkgs.nixlore.dev>
+References: <415161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415166#issuecomment-2956379338
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415161#pullrequestreview-2910700861
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I had to patch prompt-toolkit due to https://github.com/prompt-toolkit/python-prompt-toolkit/issues/1988. At least that patch should be merged into staging-next.
+Approved.
+
+Reviewed-by: Kiskae <Kiskae@users.noreply.github.com>

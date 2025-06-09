@@ -1,21 +1,24 @@
-From: "tetov" <tetov@users.noreply.github.com>
+From: "e-tho" <e-tho@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] karakeep: module tweaks and added module test
-Date: Mon, 09 Jun 2025 20:10:24 +0000
-Message-ID: <412414.c2956905447@nixpkgs.nixlore.dev>
-In-Reply-To: <412414@nixpkgs.nixlore.dev>
-References: <412414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iwmenu: init at 0.2.0
+Date: Mon, 09 Jun 2025 22:19:28 +0000
+Message-ID: <412301.c2957164167@nixpkgs.nixlore.dev>
+In-Reply-To: <412301@nixpkgs.nixlore.dev>
+References: <412301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412414#issuecomment-2956905447
-X-GitHub-Login: tetov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412301#issuecomment-2957164167
+X-GitHub-Login: e-tho
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@HritwikSinghal, @three:
+Thanks for taking the time to package it, @VuiMuich!
 
-I'll update it, no problem. I want to do it in a separate PR though.
+> Also was thinking about a home-manager and/or NixOS module, but I haven't dipped my toes into that realm yet, so I haven't no idea how quick I could attend to this.
 
-Also, I'm preparing another PR targeting the package to fix the process trying to write to `.next/cache` in /nix/store..
+A NixOS module sounds like a good way to spare users from manually enabling `iwd` and setting it up as the wireless backend for the network manager in use.
+Configuration for `iwmenu` and `bzmenu` is currently limited to flags, but support for configuration files is planned after I'm done with `pwmenu`. Might be best to wait until that's available before adding this part.
 
-But let's keep it module focused in this one :).
+> awesome! @e-tho writes such awesome launcher based software! 🚀
+
+@aanderse, much appreciated!

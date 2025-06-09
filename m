@@ -1,48 +1,50 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "Ramblurr" <Ramblurr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aws-workspaces: use `makeBinaryWrapper`
-Date: Mon, 09 Jun 2025 15:02:30 +0000
-Message-ID: <415334.patch.0064ff0ea022@nixpkgs.nixlore.dev>
-In-Reply-To: <415334@nixpkgs.nixlore.dev>
-References: <415334@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] roon-server: 2.51.1534 -> 2.52.1538
+Date: Mon, 09 Jun 2025 15:03:09 +0000
+Message-ID: <415335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415334/commits/0064ff0ea022c5c8e3b42624b3e27b79cf89b6bf
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415335
+X-GitHub-Login: Ramblurr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/aw/aws-workspaces/workspacesclient.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+- [as promised](https://github.com/NixOS/nixpkgs/pull/379047#issuecomment-2642175058) added myself as maintainer and created an update script
+- **roon-server: 2.51.1534 -> 2.52.1538**
+    -  changelog https://community.roonlabs.com/t/roon-2-52-build-1538-and-arc-1-67-build-360-are-live/300916
 
-diff --git a/pkgs/by-name/aw/aws-workspaces/workspacesclient.nix b/pkgs/by-name/aw/aws-workspaces/workspacesclient.nix
-index 4c4d93b53cd1..97f1d473c832 100644
---- a/pkgs/by-name/aw/aws-workspaces/workspacesclient.nix
-+++ b/pkgs/by-name/aw/aws-workspaces/workspacesclient.nix
-@@ -3,7 +3,7 @@
-   lib,
-   fetchurl,
-   dpkg,
--  makeWrapper,
-+  makeBinaryWrapper,
-   glib-networking,
- }:
- 
-@@ -16,7 +16,6 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchurl {
-     urls = [
--      # Check new version at https://d3nt0h4h6pmmc4.cloudfront.net/ubuntu/dists/jammy/main/binary-amd64/Packages
-       "https://d3nt0h4h6pmmc4.cloudfront.net/ubuntu/dists/jammy/main/binary-amd64/workspacesclient_${finalAttrs.version}_amd64.deb"
-     ];
-     hash = "sha256-VPNZN9AsrGJ56O8B5jxlgLMvrUViTv6yto8c5pGQc0A=";
-@@ -24,7 +23,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   nativeBuildInputs = [
-     dpkg
--    makeWrapper
-+    makeBinaryWrapper
-   ];
- 
-   installPhase = ''
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/415335
+base-commit: d85424d79db60b410dd55edcae68c60cc5215e9e

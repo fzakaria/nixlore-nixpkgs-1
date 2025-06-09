@@ -1,31 +1,15 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] init: icann-rdap
-Date: Mon, 09 Jun 2025 15:01:08 +0000
-Message-ID: <415265.rc2135892155@nixpkgs.nixlore.dev>
-In-Reply-To: <415265.patch.8fabbe90e079@nixpkgs.nixlore.dev>
-References: <415265@nixpkgs.nixlore.dev> <415265.patch.8fabbe90e079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyngrok: 7.2.9 -> 7.2.11
+Date: Mon, 09 Jun 2025 15:03:36 +0000
+Message-ID: <415176.merged.1749481416@nixpkgs.nixlore.dev>
+In-Reply-To: <415176@nixpkgs.nixlore.dev>
+References: <415176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415265#discussion_r2135892155
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415176
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ic/icann-rdap/package.nix b/pkgs/by-name/ic/icann-rdap/package.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +
-> +  nativeBuildInputs = [ perl ];
-> +
-> +  meta = with lib; {
-> +    description = "Official ICANN RDAP tools, containing cli client and server";
-> +    mainProgram = "rdap";
-> +    homepage = "https://github.com/icann/icann-rdap";
-> +    license = licenses.mit;
-
-The repo has two licenses listed, MIT and Apache.
-```suggestion
-    homepage = "https://github.com/icann/icann-rdap";
-    license = with lib.licenses; [ mit asl20 ];
-```
+Merged into master as fa9f1ccb6b23409eb2901051c4b4a2ded6de50cf.

@@ -1,22 +1,17 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kdenlive and octave: add to release-cuda
-Date: Mon, 09 Jun 2025 21:55:43 +0000
-Message-ID: <414778.rc2136567667@nixpkgs.nixlore.dev>
-In-Reply-To: <414778.patch.f5e7f9cd0798@nixpkgs.nixlore.dev>
-References: <414778@nixpkgs.nixlore.dev> <414778.patch.f5e7f9cd0798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fosrl-gerbil: init at 1.0.0
+Date: Mon, 09 Jun 2025 21:55:46 +0000
+Message-ID: <414975.r2911456466@nixpkgs.nixlore.dev>
+In-Reply-To: <414975@nixpkgs.nixlore.dev>
+References: <414975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414778#discussion_r2136567667
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414975#pullrequestreview-2911456466
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/release-cuda.nix b/pkgs/top-level/release-cuda.nix
-> @@ -90,13 +90,15 @@ let
->        gimp3 = linux;
->        gpu-screen-recorder = linux;
->        gst_all_1.gst-plugins-bad = linux;
-> +      kdenlive = linux;
+Approved.
 
-Not a top-level attribute
+Reviewed-by: SigmaSquadron <SigmaSquadron@users.noreply.github.com>

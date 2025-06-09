@@ -1,15 +1,23 @@
-From: "provokateurin" <provokateurin@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/nextcloud: nextcloud-occ no longer works with envvars
-Date: Mon, 09 Jun 2025 14:45:45 +0000
-Message-ID: <412675.c2956016909@nixpkgs.nixlore.dev>
-In-Reply-To: <412675@nixpkgs.nixlore.dev>
-References: <412675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] containerd: Fix type of args option
+Date: Mon, 09 Jun 2025 14:51:20 +0000
+Message-ID: <413029.c2956032681@nixpkgs.nixlore.dev>
+In-Reply-To: <413029@nixpkgs.nixlore.dev>
+References: <413029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/412675#issuecomment-2956016909
-X-GitHub-Login: provokateurin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413029#issuecomment-2956032681
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, for example you could change the log level when invoking occ commands for debugging. So it should be either none or all config values that are configurable through the env vars.
+> This currently breaks but should result in the `--local` flag:
+
+Undocumented argument?
+
+```
+Incorrect Usage: flag provided but not defined: -local
+```
+
+--help and manpage don't mention this argument either.

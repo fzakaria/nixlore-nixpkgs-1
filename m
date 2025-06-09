@@ -1,10 +1,12 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] paperless-ngx: 2.16.2 -> 2.16.3
-Date: Mon, 09 Jun 2025 00:00:16 +0000
-Message-ID: <415140@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] paperless-ngx: 2.16.2 -> 2.16.3
+Date: Mon, 09 Jun 2025 00:00:17 +0000
+Message-ID: <415140.patch.7e86f64dcb66@nixpkgs.nixlore.dev>
+In-Reply-To: <415140@nixpkgs.nixlore.dev>
+References: <415140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415140
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415140/commits/7e86f64dcb66a7312df2409427749a3b445ec69e
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,37 +14,48 @@ Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/paperless-ngx/paperless-ngx/releases/tag/v2.16.3
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Also reduce max cores to reduce flakiness of tests...
 ---
+ pkgs/by-name/pa/paperless-ngx/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/415140
-base-commit: 047f31d25b0dc7b55587e75d6f5cee4922262d24
+diff --git a/pkgs/by-name/pa/paperless-ngx/package.nix b/pkgs/by-name/pa/paperless-ngx/package.nix
+index b5ac70c8501a..24a39d8106aa 100644
+--- a/pkgs/by-name/pa/paperless-ngx/package.nix
++++ b/pkgs/by-name/pa/paperless-ngx/package.nix
+@@ -26,13 +26,13 @@
+   xorg,
+ }:
+ let
+-  version = "2.16.2";
++  version = "2.16.3";
+ 
+   src = fetchFromGitHub {
+     owner = "paperless-ngx";
+     repo = "paperless-ngx";
+     tag = "v${version}";
+-    hash = "sha256-w6VS3m661EvLGk1lVbTAYNzwVgXjvegn0KByGDBFjz0=";
++    hash = "sha256-mtzr/rRzcYcZl9tUkhxEKoFQWm1QTToOYZJXhynwDmk=";
+   };
+ 
+   python = python3.override {
+@@ -69,7 +69,7 @@ let
+ 
+       pnpmDeps = pnpm.fetchDeps {
+         inherit pname version src;
+-        hash = "sha256-tSBpZ+1aPLUI0SKpOyKo+OLsJZiyDCxRb+5hKMPrxL8=";
++        hash = "sha256-Z7c+AstVnxbPnEhc51qSqOYhRXqNJVwTvgHFcFp+pYg=";
+       };
+ 
+       nativeBuildInputs =
+@@ -134,8 +134,8 @@ python.pkgs.buildPythonApplication rec {
+ 
+   postPatch = ''
+     # pytest-xdist with to many threads makes the tests flaky
+-    if (( $NIX_BUILD_CORES > 4)); then
+-      NIX_BUILD_CORES=4
++    if (( $NIX_BUILD_CORES > 3)); then
++      NIX_BUILD_CORES=3
+     fi
+     substituteInPlace pyproject.toml \
+       --replace-fail '"--numprocesses=auto",' "" \

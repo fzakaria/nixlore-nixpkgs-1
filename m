@@ -1,23 +1,28 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] arrayUtilities: init
-Date: Mon, 09 Jun 2025 18:29:44 +0000
-Message-ID: <385960.rc2136247765@nixpkgs.nixlore.dev>
-In-Reply-To: <385960.rc2094199750@nixpkgs.nixlore.dev>
-References: <385960@nixpkgs.nixlore.dev> <385960.rc2094199750@nixpkgs.nixlore.dev>
+Date: Mon, 09 Jun 2025 18:30:38 +0000
+Message-ID: <385960.rc2136249031@nixpkgs.nixlore.dev>
+In-Reply-To: <385960.rc2094201507@nixpkgs.nixlore.dev>
+References: <385960@nixpkgs.nixlore.dev> <385960.rc2094201507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385960#discussion_r2136247765
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385960#discussion_r2136249031
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/setup-hooks/arrayUtilities/getMapKeys/getMapKeys.bash b/pkgs/build-support/setup-hooks/arrayUtilities/getMapKeys/getMapKeys.bash
-> @@ -0,0 +1,40 @@
+> diff --git a/pkgs/build-support/setup-hooks/arrayUtilities/sortArray/sortArray.bash b/pkgs/build-support/setup-hooks/arrayUtilities/sortArray/sortArray.bash
+> @@ -0,0 +1,43 @@
 > +# shellcheck shell=bash
 > +
-> +# getMapKeys
-> +# Appends a sorted array of the keys of the input associative array to the output arrray.
+> +# sortArray
+> +# Sorts inputArrRef and stores the result in outputArrRef.
 > +#
+> +# Arguments:
+> +# - inputArrRef: a reference to an array (not mutated, may alias outputArrRef)
+> +# - outputArrRef: a reference to an array (mutated only by appending, may alias inputArrRef)
 
-I'm still not convinced we need a a function for this one liner.
+> "appending a sorted something to something else that exists, without promising anything about the overall sorting property of the result"
+
+I think this still needs to be discussed. I can't see the usefulness of it.

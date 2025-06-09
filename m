@@ -1,22 +1,33 @@
 From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] xenia-canary: init at 0-unstable-2025-06-07
-Date: Mon, 09 Jun 2025 07:17:25 +0000
-Message-ID: <415209.rc2135181569@nixpkgs.nixlore.dev>
-In-Reply-To: <415209.r2909175350@nixpkgs.nixlore.dev>
-References: <415209@nixpkgs.nixlore.dev> <415209.r2909175350@nixpkgs.nixlore.dev>
+Date: Mon, 09 Jun 2025 07:19:52 +0000
+Message-ID: <415209.rc2135184797@nixpkgs.nixlore.dev>
+In-Reply-To: <415209.patch.5616ef6f54ea@nixpkgs.nixlore.dev>
+References: <415209@nixpkgs.nixlore.dev> <415209.patch.5616ef6f54ea@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415209#discussion_r2135181569
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415209#discussion_r2135184797
 X-GitHub-Login: surfaceflinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -1473,6 +1473,8 @@ with pkgs;
->  
->    winetricks = callPackage ../applications/emulators/wine/winetricks.nix { };
->  
-> +  xenia-canary = callPackage ../by-name/xe/xenia-canary/package.nix { };
+> diff --git a/pkgs/by-name/xe/xenia-canary/package.nix b/pkgs/by-name/xe/xenia-canary/package.nix
+> @@ -0,0 +1,76 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "xenia-canary";
+> +    repo = "xenia-canary";
+> +    fetchSubmodules = true;
+> +    rev = version;
+> +    hash = "sha256-88GHKXURfN8vaVNN7wKn562b6FvsIm/sTcUgtuhvVxM=";
+> +  };
+> +
 
-You don't need that for `pkgs/by-name` + callPackage unless you need to call the package in a different way/provide custom arguments
+add
+
+```
+passthru.updateScript = unstableGitUpdater { };
+```
+
+so r-ryantm will track latest commits and open PRs for you

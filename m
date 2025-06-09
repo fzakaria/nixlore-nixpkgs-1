@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "felipeqq2" <felipeqq2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpvScripts.easycrop: init at 0-unstable-2018-01-24
-Date: Mon, 09 Jun 2025 14:48:12 +0000
-Message-ID: <411289.merged.1749480492@nixpkgs.nixlore.dev>
-In-Reply-To: <411289@nixpkgs.nixlore.dev>
-References: <411289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] storj-uplink: 1.128.4 -> 1.130.6
+Date: Mon, 09 Jun 2025 16:45:02 +0000
+Message-ID: <411324.r2910636983@nixpkgs.nixlore.dev>
+In-Reply-To: <411324@nixpkgs.nixlore.dev>
+References: <411324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411289
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411324#pullrequestreview-2910636983
+X-GitHub-Login: felipeqq2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as df7aa9ae089c84c53b05f735ae697badd91e104f.
+Approved.
+
+Reviewed-by: felipeqq2 <felipeqq2@users.noreply.github.com>

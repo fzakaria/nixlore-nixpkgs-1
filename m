@@ -1,13 +1,13 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cromite: drop
-Date: Mon, 09 Jun 2025 21:24:19 +0000
-Message-ID: <413020.rc2136534554@nixpkgs.nixlore.dev>
+Date: Mon, 09 Jun 2025 21:29:39 +0000
+Message-ID: <413020.rc2136540553@nixpkgs.nixlore.dev>
 In-Reply-To: <413020.rc2136512199@nixpkgs.nixlore.dev>
 References: <413020@nixpkgs.nixlore.dev> <413020.rc2136512199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413020#discussion_r2136534554
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413020#discussion_r2136540553
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >    crispyDoom = crispy-doom; # Added 2023-05-01
 > +  cromite = throw "'cromite' has been removed from nixpkgs due to the absence of any committers among its maintainers"; # Added 2025-06-01
 
-I think the previous message was correct.
+I thought that's way too specific of a reason for a user to see :P

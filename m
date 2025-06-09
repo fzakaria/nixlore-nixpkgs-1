@@ -1,38 +1,27 @@
-From: "Lan Tian" <xuyh0120@outlook.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gcdemu: fix tray icon on wayland
-Date: Mon, 09 Jun 2025 05:19:26 +0000
-Message-ID: <415194.patch.15392a876016@nixpkgs.nixlore.dev>
-In-Reply-To: <415194@nixpkgs.nixlore.dev>
-References: <415194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.discord-rpc: init at 5.1
+Date: Mon, 09 Jun 2025 05:20:14 +0000
+Message-ID: <415147.rc2135046390@nixpkgs.nixlore.dev>
+In-Reply-To: <415147.patch.9d83bd0f729a@nixpkgs.nixlore.dev>
+References: <415147@nixpkgs.nixlore.dev> <415147.patch.9d83bd0f729a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415194/commits/15392a876016dc4e6045d4aca043b15ba403fde7
-X-GitHub-Login: xddxdd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415147#discussion_r2135046390
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/cdemu/gui.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/pkgs/development/python-modules/discord-rpc/default.nix b/pkgs/development/python-modules/discord-rpc/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +  setuptools,
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "discord-rpc";
+> +  version = "5.1";
+> +
+> +  src = fetchPypi {
 
-diff --git a/pkgs/applications/emulators/cdemu/gui.nix b/pkgs/applications/emulators/cdemu/gui.nix
-index 779f21ac2f20..90523e12ead6 100644
---- a/pkgs/applications/emulators/cdemu/gui.nix
-+++ b/pkgs/applications/emulators/cdemu/gui.nix
-@@ -9,6 +9,7 @@
-   intltool,
-   adwaita-icon-theme,
-   gdk-pixbuf,
-+  libappindicator-gtk3,
- }:
- python3Packages.buildPythonApplication {
- 
-@@ -35,6 +36,7 @@ python3Packages.buildPythonApplication {
-     libnotify
-     adwaita-icon-theme
-     gdk-pixbuf
-+    libappindicator-gtk3
-   ];
-   propagatedBuildInputs = with python3Packages; [ pygobject3 ];
- 
+`fetchFromGitHub` is preferred. Please ask upstream to tag releases.

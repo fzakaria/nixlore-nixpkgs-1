@@ -1,52 +1,50 @@
-From: "Lorenz Leutgeb" <lorenz@leutgeb.xyz>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] radicle-node: Preserve Git commit hash and date
-Date: Mon, 09 Jun 2025 16:18:54 +0000
-Message-ID: <415355.patch.539d5cb28d11@nixpkgs.nixlore.dev>
-In-Reply-To: <415355@nixpkgs.nixlore.dev>
-References: <415355@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] ayatana-indicator-datetime: 24.5.1 -> 25.4.0, init lomiri-indicator-datetime
+Date: Mon, 09 Jun 2025 16:19:47 +0000
+Message-ID: <415356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415355/commits/539d5cb28d11a83d90712d8c29d0bf3790b5660a
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415356
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Defelo <mail@defelo.de>
-Co-authored-by: Martin Joerg <martin.joerg@gmail.com>
-(cherry picked from commit afa09e5e8525f6753fec6b9b45fd76b198edf235)
----
- pkgs/by-name/ra/radicle-node/package.nix | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
+https://github.com/AyatanaIndicators/ayatana-indicator-datetime/blob/25.4.0/ChangeLog
 
-diff --git a/pkgs/by-name/ra/radicle-node/package.nix b/pkgs/by-name/ra/radicle-node/package.nix
-index 1dd45c64f398..9024e11bddde 100644
---- a/pkgs/by-name/ra/radicle-node/package.nix
-+++ b/pkgs/by-name/ra/radicle-node/package.nix
-@@ -25,7 +25,13 @@ rustPlatform.buildRustPackage rec {
-   src = fetchgit {
-     url = "https://seed.radicle.xyz/z3gqcJUoA1n9HaHKufZs5FCSGazv5.git";
-     rev = "refs/namespaces/z6MkireRatUThvd3qzfKht1S44wpm4FEWSSa4PRMTSQZ3voM/refs/tags/v${version}";
--    hash = "sha256-RB8yDfttVTkZmk01ubLkwrwD6IYo3Ehe7bPosJzoQk4=";
-+    hash = "sha256-AWgLhL6GslE3r2FcZu2imV5ZtEKlUD+a4C5waRGO2lM=";
-+    leaveDotGit = true;
-+    postFetch = ''
-+      git -C $out rev-parse HEAD > $out/.git_head
-+      git -C $out log -1 --pretty=%ct HEAD > $out/.git_time
-+      rm -rf $out/.git
-+    '';
-   };
-   useFetchCargoVendor = true;
-   cargoHash = "sha256-/6VlRwWtJfHf6tXD2HJUTbThwTYeZFTJqtaxclrm3+c=";
-@@ -37,6 +43,11 @@ rustPlatform.buildRustPackage rec {
-   ];
-   nativeCheckInputs = [ git ];
- 
-+  preBuild = ''
-+    export GIT_HEAD=$(<$src/.git_head)
-+    export SOURCE_DATE_EPOCH=$(<$src/.git_time)
-+  '';
-+
-   # tests regularly time out on aarch64
-   doCheck = stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isx86;
- 
+There is enough divergence between with-lomiri-features and without-lomiri-features now that adding an option to enable them and defaulting to false (to preserve current behaviour for non-Lomiri usecases) made sense to me.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/415356
+base-commit: e0068508bc2679b600f3131f88dec098e9f0c22d

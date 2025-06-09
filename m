@@ -1,65 +1,63 @@
-From: "Guy Chronister" <guychronister@outlook.com>
+From: "Anderssorby" <Anderssorby@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spacebar: refactor package definitions
-Date: Mon, 09 Jun 2025 16:31:38 +0000
-Message-ID: <415363.patch.f9367aa88d89@nixpkgs.nixlore.dev>
-In-Reply-To: <415363@nixpkgs.nixlore.dev>
-References: <415363@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] python3Packages.pennylane: init at 0.43.2
+Date: Mon, 09 Jun 2025 16:35:38 +0000
+Message-ID: <415364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415363/commits/f9367aa88d89dd7f10e59a1480acd5a78c04b89b
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415364
+X-GitHub-Login: Anderssorby
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sp/spacebar/package.nix | 21 +++++++++++++--------
- 1 file changed, 13 insertions(+), 8 deletions(-)
+Add PennyLane Quantum computing python library.
+https://pennylane.ai/
+Code: https://github.com/PennyLaneAI/pennylane
 
-diff --git a/pkgs/by-name/sp/spacebar/package.nix b/pkgs/by-name/sp/spacebar/package.nix
-index a75a090546fb..b4f94ebff95c 100644
---- a/pkgs/by-name/sp/spacebar/package.nix
-+++ b/pkgs/by-name/sp/spacebar/package.nix
-@@ -2,24 +2,29 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
-+  installShellFiles,
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "spacebar";
-   version = "1.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "cmacrae";
-     repo = "spacebar";
--    rev = "v${version}";
--    sha256 = "sha256-4LiG43kPZtsm7SQ/28RaGMpYsDshCaGvc1mouPG3jFM=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-4LiG43kPZtsm7SQ/28RaGMpYsDshCaGvc1mouPG3jFM=";
-   };
- 
-+  nativeBuildInputs = [
-+    installShellFiles
-+  ];
-+
-   installPhase = ''
--    mkdir -p $out/bin
--    mkdir -p $out/share/man/man1/
--    cp ./bin/spacebar $out/bin/spacebar
--    cp ./doc/spacebar.1 $out/share/man/man1/spacebar.1
-+    runHook preInstall
-+    install -Dm555 ./bin/spacebar $out/bin/spacebar
-+    installManPage ./doc/spacebar.1
-+    runHook postInstall
-   '';
- 
-   meta = {
-@@ -29,4 +34,4 @@ stdenv.mkDerivation rec {
-     maintainers = [ lib.maintainers.cmacrae ];
-     license = lib.licenses.mit;
-   };
--}
-+})
+Solves #415267
+
+Add additional python library dependencies:
+* autoray 0.8.4
+* diastatic-malt 2.15.2
+* scipy-openblas32 0.3.30.0.8
+* ~~pennylane-lightning 0.43.0~~
+* ~~pennylane-catalyst 0.13.0~~
+
+Additional runtime dependencies will be added later.
+
+The full test suite of pennylane is very time consuming and therefore disabled.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/415364
+base-commit: 4506266924e130455c52df06ca9afd292f356e18

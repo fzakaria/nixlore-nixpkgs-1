@@ -1,40 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] irpf: 2025-1.3 -> 2025-1.4
-Date: Mon, 09 Jun 2025 04:37:44 +0000
-Message-ID: <415188.patch.55096d9befa0@nixpkgs.nixlore.dev>
-In-Reply-To: <415188@nixpkgs.nixlore.dev>
-References: <415188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.botocore: 1.38.9 -> 1.38.32
+Date: Mon, 09 Jun 2025 04:50:41 +0000
+Message-ID: <415166.rc2135024931@nixpkgs.nixlore.dev>
+In-Reply-To: <415166.rc2134945846@nixpkgs.nixlore.dev>
+References: <415166@nixpkgs.nixlore.dev> <415166.rc2134945846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415188/commits/55096d9befa0988c4a58688f6985226b1dc9dca1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415166#discussion_r2135024931
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ir/irpf/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/aw/awscli/package.nix b/pkgs/by-name/aw/awscli/package.nix
+> @@ -14,14 +14,14 @@ let
+>      pname = "awscli";
+>      # N.B: if you change this, change botocore and boto3 to a matching version too
+>      # check e.g. https://github.com/aws/aws-cli/blob/1.33.21/setup.py
+> -    version = "1.40.8";
+> +    version = "2.27.31";
 
-diff --git a/pkgs/by-name/ir/irpf/package.nix b/pkgs/by-name/ir/irpf/package.nix
-index 998dcc91ebc1..b7e593ee2dfe 100644
---- a/pkgs/by-name/ir/irpf/package.nix
-+++ b/pkgs/by-name/ir/irpf/package.nix
-@@ -13,7 +13,7 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "irpf";
--  version = "2025-1.3";
-+  version = "2025-1.4";
- 
-   # https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/download/pgd/dirpf
-   # Para outros sistemas operacionais -> Multi
-@@ -23,7 +23,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     in
-     fetchzip {
-       url = "https://downloadirpf.receita.fazenda.gov.br/irpf/${year}/irpf/arquivos/IRPF${finalAttrs.version}.zip";
--      hash = "sha256-BWCxnKPvkijVkXfbA1iVbdcgLZqY5SAzASqnzdjXwiw=";
-+      hash = "sha256-pSnqBvG6Jk6aAOhpWt390oZWqi99htxu5ojWAc7FBeQ=";
-     };
- 
-   passthru.updateScript = writeScript "update-irpf" ''
+Oops.

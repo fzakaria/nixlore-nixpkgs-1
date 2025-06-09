@@ -1,37 +1,17 @@
 From: "wrbbz" <wrbbz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] telepresence2: 2.22.4 -> 2.22.6
-Date: Mon, 09 Jun 2025 09:11:38 +0000
-Message-ID: <415145.c2955169719@nixpkgs.nixlore.dev>
+Date: Mon, 09 Jun 2025 09:11:54 +0000
+Message-ID: <415145.r2909447850@nixpkgs.nixlore.dev>
 In-Reply-To: <415145@nixpkgs.nixlore.dev>
 References: <415145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415145#issuecomment-2955169719
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415145#pullrequestreview-2909447850
 X-GitHub-Login: wrbbz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
---------- Report for 'x86_64-linux' ---------
-1 package built:
-telepresence2
+Approved.
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 415145`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- telepresence2
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- telepresence2
+Reviewed-by: wrbbz <wrbbz@users.noreply.github.com>

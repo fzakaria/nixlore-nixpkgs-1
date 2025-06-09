@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] scenefx: 0.2.1 -> 0.3
-Date: Mon, 09 Jun 2025 08:10:05 +0000
-Message-ID: <415228.patch.42d2e90d64f2@nixpkgs.nixlore.dev>
-In-Reply-To: <415228@nixpkgs.nixlore.dev>
-References: <415228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trufflehog: 3.88.35 -> 3.89.0
+Date: Mon, 09 Jun 2025 08:11:41 +0000
+Message-ID: <415225.c2955025308@nixpkgs.nixlore.dev>
+In-Reply-To: <415225@nixpkgs.nixlore.dev>
+References: <415225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415228/commits/42d2e90d64f260ae13039b1170de1059d3a924b5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415225#issuecomment-2955025308
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sc/scenefx/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sc/scenefx/package.nix b/pkgs/by-name/sc/scenefx/package.nix
-index 68cfb21b6591..016cfb8d30ee 100644
---- a/pkgs/by-name/sc/scenefx/package.nix
-+++ b/pkgs/by-name/sc/scenefx/package.nix
-@@ -21,13 +21,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "scenefx";
--  version = "0.2.1";
-+  version = "0.3";
- 
-   src = fetchFromGitHub {
-     owner = "wlrfx";
-     repo = "scenefx";
-     tag = finalAttrs.version;
--    hash = "sha256-BLIADMQwPJUtl6hFBhh5/xyYwLFDnNQz0RtgWO/Ua8s=";
-+    hash = "sha256-GMMmxM/z7KKEs5PXB0TJFMg7qcwqbQ3/nI2906sZbxM=";
-   };
- 
-   strictDeps = true;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 415225`
+Commit: `851f67b3146dc77582b206c1237f6b9e7edc0d6b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- trufflehog

@@ -1,49 +1,68 @@
-From: "nilathedragon" <nilathedragon@users.noreply.github.com>
+From: "NilaTheDragon" <nilathedragon@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python313Packages.discord-rpc: init at 5.1
-Date: Mon, 09 Jun 2025 00:32:42 +0000
-Message-ID: <415147@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python313Packages.discord-rpc: init at 5.1
+Date: Mon, 09 Jun 2025 00:32:43 +0000
+Message-ID: <415147.patch.9d83bd0f729a@nixpkgs.nixlore.dev>
+In-Reply-To: <415147@nixpkgs.nixlore.dev>
+References: <415147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415147
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415147/commits/9d83bd0f729ad7002a1d03545d84ff3349cf0181
 X-GitHub-Login: nilathedragon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR adds a new python package for "discord-rpc". The reason I am adding this is that high-tide has recently added this as a dependency and it seems to be used beyond that (44k downloads).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [x] Tested within another application (high tide)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/discord-rpc/default.nix    | 29 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/development/python-modules/discord-rpc/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/415147
-base-commit: 186177289ecb93dd770bc1fafe13f65a8772f80f
+diff --git a/pkgs/development/python-modules/discord-rpc/default.nix b/pkgs/development/python-modules/discord-rpc/default.nix
+new file mode 100644
+index 000000000000..653c17da99a6
+--- /dev/null
++++ b/pkgs/development/python-modules/discord-rpc/default.nix
+@@ -0,0 +1,29 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchPypi,
++  setuptools,
++}:
++
++buildPythonPackage rec {
++  pname = "discord-rpc";
++  version = "5.1";
++
++  src = fetchPypi {
++    inherit version;
++    pname = "discord_rpc";
++    hash = "sha256-y26HRewGV9G+rjTYfD5xgCUdze9n+reL1aqg5DcIxGg=";
++  };
++
++  build-system = [ setuptools ];
++
++  pythonImportsCheck = [ "discordrpc" ];
++
++  meta = {
++    description = "Python wrapper for the Discord RPC API";
++    homepage = "https://github.com/Senophyx/Discord-RPC";
++    changelog = "https://senophyx.id/projects/discord-rpc/#change-logs";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ nilathedragon ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 6aac78daecee..070e44d4569c 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3559,6 +3559,8 @@ self: super: with self; {
+ 
+   discogs-client = callPackage ../development/python-modules/discogs-client { };
+ 
++  discord-rpc = callPackage ../development/python-modules/discord-rpc { };
++
+   discordpy = callPackage ../development/python-modules/discordpy { };
+ 
+   discovery30303 = callPackage ../development/python-modules/discovery30303 { };

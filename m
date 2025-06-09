@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] snac2: 2.77 -> 2.78
-Date: Mon, 09 Jun 2025 11:31:00 +0000
-Message-ID: <415273.patch.c754fdd01f71@nixpkgs.nixlore.dev>
-In-Reply-To: <415273@nixpkgs.nixlore.dev>
-References: <415273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vencord: 1.12.2 -> 1.12.3
+Date: Mon, 09 Jun 2025 11:32:05 +0000
+Message-ID: <415243.rc2135557143@nixpkgs.nixlore.dev>
+In-Reply-To: <415243.patch.7b94aa96ee74@nixpkgs.nixlore.dev>
+References: <415243@nixpkgs.nixlore.dev> <415243.patch.7b94aa96ee74@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415273/commits/c754fdd01f71c4723b6dc9c572f38d179641b7a8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415243#discussion_r2135557143
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sn/snac2/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ve/vencord/package.nix b/pkgs/by-name/ve/vencord/package.nix
+> @@ -36,20 +35,6 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> -            repo = "esbuild";
+> -            rev = "v${final.version}";
+> -            hash = "sha256-vrhtdrvrcC3dQoJM6hWq6wrGJLSiVww/CNPlL1N5kQ8=";
+> -          };
+> -          vendorHash = "sha256-+BfxCyg0KkDQpHt/wycy/8CTG6YBA/VJvJFhhzUnSiQ=";
+> -        }
+> -      )
+> -    );
 
-diff --git a/pkgs/by-name/sn/snac2/package.nix b/pkgs/by-name/sn/snac2/package.nix
-index 81caa40570f8..75d456a3c51b 100644
---- a/pkgs/by-name/sn/snac2/package.nix
-+++ b/pkgs/by-name/sn/snac2/package.nix
-@@ -10,14 +10,14 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "snac2";
--  version = "2.77";
-+  version = "2.78";
- 
-   src = fetchFromGitea {
-     domain = "codeberg.org";
-     owner = "grunfink";
-     repo = "snac2";
-     tag = finalAttrs.version;
--    hash = "sha256-QUPFD7x1ZDnDxediA+oqYC8CotmGeAr36xSZ3STOK9Y=";
-+    hash = "sha256-t2FQFHpEN9IZMqLp2nNH0utkKjgkw1EPxadAn07h7sw=";
-   };
- 
-   buildInputs = [
+Could you document why you removed this in the commit for future reference? Both `pkgsCross.aarch64-multiplatform.vencord` on x86_64-linux and `vencord` on aarch64-linux build fine without the devendored esbuild, so the change seems okay

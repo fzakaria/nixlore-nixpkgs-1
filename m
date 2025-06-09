@@ -1,13 +1,13 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] arrayUtilities: init
-Date: Mon, 09 Jun 2025 19:55:06 +0000
-Message-ID: <385960.rc2136399058@nixpkgs.nixlore.dev>
+Date: Mon, 09 Jun 2025 22:27:39 +0000
+Message-ID: <385960.rc2136597829@nixpkgs.nixlore.dev>
 In-Reply-To: <385960.rc2094198547@nixpkgs.nixlore.dev>
 References: <385960@nixpkgs.nixlore.dev> <385960.rc2094198547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385960#discussion_r2136399058
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385960#discussion_r2136597829
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +  local -nr inputArrayRef="$1" && [[ ${!inputArrayRef@a} =~ a ]]
 > +}
 
-This sounds a bit like we'd maybe want a separation of something like `stdenv` and `stdlib`? (where `stdenv` can make use of `stdlib`!)
+I'd love to see something like that and am interested in helping make that happen --
+in the short term, I'd like to have these merged so I can bring in fixes for CUDA setup hooks which require more complicated Bash functionality (and I hate writing common functionality in multiple places).

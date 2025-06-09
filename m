@@ -1,43 +1,17 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] doc: add CUDA contributing section
-Date: Mon, 09 Jun 2025 15:51:29 +0000
-Message-ID: <414612.c2956198385@nixpkgs.nixlore.dev>
-In-Reply-To: <414612@nixpkgs.nixlore.dev>
-References: <414612@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixos/man-db:_fix_cross=E2=80=90compilation?=
+Date: Mon, 09 Jun 2025 16:12:16 +0000
+Message-ID: <415044.c2956253784@nixpkgs.nixlore.dev>
+In-Reply-To: <415044@nixpkgs.nixlore.dev>
+References: <415044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414612#issuecomment-2956198385
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415044#issuecomment-2956253784
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On a NixOS system with `~/.config/nixpkgs/config.nix`
+True, that would work for simple cases. In practice I expect the substantive things we’d want to handle would be overrides, though, which that would still struggle with.
 
-```nix
-{
-  allowAliases = false;
-  allowBroken = false;
-  allowUnfree = true;
-  checkMeta = true;
-  contentAddressedByDefault = false;
-  cudaCapabilities = [ "8.9" ];
-  cudaSupport = true;
-}
-```
-
-I was able to run 
-
-```console
-nix build --impure -L .#magma-cuda-static.passthru.tests.all
-```
-
-successfully.
-
-On a non-NixOS system with the same `~/.config/nixpkgs/config.nix`, I was able to run
-
-```console
-nixglhost -- nix run --impure -L .#magma-cuda-static.passthru.testers.all
-```
-
-successfully.
+I believe the ideal long‐term solution would be to encourage constructions like `documentation.man.man-db.package = pkgs: pkgs.man-db.override { … };`. (Or maybe just to allow `callPackage` forms so you could write `documentation.man.man-db.package = { man-db }: man-db.override { … };`?)

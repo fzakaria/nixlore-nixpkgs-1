@@ -1,48 +1,60 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lolcat: update lock
-Date: Mon, 09 Jun 2025 11:39:47 +0000
-Message-ID: <415278@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lolcat: update lock
+Date: Mon, 09 Jun 2025 11:39:48 +0000
+Message-ID: <415278.patch.b73624b9dca6@nixpkgs.nixlore.dev>
+In-Reply-To: <415278@nixpkgs.nixlore.dev>
+References: <415278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415278
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415278/commits/b73624b9dca6110568e6a822da19f83c17172c3a
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-resolves https://github.com/NixOS/nixpkgs/issues/400243
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/lolcat/Gemfile.lock | 8 ++++----
+ pkgs/tools/misc/lolcat/gemset.nix   | 4 ++--
+ 2 files changed, 6 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/415278
-base-commit: 8e7e6396705928c14795f6f8503f3b529fd8ea7c
+diff --git a/pkgs/tools/misc/lolcat/Gemfile.lock b/pkgs/tools/misc/lolcat/Gemfile.lock
+index d98402b0a599..91943e5958cd 100644
+--- a/pkgs/tools/misc/lolcat/Gemfile.lock
++++ b/pkgs/tools/misc/lolcat/Gemfile.lock
+@@ -3,11 +3,11 @@ GEM
+   specs:
+     lolcat (100.0.1)
+       manpages (~> 0.6.1)
+-      optimist (~> 3.0.1)
+-      paint (~> 2.2.0)
++      optimist (~> 3.0.0)
++      paint (~> 2.1)
+     manpages (0.6.1)
+     optimist (3.0.1)
+-    paint (2.2.0)
++    paint (2.3.0)
+ 
+ PLATFORMS
+   ruby
+@@ -16,4 +16,4 @@ DEPENDENCIES
+   lolcat
+ 
+ BUNDLED WITH
+-   2.1.4
++   2.5.22
+diff --git a/pkgs/tools/misc/lolcat/gemset.nix b/pkgs/tools/misc/lolcat/gemset.nix
+index 665d255b820b..3c54e0834cdf 100644
+--- a/pkgs/tools/misc/lolcat/gemset.nix
++++ b/pkgs/tools/misc/lolcat/gemset.nix
+@@ -39,9 +39,9 @@
+     platforms = [ ];
+     source = {
+       remotes = [ "https://rubygems.org" ];
+-      sha256 = "014b5rkbg6qri0cwkq972bfi93zvqdgswgvphjrgjl0pr6hywlkl";
++      sha256 = "1r9vx3wcx0x2xqlh6zqc81wcsn9qjw3xprcsv5drsq9q80z64z9j";
+       type = "gem";
+     };
+-    version = "2.2.0";
++    version = "2.3.0";
+   };
+ }

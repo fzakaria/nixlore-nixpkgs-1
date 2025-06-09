@@ -1,15 +1,21 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xarchiver: enable on darwin
-Date: Mon, 09 Jun 2025 07:52:55 +0000
-Message-ID: <413440.merged.1749455575@nixpkgs.nixlore.dev>
-In-Reply-To: <413440@nixpkgs.nixlore.dev>
-References: <413440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/doc: explain how to use the ff sync module with ff android
+Date: Mon, 09 Jun 2025 07:56:50 +0000
+Message-ID: <413380.rc2135239674@nixpkgs.nixlore.dev>
+In-Reply-To: <413380.patch.a975ab07527f@nixpkgs.nixlore.dev>
+References: <413380@nixpkgs.nixlore.dev> <413380.patch.a975ab07527f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413440
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413380#discussion_r2135239674
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 143d71f8ecf33cedd3505a8fd249df74efcb4b08.
+> diff --git a/nixos/modules/services/networking/firefox-syncserver.md b/nixos/modules/services/networking/firefox-syncserver.md
+> @@ -27,13 +27,18 @@ The absolute minimal configuration for the sync server looks like this:
+>  This will start a sync server that is only accessible locally. Once the services is
+>  running you can navigate to `about:config` in your Firefox profile and set
+>  `identity.sync.tokenserver.uri` to `http://localhost:5000/1.0/sync/1.5`. Your browser
+
+Isn't this duplicated? You cam mention the section here directly.

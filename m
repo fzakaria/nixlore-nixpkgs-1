@@ -1,15 +1,19 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apt-dater: fix build
-Date: Mon, 09 Jun 2025 05:33:50 +0000
-Message-ID: <414933.c2954688887@nixpkgs.nixlore.dev>
-In-Reply-To: <414933@nixpkgs.nixlore.dev>
-References: <414933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ats2: fix build
+Date: Mon, 09 Jun 2025 05:34:17 +0000
+Message-ID: <414951.c2954690188@nixpkgs.nixlore.dev>
+In-Reply-To: <414951@nixpkgs.nixlore.dev>
+References: <414951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414933#issuecomment-2954688887
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414951#issuecomment-2954690188
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+```
+/nix/store/438dssqchvv3q84l94srqmq74dr70130-ats2-0.4.2/lib/ats2-postiats-0.4.2/contrib/atscntrb/atscntrb-hx-libjson-c/SATS/DOCUGEN/Makefile.gen
+```
+
+What are these `Makefile.gen` used for, and can we remove them?

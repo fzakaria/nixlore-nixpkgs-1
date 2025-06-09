@@ -1,46 +1,60 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "iamanaws" <78835633+Iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rofi-bluetooth: unstable-2023-02-03 -> 0-unstable-2025-04-14
-Date: Mon, 09 Jun 2025 03:24:29 +0000
-Message-ID: <415180@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rofi-bluetooth: unstable-2023-02-03 -> 0-unstable-2025-04-14
+Date: Mon, 09 Jun 2025 03:24:30 +0000
+Message-ID: <415180.patch.56f7ba5b1413@nixpkgs.nixlore.dev>
+In-Reply-To: <415180@nixpkgs.nixlore.dev>
+References: <415180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415180
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415180/commits/56f7ba5b1413706480da3ddf67e5df19d380e0e2
 X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ro/rofi-bluetooth/package.nix | 17 ++++++++++-------
+ 1 file changed, 10 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/415180
-base-commit: 35d1a22736c5aad5f8e2c6ab447e0d5e9bda5343
+diff --git a/pkgs/by-name/ro/rofi-bluetooth/package.nix b/pkgs/by-name/ro/rofi-bluetooth/package.nix
+index 10c6131b8a57..b07bcf0a0755 100644
+--- a/pkgs/by-name/ro/rofi-bluetooth/package.nix
++++ b/pkgs/by-name/ro/rofi-bluetooth/package.nix
+@@ -9,14 +9,14 @@
+ 
+ stdenv.mkDerivation {
+   pname = "rofi-bluetooth";
+-  version = "0-unstable-2023-02-03";
++  version = "0-unstable-2025-04-14";
+ 
+   src = fetchFromGitHub {
+     owner = "nickclyde";
+     repo = "rofi-bluetooth";
+     # https://github.com/nickclyde/rofi-bluetooth/issues/19
+-    rev = "9d91c048ff129819f4c6e9e48a17bd54343bbffb";
+-    sha256 = "sha256-1Xe3QFThIvJDCUznDP5ZBzwZEMuqmxpDIV+BcVvQDG8=";
++    rev = "0cca4d4aa1c82c9373ce5da781d73683a29484c6";
++    hash = "sha256-ggYoCWRuCi1WKcwb+0zVwq3WvSqJQBitI+/XTpOc6uw=";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
+@@ -37,12 +37,15 @@ stdenv.mkDerivation {
+     runHook postInstall
+   '';
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Rofi-based interface to connect to bluetooth devices and display status info";
+     homepage = "https://github.com/nickclyde/rofi-bluetooth";
+-    license = licenses.gpl3Only;
+-    maintainers = with maintainers; [ MoritzBoehme ];
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [
++      MoritzBoehme
++      iamanaws
++    ];
+     mainProgram = "rofi-bluetooth";
+-    platforms = platforms.linux;
++    platforms = lib.platforms.linux;
+   };
+ }

@@ -1,26 +1,17 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] workflows/{pr,push}: init
-Date: Mon, 09 Jun 2025 11:40:59 +0000
-Message-ID: <415006.rc2135567465@nixpkgs.nixlore.dev>
-In-Reply-To: <415006.rc2134678804@nixpkgs.nixlore.dev>
-References: <415006@nixpkgs.nixlore.dev> <415006.rc2134678804@nixpkgs.nixlore.dev>
+Date: Mon, 09 Jun 2025 11:43:32 +0000
+Message-ID: <415006.c2955549125@nixpkgs.nixlore.dev>
+In-Reply-To: <415006@nixpkgs.nixlore.dev>
+References: <415006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415006#discussion_r2135567465
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415006#issuecomment-2955549125
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/eval.yml b/.github/workflows/eval.yml
-> @@ -9,6 +9,30 @@ on:
->  permissions: {}
->  
->  jobs:
-> +  other:
+> I **haven't** yet gone through the diff in detail, but the concept LGTM
 
-> PR / Eval / Consistency perhaps? Or Coherence, as in how evaluation all holds together? I’m following a C theme with Comparison.
-
-Hm, not **c**onvinced, yet. I fail to see any similarities / pattern in "aliases" and "flake check", so I went with the classic `misc`  for now. This is less "contrasting" compared to `other`, I think.
-
-I briefly thought about adding something like a `pkgs` prefix to the matrix jobs, so instead of `x86_64-linux`, we'd do `pkgs.x86_64-linux` or so. This would make it clear, that those are about evaluating packages, and the misc jobs is about "a collection of different non-packages stuff". But I think this might result in shortened job names in the graphical output for the matrix job, so not worth it (as it wouldn't improve clarity, but the opposite).
+Cool. Once we all agree on the basic concept and also the name "PR" for the main workflow, we can go ahead with https://github.com/Mic92/nixpkgs-review/pull/500, which will support both the current "Eval" and the new "PR". This will take a bit of time until released and available in nixpkgs, but should be done before merging this PR anyway.

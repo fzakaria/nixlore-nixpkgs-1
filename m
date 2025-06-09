@@ -1,15 +1,38 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.05] element-{web-unwrapped,desktop}: 1.11.100 -> 1.11.102
-Date: Mon, 09 Jun 2025 15:10:39 +0000
-Message-ID: <415314.merged.1749481839@nixpkgs.nixlore.dev>
-In-Reply-To: <415314@nixpkgs.nixlore.dev>
-References: <415314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flutter332: 3.32.0 -> 3.32.2
+Date: Mon, 09 Jun 2025 15:15:25 +0000
+Message-ID: <415142.c2956101187@nixpkgs.nixlore.dev>
+In-Reply-To: <415142@nixpkgs.nixlore.dev>
+References: <415142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415314
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415142#issuecomment-2956101187
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 21ba050de167944aa09743e80ff7d25b323d51fb.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 415142`
+Commit: `5b89278f4799eb0c6aeac381248ed5f4ee411740`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- flutter (flutter332, flutterPackages-bin.stable, flutterPackages-bin.v3_32, flutterPackages.stable, flutterPackages.v3_32)
+- flutterPackages-source.v3_32 (flutterPackages-source.stable)
+- hover
+- kazumi
+- kazumi.debug
+- kazumi.pubcache
+- venera
+- venera.debug
+- venera.pubcache
+- yubioath-flutter
+- yubioath-flutter.debug
+- yubioath-flutter.pubcache

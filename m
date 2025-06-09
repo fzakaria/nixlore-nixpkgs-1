@@ -1,49 +1,48 @@
 From: "Zitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] xwininfo: refactor and migrate to pkgs/by-name from xorg namespace
-Date: Mon, 09 Jun 2025 01:55:29 +0000
-Message-ID: <415160.patch.2f91c6aa23df@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] xwud: refactor and move to pkgs/by-name from xorg namespace
+Date: Mon, 09 Jun 2025 01:55:30 +0000
+Message-ID: <415160.patch.83ea1c364681@nixpkgs.nixlore.dev>
 In-Reply-To: <415160@nixpkgs.nixlore.dev>
 References: <415160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415160/commits/2f91c6aa23df10a90ea37995863e9c86d229856b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415160/commits/83ea1c364681c44cee98a939580cb0e0df9db58e
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/xw/xwininfo/package.nix          | 55 +++++++++++++++++++
- pkgs/servers/x11/xorg/default.nix             | 40 +-------------
+ pkgs/by-name/xw/xwud/package.nix              | 47 +++++++++++++++++++
+ pkgs/servers/x11/xorg/default.nix             | 38 +--------------
  .../x11/xorg/generate-expr-from-tarballs.pl   |  2 +
  pkgs/servers/x11/xorg/overrides.nix           |  1 -
  pkgs/servers/x11/xorg/tarballs.list           |  1 -
- 5 files changed, 59 insertions(+), 40 deletions(-)
- create mode 100644 pkgs/by-name/xw/xwininfo/package.nix
+ 5 files changed, 51 insertions(+), 38 deletions(-)
+ create mode 100644 pkgs/by-name/xw/xwud/package.nix
 
-diff --git a/pkgs/by-name/xw/xwininfo/package.nix b/pkgs/by-name/xw/xwininfo/package.nix
+diff --git a/pkgs/by-name/xw/xwud/package.nix b/pkgs/by-name/xw/xwud/package.nix
 new file mode 100644
-index 000000000000..f34aee5c7b17
+index 000000000000..c7bf3f5cdd63
 --- /dev/null
-+++ b/pkgs/by-name/xw/xwininfo/package.nix
-@@ -0,0 +1,55 @@
++++ b/pkgs/by-name/xw/xwud/package.nix
+@@ -0,0 +1,47 @@
 +{
 +  lib,
 +  stdenv,
 +  fetchurl,
 +  pkg-config,
 +  libx11,
-+  libxcb,
 +  xorgproto,
 +  writeScript,
 +}:
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "xwininfo";
-+  version = "1.1.6";
++  pname = "xwud";
++  version = "1.0.7";
 +
 +  src = fetchurl {
-+    url = "mirror://xorg/individual/app/xwininfo-${finalAttrs.version}.tar.xz";
-+    hash = "sha256-NRiJfBdEjfm6ma1tm7HKDxe8DtfA/WEoGzTO7SmpJT8=";
++    url = "mirror://xorg/individual/app/xwud-${finalAttrs.version}.tar.xz";
++    hash = "sha256-5Vy+2rNtel9nGr+OWUiIr8SMqhFtUdQp6lPqMX7Axh4=";
 +  };
 +
 +  strictDeps = true;
@@ -52,7 +51,6 @@ index 000000000000..f34aee5c7b17
 +
 +  buildInputs = [
 +    libx11
-+    libxcb
 +    xorgproto
 +  ];
 +
@@ -68,62 +66,55 @@ index 000000000000..f34aee5c7b17
 +  };
 +
 +  meta = {
-+    description = "Utility to print information about windows on an X server";
-+    homepage = "https://gitlab.freedesktop.org/xorg/app/xwininfo";
-+    license = with lib.licenses; [
-+      mit
-+      # mit-open-group with icu disclaimer ?!
-+      # close enough to mit-open-group
-+      mitOpenGroup
-+      hpndSellVariant
-+    ];
-+    mainProgram = "xwininfo";
++    description = "Utility to display an image in XWD (X Window Dump) format";
++    homepage = "https://gitlab.freedesktop.org/xorg/app/xwud";
++    license = lib.licenses.mitOpenGroup;
++    mainProgram = "xwud";
 +    maintainers = [ ];
 +    platforms = lib.platforms.unix;
 +  };
 +})
 diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
-index dab99654eb6e..156feb26f737 100644
+index 156feb26f737..f553ed6ce866 100644
 --- a/pkgs/servers/x11/xorg/default.nix
 +++ b/pkgs/servers/x11/xorg/default.nix
-@@ -28,6 +28,7 @@
-   xorgproto,
+@@ -29,6 +29,7 @@
    xorg-sgml-doctools,
    xtrans,
-+  xwininfo,
+   xwininfo,
++  xwud,
  }:
  
  self: with self; {
-@@ -47,6 +48,7 @@ self: with self; {
-     xbitmaps
+@@ -49,6 +50,7 @@ self: with self; {
      xorgproto
      xtrans
-+    xwininfo
+     xwininfo
++    xwud
      ;
    fontalias = font-alias;
    fontutil = font-util;
-@@ -7738,44 +7740,6 @@ self: with self; {
+@@ -7740,40 +7742,4 @@ self: with self; {
      })
    ) { };
  
 -  # THIS IS A GENERATED FILE.  DO NOT EDIT!
--  xwininfo = callPackage (
+-  xwud = callPackage (
 -    {
 -      stdenv,
 -      pkg-config,
 -      fetchurl,
 -      libX11,
--      libxcb,
 -      xorgproto,
 -      testers,
 -    }:
 -    stdenv.mkDerivation (finalAttrs: {
--      pname = "xwininfo";
--      version = "1.1.6";
+-      pname = "xwud";
+-      version = "1.0.7";
 -      builder = ./builder.sh;
 -      src = fetchurl {
--        url = "mirror://xorg/individual/app/xwininfo-1.1.6.tar.xz";
--        sha256 = "0gr5m4lyvkil3cl63zf0sw7bq5qgraqrnvddk6xgk3a42xy8j61m";
+-        url = "mirror://xorg/individual/app/xwud-1.0.7.tar.xz";
+-        sha256 = "07n6q1z33sjkx8lx8lbd26m8ri5gi145k3mz39kmyykdngdbwp75";
 -      };
 -      hardeningDisable = [
 -        "bindnow"
@@ -133,7 +124,6 @@ index dab99654eb6e..156feb26f737 100644
 -      nativeBuildInputs = [ pkg-config ];
 -      buildInputs = [
 -        libX11
--        libxcb
 -        xorgproto
 -      ];
 -      passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
@@ -144,50 +134,48 @@ index dab99654eb6e..156feb26f737 100644
 -    })
 -  ) { };
 -
-   # THIS IS A GENERATED FILE.  DO NOT EDIT!
-   xwud = callPackage (
-     {
+ }
 diff --git a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-index 2515d4bd7e24..d7e0297c320a 100755
+index d7e0297c320a..88628c31ac74 100755
 --- a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
 +++ b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-@@ -313,6 +313,7 @@ print OUT <<EOF;
-   xorgproto,
+@@ -314,6 +314,7 @@ print OUT <<EOF;
    xorg-sgml-doctools,
    xtrans,
-+  xwininfo,
+   xwininfo,
++  xwud,
  }:
  
  self: with self; {
-@@ -332,6 +333,7 @@ self: with self; {
-     xbitmaps
+@@ -334,6 +335,7 @@ self: with self; {
      xorgproto
      xtrans
-+    xwininfo
+     xwininfo
++    xwud
      ;
    fontalias = font-alias;
    fontutil = font-util;
 diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
-index 8416c836dd66..89dfdb6cdb98 100644
+index 89dfdb6cdb98..627c790e5a15 100644
 --- a/pkgs/servers/x11/xorg/overrides.nix
 +++ b/pkgs/servers/x11/xorg/overrides.nix
 @@ -1238,7 +1238,6 @@ self: super:
    xsm = addMainProgram super.xsm { };
    xstdcmap = addMainProgram super.xstdcmap { };
    xwd = addMainProgram super.xwd { };
--  xwininfo = addMainProgram super.xwininfo { };
-   xwud = addMainProgram super.xwud { };
+-  xwud = addMainProgram super.xwud { };
  
    # convert Type1 vector fonts to OpenType fonts
+   fontbitstreamtype1 = super.fontbitstreamtype1.overrideAttrs (attrs: {
 diff --git a/pkgs/servers/x11/xorg/tarballs.list b/pkgs/servers/x11/xorg/tarballs.list
-index 059b308c7ed7..5f35df1d84fa 100644
+index 5f35df1d84fa..b3f1a06a2ae1 100644
 --- a/pkgs/servers/x11/xorg/tarballs.list
 +++ b/pkgs/servers/x11/xorg/tarballs.list
 @@ -66,7 +66,6 @@ mirror://xorg/individual/app/xstdcmap-1.0.5.tar.xz
  mirror://xorg/individual/app/xtrap-1.0.3.tar.bz2
  mirror://xorg/individual/app/xvinfo-1.1.5.tar.xz
  mirror://xorg/individual/app/xwd-1.0.9.tar.xz
--mirror://xorg/individual/app/xwininfo-1.1.6.tar.xz
- mirror://xorg/individual/app/xwud-1.0.7.tar.xz
+-mirror://xorg/individual/app/xwud-1.0.7.tar.xz
  mirror://xorg/individual/data/xcursor-themes-1.0.7.tar.xz
  mirror://xorg/individual/driver/xf86-input-evdev-2.11.0.tar.xz
+ mirror://xorg/individual/driver/xf86-input-joystick-1.6.4.tar.xz

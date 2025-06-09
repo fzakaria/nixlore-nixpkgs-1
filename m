@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ci/check-cherry-picks: fix indent of truncation marker
-Date: Mon, 09 Jun 2025 11:25:24 +0000
-Message-ID: <415221.c2955510210@nixpkgs.nixlore.dev>
-In-Reply-To: <415221@nixpkgs.nixlore.dev>
-References: <415221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [25.05] wlroots_0_19: init at 0.19.0; sway-unwrapped: 1.10.1 -> 1.11
+Date: Mon, 09 Jun 2025 11:28:04 +0000
+Message-ID: <415241.c2955516084@nixpkgs.nixlore.dev>
+In-Reply-To: <415241@nixpkgs.nixlore.dev>
+References: <415241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415221#issuecomment-2955510210
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415241#issuecomment-2955516084
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #415270
+@wineee Do you think we should backport [`74dcd2d` (#411604)](https://github.com/NixOS/nixpkgs/pull/411604/commits/74dcd2dfa496f536af2d8d587836789175800ac3) too?

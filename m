@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fwupd-efi: 1.6 -> 1.7
-Date: Mon, 09 Jun 2025 15:35:18 +0000
-Message-ID: <414593.c2956155105@nixpkgs.nixlore.dev>
-In-Reply-To: <414593@nixpkgs.nixlore.dev>
-References: <414593@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixos/man-db:_fix_cross=E2=80=90compilation?=
+Date: Mon, 09 Jun 2025 15:37:43 +0000
+Message-ID: <415044.c2956161270@nixpkgs.nixlore.dev>
+In-Reply-To: <415044@nixpkgs.nixlore.dev>
+References: <415044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414593#issuecomment-2956155105
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415044#issuecomment-2956161270
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #415343
+I’m not sure what you mean; isn’t that just the same as `pkgs.buildPackages.man-db`? The problem is that we can’t carry across customizations from `documentation.man.man-db.package` (e.g. consider `pkgs.man-db.override { some-dependency = pkgs.runCommand "…${pkgs.foo}…"; }` to see why it’s hopeless to try and “re‐splice” the entire thing).

@@ -1,17 +1,27 @@
-From: "HritwikSinghal" <HritwikSinghal@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] karakeep: module tweaks and added module test
-Date: Mon, 09 Jun 2025 13:35:33 +0000
-Message-ID: <412414.c2955816884@nixpkgs.nixlore.dev>
-In-Reply-To: <412414@nixpkgs.nixlore.dev>
-References: <412414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] turnon: 2.6.3 -> 2.7.4
+Date: Mon, 09 Jun 2025 14:02:18 +0000
+Message-ID: <412512.rc2135784900@nixpkgs.nixlore.dev>
+In-Reply-To: <412512.patch.b2883552a7dc@nixpkgs.nixlore.dev>
+References: <412512@nixpkgs.nixlore.dev> <412512.patch.b2883552a7dc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412414#issuecomment-2955816884
-X-GitHub-Login: HritwikSinghal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412512#discussion_r2135784900
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hi @tetov , [karakeep 0.25.0](https://github.com/karakeep-app/karakeep/releases/tag/v0.25.0) just got released. Can you also update the pkg to latest version if you know how its nix packaging works?
+> diff --git a/pkgs/by-name/tu/turnon/package.nix b/pkgs/by-name/tu/turnon/package.nix
+> @@ -49,20 +51,18 @@ rustPlatform.buildRustPackage rec {
+> [...]
+> -    # The build.rs compiles the settings schema and writes the compiled file next to the .xml file.
+> -    # This copies the compiled file to a path that can be detected by gsettings-desktop-schemas
+> -    ''
+> -      mkdir -p "$out/share/glib-2.0/schemas"
+> -      cp "schemas/gschemas.compiled" "$out/share/glib-2.0/schemas"
+> -    '';
+> +  installPhase = ''
+> +    substituteInPlace Makefile --replace-fail "target/release/turnon" "target/${stdenv.hostPlatform.rust.rustcTarget}/release/turnon"
 
-cc @three
+This in `postPatch`

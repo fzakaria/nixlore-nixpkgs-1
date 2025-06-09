@@ -1,15 +1,17 @@
-From: "highjeans" <highjeans@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] inngest: init at 1.11.13
-Date: Mon, 09 Jun 2025 19:05:56 +0000
-Message-ID: <414522.c2956702110@nixpkgs.nixlore.dev>
-In-Reply-To: <414522@nixpkgs.nixlore.dev>
-References: <414522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/stage-1: always include util-linux mount
+Date: Mon, 09 Jun 2025 19:17:07 +0000
+Message-ID: <414391.r2911069154@nixpkgs.nixlore.dev>
+In-Reply-To: <414391@nixpkgs.nixlore.dev>
+References: <414391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414522#issuecomment-2956702110
-X-GitHub-Login: highjeans
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414391#pullrequestreview-2911069154
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-just an FYI, inngest just got an update to 1.6.4, should I update the package.nix file to use this new version or should I levae it as it is right now since the update script works as it should? I ran an upgrade from 1.5.12 to 1.6.3 so that I can check that the hash for `pnpmDeps` and the hash for `src`  both get updated correctly, and it updated both correctly.
+Can we just.... *always* use util-linux mount? It's arguably *always* good to delegate to the mount helper, and to support the `X-mount.*` options that only util-linux supports. The only concern is if that grows the size of the initrd by an intolerable amount but I strongly suspect it'll only be a few kilobytes so we should just do it.
+
+And yea while we're at it we should just move the `mount.zfs` part into the ZFS module.

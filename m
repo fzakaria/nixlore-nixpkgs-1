@@ -1,47 +1,35 @@
-From: "Bloxx12" <charlie@charlieroot.dev>
+From: "Tristan Ross" <tristan.ross@midstall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] nh: 4.1.0 -> 4.1.2
-Date: Mon, 09 Jun 2025 11:20:54 +0000
-Message-ID: <415265.patch.dd3ec114b91a@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] llvmPackages_git: 21.0.0-unstable-2025-06-06 -> 21.0.0-unstable-2025-06-08
+Date: Mon, 09 Jun 2025 11:20:55 +0000
+Message-ID: <415265.patch.19ce1dba3ad8@nixpkgs.nixlore.dev>
 In-Reply-To: <415265@nixpkgs.nixlore.dev>
 References: <415265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415265/commits/dd3ec114b91a34977c4165e236cb54e0521539d0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415265/commits/19ce1dba3ad83a381799779bf56e636bb82b658f
 X-GitHub-Login: paumr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/nh/nh/package.nix | 6 +++---
+ pkgs/development/compilers/llvm/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/nh/nh/package.nix b/pkgs/by-name/nh/nh/package.nix
-index 85e860a9bbde..e2039517580b 100644
---- a/pkgs/by-name/nh/nh/package.nix
-+++ b/pkgs/by-name/nh/nh/package.nix
-@@ -18,13 +18,13 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "nh";
--  version = "4.1.0";
-+  version = "4.1.2";
- 
-   src = fetchFromGitHub {
-     owner = "nix-community";
-     repo = "nh";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-OiuhBrJe1AyVxC+AV4HMJ+vhDvUfCyLpBmj+Fy7MDtM=";
-+    hash = "sha256-v02NsZ589zzPq5xsCxyrG1/ZkFbbMkUthly50QdmYKo=";
-   };
- 
-   strictDeps = true;
-@@ -55,7 +55,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   '';
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-/tbmzGUd1b4oa+29+eFdkE4l8vxMoIdHx40YgErY9pY=";
-+  cargoHash = "sha256-R2S0gbT3DD/Dtx8edqhD0fpDqe8AJgyLmlPoNEKm4BA=";
- 
-   passthru.updateScript = nix-update-script { };
+diff --git a/pkgs/development/compilers/llvm/default.nix b/pkgs/development/compilers/llvm/default.nix
+index 1762da6b16a8..329917fb3dfc 100644
+--- a/pkgs/development/compilers/llvm/default.nix
++++ b/pkgs/development/compilers/llvm/default.nix
+@@ -33,9 +33,9 @@ let
+     "19.1.7".officialRelease.sha256 = "sha256-cZAB5vZjeTsXt9QHbP5xluWNQnAHByHtHnAhVDV0E6I=";
+     "20.1.5".officialRelease.sha256 = "sha256-WKfY+VvAsZEEc0xYgF6+MsXDXZz7haMU6bxqmUpaHuQ=";
+     "21.0.0-git".gitRelease = {
+-      rev = "9e2684e4cfb0a7e30d5e49f812127d07cdda600d";
+-      rev-version = "21.0.0-unstable-2025-06-06";
+-      sha256 = "sha256-OtIRNU+AuUaPhAsd0Kn0odAdPJhkV/139+DR6Ls0XrE=";
++      rev = "90beda2aba3cac34052827c560449fcb184c7313";
++      rev-version = "21.0.0-unstable-2025-06-08";
++      sha256 = "sha256-+aTUb9Hg/upulKGLKNpqDYKES62mWkjuLZP07WGnBSc=";
+     };
+   } // llvmVersions;
  

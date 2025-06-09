@@ -1,13 +1,13 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] arrayUtilities: init
-Date: Mon, 09 Jun 2025 19:50:25 +0000
-Message-ID: <385960.rc2136389342@nixpkgs.nixlore.dev>
+Date: Mon, 09 Jun 2025 19:55:06 +0000
+Message-ID: <385960.rc2136399058@nixpkgs.nixlore.dev>
 In-Reply-To: <385960.rc2094198547@nixpkgs.nixlore.dev>
 References: <385960@nixpkgs.nixlore.dev> <385960.rc2094198547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385960#discussion_r2136389342
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385960#discussion_r2136399058
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  local -nr inputArrayRef="$1" && [[ ${!inputArrayRef@a} =~ a ]]
 > +}
 
-One example is creating scripts which run outside `stdenv` -- for example, the `magma.passthru.testers.all` script introduced here: https://github.com/NixOS/nixpkgs/pull/414612.
-
-Is there an easy way to ensure `setup.sh` and all the goodies it has are sourced in such scripts, without polluting the shell with a bunch of other variables?
+This sounds a bit like we'd maybe want a separation of something like `stdenv` and `stdlib`? (where `stdenv` can make use of `stdlib`!)

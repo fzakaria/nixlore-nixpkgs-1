@@ -1,15 +1,29 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] geoserver: 2.27.0 -> 2.27.1
-Date: Mon, 09 Jun 2025 07:38:08 +0000
-Message-ID: <415077.merged.1749454688@nixpkgs.nixlore.dev>
-In-Reply-To: <415077@nixpkgs.nixlore.dev>
-References: <415077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xenia-canary: init at 0-unstable-2025-06-07
+Date: Mon, 09 Jun 2025 07:38:17 +0000
+Message-ID: <415209.rc2135211558@nixpkgs.nixlore.dev>
+In-Reply-To: <415209.patch.5616ef6f54ea@nixpkgs.nixlore.dev>
+References: <415209@nixpkgs.nixlore.dev> <415209.patch.5616ef6f54ea@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415077
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415209#discussion_r2135211558
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as db1256acbb138246e2b3d1beac808de7af23a968.
+> diff --git a/pkgs/by-name/xe/xenia-canary/package.nix b/pkgs/by-name/xe/xenia-canary/package.nix
+> @@ -0,0 +1,79 @@
+> [...]
+> +  makeWrapper,
+> +  llvmPackages_18,
+> +  unstableGitUpdater,
+> +  fetchFromGitHub,
+> +}:
+> +llvmPackages_18.stdenv.mkDerivation rec {
+> +  pname = "xenia-canary";
+> +  version = "422517c";
+
+```suggestion
+  version = "0-unstable-2025-06-07";
+```

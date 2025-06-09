@@ -1,13 +1,13 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "bryango" <bryango@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] geminicommit: 0.4.0 -> 0.4.1, fix mainProgram
-Date: Mon, 09 Jun 2025 14:26:07 +0000
-Message-ID: <415239.rc2135827273@nixpkgs.nixlore.dev>
-In-Reply-To: <415239.patch.827ec2499b45@nixpkgs.nixlore.dev>
-References: <415239@nixpkgs.nixlore.dev> <415239.patch.827ec2499b45@nixpkgs.nixlore.dev>
+Date: Mon, 09 Jun 2025 14:37:13 +0000
+Message-ID: <415239.rc2135847601@nixpkgs.nixlore.dev>
+In-Reply-To: <415239.rc2135827273@nixpkgs.nixlore.dev>
+References: <415239@nixpkgs.nixlore.dev> <415239.rc2135827273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415239#discussion_r2135827273
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415239#discussion_r2135847601
+X-GitHub-Login: bryango
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    + lib.optionalString (with stdenv; buildPlatform.canExecute hostPlatform) ''
 > +      # `gmc` requires write permissions to $HOME for its `config.toml`
 
-You'll have to install completion for both... I guess
+I think by _not_ installing completions for the old command (`geminicommit`) we can gently nudge users to use the new one 😆 What you do think? I can also add completions for the old command if needed.

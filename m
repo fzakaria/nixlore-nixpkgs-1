@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Module Request: nixos/setkeycodes
-Date: Mon, 09 Jun 2025 08:46:39 +0000
-Message-ID: <415200.c2955105402@nixpkgs.nixlore.dev>
-In-Reply-To: <415200@nixpkgs.nixlore.dev>
-References: <415200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sway-unwrapped: 1.10.1 -> 1.11
+Date: Mon, 09 Jun 2025 08:49:56 +0000
+Message-ID: <415154.c2955112590@nixpkgs.nixlore.dev>
+In-Reply-To: <415154@nixpkgs.nixlore.dev>
+References: <415154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/415200#issuecomment-2955105402
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415154#issuecomment-2955112590
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Could you adjust the default value of `programs.sway.extraPackages` accordingly as the default config has been changed.
 
-https://discourse.nixos.org/t/enabling-xiaomi-pc-manager-hotkey-in-xiaomi-redmibook-pro-14-16/65375/3
+See previous bump: https://github.com/NixOS/nixpkgs/pull/351752
+
+Edit: nevermind. All packages are already covered here

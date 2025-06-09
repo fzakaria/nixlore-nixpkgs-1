@@ -1,25 +1,25 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python3Packages.django_5_1: don't depend on pywatchman
-Date: Mon, 09 Jun 2025 20:01:11 +0000
-Message-ID: <415400.patch.4204a46b2279@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.django_5_2: don't depend on pywatchman
+Date: Mon, 09 Jun 2025 20:01:12 +0000
+Message-ID: <415400.patch.1194914e6141@nixpkgs.nixlore.dev>
 In-Reply-To: <415400@nixpkgs.nixlore.dev>
 References: <415400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415400/commits/4204a46b2279b08f25dc848a9d5195cd1b8a9352
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415400/commits/1194914e61419972fa8dc3618b9f2739cb61bd24
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/django/5_1.nix | 7 +------
+ pkgs/development/python-modules/django/5_2.nix | 7 +------
  1 file changed, 1 insertion(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/django/5_1.nix b/pkgs/development/python-modules/django/5_1.nix
-index e172fb2d652d..b0a957e070f4 100644
---- a/pkgs/development/python-modules/django/5_1.nix
-+++ b/pkgs/development/python-modules/django/5_1.nix
+diff --git a/pkgs/development/python-modules/django/5_2.nix b/pkgs/development/python-modules/django/5_2.nix
+index bc7d06c3dfb4..b1396969689f 100644
+--- a/pkgs/development/python-modules/django/5_2.nix
++++ b/pkgs/development/python-modules/django/5_2.nix
 @@ -33,7 +33,6 @@
    pylibmc,
    pymemcache,
@@ -28,7 +28,7 @@ index e172fb2d652d..b0a957e070f4 100644
    pyyaml,
    pytz,
    redis,
-@@ -108,7 +107,6 @@ buildPythonPackage rec {
+@@ -101,7 +100,6 @@ buildPythonPackage rec {
      pillow
      pylibmc
      pymemcache
@@ -36,7 +36,7 @@ index e172fb2d652d..b0a957e070f4 100644
      pyyaml
      pytz
      redis
-@@ -117,10 +115,7 @@ buildPythonPackage rec {
+@@ -110,10 +108,7 @@ buildPythonPackage rec {
      tzdata
    ] ++ lib.flatten (lib.attrValues optional-dependencies);
  

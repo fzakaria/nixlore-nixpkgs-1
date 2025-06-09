@@ -1,33 +1,49 @@
-From: "Florent Charpentier" <114689807+C0Florent@users.noreply.github.com>
+From: "madeddie" <madeddie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lib.mkEnableOption: fix syntax error in example comment
-Date: Mon, 09 Jun 2025 22:03:45 +0000
-Message-ID: <415426.patch.b6bb27bc38c7@nixpkgs.nixlore.dev>
-In-Reply-To: <415426@nixpkgs.nixlore.dev>
-References: <415426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] talhelper: init at 3.0.28
+Date: Mon, 09 Jun 2025 22:07:40 +0000
+Message-ID: <415419.c2957144573@nixpkgs.nixlore.dev>
+In-Reply-To: <415419@nixpkgs.nixlore.dev>
+References: <415419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415426/commits/b6bb27bc38c761e51020050182daa23fef3db05f
-X-GitHub-Login: C0Florent
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415419#issuecomment-2957144573
+X-GitHub-Login: madeddie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/options.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/lib/options.nix b/lib/options.nix
-index 198f3eef47df..25f5cefb5da9 100644
---- a/lib/options.nix
-+++ b/lib/options.nix
-@@ -170,8 +170,8 @@ rec {
- 
-             config.foo.enable = true;
-           }
--        ]:
--      }
-+        ];
-+      };
-     in
-     eval.config
-     => { foo.enable = true; }
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 415419`
+
+Logs: https://github.com/madeddie/nixpkgs-review-gha/actions/runs/15545466320
+
+---
+### `x86_64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- talhelper
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- talhelper
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- talhelper
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- talhelper

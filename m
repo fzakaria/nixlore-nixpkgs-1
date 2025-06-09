@@ -1,29 +1,15 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] losslesscut: init at 3.64.0
-Date: Sun, 08 Jun 2025 06:05:35 +0000
-Message-ID: <385535.rc2134440807@nixpkgs.nixlore.dev>
-In-Reply-To: <385535.patch.418252b2bfe8@nixpkgs.nixlore.dev>
-References: <385535@nixpkgs.nixlore.dev> <385535.patch.418252b2bfe8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libedit: 20240808-3.1 -> 20250104-3.1
+Date: Mon, 09 Jun 2025 15:07:18 +0000
+Message-ID: <385521.c2956078396@nixpkgs.nixlore.dev>
+In-Reply-To: <385521@nixpkgs.nixlore.dev>
+References: <385521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385535#discussion_r2134440807
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385521#issuecomment-2956078396
+X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/lo/losslesscut/package.nix b/pkgs/by-name/lo/losslesscut/package.nix
-> @@ -0,0 +1,141 @@
-> [...]
-> +    outputHashMode = "recursive";
-> +    outputHash = "sha256-kxAFiYtjTPVeM8FvATQjTizxVdQ0XvxLI7naH6+OXa4=";
-> +  };
-> +
-> +  nativeBuildInputs = [
-> +    copyDesktopItems
-> +    makeWrapper
-> +    mesa.drivers
-
-```suggestion
-    mesa
-```
+cc @trofi (I mentioned you because no maintainer was found, and the previous commits after your commit are unrelated to the actual package)

@@ -1,27 +1,17 @@
-From: "richiejp" <richiejp@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] voxinput: init at 0.3.0
-Date: Sun, 08 Jun 2025 18:55:22 +0000
-Message-ID: <406393.rc2134798506@nixpkgs.nixlore.dev>
-In-Reply-To: <406393.rc2134705522@nixpkgs.nixlore.dev>
-References: <406393@nixpkgs.nixlore.dev> <406393.rc2134705522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ncnn: 20241226 -> 20250503
+Date: Mon, 09 Jun 2025 18:26:57 +0000
+Message-ID: <406087.r2910937526@nixpkgs.nixlore.dev>
+In-Reply-To: <406087@nixpkgs.nixlore.dev>
+References: <406087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406393#discussion_r2134798506
-X-GitHub-Login: richiejp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406087#pullrequestreview-2910937526
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/vo/voxinput/package.nix b/pkgs/by-name/vo/voxinput/package.nix
-> @@ -0,0 +1,67 @@
-> [...]
-> +    mkdir -p $out/lib/udev/rules.d
-> +    echo 'KERNEL=="uinput", GROUP="input", MODE="0620", OPTIONS+="static_node=uinput"' > $out/lib/udev/rules.d/99-voxinput.rules
-> +  '';
-> +
-> +  postFixup = ''
-> +    patchelf $out/bin/.voxinput-wrapped \
-> +      --add-rpath ${lib.makeLibraryPath [ libpulseaudio ]}
-> +  '';
+Approved.
 
-OK, thanks
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

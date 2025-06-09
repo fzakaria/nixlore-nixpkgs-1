@@ -1,17 +1,15 @@
-From: "mdarocha" <mdarocha@users.noreply.github.com>
+From: "Brisingr05" <Brisingr05@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: openra depends on insecure dotnet-runtime-wrapped-6.0.36
-Date: Sun, 08 Jun 2025 16:02:52 +0000
-Message-ID: <360335.c2954153077@nixpkgs.nixlore.dev>
-In-Reply-To: <360335@nixpkgs.nixlore.dev>
-References: <360335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xdg-desktop-portal-gnome: add missing nautilus dependency
+Date: Mon, 09 Jun 2025 08:33:45 +0000
+Message-ID: <360101.c2955075040@nixpkgs.nixlore.dev>
+In-Reply-To: <360101@nixpkgs.nixlore.dev>
+References: <360101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/360335#issuecomment-2954153077
-X-GitHub-Login: mdarocha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360101#issuecomment-2955075040
+X-GitHub-Login: Brisingr05
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that since #395209 got merged, you should now be able to use the `bleed` release of openra (`openraPackages.engines.bleed`), which uses .NET 8, and should no cause the security error.
-
-I'll leave this issue open until `openra` updates the `release` version to .NET 8.
+I'm hoping this can be merged soon. Niri provides a [`niri-portals.conf`](https://github.com/YaLTeR/niri/blob/f918eabe6a144e78c62c3fc0cfa7fe32e4623e5a/resources/niri-portals.conf), which sets `xdg-desktop-portal-gnome` as the default portal and `xdg-desktop-portal-gtk` as the fallback (although the fallback GTK file picker doesn't work for some reason). Currently I'm suggesting NixOS niri users to just install Nautilus, as it doesn't require any additional portal configuration, but a fix in Nixpkgs would be desirable IMO. Also, even if `xdg-desktop-portal-gnome` isn't meant to be used outside of GNOME DE, it is the default in niri and is used for [screencasting](https://github.com/YaLTeR/niri/wiki/Screencasting) (FWIW the dev is a GNOME dev).

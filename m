@@ -1,48 +1,53 @@
-From: "timschumi" <timschumi@users.noreply.github.com>
+From: "Tim Schumacher" <timschumi@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ghidra: Prevent lock file creation in with-extensions directory
-Date: Mon, 09 Jun 2025 20:34:14 +0000
-Message-ID: <415412@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ghidra: Prevent lock file creation in with-extensions directory
+Date: Mon, 09 Jun 2025 20:34:15 +0000
+Message-ID: <415412.patch.185451d742f8@nixpkgs.nixlore.dev>
+In-Reply-To: <415412@nixpkgs.nixlore.dev>
+References: <415412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415412
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415412/commits/185451d742f850d4573aceed76a8504c223bfe79
 X-GitHub-Login: timschumi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This file already exists in `lib/ghidra/Ghidra` in the default Ghidra derivation, but due to various path resolving steps the file also needs to be created in the with-extensions symlink join as well as the individual extension directories.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+This file already exists in `lib/ghidra/Ghidra` in the default Ghidra
+derivation, but due to various path resolving steps the file also needs
+to be created in the with-extensions symlink join as well as the
+individual extension directories.
 ---
+ pkgs/tools/security/ghidra/build-extension.nix | 5 +++++
+ pkgs/tools/security/ghidra/with-extensions.nix | 3 +++
+ 2 files changed, 8 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/415412
-base-commit: e1a2d75db36ddc90f6baaeff3bb168be7cf893ca
+diff --git a/pkgs/tools/security/ghidra/build-extension.nix b/pkgs/tools/security/ghidra/build-extension.nix
+index a677879f8a39..b6bec2073ca1 100644
+--- a/pkgs/tools/security/ghidra/build-extension.nix
++++ b/pkgs/tools/security/ghidra/build-extension.nix
+@@ -58,6 +58,11 @@ let
+             mkdir -p $out/lib/ghidra/Ghidra/Extensions
+             unzip -d $out/lib/ghidra/Ghidra/Extensions dist/*.zip
+ 
++            # Prevent attempted creation of plugin lock files in the Nix store.
++            for i in $out/lib/ghidra/Ghidra/Extensions/*; do
++              touch "$i/.dbDirLock"
++            done
++
+             runHook postInstall
+           '';
+ 
+diff --git a/pkgs/tools/security/ghidra/with-extensions.nix b/pkgs/tools/security/ghidra/with-extensions.nix
+index e1ddfed4a06a..80276704ac78 100644
+--- a/pkgs/tools/security/ghidra/with-extensions.nix
++++ b/pkgs/tools/security/ghidra/with-extensions.nix
+@@ -30,6 +30,9 @@ let
+       ] ++ lib.optional stdenv.hostPlatform.isDarwin desktopToDarwinBundle;
+       postBuild =
+         ''
++          # Prevent attempted creation of plugin lock files in the Nix store.
++          touch $out/lib/ghidra/Ghidra/.dbDirLock
++
+           makeWrapper '${ghidra}/bin/ghidra' "$out/bin/ghidra" \
+             --set NIX_GHIDRAHOME "$out/lib/ghidra/Ghidra"
+           makeWrapper '${ghidra}/bin/ghidra-analyzeHeadless' "$out/bin/ghidra-analyzeHeadless" \

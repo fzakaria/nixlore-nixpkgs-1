@@ -1,43 +1,27 @@
-From: "misilelab" <misileminecord@gmail.com>
+From: "JarvisCraft" <JarvisCraft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] podman-compose: 1.4.0 -> 1.4.1
-Date: Mon, 09 Jun 2025 14:59:03 +0000
-Message-ID: <415330.patch.9fb84de2a91f@nixpkgs.nixlore.dev>
-In-Reply-To: <415330@nixpkgs.nixlore.dev>
-References: <415330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protoc-gen-grpc-java: init at 1.73.0
+Date: Mon, 09 Jun 2025 15:00:38 +0000
+Message-ID: <415329.rc2135891247@nixpkgs.nixlore.dev>
+In-Reply-To: <415329@nixpkgs.nixlore.dev>
+References: <415329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415330/commits/9fb84de2a91f4f31afaea1a465a4a7315e04a76b
-X-GitHub-Login: MisileLab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415329#discussion_r2135891247
+X-GitHub-Login: JarvisCraft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/containers/podman-compose/releases/tag/v1.4.1
+> diff --git a/pkgs/by-name/gr/grpc-protoc-gen-java/package.nix b/pkgs/by-name/gr/grpc-protoc-gen-java/package.nix
+> @@ -0,0 +1,91 @@
+> [...]
+> +      It works with the Protobuf Compiler (`protoc`).
+> +    '';
+> +    changelog = "https://github.com/grpc/grpc-java/releases/tag/v${finalAttrs.version}";
+> +    sourceProvenance = [ lib.sourceTypes.binaryBytecode ];
+> +    license = lib.licenses.asl20;
+> +    maintainers = [ lib.maintainers.progrm_jarvis ];
+> +    homepage = "https://checkstyle.org/";
+> +    platforms = with lib.platforms; linux ++ darwin ++ windows;
 
-Signed-off-by: misilelab <misileminecord@gmail.com>
----
- pkgs/applications/virtualization/podman-compose/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/virtualization/podman-compose/default.nix b/pkgs/applications/virtualization/podman-compose/default.nix
-index 7c5cecf27fd8..fd76269479b3 100644
---- a/pkgs/applications/virtualization/podman-compose/default.nix
-+++ b/pkgs/applications/virtualization/podman-compose/default.nix
-@@ -9,7 +9,7 @@
- }:
- 
- buildPythonApplication rec {
--  version = "1.4.0";
-+  version = "1.4.1";
-   pname = "podman-compose";
-   pyproject = true;
- 
-@@ -17,7 +17,7 @@ buildPythonApplication rec {
-     repo = "podman-compose";
-     owner = "containers";
-     tag = "v${version}";
--    hash = "sha256-779L8fc5rxnkW5f4i/zgc8K9bEwKNKjw20cNlSwU/aA=";
-+    hash = "sha256-uTwupM1Kk/Dx95MjXhg9KLw9XiefL5j2K3hlKYHq5FM=";
-   };
- 
-   build-system = [
+Given quite specific range of architectures available (see list above), I've specified this wide range, although some specific platforms may be unsupported. Not sure if it is worth listing this white/blacklist explicitly.

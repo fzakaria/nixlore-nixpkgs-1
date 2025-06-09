@@ -1,27 +1,17 @@
 From: "qbit" <qbit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ladybird: 0-unstable-2025-05-24 -> 0-unstable-2025-06-03
-Date: Mon, 09 Jun 2025 14:31:57 +0000
-Message-ID: <414211.c2955976593@nixpkgs.nixlore.dev>
+Date: Mon, 09 Jun 2025 14:32:02 +0000
+Message-ID: <414211.r2910266243@nixpkgs.nixlore.dev>
 In-Reply-To: <414211@nixpkgs.nixlore.dev>
 References: <414211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414211#issuecomment-2955976593
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414211#pullrequestreview-2910266243
 X-GitHub-Login: qbit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 414211`
-Commit: `11930b4e1eea595b9ff130cb573816e8c6399a5b`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ladybird
+Reviewed-by: qbit <qbit@users.noreply.github.com>

@@ -1,29 +1,30 @@
-From: "TheRobot2105" <TheRobot2105@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pulsemeeter: init at 1.2.14
-Date: Mon, 09 Jun 2025 08:28:14 +0000
-Message-ID: <415035.rc2135283983@nixpkgs.nixlore.dev>
-In-Reply-To: <415035.rc2134822419@nixpkgs.nixlore.dev>
-References: <415035@nixpkgs.nixlore.dev> <415035.rc2134822419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.woob: 3.6 -> 3.7
+Date: Mon, 09 Jun 2025 08:46:32 +0000
+Message-ID: <415013.c2955105168@nixpkgs.nixlore.dev>
+In-Reply-To: <415013@nixpkgs.nixlore.dev>
+References: <415013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415035#discussion_r2135283983
-X-GitHub-Login: TheRobot2105
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415013#issuecomment-2955105168
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pu/pulsemeeter/package.nix b/pkgs/by-name/pu/pulsemeeter/package.nix
-> @@ -0,0 +1,54 @@
-> [...]
-> +  fetchFromGitHub,
-> +  libpulseaudio,
-> +  libappindicator,
-> +  gobject-introspection,
-> +  gtk3,
-> +
-> +}:
-> +python3Packages.buildPythonApplication rec {
+## `nixpkgs-review` result
 
-I tried using `finalAttrs`, but it throws this error: `error: expected a set but found a function`.
-I also looked at some other Packages that use `python3Packages.buildPythonApplication` and i only found ones that use `rec`.
-Do you know why this error happens?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 415013`
+Commit: `c15b6b98c8e2e801cc3afac6a308a52996ed9d9c`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.woob
+- python312Packages.woob.dist
+- python313Packages.woob
+- python313Packages.woob.dist

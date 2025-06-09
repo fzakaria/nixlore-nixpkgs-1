@@ -1,15 +1,16 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lxdvdrip: drop
-Date: Mon, 09 Jun 2025 16:58:59 +0000
-Message-ID: <415361.merged.1749488339@nixpkgs.nixlore.dev>
+Date: Mon, 09 Jun 2025 16:59:42 +0000
+Message-ID: <415361.c2956369219@nixpkgs.nixlore.dev>
 In-Reply-To: <415361@nixpkgs.nixlore.dev>
 References: <415361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415361
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415361#issuecomment-2956369219
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7ef9b1c91a949df7984379733133c68e2bf303e8.
+Successfully created backport PR for `release-25.05`:
+- #415366

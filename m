@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "charlieegan3" <charlieegan3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python312Packages.ossapi: init at 5.2.1
-Date: Mon, 09 Jun 2025 09:49:55 +0000
-Message-ID: <412122.c2955277071@nixpkgs.nixlore.dev>
-In-Reply-To: <412122@nixpkgs.nixlore.dev>
-References: <412122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opa-envoy-plugin: 1.4.2-envoy -> 1.5.1-envoy
+Date: Mon, 09 Jun 2025 09:55:23 +0000
+Message-ID: <412160.c2955290536@nixpkgs.nixlore.dev>
+In-Reply-To: <412160@nixpkgs.nixlore.dev>
+References: <412160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412122#issuecomment-2955277071
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412160#issuecomment-2955290536
+X-GitHub-Login: charlieegan3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Tested this locally on darwin arm
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5557
+@NixOS/nixpkgs-merge-bot merge

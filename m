@@ -1,45 +1,15 @@
 From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] {_cuda.extensions,pkgsCuda,pkgsForCudaArch}: init
-Date: Mon, 09 Jun 2025 21:29:04 +0000
-Message-ID: <406568.c2957080455@nixpkgs.nixlore.dev>
-In-Reply-To: <406568@nixpkgs.nixlore.dev>
-References: <406568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudaPackages_11_0.autoAddCudaCompatRunpath.libcudaPath: fix the eval
+Date: Mon, 09 Jun 2025 21:35:02 +0000
+Message-ID: <406668.merged.1749504902@nixpkgs.nixlore.dev>
+In-Reply-To: <406668@nixpkgs.nixlore.dev>
+References: <406668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406568#issuecomment-2957080455
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406668
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 406568`
-Commit: `0500b6b25b93692efa4bb2b1ff00088a69fb78f7`
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- nixpkgs-manual
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- nixpkgs-manual
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- cudaPackages.nsight_systems
-- cudaPackages.nsight_systems.bin
-- cudaPackages_11.nsight_systems
-- cudaPackages_11.nsight_systems.bin
-- nixpkgs-manual
+Merged into master as 7ad6768b66a4824f771cc1463d7ca8ad89b7a0f1.

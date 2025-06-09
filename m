@@ -1,27 +1,15 @@
-From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vencord: 1.12.2 -> 1.12.3
-Date: Mon, 09 Jun 2025 13:54:54 +0000
-Message-ID: <415243.rc2135771675@nixpkgs.nixlore.dev>
-In-Reply-To: <415243.rc2135557143@nixpkgs.nixlore.dev>
-References: <415243@nixpkgs.nixlore.dev> <415243.rc2135557143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] linuxPackages.prl-tools: 20.3.1-55959 -> 20.3.2-55975
+Date: Mon, 09 Jun 2025 14:01:01 +0000
+Message-ID: <415293.merged.1749477661@nixpkgs.nixlore.dev>
+In-Reply-To: <415293@nixpkgs.nixlore.dev>
+References: <415293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415243#discussion_r2135771675
-X-GitHub-Login: NyCodeGHG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415293
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ve/vencord/package.nix b/pkgs/by-name/ve/vencord/package.nix
-> @@ -36,20 +35,6 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> -            repo = "esbuild";
-> -            rev = "v${final.version}";
-> -            hash = "sha256-vrhtdrvrcC3dQoJM6hWq6wrGJLSiVww/CNPlL1N5kQ8=";
-> -          };
-> -          vendorHash = "sha256-+BfxCyg0KkDQpHt/wycy/8CTG6YBA/VJvJFhhzUnSiQ=";
-> -        }
-> -      )
-> -    );
-
-I added a comment to my commit message
+Merged into release-25.05 as 4924364b2647adc57e9192e675463ef1b6f71ed5.

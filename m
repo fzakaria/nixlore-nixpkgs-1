@@ -1,27 +1,28 @@
 From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] linuxPackages.rtl8852bu: unstable-2024-05-25 -> unstable-2025-05-18; unbreak
-Date: Mon, 09 Jun 2025 05:28:27 +0000
-Message-ID: <410551.rc2135053202@nixpkgs.nixlore.dev>
+Date: Mon, 09 Jun 2025 06:01:43 +0000
+Message-ID: <410551.rc2135083487@nixpkgs.nixlore.dev>
 In-Reply-To: <410551.patch.623aad6e2338@nixpkgs.nixlore.dev>
 References: <410551@nixpkgs.nixlore.dev> <410551.patch.623aad6e2338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410551#discussion_r2135053202
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410551#discussion_r2135083487
 X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/os-specific/linux/rtl8852bu/default.nix b/pkgs/os-specific/linux/rtl8852bu/default.nix
-> @@ -7,15 +7,15 @@
-> [...]
->    src = fetchFromGitHub {
->      owner = "morrownr";
-> -    repo = pname;
-> -    rev = "1acc7aa085bffec21a91fdc9e293378e06bf25e7";
-> -    hash = "sha256-22vzAdzzM5YnfU8kRWSK3HXxw6BA4FOWXLdWEb7T5IE=";
-> +    repo = "rtl8852bu-20240418";
-> +    rev = "42de963695ffc7929a4905aed5c5d7da7c1c2715";
-> +    hash = "sha256-BvOw9MU4eibeMJEOkifKFatCUNGdujNUZav+4D9bYKY=";
+> @@ -30,7 +30,9 @@ stdenv.mkDerivation rec {
+>    postPatch = ''
+>      substituteInPlace ./Makefile \
+>        --replace-fail /sbin/depmod \# \
+> -      --replace-fail '$(MODDESTDIR)' "$out/lib/modules/${kernel.modDirVersion}/kernel/net/wireless/"
+> +      --replace-fail '$(MODDESTDIR)' "$out/lib/modules/${kernel.modDirVersion}/kernel/net/wireless/" \
+> +      --replace-fail 'cp -f $(MODULE_NAME).conf /etc/modprobe.d' "" \
 
-I think it would be better to put the update changes into a separate commit and perhaps change the PR title to reflect this, else it's not immediately clear that the module has been updated.
+IMO it would be more useful to copy this to the output, what do you think?
+
+```suggestion
+      --replace-fail 'cp -f $(MODULE_NAME).conf /etc/modprobe.d' "cp -f 8852bu.conf ${placeholder "out"}/etc/modprobe.d" \
+```

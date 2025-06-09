@@ -1,13 +1,13 @@
-From: "e042" <e042@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] nixos/kutt: init module
-Date: Mon, 09 Jun 2025 23:26:56 +0000
-Message-ID: <415055.rc2136664344@nixpkgs.nixlore.dev>
+Date: Mon, 09 Jun 2025 23:43:29 +0000
+Message-ID: <415055.rc2136675676@nixpkgs.nixlore.dev>
 In-Reply-To: <415055.rc2136611710@nixpkgs.nixlore.dev>
 References: <415055@nixpkgs.nixlore.dev> <415055.rc2136611710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415055#discussion_r2136664344
-X-GitHub-Login: e042
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415055#discussion_r2136675676
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  settings = lib.attrsets.mapAttrs (name: value: toString value) (
 
-Is there any documentation about eta-reduction? I added an if/else clause with `name: value: ...` to handle booleans, but is there a better way? Didn't found something in the docs
+Eta reduction is a concept found in functional languages like [Haskell](https://wiki.haskell.org/Eta_conversion) and Nix. Essentially creating a new function (via the `argument: value` syntax) just to directly call another function is redundant when you can just specify that function.
+
+I don't think there's a shorter way to write `if isBool v then boolToString v else toString v`...

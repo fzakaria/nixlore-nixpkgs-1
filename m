@@ -1,46 +1,85 @@
-From: "madeddie" <madeddie@users.noreply.github.com>
+From: "Edwin Hermans" <edwin@madtech.cx>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] talhelper: init at 3.0.28
-Date: Mon, 09 Jun 2025 21:08:43 +0000
-Message-ID: <415419@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] talhelper: init at 3.0.28
+Date: Mon, 09 Jun 2025 21:08:44 +0000
+Message-ID: <415419.patch.1781d084cbf1@nixpkgs.nixlore.dev>
+In-Reply-To: <415419@nixpkgs.nixlore.dev>
+References: <415419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415419
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415419/commits/1781d084cbf1e4ff26fd0a33eca87daf0ffd0ba0
 X-GitHub-Login: madeddie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/ta/talhelper/package.nix | 60 +++++++++++++++++++++++++++
+ 1 file changed, 60 insertions(+)
+ create mode 100644 pkgs/by-name/ta/talhelper/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/415419
-base-commit: 8280a972aab7fa862e1a2626ed39829ce611ad37
+diff --git a/pkgs/by-name/ta/talhelper/package.nix b/pkgs/by-name/ta/talhelper/package.nix
+new file mode 100644
+index 000000000000..8b5bce45bb76
+--- /dev/null
++++ b/pkgs/by-name/ta/talhelper/package.nix
+@@ -0,0 +1,60 @@
++{
++  buildGoModule,
++  fetchFromGitHub,
++  installShellFiles,
++  lib,
++  stdenv,
++  versionCheckHook,
++}:
++
++buildGoModule (finalAttrs: {
++  pname = "talhelper";
++  version = "3.0.28";
++
++  src = fetchFromGitHub {
++    owner = "budimanjojo";
++    repo = "talhelper";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-ZAzj0KMGtm0817zKur088fAoYDMcnrlDXY+DjP5PIVY=";
++  };
++
++  vendorHash = "sha256-5cuOUGoSuuc5Ro1XVQGgW+flp3rqaXNhDewzeErq4k0=";
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X github.com/budimanjojo/talhelper/v3/cmd.version=v${finalAttrs.version}"
++  ];
++
++  subPackages = [
++    "."
++    "./cmd"
++  ];
++
++  nativeBuildInputs = [ installShellFiles ];
++
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [
++    versionCheckHook
++  ];
++
++  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
++    installShellCompletion --cmd talhelper \
++      --bash <($out/bin/talhelper completion bash) \
++      --fish <($out/bin/talhelper completion fish) \
++      --zsh <($out/bin/talhelper completion zsh)
++  '';
++
++  meta = {
++    changelog = "https://github.com/budimanjojo/talhelper/releases/tag/v${finalAttrs.version}";
++    description = "Help creating Talos kubernetes cluster";
++    longDescription = ''
++      Talhelper is a helper tool to help creating Talos Linux cluster
++      in your GitOps repository.
++    '';
++    homepage = "https://github.com/budimanjojo/talhelper";
++    mainProgram = "talhelper";
++    maintainers = with lib.maintainers; [ madeddie ];
++    license = lib.licenses.bsd3;
++  };
++})

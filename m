@@ -1,15 +1,15 @@
-From: "sincorchetes" <sincorchetes@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vscode: Invisible window on GNOME Wayland
-Date: Fri, 06 Jun 2025 09:26:05 +0000
-Message-ID: <404160.c2948642377@nixpkgs.nixlore.dev>
-In-Reply-To: <404160@nixpkgs.nixlore.dev>
-References: <404160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] server-box: init at 1.0.1130-unstable-2025-04-25
+Date: Mon, 09 Jun 2025 06:44:50 +0000
+Message-ID: <404483.merged.1749451490@nixpkgs.nixlore.dev>
+In-Reply-To: <404483@nixpkgs.nixlore.dev>
+References: <404483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/404160#issuecomment-2948642377
-X-GitHub-Login: sincorchetes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404483
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It happend with NVIDIA drivers because with Intel does not happend.
+Merged into master as 5253e7c6cb784548e28a15d888b473f9b1a4ebf7.

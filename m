@@ -1,15 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.vllm: 0.8.3 -> 0.9.0.1
-Date: Mon, 09 Jun 2025 08:49:46 +0000
-Message-ID: <414949.merged.1749458986@nixpkgs.nixlore.dev>
-In-Reply-To: <414949@nixpkgs.nixlore.dev>
-References: <414949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neocmakelsp: wrap with cmake
+Date: Mon, 09 Jun 2025 08:49:49 +0000
+Message-ID: <414872.c2955112344@nixpkgs.nixlore.dev>
+In-Reply-To: <414872@nixpkgs.nixlore.dev>
+References: <414872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414949
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414872#issuecomment-2955112344
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5ad453fb8d4dbd22b75da0f8a650be241ca9ca59.
+> Why not use the cmake in the user's PATH? I've never seen a case where cmake can't be found in the PATH when developing CMake projects
+
+Yeah, you're probably right. I might have jumped the gun a little with this one. Most other LSP packages appear to leave it open to the user as well.
+
+@Freed-Wu What do you think?

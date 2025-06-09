@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "neoSnakex34" <neoSnakex34@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python313Packages.simplekv: fix dependencies
-Date: Fri, 06 Jun 2025 01:24:19 +0000
-Message-ID: <388796.merged.1749173059@nixpkgs.nixlore.dev>
-In-Reply-To: <388796@nixpkgs.nixlore.dev>
-References: <388796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] waterfox: init at 6.5.6
+Date: Mon, 09 Jun 2025 15:02:45 +0000
+Message-ID: <388679.c2956065454@nixpkgs.nixlore.dev>
+In-Reply-To: <388679@nixpkgs.nixlore.dev>
+References: <388679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388796
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388679#issuecomment-2956065454
+X-GitHub-Login: neoSnakex34
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dd7c3cf38791fe412bcd6b041ce57213610faeb9.
+I know this is not something very requested but it would be really nice if it could be merged into upstream, flatpak has gotten better but i'd like to install waterfox "natively"

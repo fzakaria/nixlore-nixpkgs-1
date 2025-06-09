@@ -1,12 +1,12 @@
 From: "neobrain" <neobrain@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] fex: Add support for library forwarding
-Date: Mon, 09 Jun 2025 13:05:13 +0000
-Message-ID: <413255.rc2135686884@nixpkgs.nixlore.dev>
-In-Reply-To: <413255.patch.c81e4553eb28@nixpkgs.nixlore.dev>
-References: <413255@nixpkgs.nixlore.dev> <413255.patch.c81e4553eb28@nixpkgs.nixlore.dev>
+Date: Mon, 09 Jun 2025 13:30:40 +0000
+Message-ID: <413255.rc2135729997@nixpkgs.nixlore.dev>
+In-Reply-To: <413255.rc2135686884@nixpkgs.nixlore.dev>
+References: <413255@nixpkgs.nixlore.dev> <413255.rc2135686884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413255#discussion_r2135686884
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413255#discussion_r2135729997
 X-GitHub-Login: neobrain
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    substituteInPlace ThunkLibs/HostLibs/CMakeLists.txt \
 > +      --replace-fail "-- " "-- $(cat ${llvmPackages.stdenv.cc}/nix-support/libc-cflags) $(cat ${llvmPackages.stdenv.cc}/nix-support/libcxx-cxxflags) $NIX_CFLAGS_COMPILE"
 
-If I move from stdenvGcc13 to stdenv(Gcc14), this fails to find C++ headers (which are located e.g. in `5nyv2zzsm5ckfrxji7jgmhf5nb31snwq-x86_64-unknown-linux-gnu-gcc-13.3.0/include/c++/13.3.0/type_traits`). Any advice how I can retrieve that path symbolically? I tried using `gcc-unwrapped`, but that is somehow not recognized within the `llvmPackages` context.
+Actually turns out the HostLibs build is fine and it was the GuestLibs that were failing. I'm added the aarch64 libstdc++ header paths to the latter and it seems to compile fine (presumably it's the same set of headers as in pkgsCross.gnu64/32 anyway).

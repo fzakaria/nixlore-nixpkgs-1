@@ -1,27 +1,15 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] init: icann-rdap
-Date: Mon, 09 Jun 2025 18:14:20 +0000
-Message-ID: <415265.rc2136226561@nixpkgs.nixlore.dev>
-In-Reply-To: <415265.rc2135899699@nixpkgs.nixlore.dev>
-References: <415265@nixpkgs.nixlore.dev> <415265.rc2135899699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.botocore: 1.38.9 -> 1.38.32
+Date: Mon, 09 Jun 2025 18:20:01 +0000
+Message-ID: <415166.c2956581497@nixpkgs.nixlore.dev>
+In-Reply-To: <415166@nixpkgs.nixlore.dev>
+References: <415166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415265#discussion_r2136226561
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415166#issuecomment-2956581497
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ic/icann-rdap/package.nix b/pkgs/by-name/ic/icann-rdap/package.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +  nativeBuildInputs = [ perl ];
-> +
-> +  meta = with lib; {
-> +    description = "Official ICANN RDAP tools, containing cli client and server";
-> +    mainProgram = "rdap";
-> +    homepage = "https://github.com/icann/icann-rdap";
-> +    license = licenses.mit;
-> +    maintainers = with maintainers; [ paumr ];
-
-Oh yeah. It's fine as is.
+@ofborg build python3.pkgs.moto

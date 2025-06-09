@@ -1,101 +1,50 @@
-From: "JonBoyleCoding" <JonBoyleCoding@users.noreply.github.com>
+From: "e042" <e042@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: rerun: Viewer not compiled with the "map_view" feature
-Date: Mon, 09 Jun 2025 22:24:42 +0000
-Message-ID: <415432@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] postfix-tlspol: set `mainProgram` to `postfix-tlspol`
+Date: Mon, 09 Jun 2025 22:25:53 +0000
+Message-ID: <415433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/415432
-X-GitHub-Login: JonBoyleCoding
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415433
+X-GitHub-Login: e042
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Set missing `mainProgram` for  postfix-tlspol.
 
-- Unstable (25.11)
+Solves #415248
 
-### Describe the bug
+## Things done
 
-When I install rerun straight from unstable (version 0.23.3) it appears to not be compiled with the map_view feature. I see the data has been received by the viewer, but it does not display. This is appearing in the log when I try to stream GeoPoints data:
-
-```
-[2025-06-09T22:10:25Z WARN  re_viewer::app] Found map-related archetype, but viewer was not compiled with the `map_view` feature.
-```
-
-I notice that map_view is in theory included in the build, but it's not working on multiple machines. So presumably this isn't getting forwarded correctly into the build. I cannot see why when looking briefly over the code. I tried manually overriding but as you can imagine made no difference.
-
-https://github.com/NixOS/nixpkgs/blob/3e3afe5174c561dee0df6f2c2b2236990146329f/pkgs/by-name/re/rerun/package.nix#L30-L32
-
-https://github.com/NixOS/nixpkgs/blob/3e3afe5174c561dee0df6f2c2b2236990146329f/pkgs/by-name/re/rerun/package.nix#L72-L89
-
-### Steps to reproduce
-
-Install rerun, and stream GeoPoints data.
-
-### Expected behaviour
-
-Geolocations displayed on a map in rerun viewer
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-
-`rerun --version`
-
-```console
-rerun-cli 0.23.3 (nasm native_viewer web_viewer) [rustc 1.86.0 (05f9846f8 2025-03-31) (built from a source tarball), LLVM 19.1.7] x86_64-unknown-linux-gnu
-Video features: av1 default ffmpeg nasm serde
-```
-
-Log output when not working:
-
-```console
-[2025-06-09T22:10:25Z WARN  re_viewer::app] Found map-related archetype, but viewer was not compiled with the `map_view` feature.
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
-```  
- - system: `"x86_64-linux"`
- - host os: `Linux 6.12.30, NixOS, 25.05 (Warbler), 25.05.20250526.7848cd8`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.28.3`
- - channels(root): `"nixos-23.11"`
- - channels(jonathan): `"home-manager-22.11.tar.gz"`
- - nixpkgs: `/nix/store/2d4cws3k4ypb9kvln8qh8ikpd5j5r89l-source`
-```
-
-I use flakes to manage my system/home manager so channels do not show the actual versions I'm using.
-
-### Notify maintainers
-
-@SomeoneSerge @robwalt
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/415432
+GitHub: https://github.com/NixOS/nixpkgs/pull/415433
+base-commit: 7d02b73d0a15ec9cf67f7b1365c1bdbe69be76f1

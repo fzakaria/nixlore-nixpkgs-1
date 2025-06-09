@@ -1,19 +1,35 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "uu7x" <uu7x@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qutebrowser: 3.5.0 -> 3.5.1
-Date: Mon, 09 Jun 2025 13:21:35 +0000
-Message-ID: <415269.r2910055872@nixpkgs.nixlore.dev>
-In-Reply-To: <415269@nixpkgs.nixlore.dev>
-References: <415269@nixpkgs.nixlore.dev>
+Subject: Package request: eturnal
+Date: Mon, 09 Jun 2025 13:23:09 +0000
+Message-ID: <415310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415269#pullrequestreview-2910055872
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/415310
+X-GitHub-Login: uu7x
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+### Describe the package
 
-Built and tested: looks ok to me.
+> eturnal is a modern, straightforward STUN and TURN server.
 
-Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>
+### Upstream homepage
+
+https://eturnal.net/
+
+### Source URL
+
+https://github.com/processone/eturnal
+
+### License
+
+Apache License 2.0
+
+### Platforms
+
+- x86_64-linux
+- aarch64-linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/415310

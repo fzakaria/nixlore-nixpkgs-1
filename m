@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ImUrX" <ImUrX@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tandoor-recipes: 1.5.32 -> 1.5.34
-Date: Wed, 04 Jun 2025 16:40:03 +0000
-Message-ID: <394936.c2940699175@nixpkgs.nixlore.dev>
-In-Reply-To: <394936@nixpkgs.nixlore.dev>
-References: <394936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] palera1n: init at 2.0.2
+Date: Mon, 09 Jun 2025 03:48:47 +0000
+Message-ID: <394580.r2908857343@nixpkgs.nixlore.dev>
+In-Reply-To: <394580@nixpkgs.nixlore.dev>
+References: <394580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394936#issuecomment-2940699175
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394580#pullrequestreview-2908857343
+X-GitHub-Login: ImUrX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #413972
+i see that this has a lot of bins dependencies, probably should have unfree license because of it :cry:

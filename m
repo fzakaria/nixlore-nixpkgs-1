@@ -1,51 +1,49 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "rewine" <luhongxu@deepin.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [25.05] wlroots_0_19: init at 0.19.0; sway-unwrapped: 1.10.1 -> 1.11
-Date: Mon, 09 Jun 2025 09:25:04 +0000
-Message-ID: <415241@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] wlroots_0_19: init at 0.19.0
+Date: Mon, 09 Jun 2025 09:25:05 +0000
+Message-ID: <415241.patch.7a37b0ca28c4@nixpkgs.nixlore.dev>
+In-Reply-To: <415241@nixpkgs.nixlore.dev>
+References: <415241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415241
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415241/commits/7a37b0ca28c4cbb0f23336fb6749c8ac9ac653a5
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Full backport of https://github.com/NixOS/nixpkgs/pull/415154
-Partial backport of https://github.com/NixOS/nixpkgs/pull/411604 (CC @wineee)
-
-Closes https://github.com/NixOS/nixpkgs/pull/415237
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 2d1418e6ff82a427a738be0595b5ad41faa8a6f5)
 ---
+ pkgs/development/libraries/wlroots/default.nix | 8 +++++++-
+ pkgs/top-level/all-packages.nix                | 1 +
+ 2 files changed, 8 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/415241
-base-commit: 3ae15af3011bc6c8ee9710262dd710d2c4830547
+diff --git a/pkgs/development/libraries/wlroots/default.nix b/pkgs/development/libraries/wlroots/default.nix
+index e3802c1a4d9d..22d444dd68fc 100644
+--- a/pkgs/development/libraries/wlroots/default.nix
++++ b/pkgs/development/libraries/wlroots/default.nix
+@@ -169,5 +169,11 @@ rec {
+     ];
+   };
+ 
+-  wlroots = wlroots_0_18;
++  wlroots_0_19 = generic {
++    version = "0.19.0";
++    hash = "sha256-I8z50yA/ukvXEC5TksG84+GrQpfC4drBJDRGw0R8RLk=";
++    extraBuildInputs = [
++      lcms2
++    ];
++  };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3a450f761cef..535edb5f091f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12810,6 +12810,7 @@ with pkgs;
+   inherit (callPackages ../development/libraries/wlroots { })
+     wlroots_0_17
+     wlroots_0_18
++    wlroots_0_19
+     ;
+ 
+   sway-contrib = recurseIntoAttrs (callPackages ../applications/misc/sway-contrib { });

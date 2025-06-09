@@ -1,115 +1,56 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pptpd: 1.4.0 -> 1.5.0
-Date: Mon, 09 Jun 2025 18:31:22 +0000
-Message-ID: <415375.patch.e696a74c5438@nixpkgs.nixlore.dev>
-In-Reply-To: <415375@nixpkgs.nixlore.dev>
-References: <415375@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/2]_crosswords:_0.3.12_=E2=86=92_0.3.15?=
+Date: Mon, 09 Jun 2025 18:34:25 +0000
+Message-ID: <415376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415375/commits/e696a74c54385c3926a65b316f9784bbe45b80d0
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415376
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://sourceforge.net/p/poptop/git/ci/5e1efd65708300657d37f179a9758303df85ddf9/tree/NEWS
----
- pkgs/by-name/pp/pptpd/package.nix            | 10 +---
- pkgs/by-name/pp/pptpd/ppp-2.5.0-compat.patch | 59 --------------------
- 2 files changed, 3 insertions(+), 66 deletions(-)
- delete mode 100644 pkgs/by-name/pp/pptpd/ppp-2.5.0-compat.patch
+Required upgrading libipuz 0.4.5 → 0.5.2.
 
-diff --git a/pkgs/by-name/pp/pptpd/package.nix b/pkgs/by-name/pp/pptpd/package.nix
-index 75afbd812f05..86df1ced9c54 100644
---- a/pkgs/by-name/pp/pptpd/package.nix
-+++ b/pkgs/by-name/pp/pptpd/package.nix
-@@ -7,21 +7,17 @@
- 
- stdenv.mkDerivation rec {
-   pname = "pptpd";
--  version = "1.4.0";
-+  version = "1.5.0";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/poptop/${pname}/${pname}-${version}/${pname}-${version}.tar.gz";
--    sha256 = "1h06gyxj51ba6kbbnf6hyivwjia0i6gsmjz8kyggaany8a58pkcg";
-+    sha256 = "sha256-anJChLHOAOoj99dgjQgYQ6EMio2H2VHLLqhucKobTnc=";
-   };
- 
--  patches = [
--    ./ppp-2.5.0-compat.patch
--  ];
--
-   buildInputs = [ ppp ];
- 
-   postPatch = ''
--    substituteInPlace plugins/Makefile --replace "install -o root" "install"
-+    substituteInPlace plugins/Makefile --replace-fail "install -o root" "install"
-   '';
- 
-   meta = with lib; {
-diff --git a/pkgs/by-name/pp/pptpd/ppp-2.5.0-compat.patch b/pkgs/by-name/pp/pptpd/ppp-2.5.0-compat.patch
-deleted file mode 100644
-index 33c4a828067e..000000000000
---- a/pkgs/by-name/pp/pptpd/ppp-2.5.0-compat.patch
-+++ /dev/null
-@@ -1,59 +0,0 @@
--diff --git a/plugins/pptpd-logwtmp.c b/plugins/pptpd-logwtmp.c
--index ac5ecc2..9745177 100644
----- a/plugins/pptpd-logwtmp.c
--+++ b/plugins/pptpd-logwtmp.c
--@@ -12,9 +12,18 @@
-- #include <unistd.h>
-- #include <utmp.h>
-- #include <string.h>
--+
--+#define HAVE_STDARG_H 1
--+#define HAVE_STDBOOL_H 1
--+#define HAVE_STDDEF_H 1
-- #include <pppd/pppd.h>
--+#include <pppd/options.h>
--+#include <linux/ppp_defs.h>
--+#include <linux/limits.h>
--+
--+int debug = 0;
-- 
---char pppd_version[] = VERSION;
--+char pppd_version[] = PPPD_VERSION;
-- 
-- static char pptpd_original_ip[PATH_MAX+1];
-- static bool pptpd_logwtmp_strip_domain = 0;
--@@ -42,25 +51,27 @@ static char *reduce(char *user)
-- 
-- static void ip_up(void *opaque, int arg)
-- {
--+  char peer_authname[MAXNAMELEN];
--+  ppp_peer_authname(peer_authname, MAXNAMELEN);
--   char *user = reduce(peer_authname);
--   if (debug)
---    notice("pptpd-logwtmp.so ip-up %s %s %s", ifname, user, 
--+    notice("pptpd-logwtmp.so ip-up %s %s %s", ppp_ifname(), user, 
-- 	   pptpd_original_ip);
---  logwtmp(ifname, user, pptpd_original_ip);
--+  logwtmp(ppp_ifname(), user, pptpd_original_ip);
-- }
-- 
-- static void ip_down(void *opaque, int arg)
-- {
--   if (debug) 
---    notice("pptpd-logwtmp.so ip-down %s", ifname);
---  logwtmp(ifname, "", "");
--+    notice("pptpd-logwtmp.so ip-down %s", ppp_ifname());
--+  logwtmp(ppp_ifname(), "", "");
-- }
-- 
-- void plugin_init(void)
-- {
---  add_options(options);
---  add_notifier(&ip_up_notifier, ip_up, NULL);
---  add_notifier(&ip_down_notifier, ip_down, NULL);
--+  ppp_add_options(options);
--+  ppp_add_notify(NF_IP_UP, ip_up, NULL);
--+  ppp_add_notify(NF_IP_DOWN, ip_down, NULL);
--   if (debug) 
--     notice("pptpd-logwtmp: $Version$");
-- }
+Also:
+
+- fix libipuz license
+- enable auto-update
+- add myself as maintainer
+
+[Change log](https://gitlab.gnome.org/jrb/crosswords/-/blob/master/NEWS.md)
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/415376
+base-commit: ab6e326981dae794e49ed167fda2763d532b8d0c

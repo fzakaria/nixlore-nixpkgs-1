@@ -1,34 +1,37 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] doc: add CUDA contributing section
-Date: Mon, 09 Jun 2025 15:41:24 +0000
-Message-ID: <414612.c2956171568@nixpkgs.nixlore.dev>
-In-Reply-To: <414612@nixpkgs.nixlore.dev>
-References: <414612@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixos/man-db:_fix_cross=E2=80=90compilation?=
+Date: Mon, 09 Jun 2025 15:48:21 +0000
+Message-ID: <415044.c2956188888@nixpkgs.nixlore.dev>
+In-Reply-To: <415044@nixpkgs.nixlore.dev>
+References: <415044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414612#issuecomment-2956171568
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415044#issuecomment-2956188888
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Suppose we can make
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+```
+package = lib.makePackageOption pkgs.__splicedPackages "man-db";
+```
 
-Command: `nixpkgs-review pr 414612`
-Commit: `e1661f38d72f92c2d4502b1ea34fae3cc4f6a7a1`
+And then
 
----
-### `x86_64-darwin`
+```
+if package ? __spliced then package.__spliced.buildBuild else package
+```
 
-  :white_check_mark: 1 package built:
+Would probably achieve the same effect. But yeah it's ugly.
 
-- nixpkgs-manual
+If we have had https://github.com/NixOS/nixpkgs/pull/349316 we can extract `buildPackages` without that prefix, like ideally
 
----
-### `aarch64-darwin`
+```
+lib.derivations.getBuildBuild cfg.package
+```
 
-  :white_check_mark: 1 package built:
+without `package` from `__splicedPackages`.
 
-- nixpkgs-manual
+Anyways, your fix is good enough for this scenario.

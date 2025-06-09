@@ -1,26 +1,26 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.django_5_1: enable tests on Darwin
-Date: Mon, 09 Jun 2025 20:01:13 +0000
-Message-ID: <415400.patch.1d5b5ec4df84@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python3Packages.django_5_2: enable tests on Darwin
+Date: Mon, 09 Jun 2025 20:01:14 +0000
+Message-ID: <415400.patch.2a3d6aec4498@nixpkgs.nixlore.dev>
 In-Reply-To: <415400@nixpkgs.nixlore.dev>
 References: <415400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415400/commits/1d5b5ec4df847b9499dc292dfec75aa7b1c9c5be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415400/commits/2a3d6aec4498af790189e80c5b70a98d5c38a429
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/django/5_1.nix | 2 --
- 1 file changed, 2 deletions(-)
+ pkgs/development/python-modules/django/5_2.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/django/5_1.nix b/pkgs/development/python-modules/django/5_1.nix
-index b0a957e070f4..c6ee0a4e73e8 100644
---- a/pkgs/development/python-modules/django/5_1.nix
-+++ b/pkgs/development/python-modules/django/5_1.nix
-@@ -115,8 +115,6 @@ buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/django/5_2.nix b/pkgs/development/python-modules/django/5_2.nix
+index b1396969689f..4815b354d486 100644
+--- a/pkgs/development/python-modules/django/5_2.nix
++++ b/pkgs/development/python-modules/django/5_2.nix
+@@ -108,8 +108,6 @@ buildPythonPackage rec {
      tzdata
    ] ++ lib.flatten (lib.attrValues optional-dependencies);
  
@@ -29,3 +29,13 @@ index b0a957e070f4..c6ee0a4e73e8 100644
    preCheck = ''
      # make sure the installed library gets imported
      rm -rf django
+@@ -127,7 +125,8 @@ buildPythonPackage rec {
+     runHook preCheck
+ 
+     pushd tests
+-    ${python.interpreter} runtests.py --settings=test_sqlite
++    # without --parallel=1, tests fail with an "unexpected error due to a database lock" on Darwin
++    ${python.interpreter} runtests.py --settings=test_sqlite ${lib.optionalString stdenv.hostPlatform.isDarwin "--parallel=1"}
+     popd
+ 
+     runHook postCheck

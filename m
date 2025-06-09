@@ -1,15 +1,19 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kaidan: move to by-name and clean-up
-Date: Mon, 09 Jun 2025 06:50:43 +0000
-Message-ID: <414446.c2954845750@nixpkgs.nixlore.dev>
-In-Reply-To: <414446@nixpkgs.nixlore.dev>
-References: <414446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.llama-cloud-services: 0.6.23 -> 0.6.28
+Date: Mon, 09 Jun 2025 06:55:45 +0000
+Message-ID: <414265.r2909125072@nixpkgs.nixlore.dev>
+In-Reply-To: <414265@nixpkgs.nixlore.dev>
+References: <414265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414446#issuecomment-2954845750
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414265#pullrequestreview-2909125072
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

@@ -1,18 +1,15 @@
-From: "starius" <starius@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sideswap: init at 1.8.0
-Date: Mon, 09 Jun 2025 21:11:45 +0000
-Message-ID: <415100.rc2136520016@nixpkgs.nixlore.dev>
-In-Reply-To: <415100.rc2136312370@nixpkgs.nixlore.dev>
-References: <415100@nixpkgs.nixlore.dev> <415100.rc2136312370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pandoc-latex-environment: 1.2.0.0 -> 1.2.1.0
+Date: Mon, 09 Jun 2025 21:59:14 +0000
+Message-ID: <415294.merged.1749506354@nixpkgs.nixlore.dev>
+In-Reply-To: <415294@nixpkgs.nixlore.dev>
+References: <415294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415100#discussion_r2136520016
-X-GitHub-Login: starius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415294
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/flutter/patches/do-not-read-os-release.patch b/pkgs/development/compilers/flutter/patches/do-not-read-os-release.patch
-
-It passed for me without that commit, so I removed it.
-Added .desktop and icon files.
+Merged into master as a580772d906c4e6b41a766517d7508f94ce23106.

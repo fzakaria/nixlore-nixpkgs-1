@@ -1,116 +1,73 @@
 From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python313Packages.paddleocr: 2.9.1 -> 3.0.1
-Date: Mon, 09 Jun 2025 06:00:34 +0000
-Message-ID: <415202.patch.e72c2aa530da@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python312Packages.paddle2onnx: 2.0.0 -> 2.0.1
+Date: Mon, 09 Jun 2025 06:00:35 +0000
+Message-ID: <415202.patch.462bc454090e@nixpkgs.nixlore.dev>
 In-Reply-To: <415202@nixpkgs.nixlore.dev>
 References: <415202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415202/commits/e72c2aa530dace3b81b1f301c1e1693b0ca231fb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415202/commits/462bc454090e5f8ae97e37e0065d3994233a174b
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/PaddlePaddle/PaddleOCR/compare/refs/tags/v2.9.1...refs/tags/v3.0.1
-
-Changelog: https://github.com/PaddlePaddle/PaddleOCR/releases/tag/v3.0.1
 ---
- .../python-modules/paddleocr/default.nix      | 33 +++++++++++++------
- 1 file changed, 23 insertions(+), 10 deletions(-)
+ .../python-modules/paddle2onnx/default.nix    | 23 +++++++++++--------
+ 1 file changed, 14 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/paddleocr/default.nix b/pkgs/development/python-modules/paddleocr/default.nix
-index df9cb443b2d1..77c35499f537 100644
---- a/pkgs/development/python-modules/paddleocr/default.nix
-+++ b/pkgs/development/python-modules/paddleocr/default.nix
-@@ -2,6 +2,8 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  setuptools,
-+  setuptools-scm,
-   attrdict,
-   beautifulsoup4,
-   cython,
-@@ -24,21 +26,20 @@
-   paddlepaddle,
-   lanms-neo,
-   polygon3,
-+  paddlex,
-+  pyyaml,
+diff --git a/pkgs/development/python-modules/paddle2onnx/default.nix b/pkgs/development/python-modules/paddle2onnx/default.nix
+index 4a619b48b087..bf6dae50e388 100644
+--- a/pkgs/development/python-modules/paddle2onnx/default.nix
++++ b/pkgs/development/python-modules/paddle2onnx/default.nix
+@@ -6,10 +6,11 @@
+   pythonAtLeast,
+   python,
+   onnx,
++  paddlepaddle,
  }:
- 
--let
--  version = "2.9.1";
--in
- buildPythonPackage rec {
-   pname = "paddleocr";
--  inherit version;
--  format = "setuptools";
-+  version = "3.0.1";
-+  pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "PaddlePaddle";
-     repo = "PaddleOCR";
-     tag = "v${version}";
--    hash = "sha256-QCddxgVdLaAJLfKCy+tnQsxownfl1Uv0TXhFRiFi9cY=";
-+    hash = "sha256-B8zIiRpvT0oa/Gg2dLXTqBZmM+XDH3sOzODvleN638E=";
+ let
+   pname = "paddle2onnx";
+-  version = "2.0.0";
++  version = "2.0.1";
+   format = "wheel";
+   pyShortVersion = "cp${builtins.replaceStrings [ "." ] [ "" ] python.pythonVersion}";
+   src = fetchPypi {
+@@ -17,8 +18,8 @@ let
+     dist = pyShortVersion;
+     python = pyShortVersion;
+     abi = pyShortVersion;
+-    platform = "manylinux_2_12_x86_64.manylinux2010_x86_64";
+-    hash = "sha256-9lkQLBHd/EWiuRu40Z6bBCrmqCgCW3xAx/bxmeSJJ8g=";
++    platform = "manylinux_2_24_x86_64.manylinux_2_28_x86_64";
++    hash = "sha256-RCD6iTvzhGrFjW02lasTwQoM+Xa68Q5b6Ito3KvqdHg=";
    };
+ in
+ buildPythonPackage {
+@@ -29,16 +30,20 @@ buildPythonPackage {
+     format
+     ;
  
-   patches = [
-@@ -53,6 +54,16 @@ buildPythonPackage rec {
-     ./remove-import-imaug.patch
-   ];
+-  disabled = pythonOlder "3.8" || pythonAtLeast "3.11";
++  disabled = pythonOlder "3.12" || pythonAtLeast "3.13";
  
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail "==72.1.0" ""
-+  '';
-+
-+  build-system = [
-+    setuptools
-+    setuptools-scm
-+  ];
-+
-   # trying to relax only pymupdf makes the whole build fail
-   pythonRelaxDeps = true;
-   pythonRemoveDeps = [
-@@ -61,7 +72,7 @@ buildPythonPackage rec {
-     "opencv-contrib-python"
-   ];
- 
--  propagatedBuildInputs = [
+-  propagatedBuildInputs = [ onnx ];
 +  dependencies = [
-     attrdict
-     beautifulsoup4
-     cython
-@@ -84,6 +95,8 @@ buildPythonPackage rec {
-     paddlepaddle
-     lanms-neo
-     polygon3
-+    paddlex
-+    pyyaml
-   ];
- 
-   # TODO: The tests depend, among possibly other things, on `cudatoolkit`.
-@@ -92,16 +105,16 @@ buildPythonPackage rec {
-   # nativeCheckInputs = with pkgs; [ which cudatoolkit ];
-   doCheck = false;
++    onnx
++    paddlepaddle
++  ];
  
 -  meta = with lib; {
 +  meta = {
-     homepage = "https://github.com/PaddlePaddle/PaddleOCR";
+     description = "ONNX Model Exporter for PaddlePaddle";
+     homepage = "https://github.com/PaddlePaddle/Paddle2ONNX";
+     changelog = "https://github.com/PaddlePaddle/Paddle2ONNX/releases/tag/v${version}";
 -    license = licenses.asl20;
-+    license = lib.licenses.asl20;
-     description = "Multilingual OCR toolkits based on PaddlePaddle";
-     longDescription = ''
-       PaddleOCR aims to create multilingual, awesome, leading, and practical OCR
-       tools that help users train better models and apply them into practice.
-     '';
-     changelog = "https://github.com/PaddlePaddle/PaddleOCR/releases/tag/${src.tag}";
+-    platforms = platforms.linux;
 -    maintainers = with maintainers; [ happysalada ];
++    mainProgram = "paddle2onnx";
++    license = lib.licenses.asl20;
++    platforms = [ "x86_64-linux" ];
 +    maintainers = with lib.maintainers; [ happysalada ];
-     platforms = [
-       "x86_64-linux"
-       "x86_64-darwin"
+   };
+ }

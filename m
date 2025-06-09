@@ -1,68 +1,51 @@
-From: "OPNA2608" <opna2608@protonmail.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixosTests.lomiri: Fix mouse coords
-Date: Mon, 09 Jun 2025 23:35:20 +0000
-Message-ID: <415445.patch.efd1e065c6ba@nixpkgs.nixlore.dev>
-In-Reply-To: <415445@nixpkgs.nixlore.dev>
-References: <415445@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python313Packages.pyside6-fluent-widgets: init at 1.8.1
+Date: Mon, 09 Jun 2025 23:35:51 +0000
+Message-ID: <415446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415445/commits/efd1e065c6bac23ff88411dc92f71ec5a59a3531
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415446
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We now apply a patch to lomiri that fixes some mouse issues in regular & VM usage, but causes some of our hardcoded coordinates to no longer work.
+Resolves #414304
+Resolves #414305
 
-Update any coords that got broken by this.
+fetchPypi doesn't seem to be able to download files whose file names and package names are inconsistent
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
 ---
- nixos/tests/lomiri.nix | 14 +++++---------
- 1 file changed, 5 insertions(+), 9 deletions(-)
 
-diff --git a/nixos/tests/lomiri.nix b/nixos/tests/lomiri.nix
-index 42d882fd1454..42c93f3070f8 100644
---- a/nixos/tests/lomiri.nix
-+++ b/nixos/tests/lomiri.nix
-@@ -139,12 +139,8 @@ let
-       Move the mouse to a screen location and hit left-click.
-       """
- 
--      # Need to reset to top-left, --absolute doesn't work?
--      machine.execute("ydotool mousemove -- -10000 -10000")
--      machine.sleep(2)
--
-       # Move
--      machine.execute(f"ydotool mousemove -- {xpos} {ypos}")
-+      machine.execute(f"ydotool mousemove --absolute -- {xpos} {ypos}")
-       machine.sleep(2)
- 
-       # Click (C0 - left button: down & up)
-@@ -157,7 +153,7 @@ let
-       """
- 
-       # Using the keybind has a chance of instantly closing the menu again? Just click the button
--      mouse_click(20, 30)
-+      mouse_click(15, 15)
- 
-   '';
- 
-@@ -653,7 +649,7 @@ in
-               machine.screenshot("settings_lomiri-content-hub_peers")
- 
-               # Select Morph as content source
--              mouse_click(370, 100)
-+              mouse_click(340, 80)
- 
-               # Expect Morph to be brought into the foreground, with its Downloads page open
-               wait_for_text("No downloads")
-@@ -853,8 +849,8 @@ in
-       ocr = [ "Log Out" ];
-       extraCheck = ''
-         # We should be able to log out and return to the greeter
--        mouse_click(720, 280) # "Log Out"
--        mouse_click(400, 240) # confirm logout
-+        mouse_click(600, 280) # "Log Out"
-+        mouse_click(340, 220) # confirm logout
-         machine.wait_until_fails("pgrep -u ${user} -f 'lomiri --mode=full-shell'")
-       '';
-     })
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/415446
+base-commit: 09d6d4ea27ca3e62e0ef0d553fcf9a69404b342c

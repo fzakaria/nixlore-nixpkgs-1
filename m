@@ -1,17 +1,17 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_sway_1.10.1_=E2=86=92_1.11?=
-Date: Mon, 09 Jun 2025 21:09:25 +0000
-Message-ID: <415345.c2957042077@nixpkgs.nixlore.dev>
-In-Reply-To: <415345@nixpkgs.nixlore.dev>
-References: <415345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.ppsspp: 0-unstable-2025-05-29 -> 0-unstable-2025-06-09
+Date: Mon, 09 Jun 2025 21:11:05 +0000
+Message-ID: <415407.r2911380830@nixpkgs.nixlore.dev>
+In-Reply-To: <415407@nixpkgs.nixlore.dev>
+References: <415407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/415345#issuecomment-2957042077
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415407#pullrequestreview-2911380830
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @primeos 
+Approved.
 
-He hasn't been active in Nixpkgs in years. It paints a false picture that the package is being maintained.
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>

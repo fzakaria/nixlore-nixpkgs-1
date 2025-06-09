@@ -1,26 +1,17 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "bugarela" <bugarela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/gitea: fix using sendmail
-Date: Mon, 09 Jun 2025 11:08:50 +0000
-Message-ID: <414965.rc2135528400@nixpkgs.nixlore.dev>
-In-Reply-To: <414965.rc2135494217@nixpkgs.nixlore.dev>
-References: <414965@nixpkgs.nixlore.dev> <414965.rc2135494217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] quint: init at 0.25.1
+Date: Mon, 09 Jun 2025 11:19:46 +0000
+Message-ID: <414584.c2955497660@nixpkgs.nixlore.dev>
+In-Reply-To: <414584@nixpkgs.nixlore.dev>
+References: <414584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414965#discussion_r2135528400
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414584#issuecomment-2955497660
+X-GitHub-Login: bugarela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/gitea.nix b/nixos/modules/services/misc/gitea.nix
-> @@ -947,7 +964,12 @@ in
->        wantedBy = [ "timers.target" ];
->        timerConfig.OnCalendar = cfg.dump.interval;
->      };
-> +
-> +    services.postfix = mkIf cfg.mailerUseSendmail {
-> +      enable = true;
-> +    };
+> The application is running normally. Subsequent commits need to be squash
 
-This is necessary to get sendmail working correctly on the system.
-https://github.com/NixOS/nixpkgs/blob/3e3afe5174c561dee0df6f2c2b2236990146329f/nixos/modules/services/mail/postfix.nix#L773-L780
+Commits are now squashed

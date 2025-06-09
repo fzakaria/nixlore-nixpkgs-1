@@ -1,27 +1,27 @@
-From: "JeanCASPAR" <JeanCASPAR@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wpcleaner: init at 2.0.5-unstable-2025-04-25
-Date: Mon, 09 Jun 2025 16:34:14 +0000
-Message-ID: <406968.rc2136048715@nixpkgs.nixlore.dev>
-In-Reply-To: <406968.rc2122922102@nixpkgs.nixlore.dev>
-References: <406968@nixpkgs.nixlore.dev> <406968.rc2122922102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] {_cuda.extensions,pkgsCuda,pkgsForCudaArch}: init
+Date: Mon, 09 Jun 2025 18:31:28 +0000
+Message-ID: <406568.rc2136250113@nixpkgs.nixlore.dev>
+In-Reply-To: <406568.patch.0ff3ee0540ec@nixpkgs.nixlore.dev>
+References: <406568@nixpkgs.nixlore.dev> <406568.patch.0ff3ee0540ec@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406968#discussion_r2136048715
-X-GitHub-Login: JeanCASPAR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406568#discussion_r2136250113
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wp/wpcleaner/package.nix b/pkgs/by-name/wp/wpcleaner/package.nix
-> @@ -0,0 +1,116 @@
+> diff --git a/doc/languages-frameworks/cuda.section.md b/doc/languages-frameworks/cuda.section.md
+> @@ -1,69 +1,125 @@
 > [...]
-> +    rev = "7fd357cf26349658183517658139870dd45eaedc";
-> +    hash = "sha256-iaAP/5Z+ghvMAn4ke7lhRqKov/3jXr0LMwbPDZ052j0=";
-> +  };
 > +
-> +  wpcleanerJar = "$out/share/wpcleaner/WikipediaCleaner.jar";
-> +  clientScript = "$out/bin/wpcleaner";
-> +  botScript = "$out/bin/wpcleaner-bot";
-> +  runTaskScript = "$out/bin/wpcleaner-run-task";
+> +## Configuring CUDA package sets {#cuda-configuring-cuda-package-sets}
+> +
+> +CUDA package sets are created by `callPackage`.
+> +
+> +::: {.important}
+> +The `cudaLib` and `cudaFixups` attributes are not part of the CUDA package set fixed-point, but are instead provided by `callPackage` from the top-level in the construction of the package set. As such, for changes to `cudaLib` or `cudaFixups` to take effect, they should be modified at the top-level or overridden via the package set's `override` attribute.
+> +:::
 
-Ok, done.
+Needs to be updated to refer to `_cuda`.

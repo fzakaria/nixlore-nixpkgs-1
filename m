@@ -1,13 +1,13 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "yzx9" <yzx9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] msedit: init at 1.2.0
-Date: Mon, 09 Jun 2025 02:38:05 +0000
-Message-ID: <409075.rc2134942861@nixpkgs.nixlore.dev>
+Date: Mon, 09 Jun 2025 03:00:46 +0000
+Message-ID: <409075.rc2134957524@nixpkgs.nixlore.dev>
 In-Reply-To: <409075.rc2134411507@nixpkgs.nixlore.dev>
 References: <409075@nixpkgs.nixlore.dev> <409075.rc2134411507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409075#discussion_r2134942861
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409075#discussion_r2134957524
+X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    maintainers = with lib.maintainers; [ RossSmyth ];
 > +  };
 
-If you could give the changes I just pushed a try that would be great. If it doesn't work then I'll adjust the platforms field.
+Everything functions as expected now, except for Ctrl+F (https://github.com/microsoft/edit/issues/443).

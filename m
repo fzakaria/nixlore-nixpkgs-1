@@ -1,34 +1,15 @@
-From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ruby_3_4: 3.4.3 -> 3.4.4
-Date: Mon, 09 Jun 2025 11:02:00 +0000
-Message-ID: <415262.patch.63eeb7a06568@nixpkgs.nixlore.dev>
-In-Reply-To: <415262@nixpkgs.nixlore.dev>
-References: <415262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libLAS: propagate libgeotiff, libtiff and laszip_2
+Date: Mon, 09 Jun 2025 11:04:28 +0000
+Message-ID: <415234.c2955464295@nixpkgs.nixlore.dev>
+In-Reply-To: <415234@nixpkgs.nixlore.dev>
+References: <415234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415262/commits/63eeb7a065688e535c9c5f04f847f2f5bd631fa5
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415234#issuecomment-2955464295
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release: https://www.ruby-lang.org/en/news/2025/05/14/ruby-3-4-4-released/
----
- pkgs/development/interpreters/ruby/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/interpreters/ruby/default.nix b/pkgs/development/interpreters/ruby/default.nix
-index 5e7357f2d01e..f73069809378 100644
---- a/pkgs/development/interpreters/ruby/default.nix
-+++ b/pkgs/development/interpreters/ruby/default.nix
-@@ -434,8 +434,8 @@ in
-   };
- 
-   ruby_3_4 = generic {
--    version = rubyVersion "3" "4" "3" "";
--    hash = "sha256-VaTNHcvlyifPZeiak1pILCuyKEgyk5JmVRwOxotDf0Y=";
-+    version = rubyVersion "3" "4" "4" "";
-+    hash = "sha256-oFl7/fMS4BDv0e/6qNfx14MxRv3BeVDKqBWP+j3L+oU=";
-     cargoHash = "sha256-5Tp8Kth0yO89/LIcU8K01z6DdZRr8MAA0DPKqDEjIt0=";
-   };
- }
+This pull request is part of building vtk with IOLAS support in recipe https://github.com/qbisi/nur-fem/blob/f7af59e6079eee9e76f9e8c64f63740e28a8509e/pkgs/by-name/vtk/package.nix#L184

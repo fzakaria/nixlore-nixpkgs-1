@@ -1,61 +1,52 @@
-From: "Rouven Czerwinski" <rouven@czerwinskis.de>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] niri: generate completions
-Date: Mon, 09 Jun 2025 15:44:03 +0000
-Message-ID: <415348.patch.827020f4fd71@nixpkgs.nixlore.dev>
-In-Reply-To: <415348@nixpkgs.nixlore.dev>
-References: <415348@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lesstif: drop
+Date: Mon, 09 Jun 2025 15:45:02 +0000
+Message-ID: <415349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415348/commits/827020f4fd71aada82ebcd42db002904931a57d1
-X-GitHub-Login: Emantor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415349
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Generate bash, zsh and fish completions after compilation and add them
-to the derivation.
----
- pkgs/by-name/ni/niri/package.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+lesstif has been unmaintained for a decade, does not build with gcc 14, and advises users to use motif instead.
 
-diff --git a/pkgs/by-name/ni/niri/package.nix b/pkgs/by-name/ni/niri/package.nix
-index 338564c76338..3c473ac59cd2 100644
---- a/pkgs/by-name/ni/niri/package.nix
-+++ b/pkgs/by-name/ni/niri/package.nix
-@@ -3,6 +3,7 @@
-   dbus,
-   eudev,
-   fetchFromGitHub,
-+  installShellFiles,
-   libdisplay-info,
-   libglvnd,
-   libinput,
-@@ -15,6 +16,7 @@
-   pkg-config,
-   rustPlatform,
-   seatd,
-+  stdenv,
-   systemd,
-   wayland,
-   withDbus ? true,
-@@ -46,6 +48,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   strictDeps = true;
- 
-   nativeBuildInputs = [
-+    installShellFiles
-     pkg-config
-     rustPlatform.bindgenHook
-   ];
-@@ -88,6 +91,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     ''
-     + lib.optionalString withDinit ''
-       install -Dm0644 resources/dinit/niri{-shutdown,} -t $out/lib/dinit.d/user
-+    ''
-+    + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-+      installShellCompletion --cmd $pname \
-+        --bash <($out/bin/niri completions bash) \
-+        --fish <($out/bin/niri completions fish) \
-+        --zsh <($out/bin/niri completions zsh)
-     '';
- 
-   env = {
+Depends on #414901 and #415347.
+
+Tracking GCC 14 failures: #388196 #356812
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/415349
+base-commit: 2a07b26c5d7f885664ea3fe4804d3ea8441465f4

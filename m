@@ -1,15 +1,27 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "billksun" <billksun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] openthread-border-router: init at unstable-2024-10-18
-Date: Sun, 08 Jun 2025 21:46:57 +0000
-Message-ID: <332296.c2954290765@nixpkgs.nixlore.dev>
-In-Reply-To: <332296@nixpkgs.nixlore.dev>
-References: <332296@nixpkgs.nixlore.dev>
+Date: Mon, 09 Jun 2025 05:13:55 +0000
+Message-ID: <332296.rc2135041704@nixpkgs.nixlore.dev>
+In-Reply-To: <332296.patch.0c4c97066d55@nixpkgs.nixlore.dev>
+References: <332296@nixpkgs.nixlore.dev> <332296.patch.0c4c97066d55@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332296#issuecomment-2954290765
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332296#discussion_r2135041704
+X-GitHub-Login: billksun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The manual build is failing for some reason
+> diff --git a/nixos/modules/services/home-automation/openthread-border-router.nix b/nixos/modules/services/home-automation/openthread-border-router.nix
+> @@ -0,0 +1,233 @@
+> [...]
+> +
+> +    package = lib.mkPackageOption pkgs "openthread-border-router" { };
+> +
+> +    radioDevice = lib.mkOption {
+> +      type = lib.types.str;
+> +      default = "/dev/ttyUSB0";
+> +      description = "The device name of the serial port of the radio device";
+> +    };
+
+This seems to be a duplicate of `radio.device` and not being used?

@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quark-engine: 25.5.1 -> 25.6.1
-Date: Mon, 09 Jun 2025 06:55:21 +0000
-Message-ID: <415069.merged.1749452121@nixpkgs.nixlore.dev>
-In-Reply-To: <415069@nixpkgs.nixlore.dev>
-References: <415069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Drop texinfo6_7 & texinfo6_5
+Date: Mon, 09 Jun 2025 06:55:49 +0000
+Message-ID: <415152.c2954856305@nixpkgs.nixlore.dev>
+In-Reply-To: <415152@nixpkgs.nixlore.dev>
+References: <415152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415069
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415152#issuecomment-2954856305
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9fe18d232df3c15aa0320d2fc6b9f5096157ff6e.
+@ofborg build allegro fwknop gnulib iksemel

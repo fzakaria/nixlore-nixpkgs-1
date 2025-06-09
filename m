@@ -1,27 +1,27 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] python3Packages.snappy: init at 3.2
-Date: Mon, 09 Jun 2025 15:34:59 +0000
-Message-ID: <415184.rc2135954374@nixpkgs.nixlore.dev>
-In-Reply-To: <415184.rc2135043383@nixpkgs.nixlore.dev>
-References: <415184@nixpkgs.nixlore.dev> <415184.rc2135043383@nixpkgs.nixlore.dev>
+Date: Mon, 09 Jun 2025 15:35:42 +0000
+Message-ID: <415184.rc2135955650@nixpkgs.nixlore.dev>
+In-Reply-To: <415184.patch.89530810e6de@nixpkgs.nixlore.dev>
+References: <415184@nixpkgs.nixlore.dev> <415184.patch.89530810e6de@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415184#discussion_r2135954374
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415184#discussion_r2135955650
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/snappy/default.nix b/pkgs/development/python-modules/snappy/default.nix
-> @@ -0,0 +1,106 @@
+> diff --git a/pkgs/development/python-modules/tkinter-gl/default.nix b/pkgs/development/python-modules/tkinter-gl/default.nix
+> @@ -20,14 +23,24 @@ buildPythonPackage rec {
 > [...]
-> +  ];
-> +
-> +  postPatch = ''
-> +    substituteInPlace setup.py \
-> +      --replace-fail "/usr/include/GL" "${libGL.dev}/include/GL" \
-> +      --replace-fail "'python/doc'" "\"$out/${python.sitePackages}/snappy/doc\""
-> +    substituteInPlace python/app_menus.py \
-> +      --replace-fail "sys.platform.startswith('linux')" "False"
+>  
+>    pythonImportsCheck = [ "tkinter_gl" ];
+>  
+>    meta = {
+>      description = "Base class for GL rendering surfaces in tkinter";
+> -    changelog = "https://github.com/3-manifolds/tkinter_gl/releases/tag/${src.tag}";
+>      homepage = "https://github.com/3-manifolds/tkinter_gl";
+> +    changelog = "https://github.com/3-manifolds/tkinter_gl/releases/tag/${src.tag}";
 
-Please open an upstream PR fixing this and use `fetchpatch`.
+Don't move this

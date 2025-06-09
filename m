@@ -1,47 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "axelkar" <axelkar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terragrunt: 0.80.2 -> 0.81.1
-Date: Mon, 09 Jun 2025 21:49:14 +0000
-Message-ID: <415424.patch.a4f0f94fced8@nixpkgs.nixlore.dev>
-In-Reply-To: <415424@nixpkgs.nixlore.dev>
-References: <415424@nixpkgs.nixlore.dev>
+Subject: Re: Impossible to override arguments of rustPlatform.fetchCargoVendor
+Date: Mon, 09 Jun 2025 21:57:06 +0000
+Message-ID: <415397.c2957128162@nixpkgs.nixlore.dev>
+In-Reply-To: <415397@nixpkgs.nixlore.dev>
+References: <415397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415424/commits/a4f0f94fced8c1bfd931d9216262ff15ff80b6b9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/415397#issuecomment-2957128162
+X-GitHub-Login: axelkar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/te/terragrunt/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> Aside from making `cargoHash` and other vendor-related arguments overridable, we could also override `cargoDeps`.
 
-diff --git a/pkgs/by-name/te/terragrunt/package.nix b/pkgs/by-name/te/terragrunt/package.nix
-index 7d610bfb4ede..196f97c3af80 100644
---- a/pkgs/by-name/te/terragrunt/package.nix
-+++ b/pkgs/by-name/te/terragrunt/package.nix
-@@ -9,13 +9,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "terragrunt";
--  version = "0.80.2";
-+  version = "0.81.1";
- 
-   src = fetchFromGitHub {
-     owner = "gruntwork-io";
-     repo = "terragrunt";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-FgytHWKtXK0tNDFOVOEciEzyVEXLbk9T2Nk8Se35HnY=";
-+    hash = "sha256-cAB067SXOm67y2a5Uz58zcRsVAuFkBnajyGv7a3TGQU=";
-   };
- 
-   nativeBuildInputs = [
-@@ -28,7 +28,7 @@ buildGoModule (finalAttrs: {
-     make generate-mocks
-   '';
- 
--  vendorHash = "sha256-Zgoon6eMUXn2zaxHfJovtWV9Q11rDdkBrYzNqa73DsM=";
-+  vendorHash = "sha256-M3f1YDTIA131se6i++cUjNXk7MZy5OUOQCkdZ0y5EuQ=";
- 
-   doCheck = false;
- 
+Yes. That's what this issue focuses on, and that would make it at least possible to update the Cargo vendor hash.
+
+---
+
+### Overridability list
+
+Here's how I picture everything currently: (below layers can't affect above layers)
+
+1. Arguments to original package definition updated by `override` if defined using `pkgs.callPackage`
+2. Arguments to `rustPlatform.buildRustPackage` set in the original package definition.
+3. Arguments to `stdenv.mkDerivation` by `rustPlatform.buildRustPackage`. Includes the creation of `cargoDeps` from `cargoHash` etc.
+4. Arguments to `stdenv.mkDerivation` updated by `overrideAttrs`
+5. Arguments to `builtins.derivation` set by `stdenv.mkDerivation` logic
+6. Arguments to `builtins.derivation` updated by `overrideDerivation`
+7. `builtins.derivation`
+
+Integrating 2 and 4 can be done in the package definition easily by [using `finalAttrs`](https://github.com/NixOS/nixpkgs/issues/315337), and the integration of layers 3 and 4 is what `buildRustPackage` needs to implement itself.
+
+Perhaps a visualization like the above could be paraphrased into the Nixpkgs manual? Oh and this all reminds me about [infuse.nix](https://codeberg.org/amjoseph/infuse.nix) :)

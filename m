@@ -1,15 +1,16 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_cie-middleware-linux_1.5.6_=E2=86=92_1.5.9?=
-Date: Mon, 09 Jun 2025 12:31:15 +0000
-Message-ID: <412822.closed.1749472275@nixpkgs.nixlore.dev>
-In-Reply-To: <412822@nixpkgs.nixlore.dev>
-References: <412822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] soundsource: 5.8.2 -> 5.8.3
+Date: Mon, 09 Jun 2025 12:32:16 +0000
+Message-ID: <412929.c2955659418@nixpkgs.nixlore.dev>
+In-Reply-To: <412929@nixpkgs.nixlore.dev>
+References: <412929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/412822
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412929#issuecomment-2955659418
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Successfully created backport PR for `release-25.05`:
+- #415298

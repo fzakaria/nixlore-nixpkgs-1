@@ -1,19 +1,30 @@
-From: "timschumi" <timschumi@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lkl: 2022-08-08 -> 2025-03-20 (+ by-name move and maintainer update)
-Date: Mon, 09 Jun 2025 08:32:11 +0000
-Message-ID: <389211.c2955071650@nixpkgs.nixlore.dev>
-In-Reply-To: <389211@nixpkgs.nixlore.dev>
-References: <389211@nixpkgs.nixlore.dev>
+Subject: Re: nixos/virtualisation.oci-containers.containers: podman rootless not working
+Date: Mon, 09 Jun 2025 09:32:31 +0000
+Message-ID: <389088.c2955231279@nixpkgs.nixlore.dev>
+In-Reply-To: <389088@nixpkgs.nixlore.dev>
+References: <389088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389211#issuecomment-2955071650
-X-GitHub-Login: timschumi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/389088#issuecomment-2955231279
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm building this config with the lkl update now applied here https://github.com/pillowtrucker/computer-nixos/blob/master/configuration.nix#L341 The build with the flake.lock from that repo fails without the new lkl. I don't think the deps are dubious, they're just not transparent.
+Back to the original report: @rustikus I managed to get your reproducer to work (as in, I container is running and I could connect to Redis via `redis-cli`) by removing the `linger = true;`.
 
-Finally got around to testing, neither `github:pillowtrucker/computer-nixos/8e2e7eabf3643226904ac008ade1e37762738cc7#nixosConfigurations.JustinMohnsIPod.config.system.build.toplevel` (post-upgrade config) nor `github:pillowtrucker/computer-nixos/8d12375c2559bdb05f8300d81419d1e302c19a8d#nixosConfigurations.JustinMohnsIPod.config.system.build.toplevel` (pre-upgrade config) fail to build for me.
+The important thing to remember is that you __need__ `linger=true;` for containers with healthchecks and it must __not__ be set for containers with sdnotify=conmon. I could've sworn that there was a warning for this that might've caught this, will recheck later.
 
-However, the number of packages that needed to be rebuilt between those appears to be considerable, so (while not a blocker for this PR) I'll try to look into that.
+Yes, this means it's currently only possible to use conmon __xor__ healthy as sdnotify strategy per user and even though I dug quite deep into what podman is doing for unprivileged containers, I don't understand why that's the case I'm afraid.
+
+EDIT: OK, there's actually a warning printed out:
+
+```
+trace: evaluation warning: Podman container redis is configured as rootless (user redis)
+with `--sdnotify=conmon`, but lingering for this user is turned on.
+```
+
+I just missed it because I re-evaluated the VM with my fix applied (i.e. lingering off) 🙃 
+
+Anyways, fix should be clear now. Unless somebody finds out why lignering must be _off_ for conmon, there's not much else I can do I'm afraid.

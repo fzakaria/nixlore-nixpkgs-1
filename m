@@ -1,34 +1,24 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] element-{web-unwrapped,desktop}: 1.11.100 -> 1.11.102
-Date: Mon, 09 Jun 2025 14:32:49 +0000
-Message-ID: <410555.rc2135839802@nixpkgs.nixlore.dev>
-In-Reply-To: <410555.patch.84458a3fcd32@nixpkgs.nixlore.dev>
-References: <410555@nixpkgs.nixlore.dev> <410555.patch.84458a3fcd32@nixpkgs.nixlore.dev>
+Date: Mon, 09 Jun 2025 14:38:13 +0000
+Message-ID: <410555.c2955995379@nixpkgs.nixlore.dev>
+In-Reply-To: <410555@nixpkgs.nixlore.dev>
+References: <410555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410555#discussion_r2135839802
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410555#issuecomment-2955995379
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/el/element-desktop/package.nix b/pkgs/by-name/el/element-desktop/package.nix
-> @@ -60,13 +66,21 @@ stdenv.mkDerivation (
->      # this shouldn't be in the closure just for unused scripts.
->      dontPatchShebangs = true;
->  
-> +    configurePhase = ''
-> +      mkdir -p node_modules/
-> +      cp -r $offlineCache/node_modules/* node_modules/
-> +      substituteInPlace package.json --replace-fail "tsx " "node node_modules/tsx/dist/cli.mjs "
-> +    '';
+Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
 
-```suggestion
-    configurePhase = ''
-      runHook preConfigure
-      mkdir -p node_modules/
-      cp -r $offlineCache/node_modules/* node_modules/
-      substituteInPlace package.json --replace-fail "tsx " "node node_modules/tsx/dist/cli.mjs "
-      runHook postConfigure
-    '';
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-24.11
+git worktree add -d .worktree/backport-410555-to-release-24.11 origin/release-24.11
+cd .worktree/backport-410555-to-release-24.11
+git switch --create backport-410555-to-release-24.11
+git cherry-pick -x cb645ca716cca6e976b988c5949aae4c7fd80bf3 84458a3fcd32fe1119ee8899098938334fecd08e
 ```

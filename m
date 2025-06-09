@@ -1,27 +1,25 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] workflows/backport: cancel concurrent runs
-Date: Mon, 09 Jun 2025 11:51:40 +0000
-Message-ID: <414800.rc2135581168@nixpkgs.nixlore.dev>
-In-Reply-To: <414800.rc2135516893@nixpkgs.nixlore.dev>
-References: <414800@nixpkgs.nixlore.dev> <414800.rc2135516893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/gitea: fix using sendmail
+Date: Mon, 09 Jun 2025 12:00:26 +0000
+Message-ID: <414965.rc2135592132@nixpkgs.nixlore.dev>
+In-Reply-To: <414965.rc2135494217@nixpkgs.nixlore.dev>
+References: <414965@nixpkgs.nixlore.dev> <414965.rc2135494217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414800#discussion_r2135581168
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414965#discussion_r2135592132
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/backport.yml b/.github/workflows/backport.yml
-> @@ -9,6 +9,10 @@ on:
->    pull_request_target:
->      types: [closed, labeled]
->  
-> +concurrency:
-> +  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.head_ref || github.run_id }}
+> diff --git a/nixos/modules/services/misc/gitea.nix b/nixos/modules/services/misc/gitea.nix
+> @@ -947,7 +964,12 @@ in
+>        wantedBy = [ "timers.target" ];
+>        timerConfig.OnCalendar = cfg.dump.interval;
+>      };
+> +
+> +    services.postfix = mkIf cfg.mailerUseSendmail {
+> +      enable = true;
+> +    };
 
-The reason I still have it here is consistency, not because it would actually be needed (backport is only run on pull requests anyway). So when I introduced those groups, I used the same pattern anywhere in case anyone was going to copy&paste this to a workflow that would end up being run on push.
-
-But, I am changing the pattern to drop the `github.run_id` in all concurrency groups in #415006. That's because the relevant commit splits the `push` and `pull_request_target` events in different workflows.
-
-So yeah, this change will be done over there.
+No. There are other sendmail implementations than postfix, that users should be free to choose from.

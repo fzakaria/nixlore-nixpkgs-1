@@ -1,26 +1,27 @@
-From: "axelkar" <axelkar@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glight: init at 0.9.2
-Date: Sun, 08 Jun 2025 21:00:13 +0000
-Message-ID: <410800.c2954273886@nixpkgs.nixlore.dev>
-In-Reply-To: <410800@nixpkgs.nixlore.dev>
-References: <410800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/vmalert: support multiple instances
+Date: Mon, 09 Jun 2025 08:39:26 +0000
+Message-ID: <410856.rc2135299968@nixpkgs.nixlore.dev>
+In-Reply-To: <410856.rc2134661878@nixpkgs.nixlore.dev>
+References: <410856@nixpkgs.nixlore.dev> <410856.rc2134661878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410800#issuecomment-2954273886
-X-GitHub-Login: axelkar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410856#discussion_r2135299968
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That fixed the beatfinder errors. Can you release a new version so I can include a stable version into Nixpkgs?
+> diff --git a/nixos/modules/services/monitoring/vmalert.nix b/nixos/modules/services/monitoring/vmalert.nix
+> @@ -33,124 +33,171 @@ let
+> [...]
+> +
+> +                  "rule" = mkOption {
+> +                    type = with types; listOf path;
+> +                    description = ''
+> +                      Path to the files with alerting and/or recording rules.
+> +
+> +                      ::: {.note}
+> +                      Consider using the {option}`services.vmalert.rules` option as a convenient alternative for declaring rules
 
-I checked LDD for protobuf, and found 2 versions. I didn't notice this override for the ola package definition:
-
-https://github.com/NixOS/nixpkgs/blob/e9a3f3ca88e78d1bd2a3c4bb949463e5e293c16e/pkgs/top-level/all-packages.nix#L3930-L3932
-
-Side note: Is `olad` supposed to be terminated when glight shuts down?
-
-And you should be able to test this PR by [installing Nix](https://nix.dev/install-nix) and running the following:
-```console
-$ nix --experimental-features 'nix-command flakes' run github:axelkar/nixpkgs/glight\#glight
-```
+Fixed, thanks!

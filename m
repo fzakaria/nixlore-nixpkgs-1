@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] harper: 0.40.0 -> 0.41.0
-Date: Mon, 09 Jun 2025 15:30:22 +0000
-Message-ID: <415175.merged.1749483022@nixpkgs.nixlore.dev>
-In-Reply-To: <415175@nixpkgs.nixlore.dev>
-References: <415175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruby_3_4: 3.4.3 -> 3.4.4
+Date: Mon, 09 Jun 2025 15:33:58 +0000
+Message-ID: <415262.r2910456397@nixpkgs.nixlore.dev>
+In-Reply-To: <415262@nixpkgs.nixlore.dev>
+References: <415262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415175
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415262#pullrequestreview-2910456397
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e242da16c224e0b4f26c23deee9386944c31052e.
+Approved.
+
+Reviewed-by: applePrincess <applePrincess@users.noreply.github.com>

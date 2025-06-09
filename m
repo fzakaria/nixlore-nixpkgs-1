@@ -1,28 +1,37 @@
-From: "mksafavi" <mksafavi@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] turnon: 2.6.3 -> 2.7.4
-Date: Mon, 09 Jun 2025 14:37:02 +0000
-Message-ID: <412512.rc2135847291@nixpkgs.nixlore.dev>
-In-Reply-To: <412512.rc2135786758@nixpkgs.nixlore.dev>
-References: <412512@nixpkgs.nixlore.dev> <412512.rc2135786758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] helix: refactor, use nixpkgs tree-sitter grammars
+Date: Mon, 09 Jun 2025 14:42:46 +0000
+Message-ID: <412169.c2956008315@nixpkgs.nixlore.dev>
+In-Reply-To: <412169@nixpkgs.nixlore.dev>
+References: <412169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412512#discussion_r2135847291
-X-GitHub-Login: mksafavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412169#issuecomment-2956008315
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tu/turnon/package.nix b/pkgs/by-name/tu/turnon/package.nix
-> @@ -49,20 +51,18 @@ rustPlatform.buildRustPackage rec {
-> [...]
-> -  postInstall =
-> -    # The build.rs compiles the settings schema and writes the compiled file next to the .xml file.
-> -    # This copies the compiled file to a path that can be detected by gsettings-desktop-schemas
-> -    ''
-> -      mkdir -p "$out/share/glib-2.0/schemas"
-> -      cp "schemas/gschemas.compiled" "$out/share/glib-2.0/schemas"
-> -    '';
-> +  installPhase = ''
+For customization could either:
 
-I assumed because I replaced the whole `installPhase` they weren't necessary.
-Reading [this](https://github.com/jtojnar/nixpkgs-hammering/blob/6a4f88d82ab7d0a95cf21494896bce40f7a4ac22/explanations/missing-phase-hooks.md), it makes sense why they are needed.👍
+1. Define it as the function input
+
+```diff
+{
+  lib,
+  fetchFromGitHub,
+  rustPlatform,
+  git,
+  tree-sitter,
+  installShellFiles,
+  versionCheckHook,
+  nix-update-script,
++ grammars ? tree-sitter.withPlugins(_: tree-sitter.allGrammars)
+}:
+```
+Then it can be overridden with `pkgs.helix.override { grammars = [ ... ] }`
+
+
+Or define it with buildEnv in a similar way to Typst
+https://github.com/NixOS/nixpkgs/blob/28b5afc810233dbaccc1241dc023feb0ee0c4afe/pkgs/by-name/ty/typst/with-packages.nix
+But that would mean that the default would be no grammars, which I think is probably not a good default.

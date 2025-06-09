@@ -1,15 +1,49 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Anderssorby" <Anderssorby@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ci/check-cherry-picks: fix indent of truncation marker
-Date: Mon, 09 Jun 2025 11:24:29 +0000
-Message-ID: <415221.merged.1749468269@nixpkgs.nixlore.dev>
-In-Reply-To: <415221@nixpkgs.nixlore.dev>
-References: <415221@nixpkgs.nixlore.dev>
+Subject: Module Request: nixos/python3Packages.pennylane
+Date: Mon, 09 Jun 2025 11:24:54 +0000
+Message-ID: <415267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415221
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/415267
+X-GitHub-Login: Anderssorby
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 666f18cce6aa17723ad8b97907eefbf081f0c898.
+### Nixpkgs version
+
+- Unstable (25.11)
+
+### Describe the proposed module
+
+Package Request: Python3Packages.pennylane
+PennyLane is a library for programming Quantum Curcuits https://pennylane.ai/
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@mweinelt @natsukium
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this module does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+module+%28new%29%22) or in [NixOS Unstable](https://search.nixos.org/options?channel=unstable).
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+module+%28new%29%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/415267

@@ -1,50 +1,78 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lxdvdrip: drop
-Date: Mon, 09 Jun 2025 16:25:19 +0000
-Message-ID: <415361@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lxdvdrip: drop
+Date: Mon, 09 Jun 2025 16:25:20 +0000
+Message-ID: <415361.patch.c59e831ca579@nixpkgs.nixlore.dev>
+In-Reply-To: <415361@nixpkgs.nixlore.dev>
+References: <415361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415361
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415361/commits/c59e831ca579806ea3afdf71024f9ffc40c63dca
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Unmaintained upstream for 10+ years, fails to build with gcc 14.
-
-Tracking: #388196 #356812
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/lx/lxdvdrip/package.nix | 39 ----------------------------
+ pkgs/top-level/aliases.nix           |  1 +
+ 2 files changed, 1 insertion(+), 39 deletions(-)
+ delete mode 100644 pkgs/by-name/lx/lxdvdrip/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/415361
-base-commit: 0e6cba69ce544efbc2d958a7c5413459aa5045c3
+diff --git a/pkgs/by-name/lx/lxdvdrip/package.nix b/pkgs/by-name/lx/lxdvdrip/package.nix
+deleted file mode 100644
+index 600913966764..000000000000
+--- a/pkgs/by-name/lx/lxdvdrip/package.nix
++++ /dev/null
+@@ -1,39 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchurl,
+-  libdvdread,
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "lxdvdrip";
+-  version = "1.77";
+-
+-  src = fetchurl {
+-    url = "mirror://sourceforge/lxdvdrip/lxdvdrip-${version}.tgz";
+-    hash = "sha256-OzHrscftsCmJvSw7bb/Z2WDP322VCuQDY58dW2OqxB8=";
+-  };
+-
+-  postPatch = ''
+-    sed -i -e s,/usr/local,$out, -e s,/etc,$out/etc,g Makefile
+-    sed -i -e s,/usr/local,$out, mbuffer/Makefile
+-  '';
+-
+-  makeFlags = [
+-    "PREFIX=${placeholder "out"}"
+-  ];
+-
+-  preInstall = ''
+-    mkdir -p $out/man/man1 $out/bin $out/share $out/etc
+-  '';
+-
+-  buildInputs = [ libdvdread ];
+-
+-  meta = {
+-    broken = (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64);
+-    description = "Command line tool to make a copy from a video DVD for private use";
+-    homepage = "https://sourceforge.net/projects/lxdvdrip";
+-    license = lib.licenses.gpl2;
+-    platforms = lib.platforms.linux;
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 1d9d50ade96b..1aaf494fd037 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1166,6 +1166,7 @@ mapAliases {
+   lv_img_conv = throw "'lv_img_conv' has been removed from nixpkgs as it is broken"; # Added 2024-06-18
+   lxd = lib.warnOnInstantiate "lxd has been renamed to lxd-lts" lxd-lts; # Added 2024-04-01
+   lxd-unwrapped = lib.warnOnInstantiate "lxd-unwrapped has been renamed to lxd-unwrapped-lts" lxd-unwrapped-lts; # Added 2024-04-01
++  lxdvdrip = throw "'lxdvdrip' has been removed due to lack of upstream maintenance."; # Added 2025-06-09
+   lzma = throw "'lzma' has been renamed to/replaced by 'xz'"; # Converted to throw 2024-10-17
+   lzwolf = throw "'lzwolf' has been removed because it's no longer maintained upstream. Consider using 'ecwolf'"; # Added 2025-03-02
+ 

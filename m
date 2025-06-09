@@ -1,10 +1,12 @@
-From: "momeemt" <momeemt@users.noreply.github.com>
+From: "Mutsuha Asada" <me@momee.mt>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocamlPackages.mmap: 1.1.0 -> 1.2.0
-Date: Mon, 09 Jun 2025 04:34:14 +0000
-Message-ID: <415186@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlPackages.mmap: 1.1.0 -> 1.2.0
+Date: Mon, 09 Jun 2025 04:34:15 +0000
+Message-ID: <415186.patch.c2c291e76530@nixpkgs.nixlore.dev>
+In-Reply-To: <415186@nixpkgs.nixlore.dev>
+References: <415186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415186
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415186/commits/c2c291e765304eacf550c464eafde90b461b38cb
 X-GitHub-Login: momeemt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,38 +14,44 @@ Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/mirage/mmap/releases/tag/v1.2.0
 Diff: https://github.com/mirage/mmap/compare/v1.1.0...v1.2.0
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/ocaml-modules/mmap/default.nix | 15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/415186
-base-commit: 959c2b514adb7636685a0c029cbb1a6bb3850340
+diff --git a/pkgs/development/ocaml-modules/mmap/default.nix b/pkgs/development/ocaml-modules/mmap/default.nix
+index ea9740494ad7..7eb032aa3c59 100644
+--- a/pkgs/development/ocaml-modules/mmap/default.nix
++++ b/pkgs/development/ocaml-modules/mmap/default.nix
+@@ -2,22 +2,27 @@
+   lib,
+   buildDunePackage,
+   fetchurl,
++  bigarray-compat,
+ }:
+ 
+ buildDunePackage rec {
+   pname = "mmap";
+-  version = "1.1.0";
+-
+-  useDune2 = true;
++  version = "1.2.0";
+ 
+   src = fetchurl {
+-    url = "https://github.com/mirage/mmap/releases/download/v${version}/mmap-v${version}.tbz";
+-    sha256 = "0l6waidal2n8mkdn74avbslvc10sf49f5d889n838z03pra5chsc";
++    url = "https://github.com/mirage/mmap/releases/download/v${version}/mmap-${version}.tbz";
++    hash = "sha256-FgKoq8jiMvqUdxpS5UDleAtAwvJ2Lu5q+9koZQIRbds=";
+   };
+ 
++  propagatedBuildInputs = [ bigarray-compat ];
++
+   meta = {
+     homepage = "https://github.com/mirage/mmap";
+     description = "Function for mapping files in memory";
++    longDescription = ''
++      This project provides a Mmap.map_file functions for mapping files in memory.
++    '';
++    changelog = "https://raw.githubusercontent.com/mirage/mmap/refs/tags/v${version}/CHANGES.md";
+     license = lib.licenses.lgpl21;
+     maintainers = [ lib.maintainers.vbgl ];
+   };

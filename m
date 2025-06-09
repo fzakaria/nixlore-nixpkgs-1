@@ -1,17 +1,24 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/weechat: non-default `root` fails because no HOME for screen
-Date: Sat, 07 Jun 2025 10:41:52 +0000
-Message-ID: <390443.c2952335594@nixpkgs.nixlore.dev>
-In-Reply-To: <390443@nixpkgs.nixlore.dev>
-References: <390443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python314: 3.14.0a5 -> 3.14.0a6
+Date: Mon, 09 Jun 2025 15:41:30 +0000
+Message-ID: <390161.c2956171791@nixpkgs.nixlore.dev>
+In-Reply-To: <390161@nixpkgs.nixlore.dev>
+References: <390161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/390443#issuecomment-2952335594
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390161#issuecomment-2956171791
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
 
-https://discourse.nixos.org/t/weechat-is-broken-after-upgrade-to-25-05/65305/3
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-24.11
+git worktree add -d .worktree/backport-390161-to-release-24.11 origin/release-24.11
+cd .worktree/backport-390161-to-release-24.11
+git switch --create backport-390161-to-release-24.11
+git cherry-pick -x 684efdc40c524c4d4a7aaff59b3b014575253f7e
+```

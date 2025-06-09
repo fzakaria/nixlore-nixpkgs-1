@@ -1,76 +1,63 @@
 From: "noiioiu" <noiioiu@cocaine.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] tkgl: init at 1.2.1-unstable-2025-06-01 Co-authored-by: Alex Epelde <alex@epelde.net>
-Date: Mon, 09 Jun 2025 04:26:54 +0000
-Message-ID: <415184.patch.0fa084b39071@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.tkinter-gl: use tkgl
+Date: Mon, 09 Jun 2025 04:26:55 +0000
+Message-ID: <415184.patch.89530810e6de@nixpkgs.nixlore.dev>
 In-Reply-To: <415184@nixpkgs.nixlore.dev>
 References: <415184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415184/commits/0fa084b3907157a0d8ff52b496257e4ef5c4d504
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415184/commits/89530810e6de191e8937a43c17b2087e7aab22ec
 X-GitHub-Login: noiioiu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/tk/tkgl/package.nix | 51 ++++++++++++++++++++++++++++++++
- 1 file changed, 51 insertions(+)
- create mode 100644 pkgs/by-name/tk/tkgl/package.nix
+ .../python-modules/tkinter-gl/default.nix     | 20 +++++++++++++++++++
+ 1 file changed, 20 insertions(+)
 
-diff --git a/pkgs/by-name/tk/tkgl/package.nix b/pkgs/by-name/tk/tkgl/package.nix
-new file mode 100644
-index 000000000000..ba5497bf588e
---- /dev/null
-+++ b/pkgs/by-name/tk/tkgl/package.nix
-@@ -0,0 +1,51 @@
-+{
-+  lib,
-+  stdenv,
-+  tcl,
-+  fetchFromGitHub,
-+  autoreconfHook,
-+  tk,
-+  libGL,
-+}:
-+
-+tcl.mkTclDerivation {
-+  pname = "tkgl";
-+  version = "1.2.1-unstable-2025-06-01";
-+
-+  src = fetchFromGitHub {
-+    owner = "3-manifolds";
-+    repo = "TkGL";
-+    rev = "45bf16e6c28a070c70fc9a0eb8c47a0b6ff8a2e3";
-+    hash = "sha256-AA5LZGhMTWmTZqI/wtycUYLsUe9BwO3voGMS7vGlCM0=";
-+  };
-+
-+  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
-+    substituteInPlace configure.ac \
-+      --replace-fail "-arch x86_64 -arch arm64" ""
+diff --git a/pkgs/development/python-modules/tkinter-gl/default.nix b/pkgs/development/python-modules/tkinter-gl/default.nix
+index d10c824380ee..a39a6d940d4d 100644
+--- a/pkgs/development/python-modules/tkinter-gl/default.nix
++++ b/pkgs/development/python-modules/tkinter-gl/default.nix
+@@ -1,9 +1,11 @@
+ {
+   lib,
++  python,
+   buildPythonPackage,
+   fetchFromGitHub,
+   setuptools-scm,
+   tkinter,
++  tkgl,
+ }:
+ 
+ buildPythonPackage rec {
+@@ -18,10 +20,28 @@ buildPythonPackage rec {
+     hash = "sha256-ObI8EEQ7mAOAuV6f+Ld4HH0xkFzqiAZqHDvzjwPA/wM";
+   };
+ 
++  postPatch = ''
++    # Remove compiled TkGL, we compile it ourselves
++    rm -r src/tkinter_gl/tk
++    # Platform-specific directories are only necessary when using compiled TkGL
++    substituteInPlace src/tkinter_gl/__init__.py \
++      --replace-fail "pkg_dir = os.path.join(__path__[0], 'tk', sys.platform,)" \
++                     "pkg_dir = os.path.join(__path__[0], 'tk')"
 +  '';
 +
-+  configureFlags = [
-+    "--with-tk=${lib.getLib tk}/lib"
-+    "--with-tkinclude=${lib.getDev tk}/include"
-+  ];
+   build-system = [ setuptools-scm ];
+ 
+   dependencies = [ tkinter ];
+ 
++  postInstall =
++    let
++      pkgDir = "$out/${python.sitePackages}/tkinter_gl/tk";
++    in
++    ''
++      mkdir -p ${pkgDir}
++      ln -s ${tkgl}/lib/Tkgl* ${pkgDir}
++    '';
 +
-+  installTargets = [
-+    "install-lib-binaries"
-+  ];
-+
-+  nativeBuildInputs = [
-+    autoreconfHook
-+  ];
-+
-+  buildInputs = [
-+    tk
-+    libGL
-+  ];
-+
-+  meta = {
-+    description = "OpenGL drawing surface for Tk 8 and 9";
-+    homepage = "https://github.com/3-manifolds/TkGL";
-+    license = lib.licenses.tcltk;
-+    maintainers = with lib.maintainers; [ noiioiu ];
-+  };
-+}
+   pythonImportsCheck = [ "tkinter_gl" ];
+ 
+   meta = {

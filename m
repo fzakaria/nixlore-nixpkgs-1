@@ -1,115 +1,94 @@
-From: "Victor Engmark" <victor@engmark.name>
+From: "aleksana" <me@aleksana.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libipuz: 0.4.5 -> 0.5.2
-Date: Mon, 09 Jun 2025 18:34:26 +0000
-Message-ID: <415376.patch.f7e486a6ca16@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] crosswords: 0.3.12 -> 0.3.15
+Date: Mon, 09 Jun 2025 18:34:27 +0000
+Message-ID: <415376.patch.636a92342bdf@nixpkgs.nixlore.dev>
 In-Reply-To: <415376@nixpkgs.nixlore.dev>
 References: <415376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415376/commits/f7e486a6ca16b7f4fede9753b1b19ff6557e61f5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415376/commits/636a92342bdff6f21ef26cbdaaf4057c5b8a24d4
 X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Requires upgrading libipuz 0.4.5 → 0.5.2.
-
-Also:
-
-- fix libipuz license
-- enable auto-update
-- add myself as maintainer
-
 Co-authored-by: Victor Engmark <victor@engmark.name>
 ---
- pkgs/by-name/li/libipuz/package.nix | 51 ++++++++++++++++++++++-------
- 1 file changed, 39 insertions(+), 12 deletions(-)
+ pkgs/by-name/cr/crosswords/package.nix | 28 +++++++++++++++++---------
+ 1 file changed, 18 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/by-name/li/libipuz/package.nix b/pkgs/by-name/li/libipuz/package.nix
-index f1c62f408693..4648496425a4 100644
---- a/pkgs/by-name/li/libipuz/package.nix
-+++ b/pkgs/by-name/li/libipuz/package.nix
-@@ -1,31 +1,50 @@
+diff --git a/pkgs/by-name/cr/crosswords/package.nix b/pkgs/by-name/cr/crosswords/package.nix
+index e1d6b54bfc4e..f2aa015e19f6 100644
+--- a/pkgs/by-name/cr/crosswords/package.nix
++++ b/pkgs/by-name/cr/crosswords/package.nix
+@@ -1,52 +1,60 @@
  {
    lib,
    stdenv,
-+  cargo,
++  desktop-file-utils,
    fetchFromGitLab,
-+  gi-docgen,
-+  glib,
-+  gobject-introspection,
++  isocodes,
 +  json-glib,
++  libadwaita,
++  libipuz,
    meson,
    ninja,
 +  nix-update-script,
    pkg-config,
--  glib,
++  shared-mime-info,
+   wrapGAppsHook4,
+-  desktop-file-utils,
+-  libadwaita,
+-  isocodes,
 -  json-glib,
-+  rustPlatform,
+-  libipuz,
  }:
--
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "libipuz";
--  version = "0.4.5";
-+  version = "0.5.2";
+ 
+ stdenv.mkDerivation rec {
+   pname = "crosswords";
+-  version = "0.3.12";
++  version = "0.3.15";
  
    src = fetchFromGitLab {
      domain = "gitlab.gnome.org";
      owner = "jrb";
-     repo = "libipuz";
--    rev = version;
--    hash = "sha256-psC2cFqSTlToCtCxwosXyJbmX/96AEI0xqzXtlc/HQE=";
-+    rev = finalAttrs.version;
-+    hash = "sha256-8bFMtqRD90SF9uT39Wkjf0eUef+0HgyrqY+DFA/xutI=";
-+  };
-+
-+  cargoRoot = "libipuz/rust";
-+  cargoDeps = rustPlatform.fetchCargoVendor {
-+    inherit (finalAttrs)
-+      pname
-+      src
-+      version
-+      cargoRoot
-+      ;
-+    hash = "sha256-Aw/caE5Z5JxoKLEr2Dr2wq6cyFleNNwtKM1yXM8ZWmU=";
+     repo = "crosswords";
+     rev = version;
+-    hash = "sha256-3RL2LJdIHmDAjXaxqsE0n5UQMsuBJWEMoyAEoSBemR0=";
++    hash = "sha256-KcHcTjPoQNA5TBXnKgudjBTV/0JbeVMJ09XVAL7SizI=";
    };
  
    nativeBuildInputs = [
-+    cargo
-+    gi-docgen
-+    glib
-+    gobject-introspection
++    desktop-file-utils
      meson
      ninja
      pkg-config
--    glib
-+    rustPlatform.cargoSetupHook
++    shared-mime-info
+     wrapGAppsHook4
+-    desktop-file-utils
    ];
  
    buildInputs = [
-@@ -33,12 +52,20 @@ stdenv.mkDerivation rec {
+-    libadwaita
+     isocodes
      json-glib
++    libadwaita
+     libipuz
    ];
  
 +  passthru.updateScript = nix-update-script { };
 +
    meta = {
-     description = "Library for parsing .ipuz puzzle files";
-     homepage = "https://gitlab.gnome.org/jrb/libipuz";
--    changelog = "https://gitlab.gnome.org/jrb/libipuz/-/blob/${version}/NEWS.md?ref_type=tags";
--    license = lib.licenses.lgpl21Plus;
+     description = "Crossword player and editor for GNOME";
+     homepage = "https://gitlab.gnome.org/jrb/crosswords";
+     changelog = "https://gitlab.gnome.org/jrb/crosswords/-/blob/${version}/NEWS.md?ref_type=tags";
+     license = lib.licenses.gpl3Plus;
+     mainProgram = "crosswords";
 -    maintainers = with lib.maintainers; [ aleksana ];
-+    changelog = "https://gitlab.gnome.org/jrb/libipuz/-/blob/${finalAttrs.version}/NEWS.md?ref_type=tags";
-+    license = with lib.licenses; [
-+      lgpl21Plus
-+      mit
-+    ];
 +    maintainers = with lib.maintainers; [
 +      aleksana
 +      l0b0
 +    ];
      platforms = lib.platforms.unix;
    };
--}
-+})
+ }

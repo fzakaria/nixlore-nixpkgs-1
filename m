@@ -1,15 +1,21 @@
-From: "yzx9" <yzx9@users.noreply.github.com>
+From: "provokateurin" <provokateurin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.warp-lang: init at 1.7.2.post1
-Date: Mon, 09 Jun 2025 13:10:22 +0000
-Message-ID: <412838.c2955752330@nixpkgs.nixlore.dev>
-In-Reply-To: <412838@nixpkgs.nixlore.dev>
-References: <412838@nixpkgs.nixlore.dev>
+Subject: Re: nixos/nextcloud: nextcloud-occ no longer works with envvars
+Date: Mon, 09 Jun 2025 14:40:32 +0000
+Message-ID: <412675.c2956001998@nixpkgs.nixlore.dev>
+In-Reply-To: <412675@nixpkgs.nixlore.dev>
+References: <412675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412838#issuecomment-2955752330
-X-GitHub-Login: yzx9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/412675#issuecomment-2956001998
+X-GitHub-Login: provokateurin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, sorry. I didn’t realize that adding the cuda label would automatically add it to the project.
+> Luckily there doesn't seem to be many cases of envvars in occ command
+
+Unfortunately this is not true, as any system (config.php) option can be set through env vars with `NC_` prefix: https://github.com/nextcloud/server/blob/f25d66008b7af7291b78521708f76bc9da6f2365/lib/private/Config.php#L249-L258
+
+> On top of that, I'm not a big fan of that approach anyways
+
+I fully agree. It should also be possible to pipe the password to the occ command (and I suppose this will work in any place where a value is taken from stdin or env).

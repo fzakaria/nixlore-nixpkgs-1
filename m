@@ -1,50 +1,45 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] masterpdfeditor: 5.9.86 -> 5.9.89
-Date: Mon, 09 Jun 2025 00:07:53 +0000
-Message-ID: <415143@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] masterpdfeditor: add update script
+Date: Mon, 09 Jun 2025 00:07:54 +0000
+Message-ID: <415143.patch.2c4021e51614@nixpkgs.nixlore.dev>
+In-Reply-To: <415143@nixpkgs.nixlore.dev>
+References: <415143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415143
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415143/commits/2c4021e516141fb8f3d3332be282a0ab7a2348b0
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-close #385737
-
-In the new ARM64 version, masterpdfeditor5.desktop no longer exists and needs to be replaced with usr/share/applications/net.code-industry.masterpdfeditor5.desktop.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ma/masterpdfeditor/package.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/415143
-base-commit: afbf01c3eb6172053f9610b1cc15e6f1630b63e1
+diff --git a/pkgs/by-name/ma/masterpdfeditor/package.nix b/pkgs/by-name/ma/masterpdfeditor/package.nix
+index 878352ee473c..abb6f029c140 100644
+--- a/pkgs/by-name/ma/masterpdfeditor/package.nix
++++ b/pkgs/by-name/ma/masterpdfeditor/package.nix
+@@ -7,6 +7,9 @@
+   lib,
+   libsForQt5,
+   pkcs11helper,
++  common-updater-scripts,
++  nix-update,
++  writeShellScript,
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -69,6 +72,12 @@ stdenv.mkDerivation rec {
+     patchelf $out/opt/masterpdfeditor/masterpdfeditor5 --add-needed libsmime3.so
+   '';
+ 
++  passthru.updateScript = writeShellScript "update-masterpdfeditor" ''
++    latestVersion=$(curl -s https://code-industry.net/downloads/ | grep -A1 "fa-linux" | grep -oP 'Version\s+\K[\d.]+' | head -n 1)
++    ${lib.getExe nix-update} masterpdfeditor --version $latestVersion --system x86_64-linux
++    ${lib.getExe' common-updater-scripts "update-source-version"} masterpdfeditor $latestVersion --system=aarch64-linux --ignore-same-version
++  '';
++
+   meta = {
+     description = "Master PDF Editor";
+     homepage = "https://code-industry.net/free-pdf-editor/";

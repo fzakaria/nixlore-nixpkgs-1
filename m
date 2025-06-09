@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.adblock2privoxy: unbreak
-Date: Mon, 09 Jun 2025 18:22:19 +0000
-Message-ID: <415307.merged.1749493339@nixpkgs.nixlore.dev>
-In-Reply-To: <415307@nixpkgs.nixlore.dev>
-References: <415307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Drop texinfo6_7 & texinfo6_5
+Date: Mon, 09 Jun 2025 18:28:30 +0000
+Message-ID: <415152.c2956600180@nixpkgs.nixlore.dev>
+In-Reply-To: <415152@nixpkgs.nixlore.dev>
+References: <415152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415307
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415152#issuecomment-2956600180
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as 9bd652c4305d1f6b6b59451036fd0a44a13f78d5.
+> mozart2
+
+Fails at Hydra

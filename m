@@ -1,47 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "XhuyZ" <XhuyZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] telepresence2: 2.22.4 -> 2.22.6
-Date: Mon, 09 Jun 2025 00:30:51 +0000
-Message-ID: <415145.patch.5ccca8674f04@nixpkgs.nixlore.dev>
-In-Reply-To: <415145@nixpkgs.nixlore.dev>
-References: <415145@nixpkgs.nixlore.dev>
+Subject: NEW PACKAGE REQUEST : vimPlugins.solarized-osaka-nvim
+Date: Mon, 09 Jun 2025 00:31:16 +0000
+Message-ID: <415146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415145/commits/5ccca8674f04d6bf8826fd7bb492571ffedd215a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/415146
+X-GitHub-Login: XhuyZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/te/telepresence2/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/te/telepresence2/package.nix b/pkgs/by-name/te/telepresence2/package.nix
-index 07514f4687a3..daaddfc0690c 100644
---- a/pkgs/by-name/te/telepresence2/package.nix
-+++ b/pkgs/by-name/te/telepresence2/package.nix
-@@ -31,13 +31,13 @@ let
- in
- buildGoModule rec {
-   pname = "telepresence2";
--  version = "2.22.4";
-+  version = "2.22.6";
- 
-   src = fetchFromGitHub {
-     owner = "telepresenceio";
-     repo = "telepresence";
-     rev = "v${version}";
--    hash = "sha256-ECuu6uMsY5vZVrMJknnd5IH0BZ2yVBTKIIC/Q8RARs8=";
-+    hash = "sha256-YM6+vXPnkI02VwKOxzk1etpGskTjyzRmy3ro3/XXMhA=";
-   };
- 
-   propagatedBuildInputs = [
-@@ -51,7 +51,7 @@ buildGoModule rec {
-     export CGO_ENABLED=0
-   '';
- 
--  vendorHash = "sha256-+l+Dtyq+9u+Lc6yF++KnX2DixVVfPX+oFUn3lq6B/1U=";
-+  vendorHash = "sha256-tP6SepFccR35vIM6mbmyb7QumpJM34gX5DAQazTQjkM=";
- 
-   ldflags = [
-     "-s"
+- Stable (25.05)
+
+### Describe the proposed module
+
+This is the colorscheme for neovim that i regularly use , it would be great to add it to nixpkgs for my  [Nixvim](https://github.com/nix-community/nixvim) configuration.
+Here are the official repository : [solarized-osaka.nvim](https://github.com/craftzdog/solarized-osaka.nvim)
+
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this module does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+module+%28new%29%22) or in [NixOS Unstable](https://search.nixos.org/options?channel=unstable).
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+module+%28new%29%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/415146

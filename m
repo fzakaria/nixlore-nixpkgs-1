@@ -1,27 +1,24 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] turnon: 2.6.3 -> 2.7.4
-Date: Mon, 09 Jun 2025 14:02:56 +0000
-Message-ID: <412512.rc2135786076@nixpkgs.nixlore.dev>
-In-Reply-To: <412512.patch.b2883552a7dc@nixpkgs.nixlore.dev>
-References: <412512@nixpkgs.nixlore.dev> <412512.patch.b2883552a7dc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] style50: init at 2.10.4
+Date: Mon, 09 Jun 2025 14:03:19 +0000
+Message-ID: <412428.rc2135786726@nixpkgs.nixlore.dev>
+In-Reply-To: <412428.rc2135725671@nixpkgs.nixlore.dev>
+References: <412428@nixpkgs.nixlore.dev> <412428.rc2135725671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412512#discussion_r2135786076
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412428#discussion_r2135786726
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tu/turnon/package.nix b/pkgs/by-name/tu/turnon/package.nix
-> @@ -49,20 +51,18 @@ rustPlatform.buildRustPackage rec {
-> [...]
-> -    ''
-> -      mkdir -p "$out/share/glib-2.0/schemas"
-> -      cp "schemas/gschemas.compiled" "$out/share/glib-2.0/schemas"
-> -    '';
-> +  installPhase = ''
-> +    substituteInPlace Makefile --replace-fail "target/release/turnon" "target/${stdenv.hostPlatform.rust.rustcTarget}/release/turnon"
-> +    make DESTPREFIX=$out install
-> +    cp "schemas/gschemas.compiled" "$out/share/glib-2.0/schemas"
+> diff --git a/pkgs/by-name/st/style50/package.nix b/pkgs/by-name/st/style50/package.nix
+> @@ -0,0 +1,62 @@
+> +{
+> +  lib,
+> +  python3Packages,
+> +  fetchFromGitHub,
+> +  libclang,
+> +  icdiff,
 
-This in `postInstall`
+a python package does not exist for it in nixpkgs

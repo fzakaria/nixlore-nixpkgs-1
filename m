@@ -1,40 +1,33 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.publicsuffixlist: 1.0.2.20250606 -> 1.0.2.20250608
-Date: Mon, 09 Jun 2025 07:54:54 +0000
-Message-ID: <415226.patch.10e64889dbc2@nixpkgs.nixlore.dev>
-In-Reply-To: <415226@nixpkgs.nixlore.dev>
-References: <415226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.msgraph-sdk: 1.31.0 -> 1.32.0
+Date: Mon, 09 Jun 2025 07:57:41 +0000
+Message-ID: <415215.c2954992963@nixpkgs.nixlore.dev>
+In-Reply-To: <415215@nixpkgs.nixlore.dev>
+References: <415215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415226/commits/10e64889dbc24b9ed7781f817db9b6791d82d4bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415215#issuecomment-2954992963
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/ko-zu/psl/blob/v1.0.2.20250608-gha/CHANGES.md
----
- pkgs/development/python-modules/publicsuffixlist/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/publicsuffixlist/default.nix b/pkgs/development/python-modules/publicsuffixlist/default.nix
-index cec383469045..9958b7ee901e 100644
---- a/pkgs/development/python-modules/publicsuffixlist/default.nix
-+++ b/pkgs/development/python-modules/publicsuffixlist/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage rec {
-   pname = "publicsuffixlist";
--  version = "1.0.2.20250606";
-+  version = "1.0.2.20250608";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-N4Lp8bRrD18DvSyg0Ye9wV/T1w2prNjHEdVDSq0wJoM=";
-+    hash = "sha256-C4RywYvx5bNuor4agXBN6XpoLkxHJGMAuBocZ9FcGYM=";
-   };
- 
-   build-system = [ setuptools ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 415215`
+Commit: `a3a37cfbbdb4aaad45029a7b2f86c593b4279d13`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- authentik
+- prowler
+- prowler.dist
+- python312Packages.msgraph-sdk
+- python312Packages.msgraph-sdk.dist
+- python313Packages.msgraph-sdk
+- python313Packages.msgraph-sdk.dist

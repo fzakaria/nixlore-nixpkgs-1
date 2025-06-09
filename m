@@ -1,38 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] narsil: 1.4.0-50-g6cd6ce985 -> 1.4.0-61-gb724a9e67
-Date: Mon, 09 Jun 2025 16:16:27 +0000
-Message-ID: <415354.patch.704fecce985b@nixpkgs.nixlore.dev>
-In-Reply-To: <415354@nixpkgs.nixlore.dev>
-References: <415354@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/2]_[Backport_release-25.05]_radicle-node:_1.1_?= =?utf-8?q?=E2=86=92_1.2?=
+Date: Mon, 09 Jun 2025 16:18:52 +0000
+Message-ID: <415355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415354/commits/704fecce985b877a852d02f1560a32c82fab5a29
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415355
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/na/narsil/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #413302.
 
-diff --git a/pkgs/by-name/na/narsil/package.nix b/pkgs/by-name/na/narsil/package.nix
-index 7041e75064fa..70e4a30afb66 100644
---- a/pkgs/by-name/na/narsil/package.nix
-+++ b/pkgs/by-name/na/narsil/package.nix
-@@ -14,13 +14,13 @@
- }:
- stdenv.mkDerivation rec {
-   pname = "narsil";
--  version = "1.4.0-50-g6cd6ce985";
-+  version = "1.4.0-61-gb724a9e67";
- 
-   src = fetchFromGitHub {
-     owner = "NickMcConnell";
-     repo = "NarSil";
-     tag = version;
--    hash = "sha256-6JrlhDZRzDrYs8iBzWeKLT+DYaWPiWYpPHA1VBkdOkM=";
-+    hash = "sha256-fRGSlgtbjDyhbEJEMG8eTMCxeIbA/tBO+MplCXTgWm8=";
-   };
- 
-   passthru.updateScript = nix-update-script { };
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/415355
+base-commit: 582096b3c79b07bf6c77554b718f9e217407fd2a

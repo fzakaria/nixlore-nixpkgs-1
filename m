@@ -1,27 +1,27 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "Infinidoge" <Infinidoge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fosrl-pangolin: init at 1.2.0
-Date: Mon, 09 Jun 2025 22:01:21 +0000
-Message-ID: <414976.c2957134705@nixpkgs.nixlore.dev>
-In-Reply-To: <414976@nixpkgs.nixlore.dev>
-References: <414976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] seppo: init at 0-unstable-2025-06-03
+Date: Mon, 09 Jun 2025 22:06:15 +0000
+Message-ID: <414848.rc2136577274@nixpkgs.nixlore.dev>
+In-Reply-To: <414848.rc2136562921@nixpkgs.nixlore.dev>
+References: <414848@nixpkgs.nixlore.dev> <414848.rc2136562921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414976#issuecomment-2957134705
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414848#discussion_r2136577274
+X-GitHub-Login: Infinidoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/se/seppo/package.nix b/pkgs/by-name/se/seppo/package.nix
+> @@ -0,0 +1,68 @@
+> [...]
+> +    x509
+> +    xmlm
+> +  ];
+> +
+> +  meta = {
+> +    homepage = "https://seppo.mro.name";
+> +    description = "Personal Social Web";
+> +    license = lib.licenses.gpl3;
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 414976`
-Commit: `5182ed34327277cc86fc09b701d763e832d99253`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- fosrl-pangolin
+`gpl3Plus`, apparently

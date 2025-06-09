@@ -1,17 +1,17 @@
-From: "ericdallo" <ericdallo@users.noreply.github.com>
+From: "starius" <starius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clojure-lsp: 2025.03.27-20.21.36 -> 2025.06.06-19.04.49
-Date: Mon, 09 Jun 2025 19:31:18 +0000
-Message-ID: <415245.r2911108259@nixpkgs.nixlore.dev>
-In-Reply-To: <415245@nixpkgs.nixlore.dev>
-References: <415245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sideswap: init at 1.8.0
+Date: Mon, 09 Jun 2025 19:32:31 +0000
+Message-ID: <415100.rc2136355320@nixpkgs.nixlore.dev>
+In-Reply-To: <415100.rc2136312370@nixpkgs.nixlore.dev>
+References: <415100@nixpkgs.nixlore.dev> <415100.rc2136312370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415245#pullrequestreview-2911108259
-X-GitHub-Login: ericdallo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415100#discussion_r2136355320
+X-GitHub-Login: starius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/compilers/flutter/patches/do-not-read-os-release.patch b/pkgs/development/compilers/flutter/patches/do-not-read-os-release.patch
 
-Reviewed-by: ericdallo <ericdallo@users.noreply.github.com>
+Opened https://github.com/NixOS/nixpkgs/pull/415392 to fix this flutter error.

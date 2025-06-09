@@ -1,31 +1,46 @@
 From: "Audrey Dutcher" <audrey@rhelmot.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] fakeroot: only include libcap on linux
-Date: Mon, 09 Jun 2025 02:45:19 +0000
-Message-ID: <415174.patch.344411f02ca9@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] freebsd.filterSource: don't build rsync with tests
+Date: Mon, 09 Jun 2025 02:45:20 +0000
+Message-ID: <415174.patch.a2f45eecc132@nixpkgs.nixlore.dev>
 In-Reply-To: <415174@nixpkgs.nixlore.dev>
 References: <415174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415174/commits/344411f02ca9fd13162c5d14858de467ed6c6d0b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415174/commits/a2f45eecc1321263707bb62ca6d781d6794f1c3c
 X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fa/fakeroot/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../bsd/freebsd/pkgs/filterSource.nix           | 17 +++++++++++------
+ 1 file changed, 11 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/fa/fakeroot/package.nix b/pkgs/by-name/fa/fakeroot/package.nix
-index 414880911221..a7fbca8e3305 100644
---- a/pkgs/by-name/fa/fakeroot/package.nix
-+++ b/pkgs/by-name/fa/fakeroot/package.nix
-@@ -41,7 +41,7 @@ stdenv.mkDerivation (finalAttrs: {
-     autoreconfHook
-     po4a
-   ];
--  buildInputs = lib.optional (!stdenv.hostPlatform.isDarwin) libcap;
-+  buildInputs = lib.optional stdenv.hostPlatform.isLinux libcap;
- 
-   postUnpack = ''
-     sed -i \
+diff --git a/pkgs/os-specific/bsd/freebsd/pkgs/filterSource.nix b/pkgs/os-specific/bsd/freebsd/pkgs/filterSource.nix
+index 09674056d9cd..80dad06be8f8 100644
+--- a/pkgs/os-specific/bsd/freebsd/pkgs/filterSource.nix
++++ b/pkgs/os-specific/bsd/freebsd/pkgs/filterSource.nix
+@@ -21,12 +21,17 @@ in
+ runCommand "${pname}-filtered-src"
+   {
+     nativeBuildInputs = [
+-      (pkgsBuildBuild.rsync.override {
+-        enableZstd = false;
+-        enableXXHash = false;
+-        enableOpenSSL = false;
+-        enableLZ4 = false;
+-      })
++      (
++        (pkgsBuildBuild.rsync.override {
++          enableZstd = false;
++          enableXXHash = false;
++          enableOpenSSL = false;
++          enableLZ4 = false;
++        }).overrideAttrs
++        {
++          doCheck = false;
++        }
++      )
+     ];
+   }
+   ''

@@ -1,54 +1,157 @@
-From: "ruuda" <ruuda@users.noreply.github.com>
+From: "Ruud van Asseldonk" <dev@veniogames.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] squashfsTools: 4.6.1 -> 4.7.2
-Date: Mon, 09 Jun 2025 12:45:22 +0000
-Message-ID: <415303@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] squashfsTools: 4.6.1 -> 4.7
+Date: Mon, 09 Jun 2025 12:45:23 +0000
+Message-ID: <415303.patch.164994da8300@nixpkgs.nixlore.dev>
+In-Reply-To: <415303@nixpkgs.nixlore.dev>
+References: <415303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415303
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415303/commits/164994da8300855e0006f28a826c6e441ef32acb
 X-GitHub-Login: ruuda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream releases:
-
-* https://github.com/plougher/squashfs-tools/releases/tag/4.7
-* https://github.com/plougher/squashfs-tools/releases/tag/4.7.1
-* https://github.com/plougher/squashfs-tools/releases/tag/4.7.2
-
-The 4k alignment patch has conflicts (mostly due to the rewritten help system). I can rebase it, but I need to make some time for it, maybe at this point it’s better to drop it and update sooner rather than to delay the update. If anybody who depends on it wants to have a shot at it, I'm happy to restore the patch. Is this something that should go in the release notes?
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The 4k alignment patch has severe conflicts, and at this time I don't
+want to spend the time rebasing it. If anybody who depends on it wants
+to have a shot at it, I'm happy to restore it.
 ---
+ pkgs/by-name/sq/squashfsTools/4k-align.patch | 100 -------------------
+ pkgs/by-name/sq/squashfsTools/package.nix    |  10 +-
+ 2 files changed, 2 insertions(+), 108 deletions(-)
+ delete mode 100644 pkgs/by-name/sq/squashfsTools/4k-align.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/415303
-base-commit: c3fc1fe6d8765d99c8614c6f82d611dc56b9ae37
+diff --git a/pkgs/by-name/sq/squashfsTools/4k-align.patch b/pkgs/by-name/sq/squashfsTools/4k-align.patch
+deleted file mode 100644
+index bbb4d99329a7..000000000000
+--- a/pkgs/by-name/sq/squashfsTools/4k-align.patch
++++ /dev/null
+@@ -1,100 +0,0 @@
+-This patch is an old patch; see below for the original message body. The patch
+-has been updated several times to be compatible with new releases.
+-
+- * To apply to squashfs 4.4, commit 52eb4c279cd283ed9802dd1ceb686560b22ffb67.
+- * To apply to squashfs 4.5, commit 0496d7c3de3e09da37ba492081c86159806ebb07.
+- * To apply to squashfs 4.6, commit f7623b3d9953a1190fec181708c9489ef3522b9f.
+-
+-From af8a6dca694ddd38d8a775a2b5f9a24fe2d10153 Mon Sep 17 00:00:00 2001
+-From: Amin Hassani <ahassani@google.com>
+-Date: Thu, 15 Dec 2016 10:43:15 -0800
+-Subject: [PATCH] mksquashfs 4K aligns the files inside the squashfs image
+-
+-Files inside a squashfs image are not necessarily 4k (4096)
+-aligned. This patch starts each file in a 4k aligned address and pads
+-zero to the end of the file until it reaches the next 4k aligned
+-address. This will not change the size of the compressed
+-blocks (especially the last one) and hence it will not change how the
+-files are being loaded in kernel or unsquashfs. However on average this
+-increases the size of the squashfs image which can be calculated by the
+-following formula:
+-
+-increased_size = (number_of_unfragmented_files_in_image + number of fragments) * 2048
+-
+-The 4k alignment can be enabled by flag '-4k-align'
+----
+- squashfs-tools/mksquashfs.c | 16 ++++++++++++++++
+- 1 file changed, 16 insertions(+)
+-
+-diff --git a/squashfs-tools/mksquashfs.c b/squashfs-tools/mksquashfs.c
+-index 3429aac..db164c2 100644
+---- a/squashfs-tools/mksquashfs.c
+-+++ b/squashfs-tools/mksquashfs.c
+-@@ -82,6 +82,8 @@ int noI = FALSE;
+- int noId = FALSE;
+- int noD = FALSE;
+- int noX = FALSE;
+-+int do_4k_align = FALSE;
+-+#define ALIGN_UP(bytes, size) (bytes = (bytes + size - 1) & ~(size - 1))
+- 
+- /* block size used to build filesystem */
+- int block_size = SQUASHFS_FILE_SIZE;
+-@@ -1624,6 +1626,9 @@ static void unlock_fragments()
+- 	 * queue at this time.
+- 	 */
+- 	while(!queue_empty(locked_fragment)) {
+-+		// 4k align the start of remaining queued fragments.
+-+		if(do_4k_align)
+-+			ALIGN_UP(bytes, 4096);
+- 		write_buffer = queue_get(locked_fragment);
+- 		frg = write_buffer->block;	
+- 		size = SQUASHFS_COMPRESSED_SIZE_BLOCK(fragment_table[frg].size);
+-@@ -2627,6 +2632,9 @@ static void *frag_deflator(void *arg)
+- 		write_buffer->size = compressed_size;
+- 		pthread_mutex_lock(&fragment_mutex);
+- 		if(fragments_locked == FALSE) {
+-+			// 4k align the start of each fragment.
+-+			if(do_4k_align)
+-+				ALIGN_UP(bytes, 4096);
+- 			fragment_table[file_buffer->block].size = c_byte;
+- 			fragment_table[file_buffer->block].start_block = bytes;
+- 			write_buffer->block = bytes;
+-@@ -3021,6 +3029,10 @@ static struct file_info *write_file_blocks(int *status, struct dir_ent *dir_ent,
+- 	struct file_info *file;
+- 	int bl_hash = 0;
+- 
+-+	// 4k align the start of each file.
+-+	if(do_4k_align)
+-+		ALIGN_UP(bytes, 4096);
+-+
+- 	if(pre_duplicate(read_size, dir_ent->inode, read_buffer, &bl_hash))
+- 		return write_file_blocks_dup(status, dir_ent, read_buffer, dup, bl_hash);
+- 
+-@@ -6169,6 +6181,7 @@ static void print_options(FILE *stream, char *name, int total_mem)
+- 	fprintf(stream, "or metadata.  This is\n\t\t\tequivalent to ");
+- 	fprintf(stream, "specifying -noI -noD -noF and -noX\n");
+- 	fprintf(stream, "\nFilesystem build options:\n");
+-+	fprintf(stream, "-4k-align\t\tenables 4k alignment of all files\n");
+- 	fprintf(stream, "-tar\t\t\tread uncompressed tar file from standard in (stdin)\n");
+- 	fprintf(stream, "-no-strip\t\tact like tar, and do not strip leading ");
+- 	fprintf(stream, "directories\n\t\t\tfrom source files\n");
+-@@ -6690,6 +6703,7 @@ static void print_summary()
+- 		"compressed", no_fragments ? "no" : noF ? "uncompressed" :
+- 		"compressed", no_xattrs ? "no" : noX ? "uncompressed" :
+- 		"compressed", noI || noId ? "uncompressed" : "compressed");
+-+	printf("\t4k %saligned\n", do_4k_align ? "" : "un");
+- 	printf("\tduplicates are %sremoved\n", duplicate_checking ? "" :
+- 		"not ");
+- 	printf("Filesystem size %.2f Kbytes (%.2f Mbytes)\n", bytes / 1024.0,
+-@@ -8417,6 +8431,8 @@ print_compressor_options:
+- 		} else if(strcmp(argv[i], "-comp") == 0) {
+- 			/* parsed previously */
+- 			i++;
+-+		} else if(strcmp(argv[i], "-4k-align") == 0) {
+-+			do_4k_align = TRUE;
+- 		} else {
+- 			ERROR("%s: invalid option\n\n", argv[0]);
+- 			print_options(stderr, argv[0], total_mem);
+--- 
+-2.39.2
+-
+diff --git a/pkgs/by-name/sq/squashfsTools/package.nix b/pkgs/by-name/sq/squashfsTools/package.nix
+index b2ec5f2ceeba..c58c923c6cd3 100644
+--- a/pkgs/by-name/sq/squashfsTools/package.nix
++++ b/pkgs/by-name/sq/squashfsTools/package.nix
+@@ -14,21 +14,15 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "squashfs";
+-  version = "4.6.1";
++  version = "4.7";
+ 
+   src = fetchFromGitHub {
+     owner = "plougher";
+     repo = "squashfs-tools";
+     rev = version;
+-    hash = "sha256-fJ+Ijg0cj92abGe80+1swVeZamarVpnPYM7+izcPJ+k=";
++    hash = "sha256-hiXpnhMHbDYDy3GT1QGIq4CuH//V5Hp0zhq8JZ6+IdQ=";
+   };
+ 
+-  patches = [
+-    # This patch adds an option to pad filesystems (increasing size) in
+-    # exchange for better chunking / binary diff calculation.
+-    ./4k-align.patch
+-  ];
+-
+   strictDeps = true;
+   nativeBuildInputs = [
+     which

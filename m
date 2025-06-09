@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brave: set CHROME_WRAPPER to brave
-Date: Mon, 09 Jun 2025 15:25:20 +0000
-Message-ID: <413874.merged.1749482720@nixpkgs.nixlore.dev>
-In-Reply-To: <413874@nixpkgs.nixlore.dev>
-References: <413874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minizincide: add desktop file
+Date: Mon, 09 Jun 2025 15:26:58 +0000
+Message-ID: <413875.merged.1749482818@nixpkgs.nixlore.dev>
+In-Reply-To: <413875@nixpkgs.nixlore.dev>
+References: <413875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413874
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413875
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2d88dff59036a810dd25f863ac09a942e974c4ee.
+Merged into master as 718e0c15dbf43b2985f9a7a1cc222ee0c133863f.

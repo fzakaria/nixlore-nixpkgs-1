@@ -1,15 +1,19 @@
-From: "Dev380" <Dev380@users.noreply.github.com>
+From: "blitz" <blitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nohang: init at 0.2.0, nixos/nohang: init
-Date: Mon, 09 Jun 2025 05:33:03 +0000
-Message-ID: <409254.c2954686376@nixpkgs.nixlore.dev>
-In-Reply-To: <409254@nixpkgs.nixlore.dev>
-References: <409254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-machete: 3.34.1 -> 3.36.0
+Date: Mon, 09 Jun 2025 09:05:21 +0000
+Message-ID: <409291.r2909431724@nixpkgs.nixlore.dev>
+In-Reply-To: <409291@nixpkgs.nixlore.dev>
+References: <409291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409254#issuecomment-2954686376
-X-GitHub-Login: Dev380
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409291#pullrequestreview-2909431724
+X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pluiedev sorry for bothering you, I hope pinging a maintainer is allowed 😅 but is it possible for this PR to be merged now?
+Approved.
+
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: blitz <blitz@users.noreply.github.com>

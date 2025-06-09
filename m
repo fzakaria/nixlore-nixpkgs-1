@@ -1,17 +1,17 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "starius" <starius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] portfolio: 0.76.3 -> 0.77.1
-Date: Mon, 09 Jun 2025 19:54:31 +0000
-Message-ID: <415313.r2911181480@nixpkgs.nixlore.dev>
-In-Reply-To: <415313@nixpkgs.nixlore.dev>
-References: <415313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sideswap: init at 1.8.0
+Date: Mon, 09 Jun 2025 19:58:36 +0000
+Message-ID: <415100.rc2136403909@nixpkgs.nixlore.dev>
+In-Reply-To: <415100.rc2136312370@nixpkgs.nixlore.dev>
+References: <415100@nixpkgs.nixlore.dev> <415100.rc2136312370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415313#pullrequestreview-2911181480
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415100#discussion_r2136403909
+X-GitHub-Login: starius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/compilers/flutter/patches/do-not-read-os-release.patch b/pkgs/development/compilers/flutter/patches/do-not-read-os-release.patch
 
-Reviewed-by: Shawn8901 <Shawn8901@users.noreply.github.com>
+Let me rebase and try again. Maybe it is flaky. Maybe it was fixed in https://github.com/NixOS/nixpkgs/pull/415142

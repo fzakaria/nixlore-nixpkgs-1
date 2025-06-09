@@ -1,48 +1,123 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] workflows/labels: manage approval labels
-Date: Mon, 09 Jun 2025 10:46:43 +0000
-Message-ID: <415259@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] workflows/review-{dismissed,minimize}: init
+Date: Mon, 09 Jun 2025 10:46:44 +0000
+Message-ID: <415259.patch.a34a22d8b952@nixpkgs.nixlore.dev>
+In-Reply-To: <415259@nixpkgs.nixlore.dev>
+References: <415259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415259
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415259/commits/a34a22d8b9529df4e92e1e8c3670ac8da2542ab1
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This enables the `labels` workflow to manage the `12.approvals: ?` and `12.approved-by: package-maintainer` labels. Two challenges had to be solved for that:
-- The `pull_request_review` events run without permissions. We noticed this in #413256 already and I summarized it in https://github.com/NixOS/nixpkgs/issues/307917#issuecomment-2954097889 as well.
-- We need eval results (package maintainers) to match them with the approved reviews.
+This brings back the "minimize CI reviews after dismissal" job that was
+previously removed. The first time around, we had a single job triggered
+by the `pull_request_review` event. This lacks permission to do
+meaningful stuff, though.
 
-The missing permissions are solved by running the labels workflow on `workflow_run` - which triggers on completion of a no-op `pull_request_review` workflow. This also allows us to bring back #413256, so did that in the first commit, verifying the approach.
-
-To get the eval results, the label workflow is now run *after* Eval as a reusable workflow. This means labeling will happen with a delay, compared to the status-quo, but I don't see this as a problem. The labels workflow is triggered after Eval and after any approval or dismissal of reviews.
-
-Currently, the approach to count approvals is based on pure number of approved reviews, *without* taking "push after review" as invalidation into account. I think the status-quo, automated (?) by @wegank, is different though. I assume we'll want that behavior and we should implement it as a **branch protection rule**, which reads:
-
-> Dismiss stale pull request approvals when new commits are pushed
-> New, reviewable commits pushed will dismiss previous pull request review approvals.
-
-This will also give us better feedback in GitHub's UI than right now, where we remove the approvals label, but still see the approvals in the reviewers list. The branch protection rule should dismiss them entirely.
-
-Also to consider: How is `12.approved-by: package-maintainer` to be defined? We defined `11.by: package-maintainer` as "the PR author must be maintainer of all touched packages". I don't think this definition makes sense for the approval label (and doesn't seem to be used like this in practice right now). So I went with "at least one reviewer needs to maintain at least one of the touched packages" to add this label.
-
-Resolves #307917.
-
-## Things done
-
-It's hard to test it in my own fork, because I can't approve my own PRs. I did some basic testing with approvals created by CI, though - this should work. I did not test the different scenarios of "approving while eval is still running", "approval after eval ran", "dismissal" etc. - but they all just trigger the same workflow without any special conditions. So I'm fairly confident it should work.
-
-- [x] Basic testing in my fork.
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This time, we trigger an empty no-op job on `pull_request_review` and
+then run a second workflow on `workflow_run`. This can run with the
+proper permissions.
 ---
+ .github/workflows/dismissed-review.yml | 65 ++++++++++++++++++++++++++
+ .github/workflows/review-dismissed.yml | 17 +++++++
+ 2 files changed, 82 insertions(+)
+ create mode 100644 .github/workflows/dismissed-review.yml
+ create mode 100644 .github/workflows/review-dismissed.yml
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/415259
-base-commit: 4fec52fbde98b3fad2834c6b8574cb955a664fc8
+diff --git a/.github/workflows/dismissed-review.yml b/.github/workflows/dismissed-review.yml
+new file mode 100644
+index 000000000000..256627af6616
+--- /dev/null
++++ b/.github/workflows/dismissed-review.yml
+@@ -0,0 +1,65 @@
++name: Dismissed review
++
++on:
++  workflow_run:
++    workflows:
++      - Review dismissed
++    types: [completed]
++
++concurrency:
++  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.head_ref || github.run_id }}
++  cancel-in-progress: true
++
++permissions:
++  pull-requests: write
++
++defaults:
++  run:
++    shell: bash
++
++jobs:
++  # The `check-cherry-picks` workflow creates review comments which reviewers
++  # are encouraged to manually dismiss if they're not relevant.
++  # When a CI-generated review is dismissed, this job automatically minimizes
++  # it, preventing it from cluttering the PR.
++  minimize:
++    name: Minimize as resolved
++    runs-on: ubuntu-24.04-arm
++    steps:
++      - uses: actions/github-script@60a0d83039c74a4aee543508d2ffcb1c3799cdea # v7.0.1
++        with:
++          script: |
++            // PRs from forks don't have any PRs associated by default.
++            // Thus, we request the PR number with an API call *to* the fork's repo.
++            // Multiple pull requests can be open from the same head commit, either via
++            // different base branches or head branches.
++            const { head_repository, head_sha, repository } = context.payload.workflow_run
++            await Promise.all(
++              (await github.paginate(github.rest.repos.listPullRequestsAssociatedWithCommit, {
++                owner: head_repository.owner.login,
++                repo: head_repository.name,
++                commit_sha: head_sha
++              }))
++              .filter(pull_request => pull_request.base.repo.id == repository.id)
++              .map(async (pull_request) =>
++                Promise.all(
++                  (await github.paginate(github.rest.pulls.listReviews, {
++                    owner: context.repo.owner,
++                    repo: context.repo.repo,
++                    pull_number: pull_request.number
++                  })).filter(review =>
++                    review.user.login == 'github-actions[bot]' &&
++                    review.state == 'DISMISSED'
++                  ).map(review => github.graphql(`
++                    mutation($node_id:ID!) {
++                      minimizeComment(input: {
++                        classifier: RESOLVED,
++                        subjectId: $node_id
++                      })
++                      { clientMutationId }
++                    }`,
++                    { node_id: review.node_id }
++                  ))
++                )
++              )
++            )
+diff --git a/.github/workflows/review-dismissed.yml b/.github/workflows/review-dismissed.yml
+new file mode 100644
+index 000000000000..988b4a47df14
+--- /dev/null
++++ b/.github/workflows/review-dismissed.yml
+@@ -0,0 +1,17 @@
++name: Review dismissed
++
++on:
++  pull_request_review:
++    types: [dismissed]
++
++permissions: {}
++
++defaults:
++  run:
++    shell: bash
++
++jobs:
++  trigger:
++    runs-on: ubuntu-24.04-arm
++    steps:
++      - run: echo This is a no-op only used as a trigger for workflow_run.

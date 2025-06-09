@@ -1,13 +1,13 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] command-not-found: migrate to pkgs/by-name
-Date: Mon, 09 Jun 2025 14:53:43 +0000
-Message-ID: <415070.rc2135877410@nixpkgs.nixlore.dev>
+Date: Mon, 09 Jun 2025 14:55:09 +0000
+Message-ID: <415070.rc2135879973@nixpkgs.nixlore.dev>
 In-Reply-To: <415070.rc2135413207@nixpkgs.nixlore.dev>
 References: <415070@nixpkgs.nixlore.dev> <415070.rc2135413207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415070#discussion_r2135877410
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415070#discussion_r2135879973
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,6 +19,4 @@ Content-Transfer-Encoding: 8bit
 > +  perl,
 > +  dbPath ? "/nix/var/nix/profiles/per-user/root/channels/nixos/programs.sqlite",
 
-Ah, I see. So like `default = pkgs.command-not-found.passthru.dbPath`
-
-Thank you for the explanation!
+Yes!

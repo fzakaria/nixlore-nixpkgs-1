@@ -1,75 +1,99 @@
 From: "Rebecca Turner" <rbt@sent.as>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] haskell.packages.*.ghcWithPackages: Fix on darwin
-Date: Mon, 09 Jun 2025 22:29:28 +0000
-Message-ID: <415434.patch.c2ffd1f4a80e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] tests.haskell.ghcWithPackages: init
+Date: Mon, 09 Jun 2025 22:29:29 +0000
+Message-ID: <415434.patch.030221d20f94@nixpkgs.nixlore.dev>
 In-Reply-To: <415434@nixpkgs.nixlore.dev>
 References: <415434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415434/commits/c2ffd1f4a80efa1872c97c5ea6f3e1b692d7110f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415434/commits/030221d20f944ec7b96787869d04a4c423706e48
 X-GitHub-Login: 9999years
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previously, `ghcWithPackages` would fail to build on macOS because
-package `.conf` files now contain a literal `${pkgroot}` (which of
-course does not exist):
+`ghcWithPackages` broke in #411741, partially because we don't have
+tests for it. This adds some tests to make sure it keeps working in the
+future. For now these tests will fail until #415436 is fixed.
 
-```
-$ grep -Poz "dynamic-library-dirs:\s*\K .+\n" /nix/store/s5xrmb3583fd5qjrqsg73fblaq46gqpd-ghc-9.10.1-with-packages/lib/ghc-9.10.1/lib/package.conf.d/*
-...
-/nix/store/s5xrmb3583fd5qjrqsg73fblaq46gqpd-ghc-9.10.1-with-packages/lib/ghc-9.10.1/lib/package.conf.d/unix-2.8.5.1-ce1b.conf.copy: ${pkgroot}/../lib/aarch64-osx-ghc-9.10.1
-...
-```
+This is split off of #415434.
 
-Therefore, we use `ghc-pkg --simple-output list` to get a list of
-`.conf` files and `ghc-pkg --simple-output field "$pkg"
-dynamic-library-dirs` to get the value of the field while expanding
-`${pkgroot}` prefixes.
+Adds a regression test for https://github.com/NixOS/nixpkgs/pull/224542
 ---
- .../haskell-modules/with-packages-wrapper.nix | 22 ++++++++-----------
- 1 file changed, 9 insertions(+), 13 deletions(-)
+ pkgs/test/haskell/default.nix                 |  5 +-
+ pkgs/test/haskell/ghcWithPackages/default.nix | 48 +++++++++++++++++++
+ 2 files changed, 51 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/test/haskell/ghcWithPackages/default.nix
 
-diff --git a/pkgs/development/haskell-modules/with-packages-wrapper.nix b/pkgs/development/haskell-modules/with-packages-wrapper.nix
-index d1b8aeebf4f8..528c87fef4b9 100644
---- a/pkgs/development/haskell-modules/with-packages-wrapper.nix
-+++ b/pkgs/development/haskell-modules/with-packages-wrapper.nix
-@@ -62,13 +62,6 @@ let
-     else
-       "$out/lib/${ghc.targetPrefix}${ghc.haskellCompilerName}"
-       + lib.optionalString (ghc ? hadrian) "/lib";
--  # Boot libraries for GHC are present in a separate directory.
--  bootLibDir =
--    let
--      arch = if stdenv.targetPlatform.isAarch64 then "aarch64" else "x86_64";
--      platform = if stdenv.targetPlatform.isDarwin then "osx" else "linux";
--    in
--    "${ghc}/lib/${ghc.haskellCompilerName}/lib/${arch}-${platform}-${ghc.haskellCompilerName}";
-   docDir = "$out/share/doc/ghc/html";
-   packageCfgDir = "${libDir}/package.conf.d";
-   paths = lib.concatLists (
-@@ -154,14 +147,17 @@ else
-           # symlinkJoin:
-           rm -f $dynamicLinksDir/*
+diff --git a/pkgs/test/haskell/default.nix b/pkgs/test/haskell/default.nix
+index 8f1f21d65b51..26250ccc8f00 100644
+--- a/pkgs/test/haskell/default.nix
++++ b/pkgs/test/haskell/default.nix
+@@ -1,10 +1,11 @@
+ { lib, callPackage }:
  
--          # Boot libraries are located differently than other libraries since GHC 9.6, so handle them separately.
--          if [[ -x "${bootLibDir}" ]]; then
--            find "${bootLibDir}" -name '*.dylib' -exec ln -s {} "$dynamicLinksDir" \;
--          fi
-+          dynamicLibraryDirs=()
+ lib.recurseIntoAttrs {
+-  shellFor = callPackage ./shellFor { };
+   cabalSdist = callPackage ./cabalSdist { };
+   documentationTarball = callPackage ./documentationTarball { };
+-  setBuildTarget = callPackage ./setBuildTarget { };
++  ghcWithPackages = callPackage ./ghcWithPackages { };
+   incremental = callPackage ./incremental { };
++  setBuildTarget = callPackage ./setBuildTarget { };
++  shellFor = callPackage ./shellFor { };
+   upstreamStackHpackVersion = callPackage ./upstreamStackHpackVersion { };
+ }
+diff --git a/pkgs/test/haskell/ghcWithPackages/default.nix b/pkgs/test/haskell/ghcWithPackages/default.nix
+new file mode 100644
+index 000000000000..c31721b9531e
+--- /dev/null
++++ b/pkgs/test/haskell/ghcWithPackages/default.nix
+@@ -0,0 +1,48 @@
++{
++  lib,
++  runCommand,
++  haskellPackages,
++}:
 +
-+          for pkg in $($out/bin/ghc-pkg list --simple-output); do
-+            dynamicLibraryDirs+=($($out/bin/ghc-pkg --simple-output field "$pkg" dynamic-library-dirs))
-+          done
- 
--          for d in $(grep -Poz "dynamic-library-dirs:\s*\K .+\n" $packageConfDir/*|awk '{print $2}'|sort -u); do
--            find "$d" -name '*.dylib' -exec ln -s {} "$dynamicLinksDir" \;
-+          for dynamicLibraryDir in $(echo "''${dynamicLibraryDirs[@]}" | tr ' ' '\n' | sort -u); do
-+            echo "Linking $dynamicLibraryDir/*.dylib from $dynamicLinksDir"
-+            find "$dynamicLibraryDir" -name '*.dylib' -exec ln -s {} "$dynamicLinksDir" \;
-           done
++lib.recurseIntoAttrs {
++  # This is special-cased to return just `ghc`.
++  trivial = haskellPackages.ghcWithPackages (hsPkgs: [ ]);
 +
-           for f in $packageConfDir/*.conf; do
-             # Initially, $f is a symlink to a read-only file in one of the inputs
-             # (as a result of this symlinkJoin derivation).
++  # Here we actually build a trivial package.
++  hello = haskellPackages.ghcWithPackages (hsPkgs: [
++    hsPkgs.hello
++  ]);
++
++  # Here we build a database with multiple packages.
++  multiple = haskellPackages.ghcWithPackages (hsPkgs: [
++    hsPkgs.hspec
++    hsPkgs.unordered-containers
++  ]);
++
++  # See: https://github.com/NixOS/nixpkgs/pull/224542
++  regression-224542 =
++    runCommand "regression-224542"
++      {
++        buildInputs = [
++          (haskellPackages.ghcWithPackages (hsPkgs: [
++            hsPkgs.hspec
++          ]))
++        ];
++      }
++      ''
++        ghc --interactive \
++          -Werror=unrecognised-warning-flags \
++          -Werror=missed-extra-shared-lib \
++          2>&1 \
++        | tee ghc-output.txt
++
++        # If GHC failed to find a shared library, linking dylibs in
++        # `ghcWithPackages` didn't work correctly.
++        if grep --quiet "error: .*-Wmissed-extra-shared-lib" ghc-output.txt \
++          && grep --quiet "no such file" ghc-output.txt; then
++          exit 1
++        fi
++
++        touch $out
++      '';
++}

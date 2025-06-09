@@ -1,99 +1,116 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] fwknop: 2.6.10 -> 2.6.11
-Date: Mon, 09 Jun 2025 01:17:52 +0000
-Message-ID: <415152.patch.3356c10541dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] texinfo6_7: drop
+Date: Mon, 09 Jun 2025 01:17:53 +0000
+Message-ID: <415152.patch.b391ddf57995@nixpkgs.nixlore.dev>
 In-Reply-To: <415152@nixpkgs.nixlore.dev>
 References: <415152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415152/commits/3356c10541ddef49d7226f512273c5fc6d57cacd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415152/commits/b391ddf579956c4b9e8a0bc0f42d15f6343b552a
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/fwknop/default.nix | 32 ++++++--------------------
- pkgs/top-level/all-packages.nix        |  4 +---
- 2 files changed, 8 insertions(+), 28 deletions(-)
+ pkgs/development/tools/misc/texinfo/common.nix  | 17 +++--------------
+ .../development/tools/misc/texinfo/packages.nix |  8 --------
+ pkgs/top-level/all-packages.nix                 |  1 -
+ 3 files changed, 3 insertions(+), 23 deletions(-)
 
-diff --git a/pkgs/tools/security/fwknop/default.nix b/pkgs/tools/security/fwknop/default.nix
-index daa7e274712c..86439c245e78 100644
---- a/pkgs/tools/security/fwknop/default.nix
-+++ b/pkgs/tools/security/fwknop/default.nix
-@@ -2,7 +2,6 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
--  fetchpatch,
-   autoreconfHook,
-   libpcap,
-   texinfo,
-@@ -18,34 +17,17 @@
+diff --git a/pkgs/development/tools/misc/texinfo/common.nix b/pkgs/development/tools/misc/texinfo/common.nix
+index b9f89f446094..9d70fc7a8680 100644
+--- a/pkgs/development/tools/misc/texinfo/common.nix
++++ b/pkgs/development/tools/misc/texinfo/common.nix
+@@ -7,12 +7,10 @@
+   libintl,
+   bashNonInteractive,
+   updateAutotoolsGnuConfigScriptsHook,
+-  gnulib,
+   gawk,
+   freebsd,
+   glibcLocales,
+   libiconv,
+-  xz,
  
- stdenv.mkDerivation rec {
-   pname = "fwknop";
--  version = "2.6.10";
-+  version = "2.6.11";
+   # we are a dependency of gcc, this simplifies bootstrapping
+   interactive ? false,
+@@ -56,16 +54,9 @@ stdenv.mkDerivation {
  
-   src = fetchFromGitHub {
-     owner = "mrash";
--    repo = pname;
--    rev = version;
--    sha256 = "05kvqhmxj9p2y835w75f3jvhr38bb96cd58mvfd7xil9dhmhn9ra";
-+    repo = "fwknop";
-+    tag = version;
-+    hash = "sha256-jnEBRJCt7pAmXRIBVT2OwJqT5Zr/JaRgPDqccx0W/9o=";
+   patches = patches ++ optional crossBuildTools ./cross-tools-flags.patch;
+ 
+-  postPatch =
+-    ''
+-      patchShebangs tp/maintain/regenerate_commands_perl_info.pl
+-    ''
+-    # This patch is needed for IEEE-standard long doubles on
+-    # powerpc64; it does not apply cleanly to texinfo 5.x or
+-    # earlier.  It is merged upstream in texinfo 6.8.
+-    + optionalString (version == "6.7") ''
+-      patch -p1 -d gnulib < ${gnulib.passthru.longdouble-redirect-patch}
+-    '';
++  postPatch = ''
++    patchShebangs tp/maintain/regenerate_commands_perl_info.pl
++  '';
+ 
+   env =
+     {
+@@ -147,7 +138,5 @@ stdenv.mkDerivation {
+ 
+   meta = meta // {
+     branch = version;
+-    # see comment above in patches section
+-    broken = stdenv.hostPlatform.isPower64 && versionOlder version "6.0";
    };
+ }
+diff --git a/pkgs/development/tools/misc/texinfo/packages.nix b/pkgs/development/tools/misc/texinfo/packages.nix
+index f9d5bab6d10a..6a6255ae6eb9 100644
+--- a/pkgs/development/tools/misc/texinfo/packages.nix
++++ b/pkgs/development/tools/misc/texinfo/packages.nix
+@@ -8,11 +8,9 @@
+   libintl,
+   bashNonInteractive,
+   updateAutotoolsGnuConfigScriptsHook,
+-  gnulib,
+   gawk,
+   freebsd,
+   libiconv,
+-  xz,
  
--  patches = [
--    # Pull patch pending upstream inclusion for -fno-common tollchains:
--    #   https://github.com/mrash/fwknop/pull/319
--    (fetchpatch {
--      name = "fno-common.patch";
--      url = "https://github.com/mrash/fwknop/commit/a8214fd58bc46d23b64b3a55db023c7f5a5ea6af.patch";
--      sha256 = "0cp1350q66n455hpd3rdydb9anx66bcirza5gyyyy5232zgg58bi";
--    })
--
--    # Pull patch pending upstream inclusion for `autoconf-2.72` support:
--    #   https://github.com/mrash/fwknop/pull/357
--    (fetchpatch {
--      name = "autoconf-2.72.patch";
--      url = "https://github.com/mrash/fwknop/commit/bee7958532338499e35c19e75937891c8113f7de.patch";
--      hash = "sha256-lrro5dSDR0Zz9aO3bV5vFFADNJjoDR9z6P5lFYWyLW8=";
--    })
--  ];
--
-   nativeBuildInputs = [ autoreconfHook ];
-+
-   buildInputs =
-     [
-       libpcap
-@@ -76,10 +58,10 @@ stdenv.mkDerivation rec {
-   # this'll probably be helpful until there's a NixOS module for that (feel free
-   # to ping me (@primeos) if you want to help).
-   preInstall = ''
--    substituteInPlace Makefile --replace\
-+    substituteInPlace Makefile --replace-fail \
-       "sysconfdir = /etc"\
-       "sysconfdir = $out/etc"
--    substituteInPlace server/Makefile --replace\
-+    substituteInPlace server/Makefile --replace-fail \
-       "wknopddir = /etc/fwknop"\
-       "wknopddir = $out/etc/fwknop"
-   '';
+   # we are a dependency of gcc, this simplifies bootstrapping
+   interactive ? false,
+@@ -54,11 +52,9 @@ let
+       updateAutotoolsGnuConfigScriptsHook
+       fetchurl
+       perl
+-      xz
+       libintl
+       libiconv
+       bashNonInteractive
+-      gnulib
+       gawk
+       freebsd
+       ncurses
+@@ -73,10 +69,6 @@ in
+     version = "6.5";
+     hash = "sha256-d3dLP0oGwgcFzC7xyASGRCLjz5UjXpZbHwCkbffaX2I=";
+   };
+-  texinfo6_7 = buildTexinfo {
+-    version = "6.7";
+-    hash = "sha256-mIQDwVQtFa0ERgC5CZl7owebEOAyJMYRiBF/NnawLKo=";
+-  };
+   texinfo6 = buildTexinfo {
+     version = "6.8";
+     hash = "sha256-jrdT7Si8oh+PVsGhgDYq7XiSKb1i//WL+DaOm+tZ/sQ=";
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 525897a63b1e..9db42ea8005b 100644
+index 9db42ea8005b..5292a258da39 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -3012,9 +3012,7 @@ with pkgs;
- 
-   fstl = callPackage ../applications/graphics/fstl { };
- 
--  fwknop = callPackage ../tools/security/fwknop {
--    texinfo = texinfo6_7; # Uses @setcontentsaftertitlepage, removed in 6.8.
--  };
-+  fwknop = callPackage ../tools/security/fwknop { };
- 
-   uniscribe = callPackage ../tools/text/uniscribe { };
- 
+@@ -7688,7 +7688,6 @@ with pkgs;
+   texinfoPackages = callPackages ../development/tools/misc/texinfo/packages.nix { };
+   inherit (texinfoPackages)
+     texinfo6_5 # needed for allegro
+-    texinfo6_7 # needed for fwknop
+     texinfo6
+     texinfo7
+     ;

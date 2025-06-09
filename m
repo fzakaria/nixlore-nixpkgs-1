@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.botocore: 1.38.9 -> 1.38.32
-Date: Mon, 09 Jun 2025 18:29:17 +0000
-Message-ID: <415166.c2956601908@nixpkgs.nixlore.dev>
-In-Reply-To: <415166@nixpkgs.nixlore.dev>
-References: <415166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Drop texinfo6_7 & texinfo6_5
+Date: Mon, 09 Jun 2025 18:30:02 +0000
+Message-ID: <415152.merged.1749493802@nixpkgs.nixlore.dev>
+In-Reply-To: <415152@nixpkgs.nixlore.dev>
+References: <415152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415166#issuecomment-2956601908
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415152
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@onny Looks like moto is broken on staging-next. But I don't think that's related to this PR.
+Merged into master as 3b2b91689cb6306f99e7f71f64f9200b91dae663.

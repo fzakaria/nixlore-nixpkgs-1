@@ -1,27 +1,27 @@
-From: "emilioziniades" <emilioziniades@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] microsoft-identity-broker: fix runtime link errors, add sensible JVM memory & GC-options
-Date: Mon, 09 Jun 2025 07:30:00 +0000
-Message-ID: <413017.c2954933446@nixpkgs.nixlore.dev>
-In-Reply-To: <413017@nixpkgs.nixlore.dev>
-References: <413017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] sddm.theme => sddm.themePackage
+Date: Mon, 09 Jun 2025 08:59:43 +0000
+Message-ID: <412905.rc2135333784@nixpkgs.nixlore.dev>
+In-Reply-To: <412905.patch.d5bb0276e382@nixpkgs.nixlore.dev>
+References: <412905@nixpkgs.nixlore.dev> <412905.patch.d5bb0276e382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413017#issuecomment-2954933446
-X-GitHub-Login: emilioziniades
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412905#discussion_r2135333784
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ca/catppuccin-sddm/package.nix b/pkgs/by-name/ca/catppuccin-sddm/package.nix
+> @@ -1,69 +1,51 @@
+> [...]
+> +  src = stdenvNoCC.mkDerivation {
+> +    pname = "${pname}-src";
+> +    inherit version;
+> +
+> +    src = fetchFromGitHub {
+> +      owner = "catppuccin";
+> +      repo = "sddm";
+> +      rev = "v${version}";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 413017`
-Commit: `9c71553dfe5e77329fc4f3b4f18f9483b52f0ccc`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- microsoft-identity-broker
+`rev` -> `tag`

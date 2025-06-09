@@ -1,48 +1,75 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vesktop: 1.5.6 -> 1.5.7
-Date: Mon, 09 Jun 2025 11:08:21 +0000
-Message-ID: <415263@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vesktop: 1.5.6 -> 1.5.7
+Date: Mon, 09 Jun 2025 11:08:22 +0000
+Message-ID: <415263.patch.5166afbc5da5@nixpkgs.nixlore.dev>
+In-Reply-To: <415263@nixpkgs.nixlore.dev>
+References: <415263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415263
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415263/commits/5166afbc5da58f678684897bc4cd612774933f50
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update patch for clean merge.
+update patch for clean merge
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: John Titor <50095635+JohnRTitor@users.noreply.github.com>
 ---
+ .../ve/vesktop/disable_update_checking.patch       | 14 +++++++-------
+ pkgs/by-name/ve/vesktop/package.nix                |  6 +++---
+ 2 files changed, 10 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/415263
-base-commit: e837c2193c0112d84c20b76545a72346b434626a
+diff --git a/pkgs/by-name/ve/vesktop/disable_update_checking.patch b/pkgs/by-name/ve/vesktop/disable_update_checking.patch
+index a134dc0fd169..2fcc1fc24be7 100644
+--- a/pkgs/by-name/ve/vesktop/disable_update_checking.patch
++++ b/pkgs/by-name/ve/vesktop/disable_update_checking.patch
+@@ -1,12 +1,12 @@
+ diff --git a/src/main/index.ts b/src/main/index.ts
+-index 2e0d6f7..1108c0f 100644
++index 37fd471..d0a9e56 100644
+ --- a/src/main/index.ts
+ +++ b/src/main/index.ts
+-@@ -20,7 +20,6 @@ import { isDeckGameMode } from "./utils/steamOS";
+- if (IS_DEV) {
+-     require("source-map-support").install();
+- } else {
++@@ -18,7 +18,6 @@ import { Settings, State } from "./settings";
++ import { isDeckGameMode } from "./utils/steamOS";
++
++ if (!IS_DEV) {
+ -    autoUpdater.checkForUpdatesAndNotify();
+  }
+- 
+- // Make the Vencord files use our DATA_DIR
++
++ console.log("Vesktop v" + app.getVersion());
+diff --git a/pkgs/by-name/ve/vesktop/package.nix b/pkgs/by-name/ve/vesktop/package.nix
+index 48c57c269c81..de1b9f02c052 100644
+--- a/pkgs/by-name/ve/vesktop/package.nix
++++ b/pkgs/by-name/ve/vesktop/package.nix
+@@ -24,13 +24,13 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "vesktop";
+-  version = "1.5.6";
++  version = "1.5.7";
+ 
+   src = fetchFromGitHub {
+     owner = "Vencord";
+     repo = "Vesktop";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-hY707k3kpfbDaRsLisVQFUeWgsxkYJ29GTdQtdeC0X4=";
++    hash = "sha256-2YVaDfvhmuUx2fVm9PuMPQ3Z5iu7IHJ7dgF52a1stoM=";
+   };
+ 
+   pnpmDeps = pnpm_10.fetchDeps {
+@@ -40,7 +40,7 @@ stdenv.mkDerivation (finalAttrs: {
+       src
+       patches
+       ;
+-    hash = "sha256-pL4pxIB+tF9Lv5eQdLilvg/T4knjzPqBMbTxoZ3RqbI=";
++    hash = "sha256-C05rDd5bcbR18O6ACgzS0pQdWzB99ulceOBpW+4Zbqw=";
+   };
+ 
+   nativeBuildInputs =

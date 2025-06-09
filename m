@@ -1,38 +1,20 @@
-From: "Marcel" <me@m4rc3l.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fishPlugins.pure: 4.11.0 -> 4.11.3
-Date: Mon, 09 Jun 2025 16:21:17 +0000
-Message-ID: <415358.patch.d5c077f4d221@nixpkgs.nixlore.dev>
-In-Reply-To: <415358@nixpkgs.nixlore.dev>
-References: <415358@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.05] vencord: 1.12.2 -> 1.12.3
+Date: Mon, 09 Jun 2025 16:21:27 +0000
+Message-ID: <415359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415358/commits/d5c077f4d22144e7ef5bd27ab4ece0161104f7c5
-X-GitHub-Login: MarcelCoding
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415359
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/fish/plugins/pure.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #415243.
 
-diff --git a/pkgs/shells/fish/plugins/pure.nix b/pkgs/shells/fish/plugins/pure.nix
-index c5a288b8f027..ffa7dfb1615d 100644
---- a/pkgs/shells/fish/plugins/pure.nix
-+++ b/pkgs/shells/fish/plugins/pure.nix
-@@ -8,13 +8,13 @@
- 
- buildFishPlugin rec {
-   pname = "pure";
--  version = "4.11.0";
-+  version = "4.11.3";
- 
-   src = fetchFromGitHub {
-     owner = "pure-fish";
-     repo = "pure";
-     rev = "v${version}";
--    hash = "sha256-8zxqPU9N5XGbKc0b3bZYkQ3yH64qcbakMsHIpHZSne4=";
-+    hash = "sha256-mMUFR/n4aLsmZNbVAYmx57AMXT6U2P+wTuuN3opCeqs=";
-   };
- 
-   nativeCheckInputs = [ git ];
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/415359
+base-commit: 582096b3c79b07bf6c77554b718f9e217407fd2a

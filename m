@@ -1,116 +1,120 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] texinfo6_7: drop
-Date: Mon, 09 Jun 2025 01:17:53 +0000
-Message-ID: <415152.patch.b391ddf57995@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] gnulib: drop now unused patch
+Date: Mon, 09 Jun 2025 01:17:54 +0000
+Message-ID: <415152.patch.8543bc4907fa@nixpkgs.nixlore.dev>
 In-Reply-To: <415152@nixpkgs.nixlore.dev>
 References: <415152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415152/commits/b391ddf579956c4b9e8a0bc0f42d15f6343b552a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415152/commits/8543bc4907fa21022950a28faabd9a85dc4bdaea
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/misc/texinfo/common.nix  | 17 +++--------------
- .../development/tools/misc/texinfo/packages.nix |  8 --------
- pkgs/top-level/all-packages.nix                 |  1 -
- 3 files changed, 3 insertions(+), 23 deletions(-)
+ .../gnulib/gnulib-longdouble-redirect.patch   | 72 -------------------
+ pkgs/by-name/gn/gnulib/package.nix            | 11 ---
+ 2 files changed, 83 deletions(-)
+ delete mode 100644 pkgs/by-name/gn/gnulib/gnulib-longdouble-redirect.patch
 
-diff --git a/pkgs/development/tools/misc/texinfo/common.nix b/pkgs/development/tools/misc/texinfo/common.nix
-index b9f89f446094..9d70fc7a8680 100644
---- a/pkgs/development/tools/misc/texinfo/common.nix
-+++ b/pkgs/development/tools/misc/texinfo/common.nix
-@@ -7,12 +7,10 @@
-   libintl,
-   bashNonInteractive,
-   updateAutotoolsGnuConfigScriptsHook,
--  gnulib,
-   gawk,
-   freebsd,
-   glibcLocales,
-   libiconv,
--  xz,
+diff --git a/pkgs/by-name/gn/gnulib/gnulib-longdouble-redirect.patch b/pkgs/by-name/gn/gnulib/gnulib-longdouble-redirect.patch
+deleted file mode 100644
+index f684292dc8bd..000000000000
+--- a/pkgs/by-name/gn/gnulib/gnulib-longdouble-redirect.patch
++++ /dev/null
+@@ -1,72 +0,0 @@
+-
+-Below is the subset of gnulib commit
+-776af40e09b476a41073131a90022572f448c189 which deals with long double
+-redirects.  The rest of that commit has been removed.
+-
+-diff --git a/lib/cdefs.h b/lib/cdefs.h
+-index fd72b7b..4383e70 100644
+---- a/lib/cdefs.h
+-+++ b/lib/cdefs.h
+-@@ -483,7 +493,37 @@
+- # include <bits/long-double.h>
+- #endif
+- 
+--#if defined __LONG_DOUBLE_MATH_OPTIONAL && defined __NO_LONG_DOUBLE_MATH
+-+#if __LDOUBLE_REDIRECTS_TO_FLOAT128_ABI == 1
+-+# ifdef __REDIRECT
+-+
+-+/* Alias name defined automatically.  */
+-+#  define __LDBL_REDIR(name, proto) ... unused__ldbl_redir
+-+#  define __LDBL_REDIR_DECL(name) \
+-+  extern __typeof (name) name __asm (__ASMNAME ("__" #name "ieee128"));
+-+
+-+/* Alias name defined automatically, with leading underscores.  */
+-+#  define __LDBL_REDIR2_DECL(name) \
+-+  extern __typeof (__##name) __##name \
+-+    __asm (__ASMNAME ("__" #name "ieee128"));
+-+
+-+/* Alias name defined manually.  */
+-+#  define __LDBL_REDIR1(name, proto, alias) ... unused__ldbl_redir1
+-+#  define __LDBL_REDIR1_DECL(name, alias) \
+-+  extern __typeof (name) name __asm (__ASMNAME (#alias));
+-+
+-+#  define __LDBL_REDIR1_NTH(name, proto, alias) \
+-+  __REDIRECT_NTH (name, proto, alias)
+-+#  define __REDIRECT_NTH_LDBL(name, proto, alias) \
+-+  __LDBL_REDIR1_NTH (name, proto, __##alias##ieee128)
+-+
+-+/* Unused.  */
+-+#  define __REDIRECT_LDBL(name, proto, alias) ... unused__redirect_ldbl
+-+#  define __LDBL_REDIR_NTH(name, proto) ... unused__ldbl_redir_nth
+-+
+-+# else
+-+_Static_assert (0, "IEEE 128-bits long double requires redirection on this platform");
+-+# endif
+-+#elif defined __LONG_DOUBLE_MATH_OPTIONAL && defined __NO_LONG_DOUBLE_MATH
+- # define __LDBL_COMPAT 1
+- # ifdef __REDIRECT
+- #  define __LDBL_REDIR1(name, proto, alias) __REDIRECT (name, proto, alias)
+-@@ -492,6 +532,8 @@
+- #  define __LDBL_REDIR1_NTH(name, proto, alias) __REDIRECT_NTH (name, proto, alias)
+- #  define __LDBL_REDIR_NTH(name, proto) \
+-   __LDBL_REDIR1_NTH (name, proto, __nldbl_##name)
+-+#  define __LDBL_REDIR2_DECL(name) \
+-+  extern __typeof (__##name) __##name __asm (__ASMNAME ("__nldbl___" #name));
+- #  define __LDBL_REDIR1_DECL(name, alias) \
+-   extern __typeof (name) name __asm (__ASMNAME (#alias));
+- #  define __LDBL_REDIR_DECL(name) \
+-@@ -502,11 +544,13 @@
+-   __LDBL_REDIR1_NTH (name, proto, __nldbl_##alias)
+- # endif
+- #endif
+--#if !defined __LDBL_COMPAT || !defined __REDIRECT
+-+#if (!defined __LDBL_COMPAT && __LDOUBLE_REDIRECTS_TO_FLOAT128_ABI == 0) \
+-+    || !defined __REDIRECT
+- # define __LDBL_REDIR1(name, proto, alias) name proto
+- # define __LDBL_REDIR(name, proto) name proto
+- # define __LDBL_REDIR1_NTH(name, proto, alias) name proto __THROW
+- # define __LDBL_REDIR_NTH(name, proto) name proto __THROW
+-+# define __LDBL_REDIR2_DECL(name)
+- # define __LDBL_REDIR_DECL(name)
+- # ifdef __REDIRECT
+- #  define __REDIRECT_LDBL(name, proto, alias) __REDIRECT (name, proto, alias)
+diff --git a/pkgs/by-name/gn/gnulib/package.nix b/pkgs/by-name/gn/gnulib/package.nix
+index 73fce1a75848..37f75abb5e36 100644
+--- a/pkgs/by-name/gn/gnulib/package.nix
++++ b/pkgs/by-name/gn/gnulib/package.nix
+@@ -34,17 +34,6 @@ stdenv.mkDerivation {
+   # do not change headers to not update all vendored build files
+   dontFixup = true;
  
-   # we are a dependency of gcc, this simplifies bootstrapping
-   interactive ? false,
-@@ -56,16 +54,9 @@ stdenv.mkDerivation {
- 
-   patches = patches ++ optional crossBuildTools ./cross-tools-flags.patch;
- 
--  postPatch =
--    ''
--      patchShebangs tp/maintain/regenerate_commands_perl_info.pl
--    ''
--    # This patch is needed for IEEE-standard long doubles on
--    # powerpc64; it does not apply cleanly to texinfo 5.x or
--    # earlier.  It is merged upstream in texinfo 6.8.
--    + optionalString (version == "6.7") ''
--      patch -p1 -d gnulib < ${gnulib.passthru.longdouble-redirect-patch}
--    '';
-+  postPatch = ''
-+    patchShebangs tp/maintain/regenerate_commands_perl_info.pl
-+  '';
- 
-   env =
-     {
-@@ -147,7 +138,5 @@ stdenv.mkDerivation {
- 
-   meta = meta // {
-     branch = version;
--    # see comment above in patches section
--    broken = stdenv.hostPlatform.isPower64 && versionOlder version "6.0";
-   };
- }
-diff --git a/pkgs/development/tools/misc/texinfo/packages.nix b/pkgs/development/tools/misc/texinfo/packages.nix
-index f9d5bab6d10a..6a6255ae6eb9 100644
---- a/pkgs/development/tools/misc/texinfo/packages.nix
-+++ b/pkgs/development/tools/misc/texinfo/packages.nix
-@@ -8,11 +8,9 @@
-   libintl,
-   bashNonInteractive,
-   updateAutotoolsGnuConfigScriptsHook,
--  gnulib,
-   gawk,
-   freebsd,
-   libiconv,
--  xz,
- 
-   # we are a dependency of gcc, this simplifies bootstrapping
-   interactive ? false,
-@@ -54,11 +52,9 @@ let
-       updateAutotoolsGnuConfigScriptsHook
-       fetchurl
-       perl
--      xz
-       libintl
-       libiconv
-       bashNonInteractive
--      gnulib
-       gawk
-       freebsd
-       ncurses
-@@ -73,10 +69,6 @@ in
-     version = "6.5";
-     hash = "sha256-d3dLP0oGwgcFzC7xyASGRCLjz5UjXpZbHwCkbffaX2I=";
-   };
--  texinfo6_7 = buildTexinfo {
--    version = "6.7";
--    hash = "sha256-mIQDwVQtFa0ERgC5CZl7owebEOAyJMYRiBF/NnawLKo=";
+-  passthru = {
+-    # This patch is used by multiple other packages (currently:
+-    # gnused, gettext) which contain vendored copies of gnulib.
+-    # Without it, compilation will fail with error messages about
+-    # "__LDBL_REDIR1_DECL" or similar on platforms with longdouble
+-    # redirects (currently powerpc64).  Once all of those other
+-    # packages make a release with a newer gnulib we can drop this
+-    # patch.
+-    longdouble-redirect-patch = ./gnulib-longdouble-redirect.patch;
 -  };
-   texinfo6 = buildTexinfo {
-     version = "6.8";
-     hash = "sha256-jrdT7Si8oh+PVsGhgDYq7XiSKb1i//WL+DaOm+tZ/sQ=";
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9db42ea8005b..5292a258da39 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7688,7 +7688,6 @@ with pkgs;
-   texinfoPackages = callPackages ../development/tools/misc/texinfo/packages.nix { };
-   inherit (texinfoPackages)
-     texinfo6_5 # needed for allegro
--    texinfo6_7 # needed for fwknop
-     texinfo6
-     texinfo7
-     ;
+-
+   meta = with lib; {
+     description = "Central location for code to be shared among GNU packages";
+     homepage = "https://www.gnu.org/software/gnulib/";

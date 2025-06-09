@@ -1,17 +1,22 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] glueviz: init at 1.4.0
-Date: Mon, 09 Jun 2025 10:22:22 +0000
-Message-ID: <412734.c2955368021@nixpkgs.nixlore.dev>
-In-Reply-To: <412734@nixpkgs.nixlore.dev>
-References: <412734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tinysparql: remove systemd and dbus dependencies
+Date: Mon, 09 Jun 2025 10:38:13 +0000
+Message-ID: <412935.rc2135488738@nixpkgs.nixlore.dev>
+In-Reply-To: <412935.rc2128841654@nixpkgs.nixlore.dev>
+References: <412935@nixpkgs.nixlore.dev> <412935.rc2128841654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412734#issuecomment-2955368021
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412935#discussion_r2135488738
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/ti/tinysparql/package.nix b/pkgs/by-name/ti/tinysparql/package.nix
+> @@ -100,6 +94,7 @@ stdenv.mkDerivation (finalAttrs: {
+>    mesonFlags =
+>      [
+>        "-Ddocs=true"
+> +      "-Dsystemd_user_services_dir=${placeholder "out"}/share/systemd/user"
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5558
+Okay, I've switched to using the standard path, so we now get both. List of files in each output is now identical before and after this change.

@@ -1,22 +1,15 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wstunnel: 10.3.0 -> 10.4.2
-Date: Mon, 09 Jun 2025 15:30:22 +0000
-Message-ID: <414091.rc2135947016@nixpkgs.nixlore.dev>
-In-Reply-To: <414091.rc2127809184@nixpkgs.nixlore.dev>
-References: <414091@nixpkgs.nixlore.dev> <414091.rc2127809184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kopia-ui: 0.20.0 -> 0.20.1
+Date: Mon, 09 Jun 2025 15:31:10 +0000
+Message-ID: <414529.merged.1749483070@nixpkgs.nixlore.dev>
+In-Reply-To: <414529@nixpkgs.nixlore.dev>
+References: <414529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414091#discussion_r2135947016
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414529
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/wstunnel.nix b/nixos/modules/services/networking/wstunnel.nix
-> @@ -394,6 +400,7 @@ let
->                  socket-so-mark = soMark;
->                  http-upgrade-path-prefix = upgradePathPrefix;
->                  tls-sni-override = tlsSNI;
-> +                tls-ech-enable = tlsEch;
-
-https://github.com/NixOS/nixpkgs/pull/415326
+Merged into master as a349954d22bdc246b6505c82ddcfae51585935f3.

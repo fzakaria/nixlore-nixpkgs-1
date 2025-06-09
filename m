@@ -1,12 +1,12 @@
 From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] doc: add CUDA contributing section
-Date: Mon, 09 Jun 2025 15:39:04 +0000
-Message-ID: <414612.c2956165033@nixpkgs.nixlore.dev>
+Date: Mon, 09 Jun 2025 15:39:21 +0000
+Message-ID: <414612.c2956165843@nixpkgs.nixlore.dev>
 In-Reply-To: <414612@nixpkgs.nixlore.dev>
 References: <414612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414612#issuecomment-2956165033
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414612#issuecomment-2956165843
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

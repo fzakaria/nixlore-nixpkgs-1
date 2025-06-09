@@ -1,15 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "exploitoverload" <exploitoverload@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.solarized-osaka-nvim: init at 2025-04-19
-Date: Mon, 09 Jun 2025 10:37:23 +0000
-Message-ID: <415256.merged.1749465443@nixpkgs.nixlore.dev>
-In-Reply-To: <415256@nixpkgs.nixlore.dev>
-References: <415256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] psudohash: 1.0.2 -> 1.1.0
+Date: Mon, 09 Jun 2025 10:37:29 +0000
+Message-ID: <415257.c2955402306@nixpkgs.nixlore.dev>
+In-Reply-To: <415257@nixpkgs.nixlore.dev>
+References: <415257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415256
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415257#issuecomment-2955402306
+X-GitHub-Login: exploitoverload
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0574688607e39cc27c444a880de02e3b43dc820c.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 415257`
+Commit: `42680527c075f0650e43521633fb4f412b3f6bc9`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- psudohash

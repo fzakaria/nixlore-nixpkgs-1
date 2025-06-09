@@ -1,134 +1,116 @@
 From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python313Packages.paddlex: init at 3.0.1
-Date: Mon, 09 Jun 2025 06:00:33 +0000
-Message-ID: <415202.patch.f83998780c49@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python313Packages.paddleocr: 2.9.1 -> 3.0.1
+Date: Mon, 09 Jun 2025 06:00:34 +0000
+Message-ID: <415202.patch.e72c2aa530da@nixpkgs.nixlore.dev>
 In-Reply-To: <415202@nixpkgs.nixlore.dev>
 References: <415202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415202/commits/f83998780c494ec6dc7f0d7d8883f20cbda9dedd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415202/commits/e72c2aa530dace3b81b1f301c1e1693b0ca231fb
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/paddlex/default.nix        | 95 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 97 insertions(+)
- create mode 100644 pkgs/development/python-modules/paddlex/default.nix
+Diff: https://github.com/PaddlePaddle/PaddleOCR/compare/refs/tags/v2.9.1...refs/tags/v3.0.1
 
-diff --git a/pkgs/development/python-modules/paddlex/default.nix b/pkgs/development/python-modules/paddlex/default.nix
-new file mode 100644
-index 000000000000..68f196c3dcf1
---- /dev/null
-+++ b/pkgs/development/python-modules/paddlex/default.nix
-@@ -0,0 +1,95 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
+Changelog: https://github.com/PaddlePaddle/PaddleOCR/releases/tag/v3.0.1
+---
+ .../python-modules/paddleocr/default.nix      | 33 +++++++++++++------
+ 1 file changed, 23 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/development/python-modules/paddleocr/default.nix b/pkgs/development/python-modules/paddleocr/default.nix
+index df9cb443b2d1..77c35499f537 100644
+--- a/pkgs/development/python-modules/paddleocr/default.nix
++++ b/pkgs/development/python-modules/paddleocr/default.nix
+@@ -2,6 +2,8 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
 +  setuptools,
-+  numpy,
-+  pillow,
++  setuptools-scm,
+   attrdict,
+   beautifulsoup4,
+   cython,
+@@ -24,21 +26,20 @@
+   paddlepaddle,
+   lanms-neo,
+   polygon3,
++  paddlex,
 +  pyyaml,
-+  chardet,
-+  colorlog,
-+  filelock,
-+  pandas,
-+  prettytable,
-+  py-cpuinfo,
-+  pydantic,
-+  requests,
-+  ruamel-yaml,
-+  typing-extensions,
-+  ujson,
-+}:
-+
-+let
-+  gputil = buildPythonPackage rec {
-+    pname = "gputil";
-+    version = "1.4.0";
-+    pyproject = true;
-+
-+    src = fetchFromGitHub {
-+      owner = "anderskm";
-+      repo = "gputil";
-+      tag = "v${version}";
-+      hash = "sha256-iOyB653BMmDBtK1fM1ZyddjlnaypsuLMOV0sKaBt+yE=";
-+    };
-+
-+    build-system = [ setuptools ];
-+
-+    meta = {
-+      homepage = "https://github.com/anderskm/gputil";
-+      license = lib.licenses.mit;
-+      description = "Getting GPU status from NVIDA GPUs using nvidia-smi";
-+      changelog = "https://github.com/anderskm/gputil/releases/tag/${src.tag}";
-+    };
-+  };
-+in
-+buildPythonPackage rec {
-+  pname = "paddlex";
+ }:
+ 
+-let
+-  version = "2.9.1";
+-in
+ buildPythonPackage rec {
+   pname = "paddleocr";
+-  inherit version;
+-  format = "setuptools";
 +  version = "3.0.1";
 +  pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "PaddlePaddle";
+     repo = "PaddleOCR";
+     tag = "v${version}";
+-    hash = "sha256-QCddxgVdLaAJLfKCy+tnQsxownfl1Uv0TXhFRiFi9cY=";
++    hash = "sha256-B8zIiRpvT0oa/Gg2dLXTqBZmM+XDH3sOzODvleN638E=";
+   };
+ 
+   patches = [
+@@ -53,6 +54,16 @@ buildPythonPackage rec {
+     ./remove-import-imaug.patch
+   ];
+ 
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail "==72.1.0" ""
++  '';
 +
-+  src = fetchFromGitHub {
-+    owner = "PaddlePaddle";
-+    repo = "PaddleX";
-+    tag = "v${version}";
-+    hash = "sha256-qov5nqGIsSfaho2dcWVsyWKQlJsIJgdX3rDz66JtLDI=";
-+  };
-+
-+  build-system = [ setuptools ];
-+
-+  pythonRelaxDeps = [
-+    "numpy"
-+    "pandas"
++  build-system = [
++    setuptools
++    setuptools-scm
 +  ];
 +
+   # trying to relax only pymupdf makes the whole build fail
+   pythonRelaxDeps = true;
+   pythonRemoveDeps = [
+@@ -61,7 +72,7 @@ buildPythonPackage rec {
+     "opencv-contrib-python"
+   ];
+ 
+-  propagatedBuildInputs = [
 +  dependencies = [
-+    chardet
-+    colorlog
-+    filelock
-+    numpy
-+    pandas
-+    pillow
-+    prettytable
-+    py-cpuinfo
-+    pydantic
+     attrdict
+     beautifulsoup4
+     cython
+@@ -84,6 +95,8 @@ buildPythonPackage rec {
+     paddlepaddle
+     lanms-neo
+     polygon3
++    paddlex
 +    pyyaml
-+    requests
-+    ruamel-yaml
-+    typing-extensions
-+    ujson
-+    gputil
-+  ];
-+
+   ];
+ 
+   # TODO: The tests depend, among possibly other things, on `cudatoolkit`.
+@@ -92,16 +105,16 @@ buildPythonPackage rec {
+   # nativeCheckInputs = with pkgs; [ which cudatoolkit ];
+   doCheck = false;
+ 
+-  meta = with lib; {
 +  meta = {
-+    homepage = "https://github.com/PaddlePaddle/PaddleX";
+     homepage = "https://github.com/PaddlePaddle/PaddleOCR";
+-    license = licenses.asl20;
 +    license = lib.licenses.asl20;
-+    description = "All-in-One Development Tool based on PaddlePaddle";
-+    changelog = "https://github.com/PaddlePaddle/PaddleX/releases/tag/${src.tag}";
-+    maintainers = with lib.maintainers; [ emaryn ];
-+    platforms = [
-+      "x86_64-linux"
-+      "aarch64-linux"
-+      "x86_64-darwin"
-+      "aarch64-darwin"
-+    ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6aac78daecee..3223d97f9607 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -10912,6 +10912,8 @@ self: super: with self; {
- 
-   paddlepaddle = callPackage ../development/python-modules/paddlepaddle { };
- 
-+  paddlex = callPackage ../development/python-modules/paddlex { };
-+
-   pagelabels = callPackage ../development/python-modules/pagelabels { };
- 
-   paginate = callPackage ../development/python-modules/paginate { };
+     description = "Multilingual OCR toolkits based on PaddlePaddle";
+     longDescription = ''
+       PaddleOCR aims to create multilingual, awesome, leading, and practical OCR
+       tools that help users train better models and apply them into practice.
+     '';
+     changelog = "https://github.com/PaddlePaddle/PaddleOCR/releases/tag/${src.tag}";
+-    maintainers = with maintainers; [ happysalada ];
++    maintainers = with lib.maintainers; [ happysalada ];
+     platforms = [
+       "x86_64-linux"
+       "x86_64-darwin"

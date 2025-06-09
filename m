@@ -1,48 +1,62 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [25.05] haskellPackages.adblock2privoxy: unbreak
-Date: Mon, 09 Jun 2025 13:47:56 +0000
-Message-ID: <415318@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.adblock2privoxy: unbreak
+Date: Mon, 09 Jun 2025 13:47:57 +0000
+Message-ID: <415318.patch.b5a7bfeca140@nixpkgs.nixlore.dev>
+In-Reply-To: <415318@nixpkgs.nixlore.dev>
+References: <415318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415318
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415318/commits/b5a7bfeca14063ecd4e07052c1b8d66e108cab97
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport of https://github.com/NixOS/nixpkgs/pull/415307
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change (`haskellPackages.adblock2privoxy`)
-- [x] Tested basic functionality of all binary files
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit ad06620ad2e365b7d59c7f4fd172ba51097b6bb4)
 ---
+ pkgs/development/haskell-modules/configuration-common.nix     | 4 ++++
+ .../haskell-modules/configuration-hackage2nix/broken.yaml     | 1 -
+ pkgs/development/haskell-modules/hackage-packages.nix         | 2 --
+ 3 files changed, 4 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/415318
-base-commit: d30597a36ef3202bf12dcf7357d8c7214c4d58bf
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 18552c124d65..c0ed77609a5e 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -383,6 +383,10 @@ self: super:
+     })
+   ] super.lukko;
+ 
++  # Relax version constraints (network < 3.2, text < 2.1)
++  # https://github.com/essandess/adblock2privoxy/pull/43
++  adblock2privoxy = doJailbreak super.adblock2privoxy;
++
+   # Fixes compilation for basement on i686 for GHC >= 9.4
+   # https://github.com/haskell-foundation/foundation/pull/573
+   # Patch would not work for GHC >= 9.2 where it breaks compilation on x86_64
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+index 6b2b7fea2724..6d3723db2750 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+@@ -64,7 +64,6 @@ broken-packages:
+   - Adaptive # failure in job https://hydra.nixos.org/build/233217421 at 2023-09-02
+   - adaptive-tuple # failure in job https://hydra.nixos.org/build/233244881 at 2023-09-02
+   - adb # failure in job https://hydra.nixos.org/build/233193888 at 2023-09-02
+-  - adblock2privoxy # failure in job https://hydra.nixos.org/build/295091236 at 2025-04-22
+   - addy # failure in job https://hydra.nixos.org/build/233240594 at 2023-09-02
+   - adhoc-fixtures-hspec # failure in job https://hydra.nixos.org/build/252725981 at 2024-03-16
+   - adjunction # failure in job https://hydra.nixos.org/build/233237774 at 2023-09-02
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index 9c812848605d..b662f4bd8405 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -52650,9 +52650,7 @@ self: {
+       ];
+       description = "Convert adblock config files to privoxy format";
+       license = lib.licenses.gpl3Only;
+-      hydraPlatforms = lib.platforms.none;
+       mainProgram = "adblock2privoxy";
+-      broken = true;
+     }
+   ) { };
+ 

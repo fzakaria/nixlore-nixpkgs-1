@@ -1,42 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] plover.dev: 4.0.0.dev10 -> 4.0.2
-Date: Mon, 09 Jun 2025 00:09:03 +0000
-Message-ID: <415144.patch.ac23c01c09c3@nixpkgs.nixlore.dev>
-In-Reply-To: <415144@nixpkgs.nixlore.dev>
-References: <415144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bluejay: 1.0.2 -> 1.0.3
+Date: Mon, 09 Jun 2025 00:15:43 +0000
+Message-ID: <415139.r2908683688@nixpkgs.nixlore.dev>
+In-Reply-To: <415139@nixpkgs.nixlore.dev>
+References: <415139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415144/commits/ac23c01c09c3bf0e5d38ac10b613bc512df8a367
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415139#pullrequestreview-2908683688
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/plover/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/misc/plover/default.nix b/pkgs/applications/misc/plover/default.nix
-index 89c32a27b7ce..1a9e75b7cb70 100644
---- a/pkgs/applications/misc/plover/default.nix
-+++ b/pkgs/applications/misc/plover/default.nix
-@@ -13,7 +13,7 @@
-     with python3Packages;
-     mkDerivationWith buildPythonPackage rec {
-       pname = "plover";
--      version = "4.0.0.dev10";
-+      version = "4.0.2";
- 
-       meta = with lib; {
-         broken = stdenv.hostPlatform.isDarwin;
-@@ -28,8 +28,8 @@
-       src = fetchFromGitHub {
-         owner = "openstenoproject";
-         repo = "plover";
--        rev = "v${version}";
--        sha256 = "sha256-oJ7+R3ZWhUbNTTAw1AfMg2ur8vW1XEbsa5FgSTam1Ns=";
-+        tag = "v${version}";
-+        sha256 = "sha256-VpQT25bl8yPG4J9IwLkhSkBt31Y8BgPJdwa88WlreA8=";
-       };
- 
-       # I'm not sure why we don't find PyQt5 here but there's a similar
+Tested by connecting to my phone and my headphones.
+
+Reviewed-by: ghost <ghost@users.noreply.github.com>

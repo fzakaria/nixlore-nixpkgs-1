@@ -1,237 +1,48 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "agvantibo-again" <agvantibo-again@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] workflows/labels: manage approval labels
-Date: Mon, 09 Jun 2025 10:46:46 +0000
-Message-ID: <415259.patch.5f09e16f001a@nixpkgs.nixlore.dev>
-In-Reply-To: <415259@nixpkgs.nixlore.dev>
-References: <415259@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pencil2d: enforced media plugin runtime dependencies
+Date: Mon, 09 Jun 2025 10:49:32 +0000
+Message-ID: <415260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415259/commits/5f09e16f001a875e6fe7060dd49062bfe2312d76
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415260
+X-GitHub-Login: agvantibo-again
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The category 12 labels for number of approvals and approved by package
-maintainer are now automatically managed by the labels workflow. The
-logic is slightly different from the "by: package-maintainer" label. For
-approval, it's enough if *any one* maintainer approves the PR to have
-the label added, even if the PR touches multiple packages.
+Resolves #411051
 
-The workflow only counts approved reviews, no matter whether there had
-been a push in the meantime or not. To achieve the currently used logic
-of "expiring approvals after push", we will have to set up a branch
-protection rule, which actually dismissed those reviews automatically.
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .github/workflows/labels.yml           | 120 +++++++++++++++++++------
- .github/workflows/review-submitted.yml |  17 ++++
- 2 files changed, 110 insertions(+), 27 deletions(-)
- create mode 100644 .github/workflows/review-submitted.yml
 
-diff --git a/.github/workflows/labels.yml b/.github/workflows/labels.yml
-index 5d279d76d2be..6aa8ecd1b822 100644
---- a/.github/workflows/labels.yml
-+++ b/.github/workflows/labels.yml
-@@ -12,6 +12,11 @@ on:
-         description: Name of the calling workflow.
-         required: true
-         type: string
-+  workflow_run:
-+    workflows:
-+      - Review dismissed
-+      - Review submitted
-+    types: [completed]
- 
- concurrency:
-   group: ${{ inputs.caller }}-${{ github.workflow }}-${{ github.event_name }}-${{ github.head_ref || github.run_id }}
-@@ -27,56 +32,113 @@ jobs:
-     runs-on: ubuntu-24.04-arm
-     if: "!contains(github.event.pull_request.title, '[skip treewide]')"
-     steps:
-+      - uses: actions/github-script@60a0d83039c74a4aee543508d2ffcb1c3799cdea # v7.0.1
-+        id: eval
-+        with:
-+          script: |
-+            const run_id = (await github.rest.actions.listWorkflowRuns({
-+              owner: context.repo.owner,
-+              repo: context.repo.repo,
-+              workflow_id: 'eval.yml',
-+              event: 'pull_request_target',
-+              head_sha: context.payload.pull_request?.head.sha ?? context.payload.workflow_run.head_sha
-+            })).data.workflow_runs[0]?.id
-+            core.setOutput('run-id', run_id)
-+
-       - name: Download the comparison results
-+        if: steps.eval.outputs.run-id
-         uses: actions/download-artifact@fa0a91b85d4f404e444e00e005971372dc801d16 # v4.1.8
-         with:
-+          run-id: ${{ steps.eval.outputs.run-id }}
-+          github-token: ${{ github.token }}
-           pattern: comparison
-           path: comparison
-           merge-multiple: true
- 
-       - name: Labels from eval
--        if: ${{ github.event_name != 'pull_request' }}
-+        if: steps.eval.outputs.run-id && github.event_name != 'pull_request'
-         uses: actions/github-script@60a0d83039c74a4aee543508d2ffcb1c3799cdea # v7.0.1
-         with:
-           script: |
-             const { readFile } = require('node:fs/promises')
- 
--            const pr = {
--              owner: context.repo.owner,
--              repo: context.repo.repo,
--              issue_number: context.payload.pull_request.number
-+            let pull_requests
-+            if (context.payload.workflow_run) {
-+              // PRs from forks don't have any PRs associated by default.
-+              // Thus, we request the PR number with an API call *to* the fork's repo.
-+              // Multiple pull requests can be open from the same head commit, either via
-+              // different base branches or head branches.
-+              const { head_repository, head_sha, repository } = context.payload.workflow_run
-+              pull_requests = (await github.paginate(github.rest.repos.listPullRequestsAssociatedWithCommit, {
-+                owner: head_repository.owner.login,
-+                repo: head_repository.name,
-+                commit_sha: head_sha
-+              })).filter(pull_request => pull_request.base.repo.id == repository.id)
-+            } else {
-+              pull_requests = [ context.payload.pull_request ]
-             }
- 
--            // Get all currently set labels that we manage
--            const before =
--              (await github.paginate(github.rest.issues.listLabelsOnIssue, pr))
--              .map(({ name }) => name)
--              .filter(name => name.startsWith('10.rebuild') || name == '11.by: package-maintainer')
-+            await Promise.all(
-+              pull_requests.map(async (pull_request) => {
-+                const pr = {
-+                  owner: context.repo.owner,
-+                  repo: context.repo.repo,
-+                  issue_number: pull_request.number
-+                }
- 
--            // And the labels that should be there
--            const after = JSON.parse(await readFile('comparison/changed-paths.json', 'utf-8')).labels
-+                // Get all currently set labels that we manage
-+                const before =
-+                  (await github.paginate(github.rest.issues.listLabelsOnIssue, pr))
-+                  .map(({ name }) => name)
-+                  .filter(name =>
-+                    name.startsWith('10.rebuild') ||
-+                    name == '11.by: package-maintainer' ||
-+                    name.startsWith('12.approvals:') ||
-+                    name == '12.approved-by: package-maintainer'
-+                  )
- 
--            // Remove the ones not needed anymore
--            await Promise.all(
--              before.filter(name => !after.includes(name))
--              .map(name => github.rest.issues.removeLabel({
--                ...pr,
--                name
--              }))
--            )
-+                const approvals =
-+                  (await github.paginate(github.rest.pulls.listReviews, {
-+                    owner: context.repo.owner,
-+                    repo: context.repo.repo,
-+                    pull_number: pull_request.number
-+                  }))
-+                  .filter(review => review.state == 'APPROVED')
-+                  .map(review => review.user.id)
-+
-+                const maintainers = Object.keys(
-+                  JSON.parse(await readFile('comparison/maintainers.json', 'utf-8'))
-+                )
-+
-+                // And the labels that should be there
-+                const after = JSON.parse(await readFile('comparison/changed-paths.json', 'utf-8')).labels
-+                if (approvals.length > 0) after.push(`12.approvals: ${approvals.length > 2 ? '3+' : approvals.length}`)
-+                if (maintainers.some(id => approvals.includes(id))) after.push('12.approved-by: package-maintainer')
-+
-+                // Remove the ones not needed anymore
-+                await Promise.all(
-+                  before.filter(name => !after.includes(name))
-+                  .map(name => github.rest.issues.removeLabel({
-+                    ...pr,
-+                    name
-+                  }))
-+                )
- 
--            // And add the ones that aren't set already
--            const added = after.filter(name => !before.includes(name))
--            if (added.length > 0) {
--              await github.rest.issues.addLabels({
--                ...pr,
--                labels: added
-+                // And add the ones that aren't set already
-+                const added = after.filter(name => !before.includes(name))
-+                if (added.length > 0) {
-+                  await github.rest.issues.addLabels({
-+                    ...pr,
-+                    labels: added
-+                  })
-+                }
-               })
--            }
-+            )
- 
-       - uses: actions/labeler@8558fd74291d67161a8a78ce36a881fa63b766a9 # v5.0.0
-         name: Labels from touched files
-         if: |
-+          github.event_name != 'workflow_run' &&
-           github.event.pull_request.head.repo.owner.login != 'NixOS' || !(
-             github.head_ref == 'haskell-updates' ||
-             github.head_ref == 'python-updates' ||
-@@ -87,9 +149,11 @@ jobs:
-           repo-token: ${{ secrets.GITHUB_TOKEN }}
-           configuration-path: .github/labeler.yml # default
-           sync-labels: true
-+
-       - uses: actions/labeler@8558fd74291d67161a8a78ce36a881fa63b766a9 # v5.0.0
-         name: Labels from touched files (no sync)
-         if: |
-+          github.event_name != 'workflow_run' &&
-           github.event.pull_request.head.repo.owner.login != 'NixOS' || !(
-             github.head_ref == 'haskell-updates' ||
-             github.head_ref == 'python-updates' ||
-@@ -100,12 +164,14 @@ jobs:
-           repo-token: ${{ secrets.GITHUB_TOKEN }}
-           configuration-path: .github/labeler-no-sync.yml
-           sync-labels: false
-+
-       - uses: actions/labeler@8558fd74291d67161a8a78ce36a881fa63b766a9 # v5.0.0
-         name: Labels from touched files (development branches)
-         # Development branches like staging-next, haskell-updates and python-updates get special labels.
-         # This is to avoid the mass of labels there, which is mostly useless - and really annoying for
-         # the backport labels.
-         if: |
-+          github.event_name != 'workflow_run' &&
-           github.event.pull_request.head.repo.owner.login == 'NixOS' && (
-             github.head_ref == 'haskell-updates' ||
-             github.head_ref == 'python-updates' ||
-diff --git a/.github/workflows/review-submitted.yml b/.github/workflows/review-submitted.yml
-new file mode 100644
-index 000000000000..69663054f15b
---- /dev/null
-+++ b/.github/workflows/review-submitted.yml
-@@ -0,0 +1,17 @@
-+name: Review submitted
-+
-+on:
-+  pull_request_review:
-+    types: [submitted]
-+
-+permissions: {}
-+
-+defaults:
-+  run:
-+    shell: bash
-+
-+jobs:
-+  trigger:
-+    runs-on: ubuntu-24.04-arm
-+    steps:
-+      - run: echo This is a no-op only used as a trigger for workflow_run.
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/415260
+base-commit: 0574688607e39cc27c444a880de02e3b43dc820c

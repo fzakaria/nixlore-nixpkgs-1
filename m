@@ -1,17 +1,27 @@
-From: "maeve-oake" <maeve-oake@users.noreply.github.com>
+From: "Daholli" <Daholli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] microsoft-edge: remove dependency to stdenv
-Date: Tue, 10 Jun 2025 09:00:56 +0000
-Message-ID: <415521.r2912622814@nixpkgs.nixlore.dev>
+Date: Tue, 10 Jun 2025 09:01:16 +0000
+Message-ID: <415521.c2958279011@nixpkgs.nixlore.dev>
 In-Reply-To: <415521@nixpkgs.nixlore.dev>
 References: <415521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415521#pullrequestreview-2912622814
-X-GitHub-Login: maeve-oake
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415521#issuecomment-2958279011
+X-GitHub-Login: Daholli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: maeve-oake <maeve-oake@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 415521`
+Commit: `e85e8cc51cf77013aed2924ccc78823e37b83f5d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- microsoft-edge

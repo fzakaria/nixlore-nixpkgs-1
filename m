@@ -1,12 +1,12 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cinny-unwrapped: 4.8.0 -> 4.8.1
+Subject: [PATCH 1/1] cinny: 4.8.0 -> 4.8.1
 Date: Tue, 10 Jun 2025 14:39:11 +0000
-Message-ID: <415596.patch.c7556273a583@nixpkgs.nixlore.dev>
-In-Reply-To: <415596@nixpkgs.nixlore.dev>
-References: <415596@nixpkgs.nixlore.dev>
+Message-ID: <415597.patch.c47d6ea6b719@nixpkgs.nixlore.dev>
+In-Reply-To: <415597@nixpkgs.nixlore.dev>
+References: <415597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415596/commits/c7556273a583585adfde70130e9b24ca6e517cc6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415597/commits/c47d6ea6b7193078785b29d58e4304be96e54041
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

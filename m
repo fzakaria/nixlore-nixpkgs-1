@@ -1,27 +1,29 @@
 From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] tests.cuda.db: init
-Date: Tue, 10 Jun 2025 21:33:56 +0000
-Message-ID: <406740.rc2138803067@nixpkgs.nixlore.dev>
-In-Reply-To: <406740.rc2124617512@nixpkgs.nixlore.dev>
-References: <406740@nixpkgs.nixlore.dev> <406740.rc2124617512@nixpkgs.nixlore.dev>
+Date: Tue, 10 Jun 2025 21:35:52 +0000
+Message-ID: <406740.rc2138805124@nixpkgs.nixlore.dev>
+In-Reply-To: <406740.patch.2a2c3d2a9752@nixpkgs.nixlore.dev>
+References: <406740@nixpkgs.nixlore.dev> <406740.patch.2a2c3d2a9752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406740#discussion_r2138803067
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406740#discussion_r2138805124
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/cuda-modules/_cuda/fixups/tensorrt.nix b/pkgs/development/cuda-modules/_cuda/fixups/tensorrt.nix
-> @@ -23,16 +22,18 @@ let
+> diff --git a/pkgs/development/cuda-modules/_cuda/db/json.nix b/pkgs/development/cuda-modules/_cuda/db/json.nix
+> @@ -0,0 +1,301 @@
 > [...]
-> -        (finalAttrs.passthru.featureRelease.maxCudaVersion != null)
-> -        && strings.versionOlder finalAttrs.passthru.featureRelease.maxCudaVersion cudaMajorMinorVersion;
-> -      cudnnVersionIsSpecified = finalAttrs.passthru.featureRelease.cudnnVersion != null;
-> -      cudnnVersionSpecified = versions.majorMinor finalAttrs.passthru.featureRelease.cudnnVersion;
-> +      cudaTooOld = cudaOlder constraints.cuda.">=" or cudaMajorMinorVersion;
-> +      cudaTooNew = strings.versionAtLeast constraints.cuda."<" or "" cudaMajorMinorVersion;
-> +      cudnnVersionIsSpecified = constraints.cudnn.">=" or null != null;
-> +      cudnnVersionSpecified = versions.majorMinor constraints.cudnn.">=" or null;
+> +}:
+> +path:
+> +
+> +let
+> +  inherit (lib) types;
+> +  inherit (import ./columnar.nix)
+> +    unit
+> +    ;
 
-Are you going to handle the null? ;)
+```suggestion
+  inherit (import ./columnar.nix) unit;
+```

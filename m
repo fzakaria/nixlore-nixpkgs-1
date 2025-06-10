@@ -1,50 +1,69 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.gleam-vim: drop
-Date: Tue, 10 Jun 2025 09:57:39 +0000
-Message-ID: <415534@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.gleam-vim: drop
+Date: Tue, 10 Jun 2025 09:57:40 +0000
+Message-ID: <415534.patch.63283865eb1f@nixpkgs.nixlore.dev>
+In-Reply-To: <415534@nixpkgs.nixlore.dev>
+References: <415534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415534
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415534/commits/63283865eb1fcfa2a9a1b5a698e52c8a97f962ed
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-[gleam.vim](https://github.com/gleam-lang/gleam.vim) has been deprecated as the change has been merged into vim.
-
 Closes #415372
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/applications/editors/vim/plugins/aliases.nix   |  1 +
+ pkgs/applications/editors/vim/plugins/generated.nix | 13 -------------
+ .../editors/vim/plugins/vim-plugin-names            |  1 -
+ 3 files changed, 1 insertion(+), 14 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/415534
-base-commit: 7a6dddc1aa7d8a3fd973836b3385e483ca54c24b
+diff --git a/pkgs/applications/editors/vim/plugins/aliases.nix b/pkgs/applications/editors/vim/plugins/aliases.nix
+index 80d7196a1b51..89caef0e2376 100644
+--- a/pkgs/applications/editors/vim/plugins/aliases.nix
++++ b/pkgs/applications/editors/vim/plugins/aliases.nix
+@@ -75,6 +75,7 @@ mapAliases (
+     floating-nvim = throw "floating.nvim has been removed: abandoned by upstream. Use popup-nvim or nui-nvim"; # Added 2024-11-26
+     ghc-mod-vim = ghcmod-vim;
+     ghcmod = ghcmod-vim;
++    gleam-vim = throw "gleam.vim has been removed: its code was merged into vim."; # Added 2025-06-10
+     goyo = goyo-vim;
+     Gist = vim-gist;
+     gitgutter = vim-gitgutter;
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 470cb6f93dfa..eba16e80c53a 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -5490,19 +5490,6 @@ final: prev: {
+     meta.hydraPlatforms = [ ];
+   };
+ 
+-  gleam-vim = buildVimPlugin {
+-    pname = "gleam.vim";
+-    version = "2025-04-24";
+-    src = fetchFromGitHub {
+-      owner = "gleam-lang";
+-      repo = "gleam.vim";
+-      rev = "7174886f4974629a4427b0c703d6ce77f39422c5";
+-      sha256 = "0g99zc9x9l5mdh6nmlkwfqh4hk82ncqcgdzjp5b702fiymjhpkf4";
+-    };
+-    meta.homepage = "https://github.com/gleam-lang/gleam.vim/";
+-    meta.hydraPlatforms = [ ];
+-  };
+-
+   glow-nvim = buildVimPlugin {
+     pname = "glow.nvim";
+     version = "2025-03-21";
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 4a01c9bf25e7..c1c6f9997728 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -420,7 +420,6 @@ https://github.com/vim-scripts/gitignore.vim/,,
+ https://github.com/ruifm/gitlinker.nvim/,,
+ https://github.com/gregsexton/gitv/,,
+ https://github.com/DNLHC/glance.nvim/,HEAD,
+-https://github.com/gleam-lang/gleam.vim/,,
+ https://github.com/ellisonleao/glow.nvim/,,
+ https://github.com/ray-x/go.nvim/,HEAD,
+ https://github.com/p00f/godbolt.nvim/,HEAD,

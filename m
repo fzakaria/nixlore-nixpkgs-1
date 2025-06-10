@@ -1,13 +1,13 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] saunafs: 4.8.1 -> 4.11.0
-Date: Tue, 10 Jun 2025 16:43:15 +0000
-Message-ID: <415352.c2959962777@nixpkgs.nixlore.dev>
-In-Reply-To: <415352@nixpkgs.nixlore.dev>
-References: <415352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-25.05] libuv: 1.50.0 -> 1.51.0
+Date: Tue, 10 Jun 2025 16:43:44 +0000
+Message-ID: <415428.c2959963866@nixpkgs.nixlore.dev>
+In-Reply-To: <415428@nixpkgs.nixlore.dev>
+References: <415428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415352#issuecomment-2959962777
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415428#issuecomment-2959963866
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,27 +16,13 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 415352`
-Commit: `5a6b55a865840c861057f22439ea5ccad2bc9db7`
+Command: `nixpkgs-review pr 415428 --package libuv`
+Commit: `f5a0cfeb4acbc21b791c69cfb4417364667aa67e`
 
 ---
-### `x86_64-linux`
+### `aarch64-darwin`
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 2 packages built:
 
-- saunafs
-- saunafs.dev
-- saunafs.man
-
-:white_check_mark: 1 test run: `nixosTests.saunafs`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- saunafs
-- saunafs.dev
-- saunafs.man
-
-:white_check_mark: 1 test run: `nixosTests.saunafs`
+- libuv
+- libuv.dev (libuv.dev.dev)

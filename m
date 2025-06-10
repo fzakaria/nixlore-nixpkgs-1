@@ -1,108 +1,50 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] formats: deprecate accidental `lib.types` aliases
-Date: Tue, 10 Jun 2025 20:30:50 +0000
-Message-ID: <415666.c2960508139@nixpkgs.nixlore.dev>
-In-Reply-To: <415666@nixpkgs.nixlore.dev>
-References: <415666@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jikespg: drop
+Date: Tue, 10 Jun 2025 20:30:51 +0000
+Message-ID: <415687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415666#issuecomment-2960508139
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415687
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> We should deprecate every item that was accidentally added.
+Unmaintained upstream, has not built since [2025-01-15](https://hydra.nixos.org/build/282688227).
 
-Looking at https://github.com/NixOS/nixpkgs/pull/166044, `javaProperties` is intentional.
+Tracking: #388196 #356812
 
-Testing locally, it seems that all "unused" attrs are deprecated by this PR:
+## Things done
 
-Details
-```
-$ nix repl
-Nix 2.28.3
-Type :? for help.
-nix-repl> pkgs = import ./. {config.allowAliases = false;}
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
 
-nix-repl> used = {
-              yaml = null;
-              json = null;
-              toml = null;
-              ini = null;
-              keyValue = null;
-              iniWithGlobalSection = null;
-              hocon = null;
-              elixirConf = null;
-              text = null;
-              dataclass = null;
-              javaProperties = null;
-              php = null;
-              libconfig = null;
-              nix = null;
-              c = null;
-              asn1 = null;
-              add_parser = null;
-              xml = null;
-              pythonVars = null;
-              lua = null;
-              cdn = null;
-              systemd = null;
-              nrbf = null;
-              yaml_1_1 = null;
-              tone_stream = null;
-              sndfile = null;
-              png = null;
-              passthru = null;
-              native_file = null;
-              local_stream = null;
-              gitIni = null;
-          }
+---
 
-nix-repl> fmt = pkgs.formats
+Add a :+1: [reaction] to [pull requests you find important].
 
-nix-repl> builtins.intersectAttrs used fmt
-{
-  cdn = «lambda cdn @ /home/matt/nixpkgs/pr/pkgs/pkgs-lib/formats.nix:462:5»;
-  elixirConf = «lambda elixirConf @ /home/matt/nixpkgs/pr/pkgs/pkgs-lib/formats.nix:534:5»;
-  gitIni = «lambda gitIni @ /home/matt/nixpkgs/pr/pkgs/pkgs-lib/formats.nix:316:11»;
-  hocon = «lambda format @ /home/matt/nixpkgs/pr/pkgs/pkgs-lib/formats/hocon/default.nix:35:5»;
-  ini = «lambda ini @ /home/matt/nixpkgs/pr/pkgs/pkgs-lib/formats.nix:221:11»;
-  iniWithGlobalSection = «lambda iniWithGlobalSection @ /home/matt/nixpkgs/pr/pkgs/pkgs-lib/formats.nix:260:11»;
-  javaProperties = «lambda javaProperties @ /home/matt/nixpkgs/pr/pkgs/pkgs-lib/formats/java-properties/default.nix:17:5»;
-  json = «lambda json @ /home/matt/nixpkgs/pr/pkgs/pkgs-lib/formats.nix:89:5»;
-  keyValue = «lambda keyValue @ /home/matt/nixpkgs/pr/pkgs/pkgs-lib/formats.nix:355:5»;
-  libconfig = «lambda format @ /home/matt/nixpkgs/pr/pkgs/pkgs-lib/formats/libconfig/default.nix:30:5»;
-  lua = «lambda lua @ /home/matt/nixpkgs/pr/pkgs/pkgs-lib/formats.nix:737:5»;
-  php = «lambda format @ /home/matt/nixpkgs/pr/pkgs/pkgs-lib/formats/php/default.nix:5:5»;
-  pythonVars = «lambda pythonVars @ /home/matt/nixpkgs/pr/pkgs/pkgs-lib/formats.nix:799:5»;
-  systemd = { ... };
-  toml = «lambda toml @ /home/matt/nixpkgs/pr/pkgs/pkgs-lib/formats.nix:413:5»;
-  xml = «lambda xml @ /home/matt/nixpkgs/pr/pkgs/pkgs-lib/formats.nix:856:5»;
-  yaml = «lambda yaml_1_1 @ /home/matt/nixpkgs/pr/pkgs/pkgs-lib/formats.nix:131:5»;
-  yaml_1_1 = «lambda yaml_1_1 @ /home/matt/nixpkgs/pr/pkgs/pkgs-lib/formats.nix:131:5»;
-}
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-nix-repl> builtins.removeAttrs fmt (builtins.attrNames used)
-{ }
-```
-Concerningly, some of the matches you had do not actually exist, although that's unrelated to this PR:
-```
-nix-repl> builtins.removeAttrs used (builtins.attrNames fmt)
-{
-  add_parser = null;
-  asn1 = null;
-  c = null;
-  dataclass = null;
-  local_stream = null;
-  native_file = null;
-  nix = null;
-  nrbf = null;
-  passthru = null;
-  png = null;
-  sndfile = null;
-  text = null;
-  tone_stream = null;
-}
-```
-Hopefully most of those are false-positives for your regex :crossed_fingers:
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/415687
+base-commit: 8e860188fd9d0a1f45cbdf8d1ffe33cb701616df

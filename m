@@ -1,31 +1,17 @@
-From: "vinicius" <viniciusvilela19@gmail.com>
+From: "nilathedragon" <nilathedragon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] microsoft-edge: add maintainer leleuvilela
-Date: Tue, 10 Jun 2025 08:19:15 +0000
-Message-ID: <415519.patch.fbaa4f84bb77@nixpkgs.nixlore.dev>
-In-Reply-To: <415519@nixpkgs.nixlore.dev>
-References: <415519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] high-tide: 0.1.5 -> 0.1.6
+Date: Tue, 10 Jun 2025 08:19:55 +0000
+Message-ID: <415471.c2958132128@nixpkgs.nixlore.dev>
+In-Reply-To: <415471@nixpkgs.nixlore.dev>
+References: <415471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415519/commits/fbaa4f84bb77cf6cc0fc63ddcce86586c61d1d65
-X-GitHub-Login: Daholli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415471#issuecomment-2958132128
+X-GitHub-Login: nilathedragon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c02eb62cbf0778db8ab7901cd21f4e8cdafd2f0d)
----
- pkgs/by-name/mi/microsoft-edge/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+There was a change in high-tide that added discord rich presence. The required python library for this is currently not available in nixpkgs, but I did open a PR for it:
 
-diff --git a/pkgs/by-name/mi/microsoft-edge/package.nix b/pkgs/by-name/mi/microsoft-edge/package.nix
-index 05c8c8727a54..ee4ade1c3ab9 100644
---- a/pkgs/by-name/mi/microsoft-edge/package.nix
-+++ b/pkgs/by-name/mi/microsoft-edge/package.nix
-@@ -291,6 +291,7 @@ stdenv.mkDerivation (finalAttrs: {
-       ulrikstrid
-       emaryn
-       maeve-oake
-+      leleuvilela
-     ];
-     platforms = [ "x86_64-linux" ];
-     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+https://github.com/NixOS/nixpkgs/pull/415147

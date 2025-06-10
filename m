@@ -1,17 +1,60 @@
-From: "Zonsopkomst" <Zonsopkomst@users.noreply.github.com>
+From: "gregmulvaney" <gregmulvaney@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnome-desktop/gdm?: Screen Lock requires GDM
-Date: Tue, 10 Jun 2025 20:43:28 +0000
-Message-ID: <415677.c2960534983@nixpkgs.nixlore.dev>
-In-Reply-To: <415677@nixpkgs.nixlore.dev>
-References: <415677@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_megasync_5.9.0.3_=E2=86=92_5.12.0.1?=
+Date: Tue, 10 Jun 2025 20:43:59 +0000
+Message-ID: <415693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/415677#issuecomment-2960534983
-X-GitHub-Login: Zonsopkomst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/415693
+X-GitHub-Login: gregmulvaney
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Your config shows you're using sddm and gnome, so this is normal.
+### Nixpkgs version
 
-My config does include a sddm.nix file that I used for testing two years ago but is not currently being used.  It appears to me that my configuration.nix under weda is pointing to gdm.nix which also looks like gdm when loaded.  Please let me know if I am missing something, but I'm pretty sure I am using gdm.  Thanks.
+- Unstable (25.11)
+
+### Package name
+
+megasync
+
+### Upstream version
+
+5.12.0.1
+
+### Nixpkgs version
+
+5.9.0.3
+
+### Changelog
+
+_No response_
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+Hopefully the new version will fix the constant crashing
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/415693

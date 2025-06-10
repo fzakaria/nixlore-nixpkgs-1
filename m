@@ -1,15 +1,27 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Ulauncher: unmaintain sebtm
-Date: Tue, 10 Jun 2025 21:37:27 +0000
-Message-ID: <415699.merged.1749591447@nixpkgs.nixlore.dev>
-In-Reply-To: <415699@nixpkgs.nixlore.dev>
-References: <415699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.hashicorp.terraform: 2.34.3 -> 2.34.4
+Date: Tue, 10 Jun 2025 21:41:20 +0000
+Message-ID: <415691.rc2138811203@nixpkgs.nixlore.dev>
+In-Reply-To: <415691.patch.084146d08d1b@nixpkgs.nixlore.dev>
+References: <415691@nixpkgs.nixlore.dev> <415691.patch.084146d08d1b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415699
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415691#discussion_r2138811203
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 886ec84b1ed7e198e25b8ed128d521760d889fc3.
+> diff --git a/pkgs/applications/editors/vscode/extensions/hashicorp.terraform/default.nix b/pkgs/applications/editors/vscode/extensions/hashicorp.terraform/default.nix
+> @@ -2,20 +2,29 @@
+> [...]
+> -    hash = "sha256-kE9xH0cp741aCqhrwFDW+lQxOAsdLNzCCOTWMxd+li0=";
+> +    version = "2.34.4";
+> +    hash = "sha256-gTU37q7kh51CxqQE7KylSwEK4ubiUU5uihbFew/Fg98=";
+>    };
+>  
+>    postPatch = ''
+>      substituteInPlace dist/extension.js \
+>        --replace-fail 'this.customBinPath=Ga("terraform").get("languageServer.path")' 'this.customBinPath = Ga("terraform").get("languageServer.path") || '${terraform-ls}/bin/terraform-ls';'
+
+Can't we just override the binary location with a config setting ?

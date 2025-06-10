@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] testkube: 2.1.154 -> 2.1.157
-Date: Tue, 10 Jun 2025 21:12:37 +0000
-Message-ID: <415698.patch.e029b9720ddf@nixpkgs.nixlore.dev>
-In-Reply-To: <415698@nixpkgs.nixlore.dev>
-References: <415698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] element-{web-unwrapped,desktop}: 1.11.102 -> 1.11.103
+Date: Tue, 10 Jun 2025 21:14:32 +0000
+Message-ID: <415625.c2960598698@nixpkgs.nixlore.dev>
+In-Reply-To: <415625@nixpkgs.nixlore.dev>
+References: <415625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415698/commits/e029b9720ddfa0e6ea8a227a5331279ee2dcc067
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415625#issuecomment-2960598698
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/te/testkube/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/te/testkube/package.nix b/pkgs/by-name/te/testkube/package.nix
-index fcdbd08bf58b..5f68c9c152c1 100644
---- a/pkgs/by-name/te/testkube/package.nix
-+++ b/pkgs/by-name/te/testkube/package.nix
-@@ -5,16 +5,16 @@
- }:
- buildGoModule rec {
-   pname = "testkube";
--  version = "2.1.154";
-+  version = "2.1.157";
- 
-   src = fetchFromGitHub {
-     owner = "kubeshop";
-     repo = "testkube";
-     rev = "v${version}";
--    hash = "sha256-vMARS8EWEjkrBIx4rpTQjtEshMAsXLPBztCE+HbwuX8=";
-+    hash = "sha256-VI03scPMjTwLEO07kFj9SwNx2NunBBrkxpwUiOZEkNE=";
-   };
- 
--  vendorHash = "sha256-Bzk4+sG5Zf2qZzVyw0xRx4WuZsWtHRasDtLnTyq++HY=";
-+  vendorHash = "sha256-gfJBj4LJRe/bHjWOrNrANdPKQ57AFpwzojxg5y0/Y2o=";
- 
-   ldflags = [
-     "-X main.version=${version}"
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 415625`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- element-desktop
+- element-web (element-web-unwrapped)

@@ -1,35 +1,26 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Valodim" <Valodim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskell.packages.*.ghcWithPackages: Fix on darwin
-Date: Tue, 10 Jun 2025 07:49:36 +0000
-Message-ID: <415434.rc2137165891@nixpkgs.nixlore.dev>
-In-Reply-To: <415434.patch.c2ffd1f4a80e@nixpkgs.nixlore.dev>
-References: <415434@nixpkgs.nixlore.dev> <415434.patch.c2ffd1f4a80e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/postfix-tlspol: init
+Date: Tue, 10 Jun 2025 07:50:08 +0000
+Message-ID: <415482.c2958032355@nixpkgs.nixlore.dev>
+In-Reply-To: <415482@nixpkgs.nixlore.dev>
+References: <415482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415434#discussion_r2137165891
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415482#issuecomment-2958032355
+X-GitHub-Login: Valodim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/with-packages-wrapper.nix b/pkgs/development/haskell-modules/with-packages-wrapper.nix
-> @@ -154,14 +154,21 @@ else
-> [...]
-> -            find "${bootLibDir}" -name '*.dylib' -exec ln -s {} "$dynamicLinksDir" \;
-> -          fi
-> +          dynamicLibraryDirs=("${bootLibDir}")
-> +
-> +          for pkg in $($out/bin/ghc-pkg list --simple-output); do
-> +            for dynamicLibraryDir in $($out/bin/ghc-pkg --simple-output field "$pkg" dynamic-library-dirs); do
-> +              dynamicLibraryDirs+=("$dynamicLibraryDir")
-> +            done
+Very clean :+1: 
 
-Can this be something like this instead?
+Given that this is a postfix-specialized service, where the config is not quite obvious but also practically identical in nearly all configs, perhaps we can add a config flag that configures it for the postfix service? e.g. a boolean "enablePostfixConfig" that adds a config like this:
 
-```suggestion
-            for dynamicLibraryDir in ; do
-              dynamicLibraryDirs+=($($out/bin/ghc-pkg --simple-output field "$pkg" dynamic-library-dirs))
-            done
+```nix
+    # see https://github.com/Zuplu/postfix-tlspol?tab=readme-ov-file#postfix-configuration
+    services.postfix.config.smtp_dns_support_level = "dnssec";
+    services.postfix.config.smtp_tls_security_level = "dane";
+    services.postfix.config.smtp_tls_policy_maps = let
+      address = if (lib.hasPrefix "unix:" cfg.settings.address) then cfg.address else "inet:${cfg.address}";
+    in "socketmap:${address}:QUERYwithTLSRPT";
 ```
-
-This will not handle spaces in paths properly - but those are replaced with `\n` below anyway. So this should be the same, without the need to have the `tr` below?

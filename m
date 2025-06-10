@@ -1,13 +1,13 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] workflows/labels: manage approval labels
-Date: Tue, 10 Jun 2025 15:41:45 +0000
-Message-ID: <415259.rc2138241742@nixpkgs.nixlore.dev>
+Date: Tue, 10 Jun 2025 15:42:32 +0000
+Message-ID: <415259.rc2138243278@nixpkgs.nixlore.dev>
 In-Reply-To: <415259.rc2137865434@nixpkgs.nixlore.dev>
 References: <415259@nixpkgs.nixlore.dev> <415259.rc2137865434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415259#discussion_r2138241742
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415259#discussion_r2138243278
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +              commit_sha: head_sha
 > +            })).data[0].number
 
-> https://github.com/philiptaron/nixpkgs/pulls shows two PRs from the same branch and same commit open.
-
-Interesting. They do go *towards* different branches, though. I didn't have that in mind...
+I think it's a rare-enough edge case that it's not worth shaving as well -- though, it might mean that a PR to some other repo would cancel the CI in nixpkgs, which would be a particular form of trolling.

@@ -1,13 +1,13 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] workflows/labels: manage approval labels
-Date: Tue, 10 Jun 2025 15:43:55 +0000
-Message-ID: <415259.rc2138245987@nixpkgs.nixlore.dev>
+Date: Tue, 10 Jun 2025 15:44:39 +0000
+Message-ID: <415259.rc2138247396@nixpkgs.nixlore.dev>
 In-Reply-To: <415259.rc2137865434@nixpkgs.nixlore.dev>
 References: <415259@nixpkgs.nixlore.dev> <415259.rc2137865434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415259#discussion_r2138245987
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415259#discussion_r2138247396
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +              commit_sha: head_sha
 > +            })).data[0].number
 
-> it might mean that a PR to some other repo would cancel the CI in nixpkgs, which would be a particular form of trolling.
+> Interesting. They do go _towards_ different branches, though. I didn't have that in mind...
 
-I'm pretty sure this can't happen, because those concurrency groups are treated "per fork".
+This used to happen all the time in Nixpkgs when we had the mass-ping problem that @infinisil solved in https://github.com/NixOS/nixpkgs/pull/336261. There'd be one PR targeting master, then _the same commit_ as a PR targeting staging.
+
+Doesn't happen very much any more.

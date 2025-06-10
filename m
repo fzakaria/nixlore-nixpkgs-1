@@ -1,15 +1,29 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTests.dovecot: fix eval
-Date: Tue, 10 Jun 2025 12:29:53 +0000
-Message-ID: <414745.merged.1749558593@nixpkgs.nixlore.dev>
-In-Reply-To: <414745@nixpkgs.nixlore.dev>
-References: <414745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pulsemeeter: init at 1.2.14
+Date: Tue, 10 Jun 2025 12:32:43 +0000
+Message-ID: <415035.rc2137775316@nixpkgs.nixlore.dev>
+In-Reply-To: <415035.patch.9b1400ac9990@nixpkgs.nixlore.dev>
+References: <415035@nixpkgs.nixlore.dev> <415035.patch.9b1400ac9990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414745
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415035#discussion_r2137775316
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1b59a982555aa9d553b18d01ea5b9bd1ae3e3797.
+> diff --git a/pkgs/by-name/pu/pulsemeeter/package.nix b/pkgs/by-name/pu/pulsemeeter/package.nix
+> @@ -0,0 +1,56 @@
+> [...]
+> +
+> +  dependencies = with python3Packages; [
+> +    pulsectl
+> +    pygobject3
+> +  ];
+> +
+> +  nativeBuildInputs = [
+> +    gtk3
+
+```suggestion
+    wrapGAppsHook3
+```

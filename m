@@ -1,15 +1,27 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] ociTools: rework OCI image building
-Date: Thu, 05 Jun 2025 23:32:36 +0000
-Message-ID: <390624.c2946923025@nixpkgs.nixlore.dev>
-In-Reply-To: <390624@nixpkgs.nixlore.dev>
-References: <390624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] cppadcodegen: init at 2.5.0, python3Packages.pycppad: init at 1.2.4, pinocchio: add cppadcodegen support, eigenpy: clean, coal: clean
+Date: Tue, 10 Jun 2025 10:00:31 +0000
+Message-ID: <390728.rc2137442160@nixpkgs.nixlore.dev>
+In-Reply-To: <390728.rc1999397200@nixpkgs.nixlore.dev>
+References: <390728@nixpkgs.nixlore.dev> <390728.rc1999397200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390624#issuecomment-2946923025
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390728#discussion_r2137442160
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I should have time to review this soon. Could you rebase and move the release notes to the next version of NixOS, @msanft? Thanks.
+> diff --git a/pkgs/by-name/cp/cppadcodegen/package.nix b/pkgs/by-name/cp/cppadcodegen/package.nix
+> @@ -0,0 +1,195 @@
+> [...]
+> +    tag = "v${finalAttrs.version}";
+> +    hash = "sha256-na8o+bqzign2nSk5AQdkIVQm3CIb0oFqEneGnYKQDyg=";
+> +  };
+> +
+> +  patches = [
+> +    # Use gtest from nixpkgs instead of downloading it from github
+> +    # ref https://github.com/joaoleal/CppADCodeGen/pull/90
+> +    ./90.patch
+
+Now using "{pr_number}_{pr_title|slug}.patch"

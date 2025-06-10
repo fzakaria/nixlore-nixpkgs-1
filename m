@@ -1,33 +1,34 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] linux_6_15: 6.15.1 -> 6.15.2
-Date: Tue, 10 Jun 2025 12:22:27 +0000
-Message-ID: <415557.patch.61692de0d332@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] linux_6_14: 6.14.10 -> 6.14.11
+Date: Tue, 10 Jun 2025 12:22:28 +0000
+Message-ID: <415557.patch.bdd985be2059@nixpkgs.nixlore.dev>
 In-Reply-To: <415557@nixpkgs.nixlore.dev>
 References: <415557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415557/commits/61692de0d332345c4eaf3175ed3fc79acc33621f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415557/commits/bdd985be205910d21e195467a6bda6e8dbc752fe
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5b091df9e7eb073a44c40120c115aacee07e62a0)
+(cherry picked from commit 9bcda0cbb35b7f6db6d4aae013b733bcffcb9208)
 ---
  pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index 6e0608551130..4ce47ca83bb8 100644
+index 4ce47ca83bb8..a8142bd082dd 100644
 --- a/pkgs/os-specific/linux/kernel/kernels-org.json
 +++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -36,7 +36,7 @@
-         "hash": "sha256:0hzylab1gh791qpi5albv5wcjz0m7hrs4k7f6bw24k77xb7rg2yy"
+@@ -32,8 +32,8 @@
+         "hash": "sha256:0hhj49k3ksjcp0dg5yiahqzryjfdpr9c1a9ph6j9slzmkikbn7v1"
+     },
+     "6.14": {
+-        "version": "6.14.10",
+-        "hash": "sha256:0hzylab1gh791qpi5albv5wcjz0m7hrs4k7f6bw24k77xb7rg2yy"
++        "version": "6.14.11",
++        "hash": "sha256:06rvydmc2yfspidnsay5hin3i8p4fxy3bvzwnry7gjf9dl5cs71z"
      },
      "6.15": {
--        "version": "6.15.1",
--        "hash": "sha256:0r0dkxwhp4qrihfvbk4ppvyciin1iv9qbp76w2ppnbjizs2bpwa4"
-+        "version": "6.15.2",
-+        "hash": "sha256:0n28a43nv94vvdkllw5gky9dznymk4myf1jlphfid3jhdimcsn1l"
-     }
- }
+         "version": "6.15.2",

@@ -1,33 +1,33 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] linux_testing: 6.15-rc7 -> 6.16-rc1
-Date: Tue, 10 Jun 2025 12:22:26 +0000
-Message-ID: <415557.patch.ae794cdcc393@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] linux_6_15: 6.15.1 -> 6.15.2
+Date: Tue, 10 Jun 2025 12:22:27 +0000
+Message-ID: <415557.patch.61692de0d332@nixpkgs.nixlore.dev>
 In-Reply-To: <415557@nixpkgs.nixlore.dev>
 References: <415557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415557/commits/ae794cdcc393838c52b173a7f3572230e8d427fb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415557/commits/61692de0d332345c4eaf3175ed3fc79acc33621f
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f128867a4cd17832b1abc8002f2a4a9f0dcd9658)
+(cherry picked from commit 5b091df9e7eb073a44c40120c115aacee07e62a0)
 ---
  pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index 2837223e4330..6e0608551130 100644
+index 6e0608551130..4ce47ca83bb8 100644
 --- a/pkgs/os-specific/linux/kernel/kernels-org.json
 +++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -1,7 +1,7 @@
- {
-     "testing": {
--        "version": "6.15-rc7",
--        "hash": "sha256:0b9149pyg4lzzxqwx6sg8nz9ca1md7aijg9nrcagrq9sypl53hxn"
-+        "version": "6.16-rc1",
-+        "hash": "sha256:0wi66d2wma4lfs3pbwqg7k1pavxc3wyr54yxii3mmaab81pfdx27"
+@@ -36,7 +36,7 @@
+         "hash": "sha256:0hzylab1gh791qpi5albv5wcjz0m7hrs4k7f6bw24k77xb7rg2yy"
      },
-     "6.1": {
-         "version": "6.1.141",
+     "6.15": {
+-        "version": "6.15.1",
+-        "hash": "sha256:0r0dkxwhp4qrihfvbk4ppvyciin1iv9qbp76w2ppnbjizs2bpwa4"
++        "version": "6.15.2",
++        "hash": "sha256:0n28a43nv94vvdkllw5gky9dznymk4myf1jlphfid3jhdimcsn1l"
+     }
+ }

@@ -1,12 +1,12 @@
 From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] workflows/labels: manage approval labels
-Date: Tue, 10 Jun 2025 15:37:03 +0000
-Message-ID: <415259.rc2138231965@nixpkgs.nixlore.dev>
+Date: Tue, 10 Jun 2025 15:39:02 +0000
+Message-ID: <415259.rc2138235905@nixpkgs.nixlore.dev>
 In-Reply-To: <415259.rc2137865434@nixpkgs.nixlore.dev>
 References: <415259@nixpkgs.nixlore.dev> <415259.rc2137865434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415259#discussion_r2138231965
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415259#discussion_r2138235905
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +              commit_sha: head_sha
 > +            })).data[0].number
 
-I think it's definitely possible to open a PR twice then merge one of them.
-
-https://github.com/philiptaron/nixpkgs/pulls shows two PRs from the same branch and same commit open. They're even from two separate users! (Did you know that you can open a PR on a third person's repository?!)
+Hilariously, opening the second PR cancelled the CI in progress for the first PR.

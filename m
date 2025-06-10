@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shaperglot-cli: 0-unstable-2025-05-27 -> 0-unstable-2025-05-30
-Date: Tue, 10 Jun 2025 00:20:31 +0000
-Message-ID: <415382.c2957353053@nixpkgs.nixlore.dev>
-In-Reply-To: <415382@nixpkgs.nixlore.dev>
-References: <415382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "typst: Update typst packages in typst update script"
+Date: Tue, 10 Jun 2025 00:34:28 +0000
+Message-ID: <415450.merged.1749515668@nixpkgs.nixlore.dev>
+In-Reply-To: <415450@nixpkgs.nixlore.dev>
+References: <415450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415382#issuecomment-2957353053
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415450
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Merged into master as 76f57e8a0aa4dfb5a94cb63ea2f4085969b2798f.

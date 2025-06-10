@@ -1,27 +1,19 @@
-From: "Keyruu" <Keyruu@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mcp-proxy: init at 0.7.0
-Date: Tue, 10 Jun 2025 07:56:16 +0000
-Message-ID: <411908.rc2137178517@nixpkgs.nixlore.dev>
-In-Reply-To: <411908.rc2135809153@nixpkgs.nixlore.dev>
-References: <411908@nixpkgs.nixlore.dev> <411908.rc2135809153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] microsoft-edge: re-init at 137.0.3296.68
+Date: Tue, 10 Jun 2025 08:11:49 +0000
+Message-ID: <411663.r2912456793@nixpkgs.nixlore.dev>
+In-Reply-To: <411663@nixpkgs.nixlore.dev>
+References: <411663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411908#discussion_r2137178517
-X-GitHub-Login: Keyruu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411663#pullrequestreview-2912456793
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mc/mcp-proxy/package.nix b/pkgs/by-name/mc/mcp-proxy/package.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +
-> +  build-system = [ python3Packages.setuptools ];
-> +
-> +  dependencies = with python3Packages; [
-> +    uvicorn
-> +    mcp
-> +  ];
-> +
+Approved.
 
-Ah okay, got you. Thanks for the clarification!
+Minimal requirements for security critical packages have been reached, browsing a few pages shows no issue. Let's merge, thanks all.
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>

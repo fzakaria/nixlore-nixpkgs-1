@@ -1,41 +1,37 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [25.05] monitor: Fix build with Vala 0.56.18
-Date: Tue, 10 Jun 2025 15:06:50 +0000
-Message-ID: <415605@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] monitor: Fix build with Vala 0.56.18
+Date: Tue, 10 Jun 2025 15:06:51 +0000
+Message-ID: <415605.patch.504df44a125e@nixpkgs.nixlore.dev>
+In-Reply-To: <415605@nixpkgs.nixlore.dev>
+References: <415605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415605
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415605/commits/504df44a125e08ee69cfab05c753e1244cb11261
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+error: Compact class `Monitor.HwmonTemperature' cannot inherit from non-compact class `GLib.Object'
 (cherry picked from commit 9bb3569e1813eab98c5d36e2ac7842f0e5804689)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/415605
-base-commit: d5c4c7417a9018411c136b5244416a5bd23d1ac9
+ pkgs/applications/system/monitor/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/applications/system/monitor/default.nix b/pkgs/applications/system/monitor/default.nix
+index d949ab2eb1f8..5115a6e12d72 100644
+--- a/pkgs/applications/system/monitor/default.nix
++++ b/pkgs/applications/system/monitor/default.nix
+@@ -84,6 +84,12 @@ stdenv.mkDerivation rec {
+     substituteInPlace meson.build --replace \
+       "meson.get_compiler('c').find_library('libcurl', dirs: vapidir)" \
+       "meson.get_compiler('c').find_library('libcurl', dirs: '${curl.out}/lib')"
++
++    # Fix build with Vala 0.56.18
++    # https://github.com/elementary/monitor/issues/444
++    for i in $(find src/Resources -type f -name "*.vala"); do
++      substituteInPlace $i --replace-warn "[Compact]" ""
++    done
+   '';
+ 
+   passthru = {

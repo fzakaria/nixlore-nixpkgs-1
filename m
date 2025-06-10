@@ -1,74 +1,68 @@
 From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] zenoh-c: init at 1.4.0
-Date: Tue, 10 Jun 2025 09:07:21 +0000
-Message-ID: <415528.patch.a5f1de2759c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] zenoh-cpp: init at 1.4.0
+Date: Tue, 10 Jun 2025 09:07:22 +0000
+Message-ID: <415528.patch.aacdb4fdb108@nixpkgs.nixlore.dev>
 In-Reply-To: <415528@nixpkgs.nixlore.dev>
 References: <415528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415528/commits/a5f1de2759c1cc2c7a0b07c001eae0b6b44e0002
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415528/commits/aacdb4fdb1087dd7e8f90fbd7b9cb00bb2298259
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ze/zenoh-c/package.nix | 53 +++++++++++++++++++++++++++++
- 1 file changed, 53 insertions(+)
- create mode 100644 pkgs/by-name/ze/zenoh-c/package.nix
+ pkgs/by-name/ze/zenoh-cpp/package.nix | 47 +++++++++++++++++++++++++++
+ 1 file changed, 47 insertions(+)
+ create mode 100644 pkgs/by-name/ze/zenoh-cpp/package.nix
 
-diff --git a/pkgs/by-name/ze/zenoh-c/package.nix b/pkgs/by-name/ze/zenoh-c/package.nix
+diff --git a/pkgs/by-name/ze/zenoh-cpp/package.nix b/pkgs/by-name/ze/zenoh-cpp/package.nix
 new file mode 100644
-index 000000000000..39286f61322c
+index 000000000000..76add02abb12
 --- /dev/null
-+++ b/pkgs/by-name/ze/zenoh-c/package.nix
-@@ -0,0 +1,53 @@
++++ b/pkgs/by-name/ze/zenoh-cpp/package.nix
+@@ -0,0 +1,47 @@
 +{
 +  lib,
 +  stdenv,
 +  fetchFromGitHub,
 +  cmake,
-+  cargo,
-+  rustPlatform,
-+  rustc,
++  zenoh-c,
 +}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "zenoh-c";
++  pname = "zenoh-cpp";
 +  version = "1.4.0"; # nixpkgs-update: no auto update
 +
 +  src = fetchFromGitHub {
 +    owner = "eclipse-zenoh";
-+    repo = "zenoh-c";
++    repo = "zenoh-cpp";
 +    tag = version;
-+    hash = "sha256-Mn3diwJgMkYXP9Dn5AqquN1UJ+P+b4QadiXqzzYZK+o=";
++    hash = "sha256-rznvif87UZbYzZB4yHG4R850qm6Z3beJ1NSG4wrf58M=";
 +  };
 +
-+  cargoDeps = rustPlatform.fetchCargoVendor {
-+    inherit src pname version;
-+    hash = "sha256-Z9xKC7svGPSuQm4KCKOfGAFOdWgSjBK+/LFT3rAebTg=";
-+  };
-+
-+  outputs = [
-+    "out"
-+    "dev"
++  cmakeFlags = [
++    "-DZENOHCXX_ZENOHC=ON"
++    "-DZENOHCXX_ZENOHPICO=OFF"
 +  ];
 +
 +  nativeBuildInputs = [
 +    cmake
-+    cargo
-+    rustPlatform.cargoSetupHook
-+    rustc
++  ];
++
++  propagatedBuildInputs = [
++    zenoh-c
 +  ];
 +
 +  postInstall = ''
-+    substituteInPlace $out/lib/pkgconfig/zenohc.pc \
++    substituteInPlace $out/lib/pkgconfig/zenohcxx.pc \
 +      --replace-fail "\''${prefix}/" ""
 +  '';
 +
 +  meta = {
-+    description = "C API for zenoh";
-+    homepage = "https://github.com/eclipse-zenoh/zenoh-c";
++    description = "C++ API for zenoh";
++    homepage = "https://github.com/eclipse-zenoh/zenoh-cpp";
 +    license = with lib.licenses; [
 +      asl20
 +      epl20

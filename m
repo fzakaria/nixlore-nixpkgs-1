@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocmPackages: add gfx1200 and gfx1201 to gpuTargets
-Date: Tue, 10 Jun 2025 07:35:53 +0000
-Message-ID: <414610.reopened.1749540953@nixpkgs.nixlore.dev>
-In-Reply-To: <414610@nixpkgs.nixlore.dev>
-References: <414610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fosrl-gerbil: init at 1.0.0
+Date: Tue, 10 Jun 2025 07:39:15 +0000
+Message-ID: <414975.rc2137141981@nixpkgs.nixlore.dev>
+In-Reply-To: <414975.rc2137092783@nixpkgs.nixlore.dev>
+References: <414975@nixpkgs.nixlore.dev> <414975.rc2137092783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414610
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414975#discussion_r2137141981
+X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+> diff --git a/pkgs/by-name/fo/fosrl-gerbil/package.nix b/pkgs/by-name/fo/fosrl-gerbil/package.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +    hash = "sha256-6ZmnokXmn4KIfNZT9HrraYP4fjfY2C0sK+xAJyq/pkU=";
+> +  };
+> +  # patch out the /usr/sbin/iptables
+> +  patches = [
+> +    (replaceVars ./iptables.patch {
+> +      iptables = lib.getExe iptables;
+> +    })
+> +  ];
+
+Good one! Less upkeeps

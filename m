@@ -1,8 +1,8 @@
 From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] podman-desktop: add darwin to platforms for non darwin platforms
-Date: Tue, 10 Jun 2025 03:47:33 +0000
-Message-ID: <412303.closed.1749527253@nixpkgs.nixlore.dev>
+Date: Tue, 10 Jun 2025 04:03:31 +0000
+Message-ID: <412303.reopened.1749528211@nixpkgs.nixlore.dev>
 In-Reply-To: <412303@nixpkgs.nixlore.dev>
 References: <412303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

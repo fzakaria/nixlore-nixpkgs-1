@@ -1,36 +1,21 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linuxPackages.rtl8852bu: unstable-2024-05-25 -> unstable-2025-05-18; unbreak
-Date: Tue, 10 Jun 2025 23:27:14 +0000
-Message-ID: <410551.rc2138917367@nixpkgs.nixlore.dev>
-In-Reply-To: <410551.rc2135053202@nixpkgs.nixlore.dev>
-References: <410551@nixpkgs.nixlore.dev> <410551.rc2135053202@nixpkgs.nixlore.dev>
+Subject: Re: [Nixpkgs meta] Add linting for common anti-patterns in CI
+Date: Tue, 10 Jun 2025 23:50:16 +0000
+Message-ID: <410468.c2960829357@nixpkgs.nixlore.dev>
+In-Reply-To: <410468@nixpkgs.nixlore.dev>
+References: <410468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410551#discussion_r2138917367
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/410468#issuecomment-2960829357
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/rtl8852bu/default.nix b/pkgs/os-specific/linux/rtl8852bu/default.nix
-> @@ -7,15 +7,15 @@
-> [...]
->    src = fetchFromGitHub {
->      owner = "morrownr";
-> -    repo = pname;
-> -    rev = "1acc7aa085bffec21a91fdc9e293378e06bf25e7";
-> -    hash = "sha256-22vzAdzzM5YnfU8kRWSK3HXxw6BA4FOWXLdWEb7T5IE=";
-> +    repo = "rtl8852bu-20240418";
-> +    rev = "42de963695ffc7929a4905aed5c5d7da7c1c2715";
-> +    hash = "sha256-BvOw9MU4eibeMJEOkifKFatCUNGdujNUZav+4D9bYKY=";
+> I think my comment above had the same meaning as the Ratchet check mentality, but thanks for the link.
 
-> changing the version is actually part of what unbreaks the module
+Sorry i was a bit quick when writing that. I assumed this was yet a issue tracking anti-patterns for reviewers to nit, and not about tracking anti-patterns that tooling can help with.
 
-Alright, but in that case the most significant change should be the version udpate, not the fact that the module was unbroken, right?
+> Do you mean the "The Ransom Note" section or the "The Death of a Thousand Round Trips" section? And does increasing scope mean fixing nitpicks?
 
-For me this makes more sense:
-
-- `linuxPackages.rtl8852bu: unstable-2024-05-25 -> unstable-2025-05-18; unbreak`
-- `linuxPackages.rtl8852bu: use finalAttrs; remove with lib`
-
-Following your principle, this should both be buildable for each commit (assuming the commit order above is preserved), and is clear to what the changes are, exactly.
+Nitting applies to multiple chapters in that essay, but I had "The Ransom Note" in particular in mind when writing that. "Increasing scope" usually looks like turning a `foo: 1 -> 2` pull request into `foo: 1 -> 2, modernize`.

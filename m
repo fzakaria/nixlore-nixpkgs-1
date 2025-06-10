@@ -1,56 +1,46 @@
-From: "Pratham Patel" <prathampatel@thefossguy.com>
+From: "CnTeng" <CnTeng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/cosmic: enable XDG autostart by default
-Date: Tue, 10 Jun 2025 13:42:20 +0000
-Message-ID: <415581.patch.3a2999269604@nixpkgs.nixlore.dev>
-In-Reply-To: <415581@nixpkgs.nixlore.dev>
-References: <415581@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] opentofu-ls: 0-unstable-2025-02-26 -> 0.0.2
+Date: Tue, 10 Jun 2025 13:46:23 +0000
+Message-ID: <415582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415581/commits/3a2999269604c5aaa5f4110a24e68809bd613387
-X-GitHub-Login: thefossguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415582
+X-GitHub-Login: CnTeng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/desktop-managers/cosmic.nix | 13 ++-----------
- 1 file changed, 2 insertions(+), 11 deletions(-)
+## Things done
 
-diff --git a/nixos/modules/services/desktop-managers/cosmic.nix b/nixos/modules/services/desktop-managers/cosmic.nix
-index 67a6f8625c6e..8971d4316bf8 100644
---- a/nixos/modules/services/desktop-managers/cosmic.nix
-+++ b/nixos/modules/services/desktop-managers/cosmic.nix
-@@ -103,6 +103,7 @@ in
- 
-     xdg = {
-       icons.fallbackCursorThemes = lib.mkDefault [ "Cosmic" ];
-+      autostart.enable = lib.mkDefault true;
- 
-       portal = {
-         enable = true;
-@@ -114,17 +115,6 @@ in
-       };
-     };
- 
--    systemd = {
--      packages = [ pkgs.cosmic-session ];
--      user.targets = {
--        # TODO: remove when upstream has XDG autostart support
--        cosmic-session = {
--          wants = [ "xdg-desktop-autostart.target" ];
--          before = [ "xdg-desktop-autostart.target" ];
--        };
--      };
--    };
--
-     fonts.packages = with pkgs; [
-       fira
-       noto-fonts
-@@ -144,6 +134,7 @@ in
-     services.geoclue2.enableDemoAgent = false;
-     services.libinput.enable = true;
-     services.upower.enable = true;
-+    systemd.packages = [ pkgs.cosmic-session ];
-     # Required for screen locker
-     security.pam.services.cosmic-greeter = { };
- 
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/415582
+base-commit: 8a2b1ea115f696904d5b8e2960867adc0f697426

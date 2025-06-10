@@ -1,15 +1,25 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-25.05] gwc: fix build with gcc14
-Date: Tue, 10 Jun 2025 20:07:25 +0000
-Message-ID: <414423.c2960456277@nixpkgs.nixlore.dev>
-In-Reply-To: <414423@nixpkgs.nixlore.dev>
-References: <414423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ly: 1.0.3 -> 1.1.0
+Date: Tue, 10 Jun 2025 21:13:49 +0000
+Message-ID: <414490.rc2138778104@nixpkgs.nixlore.dev>
+In-Reply-To: <414490.patch.17260c31264e@nixpkgs.nixlore.dev>
+References: <414490@nixpkgs.nixlore.dev> <414490.patch.17260c31264e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414423#issuecomment-2960456277
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414490#discussion_r2138778104
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Aleksanaa I'm curious: why is this targeting `staging-25.05` and not `release-25.05`?
+> diff --git a/nixos/modules/services/display-managers/ly.nix b/nixos/modules/services/display-managers/ly.nix
+> @@ -12,7 +12,7 @@ let
+>    cfg = config.services.displayManager.ly;
+>    xEnv = config.systemd.services.display-manager.environment;
+>  
+> -  ly = cfg.package;
+> +  ly = cfg.package.overrideAttrs { x11Support = cfg.x11Support; };
+
+```suggestion
+  ly = cfg.package.override { x11Support = cfg.x11Support; };
+```

@@ -1,15 +1,27 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "starsep" <starsep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] annotator: 1.2.1 -> 2.0.0
-Date: Tue, 10 Jun 2025 08:01:33 +0000
-Message-ID: <413133.merged.1749542493@nixpkgs.nixlore.dev>
-In-Reply-To: <413133@nixpkgs.nixlore.dev>
-References: <413133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gh-branch: init at 0-unstable-2023-12-06
+Date: Tue, 10 Jun 2025 09:39:05 +0000
+Message-ID: <413186.rc2137395842@nixpkgs.nixlore.dev>
+In-Reply-To: <413186.rc2134191026@nixpkgs.nixlore.dev>
+References: <413186@nixpkgs.nixlore.dev> <413186.rc2134191026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413133
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413186#discussion_r2137395842
+X-GitHub-Login: starsep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 22d125a4923cd8e9ceb860dd74dfd10832dfcd3e.
+> diff --git a/pkgs/by-name/gh/gh-branch/package.nix b/pkgs/by-name/gh/gh-branch/package.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "mislav";
+> +    repo = "gh-branch";
+> +    rev = "7ed0aff7601dc4162e0cac8835ecd73409d8a009";
+> +    hash = "sha256-yiRSXU/jLi067i+gBb3cEHTOuo+w3oEVsGL0NN6shl8=";
+> +  };
+> +
+> +  propagatedBuildInput = with pkgs; [
+
+@Aleksanaa Could you give some example? Perhaps another gh extension which uses wrapper?

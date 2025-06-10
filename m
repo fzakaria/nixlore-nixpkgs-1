@@ -1,27 +1,15 @@
-From: "e-tho" <e-tho@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bzmenu: init at 0.2.1
-Date: Tue, 10 Jun 2025 14:47:50 +0000
-Message-ID: <415411.rc2138102098@nixpkgs.nixlore.dev>
-In-Reply-To: <415411.rc2137060754@nixpkgs.nixlore.dev>
-References: <415411@nixpkgs.nixlore.dev> <415411.rc2137060754@nixpkgs.nixlore.dev>
+Date: Tue, 10 Jun 2025 14:49:22 +0000
+Message-ID: <415411.merged.1749566962@nixpkgs.nixlore.dev>
+In-Reply-To: <415411@nixpkgs.nixlore.dev>
+References: <415411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415411#discussion_r2138102098
-X-GitHub-Login: e-tho
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415411
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bz/bzmenu/package.nix b/pkgs/by-name/bz/bzmenu/package.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +    longDescription = ''
-> +      Use `bzmenu --launcher <launcher command>`
-> +      Supported launchers are: `dmenu`, `fuzzel`, `rofi`, `walker` and `custom` with `stdin`
-> +      for details refer to https://github.com/e-tho/bzmenu/blob/main/README.md#usage
-> +    '';
-> +    mainProgram = "bzmenu";
-> +    platforms = lib.platforms.linux;
-> +    license = lib.licenses.gpl3Plus;
-
- OK with `gpl3Plus`, will update flakes accordingly.
+Merged into master as 8b32c1392e0cf290caea66a889c2c8288117c5ed.

@@ -1,52 +1,99 @@
-From: "9999years" <9999years@users.noreply.github.com>
+From: "Rebecca Turner" <rbt@sent.as>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tests.haskell.ghcWithPackages: init
-Date: Tue, 10 Jun 2025 17:28:34 +0000
-Message-ID: <415638@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tests.haskell.ghcWithPackages: init
+Date: Tue, 10 Jun 2025 17:28:35 +0000
+Message-ID: <415638.patch.cf62cc7f1f97@nixpkgs.nixlore.dev>
+In-Reply-To: <415638@nixpkgs.nixlore.dev>
+References: <415638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415638
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415638/commits/cf62cc7f1f97b13cf59768437b8f61a6984572a3
 X-GitHub-Login: 9999years
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`ghcWithPackages` broke in #411741, partially because we don't have tests for it. This adds some tests to make sure it keeps working in the future. For now these tests will fail until #415436 is fixed.
+`ghcWithPackages` broke in #411741, partially because we don't have
+tests for it. This adds some tests to make sure it keeps working in the
+future. For now these tests will fail until #415436 is fixed.
 
 This is split off of #415434.
 
 Adds a regression test for https://github.com/NixOS/nixpkgs/pull/224542
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/test/haskell/default.nix                 |  5 +-
+ pkgs/test/haskell/ghcWithPackages/default.nix | 48 +++++++++++++++++++
+ 2 files changed, 51 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/test/haskell/ghcWithPackages/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/415638
-base-commit: 5f2a8f8b577ffd586046b3874be8cf0b1c15a71e
+diff --git a/pkgs/test/haskell/default.nix b/pkgs/test/haskell/default.nix
+index 8f1f21d65b51..26250ccc8f00 100644
+--- a/pkgs/test/haskell/default.nix
++++ b/pkgs/test/haskell/default.nix
+@@ -1,10 +1,11 @@
+ { lib, callPackage }:
+ 
+ lib.recurseIntoAttrs {
+-  shellFor = callPackage ./shellFor { };
+   cabalSdist = callPackage ./cabalSdist { };
+   documentationTarball = callPackage ./documentationTarball { };
+-  setBuildTarget = callPackage ./setBuildTarget { };
++  ghcWithPackages = callPackage ./ghcWithPackages { };
+   incremental = callPackage ./incremental { };
++  setBuildTarget = callPackage ./setBuildTarget { };
++  shellFor = callPackage ./shellFor { };
+   upstreamStackHpackVersion = callPackage ./upstreamStackHpackVersion { };
+ }
+diff --git a/pkgs/test/haskell/ghcWithPackages/default.nix b/pkgs/test/haskell/ghcWithPackages/default.nix
+new file mode 100644
+index 000000000000..c31721b9531e
+--- /dev/null
++++ b/pkgs/test/haskell/ghcWithPackages/default.nix
+@@ -0,0 +1,48 @@
++{
++  lib,
++  runCommand,
++  haskellPackages,
++}:
++
++lib.recurseIntoAttrs {
++  # This is special-cased to return just `ghc`.
++  trivial = haskellPackages.ghcWithPackages (hsPkgs: [ ]);
++
++  # Here we actually build a trivial package.
++  hello = haskellPackages.ghcWithPackages (hsPkgs: [
++    hsPkgs.hello
++  ]);
++
++  # Here we build a database with multiple packages.
++  multiple = haskellPackages.ghcWithPackages (hsPkgs: [
++    hsPkgs.hspec
++    hsPkgs.unordered-containers
++  ]);
++
++  # See: https://github.com/NixOS/nixpkgs/pull/224542
++  regression-224542 =
++    runCommand "regression-224542"
++      {
++        buildInputs = [
++          (haskellPackages.ghcWithPackages (hsPkgs: [
++            hsPkgs.hspec
++          ]))
++        ];
++      }
++      ''
++        ghc --interactive \
++          -Werror=unrecognised-warning-flags \
++          -Werror=missed-extra-shared-lib \
++          2>&1 \
++        | tee ghc-output.txt
++
++        # If GHC failed to find a shared library, linking dylibs in
++        # `ghcWithPackages` didn't work correctly.
++        if grep --quiet "error: .*-Wmissed-extra-shared-lib" ghc-output.txt \
++          && grep --quiet "no such file" ghc-output.txt; then
++          exit 1
++        fi
++
++        touch $out
++      '';
++}

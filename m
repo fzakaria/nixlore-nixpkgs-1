@@ -1,15 +1,26 @@
-From: "highjeans" <highjeans@users.noreply.github.com>
+From: "momeemt" <momeemt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] inngest: init at 1.11.13
-Date: Tue, 10 Jun 2025 07:59:20 +0000
-Message-ID: <414522.c2958057898@nixpkgs.nixlore.dev>
-In-Reply-To: <414522@nixpkgs.nixlore.dev>
-References: <414522@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.dns:_10.0.0_=E2=86=92_10.1.0?=
+Date: Tue, 10 Jun 2025 08:13:39 +0000
+Message-ID: <414156.c2958110815@nixpkgs.nixlore.dev>
+In-Reply-To: <414156@nixpkgs.nixlore.dev>
+References: <414156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414522#issuecomment-2958057898
-X-GitHub-Login: highjeans
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414156#issuecomment-2958110815
+X-GitHub-Login: momeemt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently the update script fails because `jq` manages to get an EOF when parsing `package.json` in the patch phase, but adding something like `cat package.json` or `ls` before the `jq` command makes it work for some reason.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 414156`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- jackline

@@ -1,93 +1,53 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/tests/postfix-tlspol: init
-Date: Tue, 10 Jun 2025 03:35:41 +0000
-Message-ID: <415482.patch.2288aab12d4b@nixpkgs.nixlore.dev>
-In-Reply-To: <415482@nixpkgs.nixlore.dev>
-References: <415482@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] tlsrpt-reporter: init at 0.5.0
+Date: Tue, 10 Jun 2025 03:55:20 +0000
+Message-ID: <415483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415482/commits/2288aab12d4b8d1e82dabe501772a30945e0b584
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415483
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Simple test if the service comes up and the CLI can interact with it and
-gives reasonable results.
----
- nixos/tests/all-tests.nix                  |  1 +
- nixos/tests/postfix-tlspol.nix             | 29 ++++++++++++++++++++++
- pkgs/by-name/po/postfix-tlspol/package.nix |  5 ++++
- 3 files changed, 35 insertions(+)
- create mode 100644 nixos/tests/postfix-tlspol.nix
+An application suite to receive TLSRPT datagrams and to generate and\ deliver TLSRPT reports.
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index aedc99b1a7e4..891e07cb6325 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -1103,6 +1103,7 @@ in
-   postfix-raise-smtpd-tls-security-level =
-     handleTest ./postfix-raise-smtpd-tls-security-level.nix
-       { };
-+  postfix-tlspol = runTest ./postfix-tlspol.nix;
-   postfixadmin = runTest ./postfixadmin.nix;
-   postgres-websockets = runTest ./postgres-websockets.nix;
-   postgresql = handleTest ./postgresql { };
-diff --git a/nixos/tests/postfix-tlspol.nix b/nixos/tests/postfix-tlspol.nix
-new file mode 100644
-index 000000000000..0c76257f6a5a
---- /dev/null
-+++ b/nixos/tests/postfix-tlspol.nix
-@@ -0,0 +1,29 @@
-+{
-+  lib,
-+  ...
-+}:
-+{
-+  name = "postfix-tlspol";
-+
-+  meta.maintainers = with lib.maintainers; [ hexa ];
-+
-+  nodes.machine = {
-+    services.postfix-tlspol.enable = true;
-+  };
-+
-+  enableOCR = true;
-+
-+  testScript = ''
-+    import json
-+
-+    machine.wait_for_unit("postfix-tlspol.service")
-+
-+    with subtest("Interact with the service"):
-+      machine.succeed("postfix-tlspol -purge")
-+
-+      response = json.loads((machine.succeed("postfix-tlspol -query localhost")))
-+      machine.log(json.dumps(response, indent=2))
-+
-+  '';
-+
-+}
-diff --git a/pkgs/by-name/po/postfix-tlspol/package.nix b/pkgs/by-name/po/postfix-tlspol/package.nix
-index f3d2c5a2f0f2..69a89a8b8319 100644
---- a/pkgs/by-name/po/postfix-tlspol/package.nix
-+++ b/pkgs/by-name/po/postfix-tlspol/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   buildGoModule,
-   fetchFromGitHub,
-+  nixosTests,
- }:
- 
- buildGoModule rec {
-@@ -22,6 +23,10 @@ buildGoModule rec {
- 
-   ldflags = [ "-X main.Version=${version}" ];
- 
-+  passthru.tests = {
-+    inherit (nixosTests) postfix-tlspol;
-+  };
-+
-   meta = {
-     description = "Lightweight MTA-STS + DANE/TLSA resolver and TLS policy server for Postfix, prioritizing DANE.";
-     homepage = "https://github.com/Zuplu/postfix-tlspol";
+TODO:
+- [x] Module
+- [x] Release notes
+- [x] Test
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/415483
+base-commit: f284b1cc0eabafb57776e3f3a1ee595758418f2b

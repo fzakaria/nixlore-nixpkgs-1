@@ -1,27 +1,17 @@
-From: "9999years" <9999years@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskell.packages.*.ghcWithPackages: Fix on darwin
-Date: Tue, 10 Jun 2025 16:21:15 +0000
-Message-ID: <415434.rc2138318155@nixpkgs.nixlore.dev>
-In-Reply-To: <415434.rc2137165891@nixpkgs.nixlore.dev>
-References: <415434@nixpkgs.nixlore.dev> <415434.rc2137165891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] yt-dlp: 2025.5.22 -> 2025.6.9
+Date: Tue, 10 Jun 2025 16:21:38 +0000
+Message-ID: <415535.r2914288670@nixpkgs.nixlore.dev>
+In-Reply-To: <415535@nixpkgs.nixlore.dev>
+References: <415535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415434#discussion_r2138318155
-X-GitHub-Login: 9999years
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415535#pullrequestreview-2914288670
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/with-packages-wrapper.nix b/pkgs/development/haskell-modules/with-packages-wrapper.nix
-> @@ -154,14 +154,21 @@ else
-> [...]
-> -            find "${bootLibDir}" -name '*.dylib' -exec ln -s {} "$dynamicLinksDir" \;
-> -          fi
-> +          dynamicLibraryDirs=("${bootLibDir}")
-> +
-> +          for pkg in $($out/bin/ghc-pkg list --simple-output); do
-> +            for dynamicLibraryDir in $($out/bin/ghc-pkg --simple-output field "$pkg" dynamic-library-dirs); do
-> +              dynamicLibraryDirs+=("$dynamicLibraryDir")
-> +            done
+Approved.
 
-Good idea!
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

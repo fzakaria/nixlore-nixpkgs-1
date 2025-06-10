@@ -1,111 +1,50 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] element-{web-unwrapped,desktop}: 1.11.102 -> 1.11.103
-Date: Tue, 10 Jun 2025 19:18:06 +0000
-Message-ID: <415625.c2960346616@nixpkgs.nixlore.dev>
-In-Reply-To: <415625@nixpkgs.nixlore.dev>
-References: <415625@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] replaceDependencies: Fix with ca-derivations
+Date: Tue, 10 Jun 2025 19:20:11 +0000
+Message-ID: <415661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415625#issuecomment-2960346616
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415661
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Broken in 7a07cc0da9787e936a6b4099c1109906088d3868 since that changed isStorePath to return true for content-addressed paths.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 415625`
+Tested using this in my own NixOS config with ca-derivations enabled. The NixOS test was also previously failing, and is now passing.
 
-Logs: https://github.com/JohnRTitor/nixpkgs-review-gha/actions/runs/15567668842
-
----
-### `x86_64-linux` (sandbox = true)
-
-  :white_check_mark: 2 packages built:
-
-- element-desktop
-- element-web (element-web-unwrapped)
-
----
-### `aarch64-linux` (sandbox = true)
-
-  :white_check_mark: 2 packages built:
-
-- element-desktop
-- element-web (element-web-unwrapped)
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :x: 1 package failed to build:
-
-- element-desktop
-
-  :white_check_mark: 1 package built:
-
-- element-web (element-web-unwrapped)
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
 
 ---
 
-Error logs: `x86_64-darwin`
+Add a :+1: [reaction] to [pull requests you find important].
 
-element-desktop
-<pre>                    ^
-
-Error: listen EPERM: operation not permitted /nix/var/nix-build-element-desktop-1.11.103.drv-0/tsx-351/28030.pipe
-    at Server.setupListenHandle [as _listen2] (node:net:1915:21)
-    at listenInCluster (node:net:1994:12)
-    at Server.listen (node:net:2116:5)
-    at file:///nix/var/nix-build-element-desktop-1.11.103.drv-0/source/node_modules/tsx/dist/cli.mjs:53:32420
-    at new Promise (<anonymous>)
-    at createIpcServer (file:///nix/var/nix-build-element-desktop-1.11.103.drv-0/source/node_modules/tsx/dist/cli.mjs:53:32398)
-    at async file:///nix/var/nix-build-element-desktop-1.11.103.drv-0/source/node_modules/tsx/dist/cli.mjs:55:459 {
-  code: 'EPERM',
-  errno: -1,
-  syscall: 'listen',
-  address: '/nix/var/nix-build-element-desktop-1.11.103.drv-0/tsx-351/28030.pipe',
-  port: -1
-}
-
-Node.js v22.14.0
-error Command failed with exit code 1.
-info Visit https://yarnpkg.com/en/docs/cli/run for documentation about this command.</pre>
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-darwin` (sandbox = true)
-
-  :x: 1 package failed to build:
-
-- element-desktop
-
-  :white_check_mark: 1 package built:
-
-- element-web (element-web-unwrapped)
-
----
-
-Error logs: `aarch64-darwin`
-
-element-desktop
-<pre>                    ^
-
-Error: listen EPERM: operation not permitted /nix/var/nix-build-element-desktop-1.11.103.drv-0/tsx-351/15070.pipe
-    at Server.setupListenHandle [as _listen2] (node:net:1915:21)
-    at listenInCluster (node:net:1994:12)
-    at Server.listen (node:net:2116:5)
-    at file:///nix/var/nix-build-element-desktop-1.11.103.drv-0/source/node_modules/tsx/dist/cli.mjs:53:32420
-    at new Promise (<anonymous>)
-    at createIpcServer (file:///nix/var/nix-build-element-desktop-1.11.103.drv-0/source/node_modules/tsx/dist/cli.mjs:53:32398)
-    at async file:///nix/var/nix-build-element-desktop-1.11.103.drv-0/source/node_modules/tsx/dist/cli.mjs:55:459 {
-  code: 'EPERM',
-  errno: -1,
-  syscall: 'listen',
-  address: '/nix/var/nix-build-element-desktop-1.11.103.drv-0/tsx-351/15070.pipe',
-  port: -1
-}
-
-Node.js v22.14.0
-error Command failed with exit code 1.
-info Visit https://yarnpkg.com/en/docs/cli/run for documentation about this command.</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/415661
+base-commit: 04d243c35b846f1bc3624e8d321a16e6964fb8e9

@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] elixir_1_19: init at 1.19.0-rc.0, beam28Packages: enable recurseIntoAttrs
-Date: Tue, 10 Jun 2025 21:34:26 +0000
-Message-ID: <415569.c2960637159@nixpkgs.nixlore.dev>
-In-Reply-To: <415569@nixpkgs.nixlore.dev>
-References: <415569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] radarr: 5.24.1.10017 -> 5.25.0.10024
+Date: Tue, 10 Jun 2025 22:12:13 +0000
+Message-ID: <415607.merged.1749593533@nixpkgs.nixlore.dev>
+In-Reply-To: <415607@nixpkgs.nixlore.dev>
+References: <415607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415569#issuecomment-2960637159
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415607
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I personally think its a bit much to Have an rc version, but i dont have too strong of an opinion
+Merged into release-25.05 as 295702ad6278a01de7cc0b849c38387d9119272e.

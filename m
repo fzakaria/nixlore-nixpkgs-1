@@ -1,48 +1,37 @@
-From: "Christoph Hollizeck" <christoph.hollizeck@hey.com>
+From: "maeve" <maeve@oa.ke>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] microsoft-edge: 136.0.3240.76 -> 137.0.3296.68
-Date: Tue, 10 Jun 2025 08:36:49 +0000
-Message-ID: <415525.patch.9ce0ceb7f39b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] maintainers: add maeve-oake
+Date: Tue, 10 Jun 2025 08:36:50 +0000
+Message-ID: <415525.patch.c50851af76db@nixpkgs.nixlore.dev>
 In-Reply-To: <415525@nixpkgs.nixlore.dev>
 References: <415525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415525/commits/9ce0ceb7f39b6a80850a376a79432ab59762795a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415525/commits/c50851af76db3f0b7b7616ed41b525016ae8c295
 X-GitHub-Login: Daholli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6d2386a54806519a00ac260d0549ad2550a3b25b)
+(cherry picked from commit a43a45351f18d86c89065283ee4da0c40a7e600b)
 ---
- pkgs/by-name/mi/microsoft-edge/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ maintainers/maintainer-list.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/by-name/mi/microsoft-edge/package.nix b/pkgs/by-name/mi/microsoft-edge/package.nix
-index c75fcb09e023..5a9d917c7e8d 100644
---- a/pkgs/by-name/mi/microsoft-edge/package.nix
-+++ b/pkgs/by-name/mi/microsoft-edge/package.nix
-@@ -174,11 +174,11 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "microsoft-edge";
--  version = "136.0.3240.76";
-+  version = "137.0.3296.68";
- 
-   src = fetchurl {
-     url = "https://packages.microsoft.com/repos/edge/pool/main/m/microsoft-edge-stable/microsoft-edge-stable_${finalAttrs.version}-1_amd64.deb";
--    hash = "sha256-biNM1exJ/xUcmhZjH7ZcFF9cYVqsPavbbtsJnRVlyFo=";
-+    hash = "sha256-dgmQF6zpd8dAYKoTSiidk8VU6dZ/ZWEDlYD91IPaDEE=";
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index fd31ec40c499..27a681a2febd 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -13389,6 +13389,13 @@
+     name = "Mæve";
+     keys = [ { fingerprint = "96C9 D086 CC9D 7BD7 EF24  80E2 9168 796A 1CC3 AEA2"; } ];
    };
- 
-   # With strictDeps on, some shebangs were not being patched correctly
-@@ -284,8 +284,8 @@ stdenv.mkDerivation (finalAttrs: {
-     license = lib.licenses.unfree;
-     mainProgram = "microsoft-edge";
-     maintainers = with lib.maintainers; [
--      kuwii
--      rhysmdnz
-+      cholli
-+      ulrikstrid
-     ];
-     platforms = [ "x86_64-linux" ];
-     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
++  maeve-oake = {
++    email = "maeve@oa.ke";
++    matrix = "@maeve:oa.ke";
++    github = "maeve-oake";
++    githubId = 38541651;
++    name = "maeve";
++  };
+   mafo = {
+     email = "Marc.Fontaine@gmx.de";
+     github = "MarcFontaine";

@@ -1,27 +1,15 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "activexray" <activexray@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] lima: 1.0.7 -> 1.1.1 with extracting lima-additional-guestagents
-Date: Tue, 10 Jun 2025 05:49:18 +0000
-Message-ID: <415093.rc2136962918@nixpkgs.nixlore.dev>
-In-Reply-To: <415093.rc2134987771@nixpkgs.nixlore.dev>
-References: <415093@nixpkgs.nixlore.dev> <415093.rc2134987771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] enzyme: 0.0.181 -> 0.0.182
+Date: Tue, 10 Jun 2025 06:02:31 +0000
+Message-ID: <415249.c2957781035@nixpkgs.nixlore.dev>
+In-Reply-To: <415249@nixpkgs.nixlore.dev>
+References: <415249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415093#discussion_r2136962918
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415249#issuecomment-2957781035
+X-GitHub-Login: activexray
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/lima/package.nix b/pkgs/by-name/li/lima/package.nix
-> @@ -0,0 +1,112 @@
-> [...]
-> +
-> +  # It attaches entitlements with codesign and strip removes those,
-> +  # voiding the entitlements and making it non-operational.
-> +  dontStrip = stdenv.hostPlatform.isDarwin;
-> +
-> +  buildPhase = ''
-> +    runHook preBuild
-> +    make "VERSION=v${finalAttrs.version}" "CC=${stdenv.cc.targetPrefix}cc" native
-
-Are, unintentionally removed quotation
+@NixOS/nixpkgs-merge-bot merge

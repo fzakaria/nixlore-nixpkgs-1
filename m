@@ -1,38 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gotree: 1.4.1 -> 1.4.3
-Date: Tue, 10 Jun 2025 19:53:42 +0000
-Message-ID: <415672.patch.b9d2f900df71@nixpkgs.nixlore.dev>
-In-Reply-To: <415672@nixpkgs.nixlore.dev>
-References: <415672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ci/eval: accept `nix` directly
+Date: Tue, 10 Jun 2025 19:55:23 +0000
+Message-ID: <415662.c2960429482@nixpkgs.nixlore.dev>
+In-Reply-To: <415662@nixpkgs.nixlore.dev>
+References: <415662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415672/commits/b9d2f900df7142bf50bd8245ab700fab046ed3c9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415662#issuecomment-2960429482
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/gotree/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> which we only do on stable so it's not that bad for us
 
-diff --git a/pkgs/by-name/go/gotree/package.nix b/pkgs/by-name/go/gotree/package.nix
-index bdefbb5badb5..724544e190c8 100644
---- a/pkgs/by-name/go/gotree/package.nix
-+++ b/pkgs/by-name/go/gotree/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule rec {
-   pname = "gotree";
--  version = "1.4.1";
-+  version = "1.4.3";
- 
-   src = fetchFromGitHub {
-     owner = "elbachir-one";
-     repo = "gt";
-     rev = "v${version}";
--    hash = "sha256-sWKqfDWwMfj4shg/MxHu7Zr4WE5pxAzHHmsjU3jQY10=";
-+    hash = "sha256-0wYuIaGkJHSD8La1yfBYNPDB8ETtID8e5lgahqQgjLM=";
-   };
- 
-   vendorHash = null;
+"stable" as in nixpkgs-stable?
+
+We backport **all** CI changes, even those breaking those `ci/` interfaces, so that wouldn't make a difference.

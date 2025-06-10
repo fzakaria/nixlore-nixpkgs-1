@@ -1,18 +1,46 @@
-From: "benaryorg" <benaryorg@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/ssh-serve: wrapper for SSH ForceCommand
-Date: Tue, 10 Jun 2025 02:13:42 +0000
-Message-ID: <413627.c2957488056@nixpkgs.nixlore.dev>
-In-Reply-To: <413627@nixpkgs.nixlore.dev>
-References: <413627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] buildGraalvmNativeImage: switch to lib.extendMkDerivation
+Date: Tue, 10 Jun 2025 02:21:24 +0000
+Message-ID: <413663.c2957498420@nixpkgs.nixlore.dev>
+In-Reply-To: <413663@nixpkgs.nixlore.dev>
+References: <413663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413627#issuecomment-2957488056
-X-GitHub-Login: benaryorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413663#issuecomment-2957498420
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looking a lot better.
+## `nixpkgs-review` result
 
-Please note that in the future we could technically switch the *protocol* of the module to be a *listOf* the enum, since the wrapper would support multiple protocols, in case a user is shared for ssh and ssh-ng for whatever reason.
-Not contained here though since a) this might be backported and changing options would break that, and b) fixing the issue is higher prio than adding the functionality (especially since I haven't heard anyone ask for that functionality anyway).
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 413663`
+Commit: `f5eb7b94bc0e0d3369cfa4e86a6dff51a79919c8`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 20 packages built:
+
+- babashka
+- babashka-unwrapped
+- bbin
+- certificate-ripper
+- clj-kondo
+- cljfmt
+- cljstyle
+- clojure-lsp
+- cq
+- jet
+- keylight-cli
+- neil
+- scala-update
+- tests.writers.bin.babashka
+- tests.writers.simple.babashka
+- tests.writers.wrapping.babashka
+- tests.writers.wrapping.babashka-bin
+- vscode-extensions.betterthantomorrow.calva
+- yamlscript
+- zprint

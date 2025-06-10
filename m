@@ -1,43 +1,86 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "Zonsopkomst" <Zonsopkomst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.islpy: 2025.2 -> 2025.2.2
-Date: Tue, 10 Jun 2025 20:05:12 +0000
-Message-ID: <415676.patch.7497bf8d925a@nixpkgs.nixlore.dev>
-In-Reply-To: <415676@nixpkgs.nixlore.dev>
-References: <415676@nixpkgs.nixlore.dev>
+Subject: gnome-desktop/gdm?: Screen Lock requires GDM
+Date: Tue, 10 Jun 2025 20:05:48 +0000
+Message-ID: <415677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415676/commits/7497bf8d925acb45fe3b2f24e1ee0fa34155438e
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/415677
+X-GitHub-Login: Zonsopkomst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff:
-https://github.com/inducer/islpy/compare/refs/tags/v2025.2...refs/tags/v2025.2.2
+### Nixpkgs version
 
-Changelog: https://github.com/inducer/islpy/releases/tag/v2025.2.2
+- Unstable (25.11)
+
+### Describe the bug
+
+After rebuilding my laptop [weda](https://git.disroot.org/Zonsopkomst/flake/src/branch/clan), I no longer can use the screen lock function from Gnome.  The screen lock icon has disappeared.  I tried using Gnome xorg and wayland and the same issue occurs on both.  There was a notification that popped up under one that said something to the effect that "Screen lock has been disabled as it requires GDM."  I was unable to screenshot it and it disappeared without staying in the notification area.  I did not see any logs related to it.
+
+My log-in screen works fine, but the area around the user/password portion is now white.
+
+I attempted `gsettings reset org.gnome.desktop.lockdown disable-lock-screen` in the terminal, but to no avail.
+
+I also set, under "Privacy & Security" > "Blank Screen Delay" to 1 minute to test if the screen lock still works automatically.  It does not. 
+
+Please let me know if I can provide any logs or other relevant information.
+
+### Steps to reproduce
+
+Start system, log in, missing screen lock icon and function.
+
+### Expected behaviour
+
+Screen lock icon is available in upper right corner and locks the screen when used.
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+Please let me know if there is anything useful I can provide.
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+nix-shell -p nix-info --run "nix-info -m"
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.32, NixOS, 25.11 (Xantusia), 25.11.19800101.08fcb0d`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.3`
+ - nixpkgs: `/nix/store/zjg47lnn9zksy2lkd1507cr6ispxizas-source`
+```
+
+### Notify maintainers
+
+@bobby285271 @hedning @jtojnar @dasj19 
+
 ---
- pkgs/development/python-modules/islpy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/islpy/default.nix b/pkgs/development/python-modules/islpy/default.nix
-index a996731db987..c109cd9a0d97 100644
---- a/pkgs/development/python-modules/islpy/default.nix
-+++ b/pkgs/development/python-modules/islpy/default.nix
-@@ -21,14 +21,14 @@
- 
- buildPythonPackage rec {
-   pname = "islpy";
--  version = "2025.2";
-+  version = "2025.2.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "inducer";
-     repo = "islpy";
-     tag = "v${version}";
--    hash = "sha256-RMqqnhW8MibGhAhJZF/EjycFJ7E3j4aur0a6UaPyeIs=";
-+    hash = "sha256-P/DHWMjBANkfqvg9ilBonOTMsvmm5NefMWLdroB2azg=";
-   };
- 
-   build-system = [
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/415677

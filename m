@@ -1,42 +1,27 @@
-From: "David McFarland" <corngood@gmail.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] technitium-dns-server: add runtime dependency on libmsquic
-Date: Tue, 10 Jun 2025 12:05:45 +0000
-Message-ID: <415555.patch.42c1b3fc63fc@nixpkgs.nixlore.dev>
-In-Reply-To: <415555@nixpkgs.nixlore.dev>
-References: <415555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] open-policy-agent: 1.4.2 -> 1.5.1
+Date: Tue, 10 Jun 2025 12:09:43 +0000
+Message-ID: <415552.c2958960580@nixpkgs.nixlore.dev>
+In-Reply-To: <415552@nixpkgs.nixlore.dev>
+References: <415552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415555/commits/42c1b3fc63fc3270c19baf7eb7e80cc7912de731
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415552#issuecomment-2958960580
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes: #397623
----
- pkgs/by-name/te/technitium-dns-server/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/te/technitium-dns-server/package.nix b/pkgs/by-name/te/technitium-dns-server/package.nix
-index cc4e589eb38e..dcf44fab3ee5 100644
---- a/pkgs/by-name/te/technitium-dns-server/package.nix
-+++ b/pkgs/by-name/te/technitium-dns-server/package.nix
-@@ -4,6 +4,7 @@
-   fetchFromGitHub,
-   dotnetCorePackages,
-   technitium-dns-server-library,
-+  libmsquic,
-   nixosTests,
-   nix-update-script,
- }:
-@@ -36,6 +37,10 @@ buildDotnetModule rec {
-     mv $out/bin/DnsServerApp $out/bin/technitium-dns-server
-   '';
- 
-+  runtimeDeps = [
-+    libmsquic
-+  ];
-+
-   passthru.tests = {
-     inherit (nixosTests) technitium-dns-server;
-   };
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 415552`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- matrix-authentication-service
+- open-policy-agent

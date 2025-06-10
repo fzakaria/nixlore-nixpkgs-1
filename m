@@ -1,20 +1,15 @@
-From: "SerElliot" <SerElliot@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: Brother DCP-T430W Printer Driver
-Date: Tue, 10 Jun 2025 11:03:32 +0000
-Message-ID: <415547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.orbax-checkpoint: 0.11.13 -> 0.11.14
+Date: Tue, 10 Jun 2025 11:06:36 +0000
+Message-ID: <415504.merged.1749553596@nixpkgs.nixlore.dev>
+In-Reply-To: <415504@nixpkgs.nixlore.dev>
+References: <415504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/415547
-X-GitHub-Login: SerElliot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415504
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add drivers for [Brother DCP-T430W](https://support.brother.com/g/b/producttop.aspx?c=us_ot&lang=en&prod=dcpt430w_all)
-
-Tried using [this package here](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/by-name/cu/cups-brother-dcpt725dw/package.nix) as template, and it worked, but am unsure as to how stable or correct it is, or what steps do I take to packaging this and other stuff I have lying around into proper `nixpkgs`.
-
-Update: It seems to have installed fine, but didn't actually do anything as it was selected as driver.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/415547
+Merged into master as 7a6dddc1aa7d8a3fd973836b3385e483ca54c24b.

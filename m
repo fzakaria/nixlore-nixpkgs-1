@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sslh: 2.2.3 -> 2.2.4
-Date: Tue, 10 Jun 2025 19:36:43 +0000
-Message-ID: <415111.c2960387098@nixpkgs.nixlore.dev>
-In-Reply-To: <415111@nixpkgs.nixlore.dev>
-References: <415111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] workflows/labels: manage approval labels
+Date: Tue, 10 Jun 2025 20:16:47 +0000
+Message-ID: <415259.rc2138699236@nixpkgs.nixlore.dev>
+In-Reply-To: <415259.rc2137865434@nixpkgs.nixlore.dev>
+References: <415259@nixpkgs.nixlore.dev> <415259.rc2137865434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415111#issuecomment-2960387098
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415259#discussion_r2138699236
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-25.05 with exitcode 1
+> diff --git a/.github/workflows/dismissed-review.yml b/.github/workflows/dismissed-review.yml
+> @@ -0,0 +1,55 @@
+> [...]
+> +            // PRs from forks don't have any PRs associated by default.
+> +            // Thus, we request the PR number with an API call *to* the fork's repo.
+> +            const { head_repository, head_sha } = context.payload.workflow_run
+> +            const pull_number = (await github.rest.repos.listPullRequestsAssociatedWithCommit({
+> +              owner: head_repository.owner.login,
+> +              repo: head_repository.name,
+> +              commit_sha: head_sha
+> +            })).data[0].number
+
+I found a solution that also works for each PR with labels: Each PR is treated separately, so it will only count the approvals from that PR. This should cover all edge-cases.

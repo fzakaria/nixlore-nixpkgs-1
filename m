@@ -1,50 +1,57 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos-rebuild-ng: enable by default
-Date: Tue, 10 Jun 2025 17:49:26 +0000
-Message-ID: <415640@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/tools: enable `system.rebuild.enableNg` by default
+Date: Tue, 10 Jun 2025 17:49:27 +0000
+Message-ID: <415640.patch.9806c0cd3e6e@nixpkgs.nixlore.dev>
+In-Reply-To: <415640@nixpkgs.nixlore.dev>
+References: <415640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415640
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415640/commits/9806c0cd3e6e808d0cc2089020f7f80c97c96cca
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR enables `nixos-rebuild-ng` by default.
-
-Want to get this PR merged earlier in the 25.11 lifecycle so we can fix any blocking issues as earlier as possible.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [x] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ nixos/doc/manual/release-notes/rl-2511.section.md | 2 ++
+ nixos/modules/installer/tools/tools.nix           | 7 +++++++
+ 2 files changed, 9 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/415640
-base-commit: 273fc19ccbf0e7f644c8c2dc5cf94a352be8fed5
+diff --git a/nixos/doc/manual/release-notes/rl-2511.section.md b/nixos/doc/manual/release-notes/rl-2511.section.md
+index 932ff7b6d6f7..8b2cfb815780 100644
+--- a/nixos/doc/manual/release-notes/rl-2511.section.md
++++ b/nixos/doc/manual/release-notes/rl-2511.section.md
+@@ -4,6 +4,8 @@
+ 
+ <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
+ 
++- `nixos-rebuild-ng`, a full rewrite of `nixos-rebuild` in Python, is enabled by default from this release. You can disable it by setting [](#opt-system.rebuild.enableNg) to `false` in your configuration if you need, but please report any issues. It is expected that the next major version of NixOS (26.05) will remove the {option}`system.rebuild.enableNg` option.
++
+ - Secure boot support can now be enabled for the Limine bootloader through {option}`boot.loader.limine.secureBoot.enable`. Bootloader install script signs the bootloader, then kernels are hashed during system rebuild and written to a config. This allows Limine to boot only the kernels installed through NixOS system.
+ 
+ ## New Modules {#sec-release-25.11-new-modules}
+diff --git a/nixos/modules/installer/tools/tools.nix b/nixos/modules/installer/tools/tools.nix
+index bbbe0a7ed4a9..b45c51e98192 100644
+--- a/nixos/modules/installer/tools/tools.nix
++++ b/nixos/modules/installer/tools/tools.nix
+@@ -280,6 +280,7 @@ in
+   };
+ 
+   options.system.rebuild.enableNg = lib.mkEnableOption "" // {
++    default = true;
+     description = ''
+       Whether to use ‘nixos-rebuild-ng’ in place of ‘nixos-rebuild’, the
+       Python-based re-implementation of the original in Bash.
+@@ -330,6 +331,12 @@ in
+   config = {
+     documentation.man.man-db.skipPackages = [ nixos-version ];
+ 
++    warnings = lib.optional (!config.system.disableInstallerTools && !config.system.rebuild.enableNg) ''
++      The Bash implementation of nixos-rebuild will be deprecated and removed in the 26.05 release of NixOS.
++      Please migrate to the newer implementation by removing 'system.rebuild.enableNg = false' from your configuration.
++      If you are unable to migrate due to any issues with the new implementation, please create an issue and tag the maintainers of 'nixos-rebuild-ng'.
++    '';
++
+     # These may be used in auxiliary scripts (ie not part of toplevel), so they are defined unconditionally.
+     system.build = {
+       inherit nixos-generate-config nixos-install;

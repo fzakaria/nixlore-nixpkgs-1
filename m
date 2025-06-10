@@ -1,57 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.gidgethub: 5.3.0 -> 5.4.0
-Date: Tue, 10 Jun 2025 17:16:17 +0000
-Message-ID: <415636.patch.21c2dbe5c52d@nixpkgs.nixlore.dev>
-In-Reply-To: <415636@nixpkgs.nixlore.dev>
-References: <415636@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] goreleaser: 2.9.0 -> 2.10.2
+Date: Tue, 10 Jun 2025 17:18:58 +0000
+Message-ID: <415637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415636/commits/21c2dbe5c52d70115f8029ea62b7469d6089409a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415637
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/gidgethub/default.nix           | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+Diff: https://github.com/goreleaser/goreleaser/compare/v2.9.0...v2.10.2
 
-diff --git a/pkgs/development/python-modules/gidgethub/default.nix b/pkgs/development/python-modules/gidgethub/default.nix
-index ac7549c9891e..d2a96289020a 100644
---- a/pkgs/development/python-modules/gidgethub/default.nix
-+++ b/pkgs/development/python-modules/gidgethub/default.nix
-@@ -3,7 +3,7 @@
-   buildPythonPackage,
-   fetchPypi,
-   pythonOlder,
--  flit,
-+  flit-core,
-   uritemplate,
-   pyjwt,
-   pytestCheckHook,
-@@ -16,19 +16,19 @@
- 
- buildPythonPackage rec {
-   pname = "gidgethub";
--  version = "5.3.0";
--  format = "pyproject";
-+  version = "5.4.0";
-+  pyproject = true;
- 
--  disabled = pythonOlder "3.6";
-+  disabled = pythonOlder "3.8";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-ns59N/vOuBm4BWDn7Vj5NuSKZdN+xfVtt5FFFWtCaiU=";
-+    hash = "sha256-dHDXcj18F0NHGi1i55yHUvuhKxwJcuS61XJSM4pQHb0=";
-   };
- 
--  nativeBuildInputs = [ flit ];
-+  build-system = [ flit-core ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     uritemplate
-     pyjwt
-   ] ++ pyjwt.optional-dependencies.crypto;
+replaces: https://github.com/NixOS/nixpkgs/pull/415165
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/415637
+base-commit: a550a025f11621755f019b8db6f37b569cf84312

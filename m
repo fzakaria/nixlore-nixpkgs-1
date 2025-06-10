@@ -1,17 +1,33 @@
-From: "kuflierl" <kuflierl@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opensplat: patch for torch 2.6
-Date: Tue, 10 Jun 2025 20:54:06 +0000
-Message-ID: <406869.r2915011344@nixpkgs.nixlore.dev>
-In-Reply-To: <406869@nixpkgs.nixlore.dev>
-References: <406869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] tests.cuda.db: init
+Date: Tue, 10 Jun 2025 21:05:34 +0000
+Message-ID: <406740.rc2138767667@nixpkgs.nixlore.dev>
+In-Reply-To: <406740.rc2124853955@nixpkgs.nixlore.dev>
+References: <406740@nixpkgs.nixlore.dev> <406740.rc2124853955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406869#pullrequestreview-2915011344
-X-GitHub-Login: kuflierl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406740#discussion_r2138767667
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/cuda-modules/packages/_rawManifests.nix b/pkgs/development/cuda-modules/packages/_rawManifests.nix
+> @@ -0,0 +1,318 @@
+> [...]
+> +              fi
+> +            done
+> +            return 1
+> +          }
+> +
+> +          for i in ''${!distNames[*]} ; do
+> +            url=''${urls[$i]}
+> +            distName=''${distNames[$i]}
 
-Reviewed-by: kuflierl <kuflierl@users.noreply.github.com>
+Oh wow; so... are quotes only needed when assigning string literals? For example,
+
+```bash
+someValue="hello there!"
+```
+
+requires quotes (otherwise you get something like `local: `there!': not a valid identifier`).

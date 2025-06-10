@@ -1,52 +1,73 @@
-From: "xokdvium" <xokdvium@users.noreply.github.com>
+From: "Sergei Zimmerman" <xokdvium@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] {mkcal,lib2geom}: use ctestCheckHook, openmvs: remove redundant check phase
-Date: Tue, 10 Jun 2025 22:42:30 +0000
-Message-ID: <415713@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] mkcal: use ctestCheckHook
+Date: Tue, 10 Jun 2025 22:42:31 +0000
+Message-ID: <415713.patch.a4533f7786ac@nixpkgs.nixlore.dev>
+In-Reply-To: <415713@nixpkgs.nixlore.dev>
+References: <415713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415713
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415713/commits/a4533f7786ac0ef876ef3bf3af68a360c898b892
 X-GitHub-Login: xokdvium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Follow-up to #406011. Things done:
-
-- Use ctestCheckHook for `mkcal` and `lib2geom` to simplify test skipping logic. `lib2geom` had this as a TODO.
-- Drop redundant `checkPhase` for `openmvs` as the default stdenv builds `test` target anyway, which calls ctest under the hood.
-- Built on x86_64-linux and x86_64-darwin and checked that the number of tests that are run did not change. This matters because `disabledTests` does not support regexes, whereas `-E` matches the test name against a regex. AFAICT here the refactoring is equivalent.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+This greatly simplifies the test skipping code.
 ---
+ pkgs/by-name/mk/mkcal/package.nix | 26 ++++++++++----------------
+ 1 file changed, 10 insertions(+), 16 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/415713
-base-commit: 28a213f3a47adc1eb14f517553afdc57ba8061c1
+diff --git a/pkgs/by-name/mk/mkcal/package.nix b/pkgs/by-name/mk/mkcal/package.nix
+index 22f115c3a5b7..5dab56aada40 100644
+--- a/pkgs/by-name/mk/mkcal/package.nix
++++ b/pkgs/by-name/mk/mkcal/package.nix
+@@ -12,6 +12,7 @@
+   perl,
+   pkg-config,
+   tzdata,
++  ctestCheckHook,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -62,6 +63,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   nativeCheckInputs = [
+     tzdata
++    ctestCheckHook
+   ];
+ 
+   cmakeFlags = [
+@@ -69,25 +71,17 @@ stdenv.mkDerivation (finalAttrs: {
+     (lib.cmakeBool "BUILD_TESTS" finalAttrs.finalPackage.doCheck)
+     (lib.cmakeBool "INSTALL_TESTS" false)
+     (lib.cmakeBool "BUILD_DOCUMENTATION" true)
+-    (lib.cmakeFeature "CMAKE_CTEST_ARGUMENTS" (
+-      lib.concatStringsSep ";" [
+-        # Exclude tests
+-        "-E"
+-        (lib.strings.escapeShellArg "(${
+-          lib.concatStringsSep "|" [
+-            # Test expects to be passed a real, already existing database to test migrations. We don't have one
+-            "tst_perf"
+-
+-            # 10/97 tests fail. Half seem related to time (zone) issues w/ local time / Helsinki timezone
+-            # Other half are x-1/x on lists of alarms/events
+-            "tst_storage"
+-          ]
+-        })")
+-      ]
+-    ))
+   ];
+ 
+   doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
++  disabledTests = [
++    # Test expects to be passed a real, already existing database to test migrations. We don't have one
++    "tst_perf"
++
++    # 10/97 tests fail. Half seem related to time (zone) issues w/ local time / Helsinki timezone
++    # Other half are x-1/x on lists of alarms/events
++    "tst_storage"
++  ];
+ 
+   # Parallelism breaks tests
+   enableParallelChecking = false;

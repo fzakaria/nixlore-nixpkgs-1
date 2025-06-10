@@ -1,53 +1,87 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] tlsrpt-reporter: init at 0.5.0
-Date: Tue, 10 Jun 2025 03:55:20 +0000
-Message-ID: <415483@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] tlsrpt-reporter: init at 0.5.0
+Date: Tue, 10 Jun 2025 03:55:21 +0000
+Message-ID: <415483.patch.750bb65c681d@nixpkgs.nixlore.dev>
+In-Reply-To: <415483@nixpkgs.nixlore.dev>
+References: <415483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415483
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415483/commits/750bb65c681d8e17e18f24a2e9db0a2e7e8062d1
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-An application suite to receive TLSRPT datagrams and to generate and\ deliver TLSRPT reports.
-
-TODO:
-- [x] Module
-- [x] Release notes
-- [x] Test
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+An application suite to receive TLSRPT datagrams and to generate and\
+deliver TLSRPT reports.
 ---
+ pkgs/by-name/tl/tlsrpt-reporter/package.nix | 60 +++++++++++++++++++++
+ 1 file changed, 60 insertions(+)
+ create mode 100644 pkgs/by-name/tl/tlsrpt-reporter/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/415483
-base-commit: f284b1cc0eabafb57776e3f3a1ee595758418f2b
+diff --git a/pkgs/by-name/tl/tlsrpt-reporter/package.nix b/pkgs/by-name/tl/tlsrpt-reporter/package.nix
+new file mode 100644
+index 000000000000..62ae4b631305
+--- /dev/null
++++ b/pkgs/by-name/tl/tlsrpt-reporter/package.nix
+@@ -0,0 +1,60 @@
++{
++  lib,
++  asciidoctor,
++  automake,
++  installShellFiles,
++  python3,
++  fetchFromGitHub,
++}:
++
++python3.pkgs.buildPythonApplication rec {
++  pname = "tlsrpt-reporter";
++  version = "0.5.0";
++  pyproject = true;
++
++  outputs = [
++    "out"
++    "man"
++  ];
++
++  src = fetchFromGitHub {
++    owner = "sys4";
++    repo = "tlsrpt-reporter";
++    tag = "v${version}";
++    hash = "sha256-IH8hJX9l+YonqOuszcMome4mjdIaedgGNIptxTyH1ng=";
++  };
++
++  nativeBuildInputs = [
++    asciidoctor
++    automake
++    installShellFiles
++  ];
++
++  build-system = [
++    python3.pkgs.hatchling
++  ];
++
++  postBuild = ''
++    make -C doc
++  '';
++
++  postInstall = ''
++    installManPage doc/*.1
++  '';
++
++  nativeCheckInputs = [
++    python3.pkgs.pytestCheckHook
++  ];
++
++  pythonImportsCheck = [
++    "tlsrpt_reporter"
++  ];
++
++  meta = {
++    description = "Application suite to receive TLSRPT datagrams and to generate and deliver TLSRPT reports";
++    homepage = "https://github.com/sys4/tlsrpt-reporter";
++    changelog = "https://github.com/sys4/tlsrpt-reporter/blob/${src.tag}/CHANGELOG.md";
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [ hexa ];
++  };
++}

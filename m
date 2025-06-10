@@ -1,17 +1,27 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "e-tho" <e-tho@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zenoh-c/zenoh-cpp: init at 1.4.0
-Date: Tue, 10 Jun 2025 14:40:09 +0000
-Message-ID: <415528.r2913884889@nixpkgs.nixlore.dev>
-In-Reply-To: <415528@nixpkgs.nixlore.dev>
-References: <415528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bzmenu: init at 0.2.1
+Date: Tue, 10 Jun 2025 14:47:50 +0000
+Message-ID: <415411.rc2138102098@nixpkgs.nixlore.dev>
+In-Reply-To: <415411.rc2137060754@nixpkgs.nixlore.dev>
+References: <415411@nixpkgs.nixlore.dev> <415411.rc2137060754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415528#pullrequestreview-2913884889
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415411#discussion_r2138102098
+X-GitHub-Login: e-tho
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/bz/bzmenu/package.nix b/pkgs/by-name/bz/bzmenu/package.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +    longDescription = ''
+> +      Use `bzmenu --launcher <launcher command>`
+> +      Supported launchers are: `dmenu`, `fuzzel`, `rofi`, `walker` and `custom` with `stdin`
+> +      for details refer to https://github.com/e-tho/bzmenu/blob/main/README.md#usage
+> +    '';
+> +    mainProgram = "bzmenu";
+> +    platforms = lib.platforms.linux;
+> +    license = lib.licenses.gpl3Plus;
 
-Reviewed-by: ck3d <ck3d@users.noreply.github.com>
+ OK with `gpl3Plus`, will update flakes accordingly.

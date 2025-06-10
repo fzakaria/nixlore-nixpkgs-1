@@ -1,50 +1,81 @@
-From: "momeemt" <momeemt@users.noreply.github.com>
+From: "Mutsuha Asada" <me@momee.mt>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocamlPackages.ancient: init at 0.10.0
-Date: Tue, 10 Jun 2025 09:28:56 +0000
-Message-ID: <415530@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlPackages-ancient: init at 0.10.0
+Date: Tue, 10 Jun 2025 09:28:57 +0000
+Message-ID: <415530.patch.5b9a1ef5e4e7@nixpkgs.nixlore.dev>
+In-Reply-To: <415530@nixpkgs.nixlore.dev>
+References: <415530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415530
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415530/commits/5b9a1ef5e4e71d2332cfb75d0135cd06cd10f32b
 X-GitHub-Login: momeemt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-trial at reviving the ancient library
-
-https://github.com/OCamlPro/ocaml-ancient
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ .../ocaml-modules/ancient/default.nix         | 42 +++++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix             |  2 +
+ 2 files changed, 44 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/ancient/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/415530
-base-commit: 0dc70248f304ab8b01a124f984166b9016f0b329
+diff --git a/pkgs/development/ocaml-modules/ancient/default.nix b/pkgs/development/ocaml-modules/ancient/default.nix
+new file mode 100644
+index 000000000000..65743757be89
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/ancient/default.nix
+@@ -0,0 +1,42 @@
++{
++  lib,
++  buildDunePackage,
++  fetchurl,
++}:
++buildDunePackage rec {
++  pname = "ancient";
++  version = "0.10.0";
++
++  minimalOCamlVersion = "4.12";
++
++  src = fetchurl {
++    url = "https://github.com/OCamlPro/ocaml-ancient/releases/download/${version}/ancient-${version}.tbz";
++    hash = "sha256-XeVUPrdg7QSV7V0Tz8Mkj5jvzKtYD9DON+tt9kkuCHM=";
++  };
++
++  doCheck = true;
++
++  meta = {
++    description = "Use data structures larger than available memory";
++    longDescription = ''
++      This module allows you to use in-memory data structures which are
++      larger than available memory and so are kept in swap.  If you try this
++      in normal OCaml code, you'll find that the machine quickly descends
++      into thrashing as the garbage collector repeatedly iterates over
++      swapped memory structures.  This module lets you break that
++      limitation.  Of course the module doesn't work by magic :-) If your
++      program tries to access these large structures, they still need to be
++      swapped back in, but it is suitable for large, sparsely accessed
++      structures.
++
++      Secondly, this module allows you to share those structures between
++      processes.  In this mode, the structures are backed by a disk file,
++      and any process that has read/write access that disk file can map that
++      file in and see the structures.
++    '';
++    homepage = "https://github.com/OCamlPro/ocaml-ancient";
++    changelog = "https://raw.githubusercontent.com/OCamlPro/ocaml-ancient/refs/tags/${version}/CHANGES.md";
++    license = lib.licenses.lgpl21Plus;
++    maintainers = with lib.maintainers; [ momeemt ];
++  };
++}
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index 5cbe2995ad1b..1cec70aa5222 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -30,6 +30,8 @@ let
+ 
+         alsa = callPackage ../development/ocaml-modules/alsa { };
+ 
++        ancient = callPackage ../development/ocaml-modules/ancient { };
++
+         angstrom = callPackage ../development/ocaml-modules/angstrom { };
+ 
+         angstrom-async = callPackage ../development/ocaml-modules/angstrom-async { };

@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libmsquic: 2.4.11 -> 2.4.12
-Date: Tue, 10 Jun 2025 21:03:56 +0000
-Message-ID: <415466.c2960577338@nixpkgs.nixlore.dev>
-In-Reply-To: <415466@nixpkgs.nixlore.dev>
-References: <415466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prefect: 3.4.2 -> 3.4.5
+Date: Tue, 10 Jun 2025 21:15:18 +0000
+Message-ID: <415513.merged.1749590118@nixpkgs.nixlore.dev>
+In-Reply-To: <415513@nixpkgs.nixlore.dev>
+References: <415513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415466#issuecomment-2960577338
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415513
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Merged into master as c8169e393c1bccfb2c426639c6b1971563269da7.

@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Zonsopkomst" <Zonsopkomst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] audacity: 3.7.3 -> 3.7.4
-Date: Tue, 10 Jun 2025 20:42:39 +0000
-Message-ID: <415692.patch.325db2274400@nixpkgs.nixlore.dev>
-In-Reply-To: <415692@nixpkgs.nixlore.dev>
-References: <415692@nixpkgs.nixlore.dev>
+Subject: Re: gnome-desktop/gdm?: Screen Lock requires GDM
+Date: Tue, 10 Jun 2025 20:43:28 +0000
+Message-ID: <415677.c2960534983@nixpkgs.nixlore.dev>
+In-Reply-To: <415677@nixpkgs.nixlore.dev>
+References: <415677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415692/commits/325db2274400bcc1cf6238e1b824f93505e661e5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/415677#issuecomment-2960534983
+X-GitHub-Login: Zonsopkomst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/au/audacity/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Your config shows you're using sddm and gnome, so this is normal.
 
-diff --git a/pkgs/by-name/au/audacity/package.nix b/pkgs/by-name/au/audacity/package.nix
-index 15999f4de70a..da1c92d1c441 100644
---- a/pkgs/by-name/au/audacity/package.nix
-+++ b/pkgs/by-name/au/audacity/package.nix
-@@ -61,13 +61,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "audacity";
--  version = "3.7.3";
-+  version = "3.7.4";
- 
-   src = fetchFromGitHub {
-     owner = "audacity";
-     repo = "audacity";
-     rev = "Audacity-${finalAttrs.version}";
--    hash = "sha256-j3rbcUUHXAQmn/7SzpKHvpxGZ3bBhIYrNOFLc7jMPlc=";
-+    hash = "sha256-kESKpIke9Xi4A55i3mUu1JkDjp8voBJBixiAK8pUkKA=";
-   };
- 
-   postPatch =
+My config does include a sddm.nix file that I used for testing two years ago but is not currently being used.  It appears to me that my configuration.nix under weda is pointing to gdm.nix which also looks like gdm when loaded.  Please let me know if I am missing something, but I'm pretty sure I am using gdm.  Thanks.

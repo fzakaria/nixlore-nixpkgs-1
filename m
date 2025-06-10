@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "rorosen" <rorosen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/postgresql: move postStart into separate unit
-Date: Mon, 09 Jun 2025 19:58:29 +0000
-Message-ID: <403645.c2956867141@nixpkgs.nixlore.dev>
-In-Reply-To: <403645@nixpkgs.nixlore.dev>
-References: <403645@nixpkgs.nixlore.dev>
+Subject: Re: nixos/rke2: Incorrect message in assertion
+Date: Tue, 10 Jun 2025 07:11:07 +0000
+Message-ID: <403803.c2957929889@nixpkgs.nixlore.dev>
+In-Reply-To: <403803@nixpkgs.nixlore.dev>
+References: <403803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403645#issuecomment-2956867141
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/403803#issuecomment-2957929889
+X-GitHub-Login: rorosen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased and resolved conflicts. Before we'd eventually merge this, I'd need to go through all other cases that didn't show up as conflicts, but might have been introduced depending on `postgresql.service` and needing a change to `postgresql.target`.
+Closed by https://github.com/NixOS/nixpkgs/pull/405511

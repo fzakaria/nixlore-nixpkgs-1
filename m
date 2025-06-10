@@ -1,43 +1,91 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] scooter: 0.5.2 -> 0.5.3
-Date: Tue, 10 Jun 2025 01:07:18 +0000
-Message-ID: <415456.patch.cffe081cffae@nixpkgs.nixlore.dev>
-In-Reply-To: <415456@nixpkgs.nixlore.dev>
-References: <415456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] lite-xl: 2.1.7 -> 2.1.8
+Date: Tue, 10 Jun 2025 01:11:55 +0000
+Message-ID: <415395.c2957416772@nixpkgs.nixlore.dev>
+In-Reply-To: <415395@nixpkgs.nixlore.dev>
+References: <415395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415456/commits/cffe081cffaebdf02ff5de9344eee4bd5a503c2b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415395#issuecomment-2957416772
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sc/scooter/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result for [#415395](https://github.com/NixOS/nixpkgs/pull/415395)
 
-diff --git a/pkgs/by-name/sc/scooter/package.nix b/pkgs/by-name/sc/scooter/package.nix
-index 0b9f4eeea61e..cac351608edf 100644
---- a/pkgs/by-name/sc/scooter/package.nix
-+++ b/pkgs/by-name/sc/scooter/package.nix
-@@ -6,17 +6,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "scooter";
--  version = "0.5.2";
-+  version = "0.5.3";
- 
-   src = fetchFromGitHub {
-     owner = "thomasschafer";
-     repo = "scooter";
-     rev = "v${version}";
--    hash = "sha256-GlqGAzOkW6Jy7qGblfkMfCtzNwjOY/ZmGktqU4uUe90=";
-+    hash = "sha256-/wl6xbAXfPUTSI38htgkWC3IlsxtFbPOpBHqcSVBGPk=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-mh4FoFZ012yXbCr9Ts57crc+1JrcA2cdnZzqjKUspq8=";
-+  cargoHash = "sha256-kPweKXAitvODNoKTr2iB+qM9qMWGoKEQCxpkgrpnewY=";
- 
-   # Many tests require filesystem writes which fail in Nix sandbox
-   doCheck = false;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 415395 `
+
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/15548117032
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-415395-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
+  ' \
+  /nix/store/v8046k1s7s1qpgqppybfrqlaid1mazzs-lite-xl-2.1.8
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-415395-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
+  ' \
+  /nix/store/07ihzhagzlq70kqkwbhwdbb7ncb5fa4h-lite-xl-2.1.8
+```
+- `x86_64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-415395-x86_64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
+  ' \
+  /nix/store/rxdxkq1vrvs1jabccwii8qg0gk4qyj6v-lite-xl-2.1.8
+```
+- `aarch64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-415395-aarch64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
+  ' \
+  /nix/store/6m76yrgj1a9lcairqlzf59382g1fym7r-lite-xl-2.1.8
+```
+---
+### `x86_64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- lite-xl
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- lite-xl
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- lite-xl
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- lite-xl

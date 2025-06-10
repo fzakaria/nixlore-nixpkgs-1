@@ -1,15 +1,27 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "9999years" <9999years@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shotwell: 0.32.10 -> 0.32.13
-Date: Tue, 10 Jun 2025 16:11:23 +0000
-Message-ID: <415457.merged.1749571883@nixpkgs.nixlore.dev>
-In-Reply-To: <415457@nixpkgs.nixlore.dev>
-References: <415457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskell.packages.*.ghcWithPackages: Fix on darwin
+Date: Tue, 10 Jun 2025 16:21:15 +0000
+Message-ID: <415434.rc2138318155@nixpkgs.nixlore.dev>
+In-Reply-To: <415434.rc2137165891@nixpkgs.nixlore.dev>
+References: <415434@nixpkgs.nixlore.dev> <415434.rc2137165891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415457
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415434#discussion_r2138318155
+X-GitHub-Login: 9999years
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5ff68bf516f06ddc1d92805f81fe13b8feed0f56.
+> diff --git a/pkgs/development/haskell-modules/with-packages-wrapper.nix b/pkgs/development/haskell-modules/with-packages-wrapper.nix
+> @@ -154,14 +154,21 @@ else
+> [...]
+> -            find "${bootLibDir}" -name '*.dylib' -exec ln -s {} "$dynamicLinksDir" \;
+> -          fi
+> +          dynamicLibraryDirs=("${bootLibDir}")
+> +
+> +          for pkg in $($out/bin/ghc-pkg list --simple-output); do
+> +            for dynamicLibraryDir in $($out/bin/ghc-pkg --simple-output field "$pkg" dynamic-library-dirs); do
+> +              dynamicLibraryDirs+=("$dynamicLibraryDir")
+> +            done
+
+Good idea!

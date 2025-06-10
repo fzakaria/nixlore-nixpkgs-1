@@ -1,15 +1,27 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mcp-proxy: 0.7.0 -> 0.8.0
-Date: Tue, 10 Jun 2025 20:01:11 +0000
-Message-ID: <415664.c2960441874@nixpkgs.nixlore.dev>
-In-Reply-To: <415664@nixpkgs.nixlore.dev>
-References: <415664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] replaceDependencies: Fix with ca-derivations
+Date: Tue, 10 Jun 2025 20:01:57 +0000
+Message-ID: <415661.rc2138676624@nixpkgs.nixlore.dev>
+In-Reply-To: <415661.rc2138617675@nixpkgs.nixlore.dev>
+References: <415661@nixpkgs.nixlore.dev> <415661.rc2138617675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415664#issuecomment-2960441874
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415661#discussion_r2138676624
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+> diff --git a/pkgs/build-support/replace-dependencies.nix b/pkgs/build-support/replace-dependencies.nix
+> @@ -53,6 +53,14 @@ let
+> [...]
+>  
+> +  isNonCaStorePath = x:
+> +    if isStringLike x then
+> +      let str = toString x; in
+> +      builtins.substring 0 1 str == "/"
+> +      && (dirOf str == builtins.storeDir)
+> +    else
+> +      false;
+
+Yes. If @Ericson2314 tells me that's a bad idea, I'll definitely defer to that, but IMO this function is quite similar to `isStorePath`.

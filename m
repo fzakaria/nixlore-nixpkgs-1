@@ -1,15 +1,15 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "RadxaYuntian" <RadxaYuntian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gradia: init at 1.4.3
-Date: Tue, 10 Jun 2025 07:20:53 +0000
-Message-ID: <414010.c2957953709@nixpkgs.nixlore.dev>
-In-Reply-To: <414010@nixpkgs.nixlore.dev>
-References: <414010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ch9344: 0-unstable-2024-11-15 -> 2.3
+Date: Tue, 10 Jun 2025 08:01:02 +0000
+Message-ID: <413824.c2958063016@nixpkgs.nixlore.dev>
+In-Reply-To: <413824@nixpkgs.nixlore.dev>
+References: <413824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414010#issuecomment-2957953709
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413824#issuecomment-2958063016
+X-GitHub-Login: RadxaYuntian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Right. Then my guess is on a library mismatch betweehn your pyproject toml and what is in nixpkgs (we mostly ignore pyproject toml). That said, we did not need relaxDeps here, so in theory these versions are allowed. One would have to now go and compare the dep versions between flatpak and nix i guess. Or read the code and look at the call, see what it takes to make it happy.
+Rebased because I need this and the latest kernel for bcachefs fix.

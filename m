@@ -1,15 +1,112 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] windsurf: 1.9.2 -> 1.10.1
-Date: Tue, 10 Jun 2025 21:19:30 +0000
-Message-ID: <415648.c2960608108@nixpkgs.nixlore.dev>
-In-Reply-To: <415648@nixpkgs.nixlore.dev>
-References: <415648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cvxpy: fix hash
+Date: Tue, 10 Jun 2025 21:22:56 +0000
+Message-ID: <415675.c2960614581@nixpkgs.nixlore.dev>
+In-Reply-To: <415675@nixpkgs.nixlore.dev>
+References: <415675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415648#issuecomment-2960608108
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415675#issuecomment-2960614581
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 415675`
+Commit: `eacdca782bca618cfeb194e173898377ee1e544c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 22 packages built:
+
+- python312Packages.bambi
+- python312Packages.bambi.dist
+- python312Packages.blackjax
+- python312Packages.blackjax.dist
+- python312Packages.brax
+- python312Packages.brax.dist
+- python312Packages.cvxpy
+- python312Packages.cvxpy.dist
+- python312Packages.jaxopt
+- python312Packages.jaxopt.dist
+- python312Packages.pepit
+- python312Packages.pepit.dist
+- python312Packages.qutip
+- python312Packages.qutip.dist
+- python313Packages.blackjax
+- python313Packages.blackjax.dist
+- python313Packages.cvxpy
+- python313Packages.cvxpy.dist
+- python313Packages.jaxopt
+- python313Packages.jaxopt.dist
+- python313Packages.pepit
+- python313Packages.pepit.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 20 packages built:
+
+- python312Packages.bambi
+- python312Packages.bambi.dist
+- python312Packages.blackjax
+- python312Packages.blackjax.dist
+- python312Packages.brax
+- python312Packages.brax.dist
+- python312Packages.cvxpy
+- python312Packages.cvxpy.dist
+- python312Packages.jaxopt
+- python312Packages.jaxopt.dist
+- python312Packages.pepit
+- python312Packages.pepit.dist
+- python313Packages.blackjax
+- python313Packages.blackjax.dist
+- python313Packages.cvxpy
+- python313Packages.cvxpy.dist
+- python313Packages.jaxopt
+- python313Packages.jaxopt.dist
+- python313Packages.pepit
+- python313Packages.pepit.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.cvxpy
+- python312Packages.cvxpy.dist
+- python312Packages.pepit
+- python312Packages.pepit.dist
+- python313Packages.cvxpy
+- python313Packages.cvxpy.dist
+- python313Packages.pepit
+- python313Packages.pepit.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 18 packages built:
+
+- python312Packages.bambi
+- python312Packages.bambi.dist
+- python312Packages.blackjax
+- python312Packages.blackjax.dist
+- python312Packages.cvxpy
+- python312Packages.cvxpy.dist
+- python312Packages.jaxopt
+- python312Packages.jaxopt.dist
+- python312Packages.pepit
+- python312Packages.pepit.dist
+- python313Packages.blackjax
+- python313Packages.blackjax.dist
+- python313Packages.cvxpy
+- python313Packages.cvxpy.dist
+- python313Packages.jaxopt
+- python313Packages.jaxopt.dist
+- python313Packages.pepit
+- python313Packages.pepit.dist

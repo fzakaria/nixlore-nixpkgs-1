@@ -1,15 +1,15 @@
-From: "pinpox" <pinpox@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.scheduler: 0.8.5 -> 0.8.8
-Date: Tue, 10 Jun 2025 19:06:27 +0000
-Message-ID: <413812.c2960320976@nixpkgs.nixlore.dev>
-In-Reply-To: <413812@nixpkgs.nixlore.dev>
-References: <413812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] parsedmarc: 8.18.1 -> 8.18.5
+Date: Tue, 10 Jun 2025 19:11:52 +0000
+Message-ID: <414041.c2960333009@nixpkgs.nixlore.dev>
+In-Reply-To: <414041@nixpkgs.nixlore.dev>
+References: <414041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413812#issuecomment-2960320976
-X-GitHub-Login: pinpox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414041#issuecomment-2960333009
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot
+@JohnRTitor thank you

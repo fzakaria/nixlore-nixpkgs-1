@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitea: 1.23.8 -> 1.24.0
-Date: Tue, 10 Jun 2025 16:20:58 +0000
-Message-ID: <415600.merged.1749572458@nixpkgs.nixlore.dev>
-In-Reply-To: <415600@nixpkgs.nixlore.dev>
-References: <415600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iwmenu: remove unnecessary buildInputs
+Date: Tue, 10 Jun 2025 16:23:46 +0000
+Message-ID: <415620.c2959913808@nixpkgs.nixlore.dev>
+In-Reply-To: <415620@nixpkgs.nixlore.dev>
+References: <415620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415600
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415620#issuecomment-2959913808
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 335b7b78ebf02228963cfb1a7bc7d800f2b7119e.
+Turns out it's using `iwdrs` crate, which connects to iwd through dbus, but using `zbus` crate, a standalone rust implementation of dbus client. Fine.

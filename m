@@ -1,13 +1,13 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "tuxy" <tuxy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] xenia-canary: init at 0-unstable-2025-06-07
-Date: Tue, 10 Jun 2025 10:07:29 +0000
-Message-ID: <415209.rc2137460469@nixpkgs.nixlore.dev>
-In-Reply-To: <415209.patch.5616ef6f54ea@nixpkgs.nixlore.dev>
-References: <415209@nixpkgs.nixlore.dev> <415209.patch.5616ef6f54ea@nixpkgs.nixlore.dev>
+Date: Tue, 10 Jun 2025 10:13:39 +0000
+Message-ID: <415209.rc2137474079@nixpkgs.nixlore.dev>
+In-Reply-To: <415209.rc2137460469@nixpkgs.nixlore.dev>
+References: <415209@nixpkgs.nixlore.dev> <415209.rc2137460469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415209#discussion_r2137460469
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415209#discussion_r2137474079
+X-GitHub-Login: tuxy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  libuuid,
 > +  wrapGAppsHook3,
 
-Why you didn't add this to `nativeBuildInputs`?
+Yep, I forgot about that one. My bad again. I'll commit again now.

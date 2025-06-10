@@ -1,17 +1,15 @@
-From: "msanft" <msanft@users.noreply.github.com>
+From: "Ramblurr" <Ramblurr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] foundry: 1.2.2 -> 1.2.3
-Date: Tue, 10 Jun 2025 16:25:03 +0000
-Message-ID: <415613.r2914298025@nixpkgs.nixlore.dev>
-In-Reply-To: <415613@nixpkgs.nixlore.dev>
-References: <415613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] roon-server: 2.51.1534 -> 2.52.1538
+Date: Tue, 10 Jun 2025 16:25:10 +0000
+Message-ID: <415616.closed.1749572710@nixpkgs.nixlore.dev>
+In-Reply-To: <415616@nixpkgs.nixlore.dev>
+References: <415616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415613#pullrequestreview-2914298025
-X-GitHub-Login: msanft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415616
+X-GitHub-Login: Ramblurr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: msanft <msanft@users.noreply.github.com>
+Closed without merging.

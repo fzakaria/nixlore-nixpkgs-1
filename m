@@ -1,65 +1,50 @@
-From: "Nikolay Korotkiy" <sikmir@disroot.org>
+From: "scraptux" <scraptux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] doublecmd: modernize
-Date: Tue, 10 Jun 2025 16:10:18 +0000
-Message-ID: <415618.patch.c6b280466880@nixpkgs.nixlore.dev>
-In-Reply-To: <415618@nixpkgs.nixlore.dev>
-References: <415618@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vscode-extensions.sas.sas-lsp: 1.14.0 -> 1.15.0
+Date: Tue, 10 Jun 2025 16:12:14 +0000
+Message-ID: <415619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415618/commits/c6b280466880250bc15e95247a2bebe8d77c8482
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415619
+X-GitHub-Login: scraptux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/do/doublecmd/package.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+Updated VSCode SAS extension from 1.14.0 -> 1.15.0
 
-diff --git a/pkgs/by-name/do/doublecmd/package.nix b/pkgs/by-name/do/doublecmd/package.nix
-index ad91a7a80338..12f1e693c23f 100644
---- a/pkgs/by-name/do/doublecmd/package.nix
-+++ b/pkgs/by-name/do/doublecmd/package.nix
-@@ -10,6 +10,7 @@
-   libX11,
-   libqtpas,
-   wrapQtAppsHook,
-+  writableTmpDirAsHomeHook,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -19,7 +20,7 @@ stdenv.mkDerivation (finalAttrs: {
-   src = fetchFromGitHub {
-     owner = "doublecmd";
-     repo = "doublecmd";
--    rev = "v${finalAttrs.version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-1rUAyI+Qe4I6F1T9KxMxHxedcARav6CE8W5qvWLu8Y0=";
-   };
- 
-@@ -28,6 +29,7 @@ stdenv.mkDerivation (finalAttrs: {
-     getopt
-     lazarus
-     wrapQtAppsHook
-+    writableTmpDirAsHomeHook
-   ];
- 
-   buildInputs = [
-@@ -42,15 +44,14 @@ stdenv.mkDerivation (finalAttrs: {
-   postPatch = ''
-     patchShebangs build.sh install/linux/install.sh
-     substituteInPlace build.sh \
--      --replace '$(which lazbuild)' '"${lazarus}/bin/lazbuild --lazarusdir=${lazarus}/share/lazarus"'
-+      --replace-warn '$(which lazbuild)' '"${lazarus}/bin/lazbuild --lazarusdir=${lazarus}/share/lazarus"'
-     substituteInPlace install/linux/install.sh \
--      --replace '$DC_INSTALL_PREFIX/usr' '$DC_INSTALL_PREFIX'
-+      --replace-warn '$DC_INSTALL_PREFIX/usr' '$DC_INSTALL_PREFIX'
-   '';
- 
-   buildPhase = ''
-     runHook preBuild
- 
--    export HOME=$(mktemp -d)
-     ./build.sh release qt5
- 
-     runHook postBuild
+Changelog: https://marketplace.visualstudio.com/items/SAS.sas-lsp/changelog
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/415619
+base-commit: 5ff68bf516f06ddc1d92805f81fe13b8feed0f56

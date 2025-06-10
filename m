@@ -1,16 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "jue89" <jue89@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] radarr: 5.24.1.10017 -> 5.25.0.10024
-Date: Tue, 10 Jun 2025 15:15:33 +0000
-Message-ID: <414496.c2959654859@nixpkgs.nixlore.dev>
-In-Reply-To: <414496@nixpkgs.nixlore.dev>
-References: <414496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] horizon-eda: 2.6.0 -> 2.7.0
+Date: Tue, 10 Jun 2025 16:13:48 +0000
+Message-ID: <414276.c2959887874@nixpkgs.nixlore.dev>
+In-Reply-To: <414276@nixpkgs.nixlore.dev>
+References: <414276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414496#issuecomment-2959654859
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414276#issuecomment-2959887874
+X-GitHub-Login: jue89
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #415607
+I've included the patch into th 2.7.0 release. It fixes the broken Python module :)
+
+
+
+> > > This would still need to be squashed down into a single commit
+> > 
+> > 
+> > Sure, I could do this, but could you explain why? Keeping the commits like this would make `git blame` more useful.
+> 
+> https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions
+
+I think the convention just requires me to have separate commits per logical unit, which is what I did.
+Every commit has one purpose. Or am I misreading the convention?

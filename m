@@ -1,33 +1,27 @@
 From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] tests.cuda.db: init
-Date: Tue, 10 Jun 2025 21:05:34 +0000
-Message-ID: <406740.rc2138767667@nixpkgs.nixlore.dev>
-In-Reply-To: <406740.rc2124853955@nixpkgs.nixlore.dev>
-References: <406740@nixpkgs.nixlore.dev> <406740.rc2124853955@nixpkgs.nixlore.dev>
+Date: Tue, 10 Jun 2025 21:09:57 +0000
+Message-ID: <406740.rc2138773015@nixpkgs.nixlore.dev>
+In-Reply-To: <406740.patch.1a098ce362ae@nixpkgs.nixlore.dev>
+References: <406740@nixpkgs.nixlore.dev> <406740.patch.1a098ce362ae@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406740#discussion_r2138767667
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406740#discussion_r2138773015
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/cuda-modules/packages/_rawManifests.nix b/pkgs/development/cuda-modules/packages/_rawManifests.nix
-> @@ -0,0 +1,318 @@
+> diff --git a/pkgs/development/cuda-modules/_cuda/db/bootstrap/static.nix b/pkgs/development/cuda-modules/_cuda/db/bootstrap/static.nix
+> @@ -0,0 +1,92 @@
 > [...]
-> +              fi
-> +            done
-> +            return 1
-> +          }
-> +
-> +          for i in ''${!distNames[*]} ; do
-> +            url=''${urls[$i]}
-> +            distName=''${distNames[$i]}
+> +          "linux-x86_64" = unit;
+> +          "windows-x86_64" = unit;
+> +        };
+> +        fromNvidia = {
+> +          "source" = listToSetOfStr lib.platforms.all;
+> +          "linux-aarch64"."aarch64-linux" = unit;
+> +          "linux-ppc64le"."powerpc64le-linux" = unit;
+> +          "linux-all" = listToSetOfStr lib.platforms.linux;
 
-Oh wow; so... are quotes only needed when assigning string literals? For example,
-
-```bash
-someValue="hello there!"
-```
-
-requires quotes (otherwise you get something like `local: `there!': not a valid identifier`).
+I'd recommend restricting these to just `linux` platforms, or even further (e.g., no MIPS or RISC-V).

@@ -1,19 +1,30 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/23] python312Packages.llama-index-core: 0.12.37 -> 0.12.39
-Date: Tue, 10 Jun 2025 22:51:41 +0000
-Message-ID: <412620.c2960758618@nixpkgs.nixlore.dev>
-In-Reply-To: <412620@nixpkgs.nixlore.dev>
-References: <412620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crowdsec-firewall-bouncer: init at 0.0.33
+Date: Tue, 10 Jun 2025 23:12:19 +0000
+Message-ID: <412880.rc2138906601@nixpkgs.nixlore.dev>
+In-Reply-To: <412880.patch.7895713afdbb@nixpkgs.nixlore.dev>
+References: <412880@nixpkgs.nixlore.dev> <412880.patch.7895713afdbb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412620#issuecomment-2960758618
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412880#discussion_r2138906601
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fabaff mind if I give this a force-push with the recent updates?
+> diff --git a/pkgs/by-name/cr/crowdsec-firewall-bouncer/package.nix b/pkgs/by-name/cr/crowdsec-firewall-bouncer/package.nix
+> @@ -0,0 +1,51 @@
+> +{
+> +  lib,
+> +  buildGoModule,
+> +  fetchFromGitHub,
+> +  versionCheckHook,
+> +  nix-update-script,
+> +}:
+> +buildGoModule rec {
 
-https://github.com/philiptaron/nixpkgs/tree/pr-412620/llama-index-core
+```suggestion
+buildGoModule (finalAttrs: {
+```
 
-I merged both of the dependent PRs: https://github.com/NixOS/nixpkgs/pull/411394 and https://github.com/NixOS/nixpkgs/pull/408823
+see https://nixos.org/manual/nixpkgs/unstable/#mkderivation-recursive-attributes

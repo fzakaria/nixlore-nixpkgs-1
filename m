@@ -1,34 +1,31 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "nicoo" <nicoo@mur.at>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/4]_memtree:_0-unstable-2024-01-04_=E2=86=92_0-unstable?= =?utf-8?q?-2025-06-10?=
-Date: Tue, 10 Jun 2025 13:25:24 +0000
-Message-ID: <415575@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] memtree: update `src` after account rename
+Date: Tue, 10 Jun 2025 13:25:25 +0000
+Message-ID: <415575.patch.8899fff0885c@nixpkgs.nixlore.dev>
+In-Reply-To: <415575@nixpkgs.nixlore.dev>
+References: <415575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415575
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415575/commits/8899fff0885cc100d686fc947af34a0021872427
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- version constraint on `rich` relaxed upstream
-- package brought up to current nixpkgs/Python standards
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/me/memtree/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/415575
-base-commit: 497681876754e8b9ed5772b050187292707bd818
+diff --git a/pkgs/by-name/me/memtree/package.nix b/pkgs/by-name/me/memtree/package.nix
+index aa39b2aa2250..cac70bde8c6d 100644
+--- a/pkgs/by-name/me/memtree/package.nix
++++ b/pkgs/by-name/me/memtree/package.nix
+@@ -11,7 +11,7 @@ python3Packages.buildPythonApplication {
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+-    owner = "nbraud";
++    owner = "nicoonoclaste";
+     repo = "memtree";
+     rev = "279f1fa0a811de86c278ce74830bd8aa1b00db58";
+     hash = "sha256-gUULox3QSx68x8lb1ytanY36cw/I9L4HdpR8OPOsxuc=";

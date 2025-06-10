@@ -1,38 +1,87 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "xtian" <xtian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cassowary: 0.18.0 -> 0.19.0
-Date: Tue, 10 Jun 2025 20:34:39 +0000
-Message-ID: <415689.patch.17e8ac377a4b@nixpkgs.nixlore.dev>
-In-Reply-To: <415689@nixpkgs.nixlore.dev>
-References: <415689@nixpkgs.nixlore.dev>
+Subject: clickhouse: fails to launch on aarch64-darwin
+Date: Tue, 10 Jun 2025 20:34:44 +0000
+Message-ID: <415690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415689/commits/17e8ac377a4b03b5e5b2470e731150b3ec917e1f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/415690
+X-GitHub-Login: xtian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/cassowary/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/ca/cassowary/package.nix b/pkgs/by-name/ca/cassowary/package.nix
-index 5d36ac2a2ceb..bbadc9ab9d49 100644
---- a/pkgs/by-name/ca/cassowary/package.nix
-+++ b/pkgs/by-name/ca/cassowary/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule rec {
-   pname = "cassowary";
--  version = "0.18.0";
-+  version = "0.19.0";
- 
-   src = fetchFromGitHub {
-     owner = "rogerwelin";
-     repo = "cassowary";
-     rev = "v${version}";
--    sha256 = "sha256-zaG4HrdTGXTalMFz/huRW32RZBQx55AvUi29tz6vFD8=";
-+    sha256 = "sha256-27sEexOGLQ42qWY+vCiPTt5XR66TSUvKsuGgtkbMgE4=";
-   };
- 
-   vendorHash = "sha256-YP9q9lL2A9ERhzbJBIFKsYsgvy5xYeUO3ekyQdh97f8=";
+- Unstable (25.11)
+
+### Describe the bug
+
+`clickhouse` terminates with uncaught exception regardless of arguments
+
+### Steps to reproduce
+
+- `nix-shell -p clickhouse`
+- `clickhouse`
+
+### Expected behaviour
+
+Prints available commands
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+~% nix-shell -p clickhouse                                                                                                                                                
+
+[nix-shell:~]$ clickhouse
+libc++abi: terminating due to uncaught exception of type std::bad_alloc: std::bad_alloc
+Abort trap: 6
+
+[nix-shell:~]$ which clickhouse
+/nix/store/0k8d2sk4m5s141v167j17jxl7sp0926b-clickhouse-25.3.3.42/bin/clickhouse
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 24.3.0, macOS 15.3.2`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.28.3`
+ - nixpkgs: `/nix/store/shgjjmqr3hfy50dd1xlxf4hzdz1fl0v2-source`
+
+### Are you using nix-darwin?
+
+Yes, I am using nix-darwin.
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+darwin%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/415690

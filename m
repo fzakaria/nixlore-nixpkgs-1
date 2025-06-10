@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] podman-compose: 1.4.0 -> 1.4.1
-Date: Tue, 10 Jun 2025 05:40:15 +0000
-Message-ID: <415330.merged.1749534015@nixpkgs.nixlore.dev>
-In-Reply-To: <415330@nixpkgs.nixlore.dev>
-References: <415330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: remove `with lib;`
+Date: Tue, 10 Jun 2025 05:41:45 +0000
+Message-ID: <415365.c2957747345@nixpkgs.nixlore.dev>
+In-Reply-To: <415365@nixpkgs.nixlore.dev>
+References: <415365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415330
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415365#issuecomment-2957747345
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 03b4f20ad93ed52a80ad55ec88f5eef00279d405.
+Thanks!

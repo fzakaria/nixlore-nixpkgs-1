@@ -1,27 +1,19 @@
-From: "lf-" <lf-@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ci/eval: accept `nix` directly
-Date: Tue, 10 Jun 2025 23:03:42 +0000
-Message-ID: <415662.rc2138900050@nixpkgs.nixlore.dev>
-In-Reply-To: <415662.rc2138633710@nixpkgs.nixlore.dev>
-References: <415662@nixpkgs.nixlore.dev> <415662.rc2138633710@nixpkgs.nixlore.dev>
+Date: Tue, 10 Jun 2025 23:04:04 +0000
+Message-ID: <415662.r2915228838@nixpkgs.nixlore.dev>
+In-Reply-To: <415662@nixpkgs.nixlore.dev>
+References: <415662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415662#discussion_r2138900050
-X-GitHub-Login: lf-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415662#pullrequestreview-2915228838
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/ci/default.nix b/ci/default.nix
-> @@ -76,7 +76,12 @@ in
-> [...]
->    requestReviews = pkgs.callPackage ./request-reviews { };
->    codeownersValidator = pkgs.callPackage ./codeowners-validator { };
-> -  eval = pkgs.callPackage ./eval { };
-> +
-> +  # FIXME(lf-): this should probably test other nix implementations, that is,
-> +  # nixVersions.latest and nixVersions.stable and lix.
-> +  eval = pkgs.callPackage ./eval {
-> +    nix = pkgs.nixVersions.stable;
+Changes requested.
 
-done
+Requesting changes for restoring `nixVersions.latest` per @wolfgangwalther; rest LGTM.
+
+The Nix version comes from [`cachix/install-nix-action` (currently version 31.4.0)](https://github.com/cachix/install-nix-action/releases/tag/v31.4.0) which installs Nix 2.29.0.

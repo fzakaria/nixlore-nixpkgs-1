@@ -1,50 +1,68 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "rewine" <luhongxu@deepin.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] yabar: drop
-Date: Tue, 10 Jun 2025 11:19:38 +0000
-Message-ID: <415550@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixosTests.yabar: drop
+Date: Tue, 10 Jun 2025 11:19:39 +0000
+Message-ID: <415550.patch.9410c857bf17@nixpkgs.nixlore.dev>
+In-Reply-To: <415550@nixpkgs.nixlore.dev>
+References: <415550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415550
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415550/commits/9410c857bf17fbd4f0c57d985590df7851f4109b
 X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-the 'yabar' upstream project was archived
-
-https://github.com/geokb/yabar
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ nixos/tests/all-tests.nix |  1 -
+ nixos/tests/yabar.nix     | 30 ------------------------------
+ 2 files changed, 31 deletions(-)
+ delete mode 100644 nixos/tests/yabar.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/415550
-base-commit: c19c69c23053e05fd518f3cffe52cff6b5d77f04
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 4ae9f4aeced5..8345103d24fc 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -1508,7 +1508,6 @@ in
+   xss-lock = runTest ./xss-lock.nix;
+   xterm = runTest ./xterm.nix;
+   xxh = runTest ./xxh.nix;
+-  yabar = runTest ./yabar.nix;
+   yarr = runTest ./yarr.nix;
+   ydotool = handleTest ./ydotool.nix { };
+   yggdrasil = runTest ./yggdrasil.nix;
+diff --git a/nixos/tests/yabar.nix b/nixos/tests/yabar.nix
+deleted file mode 100644
+index 13a207f74829..000000000000
+--- a/nixos/tests/yabar.nix
++++ /dev/null
+@@ -1,30 +0,0 @@
+-{
+-  name = "yabar";
+-  meta.maintainers = [ ];
+-
+-  nodes.machine = {
+-    imports = [
+-      ./common/x11.nix
+-      ./common/user-account.nix
+-    ];
+-
+-    test-support.displayManager.auto.user = "bob";
+-
+-    programs.yabar.enable = true;
+-    programs.yabar.bars = {
+-      top.indicators.date.exec = "YABAR_DATE";
+-    };
+-  };
+-
+-  testScript = ''
+-    machine.start()
+-    machine.wait_for_x()
+-
+-    # confirm proper startup
+-    machine.wait_for_unit("yabar.service", "bob")
+-    machine.sleep(10)
+-    machine.wait_for_unit("yabar.service", "bob")
+-
+-    machine.screenshot("top_bar")
+-  '';
+-}

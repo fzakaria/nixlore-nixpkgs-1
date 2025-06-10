@@ -1,22 +1,17 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "chpatrick" <chpatrick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] otb: include legacy vcl header file
-Date: Tue, 10 Jun 2025 14:11:33 +0000
-Message-ID: <410844.c2959419756@nixpkgs.nixlore.dev>
-In-Reply-To: <410844@nixpkgs.nixlore.dev>
-References: <410844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libe57format: 3.1.1 -> 3.2.0
+Date: Tue, 10 Jun 2025 14:21:20 +0000
+Message-ID: <410787.r2913816069@nixpkgs.nixlore.dev>
+In-Reply-To: <410787@nixpkgs.nixlore.dev>
+References: <410787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410844#issuecomment-2959419756
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410787#pullrequestreview-2913816069
+X-GitHub-Login: chpatrick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hi, I am from OTB team. I currently pushed a MR in https://gitlab.orfeo-toolbox.org/orfeotoolbox/otb/-/merge_requests/1076 . When CI is ok, the changes will be merged into the "develop" branch. Thus they will be in the next OTB 10
+Approved.
 
-Thank you very much @SpaceCyclist .
-
-
-> I get the same error when building OTB from latest master.
-
-I meant nixpkgs master not OTB in this comment. But thanks for OTB branch usage clarification anyway.
+Reviewed-by: chpatrick <chpatrick@users.noreply.github.com>

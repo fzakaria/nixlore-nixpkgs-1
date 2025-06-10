@@ -1,27 +1,15 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pulsemeeter: init at 1.2.14
-Date: Tue, 10 Jun 2025 12:34:38 +0000
-Message-ID: <415035.rc2137779200@nixpkgs.nixlore.dev>
-In-Reply-To: <415035.rc2137775969@nixpkgs.nixlore.dev>
-References: <415035@nixpkgs.nixlore.dev> <415035.rc2137775969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hath-rust: init at 1.11.0
+Date: Tue, 10 Jun 2025 12:35:32 +0000
+Message-ID: <414652.merged.1749558932@nixpkgs.nixlore.dev>
+In-Reply-To: <414652@nixpkgs.nixlore.dev>
+References: <414652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415035#discussion_r2137779200
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414652
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pu/pulsemeeter/package.nix b/pkgs/by-name/pu/pulsemeeter/package.nix
-> @@ -0,0 +1,56 @@
-> [...]
-> +
-> +  buildInputs = [
-> +    libappindicator
-> +    libpulseaudio
-> +  ];
-> +
-> +  makeWrapperArgs = [
-> +    "--set GI_TYPELIB_PATH $GI_TYPELIB_PATH"
-
-and `dontWrapGApps = true`;
+Merged into master as dfa4bf9da6c944d039869330393d24afcb8bf4d4.

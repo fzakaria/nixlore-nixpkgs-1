@@ -1,22 +1,15 @@
-From: "avdv" <avdv@users.noreply.github.com>
+From: "lilith-aster" <lilith-aster@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yubikey-{personalization-gui,manager-qt}: drop
-Date: Tue, 10 Jun 2025 05:56:07 +0000
-Message-ID: <414645.rc2136970454@nixpkgs.nixlore.dev>
-In-Reply-To: <414645.rc2134766399@nixpkgs.nixlore.dev>
-References: <414645@nixpkgs.nixlore.dev> <414645.rc2134766399@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: wrangler
+Date: Tue, 10 Jun 2025 06:16:01 +0000
+Message-ID: <414649.c2957806935@nixpkgs.nixlore.dev>
+In-Reply-To: <414649@nixpkgs.nixlore.dev>
+References: <414649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414645#discussion_r2136970454
-X-GitHub-Login: avdv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/414649#issuecomment-2957806935
+X-GitHub-Login: lilith-aster
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -2107,6 +2107,8 @@ mapAliases {
->    yandex-browser-corporate = throw "'yandex-browser-corporate' has been removed, as it was broken and unmaintained"; # Added 2025-04-17
->    youtrack_2022_3 = throw "'youtrack_2022_3' has been removed as it was deprecated. Please update to the 'youtrack' package."; # Added 2024-10-17
->    yrd = throw "'yrd' has been removed, as it was broken and unmaintained"; # added 2024-05-27
-> +  yubikey-manager-qt = throw "'yubikey-personalization-gui' has been removed due to being archived upstream. Consider using 'yubioath-flutter' instead."; # Added 2025-06-07
-
-Oh yes, missed this :smile: Please fix.
+Yes, it's an tmpfs out of space issue. Sorry, my fault. When tmpfs is filled too much it's make build failed almost immediately so it looks like an config issue.

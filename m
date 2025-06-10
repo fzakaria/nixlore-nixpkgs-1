@@ -1,15 +1,17 @@
-From: "Daholli" <Daholli@users.noreply.github.com>
+From: "maeve-oake" <maeve-oake@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] microsoft-edge: remove dependency to stdenv
-Date: Tue, 10 Jun 2025 09:00:06 +0000
-Message-ID: <415521.c2958275005@nixpkgs.nixlore.dev>
+Date: Tue, 10 Jun 2025 09:00:56 +0000
+Message-ID: <415521.r2912622814@nixpkgs.nixlore.dev>
 In-Reply-To: <415521@nixpkgs.nixlore.dev>
 References: <415521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415521#issuecomment-2958275005
-X-GitHub-Login: Daholli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415521#pullrequestreview-2912622814
+X-GitHub-Login: maeve-oake
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-should I remove your name from the backports then?
+Approved.
+
+Reviewed-by: maeve-oake <maeve-oake@users.noreply.github.com>

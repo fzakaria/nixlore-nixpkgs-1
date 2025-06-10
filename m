@@ -1,84 +1,22 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "CnTeng" <CnTeng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] firebird_2_5: drop
-Date: Tue, 10 Jun 2025 14:57:43 +0000
-Message-ID: <415603.patch.63cb3bc53de2@nixpkgs.nixlore.dev>
-In-Reply-To: <415603@nixpkgs.nixlore.dev>
-References: <415603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] opentofu-ls: 0-unstable-2025-02-26 -> 0.0.2
+Date: Tue, 10 Jun 2025 14:59:52 +0000
+Message-ID: <415582.c2959597646@nixpkgs.nixlore.dev>
+In-Reply-To: <415582@nixpkgs.nixlore.dev>
+References: <415582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415603/commits/63cb3bc53de28033b652aa47a6f020c7fce1479b
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415582#issuecomment-2959597646
+X-GitHub-Login: CnTeng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-End-of-life, unused, and has not built [since 2025-01-15](https://hydra.nixos.org/job/nixpkgs/trunk/firebird_2_5.x86_64-linux/all).
----
- pkgs/servers/firebird/default.nix | 28 ----------------------------
- pkgs/top-level/aliases.nix        |  1 +
- pkgs/top-level/all-packages.nix   |  1 -
- 3 files changed, 1 insertion(+), 29 deletions(-)
+> Can you try supplying the `version` to `ldflags`? Like so, we could add `versionCheckHook`. For now, `tofu-ls --version` gives `0.0.1-alpha8`.
+> 
+> Also, maybe we should consider moving this package to `tofu-ls/package.nix`.
 
-diff --git a/pkgs/servers/firebird/default.nix b/pkgs/servers/firebird/default.nix
-index 1612f518a795..dca4bf5146d1 100644
---- a/pkgs/servers/firebird/default.nix
-+++ b/pkgs/servers/firebird/default.nix
-@@ -55,34 +55,6 @@ let
-   };
- in
- rec {
--
--  firebird_2_5 = stdenv.mkDerivation (
--    base
--    // rec {
--      version = "2.5.9";
--
--      src = fetchFromGitHub {
--        owner = "FirebirdSQL";
--        repo = "firebird";
--        rev = "R${builtins.replaceStrings [ "." ] [ "_" ] version}";
--        sha256 = "sha256-YyvlMeBux80OpVhsCv+6IVxKXFRsgdr+1siupMR13JM=";
--      };
--
--      configureFlags = base.configureFlags ++ [ "--with-system-icu" ];
--
--      installPhase = ''
--        runHook preInstall
--        mkdir -p $out
--        cp -r gen/firebird/* $out
--        runHook postInstall
--      '';
--
--      meta = base.meta // {
--        platforms = [ "x86_64-linux" ];
--      };
--    }
--  );
--
-   firebird_3 = stdenv.mkDerivation (
-     base
-     // rec {
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 2ec215065942..4774e9ae1cd9 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -668,6 +668,7 @@ mapAliases {
-   finger_bsd = bsd-finger;
-   fingerd_bsd = bsd-fingerd;
-   fira-code-nerdfont = lib.warnOnInstantiate "fira-code-nerdfont is redundant. Use nerd-fonts.fira-code instead." nerd-fonts.fira-code; # Added 2024-11-10
-+  firebird_2_5 = throw "'firebird_2_5' has been removed as it has reached end-of-life and does not build."; # Added 2025-06-10
-   firefox-esr-115 = throw "The Firefox 115 ESR series has reached its end of life. Upgrade to `firefox-esr` or `firefox-esr-128` instead.";
-   firefox-esr-115-unwrapped = throw "The Firefox 115 ESR series has reached its end of life. Upgrade to `firefox-esr-unwrapped` or `firefox-esr-128-unwrapped` instead.";
-   firefox-wayland = firefox; # Added 2022-11-15
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 43a415524988..0906afb6dcee 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -10321,7 +10321,6 @@ with pkgs;
-   inherit (callPackages ../servers/firebird { })
-     firebird_4
-     firebird_3
--    firebird_2_5
-     firebird
-     ;
- 
+~~The version cannot be [specified using ldflags](https://github.com/opentofu/tofu-ls/blob/a3b5545b00248f766e9ce60d1ed50cd4769cb919/version.go#L23).~~
+~~And, it is written in the [VERSION](https://github.com/opentofu/tofu-ls/blob/main/version/VERSION) file.~~
+
+Should I add info to top-level/aliases.nix after moving the package?

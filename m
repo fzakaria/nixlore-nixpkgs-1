@@ -1,13 +1,13 @@
-From: "TheRobot2105" <TheRobot2105@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pulsemeeter: init at 1.2.14
-Date: Tue, 10 Jun 2025 15:37:50 +0000
-Message-ID: <415035.rc2138233386@nixpkgs.nixlore.dev>
+Date: Tue, 10 Jun 2025 15:39:44 +0000
+Message-ID: <415035.rc2138237627@nixpkgs.nixlore.dev>
 In-Reply-To: <415035.rc2134824855@nixpkgs.nixlore.dev>
 References: <415035@nixpkgs.nixlore.dev> <415035.rc2134824855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415035#discussion_r2138233386
-X-GitHub-Login: TheRobot2105
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415035#discussion_r2138237627
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  ];
 > +
 
-The test i wrote works now so i would leave it in. It was good practice.
+Kind of, yeah.

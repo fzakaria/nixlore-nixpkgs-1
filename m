@@ -1,12 +1,12 @@
 From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python312Packages.openai: 1.82.0 -> 1.86.0
-Date: Tue, 10 Jun 2025 20:03:15 +0000
-Message-ID: <408823.c2960446758@nixpkgs.nixlore.dev>
+Date: Tue, 10 Jun 2025 20:07:17 +0000
+Message-ID: <408823.c2960456007@nixpkgs.nixlore.dev>
 In-Reply-To: <408823@nixpkgs.nixlore.dev>
 References: <408823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408823#issuecomment-2960446758
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408823#issuecomment-2960456007
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,13 +22,12 @@ Commit: `23e414043af4e95956d3e16546aef6bbf7fa1c40`
 ---
 ### `x86_64-linux`
 
-  :x: 97 packages failed to build:
+  :x: 96 packages failed to build:
 
 - aider-chat-full
 - aider-chat-full.dist
 - aider-chat-with-help
 - aider-chat-with-help.dist
-- frigate
 - home-assistant-component-tests.openai_conversation
 - newelle
 - private-gpt
@@ -122,7 +121,7 @@ Commit: `23e414043af4e95956d3e16546aef6bbf7fa1c40`
 - python313Packages.private-gpt
 - python313Packages.private-gpt.dist
 
-  :white_check_mark: 439 packages built:
+  :white_check_mark: 440 packages built:
 
 - aider-chat (python312Packages.aider-chat)
 - aider-chat-with-bedrock
@@ -137,6 +136,7 @@ Commit: `23e414043af4e95956d3e16546aef6bbf7fa1c40`
 - chatblade.dist
 - checkov
 - checkov.dist
+- frigate
 - gnome-frog
 - gpt-cli
 - gpt-cli.dist
@@ -568,35 +568,13 @@ Commit: `23e414043af4e95956d3e16546aef6bbf7fa1c40`
 
 Error logs: `x86_64-linux`
 
-frigate
-<pre>frigate/test/test_object_detector.py::TestLocalObjectDetector::test_detect_raw_given_tensor_input_should_return_api_detect_raw_result
-  /build/frigate-0.15.1-source/frigate/test/test_object_detector.py:47: PydanticDeprecatedSince20: `parse_obj_as` is deprecated. Use `pydantic.TypeAdapter.validate_python` instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.11/migration/
-    detector_config=parse_obj_as(DetectorConfig, {"type": "cpu", "model": {}})
-
-frigate/test/test_object_detector.py::TestLocalObjectDetector::test_localdetectorprocess_should_only_create_specified_detector_type
-frigate/test/test_object_detector.py::TestLocalObjectDetector::test_localdetectorprocess_should_only_create_specified_detector_type
-frigate/test/test_object_detector.py::TestLocalObjectDetector::test_localdetectorprocess_should_only_create_specified_detector_type
-frigate/test/test_object_detector.py::TestLocalObjectDetector::test_localdetectorprocess_should_only_create_specified_detector_type
-frigate/test/test_object_detector.py::TestLocalObjectDetector::test_localdetectorprocess_should_only_create_specified_detector_type
-frigate/test/test_object_detector.py::TestLocalObjectDetector::test_localdetectorprocess_should_only_create_specified_detector_type
-frigate/test/test_object_detector.py::TestLocalObjectDetector::test_localdetectorprocess_should_only_create_specified_detector_type
-frigate/test/test_object_detector.py::TestLocalObjectDetector::test_localdetectorprocess_should_only_create_specified_detector_type
-frigate/test/test_object_detector.py::TestLocalObjectDetector::test_localdetectorprocess_should_only_create_specified_detector_type
-  /build/frigate-0.15.1-source/frigate/test/test_object_detector.py:22: PydanticDeprecatedSince20: `parse_obj_as` is deprecated. Use `pydantic.TypeAdapter.validate_python` instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.11/migration/
-    test_cfg = parse_obj_as(
-
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-=========================== short test summary info ============================
-FAILED frigate/test/test_http.py::TestHttp::test_recordings - assert []
-==== 1 failed, 165 passed, 1 deselected, 1837 warnings in 190.28s (0:03:10) ====</pre>
-
 home-assistant-component-tests.openai_conversation
 <pre>        __loader__ = <_pytest.assertion.rewrite.AssertionRewritingHook object at 0x7ffff6987a10>
         __name__   = 'tests.components.openai_conversation.test_conversation'
         __package__ = 'tests.components.openai_conversation'
         __spec__   = ModuleSpec(name='tests.components.openai_conversation.test_conversation', loader=<_pytest.assertion.rewrite.AssertionRewritingHook object at 0x7ffff6987a10>, origin='/build/source/tests/components/openai_conversation/test_conversation.py')
         async_expose_entity = <function async_expose_entity at 0x7ffff025b1a0>
-        async_setup_component = <function async_setup_component at 0x7ffff2bd3b00>
+        async_setup_component = <function async_setup_component at 0x7ffff2bcfb00>
         conversation = <module 'homeassistant.components.conversation' from '/build/source/homeassistant/components/conversation/__init__.py'>
         httpx      = <module 'httpx' from '/nix/store/k899c4j4l4hnf5rmjzfz7qx40b4h0vqn-python3.13-httpx-0.28.1/lib/python3.13/site-packages/httpx/__init__.py'>
         intent     = <module 'homeassistant.helpers.intent' from '/build/source/homeassistant/helpers/intent.py'>
@@ -604,13 +582,13 @@ home-assistant-component-tests.openai_conversation
         mock_create_stream = <function mock_create_stream at 0x7fffee9076a0>
         patch      = <function patch at 0x7ffff560f6a0>
         pytest     = <module 'pytest' from '/nix/store/hkfyg5vls2farazb6vvvaqmnzdzi79xm-python3.13-pytest-8.3.5/lib/python3.13/site-packages/pytest/__init__.py'>
-        test_entity = <function test_entity at 0x7fffee928180>
-        test_error_handling = <function test_error_handling at 0x7fffee9282c0>
-        test_incomplete_response = <function test_incomplete_response at 0x7fffee928360>
+        test_entity = <function test_entity at 0x7fffee930180>
+        test_error_handling = <function test_error_handling at 0x7fffee9302c0>
+        test_incomplete_response = <function test_incomplete_response at 0x7fffee930360>
 =========================== short test summary info ============================
 ERROR tests/components/openai_conversation/test_conversation.py - pydantic_core._pydantic_core.ValidationError: 1 validation error for Respon...
 !!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
-=============================== 1 error in 1.33s ===============================</pre>
+=============================== 1 error in 0.59s ===============================</pre>
 
 python313Packages.llama-index-llms-openai
 <pre>                                  ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^

@@ -1,15 +1,16 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ansible-lint: 25.4.0 -> 25.5.0
-Date: Tue, 10 Jun 2025 16:38:33 +0000
-Message-ID: <413135.merged.1749573513@nixpkgs.nixlore.dev>
-In-Reply-To: <413135@nixpkgs.nixlore.dev>
-References: <413135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.cpupower: prepare for linux v6.16
+Date: Tue, 10 Jun 2025 16:38:38 +0000
+Message-ID: <413253.c2959951654@nixpkgs.nixlore.dev>
+In-Reply-To: <413253@nixpkgs.nixlore.dev>
+References: <413253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413135
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413253#issuecomment-2959951654
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9b71bc7b08bd40073e2fc9ccab96f1fd67e54d01.
+Successfully created backport PR for `release-24.11`:
+- #415627

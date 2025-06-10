@@ -1,55 +1,60 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter H. Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lm_sensors: support reading config from /etc/sensors.d
-Date: Tue, 10 Jun 2025 10:47:32 +0000
-Message-ID: <415544@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lm_sensors: support reading config from /etc/sensors.d
+Date: Tue, 10 Jun 2025 10:47:33 +0000
+Message-ID: <415544.patch.d5b8048948c2@nixpkgs.nixlore.dev>
+In-Reply-To: <415544@nixpkgs.nixlore.dev>
+References: <415544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415544
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415544/commits/d5b8048948c256ca89075ea81115872f5487f57e
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-Currently, `sensors` will read only the `sensors3.conf` from upstream and ignore any local files as $ETCDIR points to $out/etc.
-
-Here we change the location of the fragments config dir to `/etc` so local customizations will be picked up.
-
-If instead `$ETCDIR` was just set to `/etc`, that causes problems during package building as we obviously cannot write there during `make install`.
-
-After this, we should do a basic module that allows you to actually configure it.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/lm/lm_sensors/package.nix | 23 +++++++++++++++--------
+ 1 file changed, 15 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/415544
-base-commit: 12228332e2737ade8d2c79a894ecbf2721b47877
+diff --git a/pkgs/by-name/lm/lm_sensors/package.nix b/pkgs/by-name/lm/lm_sensors/package.nix
+index 9fcabb816a74..729419116d66 100644
+--- a/pkgs/by-name/lm/lm_sensors/package.nix
++++ b/pkgs/by-name/lm/lm_sensors/package.nix
+@@ -15,8 +15,8 @@
+ let
+   version = "3.6.0";
+   tag = "V" + lib.replaceStrings [ "." ] [ "-" ] version;
+-in
+ 
++in
+ stdenv.mkDerivation {
+   pname = "lm-sensors";
+   inherit version;
+@@ -45,13 +45,20 @@ stdenv.mkDerivation {
+     "doc"
+   ];
+ 
+-  # Upstream build system have knob to enable and disable building of static
+-  # library, shared library is built unconditionally.
+-  postPatch = lib.optionalString stdenv.hostPlatform.isStatic ''
+-    sed -i 'lib/Module.mk' -e '/LIBTARGETS :=/,+1d; /-m 755/ d'
+-    substituteInPlace prog/sensors/Module.mk \
+-      --replace-fail 'lib/$(LIBSHBASENAME)' ""
+-  '';
++  postPatch =
++    # This allows sensors to continue reading the sensors3.conf as provided by
++    # upstream and also look for config fragments in /etc/sensors.d
++    ''
++      substituteInPlace lib/init.c \
++        --replace-fail 'ETCDIR "/sensors.d"' '"/etc/sensors.d"'
++    ''
++    # Upstream build system have knob to enable and disable building of static
++    # library, shared library is built unconditionally.
++    + lib.optionalString stdenv.hostPlatform.isStatic ''
++      sed -i 'lib/Module.mk' -e '/LIBTARGETS :=/,+1d; /-m 755/ d'
++      substituteInPlace prog/sensors/Module.mk \
++        --replace-fail 'lib/$(LIBSHBASENAME)' ""
++    '';
+ 
+   nativeBuildInputs = [
+     bison

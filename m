@@ -1,39 +1,78 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sslh: 2.2.3 -> 2.2.4
-Date: Tue, 10 Jun 2025 19:35:49 +0000
-Message-ID: <415665.patch.e7662243e13d@nixpkgs.nixlore.dev>
-In-Reply-To: <415665@nixpkgs.nixlore.dev>
-References: <415665@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] formats: deprecate accidental `lib.types` aliases
+Date: Tue, 10 Jun 2025 19:39:01 +0000
+Message-ID: <415666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415665/commits/e7662243e13db05ea648e00b4687ece3d2caa936
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415666
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1af0a950e5fec769215e0c0f249fc53607a4bfb8)
----
- pkgs/by-name/ss/sslh/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Introduced in https://github.com/NixOS/nixpkgs/pull/335232 (commit 1f6ce17b6d6e41e3a68cffe54442aff985fd49c9), see discussion: https://github.com/NixOS/nixpkgs/pull/335232#discussion_r2138604344
 
-diff --git a/pkgs/by-name/ss/sslh/package.nix b/pkgs/by-name/ss/sslh/package.nix
-index 0c70cbb07023..9ec5ecf2b212 100644
---- a/pkgs/by-name/ss/sslh/package.nix
-+++ b/pkgs/by-name/ss/sslh/package.nix
-@@ -13,13 +13,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "sslh";
--  version = "2.2.3";
-+  version = "2.2.4";
- 
-   src = fetchFromGitHub {
-     owner = "yrutschle";
-     repo = "sslh";
-     rev = "v${version}";
--    hash = "sha256-SWkhTgJM6s89mgvJbqa+N75+0TYCvlEH1NQgaKjocFo=";
-+    hash = "sha256-jG2+CT+Zcfkp+RLKcVfCTozgNuldfxKw7YaJLGKIZzE=";
-   };
- 
-   postPatch = "patchShebangs *.sh";
+cc @philiptaron
+
+## Things done
+
+Tested using the repl:
+```
+$ nix repl
+Nix 2.28.3
+Type :? for help.
+
+nix-repl> pkgs = import ./. { }
+
+nix-repl> pkgsNoAliases = import ./. { config.allowAliases = false; }
+
+nix-repl> pkgs.formats.attrsOf
+evaluation warning: `formats.attrsOf' is deprcated, use `lib.types.attrsOf' instead.
+«lambda attrsOf @ /home/matt/nixpkgs/pr/lib/types.nix:752:17»
+
+nix-repl> pkgsNoAliases.formats.attrsOf
+error:
+       … while evaluating the attribute 'formats.attrsOf'
+         at /home/matt/nixpkgs/pr/pkgs/top-level/all-packages.nix:996:5:
+          995|     })
+          996|     formats
+             |     ^
+          997|     ;
+
+       error: attribute 'attrsOf' missing
+       at «string»:1:1:
+            1| pkgsNoAliases.formats.attrsOf
+             | ^
+```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/415666
+base-commit: 8e860188fd9d0a1f45cbdf8d1ffe33cb701616df

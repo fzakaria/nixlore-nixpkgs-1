@@ -1,20 +1,42 @@
-From: "puffnfresh" <puffnfresh@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/services.transmission: Service fails to launch
-Date: Tue, 10 Jun 2025 09:40:39 +0000
-Message-ID: <410761.c2958404047@nixpkgs.nixlore.dev>
-In-Reply-To: <410761@nixpkgs.nixlore.dev>
-References: <410761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] otb: include legacy vcl header file
+Date: Tue, 10 Jun 2025 10:29:42 +0000
+Message-ID: <410844.c2958574874@nixpkgs.nixlore.dev>
+In-Reply-To: <410844@nixpkgs.nixlore.dev>
+References: <410844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/410761#issuecomment-2958404047
-X-GitHub-Login: puffnfresh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410844#issuecomment-2958574874
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm getting a very similar error with Prowlarr after a recent update of nixpkgs:
+## `nixpkgs-review` result
 
-```
-prowlarr.service: Failed to set up special execution directory in /var/lib: File exists
-prowlarr.service: Failed at step STATE_DIRECTORY spawning /nix/store/zja357zfkbkvg870ws3vs3vl6qw5i8cp-prowlarr-1.36.3.5071/bin/Prowlarr: File exists
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 410844`
+Commit: `43fdc9248e6b43f690d4c571a06d9faabe5e63fe`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- otb
+- python312Packages.pyotb
+- python312Packages.pyotb.dist
+- python313Packages.pyotb
+- python313Packages.pyotb.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- otb
+- python312Packages.pyotb
+- python312Packages.pyotb.dist
+- python313Packages.pyotb
+- python313Packages.pyotb.dist

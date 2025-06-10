@@ -1,17 +1,21 @@
-From: "FriedrichAltheide" <FriedrichAltheide@users.noreply.github.com>
+From: "crertel" <crertel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] virtualbox: 7.1.8 -> 7.1.10
-Date: Tue, 10 Jun 2025 18:22:40 +0000
-Message-ID: <414555.r2914661927@nixpkgs.nixlore.dev>
-In-Reply-To: <414555@nixpkgs.nixlore.dev>
-References: <414555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xscope: 1.4.1 -> 1.4.5
+Date: Tue, 10 Jun 2025 18:44:05 +0000
+Message-ID: <414354.c2960269578@nixpkgs.nixlore.dev>
+In-Reply-To: <414354@nixpkgs.nixlore.dev>
+References: <414354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414555#pullrequestreview-2914661927
-X-GitHub-Login: FriedrichAltheide
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414354#issuecomment-2960269578
+X-GitHub-Login: crertel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> > Thanks @emaryn! Mind linking the changelog, if one exists.
+> 
+> Sorry, not found
 
-Reviewed-by: FriedrichAltheide <FriedrichAltheide@users.noreply.github.com>
+Ah well. :(
+
+Thanks for checking!

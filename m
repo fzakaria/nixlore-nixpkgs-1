@@ -1,51 +1,84 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] firebird_2_5: drop
-Date: Tue, 10 Jun 2025 14:57:42 +0000
-Message-ID: <415603@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] firebird_2_5: drop
+Date: Tue, 10 Jun 2025 14:57:43 +0000
+Message-ID: <415603.patch.63cb3bc53de2@nixpkgs.nixlore.dev>
+In-Reply-To: <415603@nixpkgs.nixlore.dev>
+References: <415603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415603
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415603/commits/63cb3bc53de28033b652aa47a6f020c7fce1479b
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 End-of-life, unused, and has not built [since 2025-01-15](https://hydra.nixos.org/job/nixpkgs/trunk/firebird_2_5.x86_64-linux/all).
-
-Resolves: #371460
-Tracking: #388196 #356812
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/servers/firebird/default.nix | 28 ----------------------------
+ pkgs/top-level/aliases.nix        |  1 +
+ pkgs/top-level/all-packages.nix   |  1 -
+ 3 files changed, 1 insertion(+), 29 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/415603
-base-commit: 8a2b1ea115f696904d5b8e2960867adc0f697426
+diff --git a/pkgs/servers/firebird/default.nix b/pkgs/servers/firebird/default.nix
+index 1612f518a795..dca4bf5146d1 100644
+--- a/pkgs/servers/firebird/default.nix
++++ b/pkgs/servers/firebird/default.nix
+@@ -55,34 +55,6 @@ let
+   };
+ in
+ rec {
+-
+-  firebird_2_5 = stdenv.mkDerivation (
+-    base
+-    // rec {
+-      version = "2.5.9";
+-
+-      src = fetchFromGitHub {
+-        owner = "FirebirdSQL";
+-        repo = "firebird";
+-        rev = "R${builtins.replaceStrings [ "." ] [ "_" ] version}";
+-        sha256 = "sha256-YyvlMeBux80OpVhsCv+6IVxKXFRsgdr+1siupMR13JM=";
+-      };
+-
+-      configureFlags = base.configureFlags ++ [ "--with-system-icu" ];
+-
+-      installPhase = ''
+-        runHook preInstall
+-        mkdir -p $out
+-        cp -r gen/firebird/* $out
+-        runHook postInstall
+-      '';
+-
+-      meta = base.meta // {
+-        platforms = [ "x86_64-linux" ];
+-      };
+-    }
+-  );
+-
+   firebird_3 = stdenv.mkDerivation (
+     base
+     // rec {
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 2ec215065942..4774e9ae1cd9 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -668,6 +668,7 @@ mapAliases {
+   finger_bsd = bsd-finger;
+   fingerd_bsd = bsd-fingerd;
+   fira-code-nerdfont = lib.warnOnInstantiate "fira-code-nerdfont is redundant. Use nerd-fonts.fira-code instead." nerd-fonts.fira-code; # Added 2024-11-10
++  firebird_2_5 = throw "'firebird_2_5' has been removed as it has reached end-of-life and does not build."; # Added 2025-06-10
+   firefox-esr-115 = throw "The Firefox 115 ESR series has reached its end of life. Upgrade to `firefox-esr` or `firefox-esr-128` instead.";
+   firefox-esr-115-unwrapped = throw "The Firefox 115 ESR series has reached its end of life. Upgrade to `firefox-esr-unwrapped` or `firefox-esr-128-unwrapped` instead.";
+   firefox-wayland = firefox; # Added 2022-11-15
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 43a415524988..0906afb6dcee 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10321,7 +10321,6 @@ with pkgs;
+   inherit (callPackages ../servers/firebird { })
+     firebird_4
+     firebird_3
+-    firebird_2_5
+     firebird
+     ;
+ 

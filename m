@@ -1,42 +1,111 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spacectl: 1.14.1 -> 1.14.2
-Date: Tue, 10 Jun 2025 19:16:14 +0000
-Message-ID: <415660.patch.7958e5d57fda@nixpkgs.nixlore.dev>
-In-Reply-To: <415660@nixpkgs.nixlore.dev>
-References: <415660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] element-{web-unwrapped,desktop}: 1.11.102 -> 1.11.103
+Date: Tue, 10 Jun 2025 19:18:06 +0000
+Message-ID: <415625.c2960346616@nixpkgs.nixlore.dev>
+In-Reply-To: <415625@nixpkgs.nixlore.dev>
+References: <415625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415660/commits/7958e5d57fda1dda1cc8789cb4f4224bcbab408a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415625#issuecomment-2960346616
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sp/spacectl/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sp/spacectl/package.nix b/pkgs/by-name/sp/spacectl/package.nix
-index 622d7aa7e3d3..04db2e0eaabb 100644
---- a/pkgs/by-name/sp/spacectl/package.nix
-+++ b/pkgs/by-name/sp/spacectl/package.nix
-@@ -9,16 +9,16 @@
- 
- buildGoModule rec {
-   pname = "spacectl";
--  version = "1.14.1";
-+  version = "1.14.2";
- 
-   src = fetchFromGitHub {
-     owner = "spacelift-io";
-     repo = "spacectl";
-     rev = "v${version}";
--    hash = "sha256-53c/FCLYTlqZGJEEcsQXeoFqU/+aEDNyVwb82OpbfNQ=";
-+    hash = "sha256-5qdKOv/kso+VTpJjxs3Vq1LhBr2Ww/Y+/Fu5Mwux6Po=";
-   };
- 
--  vendorHash = "sha256-3ejwdzSA/MOR7Mosvl+Hyqty+0pIpkHdXUD7zPQ9/Bk=";
-+  vendorHash = "sha256-u0Ms3veABPPteCclJr3rFyyM9660dmno8h2XF/s8T5Y=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 415625`
+
+Logs: https://github.com/JohnRTitor/nixpkgs-review-gha/actions/runs/15567668842
+
+---
+### `x86_64-linux` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- element-desktop
+- element-web (element-web-unwrapped)
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- element-desktop
+- element-web (element-web-unwrapped)
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- element-desktop
+
+  :white_check_mark: 1 package built:
+
+- element-web (element-web-unwrapped)
+
+---
+
+Error logs: `x86_64-darwin`
+
+element-desktop
+<pre>                    ^
+
+Error: listen EPERM: operation not permitted /nix/var/nix-build-element-desktop-1.11.103.drv-0/tsx-351/28030.pipe
+    at Server.setupListenHandle [as _listen2] (node:net:1915:21)
+    at listenInCluster (node:net:1994:12)
+    at Server.listen (node:net:2116:5)
+    at file:///nix/var/nix-build-element-desktop-1.11.103.drv-0/source/node_modules/tsx/dist/cli.mjs:53:32420
+    at new Promise (<anonymous>)
+    at createIpcServer (file:///nix/var/nix-build-element-desktop-1.11.103.drv-0/source/node_modules/tsx/dist/cli.mjs:53:32398)
+    at async file:///nix/var/nix-build-element-desktop-1.11.103.drv-0/source/node_modules/tsx/dist/cli.mjs:55:459 {
+  code: 'EPERM',
+  errno: -1,
+  syscall: 'listen',
+  address: '/nix/var/nix-build-element-desktop-1.11.103.drv-0/tsx-351/28030.pipe',
+  port: -1
+}
+
+Node.js v22.14.0
+error Command failed with exit code 1.
+info Visit https://yarnpkg.com/en/docs/cli/run for documentation about this command.</pre>
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- element-desktop
+
+  :white_check_mark: 1 package built:
+
+- element-web (element-web-unwrapped)
+
+---
+
+Error logs: `aarch64-darwin`
+
+element-desktop
+<pre>                    ^
+
+Error: listen EPERM: operation not permitted /nix/var/nix-build-element-desktop-1.11.103.drv-0/tsx-351/15070.pipe
+    at Server.setupListenHandle [as _listen2] (node:net:1915:21)
+    at listenInCluster (node:net:1994:12)
+    at Server.listen (node:net:2116:5)
+    at file:///nix/var/nix-build-element-desktop-1.11.103.drv-0/source/node_modules/tsx/dist/cli.mjs:53:32420
+    at new Promise (<anonymous>)
+    at createIpcServer (file:///nix/var/nix-build-element-desktop-1.11.103.drv-0/source/node_modules/tsx/dist/cli.mjs:53:32398)
+    at async file:///nix/var/nix-build-element-desktop-1.11.103.drv-0/source/node_modules/tsx/dist/cli.mjs:55:459 {
+  code: 'EPERM',
+  errno: -1,
+  syscall: 'listen',
+  address: '/nix/var/nix-build-element-desktop-1.11.103.drv-0/tsx-351/15070.pipe',
+  port: -1
+}
+
+Node.js v22.14.0
+error Command failed with exit code 1.
+info Visit https://yarnpkg.com/en/docs/cli/run for documentation about this command.</pre>

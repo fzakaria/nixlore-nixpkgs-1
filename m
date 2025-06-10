@@ -1,48 +1,100 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_ocamlPackages.sedlex:_3.4_=E2=86=92_3.6?=
-Date: Tue, 10 Jun 2025 05:30:29 +0000
-Message-ID: <415489@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.sedlex:_3.4_=E2=86=92_3.6?=
+Date: Tue, 10 Jun 2025 05:30:30 +0000
+Message-ID: <415489.patch.377b6ec37b2c@nixpkgs.nixlore.dev>
+In-Reply-To: <415489@nixpkgs.nixlore.dev>
+References: <415489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415489
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415489/commits/377b6ec37b2cd005c492daea43746df03148c1d5
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ocamlPackages.ppx_css: mark as broken
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/fs/fstar/package.nix                  | 8 +++++++-
+ pkgs/development/ocaml-modules/janestreet/0.15.nix | 1 +
+ pkgs/development/ocaml-modules/janestreet/0.16.nix | 1 +
+ pkgs/development/ocaml-modules/janestreet/0.17.nix | 1 +
+ pkgs/development/ocaml-modules/sedlex/default.nix  | 4 ++--
+ 5 files changed, 12 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/415489
-base-commit: 1ec6f5e3ade041151cdc4475ce3391299e5ebfc2
+diff --git a/pkgs/by-name/fs/fstar/package.nix b/pkgs/by-name/fs/fstar/package.nix
+index c5851589257c..a103c15768a3 100644
+--- a/pkgs/by-name/fs/fstar/package.nix
++++ b/pkgs/by-name/fs/fstar/package.nix
+@@ -1,6 +1,7 @@
+ {
+   callPackage,
+   fetchFromGitHub,
++  fetchpatch,
+   installShellFiles,
+   lib,
+   makeWrapper,
+@@ -28,7 +29,12 @@ ocamlPackages.buildDunePackage rec {
+     hash = "sha256-PhjfThXF6fJlFHtNEURG4igCnM6VegWODypmRvnZPdA=";
+   };
+ 
+-  duneVersion = "3";
++  # Compatibility with sedlex ≥ 3.5
++  patches = fetchpatch {
++    url = "https://github.com/FStarLang/FStar/commit/11aff952b955d2c9582515ee2d64ca6993ce1b73.patch";
++    hash = "sha256-HlppygegUAYYPDVSzFJvMHXdDSoug636bFa19v3TGkc=";
++    excludes = [ "fstar.opam" ];
++  };
+ 
+   nativeBuildInputs = [
+     ocamlPackages.menhir
+diff --git a/pkgs/development/ocaml-modules/janestreet/0.15.nix b/pkgs/development/ocaml-modules/janestreet/0.15.nix
+index 871277c72b51..89ca0e0c42ef 100644
+--- a/pkgs/development/ocaml-modules/janestreet/0.15.nix
++++ b/pkgs/development/ocaml-modules/janestreet/0.15.nix
+@@ -801,6 +801,7 @@ with self;
+       js_of_ocaml-ppx
+       sedlex
+     ];
++    meta.broken = true; # Not compatible with sedlex > 3.4
+   };
+ 
+   ppx_csv_conv = janePackage {
+diff --git a/pkgs/development/ocaml-modules/janestreet/0.16.nix b/pkgs/development/ocaml-modules/janestreet/0.16.nix
+index 60358dc4f574..75ddf6c2ba4b 100644
+--- a/pkgs/development/ocaml-modules/janestreet/0.16.nix
++++ b/pkgs/development/ocaml-modules/janestreet/0.16.nix
+@@ -1057,6 +1057,7 @@ with self;
+       sedlex
+       virtual_dom
+     ];
++    meta.broken = true; # Not compatible with sedlex > 3.4
+   };
+ 
+   ppx_csv_conv = janePackage {
+diff --git a/pkgs/development/ocaml-modules/janestreet/0.17.nix b/pkgs/development/ocaml-modules/janestreet/0.17.nix
+index b16957cb8732..4fff1c9ca651 100644
+--- a/pkgs/development/ocaml-modules/janestreet/0.17.nix
++++ b/pkgs/development/ocaml-modules/janestreet/0.17.nix
+@@ -1149,6 +1149,7 @@ with self;
+       sedlex
+       virtual_dom
+     ];
++    meta.broken = true; # Not compatible with sedlex > 3.4
+   };
+ 
+   ppx_csv_conv = janePackage {
+diff --git a/pkgs/development/ocaml-modules/sedlex/default.nix b/pkgs/development/ocaml-modules/sedlex/default.nix
+index bd5eb9119d32..91114de6e8ae 100644
+--- a/pkgs/development/ocaml-modules/sedlex/default.nix
++++ b/pkgs/development/ocaml-modules/sedlex/default.nix
+@@ -13,8 +13,8 @@ let
+   param =
+     if lib.versionAtLeast ppxlib.version "0.26.0" then
+       {
+-        version = "3.4";
+-        sha256 = "sha256-mJMv2zl1UfFJjYdwv68hi7TWP+/oZB9tKHXt13r1SlA=";
++        version = "3.6";
++        sha256 = "sha256-NiNqur7sce6dxictVB+saOC1c4N/EO/3Ici/icsGkIA=";
+       }
+     else
+       {

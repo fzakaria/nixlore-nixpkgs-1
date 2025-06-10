@@ -1,21 +1,17 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openusd: propagate dependencies OpenGL
-Date: Tue, 10 Jun 2025 10:29:56 +0000
-Message-ID: <414827.c2958575495@nixpkgs.nixlore.dev>
-In-Reply-To: <414827@nixpkgs.nixlore.dev>
-References: <414827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] linux_xanmod, linux_xanmod_latest: 2025-06-10
+Date: Tue, 10 Jun 2025 10:38:42 +0000
+Message-ID: <414665.c2958604455@nixpkgs.nixlore.dev>
+In-Reply-To: <414665@nixpkgs.nixlore.dev>
+References: <414665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414827#issuecomment-2958575495
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414665#issuecomment-2958604455
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still, i am confused on which package should declare the dependency opengl. namely openusd or materialx.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-If materialx should, materialx should support optional components.
-e.g. when downstream package make use of materialx.
-
-- `find_package(MaterialX OPTIONAL_COMPONENTS opengl)` will trigger `find_dependency(OpenGL REQUIRED)`
-- `find_package(MaterialX)` will **not** trigger `find_dependency(OpenGL REQUIRED)`.
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2419

@@ -1,12 +1,12 @@
 From: "kfiz" <kfiz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] homebridge: init at 1.11.0; homebridge-config-ui-x: init at 5.1.0; nixos/homebridge: init
-Date: Tue, 10 Jun 2025 03:54:31 +0000
-Message-ID: <262427.rc2136860530@nixpkgs.nixlore.dev>
+Date: Tue, 10 Jun 2025 07:50:33 +0000
+Message-ID: <262427.rc2137167775@nixpkgs.nixlore.dev>
 In-Reply-To: <262427.rc2130047977@nixpkgs.nixlore.dev>
 References: <262427@nixpkgs.nixlore.dev> <262427.rc2130047977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262427#discussion_r2136860530
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262427#discussion_r2137167775
 X-GitHub-Login: kfiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  # Uses the prebuild version of @homebridge/node-pty-prebuilt-multiarch instead
 > +  makeCacheWritable = pkgs.stdenv.hostPlatform.isDarwin;
 
-@fmoda3 looking at the link you provided... can't you just provide `openpty` as dependency where it's needed in the build?
+Discussed this PR in the nix macos matrix channel.  @reckenrode mentioned that according to the docs `makeCacheWriteable` is needed when npm tries to write to the cache directory. If this is the case then there might not be a way around this.

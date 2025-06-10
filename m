@@ -1,27 +1,32 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typescript: minimize package-lock.json
-Date: Tue, 10 Jun 2025 19:29:32 +0000
-Message-ID: <414404.rc2138630661@nixpkgs.nixlore.dev>
-In-Reply-To: <414404.patch.34f0b6850bc6@nixpkgs.nixlore.dev>
-References: <414404@nixpkgs.nixlore.dev> <414404.patch.34f0b6850bc6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] ocamlPackages.smtml: init at 0.7.0
+Date: Tue, 10 Jun 2025 19:52:10 +0000
+Message-ID: <414281.rc2138662163@nixpkgs.nixlore.dev>
+In-Reply-To: <414281.patch.3f8003cc920a@nixpkgs.nixlore.dev>
+References: <414281@nixpkgs.nixlore.dev> <414281.patch.3f8003cc920a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414404#discussion_r2138630661
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414281#discussion_r2138662163
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ty/typescript/update.bash b/pkgs/by-name/ty/typescript/update.bash
-> @@ -1,16 +1,18 @@
+> diff --git a/pkgs/development/ocaml-modules/hc/default.nix b/pkgs/development/ocaml-modules/hc/default.nix
+> @@ -0,0 +1,27 @@
 > [...]
-> +# npmDepsHash=$(prefetch-npm-deps ./package-lock.json) # Cannot use this way, How to specify forceEmptyCache here?
->  cd -
->  
->  # Update version and hashes
->  nix-update "$PNAME" --version "$version"
-> -sed -E 's#\bnpmDepsHash = ".*?"#npmDepsHash = "'"$npmDepsHash"'"#' -i "$PKG_DIR/package.nix"
-> +# sed -E 's#\bnpmDepsHash = ".*?"#npmDepsHash = "'"$npmDepsHash"'"#' -i "$PKG_DIR/package.nix" # Comment-out if prefetch-npm-deps useable
-> +echo "You should manually update npmDepsHash"
+> +  buildDunePackage,
+> +  fetchzip,
+> +}:
+> +
+> +buildDunePackage rec {
+> +  pname = "hc";
+> +  version = "0.5";
+> +
 
-uhhh.... this is a rather inconvenience.
+```suggestion
+
+  minimalOCamlVersion = "4.12";
+
+```
+`hc` fails to build with OCaml < 4.12.

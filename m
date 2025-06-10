@@ -1,21 +1,26 @@
-From: "Cameo007" <Cameo007@users.noreply.github.com>
+From: "phaer" <phaer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gradia: init at 1.4.3
-Date: Tue, 10 Jun 2025 14:45:31 +0000
-Message-ID: <414010.c2959544380@nixpkgs.nixlore.dev>
-In-Reply-To: <414010@nixpkgs.nixlore.dev>
-References: <414010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/getaddrinfo: init
+Date: Tue, 10 Jun 2025 14:47:35 +0000
+Message-ID: <413986.rc2138100901@nixpkgs.nixlore.dev>
+In-Reply-To: <413986.patch.f1eed27d396a@nixpkgs.nixlore.dev>
+References: <413986@nixpkgs.nixlore.dev> <413986.patch.f1eed27d396a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414010#issuecomment-2959544380
-X-GitHub-Login: Cameo007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413986#discussion_r2138100901
+X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> https://github.com/AlexanderVanhee/Gradia/blob/0a66322a2ddd7152035802c7b0ed95a7001b6333/gradia/overlay/drawing_overlay.py#L215
-> 
-> This should probably be `**accent`, not `*accent`.
-> 
-> https://gnome.pages.gitlab.gnome.org/libadwaita/doc/main/method.StyleManager.get_accent_color_rgba.html https://docs.gtk.org/gdk4/struct.RGBA.html https://pycairo.readthedocs.io/en/latest/reference/context.html#cairo.Context.set_source_rgba
+> diff --git a/nixos/doc/manual/release-notes/rl-2511.section.md b/nixos/doc/manual/release-notes/rl-2511.section.md
+> @@ -17,6 +17,8 @@
+>  
+>  - [FileBrowser](https://filebrowser.org/), a web application for managing and sharing files. Available as [services.filebrowser](#opt-services.filebrowser.enable).
+>  
+> +- Options under [networking.getaddrinfo](#opt-networking.getaddrinfo.enable) are now allowed to declaratively configure the behavior of `getaddrinfo` through `gai.conf`.
 
-But how does it work in the flatpak? Shouldn't it then also log an error there?
+```suggestion
+- Options under [networking.getaddrinfo](#opt-networking.getaddrinfo.enable) are now allowed to declaratively configure address selection in dual-stack networks through `getaddrinfo`.
+```
+
+nit: maybe this could provide a bit more context? `gai.conf` looks like an implementation detail which might not be too interesting to users of the module system.

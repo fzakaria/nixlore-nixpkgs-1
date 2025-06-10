@@ -1,46 +1,73 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/gitea: add support for minio secrets
-Date: Tue, 10 Jun 2025 22:12:25 +0000
-Message-ID: <415705@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/gitea: add support for minio secrets
+Date: Tue, 10 Jun 2025 22:12:26 +0000
+Message-ID: <415705.patch.40a116fcae5c@nixpkgs.nixlore.dev>
+In-Reply-To: <415705@nixpkgs.nixlore.dev>
+References: <415705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415705
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415705/commits/40a116fcae5cc49720e108e13733f20882087538
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ nixos/modules/services/misc/gitea.nix | 30 +++++++++++++++++++++++++++
+ 1 file changed, 30 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/415705
-base-commit: 4d537ee01522837c1a81ce5a1caa8b87afee23d8
+diff --git a/nixos/modules/services/misc/gitea.nix b/nixos/modules/services/misc/gitea.nix
+index a393abf8aa08..568a301232f9 100644
+--- a/nixos/modules/services/misc/gitea.nix
++++ b/nixos/modules/services/misc/gitea.nix
+@@ -373,6 +373,20 @@ in
+         description = "Path to a file containing the metrics authentication token.";
+       };
+ 
++      minioAccessKeyId = mkOption {
++        type = types.nullOr types.str;
++        default = null;
++        example = "/var/lib/secrets/gitea/minio_access_key_id";
++        description = "Path to a file containing the Minio access key id.";
++      };
++
++      minioSecretAccessKey = mkOption {
++        type = types.nullOr types.str;
++        default = null;
++        example = "/var/lib/secrets/gitea/minio_secret_access_key";
++        description = "Path to a file containing the Minio secret access key.";
++      };
++
+       settings = mkOption {
+         default = { };
+         description = ''
+@@ -655,6 +669,15 @@ in
+         };
+ 
+         packages.CHUNKED_UPLOAD_PATH = "${cfg.stateDir}/tmp/package-upload";
++
++        storage = mkMerge [
++          (mkIf (cfg.minioAccessKeyId != null) {
++            MINIO_ACCESS_KEY_ID = "#minioaccesskeyid#";
++          })
++          (mkIf (cfg.minioSecretAccessKey != null) {
++            MINIO_SECRET_ACCESS_KEY = "#miniosecretaccesskey#";
++          })
++        ];
+       };
+ 
+     services.postgresql = optionalAttrs (usePostgresql && cfg.database.createDatabase) {
+@@ -797,6 +820,13 @@ in
+               ${replaceSecretBin} '#metricstoken#' '${cfg.metricsTokenFile}' '${runConfig}'
+             ''}
+ 
++            ${lib.optionalString (cfg.minioAccessKeyId != null) ''
++              ${replaceSecretBin} '#minioaccesskeyid#' '${cfg.minioAccessKeyId}' '${runConfig}'
++            ''}
++            ${lib.optionalString (cfg.minioSecretAccessKey != null) ''
++              ${replaceSecretBin} '#miniosecretaccesskey#' '${cfg.minioSecretAccessKey}' '${runConfig}'
++            ''}
++
+             ${lib.optionalString (cfg.captcha.secretFile != null) ''
+               ${replaceSecretBin} '#captchasecret#' '${cfg.captcha.secretFile}' '${runConfig}'
+             ''}

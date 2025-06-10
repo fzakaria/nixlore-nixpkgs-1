@@ -1,19 +1,27 @@
-From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] podman-desktop: add darwin to platforms for non darwin platforms
-Date: Tue, 10 Jun 2025 04:03:59 +0000
-Message-ID: <412303.c2957612875@nixpkgs.nixlore.dev>
-In-Reply-To: <412303@nixpkgs.nixlore.dev>
-References: <412303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iwmenu: init at 0.2.0
+Date: Tue, 10 Jun 2025 07:03:54 +0000
+Message-ID: <412301.rc2137078752@nixpkgs.nixlore.dev>
+In-Reply-To: <412301.patch.d0c2fbd21b46@nixpkgs.nixlore.dev>
+References: <412301@nixpkgs.nixlore.dev> <412301.patch.d0c2fbd21b46@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412303#issuecomment-2957612875
-X-GitHub-Login: mio-aotearoa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412301#discussion_r2137078752
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The challenge is that we pick electron.source or electron-bin depending on the platform
+> diff --git a/pkgs/by-name/iw/iwmenu/package.nix b/pkgs/by-name/iw/iwmenu/package.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +    hash = "sha256-F1w2Lp0/iXUHh0PXAZ/wD78C2uVtAcWlEKqBI5I/hnE=";
+> +  };
+> +
+> +  cargoHash = "sha256-NjA8n11pOytXsotEQurYxDHPhwXG5vpdlyscmVUIzfA=";
+> +
+> +  buildInputs = [
+> +    dbus
+> +    iwd
 
-The results of the command `nix eval .#podman-desktop.meta --json | jq` are different on my mac and linux machines
-
-https://github.com/NixOS/nixpkgs/pull/412304#issuecomment-2952497351
+I suspect this is the same with https://github.com/NixOS/nixpkgs/pull/415411#discussion_r2137073556. Could you check it?

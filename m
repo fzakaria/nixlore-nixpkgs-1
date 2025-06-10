@@ -1,48 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "schmittlauch" <schmittlauch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pylance: 0.27.2 -> 0.29.0
-Date: Tue, 10 Jun 2025 21:28:43 +0000
-Message-ID: <411389.c2960626441@nixpkgs.nixlore.dev>
-In-Reply-To: <411389@nixpkgs.nixlore.dev>
-References: <411389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] readeck: 0.18.2 -> 0.19.2
+Date: Tue, 10 Jun 2025 21:35:39 +0000
+Message-ID: <411362.c2960639420@nixpkgs.nixlore.dev>
+In-Reply-To: <411362@nixpkgs.nixlore.dev>
+References: <411362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411389#issuecomment-2960626441
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411362#issuecomment-2960639420
+X-GitHub-Login: schmittlauch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 411389`
-Commit: `8fd670331851b181a87629123e59443bef220ed6`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- python312Packages.lancedb
-- python312Packages.lancedb.dist
-- python312Packages.pylance
-- python312Packages.pylance.dist
-- python313Packages.lancedb
-- python313Packages.lancedb.dist
-- python313Packages.pylance
-- python313Packages.pylance.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- python312Packages.lancedb
-- python312Packages.lancedb.dist
-- python312Packages.pylance
-- python312Packages.pylance.dist
-- python313Packages.lancedb
-- python313Packages.lancedb.dist
-- python313Packages.pylance
-- python313Packages.pylance.dist
+This *should* be backported to 25.05 IMHO, as readeck does not release bugfixes for older versions. This minor release bump introduces 1 breaking change though:
+[Application passwords are deprecated](https://readeck.org/en/blog/202505-readeck-19/) and need to be manually replaced with an API token by the respective end user after the upgrade.
+This is not optimal, but given that this service was just freshly introduced in this NixOS release a few weeks back, this is a change we might be able to do.

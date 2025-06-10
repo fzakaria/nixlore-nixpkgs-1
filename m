@@ -1,28 +1,30 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ci/nixpkgs-vet: add badFiles and conflictingPaths checks
-Date: Tue, 10 Jun 2025 13:57:01 +0000
-Message-ID: <415551.rc2137978520@nixpkgs.nixlore.dev>
-In-Reply-To: <415551.rc2137892819@nixpkgs.nixlore.dev>
-References: <415551@nixpkgs.nixlore.dev> <415551.rc2137892819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] p4est: 0-unstable-2021-06-22 -> 2.8.7
+Date: Tue, 10 Jun 2025 13:59:50 +0000
+Message-ID: <415439.c2959374380@nixpkgs.nixlore.dev>
+In-Reply-To: <415439@nixpkgs.nixlore.dev>
+References: <415439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415551#discussion_r2137978520
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415439#issuecomment-2959374380
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/ci/nixpkgs-vet.nix b/ci/nixpkgs-vet.nix
-> @@ -29,5 +29,25 @@ runCommand "nixpkgs-vet"
-> 
->      nixpkgs-vet --base ${filtered base} ${filtered head}
-> 
-> +    # TODO: Upstream into nixpkgs-vet, see:
-> +    # https://github.com/NixOS/nixpkgs-vet/issues/164
-> +    badFiles=$(find ${filtered head}/pkgs -type f -name '*.nix' -print | xargs grep -l '^[^#]*<nixpkgs/' || true)
+## `nixpkgs-review` result
 
-> Any hope to replace with `astgrep` here so comments or examples don't accidentally trigger it?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-I left a comment in the nixpkgs-vet issue about it: https://github.com/NixOS/nixpkgs-vet/issues/164#issuecomment-2959363484
+Command: `nixpkgs-review pr 415439`
+Commit: `4339538dde8b24ec093266590e1b746e9d717169`
 
-Maybe something can be done about it in the future.
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- libsc
+- libsc-dbg
+- p4est
+- p4est-dbg

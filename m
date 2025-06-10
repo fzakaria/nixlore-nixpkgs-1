@@ -1,13 +1,13 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] factorio: 2.0.43 -> 2.0.55
-Date: Tue, 10 Jun 2025 13:26:50 +0000
-Message-ID: <414789.closed.1749562010@nixpkgs.nixlore.dev>
-In-Reply-To: <414789@nixpkgs.nixlore.dev>
-References: <414789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.granian: switch to mimalloc
+Date: Tue, 10 Jun 2025 14:22:30 +0000
+Message-ID: <414852.closed.1749565350@nixpkgs.nixlore.dev>
+In-Reply-To: <414852@nixpkgs.nixlore.dev>
+References: <414852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414789
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414852
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit

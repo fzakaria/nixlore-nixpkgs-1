@@ -1,27 +1,22 @@
 From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] otb: include legacy vcl header file
-Date: Tue, 10 Jun 2025 14:09:40 +0000
-Message-ID: <410844.rc2138015716@nixpkgs.nixlore.dev>
-In-Reply-To: <410844.rc2137062143@nixpkgs.nixlore.dev>
-References: <410844@nixpkgs.nixlore.dev> <410844.rc2137062143@nixpkgs.nixlore.dev>
+Date: Tue, 10 Jun 2025 14:11:33 +0000
+Message-ID: <410844.c2959419756@nixpkgs.nixlore.dev>
+In-Reply-To: <410844@nixpkgs.nixlore.dev>
+References: <410844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410844#discussion_r2138015716
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410844#issuecomment-2959419756
 X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ot/otb/package.nix b/pkgs/by-name/ot/otb/package.nix
-> @@ -234,9 +234,17 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> -  );
-> +  postPatch =
-> +    ''
-> +      substituteInPlace Modules/Core/Wrappers/SWIG/src/python/CMakeLists.txt \
-> +        --replace-fail ''\'''${ITK_INCLUDE_DIRS}' "${otb-itk}/include/ITK-${itkMajorMinorVersion}"
-> +    ''
-> +    # Add the header file "vcl_legacy_aliases.h", which defines the legacy vcl_* functions.
-> +    # This patch fixes the unreproducible build of OTB on the Btrfs filesystem.
+> Hi, I am from OTB team. I currently pushed a MR in https://gitlab.orfeo-toolbox.org/orfeotoolbox/otb/-/merge_requests/1076 . When CI is ok, the changes will be merged into the "develop" branch. Thus they will be in the next OTB 10
 
-Yes, that's true.
+Thank you very much @SpaceCyclist .
+
+
+> I get the same error when building OTB from latest master.
+
+I meant nixpkgs master not OTB in this comment. But thanks for OTB branch usage clarification anyway.

@@ -1,88 +1,52 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.islpy: 2025.2 -> 2025.2.2
-Date: Tue, 10 Jun 2025 20:44:55 +0000
-Message-ID: <415676.c2960538150@nixpkgs.nixlore.dev>
-In-Reply-To: <415676@nixpkgs.nixlore.dev>
-References: <415676@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] libapparmor: 4.1.0 -> 4.1.1
+Date: Tue, 10 Jun 2025 20:50:17 +0000
+Message-ID: <415694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415676#issuecomment-2960538150
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415694
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Release Notes: https://gitlab.com/apparmor/apparmor/-/wikis/Release_Notes_4.1.1
+Diff: https://gitlab.com/apparmor/apparmor/-/commits/v4.1.1
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Contains partial fixes for musl, some improvements to test coverage, and a couple minor fixes to oversights in the 4.1.0 release.
 
-Command: `nixpkgs-review pr 415676`
-Commit: `fa57a9a66e6e4d8514bb782138af9af15fd368a9`
+## Things done
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 12 packages built:
-
-- python312Packages.firedrake
-- python312Packages.firedrake.dist
-- python312Packages.islpy
-- python312Packages.islpy.dist
-- python312Packages.loopy
-- python312Packages.loopy.dist
-- python313Packages.firedrake
-- python313Packages.firedrake.dist
-- python313Packages.islpy
-- python313Packages.islpy.dist
-- python313Packages.loopy
-- python313Packages.loopy.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 12 packages built:
-
-- python312Packages.firedrake
-- python312Packages.firedrake.dist
-- python312Packages.islpy
-- python312Packages.islpy.dist
-- python312Packages.loopy
-- python312Packages.loopy.dist
-- python313Packages.firedrake
-- python313Packages.firedrake.dist
-- python313Packages.islpy
-- python313Packages.islpy.dist
-- python313Packages.loopy
-- python313Packages.loopy.dist
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-linux-musl
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
 
 ---
-### `x86_64-darwin`
 
-  :white_check_mark: 8 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- python312Packages.islpy
-- python312Packages.islpy.dist
-- python312Packages.loopy
-- python312Packages.loopy.dist
-- python313Packages.islpy
-- python313Packages.islpy.dist
-- python313Packages.loopy
-- python313Packages.loopy.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-darwin`
-
-  :white_check_mark: 12 packages built:
-
-- python312Packages.firedrake
-- python312Packages.firedrake.dist
-- python312Packages.islpy
-- python312Packages.islpy.dist
-- python312Packages.loopy
-- python312Packages.loopy.dist
-- python313Packages.firedrake
-- python313Packages.firedrake.dist
-- python313Packages.islpy
-- python313Packages.islpy.dist
-- python313Packages.loopy
-- python313Packages.loopy.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/415694
+base-commit: 80cf4ff9d6ca3e2c3f7588fffa92d7add0dae3f5

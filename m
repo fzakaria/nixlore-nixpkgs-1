@@ -1,17 +1,19 @@
-From: "kuflierl" <kuflierl@users.noreply.github.com>
+From: "aidalgol" <aidalgol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firebird_2_5: drop
-Date: Tue, 10 Jun 2025 19:22:41 +0000
-Message-ID: <415603.r2914808215@nixpkgs.nixlore.dev>
-In-Reply-To: <415603@nixpkgs.nixlore.dev>
-References: <415603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] heroic-unwrapped: 2.17.1 -> 2.17.2
+Date: Tue, 10 Jun 2025 19:53:25 +0000
+Message-ID: <415621.r2914875438@nixpkgs.nixlore.dev>
+In-Reply-To: <415621@nixpkgs.nixlore.dev>
+References: <415621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415603#pullrequestreview-2914808215
-X-GitHub-Login: kuflierl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415621#pullrequestreview-2914875438
+X-GitHub-Login: aidalgol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: kuflierl <kuflierl@users.noreply.github.com>
+Bloody hell, that was fast. :sweat_smile:
+
+Reviewed-by: aidalgol <aidalgol@users.noreply.github.com>

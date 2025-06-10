@@ -1,37 +1,25 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] monitor: Fix build with Vala 0.56.18
-Date: Tue, 10 Jun 2025 15:06:51 +0000
-Message-ID: <415605.patch.504df44a125e@nixpkgs.nixlore.dev>
-In-Reply-To: <415605@nixpkgs.nixlore.dev>
-References: <415605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] various: remove domenkozar from maintainers
+Date: Tue, 10 Jun 2025 15:08:00 +0000
+Message-ID: <415576.c2959629887@nixpkgs.nixlore.dev>
+In-Reply-To: <415576@nixpkgs.nixlore.dev>
+References: <415576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415605/commits/504df44a125e08ee69cfab05c753e1244cb11261
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415576#issuecomment-2959629887
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-error: Compact class `Monitor.HwmonTemperature' cannot inherit from non-compact class `GLib.Object'
-(cherry picked from commit 9bb3569e1813eab98c5d36e2ac7842f0e5804689)
----
- pkgs/applications/system/monitor/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+> as you are notably keeping `cachix` and `devenv`, so it is a welcome change.
 
-diff --git a/pkgs/applications/system/monitor/default.nix b/pkgs/applications/system/monitor/default.nix
-index d949ab2eb1f8..5115a6e12d72 100644
---- a/pkgs/applications/system/monitor/default.nix
-+++ b/pkgs/applications/system/monitor/default.nix
-@@ -84,6 +84,12 @@ stdenv.mkDerivation rec {
-     substituteInPlace meson.build --replace \
-       "meson.get_compiler('c').find_library('libcurl', dirs: vapidir)" \
-       "meson.get_compiler('c').find_library('libcurl', dirs: '${curl.out}/lib')"
-+
-+    # Fix build with Vala 0.56.18
-+    # https://github.com/elementary/monitor/issues/444
-+    for i in $(find src/Resources -type f -name "*.vala"); do
-+      substituteInPlace $i --replace-warn "[Compact]" ""
-+    done
-   '';
- 
-   passthru = {
+Domen continues to be `meta.maintainers` of `cachix`, `devenv`, `nixos/cachix-agent` and `nixos/cachix-watch-store`.
+
+Also note that this PR not only needs to be formatted, the commit message is also not complying with our [commit message guidelines](https://github.com/NixOS/nixpkgs/blob/8a2b1ea115f696904d5b8e2960867adc0f697426/CONTRIBUTING.md#commit-conventions).
+
+Domen has a history of disregarding that as well:
+
+ - 9598063d6873884bda8f5568adb6eb2babddc77c via NixOS/nixpkgs#301728
+ - bc98a9a450ad9aa1499b3a0cac5fb580fd5f6fd6, 03a44807b40dccc8081a3e03f07292aaefa7a745, b2ccdee12406b216609174e7d9ac7ec3bc907241 via NixOS/nixpkgs#279413
+ - 5cf6feecdd96cc747955f68364c85e6489aee228 via NixOS/nixpkgs#248509

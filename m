@@ -1,105 +1,17 @@
-From: "CnTeng" <rxsnakepi@gmail.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zotero: fix cubeb init
-Date: Tue, 10 Jun 2025 16:06:09 +0000
-Message-ID: <415617.patch.b316c7473036@nixpkgs.nixlore.dev>
-In-Reply-To: <415617@nixpkgs.nixlore.dev>
-References: <415617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dnsproxy: 0.75.5 -> 0.75.6
+Date: Tue, 10 Jun 2025 16:06:16 +0000
+Message-ID: <415593.r2914246239@nixpkgs.nixlore.dev>
+In-Reply-To: <415593@nixpkgs.nixlore.dev>
+References: <415593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415617/commits/b316c7473036c4c3cd2a1733ce336d469a1855f9
-X-GitHub-Login: CnTeng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415593#pullrequestreview-2914246239
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/zo/zotero/linux.nix | 62 +++++++++++++++++++-------------
- 1 file changed, 37 insertions(+), 25 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/zo/zotero/linux.nix b/pkgs/by-name/zo/zotero/linux.nix
-index b82dd88bb6b3..8bcd771ca251 100644
---- a/pkgs/by-name/zo/zotero/linux.nix
-+++ b/pkgs/by-name/zo/zotero/linux.nix
-@@ -7,7 +7,6 @@
-   fetchurl,
-   wrapGAppsHook3,
-   makeDesktopItem,
--  alsa-lib,
-   atk,
-   cairo,
-   dbus-glib,
-@@ -20,6 +19,14 @@
-   libgbm,
-   pango,
-   pciutils,
-+  alsaSupport ? true,
-+  alsa-lib,
-+  jackSupport ? true,
-+  libjack2,
-+  pulseSupport ? true,
-+  libpulseaudio,
-+  sndioSupport ? true,
-+  sndio,
- }:
- 
- stdenv.mkDerivation rec {
-@@ -34,30 +41,35 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ wrapGAppsHook3 ];
- 
-   libPath =
--    lib.makeLibraryPath [
--      alsa-lib
--      atk
--      cairo
--      dbus-glib
--      gdk-pixbuf
--      glib
--      gtk3
--      libGL
--      libva
--      xorg.libX11
--      xorg.libXcomposite
--      xorg.libXcursor
--      xorg.libXdamage
--      xorg.libXext
--      xorg.libXfixes
--      xorg.libXi
--      xorg.libXrandr
--      xorg.libXtst
--      xorg.libxcb
--      libgbm
--      pango
--      pciutils
--    ]
-+    lib.makeLibraryPath (
-+      [
-+        atk
-+        cairo
-+        dbus-glib
-+        gdk-pixbuf
-+        glib
-+        gtk3
-+        libGL
-+        libva
-+        xorg.libX11
-+        xorg.libXcomposite
-+        xorg.libXcursor
-+        xorg.libXdamage
-+        xorg.libXext
-+        xorg.libXfixes
-+        xorg.libXi
-+        xorg.libXrandr
-+        xorg.libXtst
-+        xorg.libxcb
-+        libgbm
-+        pango
-+        pciutils
-+      ]
-+      ++ lib.optional alsaSupport alsa-lib
-+      ++ lib.optional jackSupport libjack2
-+      ++ lib.optional pulseSupport libpulseaudio
-+      ++ lib.optional sndioSupport sndio
-+    )
-     + ":"
-     + lib.makeSearchPathOutput "lib" "lib" [ stdenv.cc.cc ];
- 
+Reviewed-by: sikmir <sikmir@users.noreply.github.com>

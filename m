@@ -1,15 +1,20 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] endgame-singularity: 1.00-unstable-2025-03-18 -> 1.1-unstable-2025-06-04
-Date: Tue, 10 Jun 2025 06:56:41 +0000
-Message-ID: <415427.c2957894128@nixpkgs.nixlore.dev>
-In-Reply-To: <415427@nixpkgs.nixlore.dev>
-References: <415427@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] victoriametrics: 1.118.0 -> 1.119.0
+Date: Tue, 10 Jun 2025 06:57:15 +0000
+Message-ID: <415501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415427#issuecomment-2957894128
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415501
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See #414223
+Bot-based backport to `release-25.05`, triggered by a label in #415390.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/415501
+base-commit: e5cb99555c45a13dcc5f1317462238530b0066b7

@@ -1,13 +1,13 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "tuxy" <tuxy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] xenia-canary: init at 0-unstable-2025-06-07
-Date: Tue, 10 Jun 2025 11:35:17 +0000
-Message-ID: <415209.rc2137654348@nixpkgs.nixlore.dev>
-In-Reply-To: <415209.patch.5616ef6f54ea@nixpkgs.nixlore.dev>
-References: <415209@nixpkgs.nixlore.dev> <415209.patch.5616ef6f54ea@nixpkgs.nixlore.dev>
+Date: Tue, 10 Jun 2025 11:39:10 +0000
+Message-ID: <415209.rc2137660426@nixpkgs.nixlore.dev>
+In-Reply-To: <415209.rc2137654348@nixpkgs.nixlore.dev>
+References: <415209@nixpkgs.nixlore.dev> <415209.rc2137654348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415209#discussion_r2137654348
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415209#discussion_r2137660426
+X-GitHub-Login: tuxy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    maintainers = with lib.maintainers; [ tuxy ];
 > +    mainProgram = "xenia-canary";
 
-But the _what_ binary?
+Don't worry, I caught that mistake as well. Working on a commit, also fixing a few desktop launcher issues :) I'll try not making as many mistakes next time :sweat_smile:

@@ -1,12 +1,12 @@
 From: "js6pak" <js6pak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gpu-screen-recorder-gtk: 5.7.0 -> 5.7.3
-Date: Tue, 10 Jun 2025 12:54:58 +0000
-Message-ID: <415459.c2959093927@nixpkgs.nixlore.dev>
-In-Reply-To: <415459@nixpkgs.nixlore.dev>
-References: <415459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gpu-screen-recorder: 5.5.3 -> 5.5.7
+Date: Tue, 10 Jun 2025 12:55:01 +0000
+Message-ID: <415464.c2959094075@nixpkgs.nixlore.dev>
+In-Reply-To: <415464@nixpkgs.nixlore.dev>
+References: <415464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415459#issuecomment-2959093927
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415464#issuecomment-2959094075
 X-GitHub-Login: js6pak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

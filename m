@@ -1,112 +1,47 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "SebTM" <SebTM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cvxpy: fix hash
-Date: Tue, 10 Jun 2025 21:22:56 +0000
-Message-ID: <415675.c2960614581@nixpkgs.nixlore.dev>
-In-Reply-To: <415675@nixpkgs.nixlore.dev>
-References: <415675@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Ulauncher: unmaintain sebtm
+Date: Tue, 10 Jun 2025 21:28:08 +0000
+Message-ID: <415699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415675#issuecomment-2960614581
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415699
+X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
+Removed myself as maintainer as I don't use the package anymore
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 415675`
-Commit: `eacdca782bca618cfeb194e173898377ee1e544c`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 22 packages built:
-
-- python312Packages.bambi
-- python312Packages.bambi.dist
-- python312Packages.blackjax
-- python312Packages.blackjax.dist
-- python312Packages.brax
-- python312Packages.brax.dist
-- python312Packages.cvxpy
-- python312Packages.cvxpy.dist
-- python312Packages.jaxopt
-- python312Packages.jaxopt.dist
-- python312Packages.pepit
-- python312Packages.pepit.dist
-- python312Packages.qutip
-- python312Packages.qutip.dist
-- python313Packages.blackjax
-- python313Packages.blackjax.dist
-- python313Packages.cvxpy
-- python313Packages.cvxpy.dist
-- python313Packages.jaxopt
-- python313Packages.jaxopt.dist
-- python313Packages.pepit
-- python313Packages.pepit.dist
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
 
 ---
-### `aarch64-linux`
 
-  :white_check_mark: 20 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- python312Packages.bambi
-- python312Packages.bambi.dist
-- python312Packages.blackjax
-- python312Packages.blackjax.dist
-- python312Packages.brax
-- python312Packages.brax.dist
-- python312Packages.cvxpy
-- python312Packages.cvxpy.dist
-- python312Packages.jaxopt
-- python312Packages.jaxopt.dist
-- python312Packages.pepit
-- python312Packages.pepit.dist
-- python313Packages.blackjax
-- python313Packages.blackjax.dist
-- python313Packages.cvxpy
-- python313Packages.cvxpy.dist
-- python313Packages.jaxopt
-- python313Packages.jaxopt.dist
-- python313Packages.pepit
-- python313Packages.pepit.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `x86_64-darwin`
-
-  :white_check_mark: 8 packages built:
-
-- python312Packages.cvxpy
-- python312Packages.cvxpy.dist
-- python312Packages.pepit
-- python312Packages.pepit.dist
-- python313Packages.cvxpy
-- python313Packages.cvxpy.dist
-- python313Packages.pepit
-- python313Packages.pepit.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 18 packages built:
-
-- python312Packages.bambi
-- python312Packages.bambi.dist
-- python312Packages.blackjax
-- python312Packages.blackjax.dist
-- python312Packages.cvxpy
-- python312Packages.cvxpy.dist
-- python312Packages.jaxopt
-- python312Packages.jaxopt.dist
-- python312Packages.pepit
-- python312Packages.pepit.dist
-- python313Packages.blackjax
-- python313Packages.blackjax.dist
-- python313Packages.cvxpy
-- python313Packages.cvxpy.dist
-- python313Packages.jaxopt
-- python313Packages.jaxopt.dist
-- python313Packages.pepit
-- python313Packages.pepit.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/415699
+base-commit: 5fef4b8229d16a2053e8b5b82f1308c355cbc038

@@ -1,70 +1,35 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] formats: extract things needed from pkgs in the let binding
-Date: Tue, 10 Jun 2025 23:45:46 +0000
-Message-ID: <415719.patch.a822df313f4d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] doc: do-nothing change to trigger a nixpkgs-manual rebuild
+Date: Tue, 10 Jun 2025 23:45:47 +0000
+Message-ID: <415719.patch.b3b4fccfea9e@nixpkgs.nixlore.dev>
 In-Reply-To: <415719@nixpkgs.nixlore.dev>
 References: <415719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415719/commits/a822df313f4d687d897767f5612f860398dfd41e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415719/commits/b3b4fccfea9e08d6d28ccda68c4f9c98cc42dec3
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is an attempt to solve the NixOS manual failures seen in https://github.com/NixOS/nixpkgs/pull/415662
 ---
- pkgs/pkgs-lib/formats.nix | 40 +++++++++++++++++++--------------------
- 1 file changed, 20 insertions(+), 20 deletions(-)
+ doc/doc-support/package.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/pkgs-lib/formats.nix b/pkgs/pkgs-lib/formats.nix
-index 096000cba925..9113d8ec3307 100644
---- a/pkgs/pkgs-lib/formats.nix
-+++ b/pkgs/pkgs-lib/formats.nix
-@@ -52,26 +52,26 @@ let
+diff --git a/doc/doc-support/package.nix b/doc/doc-support/package.nix
+index 023be3a3a116..aefc301ec81c 100644
+--- a/doc/doc-support/package.nix
++++ b/doc/doc-support/package.nix
+@@ -57,10 +57,8 @@ stdenvNoCC.mkDerivation (
+       substituteInPlace ./languages-frameworks/python.section.md \
+         --subst-var-by python-interpreter-table "$(<"${pythonInterpreterTable}")"
  
-   # Attributes added accidentally in https://github.com/NixOS/nixpkgs/pull/335232 (2024-08-18)
-   # Deprecated in https://github.com/NixOS/nixpkgs/pull/415666 (2025-06)
--  aliases =
--    lib.mapAttrs (name: lib.warn "`formats.${name}` is deprecated; use `lib.types.${name}` instead.")
--      {
--        inherit
--          attrsOf
--          bool
--          coercedTo
--          either
--          float
--          int
--          listOf
--          luaInline
--          mkOptionType
--          nonEmptyListOf
--          nullOr
--          oneOf
--          path
--          str
--          ;
--      };
-+  allowAliases = pkgs.config.allowAliases or false;
-+  aliasWarning = name: warn "`formats.${name}` is deprecated; use `lib.types.${name}` instead.";
-+  aliases = mapAttrs aliasWarning {
-+    inherit
-+      attrsOf
-+      bool
-+      coercedTo
-+      either
-+      float
-+      int
-+      listOf
-+      luaInline
-+      mkOptionType
-+      nonEmptyListOf
-+      nullOr
-+      oneOf
-+      path
-+      str
-+      ;
-+  };
- in
- optionalAttrs allowAliases aliases
- // rec {
+-      cat \
+-        ./functions/library.md.in \
+-        ${lib-docs}/index.md \
+-        > ./functions/library.md
++      cat ./functions/library.md.in ${lib-docs}/index.md > ./functions/library.md
++
+       substitute ./manual.md.in ./manual.md \
+         --replace-fail '@MANUAL_VERSION@' '${lib.version}'
+ 

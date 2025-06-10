@@ -1,49 +1,44 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lkl: fix loongarch64-linux build
-Date: Tue, 10 Jun 2025 05:14:34 +0000
-Message-ID: <415486@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lkl: fix loongarch64-linux build
+Date: Tue, 10 Jun 2025 05:14:35 +0000
+Message-ID: <415486.patch.a3374298bfee@nixpkgs.nixlore.dev>
+In-Reply-To: <415486@nixpkgs.nixlore.dev>
+References: <415486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415486
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415486/commits/a3374298bfeef199721e99e13a65b742d345e144
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also fixes `pkgsCross.loongarch64-linux.lkl` on x86_64-linux.
-
-## Things done
-
-- Built on platform(s)
-  - [x] loongarch64-linux
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/lk/lkl/package.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/415486
-base-commit: aebcdc1a7f9d851777c33ebe5d251214e759935d
+diff --git a/pkgs/by-name/lk/lkl/package.nix b/pkgs/by-name/lk/lkl/package.nix
+index 81b2542f5465..f9b208c05d56 100644
+--- a/pkgs/by-name/lk/lkl/package.nix
++++ b/pkgs/by-name/lk/lkl/package.nix
+@@ -53,7 +53,7 @@ stdenv.mkDerivation {
+       # Fixup build with newer Linux headers: https://github.com/lkl/linux/pull/484
+       sed '1i#include <linux/sockios.h>' -i tools/lkl/lib/hijack/xlate.c
+     ''
+-    + lib.optionalString stdenv.hostPlatform.isi686 ''
++    + lib.optionalString (stdenv.hostPlatform.isi686 || stdenv.hostPlatform.isLoongArch64) ''
+       echo CONFIG_KALLSYMS=n >> arch/lkl/configs/defconfig
+       echo CONFIG_KALLSYMS_BASE_RELATIVE=n >> arch/lkl/configs/defconfig
+     ''
+@@ -92,6 +92,12 @@ stdenv.mkDerivation {
+   # symbol lookup error: liblkl-hijack.so: undefined symbol: __aarch64_ldadd4_sync
+   env.NIX_CFLAGS_LINK = "-lgcc_s";
+ 
++  # Fixes the following error when linking on loongarch64-linux:
++  # ld: tools/lkl/liblkl.a(lkl.o): relocation R_LARCH_PCREL20_S2 overflow 0x200090
++  # ld: recompile with 'gcc -mno-relax' or 'as -mno-relax' or 'ld --no-relax'
++  # ld: final link failed: bad value
++  env.NIX_LDFLAGS = lib.optionalString stdenv.hostPlatform.isLoongArch64 "--no-relax";
++
+   makeFlags = [
+     "-C tools/lkl"
+     "CC=${stdenv.cc}/bin/${stdenv.cc.targetPrefix}cc"

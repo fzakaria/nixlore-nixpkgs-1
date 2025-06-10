@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "fxzzi" <fxzzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mxt-app: 1.43 -> 1.44
-Date: Tue, 10 Jun 2025 22:04:42 +0000
-Message-ID: <415511.merged.1749593082@nixpkgs.nixlore.dev>
-In-Reply-To: <415511@nixpkgs.nixlore.dev>
-References: <415511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] app2unit: 0-unstable-2025-05-09 -> 0.9.0
+Date: Tue, 10 Jun 2025 23:06:03 +0000
+Message-ID: <415367.c2960778829@nixpkgs.nixlore.dev>
+In-Reply-To: <415367@nixpkgs.nixlore.dev>
+References: <415367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415511
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415367#issuecomment-2960778829
+X-GitHub-Login: fxzzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 63659ba19b4dd00e2d02e9933291a740db507f72.
+should these two commits be squashed?

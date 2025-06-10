@@ -1,12 +1,12 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kuma-experimental: 2.10.1 -> 2.11.0
+Subject: [PATCH 1/1] kuma-dp: 2.10.1 -> 2.11.0
 Date: Tue, 10 Jun 2025 07:41:15 +0000
-Message-ID: <415505.patch.6c56aeb22be1@nixpkgs.nixlore.dev>
-In-Reply-To: <415505@nixpkgs.nixlore.dev>
-References: <415505@nixpkgs.nixlore.dev>
+Message-ID: <415506.patch.42911e4fb86e@nixpkgs.nixlore.dev>
+In-Reply-To: <415506@nixpkgs.nixlore.dev>
+References: <415506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415505/commits/6c56aeb22be1f253991d6766fa3ca1250f594014
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415506/commits/42911e4fb86e8f9f855aff3c56b3245c20af4b7c
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

@@ -1,63 +1,60 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libtlsrpt: init at 0.5.0
-Date: Tue, 10 Jun 2025 01:30:17 +0000
-Message-ID: <415460.patch.9e46b1f5148c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] postfix: build with tlsrpt support
+Date: Tue, 10 Jun 2025 01:30:18 +0000
+Message-ID: <415460.patch.5abc715019a3@nixpkgs.nixlore.dev>
 In-Reply-To: <415460@nixpkgs.nixlore.dev>
 References: <415460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415460/commits/9e46b1f5148cdb461d4ca8b6e6a71d5dd133996b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415460/commits/5abc715019a3df7d98db7be78dd3c1f4816dca55
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A low-level C Library to implement TLSRPT into a MTA.
----
- pkgs/by-name/li/libtlsrpt/package.nix | 37 +++++++++++++++++++++++++++
- 1 file changed, 37 insertions(+)
- create mode 100644 pkgs/by-name/li/libtlsrpt/package.nix
+Adds support for TLSRPT (RFC8460) error reporting.
 
-diff --git a/pkgs/by-name/li/libtlsrpt/package.nix b/pkgs/by-name/li/libtlsrpt/package.nix
-new file mode 100644
-index 000000000000..ba0a7670a037
---- /dev/null
-+++ b/pkgs/by-name/li/libtlsrpt/package.nix
-@@ -0,0 +1,37 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  autoreconfHook,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "libtlsrpt";
-+  version = "0.5.0";
-+
-+  outputs = [
-+    "out"
-+    "dev"
-+    "man"
-+  ];
-+
-+  src = fetchFromGitHub {
-+    owner = "sys4";
-+    repo = "libtlsrpt";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-h7bWxxllKFj8+/FfC4yHSmz+Qij1BcgV4OCQZr1OkA8=";
-+  };
-+
-+  nativeBuildInputs = [ autoreconfHook ];
-+
-+  separateDebugInfo = true;
-+
-+  meta = {
-+    description = "Low-level C Library to implement TLSRPT into a MTA";
-+    homepage = "https://github.com/sys4/libtlsrpt";
-+    changelog = "https://github.com/sys4/libtlsrpt/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-+    license = lib.licenses.lgpl3Plus;
-+    maintainers = with lib.maintainers; [ hexa ];
-+    platforms = lib.platforms.all;
-+  };
-+})
+https://www.postfix.org/TLSRPT_README.html
+---
+ pkgs/by-name/po/postfix/package.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/po/postfix/package.nix b/pkgs/by-name/po/postfix/package.nix
+index 5028c309d9b1..b435c8496caa 100644
+--- a/pkgs/by-name/po/postfix/package.nix
++++ b/pkgs/by-name/po/postfix/package.nix
+@@ -26,6 +26,8 @@
+   libmysqlclient,
+   withSQLite ? false,
+   sqlite,
++  withTLSRPT ? true,
++  libtlsrpt,
+ }:
+ 
+ let
+@@ -48,6 +50,7 @@ let
+       "-DHAS_LDAP"
+       "-DUSE_LDAP_SASL"
+     ]
++    ++ lib.optional withTLSRPT "-DUSE_TLSRPT"
+   );
+   auxlibs = lib.concatStringsSep " " (
+     [
+@@ -62,6 +65,7 @@ let
+     ++ lib.optional withMySQL "-lmysqlclient"
+     ++ lib.optional withSQLite "-lsqlite3"
+     ++ lib.optional withLDAP "-lldap"
++    ++ lib.optional withTLSRPT "-ltlsrpt"
+   );
+ 
+ in
+@@ -90,7 +94,8 @@ stdenv.mkDerivation rec {
+     ++ lib.optional withPgSQL libpq
+     ++ lib.optional withMySQL libmysqlclient
+     ++ lib.optional withSQLite sqlite
+-    ++ lib.optional withLDAP openldap;
++    ++ lib.optional withLDAP openldap
++    ++ lib.optional withTLSRPT libtlsrpt;
+ 
+   hardeningDisable = [ "format" ];
+   hardeningEnable = [ "pie" ];

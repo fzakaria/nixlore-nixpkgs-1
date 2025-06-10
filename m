@@ -1,17 +1,27 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "WiredMic" <WiredMic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fwupd: 2.0.9 -> 2.0.12
-Date: Mon, 09 Jun 2025 22:04:54 +0000
-Message-ID: <409742.c2957140212@nixpkgs.nixlore.dev>
-In-Reply-To: <409742@nixpkgs.nixlore.dev>
-References: <409742@nixpkgs.nixlore.dev>
+Subject: Re: melonDS: fails to resolve audio backends when launched on NixOS due to missing `pipewire-0.3` symbols
+Date: Tue, 10 Jun 2025 17:51:02 +0000
+Message-ID: <409850.c2960144957@nixpkgs.nixlore.dev>
+In-Reply-To: <409850@nixpkgs.nixlore.dev>
+References: <409850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409742#issuecomment-2957140212
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/409850#issuecomment-2960144957
+X-GitHub-Login: WiredMic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think I found a problem regarding the failing test that may be resolved by running `meson compile ux-capsule-tar` before the tests. I've also tried to fix the issue in fwupd. See: [fwupd/firmware-hp#4 (comment)](https://github.com/fwupd/firmware-hp/issues/4#issuecomment-2956603714)
+I have the same problem with Okular.
+I am running a Flake with 25.05.
+Okular is installed as the  system package `kdePackages.okular`
 
-You got the nix build to succeed? Because I applied both https://github.com/fwupd/fwupd/pull/8896 and https://github.com/fwupd/fwupd/pull/8897, but the test still fails for me.
+Pipewire is installed with 
+```nix
+  services.pipewire = {
+    enable = true;
+    alsa.enable = true;
+    alsa.support32Bit = true;
+    pulse.enable = true;
+  };
+```

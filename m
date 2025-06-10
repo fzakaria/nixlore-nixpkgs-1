@@ -1,13 +1,13 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "Keyruu" <Keyruu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] mcp-proxy: init at 0.7.0
-Date: Tue, 10 Jun 2025 07:24:43 +0000
-Message-ID: <411908.rc2137114979@nixpkgs.nixlore.dev>
+Date: Tue, 10 Jun 2025 07:41:27 +0000
+Message-ID: <411908.rc2137146354@nixpkgs.nixlore.dev>
 In-Reply-To: <411908.rc2135809153@nixpkgs.nixlore.dev>
 References: <411908@nixpkgs.nixlore.dev> <411908.rc2135809153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411908#discussion_r2137114979
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411908#discussion_r2137146354
+X-GitHub-Login: Keyruu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  ];
 > +
 
-Make sure you don't miss any dependencies in updates.
+Oh because these are `dev-dependencies` in the `pyproject.toml`?

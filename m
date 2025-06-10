@@ -1,17 +1,17 @@
-From: "averyvigolo" <averyvigolo@users.noreply.github.com>
+From: "s0me1newithhand7s" <s0me1newithhand7s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pihole-ftl: fix settings.webserver.tls.cert
-Date: Tue, 10 Jun 2025 09:50:34 +0000
-Message-ID: <415532.r2912774619@nixpkgs.nixlore.dev>
-In-Reply-To: <415532@nixpkgs.nixlore.dev>
-References: <415532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] telegram-desktop: 5.15.2 -> 5.15.3
+Date: Tue, 10 Jun 2025 09:50:44 +0000
+Message-ID: <415423.r2912775097@nixpkgs.nixlore.dev>
+In-Reply-To: <415423@nixpkgs.nixlore.dev>
+References: <415423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415532#pullrequestreview-2912774619
-X-GitHub-Login: averyvigolo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415423#pullrequestreview-2912775097
+X-GitHub-Login: s0me1newithhand7s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: averyvigolo <averyvigolo@users.noreply.github.com>
+Reviewed-by: s0me1newithhand7s <s0me1newithhand7s@users.noreply.github.com>

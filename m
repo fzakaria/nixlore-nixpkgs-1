@@ -1,16 +1,20 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] timetagger: 24.12.2 -> 25.06.1
-Date: Tue, 10 Jun 2025 13:20:15 +0000
-Message-ID: <415570.c2959241606@nixpkgs.nixlore.dev>
-In-Reply-To: <415570@nixpkgs.nixlore.dev>
-References: <415570@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] ci/nixpkgs-vet: add badFiles and conflictingPaths checks
+Date: Tue, 10 Jun 2025 13:20:26 +0000
+Message-ID: <415572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415570#issuecomment-2959241606
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415572
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthiasbeyer merge not permitted (#305350): 
-pkgs/development/python-modules/timetagger/default.nix is not in pkgs/by-name/
+Bot-based backport to `release-24.11`, triggered by a label in #415551.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/415572
+base-commit: 3939f5f357444b182817a65b86019dbcb16bdb65

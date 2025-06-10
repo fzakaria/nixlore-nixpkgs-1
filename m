@@ -1,48 +1,127 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/postfix-tlspol: init
-Date: Tue, 10 Jun 2025 03:35:38 +0000
-Message-ID: <415482@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] pkgs.formats.yaml_1_2: init
+Date: Tue, 10 Jun 2025 03:35:39 +0000
+Message-ID: <415482.patch.eb8f7fcc1225@nixpkgs.nixlore.dev>
+In-Reply-To: <415482@nixpkgs.nixlore.dev>
+References: <415482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415482
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415482/commits/eb8f7fcc12258b95fda8ce2192319db861794db1
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds a module and test, and also the yaml1.2 format.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+Same as YAML 1.1 but relies on the unpinned remarshal version which emits
+YAML 1.2.
 ---
+ pkgs/pkgs-lib/formats.nix       | 41 ++++++++++++++++++++++++++++++++-
+ pkgs/pkgs-lib/tests/formats.nix | 36 ++++++++++++++++++++++++++++-
+ 2 files changed, 75 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/415482
-base-commit: 917dfafa27e48f77fb4e69211aef63a935e0eaba
+diff --git a/pkgs/pkgs-lib/formats.nix b/pkgs/pkgs-lib/formats.nix
+index 9113d8ec3307..0836519c203d 100644
+--- a/pkgs/pkgs-lib/formats.nix
++++ b/pkgs/pkgs-lib/formats.nix
+@@ -192,7 +192,46 @@ optionalAttrs allowAliases aliases
+               (listOf valueType)
+             ])
+             // {
+-              description = "YAML value";
++              description = "YAML 1.1 value";
++            };
++        in
++        valueType;
++
++    };
++
++  yaml_1_2 =
++    { }:
++    {
++      generate =
++        name: value:
++        pkgs.callPackage (
++          { runCommand, remarshal }:
++          runCommand name
++            {
++              nativeBuildInputs = [ remarshal ];
++              value = builtins.toJSON value;
++              passAsFile = [ "value" ];
++              preferLocalBuild = true;
++            }
++            ''
++              json2yaml "$valuePath" "$out"
++            ''
++        ) { };
++
++      type =
++        let
++          valueType =
++            nullOr (oneOf [
++              bool
++              int
++              float
++              str
++              path
++              (attrsOf valueType)
++              (listOf valueType)
++            ])
++            // {
++              description = "YAML 1.2 value";
+             };
+         in
+         valueType;
+diff --git a/pkgs/pkgs-lib/tests/formats.nix b/pkgs/pkgs-lib/tests/formats.nix
+index d69fd9e15fb9..4f635a4070fe 100644
+--- a/pkgs/pkgs-lib/tests/formats.nix
++++ b/pkgs/pkgs-lib/tests/formats.nix
+@@ -143,7 +143,7 @@ runBuildTests {
+   };
+ 
+   yaml_1_1Atoms = shouldPass {
+-    format = formats.yaml { };
++    format = formats.yaml_1_1 { };
+     input = {
+       null = null;
+       false = false;
+@@ -176,6 +176,40 @@ runBuildTests {
+     '';
+   };
+ 
++  yaml_1_2Atoms = shouldPass {
++    format = formats.yaml_1_2 { };
++    input = {
++      null = null;
++      false = false;
++      true = true;
++      float = 3.141;
++      str = "foo";
++      attrs.foo = null;
++      list = [
++        null
++        null
++      ];
++      path = ./testfile;
++      no = "no";
++      time = "22:30:00";
++    };
++    expected = ''
++      attrs:
++        foo: null
++      'false': false
++      float: 3.141
++      list:
++      - null
++      - null
++      no: no
++      'null': null
++      path: ${./testfile}
++      str: foo
++      time: 22:30:00
++      'true': true
++    '';
++  };
++
+   iniAtoms = shouldPass {
+     format = formats.ini { };
+     input = {

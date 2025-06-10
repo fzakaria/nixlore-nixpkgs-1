@@ -1,15 +1,20 @@
-From: "msanft" <msanft@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] foundry: 1.2.2 -> 1.2.3
-Date: Tue, 10 Jun 2025 16:25:11 +0000
-Message-ID: <415613.merged.1749572711@nixpkgs.nixlore.dev>
-In-Reply-To: <415613@nixpkgs.nixlore.dev>
-References: <415613@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] libe57format: Disable LTO to fix linker error in downstream builds that use `.a` file
+Date: Tue, 10 Jun 2025 16:26:24 +0000
+Message-ID: <415624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415613
-X-GitHub-Login: msanft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415624
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d506a0578f5921235e221f820583801ec140c7c8.
+Bot-based backport to `release-25.05`, triggered by a label in #410786.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/415624
+base-commit: 66359a4d682b4e9c20897e6d63571e94d9b8f1db

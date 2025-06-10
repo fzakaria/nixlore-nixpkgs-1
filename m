@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/restrict-suid-sgid: init
+Subject: Re: [PATCH 0/3] opentofu-ls: 0-unstable-2025-02-26 -> 0.0.2
 Date: Tue, 10 Jun 2025 15:23:33 +0000
-Message-ID: <415579.c2959700323@nixpkgs.nixlore.dev>
-In-Reply-To: <415579@nixpkgs.nixlore.dev>
-References: <415579@nixpkgs.nixlore.dev>
+Message-ID: <415582.c2959700291@nixpkgs.nixlore.dev>
+In-Reply-To: <415582@nixpkgs.nixlore.dev>
+References: <415582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415579#issuecomment-2959700323
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415582#issuecomment-2959700291
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is that expensive compute wise? We cannot just assign the drop in or the configs in there lower priority or use some lower default? 😅
+> Should I add info to top-level/aliases.nix after moving the package?
+
+Yes, definitely.

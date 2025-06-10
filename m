@@ -1,27 +1,17 @@
-From: "tuxy" <tuxy@users.noreply.github.com>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xenia-canary: init at 0-unstable-2025-06-07
-Date: Tue, 10 Jun 2025 10:13:39 +0000
-Message-ID: <415209.rc2137474079@nixpkgs.nixlore.dev>
-In-Reply-To: <415209.rc2137460469@nixpkgs.nixlore.dev>
-References: <415209@nixpkgs.nixlore.dev> <415209.rc2137460469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] portfolio: 0.76.3 -> 0.77.1
+Date: Tue, 10 Jun 2025 10:23:01 +0000
+Message-ID: <415313.r2912889791@nixpkgs.nixlore.dev>
+In-Reply-To: <415313@nixpkgs.nixlore.dev>
+References: <415313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415209#discussion_r2137474079
-X-GitHub-Login: tuxy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415313#pullrequestreview-2912889791
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/xe/xenia-canary/package.nix b/pkgs/by-name/xe/xenia-canary/package.nix
-> @@ -0,0 +1,100 @@
-> [...]
-> +  lz4,
-> +  SDL2,
-> +  pkg-config,
-> +  vulkan-loader,
-> +  ninja,
-> +  cmake,
-> +  libuuid,
-> +  wrapGAppsHook3,
+Approved.
 
-Yep, I forgot about that one. My bad again. I'll commit again now.
+Reviewed-by: Shawn8901 <Shawn8901@users.noreply.github.com>

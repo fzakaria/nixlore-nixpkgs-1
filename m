@@ -1,13 +1,13 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] replaceDependencies: Fix with ca-derivations
-Date: Tue, 10 Jun 2025 20:01:57 +0000
-Message-ID: <415661.rc2138676624@nixpkgs.nixlore.dev>
+Date: Tue, 10 Jun 2025 20:04:30 +0000
+Message-ID: <415661.rc2138679964@nixpkgs.nixlore.dev>
 In-Reply-To: <415661.rc2138617675@nixpkgs.nixlore.dev>
 References: <415661@nixpkgs.nixlore.dev> <415661.rc2138617675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415661#discussion_r2138676624
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415661#discussion_r2138679964
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    else
 > +      false;
 
-Yes. If @Ericson2314 tells me that's a bad idea, I'll definitely defer to that, but IMO this function is quite similar to `isStorePath`.
+Yeah that does sound good to me. Thanks @philiptaron.

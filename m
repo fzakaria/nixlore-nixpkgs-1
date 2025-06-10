@@ -1,15 +1,20 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] python3Packages.mir-eval: fix build, enable tests, refactor & clean
-Date: Tue, 10 Jun 2025 19:05:06 +0000
-Message-ID: <415651.merged.1749582306@nixpkgs.nixlore.dev>
-In-Reply-To: <415651@nixpkgs.nixlore.dev>
-References: <415651@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.05] cinny-{unwrapped,desktop}: 4.8.0 -> 4.8.1
+Date: Tue, 10 Jun 2025 19:14:32 +0000
+Message-ID: <415658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415651
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415658
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as d1ae7a120c8883343ce6a52cc66b7d22b1dbc609.
+Bot-based backport to `release-25.05`, triggered by a label in #415611.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/415658
+base-commit: d1ae7a120c8883343ce6a52cc66b7d22b1dbc609

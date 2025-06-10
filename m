@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mdfried: 0.12.1 -> 0.12.2
-Date: Tue, 10 Jun 2025 21:56:36 +0000
-Message-ID: <415509.merged.1749592596@nixpkgs.nixlore.dev>
-In-Reply-To: <415509@nixpkgs.nixlore.dev>
-References: <415509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openseachest: 25.05 -> 25.05.1
+Date: Tue, 10 Jun 2025 21:57:15 +0000
+Message-ID: <415502.r2915132206@nixpkgs.nixlore.dev>
+In-Reply-To: <415502@nixpkgs.nixlore.dev>
+References: <415502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415509
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415502#pullrequestreview-2915132206
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6b13eb8a9faec1a61b7ce3129365f7e3709fa872.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

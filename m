@@ -1,36 +1,31 @@
 From: "vinicius" <viniciusvilela19@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] maintainers: add leleuvilela
-Date: Tue, 10 Jun 2025 08:19:14 +0000
-Message-ID: <415519.patch.7e54128488e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] microsoft-edge: add maintainer leleuvilela
+Date: Tue, 10 Jun 2025 08:19:15 +0000
+Message-ID: <415519.patch.fbaa4f84bb77@nixpkgs.nixlore.dev>
 In-Reply-To: <415519@nixpkgs.nixlore.dev>
 References: <415519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415519/commits/7e54128488e9e2208ed4758844d5392a339b387c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415519/commits/fbaa4f84bb77cf6cc0fc63ddcce86586c61d1d65
 X-GitHub-Login: Daholli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b4a0df7e4dac0aba2d699aa719cf94f1cbc55a37)
+(cherry picked from commit c02eb62cbf0778db8ab7901cd21f4e8cdafd2f0d)
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/mi/microsoft-edge/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 27a681a2febd..486d4c52d77d 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -12459,6 +12459,12 @@
-     githubId = 567634;
-     name = "Daniel Kuehn";
-   };
-+  leleuvilela = {
-+    email = "viniciusvilela19@gmail.com";
-+    github = "leleuvilela";
-+    githubId = 19839085;
-+    name = "Vinicius Vilela";
-+  };
-   lelgenio = {
-     email = "lelgenio@lelgenio.com";
-     github = "lelgenio";
+diff --git a/pkgs/by-name/mi/microsoft-edge/package.nix b/pkgs/by-name/mi/microsoft-edge/package.nix
+index 05c8c8727a54..ee4ade1c3ab9 100644
+--- a/pkgs/by-name/mi/microsoft-edge/package.nix
++++ b/pkgs/by-name/mi/microsoft-edge/package.nix
+@@ -291,6 +291,7 @@ stdenv.mkDerivation (finalAttrs: {
+       ulrikstrid
+       emaryn
+       maeve-oake
++      leleuvilela
+     ];
+     platforms = [ "x86_64-linux" ];
+     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];

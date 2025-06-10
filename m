@@ -1,27 +1,21 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Cameo007" <Cameo007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] l2tpns: init at 2.4.1
-Date: Tue, 10 Jun 2025 14:25:15 +0000
-Message-ID: <413644.rc2138050378@nixpkgs.nixlore.dev>
-In-Reply-To: <413644.patch.326e8b9c8f23@nixpkgs.nixlore.dev>
-References: <413644@nixpkgs.nixlore.dev> <413644.patch.326e8b9c8f23@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gradia: init at 1.4.3
+Date: Tue, 10 Jun 2025 14:45:31 +0000
+Message-ID: <414010.c2959544380@nixpkgs.nixlore.dev>
+In-Reply-To: <414010@nixpkgs.nixlore.dev>
+References: <414010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413644#discussion_r2138050378
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414010#issuecomment-2959544380
+X-GitHub-Login: Cameo007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/l2/l2tpns/package.nix b/pkgs/by-name/l2/l2tpns/package.nix
-> @@ -0,0 +1,56 @@
-> [...]
-> +  preInstall = ''
-> +    mkdir -p $out/bin
-> +    mkdir -p $out/$out/lib
-> +    mkdir -p $out/etc/l2tpns
-> +    mkdir -p $out/etc/needrestart
-> +    mkdir -p $out/share/man/man5
-> +    mkdir -p $out/share/man/man8
-> +  '';
+> https://github.com/AlexanderVanhee/Gradia/blob/0a66322a2ddd7152035802c7b0ed95a7001b6333/gradia/overlay/drawing_overlay.py#L215
+> 
+> This should probably be `**accent`, not `*accent`.
+> 
+> https://gnome.pages.gitlab.gnome.org/libadwaita/doc/main/method.StyleManager.get_accent_color_rgba.html https://docs.gtk.org/gdk4/struct.RGBA.html https://pycairo.readthedocs.io/en/latest/reference/context.html#cairo.Context.set_source_rgba
 
-does the build script/makefile not do this for you?
+But how does it work in the flatpak? Shouldn't it then also log an error there?

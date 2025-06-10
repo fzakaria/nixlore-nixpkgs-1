@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] roxterm: 3.16.2 -> 3.16.3
-Date: Tue, 10 Jun 2025 19:04:12 +0000
-Message-ID: <415305.merged.1749582252@nixpkgs.nixlore.dev>
-In-Reply-To: <415305@nixpkgs.nixlore.dev>
-References: <415305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] init: icann-rdap
+Date: Tue, 10 Jun 2025 19:04:47 +0000
+Message-ID: <415265.c2960317342@nixpkgs.nixlore.dev>
+In-Reply-To: <415265@nixpkgs.nixlore.dev>
+References: <415265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415305
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415265#issuecomment-2960317342
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2900d6b81f3c707944529d9b369324ef1f4d0200.
+One of the points of nix is to sandbox builds so that build host differences don't matter. It looks like it requires a $HOME directory [here](https://github.com/icann/icann-rdap/blob/376f1bcd4ce00d19c44aa318473491b7d78ac395/icann-rdap-cli/src/dirs/project.rs#L17-L20), so you need to add `writableTmpDirAsHomeHook` to `nativeBuildInputs`.

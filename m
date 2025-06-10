@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "js6pak" <js6pak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] juce: 8.0.7 -> 8.0.8
-Date: Tue, 10 Jun 2025 12:51:20 +0000
-Message-ID: <415399.c2959083395@nixpkgs.nixlore.dev>
-In-Reply-To: <415399@nixpkgs.nixlore.dev>
-References: <415399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gpu-screen-recorder-gtk: 5.7.0 -> 5.7.3
+Date: Tue, 10 Jun 2025 12:54:42 +0000
+Message-ID: <415459.r2913454954@nixpkgs.nixlore.dev>
+In-Reply-To: <415459@nixpkgs.nixlore.dev>
+References: <415459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415399#issuecomment-2959083395
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415459#pullrequestreview-2913454954
+X-GitHub-Login: js6pak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Approved.
+
+Reviewed-by: js6pak <js6pak@users.noreply.github.com>

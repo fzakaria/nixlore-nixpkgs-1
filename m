@@ -1,50 +1,78 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nushell: 104.1 -> 105.1
-Date: Tue, 10 Jun 2025 22:14:55 +0000
-Message-ID: <415706@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nushell: 104.1 -> 105.1
+Date: Tue, 10 Jun 2025 22:14:56 +0000
+Message-ID: <415706.patch.c70bbdc00e23@nixpkgs.nixlore.dev>
+In-Reply-To: <415706@nixpkgs.nixlore.dev>
+References: <415706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415706
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415706/commits/c70bbdc00e23199d0e35121f97befcb55d343b51
 X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-105.0 Changelog: https://www.nushell.sh/blog/2025-06-10-nushell_0_105_0.html
-
 Changelog: https://www.nushell.sh/blog/2025-06-10-nushell_0_105_1.html
 Diff: https://github.com/nushell/nushell/compare/0.104.1...0.105.1
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
 ---
+ pkgs/shells/nushell/default.nix | 22 ++++++++--------------
+ 1 file changed, 8 insertions(+), 14 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/415706
-base-commit: 8afca60eeb6e348fa8ca02ad47f262f099e14632
+diff --git a/pkgs/shells/nushell/default.nix b/pkgs/shells/nushell/default.nix
+index 8c3d3ef2b748..26f78f391d96 100644
+--- a/pkgs/shells/nushell/default.nix
++++ b/pkgs/shells/nushell/default.nix
+@@ -20,9 +20,8 @@
+ }:
+ 
+ let
+-  version = "0.104.1";
++  version = "0.105.1";
+ in
+-
+ rustPlatform.buildRustPackage {
+   pname = "nushell";
+   inherit version;
+@@ -31,11 +30,11 @@ rustPlatform.buildRustPackage {
+     owner = "nushell";
+     repo = "nushell";
+     tag = version;
+-    hash = "sha256-ibQBwcoWzxl7t5q0KpiCiEmAasJJjBg2LMGf28y3sCk=";
++    hash = "sha256-UcIcCzfe2C7qFJKLo3WxwXyGI1rBBrhQHtrglKNp6ck=";
+   };
+ 
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-8HxLX94i86F9vsnlZFgvVdTCkponlEA51WXCT3zlc2w=";
++  cargoHash = "sha256-v3BtcEd1eMtHlDLsu0Y4i6CWA47G0CMOyVlMchj7EJo=";
+ 
+   nativeBuildInputs =
+     [ pkg-config ]
+@@ -43,13 +42,8 @@ rustPlatform.buildRustPackage {
+     ++ lib.optionals stdenv.hostPlatform.isDarwin [ rustPlatform.bindgenHook ];
+ 
+   buildInputs =
+-    [
+-      openssl
+-      zstd
+-    ]
+-    ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-      zlib
+-    ]
++    [ zstd ]
++    ++ lib.optionals stdenv.hostPlatform.isDarwin [ zlib ]
+     ++ lib.optionals (withDefaultFeatures && stdenv.hostPlatform.isLinux) [ xorg.libX11 ]
+     ++ lib.optionals (withDefaultFeatures && stdenv.hostPlatform.isDarwin) [
+       nghttp2
+@@ -75,9 +69,9 @@ rustPlatform.buildRustPackage {
+     runHook postCheck
+   '';
+ 
+-  checkInputs = lib.optionals stdenv.hostPlatform.isDarwin [
+-    curlMinimal
+-  ];
++  checkInputs =
++    lib.optionals stdenv.hostPlatform.isDarwin [ curlMinimal ]
++    ++ lib.optionals stdenv.hostPlatform.isLinux [ openssl ];
+ 
+   passthru = {
+     shellPath = "/bin/nu";

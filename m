@@ -1,13 +1,13 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python312Packages.openai: 1.82.0 -> 1.86.0
-Date: Tue, 10 Jun 2025 20:07:17 +0000
-Message-ID: <408823.c2960456007@nixpkgs.nixlore.dev>
+Date: Tue, 10 Jun 2025 21:38:34 +0000
+Message-ID: <408823.c2960644364@nixpkgs.nixlore.dev>
 In-Reply-To: <408823@nixpkgs.nixlore.dev>
 References: <408823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408823#issuecomment-2960456007
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408823#issuecomment-2960644364
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,49 +20,15 @@ Command: `nixpkgs-review pr 408823`
 Commit: `23e414043af4e95956d3e16546aef6bbf7fa1c40`
 
 ---
-### `x86_64-linux`
+### `aarch64-darwin`
 
-  :x: 96 packages failed to build:
+  :x: 32 packages failed to build:
 
-- aider-chat-full
-- aider-chat-full.dist
-- aider-chat-with-help
-- aider-chat-with-help.dist
-- home-assistant-component-tests.openai_conversation
-- newelle
-- private-gpt
-- private-gpt.dist
-- python312Packages.llama-cloud-services
-- python312Packages.llama-cloud-services.dist
 - python312Packages.llama-index
 - python312Packages.llama-index-agent-openai
 - python312Packages.llama-index-agent-openai.dist
 - python312Packages.llama-index-cli
 - python312Packages.llama-index-cli.dist
-- python312Packages.llama-index-core
-- python312Packages.llama-index-core.dist
-- python312Packages.llama-index-embeddings-gemini
-- python312Packages.llama-index-embeddings-gemini.dist
-- python312Packages.llama-index-embeddings-google
-- python312Packages.llama-index-embeddings-google.dist
-- python312Packages.llama-index-embeddings-huggingface
-- python312Packages.llama-index-embeddings-huggingface.dist
-- python312Packages.llama-index-embeddings-ollama
-- python312Packages.llama-index-embeddings-ollama.dist
-- python312Packages.llama-index-embeddings-openai
-- python312Packages.llama-index-embeddings-openai.dist
-- python312Packages.llama-index-graph-stores-nebula
-- python312Packages.llama-index-graph-stores-nebula.dist
-- python312Packages.llama-index-graph-stores-neo4j
-- python312Packages.llama-index-graph-stores-neo4j.dist
-- python312Packages.llama-index-graph-stores-neptune
-- python312Packages.llama-index-graph-stores-neptune.dist
-- python312Packages.llama-index-indices-managed-llama-cloud
-- python312Packages.llama-index-indices-managed-llama-cloud.dist
-- python312Packages.llama-index-legacy
-- python312Packages.llama-index-legacy.dist
-- python312Packages.llama-index-llms-ollama
-- python312Packages.llama-index-llms-ollama.dist
 - python312Packages.llama-index-llms-openai
 - python312Packages.llama-index-llms-openai-like
 - python312Packages.llama-index-llms-openai-like.dist
@@ -73,35 +39,7 @@ Commit: `23e414043af4e95956d3e16546aef6bbf7fa1c40`
 - python312Packages.llama-index-program-openai.dist
 - python312Packages.llama-index-question-gen-openai
 - python312Packages.llama-index-question-gen-openai.dist
-- python312Packages.llama-index-readers-database
-- python312Packages.llama-index-readers-database.dist
-- python312Packages.llama-index-readers-file
-- python312Packages.llama-index-readers-file.dist
-- python312Packages.llama-index-readers-json
-- python312Packages.llama-index-readers-json.dist
-- python312Packages.llama-index-readers-llama-parse
-- python312Packages.llama-index-readers-llama-parse.dist
-- python312Packages.llama-index-readers-s3
-- python312Packages.llama-index-readers-s3.dist
-- python312Packages.llama-index-readers-twitter
-- python312Packages.llama-index-readers-twitter.dist
-- python312Packages.llama-index-readers-txtai
-- python312Packages.llama-index-readers-txtai.dist
-- python312Packages.llama-index-readers-weather
-- python312Packages.llama-index-readers-weather.dist
-- python312Packages.llama-index-vector-stores-chroma
-- python312Packages.llama-index-vector-stores-chroma.dist
-- python312Packages.llama-index-vector-stores-google
-- python312Packages.llama-index-vector-stores-google.dist
-- python312Packages.llama-index-vector-stores-postgres
-- python312Packages.llama-index-vector-stores-postgres.dist
-- python312Packages.llama-index-vector-stores-qdrant
-- python312Packages.llama-index-vector-stores-qdrant.dist
 - python312Packages.llama-index.dist
-- python312Packages.llama-parse
-- python312Packages.llama-parse.dist
-- python312Packages.private-gpt
-- python312Packages.private-gpt.dist
 - python313Packages.llama-index
 - python313Packages.llama-index-agent-openai
 - python313Packages.llama-index-agent-openai.dist
@@ -118,16 +56,18 @@ Commit: `23e414043af4e95956d3e16546aef6bbf7fa1c40`
 - python313Packages.llama-index-question-gen-openai
 - python313Packages.llama-index-question-gen-openai.dist
 - python313Packages.llama-index.dist
-- python313Packages.private-gpt
-- python313Packages.private-gpt.dist
 
-  :white_check_mark: 440 packages built:
+  :white_check_mark: 464 packages built:
 
 - aider-chat (python312Packages.aider-chat)
+- aider-chat-full
+- aider-chat-full.dist
 - aider-chat-with-bedrock
 - aider-chat-with-bedrock.dist
 - aider-chat-with-browser
 - aider-chat-with-browser.dist
+- aider-chat-with-help
+- aider-chat-with-help.dist
 - aider-chat-with-playwright
 - aider-chat-with-playwright.dist
 - aider-chat.dist (python312Packages.aider-chat.dist)
@@ -136,15 +76,11 @@ Commit: `23e414043af4e95956d3e16546aef6bbf7fa1c40`
 - chatblade.dist
 - checkov
 - checkov.dist
-- frigate
-- gnome-frog
 - gpt-cli
 - gpt-cli.dist
 - imaginer
 - lacus
 - lacus.dist
-- lasuite-docs
-- lasuite-docs.dist
 - litellm
 - litellm.dist
 - llm
@@ -152,10 +88,6 @@ Commit: `23e414043af4e95956d3e16546aef6bbf7fa1c40`
 - mealie.dist
 - mlflow-server
 - mlflow-server.dist
-- open-interpreter (python312Packages.open-interpreter)
-- open-interpreter.dist (python312Packages.open-interpreter.dist)
-- open-webui
-- open-webui.dist
 - openai (python312Packages.openai)
 - openai.dist (python312Packages.openai.dist)
 - pentestgpt
@@ -178,8 +110,6 @@ Commit: `23e414043af4e95956d3e16546aef6bbf7fa1c40`
 - python312Packages.jupysql-plugin
 - python312Packages.jupysql-plugin.dist
 - python312Packages.jupysql.dist
-- python312Packages.kserve
-- python312Packages.kserve.dist
 - python312Packages.lacuscore
 - python312Packages.lacuscore.dist
 - python312Packages.langchain
@@ -232,10 +162,58 @@ Commit: `23e414043af4e95956d3e16546aef6bbf7fa1c40`
 - python312Packages.langgraph.dist
 - python312Packages.langsmith
 - python312Packages.langsmith.dist
-- python312Packages.lida
-- python312Packages.lida.dist
 - python312Packages.litellm
 - python312Packages.litellm.dist
+- python312Packages.llama-cloud-services
+- python312Packages.llama-cloud-services.dist
+- python312Packages.llama-index-core
+- python312Packages.llama-index-core.dist
+- python312Packages.llama-index-embeddings-gemini
+- python312Packages.llama-index-embeddings-gemini.dist
+- python312Packages.llama-index-embeddings-google
+- python312Packages.llama-index-embeddings-google.dist
+- python312Packages.llama-index-embeddings-huggingface
+- python312Packages.llama-index-embeddings-huggingface.dist
+- python312Packages.llama-index-embeddings-ollama
+- python312Packages.llama-index-embeddings-ollama.dist
+- python312Packages.llama-index-embeddings-openai
+- python312Packages.llama-index-embeddings-openai.dist
+- python312Packages.llama-index-graph-stores-nebula
+- python312Packages.llama-index-graph-stores-nebula.dist
+- python312Packages.llama-index-graph-stores-neo4j
+- python312Packages.llama-index-graph-stores-neo4j.dist
+- python312Packages.llama-index-graph-stores-neptune
+- python312Packages.llama-index-graph-stores-neptune.dist
+- python312Packages.llama-index-indices-managed-llama-cloud
+- python312Packages.llama-index-indices-managed-llama-cloud.dist
+- python312Packages.llama-index-legacy
+- python312Packages.llama-index-legacy.dist
+- python312Packages.llama-index-llms-ollama
+- python312Packages.llama-index-llms-ollama.dist
+- python312Packages.llama-index-readers-database
+- python312Packages.llama-index-readers-database.dist
+- python312Packages.llama-index-readers-file
+- python312Packages.llama-index-readers-file.dist
+- python312Packages.llama-index-readers-json
+- python312Packages.llama-index-readers-json.dist
+- python312Packages.llama-index-readers-llama-parse
+- python312Packages.llama-index-readers-llama-parse.dist
+- python312Packages.llama-index-readers-s3
+- python312Packages.llama-index-readers-s3.dist
+- python312Packages.llama-index-readers-twitter
+- python312Packages.llama-index-readers-twitter.dist
+- python312Packages.llama-index-readers-txtai
+- python312Packages.llama-index-readers-txtai.dist
+- python312Packages.llama-index-readers-weather
+- python312Packages.llama-index-readers-weather.dist
+- python312Packages.llama-index-vector-stores-chroma
+- python312Packages.llama-index-vector-stores-chroma.dist
+- python312Packages.llama-index-vector-stores-google
+- python312Packages.llama-index-vector-stores-google.dist
+- python312Packages.llama-index-vector-stores-qdrant
+- python312Packages.llama-index-vector-stores-qdrant.dist
+- python312Packages.llama-parse
+- python312Packages.llama-parse.dist
 - python312Packages.llm
 - python312Packages.llm-anthropic
 - python312Packages.llm-anthropic.dist
@@ -308,10 +286,6 @@ Commit: `23e414043af4e95956d3e16546aef6bbf7fa1c40`
 - python312Packages.markitdown.dist
 - python312Packages.mlflow
 - python312Packages.mlflow.dist
-- python312Packages.mmcv
-- python312Packages.mmcv.dist
-- python312Packages.mmengine
-- python312Packages.mmengine.dist
 - python312Packages.ploomber-core
 - python312Packages.ploomber-core.dist
 - python312Packages.ploomber-extension
@@ -326,10 +300,6 @@ Commit: `23e414043af4e95956d3e16546aef6bbf7fa1c40`
 - python312Packages.smolagents.dist
 - python312Packages.speechrecognition
 - python312Packages.speechrecognition.dist
-- python312Packages.txtai
-- python312Packages.txtai.dist
-- vllm (python312Packages.vllm)
-- vllm.dist (python312Packages.vllm.dist)
 - python313Packages.banks
 - python313Packages.banks.dist
 - python313Packages.chromadb
@@ -348,8 +318,6 @@ Commit: `23e414043af4e95956d3e16546aef6bbf7fa1c40`
 - python313Packages.jupysql-plugin
 - python313Packages.jupysql-plugin.dist
 - python313Packages.jupysql.dist
-- python313Packages.kserve
-- python313Packages.kserve.dist
 - python313Packages.lacuscore
 - python313Packages.lacuscore.dist
 - python313Packages.langchain
@@ -390,6 +358,7 @@ Commit: `23e414043af4e95956d3e16546aef6bbf7fa1c40`
 - python313Packages.langchain-xai
 - python313Packages.langchain-xai.dist
 - python313Packages.langchain.dist
+- python313Packages.langgraph
 - python313Packages.langgraph-checkpoint
 - python313Packages.langgraph-checkpoint-postgres
 - python313Packages.langgraph-checkpoint-postgres.dist
@@ -398,10 +367,9 @@ Commit: `23e414043af4e95956d3e16546aef6bbf7fa1c40`
 - python313Packages.langgraph-checkpoint.dist
 - python313Packages.langgraph-prebuilt
 - python313Packages.langgraph-prebuilt.dist
+- python313Packages.langgraph.dist
 - python313Packages.langsmith
 - python313Packages.langsmith.dist
-- python313Packages.lida
-- python313Packages.lida.dist
 - python313Packages.litellm
 - python313Packages.litellm.dist
 - python313Packages.llama-cloud-services
@@ -448,8 +416,6 @@ Commit: `23e414043af4e95956d3e16546aef6bbf7fa1c40`
 - python313Packages.llama-index-vector-stores-chroma.dist
 - python313Packages.llama-index-vector-stores-google
 - python313Packages.llama-index-vector-stores-google.dist
-- python313Packages.llama-index-vector-stores-postgres
-- python313Packages.llama-index-vector-stores-postgres.dist
 - python313Packages.llama-index-vector-stores-qdrant
 - python313Packages.llama-index-vector-stores-qdrant.dist
 - python313Packages.llama-parse
@@ -526,8 +492,6 @@ Commit: `23e414043af4e95956d3e16546aef6bbf7fa1c40`
 - python313Packages.markitdown.dist
 - python313Packages.mlflow
 - python313Packages.mlflow.dist
-- python313Packages.open-interpreter
-- python313Packages.open-interpreter.dist
 - python313Packages.openai
 - python313Packages.openai.dist
 - python313Packages.ploomber-core
@@ -544,10 +508,6 @@ Commit: `23e414043af4e95956d3e16546aef6bbf7fa1c40`
 - python313Packages.smolagents.dist
 - python313Packages.speechrecognition
 - python313Packages.speechrecognition.dist
-- python313Packages.txtai
-- python313Packages.txtai.dist
-- python313Packages.vllm
-- python313Packages.vllm.dist
 - seagoat
 - seagoat.dist
 - shell-genie
@@ -566,36 +526,36 @@ Commit: `23e414043af4e95956d3e16546aef6bbf7fa1c40`
 
 ---
 
-Error logs: `x86_64-linux`
+Error logs: `aarch64-darwin`
 
-home-assistant-component-tests.openai_conversation
-<pre>        __loader__ = <_pytest.assertion.rewrite.AssertionRewritingHook object at 0x7ffff6987a10>
-        __name__   = 'tests.components.openai_conversation.test_conversation'
-        __package__ = 'tests.components.openai_conversation'
-        __spec__   = ModuleSpec(name='tests.components.openai_conversation.test_conversation', loader=<_pytest.assertion.rewrite.AssertionRewritingHook object at 0x7ffff6987a10>, origin='/build/source/tests/components/openai_conversation/test_conversation.py')
-        async_expose_entity = <function async_expose_entity at 0x7ffff025b1a0>
-        async_setup_component = <function async_setup_component at 0x7ffff2bcfb00>
-        conversation = <module 'homeassistant.components.conversation' from '/build/source/homeassistant/components/conversation/__init__.py'>
-        httpx      = <module 'httpx' from '/nix/store/k899c4j4l4hnf5rmjzfz7qx40b4h0vqn-python3.13-httpx-0.28.1/lib/python3.13/site-packages/httpx/__init__.py'>
-        intent     = <module 'homeassistant.helpers.intent' from '/build/source/homeassistant/helpers/intent.py'>
-        mock_chat_log = <function mock_chat_log at 0x7fffee907a60>
-        mock_create_stream = <function mock_create_stream at 0x7fffee9076a0>
-        patch      = <function patch at 0x7ffff560f6a0>
-        pytest     = <module 'pytest' from '/nix/store/hkfyg5vls2farazb6vvvaqmnzdzi79xm-python3.13-pytest-8.3.5/lib/python3.13/site-packages/pytest/__init__.py'>
-        test_entity = <function test_entity at 0x7fffee930180>
-        test_error_handling = <function test_error_handling at 0x7fffee9302c0>
-        test_incomplete_response = <function test_incomplete_response at 0x7fffee930360>
-=========================== short test summary info ============================
-ERROR tests/components/openai_conversation/test_conversation.py - pydantic_core._pydantic_core.ValidationError: 1 validation error for Respon...
-!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
-=============================== 1 error in 0.59s ===============================</pre>
+python312Packages.llama-index-llms-openai
+<pre>@nix { "action": "setPhase", "phase": "pythonImportsCheckPhase" }
+Executing pythonImportsCheckPhase
+Check whether the following modules can be imported: llama_index.llms.openai
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "<string>", line 1, in <lambda>
+  File "/nix/store/v0vy1c59f0vf71h64caw17hzymvg0zms-python3-3.12.10/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 999, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/nix/store/p2n110vlqh6hnp9wbq3yy3qbg5xrinpd-python3.12-llama-index-llms-openai-0.3.42/lib/python3.12/site-packages/llama_index/llms/openai/__init__.py", line 2, in <module>
+    from llama_index.llms.openai.responses import OpenAIResponses
+  File "/nix/store/p2n110vlqh6hnp9wbq3yy3qbg5xrinpd-python3.12-llama-index-llms-openai-0.3.42/lib/python3.12/site-packages/llama_index/llms/openai/responses.py", line 6, in <module>
+    from openai.types.responses import (
+ImportError: cannot import name 'ResponseTextAnnotationDeltaEvent' from 'openai.types.responses' (/nix/store/l8qnwvdyfs5y8gkqdzgg7pncyy59scwz-python3.12-openai-1.86.0/lib/python3.12/site-packages/openai/types/responses/__init__.py). Did you mean: 'ResponseOutputTextAnnotationAddedEvent'?</pre>
 
 python313Packages.llama-index-llms-openai
 <pre>                                  ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "<string>", line 1, in <lambda>
     import sys; import importlib; list(map(lambda mod: importlib.import_module(mod), sys.argv[1:]))
                                                        ~~~~~~~~~~~~~~~~~~~~~~~^^^^^
-  File "/nix/store/2mab9iiwhcqwk75qwvp3zv0bvbiaq6cs-python3-3.13.3/lib/python3.13/importlib/__init__.py", line 88, in import_module
+  File "/nix/store/1a8xg8l3m67hxinxzzcsak9736qm9vsf-python3-3.13.3/lib/python3.13/importlib/__init__.py", line 88, in import_module
     return _bootstrap._gcd_import(name[level:], package, level)
            ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
@@ -604,10 +564,10 @@ python313Packages.llama-index-llms-openai
   File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 1026, in exec_module
   File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
-  File "/nix/store/1c4nc1sysnq56qi9cwygb36sprz57l7x-python3.13-llama-index-llms-openai-0.3.42/lib/python3.13/site-packages/llama_index/llms/openai/__init__.py", line 2, in <module>
+  File "/nix/store/wycvgj045v7vlh0ybz92d0js15liq025-python3.13-llama-index-llms-openai-0.3.42/lib/python3.13/site-packages/llama_index/llms/openai/__init__.py", line 2, in <module>
     from llama_index.llms.openai.responses import OpenAIResponses
-  File "/nix/store/1c4nc1sysnq56qi9cwygb36sprz57l7x-python3.13-llama-index-llms-openai-0.3.42/lib/python3.13/site-packages/llama_index/llms/openai/responses.py", line 6, in <module>
+  File "/nix/store/wycvgj045v7vlh0ybz92d0js15liq025-python3.13-llama-index-llms-openai-0.3.42/lib/python3.13/site-packages/llama_index/llms/openai/responses.py", line 6, in <module>
     from openai.types.responses import (
     ...<19 lines>...
     )
-ImportError: cannot import name 'ResponseTextAnnotationDeltaEvent' from 'openai.types.responses' (/nix/store/85sq3bj90895x5vnyfbwdj7wicl12am4-python3.13-openai-1.86.0/lib/python3.13/site-packages/openai/types/responses/__init__.py)</pre>
+ImportError: cannot import name 'ResponseTextAnnotationDeltaEvent' from 'openai.types.responses' (/nix/store/gxdyqc0vargdgnmx3r3x6zp103d13nim-python3.13-openai-1.86.0/lib/python3.13/site-packages/openai/types/responses/__init__.py)</pre>

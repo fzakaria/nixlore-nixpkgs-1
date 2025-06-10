@@ -1,50 +1,74 @@
-From: "bdd" <bdd@users.noreply.github.com>
+From: "Berk D. Demir" <bdd@mindcast.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nanovna-saver: 0.6.8 -> 0.7.3
-Date: Tue, 10 Jun 2025 08:17:22 +0000
-Message-ID: <415518@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nanovna-saver: 0.6.8 -> 0.7.3
+Date: Tue, 10 Jun 2025 08:17:23 +0000
+Message-ID: <415518.patch.14f3e32d02f4@nixpkgs.nixlore.dev>
+In-Reply-To: <415518@nixpkgs.nixlore.dev>
+References: <415518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415518
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415518/commits/14f3e32d02f4e8230cf709df26d20125e962c52c
 X-GitHub-Login: bdd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Use `pyproject` for builds
-- Implement trivial `pyside6` tooling the `build-backend` script relies on
-- Patch `build-backend` script which expects said tooling to be in path.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ .../electronics/nanovna-saver/default.nix     | 23 +++++++++++++++++--
+ 1 file changed, 21 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/415518
-base-commit: 3126322015e59283762d758e921dfd6547886f29
+diff --git a/pkgs/applications/science/electronics/nanovna-saver/default.nix b/pkgs/applications/science/electronics/nanovna-saver/default.nix
+index b1085edcd592..ec8ea13a192a 100644
+--- a/pkgs/applications/science/electronics/nanovna-saver/default.nix
++++ b/pkgs/applications/science/electronics/nanovna-saver/default.nix
+@@ -4,16 +4,28 @@
+   python3,
+   fetchFromGitHub,
+   qt6,
++  writeShellScriptBin,
+ }:
++let
++  # Matches the pyside6-uic and pyside6-rcc implementations
++  # https://code.qt.io/cgit/pyside/pyside-setup.git/tree/sources/pyside-tools/pyside_tool.py?id=9b310d4c0654a244147766e382834b5e8bdeb762#n90
++  pyside-tools-uic = writeShellScriptBin "pyside6-uic" ''
++    exec ${qt6.qtbase}/libexec/uic -g python "$@"
++  '';
++  pyside-tools-rcc = writeShellScriptBin "pyside6-rcc" ''
++    exec ${qt6.qtbase}/libexec/rcc -g python "$@"
++  '';
++in
+ python3.pkgs.buildPythonApplication rec {
+   pname = "nanovna-saver";
+-  version = "0.6.8";
++  version = "0.7.3";
++  pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "NanoVNA-Saver";
+     repo = pname;
+     tag = "v${version}";
+-    sha256 = "sha256-XGm3y0C0bFqKbh2ImbYTKOKSYFJ728mE/1N78/WPJqo=";
++    sha256 = "sha256-Asx4drb9W2NobdgOlbgdm1aAzB69hnIWvOM915F7sgA=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -28,6 +40,7 @@ python3.pkgs.buildPythonApplication rec {
+     scipy
+     pyqt6
+     pyserial
++    pyside6
+     numpy
+     setuptools
+     setuptools-scm
+@@ -38,6 +51,12 @@ python3.pkgs.buildPythonApplication rec {
+   dontWrapGApps = true;
+   dontWrapQtApps = true;
+ 
++  postPatch = ''
++    substituteInPlace src/tools/ui_compile.py \
++      --replace-fail "pyside6-uic" "${pyside-tools-uic}/bin/pyside6-uic" \
++      --replace-fail "pyside6-rcc" "${pyside-tools-rcc}/bin/pyside6-rcc"
++  '';
++
+   preFixup = ''
+     makeWrapperArgs+=(
+       "''${gappsWrapperArgs[@]}"

@@ -1,43 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] foundry: 1.2.2 -> 1.2.3
-Date: Tue, 10 Jun 2025 15:47:24 +0000
-Message-ID: <415613.patch.d2106848604d@nixpkgs.nixlore.dev>
-In-Reply-To: <415613@nixpkgs.nixlore.dev>
-References: <415613@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nixos/bcachefs: init module for autoScrub
+Date: Tue, 10 Jun 2025 15:50:58 +0000
+Message-ID: <415614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415613/commits/d2106848604d611552aaf5cdb23ceaabfb6a4cd2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415614
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fo/foundry/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Mostly inspired by btrfs scrub module.
 
-diff --git a/pkgs/by-name/fo/foundry/package.nix b/pkgs/by-name/fo/foundry/package.nix
-index 5ba073d5fd59..35d9e2564e35 100644
---- a/pkgs/by-name/fo/foundry/package.nix
-+++ b/pkgs/by-name/fo/foundry/package.nix
-@@ -13,17 +13,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "foundry";
--  version = "1.2.2";
-+  version = "1.2.3";
- 
-   src = fetchFromGitHub {
-     owner = "foundry-rs";
-     repo = "foundry";
-     tag = "v${version}";
--    hash = "sha256-XZHlBTFmdt4RL/JNGbHDI9XLwDRHoEr3KNCTq5oKexQ=";
-+    hash = "sha256-1mZsz0tCvf943WLk7J+AJfPSl/yc84qlvMaQwFhM2ss=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-qa8mnLqu1X8Rs5ouxXgAiPxDwuXqSY896SCQl8Me5cU=";
-+  cargoHash = "sha256-q0iNyGabqJJcxVLzU8CZpkxxSYOCfuc7ewiSQcQIzSY=";
- 
-   nativeBuildInputs = [
-     pkg-config
+Note that scrub is available from kernel 6.14.
+
+Tagging few people who use bcachefs as far as I know for review.
+
+CC @reedriley @tmuehlbacher
+
+## Things done
+
+- [x] Tested with my configuration
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/415614
+base-commit: 2147c833c8c27e89510971fe9c1ec1f921810015

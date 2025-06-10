@@ -1,15 +1,15 @@
-From: "mynameisbogdan" <mynameisbogdan@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] prowlarr: build from sources
-Date: Tue, 10 Jun 2025 15:18:05 +0000
-Message-ID: <413906.r2914052363@nixpkgs.nixlore.dev>
-In-Reply-To: <413906@nixpkgs.nixlore.dev>
-References: <413906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gradia: init at 1.4.3
+Date: Tue, 10 Jun 2025 15:23:28 +0000
+Message-ID: <414010.c2959699944@nixpkgs.nixlore.dev>
+In-Reply-To: <414010@nixpkgs.nixlore.dev>
+References: <414010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413906#pullrequestreview-2914052363
-X-GitHub-Login: mynameisbogdan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414010#issuecomment-2959699944
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Flatpak might just blackhole those errors instead of logging them? It is not actually a hard crash.

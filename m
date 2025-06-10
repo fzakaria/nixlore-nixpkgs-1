@@ -1,15 +1,27 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] talhelper: init at 3.0.28
-Date: Tue, 10 Jun 2025 14:04:12 +0000
-Message-ID: <415419.merged.1749564252@nixpkgs.nixlore.dev>
-In-Reply-To: <415419@nixpkgs.nixlore.dev>
-References: <415419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] technitium-dns-server: add runtime dependency on libmsquic
+Date: Tue, 10 Jun 2025 14:07:23 +0000
+Message-ID: <415555.rc2138010626@nixpkgs.nixlore.dev>
+In-Reply-To: <415555.rc2137929107@nixpkgs.nixlore.dev>
+References: <415555@nixpkgs.nixlore.dev> <415555.rc2137929107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415419
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415555#discussion_r2138010626
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 37a9c8af8f6b3e1236ff7ce25c636c2b8cd776b6.
+> diff --git a/pkgs/by-name/te/technitium-dns-server/package.nix b/pkgs/by-name/te/technitium-dns-server/package.nix
+> @@ -36,6 +37,10 @@ buildDotnetModule rec {
+> [...]
+>  
+> +  runtimeDeps = [
+> +    libmsquic
+> +  ];
+> +
+>    passthru.tests = {
+>      inherit (nixosTests) technitium-dns-server;
+>    };
+
+Agreed.  Unfortunately the nixos module has no options for configuring the service, so we'd probably have to do it all imperatively via the api (https://github.com/TechnitiumSoftware/DnsServer/blob/master/APIDOCS.md)

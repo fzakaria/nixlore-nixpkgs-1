@@ -1,28 +1,31 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "nicoo" <nicoo@mur.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers/scripts: update example in `get-maintainer.sh`'s documentation
-Date: Tue, 10 Jun 2025 13:16:41 +0000
-Message-ID: <415571@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers/scripts/get-maintainer.sh: update data in documentation
+Date: Tue, 10 Jun 2025 13:16:42 +0000
+Message-ID: <415571.patch.44e10eca2774@nixpkgs.nixlore.dev>
+In-Reply-To: <415571@nixpkgs.nixlore.dev>
+References: <415571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415571
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415571/commits/44e10eca27747dd3ad506c6793901682ff08a1eb
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Missed doing so in #411470
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ maintainers/scripts/README.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/415571
-base-commit: ae5f44684cc27ec44e6bf9f8bc6dde92dd81104e
+diff --git a/maintainers/scripts/README.md b/maintainers/scripts/README.md
+index 02d90afe441b..a80942bb7343 100644
+--- a/maintainers/scripts/README.md
++++ b/maintainers/scripts/README.md
+@@ -22,7 +22,7 @@ robustly than text search through `maintainer-list.nix`.
+ ❯ ./get-maintainer.sh nicoo
+ {
+   "email": "nicoo@debian.org",
+-  "github": "nbraud",
++  "github": "nicoonoclaste",
+   "githubId": 1155801,
+   "keys": [
+     {

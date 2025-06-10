@@ -1,17 +1,27 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "Keyruu" <Keyruu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] microsoft-edge: re-init at 137.0.3296.68
-Date: Tue, 10 Jun 2025 07:55:21 +0000
-Message-ID: <411663.r2912393706@nixpkgs.nixlore.dev>
-In-Reply-To: <411663@nixpkgs.nixlore.dev>
-References: <411663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mcp-proxy: init at 0.7.0
+Date: Tue, 10 Jun 2025 07:56:16 +0000
+Message-ID: <411908.rc2137178517@nixpkgs.nixlore.dev>
+In-Reply-To: <411908.rc2135809153@nixpkgs.nixlore.dev>
+References: <411908@nixpkgs.nixlore.dev> <411908.rc2135809153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411663#pullrequestreview-2912393706
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411908#discussion_r2137178517
+X-GitHub-Login: Keyruu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/mc/mcp-proxy/package.nix b/pkgs/by-name/mc/mcp-proxy/package.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +
+> +  build-system = [ python3Packages.setuptools ];
+> +
+> +  dependencies = with python3Packages; [
+> +    uvicorn
+> +    mcp
+> +  ];
+> +
 
-Reviewed-by: ulrikstrid <ulrikstrid@users.noreply.github.com>
+Ah okay, got you. Thanks for the clarification!

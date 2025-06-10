@@ -1,15 +1,20 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Team request - NixOS/browser-maintainers
-Date: Tue, 10 Jun 2025 20:59:48 +0000
-Message-ID: <415695.c2960568329@nixpkgs.nixlore.dev>
-In-Reply-To: <415695@nixpkgs.nixlore.dev>
-References: <415695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos-rebuild-ng: enable by default
+Date: Tue, 10 Jun 2025 21:00:39 +0000
+Message-ID: <415640.r2915024842@nixpkgs.nixlore.dev>
+In-Reply-To: <415640@nixpkgs.nixlore.dev>
+References: <415640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/415695#issuecomment-2960568329
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415640#pullrequestreview-2915024842
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have no capacity to deal with additional browsers on top of my normal workload.
+Note: My stance on this is:
+
+like the PR author intended, we could merge the update. If rebuild `switch`, `boot`, `test` work almost identically and are stable.
+Merging this intentionally will "force" the unstable users to test the new backend, which should produce more bug reports and that'll eventually lead to full stability. Then we can get rid of old script.
+
+If we keep the current status quo however, achieving full stability will take a LOT more time.

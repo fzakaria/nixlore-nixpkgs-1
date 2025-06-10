@@ -1,15 +1,19 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "fxzzi" <fxzzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking issue for Darwin stdenv LLVM update: LLVM 16 -> LLVM 18
-Date: Mon, 02 Jun 2025 12:03:24 +0000
-Message-ID: <309365.closed.1748865804@nixpkgs.nixlore.dev>
-In-Reply-To: <309365@nixpkgs.nixlore.dev>
-References: <309365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] olympus{,-unwrapped}: init at 25.04.20.01
+Date: Tue, 10 Jun 2025 13:55:17 +0000
+Message-ID: <309327.r2913702170@nixpkgs.nixlore.dev>
+In-Reply-To: <309327@nixpkgs.nixlore.dev>
+References: <309327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309365
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309327#pullrequestreview-2913702170
+X-GitHub-Login: fxzzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Running locally on my own system without issues for the past several months. So approving.
+
+Reviewed-by: fxzzi <fxzzi@users.noreply.github.com>

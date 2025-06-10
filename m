@@ -1,52 +1,137 @@
-From: "DavHau" <DavHau@users.noreply.github.com>
+From: "DavHau" <hsngrmpf+github@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Revert parallelMap
-Date: Tue, 10 Jun 2025 04:12:22 +0000
-Message-ID: <415485@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Revert "audit-tmpdir.sh: optimize - make use of parallelMap"
+Date: Tue, 10 Jun 2025 04:12:23 +0000
+Message-ID: <415485.patch.c419691ccb30@nixpkgs.nixlore.dev>
+In-Reply-To: <415485@nixpkgs.nixlore.dev>
+References: <415485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415485
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415485/commits/c419691ccb3075b695afda529605a6210fd387f3
 X-GitHub-Login: DavHau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The stdin read lock mechnism can cause the whole process pool to lock up indefinitely
-
-see https://github.com/NixOS/nixpkgs/pull/414284#issuecomment-2956007012
-
-cc @K900
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+This reverts commit e230668356e9f5fe6932f32e847a2328af326b98.
 ---
+ .../build-support/setup-hooks/audit-tmpdir.sh | 63 +++++++++++++------
+ .../setup-hooks/tests/default.nix             | 31 +++++----
+ 2 files changed, 59 insertions(+), 35 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/415485
-base-commit: db7ba281a8d20d5b09f00ca4c6bd3767e2652635
+diff --git a/pkgs/build-support/setup-hooks/audit-tmpdir.sh b/pkgs/build-support/setup-hooks/audit-tmpdir.sh
+index 780f38bc1624..25fe203f813b 100644
+--- a/pkgs/build-support/setup-hooks/audit-tmpdir.sh
++++ b/pkgs/build-support/setup-hooks/audit-tmpdir.sh
+@@ -15,27 +15,54 @@ auditTmpdir() {
+ 
+     echo "checking for references to $TMPDIR/ in $dir..."
+ 
+-    _processFile() {
+-        local file="$1"
+-        if isELF "$file"; then
+-            if { printf :; patchelf --print-rpath "$file"; } | grep -q -F ":$TMPDIR/"; then
+-                echo "RPATH of binary $file contains a forbidden reference to $TMPDIR/"
++    local tmpdir elf_fifo script_fifo
++    tmpdir="$(mktemp -d)"
++    elf_fifo="$tmpdir/elf"
++    script_fifo="$tmpdir/script"
++    mkfifo "$elf_fifo" "$script_fifo"
++
++    # Classifier: identify ELF and script files
++    (
++        find "$dir" -type f -not -path '*/.build-id/*' -print0 \
++        | while IFS= read -r -d $'\0' file; do
++            if isELF "$file"; then
++                printf '%s\0' "$file" >&3
++            elif isScript "$file"; then
++                filename=${file##*/}
++                dir=${file%/*}
++                if [ -e "$dir/.$filename-wrapped" ]; then
++                    printf '%s\0' "$file" >&4
++                fi
++            fi
++        done
++        exec 3>&- 4>&-
++    ) 3> "$elf_fifo" 4> "$script_fifo" &
++
++    # Handler: check RPATHs concurrently
++    (
++        xargs -0 -r -P "$NIX_BUILD_CORES" -n 1 sh -c '
++            if { printf :; patchelf --print-rpath "$1"; } | grep -q -F ":$TMPDIR/"; then
++                echo "RPATH of binary $1 contains a forbidden reference to $TMPDIR/"
+                 exit 1
+             fi
+-        elif isScript "$file"; then
+-            filename=${i##*/}
+-            dir=${i%/*}
+-            if [ -e "$dir/.$filename-wrapped" ]; then
+-                if grep -q -F "$TMPDIR/" "$file"; then
+-                    echo "wrapper script $file contains a forbidden reference to $TMPDIR/"
+-                    exit 1
+-                fi
++        ' _ < "$elf_fifo"
++    ) &
++    local pid_elf=$!
++
++    # Handler: check wrapper scripts concurrently
++    local pid_script
++    (
++        xargs -0 -r -P "$NIX_BUILD_CORES" -n 1 sh -c '
++            if grep -q -F "$TMPDIR/" "$1"; then
++                echo "wrapper script $1 contains a forbidden reference to $TMPDIR/"
++                exit 1
+             fi
+-        fi
+-    }
++        ' _ < "$script_fifo"
++    ) &
++    local pid_script=$!
+ 
+-    find "$dir" -type f -not -path '*/.build-id/*' -print0 \
+-    | parallelMap _processFile
++    wait "$pid_elf" || { echo "Some binaries contain forbidden references to $TMPDIR/. Check the error above!"; exit 1; }
++    wait "$pid_script" || { echo "Some scripts contain forbidden references to $TMPDIR/. Check the error above!"; exit 1; }
+ 
+-    unset -f _processFile
++    rm -r "$tmpdir"
+ }
+diff --git a/pkgs/build-support/setup-hooks/tests/default.nix b/pkgs/build-support/setup-hooks/tests/default.nix
+index 36cd73a1a9ee..ad4e284a9279 100644
+--- a/pkgs/build-support/setup-hooks/tests/default.nix
++++ b/pkgs/build-support/setup-hooks/tests/default.nix
+@@ -3,21 +3,18 @@
+ }:
+ {
+   # test based on bootstrap tools to prevent rebuilding stdenv on each change
+-  parallel =
+-    (derivation {
+-      name = "test-parallel-hook";
+-      system = stdenv.system;
+-      builder = "${stdenv.bootstrapTools}/bin/bash";
+-      PATH = "${stdenv.bootstrapTools}/bin";
+-      args = [
+-        "-c"
+-        ''
+-          . ${../parallel.sh}
+-          . ${./test-parallel.sh}
+-        ''
+-      ];
+-    })
+-    // {
+-      meta = { };
+-    };
++  parallel = derivation {
++    name = "test-parallel-hook";
++    system = stdenv.system;
++    builder = "${stdenv.bootstrapTools}/bin/bash";
++    PATH = "${stdenv.bootstrapTools}/bin";
++    args = [
++      "-c"
++      ''
++        . ${../parallel.sh}
++        . ${./test-parallel.sh}
++      ''
++    ];
++    meta = { };
++  };
+ }

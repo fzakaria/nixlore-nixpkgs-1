@@ -1,13 +1,13 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] workflows/labels: manage approval labels
-Date: Tue, 10 Jun 2025 15:39:02 +0000
-Message-ID: <415259.rc2138235905@nixpkgs.nixlore.dev>
+Date: Tue, 10 Jun 2025 15:40:25 +0000
+Message-ID: <415259.rc2138238972@nixpkgs.nixlore.dev>
 In-Reply-To: <415259.rc2137865434@nixpkgs.nixlore.dev>
 References: <415259@nixpkgs.nixlore.dev> <415259.rc2137865434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415259#discussion_r2138235905
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415259#discussion_r2138238972
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +              commit_sha: head_sha
 > +            })).data[0].number
 
-Hilariously, opening the second PR cancelled the CI in progress for the first PR.
+> Hilariously, opening the second PR cancelled the CI in progress for the first PR.
+
+Hehe, yeah, that's because we use `head_ref` and not `pull_number` or so. We *could* add the latter, too, if we wanted to avoid that... but I don't think we want to :)

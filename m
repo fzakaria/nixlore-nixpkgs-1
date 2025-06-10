@@ -1,27 +1,19 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "tuxy" <tuxy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.kcas: 0.6.1 -> 0.7.0
-Date: Tue, 10 Jun 2025 08:35:46 +0000
-Message-ID: <415137.rc2137272025@nixpkgs.nixlore.dev>
-In-Reply-To: <415137.patch.1b6b03c650bd@nixpkgs.nixlore.dev>
-References: <415137@nixpkgs.nixlore.dev> <415137.patch.1b6b03c650bd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xenia-canary: init at 0-unstable-2025-06-07
+Date: Tue, 10 Jun 2025 09:39:02 +0000
+Message-ID: <415209.c2958399362@nixpkgs.nixlore.dev>
+In-Reply-To: <415209@nixpkgs.nixlore.dev>
+References: <415209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415137#discussion_r2137272025
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415209#issuecomment-2958399362
+X-GitHub-Login: tuxy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/kcas/default.nix b/pkgs/development/ocaml-modules/kcas/default.nix
-> @@ -5,28 +5,44 @@
-> [...]
->  
->    propagatedBuildInputs = [
->      domain-local-await
->      domain-local-timeout
-> +    multicore-magic
-> +    backoff
-> +    domain_shims
-> +    mdx
+> > So I managed to get the package to build; however, the .desktop file seems to reside in a separate /nix/store and only works when I move the file to ~/.local/share/applications. So far, I have tried a few things but still doesn't work.
+> 
+> Don't mark my review as resolved before you push the fix 🙃
 
-`mdx` belongs to `checkInputs` and not to `propagatedBuildInputs`.
+@Aleksanaa ...My bad 😅. Fix should be pushed up now and can confirm does work. I'll send some screenshots later. Thanks! :)

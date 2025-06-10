@@ -1,24 +1,70 @@
-From: "e-tho" <e-tho@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iwmenu: init at 0.2.0
-Date: Mon, 09 Jun 2025 22:19:28 +0000
-Message-ID: <412301.c2957164167@nixpkgs.nixlore.dev>
-In-Reply-To: <412301@nixpkgs.nixlore.dev>
-References: <412301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] podman-desktop: add darwin to platforms for non darwin platforms
+Date: Tue, 10 Jun 2025 02:16:04 +0000
+Message-ID: <412303.c2957491656@nixpkgs.nixlore.dev>
+In-Reply-To: <412303@nixpkgs.nixlore.dev>
+References: <412303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412301#issuecomment-2957164167
-X-GitHub-Login: e-tho
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412303#issuecomment-2957491656
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for taking the time to package it, @VuiMuich!
+What am I missing?
 
-> Also was thinking about a home-manager and/or NixOS module, but I haven't dipped my toes into that realm yet, so I haven't no idea how quick I could attend to this.
-
-A NixOS module sounds like a good way to spare users from manually enabling `iwd` and setting it up as the wireless backend for the network manager in use.
-Configuration for `iwmenu` and `bzmenu` is currently limited to flags, but support for configuration files is planned after I'm done with `pwmenu`. Might be best to wait until that's available before adding this part.
-
-> awesome! @e-tho writes such awesome launcher based software! 🚀
-
-@aanderse, much appreciated!
+```shell
+$ nix eval .#podman-desktop.meta --json | jq
+{
+  "available": true,
+  "broken": false,
+  "changelog": "https://github.com/containers/podman-desktop/releases/tag/v1.19.1",
+  "description": "Graphical tool for developing on containers and Kubernetes",
+  "homepage": "https://podman-desktop.io",
+  "insecure": false,
+  "license": {
+    "deprecated": false,
+    "free": true,
+    "fullName": "Apache License 2.0",
+    "redistributable": true,
+    "shortName": "asl20",
+    "spdxId": "Apache-2.0",
+    "url": "https://spdx.org/licenses/Apache-2.0.html"
+  },
+  "mainProgram": "podman-desktop",
+  "maintainers": [
+    {
+      "email": "ihar.hrachyshka@gmail.com",
+      "github": "booxter",
+      "githubId": 90200,
+      "name": "Ihar Hrachyshka"
+    },
+    {
+      "email": "me+nixpkgs@panda2134.site",
+      "github": "panda2134",
+      "githubId": 7239200,
+      "name": "panda2134"
+    }
+  ],
+  "maintainersPosition": {
+    "column": 5,
+    "file": "/nix/store/imwsb25d173724pw8rwhymmk8vci0r78-source/pkgs/by-name/po/podman-desktop/package.nix",
+    "line": 155
+  },
+  "name": "podman-desktop-1.19.1",
+  "outputsToInstall": [
+    "out"
+  ],
+  "platforms": [
+    "x86_64-darwin",
+    "x86_64-linux",
+    "armv7l-linux",
+    "aarch64-linux",
+    "aarch64-darwin"
+  ],
+  "position": "/nix/store/imwsb25d173724pw8rwhymmk8vci0r78-source/pkgs/by-name/po/podman-desktop/package.nix:151",
+  "unfree": false,
+  "unsupported": false
+}
+```

@@ -1,17 +1,20 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] opentofu-ls: 0-unstable-2025-02-26 -> 0.0.2
-Date: Tue, 10 Jun 2025 15:23:33 +0000
-Message-ID: <415582.c2959700291@nixpkgs.nixlore.dev>
-In-Reply-To: <415582@nixpkgs.nixlore.dev>
-References: <415582@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] flyctl: 0.3.132 -> 0.3.140
+Date: Tue, 10 Jun 2025 15:24:36 +0000
+Message-ID: <415609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415582#issuecomment-2959700291
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415609
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Should I add info to top-level/aliases.nix after moving the package?
+Bot-based backport to `release-25.05`, triggered by a label in #415113.
 
-Yes, definitely.
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/415609
+base-commit: e27f9f086cc9496b68dac4d8866fc92cd97bfc7d

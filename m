@@ -1,17 +1,18 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "benaryorg" <benaryorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] renode: use buildDotnetModule
-Date: Mon, 09 Jun 2025 23:56:40 +0000
-Message-ID: <413997.c2957316192@nixpkgs.nixlore.dev>
-In-Reply-To: <413997@nixpkgs.nixlore.dev>
-References: <413997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/ssh-serve: wrapper for SSH ForceCommand
+Date: Tue, 10 Jun 2025 02:13:42 +0000
+Message-ID: <413627.c2957488056@nixpkgs.nixlore.dev>
+In-Reply-To: <413627@nixpkgs.nixlore.dev>
+References: <413627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413997#issuecomment-2957316192
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413627#issuecomment-2957488056
+X-GitHub-Login: benaryorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let's take this one step at a time. Nevertheless, the old version of the dependencies is a bit unwieldy, especially since I've encountered issues with GTK v2 before.
+Looking a lot better.
 
-I am not familiar with the problems you are experiencing, so it would be helpful to have a more detailed discussion about the issues you're facing so we can work on a solution together.
+Please note that in the future we could technically switch the *protocol* of the module to be a *listOf* the enum, since the wrapper would support multiple protocols, in case a user is shared for ssh and ssh-ng for whatever reason.
+Not contained here though since a) this might be backported and changing options would break that, and b) fixing the issue is higher prio than adding the functionality (especially since I haven't heard anyone ask for that functionality anyway).

@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fishPlugins.pure: 4.11.0 -> 4.11.2
-Date: Tue, 10 Jun 2025 02:34:13 +0000
-Message-ID: <408917.closed.1749522853@nixpkgs.nixlore.dev>
-In-Reply-To: <408917@nixpkgs.nixlore.dev>
-References: <408917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubernetes-helm: 3.17.3 -> 3.18.2
+Date: Tue, 10 Jun 2025 14:42:07 +0000
+Message-ID: <408841.c2959528986@nixpkgs.nixlore.dev>
+In-Reply-To: <408841@nixpkgs.nixlore.dev>
+References: <408841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408917
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408841#issuecomment-2959528986
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+So 3.18.2 should be good?

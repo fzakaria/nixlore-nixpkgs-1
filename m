@@ -1,15 +1,15 @@
-From: "chetgurevitch" <chetgurevitch@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/stage-1: always include util-linux mount
-Date: Tue, 10 Jun 2025 02:12:27 +0000
-Message-ID: <414391.c2957486257@nixpkgs.nixlore.dev>
-In-Reply-To: <414391@nixpkgs.nixlore.dev>
-References: <414391@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.dns:_10.0.0_=E2=86=92_10.1.0?=
+Date: Tue, 10 Jun 2025 05:01:20 +0000
+Message-ID: <414156.c2957684492@nixpkgs.nixlore.dev>
+In-Reply-To: <414156@nixpkgs.nixlore.dev>
+References: <414156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414391#issuecomment-2957486257
-X-GitHub-Login: chetgurevitch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414156#issuecomment-2957684492
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I had that thought too, both changes sound good to me but will double check the size to make sure.
+Is your comment (about `mirage-crypto-rng`) related to this PR? Which package fails to build? What is the error message?

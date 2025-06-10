@@ -1,28 +1,27 @@
 From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] {_cuda.extensions,pkgsCuda,pkgsForCudaArch}: init
-Date: Tue, 10 Jun 2025 11:24:31 +0000
-Message-ID: <406568.rc2137636984@nixpkgs.nixlore.dev>
-In-Reply-To: <406568.patch.d43affbd43c3@nixpkgs.nixlore.dev>
-References: <406568@nixpkgs.nixlore.dev> <406568.patch.d43affbd43c3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] tests.cuda.db: init
+Date: Tue, 10 Jun 2025 11:40:58 +0000
+Message-ID: <406740.rc2137663199@nixpkgs.nixlore.dev>
+In-Reply-To: <406740.rc2124370688@nixpkgs.nixlore.dev>
+References: <406740@nixpkgs.nixlore.dev> <406740.rc2124370688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406568#discussion_r2137636984
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406740#discussion_r2137663199
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/variants.nix b/pkgs/top-level/variants.nix
-> @@ -95,6 +95,26 @@ self: super: {
+> diff --git a/pkgs/development/cuda-modules/_cuda/db/columnar.nix b/pkgs/development/cuda-modules/_cuda/db/columnar.nix
+> @@ -0,0 +1,91 @@
 > [...]
-> +        rocmSupport = false;
-> +        # Not supported by architecture-specific feature sets, so disable for all.
-> +        # Users can choose to build for family-specific feature sets if they wish.
-> +        cudaForwardCompat = false;
-> +        cudaCapabilities = [ cudaCapabilityInfo.cudaCapability ];
-> +      };
-> +    };
-> +  }) self._cuda.bootstrapData.cudaCapabilityToInfo;
+> +          value = lib.genAttrs rowNames (n: column.${n} or default);
+> +        }
+> +      ) colNames
+> +    );
+> +
+> +  symmDiff = left: right: {
+> +    onlyLeft = lib.filterAttrs (name: _: !(lib.hasAttr name right)) left;
+> +    onlyRight = lib.filterAttrs (name: _: !(lib.hasAttr name left)) right;
 
-1. Why `bootstrapData` rather than the merged `db`?
-2. If we use the merged `db`, do we increase the top-level pkgs' eval cost?
+`removeAttrs` must be performing a list scan rather than a hash table lookup?

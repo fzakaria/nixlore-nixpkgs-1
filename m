@@ -1,19 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "rolfschr" <rolfschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] podofo: adopt, clean up version names, change default version, init 1.0, 0.10.4 -> 0.10.5, etc
-Date: Tue, 10 Jun 2025 14:48:33 +0000
-Message-ID: <412792.r2913924102@nixpkgs.nixlore.dev>
-In-Reply-To: <412792@nixpkgs.nixlore.dev>
-References: <412792@nixpkgs.nixlore.dev>
+Subject: Re: nixos/Virtualbox: rtldrNativeLoad: dlopen('libGL.so.1', RTLD_NOW | RTLD_LOCAL) failed: libGL.so.1: cannot open shared object file: No such file or directory
+Date: Tue, 10 Jun 2025 15:38:59 +0000
+Message-ID: <412657.c2959753914@nixpkgs.nixlore.dev>
+In-Reply-To: <412657@nixpkgs.nixlore.dev>
+References: <412657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412792#pullrequestreview-2913924102
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/412657#issuecomment-2959753914
+X-GitHub-Login: rolfschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-cie-middleware-linux is ok. I updated it a couple of days ago and the latest version has been tested with podofo 0.10.
-
-Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>
+I believe this is a duplicate of #382233

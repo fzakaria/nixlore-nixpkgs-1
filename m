@@ -1,26 +1,17 @@
-From: "DieracDelta" <DieracDelta@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bore-cli: 0.5.3 -> 0.6.0
-Date: Tue, 10 Jun 2025 01:41:01 +0000
-Message-ID: <415452.c2957450245@nixpkgs.nixlore.dev>
-In-Reply-To: <415452@nixpkgs.nixlore.dev>
-References: <415452@nixpkgs.nixlore.dev>
+Subject: Re: lib: new trivial builder that can compose packages and allow files?
+Date: Tue, 10 Jun 2025 01:44:43 +0000
+Message-ID: <415462.c2957454340@nixpkgs.nixlore.dev>
+In-Reply-To: <415462@nixpkgs.nixlore.dev>
+References: <415462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415452#issuecomment-2957450245
-X-GitHub-Login: DieracDelta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/415462#issuecomment-2957454340
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+I swear I have been at this for 30+ minutes before I filed this. (Every 1.5 years or so I go through this adventure.)
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 415452`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- bore-cli
+And of course, I found it - `linkFarmFromDrvs` which of course is available to me.

@@ -1,15 +1,15 @@
 From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] syft: 1.26.1 -> 1.27.0
-Date: Tue, 10 Jun 2025 12:51:05 +0000
-Message-ID: <415454.merged.1749559865@nixpkgs.nixlore.dev>
+Date: Tue, 10 Jun 2025 12:51:06 +0000
+Message-ID: <415454.c2959082741@nixpkgs.nixlore.dev>
 In-Reply-To: <415454@nixpkgs.nixlore.dev>
 References: <415454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415454
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415454#issuecomment-2959082741
 X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 927e8b362c928c2e425b393fef6c60915c4ca8dc.
+Merge completed (#306934)

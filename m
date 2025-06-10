@@ -1,52 +1,101 @@
-From: "lf-" <lf-@users.noreply.github.com>
+From: "Jade Lovelace" <jadel@mercury.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ci/eval: accept `nix` directly
-Date: Tue, 10 Jun 2025 19:23:33 +0000
-Message-ID: <415662@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ci/eval: accept `nix` directly
+Date: Tue, 10 Jun 2025 19:23:34 +0000
+Message-ID: <415662.patch.332bc64369e7@nixpkgs.nixlore.dev>
+In-Reply-To: <415662@nixpkgs.nixlore.dev>
+References: <415662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415662
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415662/commits/332bc64369e71fd6e65cf6cb7ae8d08f65b712da
 X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previously we were taking nixVersions and this made external use from the Lix repo's CI annoying.
+Previously we were taking nixVersions and this made external use from
+the Lix repo's CI annoying.
 
-We should probably also test other nix versions than stable (i.e. also latest and Lix), but this involves writing GitHub Actions about it and maybe not running it on every single PR. Future work.
-
-This also calls recurseIntoAttrs on the result so that you *could* build all of them at once, but that's not super critical.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+We should probably also test other nix versions than stable (i.e. also
+latest and Lix), but this involves writing GitHub Actions about it and
+maybe not running it on every single PR. Future work.
 ---
+ ci/default.nix              |  8 +++++++-
+ ci/eval/default.nix         | 16 +++++++++++-----
+ lib/tests/test-with-nix.nix |  3 ++-
+ 3 files changed, 20 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/415662
-base-commit: 8bd125d674b452a07f7dc830c33d5a800ffe5e3b
+diff --git a/ci/default.nix b/ci/default.nix
+index ec35121bb24b..cddea6453606 100644
+--- a/ci/default.nix
++++ b/ci/default.nix
+@@ -76,7 +76,13 @@ in
+   inherit pkgs fmt;
+   requestReviews = pkgs.callPackage ./request-reviews { };
+   codeownersValidator = pkgs.callPackage ./codeowners-validator { };
+-  eval = pkgs.callPackage ./eval { };
++
++  # FIXME(lf-): it might be useful to test other Nix implementations
++  # (nixVersions.stable and Lix) here somehow at some point to ensure we don't
++  # have eval divergence.
++  eval = pkgs.callPackage ./eval {
++    nix = pkgs.nixVersions.latest;
++  };
+ 
+   # CI jobs
+   lib-tests = import ../lib/tests/release.nix { inherit pkgs; };
+diff --git a/ci/eval/default.nix b/ci/eval/default.nix
+index cbb77bc89bd3..efe216c98f5c 100644
+--- a/ci/eval/default.nix
++++ b/ci/eval/default.nix
+@@ -1,15 +1,23 @@
++# Evaluates all the accessible paths in nixpkgs.
++# *This only builds on Linux* since it requires the Linux sandbox isolation to
++# be able to write in various places while evaluating inside the sandbox.
++#
++# This file is used by nixpkgs CI (see .github/workflows/eval.yml) as well as
++# being used directly as an entry point in Lix's CI (in `flake.nix` in the Lix
++# repo).
++#
++# If you know you are doing a breaking API change, please ping the nixpkgs CI
++# maintainers and the Lix maintainers (`nix eval -f . lib.teams.lix`).
+ {
+   callPackage,
+   lib,
+   runCommand,
+   writeShellScript,
+-  writeText,
+   symlinkJoin,
+   time,
+   procps,
+-  nixVersions,
++  nix,
+   jq,
+-  python3,
+ }:
+ 
+ let
+@@ -31,8 +39,6 @@ let
+       );
+     };
+ 
+-  nix = nixVersions.latest;
+-
+   supportedSystems = builtins.fromJSON (builtins.readFile ../supportedSystems.json);
+ 
+   attrpathsSuperset =
+diff --git a/lib/tests/test-with-nix.nix b/lib/tests/test-with-nix.nix
+index 4f9aa53f83dd..d9089902a0a3 100644
+--- a/lib/tests/test-with-nix.nix
++++ b/lib/tests/test-with-nix.nix
+@@ -3,9 +3,10 @@
+ 
+   IMPORTANT:
+   This is used by the github.com/NixOS/nix CI.
++  This is used by Lix's CI (see flake.nix in the Lix repo).
+ 
+   Try not to change the interface of this file, or if you need to, ping the
+-  Nix maintainers for help. Thank you!
++  Nix AND Lix maintainers (`nix eval -f . lib.teams.lix`) for help. Thank you!
+ */
+ {
+   pkgs,

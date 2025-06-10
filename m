@@ -1,16 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sway-unwrapped: 1.10.1 -> 1.11
-Date: Tue, 10 Jun 2025 20:19:03 +0000
-Message-ID: <415154.c2960483374@nixpkgs.nixlore.dev>
-In-Reply-To: <415154@nixpkgs.nixlore.dev>
-References: <415154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] workflows/labels: manage approval labels
+Date: Tue, 10 Jun 2025 20:27:20 +0000
+Message-ID: <415259.rc2138714415@nixpkgs.nixlore.dev>
+In-Reply-To: <415259.rc2137865434@nixpkgs.nixlore.dev>
+References: <415259@nixpkgs.nixlore.dev> <415259.rc2137865434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415154#issuecomment-2960483374
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415259#discussion_r2138714415
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Huh, `nixosTests.sway` fails only on aarch64, blocking `nixos-unstable`, 5/5 attempts failed:
-https://hydra.nixos.org/build/299929144#tabs-buildsteps
+> diff --git a/.github/workflows/dismissed-review.yml b/.github/workflows/dismissed-review.yml
+> @@ -0,0 +1,55 @@
+> [...]
+> +            // PRs from forks don't have any PRs associated by default.
+> +            // Thus, we request the PR number with an API call *to* the fork's repo.
+> +            const { head_repository, head_sha } = context.payload.workflow_run
+> +            const pull_number = (await github.rest.repos.listPullRequestsAssociatedWithCommit({
+> +              owner: head_repository.owner.login,
+> +              repo: head_repository.name,
+> +              commit_sha: head_sha
+> +            })).data[0].number
+
+I so appreciate your care and attention in this and other matters, Wolfgang.

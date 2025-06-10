@@ -1,27 +1,27 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] base16-schemes: modernize, unstable-2025-04-18 -> 0-unstable-2025-06-04
-Date: Tue, 10 Jun 2025 22:17:33 +0000
-Message-ID: <414822.rc2138854153@nixpkgs.nixlore.dev>
-In-Reply-To: <414822.rc2135339704@nixpkgs.nixlore.dev>
-References: <414822@nixpkgs.nixlore.dev> <414822.rc2135339704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.firedrake: 2025.4.0.post0 -> 2025.4.1
+Date: Tue, 10 Jun 2025 22:25:03 +0000
+Message-ID: <414600.rc2138862266@nixpkgs.nixlore.dev>
+In-Reply-To: <414600.patch.31afb7c705cd@nixpkgs.nixlore.dev>
+References: <414600@nixpkgs.nixlore.dev> <414600.patch.31afb7c705cd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414822#discussion_r2138854153
-X-GitHub-Login: 0xda157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414600#discussion_r2138862266
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ba/base16-schemes/package.nix b/pkgs/by-name/ba/base16-schemes/package.nix
-> @@ -24,10 +23,10 @@ stdenv.mkDerivation (finalAttrs: {
+> diff --git a/pkgs/development/python-modules/firedrake/default.nix b/pkgs/development/python-modules/firedrake/default.nix
+> @@ -57,32 +57,21 @@ let
 > [...]
->  
-> -  meta = with lib; {
-> +  meta = {
->      description = "All the color schemes for use in base16 packages";
-> -    homepage = finalAttrs.src.meta.homepage;
-> -    maintainers = [ maintainers.DamienCassou ];
-> -    license = licenses.mit;
-> +    homepage = "https://github.com/tinted-theming/schemes";
+> -      # relax build-dependency petsc4py
+>        substituteInPlace pyproject.toml --replace-fail \
+> -        "petsc4py==3.23.0" "petsc4py"
+> -
+> -      # These scripts are used by official source distribution only,
+> -      # and do not make sense in our binary distribution.
+> -      sed -i '/firedrake-\(check\|status\|run-split-tests\)/d' pyproject.toml
+> +        "petsc4py==3.23.3" "petsc4py"
 
-because if src is overridden to something without a homepage `finalAttrs.src.meta.homepage` will cause an error, similar to https://github.com/NixOS/nixpkgs/issues/367739.
+Can we use `pythonRelaxDeps`?

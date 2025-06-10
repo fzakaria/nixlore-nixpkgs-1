@@ -1,27 +1,25 @@
-From: "honnip" <honnip@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gnomeExtensions: auto-update
-Date: Tue, 10 Jun 2025 03:57:15 +0000
-Message-ID: <414907.c2957605090@nixpkgs.nixlore.dev>
-In-Reply-To: <414907@nixpkgs.nixlore.dev>
-References: <414907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages.bitwuzla-cxx: 0.6.1 -> 0.8.0
+Date: Tue, 10 Jun 2025 05:00:22 +0000
+Message-ID: <414671.rc2136912549@nixpkgs.nixlore.dev>
+In-Reply-To: <414671.patch.a98453f8f3b8@nixpkgs.nixlore.dev>
+References: <414671@nixpkgs.nixlore.dev> <414671.patch.a98453f8f3b8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414907#issuecomment-2957605090
-X-GitHub-Login: honnip
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414671#discussion_r2136912549
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/ocaml-modules/bitwuzla-cxx/default.nix b/pkgs/development/ocaml-modules/bitwuzla-cxx/default.nix
+> @@ -5,25 +5,26 @@
+>    zarith,
+>  }:
+>  
+> -let
+> -  version = "0.6.1";
+> -in
+> -
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 414907 --package nixosTests.gnome-extensions`
-Commit: `05cee1557a67c44cb14c603b823997ce26ec2868`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 test built:
-
-- nixosTests.gnome-extensions
+Why did you change this? If you leave it out, there will be no need to make the argument to `buildDunePackage` recursive.

@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] incus: 6.11.0 -> 6.0.4
-Date: Mon, 09 Jun 2025 16:27:54 +0000
-Message-ID: <396936.closed.1749486474@nixpkgs.nixlore.dev>
-In-Reply-To: <396936@nixpkgs.nixlore.dev>
-References: <396936@nixpkgs.nixlore.dev>
+Subject: Re: kcc: kcc fails to launch
+Date: Tue, 10 Jun 2025 14:30:12 +0000
+Message-ID: <396679.closed.1749565812@nixpkgs.nixlore.dev>
+In-Reply-To: <396679@nixpkgs.nixlore.dev>
+References: <396679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396936
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/396679
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.

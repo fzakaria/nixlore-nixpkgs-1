@@ -1,15 +1,28 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] ungoogled-chromium: 137.0.7151.68-1 -> 137.0.7151.103-1
-Date: Wed, 11 Jun 2025 22:07:00 +0000
-Message-ID: <415979.merged.1749679620@nixpkgs.nixlore.dev>
-In-Reply-To: <415979@nixpkgs.nixlore.dev>
-References: <415979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scrcpy: 3.2 -> 3.3
+Date: Wed, 11 Jun 2025 22:07:16 +0000
+Message-ID: <415976.c2964415185@nixpkgs.nixlore.dev>
+In-Reply-To: <415976@nixpkgs.nixlore.dev>
+References: <415976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415979
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415976#issuecomment-2964415185
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 2b505af6b714165c3306cdfbe3773b62d2063dc2.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 415976`
+Commit: `d5aa8122088fb1658a2bb0976f0cd3fb391d354d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- qtscrcpy
+- scrcpy

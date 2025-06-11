@@ -1,15 +1,29 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.zha: 0.0.57 -> 0.0.58
-Date: Wed, 11 Jun 2025 19:28:53 +0000
-Message-ID: <405928.closed.1749670133@nixpkgs.nixlore.dev>
-In-Reply-To: <405928@nixpkgs.nixlore.dev>
-References: <405928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libtorrent: 0.15.1 -> 0.15.4
+Date: Wed, 11 Jun 2025 19:42:11 +0000
+Message-ID: <406051.c2963956196@nixpkgs.nixlore.dev>
+In-Reply-To: <406051@nixpkgs.nixlore.dev>
+References: <406051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405928
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406051#issuecomment-2963956196
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 406051`
+Commit: `51bbeedb286888b103a0604a1c2bcb4c797dd61f`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- libtorrent
+- rtorrent
+- rtorrent.man

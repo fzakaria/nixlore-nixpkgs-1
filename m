@@ -1,47 +1,52 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/53] python313Packages.deebot-client: 13.2.1 -> 13.3.0
-Date: Wed, 11 Jun 2025 19:39:12 +0000
-Message-ID: <415930.patch.f1e80d2c8d22@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/53] python3Packages.env-canada: 0.10.2 -> 0.11.2
+Date: Wed, 11 Jun 2025 19:39:13 +0000
+Message-ID: <415930.patch.2e3768e4e801@nixpkgs.nixlore.dev>
 In-Reply-To: <415930@nixpkgs.nixlore.dev>
 References: <415930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415930/commits/f1e80d2c8d225d12fd4c0921c5ad36b57cf5dd88
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415930/commits/2e3768e4e8011ede5f0195032297eb5d70b358ea
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/DeebotUniverse/client.py/releases/tag/13.3.0
+https://github.com/michaeldavie/env_canada/blob/v0.11.2/CHANGELOG.md
 ---
- pkgs/development/python-modules/deebot-client/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/env-canada/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/deebot-client/default.nix b/pkgs/development/python-modules/deebot-client/default.nix
-index 1c0af2da2344..4b7d0bc16279 100644
---- a/pkgs/development/python-modules/deebot-client/default.nix
-+++ b/pkgs/development/python-modules/deebot-client/default.nix
+diff --git a/pkgs/development/python-modules/env-canada/default.nix b/pkgs/development/python-modules/env-canada/default.nix
+index 44a21d7c5882..a6122b3c86d7 100644
+--- a/pkgs/development/python-modules/env-canada/default.nix
++++ b/pkgs/development/python-modules/env-canada/default.nix
 @@ -20,7 +20,7 @@
  
  buildPythonPackage rec {
-   pname = "deebot-client";
--  version = "13.2.1";
-+  version = "13.3.0";
+   pname = "env-canada";
+-  version = "0.10.2";
++  version = "0.11.2";
    pyproject = true;
  
-   disabled = pythonOlder "3.13";
-@@ -29,12 +29,12 @@ buildPythonPackage rec {
-     owner = "DeebotUniverse";
-     repo = "client.py";
-     tag = version;
--    hash = "sha256-6R9ihxe63YMVgVk+5R9pDNT3a/c9lK28wNleVb5NcRA=";
-+    hash = "sha256-dnh+3/viaaxlx3H0ceDH1N72kC1HBC7Szz+Gb6ryUJM=";
+   disabled = pythonOlder "3.11";
+@@ -28,8 +28,8 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "michaeldavie";
+     repo = "env_canada";
+-    tag = version;
+-    hash = "sha256-OguS5oRo7wNQUvT33k6+Sg8GE4GipFo84F/13TADUpw=";
++    tag = "v${version}";
++    hash = "sha256-r0a2bMgWY6dH88aOJoNpmcSyQi207XDI3Ehu37kU9hY=";
    };
  
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit pname version src;
--    hash = "sha256-GNqoP/Zz5xHl2cLz7AqRKXsfLXgdLbgXSK8EdBWtOAU=";
-+    hash = "sha256-v8FtW1gPoPfOpcxUrM7g0LKR8k0VPR13hsHCPT8uLzs=";
-   };
+   build-system = [ setuptools ];
+@@ -64,6 +64,8 @@ buildPythonPackage rec {
+     "test_get_ec_sites"
+     "test_ecradar"
+     "test_historical_number_values"
++    "test_basemap_caching_behavior"
++    "test_layer_image_caching"
+   ];
  
-   pythonRelaxDeps = [
+   pythonImportsCheck = [ "env_canada" ];

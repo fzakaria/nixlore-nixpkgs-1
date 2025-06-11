@@ -1,23 +1,15 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ouch: disable unrar by default
-Date: Wed, 11 Jun 2025 10:50:32 +0000
-Message-ID: <415776.rc2139821277@nixpkgs.nixlore.dev>
-In-Reply-To: <415776.rc2139820499@nixpkgs.nixlore.dev>
-References: <415776@nixpkgs.nixlore.dev> <415776.rc2139820499@nixpkgs.nixlore.dev>
+Date: Wed, 11 Jun 2025 10:50:45 +0000
+Message-ID: <415776.c2962203647@nixpkgs.nixlore.dev>
+In-Reply-To: <415776@nixpkgs.nixlore.dev>
+References: <415776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415776#discussion_r2139821277
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415776#issuecomment-2962203647
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ou/ouch/package.nix b/pkgs/by-name/ou/ouch/package.nix
-> @@ -57,7 +71,7 @@ rustPlatform.buildRustPackage rec {
->      description = "Command-line utility for easily compressing and decompressing files and directories";
->      homepage = "https://github.com/ouch-org/ouch";
->      changelog = "https://github.com/ouch-org/ouch/blob/${version}/CHANGELOG.md";
-> -    license = lib.licenses.mit;
-> +    license = with lib.licenses; [ mit ] ++ lib.optionals enableUnfree [ unfree ];
-
-Same with https://search.nixos.org/packages?channel=25.05&show=unrar&from=0&size=50&sort=relevance&type=packages&query=unrar
+The unrar code is vendored in https://github.com/muja/unrar.rs/tree/0628d12b4f2f79d80e6c6c0707ce611e8952b052/unrar_sys/vendor/unrar

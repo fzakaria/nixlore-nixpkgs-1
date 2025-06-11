@@ -1,15 +1,15 @@
-From: "scriptod911" <scriptod911@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] freedownloadmanager: init at 6.26.1.6177
-Date: Tue, 10 Jun 2025 06:20:09 +0000
-Message-ID: <396271.c2957815854@nixpkgs.nixlore.dev>
-In-Reply-To: <396271@nixpkgs.nixlore.dev>
-References: <396271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nvidia-optimus: blacklist "nvidia_uvm"
+Date: Wed, 11 Jun 2025 20:10:49 +0000
+Message-ID: <396074.c2964019509@nixpkgs.nixlore.dev>
+In-Reply-To: <396074@nixpkgs.nixlore.dev>
+References: <396074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396271#issuecomment-2957815854
-X-GitHub-Login: scriptod911
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396074#issuecomment-2964019509
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, I'm going to have to wait a little bit before making changes since I'm having ... problems with my computer.
+https://github.com/NixOS/nixpkgs/pull/396074/commits/3e30d625e651fb9ca849b2acd7cf33d47576a5df doesn't strike me as tested, does this actually work?

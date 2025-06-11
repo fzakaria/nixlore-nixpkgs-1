@@ -1,27 +1,15 @@
-From: "hatch01" <hatch01@users.noreply.github.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fmodstudio: init at 2.03.07
-Date: Wed, 11 Jun 2025 18:33:03 +0000
-Message-ID: <413330.rc2140830480@nixpkgs.nixlore.dev>
-In-Reply-To: <413330.rc2139985739@nixpkgs.nixlore.dev>
-References: <413330@nixpkgs.nixlore.dev> <413330.rc2139985739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rsyncy: init at 0.2.0
+Date: Wed, 11 Jun 2025 19:50:59 +0000
+Message-ID: <413161.c2963974620@nixpkgs.nixlore.dev>
+In-Reply-To: <413161@nixpkgs.nixlore.dev>
+References: <413161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413330#discussion_r2140830480
-X-GitHub-Login: hatch01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413161#issuecomment-2963974620
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fm/fmodstudio/package.nix b/pkgs/by-name/fm/fmodstudio/package.nix
-> @@ -0,0 +1,179 @@
-> [...]
-> +}:
-> +
-> +let
-> +  pname = "fmodstudio";
-> +  version = "2.03.07";
-> +  hash = "sha256-ekYMEzbkfvW23OT1H6zKvSQsgKebKhhvu4kTGsZDfF4=";
-> +
-> +  fetchFmodWithLogin =
-
-I added a parameter to be able to use what we prefer.
+Drafted since upstream switched to a go implementation

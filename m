@@ -1,28 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "kimburgess" <kimburgess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] timeliner: init at 0-unstable-2024-08-05
-Date: Wed, 11 Jun 2025 12:06:40 +0000
-Message-ID: <412417.rc2139964844@nixpkgs.nixlore.dev>
-In-Reply-To: <412417.rc2117525736@nixpkgs.nixlore.dev>
-References: <412417@nixpkgs.nixlore.dev> <412417.rc2117525736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] helix: refactor, use nixpkgs tree-sitter grammars
+Date: Wed, 11 Jun 2025 12:47:32 +0000
+Message-ID: <412169.c2962556477@nixpkgs.nixlore.dev>
+In-Reply-To: <412169@nixpkgs.nixlore.dev>
+References: <412169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412417#discussion_r2139964844
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412169#issuecomment-2962556477
+X-GitHub-Login: kimburgess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ti/timeliner/package.nix b/pkgs/by-name/ti/timeliner/package.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +  fetchFromGitHub,
-> +  buildGoModule,
-> +}:
-> +
-> +buildGoModule {
-> +  pname = "timeliner";
-> +  version = "1.0.0";
-> +  goVersion = "1.20";
+I don't think this will be as simple as you hope. The queries in grammar sources do not universally apply.
 
-```suggestion
-```
+Parsers are generalised, but users of these require queries specific to their use case. This [includes Helix](https://github.com/helix-editor/helix/issues/3019#issuecomment-1179566075). There may be some happy overlap, but the approach may need to more explicitly pair parser (hopefully from existing nixpkgs definitions) and queries for the way Helix uses them.

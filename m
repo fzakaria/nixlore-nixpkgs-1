@@ -1,46 +1,69 @@
-From: "bogdan0x17" <bogdan0x17@users.noreply.github.com>
+From: "Bogdan V" <192880462+bogdan0x17@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linuxPackages.yt6801: fix build on kernel 6.15
-Date: Wed, 11 Jun 2025 18:37:17 +0000
-Message-ID: <415915@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yt6801: fix build on kernel 6.15
+Date: Wed, 11 Jun 2025 18:37:18 +0000
+Message-ID: <415915.patch.29102ba3bf7a@nixpkgs.nixlore.dev>
+In-Reply-To: <415915@nixpkgs.nixlore.dev>
+References: <415915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415915
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415915/commits/29102ba3bf7a23cafdab4f8534811f86d8a57296
 X-GitHub-Login: bogdan0x17
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/os-specific/linux/yt6801/default.nix     |  4 +++
+ .../linux/yt6801/kernel_6.15_fix.patch        | 28 +++++++++++++++++++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/yt6801/kernel_6.15_fix.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/415915
-base-commit: d022a1e7bc8809416b4d97eb8cb2be98f365d46e
+diff --git a/pkgs/os-specific/linux/yt6801/default.nix b/pkgs/os-specific/linux/yt6801/default.nix
+index 781c81a7d2ce..465d43b17486 100644
+--- a/pkgs/os-specific/linux/yt6801/default.nix
++++ b/pkgs/os-specific/linux/yt6801/default.nix
+@@ -28,6 +28,10 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   nativeBuildInputs = kernel.moduleBuildDependencies ++ [ kmod ];
+ 
++  patches = lib.optionals (lib.versionAtLeast kernel.version "6.15") [
++    ./kernel_6.15_fix.patch
++  ];
++
+   postPatch = ''
+     substituteInPlace src/Makefile \
+       --replace-fail "sudo ls -l" "ls -l" \
+diff --git a/pkgs/os-specific/linux/yt6801/kernel_6.15_fix.patch b/pkgs/os-specific/linux/yt6801/kernel_6.15_fix.patch
+new file mode 100644
+index 000000000000..1c3d1499f727
+--- /dev/null
++++ b/pkgs/os-specific/linux/yt6801/kernel_6.15_fix.patch
+@@ -0,0 +1,28 @@
++diff --git a/src/fuxi-gmac-net.c b/src/fuxi-gmac-net.c
++index d5baa9c..1667cc9 100755
++--- a/src/fuxi-gmac-net.c
+++++ b/src/fuxi-gmac-net.c
++@@ -870,9 +870,9 @@ static void fxgmac_stop_timers(struct fxgmac_pdata *pdata)
++             if (!channel->tx_ring)
++                 break;
++ 
++-            del_timer_sync(&channel->tx_timer);
+++            timer_delete_sync(&channel->tx_timer);
++ #if FXGMAC_TX_HANG_TIMER_ENABLED
++-            del_timer_sync(&channel->tx_hang_timer);
+++            timer_delete_sync(&channel->tx_hang_timer);
++             channel->tx_hang_timer_active = 0;
++ #endif
++         }
++diff --git a/src/fuxi-gmac-phy.c b/src/fuxi-gmac-phy.c
++index b2e9455..8123d41 100755
++--- a/src/fuxi-gmac-phy.c
+++++ b/src/fuxi-gmac-phy.c
++@@ -368,6 +368,6 @@ int fxgmac_phy_timer_init(struct fxgmac_pdata *pdata)
++ 
++ void fxgmac_phy_timer_destroy(struct fxgmac_pdata *pdata)
++ {
++-    del_timer_sync(&pdata->expansion.phy_poll_tm);
+++    timer_delete_sync(&pdata->expansion.phy_poll_tm);
++     DPRINTK("fxgmac_phy_timer removed\n");
++ }

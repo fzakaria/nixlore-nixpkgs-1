@@ -1,27 +1,26 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tlsrpt-reporter: init at 0.5.0
-Date: Wed, 11 Jun 2025 14:15:44 +0000
-Message-ID: <415483.rc2140314376@nixpkgs.nixlore.dev>
-In-Reply-To: <415483.rc2140002006@nixpkgs.nixlore.dev>
-References: <415483@nixpkgs.nixlore.dev> <415483.rc2140002006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lkl: fix loongarch64-linux build
+Date: Wed, 11 Jun 2025 14:28:32 +0000
+Message-ID: <415486.rc2140355119@nixpkgs.nixlore.dev>
+In-Reply-To: <415486@nixpkgs.nixlore.dev>
+References: <415486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415483#discussion_r2140314376
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415486#discussion_r2140355119
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tl/tlsrpt-reporter/package.nix b/pkgs/by-name/tl/tlsrpt-reporter/package.nix
-> @@ -0,0 +1,61 @@
-> [...]
-> +  ];
-> +
-> +  pythonImportsCheck = [
-> +    "tlsrpt_reporter"
-> +  ];
-> +
-> +  meta = {
-> +    description = "An application suite to receive TLSRPT datagrams and to generate and deliver TLSRPT reports";
+> diff --git a/pkgs/applications/virtualization/lkl/default.nix b/pkgs/applications/virtualization/lkl/default.nix
+> @@ -96,6 +96,12 @@ stdenv.mkDerivation {
+>    # symbol lookup error: liblkl-hijack.so: undefined symbol: __aarch64_ldadd4_sync
+>    env.NIX_CFLAGS_LINK = "-lgcc_s";
+>  
+> +  # Fixes the following error when linking on loongarch64-linux:
+> +  # ld: tools/lkl/liblkl.a(lkl.o): relocation R_LARCH_PCREL20_S2 overflow 0x200090
+> +  # ld: recompile with 'gcc -mno-relax' or 'as -mno-relax' or 'ld --no-relax'
+> +  # ld: final link failed: bad value
+> +  env.NIX_LDFLAGS = lib.optionalString stdenv.hostPlatform.isLoongArch64 "--no-relax";
 
-Yeah, I am aware, this is nix-init. :shrug:
+Not sure about this, is it still related to mcmodel?

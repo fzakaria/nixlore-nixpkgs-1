@@ -1,28 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] brave: fix paths in secondary .desktop file
-Date: Wed, 11 Jun 2025 02:47:31 +0000
-Message-ID: <415715.rc2139086592@nixpkgs.nixlore.dev>
-In-Reply-To: <415715.patch.096771ab625f@nixpkgs.nixlore.dev>
-References: <415715@nixpkgs.nixlore.dev> <415715.patch.096771ab625f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] python3Packages.django_5_1: 5.1.10 -> 5.1.11
+Date: Wed, 11 Jun 2025 02:52:48 +0000
+Message-ID: <415746.merged.1749610368@nixpkgs.nixlore.dev>
+In-Reply-To: <415746@nixpkgs.nixlore.dev>
+References: <415746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415715#discussion_r2139086592
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415746
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/br/brave/make-brave.nix b/pkgs/by-name/br/brave/make-brave.nix
-> @@ -219,6 +219,8 @@ stdenv.mkDerivation {
->        # Fix paths
->        substituteInPlace $out/share/applications/brave-browser.desktop \
->            --replace /usr/bin/brave-browser-stable $out/bin/brave
-> +      substituteInPlace $out/share/applications/com.brave.Browser.desktop \
-> +          --replace /usr/bin/brave-browser-stable $out/bin/brave
-
-```suggestion
-      substituteInPlace $out/share/applications/{brave-browser,com.brave.Browser}.desktop \
-          --replace /usr/bin/brave-browser-stable $out/bin/brave
-```
-
-Also please change these to `--replace-fail` while you are at it. `--replace` is deprecated.
+Merged into release-25.05 as 994f4a8d0443ba9361fc6f6ae698f447d0cd775b.

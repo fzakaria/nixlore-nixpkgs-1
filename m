@@ -1,17 +1,34 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "DieracDelta" <DieracDelta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "[Backport staging-25.05] libtpms: 0.10.0 -> 0.10.1"
-Date: Wed, 11 Jun 2025 17:13:27 +0000
-Message-ID: <415900.r2918073355@nixpkgs.nixlore.dev>
-In-Reply-To: <415900@nixpkgs.nixlore.dev>
-References: <415900@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_flashmq:_1.21.1_=E2=86=92_1.22.0?=
+Date: Wed, 11 Jun 2025 17:14:42 +0000
+Message-ID: <415862.c2963592101@nixpkgs.nixlore.dev>
+In-Reply-To: <415862@nixpkgs.nixlore.dev>
+References: <415862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415900#pullrequestreview-2918073355
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415862#issuecomment-2963592101
+X-GitHub-Login: DieracDelta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please include the reasons for the revert in the commit message.  (Can do it with squash & merge on GitHub.)
+## `nixpkgs-review` result
 
-Would be nice to get have the security fixes patched once this is merged.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 415862`
+Commit: `38ed1cabbb41dd771a4c311661939160b5bbbc1b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- flashmq
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- flashmq

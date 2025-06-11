@@ -1,15 +1,17 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: prusa-slicer: Blank plater view with OpenGL error 1286
-Date: Wed, 11 Jun 2025 07:30:03 +0000
-Message-ID: <415703.c2961551258@nixpkgs.nixlore.dev>
-In-Reply-To: <415703@nixpkgs.nixlore.dev>
-References: <415703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.islpy: 2025.2 -> 2025.2.2
+Date: Wed, 11 Jun 2025 07:32:26 +0000
+Message-ID: <415676.r2915979056@nixpkgs.nixlore.dev>
+In-Reply-To: <415676@nixpkgs.nixlore.dev>
+References: <415676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/415703#issuecomment-2961551258
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415676#pullrequestreview-2915979056
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-AH hold on that patch doesn't apply cleanly... Okay will need some work. Investigating.
+Approved.
+
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>

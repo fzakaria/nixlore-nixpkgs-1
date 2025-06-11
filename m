@@ -1,92 +1,81 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/53] python3Packages.pysignalr: init at 1.3.0
-Date: Wed, 11 Jun 2025 19:39:38 +0000
-Message-ID: <415930.patch.3a80aea1328b@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/53] python3Packages.pysmarlaapi: init at 0.8.2
+Date: Wed, 11 Jun 2025 19:39:39 +0000
+Message-ID: <415930.patch.22baf4d2c5e0@nixpkgs.nixlore.dev>
 In-Reply-To: <415930@nixpkgs.nixlore.dev>
 References: <415930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415930/commits/3a80aea1328b74b9b053b6c172a047999eee343e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415930/commits/22baf4d2c5e01a870b84a30ae6c4c7def699fb1c
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pysignalr/default.nix      | 53 +++++++++++++++++++
+ .../python-modules/pysmarlaapi/default.nix    | 42 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 55 insertions(+)
- create mode 100644 pkgs/development/python-modules/pysignalr/default.nix
+ 2 files changed, 44 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pysmarlaapi/default.nix
 
-diff --git a/pkgs/development/python-modules/pysignalr/default.nix b/pkgs/development/python-modules/pysignalr/default.nix
+diff --git a/pkgs/development/python-modules/pysmarlaapi/default.nix b/pkgs/development/python-modules/pysmarlaapi/default.nix
 new file mode 100644
-index 000000000000..1dd2ec3e5912
+index 000000000000..560c0bccdac4
 --- /dev/null
-+++ b/pkgs/development/python-modules/pysignalr/default.nix
-@@ -0,0 +1,53 @@
++++ b/pkgs/development/python-modules/pysmarlaapi/default.nix
+@@ -0,0 +1,42 @@
 +{
 +  aiohttp,
 +  buildPythonPackage,
-+  docker,
 +  fetchFromGitHub,
++  flit-core,
++  jsonpickle,
 +  lib,
-+  msgpack,
-+  orjson,
-+  poetry-core,
-+  pytest-asyncio,
-+  pytestCheckHook,
-+  requests,
-+  websockets,
++  pysignalr,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pysignalr";
-+  version = "1.3.0";
++  pname = "pysmarlaapi";
++  version = "0.8.2";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "baking-bad";
-+    repo = "pysignalr";
++    owner = "Explicatis-GmbH";
++    repo = "pysmarlaapi";
 +    tag = version;
-+    hash = "sha256-3VZuS5q4b85Kuk2B00AeVpLGO232GN8tlfu6UaGmzjE=";
++    hash = "sha256-R+LoMXd+8I16ARgEz5us6VSRa64Ov4VKZ4KysTApk7c=";
 +  };
 +
-+  build-system = [ poetry-core ];
++  build-system = [ flit-core ];
++
++  pythonRelaxDeps = true;
 +
 +  dependencies = [
 +    aiohttp
-+    msgpack
-+    orjson
-+    websockets
++    jsonpickle
++    pysignalr
 +  ];
 +
-+  pythonImportsCheck = [ "pysignalr" ];
-+
-+  nativeCheckInputs = [
-+    docker
-+    pytest-asyncio
-+    pytestCheckHook
-+    requests
-+  ];
++  pythonImportsCheck = [ "pysmarlaapi" ];
 +
 +  meta = {
-+    changelog = "https://github.com/baking-bad/pysignalr/blob/${src.tag}/CHANGELOG.md";
-+    description = "Modern, reliable and async-ready client for SignalR protocol";
-+    homepage = "https://github.com/baking-bad/pysignalr";
-+    license = lib.licenses.mit;
++    changelog = "https://github.com/Explicatis-GmbH/pysmarlaapi/releases/tag/${src.tag}";
++    description = "Swing2Sleep Smarla API";
++    homepage = "https://github.com/Explicatis-GmbH/pysmarlaapi";
++    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ dotlambda ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 14cb710f929a..8291d2b76d67 100644
+index 8291d2b76d67..e6f91e2c07aa 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -13638,6 +13638,8 @@ self: super: with self; {
+@@ -13662,6 +13662,8 @@ self: super: with self; {
  
-   pysignalclirestapi = callPackage ../development/python-modules/pysignalclirestapi { };
+   pysmappee = callPackage ../development/python-modules/pysmappee { };
  
-+  pysignalr = callPackage ../development/python-modules/pysignalr { };
++  pysmarlaapi = callPackage ../development/python-modules/pysmarlaapi { };
 +
-   pysigset = callPackage ../development/python-modules/pysigset { };
+   pysmart = callPackage ../development/python-modules/pysmart { };
  
-   pysilero-vad = callPackage ../development/python-modules/pysilero-vad { };
+   pysmartapp = callPackage ../development/python-modules/pysmartapp { };

@@ -1,48 +1,20 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.trailblazer-nvim: init at 2025-02-04
-Date: Wed, 11 Jun 2025 13:54:06 +0000
-Message-ID: <415863.c2962880446@nixpkgs.nixlore.dev>
-In-Reply-To: <415863@nixpkgs.nixlore.dev>
-References: <415863@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.05] python3Packages.libknot: 3.4.6 -> 3.4.7
+Date: Wed, 11 Jun 2025 13:54:08 +0000
+Message-ID: <415864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415863#issuecomment-2962880446
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415864
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.05`, triggered by a label in #415764.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 415863 --package vimPlugins.trailblazer-nvim`
-Commit: `584cdc1dc304c0a5c3fd622106f783d8364285b0`
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- vimPlugins.trailblazer-nvim
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- vimPlugins.trailblazer-nvim
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- vimPlugins.trailblazer-nvim
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- vimPlugins.trailblazer-nvim
+GitHub: https://github.com/NixOS/nixpkgs/pull/415864
+base-commit: 04ade3be2e33b9c4877422813c4bbda3e6c7fd60

@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] oelint-adv: 7.2.6 -> 8.1.2
-Date: Sun, 01 Jun 2025 06:04:54 +0000
-Message-ID: <383861.c2926611995@nixpkgs.nixlore.dev>
+Date: Wed, 11 Jun 2025 09:42:42 +0000
+Message-ID: <383861.c2961963326@nixpkgs.nixlore.dev>
 In-Reply-To: <383861@nixpkgs.nixlore.dev>
 References: <383861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383861#issuecomment-2926611995
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383861#issuecomment-2961963326
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,7 +18,7 @@ meta.description for oelint-adv is: Advanced bitbake-recipe linter
 
 meta.homepage for oelint-adv is: https://github.com/priv-kweihmann/oelint-adv
 
-meta.changelog for oelint-adv is: https://github.com/priv-kweihmann/oelint-adv/releases/tag/8.0.3
+meta.changelog for oelint-adv is: https://github.com/priv-kweihmann/oelint-adv/releases/tag/8.1.0
 
 ###### Updates performed
 - Ran passthru.UpdateScript
@@ -33,8 +33,8 @@ meta.changelog for oelint-adv is: https://github.com/priv-kweihmann/oelint-adv/r
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 8.0.3 with grep in /nix/store/6jdbl8dmr39wmrcd7br59w4xig24y33l-oelint-adv-8.0.3
-- found 8.0.3 in filename of file in /nix/store/6jdbl8dmr39wmrcd7br59w4xig24y33l-oelint-adv-8.0.3
+- found 8.1.0 with grep in /nix/store/wx1n6bcqr6grbx8j3ihdvnx00npv8sgw-oelint-adv-8.1.0
+- found 8.1.0 in filename of file in /nix/store/wx1n6bcqr6grbx8j3ihdvnx00npv8sgw-oelint-adv-8.1.0
 
 ---
 
@@ -54,7 +54,7 @@ oelint-adv
 
 Either **download from the cache**:
 ```
-nix-store -r /nix/store/6jdbl8dmr39wmrcd7br59w4xig24y33l-oelint-adv-8.0.3 \
+nix-store -r /nix/store/wx1n6bcqr6grbx8j3ihdvnx00npv8sgw-oelint-adv-8.1.0 \
   --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-update-cache.nix-community.org/' \
   --option trusted-public-keys '
   nixpkgs-update-cache.nix-community.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM=
@@ -66,16 +66,16 @@ For the cached download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A oelint-adv https://github.com/r-ryantm/nixpkgs/archive/d5f24634d2fcdc9bf91d59154cdbeffd14d55c99.tar.gz
+nix-build -A oelint-adv https://github.com/r-ryantm/nixpkgs/archive/197902221eacc73a522cf04601c59a41977307cd.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/d5f24634d2fcdc9bf91d59154cdbeffd14d55c99#oelint-adv
+nix build github:r-ryantm/nixpkgs/197902221eacc73a522cf04601c59a41977307cd#oelint-adv
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/6jdbl8dmr39wmrcd7br59w4xig24y33l-oelint-adv-8.0.3
-ls -la /nix/store/6jdbl8dmr39wmrcd7br59w4xig24y33l-oelint-adv-8.0.3/bin
+ls -la /nix/store/wx1n6bcqr6grbx8j3ihdvnx00npv8sgw-oelint-adv-8.1.0
+ls -la /nix/store/wx1n6bcqr6grbx8j3ihdvnx00npv8sgw-oelint-adv-8.1.0/bin
 ```
 ---
 

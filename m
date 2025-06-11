@@ -1,31 +1,21 @@
-From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flyctl: remove myself from maintainers
-Date: Wed, 11 Jun 2025 11:12:03 +0000
-Message-ID: <415824.patch.574e1c3eed70@nixpkgs.nixlore.dev>
-In-Reply-To: <415824@nixpkgs.nixlore.dev>
-References: <415824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] telegram-desktop: fix darwin build
+Date: Wed, 11 Jun 2025 11:12:10 +0000
+Message-ID: <415823.c2962274099@nixpkgs.nixlore.dev>
+In-Reply-To: <415823@nixpkgs.nixlore.dev>
+References: <415823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415824/commits/574e1c3eed70d531c9cb07102be4899636c86688
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415823#issuecomment-2962274099
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5985d3fcec332458cfe86b5d7a9ba2ce63b42c26)
----
- pkgs/by-name/fl/flyctl/package.nix | 1 -
- 1 file changed, 1 deletion(-)
+cc @nstrelow for testing.
 
-diff --git a/pkgs/by-name/fl/flyctl/package.nix b/pkgs/by-name/fl/flyctl/package.nix
-index 3315d731f91a..c7b0e94c67fd 100644
---- a/pkgs/by-name/fl/flyctl/package.nix
-+++ b/pkgs/by-name/fl/flyctl/package.nix
-@@ -77,7 +77,6 @@ buildGoModule rec {
-       jsierles
-       techknowlogick
-       RaghavSood
--      teutat3s
-     ];
-     mainProgram = "flyctl";
-   };
+Eval where it broke for darwin on hydra: https://hydra.nixos.org/eval/1815975?filter=telegram-desktop&compare=1815870&full=#tabs-inputs
+
+Diff: https://hydra.nixos.org/api/scmdiff?uri=https%3A%2F%2Fgithub.com%2Fnixos%2Fnixpkgs.git&type=git&rev1=6ad174a6dc07c7742fc64005265addf87ad08615&rev2=cdc68935eba9f86d155585fdf6f17af6824f38ac&branch=
+
+Indeed my commit is in there. Sorry for that.

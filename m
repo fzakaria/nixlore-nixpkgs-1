@@ -1,40 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ShyAssassin" <ShyAssassin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.scim2-models: 0.3.3 -> 0.3.5
-Date: Wed, 11 Jun 2025 22:17:48 +0000
-Message-ID: <415980.patch.ef561cefb99e@nixpkgs.nixlore.dev>
-In-Reply-To: <415980@nixpkgs.nixlore.dev>
-References: <415980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] miru: set `ELECTRON_OZONE_PLATFORM_HINT` to x11
+Date: Wed, 11 Jun 2025 22:23:21 +0000
+Message-ID: <415889.c2964440490@nixpkgs.nixlore.dev>
+In-Reply-To: <415889@nixpkgs.nixlore.dev>
+References: <415889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415980/commits/ef561cefb99ea5631d31e9a45ce044099def6a5e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415889#issuecomment-2964440490
+X-GitHub-Login: ShyAssassin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/scim2-models/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@matteo-pacini Unfortunately the above does not work for me, this may be a nvidia specific issue?
+For context i am running an RTX 40 series under hyprland, i think there is something very funky going on with the electron version miru uses, this PR is more of a work around than an actual "fix".
 
-diff --git a/pkgs/development/python-modules/scim2-models/default.nix b/pkgs/development/python-modules/scim2-models/default.nix
-index 72b184d0ddd7..a3e2681e7ad9 100644
---- a/pkgs/development/python-modules/scim2-models/default.nix
-+++ b/pkgs/development/python-modules/scim2-models/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "scim2-models";
--  version = "0.3.3";
-+  version = "0.3.5";
- 
-   pyproject = true;
- 
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     inherit version;
-     pname = "scim2_models";
--    hash = "sha256-od+1KaAwmZ1slsACYRYRpy92xz5s8hcopz0LiwVJhfA=";
-+    hash = "sha256-nOLCYyyB7Si+KfwdWM7DCkDoaVEj/coUA//ZW3hKHuA=";
-   };
- 
-   build-system = [ hatchling ];
+https://github.com/ThaUnknown/miru/issues/305
+https://github.com/ThaUnknown/miru/issues/436
+
+The only way i am able to get miru to launch it's GUI is by either unsetting `ELECTRON_OZONE_PLATFORM_HINT` or setting it to `x11`

@@ -1,15 +1,32 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.paddlex: fix
-Date: Wed, 11 Jun 2025 06:19:57 +0000
-Message-ID: <415761.merged.1749622797@nixpkgs.nixlore.dev>
-In-Reply-To: <415761@nixpkgs.nixlore.dev>
-References: <415761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.libknot: 3.4.6 -> 3.4.7
+Date: Wed, 11 Jun 2025 06:24:42 +0000
+Message-ID: <415764.c2961399449@nixpkgs.nixlore.dev>
+In-Reply-To: <415764@nixpkgs.nixlore.dev>
+References: <415764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415761
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415764#issuecomment-2961399449
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 64b616be3333599b4938329de9e9e5dc43649410.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 415764`
+Commit: `204248deff971a2f55f8db058064953d534eb5af`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- prometheus-knot-exporter
+- prometheus-knot-exporter.dist
+- python312Packages.libknot
+- python312Packages.libknot.dist
+- python313Packages.libknot
+- python313Packages.libknot.dist

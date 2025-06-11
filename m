@@ -1,17 +1,23 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos_render_docs: fix weird rendered UTF-8 arrows to ASCII ones
-Date: Wed, 11 Jun 2025 12:53:15 +0000
-Message-ID: <415845.r2917023395@nixpkgs.nixlore.dev>
-In-Reply-To: <415845@nixpkgs.nixlore.dev>
-References: <415845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ouch: disable unrar by default
+Date: Wed, 11 Jun 2025 12:53:28 +0000
+Message-ID: <415776.rc2140058578@nixpkgs.nixlore.dev>
+In-Reply-To: <415776.rc2139820499@nixpkgs.nixlore.dev>
+References: <415776@nixpkgs.nixlore.dev> <415776.rc2139820499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415845#pullrequestreview-2917023395
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415776#discussion_r2140058578
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ou/ouch/package.nix b/pkgs/by-name/ou/ouch/package.nix
+> @@ -57,7 +71,7 @@ rustPlatform.buildRustPackage rec {
+>      description = "Command-line utility for easily compressing and decompressing files and directories";
+>      homepage = "https://github.com/ouch-org/ouch";
+>      changelog = "https://github.com/ouch-org/ouch/blob/${version}/CHANGELOG.md";
+> -    license = lib.licenses.mit;
+> +    license = with lib.licenses; [ mit ] ++ lib.optionals enableUnfree [ unfree ];
 
-Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>
+Maybe @06kellyjac can share some thought.

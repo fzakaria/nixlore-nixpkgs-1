@@ -1,16 +1,15 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-manual-html: `expected a set but found null: null`
-Date: Wed, 11 Jun 2025 15:32:12 +0000
-Message-ID: <415767.c2963294224@nixpkgs.nixlore.dev>
-In-Reply-To: <415767@nixpkgs.nixlore.dev>
-References: <415767@nixpkgs.nixlore.dev>
+Subject: Re: Team request - NixOS/browser-maintainers
+Date: Wed, 11 Jun 2025 15:35:11 +0000
+Message-ID: <415695.c2963303318@nixpkgs.nixlore.dev>
+In-Reply-To: <415695@nixpkgs.nixlore.dev>
+References: <415695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/415767#issuecomment-2963294224
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/415695#issuecomment-2963303318
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems to be due to #415666 
-See https://github.com/NixOS/nixpkgs/pull/415666#issuecomment-2961683736 and should be fixed by https://github.com/NixOS/nixpkgs/pull/415719
+For some stuff I maintain I see the bot reacting under 24h.  (those packages were cheap to build, unlike e.g. chromium)

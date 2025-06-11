@@ -1,23 +1,31 @@
 From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] versionCheckHook: Default `versionCheckProgram` to `mainProgram`
-Date: Wed, 11 Jun 2025 13:22:38 +0000
-Message-ID: <412768.rc2140124012@nixpkgs.nixlore.dev>
-In-Reply-To: <412768.rc2140048476@nixpkgs.nixlore.dev>
-References: <412768@nixpkgs.nixlore.dev> <412768.rc2140048476@nixpkgs.nixlore.dev>
+Date: Wed, 11 Jun 2025 13:23:51 +0000
+Message-ID: <412768.rc2140126804@nixpkgs.nixlore.dev>
+In-Reply-To: <412768.rc2140064935@nixpkgs.nixlore.dev>
+References: <412768@nixpkgs.nixlore.dev> <412768.rc2140064935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412768#discussion_r2140124012
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412768#discussion_r2140126804
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/release-notes/rl-2511.section.md b/doc/release-notes/rl-2511.section.md
-> @@ -35,7 +36,7 @@
->  
->  ### Breaking changes {#sec-nixpkgs-release-25.11-lib-breaking}
->  
-> -- Create the first release note entry in this section!
-> +- `versionCheckHook`: Packages that previously relied solely on `pname` to locate the program used to version check, but have a differing `meta.mainProgram` entry, might now fail.
+> diff --git a/pkgs/by-name/ve/versionCheckHook/hook.sh b/pkgs/by-name/ve/versionCheckHook/hook.sh
+> @@ -38,18 +38,23 @@ versionCheckHook(){
+> [...]
+> +            "We'll assume that the main program has the same name for now, but this behavior is deprecated," \
+> +            "because it leads to surprising errors when the assumption does not hold." \
+> +            "If the package has a main program, please set \`meta.mainProgram\` in its definition to make this warning go away." \
+> +            "Should the binary that outputs the intended version differ from \`meta.mainProgram\`, consider setting \`versionCheckProgram\` instead." >&2
+> +        cmdProgram="${!outputBin}/bin/${pname}"
+> +    else
+> +        echo "versionCheckHook: \$versionCheckProgram, \$NIX_MAIN_PROGRAM and \$pname are all empty, so" \
+> +            "we don't know which program to run the versionCheckPhase upon" >&2
 
-I had written a simple script to find all problematic hook usage within nixpkgs. However, some third party packages won't be found by that script, of course.
+> we don't know *how* to run
+
+> we don't know *on what* to run
+
+Currently the suggested grammar is all wonky...

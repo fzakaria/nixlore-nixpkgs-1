@@ -1,50 +1,48 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos_render_docs: fix weird rendered UTF-8 arrows to ASCII ones
-Date: Wed, 11 Jun 2025 12:43:29 +0000
-Message-ID: <415845@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos_render_docs: fix weird rendered UTF-8 arrows to ASCII ones
+Date: Wed, 11 Jun 2025 12:43:30 +0000
+Message-ID: <415845.patch.0a050405d432@nixpkgs.nixlore.dev>
+In-Reply-To: <415845@nixpkgs.nixlore.dev>
+References: <415845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415845
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415845/commits/0a050405d4328bc717c66661d4c34432a5170023
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have Wezterm and Nerdfonts and even with that the arrows render pretty strange.
-
-![image](https://github.com/user-attachments/assets/910511b1-fb92-41c1-9c4d-5e5929e1ce4c)
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+I have Wezterm and Nerdfonts and even with that the arrows render pretty
+strange.
 ---
+ .../src/nixos_render_docs/redirects.py                 | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/415845
-base-commit: 5d43f581a626e677a2060ebd53d8eb684fcba1d7
+diff --git a/pkgs/by-name/ni/nixos-render-docs/src/nixos_render_docs/redirects.py b/pkgs/by-name/ni/nixos-render-docs/src/nixos_render_docs/redirects.py
+index 5669b0aa27b4..e8ddfee895ef 100644
+--- a/pkgs/by-name/ni/nixos-render-docs/src/nixos_render_docs/redirects.py
++++ b/pkgs/by-name/ni/nixos-render-docs/src/nixos_render_docs/redirects.py
+@@ -58,18 +58,18 @@ Keys of the redirects mapping must correspond to some identifier in the source.
+ This can happen when an identifier was added, renamed, or removed.
+ 
+     Added new content?
+-        $ redirects add-content ❬identifier❭ ❬path❭
++        $ redirects add-content <identifier> <path>
+     often:
+-        $ redirects add-content ❬identifier❭ index.html
++        $ redirects add-content <identifier> index.html
+ 
+     Moved existing content to a different output path?
+-        $ redirects move-content ❬identifier❭ ❬path❭
++        $ redirects move-content <identifier> <path>
+ 
+     Renamed existing identifiers?
+-        $ redirects rename-identifier ❬old-identifier❭ ❬new-identifier❭
++        $ redirects rename-identifier <old-identifier> <new-identifier>
+ 
+     Removed content? Redirect to alternatives or relevant release notes.
+-        $ redirects remove-and-redirect ❬identifier❭ ❬target-identifier❭
++        $ redirects remove-and-redirect <identifier> <target-identifier>
+ 
+     NOTE: Run the right nix-shell to make this command available.
+         Nixpkgs:

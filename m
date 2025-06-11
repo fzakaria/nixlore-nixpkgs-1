@@ -1,56 +1,90 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "Tom van Dijk" <18gatenmaker6@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] libglycin: init at 1.2.1, glycin-loaders: refactor
-Date: Wed, 11 Jun 2025 15:50:04 +0000
-Message-ID: <415883@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] glycin-loaders: fetch source with gitlab, vendor from crates.io
+Date: Wed, 11 Jun 2025 15:50:05 +0000
+Message-ID: <415883.patch.b8385cd6c390@nixpkgs.nixlore.dev>
+In-Reply-To: <415883@nixpkgs.nixlore.dev>
+References: <415883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415883
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415883/commits/b8385cd6c39061eba2b43c9e21ad0a9e3cd314bd
 X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR splits the `glycin-loaders` package into two:
-- `libglycin`, (`-Dlibglycin=true`, `-Dglycin-loaders=false`)
-- `glycin-loaders`, (`-Dlibglycin=false`, `-Dglycin-loaders=true`)
-
-Don't know if I modified the patch accordingly.
-
-The problem was that meson didn't like it that I modified in `vendor/glycin`, in the release tarball by GNOME. So I modified `glycin` in the source tree and used `fetchCargoVendor` to fetch the dependencies instead. Hopefully that's okay, as by doing this I've dropped the usage of `mirror://`.
-
-Needed to package Bazaar (as per https://github.com/NixOS/nixpkgs/issues/415342) later down the line. I've put up a draft PR for that package.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+Needed in order to split this package into `glycin-loaders` and
+`libglycin` later.
 ---
+ .../gl/glycin-loaders/fix-glycin-paths.patch  |  6 ++---
+ pkgs/by-name/gl/glycin-loaders/package.nix    | 22 +++++++++++++++----
+ 2 files changed, 21 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/415883
-base-commit: 2fa8c95a57cfcd03beaec63d20ee959cbe572470
+diff --git a/pkgs/by-name/gl/glycin-loaders/fix-glycin-paths.patch b/pkgs/by-name/gl/glycin-loaders/fix-glycin-paths.patch
+index 27b4b1401588..73ed9ef9b933 100644
+--- a/pkgs/by-name/gl/glycin-loaders/fix-glycin-paths.patch
++++ b/pkgs/by-name/gl/glycin-loaders/fix-glycin-paths.patch
+@@ -1,7 +1,7 @@
+-diff --git a/vendor/glycin/src/sandbox.rs b/vendor/glycin/src/sandbox.rs
++diff --git a/glycin/src/sandbox.rs b/glycin/src/sandbox.rs
+ index 08db832..4f44b21 100644
+---- a/vendor/glycin/src/sandbox.rs
+-+++ b/vendor/glycin/src/sandbox.rs
++--- a/glycin/src/sandbox.rs
+++++ b/glycin/src/sandbox.rs
+ @@ -202,7 +202,7 @@ impl Sandbox {
+  
+                  args.push(self.exec());
+diff --git a/pkgs/by-name/gl/glycin-loaders/package.nix b/pkgs/by-name/gl/glycin-loaders/package.nix
+index 30cb241f5dec..c4b8be9ea16f 100644
+--- a/pkgs/by-name/gl/glycin-loaders/package.nix
++++ b/pkgs/by-name/gl/glycin-loaders/package.nix
+@@ -1,7 +1,8 @@
+ {
+   stdenv,
+   lib,
+-  fetchurl,
++  rustPlatform,
++  fetchFromGitLab,
+   replaceVars,
+   bubblewrap,
+   cairo,
+@@ -26,9 +27,12 @@ stdenv.mkDerivation (finalAttrs: {
+   pname = "glycin-loaders";
+   version = "1.2.1";
+ 
+-  src = fetchurl {
+-    url = "mirror://gnome/sources/glycin/${lib.versions.majorMinor finalAttrs.version}/glycin-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-zMV46aPoPQ3BU1c30f2gm6qVxxZ/Xl7LFfeGZUCU7tU=";
++  src = fetchFromGitLab {
++    domain = "gitlab.gnome.org";
++    owner = "GNOME";
++    repo = "glycin";
++    rev = "1.2.1";
++    hash = "sha256-M4DcWLE40OPB7zIkv4uLj6xTac3LTDcZ2uAO2S/cUz4=";
+   };
+ 
+   patches = [
+@@ -39,6 +43,15 @@ stdenv.mkDerivation (finalAttrs: {
+     finalAttrs.passthru.glycinPathsPatch
+   ];
+ 
++  cargoDeps = rustPlatform.fetchCargoVendor {
++    inherit (finalAttrs)
++      pname
++      version
++      src
++      ;
++    hash = "sha256-iNSpLvIi3oZKSRlkwkDJp5i8MdixRvmWIOCzbFHIdHw=";
++  };
++
+   nativeBuildInputs = [
+     cargo
+     gettext # for msgfmt
+@@ -47,6 +60,7 @@ stdenv.mkDerivation (finalAttrs: {
+     ninja
+     pkg-config
+     rustc
++    rustPlatform.cargoSetupHook
+   ];
+ 
+   buildInputs = [

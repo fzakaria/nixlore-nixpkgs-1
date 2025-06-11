@@ -1,19 +1,20 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sway-unwrapped: 1.10.1 -> 1.11
-Date: Wed, 11 Jun 2025 18:59:47 +0000
-Message-ID: <415154.c2963861361@nixpkgs.nixlore.dev>
-In-Reply-To: <415154@nixpkgs.nixlore.dev>
-References: <415154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bluejay: 1.0.2 -> 1.0.3
+Date: Wed, 11 Jun 2025 19:11:39 +0000
+Message-ID: <415139.c2963888692@nixpkgs.nixlore.dev>
+In-Reply-To: <415139@nixpkgs.nixlore.dev>
+References: <415139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415154#issuecomment-2963861361
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415139#issuecomment-2963888692
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Why was this even backported? I see no fixes in the release, just changes and new features
+> > (Maybe) new dependency on kcolorscheme?
+> 
+> This PR was made by a bot, not sure if I can make changes on this myself.
 
-According to https://github.com/NixOS/nixpkgs/blob/61babd2e02d1cb25b129dc36c1725b68dba4c3a4/CONTRIBUTING.md#changes-acceptable-for-releases
-
-"Minor versions with new functionality, but no breaking changes" are acceptable to backport
+1. I'm not entirely sure if kcolorscheme is required, since the package still builds, so please double check
+2. No you can't, so open a new PR replacing this one if necessary.

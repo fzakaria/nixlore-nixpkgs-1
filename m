@@ -1,27 +1,35 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "honnip" <honnip@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dfx: init at 0.27.0
-Date: Wed, 11 Jun 2025 00:53:16 +0000
-Message-ID: <415275.rc2138978013@nixpkgs.nixlore.dev>
-In-Reply-To: <415275.rc2138247503@nixpkgs.nixlore.dev>
-References: <415275@nixpkgs.nixlore.dev> <415275.rc2138247503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] packet: 0.3.4 -> 0.4.0
+Date: Wed, 11 Jun 2025 01:09:27 +0000
+Message-ID: <415244.r2915366801@nixpkgs.nixlore.dev>
+In-Reply-To: <415244@nixpkgs.nixlore.dev>
+References: <415244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415275#discussion_r2138978013
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415244#pullrequestreview-2915366801
+X-GitHub-Login: honnip
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/df/dfx/package.nix b/pkgs/by-name/df/dfx/package.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +  cmake,
-> +}:
-> +
-> +rustPlatform.buildRustPackage (finalAttrs: {
-> +  pname = "dfx";
-> +  version = "0.27.0";
-> +
-> +  src = fetchFromGitHub {
+Approved.
 
-Nah, just cleaner, a pattern for rust software and in this case since the github repo is a workspace its a little easier. But it doesn't really matter all that much no
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 415244`
+Commit: `f2a22bd323d188d9ee293adff15d4914bb92d5c4`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- packet
+
+---
+
+it works
+
+Reviewed-by: honnip <honnip@users.noreply.github.com>

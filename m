@@ -1,15 +1,17 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gImageReader: 3.4.2 -> unstable-2025-06-04, add support for Qt
-Date: Mon, 09 Jun 2025 23:54:41 +0000
-Message-ID: <361809.merged.1749513281@nixpkgs.nixlore.dev>
-In-Reply-To: <361809@nixpkgs.nixlore.dev>
-References: <361809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] copy-tarballs: drop perl bindings
+Date: Wed, 11 Jun 2025 23:52:32 +0000
+Message-ID: <361700.c2964566919@nixpkgs.nixlore.dev>
+In-Reply-To: <361700@nixpkgs.nixlore.dev>
+References: <361700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361809
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361700#issuecomment-2964566919
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9f569e646efe78f71db5118bf20c8bc0446781a4.
+Bisected and fixed in https://github.com/NixOS/nixpkgs/pull/414869.
+
+Now I applied this patch for nixos/infra to pluto.nixos.org and mirror-tarballs.service works again.

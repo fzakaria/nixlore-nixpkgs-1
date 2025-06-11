@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.uiprotect: 7.6.0 -> 7.11.0
-Date: Wed, 11 Jun 2025 19:15:45 +0000
-Message-ID: <410623.closed.1749669345@nixpkgs.nixlore.dev>
+Date: Wed, 11 Jun 2025 19:15:46 +0000
+Message-ID: <410623.reopened.1749669346@nixpkgs.nixlore.dev>
 In-Reply-To: <410623@nixpkgs.nixlore.dev>
 References: <410623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

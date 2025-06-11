@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cnquery: 11.56.0 -> 11.57.2
-Date: Wed, 11 Jun 2025 11:09:08 +0000
-Message-ID: <415092.c2962264418@nixpkgs.nixlore.dev>
-In-Reply-To: <415092@nixpkgs.nixlore.dev>
-References: <415092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] workflows/labels: manage approval labels
+Date: Wed, 11 Jun 2025 11:10:34 +0000
+Message-ID: <415259.c2962269000@nixpkgs.nixlore.dev>
+In-Reply-To: <415259@nixpkgs.nixlore.dev>
+References: <415259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415092#issuecomment-2962264418
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415259#issuecomment-2962269000
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build cnquery
+> * Add a new `12.approved-by: codeowner` label
+
+This is my preference, but I'm happy for it do be done in another PR if that unblocks this one and/or makes it easier to review

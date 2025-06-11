@@ -1,17 +1,15 @@
-From: "nstrelow" <nstrelow@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] telegram-desktop: fix darwin build
-Date: Wed, 11 Jun 2025 14:46:14 +0000
-Message-ID: <415823.c2963128687@nixpkgs.nixlore.dev>
-In-Reply-To: <415823@nixpkgs.nixlore.dev>
-References: <415823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] btcpayserver: 2.1.1 -> 2.1.4
+Date: Wed, 11 Jun 2025 14:46:34 +0000
+Message-ID: <415808.merged.1749653194@nixpkgs.nixlore.dev>
+In-Reply-To: <415808@nixpkgs.nixlore.dev>
+References: <415808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415823#issuecomment-2963128687
-X-GitHub-Login: nstrelow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415808
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Verified working on my macos 15 setting nixpkgs.url = "github:dtomvan/nixpkgs/dtomvan/push-zypzvrwlmlrm"; in my flake
-
-(didn't know how to overlay just a single package 🙈 )
+Merged into master as c3c6a2821bd9c785fcdd6150ca75b95a1cf512a4.

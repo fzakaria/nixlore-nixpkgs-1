@@ -1,17 +1,20 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Team request - NixOS/browser-maintainers
-Date: Wed, 11 Jun 2025 10:42:59 +0000
-Message-ID: <415695.c2962175424@nixpkgs.nixlore.dev>
-In-Reply-To: <415695@nixpkgs.nixlore.dev>
-References: <415695@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] heroic-unwrapped: 2.17.1 -> 2.17.2
+Date: Wed, 11 Jun 2025 10:45:13 +0000
+Message-ID: <415820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/415695#issuecomment-2962175424
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415820
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please note that this list is not exhaustive, some of the browsers may have been missed.
+Bot-based backport to `release-25.05`, triggered by a label in #415621.
 
-Related: https://github.com/NixOS/nixpkgs/pull/404408/files
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/415820
+base-commit: 8e53f984797f3e937e453787cc50105bc0ed7b64

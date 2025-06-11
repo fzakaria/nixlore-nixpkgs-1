@@ -1,16 +1,15 @@
-From: "llakala" <llakala@users.noreply.github.com>
+From: "Tert0" <Tert0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gleam: 1.11.0 -> 1.11.1
-Date: Wed, 11 Jun 2025 23:14:21 +0000
-Message-ID: <415989.c2964516993@nixpkgs.nixlore.dev>
-In-Reply-To: <415989@nixpkgs.nixlore.dev>
-References: <415989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] velocity: 3.4.0-unstable-2025-05-21 -> 3.4.0-unstable-2025-06-11
+Date: Wed, 11 Jun 2025 23:17:16 +0000
+Message-ID: <415975.c2964520831@nixpkgs.nixlore.dev>
+In-Reply-To: <415975@nixpkgs.nixlore.dev>
+References: <415975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415989#issuecomment-2964516993
-X-GitHub-Login: llakala
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415975#issuecomment-2964520831
+X-GitHub-Login: Tert0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot beat me to it!
-If it builds, I'll approve.
+@NixOS/nixpkgs-merge-bot merge

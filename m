@@ -1,15 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.globus-sdk: 3.56.1 -> 3.57.0
-Date: Wed, 11 Jun 2025 00:25:40 +0000
-Message-ID: <414412.merged.1749601540@nixpkgs.nixlore.dev>
-In-Reply-To: <414412@nixpkgs.nixlore.dev>
-References: <414412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ly: 1.0.3 -> 1.1.0
+Date: Wed, 11 Jun 2025 01:33:56 +0000
+Message-ID: <414490.rc2139008078@nixpkgs.nixlore.dev>
+In-Reply-To: <414490.rc2138808729@nixpkgs.nixlore.dev>
+References: <414490@nixpkgs.nixlore.dev> <414490.rc2138808729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414412
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414490#discussion_r2139008078
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4a0faaa92e52312a0c9f7bd10d57a9effcd4682e.
+> diff --git a/pkgs/by-name/ly/ly/package.nix b/pkgs/by-name/ly/ly/package.nix
+> @@ -1,51 +1,55 @@
+> [...]
+> -    owner = "fairyglade";
+> +  src = fetchFromGitea {
+> +    domain = "codeberg.org";
+> +    owner = "AnErrupTion";
+>      repo = "ly";
+> -    rev = "v1.0.3";
+> -    hash = "sha256-TsEn0kH7j4myjjgwHnbOUmIZjHn8A1d/7IjamoWxpXQ=";
+> +    rev = "v${finalAttrs.version}";
+
+tag = ... ;

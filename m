@@ -1,19 +1,22 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] workflows/reviewers: actually ping maintainers when undrafting
-Date: Wed, 11 Jun 2025 10:11:18 +0000
-Message-ID: <415680.c2962066462@nixpkgs.nixlore.dev>
-In-Reply-To: <415680@nixpkgs.nixlore.dev>
-References: <415680@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] btcpayserver: 2.1.1 -> 2.1.4
+Date: Wed, 11 Jun 2025 10:13:18 +0000
+Message-ID: <415808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415680#issuecomment-2962066462
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415808
+X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The weird thing was that most of the time workflow changes _could_ be pushed, but occasionally we would see this error.
+- [x] The [nix-bitcoin VM test](https://gist.github.com/erikarvstedt/0450cddeaebaaf0bd7e975b72c9aab1d) succeeds on `x86_64-linux`.
 
-Interesting. Same here. One observation: The file that was complained about for nixvim was https://github.com/nix-community/nixvim/blob/main/.github/workflows/update.yml. Both this file and the error here have in common, that they run scheduled / dispatched workflows. Maybe it only acts up for those.
+Notes for reviewers:
+You can verify GPG signatures with `refetch=1 pkgs/by-name/bt/btcpayserver/update.sh`.
 
-Since I only rarely update the periodic-merge workflows, this would explain the seemingly random occurrences.
+cc @prusnak
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/415808
+base-commit: 656228443c83f43aca4198e0f652b031f869bb81

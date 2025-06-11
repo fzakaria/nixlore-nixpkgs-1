@@ -1,24 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos-rebuild-ng: enable by default
-Date: Wed, 11 Jun 2025 20:43:15 +0000
-Message-ID: <415640.c2964100445@nixpkgs.nixlore.dev>
-In-Reply-To: <415640@nixpkgs.nixlore.dev>
-References: <415640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.05] element-{web-unwrapped,desktop}: 1.11.102 -> 1.11.103
+Date: Wed, 11 Jun 2025 20:44:41 +0000
+Message-ID: <415885.r2918633818@nixpkgs.nixlore.dev>
+In-Reply-To: <415885@nixpkgs.nixlore.dev>
+References: <415885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415640#issuecomment-2964100445
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415885#pullrequestreview-2918633818
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > One note (nonblocking): might be nice if we got some form of `package` option.
-> 
-> Agreed, I can't believe we are still adding new modules without `.package` options to NixOS, forcing either overlays or replacing/avoiding the module entirely.
-> 
-> Also if you add the package that way, you'll want to use `lib.hiPrio`, otherwise the precedence is ill-defined.
-> 
+Approved.
 
-The `system.rebuild` module is supposed to be temporary and will probably be removed once `nixos-rebuild` is removed.
-
-I think the overlay in this case is the way to go.
+Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>

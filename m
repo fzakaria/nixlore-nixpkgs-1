@@ -1,38 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.concurrent-log-handler: 0.9.26 -> 0.9.28
-Date: Wed, 11 Jun 2025 05:44:23 +0000
-Message-ID: <415763.patch.060cad3578fa@nixpkgs.nixlore.dev>
-In-Reply-To: <415763@nixpkgs.nixlore.dev>
-References: <415763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Minimal: remove dependency on libffi
+Date: Wed, 11 Jun 2025 05:52:41 +0000
+Message-ID: <415754.c2961341343@nixpkgs.nixlore.dev>
+In-Reply-To: <415754@nixpkgs.nixlore.dev>
+References: <415754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415763/commits/060cad3578fad0cd9fd9e6643bedd76203625842
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415754#issuecomment-2961341343
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/concurrent-log-handler/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/concurrent-log-handler/default.nix b/pkgs/development/python-modules/concurrent-log-handler/default.nix
-index 777a232ce1dd..752a59b9222b 100644
---- a/pkgs/development/python-modules/concurrent-log-handler/default.nix
-+++ b/pkgs/development/python-modules/concurrent-log-handler/default.nix
-@@ -8,13 +8,13 @@
- 
- buildPythonPackage rec {
-   pname = "concurrent-log-handler";
--  version = "0.9.26";
-+  version = "0.9.28";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "concurrent_log_handler";
-     inherit version;
--    hash = "sha256-jyK/eXJKAVK56X2cLc9OyzOWB8gL8xL2gGYHAkMAa0k=";
-+    hash = "sha256-TMJ5abNCAjm9FTd5Jm9A2XE+zoFOMSt6p1POYsbqzbg=";
-   };
- 
-   build-system = [ hatchling ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 415754 --package python3Minimal`
+Commit: `516e32cd7c17f4a35d4bb89388c4df6e7de27ac6`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python3Minimal
+- python3Minimal.debug (python3Minimal.debug.debug)

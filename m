@@ -1,81 +1,84 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 32/53] python3Packages.pysmarlaapi: init at 0.8.2
-Date: Wed, 11 Jun 2025 19:39:39 +0000
-Message-ID: <415930.patch.22baf4d2c5e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 33/53] python3Packages.wsdot: init at 0.0.1
+Date: Wed, 11 Jun 2025 19:39:40 +0000
+Message-ID: <415930.patch.12fc99d5a8bc@nixpkgs.nixlore.dev>
 In-Reply-To: <415930@nixpkgs.nixlore.dev>
 References: <415930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415930/commits/22baf4d2c5e01a870b84a30ae6c4c7def699fb1c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415930/commits/12fc99d5a8bc22822a7b6b667a5f6141c6c1d53d
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pysmarlaapi/default.nix    | 42 +++++++++++++++++++
+ .../python-modules/wsdot/default.nix          | 45 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 44 insertions(+)
- create mode 100644 pkgs/development/python-modules/pysmarlaapi/default.nix
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/development/python-modules/wsdot/default.nix
 
-diff --git a/pkgs/development/python-modules/pysmarlaapi/default.nix b/pkgs/development/python-modules/pysmarlaapi/default.nix
+diff --git a/pkgs/development/python-modules/wsdot/default.nix b/pkgs/development/python-modules/wsdot/default.nix
 new file mode 100644
-index 000000000000..560c0bccdac4
+index 000000000000..66037e68a67c
 --- /dev/null
-+++ b/pkgs/development/python-modules/pysmarlaapi/default.nix
-@@ -0,0 +1,42 @@
++++ b/pkgs/development/python-modules/wsdot/default.nix
+@@ -0,0 +1,45 @@
 +{
 +  aiohttp,
 +  buildPythonPackage,
 +  fetchFromGitHub,
-+  flit-core,
-+  jsonpickle,
++  hatchling,
 +  lib,
-+  pysignalr,
++  pydantic,
++  pytest-asyncio,
++  pytestCheckHook,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pysmarlaapi";
-+  version = "0.8.2";
++  pname = "wsdot";
++  version = "0.0.1";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "Explicatis-GmbH";
-+    repo = "pysmarlaapi";
-+    tag = version;
-+    hash = "sha256-R+LoMXd+8I16ARgEz5us6VSRa64Ov4VKZ4KysTApk7c=";
++    owner = "ucodery";
++    repo = "wsdot";
++    tag = "v${version}";
++    hash = "sha256-ZmQXa/C5AxqzAdmxqStWnCLrm3AJb/krxbDhtLYMWPw=";
 +  };
 +
-+  build-system = [ flit-core ];
-+
-+  pythonRelaxDeps = true;
++  build-system = [ hatchling ];
 +
 +  dependencies = [
 +    aiohttp
-+    jsonpickle
-+    pysignalr
++    pydantic
 +  ];
 +
-+  pythonImportsCheck = [ "pysmarlaapi" ];
++  pythonImportsCheck = [ "wsdot" ];
++
++  nativeCheckInputs = [
++    pytest-asyncio
++    pytestCheckHook
++  ];
 +
 +  meta = {
-+    changelog = "https://github.com/Explicatis-GmbH/pysmarlaapi/releases/tag/${src.tag}";
-+    description = "Swing2Sleep Smarla API";
-+    homepage = "https://github.com/Explicatis-GmbH/pysmarlaapi";
-+    license = lib.licenses.asl20;
++    changelog = "https://github.com/ucodery/wsdot/releases/tag/${src.tag}";
++    description = "Python wrapper of the wsdot.wa.gov APIs";
++    homepage = "https://github.com/ucodery/wsdot";
++    license = lib.licenses.bsd3;
 +    maintainers = with lib.maintainers; [ dotlambda ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8291d2b76d67..e6f91e2c07aa 100644
+index e6f91e2c07aa..1b9564f245e1 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -13662,6 +13662,8 @@ self: super: with self; {
+@@ -19324,6 +19324,8 @@ self: super: with self; {
  
-   pysmappee = callPackage ../development/python-modules/pysmappee { };
+   wsdiscovery = callPackage ../development/python-modules/wsdiscovery { };
  
-+  pysmarlaapi = callPackage ../development/python-modules/pysmarlaapi { };
++  wsdot = callPackage ../development/python-modules/wsdot { };
 +
-   pysmart = callPackage ../development/python-modules/pysmart { };
+   wsgi-intercept = callPackage ../development/python-modules/wsgi-intercept { };
  
-   pysmartapp = callPackage ../development/python-modules/pysmartapp { };
+   wsgidav = callPackage ../development/python-modules/wsgidav { };

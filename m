@@ -1,15 +1,20 @@
-From: "baloo" <baloo@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libtpms: 0.10.0 -> 0.10.1
-Date: Wed, 11 Jun 2025 04:08:11 +0000
-Message-ID: <415663.merged.1749614891@nixpkgs.nixlore.dev>
-In-Reply-To: <415663@nixpkgs.nixlore.dev>
-References: <415663@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-25.05] libtpms: 0.10.0 -> 0.10.1
+Date: Wed, 11 Jun 2025 04:08:52 +0000
+Message-ID: <415755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415663
-X-GitHub-Login: baloo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415755
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 556a494785baac356889237b8e58c8f9d1e49f56.
+Bot-based backport to `staging-25.05`, triggered by a label in #415663.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/415755
+base-commit: 22735c2f332c5c45e42fc57ae49d340f06e6aef2

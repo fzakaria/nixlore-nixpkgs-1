@@ -1,41 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 39/53] home-assistant.python.pkgs.pytest-homeassistant-custom-component: 0.13.246 -> 0.13.251
-Date: Wed, 11 Jun 2025 19:39:46 +0000
-Message-ID: <415930.patch.3051f1b3adcd@nixpkgs.nixlore.dev>
+Subject: [PATCH 40/53] home-assistant-custom-components.alarmo: 1.10.8 -> 1.10.9
+Date: Wed, 11 Jun 2025 19:39:47 +0000
+Message-ID: <415930.patch.ec0c4ee24c2a@nixpkgs.nixlore.dev>
 In-Reply-To: <415930@nixpkgs.nixlore.dev>
 References: <415930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415930/commits/3051f1b3adcdc4a56489bd31d504a0d0ade80499
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415930/commits/ec0c4ee24c2ae0855e731242d6ac8542599f0ae3
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/MatthewFlamm/pytest-homeassistant-custom-component/blob/refs/tags/0.13.251/CHANGELOG.md
+https://github.com/nielsfaber/alarmo/releases/tag/v1.10.9
 ---
- .../home-assistant/pytest-homeassistant-custom-component.nix  | 4 ++--
+ .../home-assistant/custom-components/alarmo/package.nix       | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/pytest-homeassistant-custom-component.nix b/pkgs/servers/home-assistant/pytest-homeassistant-custom-component.nix
-index 77e202cccae4..cb9ef628b7f5 100644
---- a/pkgs/servers/home-assistant/pytest-homeassistant-custom-component.nix
-+++ b/pkgs/servers/home-assistant/pytest-homeassistant-custom-component.nix
-@@ -18,7 +18,7 @@
+diff --git a/pkgs/servers/home-assistant/custom-components/alarmo/package.nix b/pkgs/servers/home-assistant/custom-components/alarmo/package.nix
+index a49b688475ee..37c6c1b3af13 100644
+--- a/pkgs/servers/home-assistant/custom-components/alarmo/package.nix
++++ b/pkgs/servers/home-assistant/custom-components/alarmo/package.nix
+@@ -7,13 +7,13 @@
+ buildHomeAssistantComponent rec {
+   owner = "nielsfaber";
+   domain = "alarmo";
+-  version = "1.10.8";
++  version = "1.10.9";
  
- buildPythonPackage rec {
-   pname = "pytest-homeassistant-custom-component";
--  version = "0.13.246";
-+  version = "0.13.251";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.13";
-@@ -27,7 +27,7 @@ buildPythonPackage rec {
-     owner = "MatthewFlamm";
-     repo = "pytest-homeassistant-custom-component";
-     rev = "refs/tags/${version}";
--    hash = "sha256-FTEDKnVVr6rNvUoSxOkyZrDfNYIUQGKmFt6eNKHI8FM=";
-+    hash = "sha256-S+BC3ohAsY11SdZZdlETskCAopKeohgb16vMpko01YY=";
+   src = fetchFromGitHub {
+     owner = "nielsfaber";
+     repo = "alarmo";
+     tag = "v${version}";
+-    hash = "sha256-XfeUjZ9icgWFfeJabib1KlrGuGJKuoOZuJH/OFMw/4M=";
++    hash = "sha256-eNAtHAa6Ye20Em/2i6+k6OMODTulKprywz1dVZHF4Vc=";
    };
  
-   build-system = [ setuptools ];
+   postPatch = ''

@@ -1,15 +1,15 @@
-From: "jamesward" <jamesward@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jetbrains: 2025.1 -> 2025.1.3
-Date: Wed, 11 Jun 2025 15:28:20 +0000
-Message-ID: <413926.c2963280821@nixpkgs.nixlore.dev>
-In-Reply-To: <413926@nixpkgs.nixlore.dev>
-References: <413926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/patroni: assert on conflicts with postgresql.dataDir
+Date: Wed, 11 Jun 2025 16:31:52 +0000
+Message-ID: <413776.merged.1749659512@nixpkgs.nixlore.dev>
+In-Reply-To: <413776@nixpkgs.nixlore.dev>
+References: <413776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413926#issuecomment-2963280821
-X-GitHub-Login: jamesward
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413776
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just waiting on a merge. But since this sat a bit, I'm re-running the update script to catch some new releases. Will push that shortly.
+Merged into master as 33bb85fc64a8d932ec6e361b854bac5182ef220b.

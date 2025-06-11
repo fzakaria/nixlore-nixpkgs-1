@@ -1,27 +1,20 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ty: 0.0.1-alpha.8 -> 0.0.1-alpha.9
-Date: Wed, 11 Jun 2025 11:55:13 +0000
-Message-ID: <415830.c2962393581@nixpkgs.nixlore.dev>
-In-Reply-To: <415830@nixpkgs.nixlore.dev>
-References: <415830@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] opensplat: patch for torch 2.6
+Date: Wed, 11 Jun 2025 11:55:46 +0000
+Message-ID: <415833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415830#issuecomment-2962393581
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415833
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.05`, triggered by a label in #406869.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 415830`
-Commit: `4ff71db818f66d0b82a0f02252d4e94e5fcdfae1`
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
 ---
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- ty
+GitHub: https://github.com/NixOS/nixpkgs/pull/415833
+base-commit: bf8a7649aaf6567c0c893db016956f7333a50c38

@@ -1,50 +1,20 @@
-From: "Tom van Dijk" <18gatenmaker6@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] telegram-desktop: make kimageformats linux-only dependency
-Date: Wed, 11 Jun 2025 11:11:23 +0000
-Message-ID: <415823.patch.1b77e556ff46@nixpkgs.nixlore.dev>
-In-Reply-To: <415823@nixpkgs.nixlore.dev>
-References: <415823@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] flyctl: remove myself from maintainers
+Date: Wed, 11 Jun 2025 11:12:02 +0000
+Message-ID: <415824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415823/commits/1b77e556ff46cdc72dd47f18aa8eb345a17888c4
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415824
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../telegram/telegram-desktop/default.nix              | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+Bot-based backport to `release-25.05`, triggered by a label in #415791.
 
-diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix
-index c0a6b0c92e3a..642f6c22de4f 100644
---- a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix
-@@ -9,6 +9,9 @@
-   qtsvg,
-   qtwayland,
-   kimageformats,
-+  libavif,
-+  libheif,
-+  libjxl,
-   wrapGAppsHook3,
-   wrapQtAppsHook,
-   glib-networking,
-@@ -34,11 +37,16 @@ stdenv.mkDerivation (finalAttrs: {
-       qtbase
-       qtimageformats
-       qtsvg
--      kimageformats
-     ]
-     ++ lib.optionals stdenv.hostPlatform.isLinux [
-+      kimageformats
-       qtwayland
-     ]
-+    ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+      libavif
-+      libheif
-+      libjxl
-+    ]
-     ++ lib.optionals withWebkit [
-       glib-networking
-     ];
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/415824
+base-commit: 8e53f984797f3e937e453787cc50105bc0ed7b64

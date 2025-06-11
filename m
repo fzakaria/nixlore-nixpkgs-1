@@ -1,47 +1,23 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wireshark: 4.2.9 -> 4.2.12
-Date: Wed, 11 Jun 2025 21:09:26 +0000
-Message-ID: <415967.patch.215863533918@nixpkgs.nixlore.dev>
-In-Reply-To: <415967@nixpkgs.nixlore.dev>
-References: <415967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lm_sensors: 3.6.0 -> 3.6.2
+Date: Wed, 11 Jun 2025 21:11:22 +0000
+Message-ID: <415786.rc2141126800@nixpkgs.nixlore.dev>
+In-Reply-To: <415786.patch.06314eec2e9c@nixpkgs.nixlore.dev>
+References: <415786@nixpkgs.nixlore.dev> <415786.patch.06314eec2e9c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415967/commits/215863533918e3ffb66f8d6e5bcdf5562cae5e83
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415786#discussion_r2141126800
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2025-5601 / https://www.wireshark.org/security/wnpa-sec-2025-02.html
-Fixes CVE-2025-1492 / https://www.wireshark.org/security/wnpa-sec-2025-01.html
+> diff --git a/pkgs/by-name/lm/lm_sensors/package.nix b/pkgs/by-name/lm/lm_sensors/package.nix
+> @@ -80,28 +63,24 @@ stdenv.mkDerivation {
+>      "MANDIR=${placeholder "man"}/share/man"
+>      # This is a dependency of the library.
+>      "ETCDIR=${placeholder "out"}/etc"
+> +    "BUILD_SHARED_LIB=${if stdenv.hostPlatform.isStatic then "0" else "1"}"
+> +    "BUILD_STATIC_LIB=${if stdenv.hostPlatform.isStatic then "1" else "0"}"
 
-Changes:
-https://www.wireshark.org/docs/relnotes/wireshark-4.2.10.html
-https://www.wireshark.org/docs/relnotes/wireshark-4.2.11.html
-https://www.wireshark.org/docs/relnotes/wireshark-4.2.12.html
----
- pkgs/applications/networking/sniffers/wireshark/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/sniffers/wireshark/default.nix b/pkgs/applications/networking/sniffers/wireshark/default.nix
-index ba9884cd2530..b1a462c08ed9 100644
---- a/pkgs/applications/networking/sniffers/wireshark/default.nix
-+++ b/pkgs/applications/networking/sniffers/wireshark/default.nix
-@@ -58,7 +58,7 @@ assert withQt -> qt6 != null;
- 
- stdenv.mkDerivation rec {
-   pname = "wireshark-${if withQt then "qt" else "cli"}";
--  version = "4.2.9";
-+  version = "4.2.11";
- 
-   outputs = [
-     "out"
-@@ -69,7 +69,7 @@ stdenv.mkDerivation rec {
-     repo = "wireshark";
-     owner = "wireshark";
-     rev = "v${version}";
--    hash = "sha256-4GnDHGfd2FUOhel8/ZCzAH1iuUz1nTPdAAUCTcY0R5E=";
-+    hash = "sha256-/P/JJKke2Y2iDs3w4x90YnHirG+jkldF71uJ3oTBvx4=";
-   };
- 
-   patches = [
+Does `${toString stdenv.hostPlatform.isStatic}` work? The only difference is that `toString false == ""`. Not sure if it breaks stuff.1

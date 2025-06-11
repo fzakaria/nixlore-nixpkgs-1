@@ -1,42 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "xokdvium" <xokdvium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ipget: 0.11.1 -> 0.11.2
-Date: Wed, 11 Jun 2025 07:38:35 +0000
-Message-ID: <415779.patch.645f0bb2e573@nixpkgs.nixlore.dev>
-In-Reply-To: <415779@nixpkgs.nixlore.dev>
-References: <415779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] {mkcal,lib2geom}: use ctestCheckHook, openmvs: remove redundant check phase
+Date: Wed, 11 Jun 2025 07:39:43 +0000
+Message-ID: <415713.c2961577110@nixpkgs.nixlore.dev>
+In-Reply-To: <415713@nixpkgs.nixlore.dev>
+References: <415713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415779/commits/645f0bb2e57385796f248858e3848f460d900637
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415713#issuecomment-2961577110
+X-GitHub-Login: xokdvium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ip/ipget/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@OPNA2608, thanks!
 
-diff --git a/pkgs/by-name/ip/ipget/package.nix b/pkgs/by-name/ip/ipget/package.nix
-index 93af9fef9526..1439acbd300b 100644
---- a/pkgs/by-name/ip/ipget/package.nix
-+++ b/pkgs/by-name/ip/ipget/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "ipget";
--  version = "0.11.1";
-+  version = "0.11.2";
- 
-   src = fetchFromGitHub {
-     owner = "ipfs";
-     repo = "ipget";
-     rev = "v${version}";
--    hash = "sha256-0dly7XbTNGyfvZd6wYn7Nz3CVRGaZvc4LIuHvX5Asbg=";
-+    hash = "sha256-5nddlFaQCGJzzH39DqqBNtdc8IFNSLfDv7yKgA4dR6Y=";
-   };
- 
--  vendorHash = "sha256-x9mXosWYaNxkk/UyMuvDrhva1/DXNe4w8CsvADN7fyU=";
-+  vendorHash = "sha256-miwOJcaSfa4eUIwAt+ewMELzS3Ib023pzFunVSoyBkM=";
- 
-   postPatch = ''
-     # main module (github.com/ipfs/ipget) does not contain package github.com/ipfs/ipget/sharness/dependencies
+Hopefully when we are done migrating everything to the hook we could then just transfer that logic to the CMake hook instead. This is just a stopgap to not do too much stuff at once.
+
+> My OCD is utterly unsatisfied with how/where you chose to add ctestCheckHook and the new attributes to the files
+
+There's actually some logic behind that. Some reviewers prefer to sort formals (arguments) according to the order that they are used in the derivation. If you have another preference I'm happy to move code around.

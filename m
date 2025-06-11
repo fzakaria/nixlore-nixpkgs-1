@@ -1,17 +1,20 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nix-daemon: go via the Nix daemon even as `root`
-Date: Wed, 11 Jun 2025 17:00:44 +0000
-Message-ID: <415701.c2963555602@nixpkgs.nixlore.dev>
-In-Reply-To: <415701@nixpkgs.nixlore.dev>
-References: <415701@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.05] readeck: 0.18.2 -> 0.19.2
+Date: Wed, 11 Jun 2025 17:02:20 +0000
+Message-ID: <415897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415701#issuecomment-2963555602
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415897
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `nix.envVar.NIX_REMOTE = "daemon";` is a fork bomb because current daemons implementations (Lix and probably original C++ Nix) do not prevent `NIX_REMOTE` to be honored when `nix-daemon --daemon` is called, which is **wrong**.
+Bot-based backport to `release-25.05`, triggered by a label in #411362.
 
-If it can be detected that an invocation is definitely a fork bomb, then yes, but in all other cases this should just work, for the use case of forwarding a daemon socket, e.g. with different auth/authz settings.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/415897
+base-commit: f1af0317e6a912fa23430de110e8665027bd5a7a

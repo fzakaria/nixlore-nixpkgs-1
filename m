@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Let the CI check for proper file permissions (specifically the execute bit)
-Date: Tue, 10 Jun 2025 13:08:16 +0000
-Message-ID: <399344.closed.1749560896@nixpkgs.nixlore.dev>
-In-Reply-To: <399344@nixpkgs.nixlore.dev>
-References: <399344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Implement Conditional imports
+Date: Wed, 11 Jun 2025 17:55:02 +0000
+Message-ID: <399527.c2963698152@nixpkgs.nixlore.dev>
+In-Reply-To: <399527@nixpkgs.nixlore.dev>
+References: <399527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/399344
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399527#issuecomment-2963698152
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/a-look-at-nixos-nixpkgs-evaluation-times-over-the-years/65114/38

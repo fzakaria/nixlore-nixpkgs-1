@@ -1,15 +1,20 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.django_5_2: 5.2.2 -> 5.2.3
-Date: Wed, 11 Jun 2025 02:41:36 +0000
-Message-ID: <415743.merged.1749609696@nixpkgs.nixlore.dev>
-In-Reply-To: <415743@nixpkgs.nixlore.dev>
-References: <415743@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-24.11] python3Packages.django_4: 4.2.22 -> 4.2.23
+Date: Wed, 11 Jun 2025 02:44:54 +0000
+Message-ID: <415749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415743
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415749
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 09c05059246cad15b75e858f3c32995832159932.
+Bot-based backport to `staging-24.11`, triggered by a label in #415721.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/415749
+base-commit: db4374d4c3110f552baabce0d03ac6c17af537ee

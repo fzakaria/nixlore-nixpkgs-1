@@ -1,52 +1,16 @@
-From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] google-chrome: 137.0.7151.68 -> 137.0.7151.103
-Date: Wed, 11 Jun 2025 12:56:43 +0000
-Message-ID: <415849.patch.496851929c17@nixpkgs.nixlore.dev>
-In-Reply-To: <415849@nixpkgs.nixlore.dev>
-References: <415849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-chrome: 137.0.7151.68 -> 137.0.7151.103
+Date: Wed, 11 Jun 2025 12:56:44 +0000
+Message-ID: <415847.c2962599445@nixpkgs.nixlore.dev>
+In-Reply-To: <415847@nixpkgs.nixlore.dev>
+References: <415847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415849/commits/496851929c17b0a41a233ec02c40e47e372a50ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415847#issuecomment-2962599445
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 55043dbf08ba864dddd3c884101eb1d81cc2ff71)
----
- pkgs/by-name/go/google-chrome/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/by-name/go/google-chrome/package.nix b/pkgs/by-name/go/google-chrome/package.nix
-index afc92ba8b2a2..d2933559ac1b 100644
---- a/pkgs/by-name/go/google-chrome/package.nix
-+++ b/pkgs/by-name/go/google-chrome/package.nix
-@@ -171,11 +171,11 @@ let
- 
-   linux = stdenvNoCC.mkDerivation (finalAttrs: {
-     inherit pname meta passthru;
--    version = "137.0.7151.68";
-+    version = "137.0.7151.103";
- 
-     src = fetchurl {
-       url = "https://dl.google.com/linux/chrome/deb/pool/main/g/google-chrome-stable/google-chrome-stable_${finalAttrs.version}-1_amd64.deb";
--      hash = "sha256-TBJ6XOnxrP/+Gnd2Y3/aYbRG5N+b7dKS/u80ZK4E+MM=";
-+      hash = "sha256-fodxvhsZXB5qyQf05Id5DDtoAyh7Y5m+b1p5DgTNfM4=";
-     };
- 
-     # With strictDeps on, some shebangs were not being patched correctly
-@@ -276,11 +276,11 @@ let
- 
-   darwin = stdenvNoCC.mkDerivation (finalAttrs: {
-     inherit pname meta passthru;
--    version = "137.0.7151.69";
-+    version = "137.0.7151.104";
- 
-     src = fetchurl {
--      url = "http://dl.google.com/release2/chrome/aciew3ymglq2kjdorwr226xwu5iq_137.0.7151.69/GoogleChrome-137.0.7151.69.dmg";
--      hash = "sha256-5WU8ZD/+uyNsAhPR0fSR9FkFleKMakUduErm49rMRcI=";
-+      url = "http://dl.google.com/release2/chrome/din3a4gpe3yt7dv7nagbwgsv5a_137.0.7151.104/GoogleChrome-137.0.7151.104.dmg";
-+      hash = "sha256-zS8h03FYAAoj9bHcm/P3d70W2hhRfqw+wsioHgmBKg8=";
-     };
- 
-     dontPatch = true;
+Successfully created backport PR for `release-24.11`:
+- #415849

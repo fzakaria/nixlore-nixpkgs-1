@@ -1,17 +1,19 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] warp-terminal: 0.2025.05.28.08.11.stable_03 -> 0.2025.06.04.08.11.stable_03
-Date: Wed, 11 Jun 2025 21:07:56 +0000
-Message-ID: <415923.r2918751224@nixpkgs.nixlore.dev>
-In-Reply-To: <415923@nixpkgs.nixlore.dev>
-References: <415923@nixpkgs.nixlore.dev>
+Subject: Re: Team request - NixOS/browser-maintainers
+Date: Wed, 11 Jun 2025 21:08:20 +0000
+Message-ID: <415695.c2964282043@nixpkgs.nixlore.dev>
+In-Reply-To: <415695@nixpkgs.nixlore.dev>
+References: <415695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415923#pullrequestreview-2918751224
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/415695#issuecomment-2964282043
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> >  I'd expect to see browser PRs posted there
+>
+> I did post my librewolf updates in there, and getting those merged was not an issue. it happened within a few hours each time. Indeed, getting the merge is not the problem.
 
-Reviewed-by: 4evy <4evy@users.noreply.github.com>
+Yes, you did, but that approach does not scale.

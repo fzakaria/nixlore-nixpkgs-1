@@ -1,17 +1,20 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] edusong: Remove pname and hardcode to string
-Date: Wed, 11 Jun 2025 20:36:30 +0000
-Message-ID: <415950.r2918600105@nixpkgs.nixlore.dev>
-In-Reply-To: <415950@nixpkgs.nixlore.dev>
-References: <415950@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-25.05] qt6Packages.qtdeclarative: drop upstreamed patches
+Date: Wed, 11 Jun 2025 20:36:50 +0000
+Message-ID: <415957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415950#pullrequestreview-2918600105
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415957
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `staging-25.05`, triggered by a label in #415939.
 
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/415957
+base-commit: 625453d4efed9f40321073b49c7ee497e1025ca6

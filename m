@@ -1,56 +1,24 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins.trailblazer-nvim: init at 2025-02-04
-Date: Wed, 11 Jun 2025 13:53:15 +0000
-Message-ID: <415863.patch.584cdc1dc304@nixpkgs.nixlore.dev>
-In-Reply-To: <415863@nixpkgs.nixlore.dev>
-References: <415863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.libknot: 3.4.6 -> 3.4.7
+Date: Wed, 11 Jun 2025 13:53:52 +0000
+Message-ID: <415764.c2962879028@nixpkgs.nixlore.dev>
+In-Reply-To: <415764@nixpkgs.nixlore.dev>
+References: <415764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415863/commits/584cdc1dc304c0a5c3fd622106f783d8364285b0
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415764#issuecomment-2962879028
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../applications/editors/vim/plugins/generated.nix | 14 ++++++++++++++
- .../editors/vim/plugins/vim-plugin-names           |  1 +
- 2 files changed, 15 insertions(+)
+Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
 
-diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index eba16e80c53a..49f9569fd352 100644
---- a/pkgs/applications/editors/vim/plugins/generated.nix
-+++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -14989,6 +14989,20 @@ final: prev: {
-     meta.hydraPlatforms = [ ];
-   };
- 
-+  trailblazer-nvim = buildVimPlugin {
-+    pname = "trailblazer.nvim";
-+    version = "2025-02-04";
-+    src = fetchFromGitHub {
-+      owner = "LeonHeidelbach";
-+      repo = "trailblazer.nvim";
-+      rev = "5c0e3ac01e227bb9afe428583f29f0ec34801408";
-+      sha256 = "0fvm4gb190b9a2gv3spf7429p2adjbsxcgpgd89azmpgqcsdg509";
-+      fetchSubmodules = true;
-+    };
-+    meta.homepage = "https://github.com/LeonHeidelbach/trailblazer.nvim/";
-+    meta.hydraPlatforms = [ ];
-+  };
-+
-   train-nvim = buildVimPlugin {
-     pname = "train.nvim";
-     version = "2023-07-31";
-diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-index c1c6f9997728..b46ec709540f 100644
---- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
-+++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-@@ -1150,6 +1150,7 @@ https://github.com/freitass/todo.txt-vim/,,
- https://github.com/akinsho/toggleterm.nvim/,,
- https://github.com/folke/tokyonight.nvim/,,
- https://github.com/markonm/traces.vim/,,
-+https://github.com/LeonHeidelbach/trailblazer.nvim/,HEAD,
- https://github.com/tjdevries/train.nvim/,,
- https://github.com/xiyaowong/transparent.nvim/,HEAD,
- https://github.com/Wansmer/treesj/,main,
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-24.11
+git worktree add -d .worktree/backport-415764-to-release-24.11 origin/release-24.11
+cd .worktree/backport-415764-to-release-24.11
+git switch --create backport-415764-to-release-24.11
+git cherry-pick -x 204248deff971a2f55f8db058064953d534eb5af 8b2d5c1f94ccd6ce1e43b32c40ce72394f16e069
+```

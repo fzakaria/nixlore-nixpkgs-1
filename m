@@ -1,17 +1,17 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] audacity: 3.7.3 -> 3.7.4
-Date: Wed, 11 Jun 2025 10:15:17 +0000
-Message-ID: <415692.r2916518680@nixpkgs.nixlore.dev>
-In-Reply-To: <415692@nixpkgs.nixlore.dev>
-References: <415692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos-rebuild-ng: enable by default
+Date: Wed, 11 Jun 2025 10:15:20 +0000
+Message-ID: <415640.c2962079040@nixpkgs.nixlore.dev>
+In-Reply-To: <415640@nixpkgs.nixlore.dev>
+References: <415640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415692#pullrequestreview-2916518680
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415640#issuecomment-2962079040
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>
+https://discourse.nixos.org/t/nixos-rebuild-ng-a-nixos-rebuild-rewrite/55606/43

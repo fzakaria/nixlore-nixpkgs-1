@@ -1,59 +1,15 @@
-From: "Tom van Dijk" <18gatenmaker6@gmail.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] fractal: `finalAttrs` -> `rec`
-Date: Wed, 11 Jun 2025 18:28:00 +0000
-Message-ID: <415912.patch.c755f940520f@nixpkgs.nixlore.dev>
-In-Reply-To: <415912@nixpkgs.nixlore.dev>
-References: <415912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.env-canada: 0.10.2 -> 0.11.2
+Date: Wed, 11 Jun 2025 18:30:33 +0000
+Message-ID: <415647.c2963791384@nixpkgs.nixlore.dev>
+In-Reply-To: <415647@nixpkgs.nixlore.dev>
+References: <415647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415912/commits/c755f940520f19f02dbe1fb724e9c60d6173254c
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415647#issuecomment-2963791384
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fr/fractal/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/by-name/fr/fractal/package.nix b/pkgs/by-name/fr/fractal/package.nix
-index af8963ff3b6f..8b8fc47635d4 100644
---- a/pkgs/by-name/fr/fractal/package.nix
-+++ b/pkgs/by-name/fr/fractal/package.nix
-@@ -28,7 +28,7 @@
-   glycin-loaders,
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "fractal";
-   version = "11.2";
- 
-@@ -36,12 +36,12 @@ stdenv.mkDerivation rec {
-     domain = "gitlab.gnome.org";
-     owner = "World";
-     repo = "fractal";
--    tag = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-UE0TRC9DeP+fl85fzuQ8/3ioIPdeSqsJWnW1olB1gmo=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
--    inherit src;
-+    inherit (finalAttrs) src;
-     hash = "sha256-I+1pGZWxn9Q/CL8D6VxsaO3H4EdBek4wyykvNgCNRZI=";
-   };
- 
-@@ -110,10 +110,10 @@ stdenv.mkDerivation rec {
-   meta = {
-     description = "Matrix group messaging app";
-     homepage = "https://gitlab.gnome.org/World/fractal";
--    changelog = "https://gitlab.gnome.org/World/fractal/-/releases/${version}";
-+    changelog = "https://gitlab.gnome.org/World/fractal/-/releases/${finalAttrs.version}";
-     license = lib.licenses.gpl3Plus;
-     teams = [ lib.teams.gnome ];
-     platforms = lib.platforms.linux;
-     mainProgram = "fractal";
-   };
--}
-+})
+Replaced by 19220ad102c2b4d1ed7f7176e4de026856ca4f21

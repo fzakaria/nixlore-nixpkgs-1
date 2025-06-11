@@ -1,48 +1,112 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "Damien Cassou" <damien@cassou.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] reckon: 0.9.2 -> 0.11.1
-Date: Wed, 11 Jun 2025 11:30:36 +0000
-Message-ID: <415829@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] reckon: 0.9.2 -> 0.11.1
+Date: Wed, 11 Jun 2025 11:30:37 +0000
+Message-ID: <415829.patch.9e5b34e81045@nixpkgs.nixlore.dev>
+In-Reply-To: <415829@nixpkgs.nixlore.dev>
+References: <415829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415829
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415829/commits/9e5b34e810455f43d38290b2289e21906f0d7eb0
 X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/cantino/reckon/releases
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+This was done with:
+  nix-shell maintainers/scripts/update.nix --argstr package reckon
 ---
+ pkgs/tools/text/reckon/Gemfile.lock | 12 ++++++++----
+ pkgs/tools/text/reckon/gemset.nix   | 26 ++++++++++++++++++++++++--
+ 2 files changed, 32 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/415829
-base-commit: 6085eb03d44c641ea8b3c2100f52332e5bdc3f1b
+diff --git a/pkgs/tools/text/reckon/Gemfile.lock b/pkgs/tools/text/reckon/Gemfile.lock
+index 7409a4bae84f..4242ab5536c8 100644
+--- a/pkgs/tools/text/reckon/Gemfile.lock
++++ b/pkgs/tools/text/reckon/Gemfile.lock
+@@ -1,15 +1,19 @@
+ GEM
+   remote: https://rubygems.org/
+   specs:
++    abbrev (0.1.2)
+     chronic (0.10.2)
++    csv (3.3.5)
+     highline (2.1.0)
+     matrix (0.4.2)
+     rchardet (1.8.0)
+-    reckon (0.9.2)
++    reckon (0.11.1)
++      abbrev (> 0.1)
+       chronic (>= 0.3.0)
+-      highline (>= 1.5.2)
++      csv (> 0.1)
++      highline (~> 2.0)
+       matrix (>= 0.4.2)
+-      rchardet (>= 1.8.0)
++      rchardet (= 1.8.0)
+ 
+ PLATFORMS
+   ruby
+@@ -18,4 +22,4 @@ DEPENDENCIES
+   reckon
+ 
+ BUNDLED WITH
+-   2.4.13
++   2.6.6
+diff --git a/pkgs/tools/text/reckon/gemset.nix b/pkgs/tools/text/reckon/gemset.nix
+index d8903b9adf4e..1aae5dd9be0e 100644
+--- a/pkgs/tools/text/reckon/gemset.nix
++++ b/pkgs/tools/text/reckon/gemset.nix
+@@ -1,4 +1,14 @@
+ {
++  abbrev = {
++    groups = [ "default" ];
++    platforms = [ ];
++    source = {
++      remotes = [ "https://rubygems.org" ];
++      sha256 = "0hj2qyx7rzpc7awhvqlm597x7qdxwi4kkml4aqnp5jylmsm4w6xd";
++      type = "gem";
++    };
++    version = "0.1.2";
++  };
+   chronic = {
+     groups = [ "default" ];
+     platforms = [ ];
+@@ -9,6 +19,16 @@
+     };
+     version = "0.10.2";
+   };
++  csv = {
++    groups = [ "default" ];
++    platforms = [ ];
++    source = {
++      remotes = [ "https://rubygems.org" ];
++      sha256 = "0gz7r2kazwwwyrwi95hbnhy54kwkfac5swh2gy5p5vw36fn38lbf";
++      type = "gem";
++    };
++    version = "3.3.5";
++  };
+   highline = {
+     groups = [ "default" ];
+     platforms = [ ];
+@@ -41,7 +61,9 @@
+   };
+   reckon = {
+     dependencies = [
++      "abbrev"
+       "chronic"
++      "csv"
+       "highline"
+       "matrix"
+       "rchardet"
+@@ -50,9 +72,9 @@
+     platforms = [ ];
+     source = {
+       remotes = [ "https://rubygems.org" ];
+-      sha256 = "0188k41lvz5vnn03qw1hbi6c2i88n5p3183rb0xz9rfjcngh2ly3";
++      sha256 = "1y4iqjmgzj9nrp22pmayia54mpb4d6ga85q9xzqir7mhcd2bdca1";
+       type = "gem";
+     };
+-    version = "0.9.2";
++    version = "0.11.1";
+   };
+ }

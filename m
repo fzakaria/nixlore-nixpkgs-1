@@ -1,15 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.switchbot-api: 2.3.1 -> 2.4.0
-Date: Wed, 11 Jun 2025 19:12:46 +0000
-Message-ID: <413956.merged.1749669166@nixpkgs.nixlore.dev>
-In-Reply-To: <413956@nixpkgs.nixlore.dev>
-References: <413956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] prowlarr: build from sources
+Date: Wed, 11 Jun 2025 20:38:58 +0000
+Message-ID: <413906.r2918605370@nixpkgs.nixlore.dev>
+In-Reply-To: <413906@nixpkgs.nixlore.dev>
+References: <413906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413956
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413906#pullrequestreview-2918605370
+X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into home-assistant as 5fd55e849f4c2accfdc3c7ac7f7ef7648840b38c.
+Approved.
+
+Package builds and runs on `86_64-linux`. The update script also works.
+
+Reviewed-by: rhoriguchi <rhoriguchi@users.noreply.github.com>

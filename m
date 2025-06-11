@@ -1,15 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "llakala" <llakala@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] hot-resize: 0.1.2 -> 0.1.3
-Date: Wed, 11 Jun 2025 16:08:18 +0000
-Message-ID: <415866.merged.1749658098@nixpkgs.nixlore.dev>
-In-Reply-To: <415866@nixpkgs.nixlore.dev>
-References: <415866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos-rebuild-ng: enable by default
+Date: Wed, 11 Jun 2025 16:09:55 +0000
+Message-ID: <415640.r2917866621@nixpkgs.nixlore.dev>
+In-Reply-To: <415640@nixpkgs.nixlore.dev>
+References: <415640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415866
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415640#pullrequestreview-2917866621
+X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as f1af0317e6a912fa23430de110e8665027bd5a7a.
+Approved.
+
+Been using this on my personal configuration for months and haven't experienced any issues - and when a `nixos-rebuild-ng` issue is made, it's fixed before I can even subscribe to it. Thanks for all your work on this!
+
+Reviewed-by: llakala <llakala@users.noreply.github.com>

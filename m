@@ -1,46 +1,17 @@
-From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] raycast: 1.99.2 -> 1.100.0
-Date: Wed, 11 Jun 2025 13:36:41 +0000
-Message-ID: <415857.patch.4a134b42cc7c@nixpkgs.nixlore.dev>
-In-Reply-To: <415857@nixpkgs.nixlore.dev>
-References: <415857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libtpms: 0.10.0 -> 0.10.1
+Date: Wed, 11 Jun 2025 13:36:50 +0000
+Message-ID: <415663.c2962751306@nixpkgs.nixlore.dev>
+In-Reply-To: <415663@nixpkgs.nixlore.dev>
+References: <415663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415857/commits/4a134b42cc7c02e6002ff20b175b906d406db575
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415663#issuecomment-2962751306
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://www.raycast.com/changelog/1-100-0
----
- pkgs/by-name/ra/raycast/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+stefanberger/libtpms@37779b49995d00fc5aa64cb75b3ebc68b8a0014a is the first bad commit
 
-diff --git a/pkgs/by-name/ra/raycast/package.nix b/pkgs/by-name/ra/raycast/package.nix
-index 7f74c8b6693a..056d7d0d0f90 100644
---- a/pkgs/by-name/ra/raycast/package.nix
-+++ b/pkgs/by-name/ra/raycast/package.nix
-@@ -12,19 +12,19 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "raycast";
--  version = "1.99.2";
-+  version = "1.100.0";
- 
-   src =
-     {
-       aarch64-darwin = fetchurl {
-         name = "Raycast.dmg";
-         url = "https://releases.raycast.com/releases/${finalAttrs.version}/download?build=arm";
--        hash = "sha256-VtZy1pUayK4r8L74llguBid5VJ1UcanNg8rWcOswVh4=";
-+        hash = "sha256-uoROEh0ERGpvO4lX/ni5gn+fqwMNOzk7CoPgEnL7ktE=";
-       };
-       x86_64-darwin = fetchurl {
-         name = "Raycast.dmg";
-         url = "https://releases.raycast.com/releases/${finalAttrs.version}/download?build=x86_64";
--        hash = "sha256-PoR7bln88TtfNixhHnBCIA8ddesjQTin2o6nZ4dXPms=";
-+        hash = "sha256-LdGVNWgQ8bxgqHSvnVizbWeXnHe7JSk47Kn5jGsrNbs=";
-       };
-     }
-     .${stdenvNoCC.system} or (throw "raycast: ${stdenvNoCC.system} is unsupported.");
+Given that this is evidently a breaking change, I think the backport to 25.05 should be reverted, and the security fixes fetchpatched for stable.

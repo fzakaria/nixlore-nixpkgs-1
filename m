@@ -1,48 +1,114 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter H. Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lm_sensors: 3.6.0 -> 3.6.2
-Date: Wed, 11 Jun 2025 08:13:07 +0000
-Message-ID: <415786@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lm_sensors: 3.6.0 -> 3.6.2
+Date: Wed, 11 Jun 2025 08:13:08 +0000
+Message-ID: <415786.patch.06314eec2e9c@nixpkgs.nixlore.dev>
+In-Reply-To: <415786@nixpkgs.nixlore.dev>
+References: <415786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415786
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415786/commits/06314eec2e9c004441d59de87e54dd4df508f92f
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Current upstream is effectly dead (no activity since 2020), but openSUSE is actively maintaining a fork that gentoo also uses.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/lm/lm_sensors/package.nix | 43 +++++++-------------------
+ 1 file changed, 11 insertions(+), 32 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/415786
-base-commit: bd37d34fa186082f02a317137ecc4a88ce0c71b9
+diff --git a/pkgs/by-name/lm/lm_sensors/package.nix b/pkgs/by-name/lm/lm_sensors/package.nix
+index 729419116d66..a68a12891262 100644
+--- a/pkgs/by-name/lm/lm_sensors/package.nix
++++ b/pkgs/by-name/lm/lm_sensors/package.nix
+@@ -2,7 +2,6 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
+-  fetchpatch,
+   bash,
+   bison,
+   flex,
+@@ -13,7 +12,7 @@
+ }:
+ 
+ let
+-  version = "3.6.0";
++  version = "3.6.2";
+   tag = "V" + lib.replaceStrings [ "." ] [ "-" ] version;
+ 
+ in
+@@ -22,21 +21,12 @@ stdenv.mkDerivation {
+   inherit version;
+ 
+   src = fetchFromGitHub {
+-    owner = "lm-sensors";
++    owner = "hramrach"; # openSUSE fork used by openSUSE and Gentoo
+     repo = "lm-sensors";
+     inherit tag;
+-    hash = "sha256-9lfHCcODlS7sZMjQhK0yQcCBEoGyZOChx/oM0CU37sY=";
++    hash = "sha256-EmS9H3TQac6bHs2G8t1C2cQNAjN13zPoKDysny6aTFw=";
+   };
+ 
+-  patches = [
+-    # Fix compile failure on GCC 14 with `sensord` enabled.
+-    # From: https://github.com/lm-sensors/lm-sensors/pull/483
+-    (fetchpatch {
+-      url = "https://github.com/lm-sensors/lm-sensors/pull/483/commits/7a6170f07d05cc6601b4668f211e9389f2e75286.patch";
+-      hash = "sha256-Q49quv3eXeMvY3jgZFs/F7Rljbq4YyehIDIlsgmloBQ=";
+-    })
+-  ];
+-
+   outputs = [
+     "bin"
+     "out"
+@@ -51,13 +41,6 @@ stdenv.mkDerivation {
+     ''
+       substituteInPlace lib/init.c \
+         --replace-fail 'ETCDIR "/sensors.d"' '"/etc/sensors.d"'
+-    ''
+-    # Upstream build system have knob to enable and disable building of static
+-    # library, shared library is built unconditionally.
+-    + lib.optionalString stdenv.hostPlatform.isStatic ''
+-      sed -i 'lib/Module.mk' -e '/LIBTARGETS :=/,+1d; /-m 755/ d'
+-      substituteInPlace prog/sensors/Module.mk \
+-        --replace-fail 'lib/$(LIBSHBASENAME)' ""
+     '';
+ 
+   nativeBuildInputs = [
+@@ -80,6 +63,8 @@ stdenv.mkDerivation {
+     "MANDIR=${placeholder "man"}/share/man"
+     # This is a dependency of the library.
+     "ETCDIR=${placeholder "out"}/etc"
++    "BUILD_SHARED_LIB=${if stdenv.hostPlatform.isStatic then "0" else "1"}"
++    "BUILD_STATIC_LIB=${if stdenv.hostPlatform.isStatic then "1" else "0"}"
+ 
+     "CC=${stdenv.cc.targetPrefix}cc"
+     "AR=${stdenv.cc.targetPrefix}ar"
+@@ -87,21 +72,15 @@ stdenv.mkDerivation {
+ 
+   enableParallelBuilding = true;
+ 
+-  # Making regexp to patch-out installing of .so symlinks from Makefile is
+-  # complicated, it is easier to remove them post-install.
+-  postInstall =
+-    ''
+-      mkdir -p $doc/share/doc/lm_sensors
+-      cp -r configs doc/* $doc/share/doc/lm_sensors
+-    ''
+-    + lib.optionalString stdenv.hostPlatform.isStatic ''
+-      rm $out/lib/*.so*
+-    '';
++  postInstall = ''
++    mkdir -p $doc/share/doc/lm_sensors
++    cp -r configs doc/* $doc/share/doc/lm_sensors
++  '';
+ 
+   meta = {
+     homepage = "https://hwmon.wiki.kernel.org/lm_sensors";
+-    changelog = "https://raw.githubusercontent.com/lm-sensors/lm-sensors/${tag}/CHANGES";
+-    description = "Tools for reading hardware sensors";
++    changelog = "https://raw.githubusercontent.com/hramrach/lm-sensors/${tag}/CHANGES";
++    description = "Tools for reading hardware sensors - maintained fork";
+     license = with lib.licenses; [
+       lgpl21Plus
+       gpl2Plus

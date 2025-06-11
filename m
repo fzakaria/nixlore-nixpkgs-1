@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "jerith666" <jerith666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pngpaste: refactor package.nix and hardcode repo.
-Date: Wed, 11 Jun 2025 00:21:50 +0000
-Message-ID: <414766.merged.1749601310@nixpkgs.nixlore.dev>
-In-Reply-To: <414766@nixpkgs.nixlore.dev>
-References: <414766@nixpkgs.nixlore.dev>
+Subject: Re: cnijfilter_2_80 cause local compilation of gcc13
+Date: Wed, 11 Jun 2025 00:49:50 +0000
+Message-ID: <414958.c2960908435@nixpkgs.nixlore.dev>
+In-Reply-To: <414958@nixpkgs.nixlore.dev>
+References: <414958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414766
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/414958#issuecomment-2960908435
+X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6c4002b2c3b6265ee92d46131038c9142729c694.
+Okay, sure, I'd be happy to review a PR doing that!  :)

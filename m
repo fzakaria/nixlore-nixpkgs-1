@@ -1,60 +1,92 @@
-From: "bloominstrong" <github@mail.bloominstrong.net>
+From: "tanshihaj" <tanshihaj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] game-music-emu: 0.6.3 -> 0.6.4 | source migration
-Date: Wed, 11 Jun 2025 12:09:31 +0000
-Message-ID: <415836.patch.e65c57cbbc5d@nixpkgs.nixlore.dev>
-In-Reply-To: <415836@nixpkgs.nixlore.dev>
-References: <415836@nixpkgs.nixlore.dev>
+Subject: nixos/networking.wireless: wpa_supplicant.service crash when empty device list are passed
+Date: Wed, 11 Jun 2025 12:09:54 +0000
+Message-ID: <415837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415836/commits/e65c57cbbc5d4258ee6445078afca9d1f0be0d66
-X-GitHub-Login: bloominstrong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/415837
+X-GitHub-Login: tanshihaj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ga/game-music-emu/package.nix | 15 ++++++++-------
- 1 file changed, 8 insertions(+), 7 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/ga/game-music-emu/package.nix b/pkgs/by-name/ga/game-music-emu/package.nix
-index ee1f18715f39..0328094cb148 100644
---- a/pkgs/by-name/ga/game-music-emu/package.nix
-+++ b/pkgs/by-name/ga/game-music-emu/package.nix
-@@ -1,21 +1,22 @@
- {
-   lib,
-   stdenv,
--  fetchurl,
-+  fetchFromGitHub,
-   cmake,
-   removeReferencesTo,
-   zlib,
- }:
- 
- stdenv.mkDerivation rec {
--  version = "0.6.3";
-+  version = "0.6.4";
-   pname = "game-music-emu";
- 
--  src = fetchurl {
--    url = "https://bitbucket.org/mpyne/game-music-emu/downloads/${pname}-${version}.tar.xz";
--    sha256 = "07857vdkak306d9s5g6fhmjyxk7vijzjhkmqb15s7ihfxx9lx8xb";
-+  src = fetchFromGitHub {
-+    owner = "libgme";
-+    repo = "game-music-emu";
-+    tag = version;
-+    hash = "sha256-XmPcFfKsEe07hH7f0xMs9hRJshOO/p58Zm9fYsmCCoA=";
-   };
--  cmakeFlags = [ "-DENABLE_UBSAN=OFF" ];
-   nativeBuildInputs = [
-     cmake
-     removeReferencesTo
-@@ -31,7 +32,7 @@ stdenv.mkDerivation rec {
-   '';
- 
-   meta = with lib; {
--    homepage = "https://bitbucket.org/mpyne/game-music-emu/wiki/Home";
-+    homepage = "https://github.com/libgme/game-music-emu/";
-     description = "Collection of video game music file emulators";
-     license = licenses.lgpl21Plus;
-     platforms = platforms.all;
+- Stable (25.05)
+
+### Describe the bug
+
+Apparently when `networking.wireless.enable = true` and `networking.wireless.allowAuxiliaryImperativeNetworks = false` (its default value) generated wpa_supplicant service cannot start because it cannot find `/etc/wpa_supplicant.conf` file. NixOS 24.11 had not such issue, probably it used to generate /etc/wpa_supplicant.conf before starting.
+
+### Steps to reproduce
+
+Build system with these options enabled:
+```
+{ networking.wireless.enable = true; }
+```
+and check `wpa_supplicant.service` logs, it wouldn't start:
+```
+$ journalctl -fu wpa_supplicant
+Jun 10 16:42:40 hostname systemd[1]: Started WPA Supplicant instance.
+Jun 10 16:42:40 hostname wpa_supplicant-start[2034]: Adding interface wlan0
+Jun 10 16:42:40 hostname wpa_supplicant[2034]: Successfully initialized wpa_supplicant
+Jun 10 16:42:40 hostname wpa_supplicant[2034]: Failed to open config file '/etc/wpa_supplicant.conf', error: No such file or directory
+Jun 10 16:42:40 hostname wpa_supplicant[2034]: Failed to read or parse configuration '/etc/wpa_supplicant.conf'.
+Jun 10 16:42:40 hostname wpa_supplicant[2034]: : CTRL-EVENT-DSCP-POLICY clear_all
+Jun 10 16:42:40 hostname systemd[1]: wpa_supplicant.service: Main process exited, code=exited, status=255/EXCEPTION
+Jun 10 16:42:40 hostname systemd[1]: wpa_supplicant.service: Failed with result 'exit-code'.
+Jun 10 16:42:40 hostname systemd[1]: wpa_supplicant.service: Consumed 34ms CPU time, 8.1M read from disk.
+^C
+```
+
+### Expected behaviour
+
+Error during Nixos configuration or wpa_supplicant.service starting without issue
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"aarch64-linux"`
+ - host os: `Linux 5.10.120-c0d96180, NixOS, 24.11 (Vicuna), 24.11.20250517.9b5ac7a`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.14`
+ - nixpkgs: `/nix/store/irq4b7nj957r7hkk0n7zkiym6b4w8scs-source`
+
+### Notify maintainers
+
+@rnhmjoj
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/415837

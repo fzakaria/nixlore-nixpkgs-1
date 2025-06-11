@@ -1,15 +1,17 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nix-daemon: go via the Nix daemon even as `root`
-Date: Wed, 11 Jun 2025 18:58:26 +0000
-Message-ID: <415701.c2963857848@nixpkgs.nixlore.dev>
-In-Reply-To: <415701@nixpkgs.nixlore.dev>
-References: <415701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mtail: 3.2.4 -> 3.2.5
+Date: Wed, 11 Jun 2025 18:58:46 +0000
+Message-ID: <415758.r2918364116@nixpkgs.nixlore.dev>
+In-Reply-To: <415758@nixpkgs.nixlore.dev>
+References: <415758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415701#issuecomment-2963857848
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415758#pullrequestreview-2918364116
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I suppose you could create a new socket, without `--stdio`. I'm currently using a custom binary for that, but that should all be possible in the CLI.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

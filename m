@@ -1,40 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/53] python313Packages.python-linkplay: 0.2.10 -> 0.2.11
-Date: Wed, 11 Jun 2025 19:39:29 +0000
-Message-ID: <415930.patch.2c9af3b93605@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/53] python313Packages.python-tado: 0.18.14 -> 0.18.15
+Date: Wed, 11 Jun 2025 19:39:30 +0000
+Message-ID: <415930.patch.c9972bf34edc@nixpkgs.nixlore.dev>
 In-Reply-To: <415930@nixpkgs.nixlore.dev>
 References: <415930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415930/commits/2c9af3b93605c140bd6389a8be430eed796ee0e7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415930/commits/c9972bf34edc846e720e02031046fbf9c395357f
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Velleman/python-linkplay/releases/tag/v0.2.11
+https://github.com/wmalgadey/PyTado/releases/tag/0.18.15
 ---
- pkgs/development/python-modules/python-linkplay/default.nix | 4 ++--
+ pkgs/development/python-modules/python-tado/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-linkplay/default.nix b/pkgs/development/python-modules/python-linkplay/default.nix
-index 46c1fec651ca..f53de952a903 100644
---- a/pkgs/development/python-modules/python-linkplay/default.nix
-+++ b/pkgs/development/python-modules/python-linkplay/default.nix
-@@ -15,14 +15,14 @@
+diff --git a/pkgs/development/python-modules/python-tado/default.nix b/pkgs/development/python-modules/python-tado/default.nix
+index ea9e5085660a..7cde7aa3d8e6 100644
+--- a/pkgs/development/python-modules/python-tado/default.nix
++++ b/pkgs/development/python-modules/python-tado/default.nix
+@@ -12,14 +12,14 @@
  
  buildPythonPackage rec {
-   pname = "python-linkplay";
--  version = "0.2.10";
-+  version = "0.2.11";
+   pname = "python-tado";
+-  version = "0.18.14";
++  version = "0.18.15";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "Velleman";
-     repo = "python-linkplay";
-     tag = "v${version}";
--    hash = "sha256-mXCeMz7j6fyotKIwAq2M82U92Yvu+VFFacptMtw28qU=";
-+    hash = "sha256-/AXhbcaP3itLO8xiIOoLtHvc5wNs7o+fHH0nN+OoGNs=";
+     owner = "wmalgadey";
+     repo = "PyTado";
+     tag = version;
+-    hash = "sha256-ubaYa/TC0hctqjuv7QBi/dlIJjWrvo4i9AjAtOIqviU=";
++    hash = "sha256-FUnD5JVS816XQYqXGSDnypqcYuKVhEeFIFcENf8BkcU=";
    };
  
    build-system = [ setuptools ];

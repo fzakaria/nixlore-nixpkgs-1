@@ -1,19 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos-rebuild-ng: enable by default
-Date: Wed, 11 Jun 2025 10:42:07 +0000
-Message-ID: <415640.c2962173072@nixpkgs.nixlore.dev>
-In-Reply-To: <415640@nixpkgs.nixlore.dev>
-References: <415640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] make ksops binary available in the bin-path just like the install-script from the source-repo would install to /usr/local/bin by default
+Date: Wed, 11 Jun 2025 10:42:16 +0000
+Message-ID: <415811.c2962173499@nixpkgs.nixlore.dev>
+In-Reply-To: <415811@nixpkgs.nixlore.dev>
+References: <415811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415640#issuecomment-2962173072
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415811#issuecomment-2962173499
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Relevant PR for switching to `switch-to-configuration-ng` backend (written in Rust): https://github.com/NixOS/nixpkgs/pull/339727, it got merged during 24.11 cycle and should have been removed in 25.05 [as per the 24.11 release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md).
-
-@emilazy @r-vdp is there a reason we haven't done so? 
-
-![image](https://github.com/user-attachments/assets/bc008d2e-1f01-4d08-b2d9-dce4297db37c)
+Make sure you filled the corresponding tasks and read the documentation from the "Things done" section, you will need to squash the commits into one and reword it from `feat: ...` to `kustomize-sops: ...`.

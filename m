@@ -1,50 +1,138 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.uamqp: drop
-Date: Wed, 11 Jun 2025 23:04:43 +0000
-Message-ID: <415985@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.uamqp: drop
+Date: Wed, 11 Jun 2025 23:04:44 +0000
+Message-ID: <415985.patch.428b63d4ace5@nixpkgs.nixlore.dev>
+In-Reply-To: <415985@nixpkgs.nixlore.dev>
+References: <415985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415985
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415985/commits/428b63d4ace52e07d0dee3747a1d9dfa759bc064
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Deprecated by upstream and broken.
-
-Tracking: #388196 #356812
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+Deprecated and broken.
 ---
+ .../python-modules/uamqp/default.nix          | 85 -------------------
+ pkgs/top-level/python-aliases.nix             |  1 +
+ pkgs/top-level/python-packages.nix            |  2 -
+ 3 files changed, 1 insertion(+), 87 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/uamqp/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/415985
-base-commit: 70980c1d7f3f7cdb27b5273ad9f3c21184ac03ce
+diff --git a/pkgs/development/python-modules/uamqp/default.nix b/pkgs/development/python-modules/uamqp/default.nix
+deleted file mode 100644
+index 89769859cdf7..000000000000
+--- a/pkgs/development/python-modules/uamqp/default.nix
++++ /dev/null
+@@ -1,85 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  buildPythonPackage,
+-  fetchFromGitHub,
+-  fetchpatch2,
+-  setuptools,
+-  cython,
+-  certifi,
+-  cmake,
+-  openssl,
+-  pytestCheckHook,
+-  pytest-asyncio,
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "uamqp";
+-  version = "1.6.11";
+-  pyproject = true;
+-
+-  src = fetchFromGitHub {
+-    owner = "Azure";
+-    repo = "azure-uamqp-python";
+-    tag = "v${version}";
+-    hash = "sha256-HTIOHheCrvyI7DwA/UcUXk/fbesd29lvUvJ9TAeG3CE=";
+-  };
+-
+-  patches = [
+-    (fetchpatch2 {
+-      name = "fix-clang16-compatibility.patch";
+-      url = "https://github.com/Azure/azure-uamqp-python/commit/bd6d9ef5a8bca3873e1e66218fd09ca787b8064e.patch";
+-      hash = "sha256-xtnIVjB71EPJp/QjLQWctcSDds5s6n4ut+gnvp3VMlM=";
+-    })
+-  ];
+-
+-  postPatch = lib.optionalString (stdenv.hostPlatform.isDarwin && !stdenv.hostPlatform.isx86_64) ''
+-    # force darwin aarch64 to use openssl instead of applessl, removing
+-    # some quirks upstream thinks they need to use openssl on macos
+-    sed -i \
+-      -e '/^use_openssl =/cuse_openssl = True' \
+-      -e 's/\bazssl\b/ssl/' \
+-      -e 's/\bazcrypto\b/crypto/' \
+-      setup.py
+-    sed -i \
+-      -e '/#define EVP_PKEY_id/d' \
+-      src/vendor/azure-uamqp-c/deps/azure-c-shared-utility/adapters/x509_openssl.c
+-    sed -z -i \
+-      -e 's/OpenSSL 3\nif(LINUX)/OpenSSL 3\nif(1)/' \
+-      src/vendor/azure-uamqp-c/deps/azure-c-shared-utility/CMakeLists.txt
+-  '';
+-
+-  build-system = [
+-    cython
+-    setuptools
+-  ];
+-
+-  nativeBuildInputs = [
+-    cmake
+-  ];
+-
+-  buildInputs = [ openssl ];
+-
+-  dependencies = [ certifi ];
+-
+-  dontUseCmakeConfigure = true;
+-
+-  preCheck = ''
+-    # remove src module, so tests use the installed module instead
+-    rm -r uamqp
+-  '';
+-
+-  nativeCheckInputs = [
+-    pytestCheckHook
+-    pytest-asyncio
+-  ];
+-
+-  pythonImportsCheck = [ "uamqp" ];
+-
+-  meta = with lib; {
+-    description = "AMQP 1.0 client library for Python";
+-    homepage = "https://github.com/Azure/azure-uamqp-python";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ maxwilson ];
+-  };
+-}
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index edfdea7789a9..95be6cc4453f 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -792,6 +792,7 @@ mapAliases ({
+   types-enum34 = throw "types-enum34 is obselete since Python 3.4"; # added 2025-02-15
+   types-paramiko = throw "types-paramiko has been removed because it was unused."; # added 2022-05-30
+   types-typed-ast = throw "types-typed-ast was removed because so was typed-ast"; # added 2025-05-24
++  uamqp = throw "'uamqp' has been removed because it is broken and unmaintained."; # added 2025-06-11
+   ufoLib2 = ufolib2; # added 2024-01-07
+   ukrainealarm = throw "ukrainealarm has been removed, as it has been replaced as a home-assistant dependency by uasiren."; # added 2024-01-05
+   unblob-native = throw "unblob-native has been removed because its functionality is merged into unblob 25.4.14."; # Added 2025-05-02
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 86681dd4391a..e6698fdd2c0a 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -18587,8 +18587,6 @@ self: super: with self; {
+ 
+   ua-parser-rs = callPackage ../development/python-modules/ua-parser-rs { };
+ 
+-  uamqp = callPackage ../development/python-modules/uamqp { };
+-
+   uarray = callPackage ../development/python-modules/uarray { };
+ 
+   uart-devices = callPackage ../development/python-modules/uart-devices { };

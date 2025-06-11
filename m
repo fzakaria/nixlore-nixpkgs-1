@@ -1,46 +1,53 @@
-From: "hcbt" <hcbt@users.noreply.github.com>
+From: "hcbt" <git@hcbt.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tilt: 0.33.21 -> 0.34.5
-Date: Wed, 11 Jun 2025 02:41:10 +0000
-Message-ID: <415748@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tilt: 0.33.21 -> 0.34.5
+Date: Wed, 11 Jun 2025 02:41:11 +0000
+Message-ID: <415748.patch.51ab4a22784d@nixpkgs.nixlore.dev>
+In-Reply-To: <415748@nixpkgs.nixlore.dev>
+References: <415748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415748
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415748/commits/51ab4a22784d45d5a1f0a680a065f033f86ab110
 X-GitHub-Login: hcbt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/ti/tilt/assets.nix  | 2 +-
+ pkgs/by-name/ti/tilt/package.nix | 6 +++---
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/415748
-base-commit: bd3a2b9f7e9ff8986a3f0a814f32c46bec5c9642
+diff --git a/pkgs/by-name/ti/tilt/assets.nix b/pkgs/by-name/ti/tilt/assets.nix
+index 2991c2bfcd27..31b4ac1e7874 100644
+--- a/pkgs/by-name/ti/tilt/assets.nix
++++ b/pkgs/by-name/ti/tilt/assets.nix
+@@ -68,7 +68,7 @@ stdenvNoCC.mkDerivation {
+     dontInstall = true;
+ 
+     outputHashAlgo = "sha256";
+-    outputHash = "sha256-1poTBB9cm0EHeIvXhan6/kaxr22LXvhHD4Y+JBocioE=";
++    outputHash = "sha256-twc8mtBPizQrA9kRtQpSXG8Q404sbGVs5ay4MHitPgg=";
+     outputHashMode = "recursive";
+   };
+ 
+diff --git a/pkgs/by-name/ti/tilt/package.nix b/pkgs/by-name/ti/tilt/package.nix
+index 77ffc410c05c..bab53e3d1111 100644
+--- a/pkgs/by-name/ti/tilt/package.nix
++++ b/pkgs/by-name/ti/tilt/package.nix
+@@ -9,13 +9,13 @@ let
+       running in development environment and try to serve assets from the
+       source tree, which is not there once build completes.
+     */
+-    version = "0.33.21";
++    version = "0.34.5";
+ 
+     src = fetchFromGitHub {
+       owner = "tilt-dev";
+       repo = "tilt";
+-      rev = "v${version}";
+-      hash = "sha256-3LFsTaz47QAIDGId/Tl3G7xP5b9gc25X+ZeMaVhXf8w=";
++      tag = "v${version}";
++      hash = "sha256-UCQN1DKscBOhta4Ok5ZeqAUQIqbn8G7aLIeYExCqg1o=";
+     };
+   };
+ 

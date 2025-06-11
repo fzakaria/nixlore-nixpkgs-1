@@ -1,26 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos-rebuild-ng: enable by default
-Date: Wed, 11 Jun 2025 10:07:53 +0000
-Message-ID: <415640.rc2139745324@nixpkgs.nixlore.dev>
-In-Reply-To: <415640.rc2139741058@nixpkgs.nixlore.dev>
-References: <415640@nixpkgs.nixlore.dev> <415640.rc2139741058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flyctl: remove myself from maintainers
+Date: Wed, 11 Jun 2025 10:10:41 +0000
+Message-ID: <415791.r2916504136@nixpkgs.nixlore.dev>
+In-Reply-To: <415791@nixpkgs.nixlore.dev>
+References: <415791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415640#discussion_r2139745324
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415791#pullrequestreview-2916504136
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
-> @@ -922,6 +922,13 @@ with lib.maintainers;
->      shortName = "NGI";
->    };
->  
-> +  nixos-rebuild = {
-> +    members = [ thiagokokada ];
-> +    scope = "Maintain nixos-rebuild(-ng).";
-> +    shortName = "nixos-rebuild";
-> +    enableFeatureFreezePing = true;
+Approved.
 
-Considering the criticality of `nixos-rebuild`, I think yes, at least for this first release cycle like you said.
+Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>

@@ -1,47 +1,70 @@
-From: "Ryan Omasta" <git@ryand.ca>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] scrcpy: 3.2 -> 3.3
-Date: Wed, 11 Jun 2025 21:55:45 +0000
-Message-ID: <415976.patch.d5aa8122088f@nixpkgs.nixlore.dev>
-In-Reply-To: <415976@nixpkgs.nixlore.dev>
-References: <415976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] chromium,chromedriver: 137.0.7151.68 -> 137.0.7151.103
+Date: Wed, 11 Jun 2025 21:57:31 +0000
+Message-ID: <415895.c2964396794@nixpkgs.nixlore.dev>
+In-Reply-To: <415895@nixpkgs.nixlore.dev>
+References: <415895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415976/commits/d5aa8122088fb1658a2bb0976f0cd3fb391d354d
-X-GitHub-Login: ryand56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415895#issuecomment-2964396794
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Genymobile/scrcpy/compare/v3.2...v3.3
----
- pkgs/by-name/sc/scrcpy/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sc/scrcpy/package.nix b/pkgs/by-name/sc/scrcpy/package.nix
-index 2b7630f248f4..c5f92b9a706c 100644
---- a/pkgs/by-name/sc/scrcpy/package.nix
-+++ b/pkgs/by-name/sc/scrcpy/package.nix
-@@ -17,12 +17,12 @@
- }:
- 
- let
--  version = "3.2";
-+  version = "3.3";
-   prebuilt_server = fetchurl {
-     name = "scrcpy-server";
-     inherit version;
-     url = "https://github.com/Genymobile/scrcpy/releases/download/v${version}/scrcpy-server-v${version}";
--    hash = "sha256-uSDg6gGTa/JIL0ui+phcIsE8YhmZ49M7RbqlrPweo9A=";
-+    hash = "sha256-NRyy7cfkwsdfCaeTP9q88Te+UuJgLfFU8k7ALbRunlE=";
-   };
- in
- stdenv.mkDerivation rec {
-@@ -33,7 +33,7 @@ stdenv.mkDerivation rec {
-     owner = "Genymobile";
-     repo = "scrcpy";
-     tag = "v${version}";
--    hash = "sha256-k53iyCD/f4bsntqqEdmcgHL963BL17vidkgB6AcXkeE=";
-+    hash = "sha256-oDv/apC9OOItH4RFqssSo1/cDMyyrBkgLY+KPLEz1+c=";
-   };
- 
-   #   display.c: When run without a hardware accelerator, this allows the command to continue working rather than failing unexpectedly.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 415895`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- archivebox
+- archivebox.dist
+
+  :white_check_mark: 36 packages built:
+
+- authentik
+- aws-azure-login
+- chromedriver
+- chromium
+- chromium.sandbox
+- fast-cli
+- flaresolverr
+- gotenberg
+- grafana-kiosk
+- mermaid-cli
+- mermaid-filter
+- percollate
+- pinnwand
+- pinnwand.dist
+- playwright-test
+- puppeteer-cli
+- python311Packages.great-tables
+- python311Packages.great-tables.dist
+- python311Packages.pytest-playwright
+- python311Packages.pytest-playwright.dist
+- python311Packages.shiny
+- python311Packages.shiny.dist
+- python312Packages.great-tables
+- python312Packages.great-tables.dist
+- python312Packages.pytest-playwright
+- python312Packages.pytest-playwright.dist
+- python312Packages.shiny
+- python312Packages.shiny.dist
+- selendroid
+- selenium-server-standalone
+- sharedown
+- single-file-cli
+- sitespeed-io
+- undetected-chromedriver
+- vhs
+- wayback
+```bash
+# nix-build -A nixosTests.chromium
+/nix/store/lzjvv70r0cb8pyidvd02hbqxzyv0hbck-vm-test-run-chromium-stable
+```

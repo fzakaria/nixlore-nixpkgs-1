@@ -1,17 +1,26 @@
-From: "suhr" <suhr@users.noreply.github.com>
+From: "thtrf" <thtrf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] java-service-wrapper: 3.6.1 -> 3.6.2
-Date: Wed, 11 Jun 2025 10:56:52 +0000
-Message-ID: <415813.r2916642257@nixpkgs.nixlore.dev>
-In-Reply-To: <415813@nixpkgs.nixlore.dev>
-References: <415813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tilt: 0.33.21 -> 0.34.5
+Date: Wed, 11 Jun 2025 10:59:09 +0000
+Message-ID: <415748.c2962227655@nixpkgs.nixlore.dev>
+In-Reply-To: <415748@nixpkgs.nixlore.dev>
+References: <415748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415813#pullrequestreview-2916642257
-X-GitHub-Login: suhr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415748#issuecomment-2962227655
+X-GitHub-Login: thtrf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: suhr <suhr@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 415748`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tilt

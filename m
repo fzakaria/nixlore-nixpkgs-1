@@ -1,17 +1,15 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_Synergy_1.14.6.19-stable_=E2=86=92_v3.2.1?=
-Date: Wed, 11 Jun 2025 12:25:18 +0000
-Message-ID: <415074.c2962487728@nixpkgs.nixlore.dev>
-In-Reply-To: <415074@nixpkgs.nixlore.dev>
-References: <415074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bilibili: 1.16.4-1 -> 1.16.5-2
+Date: Wed, 11 Jun 2025 12:38:18 +0000
+Message-ID: <415129.c2962529955@nixpkgs.nixlore.dev>
+In-Reply-To: <415129@nixpkgs.nixlore.dev>
+References: <415129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/415074#issuecomment-2962487728
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415129#issuecomment-2962529955
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This does not seem to be the same software, deskflow and synergy-core are of the same origin.
-
-But what is different is the config for v3.
+@NixOS/nixpkgs-merge-bot merge

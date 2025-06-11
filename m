@@ -1,20 +1,45 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Julius Michaelis" <gitter@liftm.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] opensplat: patch for torch 2.6
-Date: Wed, 11 Jun 2025 11:55:46 +0000
-Message-ID: <415833@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] opensplat: patch for torch 2.6
+Date: Wed, 11 Jun 2025 11:55:47 +0000
+Message-ID: <415833.patch.a5fb3cbe21c1@nixpkgs.nixlore.dev>
+In-Reply-To: <415833@nixpkgs.nixlore.dev>
+References: <415833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415833
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415833/commits/a5fb3cbe21c1d4d1d4e0f18f27365a76879d98f4
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #406869.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 8c7f0a16b70a270ca9edc01c8b5a5eefb0d2f0ce)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/415833
-base-commit: bf8a7649aaf6567c0c893db016956f7333a50c38
+ pkgs/by-name/op/opensplat/package.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/pkgs/by-name/op/opensplat/package.nix b/pkgs/by-name/op/opensplat/package.nix
+index 6dbe03103e21..a9372c86b8aa 100644
+--- a/pkgs/by-name/op/opensplat/package.nix
++++ b/pkgs/by-name/op/opensplat/package.nix
+@@ -16,6 +16,7 @@
+   cudaSupport ? config.cudaSupport,
+   cudaPackages,
+   autoAddDriverRunpath,
++  fetchpatch2,
+ }:
+ let
+   version = "1.1.4";
+@@ -35,6 +36,13 @@ stdenv'.mkDerivation {
+     hash = "sha256-u2UmD0O3sUWELYb4CjQE19i4HUjLMcaWqOinQH0PPTM=";
+   };
+ 
++  patches = [
++    (fetchpatch2 {
++      url = "https://github.com/pierotofy/OpenSplat/commit/7fb96e86a43ac6cfd3eb3a7f6be190c5f2dbeb73.patch";
++      hash = "sha256-hWJWU/n1pRAAbExAYUap6CoSjIu2dzCToUmacSSpa0I=";
++    })
++  ];
++
+   nativeBuildInputs =
+     [
+       cmake

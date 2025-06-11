@@ -1,21 +1,15 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Team request - NixOS/browser-maintainers
-Date: Wed, 11 Jun 2025 13:42:25 +0000
-Message-ID: <415695.c2962791740@nixpkgs.nixlore.dev>
-In-Reply-To: <415695@nixpkgs.nixlore.dev>
-References: <415695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-linkplay: 0.2.9 -> 0.2.10
+Date: Wed, 11 Jun 2025 13:44:55 +0000
+Message-ID: <415774.merged.1749649495@nixpkgs.nixlore.dev>
+In-Reply-To: <415774@nixpkgs.nixlore.dev>
+References: <415774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/415695#issuecomment-2962791740
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415774
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> they might lack proper sandboxing between different processes.
-
-At least qtwebengine supports process isolation and sandboxing, and e.g. qutebrowser makes use of them.
-
-> That is _not_ a security issue with electron, but rather of any "browser" misusing electron in a way it was never intended to work. We _should_ get rid of those electron browsers tbh...
-
-I'm not aware of any browser using electron but if there is one that indeed wouldn't be a good idea.
+Merged into master as 30c462142b8a13cc72e2d7e614e332321fea3de2.

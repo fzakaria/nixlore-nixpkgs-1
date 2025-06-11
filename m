@@ -1,27 +1,27 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] doc: fix build in CI
-Date: Wed, 11 Jun 2025 07:57:09 +0000
-Message-ID: <415719.rc2139467468@nixpkgs.nixlore.dev>
-In-Reply-To: <415719.rc2139446424@nixpkgs.nixlore.dev>
-References: <415719@nixpkgs.nixlore.dev> <415719.rc2139446424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ipget: 0.11.1 -> 0.11.2
+Date: Wed, 11 Jun 2025 07:57:22 +0000
+Message-ID: <415779.c2961623669@nixpkgs.nixlore.dev>
+In-Reply-To: <415779@nixpkgs.nixlore.dev>
+References: <415779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415719#discussion_r2139467468
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415779#issuecomment-2961623669
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/pkgs-lib/formats.nix b/pkgs/pkgs-lib/formats.nix
-> @@ -15,32 +47,33 @@ let
-> [...]
-> -          nonEmptyListOf
-> -          nullOr
-> -          oneOf
-> -          path
-> -          str
-> -          ;
-> -      };
-> +  allowAliases = pkgs.config.allowAliases or false;
+## `nixpkgs-review` result
 
-This is the only change that seems to have any potential for a change in behaviour though, I'm just not understanding why it helps.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 415779`
+Commit: `645f0bb2e57385796f248858e3848f460d900637`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ipget

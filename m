@@ -1,40 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tailscale: 1.84.1 -> 1.84.2
-Date: Wed, 11 Jun 2025 12:36:46 +0000
-Message-ID: <415843.patch.2faeaca76c31@nixpkgs.nixlore.dev>
-In-Reply-To: <415843@nixpkgs.nixlore.dev>
-References: <415843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ty: 0.0.1-alpha.8 -> 0.0.1-alpha.9
+Date: Wed, 11 Jun 2025 12:37:26 +0000
+Message-ID: <415830.c2962527197@nixpkgs.nixlore.dev>
+In-Reply-To: <415830@nixpkgs.nixlore.dev>
+References: <415830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415843/commits/2faeaca76c31ede28031be01776f9d99f25d2b9e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415830#issuecomment-2962527197
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ta/tailscale/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ta/tailscale/package.nix b/pkgs/by-name/ta/tailscale/package.nix
-index a6b0a87da47d..cec7cc8b19f5 100644
---- a/pkgs/by-name/ta/tailscale/package.nix
-+++ b/pkgs/by-name/ta/tailscale/package.nix
-@@ -23,7 +23,7 @@
- }:
- 
- let
--  version = "1.84.1";
-+  version = "1.84.2";
- in
- buildGoModule {
-   pname = "tailscale";
-@@ -38,7 +38,7 @@ buildGoModule {
-     owner = "tailscale";
-     repo = "tailscale";
-     rev = "v${version}";
--    hash = "sha256-rEfBoRKOM1DnMfgEkPI6wzzMwGIOUhowJRlaAQ8QZjY=";
-+    hash = "sha256-dSYophk7oogLmlRBr05Quhx+iMUuJU2VXhAZVtJLTts=";
-   };
- 
-   vendorHash = "sha256-QBYCMOWQOBCt+69NtJtluhTZIOiBWcQ78M9Gbki6bN0=";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 415830`
+Commit: `4ff71db818f66d0b82a0f02252d4e94e5fcdfae1`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ty
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ty
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- ty
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- ty

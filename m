@@ -1,105 +1,54 @@
-From: "Perchun Pak" <git@perchun.it>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/53] python3Packages.mcstatus: 11.1.1 -> 12.0.1 (#406269)
-Date: Wed, 11 Jun 2025 19:39:21 +0000
-Message-ID: <415930.patch.2d3a349b7a44@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/53] python3Packages.py-synologydsm-api: 2.7.2 -> 2.7.3
+Date: Wed, 11 Jun 2025 19:39:22 +0000
+Message-ID: <415930.patch.5eed43d9a265@nixpkgs.nixlore.dev>
 In-Reply-To: <415930@nixpkgs.nixlore.dev>
 References: <415930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415930/commits/2d3a349b7a4480afbb05f4ea5f1ccfd58a859799
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415930/commits/5eed43d9a265fa9c9acbbc3f7839159983580c91
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/mib1185/py-synologydsm-api/releases/tag/v2.7.3
 ---
- .../python-modules/mcstatus/default.nix       | 38 ++++++++-----------
- 1 file changed, 16 insertions(+), 22 deletions(-)
+ .../python-modules/py-synologydsm-api/default.nix           | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mcstatus/default.nix b/pkgs/development/python-modules/mcstatus/default.nix
-index 92912f5f477a..c8ec08ddbc92 100644
---- a/pkgs/development/python-modules/mcstatus/default.nix
-+++ b/pkgs/development/python-modules/mcstatus/default.nix
-@@ -4,39 +4,29 @@
-   buildPythonPackage,
-   dnspython,
-   fetchFromGitHub,
--  poetry-core,
--  poetry-dynamic-versioning,
-+  hatchling,
-   pytest-asyncio,
-+  pytest-cov-stub,
-   pytest-rerunfailures,
+diff --git a/pkgs/development/python-modules/py-synologydsm-api/default.nix b/pkgs/development/python-modules/py-synologydsm-api/default.nix
+index e6a202f12159..50785a4d2f2b 100644
+--- a/pkgs/development/python-modules/py-synologydsm-api/default.nix
++++ b/pkgs/development/python-modules/py-synologydsm-api/default.nix
+@@ -9,11 +9,12 @@
    pytestCheckHook,
--  pythonOlder,
-+  typing-extensions,
+   pythonOlder,
+   setuptools,
++  syrupy,
  }:
  
  buildPythonPackage rec {
-   pname = "mcstatus";
--  version = "11.1.1";
-+  version = "12.0.1";
+   pname = "py-synologydsm-api";
+-  version = "2.7.2";
++  version = "2.7.3";
    pyproject = true;
  
--  disabled = pythonOlder "3.8";
--
-   src = fetchFromGitHub {
-     owner = "py-mine";
-     repo = "mcstatus";
+   disabled = pythonOlder "3.9";
+@@ -22,7 +23,7 @@ buildPythonPackage rec {
+     owner = "mib1185";
+     repo = "py-synologydsm-api";
      tag = "v${version}";
--    hash = "sha256-P8Su5P/ztyoXZBVvm5uCMDn4ezeg11oRSQ0QCyIJbVw=";
-+    hash = "sha256-FSXELbEQYUUu2maWBFb5Fj7Y3zXqwmFQRAu+nNco0lQ=";
+-    hash = "sha256-I9Ew3rBmgG+FuT66e8VgMa0WzAwr+ng5R8uYMzSyYyg=";
++    hash = "sha256-LaeqAY+8WfoMwrZhwZUEcuafGvv+7reuxEh8zQ7j5S4=";
    };
  
--  postPatch = ''
--    substituteInPlace pyproject.toml \
--      --replace " --cov=mcstatus --cov-append --cov-branch --cov-report=term-missing -vvv --no-cov-on-fail" ""
--  '';
--
--  nativeBuildInputs = [
--    poetry-core
--    poetry-dynamic-versioning
--  ];
-+  build-system = [ hatchling ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     asyncio-dgram
-     dnspython
-   ];
-@@ -45,26 +35,30 @@ buildPythonPackage rec {
- 
+   build-system = [ setuptools ];
+@@ -36,6 +37,7 @@ buildPythonPackage rec {
    nativeCheckInputs = [
      pytest-asyncio
-+    pytest-cov-stub
-     pytest-rerunfailures
      pytestCheckHook
-+    typing-extensions
++    syrupy
    ];
  
-   pythonImportsCheck = [ "mcstatus" ];
- 
-   disabledTests = [
-     # DNS features are limited in the sandbox
--    "test_query"
--    "test_query_retry"
-     "test_resolve_localhost"
-     "test_async_resolve_localhost"
-+    "test_java_server_with_query_port"
-   ];
- 
--  meta = with lib; {
-+  meta = {
-     description = "Python library for checking the status of Minecraft servers";
-     mainProgram = "mcstatus";
-     homepage = "https://github.com/py-mine/mcstatus";
-     changelog = "https://github.com/py-mine/mcstatus/releases/tag/v${version}";
--    license = with licenses; [ asl20 ];
--    maintainers = with maintainers; [ fab ];
-+    license = with lib.licenses; [ asl20 ];
-+    maintainers = with lib.maintainers; [
-+      fab
-+      perchun
-+    ];
-   };
- }
+   pythonImportsCheck = [ "synology_dsm" ];

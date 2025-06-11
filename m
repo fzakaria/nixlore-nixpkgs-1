@@ -1,39 +1,45 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 50/53] home-assistant-custom-components.volvo_cars: 1.5.3 -> 1.5.4
-Date: Wed, 11 Jun 2025 19:39:57 +0000
-Message-ID: <415930.patch.f9cc4d00c6dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 51/53] home-assistant-custom-lovelace-modules.universal-remote-card: 4.5.4 -> 4.5.5
+Date: Wed, 11 Jun 2025 19:39:58 +0000
+Message-ID: <415930.patch.b2ea6fa066c6@nixpkgs.nixlore.dev>
 In-Reply-To: <415930@nixpkgs.nixlore.dev>
 References: <415930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415930/commits/f9cc4d00c6dc740ea9471bfd2fa8f890a9e45e07
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415930/commits/b2ea6fa066c62e37e20f2afc1905fc0447883ee2
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/thomasddn/ha-volvo-cars/releases/tag/v1.5.4
+https://github.com/Nerwyn/android-tv-card/compare/4.5.4...4.5.5
 ---
- .../home-assistant/custom-components/volvo_cars/package.nix   | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../universal-remote-card/package.nix                       | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-components/volvo_cars/package.nix b/pkgs/servers/home-assistant/custom-components/volvo_cars/package.nix
-index 7934cb9bb2b7..765efc08c5d4 100644
---- a/pkgs/servers/home-assistant/custom-components/volvo_cars/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/volvo_cars/package.nix
-@@ -7,13 +7,13 @@
- buildHomeAssistantComponent rec {
-   owner = "thomasddn";
-   domain = "volvo_cars";
--  version = "1.5.3";
-+  version = "1.5.4";
+diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/universal-remote-card/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/universal-remote-card/package.nix
+index cfa2a9a62368..bd98c5014608 100644
+--- a/pkgs/servers/home-assistant/custom-lovelace-modules/universal-remote-card/package.nix
++++ b/pkgs/servers/home-assistant/custom-lovelace-modules/universal-remote-card/package.nix
+@@ -6,18 +6,18 @@
+ 
+ buildNpmPackage rec {
+   pname = "universal-remote-card";
+-  version = "4.5.4";
++  version = "4.5.5";
  
    src = fetchFromGitHub {
-     owner = "thomasddn";
-     repo = "ha-volvo-cars";
-     tag = "v${version}";
--    hash = "sha256-f7+RBAOkNUVJ4P/B/cMK7eGFrTnn8TGsC26vfSHc8Z4=";
-+    hash = "sha256-oAGUa8KxLbzZs7xw/P9kwwG/ija03HXJ4jACluUd048=";
+     owner = "Nerwyn";
+     repo = "android-tv-card";
+     rev = version;
+-    hash = "sha256-WRDeHUp+uLBbPRNvIuRNXhm+yAgG1hwZiO0S0FLDOFY=";
++    hash = "sha256-qAJ7+xiSN04MhAkoWqITg+lrk9uHkN1BKtgPpv3UHSo=";
    };
  
-   meta = with lib; {
+   patches = [ ./dont-call-git.patch ];
+ 
+-  npmDepsHash = "sha256-F1j7/QvP3rJTFLdOdF2/0Jf6sVLZ2EUwkbtNB5/6OBE=";
++  npmDepsHash = "sha256-XDCP/X/JdMI8/vuMbd+BRxkwsQT1RCSPZi7aXoh08yM=";
+ 
+   installPhase = ''
+     runHook preInstall

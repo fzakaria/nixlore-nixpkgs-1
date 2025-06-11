@@ -1,13 +1,13 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Minimal: remove dependency on libffi
-Date: Wed, 11 Jun 2025 05:52:41 +0000
-Message-ID: <415754.c2961341343@nixpkgs.nixlore.dev>
-In-Reply-To: <415754@nixpkgs.nixlore.dev>
-References: <415754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.casbin: 1.43.0 -> 1.45.0
+Date: Wed, 11 Jun 2025 05:53:49 +0000
+Message-ID: <415757.c2961343479@nixpkgs.nixlore.dev>
+In-Reply-To: <415757@nixpkgs.nixlore.dev>
+References: <415757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415754#issuecomment-2961341343
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415757#issuecomment-2961343479
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,13 +16,15 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 415754 --package python3Minimal`
-Commit: `516e32cd7c17f4a35d4bb89388c4df6e7de27ac6`
+Command: `nixpkgs-review pr 415757`
+Commit: `b9eae58ce9f2ed6d8901f60fa4049c9a9da5d231`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 4 packages built:
 
-- python3Minimal
-- python3Minimal.debug (python3Minimal.debug.debug)
+- python312Packages.casbin
+- python312Packages.casbin.dist
+- python313Packages.casbin
+- python313Packages.casbin.dist

@@ -1,50 +1,58 @@
-From: "acuteaangle" <acuteaangle@users.noreply.github.com>
+From: "Summer Tea" <zestypurple@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pineflash: Use `finalAttrs` pattern
-Date: Wed, 11 Jun 2025 03:19:10 +0000
-Message-ID: <415752@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pineflash: Use `finalAttrs` pattern
+Date: Wed, 11 Jun 2025 03:19:11 +0000
+Message-ID: <415752.patch.480fd6336395@nixpkgs.nixlore.dev>
+In-Reply-To: <415752@nixpkgs.nixlore.dev>
+References: <415752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415752
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415752/commits/480fd6336395c787737195590ea3aacb89996c9a
 X-GitHub-Login: acuteaangle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now that 7609cbad7cfb (buildRustPackage: restructure with lib.extendMkDerivation, 2025-02-16) has been merged (in gh-382550), migrate to `finalAttrs` pattern.
+Now that 7609cbad7cfb (buildRustPackage: restructure with
+lib.extendMkDerivation, 2025-02-16) has been merged (in gh-382550),
+migrate to `finalAttrs` pattern.
 
 Related-to: https://nixos.org/manual/nixpkgs/unstable/#mkderivation-recursive-attributes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/pi/pineflash/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/415752
-base-commit: c8a2be1d50e4d9eaf0b61a5713d448bb8feeeff3
+diff --git a/pkgs/by-name/pi/pineflash/package.nix b/pkgs/by-name/pi/pineflash/package.nix
+index b68594035764..a3571a9319cc 100644
+--- a/pkgs/by-name/pi/pineflash/package.nix
++++ b/pkgs/by-name/pi/pineflash/package.nix
+@@ -17,14 +17,14 @@
+   nix-update-script,
+   wayland,
+ }:
+-rustPlatform.buildRustPackage rec {
++rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "pineflash";
+   version = "0.5.5";
+ 
+   src = fetchFromGitHub {
+     owner = "Spagett1";
+     repo = "pineflash";
+-    tag = version;
++    tag = finalAttrs.version;
+     hash = "sha256-4tcwEok36vuXbtlZNUkLNw1kHFQPBEJM/gWRhRWNLPg=";
+   };
+ 
+@@ -81,11 +81,11 @@ rustPlatform.buildRustPackage rec {
+   meta = {
+     description = "GUI tool to flash IronOS to the Pinecil V1 and V2";
+     homepage = "https://github.com/Spagett1/pineflash";
+-    changelog = "https://github.com/Spagett1/pineflash/releases/tag/${version}";
++    changelog = "https://github.com/Spagett1/pineflash/releases/tag/${finalAttrs.version}";
+     license = lib.licenses.gpl2Only;
+     maintainers = with lib.maintainers; [
+       acuteaangle
+     ];
+     mainProgram = "pineflash";
+   };
+-}
++})

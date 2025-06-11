@@ -1,19 +1,32 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Zonsopkomst" <Zonsopkomst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos-rebuild-ng: enable by default
-Date: Wed, 11 Jun 2025 13:35:07 +0000
-Message-ID: <415640.c2962741486@nixpkgs.nixlore.dev>
-In-Reply-To: <415640@nixpkgs.nixlore.dev>
-References: <415640@nixpkgs.nixlore.dev>
+Subject: Re: gnome-desktop/gdm?: Screen Lock requires GDM
+Date: Wed, 11 Jun 2025 13:35:10 +0000
+Message-ID: <415677.c2962741756@nixpkgs.nixlore.dev>
+In-Reply-To: <415677@nixpkgs.nixlore.dev>
+References: <415677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415640#issuecomment-2962741486
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/415677#issuecomment-2962741756
+X-GitHub-Login: Zonsopkomst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Relevant PR for switching to `switch-to-configuration-ng` backend (written in Rust): #339727, it got merged during 24.11 cycle and should have been removed in 25.05 [as per the 24.11 release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md).
+Edit: Or do I need to add in `displayManager.gdm.enable` now, did something change with Gnome that I am missing in my config?  
 
-Since we are talking about deprecations that should be removed but haven't been yet, there is also the `mkPackageOptionMD`: https://github.com/NixOS/nixpkgs/blob/e78681fb0219da7677d5cf9744c1fd10f1f7eb29/lib/options.nix#L343-L348
+> clan branch. You misunderstood. I just wanted to say that gdm.enable is false and you need to enable it
 
-CC @eclairevoyant.
+Is it though?  To me it appears enabled:
+```
+{ config, pkgs, ... }:
+
+{  
+  services.desktopManager.gnome.enable = true;
+  security.pam.services.gdm.enableGnomeKeyring = true;
+}
+```
+[link](https://git.disroot.org/Zonsopkomst/flake/src/commit/8cca813c6fbfba94c28102152be65c3738a8852b/display/gdm.nix#)
+
+I don't see anything else disabled that is gdm related: [search gdm](https://git.disroot.org/Zonsopkomst/flake/search/branch/clan?path=&q=gdm&mode=exact)
+
+Thanks for the help.  If I'm still not following, I apologize.  It's easy to get in the weeds with Nix, but it's still the best.

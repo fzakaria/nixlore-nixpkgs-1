@@ -1,26 +1,25 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "KireinaHoro" <KireinaHoro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lkl: fix loongarch64-linux build
-Date: Wed, 11 Jun 2025 14:28:32 +0000
-Message-ID: <415486.rc2140355119@nixpkgs.nixlore.dev>
-In-Reply-To: <415486@nixpkgs.nixlore.dev>
-References: <415486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskell.packages.*.ghcWithPackages: Fix on darwin
+Date: Wed, 11 Jun 2025 14:54:37 +0000
+Message-ID: <415434.c2963158692@nixpkgs.nixlore.dev>
+In-Reply-To: <415434@nixpkgs.nixlore.dev>
+References: <415434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415486#discussion_r2140355119
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415434#issuecomment-2963158692
+X-GitHub-Login: KireinaHoro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/lkl/default.nix b/pkgs/applications/virtualization/lkl/default.nix
-> @@ -96,6 +96,12 @@ stdenv.mkDerivation {
->    # symbol lookup error: liblkl-hijack.so: undefined symbol: __aarch64_ldadd4_sync
->    env.NIX_CFLAGS_LINK = "-lgcc_s";
->  
-> +  # Fixes the following error when linking on loongarch64-linux:
-> +  # ld: tools/lkl/liblkl.a(lkl.o): relocation R_LARCH_PCREL20_S2 overflow 0x200090
-> +  # ld: recompile with 'gcc -mno-relax' or 'as -mno-relax' or 'ld --no-relax'
-> +  # ld: final link failed: bad value
-> +  env.NIX_LDFLAGS = lib.optionalString stdenv.hostPlatform.isLoongArch64 "--no-relax";
+I use ghc-binary-8.10.7 and injected packages with:
 
-Not sure about this, is it still related to mcmodel?
+```nix
+    hPkgs = pkgs.haskell.packages.ghc8107Binary;
+    myGhc = hPkgs.ghcWithPackages (p: with p; [
+      ghc-mtl ghc-paths
+      async bytestring-trie haskell-src-exts random
+    ]);
+```
+
+Looks like this works on my end.

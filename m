@@ -1,31 +1,49 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "daspk04" <daspk04@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] postfix: add TLSRPT support
-Date: Wed, 11 Jun 2025 12:27:57 +0000
-Message-ID: <415460.rc2140004697@nixpkgs.nixlore.dev>
-In-Reply-To: <415460.patch.9e46b1f5148c@nixpkgs.nixlore.dev>
-References: <415460@nixpkgs.nixlore.dev> <415460.patch.9e46b1f5148c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lakectl: 1.58.0 -> 1.59.0
+Date: Wed, 11 Jun 2025 12:47:28 +0000
+Message-ID: <415540.c2962556249@nixpkgs.nixlore.dev>
+In-Reply-To: <415540@nixpkgs.nixlore.dev>
+References: <415540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415460#discussion_r2140004697
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415540#issuecomment-2962556249
+X-GitHub-Login: daspk04
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libtlsrpt/package.nix b/pkgs/by-name/li/libtlsrpt/package.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +
-> +  separateDebugInfo = true;
-> +
-> +  meta = {
-> +    description = "A low-level C Library to implement TLSRPT into a MTA";
-> +    homepage = "https://github.com/sys4/libtlsrpt";
-> +    changelog = "https://github.com/sys4/libtlsrpt/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-> +    license = lib.licenses.lgpl3Only;
+## `nixpkgs-review` result
 
-```suggestion
-    license = lib.licenses.lgpl3Plus;
-```
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-https://github.com/sys4/libtlsrpt/blob/main/LICENSE
+Command: `nixpkgs-review pr 415540`
+
+Logs: https://github.com/daspk04/nixpkgs-review-gha/actions/runs/15585062304
+
+---
+### `x86_64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- lakectl
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- lakectl
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- lakectl
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- lakectl

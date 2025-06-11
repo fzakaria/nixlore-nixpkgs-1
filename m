@@ -1,44 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] algolia-cli: 1.6.11 -> 1.7.0
-Date: Wed, 11 Jun 2025 15:18:31 +0000
-Message-ID: <415875.patch.a3e2f0cc2ec7@nixpkgs.nixlore.dev>
-In-Reply-To: <415875@nixpkgs.nixlore.dev>
-References: <415875@nixpkgs.nixlore.dev>
+Subject: Re: Team request - NixOS/browser-maintainers
+Date: Wed, 11 Jun 2025 15:20:42 +0000
+Message-ID: <415695.c2963246595@nixpkgs.nixlore.dev>
+In-Reply-To: <415695@nixpkgs.nixlore.dev>
+References: <415695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415875/commits/a3e2f0cc2ec7cf14e260214803ec2aa6894fd732
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/415695#issuecomment-2963246595
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/al/algolia-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Realistically the average committer will have one primary browser they use and may therefore be motivated to maintain.
 
-diff --git a/pkgs/by-name/al/algolia-cli/package.nix b/pkgs/by-name/al/algolia-cli/package.nix
-index 1f1debffbd5d..e4d22de76a57 100644
---- a/pkgs/by-name/al/algolia-cli/package.nix
-+++ b/pkgs/by-name/al/algolia-cli/package.nix
-@@ -5,7 +5,7 @@
-   installShellFiles,
- }:
- let
--  version = "1.6.11";
-+  version = "1.7.0";
- in
- buildGoModule {
-   pname = "algolia-cli";
-@@ -15,10 +15,10 @@ buildGoModule {
-     owner = "algolia";
-     repo = "cli";
-     rev = "v${version}";
--    hash = "sha256-VqY0h0Z3ocmgw0uFI4f6B5C/bTt3zoUXBlYPgOPxBo0=";
-+    hash = "sha256-j8OCN+iV5sMjgYTMGCc72JPImuFFvehKw4S99l+YWhs=";
-   };
- 
--  vendorHash = "sha256-cNuBTH7L2K4TgD0H9FZ9CjhE5AGXADaniGLD9Lhrtrk=";
-+  vendorHash = "sha256-qzgkcmRuXHM9aMQGBObUHYH9qpWnDfTvwdx1A4it8aQ=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+Maintenance means staying up to date with the release schedule, doing timely updates, lots of (lonely) due diligence, because we absolutely cannot break people's browser. That means building and testing the browser across various platforms and retesting it for backports, where they get rebuilt against a different set of dependencies. On top comes triaging issues and interacting with the upstream.
+
+ I remain unconvinced that your plan to create a browser taskforce can be sustainable.

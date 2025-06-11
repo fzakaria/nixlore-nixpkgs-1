@@ -1,41 +1,20 @@
-From: "emaryn" <emaryn@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.paddlex: fix
-Date: Wed, 11 Jun 2025 05:37:45 +0000
-Message-ID: <415761.patch.e47dd7adf951@nixpkgs.nixlore.dev>
-In-Reply-To: <415761@nixpkgs.nixlore.dev>
-References: <415761@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] qutebrowser: 3.5.0 -> 3.5.1
+Date: Wed, 11 Jun 2025 05:41:27 +0000
+Message-ID: <415762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415761/commits/e47dd7adf951de4c65f4696f207e2e45c101dae9
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415762
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/paddlex/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+Bot-based backport to `release-25.05`, triggered by a label in #415269.
 
-diff --git a/pkgs/development/python-modules/paddlex/default.nix b/pkgs/development/python-modules/paddlex/default.nix
-index 68f196c3dcf1..a60c3e1d8534 100644
---- a/pkgs/development/python-modules/paddlex/default.nix
-+++ b/pkgs/development/python-modules/paddlex/default.nix
-@@ -17,6 +17,7 @@
-   ruamel-yaml,
-   typing-extensions,
-   ujson,
-+  distutils,
- }:
- 
- let
-@@ -34,6 +35,10 @@ let
- 
-     build-system = [ setuptools ];
- 
-+    dependencies = [ distutils ];
-+
-+    pythonImportsCheck = [ "GPUtil" ];
-+
-     meta = {
-       homepage = "https://github.com/anderskm/gputil";
-       license = lib.licenses.mit;
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/415762
+base-commit: 994f4a8d0443ba9361fc6f6ae698f447d0cd775b

@@ -1,10 +1,12 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] liblcf: 0.8 -> 0.8.1; easyrpg-player: 0.8 -> 0.8.1.1; libretro.easyrpg: 0.8-unstable-2023-04-29 -> 0.8.1.1
-Date: Wed, 11 Jun 2025 13:50:16 +0000
-Message-ID: <415861@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] liblcf: 0.8 -> 0.8.1
+Date: Wed, 11 Jun 2025 13:50:17 +0000
+Message-ID: <415861.patch.6094996ee9a0@nixpkgs.nixlore.dev>
+In-Reply-To: <415861@nixpkgs.nixlore.dev>
+References: <415861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415861
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415861/commits/6094996ee9a0594434e4e25c725658df55bd371a
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,41 +17,60 @@ Short release notes: https://github.com/EasyRPG/liblcf/releases/tag/0.8.1
 Full release notes: https://blog.easyrpg.org/2025/04/easyrpg-player-0-8-1-stun/
 
 I also added passthru.updateScript.
-
-Resolves: #384603
-Tracking: #388196 #356812
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/li/liblcf/package.nix | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/415861
-base-commit: d2a5ec6b6bfc933699878febbeb6bbcb2f0b4f80
+diff --git a/pkgs/by-name/li/liblcf/package.nix b/pkgs/by-name/li/liblcf/package.nix
+index 71e4fb69a3b9..4b4fe0083864 100644
+--- a/pkgs/by-name/li/liblcf/package.nix
++++ b/pkgs/by-name/li/liblcf/package.nix
+@@ -2,24 +2,28 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
++  nix-update-script,
+   autoreconfHook,
+   pkg-config,
+   expat,
+   icu74,
++  inih,
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "liblcf";
+-  version = "0.8";
++  # When updating this package, you should probably also update
++  # easyrpg-player and libretro.easyrpg
++  version = "0.8.1";
+ 
+   src = fetchFromGitHub {
+     owner = "EasyRPG";
+     repo = "liblcf";
+     rev = version;
+-    hash = "sha256-jJGIsNw7wplTL5FBWGL8osb9255o9ZaWgl77R+RLDMM=";
++    hash = "sha256-jIk55+n8wSk3Z3FPR18SE7U3OuWwmp2zJgvSZQBB2l0=";
+   };
+ 
+-  dtrictDeps = true;
++  strictDeps = true;
+ 
+   nativeBuildInputs = [
+     autoreconfHook
+@@ -29,6 +33,7 @@ stdenv.mkDerivation rec {
+   propagatedBuildInputs = [
+     expat
+     icu74
++    inih
+   ];
+ 
+   enableParallelBuilding = true;
+@@ -36,6 +41,8 @@ stdenv.mkDerivation rec {
+ 
+   doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
+ 
++  passthru.updateScript = nix-update-script { };
++
+   meta = with lib; {
+     description = "Library to handle RPG Maker 2000/2003 and EasyRPG projects";
+     homepage = "https://github.com/EasyRPG/liblcf";

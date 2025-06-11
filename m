@@ -1,15 +1,15 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: eturnal
-Date: Wed, 11 Jun 2025 15:37:56 +0000
-Message-ID: <415310.c2963311255@nixpkgs.nixlore.dev>
-In-Reply-To: <415310@nixpkgs.nixlore.dev>
-References: <415310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] sway-unwrapped: 1.10.1 -> 1.11
+Date: Wed, 11 Jun 2025 15:56:48 +0000
+Message-ID: <415237.c2963367512@nixpkgs.nixlore.dev>
+In-Reply-To: <415237@nixpkgs.nixlore.dev>
+References: <415237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/415310#issuecomment-2963311255
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415237#issuecomment-2963367512
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi! Thanks for opening this issue. Have you considered contributing this application with a pull request [by packaging it yourself](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md)? If you plan on using this application on the long term, it will certainly be beneficial to have you as its maintainer. Should you need help with packaging, feel free to reach out on [Matrix](https://matrix.to/#/#dev:nixos.org) or [Discourse](https://discourse.nixos.org/c/dev/14).
+Superseded

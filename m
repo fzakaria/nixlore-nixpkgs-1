@@ -1,43 +1,46 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/53] python3Packages.homematicip: 2.0.1.1 -> 2.0.4 (#407427)
-Date: Wed, 11 Jun 2025 19:39:19 +0000
-Message-ID: <415930.patch.385226f56e44@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/53] python3Packages.lektricowifi: 0.0.43 -> 0.1
+Date: Wed, 11 Jun 2025 19:39:20 +0000
+Message-ID: <415930.patch.fb43cbdb6db3@nixpkgs.nixlore.dev>
 In-Reply-To: <415930@nixpkgs.nixlore.dev>
 References: <415930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415930/commits/385226f56e44b02e5ffe7f8190f1db2cad704599
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415930/commits/fb43cbdb6db3e0dd5363b804a8c42dba57dcc30a
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/hahn-th/homematicip-rest-api/releases/tag/2.0.2
-https://github.com/hahn-th/homematicip-rest-api/releases/tag/2.0.3
-https://github.com/hahn-th/homematicip-rest-api/releases/tag/2.0.4
 ---
- pkgs/development/python-modules/homematicip/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/lektricowifi/default.nix | 9 ++-------
+ 1 file changed, 2 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/homematicip/default.nix b/pkgs/development/python-modules/homematicip/default.nix
-index e7f7530d152a..3ed8c8983d06 100644
---- a/pkgs/development/python-modules/homematicip/default.nix
-+++ b/pkgs/development/python-modules/homematicip/default.nix
-@@ -16,7 +16,7 @@
+diff --git a/pkgs/development/python-modules/lektricowifi/default.nix b/pkgs/development/python-modules/lektricowifi/default.nix
+index 39e2f0d62c47..b50b1e63ed33 100644
+--- a/pkgs/development/python-modules/lektricowifi/default.nix
++++ b/pkgs/development/python-modules/lektricowifi/default.nix
+@@ -12,21 +12,16 @@
  
  buildPythonPackage rec {
-   pname = "homematicip";
--  version = "2.0.1.1";
-+  version = "2.0.4";
+   pname = "lektricowifi";
+-  version = "0.0.43";
++  version = "0.1";
    pyproject = true;
  
-   disabled = pythonOlder "3.12";
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-     owner = "hahn-th";
-     repo = "homematicip-rest-api";
-     tag = version;
--    hash = "sha256-klDyrbIJeAm3C7sCo4Z4OKDvm5+V8mfwYbyS22CKVQU=";
-+    hash = "sha256-AevInggDGEz3FcIwO1tk1lXI4m9g8MF92lc24f3AGgM=";
+   src = fetchFromGitHub {
+     owner = "Lektrico";
+     repo = "lektricowifi";
+     tag = "v.${version}";
+-    hash = "sha256-NwM1WpH6tS0iAVpG2gSFJpDPPn9nECHAzpOnWzeYPH4=";
++    hash = "sha256-GkRZ+fBjLtiZ3dPsn/xeJ7c0cVMY6SHIs+wqhmXXOTk=";
    };
  
-   build-system = [
+-  postPatch = ''
+-    substituteInPlace tests/test_mocked_devices.py \
+-      --replace-fail "from asyncmock import AsyncMock" "from unittest.mock import AsyncMock"
+-  '';
+-
+   build-system = [ setuptools ];
+ 
+   pythonRelaxDeps = [

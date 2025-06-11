@@ -1,48 +1,86 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "Moraxyc" <i@qaq.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rime-ice: init at 2025.04.06
-Date: Wed, 11 Jun 2025 09:24:33 +0000
-Message-ID: <415799@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rime-ice: init at 2025.04.06
+Date: Wed, 11 Jun 2025 09:24:34 +0000
+Message-ID: <415799.patch.66bdeb21acc4@nixpkgs.nixlore.dev>
+In-Reply-To: <415799@nixpkgs.nixlore.dev>
+References: <415799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415799
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415799/commits/66bdeb21acc4a748b78cb2904ea667698a9345e1
 X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a continuation of #342933
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/ri/rime-ice/package.nix | 61 ++++++++++++++++++++++++++++
+ 1 file changed, 61 insertions(+)
+ create mode 100644 pkgs/by-name/ri/rime-ice/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/415799
-base-commit: 6b71f105d47695f6d439365238d60fad199a63b7
+diff --git a/pkgs/by-name/ri/rime-ice/package.nix b/pkgs/by-name/ri/rime-ice/package.nix
+new file mode 100644
+index 000000000000..6d60c45f14b6
+--- /dev/null
++++ b/pkgs/by-name/ri/rime-ice/package.nix
+@@ -0,0 +1,61 @@
++{
++  lib,
++  stdenvNoCC,
++  fetchFromGitHub,
++  gitUpdater,
++}:
++
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "rime-ice";
++  version = "2025.04.06";
++
++  src = fetchFromGitHub {
++    owner = "iDvel";
++    repo = "rime-ice";
++    tag = finalAttrs.version;
++    hash = "sha256-s3r8cdEliiPnKWs64Wgi0rC9Ngl1mkIrLnr2tIcyXWw=";
++  };
++
++  installPhase = ''
++    runHook preInstall
++
++    rm -rf others README.md .git*
++
++    mv default.yaml rime_ice_suggestion.yaml
++
++    mkdir -p $out/share
++    cp -r . $out/share/rime-data
++
++    runHook postInstall
++  '';
++
++  passthru.updateScript = gitUpdater { };
++
++  meta = {
++    description = "Actively maintained simplified Chinese dictionary with full and double pinyin support";
++    longDescription = ''
++      Rime-Ice (雾凇拼音) provides a comprehensive, ready-to-use configuration.
++      It includes full Pinyin and popular Double Pinyin layouts,
++      a well-maintained open-source dictionary,
++      and a wide range of extended features.
++
++      To enable the upstream `default.yaml`
++      (provided as `rime_ice_suggestion.yaml`),
++      add the following to your `default.custom.yaml`:
++
++      ```yaml
++      patch:
++        __include: rime_ice_suggestion:/
++      ```
++    '';
++    homepage = "https://github.com/iDvel/rime-ice";
++    changelog = "https://github.com/iDvel/rime-ice/blob/main/others/CHANGELOG.md";
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [
++      xddxdd
++      moraxyc
++      luochen1990
++      wrvsrx
++    ];
++  };
++})

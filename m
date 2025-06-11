@@ -1,55 +1,15 @@
-From: "goyalyashpal" <goyalyashpal@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package Request: cs50 (python package)
-Date: Wed, 11 Jun 2025 09:14:53 +0000
-Message-ID: <410233.c2961860700@nixpkgs.nixlore.dev>
-In-Reply-To: <410233@nixpkgs.nixlore.dev>
-References: <410233@nixpkgs.nixlore.dev>
+Subject: Re: [Nixpkgs meta] Add linting for common anti-patterns in CI
+Date: Wed, 11 Jun 2025 15:38:03 +0000
+Message-ID: <410468.c2963311587@nixpkgs.nixlore.dev>
+In-Reply-To: <410468@nixpkgs.nixlore.dev>
+References: <410468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/410233#issuecomment-2961860700
-X-GitHub-Login: goyalyashpal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/410468#issuecomment-2963311587
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hi!
-
-with the following setup in my local project, i want to be able to override the python passed to `./pyScript.nix` such that it already contains the local derivation `cs50` in it.
-
-currently, i am having to pass both `python3Packages` and `cs50` separately to the inputs of `./pyScript.nix`.
-
-i have tried reading the wiki.nixos.org's documentation, but unable to replicate the success.
-
-can you help me in doing it 😃?
-
-
-* definition of `cs50.nix` like follows:
-
-    ```nix
-    # cs50.nix
-    {
-      lib,
-      python3Packages,
-    }:
-    python3Packages.buildPythonPackage rec {
-      # ...
-    ```
-
-* and `flake.nix` as follows:
-
-    ```nix
-    # flake.nix
-    # ...
-      outputs = {self, nixpkgs}:
-        let
-          system = "x86_64-linux";
-          pkgs = nixpkgs.legacyPackages.${system};
-          my_cs50 = pkgs.callPackage ./cs50.nix {};
-        in {
-        packages.${system} = {
-          default = pkgs.callPackage ./pyScript.nix {
-            python3Packages = pkgs.python3Packages ++ my_cs50;
-          };
-        };
-      };
-    ```
+It's a major project I hope to tackle in the summer to try to ratchet check most of these. @wolfgangwalther's also been doing amazing work to whip our CI into place where we can run a **single** command and get the full effect locally of GitHub CI.

@@ -1,15 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pve-tool: init at 0.1.2
-Date: Wed, 11 Jun 2025 12:57:54 +0000
-Message-ID: <415563.c2962603287@nixpkgs.nixlore.dev>
-In-Reply-To: <415563@nixpkgs.nixlore.dev>
-References: <415563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [release-25.05] grafana-loki,promtail: 3.4.3 -> 3.4.4
+Date: Wed, 11 Jun 2025 13:20:18 +0000
+Message-ID: <415599.merged.1749648018@nixpkgs.nixlore.dev>
+In-Reply-To: <415599@nixpkgs.nixlore.dev>
+References: <415599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415563#issuecomment-2962603287
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415599
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would recommend to use NUR for such packages.
+Merged into release-25.05 as 1dec76f70215e93c0434b6510134e832cb889159.

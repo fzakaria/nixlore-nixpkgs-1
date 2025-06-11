@@ -1,15 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scummvm: 2.9.0 -> 2.9.1
-Date: Tue, 10 Jun 2025 08:20:53 +0000
-Message-ID: <408457.merged.1749543653@nixpkgs.nixlore.dev>
-In-Reply-To: <408457@nixpkgs.nixlore.dev>
-References: <408457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deluge: 2.1.1 -> 2.2.0
+Date: Wed, 11 Jun 2025 09:33:45 +0000
+Message-ID: <408303.merged.1749634425@nixpkgs.nixlore.dev>
+In-Reply-To: <408303@nixpkgs.nixlore.dev>
+References: <408303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408457
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408303
+X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 33aa613cfa439737e45f2f24610bc75a14296754.
+Merged into master as 9434ad383c80abf48820f6f79fe8666fd7358f14.

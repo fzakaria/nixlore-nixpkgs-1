@@ -1,17 +1,16 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] versionCheckHook: Default `versionCheckProgram` to `mainProgram`
-Date: Wed, 11 Jun 2025 15:39:38 +0000
-Message-ID: <412768.c2963316258@nixpkgs.nixlore.dev>
+Date: Wed, 11 Jun 2025 15:59:32 +0000
+Message-ID: <412768.c2963375263@nixpkgs.nixlore.dev>
 In-Reply-To: <412768@nixpkgs.nixlore.dev>
 References: <412768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412768#issuecomment-2963316258
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412768#issuecomment-2963375263
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Folks, let's not hold this PR [hostage](https://www.chiark.greenend.org.uk/~sgtatham/quasiblog/code-review-antipatterns/) to the question of whether `meta.mainProgram` causes rebuilds. It's the place where [we've decided to annotate](https://github.com/NixOS/nixpkgs/issues/219567) what the name of the binary is, and I think it's a fine choice. Because it ~never changes, having a change to it cause rebuilds is only a theoretical concern, and not a very big one even then.
-
-This PR moves the standard incrementally forward from `pname` (the package name) to `meta.mainProgram`. It's a good increment. We should do it.
+@ambroisie the main issue I have with `testers.testVersion` is that its intended usage is in `passthru`, which means packages can successfully rebuild despite the version number being wrong. `nixpkgs-review` will report successful runs, while hydra (which runs `passthru.tests`) will report failure. 
+I plan on doing a treewide to update packages appropriately as well, once this PR is merged. :)

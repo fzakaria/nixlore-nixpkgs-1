@@ -1,15 +1,19 @@
-From: "daniel-sampliner" <daniel-sampliner@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] s6-rc-man-pages: 0.5.5.0.1 -> 0.5.4.1.2
-Date: Wed, 11 Jun 2025 16:40:39 +0000
-Message-ID: <415336.c2963504170@nixpkgs.nixlore.dev>
-In-Reply-To: <415336@nixpkgs.nixlore.dev>
-References: <415336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] saunafs: 4.8.1 -> 4.11.0
+Date: Wed, 11 Jun 2025 16:42:53 +0000
+Message-ID: <415352.c2963509979@nixpkgs.nixlore.dev>
+In-Reply-To: <415352@nixpkgs.nixlore.dev>
+References: <415352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415336#issuecomment-2963504170
-X-GitHub-Login: daniel-sampliner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415352#issuecomment-2963509979
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sure! Here's the PR: https://github.com/NixOS/nixpkgs/pull/415890
+> I wanted to wait for the ofborg aarch64-linux build. Unfortunately this builder seems to be very slow these days.
+
+Done!  I used [the community builder](https://nix-community.org/community-builders/), which is quite handy for this kind of thing.
+
+PS: Sorry, I accidentally edited your message when I meant to reply  :cold_sweat:

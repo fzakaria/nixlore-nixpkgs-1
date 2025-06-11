@@ -1,27 +1,20 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos-rebuild-ng: enable by default
+Subject: [PATCH 0/1] [Backport release-25.05] kind: 0.27.0 -> 0.29.0
 Date: Wed, 11 Jun 2025 12:05:20 +0000
-Message-ID: <415640.rc2139962548@nixpkgs.nixlore.dev>
-In-Reply-To: <415640.patch.3c0a57d172fb@nixpkgs.nixlore.dev>
-References: <415640@nixpkgs.nixlore.dev> <415640.patch.3c0a57d172fb@nixpkgs.nixlore.dev>
+Message-ID: <415835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415640#discussion_r2139962548
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415835
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/README.md b/pkgs/by-name/ni/nixos-rebuild-ng/README.md
-> @@ -35,40 +35,6 @@ an attempt of the rewrite.
-> [...]
->    standard library
->  
-> -## Do's and Don'ts
-> -
-> -- Do: be as much of a drop-in replacement as possible
-> -- Do: fix obvious bugs
-> -- Do: improvements that are non-breaking
-> -- Don't: change logic in breaking ways even if this would be an improvement
+Bot-based backport to `release-25.05`, triggered by a label in #408589.
 
-Do you intend to keep to these principles during the release cycle they co‐exist in? If so, I think we should leave this in. Otherwise LGTM as long as we’re prepared to revert if something major comes up.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/415835
+base-commit: e721b0d737598116aa25c899d5aa1267d9bec723

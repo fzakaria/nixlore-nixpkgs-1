@@ -1,39 +1,29 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] qt6Packages.qtmqtt: 6.9.0 -> 6.9.1
-Date: Wed, 11 Jun 2025 19:32:57 +0000
-Message-ID: <415929.patch.32a01896126c@nixpkgs.nixlore.dev>
-In-Reply-To: <415929@nixpkgs.nixlore.dev>
-References: <415929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nix-daemon: go via the Nix daemon even as `root`
+Date: Wed, 11 Jun 2025 19:35:35 +0000
+Message-ID: <415701.c2963941754@nixpkgs.nixlore.dev>
+In-Reply-To: <415701@nixpkgs.nixlore.dev>
+References: <415701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415929/commits/32a01896126c8b7afd2436462047ecc71163cec0
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415701#issuecomment-2963941754
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 373cd32e7308587bb1c747f4d6b7ecbda3fb7088)
----
- pkgs/development/libraries/qt-6/modules/qtmqtt.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> I suppose you could create a new socket, without `--stdio`. I'm currently using a custom binary for that, but that should all be possible in the CLI.
 
-diff --git a/pkgs/development/libraries/qt-6/modules/qtmqtt.nix b/pkgs/development/libraries/qt-6/modules/qtmqtt.nix
-index 3e0e5d36b628..0332feb6c04c 100644
---- a/pkgs/development/libraries/qt-6/modules/qtmqtt.nix
-+++ b/pkgs/development/libraries/qt-6/modules/qtmqtt.nix
-@@ -6,13 +6,13 @@
- 
- qtModule rec {
-   pname = "qtmqtt";
--  version = "6.9.0";
-+  version = "6.9.1";
- 
-   src = fetchFromGitHub {
-     owner = "qt";
-     repo = "qtmqtt";
-     tag = "v${version}";
--    hash = "sha256-kBm173AJYVjAH2ZH6xTMyqEcw0GB1XkbxKc3vYriMvU=";
-+    hash = "sha256-nyMsl07pL6mNpg1p7W3cn2NXGmEbm+y9tgMexp6+xYI=";
-   };
- 
-   propagatedBuildInputs = [ qtbase ];
+I guess the question that must be answered then is what are the current guarantees that make someone able to run multiple Nix daemons with the main daemon code path which does the systemd socket activation etc.
+
+That code path makes use of `NIX_REMOTE` to open the uncached store, which, when the special value `daemon` is used, means that it uses the ambient `settings.nixDaemonSocketFile` which defaults to `NIX_DAEMON_SOCKET_PATH` *OR* the default socket path from the nix state dir (which defaults to `NIX_STATE_DIR` *OR* the default Nix state dir at compile time).
+
+If you spawn a daemon (no `stdio`) that inherits from session variables (e.g. as part of early PAM setup, etc.), you will get `NIX_REMOTE=daemon`, on a NixOS system, this means that you are running the nix-daemon.service and another nix-daemon, to avoid overwriting the socket of that specific Nix daemon, you absolutely need to alter `NIX_DAEMON_SOCKET_PATH` *OR* `NIX_STATE_DIR`, probably the latter.
+
+In this scenario, `NIX_REMOTE=daemon` means yourself again and this is creating a fork bomb again, from what I see.
+
+**But**, what would be the meaning to honor `NIX_REMOTE=daemon` in this scenario? You changed `NIX_DAEMON_SOCKET_PATH` indirectly, so the only thing that makes sense is that your custom binary needs to write `NIX_REMOTE=....` that is not daemon.
+
+So I think this proves that without `--stdio`, `NIX_REMOTE=daemon` should not be honored, even if this is not nix-daemon.service.
+
+(reasoning that could be wrong, I'm debugging Nix protocol stuff.)

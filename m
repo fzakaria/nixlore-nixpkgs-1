@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.islpy: 2025.2 -> 2025.2.2
-Date: Wed, 11 Jun 2025 07:36:04 +0000
-Message-ID: <415676.merged.1749627364@nixpkgs.nixlore.dev>
-In-Reply-To: <415676@nixpkgs.nixlore.dev>
-References: <415676@nixpkgs.nixlore.dev>
+Subject: Re: Team request - NixOS/browser-maintainers
+Date: Wed, 11 Jun 2025 07:36:26 +0000
+Message-ID: <415695.c2961568433@nixpkgs.nixlore.dev>
+In-Reply-To: <415695@nixpkgs.nixlore.dev>
+References: <415695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415676
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/415695#issuecomment-2961568433
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f4f396f58cc949e33c2f9bae29b622603f34d8dc.
+Maybe some people will want to be in this team, but I find it weird to promise to maintain arbitrary browsers that _someone else_ decides to add in.

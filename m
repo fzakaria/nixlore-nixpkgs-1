@@ -1,45 +1,44 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 51/53] home-assistant-custom-lovelace-modules.universal-remote-card: 4.5.4 -> 4.5.5
-Date: Wed, 11 Jun 2025 19:39:58 +0000
-Message-ID: <415930.patch.b2ea6fa066c6@nixpkgs.nixlore.dev>
+Subject: [PATCH 52/53] python3Packages.tinytuya: 1.16.1 -> 1.17.1
+Date: Wed, 11 Jun 2025 19:39:59 +0000
+Message-ID: <415930.patch.ceaeb4a25caf@nixpkgs.nixlore.dev>
 In-Reply-To: <415930@nixpkgs.nixlore.dev>
 References: <415930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415930/commits/b2ea6fa066c62e37e20f2afc1905fc0447883ee2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415930/commits/ceaeb4a25cafc5e4ecd5055f68da3bb564b777b9
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Nerwyn/android-tv-card/compare/4.5.4...4.5.5
+https://github.com/jasonacox/tinytuya/releases/tag/v1.16.2
+https://github.com/jasonacox/tinytuya/releases/tag/v1.16.3
+https://github.com/jasonacox/tinytuya/releases/tag/v1.17.0
+https://github.com/jasonacox/tinytuya/releases/tag/v1.17.1
 ---
- .../universal-remote-card/package.nix                       | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/tinytuya/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/universal-remote-card/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/universal-remote-card/package.nix
-index cfa2a9a62368..bd98c5014608 100644
---- a/pkgs/servers/home-assistant/custom-lovelace-modules/universal-remote-card/package.nix
-+++ b/pkgs/servers/home-assistant/custom-lovelace-modules/universal-remote-card/package.nix
-@@ -6,18 +6,18 @@
+diff --git a/pkgs/development/python-modules/tinytuya/default.nix b/pkgs/development/python-modules/tinytuya/default.nix
+index d4ff3e2a7fca..f19031c8fdc1 100644
+--- a/pkgs/development/python-modules/tinytuya/default.nix
++++ b/pkgs/development/python-modules/tinytuya/default.nix
+@@ -11,7 +11,7 @@
  
- buildNpmPackage rec {
-   pname = "universal-remote-card";
--  version = "4.5.4";
-+  version = "4.5.5";
+ buildPythonPackage rec {
+   pname = "tinytuya";
+-  version = "1.16.1";
++  version = "1.17.1";
+   pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "Nerwyn";
-     repo = "android-tv-card";
-     rev = version;
--    hash = "sha256-WRDeHUp+uLBbPRNvIuRNXhm+yAgG1hwZiO0S0FLDOFY=";
-+    hash = "sha256-qAJ7+xiSN04MhAkoWqITg+lrk9uHkN1BKtgPpv3UHSo=";
+   disabled = pythonOlder "3.10";
+@@ -20,7 +20,7 @@ buildPythonPackage rec {
+     owner = "jasonacox";
+     repo = "tinytuya";
+     tag = "v${version}";
+-    hash = "sha256-+ReTNPKMYUXNA5tu7kZM8/7Bh4XjHSjZTiW8ROHkk5M=";
++    hash = "sha256-ivtd61r68kUP/OOIkdTjVI5FiD7QsYe6eSr2WiVF7OI=";
    };
  
-   patches = [ ./dont-call-git.patch ];
- 
--  npmDepsHash = "sha256-F1j7/QvP3rJTFLdOdF2/0Jf6sVLZ2EUwkbtNB5/6OBE=";
-+  npmDepsHash = "sha256-XDCP/X/JdMI8/vuMbd+BRxkwsQT1RCSPZi7aXoh08yM=";
- 
-   installPhase = ''
-     runHook preInstall
+   build-system = [ setuptools ];

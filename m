@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "jorenham" <jorenham@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hot-resize: 0.1.2 -> 0.1.3
-Date: Wed, 11 Jun 2025 13:59:40 +0000
-Message-ID: <415859.merged.1749650380@nixpkgs.nixlore.dev>
-In-Reply-To: <415859@nixpkgs.nixlore.dev>
-References: <415859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.optype: init at 0.10.0
+Date: Wed, 11 Jun 2025 13:59:52 +0000
+Message-ID: <415783.r2917356079@nixpkgs.nixlore.dev>
+In-Reply-To: <415783@nixpkgs.nixlore.dev>
+References: <415783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415859
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415783#pullrequestreview-2917356079
+X-GitHub-Login: jorenham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eebbab7d6b8e8407c864660619ff69c8b873d6bf.
+Approved.
+
+Reviewed-by: jorenham <jorenham@users.noreply.github.com>

@@ -1,30 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tlsrpt-reporter: init at 0.5.0
-Date: Wed, 11 Jun 2025 12:26:38 +0000
-Message-ID: <415483.rc2140002006@nixpkgs.nixlore.dev>
-In-Reply-To: <415483.patch.2487dcbf51d8@nixpkgs.nixlore.dev>
-References: <415483@nixpkgs.nixlore.dev> <415483.patch.2487dcbf51d8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] postfix: add TLSRPT support
+Date: Wed, 11 Jun 2025 12:27:05 +0000
+Message-ID: <415460.rc2140002944@nixpkgs.nixlore.dev>
+In-Reply-To: <415460.patch.9e46b1f5148c@nixpkgs.nixlore.dev>
+References: <415460@nixpkgs.nixlore.dev> <415460.patch.9e46b1f5148c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415483#discussion_r2140002006
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415460#discussion_r2140002944
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tl/tlsrpt-reporter/package.nix b/pkgs/by-name/tl/tlsrpt-reporter/package.nix
-> @@ -0,0 +1,61 @@
+> diff --git a/pkgs/by-name/li/libtlsrpt/package.nix b/pkgs/by-name/li/libtlsrpt/package.nix
+> @@ -0,0 +1,38 @@
 > [...]
-> +  ];
+> +  };
 > +
-> +  pythonImportsCheck = [
-> +    "tlsrpt_reporter"
-> +  ];
+> +  nativeBuildInputs = [ autoreconfHook ];
+> +
+> +  separateDebugInfo = true;
 > +
 > +  meta = {
-> +    description = "An application suite to receive TLSRPT datagrams and to generate and deliver TLSRPT reports";
+> +    description = "A low-level C Library to implement TLSRPT into a MTA";
 
 ```suggestion
-    description = "Application suite to receive TLSRPT datagrams and to generate and deliver TLSRPT reports";
+    description = "Low-level C Library to implement TLSRPT into a MTA";
 ```
-see contributing guide

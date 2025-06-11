@@ -1,29 +1,48 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] age-plugin-xwing: init at 0.2.0
-Date: Tue, 10 Jun 2025 17:58:17 +0000
-Message-ID: <380587.rc2138487451@nixpkgs.nixlore.dev>
-In-Reply-To: <380587@nixpkgs.nixlore.dev>
-References: <380587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] megatools: 1.11.1 -> 1.11.4
+Date: Wed, 11 Jun 2025 20:08:18 +0000
+Message-ID: <380603.c2964014077@nixpkgs.nixlore.dev>
+In-Reply-To: <380603@nixpkgs.nixlore.dev>
+References: <380603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380587#discussion_r2138487451
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380603#issuecomment-2964014077
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ag/age-plugin-xwing/package.nix b/pkgs/by-name/ag/age-plugin-xwing/package.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +
-> +rustPlatform.buildRustPackage rec {
-> +  pname = "age-plugin-xwing";
-> +  version = "0.2.0";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "Rixxc";
-> +    repo = pname;
+## `nixpkgs-review` result
 
-```suggestion
-    repo = "age-plugin-xwing";
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 380603`
+Commit: `ef60b68d62f3921fd6718830b29d03e491991a0a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- megatools
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- megatools
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- megatools
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- megatools

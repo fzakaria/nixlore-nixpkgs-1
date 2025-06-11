@@ -1,15 +1,55 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "goyalyashpal" <goyalyashpal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pr-tracker: 1.7.0 -> 1.8.0
-Date: Wed, 11 Jun 2025 07:49:43 +0000
-Message-ID: <410307.merged.1749628183@nixpkgs.nixlore.dev>
-In-Reply-To: <410307@nixpkgs.nixlore.dev>
-References: <410307@nixpkgs.nixlore.dev>
+Subject: Re: Package Request: cs50 (python package)
+Date: Wed, 11 Jun 2025 09:14:53 +0000
+Message-ID: <410233.c2961860700@nixpkgs.nixlore.dev>
+In-Reply-To: <410233@nixpkgs.nixlore.dev>
+References: <410233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410307
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/410233#issuecomment-2961860700
+X-GitHub-Login: goyalyashpal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6f4743e6a009a7e3262cd70286148aa5e2255db1.
+hi!
+
+with the following setup in my local project, i want to be able to override the python passed to `./pyScript.nix` such that it already contains the local derivation `cs50` in it.
+
+currently, i am having to pass both `python3Packages` and `cs50` separately to the inputs of `./pyScript.nix`.
+
+i have tried reading the wiki.nixos.org's documentation, but unable to replicate the success.
+
+can you help me in doing it 😃?
+
+
+* definition of `cs50.nix` like follows:
+
+    ```nix
+    # cs50.nix
+    {
+      lib,
+      python3Packages,
+    }:
+    python3Packages.buildPythonPackage rec {
+      # ...
+    ```
+
+* and `flake.nix` as follows:
+
+    ```nix
+    # flake.nix
+    # ...
+      outputs = {self, nixpkgs}:
+        let
+          system = "x86_64-linux";
+          pkgs = nixpkgs.legacyPackages.${system};
+          my_cs50 = pkgs.callPackage ./cs50.nix {};
+        in {
+        packages.${system} = {
+          default = pkgs.callPackage ./pyScript.nix {
+            python3Packages = pkgs.python3Packages ++ my_cs50;
+          };
+        };
+      };
+    ```

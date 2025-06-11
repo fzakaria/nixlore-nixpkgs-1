@@ -1,17 +1,30 @@
-From: "schmittlauch" <schmittlauch@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] readeck: 0.18.2 -> 0.19.2
-Date: Tue, 10 Jun 2025 21:35:39 +0000
-Message-ID: <411362.c2960639420@nixpkgs.nixlore.dev>
-In-Reply-To: <411362@nixpkgs.nixlore.dev>
-References: <411362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] trelby: init at 2.4.15
+Date: Wed, 11 Jun 2025 06:45:08 +0000
+Message-ID: <411523.rc2139338980@nixpkgs.nixlore.dev>
+In-Reply-To: <411523.patch.cea7fa48963c@nixpkgs.nixlore.dev>
+References: <411523@nixpkgs.nixlore.dev> <411523.patch.cea7fa48963c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411362#issuecomment-2960639420
-X-GitHub-Login: schmittlauch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411523#discussion_r2139338980
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This *should* be backported to 25.05 IMHO, as readeck does not release bugfixes for older versions. This minor release bump introduces 1 breaking change though:
-[Application passwords are deprecated](https://readeck.org/en/blog/202505-readeck-19/) and need to be manually replaced with an API token by the respective end user after the upgrade.
-This is not optimal, but given that this service was just freshly introduced in this NixOS release a few weeks back, this is a change we might be able to do.
+> diff --git a/pkgs/by-name/tr/trelby/package.nix b/pkgs/by-name/tr/trelby/package.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +  dependencies = with python3Packages; [
+> +    wxpython
+> +    lxml
+> +    reportlab
+> +  ];
+> +
+> +  meta = {
+> +    description = "The free, multiplatform, feature-rich screenwriting program!";
+
+```suggestion
+    description = "Free, multiplatform, feature-rich screenwriting program!";
+```
+https://nixos.org/manual/nixpkgs/unstable/#var-meta-description

@@ -1,93 +1,15 @@
-From: "ZHAO Jin-Xiang" <xiaoxiangmoe@gmail.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] container: init at 0.1.0
-Date: Wed, 11 Jun 2025 16:29:32 +0000
-Message-ID: <415888.patch.01105d002159@nixpkgs.nixlore.dev>
-In-Reply-To: <415888@nixpkgs.nixlore.dev>
-References: <415888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] libglycin: init at 1.2.1, glycin-loaders: refactor
+Date: Wed, 11 Jun 2025 16:32:19 +0000
+Message-ID: <415883.c2963478533@nixpkgs.nixlore.dev>
+In-Reply-To: <415883@nixpkgs.nixlore.dev>
+References: <415883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415888/commits/01105d00215940854a956a5d0b680f71d1c95f01
-X-GitHub-Login: xiaoxiangmoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415883#issuecomment-2963478533
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/container/package.nix | 68 +++++++++++++++++++++++++++
- 1 file changed, 68 insertions(+)
- create mode 100644 pkgs/by-name/co/container/package.nix
-
-diff --git a/pkgs/by-name/co/container/package.nix b/pkgs/by-name/co/container/package.nix
-new file mode 100644
-index 000000000000..e485bc221565
---- /dev/null
-+++ b/pkgs/by-name/co/container/package.nix
-@@ -0,0 +1,68 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  fetchurl,
-+  libarchive,
-+  xar,
-+  installShellFiles,
-+  versionCheckHook,
-+  nix-update-script,
-+}:
-+
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "container";
-+  version = "0.1.0";
-+
-+  src = fetchurl {
-+    url = "https://github.com/apple/container/releases/download/${finalAttrs.version}/container-${finalAttrs.version}-installer-signed.pkg";
-+    hash = "sha256-no+3kTlKb1NbN7YUdBMrU+vgpKNRwqjzo313RYBpfqE=";
-+  };
-+
-+  nativeBuildInputs = [
-+    libarchive
-+    xar
-+    installShellFiles
-+  ];
-+
-+  dontUnpack = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out
-+    xar -xf $src Payload
-+    bsdtar --extract --file Payload --directory $out
-+
-+    runHook postInstall
-+  '';
-+
-+  postInstall = lib.optionalString (stdenvNoCC.buildPlatform.canExecute stdenvNoCC.hostPlatform) ''
-+    installShellCompletion --cmd ${finalAttrs.meta.mainProgram} \
-+      --bash <($out/bin/${finalAttrs.meta.mainProgram} --generate-completion-script bash) \
-+      --fish <($out/bin/${finalAttrs.meta.mainProgram} --generate-completion-script fish) \
-+      --zsh <($out/bin/${finalAttrs.meta.mainProgram} --generate-completion-script zsh)
-+  '';
-+
-+  nativeInstallCheckInputs = [
-+    versionCheckHook
-+  ];
-+  versionCheckProgramArg = "--version";
-+  doInstallCheck = true;
-+
-+  passthru = {
-+    updateScript = nix-update-script { };
-+  };
-+
-+  meta = {
-+    description = "Creating and running Linux containers using lightweight virtual machines on a Mac";
-+    homepage = "https://github.com/apple/container";
-+    changelog = "https://github.com/apple/container/releases/tag/${finalAttrs.version}";
-+    license = lib.licenses.asl20;
-+    mainProgram = "container";
-+    maintainers = with lib.maintainers; [
-+      xiaoxiangmoe
-+    ];
-+    platforms = [ "aarch64-darwin" ];
-+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-+  };
-+})
+I guess this doesn't work with `strictDeps` anymore: https://github.com/dtomvan/nixpkgs-review-gha/actions/runs/15590272796/job/43907292538#step:6:2311

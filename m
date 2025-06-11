@@ -1,48 +1,56 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.trailblazer-nvim: init at 2025-02-04
-Date: Wed, 11 Jun 2025 13:53:14 +0000
-Message-ID: <415863@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.trailblazer-nvim: init at 2025-02-04
+Date: Wed, 11 Jun 2025 13:53:15 +0000
+Message-ID: <415863.patch.584cdc1dc304@nixpkgs.nixlore.dev>
+In-Reply-To: <415863@nixpkgs.nixlore.dev>
+References: <415863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415863
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415863/commits/584cdc1dc304c0a5c3fd622106f783d8364285b0
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Add [trailblazer.nvim](https://github.com/LeonHeidelbach/trailblazer.nvim), a vim plugin to move through important project marks.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ .../applications/editors/vim/plugins/generated.nix | 14 ++++++++++++++
+ .../editors/vim/plugins/vim-plugin-names           |  1 +
+ 2 files changed, 15 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/415863
-base-commit: 5abd7e78902a3a3495f5ce05bc9dc8b205b838ec
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index eba16e80c53a..49f9569fd352 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -14989,6 +14989,20 @@ final: prev: {
+     meta.hydraPlatforms = [ ];
+   };
+ 
++  trailblazer-nvim = buildVimPlugin {
++    pname = "trailblazer.nvim";
++    version = "2025-02-04";
++    src = fetchFromGitHub {
++      owner = "LeonHeidelbach";
++      repo = "trailblazer.nvim";
++      rev = "5c0e3ac01e227bb9afe428583f29f0ec34801408";
++      sha256 = "0fvm4gb190b9a2gv3spf7429p2adjbsxcgpgd89azmpgqcsdg509";
++      fetchSubmodules = true;
++    };
++    meta.homepage = "https://github.com/LeonHeidelbach/trailblazer.nvim/";
++    meta.hydraPlatforms = [ ];
++  };
++
+   train-nvim = buildVimPlugin {
+     pname = "train.nvim";
+     version = "2023-07-31";
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index c1c6f9997728..b46ec709540f 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -1150,6 +1150,7 @@ https://github.com/freitass/todo.txt-vim/,,
+ https://github.com/akinsho/toggleterm.nvim/,,
+ https://github.com/folke/tokyonight.nvim/,,
+ https://github.com/markonm/traces.vim/,,
++https://github.com/LeonHeidelbach/trailblazer.nvim/,HEAD,
+ https://github.com/tjdevries/train.nvim/,,
+ https://github.com/xiyaowong/transparent.nvim/,HEAD,
+ https://github.com/Wansmer/treesj/,main,

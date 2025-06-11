@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deno: enable tests
-Date: Wed, 11 Jun 2025 17:35:58 +0000
-Message-ID: <384838.merged.1749663358@nixpkgs.nixlore.dev>
-In-Reply-To: <384838@nixpkgs.nixlore.dev>
-References: <384838@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: liblcf
+Date: Wed, 11 Jun 2025 20:45:13 +0000
+Message-ID: <384603.closed.1749674713@nixpkgs.nixlore.dev>
+In-Reply-To: <384603@nixpkgs.nixlore.dev>
+References: <384603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384838
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/384603
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 58310137e5bbdf05e95416e8e1068f93da557eb2.
+Closed.

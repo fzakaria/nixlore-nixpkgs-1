@@ -1,15 +1,17 @@
 From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: me3
-Date: Wed, 11 Jun 2025 15:35:33 +0000
-Message-ID: <415378.c2963304554@nixpkgs.nixlore.dev>
-In-Reply-To: <415378@nixpkgs.nixlore.dev>
-References: <415378@nixpkgs.nixlore.dev>
+Subject: Re: Package Request: Bazaar - A new flathub first app store for GNOME
+Date: Wed, 11 Jun 2025 15:37:03 +0000
+Message-ID: <415342.c2963308847@nixpkgs.nixlore.dev>
+In-Reply-To: <415342@nixpkgs.nixlore.dev>
+References: <415342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/415378#issuecomment-2963304554
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/415342#issuecomment-2963308847
 X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi! Thanks for opening this issue. Have you considered contributing this application with a pull request [by packaging it yourself](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md)? If you plan on using this application on the long term, it will certainly be beneficial to have you as its maintainer. Should you need help with packaging, feel free to reach out on [Matrix](https://matrix.to/#/#dev:nixos.org) or [Discourse](https://discourse.nixos.org/c/dev/14).
+Let's not package applications that are clearly marked as work-in-progress. :)
+
+Please [contribute this application with a pull request](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md) once upstream deems it appropriate for downstream packaging.

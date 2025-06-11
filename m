@@ -1,48 +1,45 @@
-From: "hideyosh1" <hideyosh1@users.noreply.github.com>
+From: "blahbaka" <penelope.zhong@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnomeExtensions.impatience: add gnome 48 support
-Date: Wed, 11 Jun 2025 22:49:09 +0000
-Message-ID: <415984@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnomeExtensions.impatience: add gnome 48 support
+Date: Wed, 11 Jun 2025 22:49:10 +0000
+Message-ID: <415984.patch.9add0a14ed2b@nixpkgs.nixlore.dev>
+In-Reply-To: <415984@nixpkgs.nixlore.dev>
+References: <415984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415984
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415984/commits/9add0a14ed2b3dea3035bf887ef870689541e86a
 X-GitHub-Login: hideyosh1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i added the commit made 4 months ago that allows impatience to have support for gnome 48, which is what i'm using
+gnomeExtensions.impatience: update version to unstable
 
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+Co-authored-by: emaryn <197520219+emaryn@users.noreply.github.com>
 ---
+ pkgs/desktops/gnome/extensions/impatience/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/415984
-base-commit: 645c320e9b77651c982df92f51a7a8427f183f1c
+diff --git a/pkgs/desktops/gnome/extensions/impatience/default.nix b/pkgs/desktops/gnome/extensions/impatience/default.nix
+index e9c1922175a0..650f85a1252c 100644
+--- a/pkgs/desktops/gnome/extensions/impatience/default.nix
++++ b/pkgs/desktops/gnome/extensions/impatience/default.nix
+@@ -5,15 +5,15 @@
+   glib,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation {
+   pname = "gnome-shell-extension-impatience";
+-  version = "0.5.2";
++  version = "0.5.2-unstable-2025-02-24";
+ 
+   src = fetchFromGitHub {
+     owner = "timbertson";
+     repo = "gnome-shell-impatience";
+-    tag = "version-${version}";
+-    hash = "sha256-Z+tpmmGbC1rgV4U1w6qM3g85FwpRvzHbBCmFCfcmc60=";
++    rev = "527295a35b352596fed1fc07799f1e0792a77040"; # shows gnome 48 support
++    hash = "sha256-9xfZcKJpBttSP2IbGtjo4UxFEnADgQjyV3vx0jSg8nI=";
+   };
+ 
+   buildInputs = [

@@ -1,27 +1,24 @@
 From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] versionCheckHook: Default `versionCheckProgram` to `mainProgram`
-Date: Wed, 11 Jun 2025 10:39:55 +0000
-Message-ID: <412768.rc2139803329@nixpkgs.nixlore.dev>
-In-Reply-To: <412768.patch.32a6fb65a103@nixpkgs.nixlore.dev>
-References: <412768@nixpkgs.nixlore.dev> <412768.patch.32a6fb65a103@nixpkgs.nixlore.dev>
+Date: Wed, 11 Jun 2025 10:40:46 +0000
+Message-ID: <412768.rc2139804665@nixpkgs.nixlore.dev>
+In-Reply-To: <412768.patch.651abd930780@nixpkgs.nixlore.dev>
+References: <412768@nixpkgs.nixlore.dev> <412768.patch.651abd930780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412768#discussion_r2139803329
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412768#discussion_r2139804665
 X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ve/versionCheckHook/hook.sh b/pkgs/by-name/ve/versionCheckHook/hook.sh
-> @@ -38,18 +38,23 @@ versionCheckHook(){
-> [...]
-> +        echo "versionCheckHook: Package \`${pname}\` does not have the \`meta.mainProgram\` attribute." \
-> +            "We'll assume that the main program has the same name for now, but this behavior is deprecated," \
-> +            "because it leads to surprising errors when the assumption does not hold." \
-> +            "If the package has a main program, please set \`meta.mainProgram\` in its definition to make this warning go away." \
-> +            "Should the binary that outputs the intended version differ from \`meta.mainProgram\`, consider setting \`versionCheckProgram\` instead." >&2
-> +        cmdProgram="${!outputBin}/bin/${pname}"
-> +    else
-> +        echo "versionCheckHook: \$versionCheckProgram, \$NIX_MAIN_PROGRAM and \$pname are all empty, so" \
+> diff --git a/doc/hooks/versionCheckHook.section.md b/doc/hooks/versionCheckHook.section.md
+> @@ -31,7 +31,7 @@ It does so in a clean environment (using `env --ignore-environment`), and it che
+>  The variables that this phase control are:
+>  
+>  - `dontVersionCheck`: Disable adding this hook to the [`preInstallCheckHooks`](#ssec-installCheck-phase). Useful if you do want to load the bash functions of the hook, but run them differently.
+> -- `versionCheckProgram`: The full path to the program that should print the `${version}` string. Defaults roughly to `${placeholder "out"}/bin/${pname}`. Using `$out` in the value of this variable won't work, as environment variables from this variable are not expanded by the hook. Hence using `placeholder` is unavoidable.
+> +- `versionCheckProgram`: The full path to the program that should print the `${version}` string. Defaults to using the first non-null value `$binary` out of `${NIX_MAIN_PROGRAM}` and `${pname}`, in that order, to build roughly `${placeholder "out"}/bin/$binary`. Using `$out` in the value of this variable won't work, as environment variables from this variable are not expanded by the hook. Hence using `placeholder` is unavoidable.
 
-Should this message use `$\NIX_MAIN_PROGRAM` or `meta.mainProgram`?
+Should these docs reference `${NIX_MAIN_PROGRAM}` or `meta.mainProgram`?
+Where is the best place to document the value of $NIX_MAIN_PROGRAM?

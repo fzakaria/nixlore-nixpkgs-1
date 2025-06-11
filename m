@@ -1,19 +1,18 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Team request - NixOS/browser-maintainers
-Date: Wed, 11 Jun 2025 21:08:20 +0000
-Message-ID: <415695.c2964282043@nixpkgs.nixlore.dev>
-In-Reply-To: <415695@nixpkgs.nixlore.dev>
-References: <415695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lm_sensors: 3.6.0 -> 3.6.2
+Date: Wed, 11 Jun 2025 21:08:28 +0000
+Message-ID: <415786.c2964283018@nixpkgs.nixlore.dev>
+In-Reply-To: <415786@nixpkgs.nixlore.dev>
+References: <415786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/415695#issuecomment-2964282043
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415786#issuecomment-2964283018
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> >  I'd expect to see browser PRs posted there
->
-> I did post my librewolf updates in there, and getting those merged was not an issue. it happened within a few hours each time. Indeed, getting the merge is not the problem.
+> openSUSE is actively maintaining a fork that gentoo also uses.
 
-Yes, you did, but that approach does not scale.
+Source1: https://build.opensuse.org/projects/Base:System/packages/sensors/files/sensors.spec
+Source2: https://packages.gentoo.org/packages/sys-apps/lm-sensors

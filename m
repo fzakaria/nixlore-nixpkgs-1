@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jikespg: drop
-Date: Wed, 11 Jun 2025 19:32:04 +0000
-Message-ID: <415687.merged.1749670324@nixpkgs.nixlore.dev>
-In-Reply-To: <415687@nixpkgs.nixlore.dev>
-References: <415687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qt6: 6.9.0 -> 6.9.1
+Date: Wed, 11 Jun 2025 19:32:16 +0000
+Message-ID: <415926.c2963934471@nixpkgs.nixlore.dev>
+In-Reply-To: <415926@nixpkgs.nixlore.dev>
+References: <415926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415687
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415926#issuecomment-2963934471
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2f3b77196a9351844a46679939075f3d7a7c0124.
+Ugh. I forgot about this completely :(

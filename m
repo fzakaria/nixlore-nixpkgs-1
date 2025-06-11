@@ -1,19 +1,15 @@
-From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
+From: "znaniye" <znaniye@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] prowlarr: build from sources
-Date: Wed, 11 Jun 2025 20:38:58 +0000
-Message-ID: <413906.r2918605370@nixpkgs.nixlore.dev>
-In-Reply-To: <413906@nixpkgs.nixlore.dev>
-References: <413906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] renode: use buildDotnetModule
+Date: Wed, 11 Jun 2025 20:39:34 +0000
+Message-ID: <413997.c2964087064@nixpkgs.nixlore.dev>
+In-Reply-To: <413997@nixpkgs.nixlore.dev>
+References: <413997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413906#pullrequestreview-2918605370
-X-GitHub-Login: rhoriguchi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413997#issuecomment-2964087064
+X-GitHub-Login: znaniye
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Package builds and runs on `86_64-linux`. The update script also works.
-
-Reviewed-by: rhoriguchi <rhoriguchi@users.noreply.github.com>
+I was wrong, the build works fine with `buildDotnetModule`. Maybe we should just keep the upstream unstable build, since 1.15.3 looks a bit outdated? In the master branch, we could update `dotnet` and remove `cctask`.

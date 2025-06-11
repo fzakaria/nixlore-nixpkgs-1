@@ -1,19 +1,136 @@
-From: "daniel-sampliner" <daniel-sampliner@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] s6-rc-man-pages: 0.5.5.0.1 -> 0.5.4.1.2
-Date: Wed, 11 Jun 2025 15:04:12 +0000
-Message-ID: <415336.c2963191790@nixpkgs.nixlore.dev>
-In-Reply-To: <415336@nixpkgs.nixlore.dev>
-References: <415336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskell.packages.*.ghcWithPackages: Fix on darwin
+Date: Wed, 11 Jun 2025 15:21:01 +0000
+Message-ID: <415434.c2963247811@nixpkgs.nixlore.dev>
+In-Reply-To: <415434@nixpkgs.nixlore.dev>
+References: <415434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415336#issuecomment-2963191790
-X-GitHub-Login: daniel-sampliner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415434#issuecomment-2963247811
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It appears this is a problem with nix-update and sourcehut. nix-update grabs all the releases from [sourcehut's release RSS feed](https://git.sr.ht/~flexibeast/s6-rc-man-pages/refs/rss.xml). We can see that feed isn't sorted in terms of releases, and then nix-update is using the [first entry](https://github.com/Mic92/nix-update/blob/main/nix_update/version/sourcehut.py#L25), resulting in the downgrade we see here.
+## `nixpkgs-review` result
 
-I see there's an issue with `nix-update` upstream: https://github.com/Mic92/nix-update/issues/271.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-IMO let's just remove the updateScript from this s6-rc-man-pages for now.
+Command: `nixpkgs-review pr 415434`
+Commit: `030221d20f944ec7b96787869d04a4c423706e48`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- tests.haskell.ghcWithPackages.hello
+- tests.haskell.ghcWithPackages.multiple
+- tests.haskell.ghcWithPackages.regression-224542
+- tests.haskell.ghcWithPackages.trivial
+- tests.haskell.ghcWithPackages.trivial.doc
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- tests.haskell.ghcWithPackages.hello
+- tests.haskell.ghcWithPackages.multiple
+- tests.haskell.ghcWithPackages.regression-224542
+- tests.haskell.ghcWithPackages.trivial
+- tests.haskell.ghcWithPackages.trivial.doc
+
+---
+### `x86_64-darwin`
+
+  :x: 3 packages failed to build:
+
+- tests.writers.bin.haskell
+- tests.writers.path.haskell
+- tests.writers.simple.haskell
+
+  :white_check_mark: 30 packages built:
+
+- agda (agdaPackages.agda)
+- agdaPackages._1lab
+- agdaPackages.agda-categories
+- agdaPackages.agda-prelude
+- agdaPackages.cubical
+- agdaPackages.cubical-mini
+- agdaPackages.functional-linear-algebra
+- agdaPackages.generics
+- agdaPackages.standard-library
+- blucontrol
+- bluespec
+- bluespec.doc
+- diagrams-builder
+- hledger-check-fancyassertions
+- ihaskell
+- lambdabot
+- lambdabot.data
+- lambdabot.doc
+- mueval
+- nix-script
+- tests.haskell.ghcWithPackages.hello
+- tests.haskell.ghcWithPackages.multiple
+- tests.haskell.ghcWithPackages.regression-224542
+- tests.haskell.ghcWithPackages.trivial
+- tests.haskell.ghcWithPackages.trivial.doc
+- tests.haskell.shellFor
+- xmonad-with-packages
+- xmonadctl
+- yi
+- yosys-bluespec
+
+---
+### `aarch64-darwin`
+
+  :x: 3 packages failed to build:
+
+- tests.writers.bin.haskell
+- tests.writers.path.haskell
+- tests.writers.simple.haskell
+
+  :white_check_mark: 30 packages built:
+
+- agda (agdaPackages.agda)
+- agdaPackages._1lab
+- agdaPackages.agda-categories
+- agdaPackages.agda-prelude
+- agdaPackages.cubical
+- agdaPackages.cubical-mini
+- agdaPackages.functional-linear-algebra
+- agdaPackages.generics
+- agdaPackages.standard-library
+- blucontrol
+- bluespec
+- bluespec.doc
+- diagrams-builder
+- hledger-check-fancyassertions
+- ihaskell
+- lambdabot
+- lambdabot.data
+- lambdabot.doc
+- mueval
+- nix-script
+- tests.haskell.ghcWithPackages.hello
+- tests.haskell.ghcWithPackages.multiple
+- tests.haskell.ghcWithPackages.regression-224542
+- tests.haskell.ghcWithPackages.trivial
+- tests.haskell.ghcWithPackages.trivial.doc
+- tests.haskell.shellFor
+- xmonad-with-packages
+- xmonadctl
+- yi
+- yosys-bluespec
+
+---
+
+Not sure about the test failures for writers on darwin. They fail like this now:
+```
+[1 of 2] Compiling Main             ( tmp.hs, tmp.o )
+[2 of 2] Linking tmp
+/nix/store/ynr834xys8hi30qp4phbahg8c5ddkkfz-cctools-binutils-darwin-1010.6/bin/strip: error: '/nix/store/gaa2w118lnza82hlf848a012hxgwlrch-test-writers-haske>
+```
+Where previously they failed with the same `pkgroot` error as the other stuff.

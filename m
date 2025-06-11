@@ -1,15 +1,16 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] drawio: ensure node_modules is created
-Date: Wed, 11 Jun 2025 20:25:18 +0000
-Message-ID: <411449.merged.1749673518@nixpkgs.nixlore.dev>
+Date: Wed, 11 Jun 2025 20:25:58 +0000
+Message-ID: <411449.c2964055772@nixpkgs.nixlore.dev>
 In-Reply-To: <411449@nixpkgs.nixlore.dev>
 References: <411449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411449
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411449#issuecomment-2964055772
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eac1306829168b0240317efb1038bf1cd57eceaf.
+Successfully created backport PR for `release-24.11`:
+- #415949

@@ -1,13 +1,13 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kcc: kcc fails to launch
-Date: Tue, 10 Jun 2025 14:30:12 +0000
-Message-ID: <396679.closed.1749565812@nixpkgs.nixlore.dev>
-In-Reply-To: <396679@nixpkgs.nixlore.dev>
-References: <396679@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: cross git
+Date: Wed, 11 Jun 2025 16:12:36 +0000
+Message-ID: <396701.closed.1749658356@nixpkgs.nixlore.dev>
+In-Reply-To: <396701@nixpkgs.nixlore.dev>
+References: <396701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/396679
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/396701
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit

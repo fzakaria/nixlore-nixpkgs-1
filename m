@@ -1,15 +1,20 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "vincentmaule" <vincentmaule@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] workflows/labels: manage approval labels
-Date: Wed, 11 Jun 2025 13:43:54 +0000
-Message-ID: <415259.c2962800027@nixpkgs.nixlore.dev>
-In-Reply-To: <415259@nixpkgs.nixlore.dev>
-References: <415259@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_Synergy_1.14.6.19-stable_=E2=86=92_v3.2.1?=
+Date: Wed, 11 Jun 2025 14:53:33 +0000
+Message-ID: <415074.c2963154801@nixpkgs.nixlore.dev>
+In-Reply-To: <415074@nixpkgs.nixlore.dev>
+References: <415074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415259#issuecomment-2962800027
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/415074#issuecomment-2963154801
+X-GitHub-Login: vincentmaule
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, to be able to handle codeowners, the codeowner workflow would first have to be integrated with eval/reviewers/labelling. I have some preliminary work in #411409, but that has stalled a bit with no clear path forward.
+> This does not seem to be the same software, deskflow and synergy-core are of the same origin.
+
+Thank you for sharing Deskflow!
+Installed the applications & everything is working smoothly!
+
+I'm leaving this open in case anyone wants to fulfill the request, I would mind testing Synergy (if built for Nix) in my lab.

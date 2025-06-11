@@ -1,32 +1,23 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package Request: gcc-xtensa
-Date: Wed, 11 Jun 2025 13:57:42 +0000
-Message-ID: <415588.c2962908867@nixpkgs.nixlore.dev>
-In-Reply-To: <415588@nixpkgs.nixlore.dev>
-References: <415588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] doc/rl-2511: announce projected `x86_64-darwin` deprecation
+Date: Wed, 11 Jun 2025 14:01:22 +0000
+Message-ID: <415566.c2962935992@nixpkgs.nixlore.dev>
+In-Reply-To: <415566@nixpkgs.nixlore.dev>
+References: <415566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/415588#issuecomment-2962908867
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415566#issuecomment-2962935992
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Gentoo also has a cross compiler for xtensa:
-https://github.com/gentoo/gentoo/blob/b1f1cd6caa02f211c5e5b2eedfcc80045c4b4f75/sys-devel/crosstool-ng/metadata.xml#L10
-https://github.com/gentoo/crossdev
+> I can’t really imagine a justification for making an exception to the policy of not supporting macOS releases that are out of Apple security support that we’re just enacting this release to extend support to 29.11. I’m not sure if I’m interpreting you correctly though – I thought you were saying we should commit to 27.11 as the latest release, but I’m happy to put it back to the 26.11–28.11 range if we’re not confident about that :)
 
-This looks similar to the pkgsCross from nix:
-https://github.com/gentoo/crossdev/blob/d9d41ff1fc978d4bbc07b0ea3d53ef4a69d6f11e/README#L18-L26
-so maybe that is a way to implement it if it can work that way.
+I picked 29.11 because that would be the first version with macOS 28 (which is the first release with Rosetta 2 only for old games) as a minimum version in nixpkgs.
 
-I have no idea who manages these compiler related encounters, so I'm going to ping @leona-ya and @RossComputerGuy as release managers, who probably know more about where to go from here, be that pinging the people that could add this functionality, or closing this request as not planned.
-
-EDIT:
-Debian seems to have the enabled compiler in the repositories:
-https://packages.debian.org/search?keywords=xtensa&searchon=names&suite=unstable&section=all
-
-Also in the AUR, yet here, there is one more piece of the puzzle, which is missing in debian repositories:
-https://aur.archlinux.org/packages/xtensa-esp32-elf-gcc
-specific newlib dependency:
-https://aur.archlinux.org/packages/xtensa-esp32-elf-newlib
+- 25.11 = macOS 14 (SDKs: 14.4, 15.5, 26.x)
+- 26.11 = macOS 15 (SDKs: 15.5, 26.x, 27.y)
+- 27.11 = macOS 26 (SDKs: 26.x, 27.y, 28.z)
+- 28.11 = macOS 27 (SDKs: 27.y, 28.z, 29.a)
+- 29.12 = macOS 28 (SDKs: 28.z, 29.a, 30.b)

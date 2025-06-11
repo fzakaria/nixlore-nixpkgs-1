@@ -1,15 +1,15 @@
-From: "ahbrosha" <ahbrosha@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Virtualbox guest additions support for aarch64
-Date: Tue, 10 Jun 2025 19:48:33 +0000
-Message-ID: <404735.c2960412673@nixpkgs.nixlore.dev>
-In-Reply-To: <404735@nixpkgs.nixlore.dev>
-References: <404735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.zigpy: 0.79.0 -> 0.80.1
+Date: Wed, 11 Jun 2025 19:28:52 +0000
+Message-ID: <405044.closed.1749670132@nixpkgs.nixlore.dev>
+In-Reply-To: <405044@nixpkgs.nixlore.dev>
+References: <405044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/404735#issuecomment-2960412673
-X-GitHub-Login: ahbrosha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405044
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not yet. I’m new to NixOS and have limited experience modifying Nix packages. I'll try to create a PR in the next days.
+Closed without merging.

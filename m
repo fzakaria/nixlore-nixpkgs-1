@@ -1,17 +1,15 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "cybardev" <cybardev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crowdsec-firewall-bouncer: init at 0.0.33
-Date: Tue, 10 Jun 2025 23:30:59 +0000
-Message-ID: <412880.r2915238037@nixpkgs.nixlore.dev>
-In-Reply-To: <412880@nixpkgs.nixlore.dev>
-References: <412880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pyrefly: init at 0.17.1
+Date: Wed, 11 Jun 2025 00:03:55 +0000
+Message-ID: <412863.c2960844558@nixpkgs.nixlore.dev>
+In-Reply-To: <412863@nixpkgs.nixlore.dev>
+References: <412863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412880#pullrequestreview-2915238037
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412863#issuecomment-2960844558
+X-GitHub-Login: cybardev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-also please don't forget to squash your commits :wink:
+After locally verifying it works, I added `nix-update-script` in https://github.com/NixOS/nixpkgs/commit/b92f1fdc226d6c099efc064f182dd23e884acc00

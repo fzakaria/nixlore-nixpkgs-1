@@ -1,24 +1,24 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "kimburgess" <kimburgess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cromite: 137.0.7151.56 -> 137.0.7151.72
-Date: Wed, 11 Jun 2025 12:58:09 +0000
-Message-ID: <415840.c2962604142@nixpkgs.nixlore.dev>
-In-Reply-To: <415840@nixpkgs.nixlore.dev>
-References: <415840@nixpkgs.nixlore.dev>
+Subject: tree-sitter: remove C++ support for external scanners
+Date: Wed, 11 Jun 2025 13:00:20 +0000
+Message-ID: <415851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415840#issuecomment-2962604142
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/415851
+X-GitHub-Login: kimburgess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
+Tree-sitter has deprecated C++ support for external parsers (https://github.com/tree-sitter/tree-sitter/pull/3602). nvim-treesitter already removed it on `main` as well (https://github.com/nvim-treesitter/nvim-treesitter/commit/a8f5641ab3c8fbdfd1e454821ab34fc7db2c2651).
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.05
-git worktree add -d .worktree/backport-415840-to-release-25.05 origin/release-25.05
-cd .worktree/backport-415840-to-release-25.05
-git switch --create backport-415840-to-release-25.05
-git cherry-pick -x a91c10f29aa01ce3b4f28ff7eaea94d470a93ccb
-```
+To reduce build deps / general complexity this would be good to tidy up after the following currently packaged grammars that depend on this have been updated:
+- ~~HCL (MichaHoffmann/tree-sitter-hcl/v1.1.0), v1.1.1 was released last week and corrects this. Grammar has also moved to the tree-sitter-grammars org.~~
+- Neorg (nvim-neorg/tree-sitter-norg/v0.2.6), still exists in current release.
+- ~~Vue (ikatyang/tree-sitter-vue/91fe2754796cd8fba5f229505a23fa08f3546c06), still exists in current release.~~
+- YAML (ikatyang/tree-sitter-yaml/0e36bed171768908f331ff7dff9d956bae016efb), still exists in current release.
+
+Originally noted by @nekowinston in https://github.com/NixOS/nixpkgs/pull/408414#discussion_r2104989548
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/415851

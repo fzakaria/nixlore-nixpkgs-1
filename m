@@ -1,79 +1,52 @@
-From: "BlitDev" <BlitDev@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: steam-unwrapped
-Date: Wed, 11 Jun 2025 19:46:04 +0000
-Message-ID: <415933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] adminneo: 4.17.2 -> 5.0.0
+Date: Wed, 11 Jun 2025 19:46:20 +0000
+Message-ID: <415922.c2963964892@nixpkgs.nixlore.dev>
+In-Reply-To: <415922@nixpkgs.nixlore.dev>
+References: <415922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/415933
-X-GitHub-Login: BlitDev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415922#issuecomment-2963964892
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+I love how upstream devs like to make our job a little bit frustrating every day.
 
-- Stable (25.05)
+```patch
+diff --git a/pkgs/by-name/ad/adminneo/package.nix b/pkgs/by-name/ad/adminneo/package.nix
+index 4ad2ec751b75..b4277db942c3 100644
+--- a/pkgs/by-name/ad/adminneo/package.nix
++++ b/pkgs/by-name/ad/adminneo/package.nix
+@@ -35,7 +35,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     runHook preInstall
+ 
+     mkdir $out
+-    cp compiled/adminer-${finalAttrs.version}.php $out/adminer.php
++    cp compiled/adminneo-${finalAttrs.version}.php $out/adminneo.php
+     cp ${./index.php} $out/index.php
+ 
+     ${lib.optionalString (theme != null) ''
+@@ -43,9 +43,6 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     ''}
+ 
+     # Copy base plugin
+-    mkdir -p $out/plugins
+-    cp plugins/plugin.php $out/plugins/plugin.php
+-
+     ${lib.optionalString (plugins != [ ]) ''
+       cp plugins/*.php $out/plugins/
+       cp ${writeText "$out/plugins.json" ''
 
-### Steps to reproduce
-
-- Have this in your config or just **steam-unwrapped** in pkgs list:
-```nix
-programs.steam = {
-  enable = true;
-}
 ```
+Even though this technically fixes the build, so many breaking changes to account for.
+They reimplemented how plugins work, they reimplemented their themes. So many things I do not want to deal with now.
 
-### Can Hydra reproduce this build failure?
+I do not use this package nor I use any php related stuff.
 
-Hydra is currently rebuilding this package.
+@drupol can I just remove myself from maintainers or remove the whole package?
 
-### Link to Hydra build job
+It's been few months since the original adminer project has been revived, and so there aren't any need for its forks like this one now.
 
-_No response_
-
-### Relevant log output
-
-```console
-There's no failure logs. Just endless file download and build process freezes.
-```
-
-### Additional context
-
-I looked in the code of the **steam-unwrapped** package, got a link to the [steam archive](https://repo.steampowered.com/steam/archive/stable/steam_1.0.0.83.tar.gz) from there.
-
-Then I tested the download on my main machine, the symptoms are the same as in Nix. And on an external VPS server in EU, everything loads with no problem on the same link.
-
-Obviously a problem with my ISP, or the government decided to increase censorship, my ASN is 12846. However, the problem wouldn't occur if Steam was in the cache. It's been building for quite some time now, and I can't rebuild the system for probably ~5 days.
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.15.1, NixOS, 25.05 (Warbler), 25.05.20250605.4792576`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.28.3`
- - nixpkgs: `/nix/store/0sg4h9ihh33mpg0lsc8idsir4zb9p2xj-source`
-
-### Notify maintainers
-
-@jagajaga @Atemu @K900 @mkg20001
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/415933
+So far as I can see there is one user of it: https://github.com/search?q=adminerneo%20path%3A*.nix&type=code

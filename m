@@ -1,19 +1,20 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos-rebuild-ng: enable by default
-Date: Wed, 11 Jun 2025 09:37:35 +0000
-Message-ID: <415640.r2916365135@nixpkgs.nixlore.dev>
-In-Reply-To: <415640@nixpkgs.nixlore.dev>
-References: <415640@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-25.05] anubis{,-xess}: 1.18.0 -> 1.19.1
+Date: Wed, 11 Jun 2025 09:38:58 +0000
+Message-ID: <415802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415640#pullrequestreview-2916365135
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415802
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-25.05`, triggered by a label in #413513.
 
-LGTM :rocket:
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Reviewed-by: MattSturgeon <MattSturgeon@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/415802
+base-commit: 0ff66c8d01556a8187dd48b8a3c5dfa122de8d71

@@ -1,107 +1,57 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.pycrdt-websocket: 0.15.5 -> 0.16.0
-Date: Wed, 11 Jun 2025 07:57:50 +0000
-Message-ID: <415782.patch.972486df19cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.jupyter-server-ydoc: pin pycrdt-websocket to 0.15.5
+Date: Wed, 11 Jun 2025 07:57:51 +0000
+Message-ID: <415782.patch.31ef43d0e81f@nixpkgs.nixlore.dev>
 In-Reply-To: <415782@nixpkgs.nixlore.dev>
 References: <415782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415782/commits/972486df19cfb4c2458930a455ad5c5ab13c2dac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415782/commits/31ef43d0e81f0d29ef6bd7c045df01769c17812a
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff:
-https://github.com/jupyter-server/pycrdt-websocket/compare/refs/tags/v0.15.5...refs/tags/0.16.0
-
-Changelog:
-https://github.com/jupyter-server/pycrdt-websocket/blob/0.16.0/CHANGELOG.md
 ---
- .../pycrdt-websocket/default.nix              | 47 ++++---------------
- 1 file changed, 8 insertions(+), 39 deletions(-)
+ .../jupyter-server-ydoc/default.nix               | 15 ++++++++++++++-
+ 1 file changed, 14 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/pycrdt-websocket/default.nix b/pkgs/development/python-modules/pycrdt-websocket/default.nix
-index 573c4917bbc5..042f914e3e7b 100644
---- a/pkgs/development/python-modules/pycrdt-websocket/default.nix
-+++ b/pkgs/development/python-modules/pycrdt-websocket/default.nix
-@@ -9,19 +9,10 @@
-   # dependencies
-   anyio,
-   pycrdt,
--  sqlite-anyio,
-+  pycrdt-store,
- 
-   # optional-dependencies
-   channels,
--
--  # tests
--  httpx-ws,
--  hypercorn,
--  pytest-asyncio,
--  pytestCheckHook,
--  trio,
--  uvicorn,
--  websockets,
+diff --git a/pkgs/development/python-modules/jupyter-server-ydoc/default.nix b/pkgs/development/python-modules/jupyter-server-ydoc/default.nix
+index 3458a6569e3e..96ac8c82f9f3 100644
+--- a/pkgs/development/python-modules/jupyter-server-ydoc/default.nix
++++ b/pkgs/development/python-modules/jupyter-server-ydoc/default.nix
+@@ -1,5 +1,6 @@
+ {
+   lib,
++  fetchFromGitHub,
+   buildPythonPackage,
+   fetchPypi,
+   hatchling,
+@@ -13,6 +14,18 @@
+   jupyter-collaboration,
  }:
  
++let
++  # pycrdt-websocket got breaking changes in 0.16.0 which break this package.
++  pycrdt-websocket' = pycrdt-websocket.overridePythonAttrs (rec {
++    version = "0.15.5";
++    src = fetchFromGitHub {
++      owner = "y-crdt";
++      repo = "pycrdt-websocket";
++      tag = "v${version}";
++      hash = "sha256-piNd85X5YsTAOC9frYQRDyb/DPfzZicIPJ+bEVzgOsU=";
++    };
++  });
++in
  buildPythonPackage rec {
-@@ -30,7 +21,7 @@ buildPythonPackage rec {
-   pyproject = true;
- 
-   src = fetchFromGitHub {
--    owner = "jupyter-server";
-+    owner = "y-crdt";
-     repo = "pycrdt-websocket";
-     tag = version;
-     hash = "sha256-Qux8IxJR1nGbdpGz7RZBKJjYN0qfwfEpd2UDlduOna0=";
-@@ -41,43 +32,21 @@ buildPythonPackage rec {
-   dependencies = [
-     anyio
+   pname = "jupyter-server-ydoc";
+   version = "2.1.0";
+@@ -33,7 +46,7 @@ buildPythonPackage rec {
+     jupyter-server-fileid
+     jupyter-ydoc
      pycrdt
--    sqlite-anyio
-+    pycrdt-store
+-    pycrdt-websocket
++    pycrdt-websocket'
    ];
  
-   optional-dependencies = {
-     django = [ channels ];
-   };
- 
--  pythonImportsCheck = [ "pycrdt_websocket" ];
--
--  nativeCheckInputs = [
--    httpx-ws
--    hypercorn
--    pytest-asyncio
--    pytestCheckHook
--    trio
--    uvicorn
--    websockets
--  ];
--
--  disabledTests = [
--    # Looking for a certfile
--    # FileNotFoundError: [Errno 2] No such file or directory
--    "test_asgi"
--    "test_yroom_restart"
--  ];
--
--  disabledTestPaths = [
--    # requires nodejs and installed js modules
--    "tests/test_pycrdt_yjs.py"
--  ];
--
--  __darwinAllowLocalNetworking = true;
-+  # pycrdt-websocket installs to $out/${python.sitePackages}/pycrdt/websocket, but `pycrdt`' files are not present.
-+  # Hence, neither pythonImportsCheck nor pytestCheckPhase work in this derivation.
-+  doCheck = false;
- 
-   meta = {
-     description = "WebSocket Connector for pycrdt";
--    homepage = "https://github.com/jupyter-server/pycrdt-websocket";
--    changelog = "https://github.com/jupyter-server/pycrdt-websocket/blob/${src.tag}/CHANGELOG.md";
-+    homepage = "https://github.com/y-crdt/pycrdt-websocket";
-+    changelog = "https://github.com/y-crdt/pycrdt-websocket/blob/${src.tag}/CHANGELOG.md";
-     license = lib.licenses.mit;
-     teams = [ lib.teams.jupyter ];
-   };
+   pythonImportsCheck = [ "jupyter_server_ydoc" ];

@@ -1,13 +1,13 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] versionCheckHook: Default `versionCheckProgram` to `mainProgram`
-Date: Wed, 11 Jun 2025 13:23:51 +0000
-Message-ID: <412768.rc2140126804@nixpkgs.nixlore.dev>
+Date: Wed, 11 Jun 2025 13:26:22 +0000
+Message-ID: <412768.rc2140132587@nixpkgs.nixlore.dev>
 In-Reply-To: <412768.rc2140064935@nixpkgs.nixlore.dev>
 References: <412768@nixpkgs.nixlore.dev> <412768.rc2140064935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412768#discussion_r2140126804
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412768#discussion_r2140132587
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        echo "versionCheckHook: \$versionCheckProgram, \$NIX_MAIN_PROGRAM and \$pname are all empty, so" \
 > +            "we don't know which program to run the versionCheckPhase upon" >&2
 
-> we don't know *how* to run
-
-> we don't know *on what* to run
-
-Currently the suggested grammar is all wonky...
+Yeah, I _thought_ I wrote how... but didn't. 😳

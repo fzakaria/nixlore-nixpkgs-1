@@ -1,61 +1,43 @@
 From: "Fabian Affolter" <fabian@affolter-engineering.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/53] python313Packages.pyatmo: 9.0.0 -> 9.2.1 (#408883)
-Date: Wed, 11 Jun 2025 19:39:23 +0000
-Message-ID: <415930.patch.38c6500e13bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/53] python313Packages.pypck: 0.8.5 -> 0.8.6 (#401804)
+Date: Wed, 11 Jun 2025 19:39:24 +0000
+Message-ID: <415930.patch.96f47f3309f0@nixpkgs.nixlore.dev>
 In-Reply-To: <415930@nixpkgs.nixlore.dev>
 References: <415930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415930/commits/38c6500e13bf9aeb5afe43d1edeb6b01b156ec35
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415930/commits/96f47f3309f0c3db9e00729bd2242fbbd6dfcf3c
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* python313Packages.pyatmo: 9.0.0 -> 9.2.1
+Diff: https://github.com/alengwenus/pypck/compare/refs/tags/0.8.5...refs/tags/0.8.6
 
-Diff: https://github.com/jabesq/pyatmo/compare/refs/tags/v9.0.0...refs/tags/v9.2.1
-
-Changelog: https://github.com/jabesq/pyatmo/blob/v9.2.1/CHANGELOG.md
+Changelog: https://github.com/alengwenus/pypck/releases/tag/0.8.6
 ---
- pkgs/development/python-modules/pyatmo/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pypck/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyatmo/default.nix b/pkgs/development/python-modules/pyatmo/default.nix
-index 91a8e322dec9..ac91832f43f2 100644
---- a/pkgs/development/python-modules/pyatmo/default.nix
-+++ b/pkgs/development/python-modules/pyatmo/default.nix
-@@ -1,6 +1,7 @@
- {
-   lib,
-   aiohttp,
-+  anyio,
-   buildPythonPackage,
-   fetchFromGitHub,
-   oauthlib,
-@@ -17,7 +18,7 @@
+diff --git a/pkgs/development/python-modules/pypck/default.nix b/pkgs/development/python-modules/pypck/default.nix
+index 78c86a951be2..35767d05b17e 100644
+--- a/pkgs/development/python-modules/pypck/default.nix
++++ b/pkgs/development/python-modules/pypck/default.nix
+@@ -12,7 +12,7 @@
  
  buildPythonPackage rec {
-   pname = "pyatmo";
--  version = "9.0.0";
-+  version = "9.2.1";
+   pname = "pypck";
+-  version = "0.8.5";
++  version = "0.8.6";
    pyproject = true;
  
    disabled = pythonOlder "3.11";
-@@ -26,7 +27,7 @@ buildPythonPackage rec {
-     owner = "jabesq";
-     repo = "pyatmo";
-     tag = "v${version}";
--    hash = "sha256-DGtfXM0Bfo5iyJ66/Bm5rQB2/ZYA+ZhlkUci1viynWY=";
-+    hash = "sha256-vSyZsWhqyQqKFukD6GbtkAJd3QBmRwdmRIYD19DXQW0=";
+@@ -21,7 +21,7 @@ buildPythonPackage rec {
+     owner = "alengwenus";
+     repo = "pypck";
+     tag = version;
+-    hash = "sha256-0CoADS76Ed2ICc8Y/LvtRhbG7mFQDWBsNQAnIUGK8m0=";
++    hash = "sha256-Us6CkRt6s/Dfw2k1R4WLWfl9ekhSwTL54BJg2hToOYY=";
    };
  
-   pythonRelaxDeps = [
-@@ -45,6 +46,7 @@ buildPythonPackage rec {
-   ];
- 
-   nativeCheckInputs = [
-+    anyio
-     pytest-asyncio
-     pytest-mock
-     pytestCheckHook
+   postPatch = ''

@@ -1,39 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.metaflow: 2.15.15 -> 2.15.16
-Date: Wed, 11 Jun 2025 19:42:36 +0000
-Message-ID: <415931.patch.150fa74d67be@nixpkgs.nixlore.dev>
-In-Reply-To: <415931@nixpkgs.nixlore.dev>
-References: <415931@nixpkgs.nixlore.dev>
+Subject: Re: Team request - NixOS/browser-maintainers
+Date: Wed, 11 Jun 2025 19:44:40 +0000
+Message-ID: <415695.c2963961208@nixpkgs.nixlore.dev>
+In-Reply-To: <415695@nixpkgs.nixlore.dev>
+References: <415695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415931/commits/150fa74d67be2d35fd75f5384daa37bc89e183f0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/415695#issuecomment-2963961208
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/metaflow/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+>  I'd expect to see browser PRs posted there
 
-diff --git a/pkgs/development/python-modules/metaflow/default.nix b/pkgs/development/python-modules/metaflow/default.nix
-index a658918c8413..0475256e5b92 100644
---- a/pkgs/development/python-modules/metaflow/default.nix
-+++ b/pkgs/development/python-modules/metaflow/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage rec {
-   pname = "metaflow";
--  version = "2.15.15";
-+  version = "2.15.16";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Netflix";
-     repo = "metaflow";
-     tag = version;
--    hash = "sha256-1KNj2uDJ2JrZ4/DGGYvanj7YRE8C7ExELZ4jheRQJT0=";
-+    hash = "sha256-w95zyPKCfSCIW+32w6mko+Dsxqa56D8yc1Pws1db98s=";
-   };
- 
-   build-system = [
+I did post my librewolf updates in there, and getting those merged was not an issue. it happened within a few hours each time. Indeed, getting the merge is not the problem.
+
+> nobody has the free time, interest, and package-specific expertise
+
+This is indeed the problem, and a bot won't fix lack of maintainers. Sure we can automate the bump, but that is the easy part. The hard part is verifying security issues have been addressed, verifying patches, looking at upstream changes (especially with forks, corroborating fork history with upstream upstream history is a good idea to not accidentially package "rogue forks"!). These things are *incredibly* hard to automate. While i won't argue against trying to automate better test suites, this problem would not be specific for browsers.
+
+The point of a committer (and why the commit bit is kept behind a gate!) is trust. Trust in the committer to do due diligence, and take responsibility (especially when things go wrong). It is important to let people freely chose what responsibilities they commit to. Forcing this task on existing browser maintainers is not sustainable, while the gain of trust of "forcefully assigning" committers to browsers they don't maintain is minimal (if not detrimental).
+
+@JohnRTitor if you yourself wanted to take that responsibility, then noone would have stopped you (i think). But it is hypocritical to expect other people will volunteer to take responsibility for packages they do not care about and thus will not notice problems during daily use. We have plenty of questionable packages, cleaning that up (or adopting some) is a tall order, and browsers are among the most dangerous to have in a bad state. But the answer ultimately will be removing the mess or finding actually motivated people with an interest in the project, not trying to force existing volunteers to just do more work.

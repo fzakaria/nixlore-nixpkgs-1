@@ -1,17 +1,28 @@
-From: "daspk04" <daspk04@users.noreply.github.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.coiled: 1.100.0 -> 1.101.1
-Date: Wed, 11 Jun 2025 12:55:46 +0000
-Message-ID: <415809.r2917033003@nixpkgs.nixlore.dev>
-In-Reply-To: <415809@nixpkgs.nixlore.dev>
-References: <415809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-chrome: 137.0.7151.68 -> 137.0.7151.103
+Date: Wed, 11 Jun 2025 12:55:57 +0000
+Message-ID: <415847.c2962596866@nixpkgs.nixlore.dev>
+In-Reply-To: <415847@nixpkgs.nixlore.dev>
+References: <415847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415809#pullrequestreview-2917033003
-X-GitHub-Login: daspk04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415847#issuecomment-2962596866
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: daspk04 <daspk04@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 415847`
+Commit: `55043dbf08ba864dddd3c884101eb1d81cc2ff71`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- google-chrome
+- netflix

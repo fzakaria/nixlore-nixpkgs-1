@@ -1,15 +1,15 @@
 From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gitu: 0.32.0 -> 0.33.0
-Date: Wed, 11 Jun 2025 20:46:36 +0000
-Message-ID: <415796.merged.1749674796@nixpkgs.nixlore.dev>
+Date: Wed, 11 Jun 2025 20:46:37 +0000
+Message-ID: <415796.c2964120799@nixpkgs.nixlore.dev>
 In-Reply-To: <415796@nixpkgs.nixlore.dev>
 References: <415796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415796
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415796#issuecomment-2964120799
 X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1e2ffa1cb399c2aa8dd0427025ee4eaa3b58317f.
+Merge completed (#306934)

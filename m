@@ -1,26 +1,18 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] miru: set `ELECTRON_OZONE_PLATFORM_HINT` to x11
-Date: Wed, 11 Jun 2025 22:04:00 +0000
-Message-ID: <415889.c2964409419@nixpkgs.nixlore.dev>
-In-Reply-To: <415889@nixpkgs.nixlore.dev>
-References: <415889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] ungoogled-chromium: 137.0.7151.68-1 -> 137.0.7151.103-1
+Date: Wed, 11 Jun 2025 22:06:50 +0000
+Message-ID: <415979.c2964414472@nixpkgs.nixlore.dev>
+In-Reply-To: <415979@nixpkgs.nixlore.dev>
+References: <415979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415889#issuecomment-2964409419
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415979#issuecomment-2964414472
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ShyAssassin  I'm not able to reproduce this - I'm on GNOME running Wayland, and the application runs correctly (?).
-
-![image](https://github.com/user-attachments/assets/8b956c66-5911-440d-823b-1ab6802c2afc)
-
-I would also suggest to use the standard the other derivations use, i.e. wrapping the program and pass hints to Electron if `NIXOS_OZONE_WL` is set.
-
-```nix
-wrapProgram $out/bin/${pname} \
-  --add-flags "\${NIXOS_OZONE_WL:+\${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}"
+```bash
+# nix-build -A ungoogled nixos/tests/chromium.nix
+/nix/store/dn3f3zfa6559vz8aqldsv2zm1z68x7vx-vm-test-run-chromium-ungoogled
 ```
-
-This seems to work with most Electron apps, I think it should work for "miru" too.

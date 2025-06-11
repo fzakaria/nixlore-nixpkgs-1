@@ -1,15 +1,29 @@
-From: "turboMaCk" <turboMaCk@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elmPackages.elm-instrument: build using GHC 9.4
-Date: Wed, 11 Jun 2025 15:13:07 +0000
-Message-ID: <413234.c2963222324@nixpkgs.nixlore.dev>
-In-Reply-To: <413234@nixpkgs.nixlore.dev>
-References: <413234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/postfix: replace tls cert/key options and allow removing settings from rendered main.cf
+Date: Wed, 11 Jun 2025 16:36:41 +0000
+Message-ID: <413427.rc2140636093@nixpkgs.nixlore.dev>
+In-Reply-To: <413427.patch.3cb8d47c1ae9@nixpkgs.nixlore.dev>
+References: <413427@nixpkgs.nixlore.dev> <413427.patch.3cb8d47c1ae9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413234#issuecomment-2963222324
-X-GitHub-Login: turboMaCk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413427#discussion_r2140636093
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That seems correct. Elm-coverage is something that @domenkozar requested and I packaged myself if I'm correct. I don't see it as an important package so I think we can consider dropping it if keeping it will be proven difficult.
+> diff --git a/nixos/modules/services/mail/postfix.nix b/nixos/modules/services/mail/postfix.nix
+> @@ -564,16 +572,60 @@ in
+> [...]
+> +            };
+> +          };
+> +        };
+> +
+>          description = ''
+>            The main.cf configuration file as key value set.
+> +
+> +          Values that are null or an empty list will not be rendered.
+
+```suggestion
+          Null values will not be rendered.
+```

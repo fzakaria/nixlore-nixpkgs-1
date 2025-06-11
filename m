@@ -1,46 +1,106 @@
-From: "techknowlogick" <techknowlogick@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@gitea.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nomad: 1.9.7 -> 1.10.2
-Date: Wed, 11 Jun 2025 01:38:23 +0000
-Message-ID: <415735@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nomad: 1.9.7 -> 1.10.2
+Date: Wed, 11 Jun 2025 01:38:24 +0000
+Message-ID: <415735.patch.5c1acb09fad6@nixpkgs.nixlore.dev>
+In-Reply-To: <415735@nixpkgs.nixlore.dev>
+References: <415735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415735
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415735/commits/5c1acb09fad67f270c862104d7efce38141caede
 X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ .../networking/cluster/nomad/default.nix      | 30 +++++++++++++++----
+ pkgs/top-level/all-packages.nix               |  1 +
+ 2 files changed, 25 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/415735
-base-commit: afbe3e369dce96c8e1e9a6354e1c24fb4e85239a
+diff --git a/pkgs/applications/networking/cluster/nomad/default.nix b/pkgs/applications/networking/cluster/nomad/default.nix
+index c48a154d39e0..b86cbb7d8bdf 100644
+--- a/pkgs/applications/networking/cluster/nomad/default.nix
++++ b/pkgs/applications/networking/cluster/nomad/default.nix
+@@ -12,7 +12,7 @@ let
+     {
+       buildGoModule,
+       version,
+-      sha256,
++      hash,
+       vendorHash,
+       license,
+       ...
+@@ -21,7 +21,7 @@ let
+       attrs' = builtins.removeAttrs attrs [
+         "buildGoModule"
+         "version"
+-        "sha256"
++        "hash"
+         "vendorHash"
+         "license"
+       ];
+@@ -37,9 +37,15 @@ let
+           owner = "hashicorp";
+           repo = pname;
+           rev = "v${version}";
+-          inherit sha256;
++          inherit hash;
+         };
+ 
++        # Nomad requires Go 1.24.4, but nixpkgs doesn't have it in unstable yet.
++        postPatch = ''
++          substituteInPlace go.mod \
++            --replace-warn "go 1.24.4" "go 1.24.3"
++        '';
++
+         nativeBuildInputs = [ installShellFiles ];
+ 
+         ldflags = [
+@@ -59,7 +65,7 @@ let
+         '';
+ 
+         meta = with lib; {
+-          homepage = "https://www.nomadproject.io/";
++          homepage = "https://developer.hashicorp.com/nomad";
+           description = "Distributed, Highly Available, Datacenter-Aware Scheduler";
+           mainProgram = "nomad";
+           inherit license;
+@@ -81,12 +87,24 @@ rec {
+   # Upstream partially documents used Go versions here
+   # https://github.com/hashicorp/nomad/blob/master/contributing/golang.md
+ 
+-  nomad = nomad_1_9;
++  nomad = nomad_1_10;
++
++  nomad_1_10 = generic {
++    buildGoModule = buildGo124Module;
++    version = "1.10.2";
++    hash = "sha256-7i/tMQwaEmLGXNarrdPzmorv+SHrxCzeaF3BI9Jjhwg=";
++    vendorHash = "sha256-yq8xQ9wThPK/X9/lEHD8FCXq1Mrz0lO6UvrP2ipXMnw=";
++    license = lib.licenses.bsl11;
++    passthru.tests.nomad = nixosTests.nomad;
++    preCheck = ''
++      export PATH="$PATH:$NIX_BUILD_TOP/go/bin"
++    '';
++  };
+ 
+   nomad_1_9 = generic {
+     buildGoModule = buildGo124Module;
+     version = "1.9.7";
+-    sha256 = "sha256-U02H6DPr1friQ9EwqD/wQnE2Fm20OE5xNccPDJfnsqI=";
++    hash = "sha256-U02H6DPr1friQ9EwqD/wQnE2Fm20OE5xNccPDJfnsqI=";
+     vendorHash = "sha256-9GnwqkexJAxrhW9yJFaDTdSaZ+p+/dcMuhlusp4cmyw=";
+     license = lib.licenses.bsl11;
+     passthru.tests.nomad = nixosTests.nomad;
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e8e13fc89a50..5b66517ccb63 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3854,6 +3854,7 @@ with pkgs;
+   inherit (callPackages ../applications/networking/cluster/nomad { })
+     nomad
+     nomad_1_9
++    nomad_1_10
+     ;
+ 
+   nomacs-qt6 = nomacs.override { qtVersion = 6; };

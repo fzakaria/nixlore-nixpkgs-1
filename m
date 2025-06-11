@@ -1,17 +1,15 @@
-From: "jorenham" <jorenham@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.optype: init at 0.10.0
-Date: Wed, 11 Jun 2025 13:59:52 +0000
-Message-ID: <415783.r2917356079@nixpkgs.nixlore.dev>
-In-Reply-To: <415783@nixpkgs.nixlore.dev>
-References: <415783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.05] python3Packages.libknot: 3.4.6 -> 3.4.7
+Date: Wed, 11 Jun 2025 14:00:48 +0000
+Message-ID: <415864.c2962930448@nixpkgs.nixlore.dev>
+In-Reply-To: <415864@nixpkgs.nixlore.dev>
+References: <415864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415783#pullrequestreview-2917356079
-X-GitHub-Login: jorenham
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415864#issuecomment-2962930448
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: jorenham <jorenham@users.noreply.github.com>
+Tested

@@ -1,17 +1,33 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "Samasaur1" <Samasaur1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keepassxc: remove unecessary dependency
-Date: Tue, 10 Jun 2025 23:08:47 +0000
-Message-ID: <411811.c2960782483@nixpkgs.nixlore.dev>
-In-Reply-To: <411811@nixpkgs.nixlore.dev>
-References: <411811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] scroll-reverser: init at 1.9
+Date: Wed, 11 Jun 2025 02:42:54 +0000
+Message-ID: <411857.c2961064981@nixpkgs.nixlore.dev>
+In-Reply-To: <411857@nixpkgs.nixlore.dev>
+References: <411857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411811#issuecomment-2960782483
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411857#issuecomment-2961064981
+X-GitHub-Login: Samasaur1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have no ARM machines, so I'm not sure how to debug this :(
+## `nixpkgs-review` result
 
-Are you sure it's not already broken on `master`?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 411857`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- scroll-reverser
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- scroll-reverser

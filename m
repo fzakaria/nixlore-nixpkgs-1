@@ -1,15 +1,19 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] s6-rc-man-pages: 0.5.5.0.1 -> 0.5.4.1.2
-Date: Wed, 11 Jun 2025 08:45:09 +0000
-Message-ID: <415336.c2961762209@nixpkgs.nixlore.dev>
-In-Reply-To: <415336@nixpkgs.nixlore.dev>
-References: <415336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] burpsuite: 2025.5.1 -> 2025.5.2
+Date: Wed, 11 Jun 2025 08:54:58 +0000
+Message-ID: <415406.r2916238784@nixpkgs.nixlore.dev>
+In-Reply-To: <415406@nixpkgs.nixlore.dev>
+References: <415406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415336#issuecomment-2961762209
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415406#pullrequestreview-2916238784
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@daniel-sampliner looks like the updateScript is trying to downgrade?
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

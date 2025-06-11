@@ -1,24 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/53] home-assistant: 2025.5.3 -> 2025.6.0
-Date: Wed, 11 Jun 2025 20:18:12 +0000
-Message-ID: <415930.rc2140985834@nixpkgs.nixlore.dev>
-In-Reply-To: <415930.rc2140969727@nixpkgs.nixlore.dev>
-References: <415930@nixpkgs.nixlore.dev> <415930.rc2140969727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qemu: 10.0.0 -> 10.0.2
+Date: Wed, 11 Jun 2025 20:19:04 +0000
+Message-ID: <415682.c2964039019@nixpkgs.nixlore.dev>
+In-Reply-To: <415682@nixpkgs.nixlore.dev>
+References: <415682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415930#discussion_r2140985834
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415682#issuecomment-2964039019
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-> @@ -4320,6 +4332,9 @@
->        ps: with ps; [
->          home-assistant-frontend
->        ];
-> +    "paperless_ngx" =
-> +      ps: with ps; [
-> +      ]; # missing inputs: pypaperless
+> Could I interest you in doing 9.2.4 for 25.05? :)
 
-True. I thought you'd target staging-next because of aiohttp.
+Sure! Proposed as https://github.com/NixOS/nixpkgs/pull/415943

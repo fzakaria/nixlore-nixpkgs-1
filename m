@@ -1,40 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.dendropy: 5.0.6 -> 5.0.8
-Date: Wed, 11 Jun 2025 18:06:04 +0000
-Message-ID: <415907.patch.45d7516fb70f@nixpkgs.nixlore.dev>
-In-Reply-To: <415907@nixpkgs.nixlore.dev>
-References: <415907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nix-daemon: go via the Nix daemon even as `root`
+Date: Wed, 11 Jun 2025 18:08:32 +0000
+Message-ID: <415701.c2963732927@nixpkgs.nixlore.dev>
+In-Reply-To: <415701@nixpkgs.nixlore.dev>
+References: <415701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415907/commits/45d7516fb70f3a88e8692b76cd8c34561a161adb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415701#issuecomment-2963732927
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/dendropy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> > `nix.envVar.NIX_REMOTE = "daemon";` is a fork bomb because current daemons implementations (Lix and probably original C++ Nix) do not prevent `NIX_REMOTE` to be honored when `nix-daemon --daemon` is called, which is **wrong**.
+> 
+> If it can be detected that an invocation is definitely a fork bomb, then yes, but in all other cases this should just work, for the use case of forwarding a daemon socket, e.g. with different auth/authz settings.
 
-diff --git a/pkgs/development/python-modules/dendropy/default.nix b/pkgs/development/python-modules/dendropy/default.nix
-index 3e9646a4aeb7..fed1a487d2bb 100644
---- a/pkgs/development/python-modules/dendropy/default.nix
-+++ b/pkgs/development/python-modules/dendropy/default.nix
-@@ -16,7 +16,7 @@ let
- in
- buildPythonPackage rec {
-   pname = "dendropy";
--  version = "5.0.6";
-+  version = "5.0.8";
- 
-   pyproject = true;
-   build-system = [ setuptools ];
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-     owner = "jeetsukumaran";
-     repo = "dendropy";
-     tag = "v${version}";
--    hash = "sha256-pZ6vVN9vGUpdLvvVZLYUj3yWgn+9qd7D0wq5NxM8UiY=";
-+    hash = "sha256-AmKm9V4XZQRuAfe0R5r5/wicno9iTZ6nbwHyHvMijz0=";
-   };
- 
-   postPatch = ''
+Forwarding a daemon socket happens when you pass `--stdio`, no? This doesn't get passed. So if that flag does not exist, we should have no business honoring `NIX_REMOTE`.

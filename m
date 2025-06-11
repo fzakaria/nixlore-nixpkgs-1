@@ -1,32 +1,31 @@
 From: "Ryan Omasta" <git@ryand.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixosTests.anubis: fix test
-Date: Wed, 11 Jun 2025 09:39:00 +0000
-Message-ID: <415802.patch.0c53b7ff2ec8@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixosTests.anubis: add ryand56 as maintainer
+Date: Wed, 11 Jun 2025 09:39:01 +0000
+Message-ID: <415802.patch.28b53c659dca@nixpkgs.nixlore.dev>
 In-Reply-To: <415802@nixpkgs.nixlore.dev>
 References: <415802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415802/commits/0c53b7ff2ec8bf2e3c7dc2de9963690d8e44ccd5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415802/commits/28b53c659dca56c4abcf0e47584e6da993c0c67b
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a87b5d93deda1ae26f1c415b5016ce2684142113)
+(cherry picked from commit 1f7bc4955242e6b8e1cfc1fef81b80fdff44bbf4)
 ---
- nixos/tests/anubis.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/tests/anubis.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/nixos/tests/anubis.nix b/nixos/tests/anubis.nix
-index e5f643ed1cca..630fe6203d61 100644
+index 630fe6203d61..05771339f4aa 100644
 --- a/nixos/tests/anubis.nix
 +++ b/nixos/tests/anubis.nix
-@@ -99,7 +99,7 @@
-     machine.succeed('curl -f http://basic.localhost | grep "it works"')
-     machine.succeed('curl -f http://basic.localhost -H "User-Agent: Mozilla" | grep anubis')
-     machine.succeed('curl -f http://basic.localhost/metrics | grep anubis_challenges_issued')
--    machine.succeed('curl -f -X POST http://basic.localhost/.within.website/x/cmd/anubis/api/make-challenge | grep challenge')
-+    machine.succeed('curl -f -X POST http://basic.localhost/.within.website/x/cmd/anubis/api/make-challenge -d "redir=/" | grep challenge')
+@@ -4,6 +4,7 @@
+   meta.maintainers = with lib.maintainers; [
+     soopyc
+     nullcube
++    ryand56
+   ];
  
-     # TCP mode
-     machine.succeed('curl -f http://tcp.localhost -H "User-Agent: Mozilla" | grep anubis')
+   nodes.machine =

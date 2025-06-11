@@ -1,21 +1,27 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] telegram-desktop: fix darwin build
-Date: Wed, 11 Jun 2025 11:12:10 +0000
-Message-ID: <415823.c2962274099@nixpkgs.nixlore.dev>
-In-Reply-To: <415823@nixpkgs.nixlore.dev>
-References: <415823@nixpkgs.nixlore.dev>
+Subject: Re: Team request - NixOS/browser-maintainers
+Date: Wed, 11 Jun 2025 11:12:49 +0000
+Message-ID: <415695.c2962275845@nixpkgs.nixlore.dev>
+In-Reply-To: <415695@nixpkgs.nixlore.dev>
+References: <415695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415823#issuecomment-2962274099
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/415695#issuecomment-2962275845
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @nstrelow for testing.
+> That's a valid question, suppose we allow non-commiters (ie, members of nixpkgs-maintainers team) in @NixOS/browser-maintainers.
 
-Eval where it broke for darwin on hydra: https://hydra.nixos.org/eval/1815975?filter=telegram-desktop&compare=1815870&full=#tabs-inputs
+No, that's not what I meant. I meant them to be maintainers of individual browsers, not part of a bigger team. Once this is possible, there might not need to be a bigger team anymore.
 
-Diff: https://hydra.nixos.org/api/scmdiff?uri=https%3A%2F%2Fgithub.com%2Fnixos%2Fnixpkgs.git&type=git&rev1=6ad174a6dc07c7742fc64005265addf87ad08615&rev2=cdc68935eba9f86d155585fdf6f17af6824f38ac&branch=
+Currently, IIUC, the problem is that non-committers can't update browsers *quickly enough*. They can auto-merge r-ryantm's PRs with the merge-bot already, but the updates might not come in frequently enough.
 
-Indeed my commit is in there. Sorry for that.
+If they can trigger quicker r-ryantm updates, they can take care of merging those updates quicker, too.
+
+Ofc, this depends on not requiring any more changes than the regular version bump here, because they can't push to the PRs for good reason.
+
+> This would require changes in the merge bot [...], and will require a lot of community trust on those non commiter team members.
+
+No, they can already merge r-ryantm's PRs, so no changes required.

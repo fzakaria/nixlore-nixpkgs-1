@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] various: remove domenkozar from maintainers
-Date: Wed, 11 Jun 2025 10:14:54 +0000
-Message-ID: <415576.merged.1749636894@nixpkgs.nixlore.dev>
-In-Reply-To: <415576@nixpkgs.nixlore.dev>
-References: <415576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zotero: fix cubeb init
+Date: Wed, 11 Jun 2025 10:35:14 +0000
+Message-ID: <415617.merged.1749638114@nixpkgs.nixlore.dev>
+In-Reply-To: <415617@nixpkgs.nixlore.dev>
+References: <415617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415576
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415617
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 19b476ebef184fed2dc672e5650b60f85803635e.
+Merged into master as 8d4aa53ab7fdea6ae695bdc37135722b81db8997.

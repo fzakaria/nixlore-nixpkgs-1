@@ -1,13 +1,13 @@
-From: "IsotoxalDev" <IsotoxalDev@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] trelby: init at 2.4.15
-Date: Wed, 11 Jun 2025 09:23:09 +0000
-Message-ID: <411523.rc2139646413@nixpkgs.nixlore.dev>
+Date: Wed, 11 Jun 2025 13:12:11 +0000
+Message-ID: <411523.rc2140099176@nixpkgs.nixlore.dev>
 In-Reply-To: <411523.rc2139339676@nixpkgs.nixlore.dev>
 References: <411523@nixpkgs.nixlore.dev> <411523.rc2139339676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411523#discussion_r2139646413
-X-GitHub-Login: IsotoxalDev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411523#discussion_r2140099176
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  ];
 > +
 
-there seems to be no --version flag for this program...
+Ok!

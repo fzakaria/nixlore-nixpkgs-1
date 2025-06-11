@@ -1,15 +1,20 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flyctl: remove myself from maintainers
-Date: Wed, 11 Jun 2025 10:35:57 +0000
-Message-ID: <415791.merged.1749638157@nixpkgs.nixlore.dev>
-In-Reply-To: <415791@nixpkgs.nixlore.dev>
-References: <415791@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] zotero: fix cubeb init
+Date: Wed, 11 Jun 2025 10:36:46 +0000
+Message-ID: <415815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415791
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415815
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4b630b0a06475dd7231a9e3e7650e6509b961b15.
+Bot-based backport to `release-25.05`, triggered by a label in #415617.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/415815
+base-commit: 8e53f984797f3e937e453787cc50105bc0ed7b64

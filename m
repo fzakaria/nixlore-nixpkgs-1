@@ -1,15 +1,20 @@
-From: "xokdvium" <xokdvium@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: stdenv.generic: Self rpath prefix cannot handle spaces in $PWD
-Date: Wed, 11 Jun 2025 18:56:37 +0000
-Message-ID: <415892.c2963853785@nixpkgs.nixlore.dev>
-In-Reply-To: <415892@nixpkgs.nixlore.dev>
-References: <415892@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.05] microsoft-edge: remove dependency to stdenv
+Date: Wed, 11 Jun 2025 18:57:58 +0000
+Message-ID: <415919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/415892#issuecomment-2963853785
-X-GitHub-Login: xokdvium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415919
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could this be related? https://github.com/NixOS/nix/issues/12413#issuecomment-2888450052
+Bot-based backport to `release-25.05`, triggered by a label in #415521.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/415919
+base-commit: 9fcc617f1e5427984b5d1f6c1ec8f2cc938be646

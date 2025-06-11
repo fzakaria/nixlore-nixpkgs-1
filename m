@@ -1,34 +1,57 @@
 From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] ghidra-extensions.kaiju: fix z3 java output
-Date: Wed, 11 Jun 2025 21:07:46 +0000
-Message-ID: <415966.patch.b00ae4f7a786@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] fstar: force autotools build for z3
+Date: Wed, 11 Jun 2025 21:07:47 +0000
+Message-ID: <415966.patch.e86e8459f6ee@nixpkgs.nixlore.dev>
 In-Reply-To: <415966@nixpkgs.nixlore.dev>
 References: <415966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415966/commits/b00ae4f7a78695a302e7e8b08e6f7f0281207564
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415966/commits/e86e8459f6ee384c90a1e9816b8e7bc8564f2c24
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/ghidra/extensions/kaiju/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/fs/fstar/z3/default.nix | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/tools/security/ghidra/extensions/kaiju/default.nix b/pkgs/tools/security/ghidra/extensions/kaiju/default.nix
-index 4987ec30c898..b2eb22f24f19 100644
---- a/pkgs/tools/security/ghidra/extensions/kaiju/default.nix
-+++ b/pkgs/tools/security/ghidra/extensions/kaiju/default.nix
-@@ -43,9 +43,9 @@ let
-     # https://github.com/CERTCC/kaiju/blob/c9dbb55484b3d2a6abd9dfca2197cd00fb7ee3c1/build.gradle#L189
-     preBuild = ''
-       mkdir -p build/cmake/z3/java-bindings
--      ln -s ${lib.getOutput "lib" z3_lib}/lib/com.microsoft.z3.jar build/cmake/z3/java-bindings
-+      ln -s ${lib.getOutput "java" z3_lib}/share/java/com.microsoft.z3.jar build/cmake/z3/java-bindings
-       mkdir -p os/${ghidraPlatformName}
--      cp ${lib.getOutput "lib" z3_lib}/lib/* os/${ghidraPlatformName}
-+      cp ${lib.getOutput "java" z3_lib}/lib/* os/${ghidraPlatformName}
-     '';
+diff --git a/pkgs/by-name/fs/fstar/z3/default.nix b/pkgs/by-name/fs/fstar/z3/default.nix
+index b0429deb8d0c..e4973e669ac4 100644
+--- a/pkgs/by-name/fs/fstar/z3/default.nix
++++ b/pkgs/by-name/fs/fstar/z3/default.nix
+@@ -8,15 +8,17 @@
+ }:
  
-     gradleFlags = [ "-PKAIJU_SKIP_Z3_BUILD=true" ];
+ let
++  z3' = z3.override { useCmakeBuild = false; };
++
+   # fstar has a pretty hard dependency on certain z3 patch versions.
+   # https://github.com/FStarLang/FStar/issues/3689#issuecomment-2625073641
+   # We need to package all the Z3 versions it prefers here.
+   fstarNewZ3Version = "4.13.3";
+   fstarNewZ3 =
+-    if z3.version == fstarNewZ3Version then
+-      z3
++    if z3'.version == fstarNewZ3Version then
++      z3'
+     else
+-      z3.overrideAttrs (final: rec {
++      z3'.overrideAttrs (final: rec {
+         version = fstarNewZ3Version;
+         src = fetchFromGitHub {
+           owner = "Z3Prover";
+@@ -28,10 +30,10 @@ let
+ 
+   fstarOldZ3Version = "4.8.5";
+   fstarOldZ3 =
+-    if z3.version == fstarOldZ3Version then
+-      z3
++    if z3'.version == fstarOldZ3Version then
++      z3'
+     else
+-      z3.overrideAttrs (prev: rec {
++      z3'.overrideAttrs (prev: rec {
+         version = fstarOldZ3Version;
+         src = fetchFromGitHub {
+           owner = "Z3Prover";

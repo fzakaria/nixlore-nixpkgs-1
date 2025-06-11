@@ -1,16 +1,28 @@
-From: "pbek" <pbek@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: jetbrains-plugin (github-copilot)
-Date: Wed, 11 Jun 2025 19:04:36 +0000
-Message-ID: <400317.c2963872600@nixpkgs.nixlore.dev>
-In-Reply-To: <400317@nixpkgs.nixlore.dev>
-References: <400317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mysql-shell: 8.4.4 -> 8.4.5, mysql-shell-innovation: 9.2.0 -> 9.3.0
+Date: Wed, 11 Jun 2025 23:05:26 +0000
+Message-ID: <400229.c2964504339@nixpkgs.nixlore.dev>
+In-Reply-To: <400229@nixpkgs.nixlore.dev>
+References: <400229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/400317#issuecomment-2963872600
-X-GitHub-Login: pbek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400229#issuecomment-2964504339
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SamueleFacenda, for me the plugin seems I still always need to install the GitHub Copilot plugin manually (it wasn't bundled), and it only works with JetBrains apps where I already was logged in with GitHub Copilot... Tested on 4 computers... PhpStorm did work, CLion didn't.
-When I need to log in, I get `Failed to initiate the GitHub login process. Please try again`. Are you able to log out and then log in again?
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 400229`
+Commit: `86f10e2a961506a0f984d1b721d10c99243d5329`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- mysql-shell (mysql-shell_8)
+- mysql-shell-innovation

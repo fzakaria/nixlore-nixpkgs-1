@@ -1,52 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grafana-alloy: 1.8.3 -> 1.9.1
-Date: Wed, 11 Jun 2025 04:33:48 +0000
-Message-ID: <415756.patch.fa0cb420b7a9@nixpkgs.nixlore.dev>
-In-Reply-To: <415756@nixpkgs.nixlore.dev>
-References: <415756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages.dream-html: init at 3.10.1
+Date: Wed, 11 Jun 2025 04:34:53 +0000
+Message-ID: <415700.rc2139171261@nixpkgs.nixlore.dev>
+In-Reply-To: <415700.patch.2ced86ef529c@nixpkgs.nixlore.dev>
+References: <415700@nixpkgs.nixlore.dev> <415700.patch.2ced86ef529c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415756/commits/fa0cb420b7a9ef58bc200b999490b9cdc52b6f33
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415700#discussion_r2139171261
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gr/grafana-alloy/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/development/ocaml-modules/dream-html/pure.nix b/pkgs/development/ocaml-modules/dream-html/pure.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +buildDunePackage {
+> +  pname = "pure-html";
+> +  version = "3.10.1";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "yawaramin";
+> +    repo = "dream-html";
+> +    rev = "v3.10.1";
 
-diff --git a/pkgs/by-name/gr/grafana-alloy/package.nix b/pkgs/by-name/gr/grafana-alloy/package.nix
-index 236d6ea97f4e..c7847d1ed91f 100644
---- a/pkgs/by-name/gr/grafana-alloy/package.nix
-+++ b/pkgs/by-name/gr/grafana-alloy/package.nix
-@@ -17,17 +17,17 @@
- 
- buildGoModule rec {
-   pname = "grafana-alloy";
--  version = "1.8.3";
-+  version = "1.9.1";
- 
-   src = fetchFromGitHub {
-     owner = "grafana";
-     repo = "alloy";
-     tag = "v${version}";
--    hash = "sha256-Uec8DnT6tZcHYchDJr5F0t5kkEjKPOKPkdbr4Rtm51c=";
-+    hash = "sha256-j3zuV+a3hLgHrb1jcPav9AhQpT8WT/cP4KSZ9gJY0p4=";
-   };
- 
-   proxyVendor = true;
--  vendorHash = "sha256-b0byafxHXnrYg2dQ0hoNvo0+jmCOJ4/hVMV8J7g7MBc=";
-+  vendorHash = "sha256-bePkYhKL8yNzVgX3Can9jyC1WKFQzHoX+L3qapZ0fjQ=";
- 
-   nativeBuildInputs = [
-     fixup-yarn-lock
-@@ -70,7 +70,7 @@ buildGoModule rec {
- 
-   yarnOfflineCache = fetchYarnDeps {
-     yarnLock = "${src}/internal/web/ui/yarn.lock";
--    hash = "sha256-gKCjJe3TVpaHm/gwaNh4zeL5k4jlbWfF94aDYQ1brU8=";
-+    hash = "sha256-oCDP2XJczLXgzEjyvFEIFBanlnzjrj0So09izG5vufs=";
-   };
- 
-   preBuild = ''
+```suggestion
+    tag = "v${version}";
+```

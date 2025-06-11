@@ -1,15 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.acres: 0.3.0 -> 0.5.0
-Date: Wed, 11 Jun 2025 11:48:35 +0000
-Message-ID: <415798.merged.1749642515@nixpkgs.nixlore.dev>
-In-Reply-To: <415798@nixpkgs.nixlore.dev>
-References: <415798@nixpkgs.nixlore.dev>
+Subject: Re: Team request - NixOS/browser-maintainers
+Date: Wed, 11 Jun 2025 11:50:06 +0000
+Message-ID: <415695.c2962380115@nixpkgs.nixlore.dev>
+In-Reply-To: <415695@nixpkgs.nixlore.dev>
+References: <415695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415798
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/415695#issuecomment-2962380115
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 39c9bdea0737b88254a6c494f9b686d9f4bb8b37.
+Ultimately:
+
+> Obviously we can just get rid of the unmaintained browsers, but that isn't a good solution without upsetting its existing users.
+
+The only way to avoid that upset is to fix the problem at the root by ensuring that security‐critical packages have adequate maintenance, which requires individual knowledge of and interest in the relevant package to work effectively. Otherwise we’re just postponing the inevitable. The worst possible outcome would be users upset to find their system exploited because a security fix never found its way from one of the big browser projects to the fork running on their system, and we papered over the issues so that they never became aware this was even a risk they were exposed to.

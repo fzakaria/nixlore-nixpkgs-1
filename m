@@ -1,19 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Team request - NixOS/browser-maintainers
-Date: Wed, 11 Jun 2025 15:20:42 +0000
-Message-ID: <415695.c2963246595@nixpkgs.nixlore.dev>
-In-Reply-To: <415695@nixpkgs.nixlore.dev>
-References: <415695@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_flashmq:_1.21.1_=E2=86=92_1.22.0?=
+Date: Wed, 11 Jun 2025 15:23:21 +0000
+Message-ID: <415862.c2963255284@nixpkgs.nixlore.dev>
+In-Reply-To: <415862@nixpkgs.nixlore.dev>
+References: <415862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/415695#issuecomment-2963246595
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415862#issuecomment-2963255284
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Realistically the average committer will have one primary browser they use and may therefore be motivated to maintain.
+## `nixpkgs-review` result
 
-Maintenance means staying up to date with the release schedule, doing timely updates, lots of (lonely) due diligence, because we absolutely cannot break people's browser. That means building and testing the browser across various platforms and retesting it for backports, where they get rebuilt against a different set of dependencies. On top comes triaging issues and interacting with the upstream.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
- I remain unconvinced that your plan to create a browser taskforce can be sustainable.
+Command: `nixpkgs-review pr 415862`
+Commit: `38ed1cabbb41dd771a4c311661939160b5bbbc1b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- flashmq

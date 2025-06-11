@@ -1,15 +1,15 @@
-From: "Soveu" <Soveu@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] microsoft-identity-broker: fix runtime link errors, add sensible JVM memory & GC-options
-Date: Wed, 11 Jun 2025 14:17:50 +0000
-Message-ID: <413017.c2963025397@nixpkgs.nixlore.dev>
-In-Reply-To: <413017@nixpkgs.nixlore.dev>
-References: <413017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] versionCheckHook: Default `versionCheckProgram` to `mainProgram`
+Date: Wed, 11 Jun 2025 14:18:08 +0000
+Message-ID: <412768.c2963026716@nixpkgs.nixlore.dev>
+In-Reply-To: <412768@nixpkgs.nixlore.dev>
+References: <412768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413017#issuecomment-2963025397
-X-GitHub-Login: Soveu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412768#issuecomment-2963026716
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, are you testing on 25.05 or unstable? I'm on 25.05
+`lib.getExe` already codifies using `meta.mainProgram` for this, so the ship has sailed on that front; `meta.mainProgram` does already cause rebuilds. We could of course move it out of `meta`, though.

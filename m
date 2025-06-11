@@ -1,65 +1,21 @@
-From: "Arjan Schrijver" <github@anymore.nl>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python313Packages.qtile-extras: 0.31.0 -> 0.32.0
-Date: Wed, 11 Jun 2025 11:21:37 +0000
-Message-ID: <415827.patch.9258f5aef29f@nixpkgs.nixlore.dev>
-In-Reply-To: <415827@nixpkgs.nixlore.dev>
-References: <415827@nixpkgs.nixlore.dev>
+Subject: Re: Team request - NixOS/browser-maintainers
+Date: Wed, 11 Jun 2025 11:21:50 +0000
+Message-ID: <415695.c2962300511@nixpkgs.nixlore.dev>
+In-Reply-To: <415695@nixpkgs.nixlore.dev>
+References: <415695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415827/commits/9258f5aef29fb08f795ee151c710e815c3870788
-X-GitHub-Login: arjan-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/415695#issuecomment-2962300511
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/elParaguayo/qtile-extras/blob/v0.32.0/CHANGELOG
----
- pkgs/development/python-modules/qtile-extras/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+I don’t think we can rely on @r-ryantm for time‐sensitive security updates. It’s not architected for that and it can fail or be too slow for all kinds of reasons, and any failures are basically silent modulo best‐effort pings from a third‐party Matrix bot. It’d be nice to have automatic updates reliable enough and with loud enough failures to work for even security‐sensitive packages, but just making a timer a bit faster isn’t going to achieve that. Relying on the merge bot also won’t work when a package needs adapting to work for a security update.
 
-diff --git a/pkgs/development/python-modules/qtile-extras/default.nix b/pkgs/development/python-modules/qtile-extras/default.nix
-index bc9352edcde3..f3d3cdb312b5 100644
---- a/pkgs/development/python-modules/qtile-extras/default.nix
-+++ b/pkgs/development/python-modules/qtile-extras/default.nix
-@@ -10,6 +10,7 @@
-   pulseaudio,
-   pytest-asyncio,
-   pytest-lazy-fixture,
-+  pytest-rerunfailures,
-   pytestCheckHook,
-   python-dateutil,
-   qtile,
-@@ -20,14 +21,14 @@
- 
- buildPythonPackage rec {
-   pname = "qtile-extras";
--  version = "0.31.0";
-+  version = "0.32.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "elParaguayo";
-     repo = "qtile-extras";
-     tag = "v${version}";
--    hash = "sha256-87xdSw4JKQyb/jpfTUkFDjHvKgPKzu+rKLGeaAzP8NI=";
-+    hash = "sha256-NMbgSStXJV8fVtula1cyIwFlD8WrO8kBnOphDxbig04=";
-   };
- 
-   build-system = [ setuptools-scm ];
-@@ -41,6 +42,7 @@ buildPythonPackage rec {
-     pulseaudio
-     pytest-asyncio
-     pytest-lazy-fixture
-+    pytest-rerunfailures
-     pytestCheckHook
-     python-dateutil
-     qtile
-@@ -87,7 +89,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Extra modules and widgets for the Qtile tiling window manager";
-     homepage = "https://github.com/elParaguayo/qtile-extras";
--    changelog = "https://github.com/elParaguayo/qtile-extras/blob/${src.rev}/CHANGELOG";
-+    changelog = "https://github.com/elParaguayo/qtile-extras/blob/${src.tag}/CHANGELOG";
-     license = licenses.mit;
-     maintainers = with maintainers; [ arjan-s ];
-   };
+> Maybe some people will want to be in this team, but I find it weird to promise to maintain arbitrary browsers that _someone else_ decides to add in.
+
+👍
+
+Maintaining browser packages effectively is already sufficient work that I can’t imagine this team providing adequate coverage to a dozen Firefox and Chromium forks in varying states of upstream and downstream maintenance, let alone more obscure engines. If a browser has to rely on a fallback team to have sufficient people even nominally involved that seems like a problem in itself. I think part of the idea with requiring committers is to have trusted oversight that updates are reliably happening at all, and even if this team can merge PRs quickly I doubt it will be able to keep track of how many updates of those browsers are being missed entirely.

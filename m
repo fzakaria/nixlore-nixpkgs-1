@@ -1,48 +1,52 @@
-From: "[Assassin]" <ShyAssassin@assassin.dev>
+From: "daniel-sampliner" <daniel-sampliner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] miru: set `ELECTRON_OZONE_PLATFORM_HINT` to x11
-Date: Wed, 11 Jun 2025 16:32:34 +0000
-Message-ID: <415889.patch.3d2dff4264cc@nixpkgs.nixlore.dev>
-In-Reply-To: <415889@nixpkgs.nixlore.dev>
-References: <415889@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] skawarePackages.buildManPages: remove passthru.updateScript
+Date: Wed, 11 Jun 2025 16:37:55 +0000
+Message-ID: <415890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415889/commits/3d2dff4264cc032ab76506843333f5cc9e4290f0
-X-GitHub-Login: ShyAssassin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415890
+X-GitHub-Login: daniel-sampliner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mi/miru/linux.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+Currently nix-update has a bug where it can downgrade versions when fetching from sourcehut[^1].
 
-diff --git a/pkgs/by-name/mi/miru/linux.nix b/pkgs/by-name/mi/miru/linux.nix
-index 80d5850e1ebc..b04d2df6b219 100644
---- a/pkgs/by-name/mi/miru/linux.nix
-+++ b/pkgs/by-name/mi/miru/linux.nix
-@@ -1,5 +1,6 @@
- {
-   fetchurl,
-+  makeWrapper,
-   appimageTools,
- 
-   pname,
-@@ -22,6 +23,8 @@ appimageTools.wrapType2 rec {
-     hash = "sha256-nLPqEI6u5NNQ/kPbXRWPG0pIwutKNK2J8JeTPN6wHlg=";
-   };
- 
-+  nativeBuildInputs = [ makeWrapper ];
-+
-   extraInstallCommands =
-     let
-       contents = appimageTools.extractType2 { inherit pname version src; };
-@@ -32,6 +35,9 @@ appimageTools.wrapType2 rec {
-       cp -r ${contents}/{locales,resources} "$out/share/lib/miru"
-       cp -r ${contents}/usr/* "$out"
-       cp "${contents}/${pname}.desktop" "$out/share/applications/"
-+      # https://github.com/ThaUnknown/miru/issues/562
-+      # Miru does not work under wayland currently, so force it to use X11
-+      wrapProgram $out/bin/miru --set ELECTRON_OZONE_PLATFORM_HINT x11
-       substituteInPlace $out/share/applications/${pname}.desktop --replace 'Exec=AppRun' 'Exec=${pname}'
-     '';
- }
+Simply disabling the updateScript on this package for now.
+
+[^1]: https://github.com/Mic92/nix-update/issues/271
+
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/415890
+base-commit: 33bb85fc64a8d932ec6e361b854bac5182ef220b

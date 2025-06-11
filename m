@@ -1,17 +1,15 @@
-From: "dit7ya" <dit7ya@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tailspin: 4.0.0 -> 5.4.5
-Date: Wed, 11 Jun 2025 08:30:41 +0000
-Message-ID: <415242.r2916160988@nixpkgs.nixlore.dev>
-In-Reply-To: <415242@nixpkgs.nixlore.dev>
-References: <415242@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_aitrack_0.6.5_=E2=86=92_0.7.1?=
+Date: Wed, 11 Jun 2025 08:31:20 +0000
+Message-ID: <415082.closed.1749630680@nixpkgs.nixlore.dev>
+In-Reply-To: <415082@nixpkgs.nixlore.dev>
+References: <415082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415242#pullrequestreview-2916160988
-X-GitHub-Login: dit7ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/415082
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: dit7ya <dit7ya@users.noreply.github.com>
+Closed as not planned.

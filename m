@@ -1,10 +1,12 @@
-From: "DavHau" <DavHau@users.noreply.github.com>
+From: "DavHau" <hsngrmpf+github@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Minimal: remove dependency on libffi
-Date: Wed, 11 Jun 2025 03:42:48 +0000
-Message-ID: <415754@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Minimal: remove dependency on libffi
+Date: Wed, 11 Jun 2025 03:42:49 +0000
+Message-ID: <415754.patch.516e32cd7c17@nixpkgs.nixlore.dev>
+In-Reply-To: <415754@nixpkgs.nixlore.dev>
+References: <415754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415754
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415754/commits/516e32cd7c17f4a35d4bb89388c4df6e7de27ac6
 X-GitHub-Login: DavHau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,38 +15,51 @@ Content-Transfer-Encoding: 8bit
 This makes python3Minimal mor minimal
 
 When working on https://github.com/NixOS/nixpkgs/pull/405822 I assumed that libffi was a mandatory dependency of python, but it's not.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/development/interpreters/python/default.nix | 4 +---
+ pkgs/top-level/all-packages.nix                  | 3 ---
+ 2 files changed, 1 insertion(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/415754
-base-commit: 556a494785baac356889237b8e58c8f9d1e49f56
+diff --git a/pkgs/development/interpreters/python/default.nix b/pkgs/development/interpreters/python/default.nix
+index 6c135c3f2595..4ef7d9760240 100644
+--- a/pkgs/development/interpreters/python/default.nix
++++ b/pkgs/development/interpreters/python/default.nix
+@@ -4,7 +4,6 @@
+   config,
+   db,
+   lib,
+-  libffiBoot,
+   makeScopeWithSplicing',
+   pythonPackagesExtensions,
+   stdenv,
+@@ -117,7 +116,7 @@
+           libxcrypt = null;
+           xz = null;
+           zlib = null;
+-          libffi = libffiBoot; # without test suite
++          libffi = null;
+           stripConfig = true;
+           stripIdlelib = true;
+           stripTests = true;
+@@ -136,7 +135,6 @@
+           */
+           allowedReferenceNames = [
+             "bashNonInteractive"
+-            "libffi"
+           ];
+         }
+         // sources.python313
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index eda726512dc1..8b6bc88b66f9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8709,9 +8709,6 @@ with pkgs;
+   libffiReal = callPackage ../development/libraries/libffi { };
+   libffi = if stdenv.hostPlatform.isDarwin then darwin.libffi else libffiReal;
+   libffi_3_3 = callPackage ../development/libraries/libffi/3.3.nix { };
+-  libffiBoot = libffi.override {
+-    doCheck = false;
+-  };
+ 
+   # https://git.gnupg.org/cgi-bin/gitweb.cgi?p=libgpg-error.git;a=blob;f=README;h=fd6e1a83f55696c1f7a08f6dfca08b2d6b7617ec;hb=70058cd9f944d620764e57c838209afae8a58c78#l118
+   libgpg-error-gen-posix-lock-obj = libgpg-error.override {

@@ -1,15 +1,15 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cromite: 137.0.7151.56 -> 137.0.7151.72
-Date: Wed, 11 Jun 2025 19:50:09 +0000
-Message-ID: <415840.c2963972897@nixpkgs.nixlore.dev>
-In-Reply-To: <415840@nixpkgs.nixlore.dev>
-References: <415840@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: steam-unwrapped
+Date: Wed, 11 Jun 2025 19:50:37 +0000
+Message-ID: <415933.c2963973863@nixpkgs.nixlore.dev>
+In-Reply-To: <415933@nixpkgs.nixlore.dev>
+References: <415933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415840#issuecomment-2963972897
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/415933#issuecomment-2963973863
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@JohnRTitor Do you intent to handle the backport to the stable branches?
+Use your VPS as a remote builder?

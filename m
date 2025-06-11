@@ -1,48 +1,206 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] libretro.mkLibretroCore: switch to lib.extendMkDerivation
-Date: Wed, 11 Jun 2025 14:27:32 +0000
-Message-ID: <415870@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] libretro.mkLibretroCore: switch to lib.extendMkDerivation
+Date: Wed, 11 Jun 2025 14:27:33 +0000
+Message-ID: <415870.patch.fd306e92f05d@nixpkgs.nixlore.dev>
+In-Reply-To: <415870@nixpkgs.nixlore.dev>
+References: <415870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415870
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415870/commits/fd306e92f05d89b3bdfb5fd836cc01047ab0f367
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Switch `mkLibretroCore` to use https://github.com/NixOS/nixpkgs/pull/234651.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ .../emulators/libretro/default.nix            |   2 +-
+ .../emulators/libretro/mkLibretroCore.nix     | 149 +++++++++---------
+ 2 files changed, 74 insertions(+), 77 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/415870
-base-commit: d2a5ec6b6bfc933699878febbeb6bbcb2f0b4f80
+diff --git a/pkgs/applications/emulators/libretro/default.nix b/pkgs/applications/emulators/libretro/default.nix
+index 7cac65848810..46faa0f29e9b 100644
+--- a/pkgs/applications/emulators/libretro/default.nix
++++ b/pkgs/applications/emulators/libretro/default.nix
+@@ -4,7 +4,7 @@
+ }:
+ 
+ lib.makeScope newScope (self: {
+-  mkLibretroCore = self.callPackage ./mkLibretroCore.nix;
++  mkLibretroCore = self.callPackage ./mkLibretroCore.nix { };
+ 
+   atari800 = self.callPackage ./cores/atari800.nix { };
+ 
+diff --git a/pkgs/applications/emulators/libretro/mkLibretroCore.nix b/pkgs/applications/emulators/libretro/mkLibretroCore.nix
+index 892f5798c4d9..1702f150e4ee 100644
+--- a/pkgs/applications/emulators/libretro/mkLibretroCore.nix
++++ b/pkgs/applications/emulators/libretro/mkLibretroCore.nix
+@@ -6,96 +6,93 @@
+   retroarch-bare,
+   unstableGitUpdater,
+   zlib,
+-  # Params
+-  core,
+-  makefile ? "Makefile.libretro",
+-  extraBuildInputs ? [ ],
+-  extraNativeBuildInputs ? [ ],
+-  ## Location of resulting RetroArch core on $out
+-  libretroCore ? "/lib/retroarch/cores",
+-  ## The core filename is derived from the core name
+-  ## Setting `normalizeCore` to `true` will convert `-` to `_` on the core filename
+-  normalizeCore ? true,
+-  ...
+-}@args:
++}:
+ 
+-let
+-  d2u = if normalizeCore then (lib.replaceStrings [ "-" ] [ "_" ]) else (x: x);
+-  coreDir = placeholder "out" + libretroCore;
+-  coreFilename = "${d2u core}_libretro${stdenv.hostPlatform.extensions.sharedLibrary}";
+-  mainProgram = "retroarch-${core}";
+-  extraArgs = builtins.removeAttrs args [
+-    "lib"
+-    "stdenv"
+-    "makeWrapper"
+-    "retroarch-bare"
+-    "unstableGitUpdater"
+-    "zlib"
++lib.extendMkDerivation {
++  constructDrv = stdenv.mkDerivation;
+ 
++  excludeDrvArgNames = [
+     "core"
+     "extraBuildInputs"
+     "extraNativeBuildInputs"
+     "libretroCore"
+-    "makefile"
+     "normalizeCore"
+-    "passthru"
+-    "meta"
+   ];
+-in
+-stdenv.mkDerivation (
+-  {
+-    pname = "libretro-${core}";
+ 
+-    buildInputs = [ zlib ] ++ extraBuildInputs;
+-    nativeBuildInputs = [ makeWrapper ] ++ extraNativeBuildInputs;
++  extendDrvArgs =
++    finalAttrs:
++    {
++      core,
++      enableParallelBuilding ? true,
++      extraBuildInputs ? [ ],
++      extraNativeBuildInputs ? [ ],
++      makeFlags ? [ ],
++      makefile ? "Makefile.libretro",
++      meta ? { },
++      passthru ? { },
++      strictDeps ? true,
++      ## Location of resulting RetroArch core on $out
++      libretroCore ? "/lib/retroarch/cores",
++      ## The core filename is derived from the core name
++      ## Setting `normalizeCore` to `true` will convert `-` to `_` on the core filename
++      normalizeCore ? true,
++      ...
++    }:
++    let
++      d2u = if normalizeCore then (lib.replaceStrings [ "-" ] [ "_" ]) else (x: x);
++      coreDir = placeholder "out" + libretroCore;
++      coreFilename = "${d2u core}_libretro${stdenv.hostPlatform.extensions.sharedLibrary}";
++      mainProgram = "retroarch-${core}";
++    in
++    {
++      pname = "libretro-${core}";
+ 
+-    inherit makefile;
++      buildInputs = [ zlib ] ++ extraBuildInputs;
++      nativeBuildInputs = [ makeWrapper ] ++ extraNativeBuildInputs;
+ 
+-    makeFlags = [
+-      "platform=${
+-        {
+-          linux = "unix";
+-          darwin = "osx";
+-          windows = "win";
+-        }
+-        .${stdenv.hostPlatform.parsed.kernel.name} or stdenv.hostPlatform.parsed.kernel.name
+-      }"
+-      "ARCH=${
+-        {
+-          armv7l = "arm";
+-          armv6l = "arm";
+-          aarch64 = "arm64";
+-          i686 = "x86";
+-        }
+-        .${stdenv.hostPlatform.parsed.cpu.name} or stdenv.hostPlatform.parsed.cpu.name
+-      }"
+-    ] ++ (args.makeFlags or [ ]);
++      inherit enableParallelBuilding makefile strictDeps;
+ 
+-    installPhase = ''
+-      runHook preInstall
++      makeFlags = [
++        "platform=${
++          {
++            linux = "unix";
++            darwin = "osx";
++            windows = "win";
++          }
++          .${stdenv.hostPlatform.parsed.kernel.name} or stdenv.hostPlatform.parsed.kernel.name
++        }"
++        "ARCH=${
++          {
++            armv7l = "arm";
++            armv6l = "arm";
++            aarch64 = "arm64";
++            i686 = "x86";
++          }
++          .${stdenv.hostPlatform.parsed.cpu.name} or stdenv.hostPlatform.parsed.cpu.name
++        }"
++      ] ++ makeFlags;
+ 
+-      install -Dt ${coreDir} ${coreFilename}
+-      makeWrapper ${retroarch-bare}/bin/retroarch $out/bin/${mainProgram} \
+-        --add-flags "-L ${coreDir}/${coreFilename}"
++      installPhase = ''
++        runHook preInstall
+ 
+-      runHook postInstall
+-    '';
++        install -Dt ${coreDir} ${coreFilename}
++        makeWrapper ${retroarch-bare}/bin/retroarch $out/bin/${mainProgram} \
++          --add-flags "-L ${coreDir}/${coreFilename}"
+ 
+-    enableParallelBuilding = true;
++        runHook postInstall
++      '';
+ 
+-    passthru = {
+-      inherit core libretroCore;
+-      # libretro repos sometimes has a fake tag like "Current", ignore
+-      # it by setting hardcodeZeroVersion
+-      updateScript = unstableGitUpdater { hardcodeZeroVersion = true; };
+-    } // (args.passthru or { });
++      passthru = {
++        inherit core libretroCore;
++        # libretro repos sometimes has a fake tag like "Current", ignore
++        # it by setting hardcodeZeroVersion
++        updateScript = unstableGitUpdater { hardcodeZeroVersion = true; };
++      } // passthru;
+ 
+-    meta = {
+-      inherit mainProgram;
+-      inherit (retroarch-bare.meta) platforms;
+-      homepage = "https://www.libretro.com/";
+-      teams = [ lib.teams.libretro ];
+-    } // (args.meta or { });
+-  }
+-  // extraArgs
+-)
++      meta = {
++        inherit mainProgram;
++        inherit (retroarch-bare.meta) platforms;
++        teams = [ lib.teams.libretro ];
++      } // meta;
++    };
++}

@@ -1,20 +1,16 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] nvme-rs: 0.1.0 -> 0.1.1
-Date: Wed, 11 Jun 2025 14:18:00 +0000
-Message-ID: <415867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvme-rs: 0.1.0 -> 0.1.1
+Date: Wed, 11 Jun 2025 14:18:01 +0000
+Message-ID: <415860.c2963026224@nixpkgs.nixlore.dev>
+In-Reply-To: <415860@nixpkgs.nixlore.dev>
+References: <415860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415867
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415860#issuecomment-2963026224
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #415860.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/415867
-base-commit: 1427fb02cc26c256a59f2b180f59fe0769ef5a7e
+Successfully created backport PR for `release-25.05`:
+- #415867

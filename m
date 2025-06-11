@@ -1,17 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.osmapi: init at 4.3.0
-Date: Wed, 11 Jun 2025 15:18:03 +0000
-Message-ID: <415032.r2917683330@nixpkgs.nixlore.dev>
-In-Reply-To: <415032@nixpkgs.nixlore.dev>
-References: <415032@nixpkgs.nixlore.dev>
+Subject: Re: btop: Doesn't properly show fractional part of memory usage of processes
+Date: Wed, 11 Jun 2025 15:39:58 +0000
+Message-ID: <414830.c2963317310@nixpkgs.nixlore.dev>
+In-Reply-To: <414830@nixpkgs.nixlore.dev>
+References: <414830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415032#pullrequestreview-2917683330
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/414830#issuecomment-2963317310
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ghost <ghost@users.noreply.github.com>
+Look, this is an environment issue with how shell variables are handled in Nix commands. There's nothing we can do; you need to fix your own locale.

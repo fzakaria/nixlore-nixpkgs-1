@@ -1,39 +1,20 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pantheon.xdg-desktop-portal-pantheon: 8.0.1 -> 8.0.2
-Date: Wed, 11 Jun 2025 13:19:48 +0000
-Message-ID: <415856.patch.5d09380e057b@nixpkgs.nixlore.dev>
-In-Reply-To: <415856@nixpkgs.nixlore.dev>
-References: <415856@nixpkgs.nixlore.dev>
+Subject: Re: Team request - NixOS/browser-maintainers
+Date: Wed, 11 Jun 2025 13:19:55 +0000
+Message-ID: <415695.c2962686713@nixpkgs.nixlore.dev>
+In-Reply-To: <415695@nixpkgs.nixlore.dev>
+References: <415695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415856/commits/5d09380e057b5b441d2de281793e331e39b910a2
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/415695#issuecomment-2962686713
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/elementary/portals/compare/8.0.1...8.0.2
----
- .../pantheon/services/xdg-desktop-portal-pantheon/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> > Related: https://github.com/NixOS/nixpkgs/pull/404408/files
+> 
+> CCing additional maintainers
 
-diff --git a/pkgs/desktops/pantheon/services/xdg-desktop-portal-pantheon/default.nix b/pkgs/desktops/pantheon/services/xdg-desktop-portal-pantheon/default.nix
-index 31a3180c320e..1eaf743d2436 100644
---- a/pkgs/desktops/pantheon/services/xdg-desktop-portal-pantheon/default.nix
-+++ b/pkgs/desktops/pantheon/services/xdg-desktop-portal-pantheon/default.nix
-@@ -19,13 +19,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "xdg-desktop-portal-pantheon";
--  version = "8.0.1";
-+  version = "8.0.2";
- 
-   src = fetchFromGitHub {
-     owner = "elementary";
-     repo = "portals";
-     rev = version;
--    sha256 = "sha256-oBOyYE4NLlNmCRO9Uk22/OZb9+fXcyOICE8V3n4grEw=";
-+    sha256 = "sha256-/zX2OZggMYbiyTLVOuSpfQw8E4ZMr19CiiVV47zpSV0=";
-   };
- 
-   nativeBuildInputs = [
+Some of those browsers use webkitgtk or qtwebengine and have no reason being listed here.
+Instead, those packages and e.g. electron should be.

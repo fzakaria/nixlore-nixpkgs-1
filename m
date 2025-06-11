@@ -1,48 +1,129 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/librenms: add phpOptions
-Date: Wed, 11 Jun 2025 19:56:24 +0000
-Message-ID: <415935@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/librenms: add phpOptions
+Date: Wed, 11 Jun 2025 19:56:25 +0000
+Message-ID: <415935.patch.457e128c19b0@nixpkgs.nixlore.dev>
+In-Reply-To: <415935@nixpkgs.nixlore.dev>
+References: <415935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415935
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415935/commits/457e128c19b05d2622a90b9edcd4e36ca8dd236c
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We used it here https://gitea.c3d2.de/c3d2/nix-config/src/commit/578436b7e8041e097fa9fcbd02aea7a176cd9ba0/hosts/librenms/default.nix#L51-L55 and it makes, probably in combination with the other settings, a huge difference.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ .../modules/services/monitoring/librenms.nix  | 73 ++++++++++++++++---
+ 1 file changed, 62 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/415935
-base-commit: 34fc45370d1ab6c245034ab14a25626e455da542
+diff --git a/nixos/modules/services/monitoring/librenms.nix b/nixos/modules/services/monitoring/librenms.nix
+index 3d8d3dbd8296..c744ca2e4666 100644
+--- a/nixos/modules/services/monitoring/librenms.nix
++++ b/nixos/modules/services/monitoring/librenms.nix
+@@ -11,22 +11,26 @@ let
+   configJson = settingsFormat.generate "librenms-config.json" cfg.settings;
+ 
+   package = cfg.package.override {
+-    logDir = cfg.logDir;
+-    dataDir = cfg.dataDir;
++    inherit (cfg) logDir dataDir;
++  };
++
++  toKeyValue = lib.generators.toKeyValue {
++    mkKeyValue = lib.generators.mkKeyValueDefault { } " = ";
++  };
++
++  defaultPHPSettings = {
++    log_errors = "on";
++    post_max_size = "100M";
++    upload_max_filesize = "100M";
++    memory_limit = "${toString cfg.settings.php_memory_limit}M";
++    "date.timezone" = config.time.timeZone;
+   };
+ 
+-  phpOptions = ''
+-    log_errors = on
+-    post_max_size = 100M
+-    upload_max_filesize = 100M
+-    memory_limit = ${toString cfg.settings.php_memory_limit}M
+-    date.timezone = "${config.time.timeZone}"
+-  '';
+   phpIni =
+     pkgs.runCommand "php.ini"
+       {
+         inherit (package) phpPackage;
+-        inherit phpOptions;
++        phpOptions = toKeyValue cfg.phpOptions;
+         preferLocalBuild = true;
+         passAsFile = [ "phpOptions" ];
+       }
+@@ -212,6 +216,51 @@ in
+       };
+     };
+ 
++    phpOptions = mkOption {
++      type =
++        with types;
++        attrsOf (oneOf [
++          str
++          int
++        ]);
++      defaultText = literalExpression (
++        generators.toPretty { } (
++          defaultPHPSettings
++          // {
++            "zend_extension" = lib.literalExpression "opcache";
++            "opcache.enable" = lib.literalExpression "1";
++            "opcache.memory_consumption" = lib.literalExpression "256";
++            "date.timezone" = lib.literalExpression "config.time.timeZone";
++            memory_limit = lib.literalExpression "\${toString cfg.settings.php_memory_limit}M";
++          }
++        )
++      );
++      description = ''
++        Options for PHP's php.ini file for librenms.
++
++        Please note that this option is _additive_ on purpose while the
++        attribute values inside the default are option defaults: that means that
++
++        ```nix
++        {
++          services.librenms.phpOptions."opcache.enable" = 1;
++        }
++        ```
++
++        will override the `php.ini` option `opcache.enable` without discarding the rest of the defaults.
++
++        Overriding all of `phpOptions` can be done like this:
++
++        ```nix
++        {
++          services.librenms.phpOptions = lib.mkForce {
++            /* ... */
++          };
++        }
++        ```
++      '';
++    };
++
+     poolConfig = mkOption {
+       type =
+         with types;
+@@ -399,6 +448,8 @@ in
+ 
+     users.groups.${cfg.group} = { };
+ 
++    services.librenms.phpOptions = lib.mapAttrs (lib.const lib.mkOptionDefault) defaultPHPSettings;
++
+     services.librenms.settings = {
+       # basic configs
+       "user" = cfg.user;
+@@ -511,7 +562,7 @@ in
+       user = cfg.user;
+       group = cfg.group;
+       inherit (package) phpPackage;
+-      inherit phpOptions;
++      phpOptions = toKeyValue cfg.phpOptions;
+       settings = {
+         "listen.mode" = "0660";
+         "listen.owner" = config.services.nginx.user;

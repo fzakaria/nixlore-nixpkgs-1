@@ -1,17 +1,26 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "PatrickDaG" <PatrickDaG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] warp: fix QR code scanning
-Date: Wed, 11 Jun 2025 10:02:03 +0000
-Message-ID: <415533.c2962037994@nixpkgs.nixlore.dev>
-In-Reply-To: <415533@nixpkgs.nixlore.dev>
-References: <415533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] factoriolab: 3.14.0 -> 3.15.0
+Date: Wed, 11 Jun 2025 10:15:24 +0000
+Message-ID: <415476.c2962079246@nixpkgs.nixlore.dev>
+In-Reply-To: <415476@nixpkgs.nixlore.dev>
+References: <415476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415533#issuecomment-2962037994
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415476#issuecomment-2962079246
+X-GitHub-Login: PatrickDaG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It should be fixed. [`master`/pkgs/applications/graphics/gnome-decoder/default.nix#L47](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/graphics/gnome-decoder/default.nix?rgh-link-date=2025-06-11T06%3A46%3A22Z#L47)
+## `nixpkgs-review` result
 
-Yes, `gnome-decoder` works. But still don't know why this doesn't work... at least for me.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 415476`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- factoriolab

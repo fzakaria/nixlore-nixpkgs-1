@@ -1,34 +1,20 @@
-From: "Bryan Lai" <bryanlais@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] djview: link executable to $out/bin for darwin
-Date: Wed, 11 Jun 2025 14:15:56 +0000
-Message-ID: <415865.patch.b4c117921705@nixpkgs.nixlore.dev>
-In-Reply-To: <415865@nixpkgs.nixlore.dev>
-References: <415865@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] hot-resize: 0.1.2 -> 0.1.3
+Date: Wed, 11 Jun 2025 14:17:53 +0000
+Message-ID: <415866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415865/commits/b4c1179217054f6ad506154ee5aa092f080af9e6
-X-GitHub-Login: bryango
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415866
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/dj/djview/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+Bot-based backport to `release-25.05`, triggered by a label in #415859.
 
-diff --git a/pkgs/by-name/dj/djview/package.nix b/pkgs/by-name/dj/djview/package.nix
-index 557c70912e13..7618e2beb706 100644
---- a/pkgs/by-name/dj/djview/package.nix
-+++ b/pkgs/by-name/dj/djview/package.nix
-@@ -61,6 +61,11 @@ stdenv.mkDerivation rec {
-     lib.optionalString stdenv.hostPlatform.isDarwin ''
-       mkdir -p ${Applications}
-       cp -a src/djview.app -t ${Applications}
-+
-+      mkdir -p $out/bin
-+      pushd $out/bin
-+      ln -sf ../Applications/djview.app/Contents/MacOS/djview
-+      popd
-     '';
- 
-   meta = with lib; {
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/415866
+base-commit: 1427fb02cc26c256a59f2b180f59fe0769ef5a7e

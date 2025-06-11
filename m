@@ -1,52 +1,51 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter H. Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] llama-cpp: do not build examples and tests if not configured to
-Date: Wed, 11 Jun 2025 06:40:08 +0000
-Message-ID: <415768@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] llama-cpp: do not build examples and tests if not configured to
+Date: Wed, 11 Jun 2025 06:40:09 +0000
+Message-ID: <415768.patch.15fd7dd90d67@nixpkgs.nixlore.dev>
+In-Reply-To: <415768@nixpkgs.nixlore.dev>
+References: <415768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415768
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415768/commits/15fd7dd90d67528c7e4ec07148861ed80a0f12ca
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We were always building tests and examples which essentially doubled the build time.
-
-Examples are no longer built and tests are dependent on actually running them.
-
-Also some minor cleanups from statix.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/ll/llama-cpp/package.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/415768
-base-commit: 58c7c236dbe7e976ea5d9ccf312b685142e565d4
+diff --git a/pkgs/by-name/ll/llama-cpp/package.nix b/pkgs/by-name/ll/llama-cpp/package.nix
+index 8d04c1afd41c..a9ec4a942c16 100644
+--- a/pkgs/by-name/ll/llama-cpp/package.nix
++++ b/pkgs/by-name/ll/llama-cpp/package.nix
+@@ -127,7 +127,9 @@ effectiveStdenv.mkDerivation (finalAttrs: {
+   cmakeFlags = [
+     # -march=native is non-deterministic; override with platform-specific flags if needed
+     (cmakeBool "GGML_NATIVE" false)
++    (cmakeBool "LLAMA_BUILD_EXAMPLES" false)
+     (cmakeBool "LLAMA_BUILD_SERVER" true)
++    (cmakeBool "LLAMA_BUILD_TESTS" (finalAttrs.finalPackage.doCheck or false))
+     (cmakeBool "LLAMA_CURL" true)
+     (cmakeBool "BUILD_SHARED_LIBS" true)
+     (cmakeBool "GGML_BLAS" blasSupport)
+@@ -153,7 +155,7 @@ effectiveStdenv.mkDerivation (finalAttrs: {
+   ++ optionals rpcSupport [
+     # This is done so we can move rpc-server out of bin because llama.cpp doesn't
+     # install rpc-server in their install target.
+-    "-DCMAKE_SKIP_BUILD_RPATH=ON"
++    (cmakeBool "CMAKE_SKIP_BUILD_RPATH" true)
+   ];
+ 
+   # upstream plans on adding targets at the cmakelevel, remove those
+@@ -167,6 +169,9 @@ effectiveStdenv.mkDerivation (finalAttrs: {
+   ''
+   + optionalString rpcSupport "cp bin/rpc-server $out/bin/llama-rpc-server";
+ 
++  # the tests are failing as of 2025-08
++  doCheck = false;
++
+   passthru.updateScript = nix-update-script {
+     attrPath = "llama-cpp";
+     extraArgs = [

@@ -1,15 +1,15 @@
 From: "turboMaCk" <turboMaCk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] elmPackages.elm-instrument: build using GHC 9.4
-Date: Wed, 11 Jun 2025 14:05:07 +0000
-Message-ID: <413234.c2962967084@nixpkgs.nixlore.dev>
+Date: Wed, 11 Jun 2025 14:05:38 +0000
+Message-ID: <413234.merged.1749650738@nixpkgs.nixlore.dev>
 In-Reply-To: <413234@nixpkgs.nixlore.dev>
 References: <413234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413234#issuecomment-2962967084
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413234
 X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think there is only elmi-to-json left there. Which might be a bit harder but it shouldn't be rocket science either.
+Merged into haskell-updates as 028a94be88e833c919631df2973a00ec008062a8.

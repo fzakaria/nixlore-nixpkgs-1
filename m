@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] flyctl: remove myself from maintainers
-Date: Wed, 11 Jun 2025 11:20:58 +0000
-Message-ID: <415824.merged.1749640858@nixpkgs.nixlore.dev>
-In-Reply-To: <415824@nixpkgs.nixlore.dev>
-References: <415824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ouch: disable unrar by default
+Date: Wed, 11 Jun 2025 11:21:31 +0000
+Message-ID: <415776.c2962299724@nixpkgs.nixlore.dev>
+In-Reply-To: <415776@nixpkgs.nixlore.dev>
+References: <415776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415824
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415776#issuecomment-2962299724
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 540596c74a8f0ce5b6262a553f980d1bba7f2706.
+How about replacing with [unrar-free](https://search.nixos.org/packages?channel=25.05&show=unrar-free)? Would that be drop-in as far as ouch is concerned?

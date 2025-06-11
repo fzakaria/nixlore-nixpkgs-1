@@ -1,24 +1,29 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "oddlama" <oddlama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Team request - NixOS/browser-maintainers
-Date: Wed, 11 Jun 2025 11:07:22 +0000
-Message-ID: <415695.c2962258362@nixpkgs.nixlore.dev>
-In-Reply-To: <415695@nixpkgs.nixlore.dev>
-References: <415695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firezone-headless-client: 1.4.8 -> 1.5.0
+Date: Wed, 11 Jun 2025 11:10:34 +0000
+Message-ID: <415736.r2916700840@nixpkgs.nixlore.dev>
+In-Reply-To: <415736@nixpkgs.nixlore.dev>
+References: <415736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/415695#issuecomment-2962258362
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415736#pullrequestreview-2916700840
+X-GitHub-Login: oddlama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Initial proposal of mine was to create a commiter only team, so we can merge browser updates (from r-ryantm or other maintainers) quickly.
+Approved.
 
-> Would something like this potentially enable non-committer maintainer teams for browsers?
+## `nixpkgs-review` result
 
-That's a valid question, suppose we allow non-commiters (ie, members of nixpkgs-maintainers team) in @NixOS/browser-maintainers.
-They would need to utilise the merge bot (@NixOS/nixpkgs-merge-bot) to merge PRs against the paths as specified in: https://github.com/NixOS/nixpkgs/blob/a01f07ff746dee1c72e1db0fc1e736315cf8115c/.github/labeler-no-sync.yml#L37-L64
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review?rgh-link-date=2025-06-11T10%3A11%3A08Z).
 
-This would require changes in the merge bot (CC @Lassulus @Mic92), and will require a lot of community trust on those non commiter team members. Commiters in Nixpkgs are selected using a process (https://github.com/NixOS/nixpkgs-committers/issues/50) and are trusted by their peers.
+Command: `nixpkgs-review pr 415736`
 
-I am not sure if this is something we want to do right now.
+---
+
+### `x86_64-linux`
+✅ 1 package built:
+- firezone-headless-client
+
+Reviewed-by: oddlama <oddlama@users.noreply.github.com>

@@ -1,38 +1,71 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] elmPackages.elm-coverage: drop
-Date: Wed, 11 Jun 2025 18:23:50 +0000
-Message-ID: <415911@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] elmPackages.elm-pages: fix build
+Date: Wed, 11 Jun 2025 18:23:51 +0000
+Message-ID: <415911.patch.ca9718648479@nixpkgs.nixlore.dev>
+In-Reply-To: <415911@nixpkgs.nixlore.dev>
+References: <415911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415911
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415911/commits/ca971864847951c85a7daa307296a55e33124db2
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As discussed in #413234, one option is to drop `elm-coverage`.
-
-I first tried to drop only `elmi-to-json`, but didn't succeed (https://github.com/NixOS/nixpkgs/pull/413234#issuecomment-2963575564).
-
-Part of tracking issue: #346214
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ .../compilers/elm/packages/node/elm-pages/default.nix       | 6 +++---
+ .../compilers/elm/packages/node/generate-node-packages.sh   | 2 +-
+ .../compilers/elm/packages/node/node-packages.nix           | 2 +-
+ 3 files changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/415911
-base-commit: 028a94be88e833c919631df2973a00ec008062a8
+diff --git a/pkgs/development/compilers/elm/packages/node/elm-pages/default.nix b/pkgs/development/compilers/elm/packages/node/elm-pages/default.nix
+index 45d9079105fa..5cff788322d5 100644
+--- a/pkgs/development/compilers/elm/packages/node/elm-pages/default.nix
++++ b/pkgs/development/compilers/elm/packages/node/elm-pages/default.nix
+@@ -13,12 +13,12 @@ let
+         pkgs.buildGoModule (
+           args
+           // rec {
+-            version = "0.21.5";
++            version = "0.24.2";
+             src = pkgs.fetchFromGitHub {
+               owner = "evanw";
+               repo = "esbuild";
+               rev = "v${version}";
+-              hash = "sha256-FpvXWIlt67G8w3pBKZo/mcp57LunxDmRUaCU/Ne89B8=";
++              hash = "sha256-XVZNHPMl03hpGHgoaViWWj8eMDZBKDb7BfOrPGlVqEM=";
+             };
+             vendorHash = "sha256-+BfxCyg0KkDQpHt/wycy/8CTG6YBA/VJvJFhhzUnSiQ=";
+           }
+@@ -34,7 +34,7 @@ nodePkgs."elm-pages".overrideAttrs (old: {
+   ];
+ 
+   preRebuild = ''
+-    sed -i 's/"esbuild": "0\.19\.12"/"esbuild": "0.21.5"/' package.json
++    sed -i 's/"esbuild": "0\.23\.1"/"esbuild": "0.24.2"/' package.json
+   '';
+ 
+   # can't use `patches = [ <patch_file> ]` with a nodePkgs derivation;
+diff --git a/pkgs/development/compilers/elm/packages/node/generate-node-packages.sh b/pkgs/development/compilers/elm/packages/node/generate-node-packages.sh
+index 8a326b6fc5ba..8edd8d66d5a1 100755
+--- a/pkgs/development/compilers/elm/packages/node/generate-node-packages.sh
++++ b/pkgs/development/compilers/elm/packages/node/generate-node-packages.sh
+@@ -11,4 +11,4 @@ $(nix-build $ROOT -A nodePackages.node2nix --no-out-link)/bin/node2nix \
+     -c node-composition.nix \
+     --no-copy-node-env -e ../../../../node-packages/node-env.nix
+ # well, elm-pages requires two different version of esbuild so we twist it's wrist to only use one
+-sed -i 's/sources."esbuild-0.19.12"/sources."esbuild-0.21.5"/' node-packages.nix
++sed -i 's/sources."esbuild-0.23.1"/sources."esbuild-0.24.2"/' node-packages.nix
+diff --git a/pkgs/development/compilers/elm/packages/node/node-packages.nix b/pkgs/development/compilers/elm/packages/node/node-packages.nix
+index a70ea93618cf..a8bf84da4ef0 100644
+--- a/pkgs/development/compilers/elm/packages/node/node-packages.nix
++++ b/pkgs/development/compilers/elm/packages/node/node-packages.nix
+@@ -19157,7 +19157,7 @@ in
+         sources."tsx-4.19.2"
+         // {
+           dependencies = [
+-            sources."esbuild-0.23.1"
++            sources."esbuild-0.24.2"
+           ];
+         }
+       )

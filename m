@@ -1,15 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: stdenv.generic: Self rpath prefix cannot handle spaces in $PWD
-Date: Wed, 11 Jun 2025 17:42:50 +0000
-Message-ID: <415892.c2963666775@nixpkgs.nixlore.dev>
-In-Reply-To: <415892@nixpkgs.nixlore.dev>
-References: <415892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.magicgui: 0.10.0 -> 0.10.1
+Date: Wed, 11 Jun 2025 17:44:39 +0000
+Message-ID: <415645.r2918160846@nixpkgs.nixlore.dev>
+In-Reply-To: <415645@nixpkgs.nixlore.dev>
+References: <415645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/415892#issuecomment-2963666775
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415645#pullrequestreview-2918160846
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do things work correctly with `__structuredAttrs = true;`?
+Homepage should be updated to `https://github.com/pyapp-kit/magicgui`

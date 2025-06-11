@@ -1,31 +1,24 @@
-From: "Pavel Kalugin" <kalugin.pe@phystech.edu>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Support darwin in antlr 3.5
-Date: Wed, 11 Jun 2025 20:06:39 +0000
-Message-ID: <415942.patch.ca41e89139cd@nixpkgs.nixlore.dev>
-In-Reply-To: <415942@nixpkgs.nixlore.dev>
-References: <415942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/53] home-assistant: 2025.5.3 -> 2025.6.0
+Date: Wed, 11 Jun 2025 20:07:17 +0000
+Message-ID: <415930.rc2140969727@nixpkgs.nixlore.dev>
+In-Reply-To: <415930.patch.350a45641bf4@nixpkgs.nixlore.dev>
+References: <415930@nixpkgs.nixlore.dev> <415930.patch.350a45641bf4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415942/commits/ca41e89139cdb7c4acbebe72228a3389de549620
-X-GitHub-Login: p4vook
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415930#discussion_r2140969727
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/parsing/antlr/3.5.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
+> @@ -4320,6 +4332,9 @@
+>        ps: with ps; [
+>          home-assistant-frontend
+>        ];
+> +    "paperless_ngx" =
+> +      ps: with ps; [
+> +      ]; # missing inputs: pypaperless
 
-diff --git a/pkgs/development/tools/parsing/antlr/3.5.nix b/pkgs/development/tools/parsing/antlr/3.5.nix
-index 86141bec484a..f0804a2e6868 100644
---- a/pkgs/development/tools/parsing/antlr/3.5.nix
-+++ b/pkgs/development/tools/parsing/antlr/3.5.nix
-@@ -54,7 +54,7 @@ stdenv.mkDerivation rec {
-     homepage = "https://www.antlr.org/";
-     sourceProvenance = with sourceTypes; [ binaryBytecode ];
-     license = licenses.bsd3;
--    platforms = platforms.linux;
-+    platforms = platforms.linux ++ platforms.darwin;
-     maintainers = [ lib.maintainers.workflow ];
-   };
- }
+I don't understand: https://github.com/NixOS/nixpkgs/pull/414101

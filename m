@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] memos: 0.24.3 -> 0.24.4
-Date: Wed, 11 Jun 2025 09:44:38 +0000
-Message-ID: <414964.c2961971397@nixpkgs.nixlore.dev>
-In-Reply-To: <414964@nixpkgs.nixlore.dev>
-References: <414964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pulsemeeter: init at 1.2.14
+Date: Wed, 11 Jun 2025 10:29:28 +0000
+Message-ID: <415035.merged.1749637768@nixpkgs.nixlore.dev>
+In-Reply-To: <415035@nixpkgs.nixlore.dev>
+References: <415035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414964#issuecomment-2961971397
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415035
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #415803
+Merged into master as f3fc088e4c861384ce474486af7816fb902706db.

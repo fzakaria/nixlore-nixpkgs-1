@@ -1,33 +1,26 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fheroes2: 1.1.8 -> 1.1.9
-Date: Wed, 11 Jun 2025 22:01:02 +0000
-Message-ID: <415914.r2918847185@nixpkgs.nixlore.dev>
-In-Reply-To: <415914@nixpkgs.nixlore.dev>
-References: <415914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] miru: set `ELECTRON_OZONE_PLATFORM_HINT` to x11
+Date: Wed, 11 Jun 2025 22:04:00 +0000
+Message-ID: <415889.c2964409419@nixpkgs.nixlore.dev>
+In-Reply-To: <415889@nixpkgs.nixlore.dev>
+References: <415889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415914#pullrequestreview-2918847185
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415889#issuecomment-2964409419
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@ShyAssassin  I'm not able to reproduce this - I'm on GNOME running Wayland, and the application runs correctly (?).
 
-Game playing as expected.
+![image](https://github.com/user-attachments/assets/8b956c66-5911-440d-823b-1ab6802c2afc)
 
-## `nixpkgs-review` result
+I would also suggest to use the standard the other derivations use, i.e. wrapping the program and pass hints to Electron if `NIXOS_OZONE_WL` is set.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+```nix
+wrapProgram $out/bin/${pname} \
+  --add-flags "\${NIXOS_OZONE_WL:+\${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}"
+```
 
-Command: `nixpkgs-review pr 415914`
-Commit: `5191275097a57b5e7085566d616f41f98a11f438`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- fheroes2
-
-Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
+This seems to work with most Electron apps, I think it should work for "miru" too.

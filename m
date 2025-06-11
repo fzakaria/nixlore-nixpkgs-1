@@ -1,48 +1,69 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers/team-list: add nixos-rebuild team
-Date: Wed, 11 Jun 2025 10:05:17 +0000
-Message-ID: <415807@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers/team-list: add nixos-rebuild team
+Date: Wed, 11 Jun 2025 10:05:18 +0000
+Message-ID: <415807.patch.1ee35dfa515b@nixpkgs.nixlore.dev>
+In-Reply-To: <415807@nixpkgs.nixlore.dev>
+References: <415807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415807
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415807/commits/1ee35dfa515beb5404f868ecc5274717150290a0
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Split from https://github.com/NixOS/nixpkgs/pull/415640.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ maintainers/team-list.nix                        | 7 +++++++
+ pkgs/by-name/ni/nixos-rebuild-ng/package.nix     | 3 ++-
+ pkgs/os-specific/linux/nixos-rebuild/default.nix | 6 ++----
+ 3 files changed, 11 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/415807
-base-commit: 656228443c83f43aca4198e0f652b031f869bb81
+diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
+index 28f2f1007e40..b106d814c841 100644
+--- a/maintainers/team-list.nix
++++ b/maintainers/team-list.nix
+@@ -922,6 +922,13 @@ with lib.maintainers;
+     shortName = "NGI";
+   };
+ 
++  nixos-rebuild = {
++    members = [ thiagokokada ];
++    scope = "Maintain nixos-rebuild(-ng).";
++    shortName = "nixos-rebuild";
++    enableFeatureFreezePing = true;
++  };
++
+   node = {
+     members = [ winter ];
+     scope = "Maintain Node.js runtimes and build tooling.";
+diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/package.nix b/pkgs/by-name/ni/nixos-rebuild-ng/package.nix
+index 7e1841ceb615..8590cc90549a 100644
+--- a/pkgs/by-name/ni/nixos-rebuild-ng/package.nix
++++ b/pkgs/by-name/ni/nixos-rebuild-ng/package.nix
+@@ -132,7 +132,8 @@ python3Packages.buildPythonApplication rec {
+     description = "Rebuild your NixOS configuration and switch to it, on local hosts and remote";
+     homepage = "https://github.com/NixOS/nixpkgs/tree/master/pkgs/by-name/ni/nixos-rebuild-ng";
+     license = lib.licenses.mit;
+-    maintainers = [ lib.maintainers.thiagokokada ];
++    maintainers = [ ];
++    teams = [ lib.teams.nixos-rebuild ];
+     mainProgram = executable;
+   };
+ }
+diff --git a/pkgs/os-specific/linux/nixos-rebuild/default.nix b/pkgs/os-specific/linux/nixos-rebuild/default.nix
+index 8e8f7f44b103..13d0a6991133 100644
+--- a/pkgs/os-specific/linux/nixos-rebuild/default.nix
++++ b/pkgs/os-specific/linux/nixos-rebuild/default.nix
+@@ -81,10 +81,8 @@ substitute {
+     description = "Rebuild your NixOS configuration and switch to it, on local hosts and remote";
+     homepage = "https://github.com/NixOS/nixpkgs/tree/master/pkgs/os-specific/linux/nixos-rebuild";
+     license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [
+-      Profpatsch
+-      thiagokokada
+-    ];
++    maintainers = [ lib.maintainers.Profpatsch ];
++    teams = [ lib.teams.nixos-rebuild ];
+     mainProgram = "nixos-rebuild";
+   };
+ }

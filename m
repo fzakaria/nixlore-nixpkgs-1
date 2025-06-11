@@ -1,64 +1,26 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.acres: 0.3.0 -> 0.5.0
-Date: Wed, 11 Jun 2025 09:30:57 +0000
-Message-ID: <415798.c2961924000@nixpkgs.nixlore.dev>
-In-Reply-To: <415798@nixpkgs.nixlore.dev>
-References: <415798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos-rebuild-ng: enable by default
+Date: Wed, 11 Jun 2025 09:31:01 +0000
+Message-ID: <415640.rc2139663482@nixpkgs.nixlore.dev>
+In-Reply-To: <415640.patch.9806c0cd3e6e@nixpkgs.nixlore.dev>
+References: <415640@nixpkgs.nixlore.dev> <415640.patch.9806c0cd3e6e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415798#issuecomment-2961924000
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415640#discussion_r2139663482
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/doc/manual/release-notes/rl-2511.section.md b/nixos/doc/manual/release-notes/rl-2511.section.md
+> @@ -4,6 +4,8 @@
+> 
+> +- `nixos-rebuild-ng`, a full rewrite of `nixos-rebuild` in Python, is enabled by default from this release. You can disable it by setting [](#opt-system.rebuild.enableNg) to `false` in your configuration if you need, but please report any issues. It is expected that the next major version of NixOS (26.05) will remove `system.rebuild.enableNg` option.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Grammar nit, should have a "the" before the option:
 
-Command: `nixpkgs-review pr 415798`
-Commit: `dc4136f474e1f935a0a77900355dc03148623907`
+```suggestion
+- `nixos-rebuild-ng`, a full rewrite of `nixos-rebuild` in Python, is enabled by default from this release. You can disable it by setting [](#opt-system.rebuild.enableNg) to `false` in your configuration if you need, but please report any issues. It is expected that the next major version of NixOS (26.05) will remove the `system.rebuild.enableNg` option.
+```
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- python312Packages.acres
-- python312Packages.acres.dist
-- python312Packages.niworkflows
-- python312Packages.niworkflows.dist
-- python313Packages.acres
-- python313Packages.acres.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- python312Packages.acres
-- python312Packages.acres.dist
-- python312Packages.niworkflows
-- python312Packages.niworkflows.dist
-- python313Packages.acres
-- python313Packages.acres.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.acres
-- python312Packages.acres.dist
-- python313Packages.acres
-- python313Packages.acres.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.acres
-- python312Packages.acres.dist
-- python313Packages.acres
-- python313Packages.acres.dist
+(Also: should the non-link option be tagged as `{option}`?)

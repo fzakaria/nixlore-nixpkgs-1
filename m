@@ -1,50 +1,84 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "David McFarland" <corngood@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] dotnet: June 2025 releases
-Date: Wed, 11 Jun 2025 21:13:50 +0000
-Message-ID: <415968@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/10] grayjay: use sdk packages from nixpkgs
+Date: Wed, 11 Jun 2025 21:13:51 +0000
+Message-ID: <415968.patch.82ae9f6854ae@nixpkgs.nixlore.dev>
+In-Reply-To: <415968@nixpkgs.nixlore.dev>
+References: <415968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415968
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415968/commits/82ae9f6854ae0879d071963411909bd5258062e1
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cc: @NixOS/dotnet
-
-Closes: #415652, #416129
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/gr/grayjay/deps.json   | 25 -------------------------
+ pkgs/by-name/gr/grayjay/package.nix | 11 ++++++++++-
+ 2 files changed, 10 insertions(+), 26 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/415968
-base-commit: 48145066a936a64c6d82eadd1b9e78300d8aed63
+diff --git a/pkgs/by-name/gr/grayjay/deps.json b/pkgs/by-name/gr/grayjay/deps.json
+index 37e2160290d4..67803505fa51 100644
+--- a/pkgs/by-name/gr/grayjay/deps.json
++++ b/pkgs/by-name/gr/grayjay/deps.json
+@@ -44,16 +44,6 @@
+     "version": "1.0.20",
+     "hash": "sha256-BsitQQnUSm1YupzI5N/LFx0kPFdk1FP8VdM1S3uttvs="
+   },
+-  {
+-    "pname": "Microsoft.AspNetCore.App.Ref",
+-    "version": "8.0.16",
+-    "hash": "sha256-nV9G5UWIh4A/4vsgmARABY9lM2nzpWevsETKuHfhz9o="
+-  },
+-  {
+-    "pname": "Microsoft.AspNetCore.App.Runtime.linux-x64",
+-    "version": "8.0.16",
+-    "hash": "sha256-QcnhPjQNVZGAyh5O74sV94u3DHCQDHjg5U2CXrTykw4="
+-  },
+   {
+     "pname": "Microsoft.ClearScript.Core",
+     "version": "7.4.5",
+@@ -134,21 +124,6 @@
+     "version": "17.6.0",
+     "hash": "sha256-pogseJyMGIikTZORsDXKwyAhRPTkxiOAAV+ceR6/3K4="
+   },
+-  {
+-    "pname": "Microsoft.NETCore.App.Host.linux-x64",
+-    "version": "8.0.16",
+-    "hash": "sha256-j1xxV7RXTrmmqHEaEXtPAz2FQoQiK7RO7a7GRwKCW90="
+-  },
+-  {
+-    "pname": "Microsoft.NETCore.App.Ref",
+-    "version": "8.0.16",
+-    "hash": "sha256-ARNf4NsLtYpChsiMv015znXluW7EDWnnw+32I1lu7zU="
+-  },
+-  {
+-    "pname": "Microsoft.NETCore.App.Runtime.linux-x64",
+-    "version": "8.0.16",
+-    "hash": "sha256-rDkCCwXkHMDQAQj33BDPitTucHYPx3V85kE9L+CwSRA="
+-  },
+   {
+     "pname": "Microsoft.NETCore.Platforms",
+     "version": "1.1.0",
+diff --git a/pkgs/by-name/gr/grayjay/package.nix b/pkgs/by-name/gr/grayjay/package.nix
+index c29973c50aa1..60a911934d4f 100644
+--- a/pkgs/by-name/gr/grayjay/package.nix
++++ b/pkgs/by-name/gr/grayjay/package.nix
+@@ -114,7 +114,16 @@ buildDotnetModule (finalAttrs: {
+ 
+   nugetDeps = ./deps.json;
+ 
+-  dotnet-sdk = dotnetCorePackages.sdk_9_0;
++  dotnet-sdk = dotnetCorePackages.sdk_9_0 // {
++    inherit
++      (dotnetCorePackages.combinePackages [
++        dotnetCorePackages.sdk_9_0
++        dotnetCorePackages.sdk_8_0
++      ])
++      packages
++      targetPackages
++      ;
++  };
+   dotnet-runtime = dotnetCorePackages.aspnetcore_9_0;
+ 
+   executables = [ "Grayjay" ];

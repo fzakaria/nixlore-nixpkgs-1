@@ -1,51 +1,66 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] streamripper: fix build
-Date: Wed, 11 Jun 2025 23:36:53 +0000
-Message-ID: <415992@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] streamripper: fix build
+Date: Wed, 11 Jun 2025 23:36:54 +0000
+Message-ID: <415992.patch.959cf4ce561c@nixpkgs.nixlore.dev>
+In-Reply-To: <415992@nixpkgs.nixlore.dev>
+References: <415992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415992
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415992/commits/959cf4ce561c1c742ffd47595fbbad93fcede1f7
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 It broke with gcc 14. As a bonus, I also fetch a bugfix patch.
-
-Closes: #373144 (previous PR)
-Tracking: #388196 #356812
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/st/streamripper/package.nix | 22 ++++++++++++++++++----
+ 1 file changed, 18 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/415992
-base-commit: 616387c5f3029f7cc3bd4fd883656683de97a10f
+diff --git a/pkgs/by-name/st/streamripper/package.nix b/pkgs/by-name/st/streamripper/package.nix
+index 50ec647755ab..22ee95b0e381 100644
+--- a/pkgs/by-name/st/streamripper/package.nix
++++ b/pkgs/by-name/st/streamripper/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchurl,
++  fetchDebianPatch,
+   glib,
+   pkg-config,
+   libogg,
+@@ -18,6 +19,23 @@ stdenv.mkDerivation rec {
+     sha256 = "0hnyv3206r0rfprn3k7k6a0j959kagsfyrmyjm3gsf3vkhp5zmy1";
+   };
+ 
++  patches = [
++    # fix build with gcc 14
++    (fetchDebianPatch {
++      inherit pname version;
++      debianRevision = "2";
++      patch = "1075541-gcc14";
++      hash = "sha256-30bz7CDmbq+Bd+jTKSq7aJsXUJQAQp3nnJZvt3Qbp8Q=";
++    })
++    # fix parse of URIs containing colons (https://bugs.debian.org/873964)
++    (fetchDebianPatch {
++      inherit pname version;
++      debianRevision = "2";
++      patch = "873964-http";
++      hash = "sha256-D6koUCbnJHtRuq2zZy9VrxymuGXN1COacbQhphgB8qo=";
++    })
++  ];
++
+   nativeBuildInputs = [ pkg-config ];
+   buildInputs = [
+     glib
+@@ -26,10 +44,6 @@ stdenv.mkDerivation rec {
+     libmad
+   ];
+ 
+-  makeFlags = [
+-    "AR:=$(AR)"
+-  ];
+-
+   meta = with lib; {
+     homepage = "https://streamripper.sourceforge.net/";
+     description = "Application that lets you record streaming mp3 to your hard drive";

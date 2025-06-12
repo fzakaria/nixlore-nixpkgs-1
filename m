@@ -1,15 +1,20 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.django-apscheduler: unpin django version
-Date: Thu, 12 Jun 2025 16:59:39 +0000
-Message-ID: <416193.closed.1749747579@nixpkgs.nixlore.dev>
-In-Reply-To: <416193@nixpkgs.nixlore.dev>
-References: <416193@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] nexusmods-app: 0.11.3 -> 0.12.3
+Date: Thu, 12 Jun 2025 17:00:05 +0000
+Message-ID: <416194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416193
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416194
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Bot-based backport to `release-25.05`, triggered by a label in #416002.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/416194
+base-commit: 258df224a4f7c4fa5e563b31a08fbbed84c665e4

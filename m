@@ -1,39 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.buildkite: 1.19.0 -> 1.20.0
-Date: Thu, 12 Jun 2025 05:43:06 +0000
-Message-ID: <416050.patch.46d094b78d0b@nixpkgs.nixlore.dev>
-In-Reply-To: <416050@nixpkgs.nixlore.dev>
-References: <416050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] webkitgtk: drop alias
+Date: Thu, 12 Jun 2025 05:43:12 +0000
+Message-ID: <416017.rc2141760670@nixpkgs.nixlore.dev>
+In-Reply-To: <416017.rc2141756960@nixpkgs.nixlore.dev>
+References: <416017@nixpkgs.nixlore.dev> <416017.rc2141756960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416050/commits/46d094b78d0b2d9b079a9496cb072593f1ca89a5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416017#discussion_r2141760670
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -2052,7 +2052,7 @@ mapAliases {
+>      'wayfireApplications-unwrapped.wlroots' has been removed
+>    ''; # Add 2023-07-29
+>    waypoint = throw "waypoint has been removed from nixpkgs as the upstream project was archived"; # Added 2024-04-24
+> -  webkitgtk = lib.warnOnInstantiate "Explicitly set the ABI version of 'webkitgtk'" webkitgtk_4_0;
+> +  webkitgtk = throw "webkitgtk has been removed from nixpkgs, set the ABI version explicitly"; # Added 2025-06-11
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index b2b1110f2867..107e3ab66f36 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -216,13 +216,13 @@
-     "vendorHash": "sha256-JXziajQcCKckcCPSxElgQ7DAtoDlNIVgMce9brcgGDw="
-   },
-   "buildkite": {
--    "hash": "sha256-u2BkD6h12drlz6MQIjoi/EFSj7l1dBWBjHVSmL+hB4g=",
-+    "hash": "sha256-g26NUMbi2h6Igm39kpcJP+ZpynOoFsiwQikyfu59K88=",
-     "homepage": "https://registry.terraform.io/providers/buildkite/buildkite",
-     "owner": "buildkite",
-     "repo": "terraform-provider-buildkite",
--    "rev": "v1.19.0",
-+    "rev": "v1.20.0",
-     "spdx": "MIT",
--    "vendorHash": "sha256-bhPpFPn1hdpSJYTvO1HWTrFRBvcm8gIDmMEGOaFjM6c="
-+    "vendorHash": "sha256-m0ephwJ7+yode77GPHszJwhxtAZwDX5ZXLAYlSRaSjk="
-   },
-   "ccloud": {
-     "hash": "sha256-Dpx0eugcHCJV8GNPqjxx4P9ohgJgB10DTnHr+CeN/iQ=",
+```suggestion
+  webkitgtk = throw "'webkitgtk' attribute has been removed from nixpkgs, use attribute with ABI version set explicitly"; # Added 2025-06-11
+```

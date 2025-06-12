@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] helmfile: 1.1.1 -> 1.1.2
-Date: Thu, 12 Jun 2025 13:56:20 +0000
-Message-ID: <416152.patch.3018ad225428@nixpkgs.nixlore.dev>
-In-Reply-To: <416152@nixpkgs.nixlore.dev>
-References: <416152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/pangolin: init
+Date: Thu, 12 Jun 2025 13:56:28 +0000
+Message-ID: <416148.rc2142829895@nixpkgs.nixlore.dev>
+In-Reply-To: <416148.patch.35a25c4bd2a3@nixpkgs.nixlore.dev>
+References: <416148@nixpkgs.nixlore.dev> <416148.patch.35a25c4bd2a3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416152/commits/3018ad225428ad20d98584114443ea1853a02ddf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416148#discussion_r2142829895
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/helmfile/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/modules/services/networking/pangolin.nix b/nixos/modules/services/networking/pangolin.nix
+> @@ -0,0 +1,362 @@
+> [...]
+> +    flags = {
+> +      require_email_verification = false;
+> +      disable_signup_without_invite = true;
+> +      disable_user_create_org = true;
+> +      allow_raw_resources = true;
+> +      allow_base_domain_resources = true;
+> +    };
+> +  };
 
-diff --git a/pkgs/applications/networking/cluster/helmfile/default.nix b/pkgs/applications/networking/cluster/helmfile/default.nix
-index 1b8bd0e81aac..5a3f688447be 100644
---- a/pkgs/applications/networking/cluster/helmfile/default.nix
-+++ b/pkgs/applications/networking/cluster/helmfile/default.nix
-@@ -9,16 +9,16 @@
- 
- buildGoModule rec {
-   pname = "helmfile";
--  version = "1.1.1";
-+  version = "1.1.2";
- 
-   src = fetchFromGitHub {
-     owner = "helmfile";
-     repo = "helmfile";
-     rev = "v${version}";
--    hash = "sha256-UGmthYbm0uMuWfUpXpTQUtZ71yXPRvmTZUJ2PLqjUrA=";
-+    hash = "sha256-mnY8cUaE5NS+Ty3tqxg6DATitZQNLFgxEf8ITufI0g4=";
-   };
- 
--  vendorHash = "sha256-Sil18yyhEbITTEmU5IiqEXpip1GUgCaKQO3IOGsgX54=";
-+  vendorHash = "sha256-P9ubNA0eiriAA90UPrhU+x76i8667vPvAWLH7rduYLo=";
- 
-   proxyVendor = true; # darwin/linux hash mismatch
- 
+You'll need to add a `settings` option that allows the user to override (update) this default configuration set. A somewhat similar example of this can be found in the `system.nixos.extraOSReleaseArgs`.

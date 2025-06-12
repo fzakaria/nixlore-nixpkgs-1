@@ -1,23 +1,29 @@
-From: "qubitnano" <qubitnano@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] zfs_2_2: 2.2.7 -> 2.2.8
-Date: Thu, 12 Jun 2025 23:07:54 +0000
-Message-ID: <416236.rc2143797964@nixpkgs.nixlore.dev>
-In-Reply-To: <416236.patch.06743bb459d2@nixpkgs.nixlore.dev>
-References: <416236@nixpkgs.nixlore.dev> <416236.patch.06743bb459d2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.rosbags: init at 0.10.11
+Date: Thu, 12 Jun 2025 23:10:22 +0000
+Message-ID: <416210.rc2143799678@nixpkgs.nixlore.dev>
+In-Reply-To: <416210.patch.d600ebaa1bf5@nixpkgs.nixlore.dev>
+References: <416210@nixpkgs.nixlore.dev> <416210.patch.d600ebaa1bf5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416236#discussion_r2143797964
-X-GitHub-Login: qubitnano
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416210#discussion_r2143799678
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/zfs/2_2.nix b/pkgs/os-specific/linux/zfs/2_2.nix
-> @@ -18,16 +14,20 @@ callPackage ./generic.nix args {
->    kernelCompatible = kernel: kernel.kernelOlder "6.13";
+> diff --git a/pkgs/development/python-modules/rosbags/default.nix b/pkgs/development/python-modules/rosbags/default.nix
+> @@ -0,0 +1,66 @@
+> [...]
+> +  pname = "rosbags";
+> +  version = "0.10.10";
+> +  pyproject = true;
+> +
+> +  src = fetchFromGitLab {
+> +    owner = "ternaris";
+> +    repo = "rosbags";
+> +    rev = "v${version}";
 
 ```suggestion
-  kernelCompatible = kernel: kernel.kernelOlder "6.16";
+    tag = "v${version}";
 ```
-
-https://github.com/openzfs/zfs/blob/zfs-2.2.8/META#L9

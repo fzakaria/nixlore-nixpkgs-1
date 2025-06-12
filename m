@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] postfix: add TLSRPT support
-Date: Thu, 12 Jun 2025 02:21:10 +0000
-Message-ID: <415460.merged.1749694870@nixpkgs.nixlore.dev>
-In-Reply-To: <415460@nixpkgs.nixlore.dev>
-References: <415460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.django_5_{1,2}: don't depend on pywatchman
+Date: Thu, 12 Jun 2025 02:35:49 +0000
+Message-ID: <415400.merged.1749695749@nixpkgs.nixlore.dev>
+In-Reply-To: <415400@nixpkgs.nixlore.dev>
+References: <415400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415460
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415400
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 29d4c768426089b758dbb0c7aa74a6644f638fc3.
+Merged into master as c19c69c23053e05fd518f3cffe52cff6b5d77f04.

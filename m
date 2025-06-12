@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chirp: 0.4.0-unstable-2025-05-29 -> 0.4.0-unstable-2025-06-03
-Date: Thu, 12 Jun 2025 19:50:26 +0000
-Message-ID: <416032.merged.1749757826@nixpkgs.nixlore.dev>
-In-Reply-To: <416032@nixpkgs.nixlore.dev>
-References: <416032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.digitalocean: 2.54.0 -> 2.55.0
+Date: Thu, 12 Jun 2025 19:51:32 +0000
+Message-ID: <416024.r2922458191@nixpkgs.nixlore.dev>
+In-Reply-To: <416024@nixpkgs.nixlore.dev>
+References: <416024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416032
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416024#pullrequestreview-2922458191
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2b0d4dd565265dac676d8cab61484b00dc9dcd5d.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

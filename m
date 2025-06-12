@@ -1,26 +1,26 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] treewide: pytestFlagsArray -> pytestFlags and join flag and option argument
-Date: Thu, 12 Jun 2025 20:50:23 +0000
-Message-ID: <416213.rc2143633383@nixpkgs.nixlore.dev>
-In-Reply-To: <416213@nixpkgs.nixlore.dev>
-References: <416213@nixpkgs.nixlore.dev>
+Date: Thu, 12 Jun 2025 20:52:42 +0000
+Message-ID: <416213.rc2143636855@nixpkgs.nixlore.dev>
+In-Reply-To: <416213.patch.76e2a397c25a@nixpkgs.nixlore.dev>
+References: <416213@nixpkgs.nixlore.dev> <416213.patch.76e2a397c25a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416213#discussion_r2143633383
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416213#discussion_r2143636855
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/google-auth/default.nix b/pkgs/development/python-modules/google-auth/default.nix
-> @@ -88,7 +88,7 @@ buildPythonPackage rec {
->      "google.oauth2"
->    ];
->  
+> diff --git a/pkgs/development/python-modules/pytest-mpi/default.nix b/pkgs/development/python-modules/pytest-mpi/default.nix
+> @@ -41,7 +41,7 @@ buildPythonPackage rec {
+>    # Tests cause the Python interpreter to crash from some reason, a hard issue
+>    # to debug. (TODO: discuss this with upstream)
+>    doCheck = false;
 > -  pytestFlagsArray = [
 > +  pytestFlags = [
->      # cryptography 44 compat issue
->      "--deselect=tests/transport/test__mtls_helper.py::TestDecryptPrivateKey::test_success"
->    ];
+>      # https://github.com/aragilar/pytest-mpi/issues/4#issuecomment-634614337
+>      "-p"
+>      "pytester"
 
-Same question here about deselect.
+Should this be `-ppytester` then?

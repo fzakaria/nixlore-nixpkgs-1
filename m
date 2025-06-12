@@ -1,27 +1,15 @@
-From: "Zahrun" <Zahrun@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] speedify: init at 15.6.4-12495
-Date: Thu, 12 Jun 2025 07:52:49 +0000
-Message-ID: <415937.rc2141981012@nixpkgs.nixlore.dev>
-In-Reply-To: <415937.patch.1c26e0e7a9b5@nixpkgs.nixlore.dev>
-References: <415937@nixpkgs.nixlore.dev> <415937.patch.1c26e0e7a9b5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vbetool: drop
+Date: Thu, 12 Jun 2025 07:57:12 +0000
+Message-ID: <416004.c2965540645@nixpkgs.nixlore.dev>
+In-Reply-To: <416004@nixpkgs.nixlore.dev>
+References: <416004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415937#discussion_r2141981012
-X-GitHub-Login: Zahrun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416004#issuecomment-2965540645
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sp/speedify/package.nix b/pkgs/by-name/sp/speedify/package.nix
-> @@ -0,0 +1,59 @@
-> [...]
-> +  ];
-> +
-> +  unpackPhase = ''
-> +    ar x $src
-> +    tar xf data.tar.*
-> +  '';
-> +
-> +  installPhase = ''
-
-I added `runHook preInstall` and `runHook postInstall`. I hope that is what you meant
+Unmaintained could be irrelevant, but yeah, given that it targets the videocards from very long ago and broken, indeed dropping seems reasonable

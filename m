@@ -1,15 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sparkle: 1.6.4 -> 1.6.7
-Date: Thu, 12 Jun 2025 12:52:48 +0000
-Message-ID: <413507.merged.1749732768@nixpkgs.nixlore.dev>
-In-Reply-To: <413507@nixpkgs.nixlore.dev>
-References: <413507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] beekeeper-studio: 5.2.9 -> 5.2.12
+Date: Thu, 12 Jun 2025 12:57:42 +0000
+Message-ID: <413510.c2966612475@nixpkgs.nixlore.dev>
+In-Reply-To: <413510@nixpkgs.nixlore.dev>
+References: <413510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413507
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413510#issuecomment-2966612475
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3a2e281ff3fc2b182699018fb7dd8792ed2db96c.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 413510 --extra-nixpkgs-config '{  }'`
+Commit: `331b674650cd7155ded755fff2fcd62f228416ea`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- beekeeper-studio

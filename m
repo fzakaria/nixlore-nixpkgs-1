@@ -1,15 +1,15 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glab: 1.57.0 -> 1.59.2
-Date: Thu, 12 Jun 2025 20:48:27 +0000
-Message-ID: <414370.merged.1749761307@nixpkgs.nixlore.dev>
-In-Reply-To: <414370@nixpkgs.nixlore.dev>
-References: <414370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] endgame-singularity: 1.00-unstable-2025-03-18 -> 1.1
+Date: Thu, 12 Jun 2025 22:46:57 +0000
+Message-ID: <414223.merged.1749768417@nixpkgs.nixlore.dev>
+In-Reply-To: <414223@nixpkgs.nixlore.dev>
+References: <414223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414370
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414223
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4956400a2222603ab2cd614fc5d64204c595de57.
+Merged into master as caaedce097b167bc1e15dc1818fd6b2a7657e1fb.

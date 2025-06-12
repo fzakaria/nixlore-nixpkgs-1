@@ -1,17 +1,15 @@
-From: "illdefined" <illdefined@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ly: 1.0.3 -> 1.1.0
-Date: Thu, 12 Jun 2025 12:51:44 +0000
-Message-ID: <414490.r2921020911@nixpkgs.nixlore.dev>
-In-Reply-To: <414490@nixpkgs.nixlore.dev>
-References: <414490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xscope: 1.4.1 -> 1.4.5
+Date: Thu, 12 Jun 2025 13:11:40 +0000
+Message-ID: <414354.merged.1749733900@nixpkgs.nixlore.dev>
+In-Reply-To: <414354@nixpkgs.nixlore.dev>
+References: <414354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414490#pullrequestreview-2921020911
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414354
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: illdefined <illdefined@users.noreply.github.com>
+Merged into master as b4db11e6195ef237e0cb8b052ec789ad7b1ff226.

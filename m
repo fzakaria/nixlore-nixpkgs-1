@@ -1,152 +1,128 @@
 From: "aleksana" <me@aleksana.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nekoray: make it possible to use setcap wrapper
-Date: Thu, 12 Jun 2025 15:17:58 +0000
-Message-ID: <416172.patch.162ce8a4bac1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/nekoray: init module
+Date: Thu, 12 Jun 2025 15:17:59 +0000
+Message-ID: <416172.patch.63bf2a80b5d6@nixpkgs.nixlore.dev>
 In-Reply-To: <416172@nixpkgs.nixlore.dev>
 References: <416172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416172/commits/162ce8a4bac1b30f02c0c5552db0c97d0cd958f4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416172/commits/63bf2a80b5d665ca92fac9c7090d6614062ca19c
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../core-also-check-capabilities.patch        | 43 +++++++++++++++++
- .../nixos-disable-setuid-request.patch        | 47 +++++++++++++++++++
- pkgs/by-name/ne/nekoray/package.nix           | 10 ++++
- 3 files changed, 100 insertions(+)
- create mode 100644 pkgs/by-name/ne/nekoray/core-also-check-capabilities.patch
- create mode 100644 pkgs/by-name/ne/nekoray/nixos-disable-setuid-request.patch
+ nixos/modules/module-list.nix      |  1 +
+ nixos/modules/programs/nekoray.nix | 90 ++++++++++++++++++++++++++++++
+ 2 files changed, 91 insertions(+)
+ create mode 100644 nixos/modules/programs/nekoray.nix
 
-diff --git a/pkgs/by-name/ne/nekoray/core-also-check-capabilities.patch b/pkgs/by-name/ne/nekoray/core-also-check-capabilities.patch
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 41080f1d8965..85511ee3aad6 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -261,6 +261,7 @@
+   ./programs/nano.nix
+   ./programs/nautilus-open-any-terminal.nix
+   ./programs/nbd.nix
++  ./programs/nekoray.nix
+   ./programs/neovim.nix
+   ./programs/nethoscope.nix
+   ./programs/nexttrace.nix
+diff --git a/nixos/modules/programs/nekoray.nix b/nixos/modules/programs/nekoray.nix
 new file mode 100644
-index 000000000000..d477100b172f
+index 000000000000..e5ad81b950aa
 --- /dev/null
-+++ b/pkgs/by-name/ne/nekoray/core-also-check-capabilities.patch
-@@ -0,0 +1,43 @@
-+diff --git a/server.go b/server.go
-+index c2a6be0..8aeca1c 100644
-+--- a/server.go
-++++ b/server.go
-+@@ -11,6 +11,7 @@ import (
-+ 	E "github.com/sagernet/sing/common/exceptions"
-+ 	"github.com/sagernet/sing/common/metadata"
-+ 	"github.com/sagernet/sing/service"
-++	"golang.org/x/sys/unix"
-+ 	"log"
-+ 	"nekobox_core/gen"
-+ 	"nekobox_core/internal/boxbox"
-+@@ -359,13 +360,25 @@ func (s *server) CompileGeoSiteToSrs(ctx context.Context, in *gen.CompileGeoSite
-+ }
-+ 
-+ func (s *server) IsPrivileged(ctx context.Context, _ *gen.EmptyReq) (*gen.IsPrivilegedResponse, error) {
-+-	if runtime.GOOS == "windows" {
-+-		return &gen.IsPrivilegedResponse{
-+-			HasPrivilege: false,
-+-		}, nil
-++	ret := false
-++	if runtime.GOOS == "windows" || os.Geteuid() == 0 {
-++		ret = true
-++	} else if runtime.GOOS == "linux" {
-++		caps := unix.CapUserHeader{
-++			Version: unix.LINUX_CAPABILITY_VERSION_3,
-++			Pid:     0, // current
-++		}
-++		var data [2]unix.CapUserData
-++		err := unix.Capget(&caps, &data[0])
-++		if err != nil {
-++			ret = false
-++		} else {
-++			// CAP_NET_ADMIN = 12
-++			ret = (data[0].Effective & (1 << unix.CAP_NET_ADMIN)) != 0
-++		}
-+ 	}
-+ 
-+-	return &gen.IsPrivilegedResponse{HasPrivilege: os.Geteuid() == 0}, nil
-++	return &gen.IsPrivilegedResponse{HasPrivilege: ret}, nil
-+ }
-+ 
-+ func (s *server) SpeedTest(ctx context.Context, in *gen.SpeedTestRequest) (*gen.SpeedTestResponse, error) {
-diff --git a/pkgs/by-name/ne/nekoray/nixos-disable-setuid-request.patch b/pkgs/by-name/ne/nekoray/nixos-disable-setuid-request.patch
-new file mode 100644
-index 000000000000..ade76eb9decd
---- /dev/null
-+++ b/pkgs/by-name/ne/nekoray/nixos-disable-setuid-request.patch
-@@ -0,0 +1,47 @@
-+diff --git a/src/global/NekoGui.cpp b/src/global/NekoGui.cpp
-+index 7943d7a..5bb20cc 100644
-+--- a/src/global/NekoGui.cpp
-++++ b/src/global/NekoGui.cpp
-+@@ -355,6 +355,12 @@ namespace NekoGui {
-+     // System Utils
-+ 
-+     QString FindNekoBoxCoreRealPath() {
-++        // find in PATH first
-++        QString path = QStandardPaths::findExecutable("nekobox_core");
-++        if (!path.isEmpty()) {
-++            return path;
-++        }
-++
-+         auto fn = QApplication::applicationDirPath() + "/nekobox_core";
-+         auto fi = QFileInfo(fn);
-+         if (fi.isSymLink()) return fi.symLinkTarget();
-+diff --git a/src/ui/mainwindow.cpp b/src/ui/mainwindow.cpp
-+index 9aa46b2..ba7137a 100644
-+--- a/src/ui/mainwindow.cpp
-++++ b/src/ui/mainwindow.cpp
-+@@ -125,8 +125,7 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent), ui(new Ui::MainWi
-+     NekoGui::dataStore->core_port = MkPort();
-+     if (NekoGui::dataStore->core_port <= 0) NekoGui::dataStore->core_port = 19810;
-+ 
-+-    auto core_path = QApplication::applicationDirPath() + "/";
-+-    core_path += "nekobox_core";
-++    auto core_path = NekoGui::FindNekoBoxCoreRealPath();
-+ 
-+     QStringList args;
-+     args.push_back("nekobox");
-+@@ -844,6 +843,15 @@ bool MainWindow::get_elevated_permissions(int reason) {
-+         return true;
-+     }
-+     if (NekoGui::IsAdmin()) return true;
-++    QMessageBox::critical(
-++        GetMessageBoxParent(),
-++        tr("Unable to elevate privileges when installed with Nix"),
-++        tr("Due to the read-only property of Nix store, we cannot set suid for nekobox_core. If you are using NixOS, please set `programs.nekoray.tunMode.enable` option to elevate privileges."),
-++        QMessageBox::Ok
-++    );
-++    return false;
-++    // The following code isn't effective, preserve to avoid merge conflict
-++
-+ #ifdef Q_OS_LINUX
-+     if (!Linux_HavePkexec()) {
-+         MessageBoxWarning(software_name, "Please install \"pkexec\" first.");
-diff --git a/pkgs/by-name/ne/nekoray/package.nix b/pkgs/by-name/ne/nekoray/package.nix
-index 3a5927a83f28..bc7765a50af3 100644
---- a/pkgs/by-name/ne/nekoray/package.nix
-+++ b/pkgs/by-name/ne/nekoray/package.nix
-@@ -60,6 +60,11 @@ stdenv.mkDerivation (finalAttrs: {
-     # we already package those two files in nixpkgs
-     # we can't place file at that location using our builder so we must change the search directory to be relative to the built executable
-     ./search-for-geodata-in-install-location.patch
++++ b/nixos/modules/programs/nekoray.nix
+@@ -0,0 +1,90 @@
++{
++  config,
++  pkgs,
++  lib,
++  ...
++}:
 +
-+    # disable suid request as it cannot be applied to nekobox_core in nix store
-+    # and prompt users to use NixOS module instead. And use nekobox_core from PATH
-+    # to make use of security wrappers
-+    ./nixos-disable-setuid-request.patch
-   ];
- 
-   installPhase = ''
-@@ -99,6 +104,11 @@ stdenv.mkDerivation (finalAttrs: {
-     inherit (finalAttrs) version src;
-     sourceRoot = "${finalAttrs.src.name}/core/server";
- 
-+    patches = [
-+      # also check cap_net_admin so we don't have to set suid
-+      ./core-also-check-capabilities.patch
-+    ];
++let
++  cfg = config.programs.nekoray;
++in
++{
++  options = {
++    programs.nekoray = {
++      enable = lib.mkEnableOption "nekoray, a GUI proxy configuration manager";
 +
-     vendorHash = "sha256-CTI9wDPJ9dYpUwvszY2nRfi+NW0nO8imt9lsQ7Nd1Q8=";
- 
-     # ldflags and tags are taken from script/build_go.sh
++      package = lib.mkPackageOption pkgs "nekoray" { };
++
++      tunMode = {
++        enable = lib.mkEnableOption "TUN mode of nekoray";
++
++        setuid = lib.mkEnableOption ''
++          setting suid bit for nekobox_core to run as root, which is less
++          secure than default setcap method but closer to upstream assumptions.
++          Enable this if you find the default setcap method configured in
++          this module doesn't work for you
++        '';
++      };
++    };
++  };
++
++  config = lib.mkIf cfg.enable {
++    environment.systemPackages = [ cfg.package ];
++
++    security.wrappers.nekobox_core = lib.mkIf cfg.tunMode.enable {
++      source = "${cfg.package}/share/nekoray/nekobox_core";
++      owner = "root";
++      group = "root";
++      setuid = lib.mkIf cfg.tunMode.setuid true;
++      # Taken from https://github.com/SagerNet/sing-box/blob/dev-next/release/config/sing-box.service
++      capabilities = lib.mkIf (
++        !cfg.tunMode.setuid
++      ) "cap_net_admin,cap_net_raw,cap_net_bind_service,cap_sys_ptrace,cap_dac_read_search+ep";
++    };
++
++    # avoid resolvectl password prompt popping up three times
++    # https://github.com/SagerNet/sing-tun/blob/0686f8c4f210f4e7039c352d42d762252f9d9cf5/tun_linux.go#L1062
++    # We use a hack here to determine whether the requested process is nekobox_core
++    # Detect whether its capabilities contain at least `net_admin` and `net_raw`.
++    # This does not reduce security, as we can already bypass `resolved` with them.
++    # Alternatives to consider:
++    # 1. Use suid to execute as a specific user, and check username with polkit.
++    #    However, NixOS module doesn't let us to set setuid and capabilities at the
++    #    same time, and it's tricky to make both work together because of some security
++    #    considerations in the kernel.
++    # 2. Check cmdline to get executable path. This is insecure because the process can
++    #    change its own cmdline. `/proc/<pid>/exe` is reliable but kernel forbids
++    #    checking that entry of process from different users, and polkit runs `spawn`
++    #    as an unprivileged user.
++    # 3. Put nekobox_core into a systemd service, and let polkit check service name.
++    #    This is the most secure and convenient way but requires heavy modification
++    #    to nekoray source code. Would be good to let upstream support that eventually.
++    security.polkit.extraConfig =
++      lib.mkIf (cfg.tunMode.enable && (!cfg.tunMode.setuid) && config.services.resolved.enable)
++        ''
++          polkit.addRule(function(action, subject) {
++            const allowedActionIds = [
++              "org.freedesktop.resolve1.set-domains",
++              "org.freedesktop.resolve1.set-default-route",
++              "org.freedesktop.resolve1.set-dns-servers"
++            ];
++
++            if (allowedActionIds.indexOf(action.id) !== -1) {
++              try {
++                var parentPid = polkit.spawn(["${lib.getExe' pkgs.procps "ps"}", "-o", "ppid=", subject.pid]).trim();
++                var parentCap = polkit.spawn(["${lib.getExe' pkgs.libcap "getpcaps"}", parentPid]).trim();
++                if (parentCap.includes("cap_net_admin") && parentCap.includes("cap_net_raw")) {
++                  return polkit.Result.YES;
++                } else {
++                  return polkit.Result.NOT_HANDLED;
++                }
++              } catch (e) {
++                return polkit.Result.NOT_HANDLED;
++              }
++            }
++          })
++        '';
++  };
++
++  meta.maintainers = with lib.maintainers; [ aleksana ];
++}

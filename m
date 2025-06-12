@@ -1,15 +1,17 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "yajo" <yajo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] z3: build with cmake, 4.15.0 -> 4.15.1
-Date: Thu, 12 Jun 2025 09:48:29 +0000
-Message-ID: <415966.c2965925236@nixpkgs.nixlore.dev>
-In-Reply-To: <415966@nixpkgs.nixlore.dev>
-References: <415966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.copier-template-tester: 2.1.1 -> 2.2.0
+Date: Thu, 12 Jun 2025 09:52:15 +0000
+Message-ID: <415947.r2920354493@nixpkgs.nixlore.dev>
+In-Reply-To: <415947@nixpkgs.nixlore.dev>
+References: <415947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415966#issuecomment-2965925236
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415947#pullrequestreview-2920354493
+X-GitHub-Login: yajo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While at it i might as well fix the static package too :P
+Approved.
+
+Reviewed-by: yajo <yajo@users.noreply.github.com>

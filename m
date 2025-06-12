@@ -1,12 +1,12 @@
 From: "BirdeeHub" <BirdeeHub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] antifennel: init at 0.3.1
-Date: Thu, 12 Jun 2025 03:38:27 +0000
-Message-ID: <411023.rc2141620659@nixpkgs.nixlore.dev>
+Date: Thu, 12 Jun 2025 03:40:34 +0000
+Message-ID: <411023.rc2141625736@nixpkgs.nixlore.dev>
 In-Reply-To: <411023.patch.509a0e8a81ce@nixpkgs.nixlore.dev>
 References: <411023@nixpkgs.nixlore.dev> <411023.patch.509a0e8a81ce@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411023#discussion_r2141620659
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411023#discussion_r2141625736
 X-GitHub-Login: BirdeeHub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/an/antifennel/package.nix b/pkgs/by-name/an/antifennel/package.nix
 > @@ -0,0 +1,37 @@
 > [...]
-> +    make install PREFIX=$out
-> +  '';
-> +  checkInputs = [
-> +    luapkgs.luacheck
-> +    fennel-ls
-> +  ];
-> +  meta = {
-> +    mainProgram = pname;
+> +  src = fetchFromSourcehut {
+> +    owner = "~technomancy";
+> +    repo = pname;
+> +    rev = "76b02c0252cfc8e2a56edea381f7f682b598ac37";
+> +    hash = "sha256-6gt89ZNm91JrQo/4/0CQLpkc4xux5OGQWg87cju4vCQ=";
+> +  };
+> +  nativeBuildInputs = [ pandoc ];
+> +  LUA = luapkgs.lua.interpreter;
 
-I do not need mainProgram here at all because it outputs only 1 file in the bin directory. So I suppose I may as well just delete this line.
+Yes. The antifennel install docs say to set this before running make install to specify lua executable used and embedded as the shebang.

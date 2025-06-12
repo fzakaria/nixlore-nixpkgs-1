@@ -1,50 +1,39 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "aleksana" <me@aleksana.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] perl: add perl team to teams
-Date: Thu, 12 Jun 2025 17:25:10 +0000
-Message-ID: <416203@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] perl: add perl team to teams
+Date: Thu, 12 Jun 2025 17:25:11 +0000
+Message-ID: <416203.patch.3bb2d75764bc@nixpkgs.nixlore.dev>
+In-Reply-To: <416203@nixpkgs.nixlore.dev>
+References: <416203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416203
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416203/commits/3bb2d75764bcd70bfcd302f7644a20b9b81a11d0
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Perl team should maintain perl!
-
-Found in https://github.com/NixOS/nixpkgs/issues/416200
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/development/interpreters/perl/interpreter.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/416203
-base-commit: 81d115dfbb62ad71c8e58200f13878e6535d7560
+diff --git a/pkgs/development/interpreters/perl/interpreter.nix b/pkgs/development/interpreters/perl/interpreter.nix
+index f75a504b14de..cfa0fa130ce9 100644
+--- a/pkgs/development/interpreters/perl/interpreter.nix
++++ b/pkgs/development/interpreters/perl/interpreter.nix
+@@ -304,12 +304,13 @@ stdenv.mkDerivation (
+           "$mini/lib/perl5/cross_perl/${version}:$out/lib/perl5/${version}:$out/lib/perl5/${version}/$runtimeArch"
+       ''; # */
+ 
+-    meta = with lib; {
++    meta = {
+       homepage = "https://www.perl.org/";
+       description = "Standard implementation of the Perl 5 programming language";
+-      license = licenses.artistic1;
++      license = lib.licenses.artistic1;
+       maintainers = [ ];
+-      platforms = platforms.all;
++      teams = [ lib.teams.perl ];
++      platforms = lib.platforms.all;
+       priority = 6; # in `buildEnv' (including the one inside `perl.withPackages') the library files will have priority over files in `perl`
+       mainProgram = "perl";
+     };

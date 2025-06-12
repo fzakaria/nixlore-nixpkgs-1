@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] brave: fix paths in secondary .desktop file
-Date: Thu, 12 Jun 2025 16:50:33 +0000
-Message-ID: <415715.merged.1749747033@nixpkgs.nixlore.dev>
-In-Reply-To: <415715@nixpkgs.nixlore.dev>
-References: <415715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] python3Packages.django_5: 5.1 -> 5.2
+Date: Thu, 12 Jun 2025 16:50:38 +0000
+Message-ID: <416022.c2967565597@nixpkgs.nixlore.dev>
+In-Reply-To: <416022@nixpkgs.nixlore.dev>
+References: <416022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415715
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416022#issuecomment-2967565597
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e025bc8f0554d0826be06ae952ba2fec0ae5369f.
+Looked into the authentik-django tests a bit, but didn't get them running, but it's a start. Not going to continue working on them, nor will I submit them to nixpkgs like that.
+
+https://github.com/mweinelt/nixpkgs/pull/new/authentik-tests

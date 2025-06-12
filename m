@@ -1,23 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ciscoPacketTracer8: fix some theming issues
-Date: Thu, 12 Jun 2025 19:08:46 +0000
-Message-ID: <416174.r2922286903@nixpkgs.nixlore.dev>
-In-Reply-To: <416174@nixpkgs.nixlore.dev>
-References: <416174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] ci/nixpkgs-vet.sh: fix passing arguments
+Date: Thu, 12 Jun 2025 19:14:40 +0000
+Message-ID: <416222.merged.1749755680@nixpkgs.nixlore.dev>
+In-Reply-To: <416222@nixpkgs.nixlore.dev>
+References: <416222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416174#pullrequestreview-2922286903
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416222
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-The icon of the desktop entry still works as before on my setup, but I haven't tested with an icon theme
-
-I see those new mime types exist in the deb file, and the output locations conform to the freedesktop specifications
-
-Other than the below, it looks good, thanks!
-
-Reviewed-by: gepbird <gepbird@users.noreply.github.com>
+Merged into release-24.11 as b0eca511e5e2191052a0ee22c0743cdb0dd04d61.

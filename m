@@ -1,102 +1,65 @@
 From: "nukdokplex" <nukdokplex@nukdokplex.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] lib.mkEUI64Suffix: init
-Date: Thu, 12 Jun 2025 09:00:28 +0000
-Message-ID: <416086.patch.2a31d7e083a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] lib.network: add lib.mkEUI64Suffix tests to network.sh
+Date: Thu, 12 Jun 2025 09:00:29 +0000
+Message-ID: <416086.patch.7abe9e95ece8@nixpkgs.nixlore.dev>
 In-Reply-To: <416086@nixpkgs.nixlore.dev>
 References: <416086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416086/commits/2a31d7e083a2887c37a9ac1ea471c36afab9f43d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416086/commits/7abe9e95ece8e6dfbdf8d5b6b951991813af5b06
 X-GitHub-Login: nukdokplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/default.nix         |  3 +++
- lib/network/default.nix | 52 +++++++++++++++++++++++++++++++++++++++++
- 2 files changed, 55 insertions(+)
+ lib/tests/network.sh | 38 ++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 38 insertions(+)
 
-diff --git a/lib/default.nix b/lib/default.nix
-index d45e6de0c33f..f6984e3f53ee 100644
---- a/lib/default.nix
-+++ b/lib/default.nix
-@@ -567,6 +567,9 @@ let
-       inherit (self.versions)
-         splitVersion
-         ;
-+      inherit (self.network.ipv6)
-+        mkEUI64Suffix
-+        ;
-     }
-   );
- in
-diff --git a/lib/network/default.nix b/lib/network/default.nix
-index e0c583ee7506..14d801244966 100644
---- a/lib/network/default.nix
-+++ b/lib/network/default.nix
-@@ -1,6 +1,14 @@
- { lib }:
- let
-   inherit (import ./internal.nix { inherit lib; }) _ipv6;
-+  inherit (lib.strings) match concatStringsSep toLower;
-+  inherit (lib.trivial)
-+    pipe
-+    bitXor
-+    fromHexString
-+    toHexString
-+    ;
-+  inherit (lib.lists) elemAt;
- in
- {
-   ipv6 = {
-@@ -45,5 +53,49 @@ in
-       {
-         inherit address prefixLength;
-       };
+diff --git a/lib/tests/network.sh b/lib/tests/network.sh
+index 54ca476d2deb..b0c917b8b222 100755
+--- a/lib/tests/network.sh
++++ b/lib/tests/network.sh
+@@ -114,4 +114,42 @@ expectFailure '(internal._ipv6.split "/::/").prefixLength'   "is not a valid IPv
+ expectSuccess 'lib.network.ipv6.fromString "2001:DB8::ffff/64"' '{"address":"2001:db8:0:0:0:0:0:ffff","prefixLength":64}'
+ expectSuccess 'lib.network.ipv6.fromString "1234:5678:90ab:cdef:fedc:ba09:8765:4321/44"' '{"address":"1234:5678:90ab:cdef:fedc:ba09:8765:4321","prefixLength":44}'
+ 
++expectSuccess 'mkEUI64Suffix "00:11:22:AA:BB:CC"'  '"211:22ff:feaa:bbcc"'
++expectSuccess 'mkEUI64Suffix "00-11-22-AA-BB-CC"'  '"211:22ff:feaa:bbcc"'
++expectSuccess 'mkEUI64Suffix "00.11.22.AA.BB.CC"'  '"211:22ff:feaa:bbcc"'
++expectSuccess 'mkEUI64Suffix "00:11:22:aa:bb:cc"'  '"211:22ff:feaa:bbcc"'
++expectSuccess 'mkEUI64Suffix "00-11-22-aa-bb-cc"'  '"211:22ff:feaa:bbcc"'
++expectSuccess 'mkEUI64Suffix "00.11.22.aa.bb.cc"'  '"211:22ff:feaa:bbcc"'
 +
-+    /**
-+      Converts a 48-bit MAC address into a EUI-64 IPv6 address suffix.
++expectSuccess 'mkEUI64Suffix "12:34:56:78:9A:bc"'  '"1034:56ff:fe78:9abc"'
++expectSuccess 'mkEUI64Suffix "123456789ABC"'       '"1034:56ff:fe78:9abc"'
 +
-+      # Example
++expectSuccess 'mkEUI64Suffix "001122AABBCC"'       '"211:22ff:feaa:bbcc"'
++expectSuccess 'mkEUI64Suffix "001122aabbcc"'       '"211:22ff:feaa:bbcc"'
 +
-+      ```nix
-+      mkEUI64Suffix "66:75:63:6B:20:75"
-+      => "6475:63ff:fe6b:2075"
-+      ```
++expectSuccess 'mkEUI64Suffix "ff-ff-ff-ff-ff-ff"'  '"fdff:ffff:feff:ffff"'
++expectSuccess 'mkEUI64Suffix "ffffffffffff"'       '"fdff:ffff:feff:ffff"'
++expectSuccess 'mkEUI64Suffix "00.00.00.00.00.00"'  '"200:00ff:fe00:0000"'
++expectSuccess 'mkEUI64Suffix "000000000000"'       '"200:00ff:fe00:0000"'
 +
-+      # Type
++expectFailure 'mkEUI64Suffix "123456789AB"'        "doesn't meet MAC address criteria"
++expectFailure 'mkEUI64Suffix "123456789A"'         "doesn't meet MAC address criteria"
++expectFailure 'mkEUI64Suffix "123456789"'          "doesn't meet MAC address criteria"
++expectFailure 'mkEUI64Suffix "12345678"'           "doesn't meet MAC address criteria"
++expectFailure 'mkEUI64Suffix "1234567"'            "doesn't meet MAC address criteria"
++expectFailure 'mkEUI64Suffix "123456"'             "doesn't meet MAC address criteria"
++expectFailure 'mkEUI64Suffix "12345"'              "doesn't meet MAC address criteria"
++expectFailure 'mkEUI64Suffix "1234"'               "doesn't meet MAC address criteria"
++expectFailure 'mkEUI64Suffix "123"'                "doesn't meet MAC address criteria"
++expectFailure 'mkEUI64Suffix "12"'                 "doesn't meet MAC address criteria"
++expectFailure 'mkEUI64Suffix "1"'                  "doesn't meet MAC address criteria"
++expectFailure 'mkEUI64Suffix ""'                   "doesn't meet MAC address criteria"
++expectFailure 'mkEUI64Suffix "------------"'       "doesn't meet MAC address criteria"
++expectFailure 'mkEUI64Suffix "............"'       "doesn't meet MAC address criteria"
++expectFailure 'mkEUI64Suffix "::::::::::::"'       "doesn't meet MAC address criteria"
++expectFailure 'mkEUI64Suffix "1:2:3:4:5:6"'        "doesn't meet MAC address criteria"
++expectFailure 'mkEUI64Suffix "0.0.0.0.0.0"'        "doesn't meet MAC address criteria"
++expectFailure 'mkEUI64Suffix "00:11:-2:AA:BB:CC"'  "doesn't meet MAC address criteria"
++expectFailure 'mkEUI64Suffix "00:-11:22:AA:BB:CC"' "doesn't meet MAC address criteria"
 +
-+      ```
-+      mkEUI64Suffix :: String -> String
-+      ```
-+
-+      # Argumemts
-+
-+      mac
-+      : The MAC address (may contain these delimiters: `:`, `-` or `.` but it's not necessary)
-+    */
-+    mkEUI64Suffix =
-+      mac:
-+      pipe mac [
-+        # match mac address
-+        (match "^([0-9A-Fa-f]{2})[-:.]?([0-9A-Fa-f]{2})[-:.]?([0-9A-Fa-f]{2})[-:.]?([0-9A-Fa-f]{2})[-:.]?([0-9A-Fa-f]{2})[-:.]?([0-9A-Fa-f]{2})$")
-+
-+        # check if there are matches
-+        (matches: if matches == null then throw ''"${mac}" doesn't meet MAC address criteria'' else matches)
-+
-+        # transform to result hextets
-+        (mac: [
-+          (toHexString (bitXor 512 (fromHexString ((elemAt mac 0) + (elemAt mac 1)))))
-+          "${elemAt mac 2}ff"
-+          "fe${elemAt mac 3}"
-+          ((elemAt mac 4) + (elemAt mac 5))
-+        ])
-+
-+        # concat to result suffix
-+        (concatStringsSep ":")
-+
-+        toLower
-+      ];
-   };
- }
+ echo >&2 tests ok

@@ -1,128 +1,50 @@
-From: "Stefan" <stefan@eu90h.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python-modules.langchain-google-genai: init at 2.1.5
-Date: Thu, 12 Jun 2025 03:20:15 +0000
-Message-ID: <416029.patch.af9937b22486@nixpkgs.nixlore.dev>
-In-Reply-To: <416029@nixpkgs.nixlore.dev>
-References: <416029@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bash-pinyin-completion-rs: init at 0.2.3
+Date: Thu, 12 Jun 2025 03:23:29 +0000
+Message-ID: <416030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416029/commits/af9937b224867c2c94182ed9bb63fedaee5430f9
-X-GitHub-Login: eu90h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416030
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../langchain-google-genai/default.nix        | 89 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 91 insertions(+)
- create mode 100644 pkgs/development/python-modules/langchain-google-genai/default.nix
+https://github.com/AOSC-Dev/bash-pinyin-completion-rs
 
-diff --git a/pkgs/development/python-modules/langchain-google-genai/default.nix b/pkgs/development/python-modules/langchain-google-genai/default.nix
-new file mode 100644
-index 000000000000..0bb29afa3d52
---- /dev/null
-+++ b/pkgs/development/python-modules/langchain-google-genai/default.nix
-@@ -0,0 +1,89 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+
-+  # build-system
-+  poetry-core,
-+
-+  # dependencies
-+  filetype,
-+  google-api-core,
-+  google-auth,
-+  google-generativeai,
-+  langchain-core,
-+  pydantic,
-+
-+  # tests
-+  freezegun,
-+  langchain-tests,
-+  numpy,
-+  pytest-asyncio,
-+  pytest-mock,
-+  pytestCheckHook,
-+  syrupy,
-+
-+  # passthru
-+  gitUpdater,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "langchain-google-genai";
-+  version = "2.1.5";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "langchain-ai";
-+    repo = "langchain-google";
-+    tag = "libs/genai/v${version}";
-+    hash = "sha256-NCy4PHUSChsMVSebshDRGsg/koY7S4+mvI+GlIqW4q4=";
-+  };
-+
-+  sourceRoot = "${src.name}/libs/genai";
-+
-+  build-system = [ poetry-core ];
-+
-+  pythonRelaxDeps = [
-+    # Each component release requests the exact latest core.
-+    # That prevents us from updating individual components.
-+    "langchain-core"
-+  ];
-+
-+  dependencies = [
-+    filetype
-+    google-api-core
-+    google-auth
-+    google-generativeai
-+    langchain-core
-+    pydantic
-+  ];
-+
-+  nativeCheckInputs = [
-+    freezegun
-+    langchain-tests
-+    numpy
-+    pytest-asyncio
-+    pytest-mock
-+    pytestCheckHook
-+    syrupy
-+  ];
-+
-+  pytestFlagsArray = [ "tests/unit_tests" ];
-+
-+  pythonImportsCheck = [ "langchain_google_genai" ];
-+
-+  passthru.updateScript = gitUpdater {
-+    rev-prefix = "libs/genai/v";
-+  };
-+
-+  meta = {
-+    changelog = "https://github.com/langchain-ai/langchain-google/releases/tag/${src.tag}";
-+    description = "LangChain integrations for Google Gemini";
-+    homepage = "https://github.com/langchain-ai/langchain-google/tree/main/libs/genai";
-+    license = lib.licenses.mit;
-+    maintainers = [
-+      lib.maintainers.eu90h
-+      lib.maintainers.sarahec
-+    ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 35539f3ee485..834e5bf7af12 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -7699,6 +7699,8 @@ self: super: with self; {
- 
-   langchain-fireworks = callPackage ../development/python-modules/langchain-fireworks { };
- 
-+  langchain-google-genai = callPackage ../development/python-modules/langchain-google-genai { };
-+
-   langchain-groq = callPackage ../development/python-modules/langchain-groq { };
- 
-   langchain-huggingface = callPackage ../development/python-modules/langchain-huggingface { };
+Completion script for pinyin, matcher based on [IbPinyinLib](https://github.com/Chaoses-Ib/IbPinyinLib)
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/416030
+base-commit: 404344de906dc8e8b71bb3b7029ae8937d134774

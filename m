@@ -1,28 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "PucklaJ" <PucklaJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] postgresql.withPackages.pg_config: fix paths
-Date: Wed, 11 Jun 2025 19:26:55 +0000
-Message-ID: <407920.rc2140913739@nixpkgs.nixlore.dev>
-In-Reply-To: <407920.patch.2b874ec5f715@nixpkgs.nixlore.dev>
-References: <407920@nixpkgs.nixlore.dev> <407920.patch.2b874ec5f715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] eruption: init module at 0.3.5-unstable-2023-12-19
+Date: Thu, 12 Jun 2025 09:08:23 +0000
+Message-ID: <407887.rc2142127278@nixpkgs.nixlore.dev>
+In-Reply-To: <407887.patch.670106919749@nixpkgs.nixlore.dev>
+References: <407887@nixpkgs.nixlore.dev> <407887.patch.670106919749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407920#discussion_r2140913739
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407887#discussion_r2142127278
+X-GitHub-Login: PucklaJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/postgresql/ext/omnigres.nix b/pkgs/servers/sql/postgresql/ext/omnigres.nix
-> @@ -48,6 +48,8 @@ postgresqlBuildExtension (finalAttrs: {
->    cmakeFlags = [
->      "-DOPENSSL_CONFIGURED=1"
->      "-DPG_CONFIG=${pgWithExtensions.pg_config}/bin/pg_config"
-> +    "-DPostgreSQL_EXTENSION_DIR=${pgWithExtensions}/share/postgresql/extension/"
-> +    "-DPostgreSQL_PACKAGE_LIBRARY_DIR=${pgWithExtensions}/lib/"
+> diff --git a/pkgs/by-name/er/eruption/package.nix b/pkgs/by-name/er/eruption/package.nix
+> @@ -0,0 +1,187 @@
+> [...]
+> +    cp -r support/profiles/* $out/var/lib/eruption/profiles/
+> +
+> +    sed $out/share/applications/eruption-gui-gtk3.desktop -i -e "{s#/usr/bin#$out/bin#; s#keyboard-brightness-symbolic#$out/usr/share/icons/hicolor/64x64/apps/eruption-gui.png#}"
+> +  '';
+> +
+> +  meta = {
+> +    description = "Realtime RGB LED Driver for Linux";
+> +    license = lib.licenses.gpl3;
 
-I thought these were supposed to disappear?
-
-EDIT: OK, I missed the part from your previosu comment.
-But I must ask: why bother? It looks like we end up with the exact same state as before, but with package-specific hacks in our builder. At this stage I wonder if it's preferable to let upstream figure out how to fix their build-system and then we can apply the correctness-fix, but without the pathsToLink-hacks.
-
-Right now this is effectively dead code from the beginning and if omnigres stays that way, it's always kinda undefined if we can kill it in the future or not (which is exactly what I don't want for e.g. the pathsToLInk stuff).
+Yes it uses the default GPL3 License.

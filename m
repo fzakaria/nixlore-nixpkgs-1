@@ -1,10 +1,12 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vobcopy: 1.2.0 -> 1.2.1; change upstream
-Date: Thu, 12 Jun 2025 14:16:21 +0000
-Message-ID: <416156@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vobcopy: 1.2.0 -> 1.2.1-unstable-2023-08-29; change upstream
+Date: Thu, 12 Jun 2025 14:16:22 +0000
+Message-ID: <416156.patch.decbd775ab53@nixpkgs.nixlore.dev>
+In-Reply-To: <416156@nixpkgs.nixlore.dev>
+References: <416156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416156
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416156/commits/decbd775ab53aff637e46c7a9ed2a03431e015b9
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,39 +14,101 @@ Content-Transfer-Encoding: 8bit
 
 The previous upstream seems to be dead, but a Debian maintainer has a fork.
 
-Fixes GCC 14 build. (Tracking: #388196 #356812)
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+Fixes GCC 14 build.
 ---
+ pkgs/by-name/vo/vobcopy/fix-darwin.patch | 28 +++++++++++++++++++++
+ pkgs/by-name/vo/vobcopy/package.nix      | 31 +++++++++++++++---------
+ 2 files changed, 48 insertions(+), 11 deletions(-)
+ create mode 100644 pkgs/by-name/vo/vobcopy/fix-darwin.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/416156
-base-commit: a664d33e2f9738574bcb12bf3f738a934db07d92
+diff --git a/pkgs/by-name/vo/vobcopy/fix-darwin.patch b/pkgs/by-name/vo/vobcopy/fix-darwin.patch
+new file mode 100644
+index 000000000000..93ffdb6f5149
+--- /dev/null
++++ b/pkgs/by-name/vo/vobcopy/fix-darwin.patch
+@@ -0,0 +1,28 @@
++diff --git a/vobcopy.h b/vobcopy.h
++index dcf4266..d34c2b4 100644
++--- a/vobcopy.h
+++++ b/vobcopy.h
++@@ -115,6 +115,7 @@ typedef enum  { FALSE=0, TRUE=1 }  bool;
++ 
++ #ifdef HAVE_SYS_STATVFS_H
++ #include <sys/statvfs.h>
+++#ifndef __APPLE__
++ #ifndef USE_STATFS
++ #define USE_STATVFS
++ #ifndef USE_STATFS_FOR_DEV
++@@ -122,6 +123,7 @@ typedef enum  { FALSE=0, TRUE=1 }  bool;
++ #endif
++ #endif
++ #endif
+++#endif
++ 
++ #ifdef HAVE_MNTENT_H
++ #include <mntent.h>
++@@ -164,6 +166,6 @@ char *safestrncpy(char *dest, const char *src, size_t n);
++ int check_progress( void ); /* this can be removed because the one below supersedes it */
++ int progressUpdate( int starttime, int cur, int tot, int force );
++ 
++-#ifndef HAVE_FDATASYNC
+++#if !defined(HAVE_FDATASYNC) || defined(__APPLE__)
++ #define fdatasync(fd) 0
++ #endif
+diff --git a/pkgs/by-name/vo/vobcopy/package.nix b/pkgs/by-name/vo/vobcopy/package.nix
+index fbbd641f0910..61a073f1d1d9 100644
+--- a/pkgs/by-name/vo/vobcopy/package.nix
++++ b/pkgs/by-name/vo/vobcopy/package.nix
+@@ -1,32 +1,41 @@
+ {
+   lib,
+   stdenv,
+-  fetchurl,
++  fetchFromGitHub,
++  autoreconfHook,
++  gettext,
+   libdvdread,
+   libdvdcss,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation {
+   pname = "vobcopy";
+-  version = "1.2.0";
++  version = "1.2.1-unstable-2023-08-29";
+ 
+-  src = fetchurl {
+-    url = "http://www.vobcopy.org/download/vobcopy-${version}.tar.bz2";
+-    sha256 = "01l1yihbd73srzghzzx5dgfg3yfb5kml5dix52mq0snhjp8h89c9";
++  src = fetchFromGitHub {
++    owner = "barak";
++    repo = "vobcopy";
++    rev = "cb560b3a67358f51d51ecc0e511f49f09f304a13";
++    hash = "sha256-2EtSO39yOFoCZ5GMqtp+SvmzqSevlqYDo73p0lVHZ3o=";
+   };
+ 
++  # Based on https://github.com/barak/vobcopy/issues/14, but also fixes
++  # "error: call to undeclared function 'fdatasync'". The latter patch
++  # is inspired by https://github.com/php/php-src/commit/e69729f2ba02ddc26c70b4bd88ef86c0a2277bdc
++  patches = [ ./fix-darwin.patch ];
++
++  nativeBuildInputs = [
++    autoreconfHook
++  ];
+   buildInputs = [
++    gettext # Fails on Darwin otherwise
+     libdvdread
+     libdvdcss
+   ];
+-  makeFlags = [
+-    "DESTDIR=$(out)"
+-    "PREFIX=/"
+-  ];
+ 
+   meta = {
+     description = "Copies DVD .vob files to harddisk, decrypting them on the way";
+-    homepage = "http://vobcopy.org/projects/c/c.shtml";
++    homepage = "https://github.com/barak/vobcopy";
+     license = lib.licenses.gpl2Plus;
+     platforms = lib.platforms.all;
+     mainProgram = "vobcopy";

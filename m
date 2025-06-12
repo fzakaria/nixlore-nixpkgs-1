@@ -1,17 +1,24 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] python3Packages.django_5: 5.1 -> 5.2
-Date: Thu, 12 Jun 2025 16:50:38 +0000
-Message-ID: <416022.c2967565597@nixpkgs.nixlore.dev>
-In-Reply-To: <416022@nixpkgs.nixlore.dev>
-References: <416022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] brave: fix paths in secondary .desktop file
+Date: Thu, 12 Jun 2025 16:51:07 +0000
+Message-ID: <415715.c2967566841@nixpkgs.nixlore.dev>
+In-Reply-To: <415715@nixpkgs.nixlore.dev>
+References: <415715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416022#issuecomment-2967565597
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415715#issuecomment-2967566841
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looked into the authentik-django tests a bit, but didn't get them running, but it's a start. Not going to continue working on them, nor will I submit them to nixpkgs like that.
+Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
 
-https://github.com/mweinelt/nixpkgs/pull/new/authentik-tests
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.05
+git worktree add -d .worktree/backport-415715-to-release-25.05 origin/release-25.05
+cd .worktree/backport-415715-to-release-25.05
+git switch --create backport-415715-to-release-25.05
+git cherry-pick -x 36fd2b5d8a28661bd9ca4fffebf7ef1ef718af67 096771ab625f4c31f43ae88fae180e7bbff314c4
+```

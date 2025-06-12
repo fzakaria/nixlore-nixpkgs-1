@@ -1,41 +1,23 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ci/nixpkgs-vet.sh: fix passing arguments
-Date: Thu, 12 Jun 2025 19:06:26 +0000
-Message-ID: <416223.patch.d7722731d3a8@nixpkgs.nixlore.dev>
-In-Reply-To: <416223@nixpkgs.nixlore.dev>
-References: <416223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ciscoPacketTracer8: fix some theming issues
+Date: Thu, 12 Jun 2025 19:08:46 +0000
+Message-ID: <416174.r2922286903@nixpkgs.nixlore.dev>
+In-Reply-To: <416174@nixpkgs.nixlore.dev>
+References: <416174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416223/commits/d7722731d3a87d7e3fa512038c6441fc661a8d60
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416174#pullrequestreview-2922286903
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It currently fails with this:
+Approved.
 
-```
-error: lib.fileset.toSource: `root`
-(/tmp/nix-shell-19054-0/tmp.MB62qzBqsj/base) is a string-like value, but
-it should be a path instead.
-   Paths in strings are not supported by `lib.fileset`, use
-`lib.sources` or derivations instead.
-```
+The icon of the desktop entry still works as before on my setup, but I haven't tested with an icon theme
 
-Resolves #416175
+I see those new mime types exist in the deb file, and the output locations conform to the freedesktop specifications
 
-(cherry picked from commit 36b76b41414c391e78b63cd3f07377984cd437d7)
----
- ci/nixpkgs-vet.sh | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Other than the below, it looks good, thanks!
 
-diff --git a/ci/nixpkgs-vet.sh b/ci/nixpkgs-vet.sh
-index 8ad2a35adfa0..7d6cebc6bfd8 100755
---- a/ci/nixpkgs-vet.sh
-+++ b/ci/nixpkgs-vet.sh
-@@ -63,4 +63,4 @@ git -C "$tmp/merged" merge -q --no-edit "$baseSha"
- trace -e "\e[34m$(git -C "$tmp/merged" rev-parse HEAD)\e[0m"
- 
- trace "Running nixpkgs-vet.."
--nix-build ci -A nixpkgs-vet --argstr base "$tmp/base" --argstr head "$tmp/merged"
-+nix-build ci -A nixpkgs-vet --arg base "$tmp/base" --arg head "$tmp/merged"
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>

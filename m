@@ -1,46 +1,59 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] qt6Packages.{qtwebengine,qtmultimedia}: drop upstreamed patch
-Date: Thu, 12 Jun 2025 01:04:33 +0000
-Message-ID: <416007@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] qt6Packages.qtwebengine: drop upstreamed patch
+Date: Thu, 12 Jun 2025 01:04:34 +0000
+Message-ID: <416007.patch.2cacd479ff96@nixpkgs.nixlore.dev>
+In-Reply-To: <416007@nixpkgs.nixlore.dev>
+References: <416007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416007/commits/2cacd479ff9612c460ac052f219ca9ad7d46b6bb
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ .../qt-6/modules/qtwebengine/default.nix      |  2 --
+ .../modules/qtwebengine/pipewire-1.4.patch    | 20 -------------------
+ 2 files changed, 22 deletions(-)
+ delete mode 100644 pkgs/development/libraries/qt-6/modules/qtwebengine/pipewire-1.4.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/416007
-base-commit: b05efff3bbbc2510dde289e448459de4c65afe15
+diff --git a/pkgs/development/libraries/qt-6/modules/qtwebengine/default.nix b/pkgs/development/libraries/qt-6/modules/qtwebengine/default.nix
+index 76c6221cb664..710c53091de1 100644
+--- a/pkgs/development/libraries/qt-6/modules/qtwebengine/default.nix
++++ b/pkgs/development/libraries/qt-6/modules/qtwebengine/default.nix
+@@ -111,8 +111,6 @@ qtModule {
+     # Override locales install path so they go to QtWebEngine's $out
+     ./locales-path.patch
+ 
+-    # Fix build with Pipewire 1.4
+-    ./pipewire-1.4.patch
+     # Reproducibility QTBUG-136068
+     ./gn-object-sorted.patch
+   ];
+diff --git a/pkgs/development/libraries/qt-6/modules/qtwebengine/pipewire-1.4.patch b/pkgs/development/libraries/qt-6/modules/qtwebengine/pipewire-1.4.patch
+deleted file mode 100644
+index d034eee06b5f..000000000000
+--- a/pkgs/development/libraries/qt-6/modules/qtwebengine/pipewire-1.4.patch
++++ /dev/null
+@@ -1,20 +0,0 @@
+---- a/src/3rdparty/chromium/third_party/webrtc/modules/video_capture/linux/pipewire_session.cc
+-+++ b/src/3rdparty/chromium/third_party/webrtc/modules/video_capture/linux/pipewire_session.cc
+-@@ -87,7 +87,7 @@ PipeWireNode::PipeWireNode(PipeWireSession* session,
+-       .param = OnNodeParam,
+-   };
+- 
+--  pw_node_add_listener(proxy_, &node_listener_, &node_events, this);
+-+  pw_node_add_listener(reinterpret_cast<pw_node*>(proxy_), &node_listener_, &node_events, this);
+- }
+- 
+- // static
+-@@ -119,7 +119,7 @@ void PipeWireNode::OnNodeInfo(void* data, const pw_node_info* info) {
+-       uint32_t id = info->params[i].id;
+-       if (id == SPA_PARAM_EnumFormat &&
+-           info->params[i].flags & SPA_PARAM_INFO_READ) {
+--        pw_node_enum_params(that->proxy_, 0, id, 0, UINT32_MAX, nullptr);
+-+        pw_node_enum_params(reinterpret_cast<pw_node*>(that->proxy_), 0, id, 0, UINT32_MAX, nullptr);
+-         break;
+-       }
+-     }

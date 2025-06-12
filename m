@@ -1,27 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "ilyagr" <ilyagr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amp: 0.7.0 -> 0.7.1
-Date: Thu, 12 Jun 2025 17:20:47 +0000
-Message-ID: <415873.rc2143266199@nixpkgs.nixlore.dev>
-In-Reply-To: <415873.patch.f67ffadda279@nixpkgs.nixlore.dev>
-References: <415873@nixpkgs.nixlore.dev> <415873.patch.f67ffadda279@nixpkgs.nixlore.dev>
+Subject: Re: pngpaste: package builds but does not provide the executable in the correct place
+Date: Thu, 12 Jun 2025 17:29:39 +0000
+Message-ID: <415995.c2967665242@nixpkgs.nixlore.dev>
+In-Reply-To: <415995@nixpkgs.nixlore.dev>
+References: <415995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415873#discussion_r2143266199
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/415995#issuecomment-2967665242
+X-GitHub-Login: ilyagr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/am/amp/package.nix b/pkgs/by-name/am/amp/package.nix
-> @@ -1,48 +1,32 @@
-> [...]
->      repo = "amp";
-> -    tag = version;
-> -    hash = "sha256-xNadwz2agPbxvgUqrUf1+KsWTmeNh8hJIWcNwTzzM/M=";
-> +    tag = finalAttrs.version;
-> +    hash = "sha256-YK+HSWTtSVLK8n7NDiif3bBqp/dQW2UTYo3yYcZ5cIA=";
->    };
->  
-> -  cargoPatches = [ ./update_time_crate.patch ];
+SG. This isn't a huge issue, but did I ping some completely unrelated person? How do I find the nick to ping on GitHub? 
 
-Oh, yes
+I actually found it by looking at the commit history. One option would be for me to simply ignore the `maintainers` field inside the file and just ping the people who actually worked on the file.

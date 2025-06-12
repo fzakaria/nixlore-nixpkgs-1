@@ -1,27 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.hashicorp.terraform: 2.34.3 -> 2.34.4
-Date: Thu, 12 Jun 2025 13:57:01 +0000
-Message-ID: <415691.rc2142831863@nixpkgs.nixlore.dev>
-In-Reply-To: <415691.rc2138811203@nixpkgs.nixlore.dev>
-References: <415691@nixpkgs.nixlore.dev> <415691.rc2138811203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] wivrn: manually wrap wivrn-dashboard to avoid double-wrapping
+Date: Thu, 12 Jun 2025 13:57:31 +0000
+Message-ID: <415844.merged.1749736651@nixpkgs.nixlore.dev>
+In-Reply-To: <415844@nixpkgs.nixlore.dev>
+References: <415844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415691#discussion_r2142831863
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415844
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vscode/extensions/hashicorp.terraform/default.nix b/pkgs/applications/editors/vscode/extensions/hashicorp.terraform/default.nix
-> @@ -2,20 +2,29 @@
-> [...]
-> -    hash = "sha256-kE9xH0cp741aCqhrwFDW+lQxOAsdLNzCCOTWMxd+li0=";
-> +    version = "2.34.4";
-> +    hash = "sha256-gTU37q7kh51CxqQE7KylSwEK4ubiUU5uihbFew/Fg98=";
->    };
->  
->    postPatch = ''
->      substituteInPlace dist/extension.js \
->        --replace-fail 'this.customBinPath=Ga("terraform").get("languageServer.path")' 'this.customBinPath = Ga("terraform").get("languageServer.path") || '${terraform-ls}/bin/terraform-ls';'
-
-Perhaps simply by setting `terraform.languageServer.path` to the correct path is enough, there's no need to modify the extension code. There are many examples already in `vscode-extensions.*`.
+Merged into release-25.05 as a73593ea29029ea026cc238ce377fe90163380ed.

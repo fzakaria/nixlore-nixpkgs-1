@@ -1,39 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.approvaltests: 14.5.0 -> 14.6.0
-Date: Thu, 12 Jun 2025 00:18:35 +0000
-Message-ID: <415999.patch.a4337bc7b8f1@nixpkgs.nixlore.dev>
-In-Reply-To: <415999@nixpkgs.nixlore.dev>
-References: <415999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pngpaste: fix issue where file named bin was created
+Date: Thu, 12 Jun 2025 00:19:38 +0000
+Message-ID: <415998.c2964605945@nixpkgs.nixlore.dev>
+In-Reply-To: <415998@nixpkgs.nixlore.dev>
+References: <415998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415999/commits/a4337bc7b8f1cc77461f961890d489bce63c1da7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415998#issuecomment-2964605945
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/approvaltests/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/approvaltests/default.nix b/pkgs/development/python-modules/approvaltests/default.nix
-index da7715b3e347..e75403f2e801 100644
---- a/pkgs/development/python-modules/approvaltests/default.nix
-+++ b/pkgs/development/python-modules/approvaltests/default.nix
-@@ -20,14 +20,14 @@
- 
- buildPythonPackage rec {
-   pname = "approvaltests";
--  version = "14.5.0";
-+  version = "14.6.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "approvals";
-     repo = "ApprovalTests.Python";
-     tag = "v${version}";
--    hash = "sha256-VWYl+8hS9XnvtqmokNntdKGHWSJVlGPomvAEwaBcjY8=";
-+    hash = "sha256-hoBT83p2PHZR5NtVChdWK5SMjLt8llj59K5ODaKtRhQ=";
-   };
- 
-   build-system = [ setuptools ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 415998`
+
+Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/15598443474
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- pngpaste
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- pngpaste

@@ -1,28 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "bmrips" <bmrips@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] labels: add backport label for automatic browser updates (take 2)
-Date: Wed, 11 Jun 2025 13:17:33 +0000
-Message-ID: <404408.rc2140112981@nixpkgs.nixlore.dev>
-In-Reply-To: <404408.patch.a01f07ff746d@nixpkgs.nixlore.dev>
-References: <404408@nixpkgs.nixlore.dev> <404408.patch.a01f07ff746d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bt-dualboot: init at 1.0.1
+Date: Thu, 12 Jun 2025 08:32:17 +0000
+Message-ID: <404468.rc2142058599@nixpkgs.nixlore.dev>
+In-Reply-To: <404468.patch.fc75eedbc977@nixpkgs.nixlore.dev>
+References: <404468@nixpkgs.nixlore.dev> <404468.patch.fc75eedbc977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404408#discussion_r2140112981
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404468#discussion_r2142058599
+X-GitHub-Login: bmrips
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/labeler-no-sync.yml b/.github/labeler-no-sync.yml
-> @@ -28,5 +28,38 @@
+> diff --git a/pkgs/by-name/bt/bt-dualboot/package.nix b/pkgs/by-name/bt/bt-dualboot/package.nix
+> @@ -0,0 +1,40 @@
 > [...]
-> +        - pkgs/by-name/mu/mullvad-browser/**/*
-> +        - pkgs/by-name/op/opera/**/*
-> +        - pkgs/by-name/to/tor-browser/**/*
-> +        - pkgs/by-name/vi/vimb-unwrapped/**/*
-> +        - pkgs/by-name/w3/w3m/**/*
-> +        - pkgs/desktops/lomiri/applications/morph-browser/**/*
-> +        - pkgs/development/libraries/webkitgtk/**/*
-> +        - pkgs/kde/gear/angelfish/**/*
+> +    ${bt-dualboot}/bin/bt-dualboot --help >/dev/null
+> +    touch $out
+> +  '';
+> +
+> +  meta = {
+> +    description = "Sync Bluetooth for dualboot Linux and Windows";
+> +    homepage = "https://github.com/x2es/bt-dualboot";
+> +    downloadPage = "https://pypi.org/project/${pname}";
 
-The browser itself isn't security critical, qtwebengine is.
-The same is true for others.
+Ok. Should I also not use pname in `fetchPypi`? Because since the latter also refers to pypi.org, it seems that I should use pname either in both or in none of the cases.

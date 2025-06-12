@@ -1,49 +1,57 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [25.05] Revert "sway-unwrapped: 1.10.1 -> 1.11"
-Date: Thu, 12 Jun 2025 11:35:36 +0000
-Message-ID: <416116@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Revert "sway-unwrapped: 1.10.1 -> 1.11"
+Date: Thu, 12 Jun 2025 11:35:37 +0000
+Message-ID: <416116.patch.fd4871834379@nixpkgs.nixlore.dev>
+In-Reply-To: <416116@nixpkgs.nixlore.dev>
+References: <416116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416116
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416116/commits/fd487183437963a59ba763c0cc4f27e3447dd6dd
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 This reverts commit bc292fbe9831fc433b97d20f0efc2267d3857e35.
-nixosTests.sway on aarch64 regressed, so let's back out for now; see: https://github.com/NixOS/nixpkgs/pull/415154#issuecomment-2960483374
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+nixosTests.sway on aarch64 regressed, so let's back out for now; see:
+https://github.com/NixOS/nixpkgs/pull/415154#issuecomment-2960483374
 ---
+ pkgs/by-name/sw/sway-unwrapped/package.nix | 4 ++--
+ pkgs/top-level/all-packages.nix            | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/416116
-base-commit: 2689d7f2a992040a5f14eb3ac6320f9842298fa9
+diff --git a/pkgs/by-name/sw/sway-unwrapped/package.nix b/pkgs/by-name/sw/sway-unwrapped/package.nix
+index 22707fc19d99..279e711c923b 100644
+--- a/pkgs/by-name/sw/sway-unwrapped/package.nix
++++ b/pkgs/by-name/sw/sway-unwrapped/package.nix
+@@ -35,7 +35,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "sway-unwrapped";
+-  version = "1.11";
++  version = "1.10.1";
+ 
+   inherit
+     enableXWayland
+@@ -47,7 +47,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "swaywm";
+     repo = "sway";
+     rev = finalAttrs.version;
+-    hash = "sha256-xMrexVDpgkGnvAAglshsh7HjvcbU2/Q6JLUd5J487qg=";
++    hash = "sha256-uBtQk8uhW/i8lSbv6zwsRyiiImFBw1YCQHVWQ8jot5w=";
+   };
+ 
+   patches =
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b4857387f1f3..db81bcfb396e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2070,7 +2070,7 @@ with pkgs;
+   coreboot-configurator = libsForQt5.callPackage ../tools/misc/coreboot-configurator { };
+ 
+   sway-unwrapped = callPackage ../by-name/sw/sway-unwrapped/package.nix {
+-    wlroots = wlroots_0_19;
++    wlroots = wlroots_0_18;
+   };
+ 
+   cambrinary = python3Packages.callPackage ../applications/misc/cambrinary { };

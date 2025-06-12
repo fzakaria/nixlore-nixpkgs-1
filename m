@@ -1,23 +1,60 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "luzpaz" <luzpaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ci/treefmt: add yamlfmt
-Date: Thu, 12 Jun 2025 12:49:59 +0000
-Message-ID: <416115.rc2142657032@nixpkgs.nixlore.dev>
-In-Reply-To: <416115.patch.8ec23df6f6c8@nixpkgs.nixlore.dev>
-References: <416115@nixpkgs.nixlore.dev> <416115.patch.8ec23df6f6c8@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_stopmotion_0.8.7_=E2=86=92_0.9.0?=
+Date: Thu, 12 Jun 2025 12:50:30 +0000
+Message-ID: <416134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416115#discussion_r2142657032
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/416134
+X-GitHub-Login: luzpaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/ISSUE_TEMPLATE/01_bug_report.yml b/.github/ISSUE_TEMPLATE/01_bug_report.yml
-> @@ -101,7 +101,7 @@ body:
->        label: "Notify maintainers"
->        description: |
->          Please mention the people who are in the **Maintainers** list of the offending package. This is done by by searching for the package on the [NixOS Package Search](https://search.nixos.org/packages) and mentioning the people listed under **Maintainers** by prefixing their GitHub usernames with an '@' character. Please add the mentions above the `---` characters in the template below.
-> -      value: |
-> +      value: |2
+### Nixpkgs version
 
-Without specifying the indent of the multi-line-string here, `yamlfmt` will remove one of the fully-empty lines after here.
+- Unstable (25.11)
+
+### Package name
+
+stopmotion
+
+### Upstream version
+
+0.9.0
+
+### Nixpkgs version
+
+0.8.7
+
+### Changelog
+
+https://invent.kde.org/multimedia/stopmotion/-/blob/master/CHANGELOG.md#090-2025-05-25
+
+### Additional context
+
+Ported to Qt6
+
+### Notify maintainers
+
+@bjornfor
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/416134

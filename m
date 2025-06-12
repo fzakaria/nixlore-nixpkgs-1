@@ -1,37 +1,20 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] treewide: pytestFlagsArray -> pytestFlags and join flag and option argument
-Date: Thu, 12 Jun 2025 22:40:28 +0000
-Message-ID: <416213.rc2143767912@nixpkgs.nixlore.dev>
-In-Reply-To: <416213.rc2143639022@nixpkgs.nixlore.dev>
-References: <416213@nixpkgs.nixlore.dev> <416213.rc2143639022@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] cloudflare-dyndns: 5.3 -> 5.4
+Date: Thu, 12 Jun 2025 22:40:49 +0000
+Message-ID: <416279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416213#discussion_r2143767912
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416279
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/audio/beets/plugins/copyartifacts.nix b/pkgs/tools/audio/beets/plugins/copyartifacts.nix
-> @@ -44,7 +44,10 @@ python3Packages.buildPythonApplication rec {
->      writableTmpDirAsHomeHook
->    ];
->  
-> -  pytestFlagsArray = [ "-r fEs" ];
-> +  pytestFlags = [
-> +    # -r fEs
-> +    "-rfEs"
-> +  ];
+Bot-based backport to `release-25.05`, triggered by a label in #410757.
 
-> It took me a bit to realize what the comment tries to explain. I think some words would be better, e.g.:
-> 
-> ```
-> # This is the same as:
-> #   -r fEs
-> ```
-> 
-> or so?
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-That sounds a lot better.
-
-Applied.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/416279
+base-commit: dd55ed9193a1452dfdd6bb44c7b89b71436fd46f

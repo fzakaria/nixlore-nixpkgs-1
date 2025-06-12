@@ -1,27 +1,15 @@
-From: "andre4ik3" <andre4ik3@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] desktoppr: init at 0.5
-Date: Thu, 12 Jun 2025 09:47:43 +0000
-Message-ID: <397284.rc2142224803@nixpkgs.nixlore.dev>
-In-Reply-To: <397284.rc2138408270@nixpkgs.nixlore.dev>
-References: <397284@nixpkgs.nixlore.dev> <397284.rc2138408270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] openssl: 3.4.1 -> 3.5.0
+Date: Thu, 12 Jun 2025 23:46:17 +0000
+Message-ID: <397123.c2968457965@nixpkgs.nixlore.dev>
+In-Reply-To: <397123@nixpkgs.nixlore.dev>
+References: <397123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397284#discussion_r2142224803
-X-GitHub-Login: andre4ik3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397123#issuecomment-2968457965
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/de/desktoppr/package.nix b/pkgs/by-name/de/desktoppr/package.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +  nativeBuildInputs = [
-> +    swift
-> +    swiftpm
-> +  ];
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +    install -D $(swiftpmBinPath)/desktoppr -m 755 $out/bin/desktoppr
-
-Oh
+Can we move on this? It is clear which patch we need to pull, so that should unblock us, right?

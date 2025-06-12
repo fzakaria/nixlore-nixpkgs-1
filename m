@@ -1,19 +1,27 @@
-From: "justinas" <justinas@users.noreply.github.com>
+From: "bdd" <bdd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [24.11] teleport: mark as insecure
-Date: Thu, 12 Jun 2025 15:57:38 +0000
-Message-ID: <416179.r2921790899@nixpkgs.nixlore.dev>
-In-Reply-To: <416179@nixpkgs.nixlore.dev>
-References: <416179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _1password-gui: Add passthru.updateScript
+Date: Thu, 12 Jun 2025 15:58:26 +0000
+Message-ID: <416072.rc2143127786@nixpkgs.nixlore.dev>
+In-Reply-To: <416072.rc2143092579@nixpkgs.nixlore.dev>
+References: <416072@nixpkgs.nixlore.dev> <416072.rc2143092579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416179#pullrequestreview-2921790899
-X-GitHub-Login: justinas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416072#discussion_r2143127786
+X-GitHub-Login: bdd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/_1/_1password-gui/package.nix b/pkgs/by-name/_1/_1password-gui/package.nix
+> @@ -11,18 +11,17 @@
+> [...]
+>    pname = "1password";
+>  
+> -  versions = builtins.fromJSON (builtins.readFile ./versions.json);
+> -  hostOs = if stdenv.hostPlatform.isLinux then "linux" else "darwin";
+> -  version = versions."${channel}-${hostOs}" or (throw "unknown channel-os ${channel}-${hostOs}");
+> +  hostOs = stdenv.hostPlatform.parsed.kernel.name;
+> +  hostArch = stdenv.hostPlatform.parsed.cpu.arch;
+> +  sources = builtins.fromJSON (builtins.readFile ./sources2.json);
 
-Approving this more or less. However, if the result is teleport missing important security fixes, should we mark it as insecure rather than broken? Perhaps with an explanatory comment that versions including the fixes can not be compiled with Go toolchains available in the 24.11 branch.
-
-Reviewed-by: justinas <justinas@users.noreply.github.com>
+Jeez. How did this leak into the commit? Oh, I forgot to force push. That's why.

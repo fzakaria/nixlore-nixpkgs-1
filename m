@@ -1,29 +1,21 @@
 From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python313Packages.mlx: 0.21.1 -> 0.26.3
-Date: Thu, 12 Jun 2025 19:30:52 +0000
-Message-ID: <410209.rc2143488674@nixpkgs.nixlore.dev>
-In-Reply-To: <410209.patch.cfe1e8cfb877@nixpkgs.nixlore.dev>
-References: <410209@nixpkgs.nixlore.dev> <410209.patch.cfe1e8cfb877@nixpkgs.nixlore.dev>
+Date: Thu, 12 Jun 2025 19:33:45 +0000
+Message-ID: <410209.c2967952374@nixpkgs.nixlore.dev>
+In-Reply-To: <410209@nixpkgs.nixlore.dev>
+References: <410209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410209#discussion_r2143488674
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410209#issuecomment-2967952374
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mlx/default.nix b/pkgs/development/python-modules/mlx/default.nix
-> @@ -1,94 +1,164 @@
-> [...]
-> +    owner = "fmtlib";
-> +    repo = "fmt";
-> +    rev = "10.2.1";
-> +    hash = "sha256-pEltGLAHLZ3xypD/Ur4dWPWJ9BGVXwqQyKcDWVmC3co=";
->    };
-> +in
-> +let
-> +  mlx = buildPythonPackage rec {
+This is fantastic, thank you so much! Welcome to the maintainer team.
 
-```suggestion
-  mlx = buildPythonPackage rec {
-```
+I'm sorry this wasn't picked up sooner. Two changes to start with:
+1. Could you rebase these atop current `master` please? Some big Darwin changes landed in that time.
+2. Release 0.26.1 just came out (probably for Apple's WWDC). Let's update to it.
+
+I also removed github checkouts where we have the package in nixpkgs (this includes the package sources), fixed a redundant `let...in`, and fixed `with lib;` in `meta`. I tested these on a copy of your code and they all work.

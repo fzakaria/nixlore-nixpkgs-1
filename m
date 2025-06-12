@@ -1,32 +1,24 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/11] authentik: pin django_5_1
-Date: Thu, 12 Jun 2025 02:56:09 +0000
-Message-ID: <416022.patch.2f3a937a2e41@nixpkgs.nixlore.dev>
-In-Reply-To: <416022@nixpkgs.nixlore.dev>
-References: <416022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.uamqp: drop
+Date: Thu, 12 Jun 2025 02:56:28 +0000
+Message-ID: <415985.c2964869313@nixpkgs.nixlore.dev>
+In-Reply-To: <415985@nixpkgs.nixlore.dev>
+References: <415985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416022/commits/2f3a937a2e41e11dd91a29eaf18e2e9529b7dcde
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415985#issuecomment-2964869313
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/au/authentik/package.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
 
-diff --git a/pkgs/by-name/au/authentik/package.nix b/pkgs/by-name/au/authentik/package.nix
-index f9ceda0dfb3f..37039da3fbca 100644
---- a/pkgs/by-name/au/authentik/package.nix
-+++ b/pkgs/by-name/au/authentik/package.nix
-@@ -159,7 +159,8 @@ let
-   python = python312.override {
-     self = python;
-     packageOverrides = final: prev: {
--      django = final.django_5;
-+      # https://github.com/goauthentik/authentik/pull/14709
-+      django = final.django_5_1;
- 
-       # Running authentik currently requires a custom version.
-       # Look in `pyproject.toml` for changes to the rev in the `[tool.uv.sources]` section.
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.05
+git worktree add -d .worktree/backport-415985-to-release-25.05 origin/release-25.05
+cd .worktree/backport-415985-to-release-25.05
+git switch --create backport-415985-to-release-25.05
+git cherry-pick -x 428b63d4ace52e07d0dee3747a1d9dfa759bc064
+```

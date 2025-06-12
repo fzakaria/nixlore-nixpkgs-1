@@ -1,46 +1,81 @@
-From: "zupo" <zupo@users.noreply.github.com>
+From: "Neyts Zupan" <zupo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] paretosecurity: 0.2.31 -> 0.2.34
-Date: Thu, 12 Jun 2025 12:37:37 +0000
-Message-ID: <416128@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] paretosecurity: 0.2.31 -> 0.2.34
+Date: Thu, 12 Jun 2025 12:37:38 +0000
+Message-ID: <416128.patch.81a45ed1f7c0@nixpkgs.nixlore.dev>
+In-Reply-To: <416128@nixpkgs.nixlore.dev>
+References: <416128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416128
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416128/commits/81a45ed1f7c0074e7ae5cc5c9ea9e2be4f3acba8
 X-GitHub-Login: zupo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ nixos/tests/paretosecurity.nix             | 10 +++++-----
+ pkgs/by-name/pa/paretosecurity/package.nix |  6 +++---
+ 2 files changed, 8 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/416128
-base-commit: c7d85b506e0e62083fb3db8f9775a8b582f468ec
+diff --git a/nixos/tests/paretosecurity.nix b/nixos/tests/paretosecurity.nix
+index 4bafcf1c1f8c..4a0f00e66000 100644
+--- a/nixos/tests/paretosecurity.nix
++++ b/nixos/tests/paretosecurity.nix
+@@ -19,20 +19,20 @@
+             oldAttrs.postPatch or ""
+             + ''
+               substituteInPlace team/report.go \
+-                --replace-warn 'const reportURL = "https://dash.paretosecurity.com"' \
+-                               'const reportURL = "http://dashboard"'
++                --replace-warn 'const reportURL = "https://cloud.paretosecurity.com"' \
++                               'const reportURL = "http://cloud"'
+             '';
+         });
+       };
+ 
+     };
+ 
+-  nodes.dashboard = {
++  nodes.cloud = {
+     networking.firewall.allowedTCPPorts = [ 80 ];
+ 
+     services.nginx = {
+       enable = true;
+-      virtualHosts."dashboard" = {
++      virtualHosts."cloud" = {
+         locations."/api/v1/team/".extraConfig = ''
+           add_header Content-Type application/json;
+           return 200 '{"message": "Linked device."}';
+@@ -72,7 +72,7 @@
+   testScript = ''
+     # Test setup
+     terminal.succeed("su - alice -c 'mkdir -p /home/alice/.config'")
+-    for m in [terminal, dashboard]:
++    for m in [terminal, cloud]:
+       m.systemctl("start network-online.target")
+       m.wait_for_unit("network-online.target")
+ 
+diff --git a/pkgs/by-name/pa/paretosecurity/package.nix b/pkgs/by-name/pa/paretosecurity/package.nix
+index 53722be17a66..c6e774528f2d 100644
+--- a/pkgs/by-name/pa/paretosecurity/package.nix
++++ b/pkgs/by-name/pa/paretosecurity/package.nix
+@@ -17,16 +17,16 @@ buildGoModule (finalAttrs: {
+     webkitgtk_4_1
+   ];
+   pname = "paretosecurity";
+-  version = "0.2.31";
++  version = "0.2.34";
+ 
+   src = fetchFromGitHub {
+     owner = "ParetoSecurity";
+     repo = "agent";
+     rev = finalAttrs.version;
+-    hash = "sha256-dYQNSzovWCX7sj7VjgBc5GHz+5dKLTiB5pvbVSLMyqY=";
++    hash = "sha256-tTFdgLpu7RRWx2B2VMROqs1HgG0qMbfUOS5KNLQFHQw=";
+   };
+ 
+-  vendorHash = "sha256-PhuHRs0PjIJqY3ZBC4ga7zFxgf57xfPjJ3VIDaA61F0=";
++  vendorHash = "sha256-RAKYaNi+MXUfNnEJmZF5g9jFBDOPIVBOZWtqZp2FwWY=";
+   proxyVendor = true;
+ 
+   # Skip building the Windows installer

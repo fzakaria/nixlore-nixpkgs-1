@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocmPackages_6.rocm-bandwidth-test: init at 6.3.3
-Date: Thu, 12 Jun 2025 12:31:22 +0000
-Message-ID: <415742.merged.1749731482@nixpkgs.nixlore.dev>
-In-Reply-To: <415742@nixpkgs.nixlore.dev>
-References: <415742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] grayjay: 7 -> 9
+Date: Thu, 12 Jun 2025 12:33:00 +0000
+Message-ID: <415674.c2966525330@nixpkgs.nixlore.dev>
+In-Reply-To: <415674@nixpkgs.nixlore.dev>
+References: <415674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415742
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415674#issuecomment-2966525330
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a7f530cd8c54c786943f075f8dd0a1b9c557c1d1.
+Old 8 tag removed and recreated to point to a newer commit, which will give a new hash, so PR will need an update.

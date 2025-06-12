@@ -1,21 +1,19 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] open-policy-agent: 1.4.2 -> 1.5.1
-Date: Thu, 12 Jun 2025 07:10:59 +0000
-Message-ID: <415552.c2965394312@nixpkgs.nixlore.dev>
-In-Reply-To: <415552@nixpkgs.nixlore.dev>
-References: <415552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskell.packages.*.ghcWithPackages: Fix on darwin
+Date: Thu, 12 Jun 2025 08:21:08 +0000
+Message-ID: <415434.c2965612361@nixpkgs.nixlore.dev>
+In-Reply-To: <415434@nixpkgs.nixlore.dev>
+References: <415434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415552#issuecomment-2965394312
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415434#issuecomment-2965612361
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Test failed on aarch64-darwin: https://github.com/NixOS/nixpkgs/pull/415552/checks?check_run_id=43804710768
-```
-       > --- FAIL: TestGraphQLParseSchemaAlloc (0.00s)
-       >     --- FAIL: TestGraphQLParseSchemaAlloc/default_schema (0.00s)
-       >         graphql_test.go:906: Parsing schema 'default schema' expected alloc < 1048576, got 18446744073707595320
-```
-Doesn't look like something we are responsible for, might be caused by to much going on on the runner?
+> I confirmed that before #411741, the writers tests were still passing on darwin. Thus, we still have some breakage right now.
+
+That's incorrect. This is a permission problem which seems to only appear in the sandbox. When I checked out that commit before the PR, I fetched the result from cache. When I re-run it, it fails with the same error.
+
+So the writers tests are not a regression, but an existing sandbox-related issue.

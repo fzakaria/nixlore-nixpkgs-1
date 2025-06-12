@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] elmPackages.elm-coverage: drop
-Date: Thu, 12 Jun 2025 10:22:40 +0000
-Message-ID: <415911.c2966042655@nixpkgs.nixlore.dev>
-In-Reply-To: <415911@nixpkgs.nixlore.dev>
-References: <415911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jjui: 0.8.8 -> 0.8.10
+Date: Thu, 12 Jun 2025 10:22:47 +0000
+Message-ID: <416055.merged.1749723767@nixpkgs.nixlore.dev>
+In-Reply-To: <416055@nixpkgs.nixlore.dev>
+References: <416055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415911#issuecomment-2966042655
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416055
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good now, the only question remaining is: Are we OK with dropping `elm-coverage`?
+Merged into master as 1fa05e780bed8a83e0c088e8e4799fc363a2fe64.

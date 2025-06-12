@@ -1,28 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] glitchtip: 4.2.10 -> 5.0.1
-Date: Thu, 12 Jun 2025 15:14:42 +0000
-Message-ID: <409813.rc2143030803@nixpkgs.nixlore.dev>
-In-Reply-To: <409813.rc2141522496@nixpkgs.nixlore.dev>
-References: <409813@nixpkgs.nixlore.dev> <409813.rc2141522496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] devmode: refactor, modernize
+Date: Thu, 12 Jun 2025 15:57:42 +0000
+Message-ID: <409766.c2967398000@nixpkgs.nixlore.dev>
+In-Reply-To: <409766@nixpkgs.nixlore.dev>
+References: <409766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409813#discussion_r2143030803
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409766#issuecomment-2967398000
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/django-postgres-partition/default.nix b/pkgs/development/python-modules/django-postgres-partition/default.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +    pname = "django_postgres_partition";
-> +    hash = "sha256-KUrgnfUXWyRerW4dqtVZO9bu5jHYnHcVOIg97w695RU=";
-> +  };
-> +
-> +  build-system = [ setuptools ];
-> +
-> +  dependencies = [
-> +    django_5_2
-
-A Python environment can only contain a single version of django. Thus `packageOverrides` has to be used.
-I'm fixing this in #416022.
+Hmm. Weird. I am still using `watchexec` to rebuild on change, but for some reason `live-server` doesn't detect the change, although it's supposed to: 
+```ShellSession
+$ live-server --help
+Launch a local network server with live reload feature for static pages
+```

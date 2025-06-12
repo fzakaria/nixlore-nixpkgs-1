@@ -1,22 +1,17 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.uamqp: drop
-Date: Thu, 12 Jun 2025 02:12:55 +0000
-Message-ID: <415985.rc2141438632@nixpkgs.nixlore.dev>
-In-Reply-To: <415985.rc2141412255@nixpkgs.nixlore.dev>
-References: <415985@nixpkgs.nixlore.dev> <415985.rc2141412255@nixpkgs.nixlore.dev>
+Date: Thu, 12 Jun 2025 02:12:57 +0000
+Message-ID: <415985.r2919212707@nixpkgs.nixlore.dev>
+In-Reply-To: <415985@nixpkgs.nixlore.dev>
+References: <415985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415985#discussion_r2141438632
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415985#pullrequestreview-2919212707
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-> @@ -792,6 +792,7 @@ mapAliases ({
->    types-enum34 = throw "types-enum34 is obselete since Python 3.4"; # added 2025-02-15
->    types-paramiko = throw "types-paramiko has been removed because it was unused."; # added 2022-05-30
->    types-typed-ast = throw "types-typed-ast was removed because so was typed-ast"; # added 2025-05-24
-> +  uamqp = throw "'uamqp' has been removed because it is broken and unmaintained."; # added 2025-06-11
+Approved.
 
-Never mind. It is in fact unmaintained and I doubt they would fix any issues.
+Reviewed-by: dotlambda <dotlambda@users.noreply.github.com>

@@ -1,15 +1,20 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixpkgs-vet: lib.fileset.toSource: `root` is a string-like value, but it should be a path instead.
-Date: Thu, 12 Jun 2025 19:05:34 +0000
-Message-ID: <416175.closed.1749755134@nixpkgs.nixlore.dev>
-In-Reply-To: <416175@nixpkgs.nixlore.dev>
-References: <416175@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] ci/nixpkgs-vet.sh: fix passing arguments
+Date: Thu, 12 Jun 2025 19:06:10 +0000
+Message-ID: <416222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/416175
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416222
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Bot-based backport to `release-24.11`, triggered by a label in #416215.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/416222
+base-commit: cea6432dca8602b89f7c09bac2dd74ec510d353a

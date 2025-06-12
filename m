@@ -1,13 +1,13 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "acuteaangle" <acuteaangle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] qr-backup: init at 1.1.4
-Date: Thu, 12 Jun 2025 02:04:58 +0000
-Message-ID: <392426.rc2141396439@nixpkgs.nixlore.dev>
+Date: Thu, 12 Jun 2025 06:09:00 +0000
+Message-ID: <392426.rc2141790316@nixpkgs.nixlore.dev>
 In-Reply-To: <392426.rc2139278468@nixpkgs.nixlore.dev>
 References: <392426@nixpkgs.nixlore.dev> <392426.rc2139278468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392426#discussion_r2141396439
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392426#discussion_r2141790316
+X-GitHub-Login: acuteaangle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,14 @@ Content-Transfer-Encoding: 8bit
 > +    runHook postInstallCheck
 > +  '';
 
-I think you've only tried moving `nativeCheckInputs` to `nativeInstallCheckInputs`, not separating them. Anyway, since you are running check against output binary, it still makes sense to put here.
+> That's python2
 
-> I believe I’ve found the cause:
+Oops
 
-That's python2
+---
+
+I did look into this a little more; the docs seemingly imply `checkPhase` is preferred,
+
+https://github.com/NixOS/nixpkgs/blob/ff07dec4ca7751cb8ffb0483684d67f526fbcea2/doc/languages-frameworks/python.section.md?plain=1#L1244-L1251
+
+However, using `checkPhase` causes `versionCheckHook` to not run. I also tried adding `versionCheckHook` to both `nativeCheckInputs` and `nativeInstallCheckInputs`, but no change.

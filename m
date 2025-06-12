@@ -1,81 +1,126 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "g00g1" <g00g1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] synapse-admin-etkecc: 0.11.1-etke43 -> 0.11.1-etke44
-Date: Thu, 12 Jun 2025 10:26:41 +0000
-Message-ID: <416103.c2966056640@nixpkgs.nixlore.dev>
-In-Reply-To: <416103@nixpkgs.nixlore.dev>
-References: <416103@nixpkgs.nixlore.dev>
+Subject: aioimaplib: fails to build
+Date: Thu, 12 Jun 2025 10:28:31 +0000
+Message-ID: <416108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416103#issuecomment-2966056640
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/416108
+X-GitHub-Login: g00g1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+- Stable (25.05)
 
-Command: `nixpkgs-review pr 416103`
+### Describe the bug
 
-Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/15607863128
+Can't build aioimaplib
 
-Download packages from cache:
+### Steps to reproduce
 
-- `x86_64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-416103-x86_64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/8im2qrxx1rig5nm4s4c51h0cjbvr0vlj-synapse-admin-etkecc-0.11.1-etke44
+I have the following nix package for my script:
+
 ```
-- `aarch64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-416103-aarch64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/shz7xjd63id42sccqp53izcswdq7nw9r-synapse-admin-etkecc-0.11.1-etke44
+{ writeShellScriptBin, python3 }:
+let
+  py = python3.withPackages (ps: [ ps.aioimaplib ps.requests ]);
+in
+writeShellScriptBin "example" ''
+  exec ${py}/bin/python ${./example.py}
+''
 ```
-- `aarch64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-416103-aarch64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/h68z4hfpaiv0y3na9qwnk2wshjnf6r3b-synapse-admin-etkecc-0.11.1-etke44
+
+### Expected behaviour
+
+Build succeed, which was a case for previous stable (24.11)
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+Sourcing python-remove-tests-dir-hook
+Sourcing python-catch-conflicts-hook.sh
+Sourcing python-remove-bin-bytecode-hook.sh
+Sourcing pypa-build-hook
+Using pypaBuildPhase
+Sourcing python-runtime-deps-check-hook
+Using pythonRuntimeDepsCheckHook
+Sourcing pypa-install-hook
+Using pypaInstallPhase
+Sourcing python-imports-check-hook.sh
+Using pythonImportsCheckPhase
+Sourcing python-namespaces-hook
+Sourcing python-catch-conflicts-hook.sh
+Sourcing pytest-check-hook
+Using pytestCheckPhase
+Running phase: unpackPhase
+@nix { "action": "setPhase", "phase": "unpackPhase" }
+unpacking source archive /nix/store/dfv14j1ckjnvpasgdn301j0r4vs7cgxl-source
+source root is source
+setting SOURCE_DATE_EPOCH to timestamp 315619200 of file "source/tox.ini"
+Running phase: patchPhase
+@nix { "action": "setPhase", "phase": "patchPhase" }
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+@nix { "action": "setPhase", "phase": "updateAutotoolsGnuConfigScriptsPhase" }
+Running phase: configurePhase
+@nix { "action": "setPhase", "phase": "configurePhase" }
+no configure script, doing nothing
+Running phase: buildPhase
+@nix { "action": "setPhase", "phase": "buildPhase" }
+Executing pypaBuildPhase
+Creating a wheel...
+pypa build flags: --no-isolation --outdir dist/ --wheel
+* Getting build dependencies for wheel...
+
+Traceback (most recent call last):
+  File "/nix/store/0knxh6v0a78zlgnj1h0rni517cam4azm-python3.12-pyproject-hooks-1.2.0/lib/python3.12/site-packages/pyproject_hooks/_impl.py", line 402, in _call_hook
+    raise BackendUnavailable(
+pyproject_hooks._impl.BackendUnavailable: Cannot import 'setuptools.build_meta'
+
+ERROR Backend 'setuptools.build_meta:__legacy__' is not available.
 ```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.37, NixOS, 24.11 (Vicuna), 24.11.20241201.d44a276`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.10`
+ - channels(root): `""`
+ - nixpkgs: `/nix/store/2nvdp6qb67n4zpg600zh379iv0x720vc-source`
+
+
+### Notify maintainers
+
+
+
 ---
-### `x86_64-linux` (sandbox = true)
 
-  :white_check_mark: 1 package built:
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-- synapse-admin-etkecc
 
----
-### `aarch64-linux` (sandbox = true)
+### I assert that this issue is relevant for Nixpkgs
 
-  :white_check_mark: 1 package built:
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
 
-- synapse-admin-etkecc
+### Is this issue important to you?
 
----
-### `x86_64-darwin` (sandbox = true)
+Add a :+1: [reaction] to [issues you find important].
 
-  :white_check_mark: 1 package built:
-
-- synapse-admin-etkecc
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- synapse-admin-etkecc
+GitHub: https://github.com/NixOS/nixpkgs/issues/416108

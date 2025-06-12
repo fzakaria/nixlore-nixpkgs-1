@@ -1,39 +1,81 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.google-maps-routing: 0.6.15 -> 0.6.16
-Date: Thu, 12 Jun 2025 10:26:38 +0000
-Message-ID: <416107.patch.5e5d627d4350@nixpkgs.nixlore.dev>
-In-Reply-To: <416107@nixpkgs.nixlore.dev>
-References: <416107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] synapse-admin-etkecc: 0.11.1-etke43 -> 0.11.1-etke44
+Date: Thu, 12 Jun 2025 10:26:41 +0000
+Message-ID: <416103.c2966056640@nixpkgs.nixlore.dev>
+In-Reply-To: <416103@nixpkgs.nixlore.dev>
+References: <416103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416107/commits/5e5d627d435085f7482bbbb039dfa9e761a2d9f5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416103#issuecomment-2966056640
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/google-maps-routing/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/google-maps-routing/default.nix b/pkgs/development/python-modules/google-maps-routing/default.nix
-index 96bfbc5fa606..aedf5d723e17 100644
---- a/pkgs/development/python-modules/google-maps-routing/default.nix
-+++ b/pkgs/development/python-modules/google-maps-routing/default.nix
-@@ -15,14 +15,14 @@
- 
- buildPythonPackage rec {
-   pname = "google-maps-routing";
--  version = "0.6.15";
-+  version = "0.6.16";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "googleapis";
-     repo = "google-cloud-python";
-     tag = "google-maps-routing-v${version}";
--    hash = "sha256-5PzidE1CWN+pt7+gcAtbuXyL/pq6cnn0MCRkBfmeUSw=";
-+    hash = "sha256-VYkgkVrUgBiUEFF2J8ZFrh2Sw7h653stYxNcpYfRAj4=";
-   };
- 
-   sourceRoot = "${src.name}/packages/google-maps-routing";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 416103`
+
+Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/15607863128
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-416103-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/8im2qrxx1rig5nm4s4c51h0cjbvr0vlj-synapse-admin-etkecc-0.11.1-etke44
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-416103-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/shz7xjd63id42sccqp53izcswdq7nw9r-synapse-admin-etkecc-0.11.1-etke44
+```
+- `aarch64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-416103-aarch64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/h68z4hfpaiv0y3na9qwnk2wshjnf6r3b-synapse-admin-etkecc-0.11.1-etke44
+```
+---
+### `x86_64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- synapse-admin-etkecc
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- synapse-admin-etkecc
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- synapse-admin-etkecc
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- synapse-admin-etkecc

@@ -1,36 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.digitalocean: 2.54.0 -> 2.55.0
-Date: Thu, 12 Jun 2025 03:01:49 +0000
-Message-ID: <416024.patch.37db951fbca0@nixpkgs.nixlore.dev>
-In-Reply-To: <416024@nixpkgs.nixlore.dev>
-References: <416024@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.05] linuxPackages.rtl8852bu: unstable-2024-05-25 -> unstable-2025-05-18; unbreak
+Date: Thu, 12 Jun 2025 03:01:50 +0000
+Message-ID: <416025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416024/commits/37db951fbca051c6b483efdeb0ab1859f82a7047
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416025
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #410551.
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index b2b1110f2867..a7955d8500e8 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -363,11 +363,11 @@
-     "vendorHash": "sha256-quoFrJbB1vjz+MdV+jnr7FPACHuUe5Gx9POLubD2IaM="
-   },
-   "digitalocean": {
--    "hash": "sha256-tj59LvvxDDxfmYfF9rN17KII6QZZOu4ymY7u8XtpSUs=",
-+    "hash": "sha256-uAke0Zds4MERYXz+Ie0pefoVY9HDQ1ewOAU/As03V6g=",
-     "homepage": "https://registry.terraform.io/providers/digitalocean/digitalocean",
-     "owner": "digitalocean",
-     "repo": "terraform-provider-digitalocean",
--    "rev": "v2.54.0",
-+    "rev": "v2.55.0",
-     "spdx": "MPL-2.0",
-     "vendorHash": null
-   },
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/416025
+base-commit: 0ff66c8d01556a8187dd48b8a3c5dfa122de8d71

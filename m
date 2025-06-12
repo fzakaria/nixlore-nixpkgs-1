@@ -1,29 +1,17 @@
-From: "baileylu121" <baileylu121@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lazynpm: init at 0.1.4
-Date: Thu, 12 Jun 2025 23:04:48 +0000
-Message-ID: <416160.rc2143792880@nixpkgs.nixlore.dev>
-In-Reply-To: <416160.patch.ec274619509d@nixpkgs.nixlore.dev>
-References: <416160@nixpkgs.nixlore.dev> <416160.patch.ec274619509d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.smolagents: 1.17.0 -> 1.18.0
+Date: Thu, 12 Jun 2025 23:05:35 +0000
+Message-ID: <416267.c2968394165@nixpkgs.nixlore.dev>
+In-Reply-To: <416267@nixpkgs.nixlore.dev>
+References: <416267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416160#discussion_r2143792880
-X-GitHub-Login: baileylu121
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416267#issuecomment-2968394165
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/la/lazynpm/package.nix b/pkgs/by-name/la/lazynpm/package.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +
-> +  vendorHash = null;
-> +
-> +  ldflags = [
-> +    "-s"
-> +    "-w"
-> +    "-X=main.version=${version}"
-> +    "-X=main.commit=${src.rev}"
+> ce/smolagents/blob/965c705413277e48e7e8962111a6330b05cc34ad/py
 
-```suggestion
-    "-X=main.commit=${finalAttrs.src.rev}"
-```
+Good catch. Fixed.

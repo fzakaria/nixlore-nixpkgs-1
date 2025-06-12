@@ -1,15 +1,22 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "jezcope" <jezcope@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.timescaledb_toolkit: run post-install script
-Date: Thu, 12 Jun 2025 10:20:45 +0000
-Message-ID: <413622.c2966034814@nixpkgs.nixlore.dev>
-In-Reply-To: <413622@nixpkgs.nixlore.dev>
-References: <413622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bagr: init at 0.3.0
+Date: Thu, 12 Jun 2025 10:54:10 +0000
+Message-ID: <414033.rc2142349194@nixpkgs.nixlore.dev>
+In-Reply-To: <414033.rc2127960817@nixpkgs.nixlore.dev>
+References: <414033@nixpkgs.nixlore.dev> <414033.rc2127960817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413622#issuecomment-2966034814
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414033#discussion_r2142349194
+X-GitHub-Login: jezcope
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems like loading this as shared_preload has been introduced in #186276, but I can't find any discussion about that. Probably wasn't needed from the start, so I'd say we just remove that. We still do `CREATE EXTENSION timescaledb_toolkit` which should be enough. I don't think the timescaledb_toolkit extension is actually one that needs to be preloaded.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -11567,6 +11567,13 @@
+>      githubId = 110620;
+>      name = "Jevin Maltais";
+>    };
+> +  jezcope = {
+
+Done, thanks!

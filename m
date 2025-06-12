@@ -1,15 +1,20 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "micartey" <micartey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qr-backup: init at 1.1.4
-Date: Thu, 12 Jun 2025 08:56:12 +0000
-Message-ID: <392426.merged.1749718572@nixpkgs.nixlore.dev>
-In-Reply-To: <392426@nixpkgs.nixlore.dev>
-References: <392426@nixpkgs.nixlore.dev>
+Subject: Re: KiCad: Segmentation fault
+Date: Thu, 12 Jun 2025 10:34:10 +0000
+Message-ID: <392387.c2966078977@nixpkgs.nixlore.dev>
+In-Reply-To: <392387@nixpkgs.nixlore.dev>
+References: <392387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392426
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/392387#issuecomment-2966078977
+X-GitHub-Login: micartey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3659054dc8e17951eac7e64a880f319858e28a4d.
+I normally agree, but this is graphics stuff. It is not due to some wrong handling inside the application...
+
+This might be related:
+- https://gitlab.com/kicad/code/kicad/-/issues/?sort=created_date&state=closed&search=glx&first_page_size=20&show=eyJpaWQiOiIyMDc5OCIsImZ1bGxfcGF0aCI6ImtpY2FkL2NvZGUva2ljYWQiLCJpZCI6MTY2NTY0MDkzfQ%3D%3D
+
+And whatever issues I found, kicad basically says "report that to NVIDIA".

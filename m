@@ -1,38 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clazy: 1.14 -> 1.15
-Date: Thu, 12 Jun 2025 23:52:52 +0000
-Message-ID: <416296.patch.092bbe66311b@nixpkgs.nixlore.dev>
-In-Reply-To: <416296@nixpkgs.nixlore.dev>
-References: <416296@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] wdt: 1.27.1612021-unstable-2024-12-06 -> 1.27.1612021-unstable-2025-06-05
+Date: Thu, 12 Jun 2025 23:53:25 +0000
+Message-ID: <416297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416296/commits/092bbe66311bb94574c38506ca964c4b28280205
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416297
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/analysis/clazy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Backport of #416221 to `release-25.05`. Fixes Hydra build.
 
-diff --git a/pkgs/development/tools/analysis/clazy/default.nix b/pkgs/development/tools/analysis/clazy/default.nix
-index cf1997015ec4..5033f56d18f1 100644
---- a/pkgs/development/tools/analysis/clazy/default.nix
-+++ b/pkgs/development/tools/analysis/clazy/default.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "clazy";
--  version = "1.14";
-+  version = "1.15";
- 
-   src = fetchFromGitHub {
-     owner = "KDE";
-     repo = "clazy";
-     tag = finalAttrs.version;
--    hash = "sha256-t1j/MrKD8ocmhbFtWz6BJUbPSCSWjlRmuYnsPhHWgAM=";
-+    hash = "sha256-i/tqH2RHU+LwvMFI8ft92j0i04mQxLVIyrGXlqzMGWs=";
-   };
- 
-   buildInputs = [
+- [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+    * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/416297
+base-commit: dd55ed9193a1452dfdd6bb44c7b89b71436fd46f

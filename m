@@ -1,40 +1,15 @@
-From: "Gliczy" <129636582+Gliczy@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] komikku: 1.77.0 -> 1.79.1
-Date: Thu, 12 Jun 2025 21:52:12 +0000
-Message-ID: <416266.patch.faf06d7ae4c5@nixpkgs.nixlore.dev>
-In-Reply-To: <416266@nixpkgs.nixlore.dev>
-References: <416266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pytouchline-extended: 0.4.5 -> 0.4.6
+Date: Thu, 12 Jun 2025 21:52:41 +0000
+Message-ID: <416263.merged.1749765161@nixpkgs.nixlore.dev>
+In-Reply-To: <416263@nixpkgs.nixlore.dev>
+References: <416263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416266/commits/faf06d7ae4c5656b20adbb373b83109239b4ce0d
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416263
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ko/komikku/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ko/komikku/package.nix b/pkgs/by-name/ko/komikku/package.nix
-index 02f7d84fb77a..ce07ac8efaf5 100644
---- a/pkgs/by-name/ko/komikku/package.nix
-+++ b/pkgs/by-name/ko/komikku/package.nix
-@@ -23,7 +23,7 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "komikku";
--  version = "1.77.0";
-+  version = "1.79.1";
-   pyproject = false;
- 
-   src = fetchFromGitea {
-@@ -31,7 +31,7 @@ python3.pkgs.buildPythonApplication rec {
-     owner = "valos";
-     repo = "Komikku";
-     tag = "v${version}";
--    hash = "sha256-UTAK8gzgOEuYw1S4htoInr8pCkx5s+/cblOfk/F6a4M=";
-+    hash = "sha256-e3PRnltdYmHwGjjLgQfKXr+A+7spcRj4TzKIdNoMudM=";
-   };
- 
-   nativeBuildInputs = [
+Merged into master as 0b6111c73e840c6172abf35023315593c780b5aa.

@@ -1,38 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "justinas" <justinas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] git-town: 21.0.0 -> 21.1.0
-Date: Thu, 12 Jun 2025 15:55:51 +0000
-Message-ID: <416180.patch.bf20087fe214@nixpkgs.nixlore.dev>
-In-Reply-To: <416180@nixpkgs.nixlore.dev>
-References: <416180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [24.11] teleport: mark as insecure
+Date: Thu, 12 Jun 2025 15:57:38 +0000
+Message-ID: <416179.r2921790899@nixpkgs.nixlore.dev>
+In-Reply-To: <416179@nixpkgs.nixlore.dev>
+References: <416179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416180/commits/bf20087fe21477f87c7ab16db4f5bb4c871bcadd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416179#pullrequestreview-2921790899
+X-GitHub-Login: justinas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/git-town/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/gi/git-town/package.nix b/pkgs/by-name/gi/git-town/package.nix
-index 5eca702dc9d6..f0a810a1d75c 100644
---- a/pkgs/by-name/gi/git-town/package.nix
-+++ b/pkgs/by-name/gi/git-town/package.nix
-@@ -13,13 +13,13 @@
- 
- buildGoModule rec {
-   pname = "git-town";
--  version = "21.0.0";
-+  version = "21.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "git-town";
-     repo = "git-town";
-     tag = "v${version}";
--    hash = "sha256-Wnp3qkF7e358uGftBy5vi3GandyZsAyxESvgUFB7mmM=";
-+    hash = "sha256-T+5qZBziXiCeCJJaW/EcbgnRLv+AUKDD4ODKbJKvbjY=";
-   };
- 
-   vendorHash = null;
+Approving this more or less. However, if the result is teleport missing important security fixes, should we mark it as insecure rather than broken? Perhaps with an explanatory comment that versions including the fixes can not be compiled with Go toolchains available in the 24.11 branch.
+
+Reviewed-by: justinas <justinas@users.noreply.github.com>

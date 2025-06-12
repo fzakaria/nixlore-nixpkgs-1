@@ -1,17 +1,15 @@
-From: "oddlama" <oddlama@users.noreply.github.com>
+From: "bmrips" <bmrips@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/headscale: Add extraSettings option
-Date: Thu, 12 Jun 2025 18:38:44 +0000
-Message-ID: <393096.c2967823936@nixpkgs.nixlore.dev>
-In-Reply-To: <393096@nixpkgs.nixlore.dev>
-References: <393096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clean: init at 3.1
+Date: Thu, 12 Jun 2025 19:27:11 +0000
+Message-ID: <393363.c2967918626@nixpkgs.nixlore.dev>
+In-Reply-To: <393363@nixpkgs.nixlore.dev>
+References: <393363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393096#issuecomment-2967823936
-X-GitHub-Login: oddlama
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393363#issuecomment-2967918626
+X-GitHub-Login: bmrips
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Adding unnamed values to the `settings` option might work. What does not work is adding something to an existing sub option like `settings.dns` that fails. Resulting in us being unable to specify the nameservers and other dns stuff. This will be the case with other defined sub options as well.
-
-Can you give a specific example of what is not working? As far as I can tell everything is properly exposed as a freeform settings option, so you should be able to add additional yaml at any level
+I just rebased onto nixos-unstable because the clean package had been removed meanwhile, resulting in merge conflicts.

@@ -1,15 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ci/treefmt: add yamlfmt
-Date: Thu, 12 Jun 2025 12:26:29 +0000
-Message-ID: <416115.c2966499819@nixpkgs.nixlore.dev>
-In-Reply-To: <416115@nixpkgs.nixlore.dev>
-References: <416115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.yaml: build executables
+Date: Thu, 12 Jun 2025 12:26:56 +0000
+Message-ID: <416121.closed.1749731216@nixpkgs.nixlore.dev>
+In-Reply-To: <416121@nixpkgs.nixlore.dev>
+References: <416121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416115#issuecomment-2966499819
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416121
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm recusing myself from this review because it involves [thinking about the format of YAML](https://ruudvanasseldonk.com/2023/01/11/the-yaml-document-from-hell).
+Closed without merging.

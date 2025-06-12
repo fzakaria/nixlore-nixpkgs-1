@@ -1,21 +1,83 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jjui: 0.8.8 -> 0.8.10
-Date: Thu, 12 Jun 2025 10:21:45 +0000
-Message-ID: <416055.c2966038807@nixpkgs.nixlore.dev>
-In-Reply-To: <416055@nixpkgs.nixlore.dev>
-References: <416055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] elmPackages.elm-coverage: drop
+Date: Thu, 12 Jun 2025 10:22:07 +0000
+Message-ID: <415911.c2966040256@nixpkgs.nixlore.dev>
+In-Reply-To: <415911@nixpkgs.nixlore.dev>
+References: <415911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416055#issuecomment-2966038807
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415911#issuecomment-2966040256
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-still missing the version number but the problem predates PR
-```
-/home/teto/.cache/nixpkgs-review/pr-416055/results/jjui-x86_64-linux/bin/jjui  --version
-(devel)
-```
+## `nixpkgs-review` result
 
-It's a nice release, let's get that in. Tested and it works
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 415911`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- elmPackages.create-elm-app
+- elmPackages.elm-doc-preview
+- elmPackages.elm-git-install
+- elmPackages.elm-graphql
+- elmPackages.elm-language-server
+- elmPackages.elm-optimize-level-2
+- elmPackages.elm-pages
+- elmPackages.elm-spa
+- elmPackages.elm-upgrade
+- elmPackages.elm-verify-examples
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- elmPackages.create-elm-app
+- elmPackages.elm-doc-preview
+- elmPackages.elm-git-install
+- elmPackages.elm-graphql
+- elmPackages.elm-language-server
+- elmPackages.elm-optimize-level-2
+- elmPackages.elm-pages
+- elmPackages.elm-spa
+- elmPackages.elm-upgrade
+- elmPackages.elm-verify-examples
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 10 packages built:
+
+- elmPackages.create-elm-app
+- elmPackages.elm-doc-preview
+- elmPackages.elm-git-install
+- elmPackages.elm-graphql
+- elmPackages.elm-language-server
+- elmPackages.elm-optimize-level-2
+- elmPackages.elm-pages
+- elmPackages.elm-spa
+- elmPackages.elm-upgrade
+- elmPackages.elm-verify-examples
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 10 packages built:
+
+- elmPackages.create-elm-app
+- elmPackages.elm-doc-preview
+- elmPackages.elm-git-install
+- elmPackages.elm-graphql
+- elmPackages.elm-language-server
+- elmPackages.elm-optimize-level-2
+- elmPackages.elm-pages
+- elmPackages.elm-spa
+- elmPackages.elm-upgrade
+- elmPackages.elm-verify-examples

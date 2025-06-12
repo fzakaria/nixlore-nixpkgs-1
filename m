@@ -1,15 +1,19 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pantheon.xdg-desktop-portal-pantheon: 8.0.1 -> 8.0.2
-Date: Thu, 12 Jun 2025 15:47:42 +0000
-Message-ID: <415856.merged.1749743262@nixpkgs.nixlore.dev>
-In-Reply-To: <415856@nixpkgs.nixlore.dev>
-References: <415856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chrony: 4.6.1 -> 4.7
+Date: Thu, 12 Jun 2025 15:53:38 +0000
+Message-ID: <416005.c2967386181@nixpkgs.nixlore.dev>
+In-Reply-To: <416005@nixpkgs.nixlore.dev>
+References: <416005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415856
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416005#issuecomment-2967386181
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b8ca0f7155c362729cad2837b085e3d04aba1027.
+will note that our module can be updated to benefit from new features in this release:
+
+https://github.com/mlichvar/chrony/blob/1bcbea9bd2601fd25ea3dff311f7f258bce76f95/NEWS#L10
+
+> Add support for systemd Type=notify service

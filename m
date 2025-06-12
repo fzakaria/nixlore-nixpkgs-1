@@ -1,15 +1,27 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] SDL2: point alias to sdl2-compat
-Date: Tue, 10 Jun 2025 21:32:55 +0000
-Message-ID: <393386.c2960634185@nixpkgs.nixlore.dev>
-In-Reply-To: <393386@nixpkgs.nixlore.dev>
-References: <393386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/22] python313Packages.atopile: 0.2.69 -> 0.11.2
+Date: Thu, 12 Jun 2025 01:55:18 +0000
+Message-ID: <393261.rc2141369270@nixpkgs.nixlore.dev>
+In-Reply-To: <393261.rc2117148831@nixpkgs.nixlore.dev>
+References: <393261@nixpkgs.nixlore.dev> <393261.rc2117148831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393386#issuecomment-2960634185
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393261#discussion_r2141369270
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hm, backtrace makes no sense, the context is too large to be a usable reproduction, but the crash frequency change seems to be there…
+> diff --git a/pkgs/development/python-modules/atopile-easyeda2ato/default.nix b/pkgs/development/python-modules/atopile-easyeda2ato/default.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "atopile-easyeda2ato";
+> +  version = "0.9.5";
+> +  pyproject = true;
+> +
+> +  # repo version does not match
+
+Well honestly no clue why i added that comment, very probably outdated

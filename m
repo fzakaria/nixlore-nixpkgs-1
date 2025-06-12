@@ -1,15 +1,15 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] z3: build with cmake, 4.15.0 -> 4.15.1
-Date: Thu, 12 Jun 2025 20:33:49 +0000
-Message-ID: <415966.c2968086580@nixpkgs.nixlore.dev>
-In-Reply-To: <415966@nixpkgs.nixlore.dev>
-References: <415966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant: reset permissions when copying default blueprints
+Date: Thu, 12 Jun 2025 20:36:19 +0000
+Message-ID: <416034.merged.1749760579@nixpkgs.nixlore.dev>
+In-Reply-To: <416034@nixpkgs.nixlore.dev>
+References: <416034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415966#issuecomment-2968086580
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416034
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What are the fails? I'd expect OOM?
+Merged into master as 0c190d08d425febd0f21ee0dc71d4fd994521595.

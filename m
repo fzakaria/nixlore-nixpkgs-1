@@ -1,12 +1,12 @@
 From: =?utf-8?b?4py/IGNvcmV5ICh0aGV5L3RoZW0p?= <c@rey.foo>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/authelia: add `notifierSmtpTlsCertificateChainFile`
-Date: Thu, 12 Jun 2025 20:21:24 +0000
-Message-ID: <416242.patch.446d6af476fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/authelia: add `notifierSmtpTlsPrivateKeyFile`
+Date: Thu, 12 Jun 2025 20:21:25 +0000
+Message-ID: <416242.patch.836ee826a25f@nixpkgs.nixlore.dev>
 In-Reply-To: <416242@nixpkgs.nixlore.dev>
 References: <416242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416242/commits/446d6af476fe3f7b892652f16a8da1d71b50efac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416242/commits/836ee826a25f9c20e6bffd169736d6daa14b8458
 X-GitHub-Login: stackptr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,34 +14,33 @@ Content-Transfer-Encoding: 8bit
 
 This environment variable is referenced here: https://www.authelia.com/configuration/methods/secrets/
 ---
- nixos/modules/services/security/authelia.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ nixos/modules/services/security/authelia.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
 diff --git a/nixos/modules/services/security/authelia.nix b/nixos/modules/services/security/authelia.nix
-index e755159285bb..f6f404bd456f 100644
+index f6f404bd456f..321c1f60240c 100644
 --- a/nixos/modules/services/security/authelia.nix
 +++ b/nixos/modules/services/security/authelia.nix
-@@ -82,6 +82,14 @@ let
+@@ -90,6 +90,14 @@ let
                  '';
                };
  
-+              notifierSmtpTlsCertificateChainFile = mkOption {
++              notifierSmtpTlsPrivateKeyFile = mkOption {
 +                type = types.nullOr types.path;
 +                default = null;
 +                description = ''
-+                  Path to your certificate chain file used for TLS connection verification with the SMTP server.
++                  Path to your private key file used for TLS connection verification with the SMTP server.
 +                '';
 +              };
 +
                oidcIssuerPrivateKeyFile = mkOption {
                  type = types.nullOr types.path;
                  default = null;
-@@ -381,6 +389,8 @@ in
-               AUTHELIA_SESSION_SECRET_FILE = instance.secrets.sessionSecretFile;
-               AUTHELIA_IDENTITY_PROVIDERS_OIDC_HMAC_SECRET_FILE = instance.secrets.oidcHmacSecretFile;
+@@ -391,6 +399,7 @@ in
                AUTHELIA_NOTIFIER_SMTP_PASSWORD_FILE = instance.secrets.notifierSmtpPasswordFile;
-+              AUTHELIA_NOTIFIER_SMTP_TLS_CERTIFICATE_CHAIN_FILE =
-+                instance.secrets.notifierSmtpTlsCertificateChainFile;
+               AUTHELIA_NOTIFIER_SMTP_TLS_CERTIFICATE_CHAIN_FILE =
+                 instance.secrets.notifierSmtpTlsCertificateChainFile;
++              AUTHELIA_NOTIFIER_SMTP_TLS_PRIVATE_KEY_FILE = instance.secrets.notifierSmtpTlsPrivateKeyFile;
              })
              // instance.environmentVariables;
  

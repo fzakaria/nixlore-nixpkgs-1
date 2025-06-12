@@ -1,37 +1,54 @@
 From: =?utf-8?q?Marcel_M=C3=BCller?= <neikos@neikos.email>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] bikeshed: Add matthiasbeyer as maintainer
-Date: Thu, 12 Jun 2025 07:40:16 +0000
-Message-ID: <416063.patch.c7d59fc1c25e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] bikeshed: 5.1.2 -> 5.2.0
+Date: Thu, 12 Jun 2025 07:40:17 +0000
+Message-ID: <416063.patch.668cd63c855b@nixpkgs.nixlore.dev>
 In-Reply-To: <416063@nixpkgs.nixlore.dev>
 References: <416063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416063/commits/c7d59fc1c25e3dee23cdcbe0a61d7f7477f70f21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416063/commits/668cd63c855b2843c98e5ad0336aa9f98326d53e
 X-GitHub-Login: TheNeikos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was done upon their request
-
-Suggested-by: Matthias Beyer <mail@beyermatthias.de>
 Signed-off-by: Marcel Müller <neikos@neikos.email>
 ---
- pkgs/applications/misc/bikeshed/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/applications/misc/bikeshed/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/misc/bikeshed/default.nix b/pkgs/applications/misc/bikeshed/default.nix
-index f1fef08b3175..9514ee112bdf 100644
+index 9514ee112bdf..f73b02f01968 100644
 --- a/pkgs/applications/misc/bikeshed/default.nix
 +++ b/pkgs/applications/misc/bikeshed/default.nix
-@@ -102,6 +102,9 @@ buildPythonApplication rec {
-     '';
-     homepage = "https://tabatkins.github.io/bikeshed/";
-     license = licenses.cc0;
--    maintainers = with lib.maintainers; [ hemera ];
-+    maintainers = with lib.maintainers; [
-+      matthiasbeyer
-+      hemera
-+    ];
+@@ -10,6 +10,7 @@
+   alive-progress,
+   async-timeout,
+   attrs,
++  cddlparser,
+   certifi,
+   charset-normalizer,
+   cssselect,
+@@ -38,12 +39,12 @@
+ 
+ buildPythonApplication rec {
+   pname = "bikeshed";
+-  version = "5.1.2";
++  version = "5.2.0";
+   pyproject = true;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-QIADVcxgJreH2pvXRVIBE5p6nEEYZtTiSo00RrpFT+E=";
++    hash = "sha256-HUPkLEpwLRnrffUMN62WPqsZX2UsGqPfjEa91UMbUMM=";
    };
- }
+ 
+   build-system = [ setuptools ];
+@@ -58,6 +59,7 @@ buildPythonApplication rec {
+     alive-progress
+     async-timeout
+     attrs
++    cddlparser
+     certifi
+     charset-normalizer
+     cssselect

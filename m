@@ -1,27 +1,15 @@
-From: "rissson" <rissson@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] python3Packages.django_5: 5.1 -> 5.2
-Date: Thu, 12 Jun 2025 07:59:54 +0000
-Message-ID: <416022.rc2141995196@nixpkgs.nixlore.dev>
-In-Reply-To: <416022.patch.2f3a937a2e41@nixpkgs.nixlore.dev>
-References: <416022@nixpkgs.nixlore.dev> <416022.patch.2f3a937a2e41@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] saunafs: 4.8.1 -> 4.11.0
+Date: Thu, 12 Jun 2025 08:02:01 +0000
+Message-ID: <415894.merged.1749715321@nixpkgs.nixlore.dev>
+In-Reply-To: <415894@nixpkgs.nixlore.dev>
+References: <415894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416022#discussion_r2141995196
-X-GitHub-Login: rissson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415894
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/au/authentik/package.nix b/pkgs/by-name/au/authentik/package.nix
-> @@ -161,16 +161,6 @@ let
-> [...]
-> -        version = "3.7.0-unstable-2025-03-14";
-> -        src = fetchFromGitHub {
-> -          owner = "rissson";
-> -          repo = "django-tenants";
-> -          rev = "156e53a6f5902d74b73dd9d0192fffaa2587a740";
-> -          hash = "sha256-xmhfPgCmcFr5axVV65fCq/AcV8ApRVvFVEpq3cQSVqo=";
-> -        };
-> -      };
-
-I'm pretty sure that this will break authentik too, since afaict django-tenants is still on 3.7, but we'd need at least 3.8 for authentik.
+Merged into release-25.05 as c293e252236d25290b66b548ec508720db05d2e0.

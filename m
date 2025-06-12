@@ -1,27 +1,15 @@
-From: "vaavaav" <vaavaav@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] autenticacao-gov-pt-bin: init at 13.3.3
-Date: Thu, 12 Jun 2025 13:27:25 +0000
-Message-ID: <414318.rc2142740403@nixpkgs.nixlore.dev>
-In-Reply-To: <414318.patch.b116a64056a1@nixpkgs.nixlore.dev>
-References: <414318@nixpkgs.nixlore.dev> <414318.patch.b116a64056a1@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_yafc-ce_2.11.1_=E2=86=92_2.13.0?=
+Date: Thu, 12 Jun 2025 13:48:49 +0000
+Message-ID: <414341.closed.1749736129@nixpkgs.nixlore.dev>
+In-Reply-To: <414341@nixpkgs.nixlore.dev>
+References: <414341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414318#discussion_r2142740403
-X-GitHub-Login: vaavaav
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/414341
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/au/autenticacao-gov-pt-bin/package.nix b/pkgs/by-name/au/autenticacao-gov-pt-bin/package.nix
-> @@ -0,0 +1,141 @@
-> [...]
-> +
-> +let
-> +  xercesc_3_2 = stdenv.mkDerivation rec {
-> +    pname = "xerces-c";
-> +    version = "3.2.3";
-> +
-> +    src = fetchurl {
-> +      url = "mirror://apache/xerces/c/3/sources/${pname}-${version}.tar.gz";
-
-I can change it, but I don't see the problem in doing this way. The [official xercesc package](https://github.com/NixOS/nixpkgs/blob/nixos-25.05/pkgs/by-name/xe/xercesc/package.nix#L34) does it this way...
+Closed.

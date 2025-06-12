@@ -1,8 +1,8 @@
 From: "Airradda" <Airradda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] grayjay: 7 -> 9
-Date: Thu, 12 Jun 2025 18:43:17 +0000
-Message-ID: <415674.closed.1749753797@nixpkgs.nixlore.dev>
+Date: Thu, 12 Jun 2025 18:44:27 +0000
+Message-ID: <415674.reopened.1749753867@nixpkgs.nixlore.dev>
 In-Reply-To: <415674@nixpkgs.nixlore.dev>
 References: <415674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

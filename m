@@ -1,15 +1,22 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nanovna-saver: 0.6.8 -> 0.7.3
-Date: Thu, 12 Jun 2025 13:33:13 +0000
-Message-ID: <415518.merged.1749735193@nixpkgs.nixlore.dev>
-In-Reply-To: <415518@nixpkgs.nixlore.dev>
-References: <415518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spacebar: refactor package definitions
+Date: Thu, 12 Jun 2025 14:41:36 +0000
+Message-ID: <415363.rc2142958928@nixpkgs.nixlore.dev>
+In-Reply-To: <415363.patch.f9367aa88d89@nixpkgs.nixlore.dev>
+References: <415363@nixpkgs.nixlore.dev> <415363.patch.f9367aa88d89@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415518
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415363#discussion_r2142958928
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 22e95fb3a1a0e1533fd5e4e22002f843f79249db.
+> diff --git a/pkgs/by-name/sp/spacebar/package.nix b/pkgs/by-name/sp/spacebar/package.nix
+> @@ -3,16 +3,17 @@
+>    stdenv,
+>    fetchFromGitHub,
+>    apple-sdk_12,
+> +  installShellFiles,
+
+unused

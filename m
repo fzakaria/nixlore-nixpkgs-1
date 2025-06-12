@@ -1,23 +1,27 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/README.md: require to specify the purpose of the patch
-Date: Thu, 12 Jun 2025 15:49:09 +0000
-Message-ID: <416157.rc2143109131@nixpkgs.nixlore.dev>
-In-Reply-To: <416157.patch.5c50f0987172@nixpkgs.nixlore.dev>
-References: <416157@nixpkgs.nixlore.dev> <416157.patch.5c50f0987172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stopmotion: 0.8.7 -> 0.9.0
+Date: Thu, 12 Jun 2025 15:50:44 +0000
+Message-ID: <416171.c2967375757@nixpkgs.nixlore.dev>
+In-Reply-To: <416171@nixpkgs.nixlore.dev>
+References: <416171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416157#discussion_r2143109131
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416171#issuecomment-2967375757
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/README.md b/pkgs/README.md
-> @@ -521,6 +521,9 @@ When using the `patches` parameter to `mkDerivation`, make sure the patch name c
->  >
->  > See [Versioning](#versioning) for details on package versioning.
->  
-> +No matter which method you take to include the patch, you _must_ state the purpose of the patch clearly, either by adding a comment above it, or by setting the filename of the patch.
-> +A good explanation _should_ at least include "what did it fix" and "how did it fix", for example "fix gcc14 build by adding missing includes". However, if the fix is directly reflected in the code and requires no further explanation, the "how" part _shall_ be omitted.
+## `nixpkgs-review` result
 
-the last sentences kinda contradicts the previous two, tldr: "please explain except when it is self-explanatory". I would remove it or rephrase the previous one to make the "how" optional
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 416171`
+Commit: `4cc07ec76f05b7134eb9f0808e6382706b476e59`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- stopmotion

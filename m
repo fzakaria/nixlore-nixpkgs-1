@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "JohnTitor" <JohnTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flclash: 0.8.84 -> 0.8.85
-Date: Thu, 12 Jun 2025 13:00:54 +0000
-Message-ID: <414814.merged.1749733254@nixpkgs.nixlore.dev>
-In-Reply-To: <414814@nixpkgs.nixlore.dev>
-References: <414814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust-bindgen-unwrapped: 0.71.1 -> 0.72.0
+Date: Thu, 12 Jun 2025 13:02:48 +0000
+Message-ID: <415017.r2921056742@nixpkgs.nixlore.dev>
+In-Reply-To: <415017@nixpkgs.nixlore.dev>
+References: <415017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414814
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415017#pullrequestreview-2921056742
+X-GitHub-Login: JohnTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b109185a8550025c6cf57b9636cbb1df9e203059.
+Approved.
+
+Reviewed-by: JohnTitor <JohnTitor@users.noreply.github.com>

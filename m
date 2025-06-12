@@ -1,44 +1,20 @@
-From: "Moraxyc" <i@qaq.li>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fcitx5-rime: ensure 'default.yaml' exists to prevent startup issues
-Date: Thu, 12 Jun 2025 10:24:32 +0000
-Message-ID: <416105.patch.4b2b576b0efd@nixpkgs.nixlore.dev>
-In-Reply-To: <416105@nixpkgs.nixlore.dev>
-References: <416105@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] [Backport release-25.05] nixosTests.{lomiri-camera-app,morph-browser,teleports}: Fix OCR
+Date: Thu, 12 Jun 2025 10:26:10 +0000
+Message-ID: <416106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416105/commits/4b2b576b0efd28e9f8535119760cbd8dc9bac5bd
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416106
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some Rime schemas, such as `rime-wanxiang`, avoid conflicts with `rime-data` by renaming
-their own `default.yaml` to a different name (e.g., `*_suggestion.yaml`) during packaging.
-This enables users to selectively import them via patches.
+Bot-based backport to `release-25.05`, triggered by a label in #407601.
 
-However, if a user installs only this package without `rime-data`, Rime fails to start
-because `default.yaml` is missing.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-To prevent this issue, we ensure `default.yaml` is present in `postBuild` of `symlinkJoin`.
 ---
- pkgs/tools/inputmethods/fcitx5/fcitx5-rime.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/tools/inputmethods/fcitx5/fcitx5-rime.nix b/pkgs/tools/inputmethods/fcitx5/fcitx5-rime.nix
-index d6c7eda599a4..323cf54a0ff4 100644
---- a/pkgs/tools/inputmethods/fcitx5/fcitx5-rime.nix
-+++ b/pkgs/tools/inputmethods/fcitx5/fcitx5-rime.nix
-@@ -43,7 +43,12 @@ stdenv.mkDerivation rec {
-   rimeDataDrv = symlinkJoin {
-     name = "fcitx5-rime-data";
-     paths = rimeDataPkgs;
--    postBuild = "mkdir -p $out/share/rime-data";
-+    postBuild = ''
-+      mkdir -p $out/share/rime-data
-+
-+      # Ensure default.yaml exists
-+      [ -e "$out/share/rime-data/default.yaml" ] || touch "$out/share/rime-data/default.yaml"
-+    '';
-   };
- 
-   postInstall = ''
+GitHub: https://github.com/NixOS/nixpkgs/pull/416106
+base-commit: a31e0bd87fdf782f68011eea96199874c1a8316b

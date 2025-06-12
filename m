@@ -1,15 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-nextest: 0.9.97 -> 0.9.98
-Date: Thu, 12 Jun 2025 05:50:36 +0000
-Message-ID: <416043.c2965206368@nixpkgs.nixlore.dev>
-In-Reply-To: <416043@nixpkgs.nixlore.dev>
-References: <416043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-deny: 0.18.2 -> 0.18.3
+Date: Thu, 12 Jun 2025 05:50:38 +0000
+Message-ID: <415899.merged.1749707438@nixpkgs.nixlore.dev>
+In-Reply-To: <415899@nixpkgs.nixlore.dev>
+References: <415899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416043#issuecomment-2965206368
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415899
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 86708f18282a90a24fb0f1e4e0ff6cc2c2e73c5b.

@@ -1,32 +1,15 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "bugsbugsbux" <bugsbugsbux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mbzero: init at 0.4
-Date: Thu, 12 Jun 2025 10:58:53 +0000
-Message-ID: <365120.rc2142358460@nixpkgs.nixlore.dev>
-In-Reply-To: <365120.rc2141320355@nixpkgs.nixlore.dev>
-References: <365120@nixpkgs.nixlore.dev> <365120.rc2141320355@nixpkgs.nixlore.dev>
+Subject: Re: Package request: hp-uld
+Date: Thu, 12 Jun 2025 20:23:17 +0000
+Message-ID: <365243.c2968061987@nixpkgs.nixlore.dev>
+In-Reply-To: <365243@nixpkgs.nixlore.dev>
+References: <365243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365120#discussion_r2142358460
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/365243#issuecomment-2968061987
+X-GitHub-Login: bugsbugsbux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mbzero/default.nix b/pkgs/development/python-modules/mbzero/default.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +  dependencies = [
-> +    requests
-> +    requests-oauthlib
-> +  ];
-> +
-> +  nativeCheckInputs = [
-> +    pytestCheckHook
-> +    pythonImportsCheckHook
-
-https://nixos.org/manual/nixpkgs/unstable/#handling-dependencies
-
-the manual says its:
-```nix
-pythonImportsCheck = [ "mbzero" ];
-```
+@ilsubyeega funnily i had it working via ipp over a cable, but despite me not chaning this part of the config, it stopped working (maybe when i switched to 25.05?) and now the printer is always "idle" and discards any print-job; the scanner still works tho... its so frustrating

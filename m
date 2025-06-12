@@ -1,53 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.param: 2.2.0 -> 2.2.1
-Date: Thu, 12 Jun 2025 23:21:49 +0000
-Message-ID: <416284.patch.bbdca1a30172@nixpkgs.nixlore.dev>
-In-Reply-To: <416284@nixpkgs.nixlore.dev>
-References: <416284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xnconvert: init at v1.105.0
+Date: Thu, 12 Jun 2025 23:22:09 +0000
+Message-ID: <416273.rc2143810339@nixpkgs.nixlore.dev>
+In-Reply-To: <416273.patch.ecc4bf8acb59@nixpkgs.nixlore.dev>
+References: <416273@nixpkgs.nixlore.dev> <416273.patch.ecc4bf8acb59@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416284/commits/bbdca1a3017283a06a2e593059476280de341c0f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416273#discussion_r2143810339
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/param/default.nix | 9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
+> diff --git a/pkgs/by-name/xn/xnconvert/package.nix b/pkgs/by-name/xn/xnconvert/package.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +in
+> +appimageTools.wrapType2 rec {
+> +  pname = "xnconvert";
+> +  version = "1.105.0";
+> +
+> +  src = fetchurl {
+> +    url = "https://download.xnview.com/old_versions/XnConvert/XnConvert-${version}.glibc2.17-x86_64.AppImage";
+> +    sha256 = "sha256-eWQSUVxR3G3XbwBCht6LW3t3/N668jH4UqK5OnRY0ko=";
 
-diff --git a/pkgs/development/python-modules/param/default.nix b/pkgs/development/python-modules/param/default.nix
-index 6db3615d92a1..f7a93cad160e 100644
---- a/pkgs/development/python-modules/param/default.nix
-+++ b/pkgs/development/python-modules/param/default.nix
-@@ -2,7 +2,6 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
--  pythonOlder,
- 
-   # build-system
-   hatchling,
-@@ -17,19 +16,17 @@
- 
- buildPythonPackage rec {
-   pname = "param";
--  version = "2.2.0";
-+  version = "2.2.1";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.7";
--
-   src = fetchFromGitHub {
-     owner = "holoviz";
-     repo = "param";
-     tag = "v${version}";
--    hash = "sha256-3aqABliOk+JtR84J/qiwda4yAkVgG2lJWewhQuSUgtA=";
-+    hash = "sha256-tucF37o4Yf1OkGz4TUUFI/cGNlVLvTMcak+SmbztCMA=";
-   };
- 
--  nativeBuildInputs = [
-+  build-system = [
-     hatchling
-     hatch-vcs
-   ];
+`sha256` is depreciated in favor of SRI hash, thanksfully it is already in the right format, so only the attribute to change:
+```suggestion
+    hash = "sha256-eWQSUVxR3G3XbwBCht6LW3t3/N668jH4UqK5OnRY0ko=";
+```

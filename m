@@ -1,48 +1,118 @@
-From: "ifurther" <ifurther@users.noreply.github.com>
+From: "ifurther" <55025025+ifurther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pacparser: add pythonmodule
-Date: Thu, 12 Jun 2025 16:44:27 +0000
-Message-ID: <416191@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pacparser: add pythonmodule
+Date: Thu, 12 Jun 2025 16:44:28 +0000
+Message-ID: <416191.patch.0897c06faa13@nixpkgs.nixlore.dev>
+In-Reply-To: <416191@nixpkgs.nixlore.dev>
+References: <416191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416191
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416191/commits/0897c06faa1380749ab558c725434cb7327ed4a0
 X-GitHub-Login: ifurther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-add pacparser python library
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/pa/pacparser/package.nix | 55 +++++++++++++++++++++++----
+ pkgs/top-level/python-packages.nix    |  8 ++++
+ 2 files changed, 56 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/416191
-base-commit: e6a5a62057599ac927a1fb41b2e515466354c4bb
+diff --git a/pkgs/by-name/pa/pacparser/package.nix b/pkgs/by-name/pa/pacparser/package.nix
+index 378a81b02dcf..80cd4eb1a72c 100644
+--- a/pkgs/by-name/pa/pacparser/package.nix
++++ b/pkgs/by-name/pa/pacparser/package.nix
+@@ -2,8 +2,16 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
++  bash,
++  pacparser,
++
++  enablePython ? false,
++  python ? null,
++  pythonPackages ? null,
+ }:
+ 
++assert enablePython -> pythonPackages != null;
++
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "pacparser";
+   version = "1.4.5";
+@@ -22,18 +30,51 @@ stdenv.mkDerivation (finalAttrs: {
+     ./fix-invalid-pointer-type.patch
+   ];
+ 
+-  makeFlags = [
+-    "NO_INTERNET=1"
+-    "PREFIX=${placeholder "out"}"
++  buildInputs = lib.optionals enablePython [
++    python
+   ];
+ 
+-  enableParallelBuilding = true;
++  nativeBuildInputs = lib.optionals enablePython (
++    with pythonPackages;
++    [
++      setuptools
++      wheel
++    ]
++  );
++
++  makeFlags =
++    [
++      "NO_INTERNET=1"
++      "PREFIX=${placeholder "out"}"
++    ]
++    ++ lib.optionals enablePython [
++      "pymod"
++    ];
++  # fix this https://github.com/manugarg/pacparser/issues/27
++  preBuild = "make $makeFlags -j1 pactester";
+ 
+-  preConfigure = ''
+-    patchShebangs tests/runtests.sh
+-    cd src
++  installPhase = lib.optionalString enablePython ''
++    export NO_INTERNET=1 && make install-pymod
+   '';
+ 
++  enableParallelBuilding = true;
++
++  preConfigure =
++    ''
++      patchShebangs tests/runtests.sh
++      cd src
++      substituteInPlace Makefile \
++      --replace-fail '/bin/bash' \
++      '${lib.getExe bash}' \
++      --replace-fail '$(DESTDIR)/' \
++      '${placeholder "out"}/${python.sitePackages}'
++    ''
++    + lib.optionalString enablePython ''
++      substituteInPlace pymod/setup.py \
++      --replace-fail 'version=pacparser_version()' \
++      'version="${finalAttrs.version}"'
++    '';
++
+   hardeningDisable = [ "format" ];
+ 
+   meta = {
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 14cb710f929a..6c1262f0047c 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -10908,6 +10908,14 @@ self: super: with self; {
+ 
+   packvers = callPackage ../development/python-modules/packvers { };
+ 
++  pacparser = toPythonModule (
++    pkgs.pacparser.override {
++      inherit python;
++      enablePython = true;
++      pythonPackages = self;
++    }
++  );
++
+   pad4pi = callPackage ../development/python-modules/pad4pi { };
+ 
+   paddle-bfloat = callPackage ../development/python-modules/paddle-bfloat { };

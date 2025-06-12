@@ -1,17 +1,15 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [Backport release-25.05] python312Packages.rucio: init at 32.8.6
-Date: Thu, 12 Jun 2025 14:11:43 +0000
-Message-ID: <414903.c2966993016@nixpkgs.nixlore.dev>
-In-Reply-To: <414903@nixpkgs.nixlore.dev>
-References: <414903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vault-tasks: 0.11.2 -> 0.12.0
+Date: Thu, 12 Jun 2025 14:15:07 +0000
+Message-ID: <414695.merged.1749737707@nixpkgs.nixlore.dev>
+In-Reply-To: <414695@nixpkgs.nixlore.dev>
+References: <414695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414903#issuecomment-2966993016
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414695
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build gfal2-util.tests
-@ofborg build python312Packages.gfal2-util.tests
-@ofborg build python313Packages.gfal2-util.tests
+Merged into master as 616387c5f3029f7cc3bd4fd883656683de97a10f.

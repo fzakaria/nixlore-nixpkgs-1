@@ -1,15 +1,20 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xdg-ninja: 0.2.0.2-unstable-2025-03-09 -> 0.2.0.2-unstable-2025-06-07
-Date: Thu, 12 Jun 2025 20:27:14 +0000
-Message-ID: <416224.merged.1749760034@nixpkgs.nixlore.dev>
-In-Reply-To: <416224@nixpkgs.nixlore.dev>
-References: <416224@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_[Backport_release-25.05]_OWNERS:_add_more_standard_?= =?utf-8?q?environment=E2=80=93related_libraries?=
+Date: Thu, 12 Jun 2025 20:27:39 +0000
+Message-ID: <416243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416224
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416243
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e5bc5799b8dff6ed57f34487a1bc071e0cc651a5.
+Bot-based backport to `release-25.05`, triggered by a label in #410455.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/416243
+base-commit: 4abf11ef289602e31f6c34b5134f8cd42501b9cf

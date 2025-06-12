@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.fontparts: 0.12.7 -> 0.13.1
-Date: Thu, 12 Jun 2025 19:52:15 +0000
-Message-ID: <416020.merged.1749757935@nixpkgs.nixlore.dev>
-In-Reply-To: <416020@nixpkgs.nixlore.dev>
-References: <416020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] z3: build with cmake, 4.15.0 -> 4.15.1
+Date: Thu, 12 Jun 2025 20:33:49 +0000
+Message-ID: <415966.c2968086580@nixpkgs.nixlore.dev>
+In-Reply-To: <415966@nixpkgs.nixlore.dev>
+References: <415966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416020
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415966#issuecomment-2968086580
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9f54354502c3f5bc2c97e9dc48e159e5d0ef694c.
+What are the fails? I'd expect OOM?

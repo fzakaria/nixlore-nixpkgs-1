@@ -1,17 +1,25 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deark: init at 1.7.0
-Date: Thu, 12 Jun 2025 02:16:06 +0000
-Message-ID: <412132.r2919234348@nixpkgs.nixlore.dev>
-In-Reply-To: <412132@nixpkgs.nixlore.dev>
-References: <412132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] check-meta: fix 'hasNoMaintainers'
+Date: Thu, 12 Jun 2025 14:28:58 +0000
+Message-ID: <412184.rc2142926106@nixpkgs.nixlore.dev>
+In-Reply-To: <412184.rc2114841793@nixpkgs.nixlore.dev>
+References: <412184@nixpkgs.nixlore.dev> <412184.rc2114841793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412132#pullrequestreview-2919234348
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412184#discussion_r2142926106
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
+> @@ -110,9 +110,7 @@ let
+>    hasUnfreeLicense = attrs: hasLicense attrs && isUnfree attrs.meta.license;
+>  
+>    hasNoMaintainers =
+> -    attrs:
+> -    (attrs ? meta.maintainers && (length attrs.meta.maintainers) == 0)
+> -    && (attrs ? meta.teams && (length attrs.meta.teams) == 0);
+> +    attrs: (attrs.meta.maintainers or [ ] == [ ]) && (attrs.meta.teams or [ ] == [ ]);
 
-Reviewed-by: ghost <ghost@users.noreply.github.com>
+Alright, left a comment in there

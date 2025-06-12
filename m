@@ -1,17 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] arrayUtilities: init
-Date: Thu, 12 Jun 2025 12:28:55 +0000
-Message-ID: <385960.r2920943852@nixpkgs.nixlore.dev>
+Date: Thu, 12 Jun 2025 13:26:14 +0000
+Message-ID: <385960.merged.1749734774@nixpkgs.nixlore.dev>
 In-Reply-To: <385960@nixpkgs.nixlore.dev>
 References: <385960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385960#pullrequestreview-2920943852
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385960
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>
+Merged into master as 40f1bb6275412942ee138547804d50c5e11f6c82.

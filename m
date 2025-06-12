@@ -1,19 +1,27 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uae: drop
-Date: Thu, 12 Jun 2025 12:29:59 +0000
-Message-ID: <415956.r2920948236@nixpkgs.nixlore.dev>
-In-Reply-To: <415956@nixpkgs.nixlore.dev>
-References: <415956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocmPackages_6.rocm-bandwidth-test: init at 6.3.3
+Date: Thu, 12 Jun 2025 12:31:14 +0000
+Message-ID: <415742.c2966520190@nixpkgs.nixlore.dev>
+In-Reply-To: <415742@nixpkgs.nixlore.dev>
+References: <415742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415956#pullrequestreview-2920948236
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415742#issuecomment-2966520190
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Waiting for approval from @svanderburg
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>
+Command: `nixpkgs-review pr 415742`
+Commit: `b4083ace0f737a9d9391a93285a79e5db86b2311`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rocmPackages.rocm-bandwidth-test (rocmPackages_6.rocm-bandwidth-test)

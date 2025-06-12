@@ -1,19 +1,17 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] antlr: support darwin in 3.5
-Date: Thu, 12 Jun 2025 21:14:46 +0000
-Message-ID: <415942.r2922674050@nixpkgs.nixlore.dev>
-In-Reply-To: <415942@nixpkgs.nixlore.dev>
-References: <415942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linuxPackages.nvidiaPackages.vulkan_beta: 570.123.14 -> 570.123.18
+Date: Thu, 12 Jun 2025 21:19:37 +0000
+Message-ID: <415646.c2968183671@nixpkgs.nixlore.dev>
+In-Reply-To: <415646@nixpkgs.nixlore.dev>
+References: <415646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415942#pullrequestreview-2922674050
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415646#issuecomment-2968183671
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Do we want to apply the `gpl_symbols_linux_615_patch` patch?
 
-Thanks for this, @p4vook, and welcome to nixpkgs :)
-
-Reviewed-by: afh <afh@users.noreply.github.com>
+Done, does need a new run of the review now though

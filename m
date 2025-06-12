@@ -1,19 +1,19 @@
-From: "roconnor" <roconnor@users.noreply.github.com>
+From: "rissson" <rissson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bitcoin: Add signature verification
-Date: Thu, 12 Jun 2025 14:50:37 +0000
-Message-ID: <415905.c2967158242@nixpkgs.nixlore.dev>
-In-Reply-To: <415905@nixpkgs.nixlore.dev>
-References: <415905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] python3Packages.django_5: 5.1 -> 5.2
+Date: Thu, 12 Jun 2025 14:54:51 +0000
+Message-ID: <416022.c2967172624@nixpkgs.nixlore.dev>
+In-Reply-To: <416022@nixpkgs.nixlore.dev>
+References: <416022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/415905#issuecomment-2967158242
-X-GitHub-Login: roconnor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416022#issuecomment-2967172624
+X-GitHub-Login: rissson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah.  I don't know if there is a `preUnpackPhase` hook, but somewhere around there.  Maybe you need to add a custom Phase; I'm not sure.
+> > authentik doesn't yet work with django 5.2. Implementation is happening in [goauthentik/authentik#14709](https://github.com/goauthentik/authentik/pull/14709)
+> 
+> That PR doesn't change any actual code. What indicates it doesn't work? Please add tests to the package that would catch this.
 
-I haven't done this in the past because it seems hard to do well.  Once the "official" Bitcoin Core signing key was retired, it became even harder to do well, so I gave up on the idea myself.
-
-Perhaps you can come up with something suitable.
+It doesn't yet but the tests do indeed catch the error in the upstream project. The tests for authentik are probably disabled because they require postgres+redis to run.

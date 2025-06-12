@@ -1,28 +1,27 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flexget: 3.16.3 -> 3.16.5
-Date: Thu, 12 Jun 2025 22:16:03 +0000
-Message-ID: <416268.c2968305648@nixpkgs.nixlore.dev>
-In-Reply-To: <416268@nixpkgs.nixlore.dev>
-References: <416268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] treewide: pytestFlagsArray -> pytestFlags and join flag and option argument
+Date: Thu, 12 Jun 2025 22:16:26 +0000
+Message-ID: <416213.rc2143746162@nixpkgs.nixlore.dev>
+In-Reply-To: <416213.rc2143628413@nixpkgs.nixlore.dev>
+References: <416213@nixpkgs.nixlore.dev> <416213.rc2143628413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416268#issuecomment-2968305648
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416213#discussion_r2143746162
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/aiocache/default.nix b/pkgs/development/python-modules/aiocache/default.nix
+> @@ -48,9 +48,8 @@ buildPythonPackage rec {
+> [...]
+>  
+> -  pytestFlagsArray = [
+> -    "-W"
+> -    "ignore::DeprecationWarning"
+> +  pytestFlags = [
+> +    "-Wignore::DeprecationWarning"
+>      # TypeError: object MagicMock can't be used in 'await' expression
+>      "--deselect=tests/ut/backends/test_redis.py::TestRedisBackend::test_close"
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 416268 --extra-nixpkgs-config '{  }'`
-Commit: `9fad3fd9159881cf768feee6930dde477208ed8a`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- flexget
-- flexget.dist
+Oh, yes. It can be done by `disabledTestPaths`. I'll drop this change.

@@ -1,22 +1,28 @@
-From: "JuliusFreudenberger" <JuliusFreudenberger@users.noreply.github.com>
+From: "arthsmn" <arthsmn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teamviewer: 15.61.3 -> 15.66.5
-Date: Thu, 12 Jun 2025 15:14:52 +0000
-Message-ID: <416153.c2967250505@nixpkgs.nixlore.dev>
-In-Reply-To: <416153@nixpkgs.nixlore.dev>
-References: <416153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] odin: dev-2025-04 -> dev-2025-06
+Date: Thu, 12 Jun 2025 15:15:24 +0000
+Message-ID: <416170.c2967252231@nixpkgs.nixlore.dev>
+In-Reply-To: <416170@nixpkgs.nixlore.dev>
+References: <416170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416153#issuecomment-2967250505
-X-GitHub-Login: JuliusFreudenberger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416170#issuecomment-2967252231
+X-GitHub-Login: arthsmn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Excellent. How do I do a run of nixpkgs-review myself?
+## `nixpkgs-review` result
 
-You can use the command `nixpkgs-review pr 416153` (see the documentation of it [here](https://github.com/Mic92/nixpkgs-review/)) in your checkout of nixpkgs. I myself use the [GitHub Action](https://github.com/Defelo/nixpkgs-review-gha) for these reviewing tasks.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-> Also, I seem to not have the button to add labels to the PR.
+Command: `nixpkgs-review pr 416170`
+Commit: `a167dcb961c32f7baea11c8ae5c7ed17852fd6cb`
 
-Then you missed the invitation to the NixOS org. I will add the label for you.
-For getting another invitation (if you want to), see here: https://github.com/NixOS/nixpkgs/issues/234293#issuecomment-2259415435
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- odin
+- ols

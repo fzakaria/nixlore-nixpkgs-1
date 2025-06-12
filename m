@@ -1,19 +1,28 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] treewide: migrate from pytestFlagsArray to enabledTestPaths (the trivial ones)
-Date: Thu, 12 Jun 2025 13:36:36 +0000
-Message-ID: <403112.r2921172489@nixpkgs.nixlore.dev>
-In-Reply-To: <403112@nixpkgs.nixlore.dev>
-References: <403112@nixpkgs.nixlore.dev>
+Date: Thu, 12 Jun 2025 13:48:53 +0000
+Message-ID: <403112.rc2142803245@nixpkgs.nixlore.dev>
+In-Reply-To: <403112.rc2142752046@nixpkgs.nixlore.dev>
+References: <403112@nixpkgs.nixlore.dev> <403112.rc2142752046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403112#pullrequestreview-2921172489
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403112#discussion_r2142803245
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Only found one bad change, all others look good.
+> diff --git a/pkgs/development/python-modules/omegaconf/default.nix b/pkgs/development/python-modules/omegaconf/default.nix
+> @@ -65,7 +65,7 @@ buildPythonPackage rec {
+>  
+>    pythonImportsCheck = [ "omegaconf" ];
+>  
+> -  pytestFlagsArray = [
+> +  enabledTestPaths = [
+>      "-W"
+>      "ignore::DeprecationWarning"
+>    ];
 
-I'm not sure why you split those up in so many commits. I see no benefit for reviewing, but it must be a lot more work for you. Is that for ofborg?
+Oops! It seems like an overlook when resolving merge conflicts.
 
-Personally, I'd just create a single treewide commit, ideally with a reproducible command to run to recreate it. And then I'd run nixpkgs-review on it (ok, yeah, too many rebuilds for that, mhhh).
+I'll drop it.

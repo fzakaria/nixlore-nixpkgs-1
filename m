@@ -1,15 +1,21 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.timescaledb: 2.20.2 -> 2.20.3
-Date: Thu, 12 Jun 2025 10:21:24 +0000
-Message-ID: <415941.merged.1749723684@nixpkgs.nixlore.dev>
-In-Reply-To: <415941@nixpkgs.nixlore.dev>
-References: <415941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jjui: 0.8.8 -> 0.8.10
+Date: Thu, 12 Jun 2025 10:21:45 +0000
+Message-ID: <416055.c2966038807@nixpkgs.nixlore.dev>
+In-Reply-To: <416055@nixpkgs.nixlore.dev>
+References: <416055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415941
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416055#issuecomment-2966038807
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eb29e816c5b8477d77ebd7b5f13e99ae9d0f8a9a.
+still missing the version number but the problem predates PR
+```
+/home/teto/.cache/nixpkgs-review/pr-416055/results/jjui-x86_64-linux/bin/jjui  --version
+(devel)
+```
+
+It's a nice release, let's get that in. Tested and it works

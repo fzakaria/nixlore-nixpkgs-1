@@ -1,45 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] avalanchego: 1.13.0 -> 1.13.1
-Date: Thu, 12 Jun 2025 11:27:21 +0000
-Message-ID: <416114.patch.4576aa86aa37@nixpkgs.nixlore.dev>
-In-Reply-To: <416114@nixpkgs.nixlore.dev>
-References: <416114@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ci/treefmt: add yamlfmt
+Date: Thu, 12 Jun 2025 11:34:43 +0000
+Message-ID: <416115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416114/commits/4576aa86aa37f3456bd5dfc095c69cb44640ddd0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416115
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/av/avalanchego/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Most workflow files are already well formatted, but to make it easier to keep it that way, we can add yamlfmt.
 
-diff --git a/pkgs/by-name/av/avalanchego/package.nix b/pkgs/by-name/av/avalanchego/package.nix
-index 68c136d666ce..9421dc1f8c93 100644
---- a/pkgs/by-name/av/avalanchego/package.nix
-+++ b/pkgs/by-name/av/avalanchego/package.nix
-@@ -7,19 +7,19 @@
- 
- buildGo123Module (finalAttrs: {
-   pname = "avalanchego";
--  version = "1.13.0";
-+  version = "1.13.1";
- 
-   src = fetchFromGitHub {
-     owner = "ava-labs";
-     repo = "avalanchego";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-t6KruPHt51wJ4aJaCG/8tuwKYtaifHvQ3z9oVknNS4E=";
-+    hash = "sha256-AyYBPkMPwgbxgr5Q/mpAUpsXhQ9Y++91XkPHScZ1MtI=";
-   };
- 
-   # https://github.com/golang/go/issues/57529
-   proxyVendor = true;
- 
--  vendorHash = "sha256-iyx9k8mPPOwpHo9lEdNPf0sQHxbKbNTVLUZrPYY8dWM=";
-+  vendorHash = "sha256-pMrkXv9vgED6e1qtgz+pJj3T0Nyemy0PKr8w7ZiKbgk=";
- 
-   subPackages = [ "main" ];
- 
+I personally have a preference for non-indented arrays for YAML, but wanted to avoid bigger diffs here - the status-quo clearly are indented arrays.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/416115
+base-commit: 26e11e232c9bc1ba214b7d7603af3786ad3d9fc4

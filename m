@@ -1,27 +1,36 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] treewide: pytestFlagsArray -> pytestFlags and join flag and option argument
-Date: Thu, 12 Jun 2025 22:16:26 +0000
-Message-ID: <416213.rc2143746162@nixpkgs.nixlore.dev>
-In-Reply-To: <416213.rc2143628413@nixpkgs.nixlore.dev>
-References: <416213@nixpkgs.nixlore.dev> <416213.rc2143628413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pygame-ce: 2.5.4 -> 2.5.5
+Date: Thu, 12 Jun 2025 22:19:16 +0000
+Message-ID: <416272.c2968310822@nixpkgs.nixlore.dev>
+In-Reply-To: <416272@nixpkgs.nixlore.dev>
+References: <416272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416213#discussion_r2143746162
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416272#issuecomment-2968310822
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/aiocache/default.nix b/pkgs/development/python-modules/aiocache/default.nix
-> @@ -48,9 +48,8 @@ buildPythonPackage rec {
-> [...]
->  
-> -  pytestFlagsArray = [
-> -    "-W"
-> -    "ignore::DeprecationWarning"
-> +  pytestFlags = [
-> +    "-Wignore::DeprecationWarning"
->      # TypeError: object MagicMock can't be used in 'await' expression
->      "--deselect=tests/ut/backends/test_redis.py::TestRedisBackend::test_close"
+## `nixpkgs-review` result
 
-Oh, yes. It can be done by `disabledTestPaths`. I'll drop this change.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 416272 --extra-nixpkgs-config '{  }'`
+Commit: `3e0dc9718d33da44130e15d76b58a7f79929af91`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- nodezator
+- nodezator.dist
+- python312Packages.pygame-ce
+- python312Packages.pygame-ce.dist
+- python312Packages.pygame-gui
+- python312Packages.pygame-gui.dist
+- python313Packages.pygame-ce
+- python313Packages.pygame-ce.dist
+- python313Packages.pygame-gui
+- python313Packages.pygame-gui.dist

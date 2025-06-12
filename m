@@ -1,15 +1,15 @@
-From: "Ramblurr" <Ramblurr@users.noreply.github.com>
+From: "g00g1" <g00g1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocis: 5.0.9 -> 7.0.1
-Date: Thu, 05 Jun 2025 08:36:42 +0000
-Message-ID: <384343.c2943259228@nixpkgs.nixlore.dev>
-In-Reply-To: <384343@nixpkgs.nixlore.dev>
-References: <384343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nginx: disable PCRE2 JIT SEAlloc to avoid crashes
+Date: Thu, 12 Jun 2025 20:22:56 +0000
+Message-ID: <384302.c2968061275@nixpkgs.nixlore.dev>
+In-Reply-To: <384302@nixpkgs.nixlore.dev>
+References: <384302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384343#issuecomment-2943259228
-X-GitHub-Login: Ramblurr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384302#issuecomment-2968061275
+X-GitHub-Login: g00g1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also FWIW we renamed `ocis-bin` to ocis_5-`bin` in https://github.com/NixOS/nixpkgs/pull/394598 , so you could take the same steps and rename the `ocis` package to `ocis_5`.
+Had such crash with modsecurity, this pull request fixed the problem

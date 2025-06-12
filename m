@@ -1,52 +1,53 @@
-From: "vytskalt" <vytskalt@users.noreply.github.com>
+From: "vytskalt" <vytskalt@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ffmpeg: fix nvcc build
-Date: Thu, 12 Jun 2025 10:11:02 +0000
-Message-ID: <416101@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ffmpeg: fix nvcc build
+Date: Thu, 12 Jun 2025 10:11:03 +0000
+Message-ID: <416101.patch.2ab04f126ac9@nixpkgs.nixlore.dev>
+In-Reply-To: <416101@nixpkgs.nixlore.dev>
+References: <416101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416101/commits/2ab04f126ac9dc8100d9b99b5da75c24a39306b5
 X-GitHub-Login: vytskalt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #383720
-
-Source: https://aur.archlinux.org/packages/ffmpeg-obs#comment-1023711
-
-I didn't even try to fix it for FFmpeg 4, it appears to be trying to use features no longer supported by nvcc
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/development/libraries/ffmpeg/generic.nix       |  3 +++
+ .../libraries/ffmpeg/nvccflags-cpp14.patch          | 13 +++++++++++++
+ 2 files changed, 16 insertions(+)
+ create mode 100644 pkgs/development/libraries/ffmpeg/nvccflags-cpp14.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/416101
-base-commit: c3e53537e0e95d484db907f04785e8972c779f27
+diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
+index bb47eb7faace..87c8e036906a 100644
+--- a/pkgs/development/libraries/ffmpeg/generic.nix
++++ b/pkgs/development/libraries/ffmpeg/generic.nix
+@@ -436,6 +436,9 @@ stdenv.mkDerivation (
+           hash = "sha256-l1t4LcUDSW757diNu69NzvjenW5Mxb5aYtXz64Yl9gs=";
+         })
+       ]
++      ++ optionals (lib.versionAtLeast version "5.1") [
++        ./nvccflags-cpp14.patch
++      ]
+       ++ optionals (lib.versionAtLeast version "6.1" && lib.versionOlder version "6.2") [
+         (fetchpatch2 {
+           # this can be removed post 6.1
+diff --git a/pkgs/development/libraries/ffmpeg/nvccflags-cpp14.patch b/pkgs/development/libraries/ffmpeg/nvccflags-cpp14.patch
+new file mode 100644
+index 000000000000..4c395ad13229
+--- /dev/null
++++ b/pkgs/development/libraries/ffmpeg/nvccflags-cpp14.patch
+@@ -0,0 +1,13 @@
++diff --git a/configure b/configure
++index ffa407d53d..f3e223cfac 100755
++--- a/configure
+++++ b/configure
++@@ -6742,7 +6742,7 @@ if [ -z "$nvccflags" ]; then
++     nvccflags=$nvccflags_default
++ fi
++
++-nvccflags="$nvccflags -std=c++11"
+++nvccflags="$nvccflags -std=c++14"
++
++ if enabled x86_64 || enabled ppc64 || enabled aarch64; then
++     nvccflags="$nvccflags -m64"

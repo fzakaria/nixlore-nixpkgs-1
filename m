@@ -1,15 +1,17 @@
-From: "turboMaCk" <turboMaCk@users.noreply.github.com>
+From: "jbgi" <jbgi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] elmPackages.elm-coverage: drop
-Date: Thu, 12 Jun 2025 10:37:34 +0000
-Message-ID: <415911.c2966087770@nixpkgs.nixlore.dev>
-In-Reply-To: <415911@nixpkgs.nixlore.dev>
-References: <415911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zipline: properly built sharp dependency against system libvips
+Date: Thu, 12 Jun 2025 10:44:33 +0000
+Message-ID: <415805.c2966106207@nixpkgs.nixlore.dev>
+In-Reply-To: <415805@nixpkgs.nixlore.dev>
+References: <415805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415911#issuecomment-2966087770
-X-GitHub-Login: turboMaCk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415805#issuecomment-2966106207
+X-GitHub-Login: jbgi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think there is no way elm-coverage could be kept going forward. So if it's not really question of if we can drop it but when we can drop it.
+> Is there any way I can test this on a "modern" cpu (perhaps using qemu)?
+
+Updated the nixos test to simulate an old CPU, it now fails if sharp is not built against native libvips.

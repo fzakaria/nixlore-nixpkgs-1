@@ -1,143 +1,50 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] python3Packages.django_5: 5.1 -> 5.2
-Date: Thu, 12 Jun 2025 05:43:32 +0000
-Message-ID: <416022.c2965193324@nixpkgs.nixlore.dev>
-In-Reply-To: <416022@nixpkgs.nixlore.dev>
-References: <416022@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.casbin: 1.43.0 -> 1.45.0, renamed to pycasbin
+Date: Thu, 12 Jun 2025 05:45:13 +0000
+Message-ID: <416051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416022#issuecomment-2965193324
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416051
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Update pycasbin to 1.45.0
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Closes #415757
 
-Command: `nixpkgs-review pr 416022`
-Commit: `e603212328a976b952b1f9cc54e4c305e8c0238c`
+## Things done
 
----
-### `x86_64-linux`
-
-  :fast_forward: 1 package marked as broken and skipped:
-
-- netbox_4_1
-
-  :x: 9 packages failed to build:
-
-- authentik
-- paperless-ngx
-- paperless-ngx.dist
-- pretalx
-- pretalx.dist
-- pretalx.static
-- weblate
-- weblate.dist
-- weblate.static
-
-  :white_check_mark: 53 packages built:
-
-- glitchtip
-- healthchecks
-- netbox (netbox_4_2)
-- python312Packages.django-apscheduler
-- python312Packages.django-apscheduler.dist
-- python312Packages.django-postgres-partition
-- python312Packages.django-postgres-partition.dist
-- python312Packages.django_5
-- python312Packages.django_5.dist
-- python312Packages.netbox-attachments
-- python312Packages.netbox-attachments.dist
-- python312Packages.netbox-bgp
-- python312Packages.netbox-bgp.dist
-- python312Packages.netbox-contract
-- python312Packages.netbox-contract.dist
-- python312Packages.netbox-documents
-- python312Packages.netbox-documents.dist
-- python312Packages.netbox-floorplan-plugin
-- python312Packages.netbox-floorplan-plugin.dist
-- python312Packages.netbox-interface-synchronization
-- python312Packages.netbox-interface-synchronization.dist
-- python312Packages.netbox-napalm-plugin
-- python312Packages.netbox-napalm-plugin.dist
-- python312Packages.netbox-plugin-prometheus-sd
-- python312Packages.netbox-plugin-prometheus-sd.dist
-- python312Packages.netbox-qrcode
-- python312Packages.netbox-qrcode.dist
-- python312Packages.netbox-reorder-rack
-- python312Packages.netbox-reorder-rack.dist
-- python312Packages.netbox-routing
-- python312Packages.netbox-routing.dist
-- python312Packages.netbox-topology-views
-- python312Packages.netbox-topology-views.dist
-- python313Packages.django-apscheduler
-- python313Packages.django-apscheduler.dist
-- python313Packages.django-postgres-partition
-- python313Packages.django-postgres-partition.dist
-- python313Packages.django_5
-- python313Packages.django_5.dist
-- python313Packages.netbox-bgp
-- python313Packages.netbox-bgp.dist
-- python313Packages.netbox-documents
-- python313Packages.netbox-documents.dist
-- python313Packages.netbox-interface-synchronization
-- python313Packages.netbox-interface-synchronization.dist
-- python313Packages.netbox-plugin-prometheus-sd
-- python313Packages.netbox-plugin-prometheus-sd.dist
-- python313Packages.netbox-qrcode
-- python313Packages.netbox-qrcode.dist
-- python313Packages.netbox-reorder-rack
-- python313Packages.netbox-reorder-rack.dist
-- python313Packages.netbox-routing
-- python313Packages.netbox-routing.dist
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
 
 ---
 
-Error logs: `x86_64-linux`
+Add a :+1: [reaction] to [pull requests you find important].
 
-paperless-ngx
-<pre>processing file django.po in /build/source/src/locale/da_DK/LC_MESSAGES
-processing file django.po in /build/source/src/locale/xh_ZA/LC_MESSAGES
-processing file django.po in /build/source/src/locale/el_GR/LC_MESSAGES
-processing file django.po in /build/source/src/locale/vi_VN/LC_MESSAGES
-processing file django.po in /build/source/src/locale/de_DE/LC_MESSAGES
-processing file django.po in /build/source/src/locale/hr_HR/LC_MESSAGES
-processing file django.po in /build/source/src/locale/la_LA/LC_MESSAGES
-processing file django.po in /build/source/src/locale/ja_JP/LC_MESSAGES
-processing file django.po in /build/source/src/locale/th_TH/LC_MESSAGES
-processing file django.po in /build/source/src/locale/pt_BR/LC_MESSAGES
-/build/source/dist /build/source
-Unpacking to: unpacked/paperless_ngx-2.16.3...OK
-Repacking wheel as ./paperless_ngx-2.16.3-py3-none-any.whl...OK
-/build/source
-Finished executing pypaBuildPhase
-Running phase: pythonRuntimeDepsCheckHook
-@nix { "action": "setPhase", "phase": "pythonRuntimeDepsCheckHook" }
-Executing pythonRuntimeDepsCheck
-Checking runtime dependencies for paperless_ngx-2.16.3-py3-none-any.whl
-  - django~=5.1.7 not satisfied by version 5.2.3</pre>
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-pretalx
-<pre>processing file django.po in /build/source/build/lib/pretalx/locale/ru/LC_MESSAGES
-processing file django.po in /build/source/build/lib/pretalx/locale/de_DE/LC_MESSAGES
-processing file django.po in /build/source/build/lib/pretalx/locale/cs/LC_MESSAGES
-processing file django.po in /build/source/build/lib/pretalx/locale/vi/LC_MESSAGES
-processing file django.po in /build/source/build/lib/pretalx/locale/ko/LC_MESSAGES
-processing file django.po in /build/source/build/lib/pretalx/locale/ja_JP/LC_MESSAGES
-processing file django.po in /build/source/build/lib/pretalx/locale/pt_BR/LC_MESSAGES
-processing file django.po in /build/source/build/lib/pretalx/locale/ca/LC_MESSAGES
-
-436 static files copied to '/build/source/src/static.dist', 1092 post-processed.
-/build/source/dist /build/source
-Unpacking to: unpacked/pretalx-2025.1.0...OK
-Repacking wheel as ./pretalx-2025.1.0-py3-none-any.whl...OK
-/build/source
-Finished executing pypaBuildPhase
-Running phase: pythonRuntimeDepsCheckHook
-@nix { "action": "setPhase", "phase": "pythonRuntimeDepsCheckHook" }
-Executing pythonRuntimeDepsCheck
-Checking runtime dependencies for pretalx-2025.1.0-py3-none-any.whl
-  - django~=5.1.0 not satisfied by version 5.2.3</pre>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/416051
+base-commit: ff07dec4ca7751cb8ffb0483684d67f526fbcea2

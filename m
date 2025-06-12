@@ -1,48 +1,239 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bikeshed: migrate to by-name
-Date: Thu, 12 Jun 2025 07:53:22 +0000
-Message-ID: <416066@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bikeshed: migrate to by-name
+Date: Thu, 12 Jun 2025 07:53:23 +0000
+Message-ID: <416066.patch.aeadb01a59bd@nixpkgs.nixlore.dev>
+In-Reply-To: <416066@nixpkgs.nixlore.dev>
+References: <416066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416066
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416066/commits/aeadb01a59bd572e87954bce26b1e178f8ce67d5
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
 ---
+ pkgs/applications/misc/bikeshed/default.nix | 112 --------------------
+ pkgs/by-name/bi/bikeshed/package.nix        |  79 ++++++++++++++
+ pkgs/top-level/all-packages.nix             |   2 -
+ 3 files changed, 79 insertions(+), 114 deletions(-)
+ delete mode 100644 pkgs/applications/misc/bikeshed/default.nix
+ create mode 100644 pkgs/by-name/bi/bikeshed/package.nix
 
-CC: @TheNeikos
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/416066
-base-commit: 9760b1436cbd78e69459476e3737e374260f13dd
+diff --git a/pkgs/applications/misc/bikeshed/default.nix b/pkgs/applications/misc/bikeshed/default.nix
+deleted file mode 100644
+index f73b02f01968..000000000000
+--- a/pkgs/applications/misc/bikeshed/default.nix
++++ /dev/null
+@@ -1,112 +0,0 @@
+-{
+-  lib,
+-  buildPythonApplication,
+-  fetchPypi,
+-  # build inputs
+-  about-time,
+-  aiofiles,
+-  aiohttp,
+-  aiosignal,
+-  alive-progress,
+-  async-timeout,
+-  attrs,
+-  cddlparser,
+-  certifi,
+-  charset-normalizer,
+-  cssselect,
+-  frozenlist,
+-  html5lib,
+-  idna,
+-  isodate,
+-  json-home-client,
+-  kdl-py,
+-  lxml,
+-  multidict,
+-  pillow,
+-  pygments,
+-  requests,
+-  result,
+-  setuptools,
+-  six,
+-  tenacity,
+-  typing-extensions,
+-  uri-template,
+-  urllib3,
+-  webencodings,
+-  widlparser,
+-  yarl,
+-}:
+-
+-buildPythonApplication rec {
+-  pname = "bikeshed";
+-  version = "5.2.0";
+-  pyproject = true;
+-
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-HUPkLEpwLRnrffUMN62WPqsZX2UsGqPfjEa91UMbUMM=";
+-  };
+-
+-  build-system = [ setuptools ];
+-
+-  pythonRelaxDeps = true;
+-
+-  dependencies = [
+-    about-time
+-    aiofiles
+-    aiohttp
+-    aiosignal
+-    alive-progress
+-    async-timeout
+-    attrs
+-    cddlparser
+-    certifi
+-    charset-normalizer
+-    cssselect
+-    frozenlist
+-    html5lib
+-    idna
+-    isodate
+-    json-home-client
+-    kdl-py
+-    lxml
+-    multidict
+-    pillow
+-    pygments
+-    requests
+-    result
+-    setuptools
+-    six
+-    tenacity
+-    typing-extensions
+-    uri-template
+-    urllib3
+-    webencodings
+-    widlparser
+-    yarl
+-  ];
+-
+-  checkPhase = ''
+-    $out/bin/bikeshed test
+-  '';
+-
+-  pythonImportsCheck = [ "bikeshed" ];
+-
+-  meta = with lib; {
+-    description = "Preprocessor for anyone writing specifications that converts source files into actual specs";
+-    mainProgram = "bikeshed";
+-    longDescription = ''
+-      Bikeshed is a pre-processor for spec documents, turning a source document
+-      (containing only the actual spec content, plus several shorthands for linking
+-      to terms and other things) into a final spec document, with appropriate boilerplate,
+-      bibliography, indexes, etc all filled in. It's used on specs for CSS
+-      and many other W3C working groups, WHATWG, the C++ standards committee, and elsewhere!
+-    '';
+-    homepage = "https://tabatkins.github.io/bikeshed/";
+-    license = licenses.cc0;
+-    maintainers = with lib.maintainers; [
+-      matthiasbeyer
+-      hemera
+-    ];
+-  };
+-}
+diff --git a/pkgs/by-name/bi/bikeshed/package.nix b/pkgs/by-name/bi/bikeshed/package.nix
+new file mode 100644
+index 000000000000..41e9b1ffaaa6
+--- /dev/null
++++ b/pkgs/by-name/bi/bikeshed/package.nix
+@@ -0,0 +1,79 @@
++{
++  lib,
++  fetchPypi,
++  python3Packages,
++}:
++
++python3Packages.buildPythonApplication rec {
++  pname = "bikeshed";
++  version = "5.2.0";
++  pyproject = true;
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-HUPkLEpwLRnrffUMN62WPqsZX2UsGqPfjEa91UMbUMM=";
++  };
++
++  build-system = [ python3Packages.setuptools ];
++
++  pythonRelaxDeps = true;
++
++  dependencies = with python3Packages; [
++    about-time
++    aiofiles
++    aiohttp
++    aiosignal
++    alive-progress
++    async-timeout
++    attrs
++    cddlparser
++    certifi
++    charset-normalizer
++    cssselect
++    frozenlist
++    html5lib
++    idna
++    isodate
++    json-home-client
++    kdl-py
++    lxml
++    multidict
++    pillow
++    pygments
++    requests
++    result
++    setuptools
++    six
++    tenacity
++    typing-extensions
++    uri-template
++    urllib3
++    webencodings
++    widlparser
++    yarl
++  ];
++
++  checkPhase = ''
++    $out/bin/bikeshed test
++  '';
++
++  pythonImportsCheck = [ "bikeshed" ];
++
++  meta = with lib; {
++    description = "Preprocessor for anyone writing specifications that converts source files into actual specs";
++    mainProgram = "bikeshed";
++    longDescription = ''
++      Bikeshed is a pre-processor for spec documents, turning a source document
++      (containing only the actual spec content, plus several shorthands for linking
++      to terms and other things) into a final spec document, with appropriate boilerplate,
++      bibliography, indexes, etc all filled in. It's used on specs for CSS
++      and many other W3C working groups, WHATWG, the C++ standards committee, and elsewhere!
++    '';
++    homepage = "https://tabatkins.github.io/bikeshed/";
++    license = licenses.cc0;
++    maintainers = with lib.maintainers; [
++      matthiasbeyer
++      hemera
++    ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3fbc1a8168cc..4387981b435d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1060,8 +1060,6 @@ with pkgs;
+ 
+   auditwheel = with python3Packages; toPythonApplication auditwheel;
+ 
+-  bikeshed = python3Packages.callPackage ../applications/misc/bikeshed { };
+-
+   davinci-resolve-studio = callPackage ../by-name/da/davinci-resolve/package.nix {
+     studioVariant = true;
+   };

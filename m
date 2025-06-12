@@ -1,43 +1,20 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] streamripper: fix build
-Date: Thu, 12 Jun 2025 13:58:29 +0000
-Message-ID: <415992.rc2142837186@nixpkgs.nixlore.dev>
-In-Reply-To: <415992.patch.959cf4ce561c@nixpkgs.nixlore.dev>
-References: <415992@nixpkgs.nixlore.dev> <415992.patch.959cf4ce561c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefly-iii: 6.2.16 -> 6.2.17
+Date: Thu, 12 Jun 2025 13:58:45 +0000
+Message-ID: <415841.c2966884207@nixpkgs.nixlore.dev>
+In-Reply-To: <415841@nixpkgs.nixlore.dev>
+References: <415841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415992#discussion_r2142837186
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415841#issuecomment-2966884207
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/st/streamripper/package.nix b/pkgs/by-name/st/streamripper/package.nix
-> @@ -18,6 +19,21 @@ stdenv.mkDerivation rec {
-> [...]
-> +      hash = "sha256-30bz7CDmbq+Bd+jTKSq7aJsXUJQAQp3nnJZvt3Qbp8Q=";
-> +    })
-> +    (fetchDebianPatch {
-> +      inherit pname version;
-> +      debianRevision = "2";
-> +      patch = "873964-http";
-> +      hash = "sha256-D6koUCbnJHtRuq2zZy9VrxymuGXN1COacbQhphgB8qo=";
-> +    })
-
-```suggestion
-    # fix build with gcc 14
-    (fetchDebianPatch {
-      inherit pname version;
-      debianRevision = "2";
-      patch = "1075541-gcc14";
-      hash = "sha256-30bz7CDmbq+Bd+jTKSq7aJsXUJQAQp3nnJZvt3Qbp8Q=";
-    })
-    # <functionality>
-    (fetchDebianPatch {
-      inherit pname version;
-      debianRevision = "2";
-      patch = "873964-http";
-      hash = "sha256-D6koUCbnJHtRuq2zZy9VrxymuGXN1COacbQhphgB8qo=";
-    })
+from ofborg:
 ```
-Always make it obvious why the patch is needed, either by comment or by name
+error: hash mismatch in fixed-output derivation '/nix/store/c077750fiwfk69lgkan9wmng09pfyprs-firefly-iii-composer-vendor-6.2.17.drv':
+         specified: sha256-uYM6WsnbxQeYASZwnce6RyhM/gQcj1FsmTjFymCWrUA=
+            got:    sha256-2GvBlKRTqehD7eVpEGd9zBoiom30DRMqatyHNF4eDiU=
+```

@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_qtwebengine_6.9.0_=E2=86=92_6.9.1?=
-Date: Thu, 12 Jun 2025 01:47:16 +0000
-Message-ID: <415853.closed.1749692836@nixpkgs.nixlore.dev>
-In-Reply-To: <415853@nixpkgs.nixlore.dev>
-References: <415853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jikespg: correct aliases.nix typo
+Date: Thu, 12 Jun 2025 01:49:22 +0000
+Message-ID: <415948.merged.1749692962@nixpkgs.nixlore.dev>
+In-Reply-To: <415948@nixpkgs.nixlore.dev>
+References: <415948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/415853
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415948
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 56f3e10779793a79eeaa6ac3330ebc97b4b82292.

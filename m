@@ -1,40 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nukdokplex" <nukdokplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] unstructured-api: 0.0.85 -> 0.0.86
-Date: Thu, 12 Jun 2025 09:00:22 +0000
-Message-ID: <416085.patch.b26141fd4951@nixpkgs.nixlore.dev>
-In-Reply-To: <416085@nixpkgs.nixlore.dev>
-References: <416085@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] lib.mkEUI64Suffix: init
+Date: Thu, 12 Jun 2025 09:00:27 +0000
+Message-ID: <416086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416085/commits/b26141fd4951e5ce052da0f0257bae64a36202b1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416086
+X-GitHub-Login: nukdokplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/un/unstructured-api/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Added new function `lib.network.ipv6.mkEUI64Suffix` and created its alias in root: `lib.mkEUI64Suffix`.
 
-diff --git a/pkgs/by-name/un/unstructured-api/package.nix b/pkgs/by-name/un/unstructured-api/package.nix
-index a6e0bc77c337..309f2e68b524 100644
---- a/pkgs/by-name/un/unstructured-api/package.nix
-+++ b/pkgs/by-name/un/unstructured-api/package.nix
-@@ -144,7 +144,7 @@ let
-     ++ google-api-core.optional-dependencies.grpc
-     ++ unstructured.optional-dependencies.all-docs
-   );
--  version = "0.0.85";
-+  version = "0.0.86";
-   unstructured_api_nltk_data = python3.pkgs.nltk.dataDir (d: [
-     d.punkt
-     d.averaged-perceptron-tagger
-@@ -158,7 +158,7 @@ stdenvNoCC.mkDerivation {
-     owner = "Unstructured-IO";
-     repo = "unstructured-api";
-     rev = version;
--    hash = "sha256-FNcm/7JxQE6ZksFtEgInnUhbKArZoyo9rlxhyHgRG3E=";
-+    hash = "sha256-8GjBhuZJUt+dN3DuC2tqzPFblZNzLJsYu0ZAh7asdyM=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+This function can be useful in configuring IPv6 networking with Nix. It creates EUI-64 address suffix from 48-bit MAC address as described in docstring.
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/416086
+base-commit: 2e56e8bb944e4388b646e70e28cd7e60659c3b21

@@ -1,15 +1,18 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefly-iii-data-importer: 1.6.1 -> 1.6.3
-Date: Thu, 12 Jun 2025 13:28:48 +0000
-Message-ID: <415606.merged.1749734928@nixpkgs.nixlore.dev>
-In-Reply-To: <415606@nixpkgs.nixlore.dev>
-References: <415606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] treewide: remove primeos from maintainers
+Date: Thu, 12 Jun 2025 16:50:01 +0000
+Message-ID: <415587.c2967563760@nixpkgs.nixlore.dev>
+In-Reply-To: <415587@nixpkgs.nixlore.dev>
+References: <415587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415606
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415587#issuecomment-2967563760
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fb85ed7c88f2b9eb61298d3cd2869d7c7410bbdd.
+> This will happen in the next year. See NixOS/nixpkgs#88867
+
+I guess @Mic92 tends to run the script once a year usually in the month of January and takes care of it then.
+But since we are doing this PR anyway, it wouldn't hurt removing commit access from an inactive account. Though it's not my call to make.

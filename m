@@ -1,29 +1,19 @@
-From: "JuliusFreudenberger" <JuliusFreudenberger@users.noreply.github.com>
+From: "c4patino" <c4patino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] teamviewer: 15.61.3 -> 15.66.5
-Date: Thu, 12 Jun 2025 15:00:05 +0000
-Message-ID: <416153.c2967197611@nixpkgs.nixlore.dev>
+Date: Thu, 12 Jun 2025 15:00:16 +0000
+Message-ID: <416153.c2967198392@nixpkgs.nixlore.dev>
 In-Reply-To: <416153@nixpkgs.nixlore.dev>
 References: <416153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416153#issuecomment-2967197611
-X-GitHub-Login: JuliusFreudenberger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416153#issuecomment-2967198392
+X-GitHub-Login: c4patino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> For backporting, add the `backport release-25.05` label to this PR. Other than that, this seems fine, however I will keep this to the maintainers. I will start a run of nixpkgs-review.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Excellent. How do I do a run of nixpkgs-review myself? EDIT: Ah I found the documentation for it, thanks.
 
-Command: `nixpkgs-review pr 416153`
-
-Logs: https://github.com/JuliusFreudenberger/nixpkgs-review-gha/actions/runs/15614049834
-
----
-### `x86_64-linux` (sandbox = true)
-
-  :white_check_mark: 2 packages built:
-
-- teamviewer
-- teamviewer.dev
+Also, I seem to not have the button to add labels to the PR.

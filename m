@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-machete: 3.34.1 -> 3.36.0
-Date: Thu, 12 Jun 2025 13:54:42 +0000
-Message-ID: <409291.merged.1749736482@nixpkgs.nixlore.dev>
-In-Reply-To: <409291@nixpkgs.nixlore.dev>
-References: <409291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] msedit: init at 1.2.0
+Date: Thu, 12 Jun 2025 15:47:26 +0000
+Message-ID: <409075.c2967365888@nixpkgs.nixlore.dev>
+In-Reply-To: <409075@nixpkgs.nixlore.dev>
+References: <409075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409291
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409075#issuecomment-2967365888
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 00150823507f111cf9978a545fa31bb825b57299.
+Amazing.

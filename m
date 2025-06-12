@@ -1,17 +1,26 @@
-From: "aduh95" <aduh95@users.noreply.github.com>
+From: "adamjhf" <adamjhf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs_22: re-add patch to fix sandboxed builds using gyp on Darwin
-Date: Thu, 12 Jun 2025 10:12:32 +0000
-Message-ID: <416077.c2966008371@nixpkgs.nixlore.dev>
-In-Reply-To: <416077@nixpkgs.nixlore.dev>
-References: <416077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tailwindcss_4: 4.1.8 -> 4.1.10
+Date: Thu, 12 Jun 2025 10:13:40 +0000
+Message-ID: <416095.c2966012991@nixpkgs.nixlore.dev>
+In-Reply-To: <416095@nixpkgs.nixlore.dev>
+References: <416095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416077#issuecomment-2966008371
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416095#issuecomment-2966012991
+X-GitHub-Login: adamjhf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nit: it might be better to refactor `gyp-patches.nix` to get the patch from there, but the current approach also LGTM.
+## `nixpkgs-review` result
 
-I'm able to build this when rebased on top of `staging-next`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 416095`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tailwindcss_4

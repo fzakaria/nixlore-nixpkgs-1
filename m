@@ -1,36 +1,34 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pygame-ce: 2.5.4 -> 2.5.5
-Date: Thu, 12 Jun 2025 22:19:16 +0000
-Message-ID: <416272.c2968310822@nixpkgs.nixlore.dev>
-In-Reply-To: <416272@nixpkgs.nixlore.dev>
-References: <416272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wdt: 1.27.1612021-unstable-2024-12-06 -> 1.27.1612021-unstable-2025-06-05
+Date: Thu, 12 Jun 2025 22:20:10 +0000
+Message-ID: <416221.r2922796131@nixpkgs.nixlore.dev>
+In-Reply-To: <416221@nixpkgs.nixlore.dev>
+References: <416221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416272#issuecomment-2968310822
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416221#pullrequestreview-2922796131
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Diff: https://github.com/facebook/wdt/compare/7e56c871be706cc96df48be7c4017bff7c6fc7c8...5cf3886d1b70f8aee60ec74b86823de1dce4233b
 
-Command: `nixpkgs-review pr 416272 --extra-nixpkgs-config '{  }'`
-Commit: `3e0dc9718d33da44130e15d76b58a7f79929af91`
+ ## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 416221`
+
+Logs: https://github.com/NickCao/nixpkgs-review-gha/actions/runs/15621881632
 
 ---
-### `x86_64-linux`
+### `x86_64-linux` (sandbox = true)
 
-  :white_check_mark: 10 packages built:
+  :white_check_mark: 1 package built:
 
-- nodezator
-- nodezator.dist
-- python312Packages.pygame-ce
-- python312Packages.pygame-ce.dist
-- python312Packages.pygame-gui
-- python312Packages.pygame-gui.dist
-- python313Packages.pygame-ce
-- python313Packages.pygame-ce.dist
-- python313Packages.pygame-gui
-- python313Packages.pygame-gui.dist
+- wdt
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

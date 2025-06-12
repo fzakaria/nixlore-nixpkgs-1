@@ -1,47 +1,28 @@
-From: =?utf-8?q?Oliv=C3=A9r_Falvai?= <ofalvai@gmail.com>
+From: "JuliusFreudenberger" <JuliusFreudenberger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] deno: disable LTO on Linux and x86_64-darwin
-Date: Thu, 12 Jun 2025 15:41:29 +0000
-Message-ID: <416177.patch.abc9b18038ae@nixpkgs.nixlore.dev>
-In-Reply-To: <416177@nixpkgs.nixlore.dev>
-References: <416177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teamviewer: 15.61.3 -> 15.66.5
+Date: Thu, 12 Jun 2025 15:46:25 +0000
+Message-ID: <416153.c2967362769@nixpkgs.nixlore.dev>
+In-Reply-To: <416153@nixpkgs.nixlore.dev>
+References: <416153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416177/commits/abc9b18038ae082c05ad2c0cbab1506fa2ec4d87
-X-GitHub-Login: ofalvai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416153#issuecomment-2967362769
+X-GitHub-Login: JuliusFreudenberger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/de/deno/package.nix | 18 ++++++++++++++----
- 1 file changed, 14 insertions(+), 4 deletions(-)
+> This will be resolved soon and I can add the label to both PRs
 
-diff --git a/pkgs/by-name/de/deno/package.nix b/pkgs/by-name/de/deno/package.nix
-index b23cd1616f13..a9388f6ad64e 100644
---- a/pkgs/by-name/de/deno/package.nix
-+++ b/pkgs/by-name/de/deno/package.nix
-@@ -56,10 +56,20 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     ./tests-darwin-differences.patch
-     ./tests-no-chown.patch
-   ];
--  postPatch = ''
--    # Use patched nixpkgs libffi in order to fix https://github.com/libffi/libffi/pull/857
--    tomlq -ti '.workspace.dependencies.libffi = { "version": .workspace.dependencies.libffi, "features": ["system"] }' Cargo.toml
--  '';
-+  postPatch =
-+    ''
-+      # Use patched nixpkgs libffi in order to fix https://github.com/libffi/libffi/pull/857
-+      tomlq -ti '.workspace.dependencies.libffi = { "version": .workspace.dependencies.libffi, "features": ["system"] }' Cargo.toml
-+    ''
-+    +
-+      lib.optionalString
-+        (stdenv.hostPlatform.isLinux || (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64))
-+        ''
-+          # LTO crashes with the latest Rust + LLVM combination.
-+          # https://github.com/rust-lang/rust/issues/141737
-+          # TODO: remove this once LLVM is upgraded to 20.1.7
-+          tomlq -ti '.profile.release.lto = false' Cargo.toml
-+        '';
- 
-   buildInputs = [
-     libffi
+Perfect, glad I could help out here.
+
+> You'll have to excuse my ignorance, but how were you able to find out that #377171 has not been backported? Is it simply a search or is there a better way to do that?
+
+Please do not excuse yourself, we are all here to learn stuff. Here is what I did:
+1. Use search.nixos.org to find out what versions 25.05 and 24.11 have. (I saw a difference)
+2. See the history of the derivation (history button at the top right of the file leads to https://github.com/NixOS/nixpkgs/commits/master/pkgs/applications/networking/remote/teamviewer/default.nix
+3. See that there is one commit (yours) updating from the version 24.11 has to the version 25.05 has. The commit has a link to the PR that merged it, that is the one I linked for you.
+
+There may be more efficient ways to achieve it, but this works out for me.
+
+As a bit of more explanation: 25.05 has the same version as unstable, because the last update was before branch-off so it also went into 25.05.

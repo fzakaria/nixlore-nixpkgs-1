@@ -1,21 +1,22 @@
-From: "nozwock" <nozwock@users.noreply.github.com>
+From: "nix-owners" <nix-owners@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] packet: 0.3.4 -> 0.4.0
-Date: Thu, 12 Jun 2025 01:32:06 +0000
-Message-ID: <415244.c2964712150@nixpkgs.nixlore.dev>
-In-Reply-To: <415244@nixpkgs.nixlore.dev>
-References: <415244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] elfutils: rebase cxx-header-collision.patch, fix for FreeBSD
+Date: Thu, 12 Jun 2025 02:11:00 +0000
+Message-ID: <415087.c2964784660@nixpkgs.nixlore.dev>
+In-Reply-To: <415087@nixpkgs.nixlore.dev>
+References: <415087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415244#issuecomment-2964712150
-X-GitHub-Login: nozwock
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415087#issuecomment-2964784660
+X-GitHub-Login: nix-owners
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For [0.5.0](https://github.com/nozwock/packet/releases/tag/0.5.0), keep in mind this commit nozwock/packet@dc5924c6e8d1ce83674b28dde1d93b1039cee2e6
-
-Oh, and maybe [this](https://github.com/nozwock/packet?tab=readme-ov-file#plugin-requirements) as well.
-
-Perhaps I should make hotfix tagged release in cases (build fixes) like this? Something like `0.5.0-1` or `0.5.0-hotfix1`...
-
-Although I don't think this will fail the build here since there doesn't seem to be any appstream validation check in-place.
+The PR's base branch is set to master, but 516 commits from the python-updates branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the python-updates branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to python-updates
+- If the changes should go to the master branch, rebase your PR onto the merge base with the master branch:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/master HEAD) $(git merge-base upstream/python-updates HEAD)
+  git rebase --onto aa81925f05919004f7bf40eb209e9c4df691fe8f d2c984fd5d00fbafe25a6b113e7882842da0c6f2
+  git push --force-with-lease
+  ```

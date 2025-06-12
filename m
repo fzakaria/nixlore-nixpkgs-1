@@ -1,17 +1,17 @@
-From: "Lcchy" <Lcchy@users.noreply.github.com>
+From: "agvantibo-again" <agvantibo-again@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Documentation: document iwd and connman in the NixOS manual
-Date: Sat, 07 Jun 2025 13:17:34 +0000
-Message-ID: <357481.c2952484168@nixpkgs.nixlore.dev>
-In-Reply-To: <357481@nixpkgs.nixlore.dev>
-References: <357481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tuned: init at 2.25.1
+Date: Thu, 12 Jun 2025 11:31:55 +0000
+Message-ID: <357480.c2966273990@nixpkgs.nixlore.dev>
+In-Reply-To: <357480@nixpkgs.nixlore.dev>
+References: <357480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357481#issuecomment-2952484168
-X-GitHub-Login: Lcchy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357480#issuecomment-2966273990
+X-GitHub-Login: agvantibo-again
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FWIW this is the only mention of it I found of this issue: https://gitlab.freedesktop.org/NetworkManager/NetworkManager/-/issues/1111
+> Hi, I'd like to take this PR over, what needs to be done still?
 
-EDIT: added a warning about this in the wiki: https://wiki.nixos.org/wiki/Iwd#iwd_as_backend_for_NetworkManager
+A NixOS module for declaring the configuration, maybe tuned-ppd support but that probably should be a separate PR and package

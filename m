@@ -1,26 +1,22 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "honnip" <honnip@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: 0.189.5 -> 0.190.6
-Date: Thu, 12 Jun 2025 08:37:54 +0000
-Message-ID: <416071.c2965663585@nixpkgs.nixlore.dev>
-In-Reply-To: <416071@nixpkgs.nixlore.dev>
-References: <416071@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_packet:_0.4.0_=E2=86=92_0.5.1?=
+Date: Thu, 12 Jun 2025 08:38:47 +0000
+Message-ID: <416076.c2965666103@nixpkgs.nixlore.dev>
+In-Reply-To: <416076@nixpkgs.nixlore.dev>
+References: <416076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416071#issuecomment-2965663585
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416076#issuecomment-2965666103
+X-GitHub-Login: honnip
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Build fails:
+screenshot
+![스크린샷 2025-06-12 17-22-24](https://github.com/user-attachments/assets/d936cf87-1ba7-4852-aace-29736733aaea)
+
+log:
 ```
-       >    Compiling util v0.1.0 (/build/source/crates/util)
-       > error[E0658]: use of unstable library feature `anonymous_pipe`
-       >   --> crates/util/src/shell_env.rs:79:32
-       >    |
-       > 79 |     let (mut reader, writer) = std::io::pipe()?;
-       >    |                                ^^^^^^^^^^^^^
-       >    |
-       >    = note: see issue #127154 <https://github.com/rust-lang/rust/issues/127154> for more information
+nautilus[7181]: Packet: No ko_KR localization found for domain: 'packet'
 ```
-Edit: requires Rust 1.87, so waiting for #407444 to reach master
+non localized string is displayed in the Nautilus menu, and I have no idea how to fix it

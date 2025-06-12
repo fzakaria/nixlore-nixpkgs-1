@@ -1,17 +1,17 @@
-From: "zspher" <zspher@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/libvirtd: no internet on `networking.nftables.enable`
-Date: Thu, 12 Jun 2025 13:52:54 +0000
-Message-ID: <416031.c2966842038@nixpkgs.nixlore.dev>
-In-Reply-To: <416031@nixpkgs.nixlore.dev>
-References: <416031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trufflehog: 3.89.0 -> 3.89.1
+Date: Thu, 12 Jun 2025 13:53:05 +0000
+Message-ID: <415910.c2966843620@nixpkgs.nixlore.dev>
+In-Reply-To: <415910@nixpkgs.nixlore.dev>
+References: <415910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/416031#issuecomment-2966842038
-X-GitHub-Login: zspher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415910#issuecomment-2966843620
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sorry about that, it was just that there doesn't seem to be any maintainers for nixos/libvirt so I just pinged that latest to commit.   
+> @fabaff would you be alright with me moving this to `by-name` after this gets merged?
 
-Who should I ping/bring attention to this issue?
+Should be fine IMO

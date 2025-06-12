@@ -1,60 +1,20 @@
-From: "VDuchauffour" <VDuchauffour@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_Komodo_v1.17.5_=E2=86=92_v1.18.1?=
-Date: Thu, 12 Jun 2025 08:45:51 +0000
-Message-ID: <416081@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] mariadb: 10.6.22, 10.11.13, 11.4.7
+Date: Thu, 12 Jun 2025 08:46:26 +0000
+Message-ID: <416082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/416081
-X-GitHub-Login: VDuchauffour
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416082
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Bot-based backport to `release-25.05`, triggered by a label in #410051.
 
-- Stable (25.05)
-
-### Package name
-
-komodo
-
-### Upstream version
-
-v1.18.1
-
-### Nixpkgs version
-
-v1.17.5
-
-### Changelog
-
-_No response_
-
-### Additional context
-
-The release v1.18.0 hasn't been added either.
-
-### Notify maintainers
-
-
-@r17x 
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/416081
+GitHub: https://github.com/NixOS/nixpkgs/pull/416082
+base-commit: fb1bbcb61bb742385450c2c09cce0a608dc277f8

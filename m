@@ -1,15 +1,19 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "BlitDev" <BlitDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pritunl-client: 1.3.4220.57 -> 1.3.4275.94
-Date: Thu, 12 Jun 2025 14:00:21 +0000
-Message-ID: <415816.merged.1749736821@nixpkgs.nixlore.dev>
-In-Reply-To: <415816@nixpkgs.nixlore.dev>
-References: <415816@nixpkgs.nixlore.dev>
+Subject: Re: nekoray: Tun Mode is not working
+Date: Thu, 12 Jun 2025 14:03:21 +0000
+Message-ID: <415927.c2966917117@nixpkgs.nixlore.dev>
+In-Reply-To: <415927@nixpkgs.nixlore.dev>
+References: <415927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415816
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/415927#issuecomment-2966917117
+X-GitHub-Login: BlitDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 80cf90dfd9bd7019c5636153d92969b64920e58c.
+> https://search.nixos.org/options?channel=unstable&query=programs.nekoray.tunMode.enable
+> 
+> `programs.nekoray` is new, it isn't in stable yet.
+
+well, i don't wanna rebuild my whole system to unstable, when will it be backported to stable?

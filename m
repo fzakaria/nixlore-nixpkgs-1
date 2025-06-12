@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-licence-detector: 0.7.0 -> 0.8.0
-Date: Thu, 12 Jun 2025 17:11:01 +0000
-Message-ID: <416154.merged.1749748261@nixpkgs.nixlore.dev>
-In-Reply-To: <416154@nixpkgs.nixlore.dev>
-References: <416154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typespec: 0.64.0 -> 1.1.0
+Date: Thu, 12 Jun 2025 17:12:42 +0000
+Message-ID: <416124.r2922016568@nixpkgs.nixlore.dev>
+In-Reply-To: <416124@nixpkgs.nixlore.dev>
+References: <416124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416154
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416124#pullrequestreview-2922016568
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 81d115dfbb62ad71c8e58200f13878e6535d7560.
+Approved.
+
+Reviewed-by: ghost <ghost@users.noreply.github.com>

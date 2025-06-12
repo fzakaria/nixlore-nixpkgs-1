@@ -1,43 +1,119 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Pau Kailfer" <pau@kaifler.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] geteduroam-cli: 0.11 -> 0.12
+Subject: [PATCH 1/1] typespec: 0.64.0 -> 1.1.0
 Date: Thu, 12 Jun 2025 12:21:03 +0000
-Message-ID: <416123.patch.3f5f02a613a1@nixpkgs.nixlore.dev>
-In-Reply-To: <416123@nixpkgs.nixlore.dev>
-References: <416123@nixpkgs.nixlore.dev>
+Message-ID: <416124.patch.860a34a63d99@nixpkgs.nixlore.dev>
+In-Reply-To: <416124@nixpkgs.nixlore.dev>
+References: <416124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416123/commits/3f5f02a613a1e3b1efe4cd544826d61ea8496849
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416124/commits/860a34a63d99eb9b7f7c3c50b37940a9e87e173d
+X-GitHub-Login: PauKaifler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 510089ec1d4ed14babb92545c25bc35a35d0b8d2)
+Also fixes #388160.
 ---
- pkgs/by-name/ge/geteduroam-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ty/typespec/package.nix | 36 ++++++++++++++++++----------
+ 1 file changed, 24 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/by-name/ge/geteduroam-cli/package.nix b/pkgs/by-name/ge/geteduroam-cli/package.nix
-index 08a58c74d798..e38a24fd4b7b 100644
---- a/pkgs/by-name/ge/geteduroam-cli/package.nix
-+++ b/pkgs/by-name/ge/geteduroam-cli/package.nix
-@@ -7,16 +7,16 @@
+diff --git a/pkgs/by-name/ty/typespec/package.nix b/pkgs/by-name/ty/typespec/package.nix
+index 6ab5ac96ddd7..97adcd8bb595 100644
+--- a/pkgs/by-name/ty/typespec/package.nix
++++ b/pkgs/by-name/ty/typespec/package.nix
+@@ -5,42 +5,47 @@
+   makeWrapper,
+   nix-update-script,
+   nodejs,
+-  pnpm_9,
++  pnpm,
+   testers,
  }:
- buildGoModule (finalAttrs: {
-   pname = "geteduroam-cli";
--  version = "0.11";
-+  version = "0.12";
+ 
+ let
+-  workspace = "compiler...";
++  workspace = "@typespec/compiler...";
+ in
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "typespec";
+-  version = "0.64.0";
++  version = "1.1.0";
  
    src = fetchFromGitHub {
-     owner = "geteduroam";
-     repo = "linux-app";
-     tag = finalAttrs.version;
--    hash = "sha256-CbgQn6mf1125DYKBDId+BmFMcfdWNW2M4/iLoiELOAY=";
-+    hash = "sha256-+3mluLby3R0xVU9fIG+1B1A4yM1IfyUvw4wclwnV5s8=";
+     owner = "microsoft";
+     repo = "typespec";
+-    tag = "typespec@${finalAttrs.version}";
+-    hash = "sha256-zZTZdnmRTjhnoz/5JHnn4h/YlMpXF/I7o1mDeiRVPUA=";
++    tag = "typespec-stable@${finalAttrs.version}";
++    hash = "sha256-fUrBoDDv0UW5dqudD/bpzaT8SdIc5snI8Q/Fe5jWCvw=";
    };
  
--  vendorHash = "sha256-b06wnqT88J7etNTFJ6nE9Uo0gOQOGvvs0vPNnJr6r4Q=";
-+  vendorHash = "sha256-l9hge1TS+7ix9/6LKWq+lTMjNM4/Lnw8gNrWB6hWCTk=";
+   nativeBuildInputs = [
+     makeWrapper
+     nodejs
+-    pnpm_9.configHook
++    pnpm.configHook
+   ];
  
-   subPackages = [
-     "cmd/geteduroam-cli"
+   pnpmWorkspaces = [ workspace ];
+-  pnpmDeps = pnpm_9.fetchDeps {
++  pnpmDeps = pnpm.fetchDeps {
+     inherit (finalAttrs)
+       pname
+       version
+       src
+       pnpmWorkspaces
++      postPatch
+       ;
+-    hash = "sha256-W8m6ibiy9Okga0qWpZWDYklXAwpHwk85Q6UTaFJhDrU=";
++    hash = "sha256-9RQZ2ycu78W3Ie6MLpo6x7Sa/iYsUdq5bYed56mOPxs=";
+   };
+ 
+   postPatch = ''
++    # The `packageManager` attribute matches the version _exactly_, which makes
++    # the build fail if it doesn't match exactly.
++    substituteInPlace package.json \
++      --replace-fail '"packageManager": "pnpm@10.11.0"' '"packageManager": "pnpm"'
+     # `fetchFromGitHub` doesn't clone via git and thus installing would otherwise fail.
+     substituteInPlace packages/compiler/scripts/generate-manifest.js \
+       --replace-fail 'execSync("git rev-parse HEAD").toString().trim()' '"${finalAttrs.src.rev}"'
+@@ -54,12 +59,19 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     runHook postBuild
+   '';
+ 
++  preInstall = ''
++    # Remove unnecessary files.
++    find -name node_modules -type d -exec rm -rf {} \; || true
++    pnpm config set hoist=false
++    pnpm install --offline --ignore-scripts --frozen-lockfile --filter="@typespec/compiler" --prod --no-optional
++  '';
++
+   installPhase = ''
+     runHook preInstall
+ 
+-    mkdir -p "$out/bin" "$out/lib/typespec/packages/compiler"
++    mkdir -p "$out/bin" "$out/lib/typespec"
+     cp -r --parents \
+-      node_modules \
++      node_modules/ \
+       package.json \
+       packages/compiler/cmd \
+       packages/compiler/dist \
+@@ -83,7 +95,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+   };
+ 
+   passthru.updateScript = nix-update-script {
+-    extraArgs = [ ''--version-regex=typespec@(\d+\.\d+\.\d+)'' ];
++    extraArgs = [ ''--version-regex=typespec-stable@(\d+\.\d+\.\d+)'' ];
+   };
+ 
+   meta = {
+@@ -97,7 +109,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+       All this while keeping your TypeSpec definition as a single source of truth.
+     '';
+     homepage = "https://typespec.io/";
+-    changelog = "https://github.com/microsoft/typespec/releases/tag/typespec@${finalAttrs.version}";
++    changelog = "https://github.com/microsoft/typespec/releases/tag/typespec-stable@${finalAttrs.version}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ paukaifler ];
+     mainProgram = "tsp";

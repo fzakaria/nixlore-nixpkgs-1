@@ -1,31 +1,27 @@
 From: "Zaczero" <Zaczero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] code-cursor: use generic vscode package builder
-Date: Thu, 12 Jun 2025 05:27:28 +0000
-Message-ID: <413785.rc2141743616@nixpkgs.nixlore.dev>
-In-Reply-To: <413785.rc2138376819@nixpkgs.nixlore.dev>
-References: <413785@nixpkgs.nixlore.dev> <413785.rc2138376819@nixpkgs.nixlore.dev>
+Date: Thu, 12 Jun 2025 05:55:03 +0000
+Message-ID: <413785.rc2141773986@nixpkgs.nixlore.dev>
+In-Reply-To: <413785.rc2138499766@nixpkgs.nixlore.dev>
+References: <413785@nixpkgs.nixlore.dev> <413785.rc2138499766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413785#discussion_r2141743616
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413785#discussion_r2141773986
 X-GitHub-Login: Zaczero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/code-cursor/package.nix b/pkgs/by-name/co/code-cursor/package.nix
-> @@ -1,57 +1,17 @@
-> [...]
-> -  # darwin build
->    undmg,
-> +  commandLineArgs ? "",
-> +  useVSCodeRipgrep ? stdenv.hostPlatform.isDarwin,
->  }:
-> -let
-> -  pname = "cursor";
-> -  version = "1.0.0";
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -14408,6 +14408,12 @@ with pkgs;
+>    vscodium-fhs = vscodium.fhs;
+>    vscodium-fhsWithPackages = vscodium.fhsWithPackages;
+>  
+> +  code-cursor = callPackage ../by-name/co/code-cursor/package.nix {
+> +    vscode-generic = ../applications/editors/vscode/generic.nix;
 
-If we are talking about the **update.sh** script, I believe I tested the update functionality and it worked fine. The version is extracted from the Nix package attribute:
+If I understand this correctly, we basically want to expose the **vscodeBinaryBuilder** utility so that it can be used by any package in nixpkgs, so no `vscode-generic = ...` is needed.
 
-```
-currentVersion=$(nix-instantiate --eval -E "with import ./. {}; code-cursor.version or (lib.getVersion code-cursor)" | tr -d '"')
-```
+By separate commit, I assume you mean a separate PR.
+
+I may do that after I am done with this PR. I'll note that down, but no promises. Any tips on how to approach that? If not, I'll simply see how other nixpkgs utilities are made.

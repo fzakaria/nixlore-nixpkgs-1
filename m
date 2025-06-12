@@ -1,25 +1,15 @@
-From: "hideyosh1" <hideyosh1@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnomeExtensions.impatience: add gnome 48 support
-Date: Thu, 12 Jun 2025 01:12:50 +0000
-Message-ID: <415984.rc2141337010@nixpkgs.nixlore.dev>
-In-Reply-To: <415984.patch.9add0a14ed2b@nixpkgs.nixlore.dev>
-References: <415984@nixpkgs.nixlore.dev> <415984.patch.9add0a14ed2b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] z3: build with cmake, 4.15.0 -> 4.15.1
+Date: Thu, 12 Jun 2025 01:14:21 +0000
+Message-ID: <415966.c2964691174@nixpkgs.nixlore.dev>
+In-Reply-To: <415966@nixpkgs.nixlore.dev>
+References: <415966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415984#discussion_r2141337010
-X-GitHub-Login: hideyosh1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415966#issuecomment-2964691174
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome/extensions/impatience/default.nix b/pkgs/desktops/gnome/extensions/impatience/default.nix
-> @@ -5,15 +5,15 @@
->    glib,
->  }:
->  
-> -stdenv.mkDerivation rec {
-> +stdenv.mkDerivation {
->    pname = "gnome-shell-extension-impatience";
->    version = "0.5.2";
-
-okay thanks!!!
+Looks like the Python module is having a hard time importing.

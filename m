@@ -1,30 +1,45 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "9999years" <9999years@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] blender: mark as broken on darwin
-Date: Thu, 12 Jun 2025 00:07:48 +0000
-Message-ID: <415996.patch.fa478f30cd05@nixpkgs.nixlore.dev>
-In-Reply-To: <415996@nixpkgs.nixlore.dev>
-References: <415996@nixpkgs.nixlore.dev>
+Subject: `haskellPackages.shellFor`: Why is `packages` param a function?
+Date: Thu, 12 Jun 2025 00:10:47 +0000
+Message-ID: <415997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415996/commits/fa478f30cd0569fc300b967c6a24a49ed5b8f7c6
-X-GitHub-Login: YellowOnion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/415997
+X-GitHub-Login: 9999years
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bl/blender/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+In the Haskell package sets (`haskell.packages.*` / `haskellPackages`), the `shellFor` function is used to create a development shell (like `pkgs.mkShell`) for a given package, e.g.:
 
-diff --git a/pkgs/by-name/bl/blender/package.nix b/pkgs/by-name/bl/blender/package.nix
-index 8dde30b3e814..d5c20f992107 100644
---- a/pkgs/by-name/bl/blender/package.nix
-+++ b/pkgs/by-name/bl/blender/package.nix
-@@ -423,6 +423,7 @@ stdenv'.mkDerivation (finalAttrs: {
-   };
- 
-   meta = {
-+    broken = stdenv.hostPlatform.isDarwin;
-     description = "3D Creation/Animation/Publishing System";
-     homepage = "https://www.blender.org";
-     # They comment two licenses: GPLv2 and Blender License, but they
+```nix
+haskellPackages.shellFor {
+  packages = hsPkgs: [hsPkgs.fourmolu];
+}
+```
+
+Given that the package set in use is already explicit (the `shellFor` function is located _within_ it), why is the [`packages` parameter](
+https://github.com/NixOS/nixpkgs/blob/1ebb027426cc806ce79c9a2a5bb56efd435af656/pkgs/development/haskell-modules/make-package-set.nix#L448-L450) a function and not a list?
+
+That is, why not have this interface:
+
+```nix
+haskellPackages.shellFor {
+  packages = [haskellPackages.fourmolu];
+}
+```
+
+It sort of makes sense: this at least makes it less likely that users do something silly and provide a package built with a different compiler:
+
+```
+haskell.packages.ghc910.shellFor {
+  packages = _: [haskell.packages.ghc96.fourmolu];
+}
+```
+
+But the parameter _could_ be anything, which makes the code much harder to reason about unless you already know exactly what it does. Similarly, I'd expect that an assert (like `assert (lib.all (p: p.compiler.outPath == self.ghc.outPath) packages`) would serve the same purpose.
+
+I couldn't find any documentation for this, so I'm curious if there's a rationale other than what I've guessed above. (I don't think we can easily change this interface, but we can document the reasoning behind it.)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/415997

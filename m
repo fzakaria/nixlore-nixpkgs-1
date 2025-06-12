@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] coredns: 1.11.3 -> 1.12.2
-Date: Thu, 12 Jun 2025 07:38:16 +0000
-Message-ID: <416006.c2965481435@nixpkgs.nixlore.dev>
-In-Reply-To: <416006@nixpkgs.nixlore.dev>
-References: <416006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xpra: 6.3 -> 6.3.2
+Date: Thu, 12 Jun 2025 07:45:38 +0000
+Message-ID: <416054.c2965504524@nixpkgs.nixlore.dev>
+In-Reply-To: <416054@nixpkgs.nixlore.dev>
+References: <416054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416006#issuecomment-2965481435
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416054#issuecomment-2965504524
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,86 +16,45 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 416006`
-Commit: `04f595e2c2797d2e5620bca6162c1ae3330fa0fe`
+Command: `nixpkgs-review pr 416054`
+Commit: `5c7c270cc438aaaff5df4a6414b9295bcf80bca2`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 4 packages built:
+  :x: 2 packages failed to build:
 
-- coredns
-- coredns.man
-- kuma
-- kuma-experimental
+- xpraWithNvenc
+- xpraWithNvenc.dist
 
----
-### `aarch64-linux`
+  :white_check_mark: 3 packages built:
 
-  :white_check_mark: 4 packages built:
-
-- coredns
-- coredns.man
-- kuma
-- kuma-experimental
-
----
-### `x86_64-darwin`
-
-  :x: 4 packages failed to build:
-
-- coredns
-- coredns.man
-- kuma
-- kuma-experimental
-
----
-### `aarch64-darwin`
-
-  :x: 4 packages failed to build:
-
-- coredns
-- coredns.man
-- kuma
-- kuma-experimental
+- x11docker
+- xpra
+- xpra.dist
 
 ---
 
-Error logs: `x86_64-darwin`
+Error logs: `x86_64-linux`
 
-coredns
-<pre>Running phase: unpackPhase
-unpacking source archive /nix/store/0rw6ba1fc4q88h5v9f97918yyi8an4zn-source
-source root is source
-Running phase: patchPhase
-Running phase: configurePhase
-Running phase: buildPhase
-Building subPackage .
-# github.com/coredns/coredns
-link: duplicated definition of symbol dlopen, from github.com/ebitengine/purego and github.com/ebitengine/purego</pre>
+xpraWithNvenc
+<pre>
+/nix/store/r25srliigrrv5q3n7y8ms6z10spvjcd9-glibc-2.40-66-dev/include/bits/stdio2.h(305): error: linkage specification is incompatible with previous "fgets" (declared at line 654 of /nix/store/r25srliigrrv5q3n7y8ms6z10spvjcd9-glibc-2.40-66-dev/include/stdio.h)
+  fgets (char * __restrict const __attribute__ ((__pass_object_size__ (2 > 1))) __s, int __n,
+  ^
 
----
+/nix/store/r25srliigrrv5q3n7y8ms6z10spvjcd9-glibc-2.40-66-dev/include/bits/stdio2.h(322): error: linkage specification is incompatible with previous "fread" (declared at line 728 of /nix/store/r25srliigrrv5q3n7y8ms6z10spvjcd9-glibc-2.40-66-dev/include/stdio.h)
+  fread (void * __restrict const __attribute__ ((__pass_object_size__ (2 > 1))) __ptr,
+  ^
 
-Error logs: `aarch64-darwin`
+/nix/store/r25srliigrrv5q3n7y8ms6z10spvjcd9-glibc-2.40-66-dev/include/bits/stdio2.h(342): error: linkage specification is incompatible with previous "fgets_unlocked" (declared at line 677 of /nix/store/r25srliigrrv5q3n7y8ms6z10spvjcd9-glibc-2.40-66-dev/include/stdio.h)
+  fgets_unlocked (char * __restrict const __attribute__ ((__pass_object_size__ (2 > 1))) __s,
+  ^
 
-coredns
-<pre>ok      github.com/coredns/coredns/plugin/template      0.222s
-ok      github.com/coredns/coredns/plugin/test  0.174s
-ok      github.com/coredns/coredns/plugin/timeouts      0.214s
-ok      github.com/coredns/coredns/plugin/tls   0.215s
-ok      github.com/coredns/coredns/plugin/trace 0.277s
-ok      github.com/coredns/coredns/plugin/transfer      0.220s
-ok      github.com/coredns/coredns/plugin/tsig  0.216s
-ok      github.com/coredns/coredns/plugin/view  0.219s
-ok      github.com/coredns/coredns/plugin/whoami        0.215s
-ok      github.com/coredns/coredns/request      0.213s
-Not executing TestPrometheusImports: faillint not found
---- FAIL: TestQUIC (0.01s)
-    quic_test.go:48: Expected no error but got: write udp [::]:64159->127.0.0.1:49980: sendmsg: operation not permitted
---- FAIL: TestQUICProtocolError (0.00s)
-    quic_test.go:104: Expected no error but got: write udp [::]:51959->127.0.0.1:53324: sendmsg: operation not permitted
---- FAIL: TestQUICStreamLimits (0.00s)
-    quic_test.go:144: Expected no error but got: write udp [::]:53805->127.0.0.1:55376: sendmsg: operation not permitted
-FAIL
-FAIL    github.com/coredns/coredns/test 9.624s
-FAIL</pre>
+/nix/store/r25srliigrrv5q3n7y8ms6z10spvjcd9-glibc-2.40-66-dev/include/bits/stdio2.h(362): error: linkage specification is incompatible with previous "fread_unlocked" (declared at line 756 of /nix/store/r25srliigrrv5q3n7y8ms6z10spvjcd9-glibc-2.40-66-dev/include/stdio.h)
+  fread_unlocked (void * __restrict const __attribute__ ((__pass_object_size__ (0))) __ptr,
+  ^
+
+21 errors detected in the compilation of "fs/share/xpra/cuda/RGBA_to_RGBAP.cu".
+
+failed to rebuild the cuda kernels ['XRGB_to_NV12', 'XRGB_to_YUV444', 'BGRX_to_NV12', 'BGRX_to_YUV444', 'BGRX_to_RGB', 'RGBX_to_RGB', 'RGBA_to_RGBAP', 'BGRA_to_RGBAP']</pre>

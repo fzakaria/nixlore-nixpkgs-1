@@ -1,17 +1,27 @@
-From: "ilyagr" <ilyagr@users.noreply.github.com>
+From: "eu90h" <eu90h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pngpaste: package builds but does not provide the executable in the correct place
-Date: Thu, 12 Jun 2025 17:29:39 +0000
-Message-ID: <415995.c2967665242@nixpkgs.nixlore.dev>
-In-Reply-To: <415995@nixpkgs.nixlore.dev>
-References: <415995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.langchain-google-genai: init at 2.1.5
+Date: Thu, 12 Jun 2025 17:34:55 +0000
+Message-ID: <416029.rc2143288400@nixpkgs.nixlore.dev>
+In-Reply-To: <416029.rc2143091605@nixpkgs.nixlore.dev>
+References: <416029@nixpkgs.nixlore.dev> <416029.rc2143091605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/415995#issuecomment-2967665242
-X-GitHub-Login: ilyagr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416029#discussion_r2143288400
+X-GitHub-Login: eu90h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-SG. This isn't a huge issue, but did I ping some completely unrelated person? How do I find the nick to ping on GitHub? 
+> diff --git a/pkgs/development/python-modules/langchain-google-genai/default.nix b/pkgs/development/python-modules/langchain-google-genai/default.nix
+> @@ -0,0 +1,103 @@
+> [...]
+> +  passthru.updateScript = nix-update-script {
+> +    extraArgs = [
+> +      "--version-regex"
+> +      "langchain-google-genai==([0-9.]+)"
+> +    ];
+> +  };
+> +
+> +  meta = with lib; {
 
-I actually found it by looking at the commit history. One option would be for me to simply ignore the `maintainers` field inside the file and just ping the people who actually worked on the file.
+Thank you, I've incorporated your suggestion. I additionally (hopefully) corrected some tag weirdness and the `nix-update-script` version regex.

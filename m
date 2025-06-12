@@ -1,118 +1,81 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] t1lib: drop
-Date: Thu, 12 Jun 2025 00:31:53 +0000
-Message-ID: <416001.patch.ee54e2e2d1e5@nixpkgs.nixlore.dev>
-In-Reply-To: <416001@nixpkgs.nixlore.dev>
-References: <416001@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nexusmods-app: 0.11.3 -> 0.12.3
+Date: Thu, 12 Jun 2025 00:34:23 +0000
+Message-ID: <416002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416001/commits/ee54e2e2d1e55146705d81b4466924fda44afaa8
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416002
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unmaintained upstream for ~10 years, currently broken with gcc 14.
+- Bump version: 0.11.3 → 0.12.3
+  - [Upstream changelog][changelog]
+- [Previous update PR](https://github.com/NixOS/nixpkgs/pull/409206)
 
-It was removed from Debian in 2014 for being unmaintained and "unsupportable".
+Needed to patch [a test](https://github.com/Nexus-Mods/NexusMods.App/blob/v0.12.3/tests/NexusMods.Telemetry.Tests/TrackingDataSenderTests.cs#L52) that hard-codes the version as part of its "expected" string. It sounds like upstream's CI uses `--property:Version=0.0.1` for dev builds. Discussed with @Sewer56, and it should be a quick fix to update the test upstream.
 
-Arch has also removed t1lib from its repository, although it seems they may be
-working on bringing it back? https://gitlab.archlinux.org/archlinux/packaging/packages/t1lib
+## Notes for end-users
+
+> [!NOTE]
+> Since 0.8.2, all games except Stardew Valley have been moved behind the "Unsupported Games" flag in Settings. If you were modding any other games in a previous release, you will need to enable this option to continue managing your mods.
+>
+> Since 0.10.2, Cyberpunk 2077 is also "supported".
+
+> [!TIP]
+> When upgrading from version 0.7.0 or newer, it _should_ be safe to upgrade **without** resetting/uninstalling.
+
+> [!CAUTION]
+> When upgrading from a **version older than 0.7.0**, you will need a fresh start.
+> If you have configuration leftover from an old version, the updated app will crash.
+>
+> See upstream's guide on [how to uninstall the app](https://nexus-mods.github.io/NexusMods.App/users/Uninstall).
+
+Resetting tips
+
+You can reset all modded games and wipe your nexusmods-app config using:
+```
+NexusMods.App uninstall-app
+```
+- This should be done **before** updating the app.
+- **Be careful**: There's no way to recover a wiped config!
+
+If you've run the appimage version from upstream, or a pre-0.6 nixpkgs version, you may also need to remove old desktop entries to avoid other issues:
+```
+rm ~/.local/share/applications/com.nexusmods.app.desktop
+```
+> [!CAUTION]
+> Known issues are listed in the [changelog], but include:
+>
+> * When deleting a mod from the Library, the confirmation pop-up will not correctly show which collections depend on that mod.
+> * Collection success ratings will sometimes not match what is shown on the website.
+> * The app will attempt to run the REDmod.exe even if it is not installed, resulting in an error message.
+> * The sort order for some columns does not work as expected.
+> * The game version is not checked when adding a collection, meaning you can install outdated mods without being warned.
+> * The table header sorting and active tab states are not saved and are reset each time the view is loaded.
+
+[changelog]: https://github.com/Nexus-Mods/NexusMods.App/releases/tag/v0.12.3
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+- [ ] Tested, as applicable:
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
 ---
- pkgs/by-name/t1/t1lib/package.nix | 74 -------------------------------
- pkgs/top-level/aliases.nix        |  1 +
- 2 files changed, 1 insertion(+), 74 deletions(-)
- delete mode 100644 pkgs/by-name/t1/t1lib/package.nix
 
-diff --git a/pkgs/by-name/t1/t1lib/package.nix b/pkgs/by-name/t1/t1lib/package.nix
-deleted file mode 100644
-index 6bb91c9d1978..000000000000
---- a/pkgs/by-name/t1/t1lib/package.nix
-+++ /dev/null
-@@ -1,74 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchurl,
--  fetchpatch,
--  libX11,
--  libXaw,
--}:
--
--let
--  getPatch =
--    { name, sha256 }:
--    fetchpatch {
--      inherit name sha256;
--      url =
--        "https://projects.archlinux.org/svntogit/packages.git/plain/trunk/${name}"
--        + "?h=packages/t1lib&id=643a4c2c58e70072b5bc1e9e4624162517b58357";
--    };
--
--  patches = map getPatch [
--    {
--      name = "lib-cleanup.diff";
--      sha256 = "1w3q1y4zk0y4mf2s2x9z4cd8d4af8i868c8837p40mz3dqrai4zp";
--    }
--    {
--      name = "format-security.diff";
--      sha256 = "0cca94bif9dsc6iwpcnk1504gb3sl3nsqhni85c21q9aywyz26l3";
--    }
--    {
--      name = "CVE-2011-0764.diff";
--      sha256 = "1j0y3f38im7srpqjg9jvx8as6sxkz8gw7hglcxnxl9qylx8mr2jh";
--    }
--    {
--      name = "CVE-2011-1552_1553_1554.patch";
--      sha256 = "16cyq6jhyhh8912j8hapx9pq4rzxk36ljlkxlnyi7i3wr8iz1dir";
--    }
--    {
--      name = "CVE-2010-2642.patch";
--      sha256 = "175zvyr9v1xs22k2svgxqjcpz5nihfa7j46hn9nzvkqcrhm5m9y8";
--    }
--    # this ^ also fixes CVE-2011-5244
--  ];
--in
--stdenv.mkDerivation rec {
--  pname = "t1lib";
--  version = "5.1.2";
--
--  src = fetchurl {
--    url = "mirror://ibiblioPubLinux/libs/graphics/${pname}-${version}.tar.gz";
--    hash = "sha256-ghMotQVPeJCg0M0vUoJScHBd82QdvUdtWNF+Vu2Ve1k=";
--  };
--  inherit patches;
--
--  buildInputs = [
--    libX11
--    libXaw
--  ];
--  buildFlags = [ "without_doc" ];
--
--  postInstall = lib.optionalString (!stdenv.hostPlatform.isDarwin) ''
--    # ??
--    chmod +x $out/lib/*.so.*
--  '';
--
--  meta = with lib; {
--    homepage = "http://www.t1lib.org/";
--    description = "Type 1 font rasterizer library for UNIX/X11";
--    license = with licenses; [
--      gpl2
--      lgpl2
--    ];
--    platforms = platforms.unix;
--  };
--}
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 0fefcee0cb97..29e824eb8111 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -1867,6 +1867,7 @@ mapAliases {
- 
-   ### T ###
- 
-+  t1lib = throw "'t1lib' has been removed as it was broken and unmaintained upstream."; # Added 2025-06-11
-   tabula = throw "tabula has been removed from nixpkgs, as it was broken"; # Added 2024-07-15
-   tailor = throw "'tailor' has been removed from nixpkgs, as it was unmaintained upstream."; # Added 2024-11-02
-   tangogps = throw "'tangogps' has been renamed to/replaced by 'foxtrotgps'"; # Converted to throw 2024-10-17
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/416002
+base-commit: e25f0bd88f12bcc962b7ac861d070ac211232027

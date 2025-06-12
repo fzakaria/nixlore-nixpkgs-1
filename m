@@ -1,17 +1,17 @@
-From: "running-grass" <running-grass@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: emacs-application-framework
-Date: Mon, 09 Jun 2025 01:55:04 +0000
-Message-ID: <278177.c2954440463@nixpkgs.nixlore.dev>
-In-Reply-To: <278177@nixpkgs.nixlore.dev>
-References: <278177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] jupyter.lib: init
+Date: Thu, 12 Jun 2025 23:05:34 +0000
+Message-ID: <278315.c2968394137@nixpkgs.nixlore.dev>
+In-Reply-To: <278315@nixpkgs.nixlore.dev>
+References: <278315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/278177#issuecomment-2954440463
-X-GitHub-Login: running-grass
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278315#issuecomment-2968394137
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Wil you be taking a look at this, maybe?;)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Sorry, I no longer use NixOS and Emacs now.
+https://discourse.nixos.org/t/updating-the-jupyter-ecosystem-on-nixpkgs/65472/2

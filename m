@@ -1,15 +1,15 @@
-From: "dwt" <dwt@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] container: init at 0.1.0
-Date: Thu, 12 Jun 2025 09:20:28 +0000
-Message-ID: <415888.c2965808959@nixpkgs.nixlore.dev>
-In-Reply-To: <415888@nixpkgs.nixlore.dev>
-References: <415888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.timescaledb: 2.20.2 -> 2.20.3
+Date: Thu, 12 Jun 2025 09:22:26 +0000
+Message-ID: <415941.c2965819434@nixpkgs.nixlore.dev>
+In-Reply-To: <415941@nixpkgs.nixlore.dev>
+References: <415941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415888#issuecomment-2965808959
-X-GitHub-Login: dwt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415941#issuecomment-2965819434
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[`container` supports shell completions](https://github.com/apple/container/issues/93). [You can add them like this](https://github.com/NixOS/nixpkgs/blob/3659054dc8e17951eac7e64a880f319858e28a4d/pkgs/by-name/ko/korrect/package.nix#L24)
+looks like `postgresqlPackages.timescaledb.tests` is broken on master, i'll try bisecting, but shouldn't be a blocker

@@ -1,15 +1,17 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] microsoft-edge: add maintainer bricklou
-Date: Thu, 12 Jun 2025 16:34:42 +0000
-Message-ID: <415918.merged.1749746082@nixpkgs.nixlore.dev>
-In-Reply-To: <415918@nixpkgs.nixlore.dev>
-References: <415918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nexusmods-app: 0.11.3 -> 0.12.3
+Date: Thu, 12 Jun 2025 16:35:36 +0000
+Message-ID: <416002.r2921918116@nixpkgs.nixlore.dev>
+In-Reply-To: <416002@nixpkgs.nixlore.dev>
+References: <416002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415918
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416002#pullrequestreview-2921918116
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ee0d81725c74319a84266a24d7b1d0bd2925418a.
+Approved.
+
+Reviewed-by: l0b0 <l0b0@users.noreply.github.com>

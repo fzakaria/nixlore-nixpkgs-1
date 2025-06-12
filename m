@@ -1,27 +1,24 @@
-From: "netbrain" <netbrain@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tektoncd-cli-pac: init at 0.37.0
-Date: Thu, 12 Jun 2025 15:48:38 +0000
-Message-ID: <411357.rc2143108165@nixpkgs.nixlore.dev>
-In-Reply-To: <411357.patch.1e66baf758ea@nixpkgs.nixlore.dev>
-References: <411357@nixpkgs.nixlore.dev> <411357.patch.1e66baf758ea@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] [Backport release-25.05] cudaPackages: introduce and use cudaLib
+Date: Thu, 12 Jun 2025 17:40:21 +0000
+Message-ID: <411445.rc2143302027@nixpkgs.nixlore.dev>
+In-Reply-To: <411445.rc2140664133@nixpkgs.nixlore.dev>
+References: <411445@nixpkgs.nixlore.dev> <411445.rc2140664133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411357#discussion_r2143108165
-X-GitHub-Login: netbrain
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411445#discussion_r2143302027
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/te/tektoncd-cli-pac/package.nix b/pkgs/by-name/te/tektoncd-cli-pac/package.nix
-> @@ -0,0 +1,59 @@
-> [...]
-> +    runHook postInstallCheck
-> +  '';
-> +
-> +  meta = {
-> +    homepage = "https://pipelinesascode.com";
-> +    changelog = "https://github.com/openshift-pipelines/pipelines-as-code/releases/tag/v${version}";
-> +    description = "CLI for interacting with Tekton Pipelines as Code";
-> +    longDescription = ''
+> diff --git a/doc/languages-frameworks/cuda.section.md b/doc/languages-frameworks/cuda.section.md
+> @@ -115,8 +115,8 @@ All new projects should use the CUDA redistributables available in [`cudaPackage
+>  
+>  ### Updating supported compilers and GPUs {#updating-supported-compilers-and-gpus}
+>  
+> -1. Update `nvcc-compatibilities.nix` in `pkgs/development/cuda-modules/` to include the newest release of NVCC, as well as any newly supported host compilers.
+> -2. Update `gpus.nix` in `pkgs/development/cuda-modules/` to include any new GPUs supported by the new release of CUDA.
+> +1. Update `nvccCompatibilities` in `pkgs/development/cuda-modules/_cuda/data/nvcc.nix` to include the newest release of NVCC, as well as any newly supported host compilers.
 
-What doesn't make any difference exactly?
+Fix has been cherry-picked.

@@ -1,132 +1,45 @@
-From: "Connor Baker" <ConnorBaker01@gmail.com>
+From: "sliedes" <sliedes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] testers.testEqualArrayOrMap: use arrayUtilities where possible
-Date: Thu, 12 Jun 2025 13:26:53 +0000
-Message-ID: <416144.patch.1a8bb1187cca@nixpkgs.nixlore.dev>
-In-Reply-To: <416144@nixpkgs.nixlore.dev>
-References: <416144@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.watchdog: Disable failing test (too many open files)
+Date: Thu, 12 Jun 2025 13:28:35 +0000
+Message-ID: <416145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416144/commits/1a8bb1187cca6f88472b1e3a25029f90eee004b1
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416145
+X-GitHub-Login: sliedes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Connor Baker <ConnorBaker01@gmail.com>
-(cherry picked from commit 4b80e5995ea038b5cce6d5279a709cfb1366d552)
----
- .../testEqualArrayOrMap/assert-equal-array.sh | 10 ++-----
- .../testEqualArrayOrMap/assert-equal-map.sh   | 27 ++++++-------------
- .../testers/testEqualArrayOrMap/default.nix   |  4 +++
- 3 files changed, 14 insertions(+), 27 deletions(-)
+Building the `watchdog` Python package fails on systems where the open files ulimit is not large enough due to a test that opens 2048 files. Fix this by disabling that test.
 
-diff --git a/pkgs/build-support/testers/testEqualArrayOrMap/assert-equal-array.sh b/pkgs/build-support/testers/testEqualArrayOrMap/assert-equal-array.sh
-index ef43dedba625..b8c292ffed5e 100644
---- a/pkgs/build-support/testers/testEqualArrayOrMap/assert-equal-array.sh
-+++ b/pkgs/build-support/testers/testEqualArrayOrMap/assert-equal-array.sh
-@@ -1,11 +1,5 @@
- # shellcheck shell=bash
- 
--# Tests if an array is declared.
--isDeclaredArray() {
--  # shellcheck disable=SC2034
--  local -nr arrayRef="$1" && [[ ${!arrayRef@a} =~ a ]]
--}
--
- # Asserts that two arrays are equal, printing out differences if they are not.
- # Does not short circuit on the first difference.
- assertEqualArray() {
-@@ -19,12 +13,12 @@ assertEqualArray() {
-   local -nr actualArrayRef="$2"
- 
-   if ! isDeclaredArray "${!expectedArrayRef}"; then
--    nixErrorLog "first arugment expectedArrayRef must be an array reference to a declared array"
-+    nixErrorLog "first argument expectedArrayRef must be a reference to an indexed array"
-     exit 1
-   fi
- 
-   if ! isDeclaredArray "${!actualArrayRef}"; then
--    nixErrorLog "second arugment actualArrayRef must be an array reference to a declared array"
-+    nixErrorLog "second argument actualArrayRef must be a reference to an indexed array"
-     exit 1
-   fi
- 
-diff --git a/pkgs/build-support/testers/testEqualArrayOrMap/assert-equal-map.sh b/pkgs/build-support/testers/testEqualArrayOrMap/assert-equal-map.sh
-index b601f9e424e9..1469f94565dd 100644
---- a/pkgs/build-support/testers/testEqualArrayOrMap/assert-equal-map.sh
-+++ b/pkgs/build-support/testers/testEqualArrayOrMap/assert-equal-map.sh
-@@ -1,11 +1,5 @@
- # shellcheck shell=bash
- 
--# Tests if a map is declared.
--isDeclaredMap() {
--  # shellcheck disable=SC2034
--  local -nr mapRef="$1" && [[ ${!mapRef@a} =~ A ]]
--}
--
- # Asserts that two maps are equal, printing out differences if they are not.
- # Does not short circuit on the first difference.
- assertEqualMap() {
-@@ -19,26 +13,15 @@ assertEqualMap() {
-   local -nr actualMapRef="$2"
- 
-   if ! isDeclaredMap "${!expectedMapRef}"; then
--    nixErrorLog "first arugment expectedMapRef must be an associative array reference to a declared associative array"
-+    nixErrorLog "first argument expectedMapRef must be a reference to an associative array"
-     exit 1
-   fi
- 
-   if ! isDeclaredMap "${!actualMapRef}"; then
--    nixErrorLog "second arugment actualMapRef must be an associative array reference to a declared associative array"
-+    nixErrorLog "second argument actualMapRef must be a reference to an associative array"
-     exit 1
-   fi
- 
--  # NOTE:
--  # From the `sort` manpage: "The locale specified by the environment affects sort order. Set LC_ALL=C to get the
--  # traditional sort order that uses native byte values."
--  # We specify the environment variable in a subshell to avoid polluting the caller's environment.
--
--  local -a sortedExpectedKeys
--  mapfile -d '' -t sortedExpectedKeys < <(printf '%s\0' "${!expectedMapRef[@]}" | LC_ALL=C sort --stable --zero-terminated)
--
--  local -a sortedActualKeys
--  mapfile -d '' -t sortedActualKeys < <(printf '%s\0' "${!actualMapRef[@]}" | LC_ALL=C sort --stable --zero-terminated)
--
-   local -ir expectedLength=${#expectedMapRef[@]}
-   local -ir actualLength=${#actualMapRef[@]}
- 
-@@ -49,6 +32,12 @@ assertEqualMap() {
-     hasDiff=1
-   fi
- 
-+  local -a sortedExpectedKeys=()
-+  getSortedMapKeys "${!expectedMapRef}" sortedExpectedKeys
-+
-+  local -a sortedActualKeys=()
-+  getSortedMapKeys "${!actualMapRef}" sortedActualKeys
-+
-   local -i expectedKeyIdx=0
-   local expectedKey
-   local expectedValue
-diff --git a/pkgs/build-support/testers/testEqualArrayOrMap/default.nix b/pkgs/build-support/testers/testEqualArrayOrMap/default.nix
-index 4dc17d0e2b58..31bbc7fe3f12 100644
---- a/pkgs/build-support/testers/testEqualArrayOrMap/default.nix
-+++ b/pkgs/build-support/testers/testEqualArrayOrMap/default.nix
-@@ -1,4 +1,5 @@
- {
-+  arrayUtilities,
-   lib,
-   stdenvNoCC,
- }:
-@@ -21,7 +22,10 @@ lib.makeOverridable (
-     inherit name;
- 
-     nativeBuildInputs = [
-+      arrayUtilities.isDeclaredArray
-       ./assert-equal-array.sh
-+      arrayUtilities.isDeclaredMap
-+      arrayUtilities.getSortedMapKeys
-       ./assert-equal-map.sh
-     ];
- 
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/416145
+base-commit: ab2a6c5143466be2a57e74171b4e81fd188fe6e4

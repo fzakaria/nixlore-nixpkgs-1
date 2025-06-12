@@ -1,19 +1,28 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chrony: 4.6.1 -> 4.7
-Date: Thu, 12 Jun 2025 15:53:38 +0000
-Message-ID: <416005.c2967386181@nixpkgs.nixlore.dev>
-In-Reply-To: <416005@nixpkgs.nixlore.dev>
-References: <416005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] louvre: 2.16.3-1 -> 2.18.1-1
+Date: Thu, 12 Jun 2025 16:08:40 +0000
+Message-ID: <415965.c2967435412@nixpkgs.nixlore.dev>
+In-Reply-To: <415965@nixpkgs.nixlore.dev>
+References: <415965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416005#issuecomment-2967386181
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415965#issuecomment-2967435412
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-will note that our module can be updated to benefit from new features in this release:
+## `nixpkgs-review` result
 
-https://github.com/mlichvar/chrony/blob/1bcbea9bd2601fd25ea3dff311f7f258bce76f95/NEWS#L10
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-> Add support for systemd Type=notify service
+Command: `nixpkgs-review pr 415965`
+Commit: `50294069aafa9372aef2e1913e530076addb12da`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- louvre
+- louvre.dev

@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] njq: init at 0.0.3.1
-Date: Thu, 12 Jun 2025 01:59:36 +0000
-Message-ID: <412433.c2964747778@nixpkgs.nixlore.dev>
-In-Reply-To: <412433@nixpkgs.nixlore.dev>
-References: <412433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deark: init at 1.7.0
+Date: Thu, 12 Jun 2025 02:16:06 +0000
+Message-ID: <412132.r2919234348@nixpkgs.nixlore.dev>
+In-Reply-To: <412132@nixpkgs.nixlore.dev>
+References: <412132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412433#issuecomment-2964747778
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412132#pullrequestreview-2919234348
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, after reading the help I still don't know how to invoke it. Could you give me some examples?
+Approved.
+
+Reviewed-by: ghost <ghost@users.noreply.github.com>

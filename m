@@ -1,24 +1,27 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spacebar: refactor package definitions
-Date: Thu, 12 Jun 2025 15:01:57 +0000
-Message-ID: <415363.rc2143004409@nixpkgs.nixlore.dev>
-In-Reply-To: <415363.rc2142958928@nixpkgs.nixlore.dev>
-References: <415363@nixpkgs.nixlore.dev> <415363.rc2142958928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xcpc: 20070122 -> 0.52.1
+Date: Thu, 12 Jun 2025 15:04:28 +0000
+Message-ID: <415347.c2967214311@nixpkgs.nixlore.dev>
+In-Reply-To: <415347@nixpkgs.nixlore.dev>
+References: <415347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415363#discussion_r2143004409
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415347#issuecomment-2967214311
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sp/spacebar/package.nix b/pkgs/by-name/sp/spacebar/package.nix
-> @@ -3,16 +3,17 @@
->    stdenv,
->    fetchFromGitHub,
->    apple-sdk_12,
-> +  installShellFiles,
+## `nixpkgs-review` result
 
-> Add `installShellFiles` to `nativeBuildInputs`
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-😔
+Command: `nixpkgs-review pr 415347`
+Commit: `b26124fa5be8ca86c6d4759a96d307af1024cc27`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- xcpc

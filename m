@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ParsaNobahari" <ParsaNobahari@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.litellm: 1.69.0 -> 1.72.2
-Date: Thu, 12 Jun 2025 03:10:34 +0000
-Message-ID: <416027.patch.9b6b5a982965@nixpkgs.nixlore.dev>
-In-Reply-To: <416027@nixpkgs.nixlore.dev>
-References: <416027@nixpkgs.nixlore.dev>
+Subject: Re: adding programs.firefox.* options to firefox forks
+Date: Thu, 12 Jun 2025 03:11:13 +0000
+Message-ID: <416015.c2964926496@nixpkgs.nixlore.dev>
+In-Reply-To: <416015@nixpkgs.nixlore.dev>
+References: <416015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416027/commits/9b6b5a9829657a2f08575d83e2070c852f1ea9c9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/416015#issuecomment-2964926496
+X-GitHub-Login: ParsaNobahari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/litellm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/litellm/default.nix b/pkgs/development/python-modules/litellm/default.nix
-index 5cad63057288..d86353c3eb04 100644
---- a/pkgs/development/python-modules/litellm/default.nix
-+++ b/pkgs/development/python-modules/litellm/default.nix
-@@ -46,7 +46,7 @@
- 
- buildPythonPackage rec {
-   pname = "litellm";
--  version = "1.69.0";
-+  version = "1.72.2";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -55,7 +55,7 @@ buildPythonPackage rec {
-     owner = "BerriAI";
-     repo = "litellm";
-     tag = "v${version}-stable";
--    hash = "sha256-W2uql9fKzwAmSgeLTuESguh+dVn+b3JNTeGlCc9NP2A=";
-+    hash = "sha256-CGmdk5SjtmeqXLVWiBqvofQ4+C2gW4TJXFkQdaQqMEA=";
-   };
- 
-   build-system = [ poetry-core ];
+really? sorry.

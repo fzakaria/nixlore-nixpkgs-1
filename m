@@ -1,17 +1,15 @@
-From: "luftmensch-luftmensch" <luftmensch-luftmensch@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glab: 1.57.0 -> 1.59.2
-Date: Thu, 12 Jun 2025 15:52:17 +0000
-Message-ID: <414370.r2921774207@nixpkgs.nixlore.dev>
-In-Reply-To: <414370@nixpkgs.nixlore.dev>
-References: <414370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/lib/test-driver: try using XDG_RUNTIME_DIR if available
+Date: Thu, 12 Jun 2025 17:01:16 +0000
+Message-ID: <414231.c2967592790@nixpkgs.nixlore.dev>
+In-Reply-To: <414231@nixpkgs.nixlore.dev>
+References: <414231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414370#pullrequestreview-2921774207
-X-GitHub-Login: luftmensch-luftmensch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414231#issuecomment-2967592790
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: luftmensch-luftmensch <luftmensch-luftmensch@users.noreply.github.com>
+gentle ping @tfc :see_no_evil:

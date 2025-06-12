@@ -1,38 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nextcloud-talk-desktop: 1.1.9 -> 1.2.3
-Date: Thu, 12 Jun 2025 12:16:58 +0000
-Message-ID: <416122.patch.70cc739c3c79@nixpkgs.nixlore.dev>
-In-Reply-To: <416122@nixpkgs.nixlore.dev>
-References: <416122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ci/treefmt: add yamlfmt
+Date: Thu, 12 Jun 2025 12:18:26 +0000
+Message-ID: <416115.c2966475372@nixpkgs.nixlore.dev>
+In-Reply-To: <416115@nixpkgs.nixlore.dev>
+References: <416115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416122/commits/70cc739c3c7900a2e0642ead228e29028a777c26
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416115#issuecomment-2966475372
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ne/nextcloud-talk-desktop/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ne/nextcloud-talk-desktop/package.nix b/pkgs/by-name/ne/nextcloud-talk-desktop/package.nix
-index ae65aee16698..48b86d244389 100644
---- a/pkgs/by-name/ne/nextcloud-talk-desktop/package.nix
-+++ b/pkgs/by-name/ne/nextcloud-talk-desktop/package.nix
-@@ -25,13 +25,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "nextcloud-talk-desktop";
--  version = "1.1.9";
-+  version = "1.2.3";
- 
-   # Building from source would require building also building Server and Talk components
-   # See https://github.com/nextcloud/talk-desktop?tab=readme-ov-file#%EF%B8%8F-prerequisites
-   src = fetchzip {
-     url = "https://github.com/nextcloud-releases/talk-desktop/releases/download/v${finalAttrs.version}/Nextcloud.Talk-linux-x64.zip";
--    hash = "sha256-+dYQ6trUlYpKX4ogl+VQa68C5Fy611pgGKryv7IfoCM=";
-+    hash = "sha256-St0frZpSjAHnF6MJWMRm4Md0TxNnNSAbLf+Sz9EDgS4=";
-     stripRoot = false;
-   };
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 416115 --package antora.tests --package tfk8s.tests`
+Commit: `2017655993e2a92574e3dcad425ad368a84b4f4f`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- antora.tests.run
+- tfk8s.tests.sample1
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- antora.tests.run
+- tfk8s.tests.sample1
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- antora.tests.run
+- tfk8s.tests.sample1
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- antora.tests.run
+- tfk8s.tests.sample1

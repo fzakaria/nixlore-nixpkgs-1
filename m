@@ -1,51 +1,48 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.recurring-ical-events: 3.7.0 -> 3.8.0
-Date: Thu, 12 Jun 2025 23:17:41 +0000
-Message-ID: <416283.patch.893e5aa67d00@nixpkgs.nixlore.dev>
-In-Reply-To: <416283@nixpkgs.nixlore.dev>
-References: <416283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocsp-server: 0.4.1 -> 0.6.0
+Date: Thu, 12 Jun 2025 23:20:58 +0000
+Message-ID: <416092.c2968420611@nixpkgs.nixlore.dev>
+In-Reply-To: <416092@nixpkgs.nixlore.dev>
+References: <416092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416283/commits/893e5aa67d00dab4dfcc1085d5f16c716c153f00
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416092#issuecomment-2968420611
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/niccokunzmann/python-recurring-ical-events/compare/refs/tags/v3.7.0...refs/tags/v3.8.0
+## `nixpkgs-review` result
 
-Changelog: https://github.com/niccokunzmann/python-recurring-ical-events/blob/v3.8.0/docs/changelog.md
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 416092`
+Commit: `1aaa8b672b7d0be0c9f59cdbda9c7e2a73cd36a4`
+
 ---
- .../python-modules/recurring-ical-events/default.nix        | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/recurring-ical-events/default.nix b/pkgs/development/python-modules/recurring-ical-events/default.nix
-index bf220ef7b20c..a92d0568b8db 100644
---- a/pkgs/development/python-modules/recurring-ical-events/default.nix
-+++ b/pkgs/development/python-modules/recurring-ical-events/default.nix
-@@ -17,14 +17,14 @@
- 
- buildPythonPackage rec {
-   pname = "recurring-ical-events";
--  version = "3.7.0";
-+  version = "3.8.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "niccokunzmann";
-     repo = "python-recurring-ical-events";
-     tag = "v${version}";
--    hash = "sha256-N/Y3K/QyJ6Djy9h08wgNdDm1gdy19f+6tkcV6mLaSag=";
-+    hash = "sha256-tkfrdyY5tBTX7I2h2mQzySxkITxRBbATfPluXxQAqmE=";
-   };
- 
-   postPatch = ''
-@@ -54,7 +54,7 @@ buildPythonPackage rec {
-   pythonImportsCheck = [ "recurring_ical_events" ];
- 
-   meta = {
--    changelog = "https://github.com/niccokunzmann/python-recurring-ical-events/blob/${src.tag}/README.rst#changelog";
-+    changelog = "https://github.com/niccokunzmann/python-recurring-ical-events/blob/${src.tag}/docs/changelog.md";
-     description = "Repeat ICalendar events by RRULE, RDATE and EXDATE";
-     homepage = "https://github.com/niccokunzmann/python-recurring-ical-events";
-     license = lib.licenses.lgpl3Plus;
+  :white_check_mark: 1 package built:
+
+- ocsp-server
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ocsp-server
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- ocsp-server
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- ocsp-server

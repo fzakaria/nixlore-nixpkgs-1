@@ -1,13 +1,13 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bikeshed: migrate to by-name
-Date: Thu, 12 Jun 2025 08:04:38 +0000
-Message-ID: <416066.c2965564964@nixpkgs.nixlore.dev>
-In-Reply-To: <416066@nixpkgs.nixlore.dev>
-References: <416066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.brax: 0.12.1 -> 0.12.3
+Date: Thu, 12 Jun 2025 08:05:12 +0000
+Message-ID: <416064.c2965566468@nixpkgs.nixlore.dev>
+In-Reply-To: <416064@nixpkgs.nixlore.dev>
+References: <416064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416066#issuecomment-2965564964
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416064#issuecomment-2965566468
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,5 +16,21 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 416066`
-Commit: `3baebd87017c9fd9b9cce1bb6f970299d88a410a`
+Command: `nixpkgs-review pr 416064`
+Commit: `e277b78a133234872d14a7ffc4869ee153e89136`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python312Packages.brax
+- python312Packages.brax.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python312Packages.brax
+- python312Packages.brax.dist

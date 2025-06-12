@@ -1,15 +1,19 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libretro.mkLibretroCore: switch to lib.extendMkDerivation
-Date: Thu, 12 Jun 2025 12:27:36 +0000
-Message-ID: <415870.merged.1749731256@nixpkgs.nixlore.dev>
-In-Reply-To: <415870@nixpkgs.nixlore.dev>
-References: <415870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uae: drop
+Date: Thu, 12 Jun 2025 12:29:59 +0000
+Message-ID: <415956.r2920948236@nixpkgs.nixlore.dev>
+In-Reply-To: <415956@nixpkgs.nixlore.dev>
+References: <415956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415870
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415956#pullrequestreview-2920948236
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9c132811a4816f240ddde7c632300cc27aad5073.
+Approved.
+
+Waiting for approval from @svanderburg
+
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>

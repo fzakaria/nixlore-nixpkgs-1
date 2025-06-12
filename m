@@ -1,15 +1,28 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.smolagents: 1.17.0 -> 1.18.0
-Date: Thu, 12 Jun 2025 22:46:08 +0000
-Message-ID: <416267.r2922832087@nixpkgs.nixlore.dev>
-In-Reply-To: <416267@nixpkgs.nixlore.dev>
-References: <416267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] cloudflare-dyndns: 5.3 -> 5.4
+Date: Thu, 12 Jun 2025 22:46:51 +0000
+Message-ID: <416279.c2968357740@nixpkgs.nixlore.dev>
+In-Reply-To: <416279@nixpkgs.nixlore.dev>
+References: <416279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416267#pullrequestreview-2922832087
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416279#issuecomment-2968357740
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Dependency list mismatch? https://github.com/huggingface/smolagents/blob/965c705413277e48e7e8962111a6330b05cc34ad/pyproject.toml#L14
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 416279 --extra-nixpkgs-config '{  }'`
+Commit: `beb280d8cc7906b4257758df031b81904f92d6b0`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- cloudflare-dyndns
+- cloudflare-dyndns.dist

@@ -1,18 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Make CI fail when existing attributes are redefined as aliases
-Date: Thu, 12 Jun 2025 20:16:23 +0000
-Message-ID: <416240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] helmfile-wrapped: 1.1.1 -> 1.1.2
+Date: Thu, 12 Jun 2025 20:16:27 +0000
+Message-ID: <416151.c2968045205@nixpkgs.nixlore.dev>
+In-Reply-To: <416151@nixpkgs.nixlore.dev>
+References: <416151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/416240
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416151#issuecomment-2968045205
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue tracks https://github.com/NixOS/nixpkgs/issues/355847#issuecomment-2902191853 and thus https://github.com/NixOS/nixpkgs/pull/409843#issue-3084204776.
-
-In the related PR, some aliases were introduced to shadow an existing top-level attribute from `all-packages`. This is supposed to fail, but apparently didn't do so consistently.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/416240
+https://github.com/NixOS/nixpkgs/pull/416152

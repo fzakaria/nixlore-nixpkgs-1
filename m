@@ -1,47 +1,63 @@
-From: "vaw" <git@nlih.de>
+From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] todoman: Install manpage
-Date: Thu, 12 Jun 2025 13:34:42 +0000
-Message-ID: <416147.patch.a8eb8e40dbcb@nixpkgs.nixlore.dev>
-In-Reply-To: <416147@nixpkgs.nixlore.dev>
-References: <416147@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/pangolin: init
+Date: Thu, 12 Jun 2025 13:36:12 +0000
+Message-ID: <416148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416147/commits/a8eb8e40dbcbc498745f52f1909ea3c2c330f9ae
-X-GitHub-Login: VAWVAW
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416148
+X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/to/todoman/package.nix | 18 ++++++++++++++++++
- 1 file changed, 18 insertions(+)
+Init Pangolin module for NixOS: [pangolin](https://github.com/fosrl/pangolin)
 
-diff --git a/pkgs/by-name/to/todoman/package.nix b/pkgs/by-name/to/todoman/package.nix
-index 3d5cdc5774be..a45aa5b5b9e5 100644
---- a/pkgs/by-name/to/todoman/package.nix
-+++ b/pkgs/by-name/to/todoman/package.nix
-@@ -51,6 +51,24 @@ python3.pkgs.buildPythonApplication rec {
-     pytz
-   ];
- 
-+  outputs = [
-+    "out"
-+    "doc"
-+    "man"
-+  ];
-+
-+  sphinxBuilders = [
-+    "singlehtml"
-+    "man"
-+  ];
-+
-+  preInstallSphinx = ''
-+    # remove invalid outputs for manpages
-+    rm .sphinx/man/man/_static/jquery.js
-+    rm .sphinx/man/man/_static/_sphinx_javascript_frameworks_compat.js
-+    rmdir .sphinx/man/man/_static/
-+  '';
-+
-   postInstall = ''
-     installShellCompletion --bash contrib/completion/bash/_todo
-     substituteInPlace contrib/completion/zsh/_todo --replace "jq " "${lib.getExe jq} "
+Depends on
+- https://github.com/NixOS/nixpkgs/pull/414976
+- https://github.com/NixOS/nixpkgs/pull/419533
+
+Related to:
+- https://github.com/NixOS/nixpkgs/pull/414337
+- https://github.com/NixOS/nixpkgs/pull/414975
+- https://github.com/NixOS/nixpkgs/pull/429561
+- https://github.com/NixOS/nixpkgs/pull/437073
+
+~~To test:
+must reboot after initial setup on remote server
+otherwise Newt will give `Ping attempt 1 failed: failed to read ICMP packet: i/o timeout`~~
+fixed
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/416148
+base-commit: e7c8645c6da957ed5773a22d3e0c574d8cba9955

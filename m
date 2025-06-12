@@ -1,19 +1,17 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] arrayUtilities: init
-Date: Wed, 11 Jun 2025 17:09:35 +0000
-Message-ID: <385960.c2963579545@nixpkgs.nixlore.dev>
+Date: Thu, 12 Jun 2025 12:28:55 +0000
+Message-ID: <385960.r2920943852@nixpkgs.nixlore.dev>
 In-Reply-To: <385960@nixpkgs.nixlore.dev>
 References: <385960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385960#issuecomment-2963579545
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385960#pullrequestreview-2920943852
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Force-pushed changes:
+Approved.
 
-- `getMapKeys` is now `getSortedMapKeys` and includes a note about why it should be use (to avoid non-determinism)
-- fixed "argument" typos
-- more consistent use of "indexed array" and "associative array" in comments and strings, but keeping "array" and "map" in function names
+Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>

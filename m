@@ -1,15 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] simple-live-app: 1.8.3 -> 1.8.6
-Date: Thu, 12 Jun 2025 12:56:46 +0000
-Message-ID: <415478.merged.1749733006@nixpkgs.nixlore.dev>
-In-Reply-To: <415478@nixpkgs.nixlore.dev>
-References: <415478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coq-lsp: 0.2.2 -> 0.2.3
+Date: Thu, 12 Jun 2025 13:02:18 +0000
+Message-ID: <415541.c2966627386@nixpkgs.nixlore.dev>
+In-Reply-To: <415541@nixpkgs.nixlore.dev>
+References: <415541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415478
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415541#issuecomment-2966627386
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c9ba51f429590d81863553a2a1d87ad1d1c2434f.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 415541 --extra-nixpkgs-config '{  }'`
+Commit: `18f29937d3e96fd0bb5fc3061c64e7418375e352`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- coqPackages.coq-lsp

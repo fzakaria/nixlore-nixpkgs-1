@@ -1,17 +1,15 @@
-From: "PedroHLC" <PedroHLC@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] elmPackages.elm-coverage: drop
-Date: Thu, 12 Jun 2025 12:16:35 +0000
-Message-ID: <415911.r2920897796@nixpkgs.nixlore.dev>
-In-Reply-To: <415911@nixpkgs.nixlore.dev>
-References: <415911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geteduroam-cli: 0.11 -> 0.12
+Date: Thu, 12 Jun 2025 12:17:52 +0000
+Message-ID: <415953.closed.1749730672@nixpkgs.nixlore.dev>
+In-Reply-To: <415953@nixpkgs.nixlore.dev>
+References: <415953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415911#pullrequestreview-2920897796
-X-GitHub-Login: PedroHLC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415953
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: PedroHLC <PedroHLC@users.noreply.github.com>
+Closed without merging.

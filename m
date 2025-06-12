@@ -1,15 +1,15 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] filebeat8: 8.18.0 -> 8.18.2
-Date: Thu, 12 Jun 2025 06:13:10 +0000
-Message-ID: <414441.merged.1749708790@nixpkgs.nixlore.dev>
-In-Reply-To: <414441@nixpkgs.nixlore.dev>
-References: <414441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ashell -> 0.4.1 -> 0.5.0
+Date: Thu, 12 Jun 2025 06:50:32 +0000
+Message-ID: <414514.c2965336517@nixpkgs.nixlore.dev>
+In-Reply-To: <414514@nixpkgs.nixlore.dev>
+References: <414514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414441
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414514#issuecomment-2965336517
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9eff0bb895538ed74c5efd742ba836d7950b1ea3.
+@justDeeevin somehow you didn't get requested as reviewer and I couldn't request a review from you either, so here's a ping

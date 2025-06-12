@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_stalwart-mail_0.12.2_=E2=86=92_0.12.4?=
-Date: Thu, 12 Jun 2025 22:33:55 +0000
-Message-ID: <416091.closed.1749767635@nixpkgs.nixlore.dev>
-In-Reply-To: <416091@nixpkgs.nixlore.dev>
-References: <416091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librewolf-unwrapped: 139.0.1-1 -> 139.0.4-1
+Date: Thu, 12 Jun 2025 22:35:56 +0000
+Message-ID: <416181.c2968341764@nixpkgs.nixlore.dev>
+In-Reply-To: <416181@nixpkgs.nixlore.dev>
+References: <416181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/416091
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416181#issuecomment-2968341764
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Oh also: https://www.mozilla.org/en-US/security/advisories/mfsa2025-47/

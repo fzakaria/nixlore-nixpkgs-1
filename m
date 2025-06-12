@@ -1,31 +1,19 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "wlcx" <wlcx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] dotnet: June 2025 releases
-Date: Thu, 12 Jun 2025 13:10:01 +0000
-Message-ID: <415968.rc2142698162@nixpkgs.nixlore.dev>
-In-Reply-To: <415968.rc2142680044@nixpkgs.nixlore.dev>
-References: <415968@nixpkgs.nixlore.dev> <415968.rc2142680044@nixpkgs.nixlore.dev>
+Subject: Re: pngpaste: package builds but does not provide the executable in the correct place
+Date: Thu, 12 Jun 2025 13:12:11 +0000
+Message-ID: <415995.c2966661168@nixpkgs.nixlore.dev>
+In-Reply-To: <415995@nixpkgs.nixlore.dev>
+References: <415995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415968#discussion_r2142698162
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/415995#issuecomment-2966661168
+X-GitHub-Login: wlcx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/dotnet/10/deps.json b/pkgs/development/compilers/dotnet/10/deps.json
+Yep this is my bad. Thanks for reporting. 
 
-It was an error:
+> Also, is samw a correct nick for the maintainer? Should maintainers be updated?)
 
-```
-              depsFiles=(./src/*/deps.json)
-
-              jq . $(nix-build ${toString ./combine-deps.nix} \
-                --arg list "[ ''${depsFiles[*]} ]" \
-                --argstr baseRid ${targetRid} \
-                --arg otherRids '${lib.generators.toPretty { multiline = false; } otherRids}' \
-                ) > deps.json
-```
-
-It found no deps files, but nullglob isn't set, so it passes an invalid path to `nix-build`, and the error isn't propagated properly due to the substitution.
-
-I'll clean up the error handling, but I'm not sure what's up with the missing deps files yet.  They might have just moved around, but it's possible that the hooks to generate them got broken.
+My GitHub and maintainer nicks are different, so "yes" and "no", respectively :)

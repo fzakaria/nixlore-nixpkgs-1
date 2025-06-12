@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "beeb" <beeb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ci/treefmt: add yamlfmt
-Date: Thu, 12 Jun 2025 12:48:43 +0000
-Message-ID: <416115.c2966585307@nixpkgs.nixlore.dev>
-In-Reply-To: <416115@nixpkgs.nixlore.dev>
-References: <416115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] awsbck: 0.3.12 -> 0.3.13
+Date: Thu, 12 Jun 2025 12:49:25 +0000
+Message-ID: <416131.r2921013582@nixpkgs.nixlore.dev>
+In-Reply-To: <416131@nixpkgs.nixlore.dev>
+References: <416131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416115#issuecomment-2966585307
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416131#pullrequestreview-2921013582
+X-GitHub-Login: beeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Right, good point. This should make it easier to review. Especially because some of the changes are *not auto-generated*, but were done by hand - I left those in the second commit.
+Approved.
+
+Reviewed-by: beeb <beeb@users.noreply.github.com>

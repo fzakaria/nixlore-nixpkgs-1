@@ -1,17 +1,16 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "JuliusFreudenberger" <JuliusFreudenberger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixosTests.sway: nagbar test failure on aarch64-linux
-Date: Thu, 12 Jun 2025 18:55:29 +0000
-Message-ID: <416217.c2967855724@nixpkgs.nixlore.dev>
-In-Reply-To: <416217@nixpkgs.nixlore.dev>
-References: <416217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teamviewer: 15.61.3 -> 15.66.5
+Date: Thu, 12 Jun 2025 18:55:40 +0000
+Message-ID: <416153.c2967856084@nixpkgs.nixlore.dev>
+In-Reply-To: <416153@nixpkgs.nixlore.dev>
+References: <416153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/416217#issuecomment-2967855724
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416153#issuecomment-2967856084
+X-GitHub-Login: JuliusFreudenberger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have been trying to get the NixOS test running on my x86_64-linux, but I had trouble doing that as I don't have access to an aarch64 builder. Right now I am spinning up an aarch64 VM, but emulation is slow, even on a modern Ryzen
-
-Update on this: I haven't been able to get this test working with any of the approaches I tried. I guess I'll just have to get my hands on a physical arm64 machine at some point
+What you probably mean is something like https://nixpk.gs/pr-tracker.html.
+That doesn't help you with this kind of question though. As you can only track one PR and not its backports. Maybe there are others but I don't know them.

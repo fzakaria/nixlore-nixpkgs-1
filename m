@@ -1,50 +1,223 @@
-From: "strangeglyph" <strangeglyph@users.noreply.github.com>
+From: "lschuetze" <lschuetze@mpi-sws.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] sabnzbd: module settings, secrets management
-Date: Thu, 12 Jun 2025 14:41:52 +0000
-Message-ID: <416165@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] sabnzbd: (prep) move module to subdir
+Date: Thu, 12 Jun 2025 14:41:53 +0000
+Message-ID: <416165.patch.67c80a41b2f1@nixpkgs.nixlore.dev>
+In-Reply-To: <416165@nixpkgs.nixlore.dev>
+References: <416165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416165
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416165/commits/67c80a41b2f1dd989b57783a101adc56bae06a7b
 X-GitHub-Login: strangeglyph
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Changes
-- Added configobj-type ini format
-- Added `sabnzbd.settings` which uses the above format
-- Added `sabnzbd.secretsFile` for confidential settings (merged with the remaining config via systemd prestart hook)
-- Added a deprecation warning for `sabnzbd.configFile`
-
-## Feedback needed
-- Which settings are worth tracking in this module? Note that the configuration of sabnzbd is [very UI-centric and the config file format is not very well documented](https://sabnzbd.org/wiki/configuration/4.5/general). As such I'd advocate for tracking at least essential options and options with non-obvious values (see, for example, `inet_exposure` and other options with enum values)
-- Do we allow write-access to the config? For now I have made this optional and defaulting to read-only. In particular, there is no good options for merging changes made via the web interface with changes made by nix. As I have it set up right now, values set in the nix configuration will take precedence.
-- ConfigObj ini generator: worth putting into `pkgs.formats` or `lib.generators`?
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/416165
-base-commit: 69e93f65b61171268cfc422188571bb9b3802062
+ nixos/modules/module-list.nix                 |  2 +-
+ nixos/modules/services/networking/sabnzbd.nix | 88 -------------------
+ .../services/networking/sabnzbd/default.nix   | 88 +++++++++++++++++++
+ 3 files changed, 89 insertions(+), 89 deletions(-)
+ delete mode 100644 nixos/modules/services/networking/sabnzbd.nix
+ create mode 100644 nixos/modules/services/networking/sabnzbd/default.nix
+
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 8754c3a0ad2c..ec75a92c9f1b 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -1316,7 +1316,7 @@
+   ./services/networking/routinator.nix
+   ./services/networking/rpcbind.nix
+   ./services/networking/rxe.nix
+-  ./services/networking/sabnzbd.nix
++  ./services/networking/sabnzbd
+   ./services/networking/scion/scion-control.nix
+   ./services/networking/scion/scion-daemon.nix
+   ./services/networking/scion/scion-dispatcher.nix
+diff --git a/nixos/modules/services/networking/sabnzbd.nix b/nixos/modules/services/networking/sabnzbd.nix
+deleted file mode 100644
+index 346dc95bc254..000000000000
+--- a/nixos/modules/services/networking/sabnzbd.nix
++++ /dev/null
+@@ -1,88 +0,0 @@
+-{
+-  config,
+-  lib,
+-  pkgs,
+-  ...
+-}:
+-
+-with lib;
+-
+-let
+-
+-  cfg = config.services.sabnzbd;
+-  inherit (pkgs) sabnzbd;
+-
+-in
+-
+-{
+-
+-  ###### interface
+-
+-  options = {
+-    services.sabnzbd = {
+-      enable = mkEnableOption "the sabnzbd server";
+-
+-      package = mkPackageOption pkgs "sabnzbd" { };
+-
+-      configFile = mkOption {
+-        type = types.path;
+-        default = "/var/lib/sabnzbd/sabnzbd.ini";
+-        description = "Path to config file.";
+-      };
+-
+-      user = mkOption {
+-        default = "sabnzbd";
+-        type = types.str;
+-        description = "User to run the service as";
+-      };
+-
+-      group = mkOption {
+-        type = types.str;
+-        default = "sabnzbd";
+-        description = "Group to run the service as";
+-      };
+-
+-      openFirewall = mkOption {
+-        type = types.bool;
+-        default = false;
+-        description = ''
+-          Open ports in the firewall for the sabnzbd web interface
+-        '';
+-      };
+-    };
+-  };
+-
+-  ###### implementation
+-
+-  config = mkIf cfg.enable {
+-    users.users = mkIf (cfg.user == "sabnzbd") {
+-      sabnzbd = {
+-        uid = config.ids.uids.sabnzbd;
+-        group = cfg.group;
+-        description = "sabnzbd user";
+-      };
+-    };
+-
+-    users.groups = mkIf (cfg.group == "sabnzbd") {
+-      sabnzbd.gid = config.ids.gids.sabnzbd;
+-    };
+-
+-    systemd.services.sabnzbd = {
+-      description = "sabnzbd server";
+-      wantedBy = [ "multi-user.target" ];
+-      after = [ "network.target" ];
+-      serviceConfig = {
+-        Type = "forking";
+-        GuessMainPID = "no";
+-        User = cfg.user;
+-        Group = cfg.group;
+-        StateDirectory = "sabnzbd";
+-        ExecStart = "${lib.getBin cfg.package}/bin/sabnzbd -d -f ${cfg.configFile}";
+-      };
+-    };
+-
+-    networking.firewall = mkIf cfg.openFirewall {
+-      allowedTCPPorts = [ 8080 ];
+-    };
+-  };
+-}
+diff --git a/nixos/modules/services/networking/sabnzbd/default.nix b/nixos/modules/services/networking/sabnzbd/default.nix
+new file mode 100644
+index 000000000000..346dc95bc254
+--- /dev/null
++++ b/nixos/modules/services/networking/sabnzbd/default.nix
+@@ -0,0 +1,88 @@
++{
++  config,
++  lib,
++  pkgs,
++  ...
++}:
++
++with lib;
++
++let
++
++  cfg = config.services.sabnzbd;
++  inherit (pkgs) sabnzbd;
++
++in
++
++{
++
++  ###### interface
++
++  options = {
++    services.sabnzbd = {
++      enable = mkEnableOption "the sabnzbd server";
++
++      package = mkPackageOption pkgs "sabnzbd" { };
++
++      configFile = mkOption {
++        type = types.path;
++        default = "/var/lib/sabnzbd/sabnzbd.ini";
++        description = "Path to config file.";
++      };
++
++      user = mkOption {
++        default = "sabnzbd";
++        type = types.str;
++        description = "User to run the service as";
++      };
++
++      group = mkOption {
++        type = types.str;
++        default = "sabnzbd";
++        description = "Group to run the service as";
++      };
++
++      openFirewall = mkOption {
++        type = types.bool;
++        default = false;
++        description = ''
++          Open ports in the firewall for the sabnzbd web interface
++        '';
++      };
++    };
++  };
++
++  ###### implementation
++
++  config = mkIf cfg.enable {
++    users.users = mkIf (cfg.user == "sabnzbd") {
++      sabnzbd = {
++        uid = config.ids.uids.sabnzbd;
++        group = cfg.group;
++        description = "sabnzbd user";
++      };
++    };
++
++    users.groups = mkIf (cfg.group == "sabnzbd") {
++      sabnzbd.gid = config.ids.gids.sabnzbd;
++    };
++
++    systemd.services.sabnzbd = {
++      description = "sabnzbd server";
++      wantedBy = [ "multi-user.target" ];
++      after = [ "network.target" ];
++      serviceConfig = {
++        Type = "forking";
++        GuessMainPID = "no";
++        User = cfg.user;
++        Group = cfg.group;
++        StateDirectory = "sabnzbd";
++        ExecStart = "${lib.getBin cfg.package}/bin/sabnzbd -d -f ${cfg.configFile}";
++      };
++    };
++
++    networking.firewall = mkIf cfg.openFirewall {
++      allowedTCPPorts = [ 8080 ];
++    };
++  };
++}

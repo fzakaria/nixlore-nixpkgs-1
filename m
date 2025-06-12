@@ -1,17 +1,14 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "ParsaNobahari" <ParsaNobahari@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.uamqp: drop
-Date: Thu, 12 Jun 2025 02:12:57 +0000
-Message-ID: <415985.r2919212707@nixpkgs.nixlore.dev>
-In-Reply-To: <415985@nixpkgs.nixlore.dev>
-References: <415985@nixpkgs.nixlore.dev>
+Subject: adding programs.firefox.* options to firefox forks
+Date: Thu, 12 Jun 2025 02:14:39 +0000
+Message-ID: <416015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415985#pullrequestreview-2919212707
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/416015
+X-GitHub-Login: ParsaNobahari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: dotlambda <dotlambda@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/416015

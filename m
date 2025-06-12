@@ -1,17 +1,37 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "wensimehrp" <wensimehrp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cope: 0-unstable-2024-03-27 -> 0-unstable-2025-06-20
-Date: Thu, 12 Jun 2025 05:13:24 +0000
-Message-ID: <414717.c2965139704@nixpkgs.nixlore.dev>
-In-Reply-To: <414717@nixpkgs.nixlore.dev>
-References: <414717@nixpkgs.nixlore.dev>
+Subject: Re: openttd-jgrpp: clobbers `openttd` in PATH
+Date: Thu, 12 Jun 2025 05:20:25 +0000
+Message-ID: <414898.c2965152409@nixpkgs.nixlore.dev>
+In-Reply-To: <414898@nixpkgs.nixlore.dev>
+References: <414898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414717#issuecomment-2965139704
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/414898#issuecomment-2965152409
+X-GitHub-Login: wensimehrp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+AUR's solution is to specify extra cmake flags and rename the executable.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5567
+```nix
+let
+  openttd-jgrpp = pkgs.openttd-jgrpp.overrideAttrs (oldAttrs: {
+    cmakeFlags = (oldAttrs.cmakeFlags or [ ]) ++ [
+      "-DBINARY_NAME=openttd-jgrpp"
+    ];
+    meta = oldAttrs.meta // {
+      mainProgram = "openttd-jgrpp";
+    };
+    # don't install the basesets after install
+    postInstall = "";
+    buildInputs = oldAttrs.buildInputs ++ [ pkgs.libGL ];
+  });
+  openttd = pkgs.openttd.overrideAttrs (oldAttrs: {
+    buildInputs = oldAttrs.buildInputs ++ [ pkgs.libGL ];
+  });
+in
+# rest of the file
+```
+
+This works for me. The extra `pkgs.libGL` build entry is for hardware acceleration support.

@@ -1,18 +1,27 @@
-From: "Masrkai" <Masrkai@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Brother DCP-T430W Printer Driver
-Date: Thu, 12 Jun 2025 20:29:55 +0000
-Message-ID: <415547.c2968077110@nixpkgs.nixlore.dev>
-In-Reply-To: <415547@nixpkgs.nixlore.dev>
-References: <415547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xcpc: 20070122 -> 0.52.1
+Date: Thu, 12 Jun 2025 21:20:45 +0000
+Message-ID: <415347.c2968185948@nixpkgs.nixlore.dev>
+In-Reply-To: <415347@nixpkgs.nixlore.dev>
+References: <415347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/415547#issuecomment-2968077110
-X-GitHub-Login: Masrkai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415347#issuecomment-2968185948
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Just tested it on Windows 11, and Microsoft IPP drivers on there worked, but somehow, Linux Generic IPP drivers don't. This may be an upstream bug, especially since this is a newly released printer.
+## `nixpkgs-review` result
 
-thanks for investigating such an issue yourself
-I highly suggest you go with your idea for contacting Brother official support from this point to find a more appropriate solution
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 415347`
+Commit: `82e60e51ddf69c3b126dfa929ee8e4ef6f70e23a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- xcpc

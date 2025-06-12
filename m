@@ -1,37 +1,31 @@
-From: "wensimehrp" <wensimehrp@users.noreply.github.com>
+From: "faukah" <faukah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: openttd-jgrpp: clobbers `openttd` in PATH
-Date: Thu, 12 Jun 2025 05:20:25 +0000
-Message-ID: <414898.c2965152409@nixpkgs.nixlore.dev>
-In-Reply-To: <414898@nixpkgs.nixlore.dev>
-References: <414898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mpv-handler: init at 0.3.16
+Date: Thu, 12 Jun 2025 06:01:22 +0000
+Message-ID: <414920.rc2141781502@nixpkgs.nixlore.dev>
+In-Reply-To: <414920.patch.80f7a889ec92@nixpkgs.nixlore.dev>
+References: <414920@nixpkgs.nixlore.dev> <414920.patch.80f7a889ec92@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/414898#issuecomment-2965152409
-X-GitHub-Login: wensimehrp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414920#discussion_r2141781502
+X-GitHub-Login: faukah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-AUR's solution is to specify extra cmake flags and rename the executable.
+> diff --git a/pkgs/by-name/mp/mpv-handler/package.nix b/pkgs/by-name/mp/mpv-handler/package.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +    hash = "sha256-RpfHUVZmhtneeu8PIfxinYG3/groJPA9QveDSvzU6Zo=";
+> +  };
+> +
+> +  cargoHash = "sha256-FrE1PSRc7GTNUum05jNgKnzpDUc3FiS5CEM18It0lYY=";
+> +  useFetchCargoVendor = true;
+> +
+> +  nativeBuildInputs = [ makeWrapper ];
+> +
 
-```nix
-let
-  openttd-jgrpp = pkgs.openttd-jgrpp.overrideAttrs (oldAttrs: {
-    cmakeFlags = (oldAttrs.cmakeFlags or [ ]) ++ [
-      "-DBINARY_NAME=openttd-jgrpp"
-    ];
-    meta = oldAttrs.meta // {
-      mainProgram = "openttd-jgrpp";
-    };
-    # don't install the basesets after install
-    postInstall = "";
-    buildInputs = oldAttrs.buildInputs ++ [ pkgs.libGL ];
-  });
-  openttd = pkgs.openttd.overrideAttrs (oldAttrs: {
-    buildInputs = oldAttrs.buildInputs ++ [ pkgs.libGL ];
-  });
-in
-# rest of the file
+```suggestion
+
+passthru.updateScript = nix-update-script { };
+
 ```
-
-This works for me. The extra `pkgs.libGL` build entry is for hardware acceleration support.

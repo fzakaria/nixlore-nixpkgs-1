@@ -1,12 +1,12 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vscode-extensions.hashicorp.terraform: 2.34.3 -> 2.34.4
-Date: Thu, 12 Jun 2025 13:53:25 +0000
-Message-ID: <415691.rc2142819599@nixpkgs.nixlore.dev>
+Date: Thu, 12 Jun 2025 13:57:01 +0000
+Message-ID: <415691.rc2142831863@nixpkgs.nixlore.dev>
 In-Reply-To: <415691.rc2138811203@nixpkgs.nixlore.dev>
 References: <415691@nixpkgs.nixlore.dev> <415691.rc2138811203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415691#discussion_r2142819599
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415691#discussion_r2142831863
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >      substituteInPlace dist/extension.js \
 >        --replace-fail 'this.customBinPath=Ga("terraform").get("languageServer.path")' 'this.customBinPath = Ga("terraform").get("languageServer.path") || '${terraform-ls}/bin/terraform-ls';'
 
-I was wondering if instead of doing that, we could simply set a VSCode setting to a default value pointing to the Terraform binary location.
+Perhaps simply by setting `terraform.languageServer.path` to the correct path is enough, there's no need to modify the extension code. There are many examples already in `vscode-extensions.*`.

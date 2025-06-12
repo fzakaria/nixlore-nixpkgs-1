@@ -1,27 +1,20 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/zrepl: Improve tests
-Date: Thu, 12 Jun 2025 14:37:52 +0000
-Message-ID: <416118.rc2142949715@nixpkgs.nixlore.dev>
-In-Reply-To: <416118.patch.638634668df9@nixpkgs.nixlore.dev>
-References: <416118@nixpkgs.nixlore.dev> <416118.patch.638634668df9@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] t1lib: drop
+Date: Thu, 12 Jun 2025 14:40:20 +0000
+Message-ID: <416164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416118#discussion_r2142949715
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416164
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/zrepl.nix b/nixos/tests/zrepl.nix
-> @@ -1,76 +1,179 @@
-> [...]
-> +
-> +                  serve = {
-> +                    type = "tcp";
-> +                    listen = ":8888";
-> +
-> +                    clients = {
-> +                      "${nodes.target.config.networking.primaryIPAddress}" = "${nodes.target.config.networking.hostName}";
-> +                      "${nodes.target.config.networking.primaryIPv6Address}" = "${nodes.target.config.networking.hostName
+Bot-based backport to `release-25.05`, triggered by a label in #416001.
 
-Oh, maybe it's from up here instead oops
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/416164
+base-commit: 5965c353bf98d30772e1923130cca583ae61548f

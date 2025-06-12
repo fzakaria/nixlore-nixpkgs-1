@@ -1,27 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "oddlama" <oddlama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/22] python313Packages.atopile: 0.2.69 -> 0.11.2
-Date: Thu, 12 Jun 2025 01:55:18 +0000
-Message-ID: <393261.rc2141369270@nixpkgs.nixlore.dev>
-In-Reply-To: <393261.rc2117148831@nixpkgs.nixlore.dev>
-References: <393261@nixpkgs.nixlore.dev> <393261.rc2117148831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/headscale: Add extraSettings option
+Date: Thu, 12 Jun 2025 18:38:44 +0000
+Message-ID: <393096.c2967823936@nixpkgs.nixlore.dev>
+In-Reply-To: <393096@nixpkgs.nixlore.dev>
+References: <393096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393261#discussion_r2141369270
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393096#issuecomment-2967823936
+X-GitHub-Login: oddlama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/atopile-easyeda2ato/default.nix b/pkgs/development/python-modules/atopile-easyeda2ato/default.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +}:
-> +
-> +buildPythonPackage rec {
-> +  pname = "atopile-easyeda2ato";
-> +  version = "0.9.5";
-> +  pyproject = true;
-> +
-> +  # repo version does not match
+> Adding unnamed values to the `settings` option might work. What does not work is adding something to an existing sub option like `settings.dns` that fails. Resulting in us being unable to specify the nameservers and other dns stuff. This will be the case with other defined sub options as well.
 
-Well honestly no clue why i added that comment, very probably outdated
+Can you give a specific example of what is not working? As far as I can tell everything is properly exposed as a freeform settings option, so you should be able to add additional yaml at any level

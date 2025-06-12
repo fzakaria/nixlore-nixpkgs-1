@@ -1,15 +1,15 @@
-From: "phaer" <phaer@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-25.05] anubis{,-xess}: 1.18.0 -> 1.19.1
-Date: Thu, 12 Jun 2025 09:25:03 +0000
-Message-ID: <415802.c2965830016@nixpkgs.nixlore.dev>
-In-Reply-To: <415802@nixpkgs.nixlore.dev>
-References: <415802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] elmPackages.elm-coverage: drop
+Date: Thu, 12 Jun 2025 09:32:45 +0000
+Message-ID: <415911.c2965865280@nixpkgs.nixlore.dev>
+In-Reply-To: <415911@nixpkgs.nixlore.dev>
+References: <415911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415802#issuecomment-2965830016
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415911#issuecomment-2965865280
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Defelo Thanks for taking a look! Didn't have that context, so fine with me :)
+So, to regenerate the node packages to remove elm-coverage, I had to update them first before. But since a few packages were broken, I couldn't really verify the updates... thus I fixed this brokenness first.

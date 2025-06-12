@@ -1,49 +1,92 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] python3Packages.rosbags: init at 0.10.11
-Date: Thu, 12 Jun 2025 17:51:50 +0000
-Message-ID: <416210@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python3Packages.declinate: init at 0.0.6
+Date: Thu, 12 Jun 2025 17:51:51 +0000
+Message-ID: <416210.patch.339e8fcf68bf@nixpkgs.nixlore.dev>
+In-Reply-To: <416210@nixpkgs.nixlore.dev>
+References: <416210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416210
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416210/commits/339e8fcf68bfab7892b1588e470b0a09412de0a4
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add a standalone python tool to deal with rosbags, the file format to store data widely used in the ROS ecosystem.
-While here, we need declinate for its tests.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ .../python-modules/declinate/default.nix      | 53 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 55 insertions(+)
+ create mode 100644 pkgs/development/python-modules/declinate/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/416210
-base-commit: 18db32bd6f507cd1ba1ac53bd1df40fb15025bf2
+diff --git a/pkgs/development/python-modules/declinate/default.nix b/pkgs/development/python-modules/declinate/default.nix
+new file mode 100644
+index 000000000000..ed51b39cca11
+--- /dev/null
++++ b/pkgs/development/python-modules/declinate/default.nix
+@@ -0,0 +1,53 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitLab,
++
++  # build-system
++  setuptools,
++  setuptools-scm,
++
++  # dependencies
++  typing-extensions,
++
++  # nativeCheckInputs
++  pytestCheckHook,
++}:
++
++buildPythonPackage rec {
++  pname = "declinate";
++  version = "0.0.6";
++  pyproject = true;
++
++  src = fetchFromGitLab {
++    owner = "ternaris";
++    repo = "declinate";
++    rev = "v${version}";
++    hash = "sha256-JEO/GtbG/yQuj8vJJaWex9mGy6qpWOPHGlKrdG9vt28=";
++  };
++
++  build-system = [
++    setuptools
++    setuptools-scm
++  ];
++
++  dependencies = [
++    typing-extensions
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [
++    "declinate"
++  ];
++
++  meta = {
++    description = "Command line interface generator";
++    homepage = "https://gitlab.com/ternaris/declinate";
++    changelog = "https://gitlab.com/ternaris/declinate/-/blob/${src.rev}/CHANGES.rst";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ nim65s ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 14cb710f929a..1e87fefafc40 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3373,6 +3373,8 @@ self: super: with self; {
+ 
+   decli = callPackage ../development/python-modules/decli { };
+ 
++  declinate = callPackage ../development/python-modules/declinate { };
++
+   decopatch = callPackage ../development/python-modules/decopatch { };
+ 
+   decora-wifi = callPackage ../development/python-modules/decora-wifi { };

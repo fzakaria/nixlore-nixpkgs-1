@@ -1,23 +1,18 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "Thatoo" <Thatoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] webkitgtk: drop alias
-Date: Thu, 12 Jun 2025 05:58:50 +0000
-Message-ID: <416017.rc2141778523@nixpkgs.nixlore.dev>
-In-Reply-To: <416017.rc2141756960@nixpkgs.nixlore.dev>
-References: <416017@nixpkgs.nixlore.dev> <416017.rc2141756960@nixpkgs.nixlore.dev>
+Subject: Re: element-desktop : unsupported key ring, the database cannot be opened
+Date: Thu, 12 Jun 2025 06:03:41 +0000
+Message-ID: <415765.c2965228197@nixpkgs.nixlore.dev>
+In-Reply-To: <415765@nixpkgs.nixlore.dev>
+References: <415765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416017#discussion_r2141778523
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/415765#issuecomment-2965228197
+X-GitHub-Login: Thatoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -2052,7 +2052,7 @@ mapAliases {
->      'wayfireApplications-unwrapped.wlroots' has been removed
->    ''; # Add 2023-07-29
->    waypoint = throw "waypoint has been removed from nixpkgs as the upstream project was archived"; # Added 2024-04-24
-> -  webkitgtk = lib.warnOnInstantiate "Explicitly set the ABI version of 'webkitgtk'" webkitgtk_4_0;
-> +  webkitgtk = throw "webkitgtk has been removed from nixpkgs, set the ABI version explicitly"; # Added 2025-06-11
-
-Amended with suggestion by @Aleksanaa and both as co-authored-by
+Thank you.
+Indeed, to solve the issue, I had to add  `--password-store=gnome-libsecret` to the Exec line of my .desktop file.
+Not very handy though...
+Hopefully, this issue will be solved soon : https://github.com/electron/electron/issues/47436

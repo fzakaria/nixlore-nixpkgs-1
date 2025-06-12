@@ -1,32 +1,88 @@
-From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] scx.full: src.rev -> src.tag
-Date: Thu, 12 Jun 2025 21:37:43 +0000
-Message-ID: <416262.patch.7560990b05a1@nixpkgs.nixlore.dev>
-In-Reply-To: <416262@nixpkgs.nixlore.dev>
-References: <416262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.islpy: 2025.2.2 -> 2025.2.3
+Date: Thu, 12 Jun 2025 21:40:59 +0000
+Message-ID: <416254.c2968233648@nixpkgs.nixlore.dev>
+In-Reply-To: <416254@nixpkgs.nixlore.dev>
+References: <416254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416262/commits/7560990b05a1cdcd81385bf28678ac44c3a67b44
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416254#issuecomment-2968233648
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: John Titor <50095635+JohnRTitor@users.noreply.github.com>
----
- pkgs/os-specific/linux/scx/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/os-specific/linux/scx/default.nix b/pkgs/os-specific/linux/scx/default.nix
-index 13730ba0ded8..f8d0dbf72f53 100644
---- a/pkgs/os-specific/linux/scx/default.nix
-+++ b/pkgs/os-specific/linux/scx/default.nix
-@@ -12,7 +12,7 @@ let
-     src = fetchFromGitHub {
-       owner = "sched-ext";
-       repo = "scx";
--      rev = "refs/tags/v${versionInfo.scx.version}";
-+      tag = "v${versionInfo.scx.version}";
-       inherit (versionInfo.scx) hash;
-     };
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 416254`
+Commit: `6c8044e2551da463696df034520050e7bd1a56f1`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- python312Packages.firedrake
+- python312Packages.firedrake.dist
+- python312Packages.islpy
+- python312Packages.islpy.dist
+- python312Packages.loopy
+- python312Packages.loopy.dist
+- python313Packages.firedrake
+- python313Packages.firedrake.dist
+- python313Packages.islpy
+- python313Packages.islpy.dist
+- python313Packages.loopy
+- python313Packages.loopy.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- python312Packages.firedrake
+- python312Packages.firedrake.dist
+- python312Packages.islpy
+- python312Packages.islpy.dist
+- python312Packages.loopy
+- python312Packages.loopy.dist
+- python313Packages.firedrake
+- python313Packages.firedrake.dist
+- python313Packages.islpy
+- python313Packages.islpy.dist
+- python313Packages.loopy
+- python313Packages.loopy.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.islpy
+- python312Packages.islpy.dist
+- python312Packages.loopy
+- python312Packages.loopy.dist
+- python313Packages.islpy
+- python313Packages.islpy.dist
+- python313Packages.loopy
+- python313Packages.loopy.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 12 packages built:
+
+- python312Packages.firedrake
+- python312Packages.firedrake.dist
+- python312Packages.islpy
+- python312Packages.islpy.dist
+- python312Packages.loopy
+- python312Packages.loopy.dist
+- python313Packages.firedrake
+- python313Packages.firedrake.dist
+- python313Packages.islpy
+- python313Packages.islpy.dist
+- python313Packages.loopy
+- python313Packages.loopy.dist

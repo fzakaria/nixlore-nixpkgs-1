@@ -1,42 +1,15 @@
-From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python3Packages.rosbags: 0.10.10 -> 0.10.11
-Date: Thu, 12 Jun 2025 17:51:54 +0000
-Message-ID: <416210.patch.d600ebaa1bf5@nixpkgs.nixlore.dev>
-In-Reply-To: <416210@nixpkgs.nixlore.dev>
-References: <416210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zashboard: 1.93.0 -> 1.94.0
+Date: Thu, 12 Jun 2025 17:54:23 +0000
+Message-ID: <416208.merged.1749750863@nixpkgs.nixlore.dev>
+In-Reply-To: <416208@nixpkgs.nixlore.dev>
+References: <416208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416210/commits/d600ebaa1bf51e869909ed42ba1d7cb4df55b5de
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416208
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://gitlab.com/ternaris/rosbags/-/compare/v0.10.10...v0.10.11
-
-Changelog: https://gitlab.com/ternaris/rosbags/-/blob/v0.10.11/CHANGES.rst
----
- pkgs/development/python-modules/rosbags/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/rosbags/default.nix b/pkgs/development/python-modules/rosbags/default.nix
-index b847cff2f6cf..7c2a97aeb49f 100644
---- a/pkgs/development/python-modules/rosbags/default.nix
-+++ b/pkgs/development/python-modules/rosbags/default.nix
-@@ -23,14 +23,14 @@
- 
- buildPythonPackage rec {
-   pname = "rosbags";
--  version = "0.10.10";
-+  version = "0.10.11";
-   pyproject = true;
- 
-   src = fetchFromGitLab {
-     owner = "ternaris";
-     repo = "rosbags";
-     tag = "v${version}";
--    hash = "sha256-EOuvvC6VTnhZA9M6ZKn0TNjbCm+lXH4/TboDS0hcw1A=";
-+    hash = "sha256-uHRmeHwNswZt5q+RSlzjqZiXhH6qYAkf8AufrRNbBtY=";
-   };
- 
-   build-system = [
+Merged into master as cf7c43aaa4dc4507a46d9dd6b0d43fc8ad682cf0.

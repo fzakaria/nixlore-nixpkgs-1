@@ -1,25 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yeahwm: switch lesstif to motif
-Date: Fri, 13 Jun 2025 02:05:48 +0000
-Message-ID: <414901.c2968758998@nixpkgs.nixlore.dev>
-In-Reply-To: <414901@nixpkgs.nixlore.dev>
-References: <414901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mdutils: 1.6.0 -> 1.7.0
+Date: Fri, 13 Jun 2025 02:06:18 +0000
+Message-ID: <414723.merged.1749780378@nixpkgs.nixlore.dev>
+In-Reply-To: <414723@nixpkgs.nixlore.dev>
+References: <414723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414901#issuecomment-2968758998
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414723
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I indentified the culprit as:
-```c
-    font = XLoadQueryFont(dpy, opt_font);
-    if (!font)
-        font = XLoadQueryFont(dpy, DEF_FONT);
-    theight = font-> /* max_bounds. */ ascent + font-> /* max_bounds. */ descent + 2;   /*title height */
-```
-
-and setting `DEF_FONT` to `"fixed"` fix the crash. However, still nothing appear in the Xephyr window, and the shortcut to open the terminal does nothing (had to replace `DEF_CMD1` too)
-
-... did that package ever worked?
+Merged into master as db6746a3f5370d33f3792137744b54ad872470db.

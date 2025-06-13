@@ -1,31 +1,27 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "aldenparker" <aldenparker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quickshell: init at 0.1.0
-Date: Fri, 13 Jun 2025 04:44:51 +0000
-Message-ID: <416311.rc2144193353@nixpkgs.nixlore.dev>
-In-Reply-To: <416311.rc2144152668@nixpkgs.nixlore.dev>
-References: <416311@nixpkgs.nixlore.dev> <416311.rc2144152668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nushellPlugins.clipboard: init at 0.104.0
+Date: Fri, 13 Jun 2025 04:48:16 +0000
+Message-ID: <416333.rc2144195908@nixpkgs.nixlore.dev>
+In-Reply-To: <416333.rc2144191000@nixpkgs.nixlore.dev>
+References: <416333@nixpkgs.nixlore.dev> <416333.rc2144191000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416311#discussion_r2144193353
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416333#discussion_r2144195908
+X-GitHub-Login: aldenparker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/qu/quickshell/package.nix b/pkgs/by-name/qu/quickshell/package.nix
-> @@ -0,0 +1,82 @@
+> diff --git a/pkgs/shells/nushell/plugins/clipboard.nix b/pkgs/shells/nushell/plugins/clipboard.nix
+> @@ -0,0 +1,38 @@
 > [...]
-> +    qt6.qtbase
-> +    qt6.qtdeclarative
-> +    qt6.qtsvg
-> +    qt6.qtwayland
-> +    wayland
-> +    libdrm
-> +    libgbm
-> +    breakpad
+> +  nativeBuildInputs = [ pkg-config ] ++ lib.optionals stdenv.cc.isClang [ rustPlatform.bindgenHook ];
+> +  cargoBuildFlags = [ "--features use-wayland" ]; # Needed on wayland, will still be compatable with x11
+> +
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  meta = with lib; {
+> +    description = "A nushell plugin for interacting with the clipboard";
+> +    longDescription = "NOTE: Turning off the daemon may be needed for copy to work. Look at Github to see how to do this.";
 
-> Its a static library, that can go in nativeBuildInputs. My bad.
-
-Do you actually know what does `nativeBuildInputs` mean?
-
-https://nixos.org/manual/nixpkgs/unstable/#variables-specifying-dependencies
+Ok, I will change the description to be more descriptive and include a raw link.

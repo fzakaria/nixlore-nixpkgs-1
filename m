@@ -1,17 +1,37 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "mjoerg" <mjoerg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.05] shader-slang: 2025.6.1 -> 2025.8.1
-Date: Fri, 13 Jun 2025 18:09:29 +0000
-Message-ID: <416277.r2925804358@nixpkgs.nixlore.dev>
-In-Reply-To: <416277@nixpkgs.nixlore.dev>
-References: <416277@nixpkgs.nixlore.dev>
+Subject: Re: edk2: overrideAttrs not working
+Date: Fri, 13 Jun 2025 18:11:14 +0000
+Message-ID: <416414.c2971165792@nixpkgs.nixlore.dev>
+In-Reply-To: <416414@nixpkgs.nixlore.dev>
+References: <416414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416277#pullrequestreview-2925804358
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/416414#issuecomment-2971165792
+X-GitHub-Login: mjoerg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: niklaskorz <niklaskorz@users.noreply.github.com>
+The old version is not compatible with the latest OpenSSL version, so you will have to override that as well:
+```nix
+let
+  some-edk2 =
+    (edk2.overrideAttrs (finalAttrs: rec {
+      version = "202411";
+      srcWithVendoring = fetchFromGitHub {
+        owner = "tianocore";
+        repo = "edk2";
+        tag = "edk2-stable${version}";
+        fetchSubmodules = true;
+        hash = "sha256-KYaTGJ3DHtWbPEbP+n8MTk/WwzLv5Vugty/tvzuEUf0=";
+      };
+    })).override
+      {
+        buildPackages = buildPackages // {
+          edk2 = some-edk2;
+          openssl = openssl_3;
+        };
+      };
+in
+OVMF.override { edk2 = some-edk2; }
+```

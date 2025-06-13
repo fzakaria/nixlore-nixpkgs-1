@@ -1,43 +1,43 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_11/20]_nautilus:_48.1_=E2=86=92_48.2?=
-Date: Fri, 13 Jun 2025 20:58:02 +0000
-Message-ID: <416546.patch.44c0e08f9036@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_12/20]_grilo:_0.3.16_=E2=86=92_0.3.19?=
+Date: Fri, 13 Jun 2025 20:58:03 +0000
+Message-ID: <416546.patch.c5f265965a76@nixpkgs.nixlore.dev>
 In-Reply-To: <416546@nixpkgs.nixlore.dev>
 References: <416546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416546/commits/44c0e08f90362f82b337b633aa4043b3740ff7c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416546/commits/c5f265965a762e5a42355219e57e3191511c6c13
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/nautilus/-/compare/48.1...48.2
+https://gitlab.gnome.org/GNOME/grilo/-/compare/grilo-0.3.16...grilo-0.3.19
 
 Changelog-Reviewed-By: Jan Tojnar <jtojnar@gmail.com>
 ---
- pkgs/by-name/na/nautilus/package.nix | 4 ++--
+ pkgs/by-name/gr/grilo/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/na/nautilus/package.nix b/pkgs/by-name/na/nautilus/package.nix
-index b226b106f290..c1078773bb1a 100644
---- a/pkgs/by-name/na/nautilus/package.nix
-+++ b/pkgs/by-name/na/nautilus/package.nix
-@@ -40,7 +40,7 @@
+diff --git a/pkgs/by-name/gr/grilo/package.nix b/pkgs/by-name/gr/grilo/package.nix
+index 8b04f025f60b..20334e4cda1b 100644
+--- a/pkgs/by-name/gr/grilo/package.nix
++++ b/pkgs/by-name/gr/grilo/package.nix
+@@ -24,7 +24,7 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "nautilus";
--  version = "48.1";
-+  version = "48.2";
+ stdenv.mkDerivation rec {
+   pname = "grilo";
+-  version = "0.3.16"; # if you change minor, also change ./setup-hook.sh
++  version = "0.3.19"; # if you change minor, also change ./setup-hook.sh
  
    outputs = [
      "out"
-@@ -50,7 +50,7 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -38,7 +38,7 @@ stdenv.mkDerivation rec {
  
    src = fetchurl {
-     url = "mirror://gnome/sources/nautilus/${lib.versions.major finalAttrs.version}/nautilus-${finalAttrs.version}.tar.xz";
--    hash = "sha256-eZWioXwp1LCav53ZrKFLje597DvXR3bdN5US8ubXNH8=";
-+    hash = "sha256-oDD2Fj+KaAZPrlqeieN/Gcuyk94uEqGd1eIQlW0N9LU=";
+     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "iEWA6MXs4oDfI6pj/1I0t9SJiKQE331r/M0ed7RzvZY=";
++    sha256 = "CGnIHRmrE5xmfXlWfBTdy2y1y/wBCNBMreKH6ylTZwY=";
    };
  
-   patches = [
+   mesonFlags = [

@@ -1,8 +1,8 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] adios2: doCheck with ctestCheckHook
-Date: Fri, 13 Jun 2025 17:42:12 +0000
-Message-ID: <414597.closed.1749836532@nixpkgs.nixlore.dev>
+Date: Fri, 13 Jun 2025 17:42:15 +0000
+Message-ID: <414597.reopened.1749836535@nixpkgs.nixlore.dev>
 In-Reply-To: <414597@nixpkgs.nixlore.dev>
 References: <414597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

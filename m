@@ -1,79 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "txkyel" <txkyel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixpkgs-review: 3.3.0 -> 3.4.0
-Date: Fri, 13 Jun 2025 14:28:37 +0000
-Message-ID: <416457.c2970585348@nixpkgs.nixlore.dev>
-In-Reply-To: <416457@nixpkgs.nixlore.dev>
-References: <416457@nixpkgs.nixlore.dev>
+Subject: Re: Backporting strategy for yazi plugins?
+Date: Fri, 13 Jun 2025 14:28:58 +0000
+Message-ID: <416356.c2970586269@nixpkgs.nixlore.dev>
+In-Reply-To: <416356@nixpkgs.nixlore.dev>
+References: <416356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416457#issuecomment-2970585348
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/416356#issuecomment-2970586269
+X-GitHub-Login: txkyel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+This is technically not a breaking change since https://github.com/sxyazi/yazi/pull/2752 deprecates `args` in favor of `arg` while maintaining backwards compatibility. This does however introduce a [warning](https://github.com/sxyazi/yazi/pull/2752/files#diff-286346328d60a20f7b3f31106214e663d72dca1dbd7459c67d55e5ced8d03533R157) which persists for a while on the first use of the deprecated API for every new instance of yazi.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 416457`
-Commit: `4a6f52de4dfdddd867e6cc47d6e69007aa044e2f`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 10 packages built:
-
-- chirpstack-concentratord
-- gcalcli
-- gcalcli.dist
-- kcl
-- mlv-app
-- nix-update
-- nix-update.dist
-- nixpkgs-review
-- nixpkgs-review.dist
-- sus-compiler
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 9 packages built:
-
-- chirpstack-concentratord
-- gcalcli
-- gcalcli.dist
-- kcl
-- nix-update
-- nix-update.dist
-- nixpkgs-review
-- nixpkgs-review.dist
-- sus-compiler
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 8 packages built:
-
-- gcalcli
-- gcalcli.dist
-- kcl
-- nix-update
-- nix-update.dist
-- nixpkgs-review
-- nixpkgs-review.dist
-- sus-compiler
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 8 packages built:
-
-- gcalcli
-- gcalcli.dist
-- kcl
-- nix-update
-- nix-update.dist
-- nixpkgs-review
-- nixpkgs-review.dist
-- sus-compiler
+![Image](https://github.com/user-attachments/assets/3ba14f20-5f55-4bc2-81f6-cfe39f7255fd)

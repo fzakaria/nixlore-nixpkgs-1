@@ -1,8 +1,8 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] separateDebugInfo: add symlinks to executable and source for debuginfod support
-Date: Fri, 13 Jun 2025 17:07:13 +0000
-Message-ID: <394674.closed.1749834433@nixpkgs.nixlore.dev>
+Date: Fri, 13 Jun 2025 17:07:16 +0000
+Message-ID: <394674.reopened.1749834436@nixpkgs.nixlore.dev>
 In-Reply-To: <394674@nixpkgs.nixlore.dev>
 References: <394674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

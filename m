@@ -1,43 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Emantor" <Emantor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] topgrade: 16.0.3 -> 16.0.4
-Date: Fri, 13 Jun 2025 12:58:12 +0000
-Message-ID: <416441.patch.65aab00f968a@nixpkgs.nixlore.dev>
-In-Reply-To: <416441@nixpkgs.nixlore.dev>
-References: <416441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpris-scrobbler: 0.5.6 -> 0.5.7
+Date: Fri, 13 Jun 2025 13:00:24 +0000
+Message-ID: <416428.r2924726926@nixpkgs.nixlore.dev>
+In-Reply-To: <416428@nixpkgs.nixlore.dev>
+References: <416428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416441/commits/65aab00f968ac62ef69decce39a28382eeab4ddf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416428#pullrequestreview-2924726926
+X-GitHub-Login: Emantor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/to/topgrade/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/to/topgrade/package.nix b/pkgs/by-name/to/topgrade/package.nix
-index 803950787fb6..37cbb653f36a 100644
---- a/pkgs/by-name/to/topgrade/package.nix
-+++ b/pkgs/by-name/to/topgrade/package.nix
-@@ -8,17 +8,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "topgrade";
--  version = "16.0.3";
-+  version = "16.0.4";
- 
-   src = fetchFromGitHub {
-     owner = "topgrade-rs";
-     repo = "topgrade";
-     rev = "v${version}";
--    hash = "sha256-TLeShvDdVqFBIStdRlgF1Zmi8FwS9pmeQ9qOu63nq/E=";
-+    hash = "sha256-b/xzmC49ETGtcf9ekrSkq75cKxSL4ZrvKPkparwz6zU=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-Tu4exuUhsk9hGDreQWkPrYvokZh0z6DQSQnREO40Qwc=";
-+  cargoHash = "sha256-d6jX+3ZcCswhKy5SsSpvXZL9el70+OyIa7lYQ3B/o8M=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+- [x] builds on NixOS unstable
+```
+DEBUG   main::loading_config: ok
+DEBUG   main::loading_credentials: ok
+DEBUG   events::add_event:now_playing[Spotify] in 0.00s, elapsed 85.86s
+DEBUG   events::add_event:queue[Spotify] in 29.00s
+DEBUG     scrobble::title: Carry the Weight
+DEBUG     scrobble::artist: We Came As Romans
+DEBUG     scrobble::album: Carry the Weight / From the First Note
+DEBUG     scrobble::length: 0
+DEBUG     scrobble::position: 85.86
+DEBUG     scrobble::scrobbled: no
+DEBUG     scrobble::track_number: 1
+DEBUG     scrobble::start_time: 2025-06-13 14:58:01
+DEBUG     scrobble::play_time[86.000]: 85.856
+INFO    scrobbler::now_playing[Spotify]: Carry the Weight//We Came As Romans//Carry the Weight / From the First Note
+DEBUG   events::add_event:now_playing[Spotify] in 65.00s, elapsed 85.86s
+INFO     api::submitted_to[listenbrainz.org]: ok
+INFO     api::submitted_to[libre.fm]: ok
+^CINFO    main::signal_received: SIGINT
+```
+- [x] binaries work in so far that scrobbling is started.
+
+Reviewed-by: Emantor <Emantor@users.noreply.github.com>

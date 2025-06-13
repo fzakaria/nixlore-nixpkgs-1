@@ -1,31 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] phpExtensions.vld: 0.18.0-unstable-2024-08-22 -> 0.18.0
-Date: Fri, 13 Jun 2025 09:46:51 +0000
-Message-ID: <416395.patch.45e4c3be163c@nixpkgs.nixlore.dev>
-In-Reply-To: <416395@nixpkgs.nixlore.dev>
-References: <416395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ukmm: add desktop file
+Date: Fri, 13 Jun 2025 09:47:58 +0000
+Message-ID: <416364.rc2144648942@nixpkgs.nixlore.dev>
+In-Reply-To: <416364.patch.df2b8f45c318@nixpkgs.nixlore.dev>
+References: <416364@nixpkgs.nixlore.dev> <416364.patch.df2b8f45c318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416395/commits/45e4c3be163c5fcf9c9fe767811a75b0c0782d71
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416364#discussion_r2144648942
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/php-packages/vld/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/uk/ukmm/package.nix b/pkgs/by-name/uk/ukmm/package.nix
+> @@ -70,6 +73,23 @@ rustPlatform.buildRustPackage (finalAttrs: {
+> [...]
+> +  desktopItems = [
+> +    (makeDesktopItem {
+> +      name = "Breath of the Wild Mod Manager";
+> +      exec = "ukmm";
+> +      icon = "ukmm";
+> +      desktopName = "UKMM";
+> +      categories = [
+> +        "Game"
 
-diff --git a/pkgs/development/php-packages/vld/default.nix b/pkgs/development/php-packages/vld/default.nix
-index 290350fc48af..3eca4d6b5172 100644
---- a/pkgs/development/php-packages/vld/default.nix
-+++ b/pkgs/development/php-packages/vld/default.nix
-@@ -8,7 +8,7 @@
- 
- buildPecl {
-   pname = "vld";
--  version = "0.18.0-unstable-2024-08-22";
-+  version = "0.18.0";
- 
-   src = fetchFromGitHub {
-     owner = "derickr";
+I would suggest adding
+
+```suggestion
+        "Game"
+        "Utility"
+```
+
+or only "Utility" as it's a tool rather than the game itself. But if it launches the game too, "Game" should also be okay
+
+See https://specifications.freedesktop.org/menu-spec/0.92/category-registry.html

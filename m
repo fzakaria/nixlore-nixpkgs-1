@@ -1,35 +1,25 @@
-From: "Antonio Escalera" <207777671+aescalera-defenseunicorns@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] upd(pkgs/zarf): update hashes
-Date: Fri, 13 Jun 2025 15:10:13 +0000
-Message-ID: <416477.patch.d1ed785afca6@nixpkgs.nixlore.dev>
-In-Reply-To: <416477@nixpkgs.nixlore.dev>
-References: <416477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] workflows/{labels,reviewers}: fix concurrency groups for nested workflows
+Date: Fri, 13 Jun 2025 15:11:39 +0000
+Message-ID: <416448.rc2145307921@nixpkgs.nixlore.dev>
+In-Reply-To: <416448.patch.6793e238faef@nixpkgs.nixlore.dev>
+References: <416448@nixpkgs.nixlore.dev> <416448.patch.6793e238faef@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416477/commits/d1ed785afca6e224da731354fd8aa49d10dd6066
-X-GitHub-Login: aescalera-defenseunicorns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416448#discussion_r2145307921
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/za/zarf/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/.github/workflows/README.md b/.github/workflows/README.md
+> @@ -18,3 +18,25 @@ Some architectural notes about key decisions and concepts in our workflows:
+>  - **head commit**: The HEAD commit in the pull request's branch. Same as `github.event.pull_request.head.sha`.
+>  - **merge commit**: The temporary "test merge commit" that GitHub Actions creates and updates for the pull request. Same as `refs/pull/${{ github.event.pull_request.number }}/merge`.
+>  - **target commit**: The base branch's parent of the "test merge commit" to compare against.
+> +
+> +## Concurrency Groups
+> +
+> +We use [GitHub's Concurrency Groups](https://docs.github.com/en/actions/writing-workflows/choosing-what-your-workflow-does/control-the-concurrency-of-workflows-and-jobs) to cancel older jobs on force pushes to Pull Requests.
 
-diff --git a/pkgs/by-name/za/zarf/package.nix b/pkgs/by-name/za/zarf/package.nix
-index d2603df87992..466c739233e9 100644
---- a/pkgs/by-name/za/zarf/package.nix
-+++ b/pkgs/by-name/za/zarf/package.nix
-@@ -13,10 +13,10 @@ buildGoModule rec {
-     owner = "zarf-dev";
-     repo = "zarf";
-     tag = "v${version}";
--    hash = "sha256-UoTbw5QW9HpGDWHOC0Wv/4FaTKWEztHRp/XAOatqqjs=";
-+    hash = "sha256-PHVv4Eh1Jo6mDzmeCUeg+rSbyE1e77XVbbybez1nA/k=";
-   };
- 
--  vendorHash = "sha256-AJd/QVL+ZoLORqeYrC/WkRtggYd3nhg8AEZ9Gb1j2tQ=";
-+  vendorHash = "sha256-cviYtUgpgBSJimQ854zOO2JxDuh18w9kdD9sYxWpyDo=";
-   proxyVendor = true;
- 
-   nativeBuildInputs = [ installShellFiles ];
+Do we only cancel on _force_ push or _any_ push?

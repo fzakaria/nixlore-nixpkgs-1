@@ -1,19 +1,17 @@
-From: "TornaxO7" <TornaxO7@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crowdsec-firewall-bouncer: init at 0.0.33
-Date: Fri, 13 Jun 2025 16:57:20 +0000
-Message-ID: <412880.c2970966124@nixpkgs.nixlore.dev>
-In-Reply-To: <412880@nixpkgs.nixlore.dev>
-References: <412880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] duplicati: 2.1.0.2 -> 2.1.0.5
+Date: Fri, 13 Jun 2025 17:13:26 +0000
+Message-ID: <412906.r2925568344@nixpkgs.nixlore.dev>
+In-Reply-To: <412906@nixpkgs.nixlore.dev>
+References: <412906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412880#issuecomment-2970966124
-X-GitHub-Login: TornaxO7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412906#pullrequestreview-2925568344
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Diff LGTM, however can't test this myself.
-> 
-> Maybe consider rewriting your commit message to mention each co-author only once and remove the old messages ("Update ...", "format ...")
+Changes requested.
 
-ok
+Can you please have a look at the contributing guide to learn how to format the commit message and the PR title so that the CI can trigger the proper builds. Please don't create a new PR, everything can be done within this PR.

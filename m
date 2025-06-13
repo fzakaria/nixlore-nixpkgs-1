@@ -1,15 +1,20 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] komikku: 1.77.0 -> 1.79.1
-Date: Fri, 13 Jun 2025 04:10:48 +0000
-Message-ID: <416266.merged.1749787848@nixpkgs.nixlore.dev>
-In-Reply-To: <416266@nixpkgs.nixlore.dev>
-References: <416266@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] komikku: 1.77.0 -> 1.79.1
+Date: Fri, 13 Jun 2025 04:11:27 +0000
+Message-ID: <416327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416266
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416327
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bdcba7b2c9e22eef8305be33b4927bcc394ce1ac.
+Bot-based backport to `release-25.05`, triggered by a label in #416266.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/416327
+base-commit: 52402bd6759738c7051284e541442f14edac9b65

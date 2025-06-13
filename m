@@ -1,15 +1,29 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] simpleDBus: 0.9.1 -> 0.10.1
-Date: Fri, 13 Jun 2025 01:37:09 +0000
-Message-ID: <412555.merged.1749778629@nixpkgs.nixlore.dev>
-In-Reply-To: <412555@nixpkgs.nixlore.dev>
-References: <412555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] njq: init at 0.0.3.1
+Date: Fri, 13 Jun 2025 02:42:50 +0000
+Message-ID: <412433.rc2144100725@nixpkgs.nixlore.dev>
+In-Reply-To: <412433.patch.9d25b64d0487@nixpkgs.nixlore.dev>
+References: <412433@nixpkgs.nixlore.dev> <412433.patch.9d25b64d0487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412555
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412433#discussion_r2144100725
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f0c347b941b08e1e158e82cd87d77093f8932567.
+> diff --git a/pkgs/by-name/nj/njq/package.nix b/pkgs/by-name/nj/njq/package.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +
+> +  meta = {
+> +    description = "Command-line JSON processor using nix as query language";
+> +    homepage = "https://github.com/Rucadi/njq";
+> +    mainProgram = "njq";
+> +    license = lib.licenses.mit;
+> +    maintainers = with lib.maintainers; [ powwu ];
+> +    platforms = lib.platforms.all;
+
+```suggestion
+```
+`buildRustPackage` sets available platforms.

@@ -1,27 +1,27 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "aldenparker" <aldenparker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quickshell: init at 0.1.0
+Subject: Re: [PATCH 0/1] nushellPlugins.emoji: init at 0.13.0
 Date: Fri, 13 Jun 2025 04:52:28 +0000
-Message-ID: <416311.rc2144199898@nixpkgs.nixlore.dev>
-In-Reply-To: <416311.rc2144152668@nixpkgs.nixlore.dev>
-References: <416311@nixpkgs.nixlore.dev> <416311.rc2144152668@nixpkgs.nixlore.dev>
+Message-ID: <416330.rc2144199903@nixpkgs.nixlore.dev>
+In-Reply-To: <416330.rc2144184873@nixpkgs.nixlore.dev>
+References: <416330@nixpkgs.nixlore.dev> <416330.rc2144184873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416311#discussion_r2144199898
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416330#discussion_r2144199903
+X-GitHub-Login: aldenparker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/qu/quickshell/package.nix b/pkgs/by-name/qu/quickshell/package.nix
-> @@ -0,0 +1,82 @@
+> diff --git a/pkgs/shells/nushell/plugins/emoji.nix b/pkgs/shells/nushell/plugins/emoji.nix
+> @@ -0,0 +1,39 @@
 > [...]
-> +    qt6.qtbase
-> +    qt6.qtdeclarative
-> +    qt6.qtsvg
-> +    qt6.qtwayland
-> +    wayland
-> +    libdrm
-> +    libgbm
-> +    breakpad
+> +  cargoHash = "sha256-BFWFmTQvqJXUZ2bYBsVNt6ErkCAls0R5HMah7VWZcCQ=";
+> +
+> +  nativeBuildInputs = [ pkg-config ] ++ lib.optionals stdenv.cc.isClang [ rustPlatform.bindgenHook ];
+> +
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  meta = with lib; {
+> +    description = "A nushell plugin that makes finding and printing emojis easy";
 
-If it's statically linked into the binary, just put in `buildInputs`.
+Ok, so just so I know for the future, you are saying the `lib.` before those parts is the preferred format? Referencing [here](https://nixos.org/manual/nixpkgs/stable/#var-meta-license).

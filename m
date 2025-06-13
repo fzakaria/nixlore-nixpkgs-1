@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [24.11] wireshark: 4.2.9 -> 4.2.12
-Date: Fri, 13 Jun 2025 18:16:26 +0000
-Message-ID: <415967.merged.1749838586@nixpkgs.nixlore.dev>
-In-Reply-To: <415967@nixpkgs.nixlore.dev>
-References: <415967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] skawarePackages.buildManPages: remove passthru.updateScript
+Date: Fri, 13 Jun 2025 18:24:25 +0000
+Message-ID: <415890.c2971206224@nixpkgs.nixlore.dev>
+In-Reply-To: <415890@nixpkgs.nixlore.dev>
+References: <415890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415967
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415890#issuecomment-2971206224
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as c2230773b0d6b6c5d0442395f1df33e3b47869d5.
+It sounds to me like we probably shouldn't use this implementation of the update script with SourceHut at all.

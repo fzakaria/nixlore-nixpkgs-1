@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nugget-doom: init at 4.3.0
-Date: Fri, 13 Jun 2025 15:32:34 +0000
-Message-ID: <413068.merged.1749828754@nixpkgs.nixlore.dev>
-In-Reply-To: <413068@nixpkgs.nixlore.dev>
-References: <413068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] auto-editor: 26.2.0 -> 28.0.0
+Date: Fri, 13 Jun 2025 15:47:24 +0000
+Message-ID: <413298.r2925311396@nixpkgs.nixlore.dev>
+In-Reply-To: <413298@nixpkgs.nixlore.dev>
+References: <413298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413068
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413298#pullrequestreview-2925311396
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0feafdbc84139a414f5d46a11cf91fc4fcd85ffb.
+Approved.
+
+Reviewed-by: TomaSajt <TomaSajt@users.noreply.github.com>

@@ -1,37 +1,15 @@
-From: "Tom Vincent" <github@tlvince.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux-firmware: 20250509 -> 20250613
-Date: Fri, 13 Jun 2025 14:42:16 +0000
-Message-ID: <416468.patch.c125d23d188b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux-firmware: 20250509 -> 20250613
+Date: Fri, 13 Jun 2025 14:43:22 +0000
+Message-ID: <416468.merged.1749825802@nixpkgs.nixlore.dev>
 In-Reply-To: <416468@nixpkgs.nixlore.dev>
 References: <416468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416468/commits/c125d23d188b4fef5f1c2f59198ff61986a4e4f1
-X-GitHub-Login: tlvince
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416468
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/linux-firmware/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/li/linux-firmware/package.nix b/pkgs/by-name/li/linux-firmware/package.nix
-index e5f97ebebdb2..e1a6f4e9fade 100644
---- a/pkgs/by-name/li/linux-firmware/package.nix
-+++ b/pkgs/by-name/li/linux-firmware/package.nix
-@@ -22,11 +22,11 @@ let
- in
- stdenvNoCC.mkDerivation rec {
-   pname = "linux-firmware";
--  version = "20250509";
-+  version = "20250613";
- 
-   src = fetchzip {
--    url = "https://cdn.kernel.org/pub/linux/kernel/firmware/linux-firmware-${version}.tar.xz ";
--    hash = "sha256-0FrhgJQyCeRCa3s0vu8UOoN0ZgVCahTQsSH0o6G6hhY=";
-+    url = "https://cdn.kernel.org/pub/linux/kernel/firmware/linux-firmware-${version}.tar.xz";
-+    hash = "sha256-qygwQNl99oeHiCksaPqxxeH+H7hqRjbqN++Hf9X+gzs=";
-   };
- 
-   postUnpack = ''
+Merged into master as a05a8da57950e58d6edac94c1372d740b5112287.

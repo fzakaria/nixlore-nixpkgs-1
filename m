@@ -1,49 +1,28 @@
-From: "botnk" <github-botnk@korz.dev>
+From: "yzx9" <yzx9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zed-editor: 0.189.5 -> 0.190.5
-Date: Fri, 13 Jun 2025 01:45:48 +0000
-Message-ID: <416316.patch.2dcc1c25764c@nixpkgs.nixlore.dev>
-In-Reply-To: <416316@nixpkgs.nixlore.dev>
-References: <416316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] s-search: init at 0.7.2
+Date: Fri, 13 Jun 2025 01:53:42 +0000
+Message-ID: <416090.rc2144056326@nixpkgs.nixlore.dev>
+In-Reply-To: <416090.rc2143089987@nixpkgs.nixlore.dev>
+References: <416090@nixpkgs.nixlore.dev> <416090.rc2143089987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416316/commits/2dcc1c25764c18d729ac5a6fb2223c458ac82411
-X-GitHub-Login: botnk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416090#discussion_r2144056326
+X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ze/zed-editor/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/s-/s-search/package.nix b/pkgs/by-name/s-/s-search/package.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +    repo = "s";
+> +    rev = "v${finalAttrs.version}";
+> +    hash = "sha256-cu2XGA5rRO+cHZ9QkJvMBjbxNZigxsx12ziCJG1LCQs=";
+> +  };
+> +
+> +  vendorHash = "sha256-0E/9fONanSxb2Tv5wKIpf1J/A6Hdge23xy3r6pFyV9E=";
+> +
+> +  nativeInstallCheckInputs = [
 
-diff --git a/pkgs/by-name/ze/zed-editor/package.nix b/pkgs/by-name/ze/zed-editor/package.nix
-index 9a0787af7f57..56d5b3bdf49a 100644
---- a/pkgs/by-name/ze/zed-editor/package.nix
-+++ b/pkgs/by-name/ze/zed-editor/package.nix
-@@ -99,7 +99,7 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "zed-editor";
--  version = "0.189.5";
-+  version = "0.190.5";
- 
-   outputs =
-     [ "out" ]
-@@ -111,7 +111,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "zed-industries";
-     repo = "zed";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-d1d3WgUVamrYWVosljQiEPZGNNDldtM1YwZhxseX4+w=";
-+    hash = "sha256-PGxD/37Njm/Oie86iIirTYIiZxxYx9jdBIMCzamwaDY=";
-   };
- 
-   patches = [
-@@ -138,7 +138,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     '';
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-YhdwCNTbBphWugguoWQqrGf2fRB5Jv40MElW6hbcxtk=";
-+  cargoHash = "sha256-cuEDKjHkPuaOAwaP1YGaeAtEbNStlL2FgZ0rNkPLKsM=";
- 
-   nativeBuildInputs =
-     [
+Thanks for the review! I forgot `doInstallCheck` is only enabled by default for Python.
+I fixed it by switching to `passthru.tests.version`, since `versionCheckHook` fails due to the program requires `sh` to be available in `PATH`

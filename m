@@ -1,39 +1,39 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_03/20]_gnome-control-center:_48.1_=E2=86=92_48.2?=
-Date: Fri, 13 Jun 2025 20:57:54 +0000
-Message-ID: <416546.patch.30df52ff4f52@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_04/20]_gnome-software:_48.1_=E2=86=92_48.2?=
+Date: Fri, 13 Jun 2025 20:57:55 +0000
+Message-ID: <416546.patch.de56cd8142f1@nixpkgs.nixlore.dev>
 In-Reply-To: <416546@nixpkgs.nixlore.dev>
 References: <416546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416546/commits/30df52ff4f52b9442e7484ac6851389a28133ff4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416546/commits/de56cd8142f1912d6e7f503b8553fa35a98c3e47
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-control-center/-/compare/48.1...48.2
+https://gitlab.gnome.org/GNOME/gnome-software/-/compare/48.1...48.2
 
 Changelog-Reviewed-By: Jan Tojnar <jtojnar@gmail.com>
 ---
- pkgs/by-name/gn/gnome-control-center/package.nix | 4 ++--
+ pkgs/by-name/gn/gnome-software/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/gn/gnome-control-center/package.nix b/pkgs/by-name/gn/gnome-control-center/package.nix
-index 2faeedb56dd3..7bfeb7923797 100644
---- a/pkgs/by-name/gn/gnome-control-center/package.nix
-+++ b/pkgs/by-name/gn/gnome-control-center/package.nix
-@@ -75,11 +75,11 @@
+diff --git a/pkgs/by-name/gn/gnome-software/package.nix b/pkgs/by-name/gn/gnome-software/package.nix
+index d6d62b5775b7..dda5eef005eb 100644
+--- a/pkgs/by-name/gn/gnome-software/package.nix
++++ b/pkgs/by-name/gn/gnome-software/package.nix
+@@ -48,11 +48,11 @@ in
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "gnome-control-center";
+   pname = "gnome-software";
 -  version = "48.1";
 +  version = "48.2";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gnome-control-center/${lib.versions.major finalAttrs.version}/gnome-control-center-${finalAttrs.version}.tar.xz";
--    hash = "sha256-AYPbNlqqj4W0SyPMnK5nXRyDNgSf7BGoym6pvb6MSP4=";
-+    hash = "sha256-0uxKXifhkdkvmO1NvEqGHX8axKWiS2UktJKhIAfdRgw=";
+     url = "mirror://gnome/sources/gnome-software/${lib.versions.major finalAttrs.version}/gnome-software-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-CEqYUEApTDZFS0ZKIUT5gcAnSQa0xJ1xYT5hztapbo8=";
++    hash = "sha256-q/0wZDqGxl9IhrZ2XrO7YhXJ6gmBfWvRZcUAVokIIsk=";
    };
  
    patches = [

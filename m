@@ -1,43 +1,43 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_12/20]_grilo:_0.3.16_=E2=86=92_0.3.19?=
-Date: Fri, 13 Jun 2025 20:58:03 +0000
-Message-ID: <416546.patch.c5f265965a76@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_13/20]_mutter:_48.2_=E2=86=92_48.3.1?=
+Date: Fri, 13 Jun 2025 20:58:04 +0000
+Message-ID: <416546.patch.a47a9992f0ad@nixpkgs.nixlore.dev>
 In-Reply-To: <416546@nixpkgs.nixlore.dev>
 References: <416546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416546/commits/c5f265965a762e5a42355219e57e3191511c6c13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416546/commits/a47a9992f0ad4874d22f109b49120b304f43adec
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/grilo/-/compare/grilo-0.3.16...grilo-0.3.19
+https://gitlab.gnome.org/GNOME/mutter/-/compare/48.2...48.3.1
 
 Changelog-Reviewed-By: Jan Tojnar <jtojnar@gmail.com>
 ---
- pkgs/by-name/gr/grilo/package.nix | 4 ++--
+ pkgs/by-name/mu/mutter/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/gr/grilo/package.nix b/pkgs/by-name/gr/grilo/package.nix
-index 8b04f025f60b..20334e4cda1b 100644
---- a/pkgs/by-name/gr/grilo/package.nix
-+++ b/pkgs/by-name/gr/grilo/package.nix
-@@ -24,7 +24,7 @@
+diff --git a/pkgs/by-name/mu/mutter/package.nix b/pkgs/by-name/mu/mutter/package.nix
+index 03ad81a4612e..521d3e709ba8 100644
+--- a/pkgs/by-name/mu/mutter/package.nix
++++ b/pkgs/by-name/mu/mutter/package.nix
+@@ -71,7 +71,7 @@
  
- stdenv.mkDerivation rec {
-   pname = "grilo";
--  version = "0.3.16"; # if you change minor, also change ./setup-hook.sh
-+  version = "0.3.19"; # if you change minor, also change ./setup-hook.sh
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "mutter";
+-  version = "48.2";
++  version = "48.3.1";
  
    outputs = [
      "out"
-@@ -38,7 +38,7 @@ stdenv.mkDerivation rec {
+@@ -82,7 +82,7 @@ stdenv.mkDerivation (finalAttrs: {
  
    src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "iEWA6MXs4oDfI6pj/1I0t9SJiKQE331r/M0ed7RzvZY=";
-+    sha256 = "CGnIHRmrE5xmfXlWfBTdy2y1y/wBCNBMreKH6ylTZwY=";
+     url = "mirror://gnome/sources/mutter/${lib.versions.major finalAttrs.version}/mutter-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-PBi6Tgk+qaN4ET3K+nvbXB+db1r5dlAmt+Zst42vYU4=";
++    hash = "sha256-BvimrX/0+HOa9q8uF1PJHfp7mDl+UpRmMloQGMeVCmo=";
    };
  
    mesonFlags = [

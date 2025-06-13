@@ -1,42 +1,34 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/37] yaziPlugins.rich-preview: 0-unstable-2025-04-22 -> 0-unstable-2025-05-30
-Date: Fri, 13 Jun 2025 07:10:04 +0000
-Message-ID: <416358.patch.1ae39ce71982@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/37] yaziPlugins.rsync: 0-unstable-2025-04-12 -> 0-unstable-2025-04-24
+Date: Fri, 13 Jun 2025 07:10:05 +0000
+Message-ID: <416358.patch.f71c138719d9@nixpkgs.nixlore.dev>
 In-Reply-To: <416358@nixpkgs.nixlore.dev>
 References: <416358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416358/commits/1ae39ce71982abdc69a0267b948f63e4a131d9f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416358/commits/f71c138719d94b7ed8d7f31cc5d9810865964334
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Austin Horstman <khaneliman12@gmail.com>
-(cherry picked from commit 5736fd4d56f14e46fdeebe1c65239e481db2eb23)
+(cherry picked from commit 9d465814f5031b37f44d5c6d63ed337c6cfd2269)
 Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
 ---
- pkgs/by-name/ya/yazi/plugins/rich-preview/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ya/yazi/plugins/rsync/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ya/yazi/plugins/rich-preview/default.nix b/pkgs/by-name/ya/yazi/plugins/rich-preview/default.nix
-index ddc7f3dd9264..ef08195971de 100644
---- a/pkgs/by-name/ya/yazi/plugins/rich-preview/default.nix
-+++ b/pkgs/by-name/ya/yazi/plugins/rich-preview/default.nix
-@@ -5,13 +5,13 @@
+diff --git a/pkgs/by-name/ya/yazi/plugins/rsync/default.nix b/pkgs/by-name/ya/yazi/plugins/rsync/default.nix
+index 349d06f38b9a..33a824ca6f05 100644
+--- a/pkgs/by-name/ya/yazi/plugins/rsync/default.nix
++++ b/pkgs/by-name/ya/yazi/plugins/rsync/default.nix
+@@ -5,7 +5,7 @@
  }:
  mkYaziPlugin {
-   pname = "rich-preview.yazi";
--  version = "0-unstable-2025-04-22";
-+  version = "0-unstable-2025-05-30";
- 
+   pname = "rsync.yazi";
+-  version = "0-unstable-2025-04-12";
++  version = "0-unstable-2025-04-24";
    src = fetchFromGitHub {
-     owner = "AnirudhG07";
-     repo = "rich-preview.yazi";
--    rev = "fdcf37320e35f7c12e8087900eebffcdafaee8cb";
--    hash = "sha256-HO9hTCfgGTDERClZaLnUEWDvsV9GMK1kwFpWNM1wq8I=";
-+    rev = "de28f504f21ee78b9e4799f116df2aa177384229";
-+    hash = "sha256-pJ5aMAECK0M4v/8czGP5RZygfRAyS9IdQCeP3ZP1Gcs=";
-   };
- 
-   meta = {
+     owner = "GianniBYoung";
+     repo = "rsync.yazi";

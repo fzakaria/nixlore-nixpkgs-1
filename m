@@ -1,30 +1,19 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] scx.full: 1.0.12 -> 1.0.13
-Date: Fri, 13 Jun 2025 12:37:54 +0000
-Message-ID: <416262.c2970263587@nixpkgs.nixlore.dev>
-In-Reply-To: <416262@nixpkgs.nixlore.dev>
-References: <416262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] zfs_2_2: 2.2.7 -> 2.2.8
+Date: Fri, 13 Jun 2025 12:37:55 +0000
+Message-ID: <416236.rc2145006397@nixpkgs.nixlore.dev>
+In-Reply-To: <416236.rc2143797964@nixpkgs.nixlore.dev>
+References: <416236@nixpkgs.nixlore.dev> <416236.rc2143797964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416262#issuecomment-2970263587
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416236#discussion_r2145006397
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/os-specific/linux/zfs/2_2.nix b/pkgs/os-specific/linux/zfs/2_2.nix
+> @@ -18,16 +14,20 @@ callPackage ./generic.nix args {
+>    kernelCompatible = kernel: kernel.kernelOlder "6.13";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 416262 --package scx.full.passthru.tests --package scx.full`
-Commit: `49256cbd429702f2c821f8d284bbddfaef14fb31`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- scx.full
-- scx.full.bin (scx.full.bin.bin, scx.full.bin.dev)
-- scx.full.dev (scx.full.dev.bin, scx.full.dev.dev)
-- scx.full.passthru.tests.basic
+Friendly reminder that https://github.com/NixOS/nixpkgs/pull/352399 would help automate this :slightly_smiling_face:

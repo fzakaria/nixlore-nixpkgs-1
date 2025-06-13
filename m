@@ -1,17 +1,19 @@
-From: "TornaxO7" <TornaxO7@users.noreply.github.com>
+From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crowdsec-firewall-bouncer: init at 0.0.33
-Date: Fri, 13 Jun 2025 09:05:04 +0000
-Message-ID: <412880.c2969640692@nixpkgs.nixlore.dev>
-In-Reply-To: <412880@nixpkgs.nixlore.dev>
-References: <412880@nixpkgs.nixlore.dev>
+Subject: Re: `zed-editor-fhs`: mismatch with `zed-editor` about provided packages and outputs
+Date: Fri, 13 Jun 2025 09:52:44 +0000
+Message-ID: <412912.c2969789630@nixpkgs.nixlore.dev>
+In-Reply-To: <412912@nixpkgs.nixlore.dev>
+References: <412912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412880#issuecomment-2969640692
-X-GitHub-Login: TornaxO7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/412912#issuecomment-2969789630
+X-GitHub-Login: Malix-Labs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> also please don't forget to squash your commits 😉
+Admittedly, I don't know the specifics
 
-Aye! (And: Long time no see :D)
+I just know the "`Outputs`" / "Programs provided" fields in [search.nixos.org/packages?channel=unstable&type=packages&query=zed-editor](search.nixos.org/packages?channel=unstable&type=packages&query=zed-editor) doesn't match
+
+As in, `remote_server` is not in FHS

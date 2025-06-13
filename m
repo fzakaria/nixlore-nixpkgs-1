@@ -1,13 +1,13 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] teams/ci: init
-Date: Fri, 13 Jun 2025 14:15:00 +0000
-Message-ID: <416459.rc2145195460@nixpkgs.nixlore.dev>
-In-Reply-To: <416459.patch.ec9986a919dd@nixpkgs.nixlore.dev>
-References: <416459@nixpkgs.nixlore.dev> <416459.patch.ec9986a919dd@nixpkgs.nixlore.dev>
+Date: Fri, 13 Jun 2025 14:16:41 +0000
+Message-ID: <416459.rc2145198594@nixpkgs.nixlore.dev>
+In-Reply-To: <416459.rc2145195460@nixpkgs.nixlore.dev>
+References: <416459@nixpkgs.nixlore.dev> <416459.rc2145195460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416459#discussion_r2145195460
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416459#discussion_r2145198594
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    githubTeams = [ "Nixpkgs-CI" ];
 > +    scope = "Maintain Nixpkgs' Continuous Integration, including GitHub Actions.";
 
-That sounds like including ofborg and hydra?
+Not really my intent. It's more meant as `.github/...` and `ci/`, where I consider the latter to eventually be "forge-agnostic" CI (at some point in the future).

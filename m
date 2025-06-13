@@ -1,20 +1,16 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] virtiofsd: 1.31.1 -> 1.31.2
-Date: Fri, 13 Jun 2025 19:01:32 +0000
-Message-ID: <416518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] virtiofsd: 1.31.1 -> 1.31.2
+Date: Fri, 13 Jun 2025 19:01:33 +0000
+Message-ID: <416303.c2971352738@nixpkgs.nixlore.dev>
+In-Reply-To: <416303@nixpkgs.nixlore.dev>
+References: <416303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416518
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416303#issuecomment-2971352738
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #416303.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/416518
-base-commit: 3ddc37849dd9ae6a5f833e21d5cf842939eb4bdb
+Successfully created backport PR for `release-25.05`:
+- #416518

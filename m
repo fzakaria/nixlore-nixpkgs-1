@@ -1,15 +1,69 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sane-backends: 1.3.1 -> 1.4.0
-Date: Fri, 13 Jun 2025 14:21:49 +0000
-Message-ID: <414114.merged.1749824509@nixpkgs.nixlore.dev>
-In-Reply-To: <414114@nixpkgs.nixlore.dev>
-References: <414114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] netcap: init at 0.6.11
+Date: Fri, 13 Jun 2025 14:23:55 +0000
+Message-ID: <414553.c2970572189@nixpkgs.nixlore.dev>
+In-Reply-To: <414553@nixpkgs.nixlore.dev>
+References: <414553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414114
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414553#issuecomment-2970572189
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8da804cb82fb9e7632b426642a19b7e099b17425.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 414553`
+
+Logs: https://github.com/felbinger/nixpkgs-review-gha/actions/runs/15501361392
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- libflowmanager
+- libprotoident
+- libtrace
+- netcap
+- netcap-nodpi
+- wandio
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- libflowmanager
+- libprotoident
+- libtrace
+- netcap
+- netcap-nodpi
+- wandio
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 6 packages built:
+
+- libflowmanager
+- libprotoident
+- libtrace
+- netcap
+- netcap-nodpi
+- wandio
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 6 packages built:
+
+- libflowmanager
+- libprotoident
+- libtrace
+- netcap
+- netcap-nodpi
+- wandio

@@ -1,27 +1,20 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] teams/ci: init
-Date: Fri, 13 Jun 2025 14:48:19 +0000
-Message-ID: <416459.rc2145262838@nixpkgs.nixlore.dev>
-In-Reply-To: <416459.rc2145195460@nixpkgs.nixlore.dev>
-References: <416459@nixpkgs.nixlore.dev> <416459.rc2145195460@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] gnomeExtensions.impatience: add gnome 48 support
+Date: Fri, 13 Jun 2025 14:50:05 +0000
+Message-ID: <416471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416459#discussion_r2145262838
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416471
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
-> @@ -186,6 +186,20 @@ with lib.maintainers;
-> [...]
-> +      infinisil
-> +      mic92
-> +      philiptaron
-> +      wolfgangwalther
-> +      zowoq
-> +    ];
-> +    githubTeams = [ "Nixpkgs-CI" ];
-> +    scope = "Maintain Nixpkgs' Continuous Integration, including GitHub Actions.";
+Bot-based backport to `release-25.05`, triggered by a label in #415984.
 
-Could we clarify the intention by calling `.github/` and `ci/` something like "in-tree" or "in-repo", while ofborg and hydra are "external" CI/CD?
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/416471
+base-commit: c8e8f9d9e78d732abad2f77aa49c1d5424e20bbc

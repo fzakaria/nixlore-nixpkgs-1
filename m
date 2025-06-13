@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "wulpine" <wulpine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lm_sensors: 3.6.0 -> 3.6.2
-Date: Fri, 13 Jun 2025 18:30:54 +0000
-Message-ID: <415786.reopened.1749839454@nixpkgs.nixlore.dev>
-In-Reply-To: <415786@nixpkgs.nixlore.dev>
-References: <415786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sst-opencode: init at 0.0.52
+Date: Fri, 13 Jun 2025 18:34:07 +0000
+Message-ID: <415913.c2971247987@nixpkgs.nixlore.dev>
+In-Reply-To: <415913@nixpkgs.nixlore.dev>
+References: <415913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415786
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415913#issuecomment-2971247987
+X-GitHub-Login: wulpine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Worth noting that the `opencode` package has already been switched to the sst fork in #415562.

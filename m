@@ -1,15 +1,15 @@
-From: "aldenparker" <aldenparker@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nushellPlugins.clipboard: init at 0.104.0
-Date: Fri, 13 Jun 2025 05:04:07 +0000
-Message-ID: <416333.c2969048662@nixpkgs.nixlore.dev>
-In-Reply-To: <416333@nixpkgs.nixlore.dev>
-References: <416333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dprint-plugins.dprint-plugin-typescript: 0.95.5 -> 0.95.7
+Date: Fri, 13 Jun 2025 05:05:35 +0000
+Message-ID: <416337.c2969050575@nixpkgs.nixlore.dev>
+In-Reply-To: <416337@nixpkgs.nixlore.dev>
+References: <416337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416333#issuecomment-2969048662
-X-GitHub-Login: aldenparker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416337#issuecomment-2969050575
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changes made
+@NixOS/nixpkgs-merge-bot merge

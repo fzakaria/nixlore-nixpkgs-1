@@ -1,15 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "hexadecimalDinosaur" <hexadecimalDinosaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.langgraph*: switch to `gitUpdater`, use `${src.tag}`
-Date: Fri, 13 Jun 2025 16:33:02 +0000
-Message-ID: <415991.merged.1749832382@nixpkgs.nixlore.dev>
-In-Reply-To: <415991@nixpkgs.nixlore.dev>
-References: <415991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] z3: build with cmake, 4.15.0 -> 4.15.1
+Date: Fri, 13 Jun 2025 17:02:03 +0000
+Message-ID: <415966.r2925537506@nixpkgs.nixlore.dev>
+In-Reply-To: <415966@nixpkgs.nixlore.dev>
+References: <415966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415991
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415966#pullrequestreview-2925537506
+X-GitHub-Login: hexadecimalDinosaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4b80eb6cdbcc7e5f9ff68e860243f5bb8bf63d21.
+Approved.
+
+2nd build attempt had the same results as everyone else, approving because changes to ghidraExtensions.kaiju (the one package I maintain here) look good to me
+
+Reviewed-by: hexadecimalDinosaur <hexadecimalDinosaur@users.noreply.github.com>

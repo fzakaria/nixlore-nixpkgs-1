@@ -1,63 +1,17 @@
-From: "phanirithvij" <phanirithvij2000@gmail.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gotools: modernize derivation
-Date: Fri, 13 Jun 2025 18:00:18 +0000
-Message-ID: <416508.patch.4d612f08bab8@nixpkgs.nixlore.dev>
-In-Reply-To: <416508@nixpkgs.nixlore.dev>
-References: <416508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] snapcraft: 8.9.2 -> 8.9.4
+Date: Fri, 13 Jun 2025 18:00:50 +0000
+Message-ID: <416454.c2971143480@nixpkgs.nixlore.dev>
+In-Reply-To: <416454@nixpkgs.nixlore.dev>
+References: <416454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416508/commits/4d612f08bab8acfcdd44a60a697b1b4279318d27
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416454#issuecomment-2971143480
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
----
- pkgs/by-name/go/gotools/package.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+Fails with many of `E           AssertionError: assert '--runtime linux-x64' in '--runtime linux-arm64'`.
 
-diff --git a/pkgs/by-name/go/gotools/package.nix b/pkgs/by-name/go/gotools/package.nix
-index ed9cdf1d9c1b..74392d52e6eb 100644
---- a/pkgs/by-name/go/gotools/package.nix
-+++ b/pkgs/by-name/go/gotools/package.nix
-@@ -6,15 +6,15 @@
-   go,
- }:
- 
--buildGoModule rec {
-+buildGoModule (finalAttrs: {
-   pname = "gotools";
-   version = "0.34.0";
- 
--  # using GitHub instead of https://go.googlesource.com/tools because Gitiles UI is to basic to browse
-+  # using GitHub instead of https://go.googlesource.com/tools because Gitiles UI is too basic to browse
-   src = fetchFromGitHub {
-     owner = "golang";
-     repo = "tools";
--    rev = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-C+P2JoD4NzSAkAQuA20bVrfLZrMHXekvXn8KPOM5Nj4=";
-   };
- 
-@@ -45,16 +45,16 @@ buildGoModule rec {
-       --suffix PATH : ${lib.makeBinPath [ go ]}
-   '';
- 
--  meta = with lib; {
-+  meta = {
-     description = "Additional tools for Go development";
-     longDescription = ''
-       This package contains tools like: godoc, goimports, callgraph, digraph, stringer or toolstash.
-     '';
-     homepage = "https://go.googlesource.com/tools";
--    license = licenses.bsd3;
--    maintainers = with maintainers; [
-+    license = lib.licenses.bsd3;
-+    maintainers = with lib.maintainers; [
-       SuperSandro2000
-       techknowlogick
-     ];
-   };
--}
-+})
+May platforms=linux is wrong and it should only be x86?

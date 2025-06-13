@@ -1,15 +1,27 @@
-From: "r17x" <r17x@users.noreply.github.com>
+From: "aldenparker" <aldenparker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_Komodo_v1.17.5_=E2=86=92_v1.18.1?=
-Date: Fri, 13 Jun 2025 05:09:59 +0000
-Message-ID: <416081.c2969056345@nixpkgs.nixlore.dev>
-In-Reply-To: <416081@nixpkgs.nixlore.dev>
-References: <416081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nushellPlugins.clipboard: init at 0.104.0
+Date: Fri, 13 Jun 2025 05:11:21 +0000
+Message-ID: <416333.rc2144217678@nixpkgs.nixlore.dev>
+In-Reply-To: <416333.patch.f8a0d0c5c913@nixpkgs.nixlore.dev>
+References: <416333@nixpkgs.nixlore.dev> <416333.patch.f8a0d0c5c913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/416081#issuecomment-2969056345
-X-GitHub-Login: r17x
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416333#discussion_r2144217678
+X-GitHub-Login: aldenparker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@VDuchauffour  Are you sure for version v1.18.5? I can't see the release tag of that version at https://github.com/moghtech/komodo/tags
+> diff --git a/pkgs/shells/nushell/plugins/clipboard.nix b/pkgs/shells/nushell/plugins/clipboard.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +
+> +  nativeBuildInputs = [ pkg-config ] ++ lib.optionals stdenv.cc.isClang [ rustPlatform.bindgenHook ];
+> +  cargoBuildFlags = [ "--features use-wayland" ]; # Needed on wayland, will still be compatable with x11
+> +
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  meta = {
+> +    description = "A nushell plugin for interacting with the clipboard";
+
+Right my bad. getting a little tired

@@ -1,8 +1,8 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] ayatana-indicator-datetime: 24.5.1 -> 25.4.0, init lomiri-indicator-datetime
-Date: Fri, 13 Jun 2025 18:26:59 +0000
-Message-ID: <415356.closed.1749839219@nixpkgs.nixlore.dev>
+Date: Fri, 13 Jun 2025 18:27:02 +0000
+Message-ID: <415356.reopened.1749839222@nixpkgs.nixlore.dev>
 In-Reply-To: <415356@nixpkgs.nixlore.dev>
 References: <415356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

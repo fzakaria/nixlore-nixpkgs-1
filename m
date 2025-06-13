@@ -1,32 +1,32 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/37] yaziPlugins.jump-to-char: 25.2.26-unstable-2025-03-02 -> 25.5.28-unstable-2025-05-28
-Date: Fri, 13 Jun 2025 07:09:54 +0000
-Message-ID: <416358.patch.bc9ffd5c8313@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/37] yaziPlugins.lsar: 25.2.26-unstable-2025-03-02 -> 25.5.28-unstable-2025-05-28
+Date: Fri, 13 Jun 2025 07:09:55 +0000
+Message-ID: <416358.patch.44ff8d205fa3@nixpkgs.nixlore.dev>
 In-Reply-To: <416358@nixpkgs.nixlore.dev>
 References: <416358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416358/commits/bc9ffd5c8313d9462fa86d06c94536fd40880fc7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416358/commits/44ff8d205fa318ba41b6f7f3c66dd2b9e5ea168a
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Austin Horstman <khaneliman12@gmail.com>
-(cherry picked from commit 01e5aecdf5078eb30cb4ebfcbb5ba029f39315a7)
+(cherry picked from commit d58ae95e4ec6e8affc4174d4dffd82f8224379e2)
 Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
 ---
- pkgs/by-name/ya/yazi/plugins/jump-to-char/default.nix | 6 +++---
+ pkgs/by-name/ya/yazi/plugins/lsar/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ya/yazi/plugins/jump-to-char/default.nix b/pkgs/by-name/ya/yazi/plugins/jump-to-char/default.nix
-index c40755193b8b..dde64726f7be 100644
---- a/pkgs/by-name/ya/yazi/plugins/jump-to-char/default.nix
-+++ b/pkgs/by-name/ya/yazi/plugins/jump-to-char/default.nix
+diff --git a/pkgs/by-name/ya/yazi/plugins/lsar/default.nix b/pkgs/by-name/ya/yazi/plugins/lsar/default.nix
+index b9a2c7f7d1cc..22a9dcee84b7 100644
+--- a/pkgs/by-name/ya/yazi/plugins/lsar/default.nix
++++ b/pkgs/by-name/ya/yazi/plugins/lsar/default.nix
 @@ -5,13 +5,13 @@
  }:
  mkYaziPlugin {
-   pname = "jump-to-char.yazi";
+   pname = "lsar.yazi";
 -  version = "25.2.26-unstable-2025-03-02";
 +  version = "25.5.28-unstable-2025-05-28";
  

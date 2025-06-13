@@ -1,15 +1,26 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "DieracDelta" <DieracDelta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] teams/ci: init
-Date: Fri, 13 Jun 2025 17:15:46 +0000
-Message-ID: <416459.c2971005147@nixpkgs.nixlore.dev>
-In-Reply-To: <416459@nixpkgs.nixlore.dev>
-References: <416459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tshock: 5.2.3 -> 5.2.4
+Date: Fri, 13 Jun 2025 17:15:57 +0000
+Message-ID: <416460.c2971005520@nixpkgs.nixlore.dev>
+In-Reply-To: <416460@nixpkgs.nixlore.dev>
+References: <416460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416459#issuecomment-2971005147
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416460#issuecomment-2971005520
+X-GitHub-Login: DieracDelta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm happy to be dropped for now while I focus on other things!
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 416460`
+Commit: `aeeb08a4916b84f1ed702a80d78853c69ec5e596`
+
+---
+### `x86_64-linux`
+
+---
+### `aarch64-linux`

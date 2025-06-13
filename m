@@ -1,27 +1,17 @@
-From: "adithyagenie" <adithyagenie@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] feishin: 0.12.6 -> 0.17.0
-Date: Fri, 13 Jun 2025 12:47:27 +0000
-Message-ID: <414929.c2970286157@nixpkgs.nixlore.dev>
-In-Reply-To: <414929@nixpkgs.nixlore.dev>
-References: <414929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] workflows/backport: cancel concurrent runs
+Date: Fri, 13 Jun 2025 12:52:10 +0000
+Message-ID: <414800.c2970297450@nixpkgs.nixlore.dev>
+In-Reply-To: <414800@nixpkgs.nixlore.dev>
+References: <414800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414929#issuecomment-2970286157
-X-GitHub-Login: adithyagenie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414800#issuecomment-2970297450
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+I think force-pushing would potentially result in triggering the CI on the backport PR up to 3x - and whenever someone plays with the labels after the PR had already been created.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 414929`
-Commit: `158842d5af410a863ad9d41ba2ed05f3d0a93fd0`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- feishin
+Although that brings up an interesting aspect: If the backport label is removed, a still-open PR could also be closed automatically.

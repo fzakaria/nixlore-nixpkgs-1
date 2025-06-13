@@ -1,40 +1,83 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Pascal Dietrich" <pascal.1.dietrich@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] python3Packages.aioamazondevices: 3.0.6 -> 3.1.2
+Subject: [PATCH 1/1] tauno-monitor: init at 0.1.27
 Date: Fri, 13 Jun 2025 21:31:52 +0000
-Message-ID: <416550.patch.4ac9ddf465bd@nixpkgs.nixlore.dev>
-In-Reply-To: <416550@nixpkgs.nixlore.dev>
-References: <416550@nixpkgs.nixlore.dev>
+Message-ID: <416551.patch.f00aafb09576@nixpkgs.nixlore.dev>
+In-Reply-To: <416551@nixpkgs.nixlore.dev>
+References: <416551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416550/commits/4ac9ddf465bd570748480d7c4459e849847f5810
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416551/commits/f00aafb095760c23c56fa341bfb6d6737d16019b
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/chemelli74/aioamazondevices/blob/v3.1.2/CHANGELOG.md
+(cherry picked from commit 5fd857521c400a7ab06bdd2c7ba235f488c33cee)
 ---
- pkgs/development/python-modules/aioamazondevices/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ta/tauno-monitor/package.nix | 57 +++++++++++++++++++++++
+ 1 file changed, 57 insertions(+)
+ create mode 100644 pkgs/by-name/ta/tauno-monitor/package.nix
 
-diff --git a/pkgs/development/python-modules/aioamazondevices/default.nix b/pkgs/development/python-modules/aioamazondevices/default.nix
-index 2fcf9c0eeba6..97d51d48b29c 100644
---- a/pkgs/development/python-modules/aioamazondevices/default.nix
-+++ b/pkgs/development/python-modules/aioamazondevices/default.nix
-@@ -16,14 +16,14 @@
- 
- buildPythonPackage rec {
-   pname = "aioamazondevices";
--  version = "3.0.6";
-+  version = "3.1.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "chemelli74";
-     repo = "aioamazondevices";
-     tag = "v${version}";
--    hash = "sha256-+o3LOp0gSjG1/x5IFA0FK5LQUFG9T6JgDLb104vJcM0=";
-+    hash = "sha256-oW9QRRTriopWzRJ9ZrDjIgviT/cVk2x6gaHXHmzYXMs=";
-   };
- 
-   build-system = [ poetry-core ];
+diff --git a/pkgs/by-name/ta/tauno-monitor/package.nix b/pkgs/by-name/ta/tauno-monitor/package.nix
+new file mode 100644
+index 000000000000..28be4982bffa
+--- /dev/null
++++ b/pkgs/by-name/ta/tauno-monitor/package.nix
+@@ -0,0 +1,57 @@
++{
++  lib,
++  python3Packages,
++  fetchFromGitHub,
++  meson,
++  ninja,
++  pkg-config,
++  appstream,
++  desktop-file-utils,
++  gobject-introspection,
++  wrapGAppsHook4,
++  libadwaita,
++}:
++python3Packages.buildPythonApplication rec {
++  pname = "tauno-monitor";
++  version = "0.1.27";
++  pyproject = false;
++
++  src = fetchFromGitHub {
++    owner = "taunoe";
++    repo = "tauno-monitor";
++    tag = "v${version}";
++    hash = "sha256-QxapBgKKXuZxMIvZ8Z91cYhjE2/qxe9fC/eEaPpJWFg=";
++  };
++
++  nativeBuildInputs = [
++    meson
++    ninja
++    pkg-config
++    appstream
++    desktop-file-utils
++    gobject-introspection
++    wrapGAppsHook4
++  ];
++
++  buildInputs = [
++    libadwaita
++  ];
++
++  dependencies = with python3Packages; [
++    pygobject3
++    pyserial
++  ];
++
++  dontWrapGApps = true;
++
++  makeWrapperArgs = [ "\${gappsWrapperArgs[@]}" ];
++
++  meta = {
++    description = "Simple serial port monitor";
++    homepage = "https://github.com/taunoe/tauno-monitor";
++    changelog = "https://github.com/taunoe/tauno-monitor/releases/tag/${src.tag}";
++    license = lib.licenses.gpl3Plus;
++    maintainers = with lib.maintainers; [ Cameo007 ];
++    mainProgram = "tauno-monitor";
++  };
++}

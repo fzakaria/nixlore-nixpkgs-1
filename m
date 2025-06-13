@@ -1,10 +1,12 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] grafana: 12.0.0+security-01 -> 12.0.1+security-01, fix CVE-2025-3415
-Date: Fri, 13 Jun 2025 07:09:36 +0000
-Message-ID: <416357@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] grafana: 12.0.0+security-01 -> 12.0.1+security-01
+Date: Fri, 13 Jun 2025 07:09:37 +0000
+Message-ID: <416357.patch.0017049a375d@nixpkgs.nixlore.dev>
+In-Reply-To: <416357@nixpkgs.nixlore.dev>
+References: <416357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416357
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416357/commits/0017049a375d3bb881715e7704ad95347d7d8442
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,38 +17,64 @@ ChangeLog:
 * https://github.com/grafana/grafana/releases/tag/v12.0.1
 
 Fix CVE-2025-3415
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/servers/monitoring/grafana/default.nix | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/416357
-base-commit: c7d85b506e0e62083fb3db8f9775a8b582f468ec
+diff --git a/pkgs/servers/monitoring/grafana/default.nix b/pkgs/servers/monitoring/grafana/default.nix
+index a42dff0517d9..2e212a062c8d 100644
+--- a/pkgs/servers/monitoring/grafana/default.nix
++++ b/pkgs/servers/monitoring/grafana/default.nix
+@@ -27,21 +27,21 @@ let
+   # pulling it out of the Git history every few months and checking which files
+   # we need to update now is slightly annoying.
+   patchGoVersion = ''
+-    find . -name go.mod -not -path "./.bingo/*" -not -path "./.citools/*" -print0 | while IFS= read -r -d ''' line; do
++    find . -name go.mod -not -path "./.bingo/*" -print0 | while IFS= read -r -d ''' line; do
+       substituteInPlace "$line" \
+-        --replace-fail "go 1.24.2" "go 1.24.2"
++        --replace-fail "go 1.24.3" "go 1.24.2"
+     done
+     find . -name go.work -print0 | while IFS= read -r -d ''' line; do
+       substituteInPlace "$line" \
+-        --replace-fail "go 1.24.2" "go 1.24.2"
++        --replace-fail "go 1.24.3" "go 1.24.2"
+     done
+     substituteInPlace Makefile \
+-      --replace-fail "GO_VERSION = 1.24.2" "GO_VERSION = 1.24.2"
++      --replace-fail "GO_VERSION = 1.24.3" "GO_VERSION = 1.24.2"
+   '';
+ in
+ buildGoModule rec {
+   pname = "grafana";
+-  version = "12.0.0+security-01";
++  version = "12.0.1+security-01";
+ 
+   subPackages = [
+     "pkg/cmd/grafana"
+@@ -53,7 +53,7 @@ buildGoModule rec {
+     owner = "grafana";
+     repo = "grafana";
+     rev = "v${version}";
+-    hash = "sha256-4i9YHhoneptF72F4zvV+KVUJiP8xfiowPJExQ9iteK4=";
++    hash = "sha256-cYEWNXuIrTrtXR3XHqizDJ17QyBYkaccIThSorWO5GA=";
+   };
+ 
+   # borrowed from: https://github.com/NixOS/nixpkgs/blob/d70d9425f49f9aba3c49e2c389fe6d42bac8c5b0/pkgs/development/tools/analysis/snyk/default.nix#L20-L22
+@@ -67,14 +67,14 @@ buildGoModule rec {
+   missingHashes = ./missing-hashes.json;
+   offlineCache = yarn-berry_4.fetchYarnBerryDeps {
+     inherit src missingHashes;
+-    hash = "sha256-yLrGllct+AGG/u/E2iX2gog1d/iKNfkYu6GV6Pw6nuc=";
++    hash = "sha256-Vjr/jyXqHoM/3o49IDJ2aT1s1tMkP90H+2E+yUiviF4=";
+   };
+ 
+   disallowedRequisites = [ offlineCache ];
+ 
+   postPatch = patchGoVersion;
+ 
+-  vendorHash = "sha256-dpLcU4ru/wIsxwYAI1qROtYwHJ2WOJSZpIhd9/qMwZo=";
++  vendorHash = "sha256-Vlao6eNEHtl1+6vAAjDOxINuGxSwAqdi6Hc8oVniTO8=";
+ 
+   proxyVendor = true;
+ 

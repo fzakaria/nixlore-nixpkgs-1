@@ -1,15 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.authlib: 1.5.2 -> 1.6.0
-Date: Fri, 13 Jun 2025 08:01:15 +0000
-Message-ID: <414443.merged.1749801675@nixpkgs.nixlore.dev>
-In-Reply-To: <414443@nixpkgs.nixlore.dev>
-References: <414443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker_28: 28.1.1 -> 28.2.2
+Date: Fri, 13 Jun 2025 09:12:41 +0000
+Message-ID: <414521.r2923975391@nixpkgs.nixlore.dev>
+In-Reply-To: <414521@nixpkgs.nixlore.dev>
+References: <414521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414443
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414521#pullrequestreview-2923975391
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 24533406621de9afc08f3276724e80393ebe5351.
+Approved.
+
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>

@@ -1,15 +1,30 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uv: 0.7.12 -> 0.7.13
-Date: Fri, 13 Jun 2025 13:42:56 +0000
-Message-ID: <416444.c2970455022@nixpkgs.nixlore.dev>
-In-Reply-To: <416444@nixpkgs.nixlore.dev>
-References: <416444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] snapcraft: 8.9.2 -> 8.9.4
+Date: Fri, 13 Jun 2025 13:44:30 +0000
+Message-ID: <416454.c2970460951@nixpkgs.nixlore.dev>
+In-Reply-To: <416454@nixpkgs.nixlore.dev>
+References: <416454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416444#issuecomment-2970455022
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416454#issuecomment-2970460951
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dtomvan Just usual procedure while nixpkgs-review is still running. My computer is quite slow, and Im currently AFK, so if you manage to run it for Linux (make sure to skip the home-assistant packages, see previous uv PRs for the correct command), then I can mark it as ready for review.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 416454`
+Commit: `207194e7646c56c6522d8689b159491ae6fe75d5`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- charmcraft
+- charmcraft.dist
+- snapcraft
+- snapcraft.dist

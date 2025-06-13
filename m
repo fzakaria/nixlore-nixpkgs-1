@@ -1,48 +1,15 @@
 From: "azuwis" <azuwis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] uxplay: 1.72 -> 1.72.1
-Date: Fri, 13 Jun 2025 07:43:54 +0000
-Message-ID: <416209.c2969415548@nixpkgs.nixlore.dev>
+Date: Fri, 13 Jun 2025 07:44:18 +0000
+Message-ID: <416209.c2969416377@nixpkgs.nixlore.dev>
 In-Reply-To: <416209@nixpkgs.nixlore.dev>
 References: <416209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416209#issuecomment-2969415548
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416209#issuecomment-2969416377
 X-GitHub-Login: azuwis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 416209`
-Commit: `58bebed9a62541873245ba6889d7ab08670f309b`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- uxplay
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- uxplay
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- uxplay
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- uxplay
+@NixOS/nixpkgs-merge-bot merge

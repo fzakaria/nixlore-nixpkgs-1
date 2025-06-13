@@ -1,40 +1,27 @@
-From: "Jost Alemann" <jost_alemann@me.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] readest: 0.9.56 -> 0.9.57
-Date: Fri, 13 Jun 2025 17:35:46 +0000
-Message-ID: <416502.patch.e6e5d3b82773@nixpkgs.nixlore.dev>
-In-Reply-To: <416502@nixpkgs.nixlore.dev>
-References: <416502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] teams/ci: init
+Date: Fri, 13 Jun 2025 17:36:14 +0000
+Message-ID: <416459.rc2145633138@nixpkgs.nixlore.dev>
+In-Reply-To: <416459.rc2145259135@nixpkgs.nixlore.dev>
+References: <416459@nixpkgs.nixlore.dev> <416459.rc2145259135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416502/commits/e6e5d3b82773c5622dafc64969cc7b03b3520ee7
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416459#discussion_r2145633138
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/readest/readest/releases/tag/v0.9.57
-Diff: https://github.com/readest/readest/compare/v0.9.56...v0.9.57
----
- pkgs/by-name/re/readest/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/ci/OWNERS b/ci/OWNERS
+> @@ -15,9 +15,9 @@
+> [...]
+>  # CI
+>  /.github/*_TEMPLATE*                    @SigmaSquadron
+> -/.github/actions                        @NixOS/Security @Mic92 @zowoq @infinisil @azuwis @wolfgangwalther @philiptaron
+> -/.github/workflows                      @NixOS/Security @Mic92 @zowoq @infinisil @azuwis @wolfgangwalther @philiptaron
+> -/ci                                     @NixOS/Security @Mic92 @zowoq @infinisil @azuwis @wolfgangwalther @philiptaron
+> +/.github/actions                        @NixOS/Security @NixOS/Nixpkgs-CI
+> +/.github/workflows                      @NixOS/Security @NixOS/Nixpkgs-CI
+> +/ci                                     @NixOS/Security @NixOS/Nixpkgs-CI
 
-diff --git a/pkgs/by-name/re/readest/package.nix b/pkgs/by-name/re/readest/package.nix
-index fbb6732bf793..4ab48050268a 100644
---- a/pkgs/by-name/re/readest/package.nix
-+++ b/pkgs/by-name/re/readest/package.nix
-@@ -20,13 +20,13 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "readest";
--  version = "0.9.56";
-+  version = "0.9.57";
- 
-   src = fetchFromGitHub {
-     owner = "readest";
-     repo = "readest";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-XPpEGGDXA1Yag6CLR9xDsZmVtgMkC1cFCxaweG9RLKk=";
-+    hash = "sha256-w4DhxjhejJ2Nh/3+/bEBJx3nRyAhr5lyzoPb/AFbVPc=";
-     fetchSubmodules = true;
-   };
- 
+Fine by me too especially now that we have people working on it and not only drive-by PRs

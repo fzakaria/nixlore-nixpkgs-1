@@ -1,267 +1,120 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] workflows/{labels,reviewers}: fix concurrency groups for nested workflows
-Date: Fri, 13 Jun 2025 13:19:11 +0000
-Message-ID: <416448.patch.6793e238faef@nixpkgs.nixlore.dev>
-In-Reply-To: <416448@nixpkgs.nixlore.dev>
-References: <416448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] scx.full: 1.0.12 -> 1.0.13
+Date: Fri, 13 Jun 2025 13:19:41 +0000
+Message-ID: <416262.c2970375414@nixpkgs.nixlore.dev>
+In-Reply-To: <416262@nixpkgs.nixlore.dev>
+References: <416262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416448/commits/6793e238faeffcb58f1f6e1241c7390649fb8197
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416262#issuecomment-2970375414
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This didn't work as intended. When a workflow is run with
-`workflow_call`, it will have `github.workflow` set to the *parent*
-workflow. So the `caller` input that we passed, resulted in this
-concurrency key:
+> I remember this working fine when I tested the PR for 1.0.12. Perhaps something changed in the kernel implementation of `scx`?
 
+Logs from 1.0.12.
 ```
-Eval-Eval-...
+total   :    588437    local:     11354   queued:         0  lost:         0
+timer   :    182796 dispatch:   1572277 mismatch:      2175 retry:         0
+overflow:         0
+[SEQ 184]
+total   :    594908    local:     11407   queued:         0  lost:         0
+timer   :    183795 dispatch:   1589391 mismatch:      2190 retry:         0
+overflow:         0
+[SEQ 185]
+total   :    598416    local:     11449   queued:         0  lost:         0
+timer   :    184794 dispatch:   1598695 mismatch:      2202 retry:         0
+overflow:         0
+[SEQ 186]
+total   :    607791    local:     11585   queued:         0  lost:         0
+timer   :    185792 dispatch:   1621502 mismatch:      2211 retry:         0
+overflow:         0
+
+DEBUG DUMP
+================================================================================
+
+chrome[2870] triggered exit kind 1024:
+  runtime error (SCX_DSQ_LOCAL[_ON] cannot move migration disabled chrome[2870] from CPU 4 to 0)
+
+Backtrace:
+  task_can_run_on_remote_rq+0xfe/0x160
+  dispatch_to_local_dsq+0x5f/0x210
+  flush_dispatch_buf+0x140/0x190
+  balance_one+0x1ed/0x530
+  balance_scx+0x37/0x160
+  prev_balance+0x43/0xc0
+  __schedule+0x952/0x23d0
+  schedule_idle+0x23/0x40
+  cpu_startup_entry+0x29/0x30
+  rest_init+0xcc/0xd0
+  start_kernel+0x989/0x990
+  x86_64_start_reservations+0x24/0x30
+  x86_64_start_kernel+0x95/0xa0
+  common_startup_64+0x13e/0x141
+
+CPU states
+----------
+
+CPU 0   : nr_run=2 flags=0x3 cpu_rel=0 ops_qseq=1859240 pnt_seq=1317678
+          curr=chrome[2870] class=ext_sched_class
+  idle_to_kick   : 002
+
+ *R chrome[2870] +0ms
+      scx_state/flags=3/0x5 dsq_flags=0x0 ops_state/qseq=0/0
+      sticky/holding_cpu=-1/-1 dsq_id=(n/a)
+      dsq_vtime=17379802818 slice=0 weight=244
+      cpus=fff
+
+    scx_dump_state+0x750/0xa50
+    scx_ops_error_irq_workfn+0x46/0x50
+    irq_work_run_list+0x50/0x90
+    irq_work_run+0x18/0x50
+    __sysvec_irq_work+0x1c/0xd0
+    sysvec_irq_work+0x6c/0x90
+    asm_sysvec_irq_work+0x1a/0x20
+    finish_task_switch.isra.0+0xa2/0x2f0
+    asm_sysvec_apic_timer_interrupt+0x1a/0x20
+    amdgpu_ttm_clear_buffer+0x7ae/0x7f0 [amdgpu]
+    amdgpu_bo_create+0x451/0x520 [amdgpu]
+    amdgpu_bo_create_user+0x3d/0x70 [amdgpu]
+    amdgpu_gem_create_ioctl+0x17c/0x3d0 [amdgpu]
+    drm_ioctl_kernel+0xb3/0x110
+    drm_ioctl+0x294/0x500
+    amdgpu_drm_ioctl+0x4b/0x90 [amdgpu]
+    __x64_sys_ioctl+0xa0/0xe0
+    do_syscall_64+0x82/0x7c0
+    entry_SYSCALL_64_after_hwframe+0x76/0x7e
+
+  R kworker/u48:2[135205] +0ms
+      scx_state/flags=3/0x9 dsq_flags=0x0 ops_state/qseq=2/1859239
+      sticky/holding_cpu=-1/-1 dsq_id=(n/a)
+      dsq_vtime=12319911429 slice=18446744073709551615 weight=100
+      cpus=fff
+
+    kthread+0xf9/0x240
+    ret_from_fork+0x31/0x50
+    ret_from_fork_asm+0x1a/0x30
+
+Event counters
+--------------
+              SCX_EV_SELECT_CPU_FALLBACK:                0
+       SCX_EV_DISPATCH_LOCAL_DSQ_OFFLINE:                0
+               SCX_EV_DISPATCH_KEEP_LAST:                0
+                 SCX_EV_ENQ_SKIP_EXITING:             1676
+      SCX_EV_ENQ_SKIP_MIGRATION_DISABLED:               45
+                    SCX_EV_ENQ_SLICE_DFL:             1723
+                  SCX_EV_BYPASS_DURATION:         53769036
+                  SCX_EV_BYPASS_DISPATCH:                2
+                  SCX_EV_BYPASS_ACTIVATE:                1
+
+================================================================================
+
+EXIT: runtime error (SCX_DSQ_LOCAL[_ON] cannot move migration disabled chrome[2870] from CPU 4 to 0)
 ```
-
-But that's bad, because the labels and reviewers workflows will cancel
-each other!
-
-What we actually want is this:
-- Label and Reviewers workflow should have different groups.
-- Reviewers called via Eval and called directly via undraft should have
-*different* groups.
-
-We can't use the default condition we use everywhere else, because
-`github.workflow` is the same for Label and Reviewers. Thus, we hardcode
-the workflow's name as well. This essentially means we have this as a
-key:
-
+uname output.
 ```
-<name-of-running-workflow>-<name-of-triggering-workflow>-<name-of-event>-<name-of-head-branch>
+❯  uname -a
+Linux Ainz-NIX 6.15.1-cachyos #1-NixOS SMP PREEMPT_DYNAMIC Wed Jun  4 12:46:27 UTC 2025 x86_64 GNU/Linux
 ```
-
-This should do what we want.
-
-Since workflows can be made reusable workflows later on, we add those
-hardcoded names to *all* concurrency groups. This avoids copy&paste
-errors later on.
----
- .github/workflows/README.md            | 22 ++++++++++++++++++++++
- .github/workflows/backport.yml         |  2 +-
- .github/workflows/build.yml            |  2 +-
- .github/workflows/check.yml            |  2 +-
- .github/workflows/codeowners-v2.yml    |  2 +-
- .github/workflows/dismissed-review.yml |  2 +-
- .github/workflows/edited.yml           |  2 +-
- .github/workflows/eval-aliases.yml     |  2 +-
- .github/workflows/eval.yml             |  6 +-----
- .github/workflows/labels.yml           |  7 +------
- .github/workflows/lint.yml             |  2 +-
- .github/workflows/reviewers.yml        |  7 +------
- 12 files changed, 33 insertions(+), 25 deletions(-)
-
-diff --git a/.github/workflows/README.md b/.github/workflows/README.md
-index 7089501d5e40..78303c2c64b8 100644
---- a/.github/workflows/README.md
-+++ b/.github/workflows/README.md
-@@ -18,3 +18,25 @@ Some architectural notes about key decisions and concepts in our workflows:
- - **head commit**: The HEAD commit in the pull request's branch. Same as `github.event.pull_request.head.sha`.
- - **merge commit**: The temporary "test merge commit" that GitHub Actions creates and updates for the pull request. Same as `refs/pull/${{ github.event.pull_request.number }}/merge`.
- - **target commit**: The base branch's parent of the "test merge commit" to compare against.
-+
-+## Concurrency Groups
-+
-+We use [GitHub's Concurrency Groups](https://docs.github.com/en/actions/writing-workflows/choosing-what-your-workflow-does/control-the-concurrency-of-workflows-and-jobs) to cancel older jobs on pushes to Pull Requests.
-+When two workflows are in the same group, a newer workflow cancels an older workflow.
-+Thus, it is important how to construct the group keys:
-+
-+- Because we want to run jobs for different events at same time, we add `github.event_name` to the key. This is the case for the `pull_request` which runs on changes to the workflow files to test the new files and the same workflow from the base branch run via `pull_request_event`.
-+
-+- We don't want workflows of different Pull Requests to cancel each other, so we include `github.event.pull_request.number`. The [GitHub docs](https://docs.github.com/en/actions/writing-workflows/choosing-what-your-workflow-does/control-the-concurrency-of-workflows-and-jobs#example-using-a-fallback-value) show using `github.head_ref` for this purpose, but this doesn't work well with forks: Different users could have the same head branch name in their forks and run CI for their PRs at the same time.
-+
-+- Sometimes, there is no `pull_request.number`. That's the case for `push` or `workflow_run` events. To ensure non-PR runs are never cancelled, we add a fallback of `github.run_id`. This is a unique value for each workflow run.
-+
-+- Of course, we run multiple workflows at the same time, so we add `github.workflow` to the key. Otherwise workflows would cancel each other.
-+
-+- There is a special case for reusable workflows called via `workflow_call` - they will have `github.workflow` set to their parent workflow's name. Thus, they would cancel each other. That's why we additionally hardcode the name of the workflow as well.
-+
-+This results in a key with the following semantics:
-+
-+```
-+<running-workflow>-<triggering-workflow>-<triggered-event>-<pull-request/fallback>
-+```
-diff --git a/.github/workflows/backport.yml b/.github/workflows/backport.yml
-index c5ba0126aeb2..72b8482ef439 100644
---- a/.github/workflows/backport.yml
-+++ b/.github/workflows/backport.yml
-@@ -10,7 +10,7 @@ on:
-     types: [closed, labeled]
- 
- concurrency:
--  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
-+  group: backport-${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
-   cancel-in-progress: true
- 
- permissions:
-diff --git a/.github/workflows/build.yml b/.github/workflows/build.yml
-index 5013c7da1524..a46a382ff42d 100644
---- a/.github/workflows/build.yml
-+++ b/.github/workflows/build.yml
-@@ -7,7 +7,7 @@ on:
-   pull_request_target:
- 
- concurrency:
--  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
-+  group: build-${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
-   cancel-in-progress: true
- 
- permissions: {}
-diff --git a/.github/workflows/check.yml b/.github/workflows/check.yml
-index 3bcac620c7ed..dfe5999df23f 100644
---- a/.github/workflows/check.yml
-+++ b/.github/workflows/check.yml
-@@ -7,7 +7,7 @@ on:
-   pull_request_target:
- 
- concurrency:
--  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
-+  group: check-${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
-   cancel-in-progress: true
- 
- permissions: {}
-diff --git a/.github/workflows/codeowners-v2.yml b/.github/workflows/codeowners-v2.yml
-index f8f909aff6d7..947f441f2e60 100644
---- a/.github/workflows/codeowners-v2.yml
-+++ b/.github/workflows/codeowners-v2.yml
-@@ -30,7 +30,7 @@ on:
-     types: [opened, ready_for_review, synchronize, reopened]
- 
- concurrency:
--  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
-+  group: codeowners-${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
-   cancel-in-progress: true
- 
- permissions: {}
-diff --git a/.github/workflows/dismissed-review.yml b/.github/workflows/dismissed-review.yml
-index 82cfe75dc3fc..e8ab48bda075 100644
---- a/.github/workflows/dismissed-review.yml
-+++ b/.github/workflows/dismissed-review.yml
-@@ -7,7 +7,7 @@ on:
-     types: [completed]
- 
- concurrency:
--  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
-+  group: dismissed-review-${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
-   cancel-in-progress: true
- 
- permissions:
-diff --git a/.github/workflows/edited.yml b/.github/workflows/edited.yml
-index 23e7afb624a1..49fccb5f48ba 100644
---- a/.github/workflows/edited.yml
-+++ b/.github/workflows/edited.yml
-@@ -17,7 +17,7 @@ on:
-     types: [edited]
- 
- concurrency:
--  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
-+  group: edited-${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
-   cancel-in-progress: true
- 
- permissions: {}
-diff --git a/.github/workflows/eval-aliases.yml b/.github/workflows/eval-aliases.yml
-index 91930ea3d6e3..599d82a93e51 100644
---- a/.github/workflows/eval-aliases.yml
-+++ b/.github/workflows/eval-aliases.yml
-@@ -7,7 +7,7 @@ on:
-   pull_request_target:
- 
- concurrency:
--  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
-+  group: eval-aliases-${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
-   cancel-in-progress: true
- 
- permissions: {}
-diff --git a/.github/workflows/eval.yml b/.github/workflows/eval.yml
-index 447561dca73c..dd7c433815dc 100644
---- a/.github/workflows/eval.yml
-+++ b/.github/workflows/eval.yml
-@@ -17,7 +17,7 @@ on:
-       - python-updates
- 
- concurrency:
--  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
-+  group: eval-${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
-   cancel-in-progress: true
- 
- permissions: {}
-@@ -256,8 +256,6 @@ jobs:
-     permissions:
-       issues: write
-       pull-requests: write
--    with:
--      caller: ${{ github.workflow }}
- 
-   reviewers:
-     name: Reviewers
-@@ -268,5 +266,3 @@ jobs:
-     if: needs.prepare.outputs.targetSha
-     uses: ./.github/workflows/reviewers.yml
-     secrets: inherit
--    with:
--      caller: ${{ github.workflow }}
-diff --git a/.github/workflows/labels.yml b/.github/workflows/labels.yml
-index 225c913c08b2..1a8595352950 100644
---- a/.github/workflows/labels.yml
-+++ b/.github/workflows/labels.yml
-@@ -7,11 +7,6 @@ name: "Label PR"
- 
- on:
-   workflow_call:
--    inputs:
--      caller:
--        description: Name of the calling workflow.
--        required: true
--        type: string
-   workflow_run:
-     workflows:
-       - Review dismissed
-@@ -19,7 +14,7 @@ on:
-     types: [completed]
- 
- concurrency:
--  group: ${{ inputs.caller }}-${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
-+  group: labels-${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
-   cancel-in-progress: true
- 
- permissions:
-diff --git a/.github/workflows/lint.yml b/.github/workflows/lint.yml
-index b5ed0c4323c4..3b212a18e0e0 100644
---- a/.github/workflows/lint.yml
-+++ b/.github/workflows/lint.yml
-@@ -7,7 +7,7 @@ on:
-   pull_request_target:
- 
- concurrency:
--  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
-+  group: lint-${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
-   cancel-in-progress: true
- 
- permissions: {}
-diff --git a/.github/workflows/reviewers.yml b/.github/workflows/reviewers.yml
-index 1a47e38d7b0f..894da05c32e1 100644
---- a/.github/workflows/reviewers.yml
-+++ b/.github/workflows/reviewers.yml
-@@ -10,14 +10,9 @@ on:
-   pull_request_target:
-     types: [ready_for_review]
-   workflow_call:
--    inputs:
--      caller:
--        description: Name of the calling workflow.
--        required: true
--        type: string
- 
- concurrency:
--  group: ${{ inputs.caller }}-${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
-+  group: reviewers-${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
-   cancel-in-progress: true
- 
- permissions: {}

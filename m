@@ -1,29 +1,15 @@
-From: "Tanja-4732" <Tanja-4732@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pdf-over: init at 4.4.6
-Date: Fri, 13 Jun 2025 13:35:11 +0000
-Message-ID: <416443.rc2145115480@nixpkgs.nixlore.dev>
-In-Reply-To: <416443.rc2145101787@nixpkgs.nixlore.dev>
-References: <416443@nixpkgs.nixlore.dev> <416443.rc2145101787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uv: 0.7.12 -> 0.7.13
+Date: Fri, 13 Jun 2025 13:35:30 +0000
+Message-ID: <416444.c2970424999@nixpkgs.nixlore.dev>
+In-Reply-To: <416444@nixpkgs.nixlore.dev>
+References: <416444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416443#discussion_r2145115480
-X-GitHub-Login: Tanja-4732
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416444#issuecomment-2970424999
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pd/pdf-over/package.nix b/pkgs/by-name/pd/pdf-over/package.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +  installPhase = ''
-> +    runHook preInstall
-> +
-> +    echo oida
-> +
-> +    ls -alh . pdf-over-gui pdf-over-build pdf-over-gui/target pdf-over-signer pdf-over-build
-> +
-> +    install -Dt $out/share/pdf-over pdf-over-build/pdf-over_linux-x86_64.jar
-
-yes yes
-
-do we (I) patch/edit the mvn build files or do we automate the installer during build, and only keep its outputs?
+Builds and runs on `x86_64-linux` too. Why is this a draft? Except for maybe that this should go into `staging` I don't see anything wrong with this PR...

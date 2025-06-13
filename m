@@ -1,83 +1,41 @@
-From: "Pascal Dietrich" <pascal.1.dietrich@hotmail.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tauno-monitor: init at 0.1.27
-Date: Fri, 13 Jun 2025 21:31:52 +0000
-Message-ID: <416551.patch.f00aafb09576@nixpkgs.nixlore.dev>
-In-Reply-To: <416551@nixpkgs.nixlore.dev>
-References: <416551@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] python3Packages.homematicip: 2.0.4 -> 2.0.5
+Date: Fri, 13 Jun 2025 21:31:53 +0000
+Message-ID: <416550.patch.50935c5b4521@nixpkgs.nixlore.dev>
+In-Reply-To: <416550@nixpkgs.nixlore.dev>
+References: <416550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416551/commits/f00aafb095760c23c56fa341bfb6d6737d16019b
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416550/commits/50935c5b4521a8195892b0031fd35a5454d27e85
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5fd857521c400a7ab06bdd2c7ba235f488c33cee)
+https://github.com/hahn-th/homematicip-rest-api/releases/tag/2.0.5
 ---
- pkgs/by-name/ta/tauno-monitor/package.nix | 57 +++++++++++++++++++++++
- 1 file changed, 57 insertions(+)
- create mode 100644 pkgs/by-name/ta/tauno-monitor/package.nix
+ pkgs/development/python-modules/homematicip/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ta/tauno-monitor/package.nix b/pkgs/by-name/ta/tauno-monitor/package.nix
-new file mode 100644
-index 000000000000..28be4982bffa
---- /dev/null
-+++ b/pkgs/by-name/ta/tauno-monitor/package.nix
-@@ -0,0 +1,57 @@
-+{
-+  lib,
-+  python3Packages,
-+  fetchFromGitHub,
-+  meson,
-+  ninja,
-+  pkg-config,
-+  appstream,
-+  desktop-file-utils,
-+  gobject-introspection,
-+  wrapGAppsHook4,
-+  libadwaita,
-+}:
-+python3Packages.buildPythonApplication rec {
-+  pname = "tauno-monitor";
-+  version = "0.1.27";
-+  pyproject = false;
-+
-+  src = fetchFromGitHub {
-+    owner = "taunoe";
-+    repo = "tauno-monitor";
-+    tag = "v${version}";
-+    hash = "sha256-QxapBgKKXuZxMIvZ8Z91cYhjE2/qxe9fC/eEaPpJWFg=";
-+  };
-+
-+  nativeBuildInputs = [
-+    meson
-+    ninja
-+    pkg-config
-+    appstream
-+    desktop-file-utils
-+    gobject-introspection
-+    wrapGAppsHook4
-+  ];
-+
-+  buildInputs = [
-+    libadwaita
-+  ];
-+
-+  dependencies = with python3Packages; [
-+    pygobject3
-+    pyserial
-+  ];
-+
-+  dontWrapGApps = true;
-+
-+  makeWrapperArgs = [ "\${gappsWrapperArgs[@]}" ];
-+
-+  meta = {
-+    description = "Simple serial port monitor";
-+    homepage = "https://github.com/taunoe/tauno-monitor";
-+    changelog = "https://github.com/taunoe/tauno-monitor/releases/tag/${src.tag}";
-+    license = lib.licenses.gpl3Plus;
-+    maintainers = with lib.maintainers; [ Cameo007 ];
-+    mainProgram = "tauno-monitor";
-+  };
-+}
+diff --git a/pkgs/development/python-modules/homematicip/default.nix b/pkgs/development/python-modules/homematicip/default.nix
+index 3ed8c8983d06..fb1feb4dc972 100644
+--- a/pkgs/development/python-modules/homematicip/default.nix
++++ b/pkgs/development/python-modules/homematicip/default.nix
+@@ -16,7 +16,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "homematicip";
+-  version = "2.0.4";
++  version = "2.0.5";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.12";
+@@ -25,7 +25,7 @@ buildPythonPackage rec {
+     owner = "hahn-th";
+     repo = "homematicip-rest-api";
+     tag = version;
+-    hash = "sha256-AevInggDGEz3FcIwO1tk1lXI4m9g8MF92lc24f3AGgM=";
++    hash = "sha256-WvE5JTpAjRGLP7haIwD5hKOvz3hM7paV2jyds/yCxg8=";
+   };
+ 
+   build-system = [

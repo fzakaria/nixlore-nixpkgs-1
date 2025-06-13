@@ -1,71 +1,56 @@
-From: "K900" <me@0upti.me>
+From: "Xantibody" <Xantibody@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ryubing: 1.3.1 -> 1.3.2
-Date: Fri, 13 Jun 2025 08:04:37 +0000
-Message-ID: <416375.patch.d07529e7cb64@nixpkgs.nixlore.dev>
-In-Reply-To: <416375@nixpkgs.nixlore.dev>
-References: <416375@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] explex, explex-nf: init at 0.0.3
+Date: Fri, 13 Jun 2025 08:06:10 +0000
+Message-ID: <416376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416375/commits/d07529e7cb6452093f9dd435279c5e4b065f7831
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416376
+X-GitHub-Login: Xantibody
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://git.ryujinx.app/Ryubing/Ryujinx/-/compare/refs/tags/1.3.1...1.3.2
+## Description of changes
+https://github.com/yuru7/Explex
 
-Changelog: https://git.ryujinx.app/ryubing/ryujinx/-/wikis/changelog
+A Japanese composite font, based on "[0xProto](https://github.com/0xType/0xProto)" and "[IBM Plex Sans JP](https://github.com/IBM/plex)".
+Both 0xProto and IBM Plex Sans JP and Explex are licensed under the "OFL-1.1" license.
+
+- https://github.com/IBM/plex/blob/bfd83ce9018a7e98cf7c76535ca9c8110a1a3170/LICENSE.txt#L9
+- https://github.com/0xType/0xProto/blob/4262b41bde7d09a0def118fe7ded5de448f081f8/LICENSE#L8
+- https://github.com/yuru7/Explex/blob/8442346923d3caf51820cde54570bb605a432ec4/LICENSE#L9
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
 ---
- pkgs/by-name/ry/ryubing/deps.json   | 10 +++++-----
- pkgs/by-name/ry/ryubing/package.nix |  4 ++--
- 2 files changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/by-name/ry/ryubing/deps.json b/pkgs/by-name/ry/ryubing/deps.json
-index e6281013c0ea..a98df2485f7a 100644
---- a/pkgs/by-name/ry/ryubing/deps.json
-+++ b/pkgs/by-name/ry/ryubing/deps.json
-@@ -449,11 +449,6 @@
-     "version": "2023.2.0",
-     "hash": "sha256-Um10fSmO+21I7f+lbzzVq5e8GBijJ9amTvOlt362p1s="
-   },
--  {
--    "pname": "LibHac",
--    "version": "0.19.0",
--    "hash": "sha256-FDEmeGHbX/aCFjFbFk8QwO2rTfFizt9UKb+KFDt23hk="
--  },
-   {
-     "pname": "MicroCom.CodeGenerator.MSBuild",
-     "version": "0.11.0",
-@@ -804,6 +799,11 @@
-     "version": "1.2.0",
-     "hash": "sha256-vdDw6YGoyQzv6ustyXP6v7YWUIKEXaZOyUKAaVbRauI="
-   },
-+  {
-+    "pname": "Ryujinx.LibHac",
-+    "version": "0.20.0",
-+    "hash": "sha256-msrn9BElOOGtQAz6oK3HbMeyLOQ10Xt8wT0Qyr8NwYU="
-+  },
-   {
-     "pname": "Ryujinx.SDL2-CS",
-     "version": "2.30.0-build32",
-diff --git a/pkgs/by-name/ry/ryubing/package.nix b/pkgs/by-name/ry/ryubing/package.nix
-index 5cb902c7ffe8..f8bca0586c66 100644
---- a/pkgs/by-name/ry/ryubing/package.nix
-+++ b/pkgs/by-name/ry/ryubing/package.nix
-@@ -30,14 +30,14 @@
- 
- buildDotnetModule rec {
-   pname = "ryubing";
--  version = "1.3.1";
-+  version = "1.3.2";
- 
-   src = fetchFromGitLab {
-     domain = "git.ryujinx.app";
-     owner = "Ryubing";
-     repo = "Ryujinx";
-     tag = version;
--    hash = "sha256-MFZIFoMc80b2xTjKiHaabToftk3BZUP/Sr/V5q6rjpw=";
-+    hash = "sha256-6BCDFd0nU96OgI5lqf4fbyNkG4PS5P4raHVbvBAhB5A=";
-   };
- 
-   nativeBuildInputs = lib.optional stdenv.hostPlatform.isDarwin [
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/416376
+base-commit: 9cfad6b389199a0111e1d5b951dd8ff551db46e1

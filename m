@@ -1,20 +1,20 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixos/nixpkgs/read-only:_fix_cross=E2=80=90comp?= =?utf-8?q?ilation?=
-Date: Fri, 13 Jun 2025 07:47:45 +0000
-Message-ID: <416276.c2969424360@nixpkgs.nixlore.dev>
-In-Reply-To: <416276@nixpkgs.nixlore.dev>
-References: <416276@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] firefly-iii-data-importer: 1.6.1 -> 1.6.3
+Date: Fri, 13 Jun 2025 07:48:07 +0000
+Message-ID: <416373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416276#issuecomment-2969424360
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416373
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is this the right place?
-Does a cross user ever want to use the non-spliced package set?
-I'm not much of a cross user (things tend to work fine when I do use it) but I'm unaware of any reason to regard the non-spliced set as anything but internal.
+Bot-based backport to `release-25.05`, triggered by a label in #415606.
 
-I *think* we could do this in `pkgs/top-level/default.nix` instead (or `staging.nix` or `booter.nix`).
-Now that's not a blocker necessarily, but if we don't do that, we might be playing a slow game of whack a mole that we could just finish today.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/416373
+base-commit: 0fcbbedd1bcf7507aee789fba2ad7738a31e1e2a

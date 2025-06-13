@@ -1,15 +1,16 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] treewide: remove primeos from maintainers
-Date: Thu, 12 Jun 2025 21:49:56 +0000
-Message-ID: <415587.c2968249615@nixpkgs.nixlore.dev>
-In-Reply-To: <415587@nixpkgs.nixlore.dev>
-References: <415587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefly-iii-data-importer: 1.6.1 -> 1.6.3
+Date: Fri, 13 Jun 2025 07:48:08 +0000
+Message-ID: <415606.c2969425155@nixpkgs.nixlore.dev>
+In-Reply-To: <415606@nixpkgs.nixlore.dev>
+References: <415606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415587#issuecomment-2968249615
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415606#issuecomment-2969425155
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm working on automating that btw: https://github.com/NixOS/nixpkgs-committers/issues/62 :)
+Successfully created backport PR for `release-25.05`:
+- #416373

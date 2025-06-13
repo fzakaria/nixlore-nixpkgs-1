@@ -1,17 +1,15 @@
-From: "mjoerg" <mjoerg@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] edk2: use finalAttrs
-Date: Fri, 13 Jun 2025 18:11:20 +0000
-Message-ID: <416413.c2971165986@nixpkgs.nixlore.dev>
-In-Reply-To: <416413@nixpkgs.nixlore.dev>
-References: <416413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.onnxruntime: mark as broken on aarch64-linux
+Date: Fri, 13 Jun 2025 18:12:35 +0000
+Message-ID: <416434.c2971169079@nixpkgs.nixlore.dev>
+In-Reply-To: <416434@nixpkgs.nixlore.dev>
+References: <416434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416413#issuecomment-2971165986
-X-GitHub-Login: mjoerg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416434#issuecomment-2971169079
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> If we're making this change, do we still need edk2 to be defined in the let block?
-
-Good point! No that extra `edk2` reference is no longer required, and we could drop it now.
+Re-running CI due to a odd failure fixed in #416448

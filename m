@@ -1,28 +1,48 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] vimPlugins.jsonfly-nvim: 2024-09-30 -> 2025-06-07
-Date: Fri, 13 Jun 2025 11:45:17 +0000
-Message-ID: <415792.rc2144923748@nixpkgs.nixlore.dev>
-In-Reply-To: <415792.patch.d8f928befe38@nixpkgs.nixlore.dev>
-References: <415792@nixpkgs.nixlore.dev> <415792.patch.d8f928befe38@nixpkgs.nixlore.dev>
+Date: Fri, 13 Jun 2025 11:48:17 +0000
+Message-ID: <415792.c2970145617@nixpkgs.nixlore.dev>
+In-Reply-To: <415792@nixpkgs.nixlore.dev>
+References: <415792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415792#discussion_r2144923748
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415792#issuecomment-2970145617
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/non-generated/jsonfly-nvim/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/jsonfly-nvim/default.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +    rev = "db4394d856059d99d82ea2c75d033721e9dcb1fc";
-> +    hash = "sha256-PmYm+vZ0XONoHUo08haBozbXRpN+/LAlr6Fyg7anTNw=";
-> +  };
-> +
-> +  passthru.updateScript = nix-update-script { };
-> +
-> +  meta = {
-> +    description = "❴🦋❵ Fly through your JSON / XML / YAML files with ease. Search ✨ blazingly fast ✨ for keys via Telescope.";
+## `nixpkgs-review` result
 
-Please, get rid of emojis in the package descriptions.
-Also, remove the final period (https://nixos.org/manual/nixpkgs/unstable/#var-meta-description).
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 415792`
+Commit: `5c19d65a826e81b58af4443d5337a207c65b5263`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.jsonfly-nvim
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.jsonfly-nvim
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.jsonfly-nvim
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.jsonfly-nvim

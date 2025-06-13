@@ -1,34 +1,17 @@
-From: "savyajha" <savyajha@users.noreply.github.com>
+From: "conroy-cheers" <conroy-cheers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] firefly-iii-data-importer: 1.6.1 -> 1.6.3
-Date: Fri, 13 Jun 2025 08:49:46 +0000
-Message-ID: <416373.r2923905084@nixpkgs.nixlore.dev>
-In-Reply-To: <416373@nixpkgs.nixlore.dev>
-References: <416373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.vllm: 0.9.0.1 -> 0.9.1
+Date: Fri, 13 Jun 2025 08:51:22 +0000
+Message-ID: <416385.c2969591374@nixpkgs.nixlore.dev>
+In-Reply-To: <416385@nixpkgs.nixlore.dev>
+References: <416385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416373#pullrequestreview-2923905084
-X-GitHub-Login: savyajha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416385#issuecomment-2969591374
+X-GitHub-Login: conroy-cheers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Seems to be broken on CPU as doesn't appear to properly handle the optional `intel_extension_for_pytorch` anymore, when it did in 0.9.0.1.
 
---------- Report for 'x86_64-linux' ---------
-1 package built:
-firefly-iii-data-importer
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 416373`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- firefly-iii-data-importer
-
-Reviewed-by: savyajha <savyajha@users.noreply.github.com>
+Still need to test with CUDA.

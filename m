@@ -1,15 +1,15 @@
-From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] steamtinkerlaunch: 12.12-unstable-2025-02-21 -> 12.12-unstable-2025-06-02
-Date: Fri, 13 Jun 2025 22:18:40 +0000
-Message-ID: <416040.c2971853976@nixpkgs.nixlore.dev>
+Date: Fri, 13 Jun 2025 22:18:49 +0000
+Message-ID: <416040.merged.1749853129@nixpkgs.nixlore.dev>
 In-Reply-To: <416040@nixpkgs.nixlore.dev>
 References: <416040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416040#issuecomment-2971853976
-X-GitHub-Login: surfaceflinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416040
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 2e8cb91d3b122aa2577a645d85d4cc1f3e31b218.

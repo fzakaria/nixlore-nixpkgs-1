@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "aldenparker" <aldenparker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dprint-plugins.dprint-plugin-typescript: 0.95.5 -> 0.95.7
-Date: Fri, 13 Jun 2025 04:39:37 +0000
-Message-ID: <416337.patch.cf85edf636a0@nixpkgs.nixlore.dev>
-In-Reply-To: <416337@nixpkgs.nixlore.dev>
-References: <416337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nushellPlugins.clipboard: init at 0.104.0
+Date: Fri, 13 Jun 2025 04:40:07 +0000
+Message-ID: <416333.rc2144189533@nixpkgs.nixlore.dev>
+In-Reply-To: <416333.patch.f8a0d0c5c913@nixpkgs.nixlore.dev>
+References: <416333@nixpkgs.nixlore.dev> <416333.patch.f8a0d0c5c913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416337/commits/cf85edf636a0bb764c2774d162e7941ef6720506
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416333#discussion_r2144189533
+X-GitHub-Login: aldenparker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/dp/dprint/plugins/dprint-plugin-typescript.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/shells/nushell/plugins/clipboard.nix b/pkgs/shells/nushell/plugins/clipboard.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +  pkg-config,
+> +  nix-update-script,
+> +  fetchFromGitHub,
+> +}:
+> +
+> +rustPlatform.buildRustPackage {
+> +  pname = "nushell_plugin_clipboard";
+> +  version = "0.104.0";
 
-diff --git a/pkgs/by-name/dp/dprint/plugins/dprint-plugin-typescript.nix b/pkgs/by-name/dp/dprint/plugins/dprint-plugin-typescript.nix
-index 17c27fd563a6..b67fd0559b34 100644
---- a/pkgs/by-name/dp/dprint/plugins/dprint-plugin-typescript.nix
-+++ b/pkgs/by-name/dp/dprint/plugins/dprint-plugin-typescript.nix
-@@ -1,7 +1,7 @@
- { mkDprintPlugin }:
- mkDprintPlugin {
-   description = "TypeScript/JavaScript code formatter.";
--  hash = "sha256-sn10yaYbp6VWspqEMKCd7HbDvKi35AW5Xn8FGzzN3kM=";
-+  hash = "sha256-mAePVUsjHVo9okkozXZmwvz456YeO36ghyU4gxKJdyw=";
-   initConfig = {
-     configExcludes = [ "**/node_modules" ];
-     configKey = "typescript";
-@@ -16,6 +16,6 @@ mkDprintPlugin {
-   };
-   pname = "dprint-plugin-typescript";
-   updateUrl = "https://plugins.dprint.dev/dprint/typescript/latest.json";
--  url = "https://plugins.dprint.dev/typescript-0.95.5.wasm";
--  version = "0.95.5";
-+  url = "https://plugins.dprint.dev/typescript-0.95.7.wasm";
-+  version = "0.95.7";
- }
+makes sense, will change.

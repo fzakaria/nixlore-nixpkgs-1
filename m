@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixpkgs-review: 3.3.0 -> 3.4.0
-Date: Fri, 13 Jun 2025 16:59:23 +0000
-Message-ID: <416457.c2970969916@nixpkgs.nixlore.dev>
-In-Reply-To: <416457@nixpkgs.nixlore.dev>
-References: <416457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _1password-gui: Add passthru.updateScript
+Date: Fri, 13 Jun 2025 16:59:41 +0000
+Message-ID: <416072.c2970970479@nixpkgs.nixlore.dev>
+In-Reply-To: <416072@nixpkgs.nixlore.dev>
+References: <416072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416457#issuecomment-2970969916
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416072#issuecomment-2970970479
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backports in #416490 and #416491.
+Looks better, i can call the updater from `nix-update` now and can build again.

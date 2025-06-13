@@ -1,13 +1,13 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "Tanja-4732" <Tanja-4732@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pdf-over: init at 4.4.6
-Date: Fri, 13 Jun 2025 13:30:33 +0000
-Message-ID: <416443.rc2145101787@nixpkgs.nixlore.dev>
-In-Reply-To: <416443.patch.934296585c0e@nixpkgs.nixlore.dev>
-References: <416443@nixpkgs.nixlore.dev> <416443.patch.934296585c0e@nixpkgs.nixlore.dev>
+Date: Fri, 13 Jun 2025 13:35:11 +0000
+Message-ID: <416443.rc2145115480@nixpkgs.nixlore.dev>
+In-Reply-To: <416443.rc2145101787@nixpkgs.nixlore.dev>
+References: <416443@nixpkgs.nixlore.dev> <416443.rc2145101787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416443#discussion_r2145101787
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416443#discussion_r2145115480
+X-GitHub-Login: Tanja-4732
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    install -Dt $out/share/pdf-over pdf-over-build/pdf-over_linux-x86_64.jar
 
-This seems to be PDF Over's “installer,” so we need to figure out how to get the application itself.
+yes yes
+
+do we (I) patch/edit the mvn build files or do we automate the installer during build, and only keep its outputs?

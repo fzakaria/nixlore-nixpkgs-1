@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [24.11] OWNERS: simplify workflow/ci owners
-Date: Fri, 13 Jun 2025 10:39:30 +0000
-Message-ID: <416417.r2924267991@nixpkgs.nixlore.dev>
-In-Reply-To: <416417@nixpkgs.nixlore.dev>
-References: <416417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [24.11] grafana: 11.3.7 -> 11.3.7+security-01, fix CVE-2025-3415
+Date: Fri, 13 Jun 2025 10:39:58 +0000
+Message-ID: <416418.r2924269003@nixpkgs.nixlore.dev>
+In-Reply-To: <416418@nixpkgs.nixlore.dev>
+References: <416418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416417#pullrequestreview-2924267991
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416418#pullrequestreview-2924269003
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,43 +21,6 @@ Please make sure to follow the [backporting guidelines](https://github.com/NixOS
 Occasionally, it is not possible to cherry-pick exactly the same patch. This most frequently happens when resolving merge conflicts while cherry-picking or when updating minor versions of packages which have already advanced to the next major on unstable. If you need to merge this PR despite the warnings, please [dismiss](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/dismissing-a-pull-request-review) this review.
 
 > [!WARNING]
-> Difference between af4ff1313e70189896a793dcff3215136fa7f368 and original b98e7bb95a1e66d951a9c517cadb151694358bad may warrant inspection.
-> Show diff
->
-> ```diff
-> @@ Commit message
->      and some the other way around. This doesn't make much sense to me, since
->      both parts depend on each other very much.
->  
-> +    (cherry picked from commit b98e7bb95a1e66d951a9c517cadb151694358bad)
-> +
->   ## ci/OWNERS ##
->  @@
-> + # Processing of this file is implemented in workflows/codeowners-v2.yml
->   
->   # CI
-> - /.github/*_TEMPLATE*                    @SigmaSquadron
-> --/.github/actions                        @NixOS/Security @Mic92 @zowoq @infinisil @azuwis @wolfgangwalther
-> --/.github/workflows                      @NixOS/Security @Mic92 @zowoq @infinisil @azuwis @wolfgangwalther
-> --/.github/workflows/check-format.yml     @infinisil @wolfgangwalther
-> --/.github/workflows/codeowners-v2.yml    @infinisil @wolfgangwalther
-> --/.github/workflows/nixpkgs-vet.yml      @infinisil @philiptaron @wolfgangwalther
-> --/ci                                     @infinisil @philiptaron @NixOS/Security @wolfgangwalther
-> +-/.github/workflows @NixOS/Security @Mic92 @zowoq @infinisil
-> +-/.github/workflows/check-format.yml @infinisil
-> +-/.github/workflows/nixpkgs-vet.yml @infinisil @philiptaron
-> +-/.github/workflows/codeowners-v2.yml @infinisil
-> +-/ci @infinisil @philiptaron @NixOS/Security
-> +-/ci/OWNERS @infinisil @philiptaron
->  +/.github/actions                        @NixOS/Security @Mic92 @zowoq @infinisil @azuwis @wolfgangwalther @philiptaron
->  +/.github/workflows                      @NixOS/Security @Mic92 @zowoq @infinisil @azuwis @wolfgangwalther @philiptaron
->  +/ci                                     @NixOS/Security @Mic92 @zowoq @infinisil @azuwis @wolfgangwalther @philiptaron
-> - /ci/OWNERS                              @infinisil @philiptaron
-> ++/ci/OWNERS                              @infinisil @philiptaron
->   
->   # Development support
-> + /.editorconfig @Mic92 @zowoq
-> ```
->
+> Couldn't locate original commit hash in message of 8e2ce34f970afc06d373df3b184c39465f0b9196.
 
-_Hint: The full diffs are also available in the [runner logs](https://github.com/NixOS/nixpkgs/actions/runs/15632558626/job/44040026974?pr=416417) with slightly better highlighting._
+_Hint: The full diffs are also available in the [runner logs](https://github.com/NixOS/nixpkgs/actions/runs/15632564884/job/44040046247?pr=416418) with slightly better highlighting._

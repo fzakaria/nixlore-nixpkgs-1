@@ -1,43 +1,23 @@
-From: "Benjamin Sparks" <b.sparks@alugha.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] uv: 0.7.12 -> 0.7.13
-Date: Fri, 13 Jun 2025 13:11:16 +0000
-Message-ID: <416444.patch.b0669e2ac097@nixpkgs.nixlore.dev>
-In-Reply-To: <416444@nixpkgs.nixlore.dev>
-References: <416444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] scx.full: 1.0.12 -> 1.0.13
+Date: Fri, 13 Jun 2025 13:12:16 +0000
+Message-ID: <416262.r2924765445@nixpkgs.nixlore.dev>
+In-Reply-To: <416262@nixpkgs.nixlore.dev>
+References: <416262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416444/commits/b0669e2ac0979e10d0d09d2e65c370bcb6178025
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416262#pullrequestreview-2924765445
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/uv/uv/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/uv/uv/package.nix b/pkgs/by-name/uv/uv/package.nix
-index 7e99995299bc..22407a8e6510 100644
---- a/pkgs/by-name/uv/uv/package.nix
-+++ b/pkgs/by-name/uv/uv/package.nix
-@@ -18,17 +18,17 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "uv";
--  version = "0.7.12";
-+  version = "0.7.13";
- 
-   src = fetchFromGitHub {
-     owner = "astral-sh";
-     repo = "uv";
-     tag = finalAttrs.version;
--    hash = "sha256-0ZgsGADMTjVgKUKriBkq0AEldpFxmo/5MPLoShzREO4=";
-+    hash = "sha256-/K8zTExK6G/Rrh/4g2CLS4rBbQovb6DvAL8puS7eM5w=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-uvJQlTJrD5ZEbZykllBm/7LLdqOYFvkdNEZpSyVqct0=";
-+  cargoHash = "sha256-GsjBTqV7GO1NNI/3EMXN0S0TwPvdtP/PTTv6NbGa9a4=";
- 
-   buildInputs = [
-     rust-jemalloc-sys
+Let's wait a bit for Jake's reply.
+
+But I am leaning towards merging this. Doesn't look like people use `scx_central` at all on NixOS as far as I can see with a simple GitHub search.
+
+https://github.com/search?q=scx_central+path%3A*.nix&type=code
+
+Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>

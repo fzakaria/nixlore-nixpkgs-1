@@ -1,15 +1,15 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] alist: mark as insecure
-Date: Fri, 13 Jun 2025 06:24:48 +0000
-Message-ID: <416318.c2969209538@nixpkgs.nixlore.dev>
+Date: Fri, 13 Jun 2025 06:25:03 +0000
+Message-ID: <416318.c2969210497@nixpkgs.nixlore.dev>
 In-Reply-To: <416318@nixpkgs.nixlore.dev>
 References: <416318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416318#issuecomment-2969209538
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416318#issuecomment-2969210497
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-24.11 with exitcode 1
+Git push to origin failed for release-25.05 with exitcode 1

@@ -1,23 +1,19 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "GeopJr" <GeopJr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] scx.full: 1.0.12 -> 1.0.13
-Date: Fri, 13 Jun 2025 04:50:10 +0000
-Message-ID: <416262.rc2144197945@nixpkgs.nixlore.dev>
-In-Reply-To: <416262.patch.85826505f903@nixpkgs.nixlore.dev>
-References: <416262@nixpkgs.nixlore.dev> <416262.patch.85826505f903@nixpkgs.nixlore.dev>
+Subject: Re: [Bug] GTK applications are Broken on Wayland on Intel (but only for me?)
+Date: Fri, 13 Jun 2025 04:51:37 +0000
+Message-ID: <416322.c2969027610@nixpkgs.nixlore.dev>
+In-Reply-To: <416322@nixpkgs.nixlore.dev>
+References: <416322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416262#discussion_r2144197945
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/416322#issuecomment-2969027610
+X-GitHub-Login: GeopJr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/scx/scx_rustscheds.nix b/pkgs/os-specific/linux/scx/scx_rustscheds.nix
-> @@ -58,7 +58,7 @@ rustPlatform.buildRustPackage {
->      "zerocallusedregs"
->    ];
->  
-> -  # Enable this when default kernel in nixpkgs is 6.12+
-> +  # compat::tests::{test_ksym_exists,test_read_enum,test_struct_has_field} fail if true
+FWIW, there was a recent bug in the mesa driver https://gitlab.freedesktop.org/mesa/mesa/-/issues/13319 with similar artifacts. As far as I understand, the commit that caused it was reverted, if possible please try that as the Vulkan and ngl backends are a lot more efficient than the old gl one. (or wait until it makes it into nixpkgs)
 
-Can we only skip those tests?
+> GTK 4.16.0 switching rendering backend to vulkan by default, I suppose.
+
+The main reason I doubt this is the culprit is becuase 4.16 is slightly old at this point and any issues with vulkan specifically would have shown up already (unless you hadn't updated since last year).

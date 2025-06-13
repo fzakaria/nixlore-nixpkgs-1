@@ -1,31 +1,20 @@
-From: "Nikita Uvarov" <uv.nikita@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] webex: fix updateScript
-Date: Fri, 13 Jun 2025 10:35:52 +0000
-Message-ID: <416415.patch.f329e8ea2eb1@nixpkgs.nixlore.dev>
-In-Reply-To: <416415@nixpkgs.nixlore.dev>
-References: <416415@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-25.05] yabar: drop
+Date: Fri, 13 Jun 2025 10:36:10 +0000
+Message-ID: <416416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416415/commits/f329e8ea2eb18baee251da749aead04145354319
-X-GitHub-Login: uvNikita
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416416
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/we/webex/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-25.05`, triggered by a label in #415550.
 
-diff --git a/pkgs/by-name/we/webex/package.nix b/pkgs/by-name/we/webex/package.nix
-index e1e23eb9f479..3e0d5e4e3929 100644
---- a/pkgs/by-name/we/webex/package.nix
-+++ b/pkgs/by-name/we/webex/package.nix
-@@ -169,7 +169,7 @@ stdenv.mkDerivation rec {
-     version=$(jq -r '.version' <<< "$manifest")
-     hash=$(jq -r '.checksum' <<< "$manifest")
- 
--    update-source-version ${pname} "$version" "$hash" "$url" --file=./pkgs/applications/networking/instant-messengers/webex/default.nix
-+    update-source-version ${pname} "$version" "$hash" "$url" --file=./pkgs/by-name/we/webex/package.nix
-   '';
- 
-   meta = with lib; {
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/416416
+base-commit: 51e8af4165ca5b837df60f00398a3782a9ed2ada

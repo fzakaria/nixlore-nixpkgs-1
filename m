@@ -1,27 +1,27 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pdf-over: init at 4.4.6
-Date: Fri, 13 Jun 2025 16:41:49 +0000
-Message-ID: <416443.rc2145507212@nixpkgs.nixlore.dev>
-In-Reply-To: <416443.patch.934296585c0e@nixpkgs.nixlore.dev>
-References: <416443@nixpkgs.nixlore.dev> <416443.patch.934296585c0e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/dwm-status: use structured RFC42 style settings
+Date: Fri, 13 Jun 2025 16:41:54 +0000
+Message-ID: <416212.rc2145507433@nixpkgs.nixlore.dev>
+In-Reply-To: <416212.rc2145440564@nixpkgs.nixlore.dev>
+References: <416212@nixpkgs.nixlore.dev> <416212.rc2145440564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416443#discussion_r2145507212
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416212#discussion_r2145507433
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pd/pdf-over/package.nix b/pkgs/by-name/pd/pdf-over/package.nix
-> @@ -0,0 +1,48 @@
+> diff --git a/nixos/modules/services/misc/dwm-status.nix b/nixos/modules/services/misc/dwm-status.nix
+> @@ -7,13 +7,9 @@
 > [...]
-> +  nativeBuildInputs = [ makeWrapper ];
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +
-> +    echo oida # authentic Austrian experience (this is important)
-> +
-> +    install -Dt $out/share/pdf-over pdf-over-build/pdf-over_linux-x86_64.jar
+> -    order = [${order}]
+> -
+> -    ${cfg.extraConfig}
+> -  '';
+> +  configFile = format.generate "dwm-status.toml" cfg.settings;
+>  in
+>  
+>  {
 
-Can we get rid of this system string in the filename?
+Ah yes, forgot about those. Thx

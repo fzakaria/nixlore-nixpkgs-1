@@ -1,17 +1,17 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nvim-treesitter grammars updater: avoid silent fails
-Date: Thu, 12 Jun 2025 22:35:48 +0000
-Message-ID: <408463.r2922817179@nixpkgs.nixlore.dev>
-In-Reply-To: <408463@nixpkgs.nixlore.dev>
-References: <408463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] y-cruncher: init at 0.8.6.9545
+Date: Fri, 13 Jun 2025 07:07:44 +0000
+Message-ID: <408461.c2969325975@nixpkgs.nixlore.dev>
+In-Reply-To: <408461@nixpkgs.nixlore.dev>
+References: <408461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408463#pullrequestreview-2922817179
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408461#issuecomment-2969325975
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@savalet 
 
-Reviewed-by: teto <teto@users.noreply.github.com>
+Do you have any questions about my changes? Just a friendly bump.

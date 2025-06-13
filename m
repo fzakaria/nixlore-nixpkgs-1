@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/12] python312Packages.mypy-boto3-apigatewayv2: 1.38.29 -> 1.38.36
-Date: Fri, 13 Jun 2025 07:14:47 +0000
-Message-ID: <416361.patch.cd11721d849d@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/12] python312Packages.mypy-boto3-ecs: 1.38.28 -> 1.38.36
+Date: Fri, 13 Jun 2025 07:14:48 +0000
+Message-ID: <416361.patch.9bee1f6d5a0a@nixpkgs.nixlore.dev>
 In-Reply-To: <416361@nixpkgs.nixlore.dev>
 References: <416361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416361/commits/cd11721d849d71021c24f7c32d8385b0049ca6a4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416361/commits/9bee1f6d5a0aa7faa91d5701d63fc3247cc86847
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index 313198d2ca7f..4f51c09d97c0 100644
+index 4f51c09d97c0..66af5649fca9 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -86,8 +86,8 @@ rec {
-       "sha256-Bn9zu0z1JgU6vUp5rJzcD4H6OenB+3QIYnA/EnjxEzI=";
+@@ -462,8 +462,8 @@ rec {
+       "sha256-aSZu8mxsTho4pvWWbNwlJf0IROjqjTlIUEE5DJkAje4=";
  
-   mypy-boto3-apigatewayv2 =
--    buildMypyBoto3Package "apigatewayv2" "1.38.29"
--      "sha256-UMLg/PboAE4RCyiYXWzZXXu8f5cmUVO1TaN8Uci8HAA=";
-+    buildMypyBoto3Package "apigatewayv2" "1.38.36"
-+      "sha256-ZNEWaBZrVxzU0+E/NJ+qLdUa+JPFY62ijoL/68Kpvv8=";
+   mypy-boto3-ecs =
+-    buildMypyBoto3Package "ecs" "1.38.28"
+-      "sha256-f/ZRV3fRPB1B7xP8lJX/jPXVuFY+gdUm4lZJlZCj55k=";
++    buildMypyBoto3Package "ecs" "1.38.36"
++      "sha256-zHlR/wT0ImcaR1vU07ryhW2Al+EOf+2RFlUHf5n8VoI=";
  
-   mypy-boto3-appconfig =
-     buildMypyBoto3Package "appconfig" "1.38.7"
+   mypy-boto3-efs =
+     buildMypyBoto3Package "efs" "1.38.33"

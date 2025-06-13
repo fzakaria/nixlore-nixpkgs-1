@@ -1,15 +1,20 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cython_3_1: 3.1.1 -> 3.1.2
-Date: Fri, 13 Jun 2025 19:01:10 +0000
-Message-ID: <416219.merged.1749841270@nixpkgs.nixlore.dev>
-In-Reply-To: <416219@nixpkgs.nixlore.dev>
-References: <416219@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] virtiofsd: 1.31.1 -> 1.31.2
+Date: Fri, 13 Jun 2025 19:01:32 +0000
+Message-ID: <416518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416219
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416518
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 9c443d93c5d1e49c056b0892f8378347ffd69537.
+Bot-based backport to `release-25.05`, triggered by a label in #416303.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/416518
+base-commit: 3ddc37849dd9ae6a5f833e21d5cf842939eb4bdb

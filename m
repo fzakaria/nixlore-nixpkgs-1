@@ -1,19 +1,27 @@
-From: "JuliusFreudenberger" <JuliusFreudenberger@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] karakeep: 0.24.1->0.25.0
-Date: Fri, 13 Jun 2025 16:39:02 +0000
-Message-ID: <416487.c2970922460@nixpkgs.nixlore.dev>
-In-Reply-To: <416487@nixpkgs.nixlore.dev>
-References: <416487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pdf-over: init at 4.4.6
+Date: Fri, 13 Jun 2025 16:41:49 +0000
+Message-ID: <416443.rc2145507212@nixpkgs.nixlore.dev>
+In-Reply-To: <416443.patch.934296585c0e@nixpkgs.nixlore.dev>
+References: <416443@nixpkgs.nixlore.dev> <416443.patch.934296585c0e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416487#issuecomment-2970922460
-X-GitHub-Login: JuliusFreudenberger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416443#discussion_r2145507212
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This builds (locally) without changing the hash, so something is wrong..
+> diff --git a/pkgs/by-name/pd/pdf-over/package.nix b/pkgs/by-name/pd/pdf-over/package.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +  nativeBuildInputs = [ makeWrapper ];
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +
+> +    echo oida # authentic Austrian experience (this is important)
+> +
+> +    install -Dt $out/share/pdf-over pdf-over-build/pdf-over_linux-x86_64.jar
 
-Then you specify the new version but still fetch the sources for the old version from cache.nixos.org
-
-You can specify an empty string as hash and will get the new hash in an error message during build.
+Can we get rid of this system string in the filename?

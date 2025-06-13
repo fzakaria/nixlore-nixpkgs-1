@@ -1,8 +1,8 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] waydroid-helper: fix dependencies and `WrapperArgs` issues
-Date: Fri, 13 Jun 2025 18:46:53 +0000
-Message-ID: <412027.closed.1749840413@nixpkgs.nixlore.dev>
+Date: Fri, 13 Jun 2025 18:46:56 +0000
+Message-ID: <412027.reopened.1749840416@nixpkgs.nixlore.dev>
 In-Reply-To: <412027@nixpkgs.nixlore.dev>
 References: <412027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

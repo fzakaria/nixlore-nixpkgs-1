@@ -1,43 +1,19 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] nixpkgs-review: 3.3.0 -> 3.4.0
-Date: Fri, 13 Jun 2025 16:57:58 +0000
-Message-ID: <416490.patch.9ef0af2bc2f0@nixpkgs.nixlore.dev>
-In-Reply-To: <416490@nixpkgs.nixlore.dev>
-References: <416490@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [25.05] nixpkgs-review: 3.2.0 -> 3.4.0
+Date: Fri, 13 Jun 2025 16:58:41 +0000
+Message-ID: <416491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416490/commits/9ef0af2bc2f0889fbadcfb2ddfa15b6a0b44a6d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416491
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Mic92/nixpkgs-review/compare/refs/tags/3.3.0...refs/tags/3.4.0
+Manual backport of https://github.com/NixOS/nixpkgs/pull/416457 which includes a previou update to apply cleanly.
 
-Changelog: https://github.com/Mic92/nixpkgs-review/releases/tag/3.4.0
-(cherry picked from commit 4a6f52de4dfdddd867e6cc47d6e69007aa044e2f)
+We'll need to spread this for it to be able to download eval results after https://github.com/NixOS/nixpkgs/pull/415006.
+
 ---
- pkgs/by-name/ni/nixpkgs-review/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ni/nixpkgs-review/package.nix b/pkgs/by-name/ni/nixpkgs-review/package.nix
-index fe7f6de6c107..1146e1f03b55 100644
---- a/pkgs/by-name/ni/nixpkgs-review/package.nix
-+++ b/pkgs/by-name/ni/nixpkgs-review/package.nix
-@@ -18,14 +18,14 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "nixpkgs-review";
--  version = "3.3.0";
-+  version = "3.4.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Mic92";
-     repo = "nixpkgs-review";
-     tag = version;
--    hash = "sha256-Ey07yahJQv5ppf8TiwIt1Cn4xo4QMZ5v+CsJRDelWNY=";
-+    hash = "sha256-qVGaIq05vJA5HmCauASvMiUUg+58v4GOp6NMY9fIGLo=";
-   };
- 
-   build-system = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/416491
+base-commit: 00aa46e2745bbba956c6e45d9cbedd135b7b1484

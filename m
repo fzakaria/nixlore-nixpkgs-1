@@ -1,58 +1,35 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] workflows/reviewers: fix downloading eval results when undrafting
-Date: Fri, 13 Jun 2025 10:04:13 +0000
-Message-ID: <416399.patch.e93cf01a4973@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] workflows/nixpkgs-vet: remove outdated comment
+Date: Fri, 13 Jun 2025 10:04:14 +0000
+Message-ID: <416399.patch.c932b12bd81d@nixpkgs.nixlore.dev>
 In-Reply-To: <416399@nixpkgs.nixlore.dev>
 References: <416399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416399/commits/e93cf01a49731aae77bb3b89b638f349a183e733
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416399/commits/c932b12bd81d0d52630cc2d02f20148e513ac60f
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To actually download the eval results and then proceed to ping
-maintainers after undrafting, the run-id must be specified explicitly.
+We are using a concurrency group by now.
 
-Because we didn't run with `-o pipefail` up to the last commit, we
-didn't notice that this workflow was silently failing with this error:
-
-  jq: error: Could not open file comparison/maintainers.json: No such
-file or directory
-
-(cherry picked from commit 530f896efa9bc593b3573b54e74035be476a628d)
+(cherry picked from commit 07173e1bfd4a9f447ee8fed040bcafd794e45208)
 ---
- .github/workflows/reviewers.yml | 5 +++++
- 1 file changed, 5 insertions(+)
+ .github/workflows/nixpkgs-vet.yml | 3 ---
+ 1 file changed, 3 deletions(-)
 
-diff --git a/.github/workflows/reviewers.yml b/.github/workflows/reviewers.yml
-index 655471ffec60..71d0bcb27382 100644
---- a/.github/workflows/reviewers.yml
-+++ b/.github/workflows/reviewers.yml
-@@ -62,6 +62,7 @@ jobs:
-       # In the more special case, when a PR is undrafted an eval run will have started already.
-       - name: Wait for comparison to be done
-         uses: actions/github-script@60a0d83039c74a4aee543508d2ffcb1c3799cdea # v7.0.1
-+        id: eval
-         with:
-           script: |
-             const run_id = (await github.rest.actions.listWorkflowRuns({
-@@ -72,6 +73,8 @@ jobs:
-               head_sha: context.payload.pull_request.head.sha
-             })).data.workflow_runs[0].id
+diff --git a/.github/workflows/nixpkgs-vet.yml b/.github/workflows/nixpkgs-vet.yml
+index df0ce2401c4c..0843117e14c7 100644
+--- a/.github/workflows/nixpkgs-vet.yml
++++ b/.github/workflows/nixpkgs-vet.yml
+@@ -17,9 +17,6 @@ concurrency:
  
-+            core.setOutput('run-id', run_id)
-+
-             // Waiting 120 * 5 sec = 10 min. max.
-             // The extreme case is an Eval run that just started when the PR is undrafted.
-             // Eval takes max 5-6 minutes, normally.
-@@ -90,6 +93,8 @@ jobs:
-       - name: Download the comparison results
-         uses: actions/download-artifact@fa0a91b85d4f404e444e00e005971372dc801d16 # v4.1.8
-         with:
-+          run-id: ${{ steps.eval.outputs.run-id }}
-+          github-token: ${{ github.token }}
-           pattern: comparison
-           path: comparison
-           merge-multiple: true
+ permissions: {}
+ 
+-# We don't use a concurrency group here, because the action is triggered quite often (due to the PR edit trigger), and contributors would get notified on any canceled run.
+-# There is a feature request for suppressing notifications on concurrency-canceled runs: https://github.com/orgs/community/discussions/13015
+-
+ defaults:
+   run:
+     shell: bash

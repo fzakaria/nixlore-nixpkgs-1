@@ -1,41 +1,22 @@
-From: "yzx9" <yzx9@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] s-search: init at 0.7.2
-Date: Fri, 13 Jun 2025 03:37:47 +0000
-Message-ID: <416090.c2968921384@nixpkgs.nixlore.dev>
-In-Reply-To: <416090@nixpkgs.nixlore.dev>
-References: <416090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yeahwm: drop
+Date: Fri, 13 Jun 2025 03:38:12 +0000
+Message-ID: <416319.rc2144143258@nixpkgs.nixlore.dev>
+In-Reply-To: <416319@nixpkgs.nixlore.dev>
+References: <416319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416090#issuecomment-2968921384
-X-GitHub-Login: yzx9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416319#discussion_r2144143258
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/doc/release-notes/rl-2511.section.md b/doc/release-notes/rl-2511.section.md
+> @@ -14,7 +14,7 @@
+> 
+>  - The `offrss` package was removed due to lack of upstream maintenance since 2012. It's recommended for users to migrate to another RSS reader
+> -
+> +- The `yeahwm` package and NixOS module were removed due to the package being broken and unmaintained upstream.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 416090`
-Commit: `53197835195e6204800cbbf480f649ec4d872a86`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- s-search
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- s-search
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- s-search
+This should be moved to `nixos/doc`, and package removal isn't announced generally (I don't know what the other packages here are, but we didn't do this before, this should be spontaneous by some contributors.)

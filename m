@@ -1,31 +1,28 @@
 From: "hesiod" <hesiod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] sharkey: init at 2025.4.3
-Date: Fri, 13 Jun 2025 13:34:06 +0000
-Message-ID: <411635.rc2145111867@nixpkgs.nixlore.dev>
-In-Reply-To: <411635.patch.11d8fbb0b62f@nixpkgs.nixlore.dev>
-References: <411635@nixpkgs.nixlore.dev> <411635.patch.11d8fbb0b62f@nixpkgs.nixlore.dev>
+Date: Fri, 13 Jun 2025 13:53:35 +0000
+Message-ID: <411635.rc2145155294@nixpkgs.nixlore.dev>
+In-Reply-To: <411635.patch.01971a632323@nixpkgs.nixlore.dev>
+References: <411635@nixpkgs.nixlore.dev> <411635.patch.01971a632323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411635#discussion_r2145111867
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411635#discussion_r2145155294
 X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/sharkey.nix b/nixos/modules/services/web-apps/sharkey.nix
-> @@ -0,0 +1,301 @@
+> diff --git a/nixos/tests/web-apps/sharkey.nix b/nixos/tests/web-apps/sharkey.nix
+> @@ -0,0 +1,55 @@
 > [...]
-> +          wantedBy = [ "multi-user.target" ];
-> +          startLimitBurst = 5;
-> +          startLimitIntervalSec = 60;
-> +          environment.MISSKEY_CONFIG_DIR = "/run/sharkey";
 > +
-> +          preStart = ''
-> +            ln -s ${configFile} /run/sharkey/default.yml
-> +          '';
+> +  nodes.machine =
+> +    { pkgs, ... }:
+> +    {
+> +      services.sharkey = {
+> +        enable = true;
+> +        setupMeilisearch = true;
+> +        environmentFiles = [ "/run/sharkey/environment" ];
 
-This is a bit of a nitpick and I'm sure this way would also work fine, but I think there are better alternatives to using a `preStart` script for this:
-
-- Instead of using `ln` in `preStart`, you could use `BindReadOnlyPaths` to link the config file.
-- This depends on the setting of `RuntimeDirectory` below (which is unlikely to change, but I personally like to make this explicit). When using `BindReadOnlyPaths`, you can use the `%t` directive to refer to the relevant base runtime directory. Combining these two, you arrive at `BindReadOnlyPaths = "${configFile}:%t/${serviceConfig}/default.yml` (along adding `rec` above)
-- Instead of using `RuntimeDirectory`, we could use `ConfigurationDirectory` along with `environment.etc` symlinking as it is arguably more semantically applicable (the [clickhouse module](https://github.com/NixOS/nixpkgs/blob/93bc5f9751a3e59e8375efdad733c742ea09b300/nixos/modules/services/databases/clickhouse.nix) uses a similar approach). I initially thought Sharkey didn't use the runtime directory at all, but then found you use `/run/sharkey/environment` in the config example as well as the NixOS tests.
+Minor note, since people might theoretically look at the NixOS test as an example configuration: systemd will automatically clean the created runtime directory, i.e. `/run/sharkey`, after the service is shut down. So in the NixOS test, it appears to work fine since it first manually creates the runtime directory, sets up the environment file and then immediately starts the service. Starting Sharkey a second time doesn't work though.
+The config example above instead uses `/run/secrets` which is fine. (I stumbled upon this during reviewing and first misread /run/secrets` as `/run/sharkey` in the config example, which wouldn't have been ideal as a config example)

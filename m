@@ -1,15 +1,48 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] home-assistant: 2025.6.0 -> 2025.6.1
-Date: Fri, 13 Jun 2025 22:26:42 +0000
-Message-ID: <416550.merged.1749853602@nixpkgs.nixlore.dev>
-In-Reply-To: <416550@nixpkgs.nixlore.dev>
-References: <416550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nushellPlugins.vec: init at 1.1.6
+Date: Fri, 13 Jun 2025 22:27:09 +0000
+Message-ID: <416328.c2971867690@nixpkgs.nixlore.dev>
+In-Reply-To: <416328@nixpkgs.nixlore.dev>
+References: <416328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416550
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416328#issuecomment-2971867690
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bddd8e5361d70f0cb3c9a34d2ea4e4e801a4aa60.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 416328`
+Commit: `1342020b2aadb08bb9ea9d160b70c1c83007a62e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nushellPlugins.vec
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nushellPlugins.vec
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- nushellPlugins.vec
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- nushellPlugins.vec

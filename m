@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "rungmc" <rungmc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [python3Packages.]mujoco: 3.3.2 -> 3.3.3
-Date: Fri, 13 Jun 2025 15:24:14 +0000
-Message-ID: <415961.merged.1749828254@nixpkgs.nixlore.dev>
-In-Reply-To: <415961@nixpkgs.nixlore.dev>
-References: <415961@nixpkgs.nixlore.dev>
+Subject: Re: nixos/libvirtd: no internet on `networking.nftables.enable`
+Date: Fri, 13 Jun 2025 15:31:38 +0000
+Message-ID: <416031.c2970759463@nixpkgs.nixlore.dev>
+In-Reply-To: <416031@nixpkgs.nixlore.dev>
+References: <416031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415961
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/416031#issuecomment-2970759463
+X-GitHub-Login: rungmc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 02990218974549555d3ca737a465847dd05f1ed5.
+Check the firewall rules on the hypervisor (`nft list ruleset`). If libvirt is adding its own table and rules, then the module is likely working as intended.
+
+Assuming you're using a very stock standard NAT networking setup, make sure you also have a firewall rule on the hypervisor to accept traffic from virbr0 (e.g., `networking.firewall.trustedInterfaces = "virbr0";`, although you can also likely get away with just allowing DHCP/DNS). That's a bit of a known snagging point for folks switching from iptables.

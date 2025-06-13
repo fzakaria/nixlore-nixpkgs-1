@@ -1,48 +1,18 @@
-From: "mapperfr" <mapperfr@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package Request: nixos/lsq
-Date: Fri, 13 Jun 2025 12:55:17 +0000
-Message-ID: <416439@nixpkgs.nixlore.dev>
+Subject: galene: easier secure declarative way to set up groups
+Date: Fri, 13 Jun 2025 12:56:22 +0000
+Message-ID: <416440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/416439
-X-GitHub-Login: mapperfr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/416440
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+As the groups definitions contain secrets, they should not become part of the nix store.
 
-- Unstable (25.11)
-
-### Describe the proposed module
-
-lsq is a command-line tool for Logseq to quickly create and edit journal entries.
-
-### Additional context
-
-_No response_
-
-### Notify maintainers
-
-@TomaSajt might be interested (logseq package maintainer)
+We can probably configure the galene module with some securely-managed group files by pointing `groupsDir` to a derivation that consists of a number of symlinks to secrets files that'd be managed by something like `age`, but it'd be good to make that a bit easier - perhaps by introducing a `groupFiles` option and have the module take care of composing those into a directory?
 
 ---
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this module does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+module+%28new%29%22) or in [NixOS Unstable](https://search.nixos.org/options?channel=unstable).
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+module+%28new%29%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/416439
+GitHub: https://github.com/NixOS/nixpkgs/issues/416440

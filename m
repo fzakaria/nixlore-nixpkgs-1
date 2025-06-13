@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "eu90h" <eu90h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] seabios: 1.16.3 -> 1.17.0
-Date: Fri, 13 Jun 2025 02:15:09 +0000
-Message-ID: <415732.c2968773915@nixpkgs.nixlore.dev>
-In-Reply-To: <415732@nixpkgs.nixlore.dev>
-References: <415732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.langchain-google-genai: init at 2.1.5
+Date: Fri, 13 Jun 2025 02:18:27 +0000
+Message-ID: <416029.c2968779351@nixpkgs.nixlore.dev>
+In-Reply-To: <416029@nixpkgs.nixlore.dev>
+References: <416029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415732#issuecomment-2968773915
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416029#issuecomment-2968779351
+X-GitHub-Login: eu90h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+@sarahec I'd be more than happy to package vertexAI next! I've incorporated all prior suggestions. I also revamped the list of packages pulled for the tests because a few seemed to be unnecessary.

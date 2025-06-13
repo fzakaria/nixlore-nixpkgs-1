@@ -1,15 +1,15 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cython_3_1: 3.1.1 -> 3.1.2
-Date: Fri, 13 Jun 2025 18:48:17 +0000
-Message-ID: <416219.reopened.1749840497@nixpkgs.nixlore.dev>
-In-Reply-To: <416219@nixpkgs.nixlore.dev>
-References: <416219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nanoemoji: 0.15.3 -> 0.15.7
+Date: Fri, 13 Jun 2025 18:56:19 +0000
+Message-ID: <416419.merged.1749840979@nixpkgs.nixlore.dev>
+In-Reply-To: <416419@nixpkgs.nixlore.dev>
+References: <416419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416219
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416419
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into master as 519a8677ebe52a54f9cd4e51581a7b1f62de590d.

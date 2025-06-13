@@ -1,13 +1,13 @@
-From: "yrashk" <yrashk@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] postgresql.withPackages.pg_config: fix paths
-Date: Fri, 13 Jun 2025 19:39:35 +0000
-Message-ID: <407920.rc2145954853@nixpkgs.nixlore.dev>
+Date: Fri, 13 Jun 2025 19:53:41 +0000
+Message-ID: <407920.rc2145994817@nixpkgs.nixlore.dev>
 In-Reply-To: <407920.rc2140913739@nixpkgs.nixlore.dev>
 References: <407920@nixpkgs.nixlore.dev> <407920.rc2140913739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407920#discussion_r2145954853
-X-GitHub-Login: yrashk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407920#discussion_r2145994817
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,12 +20,8 @@ Content-Transfer-Encoding: 8bit
 > +    "-DPostgreSQL_EXTENSION_DIR=${pgWithExtensions}/share/postgresql/extension/"
 > +    "-DPostgreSQL_PACKAGE_LIBRARY_DIR=${pgWithExtensions}/lib/"
 
-Longer term, the need for Omnigres' build environment to do the copying will go away – Postgres 18 seemingly solves the problems of shipping extensions outside of the hard-coded path. However, we still support Postgres 14 and it will take a few years until 18 will be the minimum supported version.
+> With respect to Nixpkgs, in this case, as long as the extensions and libdir directories returned by pg_config would be writable, this should work!
 
-I think for us, a shorter term good solution would be to split building of extensions and their in-source-tree use (for tests and live experiments).
+In Nixpkgs, all paths returned by `pg_config` will always be read-only. There is no way for a writeable path here.
 
-Building Omnigres extensions does not require a copy of the directory. Testing does – but only in the sense that we did not want to pollute the build directory with built artifacts.
-
-Now I wonder if we can reverse on this decision and move the problem into a different place. We can install extensions into the hard-coded directory (returned by pg_config) and add a target to clean it up (perhaps by reinstalling the version of Postgres we prepared).
-
-With respect to Nixpkgs, in this case, as long as the extensions and libdir directories returned by pg_config would be writable, this should work!
+But we already pass some writeable directories as install paths. Could omnigres do this as an installCheck? Aka install in the proper location and then do the tests with the installed result?

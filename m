@@ -1,78 +1,50 @@
-From: "Alden Parker" <ajparker1401@gmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nushellPlugins.desktop-notifications: init at 1.2.11
-Date: Fri, 13 Jun 2025 04:18:48 +0000
-Message-ID: <416331.patch.234f18fd84bc@nixpkgs.nixlore.dev>
-In-Reply-To: <416331@nixpkgs.nixlore.dev>
-References: <416331@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.bx-py-utils: 108 -> 109
+Date: Fri, 13 Jun 2025 04:19:45 +0000
+Message-ID: <416332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416331/commits/234f18fd84bc93f9428ec355ad66555a1130128b
-X-GitHub-Login: aldenparker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416332
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/nushell/plugins/default.nix       |  1 +
- .../nushell/plugins/desktop-notifications.nix | 40 +++++++++++++++++++
- 2 files changed, 41 insertions(+)
- create mode 100644 pkgs/shells/nushell/plugins/desktop-notifications.nix
+Diff: https://github.com/boxine/bx_py_utils/compare/refs/tags/v108...refs/tags/v109
 
-diff --git a/pkgs/shells/nushell/plugins/default.nix b/pkgs/shells/nushell/plugins/default.nix
-index d689e49b43e1..a437236e061a 100644
---- a/pkgs/shells/nushell/plugins/default.nix
-+++ b/pkgs/shells/nushell/plugins/default.nix
-@@ -23,6 +23,7 @@ lib.makeScope newScope (
-     skim = callPackage ./skim.nix { };
-     semver = callPackage ./semver.nix { };
-     hcl = callPackage ./hcl.nix { };
-+    desktop-notifications = callPackage ./desktop-notifications.nix { };
-   }
-   // lib.optionalAttrs config.allowAliases {
-     regex = throw "`nu_plugin_regex` is no longer compatible with the current Nushell release.";
-diff --git a/pkgs/shells/nushell/plugins/desktop-notifications.nix b/pkgs/shells/nushell/plugins/desktop-notifications.nix
-new file mode 100644
-index 000000000000..e5fe8177ae9b
---- /dev/null
-+++ b/pkgs/shells/nushell/plugins/desktop-notifications.nix
-@@ -0,0 +1,40 @@
-+{
-+  stdenv,
-+  lib,
-+  rustPlatform,
-+  pkg-config,
-+  nix-update-script,
-+  fetchFromGitHub,
-+  writableTmpDirAsHomeHook,
-+}:
-+
-+rustPlatform.buildRustPackage {
-+  pname = "nu_plugin_desktop_notifications";
-+  version = "1.2.11-unstable-2025-05-05";
-+
-+  src = fetchFromGitHub {
-+    repo = "nu_plugin_desktop_notifications";
-+    owner = "FMotalleb";
-+    rev = "de4464bf6ce6503977ee2bd41f11aeabc49214aa"; # No tag for nushell 0.104.0
-+    hash = "sha256-ZQ1zOYcGTfHhRAnDxVxcZ740yF2nccIOWL+yuShhs0Y=";
-+  };
-+
-+  useFetchCargoVendor = true;
-+  cargoHash = "sha256-DrHWdwljPsPkzbM9mok5x7gn6Op1ytwg67+HtcZg8G8=";
-+
-+  nativeBuildInputs =
-+    [ pkg-config ]
-+    ++ lib.optionals stdenv.cc.isClang [ rustPlatform.bindgenHook ]
-+    ++ lib.optionals stdenv.hostPlatform.isDarwin [ writableTmpDirAsHomeHook ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Nushell plugin for sending desktop notifications using notify-rust";
-+    mainProgram = "nu_plugin_desktop_notifications";
-+    homepage = "https://github.com/FMotalleb/nu_plugin_desktop_notifications";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ aldenparker ];
-+    platforms = lib.platforms.all;
-+  };
-+}
+Changelog: https://github.com/boxine/bx_py_utils/releases/tag/v109
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/416332
+base-commit: bdcba7b2c9e22eef8305be33b4927bcc394ce1ac

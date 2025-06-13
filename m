@@ -1,46 +1,78 @@
-From: "tetov" <tetov@users.noreply.github.com>
+From: "Anton Tetov" <anton@tetov.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] karakeep: 0.24.1->0.25.0
-Date: Fri, 13 Jun 2025 16:25:36 +0000
-Message-ID: <416487@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] karakeep: 0.24.1->0.25.0
+Date: Fri, 13 Jun 2025 16:25:37 +0000
+Message-ID: <416487.patch.d434f81f7152@nixpkgs.nixlore.dev>
+In-Reply-To: <416487@nixpkgs.nixlore.dev>
+References: <416487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416487
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416487/commits/d434f81f7152ddce26e033d2ac78586a6c4d9c68
 X-GitHub-Login: tetov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/ka/karakeep/package.nix               |  6 +++---
+ .../ka/karakeep/patches/use-local-font.patch       | 14 ++++++++------
+ 2 files changed, 11 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/416487
-base-commit: d837a61cadcddbabc1e3b69a608931b22d389db4
+diff --git a/pkgs/by-name/ka/karakeep/package.nix b/pkgs/by-name/ka/karakeep/package.nix
+index f95843409dac..969f0297cb24 100644
+--- a/pkgs/by-name/ka/karakeep/package.nix
++++ b/pkgs/by-name/ka/karakeep/package.nix
+@@ -15,13 +15,13 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "karakeep";
+-  version = "0.24.1";
++  version = "0.25.0";
+ 
+   src = fetchFromGitHub {
+     owner = "karakeep-app";
+     repo = "karakeep";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-eiDTNMB/CipAR3FkUqPUGYdTAC6lSxT9gRXPQJLx5YE=";
++    hash = "sha256-eAiRvesUZIwTaj7CSxtI4rkGlTkgVjbzzwjYaXlhSuo=";
+   };
+ 
+   patches = [
+@@ -51,7 +51,7 @@ stdenv.mkDerivation (finalAttrs: {
+       '';
+     };
+ 
+-    hash = "sha256-2n61uKdT9Q1fobpHunRhC3Eql3fqsV+DcyaEGjYDOyY=";
++    hash = "sha256-yf8A0oZ0Y4A5k7gfinIU02Lbqp/ygyvIBlldS0pv5+0=";
+   };
+   buildPhase = ''
+     runHook preBuild
+diff --git a/pkgs/by-name/ka/karakeep/patches/use-local-font.patch b/pkgs/by-name/ka/karakeep/patches/use-local-font.patch
+index 74ae897beb0f..aada2e82a2cc 100644
+--- a/pkgs/by-name/ka/karakeep/patches/use-local-font.patch
++++ b/pkgs/by-name/ka/karakeep/patches/use-local-font.patch
+@@ -12,17 +12,19 @@ See similar patches:
+ @@ -1,5 +1,5 @@
+  import type { Metadata } from "next";
+ -import { Inter } from "next/font/google";
+-+import localFont from 'next/font/local';
+-
+++import localFont from "next/font/local";
++ import { NuqsAdapter } from "nuqs/adapters/next/app";
++ 
+  import "@karakeep/tailwind-config/globals.css";
+-
+-@@ -13,9 +13,10 @@ import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
+-
++@@ -14,9 +14,10 @@ import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
++ 
+  import { clientConfig } from "@karakeep/shared/config";
+-
++ 
+ -const inter = Inter({
+ +const inter = localFont({
+    subsets: ["latin"],
+    fallback: ["sans-serif"],
+ +  src: "./fonts/InterVariable.ttf",
+  });
++ 
++ export const metadata: Metadata = {

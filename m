@@ -2,14 +2,14 @@ From: "cowboycodr" <cowboycodr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] sst-opencode: init at 0.0.52
 Date: Fri, 13 Jun 2025 18:52:43 +0000
-Message-ID: <415913.c2971324600@nixpkgs.nixlore.dev>
+Message-ID: <415913.closed.1749840763@nixpkgs.nixlore.dev>
 In-Reply-To: <415913@nixpkgs.nixlore.dev>
 References: <415913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415913#issuecomment-2971324600
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415913
 X-GitHub-Login: cowboycodr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Awesome! I'll go ahead and close this one.
+Closed without merging.

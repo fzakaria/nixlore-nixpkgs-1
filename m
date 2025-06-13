@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "just1602" <just1602@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cherry-studio: 1.3.12 -> 1.4.2
-Date: Fri, 13 Jun 2025 18:31:45 +0000
-Message-ID: <413509.merged.1749839505@nixpkgs.nixlore.dev>
-In-Reply-To: <413509@nixpkgs.nixlore.dev>
-References: <413509@nixpkgs.nixlore.dev>
+Subject: Re: lib: make tomlFormat.generate convert nix multiline string into toml multiline string instead of simple string
+Date: Fri, 13 Jun 2025 19:04:53 +0000
+Message-ID: <413061.closed.1749841493@nixpkgs.nixlore.dev>
+In-Reply-To: <413061@nixpkgs.nixlore.dev>
+References: <413061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413509
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/413061
+X-GitHub-Login: just1602
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e05d21cc27db34c3c20ca781725851735379869e.
+Closed.

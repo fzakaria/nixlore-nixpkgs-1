@@ -1,16 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] workflows/labels: manage approval labels
-Date: Fri, 13 Jun 2025 10:15:38 +0000
-Message-ID: <415259.c2969851327@nixpkgs.nixlore.dev>
-In-Reply-To: <415259@nixpkgs.nixlore.dev>
-References: <415259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] catalyst: init at 2.0.0
+Date: Fri, 13 Jun 2025 10:30:27 +0000
+Message-ID: <415201.rc2144727848@nixpkgs.nixlore.dev>
+In-Reply-To: <415201.rc2144703682@nixpkgs.nixlore.dev>
+References: <415201@nixpkgs.nixlore.dev> <415201.rc2144703682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415259#issuecomment-2969851327
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415201#discussion_r2144727848
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #416410
+> diff --git a/pkgs/by-name/ca/catalyst/package.nix b/pkgs/by-name/ca/catalyst/package.nix
+> @@ -0,0 +1,102 @@
+> [...]
+> +      })
+> +    ]
+> +    ++ lib.optional mpiSupport mpi;
+> +
+> +  cmakeFlags = [
+> +    (lib.cmakeFeature "CMAKE_INSTALL_BINDIR" "bin")
+> +    (lib.cmakeFeature "CMAKE_INSTALL_LIBDIR" "lib")
+> +    (lib.cmakeFeature "CMAKE_INSTALL_INCLUDEDIR" "include")
+
+will not pass the tests if we remove these

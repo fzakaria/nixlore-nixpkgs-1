@@ -1,42 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] neonmodem: 1.0.6 -> 1.0.7
-Date: Fri, 13 Jun 2025 19:34:08 +0000
-Message-ID: <416528.patch.5f7591943028@nixpkgs.nixlore.dev>
-In-Reply-To: <416528@nixpkgs.nixlore.dev>
-References: <416528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] `lib.debug.throwTestFailures`: init
+Date: Fri, 13 Jun 2025 19:34:42 +0000
+Message-ID: <416207.rc2145942389@nixpkgs.nixlore.dev>
+In-Reply-To: <416207.patch.dc4cf169932b@nixpkgs.nixlore.dev>
+References: <416207@nixpkgs.nixlore.dev> <416207.patch.dc4cf169932b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416528/commits/5f759194302879cd1f337fbb7bc3d307936570df
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416207#discussion_r2145942389
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ne/neonmodem/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/lib/debug.nix b/lib/debug.nix
+> @@ -454,6 +456,114 @@ rec {
+> [...]
+> +      description ? "tests",
+> +      ...
+> +    }:
+> +    if failures == [ ] then
+> +      null
+> +    else
+> +      let
+> +        toPretty = generators.toPretty { allowPrettyValues = true; };
 
-diff --git a/pkgs/by-name/ne/neonmodem/package.nix b/pkgs/by-name/ne/neonmodem/package.nix
-index e38dab6772de..53b817f498df 100644
---- a/pkgs/by-name/ne/neonmodem/package.nix
-+++ b/pkgs/by-name/ne/neonmodem/package.nix
-@@ -10,16 +10,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "neonmodem";
--  version = "1.0.6";
-+  version = "1.0.7";
- 
-   src = fetchFromGitHub {
-     owner = "mrusme";
-     repo = "neonmodem";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-VLR6eicffA0IXVwEZMvgpm1kVmrLYVZOtq7MSy+vIw8=";
-+    hash = "sha256-gwhQG8H1OnGQmawPQ3m6VKVooBh8rZaNr6FDl6fgZXc=";
-   };
- 
--  vendorHash = "sha256-pESNARoUgfg5/cTlTvKF3i7dTMIu0gRG/oV4Ov6h2cY=";
-+  vendorHash = "sha256-zqQtuyFrsDB1xRdl4cbaTsCawMrBvcu78zXgU2jUwHI=";
- 
-   passthru.updateScript = nix-update-script { };
- 
+I have something lying around in my configurations repo that is surprisingly similar ;)
+
+For the `toPretty` I do have `unsafeDiscardStringContext . indent . generators.toPretty {}` though.
+
+The `unsafeDiscardStringContext` is useful when the `toPretty` stumbles upon a derivation that would be realized without it (I ran into the problem when writing a test for a flake helper where I creating a bunch of "mock" derivations for different systems and Nix then tried to build those when the error-string got forced).
+
+The `indent` essentially adds a bit of padding on each line which made the output IMHO a little nicer when viewing the diff of multi-line structures.
+
+(Not a request for a change, just two recommendations that I found useful when I started using the tester thingy).

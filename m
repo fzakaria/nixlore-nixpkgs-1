@@ -1,16 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "znaniye" <znaniye@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpris-scrobbler: 0.5.6 -> 0.5.7
-Date: Fri, 13 Jun 2025 13:00:51 +0000
-Message-ID: <416428.c2970319702@nixpkgs.nixlore.dev>
-In-Reply-To: <416428@nixpkgs.nixlore.dev>
-References: <416428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] odin: dev-2025-04 -> dev-2025-06
+Date: Fri, 13 Jun 2025 13:01:08 +0000
+Message-ID: <416170.r2924728890@nixpkgs.nixlore.dev>
+In-Reply-To: <416170@nixpkgs.nixlore.dev>
+References: <416170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416428#issuecomment-2970319702
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416170#pullrequestreview-2924728890
+X-GitHub-Login: znaniye
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Emantor merge not possible, check suite failed: 
-Check suite GitHub Actions has the state: cancelled
+Approved.
+
+Reviewed-by: znaniye <znaniye@users.noreply.github.com>

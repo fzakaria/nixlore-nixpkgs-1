@@ -1,33 +1,91 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] workflows/build: build all the basics in a single workflow
-Date: Fri, 13 Jun 2025 07:26:02 +0000
-Message-ID: <416368@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] workflows: run without condition on changed paths
+Date: Fri, 13 Jun 2025 07:26:03 +0000
+Message-ID: <416368.patch.540fd4e30f7d@nixpkgs.nixlore.dev>
+In-Reply-To: <416368@nixpkgs.nixlore.dev>
+References: <416368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416368
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416368/commits/540fd4e30f7d3de2ee908febff560af23bd800ca
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This new workflow builds both manuals, the shell and the lib tests all in a matrix of four jobs. This allows re-using the shared checkout and the pinned nixpkgs download and saves time in the most likely cache: No changes, just download from cache. Each step checks the cancelled condition, which causes it to run even if the previous steps failed. This way we get a full picture even if the first step fails immediately.
+To enable *required status checks / workflows* in the future, we'd like
+to run all workflows unconditionally. Since those workflows are already
+using cachix, the additional runs will be very cheap. Yes, we'll run
+additional jobs, but that will be temporary only, see next commits.
 
-This could later be optimized to build more in parallel as well, but we'll first need to clear the conditions on building the manuals on the master branch only. (#416241)
-
-Split off from #415006 to make review and merge in steps possible. See that PR for more rationale.
-
-## Things done
-
-- [x] Tested in my fork via #415006.
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+The immediate upside is, that we're not going to accidentally miss some
+of the paths that would cause rebuilds as we did in the past.
 ---
+ .github/workflows/check-shell.yml       | 3 ---
+ .github/workflows/lib-tests.yml         | 3 ---
+ .github/workflows/manual-nixos-v2.yml   | 9 ---------
+ .github/workflows/manual-nixpkgs-v2.yml | 4 ----
+ 4 files changed, 19 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/416368
-base-commit: c7d85b506e0e62083fb3db8f9775a8b582f468ec
+diff --git a/.github/workflows/check-shell.yml b/.github/workflows/check-shell.yml
+index 37eddde22529..5f25b45ac163 100644
+--- a/.github/workflows/check-shell.yml
++++ b/.github/workflows/check-shell.yml
+@@ -5,9 +5,6 @@ on:
+     paths:
+       - .github/workflows/check-shell.yml
+   pull_request_target:
+-    paths:
+-      - 'shell.nix'
+-      - 'ci/**'
+ 
+ concurrency:
+   group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.head_ref || github.run_id }}
+diff --git a/.github/workflows/lib-tests.yml b/.github/workflows/lib-tests.yml
+index 4a22a5e2dfdc..a8efbde6fd69 100644
+--- a/.github/workflows/lib-tests.yml
++++ b/.github/workflows/lib-tests.yml
+@@ -5,9 +5,6 @@ on:
+     paths:
+       - .github/workflows/lib-tests.yml
+   pull_request_target:
+-    paths:
+-      - 'lib/**'
+-      - 'maintainers/**'
+ 
+ concurrency:
+   group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.head_ref || github.run_id }}
+diff --git a/.github/workflows/manual-nixos-v2.yml b/.github/workflows/manual-nixos-v2.yml
+index f2728da91c93..347668a0ea79 100644
+--- a/.github/workflows/manual-nixos-v2.yml
++++ b/.github/workflows/manual-nixos-v2.yml
+@@ -8,15 +8,6 @@ on:
+     branches:
+       - master
+       - release-*
+-    paths:
+-      - "nixos/**"
+-      # Also build when the nixpkgs doc changed, since we take things like
+-      # the release notes and some css and js files from there.
+-      # See nixos/doc/manual/default.nix
+-      - "doc/**"
+-      # Build when something in lib changes
+-      # Since the lib functions are used to 'massage' the options before producing the manual
+-      - "lib/**"
+ 
+ concurrency:
+   group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.head_ref || github.run_id }}
+diff --git a/.github/workflows/manual-nixpkgs-v2.yml b/.github/workflows/manual-nixpkgs-v2.yml
+index f68fae524e90..1bd1e950578d 100644
+--- a/.github/workflows/manual-nixpkgs-v2.yml
++++ b/.github/workflows/manual-nixpkgs-v2.yml
+@@ -5,10 +5,6 @@ on:
+     paths:
+       - .github/workflows/manual-nixpkgs-v2.yml
+   pull_request_target:
+-    paths:
+-      - 'doc/**'
+-      - 'lib/**'
+-      - 'pkgs/by-name/ni/nixdoc/**'
+ 
+ concurrency:
+   group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.head_ref || github.run_id }}

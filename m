@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloud-talk-desktop: 1.1.9 -> 1.2.3
-Date: Fri, 13 Jun 2025 05:56:05 +0000
-Message-ID: <416122.c2969148927@nixpkgs.nixlore.dev>
-In-Reply-To: <416122@nixpkgs.nixlore.dev>
-References: <416122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stopmotion: 0.8.7 -> 0.9.0
+Date: Fri, 13 Jun 2025 06:00:03 +0000
+Message-ID: <416171.merged.1749794403@nixpkgs.nixlore.dev>
+In-Reply-To: <416171@nixpkgs.nixlore.dev>
+References: <416171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416122#issuecomment-2969148927
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416171
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Merged into master as a1ec5c891cde1e9803f5532429afc247755e7981.

@@ -1,39 +1,39 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_02/20]_gnome-terminal:_3.56.1_=E2=86=92_3.56.2?=
-Date: Fri, 13 Jun 2025 20:57:53 +0000
-Message-ID: <416546.patch.2a942c8ab7f8@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_03/20]_gnome-control-center:_48.1_=E2=86=92_48.2?=
+Date: Fri, 13 Jun 2025 20:57:54 +0000
+Message-ID: <416546.patch.30df52ff4f52@nixpkgs.nixlore.dev>
 In-Reply-To: <416546@nixpkgs.nixlore.dev>
 References: <416546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416546/commits/2a942c8ab7f8c5edf247476dd540c93dd3cafaf4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416546/commits/30df52ff4f52b9442e7484ac6851389a28133ff4
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-terminal/-/compare/3.56.1...3.56.2
+https://gitlab.gnome.org/GNOME/gnome-control-center/-/compare/48.1...48.2
 
 Changelog-Reviewed-By: Jan Tojnar <jtojnar@gmail.com>
 ---
- pkgs/by-name/gn/gnome-terminal/package.nix | 4 ++--
+ pkgs/by-name/gn/gnome-control-center/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/gn/gnome-terminal/package.nix b/pkgs/by-name/gn/gnome-terminal/package.nix
-index 4bcf840b4397..2bae985a569d 100644
---- a/pkgs/by-name/gn/gnome-terminal/package.nix
-+++ b/pkgs/by-name/gn/gnome-terminal/package.nix
-@@ -30,11 +30,11 @@
+diff --git a/pkgs/by-name/gn/gnome-control-center/package.nix b/pkgs/by-name/gn/gnome-control-center/package.nix
+index 2faeedb56dd3..7bfeb7923797 100644
+--- a/pkgs/by-name/gn/gnome-control-center/package.nix
++++ b/pkgs/by-name/gn/gnome-control-center/package.nix
+@@ -75,11 +75,11 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "gnome-terminal";
--  version = "3.56.1";
-+  version = "3.56.2";
+   pname = "gnome-control-center";
+-  version = "48.1";
++  version = "48.2";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gnome-terminal/${lib.versions.majorMinor finalAttrs.version}/gnome-terminal-${finalAttrs.version}.tar.xz";
--    hash = "sha256-ojB1PlC9Qx27EwDhV7/XMXMA4lIm/zCJMxY2OhOGT/g=";
-+    hash = "sha256-I1vAnfo0zF8elRIum/YCA6hNr4Yc+s9+RJbF9UgjmXg=";
+     url = "mirror://gnome/sources/gnome-control-center/${lib.versions.major finalAttrs.version}/gnome-control-center-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-AYPbNlqqj4W0SyPMnK5nXRyDNgSf7BGoym6pvb6MSP4=";
++    hash = "sha256-0uxKXifhkdkvmO1NvEqGHX8axKWiS2UktJKhIAfdRgw=";
    };
  
-   nativeBuildInputs = [
+   patches = [

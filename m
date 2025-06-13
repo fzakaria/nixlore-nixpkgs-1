@@ -1,46 +1,32 @@
 From: "Tom van Dijk" <18gatenmaker6@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] fractal: 11.1 -> 11.2
-Date: Fri, 13 Jun 2025 13:12:31 +0000
-Message-ID: <416445.patch.de2e37025e07@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] fractal: set meta.homepage correctly
+Date: Fri, 13 Jun 2025 13:12:32 +0000
+Message-ID: <416445.patch.032672af933c@nixpkgs.nixlore.dev>
 In-Reply-To: <416445@nixpkgs.nixlore.dev>
 References: <416445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416445/commits/de2e37025e076abb3581e10b65d53f8ab44401f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416445/commits/032672af933c3570e0b5056c2c39fe9c7e350c54
 X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 16098eb53eefb2d9d4e46c309bc6f9447fb535c1)
+(cherry picked from commit 48d6ed970c0481a0b75a096e2e165a2fb4f98d58)
 ---
- pkgs/by-name/fr/fractal/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/fr/fractal/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/fr/fractal/package.nix b/pkgs/by-name/fr/fractal/package.nix
-index f2aab7a59bf5..93f8c9741d32 100644
+index 93f8c9741d32..1d3083aabb90 100644
 --- a/pkgs/by-name/fr/fractal/package.nix
 +++ b/pkgs/by-name/fr/fractal/package.nix
-@@ -30,19 +30,19 @@
+@@ -109,7 +109,7 @@ stdenv.mkDerivation rec {
  
- stdenv.mkDerivation rec {
-   pname = "fractal";
--  version = "11.1";
-+  version = "11.2";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.gnome.org";
-     owner = "World";
-     repo = "fractal";
-     tag = version;
--    hash = "sha256-G8vJvoOVVQ9cPnwoxNoKrQwGNxnA78HG285iSy6lSjk=";
-+    hash = "sha256-UE0TRC9DeP+fl85fzuQ8/3ioIPdeSqsJWnW1olB1gmo=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit src;
--    hash = "sha256-yxo1ZSOqjh2lrdmiCrKQGFHpSPRgye64rFNZpghZqI0=";
-+    hash = "sha256-I+1pGZWxn9Q/CL8D6VxsaO3H4EdBek4wyykvNgCNRZI=";
-   };
- 
-   patches = [
+   meta = with lib; {
+     description = "Matrix group messaging app";
+-    homepage = "https://gitlab.gnome.org/GNOME/fractal";
++    homepage = "https://gitlab.gnome.org/World/fractal";
+     changelog = "https://gitlab.gnome.org/World/fractal/-/releases/${version}";
+     license = licenses.gpl3Plus;
+     teams = [ teams.gnome ];

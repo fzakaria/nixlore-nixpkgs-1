@@ -1,15 +1,15 @@
-From: "bloominstrong" <bloominstrong@users.noreply.github.com>
+From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] game-music-emu: 0.6.3 -> 0.6.4 | source migration
-Date: Fri, 13 Jun 2025 21:39:01 +0000
-Message-ID: <415836.c2971761320@nixpkgs.nixlore.dev>
-In-Reply-To: <415836@nixpkgs.nixlore.dev>
-References: <415836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] steamtinkerlaunch: 12.12-unstable-2025-02-21 -> 12.12-unstable-2025-06-02
+Date: Fri, 13 Jun 2025 22:18:40 +0000
+Message-ID: <416040.c2971853976@nixpkgs.nixlore.dev>
+In-Reply-To: <416040@nixpkgs.nixlore.dev>
+References: <416040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415836#issuecomment-2971761320
-X-GitHub-Login: bloominstrong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416040#issuecomment-2971853976
+X-GitHub-Login: surfaceflinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lheckemann I see you were the maintainer at one point, if you have time I would appreciate a review.
+@NixOS/nixpkgs-merge-bot merge

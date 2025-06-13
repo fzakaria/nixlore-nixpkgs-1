@@ -1,42 +1,42 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/37] yaziPlugins.piper: 25.4.8-unstable-2025-04-21 -> 25.5.28-unstable-2025-05-28
-Date: Fri, 13 Jun 2025 07:10:01 +0000
-Message-ID: <416358.patch.f1397d81bc9e@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/37] yaziPlugins.projects: 0-unstable-2025-05-17 -> 0-unstable-2025-05-29
+Date: Fri, 13 Jun 2025 07:10:02 +0000
+Message-ID: <416358.patch.6fa8d2a7a698@nixpkgs.nixlore.dev>
 In-Reply-To: <416358@nixpkgs.nixlore.dev>
 References: <416358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416358/commits/f1397d81bc9e8f12cedf7a9c147b5d5d412a0e6b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416358/commits/6fa8d2a7a69822dc73d343bbc02ef8349d185fac
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Austin Horstman <khaneliman12@gmail.com>
-(cherry picked from commit 995aec9ea5a0d9868fee73d9b0c830e9a531e051)
+(cherry picked from commit 5d86d170004bda855f780443edc51da5ad7da248)
 Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
 ---
- pkgs/by-name/ya/yazi/plugins/piper/default.nix | 6 +++---
+ pkgs/by-name/ya/yazi/plugins/projects/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ya/yazi/plugins/piper/default.nix b/pkgs/by-name/ya/yazi/plugins/piper/default.nix
-index e2955f4ba695..6e84a799159a 100644
---- a/pkgs/by-name/ya/yazi/plugins/piper/default.nix
-+++ b/pkgs/by-name/ya/yazi/plugins/piper/default.nix
+diff --git a/pkgs/by-name/ya/yazi/plugins/projects/default.nix b/pkgs/by-name/ya/yazi/plugins/projects/default.nix
+index 0246c5cb5fc4..9421f0543958 100644
+--- a/pkgs/by-name/ya/yazi/plugins/projects/default.nix
++++ b/pkgs/by-name/ya/yazi/plugins/projects/default.nix
 @@ -5,13 +5,13 @@
  }:
  mkYaziPlugin {
-   pname = "piper.yazi";
--  version = "25.4.8-unstable-2025-04-21";
-+  version = "25.5.28-unstable-2025-05-28";
+   pname = "projects.yazi";
+-  version = "0-unstable-2025-05-17";
++  version = "0-unstable-2025-05-29";
  
    src = fetchFromGitHub {
-     owner = "yazi-rs";
-     repo = "plugins";
--    rev = "71f925e4b7d6d2fa3e1e7822422d755ea709eb69";
--    hash = "sha256-4XhVQ72JIfkT9A2hcE+3ch/xLEBe+HeFmjupy266OJo=";
-+    rev = "f9b3f8876eaa74d8b76e5b8356aca7e6a81c0fb7";
-+    hash = "sha256-EoIrbyC7WgRzrEtvso2Sr6HnNW91c5E+RZGqnjEi6Zo=";
+     owner = "MasouShizuka";
+     repo = "projects.yazi";
+-    rev = "df44165610faa66f623a3e2085e05085cba23d66";
+-    hash = "sha256-XVN605TujmA4f1gCjJRnBBrCjmfoTdtNwhRBEqTBnLM=";
++    rev = "96af237d2255d5dab5493c020f55561f63c28777";
++    hash = "sha256-N8XH6adXPk/iU173fXEViv0NPwFZ0WYiyEJGBs4c6ec=";
    };
  
    meta = {

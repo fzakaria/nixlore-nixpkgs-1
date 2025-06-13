@@ -1,86 +1,121 @@
 From: "Conroy Cheers" <conroy@corncheese.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python312Packages.py-libnuma: init at 1.2
-Date: Fri, 13 Jun 2025 08:49:40 +0000
-Message-ID: <416385.patch.5238dd92d583@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python312Packages.xgrammar: 0.1.16 -> 0.1.19
+Date: Fri, 13 Jun 2025 08:49:41 +0000
+Message-ID: <416385.patch.5b0471b7ea06@nixpkgs.nixlore.dev>
 In-Reply-To: <416385@nixpkgs.nixlore.dev>
 References: <416385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416385/commits/5238dd92d5832789af6feb5a3a7de3cf59bd434b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416385/commits/5b0471b7ea062d0fb06c51111fe1e3379a8f5dfc
 X-GitHub-Login: conroy-cheers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/py-libnuma/default.nix     | 47 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 49 insertions(+)
- create mode 100644 pkgs/development/python-modules/py-libnuma/default.nix
+ ...fix-find-nanobind-from-python-module.patch | 41 +++++++++++++++++++
+ .../python-modules/xgrammar/default.nix       | 17 ++++++--
+ 2 files changed, 54 insertions(+), 4 deletions(-)
+ create mode 100644 pkgs/development/python-modules/xgrammar/0001-fix-find-nanobind-from-python-module.patch
 
-diff --git a/pkgs/development/python-modules/py-libnuma/default.nix b/pkgs/development/python-modules/py-libnuma/default.nix
+diff --git a/pkgs/development/python-modules/xgrammar/0001-fix-find-nanobind-from-python-module.patch b/pkgs/development/python-modules/xgrammar/0001-fix-find-nanobind-from-python-module.patch
 new file mode 100644
-index 000000000000..21e2d05547e0
+index 000000000000..bedcb2211665
 --- /dev/null
-+++ b/pkgs/development/python-modules/py-libnuma/default.nix
-@@ -0,0 +1,47 @@
-+{
-+  lib,
-+  stdenv,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  pythonOlder,
-+  setuptools,
-+  numactl,
-+}:
++++ b/pkgs/development/python-modules/xgrammar/0001-fix-find-nanobind-from-python-module.patch
+@@ -0,0 +1,41 @@
++From c01e056ee845ae973ec36cc50125492ef8c02c12 Mon Sep 17 00:00:00 2001
++From: Conroy Cheers <conroy@corncheese.org>
++Date: Thu, 12 Jun 2025 17:45:27 +1000
++Subject: [PATCH] [Fix] find nanobind from Python module
 +
-+buildPythonPackage rec {
-+  pname = "py-libnuma";
-+  version = "1.2";
-+  pyproject = true;
++---
++ cpp/nanobind/CMakeLists.txt | 4 ++++
++ pyproject.toml              | 2 +-
++ 2 files changed, 5 insertions(+), 1 deletion(-)
 +
-+  src = fetchFromGitHub {
-+    owner = "eedalong";
-+    repo = "pynuma";
-+    rev = "66cab0e008b850a04cfec5c4fb3f50bf28e3d488";
-+    hash = "sha256-ALYCcdN5eXrVWsTRwkHCwo4xsLMs/du3mUl1xSlo5iU=";
-+  };
++diff --git a/cpp/nanobind/CMakeLists.txt b/cpp/nanobind/CMakeLists.txt
++index 8ea5622..02500ac 100644
++--- a/cpp/nanobind/CMakeLists.txt
+++++ b/cpp/nanobind/CMakeLists.txt
++@@ -3,6 +3,10 @@ find_package(
++   COMPONENTS Interpreter Development.Module
++   REQUIRED
++ )
+++
+++execute_process(
+++  COMMAND "${Python_EXECUTABLE}" -m nanobind --cmake_dir
+++  OUTPUT_STRIP_TRAILING_WHITESPACE OUTPUT_VARIABLE nanobind_DIR)
++ find_package(nanobind CONFIG REQUIRED)
++ 
++ # Compile this source file seperately. Nanobind suggests to optimize bindings code for size, but
++diff --git a/pyproject.toml b/pyproject.toml
++index 11fae7d..d2078b1 100644
++--- a/pyproject.toml
+++++ b/pyproject.toml
++@@ -44,7 +44,7 @@ provider = "scikit_build_core.metadata.regex"
++ input = "python/xgrammar/version.py"
++ 
++ [build-system]
++-requires = ["scikit-build-core>=0.10.0", "nanobind==2.5.0"]
+++requires = ["scikit-build-core>=0.10.0", "nanobind>=2.5.0"]
++ build-backend = "scikit_build_core.build"
++ 
++ [tool.scikit-build]
++-- 
++2.49.0
 +
-+  postPatch = ''
-+    substituteInPlace numa/__init__.py \
-+      --replace-fail \
-+        'LIBNUMA = CDLL(find_library("numa"))' \
-+        'LIBNUMA = CDLL("${numactl}/lib/libnuma${stdenv.hostPlatform.extensions.sharedLibrary}")'
-+  '';
-+
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-+    numactl
+diff --git a/pkgs/development/python-modules/xgrammar/default.nix b/pkgs/development/python-modules/xgrammar/default.nix
+index 90caf1208c0f..78cf62927f6d 100644
+--- a/pkgs/development/python-modules/xgrammar/default.nix
++++ b/pkgs/development/python-modules/xgrammar/default.nix
+@@ -7,7 +7,7 @@
+   # build-system
+   cmake,
+   ninja,
+-  pybind11,
++  nanobind,
+   scikit-build-core,
+ 
+   # dependencies
+@@ -25,7 +25,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "xgrammar";
+-  version = "0.1.14";
++  version = "0.1.19";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+@@ -33,13 +33,17 @@ buildPythonPackage rec {
+     repo = "xgrammar";
+     tag = "v${version}";
+     fetchSubmodules = true;
+-    hash = "sha256-ohsoc3g5XUp9vSXxyOGj20wXzCXZC02ktHYVQjDqNeM=";
++    hash = "sha256-0b2tJx1D/2X/uosbthHfevUpTCBtuSKNlxOKyidTotA=";
+   };
+ 
++  patches = [
++    ./0001-fix-find-nanobind-from-python-module.patch
 +  ];
 +
-+  # Tests write NUMA configuration, which may be persistent until reboot.
-+  doCheck = false;
-+
-+  pythonImportsCheck = [ "numa" ];
-+
-+  meta = {
-+    description = "Python3 Interface to numa Linux library";
-+    homepage = "https://github.com/eedalong/pynuma";
-+    platforms = lib.platforms.linux;
-+    license = lib.licenses.mit;
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4ee283b41fc4..a702e61d513d 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -11978,6 +11978,8 @@ self: super: with self; {
+   build-system = [
+     cmake
+     ninja
+-    pybind11
++    nanobind
+     scikit-build-core
+   ];
+   dontUseCmakeConfigure = true;
+@@ -61,6 +65,11 @@ buildPythonPackage rec {
+     writableTmpDirAsHomeHook
+   ];
  
-   py-improv-ble-client = callPackage ../development/python-modules/py-improv-ble-client { };
- 
-+  py-libnuma = callPackage ../development/python-modules/py-libnuma { };
++  NIX_CFLAGS_COMPILE = toString [
++    # xgrammar hardcodes -flto=auto while using static linking, which can cause linker errors without this additional flag.
++    "-ffat-lto-objects"
++  ];
 +
-   py-libzfs = callPackage ../development/python-modules/py-libzfs { };
- 
-   py-lru-cache = callPackage ../development/python-modules/py-lru-cache { };
+   disabledTests = [
+     # You are trying to access a gated repo.
+     "test_grammar_compiler"

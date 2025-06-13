@@ -1,27 +1,27 @@
-From: "Rucadi" <Rucadi@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ukmm: add desktop file
-Date: Fri, 13 Jun 2025 19:23:32 +0000
-Message-ID: <416364.rc2145923437@nixpkgs.nixlore.dev>
-In-Reply-To: <416364.rc2144648942@nixpkgs.nixlore.dev>
-References: <416364@nixpkgs.nixlore.dev> <416364.rc2144648942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.requests: 2.32.3 -> 2.32.4
+Date: Fri, 13 Jun 2025 19:23:42 +0000
+Message-ID: <416500.rc2145923656@nixpkgs.nixlore.dev>
+In-Reply-To: <416500.patch.627d42acfb6a@nixpkgs.nixlore.dev>
+References: <416500@nixpkgs.nixlore.dev> <416500.patch.627d42acfb6a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416364#discussion_r2145923437
-X-GitHub-Login: Rucadi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416500#discussion_r2145923656
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/uk/ukmm/package.nix b/pkgs/by-name/uk/ukmm/package.nix
-> @@ -70,6 +73,23 @@ rustPlatform.buildRustPackage (finalAttrs: {
-> [...]
-> +  desktopItems = [
-> +    (makeDesktopItem {
-> +      name = "Breath of the Wild Mod Manager";
-> +      exec = "ukmm";
-> +      icon = "ukmm";
-> +      desktopName = "UKMM";
-> +      categories = [
-> +        "Game"
+> diff --git a/pkgs/development/python-modules/requests/default.nix b/pkgs/development/python-modules/requests/default.nix
+> @@ -17,7 +17,7 @@
+>  
+>  buildPythonPackage rec {
+>    pname = "requests";
+> -  version = "2.32.3";
+> +  version = "2.32.4";
+>    format = "setuptools";
 
-I added what you suggested, but I can't seem to be able to click on gamebanana and get something to happen on ukmm end, even if I select ukmm as the target specifically when the browser asks.
+```suggestion
+  pyproject = true;
+```
+and set `build-system = [ setuptools ]`

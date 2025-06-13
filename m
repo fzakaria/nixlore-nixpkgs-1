@@ -1,15 +1,15 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spring-boot-cli: 3.4.5 -> 3.5.0
-Date: Fri, 13 Jun 2025 01:39:22 +0000
-Message-ID: <412910.merged.1749778762@nixpkgs.nixlore.dev>
-In-Reply-To: <412910@nixpkgs.nixlore.dev>
-References: <412910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.azure-mgmt-resource: 23.3.0 -> 23.4.0
+Date: Fri, 13 Jun 2025 01:39:43 +0000
+Message-ID: <412924.merged.1749778783@nixpkgs.nixlore.dev>
+In-Reply-To: <412924@nixpkgs.nixlore.dev>
+References: <412924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412910
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412924
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 69e6e02719bc3d689b4baa8dab5fd59c3c508231.
+Merged into master as 7b7abad1c4c1e2239fabc231f3c47ac0c7371411.

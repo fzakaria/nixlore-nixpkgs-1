@@ -1,60 +1,21 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nushell: 104.1 -> 105.1
-Date: Fri, 13 Jun 2025 13:50:30 +0000
-Message-ID: <415706.c2970480483@nixpkgs.nixlore.dev>
-In-Reply-To: <415706@nixpkgs.nixlore.dev>
-References: <415706@nixpkgs.nixlore.dev>
+Subject: Re: Team request - NixOS/browser-maintainers
+Date: Fri, 13 Jun 2025 13:51:54 +0000
+Message-ID: <415695.c2970484434@nixpkgs.nixlore.dev>
+In-Reply-To: <415695@nixpkgs.nixlore.dev>
+References: <415695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415706#issuecomment-2970480483
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/415695#issuecomment-2970484434
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+I apologise, I admit the idea was half baked, and I was a too enthusiastic instead of asking others first. My thought was squeezing r-ryantm a bit more and I genuinely thought it could work.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I first [proposed the idea on a Matrix thread](https://matrix.to/#/!zihVdbsMjkhRfMQMXv:nixos.org/$n0FIVswNLO8WXSQM3ZiS6TLS1DcvUWXshoG1hjYKpp0?via=nixos.org&via=matrix.org&via=tchncs.de) in nixpkgs-review-requests channel. Someone did suggest that r-ryantm is not the solution unless it manually runs the script every hour. My reply was since unstable evals usually take 2 days, we should be fine with the update scripts running everyday.
 
-Command: `nixpkgs-review pr 415706`
-Commit: `79d0863377564c96cdb916bbf814c601e0761dcc`
+I went ahead with this issue creation and thought if this is implemented we'd need the opinion of our browser maintainers. I really wished we had found a better solution as I take pride in Nixpkgs being the largest repository on Linux.
 
----
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- nushell
-
-  :white_check_mark: 4 packages built:
-
-- nushellPlugins.formats
-- nushellPlugins.gstat
-- nushellPlugins.polars
-- nushellPlugins.query
-
----
-
-Error logs: `aarch64-linux`
-
-nushell
-<pre>    plugins::stream::seq_big_stream
-    plugins::stream::seq_describe_no_collect_succeeds_without_error
-    plugins::stream::seq_produces_stream
-    plugins::stream::seq_stream_collects_to_correct_list
-    plugins::stream::sum_accepts_list_of_float
-    plugins::stream::sum_accepts_list_of_int
-    plugins::stream::sum_accepts_stream_of_float
-    plugins::stream::sum_accepts_stream_of_int
-    plugins::stream::sum_big_stream
-    plugins::stress_internals::test_exit_before_hello_stdio
-    plugins::stress_internals::test_exit_early_local_socket
-    plugins::stress_internals::test_exit_early_stdio
-    plugins::stress_internals::test_failing_local_socket_fallback
-    plugins::stress_internals::test_local_socket
-    plugins::stress_internals::test_stdio
-    plugins::stress_internals::test_wrong_version
-
-test result: FAILED. 1363 passed; 103 failed; 25 ignored; 0 measured; 4 filtered out; finished in 8.65s
-
-error: test failed, to rerun pass `--test main`</pre>
+Again I sincerely apologise for all the noise this has caused, I will make sure that this won't happen twice again.

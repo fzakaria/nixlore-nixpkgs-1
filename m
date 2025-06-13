@@ -1,21 +1,30 @@
-From: "honnip" <honnip@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docs: merge-bot requires authoring by r-ryantm or a committer
-Date: Fri, 13 Jun 2025 09:37:47 +0000
-Message-ID: <416359.c2969747456@nixpkgs.nixlore.dev>
-In-Reply-To: <416359@nixpkgs.nixlore.dev>
-References: <416359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quickshell: init at 0.1.0
+Date: Fri, 13 Jun 2025 09:37:55 +0000
+Message-ID: <416311.rc2144623882@nixpkgs.nixlore.dev>
+In-Reply-To: <416311.patch.4baddbebedb1@nixpkgs.nixlore.dev>
+References: <416311@nixpkgs.nixlore.dev> <416311.patch.4baddbebedb1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416359#issuecomment-2969747456
-X-GitHub-Login: honnip
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416311#discussion_r2144623882
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> To ensure security and a focused utility, the bot adheres to specific limitations:
-> - Only compatible with packages located under pkgs/by-name/*.
-> - __For now we only allow pull requests done by r-ryantm or committers to be merged__
-> - Supports merging only into the master, staging, and staging-next branches.
+> diff --git a/pkgs/by-name/qu/quickshell/package.nix b/pkgs/by-name/qu/quickshell/package.nix
+> @@ -0,0 +1,82 @@
+> [...]
+> +    (lib.cmakeBool "DISTRIBUTOR_DEBUGINFO_AVAILABLE" true)
+> +    (lib.cmakeFeature "INSTALL_QML_PREFIX" qt6.qtbase.qtQmlPrefix)
+> +    (lib.cmakeFeature "GIT_REVISION" "tag-v${finalAttrs.version}")
+> +  ];
+> +
+> +  cmakeBuildType = "RelWithDebInfo";
+> +  separateDebugInfo = true;
+> +  dontStrip = false;
 
+```suggestion
+```
 
-According to https://github.com/NixOS/nixpkgs-merge-bot#constraints
+This is by default

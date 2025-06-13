@@ -1,15 +1,61 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doctl: 1.128.0 -> 1.130.0
-Date: Fri, 13 Jun 2025 18:13:22 +0000
-Message-ID: <416435.merged.1749838402@nixpkgs.nixlore.dev>
-In-Reply-To: <416435@nixpkgs.nixlore.dev>
-References: <416435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uv: 0.7.12 -> 0.7.13
+Date: Fri, 13 Jun 2025 18:13:55 +0000
+Message-ID: <416444.c2971173000@nixpkgs.nixlore.dev>
+In-Reply-To: <416444@nixpkgs.nixlore.dev>
+References: <416444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416435
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416444#issuecomment-2971173000
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 10baf0d6a130a4449cafbf5d02e1916f55220dd4.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 416444 --skip-package-regex home-assistant.*`
+Commit: `b0669e2ac0979e10d0d09d2e65c370bcb6178025`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 35 packages built:
+
+- hatch
+- hatch.dist
+- prefect
+- prefect.dist
+- python312Packages.ffmpy
+- python312Packages.ffmpy.dist
+- python312Packages.gradio
+- python312Packages.gradio-client
+- python312Packages.gradio-client.dist
+- python312Packages.gradio-pdf
+- python312Packages.gradio-pdf.dist
+- python312Packages.gradio.dist
+- python312Packages.smolagents
+- python312Packages.smolagents.dist
+- python312Packages.uv
+- python312Packages.uv-build
+- python312Packages.uv-build.dist
+- python312Packages.uv.dist
+- python313Packages.ffmpy
+- python313Packages.ffmpy.dist
+- python313Packages.gradio
+- python313Packages.gradio-client
+- python313Packages.gradio-client.dist
+- python313Packages.gradio-pdf
+- python313Packages.gradio-pdf.dist
+- python313Packages.gradio.dist
+- python313Packages.smolagents
+- python313Packages.smolagents.dist
+- python313Packages.uv
+- python313Packages.uv-build
+- python313Packages.uv-build.dist
+- python313Packages.uv.dist
+- uv
+- zotify
+- zotify.dist

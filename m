@@ -1,15 +1,19 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linuxPackages.nvidiaPackages.vulkan_beta: 570.123.14 -> 570.123.18
-Date: Fri, 13 Jun 2025 17:05:56 +0000
-Message-ID: <415646.c2970986019@nixpkgs.nixlore.dev>
-In-Reply-To: <415646@nixpkgs.nixlore.dev>
-References: <415646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chrony: 4.6.1 -> 4.7
+Date: Fri, 13 Jun 2025 17:31:06 +0000
+Message-ID: <416005.c2971059703@nixpkgs.nixlore.dev>
+In-Reply-To: <416005@nixpkgs.nixlore.dev>
+References: <416005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415646#issuecomment-2970986019
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416005#issuecomment-2971059703
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, appears to be affected by the same issue as #412299, so it won't work on 6.15+
+Also the NixOS test now seems to fail:
+
+```
+machine # [   12.898556] chronyd[1131]: Fatal error : pthread_create() failed
+```

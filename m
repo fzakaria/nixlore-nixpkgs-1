@@ -1,61 +1,48 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gotools: 0.30.0 -> 0.34.0
-Date: Fri, 13 Jun 2025 18:15:20 +0000
-Message-ID: <416508.c2971177792@nixpkgs.nixlore.dev>
-In-Reply-To: <416508@nixpkgs.nixlore.dev>
-References: <416508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-xwin: 0.18.5 -> 0.18.6
+Date: Fri, 13 Jun 2025 18:16:10 +0000
+Message-ID: <416432.c2971180521@nixpkgs.nixlore.dev>
+In-Reply-To: <416432@nixpkgs.nixlore.dev>
+References: <416432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416508#issuecomment-2971177792
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416432#issuecomment-2971180521
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 416508`
-
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/15640961491
-
----
-### `x86_64-linux` (sandbox = true)
-
-  :white_check_mark: 4 packages built:
-
-- gotools
-- jobber
-- mgmt
-- mtail
+Command: `nixpkgs-review pr 416432`
+Commit: `e8128d352fd4fc787f74a9115bc9498dd24b16cf`
 
 ---
-### `aarch64-linux` (sandbox = true)
+### `x86_64-linux`
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 1 package built:
 
-- gotools
-- jobber
-- mgmt
-- mtail
+- cargo-xwin
 
 ---
-### `x86_64-darwin` (sandbox = true)
+### `aarch64-linux`
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 1 package built:
 
-- gotools
-- jobber
-- mgmt
-- mtail
+- cargo-xwin
 
 ---
-### `aarch64-darwin` (sandbox = true)
+### `x86_64-darwin`
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 1 package built:
 
-- gotools
-- jobber
-- mgmt
-- mtail
+- cargo-xwin
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- cargo-xwin

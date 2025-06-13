@@ -1,17 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] whois: 5.6.1 -> 5.6.2
-Date: Fri, 13 Jun 2025 17:15:34 +0000
-Message-ID: <416493.r2925572992@nixpkgs.nixlore.dev>
-In-Reply-To: <416493@nixpkgs.nixlore.dev>
-References: <416493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] teams/ci: init
+Date: Fri, 13 Jun 2025 17:15:46 +0000
+Message-ID: <416459.c2971005147@nixpkgs.nixlore.dev>
+In-Reply-To: <416459@nixpkgs.nixlore.dev>
+References: <416459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416493#pullrequestreview-2925572992
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416459#issuecomment-2971005147
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: fpletz <fpletz@users.noreply.github.com>
+I'm happy to be dropped for now while I focus on other things!

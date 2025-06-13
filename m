@@ -1,27 +1,59 @@
-From: "tetov" <tetov@users.noreply.github.com>
+From: "botnk" <botnk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] karakeep: 0.24.1->0.25.0
-Date: Fri, 13 Jun 2025 18:07:16 +0000
-Message-ID: <416487.c2971157341@nixpkgs.nixlore.dev>
-In-Reply-To: <416487@nixpkgs.nixlore.dev>
-References: <416487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.05] shader-slang: 2025.6.1 -> 2025.8.1
+Date: Fri, 13 Jun 2025 18:07:41 +0000
+Message-ID: <416277.c2971158155@nixpkgs.nixlore.dev>
+In-Reply-To: <416277@nixpkgs.nixlore.dev>
+References: <416277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416487#issuecomment-2971157341
-X-GitHub-Login: tetov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416277#issuecomment-2971158155
+X-GitHub-Login: botnk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 416487`
-Commit: `0088414ab44239e4e8a06884475cf5750e50fae0`
+Command: `nixpkgs-review pr 416277`
+
+Logs: https://github.com/niklaskorz/nixpkgs-review-gha/actions/runs/15641022751
 
 ---
-### `x86_64-linux`
+### `x86_64-linux` (sandbox = true)
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 4 packages built:
 
-- karakeep
+- shader-slang
+- shader-slang.debug
+- shader-slang.dev
+- shader-slang.doc
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :white_check_mark: 4 packages built:
+
+- shader-slang
+- shader-slang.debug
+- shader-slang.dev
+- shader-slang.doc
+
+---
+### `x86_64-darwin` (sandbox = false)
+
+  :white_check_mark: 3 packages built:
+
+- shader-slang
+- shader-slang.dev
+- shader-slang.doc
+
+---
+### `aarch64-darwin` (sandbox = false)
+
+  :white_check_mark: 3 packages built:
+
+- shader-slang
+- shader-slang.dev
+- shader-slang.doc

@@ -1,21 +1,98 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Team request - NixOS/browser-maintainers
-Date: Fri, 13 Jun 2025 13:51:54 +0000
-Message-ID: <415695.c2970484434@nixpkgs.nixlore.dev>
-In-Reply-To: <415695@nixpkgs.nixlore.dev>
-References: <415695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [python3Packages.]mujoco: 3.3.2 -> 3.3.3
+Date: Fri, 13 Jun 2025 14:02:53 +0000
+Message-ID: <415961.c2970513730@nixpkgs.nixlore.dev>
+In-Reply-To: <415961@nixpkgs.nixlore.dev>
+References: <415961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/415695#issuecomment-2970484434
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415961#issuecomment-2970513730
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I apologise, I admit the idea was half baked, and I was a too enthusiastic instead of asking others first. My thought was squeezing r-ryantm a bit more and I genuinely thought it could work.
+## `nixpkgs-review` result
 
-I first [proposed the idea on a Matrix thread](https://matrix.to/#/!zihVdbsMjkhRfMQMXv:nixos.org/$n0FIVswNLO8WXSQM3ZiS6TLS1DcvUWXshoG1hjYKpp0?via=nixos.org&via=matrix.org&via=tchncs.de) in nixpkgs-review-requests channel. Someone did suggest that r-ryantm is not the solution unless it manually runs the script every hour. My reply was since unstable evals usually take 2 days, we should be fine with the update scripts running everyday.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-I went ahead with this issue creation and thought if this is implemented we'd need the opinion of our browser maintainers. I really wished we had found a better solution as I take pride in Nixpkgs being the largest repository on Linux.
+Command: `nixpkgs-review pr 415961`
+Commit: `a19c61b60890f992f8fa344a0075b99d9591e7a2`
 
-Again I sincerely apologise for all the noise this has caused, I will make sure that this won't happen twice again.
+---
+### `x86_64-linux`
+
+  :white_check_mark: 33 packages built:
+
+- minari (python312Packages.minari)
+- minari.dist (python312Packages.minari.dist)
+- mujoco
+- python312Packages.ale-py
+- python312Packages.ale-py.dist
+- python312Packages.brax
+- python312Packages.brax.dist
+- python312Packages.dm-control
+- python312Packages.dm-control.dist
+- python312Packages.gymnasium
+- python312Packages.gymnasium.dist
+- python312Packages.mujoco
+- python312Packages.mujoco-mjx
+- python312Packages.mujoco-mjx.dist
+- python312Packages.mujoco.dist
+- python312Packages.pettingzoo
+- python312Packages.pettingzoo.dist
+- python312Packages.shimmy
+- python312Packages.shimmy.dist
+- python312Packages.skrl
+- python312Packages.skrl.dist
+- python312Packages.stable-baselines3
+- python312Packages.stable-baselines3.dist
+- python312Packages.tianshou
+- python312Packages.tianshou.dist
+- python312Packages.torchrl
+- python312Packages.torchrl.dist
+- python313Packages.dm-control
+- python313Packages.dm-control.dist
+- python313Packages.mujoco
+- python313Packages.mujoco-mjx
+- python313Packages.mujoco-mjx.dist
+- python313Packages.mujoco.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 33 packages built:
+
+- minari (python312Packages.minari)
+- minari.dist (python312Packages.minari.dist)
+- mujoco
+- python312Packages.ale-py
+- python312Packages.ale-py.dist
+- python312Packages.brax
+- python312Packages.brax.dist
+- python312Packages.dm-control
+- python312Packages.dm-control.dist
+- python312Packages.gymnasium
+- python312Packages.gymnasium.dist
+- python312Packages.mujoco
+- python312Packages.mujoco-mjx
+- python312Packages.mujoco-mjx.dist
+- python312Packages.mujoco.dist
+- python312Packages.pettingzoo
+- python312Packages.pettingzoo.dist
+- python312Packages.shimmy
+- python312Packages.shimmy.dist
+- python312Packages.skrl
+- python312Packages.skrl.dist
+- python312Packages.stable-baselines3
+- python312Packages.stable-baselines3.dist
+- python312Packages.tianshou
+- python312Packages.tianshou.dist
+- python312Packages.torchrl
+- python312Packages.torchrl.dist
+- python313Packages.dm-control
+- python313Packages.dm-control.dist
+- python313Packages.mujoco
+- python313Packages.mujoco-mjx
+- python313Packages.mujoco-mjx.dist
+- python313Packages.mujoco.dist

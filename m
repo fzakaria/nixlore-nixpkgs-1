@@ -1,48 +1,77 @@
-From: "aldenparker" <aldenparker@users.noreply.github.com>
+From: "Alden Parker" <ajparker1401@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nushellPlugins.emoji: init at 0.13.0
-Date: Fri, 13 Jun 2025 04:17:18 +0000
-Message-ID: <416330@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nushellPlugins.emoji: init at 0.13.0
+Date: Fri, 13 Jun 2025 04:17:19 +0000
+Message-ID: <416330.patch.8e0e2623c5c1@nixpkgs.nixlore.dev>
+In-Reply-To: <416330@nixpkgs.nixlore.dev>
+References: <416330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416330
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416330/commits/8e0e2623c5c1cee36af6964afd05d2ac3e153092
 X-GitHub-Login: aldenparker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds [nu_plugin_emoji](https://github.com/fdncred/nu_plugin_emoji) as a nushell plugin.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/shells/nushell/plugins/default.nix |  1 +
+ pkgs/shells/nushell/plugins/emoji.nix   | 39 +++++++++++++++++++++++++
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/shells/nushell/plugins/emoji.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/416330
-base-commit: bdcba7b2c9e22eef8305be33b4927bcc394ce1ac
+diff --git a/pkgs/shells/nushell/plugins/default.nix b/pkgs/shells/nushell/plugins/default.nix
+index d689e49b43e1..8a3052a1c26d 100644
+--- a/pkgs/shells/nushell/plugins/default.nix
++++ b/pkgs/shells/nushell/plugins/default.nix
+@@ -23,6 +23,7 @@ lib.makeScope newScope (
+     skim = callPackage ./skim.nix { };
+     semver = callPackage ./semver.nix { };
+     hcl = callPackage ./hcl.nix { };
++    emoji = callPackage ./emoji.nix { };
+   }
+   // lib.optionalAttrs config.allowAliases {
+     regex = throw "`nu_plugin_regex` is no longer compatible with the current Nushell release.";
+diff --git a/pkgs/shells/nushell/plugins/emoji.nix b/pkgs/shells/nushell/plugins/emoji.nix
+new file mode 100644
+index 000000000000..a6ebdcb275aa
+--- /dev/null
++++ b/pkgs/shells/nushell/plugins/emoji.nix
+@@ -0,0 +1,39 @@
++{
++  stdenv,
++  lib,
++  rustPlatform,
++  pkg-config,
++  nix-update-script,
++  fetchFromGitHub,
++}:
++
++let
++  version = "0.13.0";
++in
++rustPlatform.buildRustPackage {
++  pname = "nu_plugin_emoji";
++  inherit version;
++
++  src = fetchFromGitHub {
++    repo = "nu_plugin_emoji";
++    owner = "fdncred";
++    tag = "v${version}";
++    hash = "sha256-PC6ALLp/PWDbtoxMfx3JuEJXvRm1a49k7+I1L0sDdN8=";
++  };
++
++  useFetchCargoVendor = true;
++  cargoHash = "sha256-BFWFmTQvqJXUZ2bYBsVNt6ErkCAls0R5HMah7VWZcCQ=";
++
++  nativeBuildInputs = [ pkg-config ] ++ lib.optionals stdenv.cc.isClang [ rustPlatform.bindgenHook ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Nushell plugin that makes finding and printing emojis easy";
++    mainProgram = "nu_plugin_emoji";
++    homepage = "https://github.com/fdncred/nu_plugin_emoji";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ aldenparker ];
++    platforms = lib.platforms.all;
++  };
++}

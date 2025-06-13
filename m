@@ -1,15 +1,27 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.copier: add a working update script
-Date: Fri, 13 Jun 2025 14:48:05 +0000
-Message-ID: <416394.merged.1749826085@nixpkgs.nixlore.dev>
-In-Reply-To: <416394@nixpkgs.nixlore.dev>
-References: <416394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] teams/ci: init
+Date: Fri, 13 Jun 2025 14:48:19 +0000
+Message-ID: <416459.rc2145262838@nixpkgs.nixlore.dev>
+In-Reply-To: <416459.rc2145195460@nixpkgs.nixlore.dev>
+References: <416459@nixpkgs.nixlore.dev> <416459.rc2145195460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416394
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416459#discussion_r2145262838
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 28691443a9a2b5d3cc59c810203fff67b2234a95.
+> diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
+> @@ -186,6 +186,20 @@ with lib.maintainers;
+> [...]
+> +      infinisil
+> +      mic92
+> +      philiptaron
+> +      wolfgangwalther
+> +      zowoq
+> +    ];
+> +    githubTeams = [ "Nixpkgs-CI" ];
+> +    scope = "Maintain Nixpkgs' Continuous Integration, including GitHub Actions.";
+
+Could we clarify the intention by calling `.github/` and `ci/` something like "in-tree" or "in-repo", while ofborg and hydra are "external" CI/CD?

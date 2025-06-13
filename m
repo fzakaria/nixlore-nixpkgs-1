@@ -1,52 +1,75 @@
-From: "bandithedoge" <bandithedoge@users.noreply.github.com>
+From: "bandithedoge" <bandithedoge@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] distrho-ports: allow overriding which plugins to build
-Date: Fri, 13 Jun 2025 21:54:27 +0000
-Message-ID: <416553@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] distrho-ports: allow overriding which plugins to build
+Date: Fri, 13 Jun 2025 21:54:28 +0000
+Message-ID: <416553.patch.215873371de6@nixpkgs.nixlore.dev>
+In-Reply-To: <416553@nixpkgs.nixlore.dev>
+References: <416553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416553
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416553/commits/215873371de6825f8fe908066e29f5ad4621bb78
 X-GitHub-Login: bandithedoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adapted from https://github.com/bandithedoge/nur-packages/blob/master/pkgs/distrho-ports/default.nix
-
-Since DISTRHO-Ports is a collection of mostly unrelated plugins, users may wish to install only some of them to avoid filling up their plugin list (for example I only use Vitalium). Thankfully upstream already supports this as a Meson flag.
-
-I was considering providing a default list of plugins to avoid referring users to an upstream file and generate a `longDescription`. I've decided against it because it would be an additional step for updating the package.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/di/distrho-ports/package.nix | 21 ++++++++++++++++++---
+ 1 file changed, 18 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/416553
-base-commit: 8119ec3283fb294fea48d03511ef3a3abaabf831
+diff --git a/pkgs/by-name/di/distrho-ports/package.nix b/pkgs/by-name/di/distrho-ports/package.nix
+index dcee3bbadd74..f0271b3555ad 100644
+--- a/pkgs/by-name/di/distrho-ports/package.nix
++++ b/pkgs/by-name/di/distrho-ports/package.nix
+@@ -13,6 +13,9 @@
+   meson,
+   ninja,
+   pkg-config,
++
++  # empty means build all available plugins
++  plugins ? [ ],
+ }:
+ 
+ let
+@@ -49,7 +52,7 @@ stdenv.mkDerivation {
+ 
+   env.NIX_CFLAGS_COMPILE = toString [ "-fpermissive" ];
+ 
+-  postFixup = ''
++  postFixup = lib.optionalString (lib.any (x: x == "vitalium") plugins || plugins == [ ]) ''
+     for file in \
+       $out/lib/lv2/vitalium.lv2/vitalium.so \
+       $out/lib/vst/vitalium.so \
+@@ -59,11 +62,23 @@ stdenv.mkDerivation {
+     done
+   '';
+ 
++  mesonFlags = lib.optional (plugins != [ ]) (
++    lib.mesonOption "plugins" "[${lib.concatMapStringsSep "," (x: "\"${x}\"") plugins}]"
++  );
++
+   meta = {
+     homepage = "http://distrho.sourceforge.net/ports";
+     description = "Linux audio plugins and LV2 ports";
+     longDescription = ''
+-      Includes:
++      You can override this package to only include some plugins like so:
++
++      ```nix
++      distrho-ports.override {
++        plugins = [ "vitalium" "swankyamp" ];
++      }
++      ```
++
++      Available plugins:
+       - arctican-function
+       - arctican-pilgrim
+       - dexed
+@@ -107,7 +122,7 @@ stdenv.mkDerivation {
+       lgpl3Only
+       mit
+     ];
+-    maintainers = [ ];
++    maintainers = with lib.maintainers; [ bandithedoge ];
+     platforms = lib.systems.inspect.patternLogicalAnd lib.systems.inspect.patterns.isLinux lib.systems.inspect.patterns.isx86;
+   };
+ }

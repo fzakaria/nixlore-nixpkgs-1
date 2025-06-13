@@ -1,40 +1,48 @@
 From: "Jon Seager" <jon@sgrs.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] charmcraft: 3.5.0 -> 3.5.1
-Date: Fri, 13 Jun 2025 13:38:39 +0000
-Message-ID: <416454.patch.6f4d3e3c2c5f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] snapcraft: 8.9.2 -> 8.9.4
+Date: Fri, 13 Jun 2025 13:38:40 +0000
+Message-ID: <416454.patch.4508894dbd0f@nixpkgs.nixlore.dev>
 In-Reply-To: <416454@nixpkgs.nixlore.dev>
 References: <416454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416454/commits/6f4d3e3c2c5f1d6fcbf730e634ebfed4ac5ab88b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416454/commits/4508894dbd0ff8d08168fa6e685bdb99914da3cf
 X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ch/charmcraft/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/sn/snapcraft/package.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ch/charmcraft/package.nix b/pkgs/by-name/ch/charmcraft/package.nix
-index 8d39d10f6837..a91da79c447c 100644
---- a/pkgs/by-name/ch/charmcraft/package.nix
-+++ b/pkgs/by-name/ch/charmcraft/package.nix
-@@ -32,7 +32,7 @@ let
- in
- python.pkgs.buildPythonApplication rec {
-   pname = "charmcraft";
--  version = "3.5.0";
-+  version = "3.5.1";
+diff --git a/pkgs/by-name/sn/snapcraft/package.nix b/pkgs/by-name/sn/snapcraft/package.nix
+index 630f8dce0f74..d8378dc610bd 100644
+--- a/pkgs/by-name/sn/snapcraft/package.nix
++++ b/pkgs/by-name/sn/snapcraft/package.nix
+@@ -14,7 +14,7 @@
+ 
+ python312Packages.buildPythonApplication rec {
+   pname = "snapcraft";
+-  version = "8.9.2";
++  version = "8.9.4";
  
    pyproject = true;
  
-@@ -40,7 +40,7 @@ python.pkgs.buildPythonApplication rec {
+@@ -22,7 +22,7 @@ python312Packages.buildPythonApplication rec {
      owner = "canonical";
-     repo = "charmcraft";
+     repo = "snapcraft";
      tag = version;
--    hash = "sha256-NIOfjd4r9mDP0x1IpIVJlU+Aza0a17bc3jDxtInrf4A=";
-+    hash = "sha256-4zlUHttny6nIRhx/5aDz2sh1Va0+nN+7cezBGtt5Img=";
+-    hash = "sha256-4Dv2q/aKWnQkQ6ANYev/5fT1fFKh1MytYJtHK0iAzhk=";
++    hash = "sha256-iiz+sVncztaCNndU+4YMhxECw7R6ks+25apRnd0WgyM=";
    };
  
-   postPatch = ''
+   patches = [
+@@ -111,6 +111,7 @@ python312Packages.buildPythonApplication rec {
+     "docutils"
+     "jsonschema"
+     "pygit2"
++    "requests"
+     "urllib3"
+     "validators"
+   ];

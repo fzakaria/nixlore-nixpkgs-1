@@ -1,8 +1,8 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] plasticscm-{theme,client-{core,gui}}: init at 11.0.16.9791
-Date: Fri, 13 Jun 2025 17:56:30 +0000
-Message-ID: <416436.closed.1749837390@nixpkgs.nixlore.dev>
+Date: Fri, 13 Jun 2025 17:56:33 +0000
+Message-ID: <416436.reopened.1749837393@nixpkgs.nixlore.dev>
 In-Reply-To: <416436@nixpkgs.nixlore.dev>
 References: <416436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.hashicorp.terraform: 2.34.3 -> 2.34.4
-Date: Fri, 13 Jun 2025 09:57:31 +0000
-Message-ID: <415691.merged.1749808651@nixpkgs.nixlore.dev>
-In-Reply-To: <415691@nixpkgs.nixlore.dev>
-References: <415691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gatus: fix missing CAP_NET_RAW (#415877)
+Date: Fri, 13 Jun 2025 09:59:21 +0000
+Message-ID: <415879.merged.1749808761@nixpkgs.nixlore.dev>
+In-Reply-To: <415879@nixpkgs.nixlore.dev>
+References: <415879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415691
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415879
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8fba93d37dfcdc3afbed16f8293ff9ad59b96fa2.
+Merged into master as 2054cff512cf50d11d7abdac536ce6ede6acec1a.

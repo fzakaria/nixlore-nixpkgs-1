@@ -1,15 +1,19 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "valpackett" <valpackett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nil: 2024-08-06 -> 2025-06-13
-Date: Fri, 13 Jun 2025 08:40:26 +0000
-Message-ID: <416362.merged.1749804026@nixpkgs.nixlore.dev>
-In-Reply-To: <416362@nixpkgs.nixlore.dev>
-References: <416362@nixpkgs.nixlore.dev>
+Subject: Re: [Bug] GTK applications are Broken on Wayland on Intel (but only for me?)
+Date: Fri, 13 Jun 2025 08:46:37 +0000
+Message-ID: <416322.c2969574061@nixpkgs.nixlore.dev>
+In-Reply-To: <416322@nixpkgs.nixlore.dev>
+References: <416322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416362
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/416322#issuecomment-2969574061
+X-GitHub-Login: valpackett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 71daca0a50d9d91d07b1542eb3e1604eaf1cc608.
+FYI the old GL backend is *gone* in 4.18 (there's [a fork](https://github.com/kkofler/gtk) maintaining it for very old HW like the Mali-400 in the original pinephone and such). You can just say `gl` and it means `ngl` anyway now.
+
+> given the "MESA-INTEL: warning: Haswell Vulkan support is incomplete" messages it gives frequently
+
+Well, they kept the message but clearly Mesa is confident enough in hasvk that it's enabled by default and not gated behind an environment variable like `I_WANT_A_BROKEN_VULKAN_DRIVER`. Unfortunately regressions do happen.

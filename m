@@ -1,8 +1,8 @@
 From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] yeahwm: drop
-Date: Fri, 13 Jun 2025 12:15:30 +0000
-Message-ID: <416319.closed.1749816930@nixpkgs.nixlore.dev>
+Date: Fri, 13 Jun 2025 12:15:34 +0000
+Message-ID: <416319.reopened.1749816934@nixpkgs.nixlore.dev>
 In-Reply-To: <416319@nixpkgs.nixlore.dev>
 References: <416319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

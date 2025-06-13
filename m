@@ -1,37 +1,27 @@
 From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: edk2: overrideAttrs not working
-Date: Fri, 13 Jun 2025 10:35:03 +0000
-Message-ID: <416414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] edk2: use finalAttrs
+Date: Fri, 13 Jun 2025 10:35:38 +0000
+Message-ID: <416413.rc2144735263@nixpkgs.nixlore.dev>
+In-Reply-To: <416413.patch.c0a1892a288c@nixpkgs.nixlore.dev>
+References: <416413@nixpkgs.nixlore.dev> <416413.patch.c0a1892a288c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/416414
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416413#discussion_r2144735263
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I want to be able to override edk2 like this:
+> diff --git a/pkgs/by-name/ed/edk2/package.nix b/pkgs/by-name/ed/edk2/package.nix
+> @@ -164,12 +164,12 @@ let
+> [...]
+> +          finalAttrsInner:
+>            let
+> -            attrs = lib.toFunction attrsOrFun finalAttrs;
+> +            attrs = lib.toFunction attrsOrFun finalAttrsInner;
+>            in
+>            {
+> -            inherit (edk2) src;
+> +            inherit (finalAttrs) src;
 
-```nix
-some-edk2 = edk2.overrideAttrs (finalAttrs: {
-  version = "202411";
-  srcWithVendoring = fetchFromGitHub {
-    owner = "tianocore";
-    repo = "edk2";
-    rev = "edk2-stable${edk2.version}";
-    fetchSubmodules = true;
-    hash = "sha256-KYaTGJ3DHtWbPEbP+n8MTk/WwzLv5Vugty/tvzuEUf0=";
-  };
-})
-```
-
-And use the resulting package for example by overriding OVMF to use it (some-edk2.mkDerivation should work).
-
-There are two issues:
-- self reference in edk2 doens't use finalAttrs but edk2 from let binding (fix in https://github.com/NixOS/nixpkgs/pull/416413)
-- changes in edk2 aren't propageded to mkDerivation in passthru (not sure how to handle this)
-
-@mjoerg
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/416414
+not entirely sure about this one

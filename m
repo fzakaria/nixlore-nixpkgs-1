@@ -1,17 +1,15 @@
-From: "conroy-cheers" <conroy-cheers@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.vllm: 0.9.0.1 -> 0.9.1
-Date: Fri, 13 Jun 2025 08:51:22 +0000
-Message-ID: <416385.c2969591374@nixpkgs.nixlore.dev>
-In-Reply-To: <416385@nixpkgs.nixlore.dev>
-References: <416385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swww: 0.10.2 -> 0.10.3
+Date: Fri, 13 Jun 2025 08:55:19 +0000
+Message-ID: <416382.merged.1749804919@nixpkgs.nixlore.dev>
+In-Reply-To: <416382@nixpkgs.nixlore.dev>
+References: <416382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416385#issuecomment-2969591374
-X-GitHub-Login: conroy-cheers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416382
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems to be broken on CPU as doesn't appear to properly handle the optional `intel_extension_for_pytorch` anymore, when it did in 0.9.0.1.
-
-Still need to test with CUDA.
+Merged into master as c3d807369d56b6be013e0662dc9ad204dfd3c8b6.

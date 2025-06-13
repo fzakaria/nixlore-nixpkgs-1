@@ -1,36 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ueberzugpp: 2.9.6 -> 2.9.7
-Date: Fri, 13 Jun 2025 08:36:36 +0000
-Message-ID: <416028.c2969548076@nixpkgs.nixlore.dev>
-In-Reply-To: <416028@nixpkgs.nixlore.dev>
-References: <416028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.geojson-pydantic: init at 2.1.1
+Date: Fri, 13 Jun 2025 08:37:03 +0000
+Message-ID: <415886.c2969549143@nixpkgs.nixlore.dev>
+In-Reply-To: <415886@nixpkgs.nixlore.dev>
+References: <415886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416028#issuecomment-2969548076
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415886#issuecomment-2969549143
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Welcome to nixpkgs! 🌟
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 416028`
-Commit: `c21b1335ba6e4aa0c67f44c6ae3fbcfd5040e723`
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- ueberzugpp
-- ytfzf
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- ueberzugpp
-- ytfzf
+It is usually preferred to fetch `src` directly from the repo and not from PyPI unless there is a clear reason to do so (see the [Python contributing guidelines](https://nixos.org/manual/nixpkgs/stable/#contributing-guidelines)). Fetching from the repo would also allow us to run the test suite of the package in `checkPhase` using [`pytestCheckHook`](https://nixos.org/manual/nixpkgs/stable/#using-pytestcheckhook).

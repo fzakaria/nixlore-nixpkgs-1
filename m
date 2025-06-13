@@ -1,45 +1,27 @@
-From: "Astro" <astro@spaceboyz.net>
+From: "9999years" <9999years@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] virtiofsd: 1.31.1 -> 1.31.2
-Date: Fri, 13 Jun 2025 00:29:12 +0000
-Message-ID: <416303.patch.58d68258a796@nixpkgs.nixlore.dev>
-In-Reply-To: <416303@nixpkgs.nixlore.dev>
-References: <416303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-render-docs: Display relevant source for errors
+Date: Fri, 13 Jun 2025 00:31:05 +0000
+Message-ID: <416302.rc2143964557@nixpkgs.nixlore.dev>
+In-Reply-To: <416302.patch.014ca1cc3d32@nixpkgs.nixlore.dev>
+References: <416302@nixpkgs.nixlore.dev> <416302.patch.014ca1cc3d32@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416303/commits/58d68258a796078230121a4fffe416175541ff66
-X-GitHub-Login: astro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416302#discussion_r2143964557
+X-GitHub-Login: 9999years
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vi/virtiofsd/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/ni/nixos-render-docs/src/nixos_render_docs/md.py b/pkgs/by-name/ni/nixos-render-docs/src/nixos_render_docs/md.py
+> @@ -537,22 +542,37 @@ def _block_titles(block: str) -> Callable[[markdown_it.MarkdownIt], None]:
+> [...]
+> -                    raise RuntimeError(f"found {block} without title in line {token.map[0] + 1}")
+> -                in_example.append(True)
+> +                    raise SrcError(
+> +                        src=state.src,
+> +                        description=f"found {block} without title",
+> +                        token=token,
+> +                    )
+> +                in_example.append(token)
 
-diff --git a/pkgs/by-name/vi/virtiofsd/package.nix b/pkgs/by-name/vi/virtiofsd/package.nix
-index 6bd26991cab7..f8ab7c4e2653 100644
---- a/pkgs/by-name/vi/virtiofsd/package.nix
-+++ b/pkgs/by-name/vi/virtiofsd/package.nix
-@@ -9,19 +9,19 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "virtiofsd";
--  version = "1.13.1";
-+  version = "1.13.2";
- 
-   src = fetchFromGitLab {
-     owner = "virtio-fs";
-     repo = "virtiofsd";
-     rev = "v${version}";
--    hash = "sha256-QT0GfE0AOrNuL7ppiKNs6IKbCtdkfAnAT3PCGujMIUQ=";
-+    hash = "sha256-7ShmdwJaMjaUDSFnzHnsTQ/CmAQ0qpZnX5D7cFYHNmo=";
-   };
- 
-   separateDebugInfo = true;
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-Gbnve7YjFvGCvDjlZ7HuvvIIAgJjHulN/Qwyf48lr0Y=";
-+  cargoHash = "sha256-Y07SJ54sw4CPCPq/LoueGBfHuZXu9F32yqMR6LBJ09I=";
- 
-   LIBCAPNG_LIB_PATH = "${lib.getLib libcap_ng}/lib";
-   LIBCAPNG_LINK_TYPE = if stdenv.hostPlatform.isStatic then "static" else "dylib";
+By tracking the whole block token, we can show the user where the parser thinks the block starts and stops, making it a lot clearer when they're missing a delimiter.

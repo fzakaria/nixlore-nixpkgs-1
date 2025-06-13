@@ -1,24 +1,27 @@
-From: "wellWINeo" <wellWINeo@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/shadowsocks: add `package` option
-Date: Fri, 13 Jun 2025 16:27:55 +0000
-Message-ID: <407592.rc2145478509@nixpkgs.nixlore.dev>
-In-Reply-To: <407592.rc2139832003@nixpkgs.nixlore.dev>
-References: <407592@nixpkgs.nixlore.dev> <407592.rc2139832003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] postgresql.withPackages.pg_config: fix paths
+Date: Fri, 13 Jun 2025 19:27:16 +0000
+Message-ID: <407920.rc2145929284@nixpkgs.nixlore.dev>
+In-Reply-To: <407920.rc2140913739@nixpkgs.nixlore.dev>
+References: <407920@nixpkgs.nixlore.dev> <407920.rc2140913739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407592#discussion_r2145478509
-X-GitHub-Login: wellWINeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407920#discussion_r2145929284
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/shadowsocks.nix b/nixos/modules/services/networking/shadowsocks.nix
-> @@ -164,22 +182,29 @@ in
->            (noPasswd && !noPasswdFile) || (!noPasswd && noPasswdFile);
->          message = "Option `password` or `passwordFile` must be set and cannot be set simultaneously";
->        }
-> +      {
-> +        # Ensure localAddress is a string if package is shadowsocks-rust
-> +        assertion = !(cfg.package == pkgs.shadowsocks-rust && !lib.strings.isString cfg.localAddress);
+> diff --git a/pkgs/servers/sql/postgresql/ext/omnigres.nix b/pkgs/servers/sql/postgresql/ext/omnigres.nix
+> @@ -48,6 +48,8 @@ postgresqlBuildExtension (finalAttrs: {
+>    cmakeFlags = [
+>      "-DOPENSSL_CONFIGURED=1"
+>      "-DPG_CONFIG=${pgWithExtensions.pg_config}/bin/pg_config"
+> +    "-DPostgreSQL_EXTENSION_DIR=${pgWithExtensions}/share/postgresql/extension/"
+> +    "-DPostgreSQL_PACKAGE_LIBRARY_DIR=${pgWithExtensions}/lib/"
 
-Tanks for highlight this corner case
+I think I owe you an apology: to me, the previous comments read as if the plan was to go with both the CMake flags and the changes to the postgresql build-system (+finding a fix for pgvector) which I do think is a bad idea for the reasons outlined above.
+
+I do agree that doing this fix is valid, but I'd like to only see it in nixpkgs if the fix is actualyl solving the problem (this is especially true for the `pathsToLink`-part).
+
+If that was the plan all along, then go ahead ;)

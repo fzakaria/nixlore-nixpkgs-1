@@ -1,31 +1,48 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] s-search: init at 0.7.2
-Date: Fri, 13 Jun 2025 11:50:31 +0000
-Message-ID: <416090.rc2144931525@nixpkgs.nixlore.dev>
-In-Reply-To: <416090.patch.4d7602b96302@nixpkgs.nixlore.dev>
-References: <416090@nixpkgs.nixlore.dev> <416090.patch.4d7602b96302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nushellPlugins.hcl: 0.104.1 -> 0.105.1
+Date: Fri, 13 Jun 2025 11:51:12 +0000
+Message-ID: <416387.c2970153009@nixpkgs.nixlore.dev>
+In-Reply-To: <416387@nixpkgs.nixlore.dev>
+References: <416387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416090#discussion_r2144931525
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416387#issuecomment-2970153009
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/s-/s-search/package.nix b/pkgs/by-name/s-/s-search/package.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +    "-s"
-> +    "-w"
-> +  ];
-> +
-> +  passthru = {
-> +    # `versionCheckHook` fails due to the program requires `sh` to be available in `PATH`
-> +    tests.version = testers.testVersion {
-> +      package = s-search;
+## `nixpkgs-review` result
 
-It's bad practice because the test will not respect any overrides. Instead, use the package after overrides are applied:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-```suggestion
-      package = finalAttrs.finalPackage;
-```
+Command: `nixpkgs-review pr 416387`
+Commit: `9bbcdd92b095c976e8ae440fbb45d912b46fc67f`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nushellPlugins.hcl
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nushellPlugins.hcl
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- nushellPlugins.hcl
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- nushellPlugins.hcl

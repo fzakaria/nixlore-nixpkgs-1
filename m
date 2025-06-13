@@ -1,31 +1,24 @@
-From: "K900" <me@0upti.me>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] kdePackages.kapidox: mark broken
-Date: Fri, 13 Jun 2025 15:27:22 +0000
-Message-ID: <416479.patch.069f93052498@nixpkgs.nixlore.dev>
-In-Reply-To: <416479@nixpkgs.nixlore.dev>
-References: <416479@nixpkgs.nixlore.dev>
+Subject: Re: Package Request: nixos/lsq
+Date: Fri, 13 Jun 2025 15:28:01 +0000
+Message-ID: <416439.c2970749662@nixpkgs.nixlore.dev>
+In-Reply-To: <416439@nixpkgs.nixlore.dev>
+References: <416439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416479/commits/069f930524982964ce8d43e6e8f8a8cae9344227
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/416439#issuecomment-2970749662
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It doesn't actually do anything and was only working because of the hook.
----
- pkgs/kde/frameworks/kapidox/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+`lsq` is not something that should be a nixos module.
+I assume this is a normal package request.
 
-diff --git a/pkgs/kde/frameworks/kapidox/default.nix b/pkgs/kde/frameworks/kapidox/default.nix
-index 8a79a0dde1fc..67f0842a7648 100644
---- a/pkgs/kde/frameworks/kapidox/default.nix
-+++ b/pkgs/kde/frameworks/kapidox/default.nix
-@@ -1,4 +1,7 @@
- { mkKdeDerivation }:
- mkKdeDerivation {
-   pname = "kapidox";
-+
-+  # doesn't actually install anything - good thing it's unused
-+  meta.broken = true;
- }
+Package requests are no longer encouraged to be opened (this is why there's no issue template).
+If you yourself wish to have this package and are willing to maintain it, please try to package it yourself first.
+It's much better that someone who actually uses the package maintains it.
+(I don't really even use logseq myself)
+
+If you try to package it and get stuck, feel free to ping me and I can help.
+I recommend looking at https://nixos.org/manual/nixpkgs/stable/#ssec-language-go for how to package go-based packages.

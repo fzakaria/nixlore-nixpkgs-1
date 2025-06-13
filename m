@@ -1,15 +1,23 @@
-From: "Ramblurr" <Ramblurr@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clojure-lsp: 2025.03.27-20.21.36 -> 2025.06.06-19.04.49
-Date: Fri, 13 Jun 2025 06:03:32 +0000
-Message-ID: <415245.c2969164844@nixpkgs.nixlore.dev>
-In-Reply-To: <415245@nixpkgs.nixlore.dev>
-References: <415245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] grpc: 1.72.0 -> 1.73.0
+Date: Fri, 13 Jun 2025 06:06:28 +0000
+Message-ID: <415088.c2969171530@nixpkgs.nixlore.dev>
+In-Reply-To: <415088@nixpkgs.nixlore.dev>
+References: <415088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415245#issuecomment-2969164844
-X-GitHub-Login: Ramblurr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415088#issuecomment-2969171530
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Force pushed fixes for the merge conflicts introduced by https://github.com/NixOS/nixpkgs/pull/413663
+Bisect says b64f5f449ac3085e6a1ab37fe9c2cb8c87bee54f `grpc: 1.73.0 -> 1.73.0` (a bit odd version change) says in `staging` `grpc` fails the checksumming:
+
+```
+$ nix build --no-link -f. grpc.src
+error: hash mismatch in fixed-output derivation '/nix/store/0hkmxr6kw3h0hss00p2bbc6isj7bf07h-source.drv':
+         specified: sha256-Lm0GQsz/UjBbXXEE14lT0dcRzVmCKycrlrdBJj+KLu8=
+            got:    sha256-/7xbLCEetpVf4WmS42qChAYnFzoeiCmHagXumW5oIjA=
+error:
+```

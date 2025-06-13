@@ -1,45 +1,60 @@
-From: "Lin Xianyi" <iynaix@gmail.com>
+From: "michelealbrigo" <michelealbrigo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] swww: 0.10.2 -> 0.10.3
-Date: Fri, 13 Jun 2025 08:47:16 +0000
-Message-ID: <416382.patch.240da8fd85a2@nixpkgs.nixlore.dev>
-In-Reply-To: <416382@nixpkgs.nixlore.dev>
-References: <416382@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_Webex_45.2.0.31846_=E2=86=92_45.6.0.32536?=
+Date: Fri, 13 Jun 2025 08:47:34 +0000
+Message-ID: <416383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416382/commits/240da8fd85a2dd084ed3fe8591817381f464f383
-X-GitHub-Login: iynaix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/416383
+X-GitHub-Login: michelealbrigo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/LGFae/swww/releases/tag/v0.10.3
-Diff: https://github.com/LGFae/swww/compare/refs/tags/v0.10.2...refs/tags/v0.10.3
----
- pkgs/by-name/sw/swww/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/sw/swww/package.nix b/pkgs/by-name/sw/swww/package.nix
-index 92c9e379d70d..7848c3cdfb98 100644
---- a/pkgs/by-name/sw/swww/package.nix
-+++ b/pkgs/by-name/sw/swww/package.nix
-@@ -13,17 +13,17 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "swww";
--  version = "0.10.2";
-+  version = "0.10.3";
- 
-   src = fetchFromGitHub {
-     owner = "LGFae";
-     repo = "swww";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-qvxG8UhO7MsS0lWVGfHUsBKevAa+VJe41NrcX1ZCJdU=";
-+    hash = "sha256-GXqXZn29r7ktL01KBzlPZ+9b1fdnAPF8qhsQxhiqAsQ=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-Tiszc/COelBRolrrbKpNklk8IVppIhGmxspnTb20LAE=";
-+  cargoHash = "sha256-jCjeHeHML8gHtvFcnHbiGL5fZ3LhABhXrcUTQriUDc0=";
- 
-   buildInputs = [
-     lz4
+- Unstable (25.11)
+
+### Package name
+
+webex
+
+### Upstream version
+
+45.6.0.32536
+
+### Nixpkgs version
+
+45.2.0.31846
+
+### Changelog
+
+https://help.webex.com/en-us/article/mqkve8/Webex-App-|-Release-notes
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@uvNikita
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/416383

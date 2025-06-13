@@ -1,35 +1,19 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] workflows/nixpkgs-vet: remove outdated comment
-Date: Fri, 13 Jun 2025 10:04:14 +0000
-Message-ID: <416399.patch.c932b12bd81d@nixpkgs.nixlore.dev>
-In-Reply-To: <416399@nixpkgs.nixlore.dev>
-References: <416399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] librewolf-unwrapped: 139.0.1-1 -> 139.0.4-1
+Date: Fri, 13 Jun 2025 10:04:55 +0000
+Message-ID: <416286.r2924184447@nixpkgs.nixlore.dev>
+In-Reply-To: <416286@nixpkgs.nixlore.dev>
+References: <416286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416399/commits/c932b12bd81d0d52630cc2d02f20148e513ac60f
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416286#pullrequestreview-2924184447
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We are using a concurrency group by now.
+Approved.
 
-(cherry picked from commit 07173e1bfd4a9f447ee8fed040bcafd794e45208)
----
- .github/workflows/nixpkgs-vet.yml | 3 ---
- 1 file changed, 3 deletions(-)
+built and runs on x86_64-linux
 
-diff --git a/.github/workflows/nixpkgs-vet.yml b/.github/workflows/nixpkgs-vet.yml
-index df0ce2401c4c..0843117e14c7 100644
---- a/.github/workflows/nixpkgs-vet.yml
-+++ b/.github/workflows/nixpkgs-vet.yml
-@@ -17,9 +17,6 @@ concurrency:
- 
- permissions: {}
- 
--# We don't use a concurrency group here, because the action is triggered quite often (due to the PR edit trigger), and contributors would get notified on any canceled run.
--# There is a feature request for suppressing notifications on concurrency-canceled runs: https://github.com/orgs/community/discussions/13015
--
- defaults:
-   run:
-     shell: bash
+Reviewed-by: GrimmTheShrimp <GrimmTheShrimp@users.noreply.github.com>

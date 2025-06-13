@@ -1,46 +1,48 @@
-From: "misilelab" <misileminecord@gmail.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pdm: 2.25.5 -> 2.25.9
-Date: Fri, 13 Jun 2025 17:18:57 +0000
-Message-ID: <416496.patch.ef61e3beb821@nixpkgs.nixlore.dev>
-In-Reply-To: <416496@nixpkgs.nixlore.dev>
-References: <416496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _1password-gui: Add passthru.updateScript
+Date: Fri, 13 Jun 2025 17:20:09 +0000
+Message-ID: <416072.c2971013422@nixpkgs.nixlore.dev>
+In-Reply-To: <416072@nixpkgs.nixlore.dev>
+References: <416072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416496/commits/ef61e3beb821e29349f59c3f5cb4c640af71f047
-X-GitHub-Login: MisileLab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416072#issuecomment-2971013422
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pdm-project/pdm/releases/tag/2.25.6
-https://github.com/pdm-project/pdm/releases/tag/2.25.7
-https://github.com/pdm-project/pdm/releases/tag/2.25.8
-https://github.com/pdm-project/pdm/releases/tag/2.25.9
+## `nixpkgs-review` result
 
-Signed-off-by: misilelab <misileminecord@gmail.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 416072 --package _1password-gui`
+Commit: `9592011964bc316a82dd63147e6dcc15931acf46`
+
 ---
- pkgs/by-name/pd/pdm/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/pd/pdm/package.nix b/pkgs/by-name/pd/pdm/package.nix
-index c561562a50d8..d86f53b35b84 100644
---- a/pkgs/by-name/pd/pdm/package.nix
-+++ b/pkgs/by-name/pd/pdm/package.nix
-@@ -28,7 +28,7 @@ let
- in
- python.pkgs.buildPythonApplication rec {
-   pname = "pdm";
--  version = "2.25.5";
-+  version = "2.25.9";
-   pyproject = true;
- 
-   disabled = python.pkgs.pythonOlder "3.8";
-@@ -37,7 +37,7 @@ python.pkgs.buildPythonApplication rec {
-     owner = "pdm-project";
-     repo = "pdm";
-     tag = version;
--    hash = "sha256-OXwtmcwRYRL9CZwAoJz9ID9oI3zz+5MkvU0vI5NjvEE=";
-+    hash = "sha256-Oq3xOxP6huK9sppum9SFoKUsEZNmXdTuuhhy1UqAk/Q=";
-   };
- 
-   pythonRelaxDeps = [ "hishel" ];
+  :white_check_mark: 1 package built:
+
+- _1password-gui
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- _1password-gui
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- _1password-gui
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- _1password-gui

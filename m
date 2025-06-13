@@ -1,13 +1,13 @@
-From: "Myzel394" <Myzel394@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] vimPlugins.jsonfly-nvim: 2024-09-30 -> 2025-06-07
-Date: Fri, 13 Jun 2025 10:22:55 +0000
-Message-ID: <415792.rc2144715975@nixpkgs.nixlore.dev>
+Date: Fri, 13 Jun 2025 10:54:01 +0000
+Message-ID: <415792.rc2144765519@nixpkgs.nixlore.dev>
 In-Reply-To: <415792.rc2143252082@nixpkgs.nixlore.dev>
 References: <415792@nixpkgs.nixlore.dev> <415792.rc2143252082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415792#discussion_r2144715975
-X-GitHub-Login: Myzel394
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415792#discussion_r2144765519
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +  pname = "jsonfly.nvim";
 > +  version = "2025-06-07";
 
-why do we need this?
+That's how we do versioning in nixpkgs for unstable (directly referencing git commits), see https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#versioning.
+
+(Not sure why it isn't like this in the `vim/plugins/generated.nix` file)

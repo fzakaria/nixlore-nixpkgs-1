@@ -1,8 +1,8 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gradia: init at 1.4.3
-Date: Fri, 13 Jun 2025 18:03:25 +0000
-Message-ID: <414010.closed.1749837805@nixpkgs.nixlore.dev>
+Date: Fri, 13 Jun 2025 18:03:28 +0000
+Message-ID: <414010.reopened.1749837808@nixpkgs.nixlore.dev>
 In-Reply-To: <414010@nixpkgs.nixlore.dev>
 References: <414010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

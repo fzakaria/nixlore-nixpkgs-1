@@ -1,15 +1,27 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] comic-neue: fetch source from GitHub
-Date: Fri, 13 Jun 2025 16:26:27 +0000
-Message-ID: <416476.c2970896246@nixpkgs.nixlore.dev>
-In-Reply-To: <416476@nixpkgs.nixlore.dev>
-References: <416476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/pangolin: init
+Date: Fri, 13 Jun 2025 16:27:51 +0000
+Message-ID: <416148.rc2145478310@nixpkgs.nixlore.dev>
+In-Reply-To: <416148.rc2142884093@nixpkgs.nixlore.dev>
+References: <416148@nixpkgs.nixlore.dev> <416148.rc2142884093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416476#issuecomment-2970896246
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416148#discussion_r2145478310
+X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cc @wolfgangwalther, this PR has a super weird issue with the `Eval / Reviewers / Request` workflow: `Canceling since a higher priority waiting request for Eval-Eval-pull_request_target-comic-neue-fix-src exists`. Also not able to re-run this)
+> diff --git a/nixos/modules/services/networking/pangolin.nix b/nixos/modules/services/networking/pangolin.nix
+> @@ -0,0 +1,362 @@
+> [...]
+> +      # make sure traefik places plugins in local dir instead of /
+> +      traefik.serviceConfig.WorkingDirectory = "${cfg.dataDir}/config/traefik";
+> +    };
+> +
+> +    systemd.tmpfiles.rules = [
+> +      "d '${cfg.dataDir}' 0755 pangolin fossorial - - "
+> +      "d '${cfg.dataDir}/config' 0755 pangolin fossorial - -"
+> +      "d '${cfg.dataDir}/config/letsencrypt' 0755 traefik traefik - - "
+
+i don't believe so, no

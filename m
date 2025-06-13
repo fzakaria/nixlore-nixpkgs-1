@@ -1,17 +1,20 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ciscoPacketTracer8: fix some theming issues
-Date: Fri, 13 Jun 2025 09:13:47 +0000
-Message-ID: <416174.c2969663766@nixpkgs.nixlore.dev>
-In-Reply-To: <416174@nixpkgs.nixlore.dev>
-References: <416174@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] docker_28: 28.1.1 -> 28.2.2
+Date: Fri, 13 Jun 2025 09:13:52 +0000
+Message-ID: <416390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416174#issuecomment-2969663766
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416390
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The icon of the desktop entry still works as before on my setup, but I haven't tested with an icon theme
+Bot-based backport to `release-25.05`, triggered by a label in #414521.
 
-If a theme has an icon for cisco packet tracer it will be used if not it will fall back to included icon, before it was always the included icon and never the one provided by the users theme.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/416390
+base-commit: 72783634908feefddf58d34a0352fe2238e9541c

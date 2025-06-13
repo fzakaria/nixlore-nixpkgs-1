@@ -1,8 +1,8 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.cython_3_1: 3.1.1 -> 3.1.2
-Date: Fri, 13 Jun 2025 18:48:14 +0000
-Message-ID: <416219.closed.1749840494@nixpkgs.nixlore.dev>
+Date: Fri, 13 Jun 2025 18:48:17 +0000
+Message-ID: <416219.reopened.1749840497@nixpkgs.nixlore.dev>
 In-Reply-To: <416219@nixpkgs.nixlore.dev>
 References: <416219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

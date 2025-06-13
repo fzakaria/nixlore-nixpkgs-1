@@ -1,8 +1,8 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pkgs/buffybox: split into unl0kr and buffyboard
-Date: Fri, 13 Jun 2025 18:22:20 +0000
-Message-ID: <416430.closed.1749838940@nixpkgs.nixlore.dev>
+Date: Fri, 13 Jun 2025 18:22:23 +0000
+Message-ID: <416430.reopened.1749838943@nixpkgs.nixlore.dev>
 In-Reply-To: <416430@nixpkgs.nixlore.dev>
 References: <416430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

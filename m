@@ -1,8 +1,8 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vscodium: 1.100.33714 -> 1.101.03933
-Date: Fri, 13 Jun 2025 18:28:41 +0000
-Message-ID: <416420.closed.1749839321@nixpkgs.nixlore.dev>
+Date: Fri, 13 Jun 2025 18:28:44 +0000
+Message-ID: <416420.reopened.1749839324@nixpkgs.nixlore.dev>
 In-Reply-To: <416420@nixpkgs.nixlore.dev>
 References: <416420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

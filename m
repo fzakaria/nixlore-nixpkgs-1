@@ -1,50 +1,123 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.brax: 0.12.3 -> 0.12.4
-Date: Fri, 13 Jun 2025 20:14:03 +0000
-Message-ID: <416535@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.brax: 0.12.3 -> 0.12.4
+Date: Fri, 13 Jun 2025 20:14:04 +0000
+Message-ID: <416535.patch.c01b353adfdf@nixpkgs.nixlore.dev>
+In-Reply-To: <416535@nixpkgs.nixlore.dev>
+References: <416535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416535
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416535/commits/c01b353adfdf6ae110e7b04e3cd91fc71a181f13
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
 Diff: https://github.com/google/brax/compare/refs/tags/v0.12.3...refs/tags/v0.12.4
-
-cc @nim65s
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ .../python-modules/brax/default.nix           | 35 ++++++-------------
+ 1 file changed, 11 insertions(+), 24 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/416535
-base-commit: 628670ba8959e1f78ce14d4fd79aad0f98a631a5
+diff --git a/pkgs/development/python-modules/brax/default.nix b/pkgs/development/python-modules/brax/default.nix
+index 177a906c3ecd..7d67df371c1f 100644
+--- a/pkgs/development/python-modules/brax/default.nix
++++ b/pkgs/development/python-modules/brax/default.nix
+@@ -9,13 +9,10 @@
+ 
+   # dependencies
+   absl-py,
+-  dm-env,
+   etils,
+   flask,
+   flask-cors,
+   flax,
+-  grpcio,
+-  gym,
+   jax,
+   jaxlib,
+   jaxopt,
+@@ -27,12 +24,13 @@
+   optax,
+   orbax-checkpoint,
+   pillow,
+-  pytinyrenderer,
+   scipy,
+   tensorboardx,
+   typing-extensions,
+ 
+   # tests
++  dm-env,
++  gym,
+   pytestCheckHook,
+   pytest-xdist,
+   transforms3d,
+@@ -40,14 +38,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "brax";
+-  version = "0.12.3";
++  version = "0.12.4";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "google";
+     repo = "brax";
+     tag = "v${version}";
+-    hash = "sha256-WshTiWK6XpwK2h/aw/YogA5pGo5U7RdZBz6UjD1Ft/4=";
++    hash = "sha256-/eb0WjMzHwD1tjTyZ2fb2dzvGrWnyOLcVLOx4BeKvqk=";
+   };
+ 
+   build-system = [
+@@ -56,13 +54,10 @@ buildPythonPackage rec {
+ 
+   dependencies = [
+     absl-py
+-    dm-env
+     etils
+     flask
+     flask-cors
+     flax
+-    grpcio
+-    gym
+     jax
+     jaxlib
+     jaxopt
+@@ -74,32 +69,24 @@ buildPythonPackage rec {
+     optax
+     orbax-checkpoint
+     pillow
+-    pytinyrenderer
+     scipy
+     tensorboardx
+     typing-extensions
+   ];
+ 
+   nativeCheckInputs = [
++    dm-env
++    gym
+     pytestCheckHook
+     pytest-xdist
+     transforms3d
+   ];
+ 
+-  disabledTests =
+-    [
+-      # Broken after mujoco was updated to 3.3.3:
+-      # TypeError: Data.init() got an unexpected keyword argument 'contact'
+-      # Reported upstream: https://github.com/google/brax/issues/618
+-      "test_pendulum"
+-      "test_pipeline_ant"
+-      "test_pipeline_init_with_ctrl"
+-    ]
+-    ++ lib.optionals stdenv.hostPlatform.isAarch64 [
+-      # Flaky:
+-      # AssertionError: Array(-0.00135638, dtype=float32) != 0.0 within 0.001 delta (Array(0.00135638, dtype=float32) difference)
+-      "test_pendulum_period2"
+-    ];
++  disabledTests = lib.optionals stdenv.hostPlatform.isAarch64 [
++    # Flaky:
++    # AssertionError: Array(-0.00135638, dtype=float32) != 0.0 within 0.001 delta (Array(0.00135638, dtype=float32) difference)
++    "test_pendulum_period2"
++  ];
+ 
+   disabledTestPaths = [
+     # ValueError: matmul: Input operand 1 has a mismatch in its core dimension

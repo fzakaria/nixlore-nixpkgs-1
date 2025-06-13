@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Tanja-4732" <Tanja-4732@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] virtiofsd: 1.13.1 -> 1.13.2
-Date: Fri, 13 Jun 2025 13:25:28 +0000
-Message-ID: <416307.closed.1749821128@nixpkgs.nixlore.dev>
-In-Reply-To: <416307@nixpkgs.nixlore.dev>
-References: <416307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pdf-over: init at 4.4.6
+Date: Fri, 13 Jun 2025 13:28:00 +0000
+Message-ID: <416443.c2970397127@nixpkgs.nixlore.dev>
+In-Reply-To: <416443@nixpkgs.nixlore.dev>
+References: <416443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416307
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416443#issuecomment-2970397127
+X-GitHub-Login: Tanja-4732
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@nicoonoclaste  :3

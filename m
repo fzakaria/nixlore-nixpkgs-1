@@ -1,19 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chrony: 4.6.1 -> 4.7
-Date: Fri, 13 Jun 2025 17:31:06 +0000
-Message-ID: <416005.c2971059703@nixpkgs.nixlore.dev>
-In-Reply-To: <416005@nixpkgs.nixlore.dev>
-References: <416005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amp: 0.7.0 -> 0.7.1
+Date: Fri, 13 Jun 2025 17:45:48 +0000
+Message-ID: <415873.c2971111396@nixpkgs.nixlore.dev>
+In-Reply-To: <415873@nixpkgs.nixlore.dev>
+References: <415873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416005#issuecomment-2971059703
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415873#issuecomment-2971111396
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also the NixOS test now seems to fail:
-
-```
-machine # [   12.898556] chronyd[1131]: Fatal error : pthread_create() failed
-```
+Re-running CI due to a odd failure fixed in https://github.com/NixOS/nixpkgs/pull/416448

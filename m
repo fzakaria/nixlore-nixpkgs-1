@@ -1,40 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.google-cloud-translate: 3.20.2 -> 3.20.3
-Date: Fri, 13 Jun 2025 17:57:52 +0000
-Message-ID: <416507.patch.45b1513a5172@nixpkgs.nixlore.dev>
-In-Reply-To: <416507@nixpkgs.nixlore.dev>
-References: <416507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] snapcraft: 8.9.2 -> 8.9.4
+Date: Fri, 13 Jun 2025 17:59:05 +0000
+Message-ID: <416454.c2971139583@nixpkgs.nixlore.dev>
+In-Reply-To: <416454@nixpkgs.nixlore.dev>
+References: <416454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416507/commits/45b1513a5172ba80b815958d206107e928ff7e0f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416454#issuecomment-2971139583
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/google-cloud-translate/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/google-cloud-translate/default.nix b/pkgs/development/python-modules/google-cloud-translate/default.nix
-index 85c10647d378..3e6d297351cd 100644
---- a/pkgs/development/python-modules/google-cloud-translate/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-translate/default.nix
-@@ -17,7 +17,7 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-translate";
--  version = "3.20.2";
-+  version = "3.20.3";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "google_cloud_translate";
-     inherit version;
--    hash = "sha256-tUOE7lX0vF2WbO4OELCBT/7hN1wfKvcLkiDTvPWNhfg=";
-+    hash = "sha256-bTZUx/h3O/ytddhBkPdbqe6vJp5j4L+3PD8QrVUR5Ps=";
-   };
- 
-   build-system = [ setuptools ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 416454`
+Commit: `207194e7646c56c6522d8689b159491ae6fe75d5`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- charmcraft
+- charmcraft.dist
+- snapcraft
+- snapcraft.dist
+
+---
+### `aarch64-linux`
+
+  :x: 4 packages failed to build:
+
+- charmcraft
+- charmcraft.dist
+- snapcraft
+- snapcraft.dist

@@ -1,32 +1,52 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Backporting strategy for yazi plugins?
-Date: Fri, 13 Jun 2025 07:09:18 +0000
-Message-ID: <416356@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] grafana: 12.0.0+security-01 -> 12.0.1+security-01, fix CVE-2025-3415
+Date: Fri, 13 Jun 2025 07:09:36 +0000
+Message-ID: <416357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/416356
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416357
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With the introduction of this version in stable, I've started getting warnings regarding https://github.com/sxyazi/yazi/pull/2752 using the ouch.yazi plugin (version [0-unstable-2025-04-12](https://github.com/NixOS/nixpkgs/blob/nixos-25.05/pkgs/by-name/ya/yazi/plugins/ouch/default.nix#L8)). Are the plugins going to be backported to match this change? If we don't intend on backporting the plugins, should this backport be reverted?
+ChangeLog:
+* https://github.com/grafana/grafana/releases/tag/v12.0.1%2Bsecurity-01
+* https://github.com/grafana/grafana/releases/tag/v12.0.1
 
-_Originally posted by @txkyel in https://github.com/NixOS/nixpkgs/issues/411810#issuecomment-2968780150_
-            
+Fix CVE-2025-3415
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
 
 ---
 
-The above comment led me to open this issue and ping all `yazi` and `yazi`-plugin maintainers here:
+Add a :+1: [reaction] to [pull requests you find important].
 
-@eljamm                                                                                                                                                                                                                                                                                                                                                                                                                                      @khaneliman                                                                                                                                                                                                                                                                                                                                                                                                                          
-@linsui                                                                                                                                                                                                                                                                                                                                                                                                                              
-@uncenter                                                                                                                                            @xyenon  
-
-
-What should our backporting strategy for plugins be?
-
-As far as I can see were plugins backported before, so I think we should just backport everything and see how it goes.
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/416356
+GitHub: https://github.com/NixOS/nixpkgs/pull/416357
+base-commit: c7d85b506e0e62083fb3db8f9775a8b582f468ec

@@ -1,15 +1,27 @@
 From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] s-search: init at 0.7.2
-Date: Fri, 13 Jun 2025 11:51:45 +0000
-Message-ID: <416090.r2924542024@nixpkgs.nixlore.dev>
-In-Reply-To: <416090@nixpkgs.nixlore.dev>
-References: <416090@nixpkgs.nixlore.dev>
+Date: Fri, 13 Jun 2025 11:56:07 +0000
+Message-ID: <416090.rc2144939739@nixpkgs.nixlore.dev>
+In-Reply-To: <416090.patch.4d7602b96302@nixpkgs.nixlore.dev>
+References: <416090@nixpkgs.nixlore.dev> <416090.patch.4d7602b96302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416090#pullrequestreview-2924542024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416090#discussion_r2144939739
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/s-/s-search/package.nix b/pkgs/by-name/s-/s-search/package.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +
+> +  ldflags = [
+> +    "-s"
+> +    "-w"
+> +  ];
+> +
+> +  passthru = {
+> +    # `versionCheckHook` fails due to the program requires `sh` to be available in `PATH`
+
+Why not add bash to `nativeInstallCheckInputs`? And why does the program require `sh` on `PATH` but we don't depend on it?

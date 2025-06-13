@@ -1,27 +1,27 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "jessie-ross" <jessie-ross@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] zfs_2_2: 2.2.7 -> 2.2.8
-Date: Fri, 13 Jun 2025 12:42:47 +0000
-Message-ID: <416236.rc2145014726@nixpkgs.nixlore.dev>
-In-Reply-To: <416236.patch.745f2c79c539@nixpkgs.nixlore.dev>
-References: <416236@nixpkgs.nixlore.dev> <416236.patch.745f2c79c539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] command-not-found: disable by default, simplify, document
+Date: Fri, 13 Jun 2025 12:44:47 +0000
+Message-ID: <416425.rc2145017912@nixpkgs.nixlore.dev>
+In-Reply-To: <416425.patch.0309303c7ee9@nixpkgs.nixlore.dev>
+References: <416425@nixpkgs.nixlore.dev> <416425.patch.0309303c7ee9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416236#discussion_r2145014726
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416425#discussion_r2145017912
+X-GitHub-Login: jessie-ross
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/zfs/generic.nix b/pkgs/os-specific/linux/zfs/generic.nix
-> @@ -263,22 +264,31 @@ let
+> diff --git a/nixos/modules/programs/command-not-found/command-not-found.nix b/nixos/modules/programs/command-not-found/command-not-found.nix
+> @@ -54,47 +60,24 @@ in
 > [...]
-> +        }
-> +        // lib.optionalAttrs (kernelModuleAttribute != "zfs_unstable") {
-> +          updateScript = nix-update-script {
-> +            extraArgs = [
-> +              "--version-regex=^zfs-(${lib.versions.major version}\\.${lib.versions.minor version}\\.[0-9]+)"
-> +              "--override-filename=pkgs/os-specific/linux/zfs/${lib.versions.major version}_${lib.versions.minor version}.nix"
-> +            ];
-> +          };
+>        command_not_found_handle() {
+> -        local p='${commandNotFound}/bin/command-not-found'
+> -        if [ -x "$p" ] && [ -f '${cfg.dbPath}' ]; then
+> -          # Run the helper program.
+> -          "$p" "$@"
+> -          # Retry the command if we just installed it.
+> -          if [ $? = 126 ]; then
+> -            "$@"
 
-:heart:
+13 year old code that doesn't do anything - today we install and run the command immediately if `NIX_AUTO_RUN` is set.

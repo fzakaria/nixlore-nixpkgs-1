@@ -1,24 +1,27 @@
-From: "HritwikSinghal" <HritwikSinghal@users.noreply.github.com>
+From: "Rucadi" <Rucadi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] karakeep: 0.24.1->0.25.0
-Date: Fri, 13 Jun 2025 19:22:46 +0000
-Message-ID: <416487.c2971411267@nixpkgs.nixlore.dev>
-In-Reply-To: <416487@nixpkgs.nixlore.dev>
-References: <416487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ukmm: add desktop file
+Date: Fri, 13 Jun 2025 19:23:32 +0000
+Message-ID: <416364.rc2145923437@nixpkgs.nixlore.dev>
+In-Reply-To: <416364.rc2144648942@nixpkgs.nixlore.dev>
+References: <416364@nixpkgs.nixlore.dev> <416364.rc2144648942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416487#issuecomment-2971411267
-X-GitHub-Login: HritwikSinghal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416364#discussion_r2145923437
+X-GitHub-Login: Rucadi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This builds (locally) without changing the hash, so something is wrong..
+> diff --git a/pkgs/by-name/uk/ukmm/package.nix b/pkgs/by-name/uk/ukmm/package.nix
+> @@ -70,6 +73,23 @@ rustPlatform.buildRustPackage (finalAttrs: {
+> [...]
+> +  desktopItems = [
+> +    (makeDesktopItem {
+> +      name = "Breath of the Wild Mod Manager";
+> +      exec = "ukmm";
+> +      icon = "ukmm";
+> +      desktopName = "UKMM";
+> +      categories = [
+> +        "Game"
 
-see https://discourse.nixos.org/t/why-wouldnt-the-sha256-hash-change-when-fetching-from-a-different-url-when-updating-a-package/11745/3
-
-i encountered the same issue on my local machine when i upgraded my local vuetorrent pkg (i have a local one which use prebuild binary instead of building from source). I would update only the `version` field (which i see you did in [this](https://github.com/NixOS/nixpkgs/commit/f07fd9cad5bbe5b5f951e0270654162e96adc9b4) old commit). It should intuitively download the new binary and complain of hash mismatch, but would build without failing the hash.
-
-i think replacing the hash with `lib.fakeHash` fixed it and it threw that error, thus i was able to get the correct hash. I don't remember now exactly how i fixed it
-
-Edit: i can see you already fixed it. What was your solution?
-Edit 2: nvm, `lib.fakeHash` was the solution for me.
+I added what you suggested, but I can't seem to be able to click on gamebanana and get something to happen on ukmm end, even if I select ukmm as the target specifically when the browser asks.

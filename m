@@ -1,17 +1,35 @@
-From: "siriobalmelli" <siriobalmelli@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tsduck: Build fail on aarch64 darwin due to localhost test
-Date: Fri, 13 Jun 2025 16:09:45 +0000
-Message-ID: <416484.c2970857987@nixpkgs.nixlore.dev>
-In-Reply-To: <416484@nixpkgs.nixlore.dev>
-References: <416484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/dwm-status: use structured RFC42 style settings
+Date: Fri, 13 Jun 2025 16:10:08 +0000
+Message-ID: <416212.rc2145440564@nixpkgs.nixlore.dev>
+In-Reply-To: <416212.patch.daf30d2fcd01@nixpkgs.nixlore.dev>
+References: <416212@nixpkgs.nixlore.dev> <416212.patch.daf30d2fcd01@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/416484#issuecomment-2970857987
-X-GitHub-Login: siriobalmelli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416212#discussion_r2145440564
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should fix the issue: https://github.com/NixOS/nixpkgs/pull/416483
+> diff --git a/nixos/modules/services/misc/dwm-status.nix b/nixos/modules/services/misc/dwm-status.nix
+> @@ -7,13 +7,9 @@
+> [...]
+> -    order = [${order}]
+> -
+> -    ${cfg.extraConfig}
+> -  '';
+> +  configFile = format.generate "dwm-status.toml" cfg.settings;
+>  in
+>  
+>  {
 
-You can test with `nix build github:siriobalmelli/nixpkgs/sb/fix/tsduck#tsduck`
+```suggestion
+{
+  imports = [
+    (lib.mkRenamedOptionModule [ "services" "dwm-status" "order" ] [ "services" "dwm-status" "settings" "order" ])
+    (lib.mkRemovedOptionModule [ "services" "dwm-status" "extraConfig" ] "Use services.dwm-status.settings instead.")
+  ];
+```
+
+You still have to check if the `order` stays consistent, if not it should also be `mkRemovedOptionModule`.

@@ -1,20 +1,125 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] [Backport release-24.11] workflows/labels: manage approval labels
-Date: Fri, 13 Jun 2025 10:15:21 +0000
-Message-ID: <416409@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] workflows/review-{dismissed,minimize}: init
+Date: Fri, 13 Jun 2025 10:15:22 +0000
+Message-ID: <416409.patch.70d9572d9f35@nixpkgs.nixlore.dev>
+In-Reply-To: <416409@nixpkgs.nixlore.dev>
+References: <416409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416409
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416409/commits/70d9572d9f35e51a9931caa1ca4e42d702b6cfc2
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #415259.
+This brings back the "minimize CI reviews after dismissal" job that was
+previously removed. The first time around, we had a single job triggered
+by the `pull_request_review` event. This lacks permission to do
+meaningful stuff, though.
 
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+This time, we trigger an empty no-op job on `pull_request_review` and
+then run a second workflow on `workflow_run`. This can run with the
+proper permissions.
 
+(cherry picked from commit a34a22d8b9529df4e92e1e8c3670ac8da2542ab1)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/416409
-base-commit: 6a06b272523a606c55f7bac29477a091c775d89b
+ .github/workflows/dismissed-review.yml | 65 ++++++++++++++++++++++++++
+ .github/workflows/review-dismissed.yml | 17 +++++++
+ 2 files changed, 82 insertions(+)
+ create mode 100644 .github/workflows/dismissed-review.yml
+ create mode 100644 .github/workflows/review-dismissed.yml
+
+diff --git a/.github/workflows/dismissed-review.yml b/.github/workflows/dismissed-review.yml
+new file mode 100644
+index 000000000000..256627af6616
+--- /dev/null
++++ b/.github/workflows/dismissed-review.yml
+@@ -0,0 +1,65 @@
++name: Dismissed review
++
++on:
++  workflow_run:
++    workflows:
++      - Review dismissed
++    types: [completed]
++
++concurrency:
++  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.head_ref || github.run_id }}
++  cancel-in-progress: true
++
++permissions:
++  pull-requests: write
++
++defaults:
++  run:
++    shell: bash
++
++jobs:
++  # The `check-cherry-picks` workflow creates review comments which reviewers
++  # are encouraged to manually dismiss if they're not relevant.
++  # When a CI-generated review is dismissed, this job automatically minimizes
++  # it, preventing it from cluttering the PR.
++  minimize:
++    name: Minimize as resolved
++    runs-on: ubuntu-24.04-arm
++    steps:
++      - uses: actions/github-script@60a0d83039c74a4aee543508d2ffcb1c3799cdea # v7.0.1
++        with:
++          script: |
++            // PRs from forks don't have any PRs associated by default.
++            // Thus, we request the PR number with an API call *to* the fork's repo.
++            // Multiple pull requests can be open from the same head commit, either via
++            // different base branches or head branches.
++            const { head_repository, head_sha, repository } = context.payload.workflow_run
++            await Promise.all(
++              (await github.paginate(github.rest.repos.listPullRequestsAssociatedWithCommit, {
++                owner: head_repository.owner.login,
++                repo: head_repository.name,
++                commit_sha: head_sha
++              }))
++              .filter(pull_request => pull_request.base.repo.id == repository.id)
++              .map(async (pull_request) =>
++                Promise.all(
++                  (await github.paginate(github.rest.pulls.listReviews, {
++                    owner: context.repo.owner,
++                    repo: context.repo.repo,
++                    pull_number: pull_request.number
++                  })).filter(review =>
++                    review.user.login == 'github-actions[bot]' &&
++                    review.state == 'DISMISSED'
++                  ).map(review => github.graphql(`
++                    mutation($node_id:ID!) {
++                      minimizeComment(input: {
++                        classifier: RESOLVED,
++                        subjectId: $node_id
++                      })
++                      { clientMutationId }
++                    }`,
++                    { node_id: review.node_id }
++                  ))
++                )
++              )
++            )
+diff --git a/.github/workflows/review-dismissed.yml b/.github/workflows/review-dismissed.yml
+new file mode 100644
+index 000000000000..988b4a47df14
+--- /dev/null
++++ b/.github/workflows/review-dismissed.yml
+@@ -0,0 +1,17 @@
++name: Review dismissed
++
++on:
++  pull_request_review:
++    types: [dismissed]
++
++permissions: {}
++
++defaults:
++  run:
++    shell: bash
++
++jobs:
++  trigger:
++    runs-on: ubuntu-24.04-arm
++    steps:
++      - run: echo This is a no-op only used as a trigger for workflow_run.

@@ -1,27 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.duckdb-engine: 0.15.0 -> 0.17.0
-Date: Fri, 13 Jun 2025 23:54:18 +0000
-Message-ID: <416520.rc2146289091@nixpkgs.nixlore.dev>
-In-Reply-To: <416520.patch.dc23d2066ec9@nixpkgs.nixlore.dev>
-References: <416520@nixpkgs.nixlore.dev> <416520.patch.dc23d2066ec9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.onnxruntime: mark as broken on aarch64-linux
+Date: Fri, 13 Jun 2025 23:55:54 +0000
+Message-ID: <416434.c2971990748@nixpkgs.nixlore.dev>
+In-Reply-To: <416434@nixpkgs.nixlore.dev>
+References: <416434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416520#discussion_r2146289091
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416434#issuecomment-2971990748
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/duckdb-engine/default.nix b/pkgs/development/python-modules/duckdb-engine/default.nix
-> @@ -76,10 +78,10 @@ buildPythonPackage rec {
-> [...]
->      "test_user_agent"
->      "test_user_agent_with_custom_user_agent"
-> +    # Number of examples > settings.maxExamples
-> +    "test_simple_string"
->    ];
->  
-> -  pythonImportsCheck = [ "duckdb_engine" ];
-> -
+> > Can't seem to reproduce the failure importing onnxruntime manually.
+> 
+> Can you try building #416102 on ARM please?
 
-Why?
+I can reproduce the issue building vectorcode, but not with importing onnxruntime manually, or building vectorcode with sandbox disabled.

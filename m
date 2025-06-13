@@ -1,48 +1,72 @@
 From: "Jessie Ross" <j@scjr.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] command-not-found: Add database check to script
-Date: Fri, 13 Jun 2025 11:23:52 +0000
-Message-ID: <416425.patch.b8bbe7706be9@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] command-not-found: Simplify the wrappers
+Date: Fri, 13 Jun 2025 11:23:53 +0000
+Message-ID: <416425.patch.be5b0ef6999f@nixpkgs.nixlore.dev>
 In-Reply-To: <416425@nixpkgs.nixlore.dev>
 References: <416425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416425/commits/b8bbe7706be9aca2190e9e3f78be895a81171dd5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416425/commits/be5b0ef6999f90470eaa42a1f3a4db364d7e6e4c
 X-GitHub-Login: jessie-ross
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We must check for the database every time we use the script so lets add
-it to the script itself.
+- Now we check for database existence in the script.
+- Nix ensures the script exists.
+- The 126 error code check and retry is leftover from an old version.
 ---
- .../command-not-found/command-not-found.pl      | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
+ .../command-not-found/command-not-found.nix   | 34 ++-----------------
+ 1 file changed, 2 insertions(+), 32 deletions(-)
 
-diff --git a/nixos/modules/programs/command-not-found/command-not-found.pl b/nixos/modules/programs/command-not-found/command-not-found.pl
-index 72e246c81ae9..4a6b7fa22381 100644
---- a/nixos/modules/programs/command-not-found/command-not-found.pl
-+++ b/nixos/modules/programs/command-not-found/command-not-found.pl
-@@ -10,6 +10,23 @@ my $program = $ARGV[0];
+diff --git a/nixos/modules/programs/command-not-found/command-not-found.nix b/nixos/modules/programs/command-not-found/command-not-found.nix
+index a102c43cd57b..65ed7366b8a3 100644
+--- a/nixos/modules/programs/command-not-found/command-not-found.nix
++++ b/nixos/modules/programs/command-not-found/command-not-found.nix
+@@ -54,44 +54,14 @@ in
  
- my $dbPath = "@dbPath@";
+   config = lib.mkIf cfg.enable {
+     programs.bash.interactiveShellInit = ''
+-      # This function is called whenever a command is not found.
+       command_not_found_handle() {
+-        local p='${commandNotFound}/bin/command-not-found'
+-        if [ -x "$p" ] && [ -f '${cfg.dbPath}' ]; then
+-          # Run the helper program.
+-          "$p" "$@"
+-          # Retry the command if we just installed it.
+-          if [ $? = 126 ]; then
+-            "$@"
+-          else
+-            return 127
+-          fi
+-        else
+-          echo "$1: command not found" >&2
+-          return 127
+-        fi
++        '${commandNotFound}/bin/command-not-found' "$@"
+       }
+     '';
  
-+if (! -e $dbPath) {
-+    print STDERR "$program: command not found\n";
-+    print STDERR "\n";
-+    print STDERR "command-not-found: Missing package database\n";
-+    print STDERR "This likely means the database hasn't been generated yet.\n";
-+    print STDERR "This tool requires nix-channels to generate the database.\n";
-+    print STDERR "\n";
-+    print STDERR "If you are using nix-channels you can run:\n";
-+    print STDERR "    sudo nix-channels --update\n";
-+    print STDERR "\n";
-+    print STDERR "If you are using flakes, see nix-index and nix-index-database.\n";
-+    print STDERR "\n";
-+    print STDERR "If you would like to disable this message you can set:\n";
-+    print STDERR "    programs.command-not-found.enable = false;\n";
-+    exit 127;
-+}
-+
- my $dbh = DBI->connect("dbi:SQLite:dbname=$dbPath", "", "")
-     or die "cannot open database `$dbPath'";
- $dbh->{RaiseError} = 0;
+     programs.zsh.interactiveShellInit = ''
+-      # This function is called whenever a command is not found.
+       command_not_found_handler() {
+-        local p='${commandNotFound}/bin/command-not-found'
+-        if [ -x "$p" ] && [ -f '${cfg.dbPath}' ]; then
+-          # Run the helper program.
+-          "$p" "$@"
+-
+-          # Retry the command if we just installed it.
+-          if [ $? = 126 ]; then
+-            "$@"
+-          else
+-            return 127
+-          fi
+-        else
+-          # Indicate than there was an error so ZSH falls back to its default handler
+-          echo "$1: command not found" >&2
+-          return 127
+-        fi
++        '${commandNotFound}/bin/command-not-found' "$@"
+       }
+     '';
+ 

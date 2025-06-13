@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "aldenparker" <aldenparker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] organicmaps: 2025.05.20-5 -> 2025.06.12-3
-Date: Fri, 13 Jun 2025 04:34:14 +0000
-Message-ID: <416335.patch.e598522e7859@nixpkgs.nixlore.dev>
-In-Reply-To: <416335@nixpkgs.nixlore.dev>
-References: <416335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nushellPlugins.emoji: init at 0.13.0
+Date: Fri, 13 Jun 2025 04:34:40 +0000
+Message-ID: <416330.rc2144184873@nixpkgs.nixlore.dev>
+In-Reply-To: <416330.patch.8e0e2623c5c1@nixpkgs.nixlore.dev>
+References: <416330@nixpkgs.nixlore.dev> <416330.patch.8e0e2623c5c1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416335/commits/e598522e78599580c62ef56093284c15187f90cf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416330#discussion_r2144184873
+X-GitHub-Login: aldenparker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/organicmaps/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/shells/nushell/plugins/emoji.nix b/pkgs/shells/nushell/plugins/emoji.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +  cargoHash = "sha256-BFWFmTQvqJXUZ2bYBsVNt6ErkCAls0R5HMah7VWZcCQ=";
+> +
+> +  nativeBuildInputs = [ pkg-config ] ++ lib.optionals stdenv.cc.isClang [ rustPlatform.bindgenHook ];
+> +
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  meta = with lib; {
+> +    description = "A nushell plugin that makes finding and printing emojis easy";
 
-diff --git a/pkgs/applications/misc/organicmaps/default.nix b/pkgs/applications/misc/organicmaps/default.nix
-index 51109c49051c..1af095e1faaa 100644
---- a/pkgs/applications/misc/organicmaps/default.nix
-+++ b/pkgs/applications/misc/organicmaps/default.nix
-@@ -33,13 +33,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "organicmaps";
--  version = "2025.05.20-5";
-+  version = "2025.06.12-3";
- 
-   src = fetchFromGitHub {
-     owner = "organicmaps";
-     repo = "organicmaps";
-     tag = "${finalAttrs.version}-android";
--    hash = "sha256-cqcFI5cXREOeHusPkXsMwdCopzpea50mZQ/+ogLlemk=";
-+    hash = "sha256-hOSa3soCDvRHUMKg+IYtzBdzJ9S5X5z3+Ynd5JJgLTs=";
-     fetchSubmodules = true;
-   };
- 
+`with lib;` is needed for licenses, maintainers, and platforms. Was it's removal intentional? Description change seems from to me.

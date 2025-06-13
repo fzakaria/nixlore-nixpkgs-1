@@ -1,50 +1,31 @@
-From: "nozwock" <nozwock@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_packet:_0.4.0_=E2=86=92_0.5.1?=
+Subject: Re: [PATCH 0/2] pdf-over: init at 4.4.6
 Date: Fri, 13 Jun 2025 14:09:09 +0000
-Message-ID: <416076.c2970531057@nixpkgs.nixlore.dev>
-In-Reply-To: <416076@nixpkgs.nixlore.dev>
-References: <416076@nixpkgs.nixlore.dev>
+Message-ID: <416443.rc2145184306@nixpkgs.nixlore.dev>
+In-Reply-To: <416443.patch.934296585c0e@nixpkgs.nixlore.dev>
+References: <416443@nixpkgs.nixlore.dev> <416443.patch.934296585c0e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416076#issuecomment-2970531057
-X-GitHub-Login: nozwock
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416443#discussion_r2145184306
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Interesting, I think I can just fix it on my end then, by having another directory to look for which is
->
-> ```
-> <meson dest dir>/share/locale
-> ```
-Actually no, I forgot that I had already thought of this and got rid of the idea, since for a Flatpak build, the meson `DEST_DIR` would be `/app` and so the locale dir will end up being `/app/share/locale` which is not a directory accessible from the extension since it's only valid within the sandbox.
+> diff --git a/pkgs/by-name/pd/pdf-over/package.nix b/pkgs/by-name/pd/pdf-over/package.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +
+> +    echo oida
+> +
+> +    ls -alh . pdf-over-gui pdf-over-build pdf-over-gui/target pdf-over-signer pdf-over-build
+> +
+> +    install -Dt $out/share/pdf-over pdf-over-build/pdf-over_linux-x86_64.jar
+> +
+> +    makeWrapper ${lib.getExe jre} $out/bin/pdf-over --add-flags "-jar $out/share/pdf-over/pdf-over_linux-x86_64.jar"
 
-Not sure if the resulting path would be useful for a nixpkg though, you may try locally building with this patch and see if it works or not:
-```diff
-diff --git a/data/resources/plugins/meson.build b/data/resources/plugins/meson.build
-index ac60edd..9e055b8 100644
---- a/data/resources/plugins/meson.build
-+++ b/data/resources/plugins/meson.build
-@@ -1,6 +1,7 @@
- plugins_conf = configuration_data()
- plugins_conf.set('APP_ID', application_id)
- plugins_conf.set('LOCALE_DOMAIN', gettext_package)
-+plugins_conf.set('LOCALE_DIR', localedir)
- 
- configure_file(
-   input: 'packet_nautilus.py.in',
-diff --git a/data/resources/plugins/packet_nautilus.py.in b/data/resources/plugins/packet_nautilus.py.in
-index 9c5e71e..7288ee9 100755
---- a/data/resources/plugins/packet_nautilus.py.in
-+++ b/data/resources/plugins/packet_nautilus.py.in
-@@ -23,7 +23,8 @@ def log(*vals: Any):
- # TODO: Maybe have a separate gettext package for plugin scripts that gets
- # copied over alongside the script. Seems more robust?
- def init_i18n() -> gettext.NullTranslations | gettext.GNUTranslations:
--    locale_dirs: List[Path | None] = [None]  # None for system default locale dir
-+    # `None` is for system default locale dir
-+    locale_dirs: List[Path | None] = [None, Path("@LOCALE_DIR@")]
-     (lang, enc) = locale.getlocale()
- 
-     flatpak_info = None
+```suggestion
+    makeWrapper ${lib.getExe jre} $out/bin/pdf-over \
+      --add-flags "-jar $out/share/pdf-over/pdf-over_linux-x86_64.jar" \
+      --set GDK_BACKEND x11,wayland
 ```

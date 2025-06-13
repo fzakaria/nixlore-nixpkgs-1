@@ -1,15 +1,20 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snipaste: 2.10.7 -> 2.10.8
-Date: Fri, 13 Jun 2025 06:45:53 +0000
-Message-ID: <416257.c2969258751@nixpkgs.nixlore.dev>
-In-Reply-To: <416257@nixpkgs.nixlore.dev>
-References: <416257@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] cromite: drop
+Date: Fri, 13 Jun 2025 06:51:12 +0000
+Message-ID: <416353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416257#issuecomment-2969258751
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416353
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Bot-based backport to `release-25.05`, triggered by a label in #413020.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/416353
+base-commit: 8864fb6bdddf947e0e955d50231d05e8b60cb090

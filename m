@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "joshprk" <joshprk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mapserver: fix python package install
-Date: Fri, 13 Jun 2025 13:03:49 +0000
-Message-ID: <408911.c2970327151@nixpkgs.nixlore.dev>
-In-Reply-To: <408911@nixpkgs.nixlore.dev>
-References: <408911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] command-not-found: fix fish db does not exist error
+Date: Fri, 13 Jun 2025 14:51:47 +0000
+Message-ID: <408910.c2970650914@nixpkgs.nixlore.dev>
+In-Reply-To: <408910@nixpkgs.nixlore.dev>
+References: <408910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408911#issuecomment-2970327151
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408910#issuecomment-2970650914
+X-GitHub-Login: joshprk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5570
+I'm not sure if it relies on nix-channels, from what I tested it relies on nix-index to be enabled. I thought of handling the missing file in command-not-found explicitly but opted against it as it would not be good for a tool to fail silently and we must return 127 if the command is not available.

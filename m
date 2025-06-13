@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "rhendric" <rhendric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kdePackages.extra-cmake-modules: stop propagating userEnvPkgs
-Date: Fri, 13 Jun 2025 19:35:36 +0000
-Message-ID: <416479.closed.1749843336@nixpkgs.nixlore.dev>
-In-Reply-To: <416479@nixpkgs.nixlore.dev>
-References: <416479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox: backport patch for mozbz 1955112
+Date: Fri, 13 Jun 2025 19:35:42 +0000
+Message-ID: <416524.r2926133481@nixpkgs.nixlore.dev>
+In-Reply-To: <416524@nixpkgs.nixlore.dev>
+References: <416524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416479
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416524#pullrequestreview-2926133481
+X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: rhendric <rhendric@users.noreply.github.com>

@@ -1,48 +1,97 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] firefox: backport patch for mozbz 1955112
-Date: Fri, 13 Jun 2025 19:25:12 +0000
-Message-ID: <416524@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] firefox-unwrapped: backport patch for mozbz 1955112
+Date: Fri, 13 Jun 2025 19:25:13 +0000
+Message-ID: <416524.patch.55d6400db55a@nixpkgs.nixlore.dev>
+In-Reply-To: <416524@nixpkgs.nixlore.dev>
+References: <416524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416524
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416524/commits/55d6400db55ae6d75f137e9bd6e9bc8b332fb41a
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Works around a wayland bug that makes the UI appear frozen, when a tab drag visual wasn't ended properly.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+Works around a wayland bug that makes the UI appear frozen, when a tab
+drag visual wasn't ended properly.
 ---
+ .../firefox/139-wayland-drag-animation.patch  | 53 +++++++++++++++++++
+ .../networking/browsers/firefox/common.nix    |  5 ++
+ 2 files changed, 58 insertions(+)
+ create mode 100644 pkgs/applications/networking/browsers/firefox/139-wayland-drag-animation.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/416524
-base-commit: fc788257acc99e4e77a70290419519f24219e4af
+diff --git a/pkgs/applications/networking/browsers/firefox/139-wayland-drag-animation.patch b/pkgs/applications/networking/browsers/firefox/139-wayland-drag-animation.patch
+new file mode 100644
+index 000000000000..9e0053a1f336
+--- /dev/null
++++ b/pkgs/applications/networking/browsers/firefox/139-wayland-drag-animation.patch
+@@ -0,0 +1,53 @@
++# HG changeset patch
++# User Dão Gottwald <dao@mozilla.com>
++# Date 1742828426 0
++# Node ID aa8a29bd1fb9668c81475b534b4ceb220dd4fe55
++# Parent  653a7b21210b5b61a36af11b99ccd51e6c85a905
++Bug 1955112 - Finish tab moving animation when a drag session wasn't ended properly. r=dwalker,tabbrowser-reviewers
++
++Differential Revision: https://phabricator.services.mozilla.com/D242631
++
++diff --git a/browser/components/tabbrowser/content/tabs.js b/browser/components/tabbrowser/content/tabs.js
++--- a/browser/components/tabbrowser/content/tabs.js
+++++ b/browser/components/tabbrowser/content/tabs.js
++@@ -1012,18 +1012,39 @@
++         newMargin *= -1;
++       }
++       ind.style.transform = this.verticalMode
++         ? "translateY(" + Math.round(newMargin) + "px)"
++         : "translateX(" + Math.round(newMargin) + "px)";
++     }
++ 
++     #setMovingTabMode(movingTab) {
+++      if (movingTab == this.#isMovingTab()) {
+++        return;
+++      }
+++
++       this.toggleAttribute("movingtab", movingTab);
++       gNavToolbox.toggleAttribute("movingtab", movingTab);
+++
+++      if (movingTab) {
+++        // This is a bit of an escape hatch in case a tab drag & drop session
+++        // wasn't ended properly, leaving behind the movingtab attribute, which
+++        // may break the UI (bug 1954163). We don't get mousemove events while
+++        // dragging tabs, so at that point it should be safe to assume that we
+++        // should not be in drag and drop mode, and clean things up if needed.
+++        requestAnimationFrame(() => {
+++          this.addEventListener(
+++            "mousemove",
+++            () => {
+++              this.finishAnimateTabMove();
+++            },
+++            { once: true }
+++          );
+++        });
+++      }
++     }
++ 
++     #isMovingTab() {
++       return this.hasAttribute("movingtab");
++     }
++ 
++     #expandGroupOnDrop(draggedTab) {
++       if (
++
+diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
+index 965afea61031..3f21274f81a7 100644
+--- a/pkgs/applications/networking/browsers/firefox/common.nix
++++ b/pkgs/applications/networking/browsers/firefox/common.nix
+@@ -310,6 +310,11 @@ buildStdenv.mkDerivation {
+       ./no-buildconfig-ffx121.patch
+     ]
+     ++ lib.optionals (lib.versionAtLeast version "136") [ ./no-buildconfig-ffx136.patch ]
++    ++ lib.optionals (lib.versionAtLeast version "139" && lib.versionOlder version "141") [
++      # https://bugzilla.mozilla.org/show_bug.cgi?id=1955112
++      # https://hg-edge.mozilla.org/mozilla-central/rev/aa8a29bd1fb9
++      ./139-wayland-drag-animation.patch
++    ]
+     ++ lib.optionals (lib.versionAtLeast version "139") [ ./139-relax-apple-sdk.patch ]
+     ++ lib.optionals (lib.versionOlder version "139") [
+       # Fix for missing vector header on macOS

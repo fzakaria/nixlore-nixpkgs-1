@@ -1,12 +1,12 @@
 From: "cybardev" <cybardev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] pyrefly: init at 0.17.1
-Date: Fri, 13 Jun 2025 14:35:43 +0000
-Message-ID: <412863.rc2145236461@nixpkgs.nixlore.dev>
+Date: Fri, 13 Jun 2025 16:30:13 +0000
+Message-ID: <412863.rc2145483612@nixpkgs.nixlore.dev>
 In-Reply-To: <412863.rc2118941503@nixpkgs.nixlore.dev>
 References: <412863@nixpkgs.nixlore.dev> <412863.rc2118941503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412863#discussion_r2145236461
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412863#discussion_r2145483612
 X-GitHub-Login: cybardev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    };
 > +  };
 
-Buck does generate a lockfile but they chose not to commit it before. But yeah, next update will be _much_ better without all the Python/Maturin bloat.
+@dtomvan Actually there's still issues... See https://github.com/facebook/pyrefly/issues/432#issuecomment-2970898037

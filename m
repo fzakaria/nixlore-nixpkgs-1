@@ -1,43 +1,29 @@
-From: "pinage404" <pinage404@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gk-cli: 2.1.2 -> 3.0.9
-Date: Fri, 13 Jun 2025 14:51:22 +0000
-Message-ID: <415707.c2970649832@nixpkgs.nixlore.dev>
-In-Reply-To: <415707@nixpkgs.nixlore.dev>
-References: <415707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.geojson-pydantic: init at 2.1.1
+Date: Fri, 13 Jun 2025 14:52:56 +0000
+Message-ID: <415886.rc2145272345@nixpkgs.nixlore.dev>
+In-Reply-To: <415886.patch.f65f486b13d0@nixpkgs.nixlore.dev>
+References: <415886@nixpkgs.nixlore.dev> <415886.patch.f65f486b13d0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415707#issuecomment-2970649832
-X-GitHub-Login: pinage404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415886#discussion_r2145272345
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I didn't known this argument
+> diff --git a/pkgs/development/python-modules/geojson-pydantic/default.nix b/pkgs/development/python-modules/geojson-pydantic/default.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "developmentseed";
+> +    repo = "geojson-pydantic";
+> +    tag = version;
+> +    hash = "sha256-SOo4Hs1WMUerMLMgjzUVuDkUXCuiStJ4P9iMSpUF8Uw=";
+> +  };
+> +
+> +  nativeBuildInputs = [ flit-core ];
 
-I ran
-
-```sh
-env --ignore-environment /nix/store/awvrkj6701axwsl959cddj40wd9xwyp7-gk-cli-3.0.8/bin/gk
+```suggestion
+  build-system = [ flit-core ];
 ```
-
-I got
-
-```txt
-panic: interface conversion: log.Logger is nil, not *log.Entry
-
-goroutine 1 [running]:
-gkcli/internal/log.WithError({0x1622bc0?, 0xc0002dbcc0?})
-	/home/runner/work/gkcli/gkcli/internal/log/logger.go:201 +0x199
-gkcli/internal/gkio.GetInstallLocation()
-	/home/runner/work/gkcli/gkcli/internal/gkio/gkdir.go:57 +0x53
-gkcli/internal/gkio.GetGKCLIDir()
-	/home/runner/work/gkcli/gkcli/internal/gkio/gkdir.go:19 +0x17
-main.initLogger()
-	/home/runner/work/gkcli/gkcli/cmd/main.go:91 +0x67
-main.main()
-	/home/runner/work/gkcli/gkcli/cmd/main.go:22 +0x31
-```
-
-I don't have `/home/runner` folder
-
-I don't what could be the next step

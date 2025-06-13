@@ -1,15 +1,29 @@
-From: "goyalyashpal" <goyalyashpal@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package Request: cs50 (python package)
-Date: Fri, 13 Jun 2025 04:09:42 +0000
-Message-ID: <410233.c2968963145@nixpkgs.nixlore.dev>
-In-Reply-To: <410233@nixpkgs.nixlore.dev>
-References: <410233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ejson2env: 2.0.7 -> 2.0.8
+Date: Fri, 13 Jun 2025 16:21:04 +0000
+Message-ID: <410217.rc2145466856@nixpkgs.nixlore.dev>
+In-Reply-To: <410217.patch.2678016dd07f@nixpkgs.nixlore.dev>
+References: <410217@nixpkgs.nixlore.dev> <410217.patch.2678016dd07f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/410233#issuecomment-2968963145
-X-GitHub-Login: goyalyashpal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410217#discussion_r2145466856
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-can u help @amadejkastelic 😃 ?
+> diff --git a/pkgs/by-name/ej/ejson2env/package.nix b/pkgs/by-name/ej/ejson2env/package.nix
+> @@ -10,16 +10,16 @@
+> [...]
+>  buildGoModule rec {
+>    pname = "ejson2env";
+> -  version = "2.0.7";
+> +  version = "2.0.8";
+>  
+>    src = fetchFromGitHub {
+>      owner = "Shopify";
+>      repo = pname;
+
+```suggestion
+    repo = "ejson2env";
+```

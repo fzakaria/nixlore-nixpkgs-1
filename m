@@ -1,39 +1,39 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_04/20]_gnome-software:_48.1_=E2=86=92_48.2?=
-Date: Fri, 13 Jun 2025 20:57:55 +0000
-Message-ID: <416546.patch.de56cd8142f1@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_05/20]_gnome-text-editor:_48.2_=E2=86=92_48.3?=
+Date: Fri, 13 Jun 2025 20:57:56 +0000
+Message-ID: <416546.patch.1ffa8326347e@nixpkgs.nixlore.dev>
 In-Reply-To: <416546@nixpkgs.nixlore.dev>
 References: <416546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416546/commits/de56cd8142f1912d6e7f503b8553fa35a98c3e47
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416546/commits/1ffa8326347e56edf0a757b48070d9531966f915
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-software/-/compare/48.1...48.2
+https://gitlab.gnome.org/GNOME/gnome-text-editor/-/compare/48.2...48.3
 
 Changelog-Reviewed-By: Jan Tojnar <jtojnar@gmail.com>
 ---
- pkgs/by-name/gn/gnome-software/package.nix | 4 ++--
+ pkgs/by-name/gn/gnome-text-editor/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/gn/gnome-software/package.nix b/pkgs/by-name/gn/gnome-software/package.nix
-index d6d62b5775b7..dda5eef005eb 100644
---- a/pkgs/by-name/gn/gnome-software/package.nix
-+++ b/pkgs/by-name/gn/gnome-software/package.nix
-@@ -48,11 +48,11 @@ in
+diff --git a/pkgs/by-name/gn/gnome-text-editor/package.nix b/pkgs/by-name/gn/gnome-text-editor/package.nix
+index 289c59cabc83..753f4b247b07 100644
+--- a/pkgs/by-name/gn/gnome-text-editor/package.nix
++++ b/pkgs/by-name/gn/gnome-text-editor/package.nix
+@@ -24,11 +24,11 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "gnome-software";
--  version = "48.1";
-+  version = "48.2";
+   pname = "gnome-text-editor";
+-  version = "48.2";
++  version = "48.3";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gnome-software/${lib.versions.major finalAttrs.version}/gnome-software-${finalAttrs.version}.tar.xz";
--    hash = "sha256-CEqYUEApTDZFS0ZKIUT5gcAnSQa0xJ1xYT5hztapbo8=";
-+    hash = "sha256-q/0wZDqGxl9IhrZ2XrO7YhXJ6gmBfWvRZcUAVokIIsk=";
+     url = "mirror://gnome/sources/gnome-text-editor/${lib.versions.major finalAttrs.version}/gnome-text-editor-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-/B9dR1vdJ9TAQ5pbj+ENbkAbQvHbo9BLdWeDkDbuICs=";
++    hash = "sha256-P56XIjlO200hRcBtaSELPT/KXNK5DWMmQ751CEPVVro=";
    };
  
-   patches = [
+   nativeBuildInputs = [

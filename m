@@ -1,82 +1,45 @@
-From: "K900" <me@0upti.me>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opencloud{,.web,.idp-web}: 2.3.0 -> 3.0.0
-Date: Sat, 14 Jun 2025 21:37:19 +0000
-Message-ID: <416807.patch.a78407d3f084@nixpkgs.nixlore.dev>
-In-Reply-To: <416807@nixpkgs.nixlore.dev>
-References: <416807@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] workflow/labels: switch to a scheduled trigger
+Date: Sat, 14 Jun 2025 21:41:52 +0000
+Message-ID: <416808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416807/commits/a78407d3f084ddd6d3f127a52da85977a4d182bc
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416808
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/opencloud-eu/opencloud/compare/refs/tags/v2.3.0...refs/tags/v3.0.0
+This came out of the after-merge discussion in #415259.
 
-Changelog: https://github.com/opencloud-eu/opencloud/blob/v3.0.0/CHANGELOG.md
+Instead of relying on `workflow_run` events, we now trigger the labeling workflow by schedule. This avoids all permission/secrets problems of running in the `pull_request_review` context - and also gets rid of the "waiting for approval to run workflows" button for new contributors that sometimes comes up right now.
+
+Also, it's more efficient. Previously, the labeling workflow would run on *any* `pull_request_review` event, which happens for all comments, too. So quite a few runs.
+
+This will cause a delay of up to 1 hour with the current settings until approval labels are set. Depending on how long the job normally runs we can adjust the frequency. The workflow is written in a way that will work no matter what the frequency ends up being, even when it's interrupted by transient GHA failures: It will always look at all PRs which were updated since the last time the workflow ran successfully.
+
+We also add the ability to run it manually via UI. This is useful:
+- When fixing bugs in the labels workflow to run it all the way back to where the bug was introduced.
+- When introducing new labels, to get a head start for a reasonable number of PRs immediately.
+
+Of course, the workflow is also still run directly after Eval itself. This is also the only case that the actions/labeler steps will run, since they depend on the `pull_request` context.
+
+As a side-effect this also handles #416719 better. I wouldn't close it with that, because old PRs are not labeled correctly, yet. But at least the job should not fail anymore.
+
+## Things done
+
+Of course, the interesting question will be how this behaves at the scale of Nixpkgs, compared to my lonely fork.
+
+- [x] Tested in my fork.
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
 ---
- pkgs/by-name/op/opencloud/idp-web.nix | 2 +-
- pkgs/by-name/op/opencloud/package.nix | 4 ++--
- pkgs/by-name/op/opencloud/web.nix     | 6 +++---
- 3 files changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/op/opencloud/idp-web.nix b/pkgs/by-name/op/opencloud/idp-web.nix
-index 4c53aa7175ce..b89fa6f55ead 100644
---- a/pkgs/by-name/op/opencloud/idp-web.nix
-+++ b/pkgs/by-name/op/opencloud/idp-web.nix
-@@ -16,7 +16,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-   pnpmDeps = pnpm_10.fetchDeps {
-     inherit (finalAttrs) pname version src;
-     sourceRoot = "${finalAttrs.src.name}/${finalAttrs.pnpmRoot}";
--    hash = "sha256-gFhWDYk3DcwUowZ9AQjCqHZL1oniK3YCNiG1cDGabYg=";
-+    hash = "sha256-yseRO1tClLTRpQj5BzMscElUlgLEzj1u8ndT1+di2+Y=";
-   };
- 
-   nativeBuildInputs = [
-diff --git a/pkgs/by-name/op/opencloud/package.nix b/pkgs/by-name/op/opencloud/package.nix
-index 0f3dd11ef6f1..38b2c3b12e95 100644
---- a/pkgs/by-name/op/opencloud/package.nix
-+++ b/pkgs/by-name/op/opencloud/package.nix
-@@ -28,13 +28,13 @@ let
- in
- buildGoModule rec {
-   pname = "opencloud";
--  version = "2.3.0";
-+  version = "3.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "opencloud-eu";
-     repo = "opencloud";
-     tag = "v${version}";
--    hash = "sha256-IIasFyKF28ynYi8bAmx8LddF0OWB1/Hji6Ovp5pm9QE=";
-+    hash = "sha256-hWd/x+HRuU39j4F2bC0RbhFJEyjlKIknAYGArcdGEoM=";
-   };
- 
-   postPatch = ''
-diff --git a/pkgs/by-name/op/opencloud/web.nix b/pkgs/by-name/op/opencloud/web.nix
-index 7513839ab0e6..a140684baed3 100644
---- a/pkgs/by-name/op/opencloud/web.nix
-+++ b/pkgs/by-name/op/opencloud/web.nix
-@@ -9,18 +9,18 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "opencloud-web";
--  version = "2.4.0";
-+  version = "3.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "opencloud-eu";
-     repo = "web";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-64Dwkx5IEwlaIX1z6Roi6cSWB2ETBldQcNWxgWiUX18=";
-+    hash = "sha256-1LcOvpVVhBkY2ek67ME2rHqdYo5Ud2oWQC6rjxQX3Ng=";
-   };
- 
-   pnpmDeps = pnpm_10.fetchDeps {
-     inherit (finalAttrs) pname version src;
--    hash = "sha256-UKgtthdRnI+iR4Qn07nabQOzWZFATjIfrQfwxhKJkx8=";
-+    hash = "sha256-7wwviWveMf+xnYmO05MI3XuPVZ/pcSqQi4sGjrEdjGc=";
-   };
- 
-   nativeBuildInputs = [
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/416808
+base-commit: 6085eb03d44c641ea8b3c2100f52332e5bdc3f1b

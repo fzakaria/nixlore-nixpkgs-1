@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.tesla-fleet-api: 1.1.1 -> 1.1.3
-Date: Sat, 14 Jun 2025 06:58:42 +0000
-Message-ID: <416608.c2972374659@nixpkgs.nixlore.dev>
-In-Reply-To: <416608@nixpkgs.nixlore.dev>
-References: <416608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.reolink-aio: 0.13.5 -> 0.14.0
+Date: Sat, 14 Jun 2025 06:59:42 +0000
+Message-ID: <416605.c2972376528@nixpkgs.nixlore.dev>
+In-Reply-To: <416605@nixpkgs.nixlore.dev>
+References: <416605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416608#issuecomment-2972374659
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416605#issuecomment-2972376528
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,17 +16,16 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 416608`
-Commit: `4d422befb22d3e9fbbe2d17e356d2a7ce36838a8`
+Command: `nixpkgs-review pr 416605`
+Commit: `4789bd895338a6832f179e82aceba0a77ce3be9e`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 6 packages built:
+  :white_check_mark: 5 packages built:
 
-- home-assistant-component-tests.tesla_fleet
-- home-assistant-component-tests.teslemetry
-- python312Packages.tesla-fleet-api
-- python312Packages.tesla-fleet-api.dist
-- python313Packages.tesla-fleet-api
-- python313Packages.tesla-fleet-api.dist
+- home-assistant-component-tests.reolink
+- python312Packages.reolink-aio
+- python312Packages.reolink-aio.dist
+- python313Packages.reolink-aio
+- python313Packages.reolink-aio.dist

@@ -1,29 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lixPackageSets.git: 2.94.0-pre-20250516_a7634f87aac5 -> 2.94.0-pre-20250530_3815dd5e64fc
-Date: Sat, 14 Jun 2025 11:33:31 +0000
-Message-ID: <412637.rc2146828881@nixpkgs.nixlore.dev>
-In-Reply-To: <412637.patch.51374eaa1cc0@nixpkgs.nixlore.dev>
-References: <412637@nixpkgs.nixlore.dev> <412637.patch.51374eaa1cc0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] i-pi: 3.1.4 -> 3.1.5
+Date: Sat, 14 Jun 2025 12:36:15 +0000
+Message-ID: <412647.merged.1749904575@nixpkgs.nixlore.dev>
+In-Reply-To: <412647@nixpkgs.nixlore.dev>
+References: <412647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412637#discussion_r2146828881
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412647
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/system/nix-daemon.nix b/nixos/modules/services/system/nix-daemon.nix
-> @@ -224,13 +224,17 @@ in
-> [...]
-> +          CPUSchedulingPolicy = cfg.daemonCPUSchedPolicy;
-> +          IOSchedulingClass = cfg.daemonIOSchedClass;
-> +          IOSchedulingPriority = cfg.daemonIOSchedPriority;
-> +          LimitNOFILE = 1048576;
-> +          Delegate = "yes";
-> +        }
-> +        // lib.optionalAttrs (nixPackage.pname == "lix" && lib.versionAtLeast nixPackage.version "2.94") {
-> +          DelegateSubgroup = "supervisor";
-
-IMHO, this change can be applied to Nix or anything without any problem, including if Nix uses the cgroups feature.
-
-cc @r-vdp
+Merged into master as f4052de25d8aba8ff3eacf77924a1d5540b7c9f5.

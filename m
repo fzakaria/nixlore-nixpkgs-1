@@ -1,52 +1,27 @@
-From: "atimofeev" <atimofeev@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Backport_to_Stable:_linuxPackages.nvidiaPackages.latest_565.77_?= =?utf-8?q?=E2=86=92_575.57.08?=
-Date: Sat, 14 Jun 2025 19:17:47 +0000
-Message-ID: <416768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] freecad: remove qt5 and explicit wayland builds
+Date: Sat, 14 Jun 2025 19:20:37 +0000
+Message-ID: <416741.rc2147197818@nixpkgs.nixlore.dev>
+In-Reply-To: <416741.rc2147179282@nixpkgs.nixlore.dev>
+References: <416741@nixpkgs.nixlore.dev> <416741.rc2147179282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/416768
-X-GitHub-Login: atimofeev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416741#discussion_r2147197818
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Package name
+> diff --git a/pkgs/by-name/fr/freecad/package.nix b/pkgs/by-name/fr/freecad/package.nix
+> @@ -158,54 +118,39 @@ freecad-utils.makeCustomizable (
+> [...]
+> +      "-DBUILD_QT6=ON"
+> +      "-DSHIBOKEN_INCLUDE_DIR=${python3Packages.shiboken6}/include"
+> +      "-DSHIBOKEN_LIBRARY=Shiboken6::libshiboken"
+> +      (
+> +        "-DPYSIDE_INCLUDE_DIR=${python3Packages.pyside6}/include"
+> +        + ";${python3Packages.pyside6}/include/PySide6/QtCore"
+> +        + ";${python3Packages.pyside6}/include/PySide6/QtWidgets"
+> +        + ";${python3Packages.pyside6}/include/PySide6/QtGui"
 
-linuxPackages.nvidiaPackages.latest
-
-### Version in unstable
-
-575.57.08
-
-### Version in stable
-
-565.77
-
-### Reasoning for backport
-
-Basically, we should resolve nvidia build issue on linux 6.15, which was resolved for unstable in #411829 via #412157
-
-### Notify maintainers
-
-
-@Kiskae @edwtjo @NickCao
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this backport does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+in%3Atitle+backport).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%229.needs%3A+port+to+stable%22+).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/416768
+Doesn't actually append `/include`, it only would get the `$include` output. And `pyside6` only has the one default output. So would not do anything.

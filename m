@@ -1,47 +1,39 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] python312Packages.langchain-aws: 0.2.22 -> 0.2.25
-Date: Sat, 14 Jun 2025 18:37:44 +0000
-Message-ID: <416755.patch.d178c8520225@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] python312Packages.langchain-openai: 0.3.21 -> 0.3.23
+Date: Sat, 14 Jun 2025 18:37:45 +0000
+Message-ID: <416755.patch.b437b6a7070c@nixpkgs.nixlore.dev>
 In-Reply-To: <416755@nixpkgs.nixlore.dev>
 References: <416755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416755/commits/d178c8520225444d8cb1a4513896844f2b8ff690
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416755/commits/b437b6a7070cc4ceb01d6207efddd8ed251689e6
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/langchain-aws/default.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/langchain-openai/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/langchain-aws/default.nix b/pkgs/development/python-modules/langchain-aws/default.nix
-index a3cfa0812690..bf9b26783249 100644
---- a/pkgs/development/python-modules/langchain-aws/default.nix
-+++ b/pkgs/development/python-modules/langchain-aws/default.nix
-@@ -23,22 +23,20 @@
+diff --git a/pkgs/development/python-modules/langchain-openai/default.nix b/pkgs/development/python-modules/langchain-openai/default.nix
+index cce7862ac66e..d4ff77a267ee 100644
+--- a/pkgs/development/python-modules/langchain-openai/default.nix
++++ b/pkgs/development/python-modules/langchain-openai/default.nix
+@@ -31,14 +31,14 @@
  
  buildPythonPackage rec {
-   pname = "langchain-aws";
--  version = "0.2.22";
-+  version = "0.2.25";
+   pname = "langchain-openai";
+-  version = "0.3.21";
++  version = "0.3.23";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "langchain-ai";
-     repo = "langchain-aws";
-     tag = "langchain-aws==${version}";
--    hash = "sha256-tEkwa+rpitGxstci754JH5HCqD7+WX0No6ielJJnbxk=";
-+    hash = "sha256-Qk3D8XtpzV7YgMM0WeainzCp6Sq1uZEaM0PFbGKIO7U=";
+     repo = "langchain";
+     tag = "langchain-openai==${version}";
+-    hash = "sha256-QGYDwK9HYntb8RJcFYzavr14taVfgZedzLkZKaw4I/g=";
++    hash = "sha256-o/DDHV2niEDp0kFJ+XuUXH7TSL/cBXwrI4lYLyD2SHc=";
    };
  
-   postPatch = ''
-     substituteInPlace pyproject.toml \
-       --replace-fail "--snapshot-warn-unused" "" \
-       --replace-fail "--cov=langchain_aws" ""
--    substituteInPlace tests/unit_tests/{test_standard.py,chat_models/test_bedrock_converse.py} \
--      --replace-fail "langchain_standard_tests" "langchain_tests"
-   '';
- 
-   sourceRoot = "${src.name}/libs/aws";
+   sourceRoot = "${src.name}/libs/partners/openai";

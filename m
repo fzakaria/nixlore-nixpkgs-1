@@ -1,17 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.awkward: 2.8.3 -> 2.8.4
-Date: Sat, 14 Jun 2025 21:22:21 +0000
-Message-ID: <416694.r2928851923@nixpkgs.nixlore.dev>
-In-Reply-To: <416694@nixpkgs.nixlore.dev>
-References: <416694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencloud: 2.3.0 -> 3.0.0
+Date: Sat, 14 Jun 2025 21:23:22 +0000
+Message-ID: <416799.closed.1749936202@nixpkgs.nixlore.dev>
+In-Reply-To: <416799@nixpkgs.nixlore.dev>
+References: <416799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416694#pullrequestreview-2928851923
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416799
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
+Closed without merging.

@@ -1,66 +1,21 @@
-From: "rucadi" <ruben.cano96@gmail.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ukmm: add desktop file
-Date: Sat, 14 Jun 2025 15:55:23 +0000
-Message-ID: <416727.patch.a8dccda9aad4@nixpkgs.nixlore.dev>
-In-Reply-To: <416727@nixpkgs.nixlore.dev>
-References: <416727@nixpkgs.nixlore.dev>
+Subject: Re: windsurf: support Windsurf Browser
+Date: Sat, 14 Jun 2025 15:55:36 +0000
+Message-ID: <416700.c2972845052@nixpkgs.nixlore.dev>
+In-Reply-To: <416700@nixpkgs.nixlore.dev>
+References: <416700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416727/commits/a8dccda9aad48fe3a57357c58bd6fa80952e81fc
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/416700#issuecomment-2972845052
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit df2b8f45c318c686362b08fb04eb40e716552cf7)
----
- pkgs/by-name/uk/ukmm/package.nix | 22 ++++++++++++++++++++++
- 1 file changed, 22 insertions(+)
+### For the Windsurf team
 
-diff --git a/pkgs/by-name/uk/ukmm/package.nix b/pkgs/by-name/uk/ukmm/package.nix
-index df12bb0bcaf5..afcc6fcfa9dc 100644
---- a/pkgs/by-name/uk/ukmm/package.nix
-+++ b/pkgs/by-name/uk/ukmm/package.nix
-@@ -9,6 +9,8 @@
-   libglvnd,
-   libxkbcommon,
-   openssl,
-+  makeDesktopItem,
-+  copyDesktopItems,
-   nix-update-script,
- }:
- 
-@@ -30,6 +32,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     cmake
-     pkg-config
-     wrapGAppsHook3
-+    copyDesktopItems
-   ];
- 
-   buildInputs = [
-@@ -70,6 +73,25 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   passthru.updateScript = nix-update-script { };
- 
-+  postInstall = ''
-+    install -Dm444 assets/ukmm.png  $out/share/icons/hicolor/256x256/apps/ukmm.png
-+  '';
-+
-+  desktopItems = [
-+    (makeDesktopItem {
-+      name = "ukmm";
-+      exec = "ukmm %u";
-+      mimeTypes = [ "x-scheme-handler/bcml" ];
-+      icon = "ukmm";
-+      desktopName = "UKMM";
-+      categories = [
-+        "Game"
-+        "Utility"
-+      ];
-+      comment = "Breath of the Wild Mod Manager";
-+    })
-+  ];
-+
-   meta = with lib; {
-     description = "New mod manager for The Legend of Zelda: Breath of the Wild";
-     homepage = "https://github.com/NiceneNerd/ukmm";
+What we'll need:
+1. A download endpoint where we can either ask for the release matching windsurf's latest stable release.
+2. A list of the extra dependencies so we can package them with the browser.
+
+We _might_ be able to get this from the Playwright script, but I'd rather not reverse-engineer this. Ideally, if we can chat with the Windsurf team, we could (hopefully) layer this on the standard Chromium builder.

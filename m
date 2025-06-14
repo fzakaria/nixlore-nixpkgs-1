@@ -1,15 +1,25 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openal-soft: 1.24.2 -> 1.24.3, modernize
-Date: Fri, 13 Jun 2025 23:49:18 +0000
-Message-ID: <413216.merged.1749858558@nixpkgs.nixlore.dev>
-In-Reply-To: <413216@nixpkgs.nixlore.dev>
-References: <413216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] everforest-cursors: init at 3212590527
+Date: Sat, 14 Jun 2025 04:32:08 +0000
+Message-ID: <413378.rc2146429964@nixpkgs.nixlore.dev>
+In-Reply-To: <413378.patch.7b3d110d4046@nixpkgs.nixlore.dev>
+References: <413378@nixpkgs.nixlore.dev> <413378.patch.7b3d110d4046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413216
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413378#discussion_r2146429964
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 61565b59ff22cb3fe7f7636b891fab5faf63262e.
+> diff --git a/pkgs/by-name/ev/everforest-cursors/package.nix b/pkgs/by-name/ev/everforest-cursors/package.nix
+> @@ -0,0 +1,32 @@
+> +{
+> +  lib,
+> +  stdenvNoCC,
+> +  fetchurl,
+> +}:
+> +
+> +stdenvNoCC.mkDerivation rec {
+
+consider using finalAttrs

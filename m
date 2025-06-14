@@ -1,17 +1,27 @@
-From: "three" <three@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] karakeep: 0.24.1->0.25.0
-Date: Sat, 14 Jun 2025 01:20:51 +0000
-Message-ID: <416487.r2926993006@nixpkgs.nixlore.dev>
-In-Reply-To: <416487@nixpkgs.nixlore.dev>
-References: <416487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.duckdb-engine: 0.15.0 -> 0.17.0
+Date: Sat, 14 Jun 2025 01:27:52 +0000
+Message-ID: <416520.rc2146343336@nixpkgs.nixlore.dev>
+In-Reply-To: <416520.rc2146289091@nixpkgs.nixlore.dev>
+References: <416520@nixpkgs.nixlore.dev> <416520.rc2146289091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416487#pullrequestreview-2926993006
-X-GitHub-Login: three
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416520#discussion_r2146343336
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/duckdb-engine/default.nix b/pkgs/development/python-modules/duckdb-engine/default.nix
+> @@ -76,10 +78,10 @@ buildPythonPackage rec {
+> [...]
+>      "test_user_agent"
+>      "test_user_agent_with_custom_user_agent"
+> +    # Number of examples > settings.maxExamples
+> +    "test_simple_string"
+>    ];
+>  
+> -  pythonImportsCheck = [ "duckdb_engine" ];
+> -
 
-Reviewed-by: three <three@users.noreply.github.com>
+That happened accidentally.

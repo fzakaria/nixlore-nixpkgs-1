@@ -1,17 +1,17 @@
-From: "Ralith" <Ralith@users.noreply.github.com>
+From: "x0ba" <x0ba@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openxr-loader: 1.1.47 -> 1.1.49
-Date: Sat, 14 Jun 2025 18:47:07 +0000
-Message-ID: <413775.r2928617833@nixpkgs.nixlore.dev>
-In-Reply-To: <413775@nixpkgs.nixlore.dev>
-References: <413775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geist-font: 1.4.01 -> 1.5.0
+Date: Sat, 14 Jun 2025 20:51:31 +0000
+Message-ID: <414055.r2928813297@nixpkgs.nixlore.dev>
+In-Reply-To: <414055@nixpkgs.nixlore.dev>
+References: <414055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413775#pullrequestreview-2928617833
-X-GitHub-Login: Ralith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414055#pullrequestreview-2928813297
+X-GitHub-Login: x0ba
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: Ralith <Ralith@users.noreply.github.com>
+Reviewed-by: x0ba <x0ba@users.noreply.github.com>

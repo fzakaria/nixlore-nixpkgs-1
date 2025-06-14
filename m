@@ -1,26 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rehex: 0.62.1 -> 0.63.0
-Date: Sat, 14 Jun 2025 10:58:47 +0000
-Message-ID: <416661.c2972613117@nixpkgs.nixlore.dev>
-In-Reply-To: <416661@nixpkgs.nixlore.dev>
-References: <416661@nixpkgs.nixlore.dev>
+Subject: Re: Incorrect Documentation: PostgreSQL
+Date: Sat, 14 Jun 2025 11:08:46 +0000
+Message-ID: <416595.c2972617124@nixpkgs.nixlore.dev>
+In-Reply-To: <416595@nixpkgs.nixlore.dev>
+References: <416595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416661#issuecomment-2972613117
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/416595#issuecomment-2972617124
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+...and the default isn't even correct because we decide that on the stateVersion. So another case of a needless treewide to save two lines making stuff more confusing 🙃 
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 416661`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- rehex
+Assuming I did'nt melt completely, I can clean it up this afternoon.

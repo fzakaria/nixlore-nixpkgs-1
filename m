@@ -1,22 +1,15 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] undmg-hdiutil: init
-Date: Sat, 14 Jun 2025 16:09:39 +0000
-Message-ID: <416666.rc2147012378@nixpkgs.nixlore.dev>
-In-Reply-To: <416666.rc2146978506@nixpkgs.nixlore.dev>
-References: <416666@nixpkgs.nixlore.dev> <416666.rc2146978506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: 0.189.5 -> 0.190.6
+Date: Sat, 14 Jun 2025 16:11:53 +0000
+Message-ID: <416731.closed.1749917513@nixpkgs.nixlore.dev>
+In-Reply-To: <416731@nixpkgs.nixlore.dev>
+References: <416731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416666#discussion_r2147012378
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416731
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/lm/lmstudio/darwin.nix b/pkgs/by-name/lm/lmstudio/darwin.nix
-> @@ -30,24 +29,5 @@ stdenv.mkDerivation {
->    # LM Studio ships Scripts inside the App Bundle, which may be messed up by standard fixups
->    dontFixup = true;
->  
-> -  # undmg doesn't support APFS and 7zz does break the xattr. Took that approach from https://github.com/NixOS/nixpkgs/blob/a3c6ed7ad2649c1a55ffd94f7747e3176053b833/pkgs/by-name/in/insomnia/package.nix#L52
-
-Example using fetchzip with this hook: https://github.com/NixOS/nixpkgs/pull/416709
+Closed without merging.

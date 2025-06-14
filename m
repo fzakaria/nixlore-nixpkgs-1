@@ -1,49 +1,36 @@
 From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] singular: add patch for flint 3.3.0
-Date: Sat, 14 Jun 2025 20:19:17 +0000
-Message-ID: <416789.patch.93decf37a1ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] flint: 3.3.0 -> 3.3.1
+Date: Sat, 14 Jun 2025 20:19:18 +0000
+Message-ID: <416789.patch.9d2af3e6c978@nixpkgs.nixlore.dev>
 In-Reply-To: <416789@nixpkgs.nixlore.dev>
 References: <416789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416789/commits/93decf37a1ed3f0f44f24b7eeaf74c9e71fed864
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416789/commits/9d2af3e6c978e55ae8eb4b274f7d74a099700df2
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/si/singular/package.nix | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+ pkgs/development/libraries/flint/3.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/si/singular/package.nix b/pkgs/by-name/si/singular/package.nix
-index c71f933edc66..d16b427c282a 100644
---- a/pkgs/by-name/si/singular/package.nix
-+++ b/pkgs/by-name/si/singular/package.nix
-@@ -1,6 +1,7 @@
- {
-   stdenv,
-   fetchFromGitHub,
-+  fetchpatch,
-   gmp,
-   bison,
-   perl,
-@@ -70,6 +71,18 @@ stdenv.mkDerivation rec {
-     patchShebangs .
-   '';
+diff --git a/pkgs/development/libraries/flint/3.nix b/pkgs/development/libraries/flint/3.nix
+index 1dee646f2a40..e6566d706a27 100644
+--- a/pkgs/development/libraries/flint/3.nix
++++ b/pkgs/development/libraries/flint/3.nix
+@@ -22,11 +22,11 @@ assert
  
-+  # Use fq_nmod_mat_entry instead of row pointer (removed in flint 3.3.0)
-+  patches = [
-+    (fetchpatch {
-+      url = "https://github.com/Singular/Singular/commit/05f5116e13c8a4f5f820c78c35944dd6d197d442.patch";
-+      hash = "sha256-4l7JaCCFzE+xINU+E92eBN5CJKIdtQHly4Ed3ZwbKTA=";
-+    })
-+    (fetchpatch {
-+      url = "https://github.com/Singular/Singular/commit/595d7167e6e019d45d9a4f1e18ae741df1f3c41d.patch";
-+      hash = "sha256-hpTZy/eAiHAaleasWPAenxM35aqeNAZ//o6OqqdGOJ4=";
-+    })
-+  ];
-+
-   # For reference (last checked on commit 75f460d):
-   # https://github.com/Singular/Singular/blob/spielwiese/doc/Building-Singular-from-source.md
-   # https://github.com/Singular/Singular/blob/spielwiese/doc/external-packages-dynamic-modules.md
+ stdenv.mkDerivation rec {
+   pname = "flint3";
+-  version = "3.3.0";
++  version = "3.3.1";
+ 
+   src = fetchurl {
+     url = "https://flintlib.org/download/flint-${version}.tar.gz";
+-    hash = "sha256-2a4PExglNycGgnDb+jxLVRVeP0t75sqcBW5Y8oOPFbM=";
++    hash = "sha256-ZNcOUTB2z6lx4EELWMHaXTURKRPppWtE4saBtFnT6vs=";
+   };
+ 
+   nativeBuildInputs = [

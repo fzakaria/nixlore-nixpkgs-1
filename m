@@ -1,47 +1,74 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "aleksana" <me@aleksana.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] fluffychat: 1.26.1 -> 1.27.0
-Date: Sat, 14 Jun 2025 13:18:49 +0000
-Message-ID: <416687@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] dart.sqlcipher_flutter_libs: refactor, add 4_6_1 and 4_8_0
+Date: Sat, 14 Jun 2025 13:18:50 +0000
+Message-ID: <416687.patch.03b2a4f41311@nixpkgs.nixlore.dev>
+In-Reply-To: <416687@nixpkgs.nixlore.dev>
+References: <416687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416687
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416687/commits/03b2a4f41311c9e0b72cfe94ff3fd3e7f6716069
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ .../sqlcipher_flutter_libs/default.nix        | 32 +++++++++++--------
+ 1 file changed, 18 insertions(+), 14 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/416687
-base-commit: 85b80c0bfd0db5904ae27cead160296163bc3bf2
+diff --git a/pkgs/development/compilers/dart/package-source-builders/sqlcipher_flutter_libs/default.nix b/pkgs/development/compilers/dart/package-source-builders/sqlcipher_flutter_libs/default.nix
+index 2d8bc799e686..410533c3bed7 100644
+--- a/pkgs/development/compilers/dart/package-source-builders/sqlcipher_flutter_libs/default.nix
++++ b/pkgs/development/compilers/dart/package-source-builders/sqlcipher_flutter_libs/default.nix
+@@ -9,16 +9,21 @@
+ let
+   artifacts =
+     lib.mapAttrs
+-      (
+-        version: sha512:
+-        fetchurl {
+-          url = "https://storage.googleapis.com/simon-public-euw3/assets/sqlcipher/${version}.c";
+-          inherit sha512;
+-        }
+-      )
++      (version: hash: rec {
++        file = fetchurl {
++          inherit url hash;
++        };
++        url =
++          if lib.versionOlder version "v4_6_1" then
++            "https://storage.googleapis.com/simon-public-euw3/assets/sqlcipher/${version}.c"
++          else
++            "https://fsn1.your-objectstorage.com/simon-public/assets/sqlcipher/${version}.c";
++      })
+       {
+-        v4_5_7 = "11bb454d761b994f7e44f35dabd3fc8ac3b40499d6fdc29d58a38fb9b4dcdd6eb14ff3978ceb7c6f3bd5eee4a5abeec5f0453b944268f9aaf942b0366df1e73d";
+-        v4_5_6 = "939ae692239adc0581211a37ed9ffa8b37c8f771c830977ecb06dc6accc4c3db767ce6abeaf91133815e2ae837785affa92f4c95b2e68cb6d563bd761f3e0cb1";
++        v4_8_0 = "sha256-nfYmi9PJlMbLqiFRksOIUXYHgD8LL2AVey9GCUc03Jw=";
++        v4_6_1 = "sha256-8kBJiy8g1odpBQQUF5A7f9g3+WStbJTARyfvAi84YVE=";
++        v4_5_7 = "sha256-lDgSEVGZcoruF7nAp0C2kr6TN7XllpMzMVi/R1XfGP4=";
++        v4_5_6 = "sha256-evZl3JUeyAfW0fGJ0EfFQs64Z/yRCZGeOeDGgXrFHFU=";
+       };
+ in
+ stdenv.mkDerivation rec {
+@@ -31,16 +36,15 @@ stdenv.mkDerivation rec {
+ 
+     cp -r "$src" "$out"
+     _replace() {
+-      URL="https://storage.googleapis.com/simon-public-euw3/assets/sqlcipher/v$1.c"
+       # --replace-fail messes with the file if it fails (is empty afterwards) so we do this instead
+-      if cat "$out/linux/CMakeLists.txt" | grep "$URL" >/dev/null 2>/dev/null; then
+-        substituteInPlace "$out/linux/CMakeLists.txt" --replace "$URL" "file://$2"
++      if cat "$out/linux/CMakeLists.txt" | grep "$1" >/dev/null 2>/dev/null; then
++        substituteInPlace "$out/linux/CMakeLists.txt" --replace "$1" "file://$2"
+       else
+         return 2
+       fi
+     }
+-    _replace "4_5_7" "${artifacts.v4_5_7}" || \
+-    _replace "4_5_6" "${artifacts.v4_5_6}" || \
++
++    ${lib.concatMapAttrsStringSep " || " (_: v: ''_replace "${v.url}" "${v.file}"'') artifacts} || \
+     (echo "unknown version of sqlcipher, please add to pkgs/development/compilers/dart/package-source-builders/sqlcipher_flutter_libs" && cat linux/CMakeLists.txt | grep "https://storage.*" -o && exit 2)
+ 
+     runHook postInstall

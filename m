@@ -1,17 +1,15 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libretro.gambatte: 0-unstable-2025-05-16 -> 0-unstable-2025-06-13
-Date: Sat, 14 Jun 2025 12:48:30 +0000
-Message-ID: <416652.r2928325293@nixpkgs.nixlore.dev>
+Date: Sat, 14 Jun 2025 12:48:34 +0000
+Message-ID: <416652.merged.1749905314@nixpkgs.nixlore.dev>
 In-Reply-To: <416652@nixpkgs.nixlore.dev>
 References: <416652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416652#pullrequestreview-2928325293
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416652
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
+Merged into master as 23d57a07d5c517401167e0add6f8f495614d2514.

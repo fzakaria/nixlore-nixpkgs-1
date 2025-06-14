@@ -1,23 +1,16 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "DADA30000" <DADA30000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] workflows/{pr,push}: init
-Date: Sat, 14 Jun 2025 14:55:52 +0000
-Message-ID: <415006.c2972813379@nixpkgs.nixlore.dev>
-In-Reply-To: <415006@nixpkgs.nixlore.dev>
-References: <415006@nixpkgs.nixlore.dev>
+Subject: Re: btop: Doesn't properly show fractional part of memory usage of processes
+Date: Sat, 14 Jun 2025 15:13:01 +0000
+Message-ID: <414830.c2972825470@nixpkgs.nixlore.dev>
+In-Reply-To: <414830@nixpkgs.nixlore.dev>
+References: <414830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415006#issuecomment-2972813379
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/414830#issuecomment-2972825470
+X-GitHub-Login: DADA30000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased. The remaining pieces in here are now ready for review.
-
-Note: Many Eval jobs will fail for the `pull_request` event. That's expected, because they try to fetch artifacts from the "PR" workflow, which didn't run on the target branch, yet.
-
-nixpkgs-review 3.4.0 has been released with support for the "PR" workflow and has hit nixpkgs-unstable. Before merging this, we should wait for it to be in the pinned nixpkgs used for the dev shell and for it to be available in all channels:
-- Needs to be merged: #416707 :heavy_check_mark: 
-- Needs to hit nixos-24.11: https://nixpk.gs/pr-tracker.html?pr=416490 :heavy_check_mark: 
-- Needs to hit nixos-25.05: https://nixpk.gs/pr-tracker.html?pr=416491 :heavy_check_mark: 
-- Needs to hit nixos-unstable: https://nixpk.gs/pr-tracker.html?pr=416457  :heavy_check_mark:
+if there will be someone searching for the same issue, solution is setting `LC_CTYPE=en_US.UTF-8`
+EDIT: It's fixed

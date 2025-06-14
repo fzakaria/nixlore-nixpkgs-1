@@ -1,17 +1,20 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "timon-schelling" <timon-schelling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] shticker-book-unwritten: 1.2.0 -> 1.3.0, shticker-book-unwritten-unwrapped: init at 1.3.0
-Date: Sat, 14 Jun 2025 14:18:27 +0000
-Message-ID: <392239.c2972789121@nixpkgs.nixlore.dev>
+Date: Sat, 14 Jun 2025 23:18:34 +0000
+Message-ID: <392239.c2973332501@nixpkgs.nixlore.dev>
 In-Reply-To: <392239@nixpkgs.nixlore.dev>
 References: <392239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392239#issuecomment-2972789121
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392239#issuecomment-2973332501
+X-GitHub-Login: timon-schelling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+@reedrw I suggest that you make it clearer that you are adding a new package here. Both in the commits and the pr title.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5572
+`shticker-book-unwritten: 1.2.0 -> 1.3.0, shticker-book-unwritten-unwrapped: init at 1.3.0`
+
+You should use `finalAttrs` pattern instead of `rec`
+see https://nixos.org/manual/nixpkgs/stable/#tauri-hook-example-code-snippet and https://github.com/NixOS/nixpkgs/pull/119942

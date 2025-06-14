@@ -1,15 +1,22 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.devsense.composer-php-vscode: 1.58.17223 -> 1.59.17466
-Date: Sat, 14 Jun 2025 16:09:03 +0000
-Message-ID: <416712.merged.1749917343@nixpkgs.nixlore.dev>
-In-Reply-To: <416712@nixpkgs.nixlore.dev>
-References: <416712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] undmg-hdiutil: init
+Date: Sat, 14 Jun 2025 16:09:39 +0000
+Message-ID: <416666.rc2147012378@nixpkgs.nixlore.dev>
+In-Reply-To: <416666.rc2146978506@nixpkgs.nixlore.dev>
+References: <416666@nixpkgs.nixlore.dev> <416666.rc2146978506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416712
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416666#discussion_r2147012378
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8440d79eac9c6d357c7de5fa24cdb47e0252a5d9.
+> diff --git a/pkgs/by-name/lm/lmstudio/darwin.nix b/pkgs/by-name/lm/lmstudio/darwin.nix
+> @@ -30,24 +29,5 @@ stdenv.mkDerivation {
+>    # LM Studio ships Scripts inside the App Bundle, which may be messed up by standard fixups
+>    dontFixup = true;
+>  
+> -  # undmg doesn't support APFS and 7zz does break the xattr. Took that approach from https://github.com/NixOS/nixpkgs/blob/a3c6ed7ad2649c1a55ffd94f7747e3176053b833/pkgs/by-name/in/insomnia/package.nix#L52
+
+Example using fetchzip with this hook: https://github.com/NixOS/nixpkgs/pull/416709

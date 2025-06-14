@@ -1,17 +1,30 @@
-From: "S-NA" <S-NA@users.noreply.github.com>
+From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: deadd-notification-center
-Date: Thu, 12 Jun 2025 23:02:56 +0000
-Message-ID: <407249.c2968389563@nixpkgs.nixlore.dev>
-In-Reply-To: <407249@nixpkgs.nixlore.dev>
-References: <407249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] heimdall: Bring back the other platforms
+Date: Sat, 14 Jun 2025 00:43:26 +0000
+Message-ID: <407464.rc2146319689@nixpkgs.nixlore.dev>
+In-Reply-To: <407464.patch.6a293f6a8128@nixpkgs.nixlore.dev>
+References: <407464@nixpkgs.nixlore.dev> <407464.patch.6a293f6a8128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/407249#issuecomment-2968389563
-X-GitHub-Login: S-NA
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407464#discussion_r2146319689
+X-GitHub-Login: surfaceflinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Also I'm not sure if this is really a good solution, there is already ghc 9.{8,9,10,11,12,13,14} now, adding this to everyone sounds like not a good solution.
+> diff --git a/pkgs/by-name/he/heimdall/package.nix b/pkgs/by-name/he/heimdall/package.nix
+> @@ -54,13 +58,15 @@ stdenv.mkDerivation (finalAttrs: {
+>    ];
+>  
+>    meta = {
+> -    broken = enableGUI && !stdenv.hostPlatform.isLinux;
 
-Does the patch to `configfile` break building with older `mtl` versions? I did not see any restriction in the patch updated cabal file. I was under the impression if we patch `configfile` in `pkgs/development/haskell-modules/configuration-common.nix` instead of each specific GHC expression, it should work for all versions, right?
+`$ nix build .#pkgsCross.mingwW64.heimdall-gui`
+```
+[...]
+       error: Package ‘libglvnd-1.7.0’ in /nix/store/9jbf901dxs8y9q364bzhvy9a0fpaqxc8-source/pkgs/by-name/li/libglvnd/package.nix:94 is not available on the requested hostPlatform:
+         hostPlatform.config = "x86_64-w64-mingw32"
+[...]
+```
+
+It's broken when enableGUI + isWindows but I guess this line could be dropped since it's considered exotic anyway. Can't test macOS but I trust you that it works.

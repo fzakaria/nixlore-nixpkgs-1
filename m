@@ -1,20 +1,35 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] ruby_3_4: 3.4.3 -> 3.4.4
-Date: Sat, 14 Jun 2025 13:47:02 +0000
-Message-ID: <416692@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ruby_3_4: 3.4.3 -> 3.4.4
+Date: Sat, 14 Jun 2025 13:47:03 +0000
+Message-ID: <416692.patch.74f2c428bb55@nixpkgs.nixlore.dev>
+In-Reply-To: <416692@nixpkgs.nixlore.dev>
+References: <416692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416692
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416692/commits/74f2c428bb552a3104c8038b2041afd1c39717ed
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #415262.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+Release: https://www.ruby-lang.org/en/news/2025/05/14/ruby-3-4-4-released/
+(cherry picked from commit 63eeb7a065688e535c9c5f04f847f2f5bd631fa5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/416692
-base-commit: 53bde04476699d2111238cb8830eee8386e919f4
+ pkgs/development/interpreters/ruby/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/interpreters/ruby/default.nix b/pkgs/development/interpreters/ruby/default.nix
+index 9461b0335ee5..2a190c70dfce 100644
+--- a/pkgs/development/interpreters/ruby/default.nix
++++ b/pkgs/development/interpreters/ruby/default.nix
+@@ -435,8 +435,8 @@ in
+   };
+ 
+   ruby_3_4 = generic {
+-    version = rubyVersion "3" "4" "3" "";
+-    hash = "sha256-VaTNHcvlyifPZeiak1pILCuyKEgyk5JmVRwOxotDf0Y=";
++    version = rubyVersion "3" "4" "4" "";
++    hash = "sha256-oFl7/fMS4BDv0e/6qNfx14MxRv3BeVDKqBWP+j3L+oU=";
+     cargoHash = "sha256-5Tp8Kth0yO89/LIcU8K01z6DdZRr8MAA0DPKqDEjIt0=";
+   };
+ }

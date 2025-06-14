@@ -1,15 +1,33 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.05] linuxKernel.kernels.linux_zen: 6.14.9-zen1 -> 6.15.2-zen1, linuxKernel.kernels.linux_lqx: 6.14.9-lqx1 -> 6.14.11-lqx1
-Date: Sat, 14 Jun 2025 12:49:04 +0000
-Message-ID: <416057.merged.1749905344@nixpkgs.nixlore.dev>
-In-Reply-To: <416057@nixpkgs.nixlore.dev>
-References: <416057@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brave: 1.79.119 -> 1.79.123
+Date: Sat, 14 Jun 2025 12:51:45 +0000
+Message-ID: <416190.r2928328779@nixpkgs.nixlore.dev>
+In-Reply-To: <416190@nixpkgs.nixlore.dev>
+References: <416190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416057
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416190#pullrequestreview-2928328779
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 5af53022cf7bb96a31cfb042a50e6800c5c91085.
+Approved.
+
+Looks fine.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 416190`
+Commit: `e340fbf5b55dab6126dafa722dd8fa79dc582789`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- brave
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>

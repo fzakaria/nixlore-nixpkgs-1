@@ -1,40 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.uiprotect: 7.11.0 -> 7.13.0
-Date: Sat, 14 Jun 2025 16:22:00 +0000
-Message-ID: <416732.patch.60ee0338b168@nixpkgs.nixlore.dev>
-In-Reply-To: <416732@nixpkgs.nixlore.dev>
-References: <416732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] CONTRIBUTING: Add guideline to document motivation for special packaging choices
+Date: Sat, 14 Jun 2025 16:22:30 +0000
+Message-ID: <416728.rc2147015862@nixpkgs.nixlore.dev>
+In-Reply-To: <416728.patch.0930b566b81e@nixpkgs.nixlore.dev>
+References: <416728@nixpkgs.nixlore.dev> <416728.patch.0930b566b81e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416732/commits/60ee0338b168dab4b158be68fb966f92659dfb18
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416728#discussion_r2147015862
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/uiprotect/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/README.md b/pkgs/README.md
+> @@ -946,6 +946,11 @@ Reviewing process:
+>  - Verify any change of upstream.
+>    - If switching from e.g. PyPi to GitHub, verify that the repo is the official one.
+>    - If switching to a fork, check with external sources like other package repositories for community consensus.
+> +- Ensure any special packaging choices and required context is documented in i.e. a the name of the patch or in a comment.
+> +  - If for example a special version of a package is pinned, document why so others know if/when it can be unpinned.
+> +  - If any (especially opinionated) patches or `substituteInPlace` is applied, document why.
+> +  - If any non-default build flags are set, document why.
+> +  - If checks are partially or fully disabled, document why.
 
-diff --git a/pkgs/development/python-modules/uiprotect/default.nix b/pkgs/development/python-modules/uiprotect/default.nix
-index ab7895f6341d..eb70d05aad2d 100644
---- a/pkgs/development/python-modules/uiprotect/default.nix
-+++ b/pkgs/development/python-modules/uiprotect/default.nix
-@@ -40,7 +40,7 @@
- 
- buildPythonPackage rec {
-   pname = "uiprotect";
--  version = "7.11.0";
-+  version = "7.13.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.10";
-@@ -49,7 +49,7 @@ buildPythonPackage rec {
-     owner = "uilibs";
-     repo = "uiprotect";
-     tag = "v${version}";
--    hash = "sha256-K3Yk9ZMCMlclUYElnEjdTG8EwwUSzYhTcRrPuAG5Olc=";
-+    hash = "sha256-qquFyKtGvm+115XB+i4XqaH07sHgBPTe9XUPvZR274M=";
-   };
- 
-   build-system = [ poetry-core ];
+```suggestion
+- Ensure any special packaging choices and required context are documented in i.e. the name of the patch or in a comment.
+  - If a special version of a package is pinned, document why, so others know if/when it can be unpinned.
+  - If any (especially opinionated) patch or `substituteInPlace` is applied, document why.
+  - If any non-default build flags are set, document why.
+  - If checks are partially or fully disabled, document why.
+```

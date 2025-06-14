@@ -1,10 +1,12 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] workflows/labels: fix approval label with maintainers
-Date: Sat, 14 Jun 2025 16:48:53 +0000
-Message-ID: <416739@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] workflows/labels: fix approval label with maintainers
+Date: Sat, 14 Jun 2025 16:48:54 +0000
+Message-ID: <416739.patch.4b9fb4506022@nixpkgs.nixlore.dev>
+In-Reply-To: <416739@nixpkgs.nixlore.dev>
+References: <416739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416739
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416739/commits/4b9fb45060225c9590fc4f07e2863af16db07ac4
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,21 +18,22 @@ This currently fails with:
 Method Set.prototype.has called on incompatible receiver undefined
 ```
 
-Seems like my syntax test previously only hit the case without maintainers, in which case it doesn't throw :/.
-
-The reason why this fails is explained here: https://stackoverflow.com/a/51849963
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+Seems like my syntax test previously only hit the case without
+maintainers, in which case it doesn't throw :/.
 ---
+ .github/workflows/labels.yml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/416739
-base-commit: aacfc645dc2aa94f3ad60a3dcd5415024b280374
+diff --git a/.github/workflows/labels.yml b/.github/workflows/labels.yml
+index d29df9002b44..a7e34775d6ea 100644
+--- a/.github/workflows/labels.yml
++++ b/.github/workflows/labels.yml
+@@ -113,7 +113,7 @@ jobs:
+                 // And the labels that should be there
+                 const after = JSON.parse(await readFile('comparison/changed-paths.json', 'utf-8')).labels
+                 if (approvals.size > 0) after.push(`12.approvals: ${approvals.size > 2 ? '3+' : approvals.size}`)
+-                if (Array.from(maintainers).some(approvals.has)) after.push('12.approved-by: package-maintainer')
++                if (Array.from(maintainers).some(m => approvals.has(m))) after.push('12.approved-by: package-maintainer')
+ 
+                 // Remove the ones not needed anymore
+                 await Promise.all(

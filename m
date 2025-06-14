@@ -1,23 +1,22 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Workflow "Label PR" fails for old PRs ("Artifact has expired")
-Date: Sat, 14 Jun 2025 16:40:57 +0000
-Message-ID: <416719.c2972864678@nixpkgs.nixlore.dev>
-In-Reply-To: <416719@nixpkgs.nixlore.dev>
-References: <416719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] undmg-hdiutil: init
+Date: Sat, 14 Jun 2025 16:44:32 +0000
+Message-ID: <416666.rc2147022926@nixpkgs.nixlore.dev>
+In-Reply-To: <416666.rc2146978506@nixpkgs.nixlore.dev>
+References: <416666@nixpkgs.nixlore.dev> <416666.rc2146978506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/416719#issuecomment-2972864678
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416666#discussion_r2147022926
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If we switch to labelling in a scheduled run, then the run won't have been triggered by the PR and won't show up in status checks.
+> diff --git a/pkgs/by-name/lm/lmstudio/darwin.nix b/pkgs/by-name/lm/lmstudio/darwin.nix
+> @@ -30,24 +29,5 @@ stdenv.mkDerivation {
+>    # LM Studio ships Scripts inside the App Bundle, which may be messed up by standard fixups
+>    dontFixup = true;
+>  
+> -  # undmg doesn't support APFS and 7zz does break the xattr. Took that approach from https://github.com/NixOS/nixpkgs/blob/a3c6ed7ad2649c1a55ffd94f7747e3176053b833/pkgs/by-name/in/insomnia/package.nix#L52
 
-In that scenario, it seems reasonable to attempt to get eval results for all the recently updated PRs, but fail quietly if the artifact no longer exists.
-
----
-
-This also seems reasonable in the interim, while labelling is still triggered by PR events.
-
-I'm also fine with temporarily dropping the auto-labelling of "approved by maintainer" if it makes an interim solution simpler.
+I'm not a big fan of `fetchzip` in the sense that I choose to use `fetchurl` whenever possible, so I won't comment on that possibility.

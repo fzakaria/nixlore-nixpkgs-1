@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ente-auth: 4.3.6 -> 4.4.0
-Date: Sat, 14 Jun 2025 07:19:22 +0000
-Message-ID: <415963.c2972409063@nixpkgs.nixlore.dev>
-In-Reply-To: <415963@nixpkgs.nixlore.dev>
-References: <415963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] skawarePackages.buildManPages: remove passthru.updateScript
+Date: Sat, 14 Jun 2025 07:48:06 +0000
+Message-ID: <415890.merged.1749887286@nixpkgs.nixlore.dev>
+In-Reply-To: <415890@nixpkgs.nixlore.dev>
+References: <415890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415963#issuecomment-2972409063
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415890
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #416617
+Merged into master as 9d2765dcee00a89a8e641d2de86ca536aead403e.

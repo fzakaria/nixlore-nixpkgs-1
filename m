@@ -1,50 +1,81 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "Sizhe Zhao" <prc.zhao@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wechat: init at 4.0.1.11
-Date: Sat, 14 Jun 2025 08:30:43 +0000
-Message-ID: <416642@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wechat: init at 4.0.1.11
+Date: Sat, 14 Jun 2025 08:30:44 +0000
+Message-ID: <416642.patch.86b915e6ed8e@nixpkgs.nixlore.dev>
+In-Reply-To: <416642@nixpkgs.nixlore.dev>
+References: <416642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416642
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416642/commits/86b915e6ed8ef9a4d36f97f9275db3e976d1656a
 X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Linux only for now but I'll soon add macOS support.
-
-Resolves https://github.com/NixOS/nixpkgs/issues/354234.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/we/wechat/package.nix | 56 ++++++++++++++++++++++++++++++
+ 1 file changed, 56 insertions(+)
+ create mode 100644 pkgs/by-name/we/wechat/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/416642
-base-commit: 407f4a093c23788a07874508108773adb25d695e
+diff --git a/pkgs/by-name/we/wechat/package.nix b/pkgs/by-name/we/wechat/package.nix
+new file mode 100644
+index 000000000000..4824c76ed428
+--- /dev/null
++++ b/pkgs/by-name/we/wechat/package.nix
+@@ -0,0 +1,56 @@
++{
++  lib,
++  appimageTools,
++  fetchurl,
++  stdenvNoCC,
++}:
++
++let
++  inherit (stdenvNoCC.hostPlatform) system;
++  pname = "wechat";
++  version = "4.0.1.11";
++  sources = {
++    aarch64-linux = fetchurl {
++      url = "https://web.archive.org/web/20250512112413if_/https://dldir1v6.qq.com/weixin/Universal/Linux/WeChatLinux_arm64.AppImage";
++      hash = "sha256-Rg+FWNgOPC02ILUskQqQmlz1qNb9AMdvLcRWv7NQhGk=";
++    };
++    x86_64-linux = fetchurl {
++      url = "https://web.archive.org/web/20250512110825if_/https://dldir1v6.qq.com/weixin/Universal/Linux/WeChatLinux_x86_64.AppImage";
++      hash = "sha256-gBWcNQ1o1AZfNsmu1Vi1Kilqv3YbR+wqOod4XYAeVKo=";
++    };
++  };
++  src = appimageTools.extract {
++    inherit pname version;
++    src = sources.${system};
++    postExtract = ''
++      patchelf --replace-needed libtiff.so.5 libtiff.so $out/opt/wechat/wechat
++    '';
++  };
++in
++
++appimageTools.wrapAppImage {
++  inherit pname version src;
++
++  extraInstallCommands = ''
++    mkdir -p $out/share/applications
++    cp ${src}/wechat.desktop $out/share/applications/
++    mkdir -p $out/share/pixmaps
++    cp ${src}/wechat.png $out/share/pixmaps/
++
++    substituteInPlace $out/share/applications/wechat.desktop --replace-fail AppRun wechat
++  '';
++
++  meta = {
++    description = "Messaging and calling app";
++    homepage = "https://www.wechat.com/en/";
++    downloadPage = "https://linux.weixin.qq.com/en";
++    license = lib.licenses.unfree;
++    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
++    maintainers = with lib.maintainers; [ prince213 ];
++    mainProgram = "wechat";
++    platforms = [
++      "aarch64-linux"
++      "x86_64-linux"
++    ];
++  };
++}

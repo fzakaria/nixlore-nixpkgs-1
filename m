@@ -1,48 +1,75 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/postgresql: fix docs on default package
-Date: Sat, 14 Jun 2025 21:26:54 +0000
-Message-ID: <416806@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/postgresql: fix docs on default package
+Date: Sat, 14 Jun 2025 21:26:55 +0000
+Message-ID: <416806.patch.e6cc23ba3f5b@nixpkgs.nixlore.dev>
+In-Reply-To: <416806@nixpkgs.nixlore.dev>
+References: <416806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416806
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416806/commits/e6cc23ba3f5ba406da5b4e1b045a23f0e8df41d3
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Closes #416595
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ .../modules/services/databases/postgresql.md  |  7 ++++++-
+ .../modules/services/databases/postgresql.nix | 19 +++++++++++++++++--
+ 2 files changed, 23 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/416806
-base-commit: 8ca040e9ed7a9ebef8a5e544df90217a405f2d15
+diff --git a/nixos/modules/services/databases/postgresql.md b/nixos/modules/services/databases/postgresql.md
+index e1256c9672f2..c07db1e00576 100644
+--- a/nixos/modules/services/databases/postgresql.md
++++ b/nixos/modules/services/databases/postgresql.md
+@@ -21,7 +21,12 @@ To enable PostgreSQL, add the following to your {file}`configuration.nix`:
+   services.postgresql.package = pkgs.postgresql_15;
+ }
+ ```
+-Note that you are required to specify the desired version of PostgreSQL (e.g. `pkgs.postgresql_15`). Since upgrading your PostgreSQL version requires a database dump and reload (see below), NixOS cannot provide a default value for [](#opt-services.postgresql.package) such as the most recent release of PostgreSQL.
++
++The default PostgreSQL version is approximately the latest major version available on the NixOS release
++matching your [`system.stateVersion`](#opt-system.stateVersion).
++This is because PostgreSQL upgrades require a manual migration process (see below).
++Hence, upgrades must happen by setting [`services.postgresql.package`](#opt-services.postgresql.package)
++explicitly.
+ 
+ <!--
+ After running {command}`nixos-rebuild`, you can verify
+diff --git a/nixos/modules/services/databases/postgresql.nix b/nixos/modules/services/databases/postgresql.nix
+index 48ff4c2a48ef..dc8b05b46458 100644
+--- a/nixos/modules/services/databases/postgresql.nix
++++ b/nixos/modules/services/databases/postgresql.nix
+@@ -120,8 +120,22 @@ in
+ 
+       enableJIT = mkEnableOption "JIT support";
+ 
+-      package = mkPackageOption pkgs "postgresql" {
+-        example = "postgresql_15";
++      package = mkOption {
++        type = types.package;
++        example = literalExpression "pkgs.postgresql_15";
++        defaultText = literalExpression ''
++          if versionAtLeast config.system.stateVersion "24.11" then
++            pkgs.postgresql_16
++          else if versionAtLeast config.system.stateVersion "23.11" then
++            pkgs.postgresql_15
++          else if versionAtLeast config.system.stateVersion "22.05" then
++            pkgs.postgresql_14
++          else
++            pkgs.postgresql_13
++        '';
++        description = ''
++          The package being used by postgresql.
++        '';
+       };
+ 
+       finalPackage = mkOption {
+@@ -656,6 +670,7 @@ in
+             See also https://endoflife.date/postgresql
+           '';
+         base =
++          # XXX Don't forget to keep `defaultText` of `services.postgresql.package` up to date!
+           if versionAtLeast config.system.stateVersion "24.11" then
+             pkgs.postgresql_16
+           else if versionAtLeast config.system.stateVersion "23.11" then

@@ -1,51 +1,54 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [25.05] sqlite: apply patch for CVE-2025-3277/CVE-2025-29087
-Date: Sat, 14 Jun 2025 23:14:03 +0000
-Message-ID: <416819@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sqlite3: apply patch for CVE-2025-29087/CVE-2025-29087
+Date: Sat, 14 Jun 2025 23:14:04 +0000
+Message-ID: <416819.patch.58982ec414df@nixpkgs.nixlore.dev>
+In-Reply-To: <416819@nixpkgs.nixlore.dev>
+References: <416819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416819
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416819/commits/58982ec414df742d00f1d485cf76ad21cca757ed
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Equivalent to #413983 that went on 24.11.
-Applying only the patch seemed the safe play given the build system changes that went in #398702.
-
-Fixes #415282
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+Applying only the patch seemed the safe play given the build
+system changes that went in #398702.
 ---
+ .../sqlite/CVE-2025-3277_CVE-2025-29087.patch         | 11 +++++++++++
+ pkgs/development/libraries/sqlite/default.nix         |  3 +++
+ 2 files changed, 14 insertions(+)
+ create mode 100644 pkgs/development/libraries/sqlite/CVE-2025-3277_CVE-2025-29087.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/416819
-base-commit: 62eed3dcde09a846b61398db0f5cd2c0ba3920c3
+diff --git a/pkgs/development/libraries/sqlite/CVE-2025-3277_CVE-2025-29087.patch b/pkgs/development/libraries/sqlite/CVE-2025-3277_CVE-2025-29087.patch
+new file mode 100644
+index 000000000000..9c09a494000e
+--- /dev/null
++++ b/pkgs/development/libraries/sqlite/CVE-2025-3277_CVE-2025-29087.patch
+@@ -0,0 +1,11 @@
++--- a/sqlite3.c
+++++ b/sqlite3.c
++@@ -1570,7 +1570,7 @@ static void concatFuncCore(
++   for(i=0; i<argc; i++){
++     n += sqlite3_value_bytes(argv[i]);
++   }
++-  n += (argc-1)*nSep;
+++  n += (argc-1)*(i64)nSep;
++   z = sqlite3_malloc64(n+1);
++   if( z==0 ){
++     sqlite3_result_error_nomem(context);
+diff --git a/pkgs/development/libraries/sqlite/default.nix b/pkgs/development/libraries/sqlite/default.nix
+index 4722376372e5..830f43fd1711 100644
+--- a/pkgs/development/libraries/sqlite/default.nix
++++ b/pkgs/development/libraries/sqlite/default.nix
+@@ -50,6 +50,9 @@ stdenv.mkDerivation rec {
+     # https://sqlite.org/src/info/d7c07581
+     # TODO: Remove in 3.49.0
+     ./3.48.0-fk-conflict-handling.patch
++
++    # https://sqlite.org/src/info/2025-02-16T10:57z
++    ./CVE-2025-3277_CVE-2025-29087.patch
+   ];
+ 
+   outputs = [

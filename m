@@ -1,15 +1,15 @@
-From: "Schweber" <Schweber@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Nixos/modules: add `gammastep` module
-Date: Fri, 13 Jun 2025 13:54:48 +0000
-Message-ID: <400511.closed.1749822888@nixpkgs.nixlore.dev>
-In-Reply-To: <400511@nixpkgs.nixlore.dev>
-References: <400511@nixpkgs.nixlore.dev>
+Subject: Re: lolcat: `Source locally installed gems is ignoring because it is missing extensions`
+Date: Sat, 14 Jun 2025 00:21:31 +0000
+Message-ID: <400243.closed.1749860491@nixpkgs.nixlore.dev>
+In-Reply-To: <400243@nixpkgs.nixlore.dev>
+References: <400243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400511
-X-GitHub-Login: Schweber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/400243
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.

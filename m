@@ -1,49 +1,42 @@
-From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nodejs*: skip some flaky tests
-Date: Sat, 14 Jun 2025 09:08:12 +0000
-Message-ID: <416650.patch.cfeaf14c5258@nixpkgs.nixlore.dev>
-In-Reply-To: <416650@nixpkgs.nixlore.dev>
-References: <416650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.yte: 1.8.0 -> 1.8.1
+Date: Sat, 14 Jun 2025 09:11:05 +0000
+Message-ID: <416632.c2972515957@nixpkgs.nixlore.dev>
+In-Reply-To: <416632@nixpkgs.nixlore.dev>
+References: <416632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416650/commits/cfeaf14c52585eaa8125defa8482cd2f7198d9bd
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416632#issuecomment-2972515957
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/nodejs/nodejs.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/web/nodejs/nodejs.nix b/pkgs/development/web/nodejs/nodejs.nix
-index 873a333e5f38..0ec9e4ec9633 100644
---- a/pkgs/development/web/nodejs/nodejs.nix
-+++ b/pkgs/development/web/nodejs/nodejs.nix
-@@ -428,6 +428,9 @@ let
-                 "test-debugger-random-port-with-inspect-port"
-                 "test-debugger-launch"
-                 "test-debugger-pid"
-+
-+                # Those are annoyingly flaky, but not enough to be marked as such upstream.
-+                "test-wasi"
-               ]
-               ++ lib.optionals (stdenv.buildPlatform.isDarwin && stdenv.buildPlatform.isx86_64) [
-                 # These tests fail on x86_64-darwin (even without sandbox).
-@@ -435,10 +438,13 @@ let
-                 "test-fs-readv"
-                 "test-fs-readv-sync"
-                 "test-vm-memleak"
-+
-+                # Those are annoyingly flaky, but not enough to be marked as such upstream.
-+                "test-tick-processor-arguments"
-+                "test-set-raw-mode-reset-signal"
-               ]
--              ++ lib.optional (
--                stdenv.buildPlatform.isDarwin && stdenv.buildPlatform.isx86_64 && majorVersion == "20"
--              ) "test-tick-processor-arguments" # flaky
-+              # Those are annoyingly flaky, but not enough to be marked as such upstream.
-+              ++ lib.optional (majorVersion == "22") "test-child-process-stdout-flush-exit"
-             )
-           }"
-         ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 416632`
+Commit: `7730cfe7b1cc95ef73d146e93adf14f2d28b13e4`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 16 packages built:
+
+- snakemake (python312Packages.snakemake)
+- python312Packages.snakemake-storage-plugin-s3
+- python312Packages.snakemake-storage-plugin-s3.dist
+- python312Packages.snakemake-storage-plugin-xrootd
+- python312Packages.snakemake-storage-plugin-xrootd.dist
+- snakemake.dist (python312Packages.snakemake.dist)
+- python312Packages.yte
+- python312Packages.yte.dist
+- python313Packages.snakemake
+- python313Packages.snakemake-storage-plugin-s3
+- python313Packages.snakemake-storage-plugin-s3.dist
+- python313Packages.snakemake-storage-plugin-xrootd
+- python313Packages.snakemake-storage-plugin-xrootd.dist
+- python313Packages.snakemake.dist
+- python313Packages.yte
+- python313Packages.yte.dist

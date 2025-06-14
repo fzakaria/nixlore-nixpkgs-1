@@ -1,51 +1,102 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.e2b[-core-interpreter]: init at 1.5.1
-Date: Sat, 14 Jun 2025 19:07:58 +0000
-Message-ID: <416767@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.e2b: init at 1.5.1
+Date: Sat, 14 Jun 2025 19:07:59 +0000
+Message-ID: <416767.patch.607679339531@nixpkgs.nixlore.dev>
+In-Reply-To: <416767@nixpkgs.nixlore.dev>
+References: <416767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416767
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416767/commits/6076793395312e8e8f8b6018a9bfac52a9ffd4a4
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- **python3Packages.e2b: init at 1.5.1**
-- **python3Packages.e2b-core-interpreter: init**
-
-Closes #391645
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ .../python-modules/e2b/default.nix            | 63 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 65 insertions(+)
+ create mode 100644 pkgs/development/python-modules/e2b/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/416767
-base-commit: 2365292db4959fe97a808b77beb8b9c0459944de
+diff --git a/pkgs/development/python-modules/e2b/default.nix b/pkgs/development/python-modules/e2b/default.nix
+new file mode 100644
+index 000000000000..b69af4f5ca00
+--- /dev/null
++++ b/pkgs/development/python-modules/e2b/default.nix
+@@ -0,0 +1,63 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++
++  # build-system
++  poetry-core,
++
++  # dependencies
++  attrs,
++  httpcore,
++  httpx,
++  packaging,
++  protobuf,
++  python-dateutil,
++  typing-extensions,
++}:
++
++buildPythonPackage rec {
++  pname = "e2b";
++  version = "1.5.1";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "e2b-dev";
++    repo = "E2B";
++    tag = "@e2b/python-sdk@${version}";
++    hash = "sha256-6THRc4rv/mzOWbsN1FpUu56kjvHvVBssK2glNoGdSzI=";
++  };
++
++  sourceRoot = "${src.name}/packages/python-sdk";
++
++  build-system = [
++    poetry-core
++  ];
++
++  pythonRelaxDeps = [
++    "protobuf"
++  ];
++
++  dependencies = [
++    attrs
++    httpcore
++    httpx
++    packaging
++    protobuf
++    python-dateutil
++    typing-extensions
++  ];
++
++  pythonImportsCheck = [ "e2b" ];
++
++  # Tests require an API key
++  # e2b.exceptions.AuthenticationException: API key is required, please visit the Team tab at https://e2b.dev/dashboard to get your API key.
++  doCheck = false;
++
++  meta = {
++    description = "E2B SDK that give agents cloud environments";
++    homepage = "https://github.com/e2b-dev/E2B/blob/main/packages/python-sdk";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ GaetanLepage ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 9989d94c6afa..62f3e05007a0 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4379,6 +4379,8 @@ self: super: with self; {
+ 
+   dynd = callPackage ../development/python-modules/dynd { };
+ 
++  e2b = callPackage ../development/python-modules/e2b { };
++
+   e3-core = callPackage ../development/python-modules/e3-core { };
+ 
+   e3-testsuite = callPackage ../development/python-modules/e3-testsuite { };

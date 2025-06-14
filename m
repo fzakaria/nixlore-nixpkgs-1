@@ -1,49 +1,17 @@
-From: "aldenparker" <aldenparker@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nushellPlugins.desktop-notifications: init at 1.2.11
-Date: Sat, 14 Jun 2025 04:17:43 +0000
-Message-ID: <416331.c2972240873@nixpkgs.nixlore.dev>
-In-Reply-To: <416331@nixpkgs.nixlore.dev>
-References: <416331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] cromite: drop
+Date: Sat, 14 Jun 2025 04:21:05 +0000
+Message-ID: <416353.r2927180264@nixpkgs.nixlore.dev>
+In-Reply-To: <416353@nixpkgs.nixlore.dev>
+References: <416353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416331#issuecomment-2972240873
-X-GitHub-Login: aldenparker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416353#pullrequestreview-2927180264
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 416331`
-
-Logs: https://github.com/aldenparker/nixpkgs-review-gha/actions/runs/15648254960
-
----
-### `x86_64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- nushellPlugins.desktop-notifications
-
----
-### `aarch64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- nushellPlugins.desktop-notifications
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- nushellPlugins.desktop-notifications
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- nushellPlugins.desktop-notifications
+Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>

@@ -1,8 +1,8 @@
 From: "allumik" <allumik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Revert --set to --prefix to enable custom R and Python locations
-Date: Sat, 14 Jun 2025 12:09:06 +0000
-Message-ID: <416670.reopened.1749902946@nixpkgs.nixlore.dev>
+Date: Sat, 14 Jun 2025 12:09:17 +0000
+Message-ID: <416670.closed.1749902957@nixpkgs.nixlore.dev>
 In-Reply-To: <416670@nixpkgs.nixlore.dev>
 References: <416670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed without merging.

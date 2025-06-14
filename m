@@ -1,22 +1,36 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] undmg-hdiutil: init
-Date: Sat, 14 Jun 2025 16:48:37 +0000
-Message-ID: <416666.rc2147023691@nixpkgs.nixlore.dev>
-In-Reply-To: <416666.rc2146978506@nixpkgs.nixlore.dev>
-References: <416666@nixpkgs.nixlore.dev> <416666.rc2146978506@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] workflows/labels: fix approval label with maintainers
+Date: Sat, 14 Jun 2025 16:48:53 +0000
+Message-ID: <416739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416666#discussion_r2147023691
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416739
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/lm/lmstudio/darwin.nix b/pkgs/by-name/lm/lmstudio/darwin.nix
-> @@ -30,24 +29,5 @@ stdenv.mkDerivation {
->    # LM Studio ships Scripts inside the App Bundle, which may be messed up by standard fixups
->    dontFixup = true;
->  
-> -  # undmg doesn't support APFS and 7zz does break the xattr. Took that approach from https://github.com/NixOS/nixpkgs/blob/a3c6ed7ad2649c1a55ffd94f7747e3176053b833/pkgs/by-name/in/insomnia/package.nix#L52
+This currently fails with:
 
-They both create FODs so I think the point is still valid.
+```
+Method Set.prototype.has called on incompatible receiver undefined
+```
+
+Seems like my syntax test previously only hit the case without maintainers, in which case it doesn't throw :/.
+
+The reason why this fails is explained here: https://stackoverflow.com/a/51849963
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/416739
+base-commit: aacfc645dc2aa94f3ad60a3dcd5415024b280374

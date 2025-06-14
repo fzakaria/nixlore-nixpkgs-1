@@ -1,159 +1,46 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python312Packages.fireworks-ai: 0.15.13 -> 0.17.16
-Date: Sat, 14 Jun 2025 18:50:02 +0000
-Message-ID: <416762.patch.c9be4e509ea3@nixpkgs.nixlore.dev>
-In-Reply-To: <416762@nixpkgs.nixlore.dev>
-References: <416762@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.google-cloud-kms: 3.4.1 -> 3.5.1
+Date: Sat, 14 Jun 2025 18:50:46 +0000
+Message-ID: <416763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416762/commits/c9be4e509ea3e8a0614443a559ce4ad5f28c4be3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416763
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/fireworks-ai/default.nix   | 102 ++++++++++++++++--
- 1 file changed, 91 insertions(+), 11 deletions(-)
+## Things done
 
-diff --git a/pkgs/development/python-modules/fireworks-ai/default.nix b/pkgs/development/python-modules/fireworks-ai/default.nix
-index acdbd3815c56..7006fbfddf3f 100644
---- a/pkgs/development/python-modules/fireworks-ai/default.nix
-+++ b/pkgs/development/python-modules/fireworks-ai/default.nix
-@@ -4,15 +4,26 @@
-   fetchPypi,
- 
-   # build-system
--  setuptools,
--  versioneer,
-+  pdm-backend,
-+
-+  # local dependencies
-+  black,
-+  mypy,
- 
-   # dependencies
--  httpx,
--  httpx-ws,
-+  grpcio,
-+  grpclib,
-   httpx-sse,
--  pydantic,
-+  httpx-ws,
-+  httpx,
-+  mmh3,
-+  openai,
-   pillow,
-+  protobuf,
-+  pydantic,
-+  python-dateutil,
-+  rich,
-+  typing-extensions,
- 
-   # optional dependencies
-   fastapi,
-@@ -25,29 +36,98 @@
-   tqdm,
- }:
- 
-+let
-+  asyncstdlib-fw = buildPythonPackage rec {
-+    pname = "asyncstdlib_fw";
-+    version = "3.13.2";
-+    pyproject = true;
-+
-+    src = fetchPypi {
-+      inherit pname version;
-+      hash = "sha256-Ua0JTCBMWTbDBA84wy/W1UmzkcmA8h8foJW2X7aAah8=";
-+    };
-+
-+    build-system = [
-+      pdm-backend
-+    ];
-+
-+    dependencies = [
-+      black
-+      mypy
-+    ];
-+
-+    pythonImportsCheck = [
-+      "asyncstdlib"
-+    ];
-+  };
-+
-+  betterproto-fw = buildPythonPackage rec {
-+    pname = "betterproto_fw";
-+    version = "2.0.3";
-+    pyproject = true;
-+
-+    src = fetchPypi {
-+      inherit version pname;
-+      hash = "sha256-ut5GchUiTygHhC2hj+gSWKCoVnZrrV8KIKFHTFzba5M=";
-+    };
-+
-+    build-system = [
-+      pdm-backend
-+    ];
-+
-+    dependencies = [
-+      grpclib
-+      python-dateutil
-+      typing-extensions
-+    ];
-+
-+    pythonImportsCheck = [
-+      "betterproto"
-+    ];
-+
-+  };
-+in
- buildPythonPackage rec {
-   pname = "fireworks-ai";
--  version = "0.15.13";
-+  version = "0.17.16";
-   pyproject = true;
- 
-   # no source available
-   src = fetchPypi {
-     pname = "fireworks_ai";
-     inherit version;
--    hash = "sha256-ZZSF4R1HOYpNmKnL2OPWoUwdSJJ2j2e3+hzW0QH55io=";
-+    hash = "sha256-WblcAaYjnzwPS4n5rixNHbHLNGTE3bTPXvQ9lYZ1f9A=";
-   };
- 
-   build-system = [
--    setuptools
--    versioneer
-+    pdm-backend
-+  ];
-+
-+  pythonRelaxDeps = [
-+    "protobuf"
-   ];
- 
-   dependencies = [
-+    asyncstdlib-fw
-+    betterproto-fw
-+    grpcio
-+    grpclib
-+    httpx
-     httpx
--    httpx-ws
-     httpx-sse
--    pydantic
-+    httpx-sse
-+    httpx-ws
-+    httpx-ws
-+    mmh3
-+    openai
-+    pillow
-     pillow
-+    protobuf
-+    pydantic
-+    pydantic
-+    python-dateutil
-+    rich
-+    typing-extensions
-   ];
- 
-   optional-dependencies = {
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/416763
+base-commit: 2365292db4959fe97a808b77beb8b9c0459944de

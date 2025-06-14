@@ -1,21 +1,19 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "XYenon" <XYenon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/dwm-status: use structured RFC42 style settings
-Date: Sat, 14 Jun 2025 05:21:06 +0000
-Message-ID: <416212.r2927197439@nixpkgs.nixlore.dev>
-In-Reply-To: <416212@nixpkgs.nixlore.dev>
-References: <416212@nixpkgs.nixlore.dev>
+Subject: Re: Backporting strategy for yazi plugins?
+Date: Sat, 14 Jun 2025 06:02:13 +0000
+Message-ID: <416356.c2972313798@nixpkgs.nixlore.dev>
+In-Reply-To: <416356@nixpkgs.nixlore.dev>
+References: <416356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416212#pullrequestreview-2927197439
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/416356#issuecomment-2972313798
+X-GitHub-Login: XYenon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> How do you find out whether a version included breaking changes? For example [e6d4a7a](https://github.com/NixOS/nixpkgs/commit/e6d4a7a0520736b2ef879aadc4e7cf24630bce40) - that did backport yazi with an upgrade of the minor version (`25.4.8 -> 25.5.28`). Most notably the changelog for `25.5.28` lists breaking changes, although this seems to be a patch release 👀 ?
+> 
+> On one hand we want patch releases to be backported, right? But if they break stuff in their patch releases, I feel uneasy about this.
 
-Thanks a lot for working on this!
-
-This was on my TODO list but I'm glad you took the initiative :)
-
-Nit: as this is a big refactor of this module, what about cleaning up the legacy `###### interface` and `###### implementation` comments and making the spacing tighter like how it's done for other modules?
+Yazi does not follow semver, the version number only represents the release date. Breaking changes can be found in the release notes.

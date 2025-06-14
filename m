@@ -1,15 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "Kupac" <Kupac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.05] arrayUtilities: init
-Date: Sat, 14 Jun 2025 21:23:35 +0000
-Message-ID: <416144.merged.1749936215@nixpkgs.nixlore.dev>
-In-Reply-To: <416144@nixpkgs.nixlore.dev>
-References: <416144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] R: 4.5.0 -> 4.5.1
+Date: Sat, 14 Jun 2025 21:30:55 +0000
+Message-ID: <416543.closed.1749936655@nixpkgs.nixlore.dev>
+In-Reply-To: <416543@nixpkgs.nixlore.dev>
+References: <416543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416144
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416543
+X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as df220d62fa656d2070c49ee318e35c74ae380fcd.
+Closed without merging.

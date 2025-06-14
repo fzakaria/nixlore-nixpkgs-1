@@ -1,48 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rattler-build: 0.42.1 -> 0.43.1
-Date: Sat, 14 Jun 2025 17:33:25 +0000
-Message-ID: <416734.c2972898979@nixpkgs.nixlore.dev>
-In-Reply-To: <416734@nixpkgs.nixlore.dev>
-References: <416734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.findimports: 2.5.2 -> 2.6.0
+Date: Sat, 14 Jun 2025 17:33:29 +0000
+Message-ID: <416614.merged.1749922409@nixpkgs.nixlore.dev>
+In-Reply-To: <416614@nixpkgs.nixlore.dev>
+References: <416614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416734#issuecomment-2972898979
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416614
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 416734`
-Commit: `233ab0b067a8b2419fc7ffca829668adf569e565`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- rattler-build
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- rattler-build
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- rattler-build
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- rattler-build
+Merged into master as 19c4cf3a4a41304eef45708fc490ca2c4501a0e5.

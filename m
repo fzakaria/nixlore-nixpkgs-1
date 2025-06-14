@@ -1,24 +1,23 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] distrho-ports: allow overriding which plugins to build
-Date: Sat, 14 Jun 2025 16:34:06 +0000
-Message-ID: <416553.rc2147020389@nixpkgs.nixlore.dev>
-In-Reply-To: <416553.patch.215873371de6@nixpkgs.nixlore.dev>
-References: <416553@nixpkgs.nixlore.dev> <416553.patch.215873371de6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/README.md: require to specify the purpose of the patch
+Date: Sat, 14 Jun 2025 16:34:31 +0000
+Message-ID: <416157.rc2147020667@nixpkgs.nixlore.dev>
+In-Reply-To: <416157.rc2147013100@nixpkgs.nixlore.dev>
+References: <416157@nixpkgs.nixlore.dev> <416157.rc2147013100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416553#discussion_r2147020389
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416157#discussion_r2147020667
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/di/distrho-ports/package.nix b/pkgs/by-name/di/distrho-ports/package.nix
-> @@ -59,6 +62,10 @@ stdenv.mkDerivation {
->      done
->    '';
+> diff --git a/pkgs/README.md b/pkgs/README.md
+> @@ -521,6 +521,9 @@ When using the `patches` parameter to `mkDerivation`, make sure the patch name c
+>  >
+>  > See [Versioning](#versioning) for details on package versioning.
 >  
-> +  mesonFlags =
-> +    lib.optional (plugins != [ ])
-> +      "-Dplugins=[${lib.concatMapStringsSep "," (x: "\"${x}\"") plugins}]";
+> +No matter which method you take to include the patch, you _must_ state the purpose of the patch clearly, either by adding a comment above it, or by setting the filename of the patch.
+> +A good explanation _should_ state what the fix addresses and, if not self-explanatory, how it resolves the issue. For example, "fix gcc14 build by adding missing includes".
 
-This might be easier to read if you used `lib.mesonOption` instead.
+@MattSturgeon WDYT?

@@ -1,21 +1,22 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Backporting strategy for yazi plugins?
-Date: Sat, 14 Jun 2025 07:35:47 +0000
-Message-ID: <416356.c2972432593@nixpkgs.nixlore.dev>
-In-Reply-To: <416356@nixpkgs.nixlore.dev>
-References: <416356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] net-tools: rename from nettools
+Date: Sat, 14 Jun 2025 07:37:56 +0000
+Message-ID: <416056.rc2146688816@nixpkgs.nixlore.dev>
+In-Reply-To: <416056.rc2146684145@nixpkgs.nixlore.dev>
+References: <416056@nixpkgs.nixlore.dev> <416056.rc2146684145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/416356#issuecomment-2972432593
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416056#discussion_r2146688816
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Yazi does not follow semver, the version number only represents the release date
+> diff --git a/pkgs/development/libraries/gnutls/default.nix b/pkgs/development/libraries/gnutls/default.nix
+> @@ -163,7 +163,7 @@ stdenv.mkDerivation rec {
+>      ]
+>      ++ lib.optionals doCheck [
+>        which
+> -      nettools
 
-ah, TIL!
-
-Well ... then we have to decide whether to backport nothing or everything. And if we opt for "nothing", we have to decide whether to revert changes that were made after the branchoff of the stable channel, right? 😆 
-
-I would opt for "backport everything" because there's no reason for gatekeeping users for half a year.
+Ideally we can remove the package if it's broken, so I don't have to worry about cabal2nix backward/future-compatibility.

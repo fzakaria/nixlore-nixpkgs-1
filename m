@@ -1,44 +1,20 @@
-From: "Flakebi" <flakebi@t-online.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] salt: 3007.1 -> 3007.4
-Date: Sat, 14 Jun 2025 13:00:27 +0000
-Message-ID: <416682.patch.0c2e76d41da3@nixpkgs.nixlore.dev>
-In-Reply-To: <416682@nixpkgs.nixlore.dev>
-References: <416682@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] salt: 3007.1 -> 3007.4
+Date: Sat, 14 Jun 2025 13:00:48 +0000
+Message-ID: <416683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416682/commits/0c2e76d41da3893c4d89a4441d3665fc20e42c1e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416683
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/saltstack/salt/blob/3007.x/doc/topics/releases/3007.2.md
-And https://docs.saltproject.io/en/latest/topics/releases/3007.3.html
-And https://docs.saltproject.io/en/latest/topics/releases/3007.4.html
+Bot-based backport to `release-25.05`, triggered by a label in #407489.
 
-The last one (3007.4) fixes quite a few CVEs.
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-(cherry picked from commit 7c5a0fbf29bad8fc9449ae405243e6ae9c016bed)
 ---
- pkgs/by-name/sa/salt/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/sa/salt/package.nix b/pkgs/by-name/sa/salt/package.nix
-index 7bf4fa6866df..a8846173a5ef 100644
---- a/pkgs/by-name/sa/salt/package.nix
-+++ b/pkgs/by-name/sa/salt/package.nix
-@@ -12,12 +12,12 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "salt";
--  version = "3007.1";
-+  version = "3007.4";
-   format = "setuptools";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-uTOsTLPksRGLRtraVcnMa9xvD5S0ySh3rsRLJcaijJo=";
-+    hash = "sha256-T7e2RVlJaGUX3IlafFpC2SLgD9riXalUn3N+LiEB9K8=";
-   };
- 
-   patches = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/416683
+base-commit: 5af53022cf7bb96a31cfb042a50e6800c5c91085

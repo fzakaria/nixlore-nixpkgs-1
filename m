@@ -1,43 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] discordo: 0-unstable-2025-06-03 -> 0-unstable-2025-06-12
-Date: Sat, 14 Jun 2025 12:25:13 +0000
-Message-ID: <416673.patch.4241718c67bb@nixpkgs.nixlore.dev>
-In-Reply-To: <416673@nixpkgs.nixlore.dev>
-References: <416673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] mailutils: 3.18 -> 3.19, clean up
+Date: Sat, 14 Jun 2025 12:26:30 +0000
+Message-ID: <416667.rc2146923796@nixpkgs.nixlore.dev>
+In-Reply-To: <416667.patch.90da89f94f83@nixpkgs.nixlore.dev>
+References: <416667@nixpkgs.nixlore.dev> <416667.patch.90da89f94f83@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416673/commits/4241718c67bb4b37bde735f928eae8b9ba72d452
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416667#discussion_r2146923796
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/discordo/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/by-name/ma/mailutils/package.nix b/pkgs/by-name/ma/mailutils/package.nix
+> @@ -108,23 +112,10 @@ stdenv.mkDerivation rec {
+> [...]
+> -    sed -i '/AT_TESTED/d' libmu_scm/tests/testsuite.at
+> -    # Provide libraries for mhn.
+> -    export LD_LIBRARY_PATH=$(pwd)/lib/.libs
+> -  '';
+>  
+> -  postCheck = ''
+> -    unset LD_LIBRARY_PATH
+> -  '';
 
-diff --git a/pkgs/applications/networking/discordo/default.nix b/pkgs/applications/networking/discordo/default.nix
-index fe86c17638ca..80b35ac186fc 100644
---- a/pkgs/applications/networking/discordo/default.nix
-+++ b/pkgs/applications/networking/discordo/default.nix
-@@ -10,16 +10,16 @@
- 
- buildGoModule rec {
-   pname = "discordo";
--  version = "0-unstable-2025-06-03";
-+  version = "0-unstable-2025-06-12";
- 
-   src = fetchFromGitHub {
-     owner = "ayn2op";
-     repo = pname;
--    rev = "23be8cd23591d3076712dd6c7c0b9e20571e1545";
--    hash = "sha256-hbgCxu48c+glnLN8jEAzFrOwxYxAdap3TaqKKtYtzqE=";
-+    rev = "ea5abfdcd67298086a6eb8fc84b7b622b6ab3496";
-+    hash = "sha256-Srm1nEiY4DiZB2Ogj1jzvB+9pmJRcBYLvlikANa7FHM=";
-   };
- 
--  vendorHash = "sha256-Kx0dI53ordvsSY0GCp6H+1XiSBAHXLbcg0tQJVa86uw=";
-+  vendorHash = "sha256-4iBMRcnOWCGz6QkYY7mmgKFw6c5LR25sZaRVm7wreOM=";
- 
-   env.CGO_ENABLED = 0;
- 
+You've verified that whatever problems required these to be added have been solved?  Could you explain a bit in the relevant commit message?

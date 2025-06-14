@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: lolcat: `Source locally installed gems is ignoring because it is missing extensions`
-Date: Sat, 14 Jun 2025 00:21:31 +0000
-Message-ID: <400243.closed.1749860491@nixpkgs.nixlore.dev>
-In-Reply-To: <400243@nixpkgs.nixlore.dev>
-References: <400243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] services: thinkfan: run with realtime priority
+Date: Sat, 14 Jun 2025 04:49:07 +0000
+Message-ID: <400282.c2972259206@nixpkgs.nixlore.dev>
+In-Reply-To: <400282@nixpkgs.nixlore.dev>
+References: <400282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/400243
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400282#issuecomment-2972259206
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2423

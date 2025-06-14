@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coqPackages.coq-elpi: 2.5.0 -> 2.5.2
-Date: Fri, 13 Jun 2025 08:17:49 +0000
-Message-ID: <406451.c2969498988@nixpkgs.nixlore.dev>
-In-Reply-To: <406451@nixpkgs.nixlore.dev>
-References: <406451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pbs-installer: 2025.03.17 -> 2025.06.10
+Date: Sat, 14 Jun 2025 04:33:53 +0000
+Message-ID: <406382.c2972249686@nixpkgs.nixlore.dev>
+In-Reply-To: <406382@nixpkgs.nixlore.dev>
+References: <406382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406451#issuecomment-2969498988
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406382#issuecomment-2972249686
+X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #416378
+@NixOS/nixpkgs-merge-bot merge

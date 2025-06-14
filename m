@@ -1,19 +1,27 @@
-From: "Majiir" <Majiir@users.noreply.github.com>
+From: "alexfmpe" <alexfmpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/pam: add zfs.mountRecursively option
-Date: Sat, 14 Jun 2025 21:38:16 +0000
-Message-ID: <414197.r2928856979@nixpkgs.nixlore.dev>
-In-Reply-To: <414197@nixpkgs.nixlore.dev>
-References: <414197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] autenticacao-gov-pt-bin: init at 13.3.3
+Date: Sat, 14 Jun 2025 23:04:56 +0000
+Message-ID: <414318.rc2147371837@nixpkgs.nixlore.dev>
+In-Reply-To: <414318.patch.b116a64056a1@nixpkgs.nixlore.dev>
+References: <414318@nixpkgs.nixlore.dev> <414318.patch.b116a64056a1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414197#pullrequestreview-2928856979
-X-GitHub-Login: Majiir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414318#discussion_r2147371837
+X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/au/autenticacao-gov-pt-bin/package.nix b/pkgs/by-name/au/autenticacao-gov-pt-bin/package.nix
+> @@ -0,0 +1,148 @@
+> [...]
+> +    copyDesktopItems
+> +    autoPatchelfHook
+> +    flatpak
+> +    ostree
+> +    patchelf
+> +    qt5.wrapQtAppsHook
+> +    makeWrapper
+> +  ];
 
-@chopper2000uk Yep, tagging any maintainers is the right process. Thanks for the PR!
-
-Reviewed-by: Majiir <Majiir@users.noreply.github.com>
+I'd sort these for readability

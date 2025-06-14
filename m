@@ -1,15 +1,27 @@
-From: "jnsgruk" <jnsgruk@users.noreply.github.com>
+From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] snapcraft: 8.9.2 -> 8.9.4
-Date: Sat, 14 Jun 2025 15:30:12 +0000
-Message-ID: <416454.c2972833850@nixpkgs.nixlore.dev>
-In-Reply-To: <416454@nixpkgs.nixlore.dev>
-References: <416454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/pangolin: init
+Date: Sat, 14 Jun 2025 15:47:25 +0000
+Message-ID: <416148.rc2147007095@nixpkgs.nixlore.dev>
+In-Reply-To: <416148.rc2142884093@nixpkgs.nixlore.dev>
+References: <416148@nixpkgs.nixlore.dev> <416148.rc2142884093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416454#issuecomment-2972833850
-X-GitHub-Login: jnsgruk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416148#discussion_r2147007095
+X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, can't see which actual tests failed here. Will wait for the Hydra builders and hopefully the logs will point me where to look!
+> diff --git a/nixos/modules/services/networking/pangolin.nix b/nixos/modules/services/networking/pangolin.nix
+> @@ -0,0 +1,362 @@
+> [...]
+> +      # make sure traefik places plugins in local dir instead of /
+> +      traefik.serviceConfig.WorkingDirectory = "${cfg.dataDir}/config/traefik";
+> +    };
+> +
+> +    systemd.tmpfiles.rules = [
+> +      "d '${cfg.dataDir}' 0755 pangolin fossorial - - "
+> +      "d '${cfg.dataDir}/config' 0755 pangolin fossorial - -"
+> +      "d '${cfg.dataDir}/config/letsencrypt' 0755 traefik traefik - - "
+
+made permissions 0700

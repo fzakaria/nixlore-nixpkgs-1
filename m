@@ -1,43 +1,27 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_3/3]_glib:_2.84.2_=E2=86=92_2.84.3?=
-Date: Sat, 14 Jun 2025 00:23:34 +0000
-Message-ID: <416565.patch.b13a09226c72@nixpkgs.nixlore.dev>
-In-Reply-To: <416565@nixpkgs.nixlore.dev>
-References: <416565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] firefly-iii: 6.2.16 -> 6.2.17
+Date: Sat, 14 Jun 2025 00:28:53 +0000
+Message-ID: <416564.c2972030875@nixpkgs.nixlore.dev>
+In-Reply-To: <416564@nixpkgs.nixlore.dev>
+References: <416564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416565/commits/b13a09226c72d9910721c76a94a452c42a092b3c
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416564#issuecomment-2972030875
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/glib/-/compare/2.84.2...2.84.3
+## `nixpkgs-review` result
 
-Changelog-Reviewed-By: Jan Tojnar <jtojnar@gmail.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 416564`
+Commit: `6ead25063d083946e83446304fe604116192bc21`
+
 ---
- pkgs/by-name/gl/glib/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/gl/glib/package.nix b/pkgs/by-name/gl/glib/package.nix
-index 233aa038d297..45e1b27165ae 100644
---- a/pkgs/by-name/gl/glib/package.nix
-+++ b/pkgs/by-name/gl/glib/package.nix
-@@ -74,7 +74,7 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "glib";
--  version = "2.84.2";
-+  version = "2.84.3";
- 
-   outputs = [
-     "bin"
-@@ -87,7 +87,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/glib/${lib.versions.majorMinor finalAttrs.version}/glib-${finalAttrs.version}.tar.xz";
--    hash = "sha256-iOlg3ZNwV0B9YfyztFqGBwSyWSPDeuJHi4Xy7LWkAh8=";
-+    hash = "sha256-qk+HwyJb9XyoXzIIiPdISQGheTTKNwI8O9hDWnLbhj4=";
-   };
- 
-   patches =
+  :white_check_mark: 1 package built:
+
+- firefly-iii

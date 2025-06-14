@@ -1,25 +1,19 @@
-From: "panicgh" <panicgh@users.noreply.github.com>
+From: "dwt" <dwt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] opentelemetry-cpp: version update and extra configurability
-Date: Fri, 13 Jun 2025 18:17:23 +0000
-Message-ID: <390485.rc2145757764@nixpkgs.nixlore.dev>
-In-Reply-To: <390485.patch.58f9fdb6925d@nixpkgs.nixlore.dev>
-References: <390485@nixpkgs.nixlore.dev> <390485.patch.58f9fdb6925d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] poco: add checkPhase
+Date: Sat, 14 Jun 2025 15:00:53 +0000
+Message-ID: <390150.c2972816991@nixpkgs.nixlore.dev>
+In-Reply-To: <390150@nixpkgs.nixlore.dev>
+References: <390150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390485#discussion_r2145757764
-X-GitHub-Login: panicgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390150#issuecomment-2972816991
+X-GitHub-Login: dwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/opentelemetry-cpp/package.nix b/pkgs/by-name/op/opentelemetry-cpp/package.nix
-> @@ -48,9 +47,7 @@ stdenv.mkDerivation (finalAttrs: {
->      nlohmann_json
->    ];
->  
-> -  propagatedBuildInputs =
-> -    [ abseil-cpp ]
-> -    ++ lib.optionals enableGrpc [
-> +  propagatedBuildInputs = lib.optionals enableGrpc [
+> See https://logs.ofborg.org/?key=nixos/nixpkgs.390150&attempt_id=d742aead-8f58-4db2-a197-83fa1f165c20
 
-There is a nixfmt error (which I introduced via a previous suggestion). Otherwise it looks good to me.
+That is quite strange, I cannot reproduce this. :-( @drupol can you? Or do you have an idea how I could?
+
+I could disable the tests that failed only on ofborg, is that the recommended way in nixpkgs? I would love some guidance here.

@@ -1,18 +1,19 @@
-From: "Daru-san" <Daru-san@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hmcl: add multiple JDK support
-Date: Sat, 14 Jun 2025 20:24:09 +0000
-Message-ID: <416717.r2928766602@nixpkgs.nixlore.dev>
-In-Reply-To: <416717@nixpkgs.nixlore.dev>
-References: <416717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-25.05] nodejs_24: 24.1.0 -> 24.2.0
+Date: Sat, 14 Jun 2025 20:26:49 +0000
+Message-ID: <416714.r2928770805@nixpkgs.nixlore.dev>
+In-Reply-To: <416714@nixpkgs.nixlore.dev>
+References: <416714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416717#pullrequestreview-2928766602
-X-GitHub-Login: Daru-san
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416714#pullrequestreview-2928770805
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Thanks, I'll test the changes a bit later.
-Could you remove `#c6c02e` and `#85f629`, the two extra commits, by rebasing?
+ofborg builds successfully on x64 Linux
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

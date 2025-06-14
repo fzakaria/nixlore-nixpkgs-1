@@ -1,42 +1,19 @@
-From: "Eman Resu" <78693624+quatquatt@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] [Backport release-25.05] gleam: 1.10.0 -> 1.11.1
-Date: Sat, 14 Jun 2025 19:35:25 +0000
-Message-ID: <416779.patch.654232c4ccb1@nixpkgs.nixlore.dev>
-In-Reply-To: <416779@nixpkgs.nixlore.dev>
-References: <416779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghostfolio: 2.165.0 -> 2.170.0
+Date: Sat, 14 Jun 2025 19:35:32 +0000
+Message-ID: <416722.r2928717882@nixpkgs.nixlore.dev>
+In-Reply-To: <416722@nixpkgs.nixlore.dev>
+References: <416722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416779/commits/654232c4ccb134ab46f0bc48532088ab99dff3e2
-X-GitHub-Login: llakala
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416722#pullrequestreview-2928717882
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gl/gleam/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/gl/gleam/package.nix b/pkgs/by-name/gl/gleam/package.nix
-index ba739669ea84..3a5c11c5d686 100644
---- a/pkgs/by-name/gl/gleam/package.nix
-+++ b/pkgs/by-name/gl/gleam/package.nix
-@@ -15,16 +15,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "gleam";
--  version = "1.10.0";
-+  version = "1.11.1";
- 
-   src = fetchFromGitHub {
-     owner = "gleam-lang";
-     repo = "gleam";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-0qK9dWkKnoXbIIBMN3p5noPEke/bgC8Bjtmf6lwtyr4=";
-+    hash = "sha256-ZNDN9MRA9D+5xdVp3Lxt76bLzHRK7304O6WVPrlUq2U=";
-   };
- 
--  cargoHash = "sha256-EoRu8p6cUe1li54nVUkf+3qywIsDXh4ptIVLluJ3eFs=";
-+  cargoHash = "sha256-TJqylGjXdkunE5mHkpFnvv3SENBFwtQehV0q2k3hNMY=";
- 
-   nativeBuildInputs = [
-     git
+diff LGTM
+
+Reviewed-by: Moraxyc <Moraxyc@users.noreply.github.com>

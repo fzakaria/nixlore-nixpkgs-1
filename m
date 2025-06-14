@@ -1,15 +1,15 @@
-From: "vamsi-shell353" <vamsi-shell353@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Dwservice agent
-Date: Mon, 02 Jun 2025 19:00:11 +0000
-Message-ID: <321934.c2932066995@nixpkgs.nixlore.dev>
-In-Reply-To: <321934@nixpkgs.nixlore.dev>
-References: <321934@nixpkgs.nixlore.dev>
+Subject: Re: Cannot emulate appimages via binfmt
+Date: Sat, 14 Jun 2025 09:02:56 +0000
+Message-ID: <321654.c2972506901@nixpkgs.nixlore.dev>
+In-Reply-To: <321654@nixpkgs.nixlore.dev>
+References: <321654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321934#issuecomment-2932066995
-X-GitHub-Login: vamsi-shell353
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321654#issuecomment-2972506901
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-can you have any idea of preventing black screen and able to hear audio and hide dw service app while sharing the screen
+Why close this?

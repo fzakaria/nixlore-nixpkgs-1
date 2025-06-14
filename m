@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bpftrace: 0.23.4 -> 0.23.5
-Date: Sat, 14 Jun 2025 07:03:49 +0000
-Message-ID: <416104.c2972382176@nixpkgs.nixlore.dev>
-In-Reply-To: <416104@nixpkgs.nixlore.dev>
-References: <416104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] whois: 5.6.1 -> 5.6.2
+Date: Sat, 14 Jun 2025 07:19:50 +0000
+Message-ID: <416493.merged.1749885590@nixpkgs.nixlore.dev>
+In-Reply-To: <416493@nixpkgs.nixlore.dev>
+References: <416493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416104#issuecomment-2972382176
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416493
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Merged into release-25.05 as 7f4e53e01981c5aa2ead1115206ada0aebe3bc17.

@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencloud: 2.3.0 -> 3.0.0
-Date: Sat, 14 Jun 2025 21:23:28 +0000
-Message-ID: <416799.c2973243447@nixpkgs.nixlore.dev>
-In-Reply-To: <416799@nixpkgs.nixlore.dev>
-References: <416799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] ci/pinned: update
+Date: Sat, 14 Jun 2025 21:24:10 +0000
+Message-ID: <416802.r2928852995@nixpkgs.nixlore.dev>
+In-Reply-To: <416802@nixpkgs.nixlore.dev>
+References: <416802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416799#issuecomment-2973243447
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416802#pullrequestreview-2928852995
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Will push a proper update in a bit.
+Approved.
+
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>

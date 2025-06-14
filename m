@@ -1,44 +1,45 @@
 From: "Mutsuha Asada" <me@momee.mt>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] ocamlPackages.yojson: modernized derivation - Removed with lib; - Added meta.longDescription and meta.changelog
-Date: Sat, 14 Jun 2025 01:10:16 +0000
-Message-ID: <416568.patch.0fddcb8f9039@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] beluga: fix build failure by yojson v3
+Date: Sat, 14 Jun 2025 01:10:17 +0000
+Message-ID: <416568.patch.896a4b73b508@nixpkgs.nixlore.dev>
 In-Reply-To: <416568@nixpkgs.nixlore.dev>
 References: <416568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416568/commits/0fddcb8f9039d61d45bfed5b29d3ec49b8db9d63
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416568/commits/896a4b73b508c584ab786200f2677baeafbe4a46
 X-GitHub-Login: momeemt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/yojson/default.nix | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+ pkgs/by-name/be/beluga/package.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/development/ocaml-modules/yojson/default.nix b/pkgs/development/ocaml-modules/yojson/default.nix
-index 8ecf8d7e099d..38003733dfca 100644
---- a/pkgs/development/ocaml-modules/yojson/default.nix
-+++ b/pkgs/development/ocaml-modules/yojson/default.nix
-@@ -16,11 +16,18 @@ buildDunePackage rec {
+diff --git a/pkgs/by-name/be/beluga/package.nix b/pkgs/by-name/be/beluga/package.nix
+index 5b276d278aa8..3c56b5db7685 100644
+--- a/pkgs/by-name/be/beluga/package.nix
++++ b/pkgs/by-name/be/beluga/package.nix
+@@ -1,6 +1,7 @@
+ {
+   lib,
+   fetchFromGitHub,
++  fetchpatch,
+   ocamlPackages,
+ }:
  
-   propagatedBuildInputs = [ seq ];
+@@ -31,6 +32,14 @@ ocamlPackages.buildDunePackage rec {
  
--  meta = with lib; {
-+  meta = {
-     description = "Optimized parsing and printing library for the JSON format";
-+    longDescription = ''
-+      Yojson is an optimized parsing and printing library for the JSON format.
+   doCheck = true;
+ 
++  patches = [
++    (fetchpatch {
++      name = "fix-yojson-v3.patch";
++      url = "https://github.com/Beluga-lang/Beluga/commit/6255f51a1fd0c33545483500ca8a5e1592c1aeae.patch";
++      hash = "sha256-Sta8uPp2c++WBtfHmWOsu6ndbQmnvrw1KiUoNAUK/Fw=";
++    })
++  ];
 +
-+      ydump is a pretty-printing command-line program provided with the
-+      yojson package.
-+    '';
-+    changelog = "https://raw.githubusercontent.com/ocaml-community/${pname}/refs/tags/${version}/CHANGES.md";
-     homepage = "https://github.com/ocaml-community/${pname}";
--    license = licenses.bsd3;
--    maintainers = [ maintainers.vbgl ];
-+    license = lib.licenses.bsd3;
-+    maintainers = with lib.maintainers; [ vbgl ];
-     mainProgram = "ydump";
-   };
- }
+   postInstall = ''
+     mkdir -p $out/share/emacs/site-lisp/beluga/
+     cp -r tools/beluga-mode.el $out/share/emacs/site-lisp/beluga

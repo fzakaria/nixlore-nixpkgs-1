@@ -1,35 +1,17 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] glpi-agent: 1.14 -> 1.15
-Date: Sat, 14 Jun 2025 14:14:19 +0000
-Message-ID: <416698.c2972786601@nixpkgs.nixlore.dev>
+Date: Sat, 14 Jun 2025 14:16:47 +0000
+Message-ID: <416698.r2928374013@nixpkgs.nixlore.dev>
 In-Reply-To: <416698@nixpkgs.nixlore.dev>
 References: <416698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416698#issuecomment-2972786601
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416698#pullrequestreview-2928374013
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 416698`
-
-Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/15652861035
-
----
-### `x86_64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- glpi-agent
-
----
-### `aarch64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- glpi-agent
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

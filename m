@@ -1,26 +1,26 @@
 From: "mightyiam" <mightyiam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] lib.evalModules: add graph attribute
-Date: Sat, 14 Jun 2025 10:06:34 +0000
-Message-ID: <403839.rc2146806331@nixpkgs.nixlore.dev>
-In-Reply-To: <403839.rc2134565542@nixpkgs.nixlore.dev>
-References: <403839@nixpkgs.nixlore.dev> <403839.rc2134565542@nixpkgs.nixlore.dev>
+Date: Sat, 14 Jun 2025 10:08:04 +0000
+Message-ID: <403839.rc2146807126@nixpkgs.nixlore.dev>
+In-Reply-To: <403839.rc2134577952@nixpkgs.nixlore.dev>
+References: <403839@nixpkgs.nixlore.dev> <403839.rc2134577952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403839#discussion_r2146806331
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403839#discussion_r2146807126
 X-GitHub-Login: mightyiam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/module-system/module-system.chapter.md b/doc/module-system/module-system.chapter.md
-> @@ -115,3 +115,12 @@ A nominal type marker, always `"configuration"`.
->  #### `class` {#module-system-lib-evalModules-return-value-_configurationClass}
+> diff --git a/lib/modules.nix b/lib/modules.nix
+> @@ -483,44 +511,44 @@ let
+>            ) initialModules
+>          );
 >  
->  The [`class` argument](#module-system-lib-evalModules-param-class).
-> +
-> +#### `graph` {#module-system-lib-evalModules-return-value-graph}
-> +
-> +Represents all the modules that took part in the evaluation.
-> +It is a list of `ModuleGraph` where `ModuleGraph` has the following attributes:
+> -      # filterModules :: String -> { disabled, modules } -> [ Module ]
+> +      # filterModules :: (StructuredModule: bool) -> [ StructuredModule ] -> [ Module ]
+>        #
+> -      # Filters a structure as emitted by collectStructuredModules by removing all disabled
+> +      # Filters a `[ StructuredModule ]` by removing all disabled
 
-Applied
+I kind of don't want to. Perhaps unnecesarry?

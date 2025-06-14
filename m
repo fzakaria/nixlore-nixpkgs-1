@@ -1,27 +1,23 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/dwm-status: use structured RFC42 style settings
-Date: Sat, 14 Jun 2025 10:10:44 +0000
-Message-ID: <416212.rc2146807752@nixpkgs.nixlore.dev>
-In-Reply-To: <416212.rc2146440918@nixpkgs.nixlore.dev>
-References: <416212@nixpkgs.nixlore.dev> <416212.rc2146440918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.duckdb-engine: 0.15.0 -> 0.17.0
+Date: Sat, 14 Jun 2025 10:25:50 +0000
+Message-ID: <416520.rc2146812055@nixpkgs.nixlore.dev>
+In-Reply-To: <416520.rc2146289040@nixpkgs.nixlore.dev>
+References: <416520@nixpkgs.nixlore.dev> <416520.rc2146289040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416212#discussion_r2146807752
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416520#discussion_r2146812055
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/dwm-status.nix b/nixos/modules/services/misc/dwm-status.nix
-> @@ -30,27 +26,12 @@ in
-> [...]
-> -        '';
-> -      };
-> -
-> -      extraConfig = lib.mkOption {
-> -        type = lib.types.lines;
-> -        default = "";
-> +      settings = lib.mkOption {
-> +        inherit (format) type;
+> diff --git a/pkgs/development/python-modules/duckdb-engine/default.nix b/pkgs/development/python-modules/duckdb-engine/default.nix
+> @@ -76,10 +78,10 @@ buildPythonPackage rec {
+>      # user agent not available in nixpkgs
+>      "test_user_agent"
+>      "test_user_agent_with_custom_user_agent"
+> +    # Number of examples > settings.maxExamples
+> +    "test_simple_string"
 
-Not necessary, see the Starship module. Freeform submodules are only used when you need to declare some specific settings
+Ok great.

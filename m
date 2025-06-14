@@ -1,12 +1,12 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] deark: init at 1.7.0
-Date: Sat, 14 Jun 2025 15:46:44 +0000
-Message-ID: <412132.rc2147006998@nixpkgs.nixlore.dev>
+Date: Sat, 14 Jun 2025 15:47:09 +0000
+Message-ID: <412132.rc2147007058@nixpkgs.nixlore.dev>
 In-Reply-To: <412132.rc2145364298@nixpkgs.nixlore.dev>
 References: <412132@nixpkgs.nixlore.dev> <412132.rc2145364298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412132#discussion_r2147006998
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412132#discussion_r2147007058
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

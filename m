@@ -1,12 +1,12 @@
 From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/pangolin: init
-Date: Sat, 14 Jun 2025 14:15:35 +0000
-Message-ID: <416148.rc2146954625@nixpkgs.nixlore.dev>
+Date: Sat, 14 Jun 2025 14:23:13 +0000
+Message-ID: <416148.rc2146958936@nixpkgs.nixlore.dev>
 In-Reply-To: <416148.rc2142878713@nixpkgs.nixlore.dev>
 References: <416148@nixpkgs.nixlore.dev> <416148.rc2142878713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416148#discussion_r2146954625
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416148#discussion_r2146958936
 X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          };
 > +          file.filename = "/etc/traefik/dynamic_config.yml";
 
-this file doesn't even exist, apparently
+looks like it can be safely removed from the config

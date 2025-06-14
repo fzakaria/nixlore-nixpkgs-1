@@ -1,19 +1,17 @@
-From: "poly2it" <poly2it@users.noreply.github.com>
+From: "lf-" <lf-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: signal-desktop: Unable to initialise group call
-Date: Sat, 14 Jun 2025 17:18:10 +0000
-Message-ID: <412646.c2972891840@nixpkgs.nixlore.dev>
-In-Reply-To: <412646@nixpkgs.nixlore.dev>
-References: <412646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lixPackageSets.git: 2.94.0-pre-20250516_a7634f87aac5 -> 2.94.0-pre-20250530_3815dd5e64fc
+Date: Sat, 14 Jun 2025 17:25:24 +0000
+Message-ID: <412637.c2972895269@nixpkgs.nixlore.dev>
+In-Reply-To: <412637@nixpkgs.nixlore.dev>
+References: <412637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/412646#issuecomment-2972891840
-X-GitHub-Login: poly2it
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412637#issuecomment-2972895269
+X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > `signal-desktop-bin` doesn't seem to be able to load my data.
-> 
-> That's weird, it's currently at a newer version so it should load fine. Could you try backing up your data and check if the problem still occurs when starting fresh?
+> Installer tests currently fail on all Lix because somehow the installed system depends on a `nixos-rebuild-ng` without overridden `nix`.
 
-I think this issue might occur if you do not give signal permission to use the camera. I do not have any camera device on my desktop though, which is a bit weird, so this is probably a bug.
+argh, thankfully we have these tests at all so we find out these are goofy i guess. we shouldn't *need* a pkgs.nix overlay for the most part.

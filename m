@@ -1,22 +1,15 @@
-From: "rbtmcl" <rbtmcl@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium: add opt-in qt6 support
-Date: Sat, 14 Jun 2025 19:45:57 +0000
-Message-ID: <414613.c2973096214@nixpkgs.nixlore.dev>
-In-Reply-To: <414613@nixpkgs.nixlore.dev>
-References: <414613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pihole-web: 6.1 -> 6.2.1
+Date: Sat, 14 Jun 2025 19:53:18 +0000
+Message-ID: <414792.merged.1749930798@nixpkgs.nixlore.dev>
+In-Reply-To: <414792@nixpkgs.nixlore.dev>
+References: <414792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414613#issuecomment-2973096214
-X-GitHub-Login: rbtmcl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414792
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Any particular reason why you made this a conditional and opt-in? Instead of having qt enabled and in the closure unconditionally?
-
-In #228751 @Aleksanaa suggested to "provide an option to opt in/out QT dependencies" for (ungoogled-)chromium. I have chosen the opt-in path for the following reasons.
-
-1. People not relying on QT might want to avoid pulling in the qt dependencies at all.
-2. This PR only adds QT6 support, not QT support in general. 
-3. This change will not break anything accidentally, since there will be no changes if `qt6Support = false`.
-4. Building ungoogled-chromium locally is (at least on my machine) expensive and can be avoided with `qt6Support = false`.
+Merged into master as 0f00cc7a0188b63f04774dc30a508eee98601c63.

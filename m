@@ -1,10 +1,12 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] opencloud{,.web,.idp-web}: 2.3.0 -> 3.0.0
-Date: Sat, 14 Jun 2025 21:37:18 +0000
-Message-ID: <416807@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] opencloud{,.web,.idp-web}: 2.3.0 -> 3.0.0
+Date: Sat, 14 Jun 2025 21:37:19 +0000
+Message-ID: <416807.patch.a78407d3f084@nixpkgs.nixlore.dev>
+In-Reply-To: <416807@nixpkgs.nixlore.dev>
+References: <416807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416807
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416807/commits/a78407d3f084ddd6d3f127a52da85977a4d182bc
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,38 +15,68 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/opencloud-eu/opencloud/compare/refs/tags/v2.3.0...refs/tags/v3.0.0
 
 Changelog: https://github.com/opencloud-eu/opencloud/blob/v3.0.0/CHANGELOG.md
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/op/opencloud/idp-web.nix | 2 +-
+ pkgs/by-name/op/opencloud/package.nix | 4 ++--
+ pkgs/by-name/op/opencloud/web.nix     | 6 +++---
+ 3 files changed, 6 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/416807
-base-commit: c74daf34b6de017d7d43196c494f887a2b956f0f
+diff --git a/pkgs/by-name/op/opencloud/idp-web.nix b/pkgs/by-name/op/opencloud/idp-web.nix
+index 4c53aa7175ce..b89fa6f55ead 100644
+--- a/pkgs/by-name/op/opencloud/idp-web.nix
++++ b/pkgs/by-name/op/opencloud/idp-web.nix
+@@ -16,7 +16,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+   pnpmDeps = pnpm_10.fetchDeps {
+     inherit (finalAttrs) pname version src;
+     sourceRoot = "${finalAttrs.src.name}/${finalAttrs.pnpmRoot}";
+-    hash = "sha256-gFhWDYk3DcwUowZ9AQjCqHZL1oniK3YCNiG1cDGabYg=";
++    hash = "sha256-yseRO1tClLTRpQj5BzMscElUlgLEzj1u8ndT1+di2+Y=";
+   };
+ 
+   nativeBuildInputs = [
+diff --git a/pkgs/by-name/op/opencloud/package.nix b/pkgs/by-name/op/opencloud/package.nix
+index 0f3dd11ef6f1..38b2c3b12e95 100644
+--- a/pkgs/by-name/op/opencloud/package.nix
++++ b/pkgs/by-name/op/opencloud/package.nix
+@@ -28,13 +28,13 @@ let
+ in
+ buildGoModule rec {
+   pname = "opencloud";
+-  version = "2.3.0";
++  version = "3.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "opencloud-eu";
+     repo = "opencloud";
+     tag = "v${version}";
+-    hash = "sha256-IIasFyKF28ynYi8bAmx8LddF0OWB1/Hji6Ovp5pm9QE=";
++    hash = "sha256-hWd/x+HRuU39j4F2bC0RbhFJEyjlKIknAYGArcdGEoM=";
+   };
+ 
+   postPatch = ''
+diff --git a/pkgs/by-name/op/opencloud/web.nix b/pkgs/by-name/op/opencloud/web.nix
+index 7513839ab0e6..a140684baed3 100644
+--- a/pkgs/by-name/op/opencloud/web.nix
++++ b/pkgs/by-name/op/opencloud/web.nix
+@@ -9,18 +9,18 @@
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "opencloud-web";
+-  version = "2.4.0";
++  version = "3.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "opencloud-eu";
+     repo = "web";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-64Dwkx5IEwlaIX1z6Roi6cSWB2ETBldQcNWxgWiUX18=";
++    hash = "sha256-1LcOvpVVhBkY2ek67ME2rHqdYo5Ud2oWQC6rjxQX3Ng=";
+   };
+ 
+   pnpmDeps = pnpm_10.fetchDeps {
+     inherit (finalAttrs) pname version src;
+-    hash = "sha256-UKgtthdRnI+iR4Qn07nabQOzWZFATjIfrQfwxhKJkx8=";
++    hash = "sha256-7wwviWveMf+xnYmO05MI3XuPVZ/pcSqQi4sGjrEdjGc=";
+   };
+ 
+   nativeBuildInputs = [

@@ -1,44 +1,16 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dolt: 1.54.1 -> 1.55.1
-Date: Sat, 14 Jun 2025 19:29:13 +0000
-Message-ID: <416772.patch.49e3944d1571@nixpkgs.nixlore.dev>
-In-Reply-To: <416772@nixpkgs.nixlore.dev>
-References: <416772@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Backport_to_Stable:_linuxPackages.nvidiaPackages.latest_565?= =?utf-8?q?.77_=E2=86=92_575.57.08?=
+Date: Sat, 14 Jun 2025 19:29:19 +0000
+Message-ID: <416768.c2973035921@nixpkgs.nixlore.dev>
+In-Reply-To: <416768@nixpkgs.nixlore.dev>
+References: <416768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416772/commits/49e3944d15717bf6568944534e1bd55deead42aa
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/416768#issuecomment-2973035921
+X-GitHub-Login: ccicnce113424
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/do/dolt/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/do/dolt/package.nix b/pkgs/by-name/do/dolt/package.nix
-index eceb9cce4c70..a6bef93de212 100644
---- a/pkgs/by-name/do/dolt/package.nix
-+++ b/pkgs/by-name/do/dolt/package.nix
-@@ -6,18 +6,18 @@
- 
- buildGoModule rec {
-   pname = "dolt";
--  version = "1.54.1";
-+  version = "1.55.1";
- 
-   src = fetchFromGitHub {
-     owner = "dolthub";
-     repo = "dolt";
-     rev = "v${version}";
--    sha256 = "sha256-VVINhJRws1WEfSld3E0sAE6jJuQWwmiN1JPL1LZ1dLs=";
-+    sha256 = "sha256-XIvhfnjr8KJZDkx8L/eN+caiW8oXhxrMgEGcj1L3KnQ=";
-   };
- 
-   modRoot = "./go";
-   subPackages = [ "cmd/dolt" ];
--  vendorHash = "sha256-+UHw4cDcgRtzl8TGXLjUbBkUwJFhnuUbrwy1JUbS1ko=";
-+  vendorHash = "sha256-iC4NAeNe7/Uz79HWYsF35WoWi+RRcGKyhWc8efvVf4E=";
-   proxyVendor = true;
-   doCheck = false;
- 
+I submitted a backport pull request for the patch. See #416770.
+I don't know whether backporting a new version of the NVIDIA driver is acceptable. If so, just open a PR for the entire update and close mine.

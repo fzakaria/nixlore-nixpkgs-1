@@ -1,39 +1,20 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nvc: 1.16.1 -> 1.16.2
-Date: Sat, 14 Jun 2025 10:00:55 +0000
-Message-ID: <416660.patch.30834b1100c2@nixpkgs.nixlore.dev>
-In-Reply-To: <416660@nixpkgs.nixlore.dev>
-References: <416660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lux-cli: 0.6.0 -> 0.7.0
+Date: Sat, 14 Jun 2025 10:02:07 +0000
+Message-ID: <416627.c2972567517@nixpkgs.nixlore.dev>
+In-Reply-To: <416627@nixpkgs.nixlore.dev>
+References: <416627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416660/commits/30834b1100c2fd3f9d7522d4bf061de5a48982e8
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416627#issuecomment-2972567517
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/nv/nvc/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Thanks 🙏 
+We're already at 0.7.0, which is still licensed under MIT. 
+The r-ryantm bot now auto-updates lux: https://github.com/NixOS/nixpkgs/pull/416041
 
-diff --git a/pkgs/by-name/nv/nvc/package.nix b/pkgs/by-name/nv/nvc/package.nix
-index 4b42bcf6d857..42f806422fdd 100644
---- a/pkgs/by-name/nv/nvc/package.nix
-+++ b/pkgs/by-name/nv/nvc/package.nix
-@@ -16,13 +16,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "nvc";
--  version = "1.16.1";
-+  version = "1.16.2";
- 
-   src = fetchFromGitHub {
-     owner = "nickg";
-     repo = "nvc";
--    rev = "r${version}";
--    hash = "sha256-7hTlY/WKJaw+ZMSn8A5F0p1vhg67NUY/CCjw7xdOg2M=";
-+    tag = "r${version}";
-+    hash = "sha256-A7NrYHX46vx9mD/J02cl0MMCTlgW/MjRFcXwuFPK9E8=";
-   };
- 
-   nativeBuildInputs = [
+The next release will be LGPLv3.0+ and will need a manual update of the license in nixpkgs.
+This PR can be closed for now.

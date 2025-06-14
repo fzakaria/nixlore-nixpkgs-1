@@ -1,15 +1,15 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "rhelmot" <rhelmot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] libspiel: init at 1.0.3
-Date: Sat, 07 Jun 2025 10:11:17 +0000
-Message-ID: <372795.c2952286788@nixpkgs.nixlore.dev>
-In-Reply-To: <372795@nixpkgs.nixlore.dev>
-References: <372795@nixpkgs.nixlore.dev>
+Subject: Re: openldap: test failure on darwin x86_64
+Date: Sat, 14 Jun 2025 20:21:53 +0000
+Message-ID: <372569.c2973143976@nixpkgs.nixlore.dev>
+In-Reply-To: <372569@nixpkgs.nixlore.dev>
+References: <372569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372795#issuecomment-2952286788
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/372569#issuecomment-2973143976
+X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-added a comment from my progress on `speech-provider-piper`, but i'd yet to figure out handling its [`sonic`](https://github.com/waywardgeek/sonic) dependency, which seems to similarly use a dynamic download
+I ran across this exact error when building for x86_64-linux. I think this test is just flaky.

@@ -1,37 +1,27 @@
-From: "Jonas Rembser" <jonas.rembser@cern.ch>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] root: remove unneeded workaround for 3D graphics usage
-Date: Sat, 14 Jun 2025 13:34:00 +0000
-Message-ID: <416690.patch.63951ba19da0@nixpkgs.nixlore.dev>
-In-Reply-To: <416690@nixpkgs.nixlore.dev>
-References: <416690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fluffychat: 1.26.1 -> 1.27.0
+Date: Sat, 14 Jun 2025 13:35:01 +0000
+Message-ID: <416687.rc2146945287@nixpkgs.nixlore.dev>
+In-Reply-To: <416687.rc2146944734@nixpkgs.nixlore.dev>
+References: <416687@nixpkgs.nixlore.dev> <416687.rc2146944734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416690/commits/63951ba19da011319c196c5a54e82ff17740bf5f
-X-GitHub-Login: guitargeek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416687#discussion_r2146945287
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See also the discussion upstream:
-https://github.com/root-project/root/issues/14778
----
- pkgs/by-name/ro/root/package.nix | 6 ------
- 1 file changed, 6 deletions(-)
+> diff --git a/pkgs/by-name/fl/fluffychat/package.nix b/pkgs/by-name/fl/fluffychat/package.nix
+> @@ -20,33 +20,44 @@ let
+> [...]
+> +      hash = "sha256-kt4VpegxcZ+d0NIKan2A0AUqFLdYNcU9HY/4zyd2eSU=";
+>      };
+>  
+> +    # lib/widgets/mxc_image.dart:119:16: Error: The getter '_' isn't defined for the class '_MxcImageState'.
+> +    #  - '_MxcImageState' is from 'package:fluffychat/widgets/mxc_image.dart' ('lib/widgets/mxc_image.dart').
+> +    # Try correcting the name to the name of an existing getter, or defining a getter or field named '_'.
+> +    #       _tryLoad(_);
+> +    #                ^
 
-diff --git a/pkgs/by-name/ro/root/package.nix b/pkgs/by-name/ro/root/package.nix
-index fda598866567..27172eb34fba 100644
---- a/pkgs/by-name/ro/root/package.nix
-+++ b/pkgs/by-name/ro/root/package.nix
-@@ -237,12 +237,6 @@ stdenv.mkDerivation rec {
-     }"
-   '';
- 
--  # workaround for
--  # https://github.com/root-project/root/issues/14778
--  env.NIX_LDFLAGS = lib.optionalString (
--    !stdenv.hostPlatform.isDarwin
--  ) "--version-script,${writeText "version.map" "ROOT { global: *; };"}";
--
-   # To use the debug information on the fly (without installation)
-   # add the outPath of root.debug into NIX_DEBUG_INFO_DIRS (in PATH-like format)
-   # and make sure that gdb from Nixpkgs can be found in PATH.
+i don't know the flutter language, i just maintain the packages.

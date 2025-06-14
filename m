@@ -1,20 +1,25 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "zimbatm" <zimbatm@zimbatm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos-rebuild: restore local sudo functionality
-Date: Sat, 14 Jun 2025 07:17:17 +0000
-Message-ID: <416616@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos-rebuild: restore local sudo functionality
+Date: Sat, 14 Jun 2025 07:17:18 +0000
+Message-ID: <416616.patch.7d8a9fa0e14b@nixpkgs.nixlore.dev>
+In-Reply-To: <416616@nixpkgs.nixlore.dev>
+References: <416616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416616
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416616/commits/7d8a9fa0e14be83d2301485a669ffcbc0eb7f0cb
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This functionality used to exist and was then removed in #331741. The issue was that $SUDO_USER is already used by `sudo` as an environment variable.
+This functionality used to exist and was then removed in #331741. The
+issue was that $SUDO_USER is already used by `sudo` as an environment
+variable.
 
-This change makes it possible to checkout a flake repository, as a user, enter the devshell, and with the additions below and apply changes with `nixos-rebuild switch`.
+This change makes it possible to checkout a flake repository, as a user,
+enter the devshell, and with the additions below and apply changes with
+`nixos-rebuild switch`.
 
-`sudo nixos-rebuild switch` also works but is not optimal. It loses the environment variables of the user and leaves a root-owned ./result symlink.
 ```nix
 { pkgs }:
 let
@@ -37,37 +42,38 @@ pkgs.mkShellNoCC {
   '';
 }
 ```
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/416616
-base-commit: ce6082848445474b19ee9bc6fc6d250b38b3934f
+diff --git a/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh b/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
+index 74ca23a8b6ca..6c22a46bdcef 100755
+--- a/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
++++ b/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
+@@ -33,6 +33,7 @@ imageVariant=
+ buildHost=
+ targetHost=
+ remoteSudo=
++localSudo=
+ noSSHTTY=
+ verboseScript=
+ noFlake=
+@@ -173,6 +174,9 @@ while [ "$#" -gt 0 ]; do
+       --use-remote-sudo)
+         remoteSudo=1
+         ;;
++      --use-local-sudo)
++        localSudo=1
++        ;;
+       --no-ssh-tty)
+         noSSHTTY=1
+         ;;
+@@ -256,7 +260,7 @@ targetHostSudoCmd() {
+         t="-t"
+     fi
+ 
+-    if [ -n "$remoteSudo" ]; then
++    if [[ -n "$remoteSudo" || -n "$localSudo" ]]; then
+         useSudo=1 SSHOPTS="$SSHOPTS $t" targetHostCmd "$@"
+     else
+         # While a tty might not be necessary, we apply it to be consistent with

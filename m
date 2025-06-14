@@ -1,30 +1,28 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] fluffychat: 1.26.1 -> 1.27.0
-Date: Sat, 14 Jun 2025 13:30:09 +0000
-Message-ID: <416687.c2972765218@nixpkgs.nixlore.dev>
-In-Reply-To: <416687@nixpkgs.nixlore.dev>
-References: <416687@nixpkgs.nixlore.dev>
+Date: Sat, 14 Jun 2025 13:31:39 +0000
+Message-ID: <416687.rc2146944734@nixpkgs.nixlore.dev>
+In-Reply-To: <416687.patch.8307d607b4d4@nixpkgs.nixlore.dev>
+References: <416687@nixpkgs.nixlore.dev> <416687.patch.8307d607b4d4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416687#issuecomment-2972765218
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416687#discussion_r2146944734
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems like we cannot login when starting from a terminal. Idk which env variable caused this. Also present in earlier versions.
-```
-(fluffychat:570542): Gdk-WARNING **: 21:28:35.070: Server is missing xdg_foreign support
-[ERROR:flutter/runtime/dart_vm_initializer.cc(40)] Unhandled Exception: PlatformException(CANCELED, User canceled login, null, null)
-*** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
-pid: 570542, tid: 130871753848512, name io.flutter.ui
-os: linux arch: x64 comp: no sim: no
-build_id: '1e65b9bae0d642906b32152479bd6e4a'
-isolate_dso_base: 7706b4696000, vm_dso_base: 7706b4696000
-isolate_instructions: 7706b4e5ce40, vm_instructions: 7706b4e56000
-    #00 abs 00007706b57ddd2d virt 0000000001147d2d _kDartIsolateSnapshotInstructions+0x980eed
-<asynchronous suspension>
-    #01 abs 00007706b57b9866 virt 0000000001123866 _kDartIsolateSnapshotInstructions+0x95ca26
-<asynchronous suspension>
-```
-The browser says "unable to connect to localhost:3001" after authentication.
+> diff --git a/pkgs/by-name/fl/fluffychat/package.nix b/pkgs/by-name/fl/fluffychat/package.nix
+> @@ -20,33 +20,44 @@ let
+> [...]
+> +      hash = "sha256-kt4VpegxcZ+d0NIKan2A0AUqFLdYNcU9HY/4zyd2eSU=";
+>      };
+>  
+> +    # lib/widgets/mxc_image.dart:119:16: Error: The getter '_' isn't defined for the class '_MxcImageState'.
+> +    #  - '_MxcImageState' is from 'package:fluffychat/widgets/mxc_image.dart' ('lib/widgets/mxc_image.dart').
+> +    # Try correcting the name to the name of an existing getter, or defining a getter or field named '_'.
+> +    #       _tryLoad(_);
+> +    #                ^
+
+@mkg20001 if you have some understanding of flutter, could you investigate why this wasn't a problem for upstream CI?
+The code is in https://github.com/krille-chan/fluffychat/blob/v1.27.0/lib/widgets/mxc_image.dart

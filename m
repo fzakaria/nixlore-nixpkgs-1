@@ -1,29 +1,29 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.e2b: init at 1.5.1
-Date: Sat, 14 Jun 2025 19:07:59 +0000
-Message-ID: <416767.patch.607679339531@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.e2b-core-interpreter: init
+Date: Sat, 14 Jun 2025 19:08:00 +0000
+Message-ID: <416767.patch.99377b053ab2@nixpkgs.nixlore.dev>
 In-Reply-To: <416767@nixpkgs.nixlore.dev>
 References: <416767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416767/commits/6076793395312e8e8f8b6018a9bfac52a9ffd4a4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416767/commits/99377b053ab2ea1240caac193b4880362b5410a4
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/e2b/default.nix            | 63 +++++++++++++++++++
+ .../e2b-code-interpreter/default.nix          | 51 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 65 insertions(+)
- create mode 100644 pkgs/development/python-modules/e2b/default.nix
+ 2 files changed, 53 insertions(+)
+ create mode 100644 pkgs/development/python-modules/e2b-code-interpreter/default.nix
 
-diff --git a/pkgs/development/python-modules/e2b/default.nix b/pkgs/development/python-modules/e2b/default.nix
+diff --git a/pkgs/development/python-modules/e2b-code-interpreter/default.nix b/pkgs/development/python-modules/e2b-code-interpreter/default.nix
 new file mode 100644
-index 000000000000..b69af4f5ca00
+index 000000000000..2e0f21bcf779
 --- /dev/null
-+++ b/pkgs/development/python-modules/e2b/default.nix
-@@ -0,0 +1,63 @@
++++ b/pkgs/development/python-modules/e2b-code-interpreter/default.nix
+@@ -0,0 +1,51 @@
 +{
 +  lib,
 +  buildPythonPackage,
@@ -34,68 +34,56 @@ index 000000000000..b69af4f5ca00
 +
 +  # dependencies
 +  attrs,
-+  httpcore,
++  e2b,
 +  httpx,
-+  packaging,
-+  protobuf,
-+  python-dateutil,
-+  typing-extensions,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "e2b";
-+  version = "1.5.1";
++  pname = "e2b-code-interpreter";
++  inherit (e2b) version;
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "e2b-dev";
-+    repo = "E2B";
-+    tag = "@e2b/python-sdk@${version}";
-+    hash = "sha256-6THRc4rv/mzOWbsN1FpUu56kjvHvVBssK2glNoGdSzI=";
++    repo = "code-interpreter";
++    tag = "@e2b/code-interpreter-python@${version}";
++    hash = "sha256-a2rc7BtV+qwtqlB+JtLCs0BKN15yfwmG3XWWO8we2LA=";
 +  };
 +
-+  sourceRoot = "${src.name}/packages/python-sdk";
++  sourceRoot = "${src.name}/python";
 +
 +  build-system = [
 +    poetry-core
 +  ];
 +
-+  pythonRelaxDeps = [
-+    "protobuf"
-+  ];
-+
 +  dependencies = [
 +    attrs
-+    httpcore
++    e2b
 +    httpx
-+    packaging
-+    protobuf
-+    python-dateutil
-+    typing-extensions
 +  ];
 +
-+  pythonImportsCheck = [ "e2b" ];
++  pythonImportsCheck = [ "e2b_code_interpreter" ];
 +
 +  # Tests require an API key
 +  # e2b.exceptions.AuthenticationException: API key is required, please visit the Team tab at https://e2b.dev/dashboard to get your API key.
 +  doCheck = false;
 +
 +  meta = {
-+    description = "E2B SDK that give agents cloud environments";
-+    homepage = "https://github.com/e2b-dev/E2B/blob/main/packages/python-sdk";
++    description = "E2B Code Interpreter - Stateful code execution";
++    homepage = "https://github.com/e2b-dev/code-interpreter/tree/main/python";
 +    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ GaetanLepage ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9989d94c6afa..62f3e05007a0 100644
+index 62f3e05007a0..8dccb4ec940e 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4379,6 +4379,8 @@ self: super: with self; {
+@@ -4381,6 +4381,8 @@ self: super: with self; {
  
-   dynd = callPackage ../development/python-modules/dynd { };
+   e2b = callPackage ../development/python-modules/e2b { };
  
-+  e2b = callPackage ../development/python-modules/e2b { };
++  e2b-code-interpreter = callPackage ../development/python-modules/e2b-code-interpreter { };
 +
    e3-core = callPackage ../development/python-modules/e3-core { };
  

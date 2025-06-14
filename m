@@ -1,17 +1,15 @@
-From: "DADA30000" <DADA30000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: btop: Doesn't properly show fractional part of memory usage of processes
-Date: Sat, 14 Jun 2025 12:10:16 +0000
-Message-ID: <414830.c2972698134@nixpkgs.nixlore.dev>
-In-Reply-To: <414830@nixpkgs.nixlore.dev>
-References: <414830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport staging-25.05] cpython: 3.13.3 -> 3.13.4; 3.12.10 -> 3.12.11; 3.11.12 -> 3.11.13; 3.10.17 -> 3.10.18
+Date: Sat, 14 Jun 2025 12:17:09 +0000
+Message-ID: <414871.c2972721595@nixpkgs.nixlore.dev>
+In-Reply-To: <414871@nixpkgs.nixlore.dev>
+References: <414871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/414830#issuecomment-2972698134
-X-GitHub-Login: DADA30000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414871#issuecomment-2972721595
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> LANG=ru_RU.UTF-8
-
-oh, yeah, me being stupid again, I will report this to btop then
+Hah, vcunat will be excited to get the new Python releases on staging-25.05 first. :zany_face:

@@ -1,17 +1,19 @@
-From: "savyajha" <savyajha@users.noreply.github.com>
+From: "bryango" <bryango@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] firefly-iii: 6.2.16 -> 6.2.17
-Date: Sat, 14 Jun 2025 03:45:16 +0000
-Message-ID: <416564.r2927161488@nixpkgs.nixlore.dev>
-In-Reply-To: <416564@nixpkgs.nixlore.dev>
-References: <416564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-manager: 0-unstable-2025-06-02 -> 0-unstable-2025-06-13
+Date: Sat, 14 Jun 2025 03:50:08 +0000
+Message-ID: <416557.r2927162964@nixpkgs.nixlore.dev>
+In-Reply-To: <416557@nixpkgs.nixlore.dev>
+References: <416557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416564#pullrequestreview-2927161488
-X-GitHub-Login: savyajha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416557#pullrequestreview-2927162964
+X-GitHub-Login: bryango
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: savyajha <savyajha@users.noreply.github.com>
+Built & run on aarch64-darwin, looking good.
+
+Reviewed-by: bryango <bryango@users.noreply.github.com>

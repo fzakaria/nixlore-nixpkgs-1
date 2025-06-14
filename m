@@ -1,88 +1,114 @@
 From: "Ming-Chuan" <ming@culpring.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.python-wayland-extra: init at 0.7.0
-Date: Sat, 14 Jun 2025 01:04:37 +0000
-Message-ID: <416567.patch.04c2037a7799@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.streamcontroller-streamdeck: init at 0.1.5
+Date: Sat, 14 Jun 2025 01:04:38 +0000
+Message-ID: <416567.patch.6e6773c86287@nixpkgs.nixlore.dev>
 In-Reply-To: <416567@nixpkgs.nixlore.dev>
 References: <416567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416567/commits/04c2037a77995f36293257da7cd4e968f9315360
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416567/commits/6e6773c862873cc2b8238f72e7b282ca45790bda
 X-GitHub-Login: sifmelcara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+It's a fork of streamdeck package made by streamcontroller author,
+required by streamcontroller.
+
+pkgs/development/python-modules/streamcontroller-streamdeck/default.nix
+is copied from pkgs/development/python-modules/streamdeck/default.nix
+with minor modification.
+
 Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
- .../python-wayland-extra/default.nix          | 48 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 50 insertions(+)
- create mode 100644 pkgs/development/python-modules/python-wayland-extra/default.nix
+ .../streamcontroller-streamdeck/default.nix   | 44 +++++++++++++++++++
+ .../hardcode-libusb.patch                     | 13 ++++++
+ pkgs/top-level/python-packages.nix            |  4 ++
+ 3 files changed, 61 insertions(+)
+ create mode 100644 pkgs/development/python-modules/streamcontroller-streamdeck/default.nix
+ create mode 100644 pkgs/development/python-modules/streamcontroller-streamdeck/hardcode-libusb.patch
 
-diff --git a/pkgs/development/python-modules/python-wayland-extra/default.nix b/pkgs/development/python-modules/python-wayland-extra/default.nix
+diff --git a/pkgs/development/python-modules/streamcontroller-streamdeck/default.nix b/pkgs/development/python-modules/streamcontroller-streamdeck/default.nix
 new file mode 100644
-index 000000000000..2a91e2729ab6
+index 000000000000..413ec089a865
 --- /dev/null
-+++ b/pkgs/development/python-modules/python-wayland-extra/default.nix
-@@ -0,0 +1,48 @@
++++ b/pkgs/development/python-modules/streamcontroller-streamdeck/default.nix
+@@ -0,0 +1,44 @@
 +{
++  lib,
++  stdenv,
 +  buildPythonPackage,
 +  fetchPypi,
-+  lib,
-+  hatchling,
-+  black,
-+  lxml,
-+  pytest,
-+  requests,
-+  ruff,
++  replaceVars,
++  pkgs,
++  setuptools,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "python-wayland-extra";
-+  version = "0.7.0";
++  pname = "streamcontroller-streamdeck";
++  version = "0.1.5";
 +  pyproject = true;
 +
 +  src = fetchPypi {
 +    inherit version;
-+    pname = "python_wayland_extra";
-+    hash = "sha256-HSBOCWP3o/BHmg3LO+LU+GpYkEYSqdljjYcEPdOnxZk=";
++    pname = "streamcontroller_streamdeck";
++    hash = "sha256-JSDCg9PLDqxM1KdoCEnYzJip71re6rdS/mLn6fsGn9E=";
 +  };
 +
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail ', "black", "lxml", "requests", "pytest", "ruff"' ""
-+  '';
-+
-+  build-system = [ hatchling ];
-+
-+  dependencies = [
-+    lxml
-+    requests
++  patches = [
++    # substitute libusb path
++    (replaceVars ./hardcode-libusb.patch {
++      libusb = "${pkgs.hidapi}/lib/libhidapi-libusb${stdenv.hostPlatform.extensions.sharedLibrary}";
++    })
 +  ];
 +
-+  # requires working wayland display
++  build-system = [ setuptools ];
++
++  pythonImportsCheck = [ "StreamDeck" ];
 +  doCheck = false;
 +
-+  pythonImportsCheck = [ "wayland" ];
-+
-+  meta = {
-+    description = "Implementation of the Wayland protocol with no external dependencies";
-+    homepage = "https://github.com/dennisrijsdijk/python-wayland-extra";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ sifmelcara ];
-+    platforms = lib.platforms.linux;
++  meta = with lib; {
++    # This is a fork of abcminiuser/python-elgato-streamdeck targeted at StreamController.
++    description = "Python library to control the Elgato Stream Deck";
++    homepage = "https://github.com/StreamController/streamcontroller-python-elgato-streamdeck";
++    license = licenses.mit;
++    maintainers = with maintainers; [
++      majiir
++      sifmelcara
++    ];
 +  };
 +}
+diff --git a/pkgs/development/python-modules/streamcontroller-streamdeck/hardcode-libusb.patch b/pkgs/development/python-modules/streamcontroller-streamdeck/hardcode-libusb.patch
+new file mode 100644
+index 000000000000..6ef87025655f
+--- /dev/null
++++ b/pkgs/development/python-modules/streamcontroller-streamdeck/hardcode-libusb.patch
+@@ -0,0 +1,13 @@
++diff --git a/src/StreamDeck/Transport/LibUSBHIDAPI.py b/src/StreamDeck/Transport/LibUSBHIDAPI.py
++index edf53a1..2d38af3 100644
++--- a/src/StreamDeck/Transport/LibUSBHIDAPI.py
+++++ b/src/StreamDeck/Transport/LibUSBHIDAPI.py
++@@ -155,7 +155,7 @@ class LibUSBHIDAPI(Transport):
++ 
++             search_library_names = {
++                 "Windows": ["hidapi.dll", "libhidapi-0.dll", "./hidapi.dll"],
++-                "Linux": ["libhidapi-libusb.so", "libhidapi-libusb.so.0"],
+++                "Linux": ["@libusb@"],
++                 "Darwin": ["libhidapi.dylib"],
++                 "FreeBSD": ["libhidapi.so"],
++             }
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 3d37154edde5..aacdad283737 100644
+index aacdad283737..93c5393ff1e4 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -15593,6 +15593,8 @@ self: super: with self; {
+@@ -18212,6 +18212,10 @@ self: super: with self; {
+     callPackage ../development/python-modules/streamcontroller-plugin-tools
+       { };
  
-   python-watcherclient = callPackage ../development/python-modules/python-watcherclient { };
- 
-+  python-wayland-extra = callPackage ../development/python-modules/python-wayland-extra { };
++  streamcontroller-streamdeck =
++    callPackage ../development/python-modules/streamcontroller-streamdeck
++      { };
 +
-   python-whois = callPackage ../development/python-modules/python-whois { };
+   streamdeck = callPackage ../development/python-modules/streamdeck { };
  
-   python-wink = callPackage ../development/python-modules/python-wink { };
+   streaming-form-data = callPackage ../development/python-modules/streaming-form-data { };

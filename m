@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chrony: 4.6.1 -> 4.7
-Date: Sat, 14 Jun 2025 15:03:04 +0000
-Message-ID: <416005.c2972818523@nixpkgs.nixlore.dev>
-In-Reply-To: <416005@nixpkgs.nixlore.dev>
-References: <416005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gleam: 1.11.0 -> 1.11.1
+Date: Sat, 14 Jun 2025 15:30:18 +0000
+Message-ID: <415989.c2972833908@nixpkgs.nixlore.dev>
+In-Reply-To: <415989@nixpkgs.nixlore.dev>
+References: <415989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416005#issuecomment-2972818523
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415989#issuecomment-2972833908
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the analysis. Didn't have the time to debug that yesterday. Opened #416715.
+backport is manual because 1.11.0 was not backported.

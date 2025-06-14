@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "thilobillerbeck" <thilobillerbeck@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.docling-parse: 4.0.1 -> 4.0.5
-Date: Sat, 14 Jun 2025 10:41:02 +0000
-Message-ID: <416644.merged.1749897662@nixpkgs.nixlore.dev>
-In-Reply-To: <416644@nixpkgs.nixlore.dev>
-References: <416644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bun: 1.2.14 -> 1.2.16
+Date: Sat, 14 Jun 2025 10:41:37 +0000
+Message-ID: <416656.r2928183352@nixpkgs.nixlore.dev>
+In-Reply-To: <416656@nixpkgs.nixlore.dev>
+References: <416656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416644
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416656#pullrequestreview-2928183352
+X-GitHub-Login: thilobillerbeck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 634bc760628cd9366b7525b46aa8038c9dc11c7a.
+Approved.
+
+Reviewed-by: thilobillerbeck <thilobillerbeck@users.noreply.github.com>

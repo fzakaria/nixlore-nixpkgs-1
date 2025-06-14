@@ -1,27 +1,17 @@
 From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] versionCheckHook: Default `versionCheckProgram` to `mainProgram`
-Date: Sat, 14 Jun 2025 00:26:44 +0000
-Message-ID: <412768.rc2146313536@nixpkgs.nixlore.dev>
-In-Reply-To: <412768.rc2140061313@nixpkgs.nixlore.dev>
-References: <412768@nixpkgs.nixlore.dev> <412768.rc2140061313@nixpkgs.nixlore.dev>
+Date: Sat, 14 Jun 2025 00:26:55 +0000
+Message-ID: <412768.r2926884254@nixpkgs.nixlore.dev>
+In-Reply-To: <412768@nixpkgs.nixlore.dev>
+References: <412768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412768#discussion_r2146313536
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412768#pullrequestreview-2926884254
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ve/versionCheckHook/hook.sh b/pkgs/by-name/ve/versionCheckHook/hook.sh
-> @@ -38,18 +38,23 @@ versionCheckHook(){
-> [...]
-> -        fi
-> -    else
-> +    if [[ ! -z "${versionCheckProgram-}" ]]; then
->          cmdProgram="$versionCheckProgram"
-> +    elif [[ ! -z "${NIX_MAIN_PROGRAM-}" ]]; then
-> +        cmdProgram="${!outputBin}/bin/${NIX_MAIN_PROGRAM}"
-> +    elif [[ ! -z "${pname-}" ]]; then
-> +        echo "versionCheckHook: Package \`${pname}\` does not have the \`meta.mainProgram\` attribute." \
+Approved.
 
-Sounds fine to me.
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>

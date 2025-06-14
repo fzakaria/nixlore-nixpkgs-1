@@ -1,15 +1,16 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] glance: 0.8.3 -> 0.8.4
-Date: Sat, 14 Jun 2025 11:57:12 +0000
-Message-ID: <415543.merged.1749902232@nixpkgs.nixlore.dev>
+Date: Sat, 14 Jun 2025 11:57:49 +0000
+Message-ID: <415543.c2972663911@nixpkgs.nixlore.dev>
 In-Reply-To: <415543@nixpkgs.nixlore.dev>
 References: <415543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415543
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415543#issuecomment-2972663911
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 329fd2121fe48e2e6ce16fb018133a5c19e6d377.
+Successfully created backport PR for `release-25.05`:
+- #416669

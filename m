@@ -1,20 +1,20 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protobuf_28: drop
-Date: Sat, 14 Jun 2025 12:46:19 +0000
-Message-ID: <416677.c2972741027@nixpkgs.nixlore.dev>
-In-Reply-To: <416677@nixpkgs.nixlore.dev>
-References: <416677@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] rpi-imager: 1.9.0 -> 1.9.4
+Date: Sat, 14 Jun 2025 12:46:41 +0000
+Message-ID: <416678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416677#issuecomment-2972741027
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416678
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.05`, triggered by a label in #414880.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Command: `nixpkgs-review pr 416677`
-Commit: `1e669728bb74d926ae614461b114639396c97dc0`
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/416678
+base-commit: af279e9e4eaffc5914abee3fb425e21bc09c801f

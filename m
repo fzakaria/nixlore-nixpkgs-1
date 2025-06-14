@@ -1,54 +1,20 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] workflows/labels: count approving reviewers, not reviews
-Date: Sat, 14 Jun 2025 11:55:48 +0000
-Message-ID: <416668.patch.2e033512487f@nixpkgs.nixlore.dev>
-In-Reply-To: <416668@nixpkgs.nixlore.dev>
-References: <416668@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] glance: 0.8.3 -> 0.8.4
+Date: Sat, 14 Jun 2025 11:57:49 +0000
+Message-ID: <416669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416668/commits/2e033512487f35ea755c8a42116c420568b8e14c
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416669
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A single reviewer approving a Pull Request multiple times should only
-count once.
----
- .github/workflows/labels.yml | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #415543.
 
-diff --git a/.github/workflows/labels.yml b/.github/workflows/labels.yml
-index 1a8595352950..d29df9002b44 100644
---- a/.github/workflows/labels.yml
-+++ b/.github/workflows/labels.yml
-@@ -96,7 +96,7 @@ jobs:
-                     name == '12.approved-by: package-maintainer'
-                   )
- 
--                const approvals =
-+                const approvals = new Set(
-                   (await github.paginate(github.rest.pulls.listReviews, {
-                     owner: context.repo.owner,
-                     repo: context.repo.repo,
-@@ -104,15 +104,16 @@ jobs:
-                   }))
-                   .filter(review => review.state == 'APPROVED')
-                   .map(review => review.user.id)
-+                )
- 
--                const maintainers = Object.keys(
-+                const maintainers = new Set(Object.keys(
-                   JSON.parse(await readFile('comparison/maintainers.json', 'utf-8'))
--                )
-+                ))
- 
-                 // And the labels that should be there
-                 const after = JSON.parse(await readFile('comparison/changed-paths.json', 'utf-8')).labels
--                if (approvals.length > 0) after.push(`12.approvals: ${approvals.length > 2 ? '3+' : approvals.length}`)
--                if (maintainers.some(id => approvals.includes(id))) after.push('12.approved-by: package-maintainer')
-+                if (approvals.size > 0) after.push(`12.approvals: ${approvals.size > 2 ? '3+' : approvals.size}`)
-+                if (Array.from(maintainers).some(approvals.has)) after.push('12.approved-by: package-maintainer')
- 
-                 // Remove the ones not needed anymore
-                 await Promise.all(
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/416669
+base-commit: 7f4e53e01981c5aa2ead1115206ada0aebe3bc17

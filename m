@@ -1,24 +1,36 @@
-From: "timschumi" <timschumi@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] heimdall: Bring back the other platforms
-Date: Sat, 14 Jun 2025 08:03:57 +0000
-Message-ID: <407464.rc2146712665@nixpkgs.nixlore.dev>
-In-Reply-To: <407464.rc2146319689@nixpkgs.nixlore.dev>
-References: <407464@nixpkgs.nixlore.dev> <407464.rc2146319689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] salt: 3007.1 -> 3007.4
+Date: Sat, 14 Jun 2025 12:59:23 +0000
+Message-ID: <407489.r2928340761@nixpkgs.nixlore.dev>
+In-Reply-To: <407489@nixpkgs.nixlore.dev>
+References: <407489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407464#discussion_r2146712665
-X-GitHub-Login: timschumi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407489#pullrequestreview-2928340761
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/he/heimdall/package.nix b/pkgs/by-name/he/heimdall/package.nix
-> @@ -54,13 +58,15 @@ stdenv.mkDerivation (finalAttrs: {
->    ];
->  
->    meta = {
-> -    broken = enableGUI && !stdenv.hostPlatform.isLinux;
+Approved.
 
-I did test macOS, both build results work fine.
+Upstream changelogs looks good, builds and everything seems to start correctly.
 
-The GUI build on Windows I knew that it wouldn't complete, but given that all the dependencies that do not work are already sufficiently marked as broken / unsupported it seemed like a weird concept to also mark the dependent package as broken (given that there is no indication that it wouldn't work once `qtbase` is fixed up).
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 407489`
+Commit: `7c5a0fbf29bad8fc9449ae405243e6ae9c016bed`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.pytest-testinfra
+- python312Packages.pytest-testinfra.dist
+- salt
+- salt.dist
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>

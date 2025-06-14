@@ -1,15 +1,27 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] netcap: init at 0.6.11
-Date: Sat, 14 Jun 2025 17:57:24 +0000
-Message-ID: <414553.merged.1749923844@nixpkgs.nixlore.dev>
-In-Reply-To: <414553@nixpkgs.nixlore.dev>
-References: <414553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zim: 0.75.2 -> 0.76.3
+Date: Sat, 14 Jun 2025 19:35:16 +0000
+Message-ID: <414071.rc2147228340@nixpkgs.nixlore.dev>
+In-Reply-To: <414071.patch.884c0201e754@nixpkgs.nixlore.dev>
+References: <414071@nixpkgs.nixlore.dev> <414071.patch.884c0201e754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414553
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414071#discussion_r2147228340
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f0d3a8e7327407f3af1dcf0bab065ab3f3a50cde.
+> diff --git a/pkgs/by-name/zi/zim/package.nix b/pkgs/by-name/zi/zim/package.nix
+> @@ -16,33 +16,37 @@
+> [...]
+>    ];
+> -  nativeBuildInputs = [
+> -    gobject-introspection
+> -    wrapGAppsHook3
+> -  ];
+>  
+> -  dontWrapGApps = true;
+> +  # RuntimeError: could not create GtkClipboard object
+
+Does running the checks with `xvfb-run` solve this?

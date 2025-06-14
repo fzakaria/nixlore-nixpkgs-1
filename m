@@ -1,63 +1,39 @@
-From: "wamserma" <wamserma@users.noreply.github.com>
+From: "botnk" <botnk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] diffoscope: 297 -> 298
-Date: Sat, 14 Jun 2025 18:08:05 +0000
-Message-ID: <416618.c2972940260@nixpkgs.nixlore.dev>
-In-Reply-To: <416618@nixpkgs.nixlore.dev>
-References: <416618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] ente-auth: 4.3.6 -> 4.4.0
+Date: Sat, 14 Jun 2025 18:12:08 +0000
+Message-ID: <416617.c2972946855@nixpkgs.nixlore.dev>
+In-Reply-To: <416617@nixpkgs.nixlore.dev>
+References: <416617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416618#issuecomment-2972940260
-X-GitHub-Login: wamserma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416617#issuecomment-2972946855
+X-GitHub-Login: botnk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 416618`
+Command: `nixpkgs-review pr 416617`
+
+Logs: https://github.com/niklaskorz/nixpkgs-review-gha/actions/runs/15654763908
 
 ---
-### `aarch64-linux`
+### `x86_64-linux` (sandbox = true)
 
-  :x: 1 package failed to build:
+  :white_check_mark: 3 packages built:
 
-- tests.testers.testEqualContents.unequalExe
+- ente-auth
+- ente-auth.debug
+- ente-auth.pubcache
 
-  :white_check_mark: 34 packages built:
+---
+### `aarch64-linux` (sandbox = true)
 
-- diffoscopeMinimal
-- diffoscopeMinimal.dist
-- diffoscopeMinimal.man
-- tests.dotnet.final-attrs.check-output
-- tests.dotnet.final-attrs.output-matches-const
-- tests.dotnet.final-attrs.override-has-no-effect
-- tests.dotnet.final-attrs.override-modifies-output
-- tests.dotnet.structured-attrs.check-output
-- tests.dotnet.use-dotnet-from-env.fallback
-- tests.dotnet.use-dotnet-from-env.use-dotnet-path-env
-- tests.dotnet.use-dotnet-from-env.use-dotnet-root-env
-- tests.replaceVars.replaceVars.succeeds
-- tests.replaceVars.replaceVars.succeeds-with-exemption
-- tests.replaceVars.replaceVarsWith.succeeds
-- tests.replaceVars.replaceVarsWith.succeeds-with-exemption
-- tests.substitute.legacySingleArg
-- tests.substitute.legacySingleReplace
-- tests.substitute.legacyString
-- tests.substitute.legacyVar
-- tests.substitute.substitutions
-- tests.testers.testEqualContents.emptyFileAndDir
-- tests.testers.testEqualContents.equalDir
-- tests.testers.testEqualContents.equalExe
-- tests.testers.testEqualContents.fileDiff
-- tests.testers.testEqualContents.fileMissing
-- tests.testers.testEqualContents.nonExistentPath
-- tests.testers.testEqualContents.unequalExeInDir
-- tests.trivial-builders.symlinkJoin.symlinkJoin
-- tests.trivial-builders.symlinkJoin.symlinkJoin-strip-paths
-- tests.trivial-builders.symlinkJoin.symlinkJoin-strip-paths-skip-missing
-- tests.trivial-builders.symlinkJoin.symlinkJoin-strip-paths-skip-not-directories
-- tests.writers.data.json
-- tests.writers.data.toml
-- tests.writers.data.yaml
+  :white_check_mark: 3 packages built:
+
+- ente-auth
+- ente-auth.debug
+- ente-auth.pubcache

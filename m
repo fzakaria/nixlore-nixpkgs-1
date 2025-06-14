@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "schonfinkel" <schonfinkel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] openinfraquote: init at 1.10.0
-Date: Fri, 13 Jun 2025 15:49:26 +0000
-Message-ID: <408563.rc2145397759@nixpkgs.nixlore.dev>
-In-Reply-To: <408563@nixpkgs.nixlore.dev>
-References: <408563@nixpkgs.nixlore.dev>
+Date: Sat, 14 Jun 2025 00:46:12 +0000
+Message-ID: <408563.rc2146321011@nixpkgs.nixlore.dev>
+In-Reply-To: <408563.rc2145397759@nixpkgs.nixlore.dev>
+References: <408563@nixpkgs.nixlore.dev> <408563.rc2145397759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408563#discussion_r2145397759
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408563#discussion_r2146321011
+X-GitHub-Login: schonfinkel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +    in
 > +    fetchurl {
 
-Why not build from source?
+1. They already have pre-build binaries, so it's easier to do it.
+2. I plan to build this from source later, but right now that also requires packaging [hll](https://opam.ocaml.org/packages/hll/) and [pds](https://opam.ocaml.org/packages/pds/). I lack the time to package custom OCaml build systems. Might be easier than I think it is, but I'm not familiar with OCaml tooling on Nix.

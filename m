@@ -1,52 +1,68 @@
 From: "Sizhe Zhao" <prc.zhao@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] airbuddy: use undmg-hdiutil
-Date: Sat, 14 Jun 2025 11:30:15 +0000
-Message-ID: <416666.patch.7c79d0cfd1ee@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] lmstudio: use undmg-hdiutil
+Date: Sat, 14 Jun 2025 11:30:16 +0000
+Message-ID: <416666.patch.f520926f18a3@nixpkgs.nixlore.dev>
 In-Reply-To: <416666@nixpkgs.nixlore.dev>
 References: <416666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416666/commits/7c79d0cfd1ee5251df621f6411f864922fd4678e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416666/commits/f520926f18a38aa4fae928514ff1d8fa1e4840ed
 X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ai/airbuddy/package.nix | 12 +++++-------
- 1 file changed, 5 insertions(+), 7 deletions(-)
+ pkgs/by-name/lm/lmstudio/darwin.nix | 26 +++-----------------------
+ 1 file changed, 3 insertions(+), 23 deletions(-)
 
-diff --git a/pkgs/by-name/ai/airbuddy/package.nix b/pkgs/by-name/ai/airbuddy/package.nix
-index 9c5a2231869f..db0e5b528eda 100644
---- a/pkgs/by-name/ai/airbuddy/package.nix
-+++ b/pkgs/by-name/ai/airbuddy/package.nix
-@@ -2,7 +2,7 @@
-   lib,
-   stdenvNoCC,
+diff --git a/pkgs/by-name/lm/lmstudio/darwin.nix b/pkgs/by-name/lm/lmstudio/darwin.nix
+index f18a880feabe..f53ee635eefd 100644
+--- a/pkgs/by-name/lm/lmstudio/darwin.nix
++++ b/pkgs/by-name/lm/lmstudio/darwin.nix
+@@ -1,7 +1,7 @@
+ {
+   stdenv,
    fetchurl,
--  _7zz,
+-  undmg,
 +  undmg-hdiutil,
- }:
+   meta,
+   pname,
+   version,
+@@ -16,9 +16,8 @@ stdenv.mkDerivation {
+     inherit url hash;
+   };
  
- stdenvNoCC.mkDerivation (finalAttrs: {
-@@ -20,16 +20,14 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-   dontBuild = true;
-   dontFixup = true;
- 
--  # AirBuddy.dmg is APFS formatted, unpack with 7zz
--  nativeBuildInputs = [ _7zz ];
+-  nativeBuildInputs = [ undmg ];
 -
--  sourceRoot = "AirBuddy.app";
+-  sourceRoot = ".";
 +  # dmg is APFS formatted
 +  nativeBuildInputs = [ undmg-hdiutil ];
  
    installPhase = ''
      runHook preInstall
+@@ -30,24 +29,5 @@ stdenv.mkDerivation {
+   # LM Studio ships Scripts inside the App Bundle, which may be messed up by standard fixups
+   dontFixup = true;
  
--    mkdir -p $out/Applications/AirBuddy.app
--    cp -R . $out/Applications/AirBuddy.app
-+    mkdir -p $out/Applications
-+    cp -a AirBuddy.app $out/Applications
- 
-     runHook postInstall
-   '';
+-  # undmg doesn't support APFS and 7zz does break the xattr. Took that approach from https://github.com/NixOS/nixpkgs/blob/a3c6ed7ad2649c1a55ffd94f7747e3176053b833/pkgs/by-name/in/insomnia/package.nix#L52
+-  unpackCmd = ''
+-    echo "Creating temp directory"
+-    mnt=$(TMPDIR=/tmp mktemp -d -t nix-XXXXXXXXXX)
+-    function finish {
+-      echo "Ejecting temp directory"
+-      /usr/bin/hdiutil detach $mnt -force
+-      rm -rf $mnt
+-    }
+-    # Detach volume when receiving SIG "0"
+-    trap finish EXIT
+-    # Mount DMG file
+-    echo "Mounting DMG file into \"$mnt\""
+-    /usr/bin/hdiutil attach -nobrowse -mountpoint $mnt $curSrc
+-    # Copy content to local dir for later use
+-    echo 'Copying extracted content into "sourceRoot"'
+-    cp -a $mnt/LM\ Studio.app $PWD/
+-  '';
+-
+   inherit passthru;
+ }

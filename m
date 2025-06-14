@@ -1,46 +1,114 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "Bruno BELANYI" <bruno@belanyi.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cambia: init at 0-unstable-2025-03-07
-Date: Sat, 14 Jun 2025 19:31:40 +0000
-Message-ID: <416776@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cambia: init at 0-unstable-2025-03-07
+Date: Sat, 14 Jun 2025 19:31:41 +0000
+Message-ID: <416776.patch.1df2e254998a@nixpkgs.nixlore.dev>
+In-Reply-To: <416776@nixpkgs.nixlore.dev>
+References: <416776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416776
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416776/commits/1df2e254998a873dd6bf862e2c5a0aab908a8496
 X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/ca/cambia/package.nix | 89 ++++++++++++++++++++++++++++++
+ 1 file changed, 89 insertions(+)
+ create mode 100644 pkgs/by-name/ca/cambia/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/416776
-base-commit: 366bafce3b5dfbc2a8156e28bbf0148272ad8d9d
+diff --git a/pkgs/by-name/ca/cambia/package.nix b/pkgs/by-name/ca/cambia/package.nix
+new file mode 100644
+index 000000000000..6134050d9e90
+--- /dev/null
++++ b/pkgs/by-name/ca/cambia/package.nix
+@@ -0,0 +1,89 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  buildNpmPackage,
++  cargo-tauri,
++  fetchpatch,
++  nix-update-script,
++  openssl,
++  pkg-config,
++  rustPlatform,
++}:
++let
++  version = "0-unstable-2025-03-07";
++
++  src = fetchFromGitHub {
++    owner = "arg274";
++    repo = "cambia";
++    rev = "bef0975f72e15b925d881ab70d3bc556ecf4ff7f";
++    hash = "sha256-4/GKvU3r4JpOKgkLgSOKEHnSoIsjgjQU6pay2deiIng=";
++  };
++
++  meta = {
++    description = "Compact disc ripper log checking utility";
++    homepage = "https://github.com/arg274/cambia";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ ambroisie ];
++  };
++
++  frontend = buildNpmPackage (finalAttrs: {
++    pname = "cambia-frontend";
++    inherit version;
++
++    src = "${src}/web";
++    npmDepsHash = "sha256-U+2YfsC4u6rJdeMo2zxWiXGM3061MKCcFl0oZt0ug6o=";
++
++    installPhase = ''
++      runHook preInstall
++      cp -r build/ $out
++      runHook postInstall
++    '';
++
++    meta = meta // {
++      description = "Web UI for Cambia";
++    };
++  });
++in
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "cambia";
++  inherit version src;
++
++  cargoHash = "sha256-dNgFQiJrakdP0ynyVcak6cKU02Z5dcw2nhh9XhlWsOg=";
++
++  cargoPatches = [
++    # https://github.com/arg274/cambia/pull/5
++    (fetchpatch {
++      name = "cargo.lock.patch";
++      url = "https://github.com/arg274/cambia/commit/b47944fbaf4e631ede25c560a4d7e684a2ad5014.patch";
++      hash = "sha256-y9WkEmzBaFJ0eHWK0hVmB6+IdWespp79N9lSuteZZAI=";
++    })
++  ];
++
++  postPatch = ''
++    cp -r ${finalAttrs.passthru.frontend} web/build/
++  '';
++
++  nativeBuildInputs = [
++    pkg-config
++  ];
++
++  buildInputs = [
++    openssl
++  ];
++
++  passthru = {
++    updateScript = nix-update-script {
++      extraArgs = [
++        "-s"
++        "frontend"
++      ];
++    };
++    inherit frontend;
++  };
++
++  meta = meta // {
++    mainProgram = "cambia";
++  };
++})

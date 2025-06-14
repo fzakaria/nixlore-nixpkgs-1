@@ -1,15 +1,339 @@
 From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cnquery: 11.56.0 -> 11.57.2
-Date: Sat, 14 Jun 2025 11:36:36 +0000
-Message-ID: <415092.merged.1749900996@nixpkgs.nixlore.dev>
-In-Reply-To: <415092@nixpkgs.nixlore.dev>
-References: <415092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.cogapp: 3.4.1 -> 3.5.0
+Date: Sat, 14 Jun 2025 12:01:38 +0000
+Message-ID: <415283.c2972671797@nixpkgs.nixlore.dev>
+In-Reply-To: <415283@nixpkgs.nixlore.dev>
+References: <415283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415092
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415283#issuecomment-2972671797
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d01f5ead58a61ddb65b520b128f970bf29ac5437.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 415283`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 74 packages built:
+
+- csvs-to-sqlite
+- llm
+- python312Packages.cogapp
+- python312Packages.datasette-publish-fly
+- python312Packages.llm
+- python312Packages.llm-anthropic
+- python312Packages.llm-cmd
+- python312Packages.llm-command-r
+- python312Packages.llm-deepseek
+- python312Packages.llm-docs
+- python312Packages.llm-echo
+- python312Packages.llm-fragments-github
+- python312Packages.llm-fragments-pypi
+- python312Packages.llm-fragments-reader
+- python312Packages.llm-fragments-symbex
+- python312Packages.llm-gemini
+- python312Packages.llm-gguf
+- python312Packages.llm-git
+- python312Packages.llm-grok
+- python312Packages.llm-groq
+- python312Packages.llm-hacker-news
+- python312Packages.llm-jq
+- python312Packages.llm-llama-server
+- python312Packages.llm-mistral
+- python312Packages.llm-ollama
+- python312Packages.llm-openai-plugin
+- python312Packages.llm-openrouter
+- python312Packages.llm-pdf-to-images
+- python312Packages.llm-sentence-transformers
+- python312Packages.llm-templates-fabric
+- python312Packages.llm-templates-github
+- python312Packages.llm-tools-datasette
+- python312Packages.llm-tools-quickjs
+- python312Packages.llm-tools-simpleeval
+- python312Packages.llm-tools-sqlite
+- python312Packages.llm-venice
+- python312Packages.llm-video-frames
+- python312Packages.paver
+- python313Packages.cogapp
+- python313Packages.datasette-publish-fly
+- python313Packages.llm
+- python313Packages.llm-anthropic
+- python313Packages.llm-cmd
+- python313Packages.llm-command-r
+- python313Packages.llm-deepseek
+- python313Packages.llm-docs
+- python313Packages.llm-echo
+- python313Packages.llm-fragments-github
+- python313Packages.llm-fragments-pypi
+- python313Packages.llm-fragments-reader
+- python313Packages.llm-fragments-symbex
+- python313Packages.llm-gemini
+- python313Packages.llm-gguf
+- python313Packages.llm-git
+- python313Packages.llm-grok
+- python313Packages.llm-groq
+- python313Packages.llm-hacker-news
+- python313Packages.llm-jq
+- python313Packages.llm-llama-server
+- python313Packages.llm-mistral
+- python313Packages.llm-ollama
+- python313Packages.llm-openai-plugin
+- python313Packages.llm-openrouter
+- python313Packages.llm-pdf-to-images
+- python313Packages.llm-sentence-transformers
+- python313Packages.llm-templates-fabric
+- python313Packages.llm-templates-github
+- python313Packages.llm-tools-datasette
+- python313Packages.llm-tools-quickjs
+- python313Packages.llm-tools-simpleeval
+- python313Packages.llm-tools-sqlite
+- python313Packages.llm-venice
+- python313Packages.llm-video-frames
+- python313Packages.paver
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 74 packages built:
+
+- csvs-to-sqlite
+- llm
+- python312Packages.cogapp
+- python312Packages.datasette-publish-fly
+- python312Packages.llm
+- python312Packages.llm-anthropic
+- python312Packages.llm-cmd
+- python312Packages.llm-command-r
+- python312Packages.llm-deepseek
+- python312Packages.llm-docs
+- python312Packages.llm-echo
+- python312Packages.llm-fragments-github
+- python312Packages.llm-fragments-pypi
+- python312Packages.llm-fragments-reader
+- python312Packages.llm-fragments-symbex
+- python312Packages.llm-gemini
+- python312Packages.llm-gguf
+- python312Packages.llm-git
+- python312Packages.llm-grok
+- python312Packages.llm-groq
+- python312Packages.llm-hacker-news
+- python312Packages.llm-jq
+- python312Packages.llm-llama-server
+- python312Packages.llm-mistral
+- python312Packages.llm-ollama
+- python312Packages.llm-openai-plugin
+- python312Packages.llm-openrouter
+- python312Packages.llm-pdf-to-images
+- python312Packages.llm-sentence-transformers
+- python312Packages.llm-templates-fabric
+- python312Packages.llm-templates-github
+- python312Packages.llm-tools-datasette
+- python312Packages.llm-tools-quickjs
+- python312Packages.llm-tools-simpleeval
+- python312Packages.llm-tools-sqlite
+- python312Packages.llm-venice
+- python312Packages.llm-video-frames
+- python312Packages.paver
+- python313Packages.cogapp
+- python313Packages.datasette-publish-fly
+- python313Packages.llm
+- python313Packages.llm-anthropic
+- python313Packages.llm-cmd
+- python313Packages.llm-command-r
+- python313Packages.llm-deepseek
+- python313Packages.llm-docs
+- python313Packages.llm-echo
+- python313Packages.llm-fragments-github
+- python313Packages.llm-fragments-pypi
+- python313Packages.llm-fragments-reader
+- python313Packages.llm-fragments-symbex
+- python313Packages.llm-gemini
+- python313Packages.llm-gguf
+- python313Packages.llm-git
+- python313Packages.llm-grok
+- python313Packages.llm-groq
+- python313Packages.llm-hacker-news
+- python313Packages.llm-jq
+- python313Packages.llm-llama-server
+- python313Packages.llm-mistral
+- python313Packages.llm-ollama
+- python313Packages.llm-openai-plugin
+- python313Packages.llm-openrouter
+- python313Packages.llm-pdf-to-images
+- python313Packages.llm-sentence-transformers
+- python313Packages.llm-templates-fabric
+- python313Packages.llm-templates-github
+- python313Packages.llm-tools-datasette
+- python313Packages.llm-tools-quickjs
+- python313Packages.llm-tools-simpleeval
+- python313Packages.llm-tools-sqlite
+- python313Packages.llm-venice
+- python313Packages.llm-video-frames
+- python313Packages.paver
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 74 packages built:
+
+- csvs-to-sqlite
+- llm
+- python312Packages.cogapp
+- python312Packages.datasette-publish-fly
+- python312Packages.llm
+- python312Packages.llm-anthropic
+- python312Packages.llm-cmd
+- python312Packages.llm-command-r
+- python312Packages.llm-deepseek
+- python312Packages.llm-docs
+- python312Packages.llm-echo
+- python312Packages.llm-fragments-github
+- python312Packages.llm-fragments-pypi
+- python312Packages.llm-fragments-reader
+- python312Packages.llm-fragments-symbex
+- python312Packages.llm-gemini
+- python312Packages.llm-gguf
+- python312Packages.llm-git
+- python312Packages.llm-grok
+- python312Packages.llm-groq
+- python312Packages.llm-hacker-news
+- python312Packages.llm-jq
+- python312Packages.llm-llama-server
+- python312Packages.llm-mistral
+- python312Packages.llm-ollama
+- python312Packages.llm-openai-plugin
+- python312Packages.llm-openrouter
+- python312Packages.llm-pdf-to-images
+- python312Packages.llm-sentence-transformers
+- python312Packages.llm-templates-fabric
+- python312Packages.llm-templates-github
+- python312Packages.llm-tools-datasette
+- python312Packages.llm-tools-quickjs
+- python312Packages.llm-tools-simpleeval
+- python312Packages.llm-tools-sqlite
+- python312Packages.llm-venice
+- python312Packages.llm-video-frames
+- python312Packages.paver
+- python313Packages.cogapp
+- python313Packages.datasette-publish-fly
+- python313Packages.llm
+- python313Packages.llm-anthropic
+- python313Packages.llm-cmd
+- python313Packages.llm-command-r
+- python313Packages.llm-deepseek
+- python313Packages.llm-docs
+- python313Packages.llm-echo
+- python313Packages.llm-fragments-github
+- python313Packages.llm-fragments-pypi
+- python313Packages.llm-fragments-reader
+- python313Packages.llm-fragments-symbex
+- python313Packages.llm-gemini
+- python313Packages.llm-gguf
+- python313Packages.llm-git
+- python313Packages.llm-grok
+- python313Packages.llm-groq
+- python313Packages.llm-hacker-news
+- python313Packages.llm-jq
+- python313Packages.llm-llama-server
+- python313Packages.llm-mistral
+- python313Packages.llm-ollama
+- python313Packages.llm-openai-plugin
+- python313Packages.llm-openrouter
+- python313Packages.llm-pdf-to-images
+- python313Packages.llm-sentence-transformers
+- python313Packages.llm-templates-fabric
+- python313Packages.llm-templates-github
+- python313Packages.llm-tools-datasette
+- python313Packages.llm-tools-quickjs
+- python313Packages.llm-tools-simpleeval
+- python313Packages.llm-tools-sqlite
+- python313Packages.llm-venice
+- python313Packages.llm-video-frames
+- python313Packages.paver
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 74 packages built:
+
+- csvs-to-sqlite
+- llm
+- python312Packages.cogapp
+- python312Packages.datasette-publish-fly
+- python312Packages.llm
+- python312Packages.llm-anthropic
+- python312Packages.llm-cmd
+- python312Packages.llm-command-r
+- python312Packages.llm-deepseek
+- python312Packages.llm-docs
+- python312Packages.llm-echo
+- python312Packages.llm-fragments-github
+- python312Packages.llm-fragments-pypi
+- python312Packages.llm-fragments-reader
+- python312Packages.llm-fragments-symbex
+- python312Packages.llm-gemini
+- python312Packages.llm-gguf
+- python312Packages.llm-git
+- python312Packages.llm-grok
+- python312Packages.llm-groq
+- python312Packages.llm-hacker-news
+- python312Packages.llm-jq
+- python312Packages.llm-llama-server
+- python312Packages.llm-mistral
+- python312Packages.llm-ollama
+- python312Packages.llm-openai-plugin
+- python312Packages.llm-openrouter
+- python312Packages.llm-pdf-to-images
+- python312Packages.llm-sentence-transformers
+- python312Packages.llm-templates-fabric
+- python312Packages.llm-templates-github
+- python312Packages.llm-tools-datasette
+- python312Packages.llm-tools-quickjs
+- python312Packages.llm-tools-simpleeval
+- python312Packages.llm-tools-sqlite
+- python312Packages.llm-venice
+- python312Packages.llm-video-frames
+- python312Packages.paver
+- python313Packages.cogapp
+- python313Packages.datasette-publish-fly
+- python313Packages.llm
+- python313Packages.llm-anthropic
+- python313Packages.llm-cmd
+- python313Packages.llm-command-r
+- python313Packages.llm-deepseek
+- python313Packages.llm-docs
+- python313Packages.llm-echo
+- python313Packages.llm-fragments-github
+- python313Packages.llm-fragments-pypi
+- python313Packages.llm-fragments-reader
+- python313Packages.llm-fragments-symbex
+- python313Packages.llm-gemini
+- python313Packages.llm-gguf
+- python313Packages.llm-git
+- python313Packages.llm-grok
+- python313Packages.llm-groq
+- python313Packages.llm-hacker-news
+- python313Packages.llm-jq
+- python313Packages.llm-llama-server
+- python313Packages.llm-mistral
+- python313Packages.llm-ollama
+- python313Packages.llm-openai-plugin
+- python313Packages.llm-openrouter
+- python313Packages.llm-pdf-to-images
+- python313Packages.llm-sentence-transformers
+- python313Packages.llm-templates-fabric
+- python313Packages.llm-templates-github
+- python313Packages.llm-tools-datasette
+- python313Packages.llm-tools-quickjs
+- python313Packages.llm-tools-simpleeval
+- python313Packages.llm-tools-sqlite
+- python313Packages.llm-venice
+- python313Packages.llm-video-frames
+- python313Packages.paver

@@ -1,48 +1,63 @@
-From: "ItsBasi" <ItsBasi@users.noreply.github.com>
+From: "ItsBasi" <5033630+ItsBasi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linkFarm: allow files/directories with leading dashes
-Date: Sat, 14 Jun 2025 12:35:46 +0000
-Message-ID: <416676@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linkFarm: allow files/directories with leading dashes
+Date: Sat, 14 Jun 2025 12:35:47 +0000
+Message-ID: <416676.patch.b1a3c47018ac@nixpkgs.nixlore.dev>
+In-Reply-To: <416676@nixpkgs.nixlore.dev>
+References: <416676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416676
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416676/commits/b1a3c47018acfb8ac6a4a980dd8fc31b7cd8b6c8
 X-GitHub-Login: ItsBasi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Calling linkFarm with leading dashes, makes the used coreutils commands misidentify a filename, like "-foo", as a list of options, instead of an positional argument.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+Calling linkFarm with leading dashes, makes the used coreutils commands
+misidentify a filename, like "-foo", as a list of options, instead of
+an positional argument.
 ---
+ pkgs/build-support/trivial-builders/default.nix        | 4 ++--
+ pkgs/build-support/trivial-builders/test/link-farm.nix | 9 +++++++++
+ 2 files changed, 11 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/416676
-base-commit: 18d794dd01ba53336712b1c29863ba908c7a809a
+diff --git a/pkgs/build-support/trivial-builders/default.nix b/pkgs/build-support/trivial-builders/default.nix
+index ca2f33afa7b3..ab98daa585a4 100644
+--- a/pkgs/build-support/trivial-builders/default.nix
++++ b/pkgs/build-support/trivial-builders/default.nix
+@@ -671,8 +671,8 @@ rec {
+           throw "linkFarm entries must be either attrs or a list!";
+ 
+       linkCommands = lib.mapAttrsToList (name: path: ''
+-        mkdir -p "$(dirname ${lib.escapeShellArg "${name}"})"
+-        ln -s ${lib.escapeShellArg "${path}"} ${lib.escapeShellArg "${name}"}
++        mkdir -p -- "$(dirname -- ${lib.escapeShellArg "${name}"})"
++        ln -s -- ${lib.escapeShellArg "${path}"} ${lib.escapeShellArg "${name}"}
+       '') entries';
+     in
+     runCommand name
+diff --git a/pkgs/build-support/trivial-builders/test/link-farm.nix b/pkgs/build-support/trivial-builders/test/link-farm.nix
+index f74aaa6667fd..b9b669741b9b 100644
+--- a/pkgs/build-support/trivial-builders/test/link-farm.nix
++++ b/pkgs/build-support/trivial-builders/test/link-farm.nix
+@@ -39,6 +39,11 @@ let
+   linkFarmFromAttrs = linkFarm "linkFarmFromAttrs" {
+     inherit foo hello;
+   };
++
++  linkFarmDelimitOptionList = linkFarm "linkFarmDelimitOptionList" {
++    "-foo" = foo;
++    "-hello" = hello;
++  };
+ in
+ runCommand "test-linkFarm" { } ''
+   function assertPathEquals() {
+@@ -61,5 +66,9 @@ runCommand "test-linkFarm" { } ''
+ 
+   assertPathEquals "${linkFarmFromAttrs}/foo" "${foo}"
+   assertPathEquals "${linkFarmFromAttrs}/hello" "${hello}"
++
++  assertPathEquals "${linkFarmDelimitOptionList}/-foo" "${foo}"
++  assertPathEquals "${linkFarmDelimitOptionList}/-hello" "${hello}"
++
+   touch $out
+ ''

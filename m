@@ -1,29 +1,17 @@
-From: "Tanja-4732" <Tanja-4732@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pdf-over: init at 4.4.6
-Date: Sat, 14 Jun 2025 03:16:06 +0000
-Message-ID: <416443.rc2146398561@nixpkgs.nixlore.dev>
-In-Reply-To: <416443.rc2145507212@nixpkgs.nixlore.dev>
-References: <416443@nixpkgs.nixlore.dev> <416443.rc2145507212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thunderbird-esr-bin-unwrapped: 128.11.0esr -> 128.11.1esr
+Date: Sat, 14 Jun 2025 03:28:46 +0000
+Message-ID: <416519.r2927144743@nixpkgs.nixlore.dev>
+In-Reply-To: <416519@nixpkgs.nixlore.dev>
+References: <416519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416443#discussion_r2146398561
-X-GitHub-Login: Tanja-4732
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416519#pullrequestreview-2927144743
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pd/pdf-over/package.nix b/pkgs/by-name/pd/pdf-over/package.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +  nativeBuildInputs = [ makeWrapper ];
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +
-> +    echo oida # authentic Austrian experience (this is important)
-> +
-> +    install -Dt $out/share/pdf-over pdf-over-build/pdf-over_linux-x86_64.jar
+Approved.
 
-> Can we get rid of this system string in the filename?
-
-I'll fix this thereafter
+Reviewed-by: taku0 <taku0@users.noreply.github.com>

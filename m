@@ -1,27 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] CONTRIBUTING: Add guideline to document motivation for special packaging choices
-Date: Sat, 14 Jun 2025 16:25:23 +0000
-Message-ID: <416728.rc2147016921@nixpkgs.nixlore.dev>
-In-Reply-To: <416728.rc2147016165@nixpkgs.nixlore.dev>
-References: <416728@nixpkgs.nixlore.dev> <416728.rc2147016165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.uiprotect: 7.11.0 -> 7.13.0
+Date: Sat, 14 Jun 2025 16:25:48 +0000
+Message-ID: <416732.merged.1749918348@nixpkgs.nixlore.dev>
+In-Reply-To: <416732@nixpkgs.nixlore.dev>
+References: <416732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416728#discussion_r2147016921
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416732
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/README.md b/pkgs/README.md
-> @@ -977,6 +982,7 @@ Sample template for a package update review is provided below.
->  - [ ] package builds on ARCHITECTURE
->  - [ ] executables tested on ARCHITECTURE
->  - [ ] any change of upstream are verified
-> +- [ ] the motivation for any special packaging choices are documented
-
-https://www.wordhippo.com/what-is/the-plural-of/motivation.html
-```suggestion
-- [ ] the motivations for any special packaging choices are documented
-```
-
-:+1: / :-1:  ?
+Merged into master as 160b930293d105b3a782893b1882f88e7720cc8a.

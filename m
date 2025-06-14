@@ -1,56 +1,29 @@
-From: "pinage404" <pinage404@users.noreply.github.com>
+From: "dwt" <dwt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gk-cli: 2.1.2 -> 3.0.9
-Date: Sat, 14 Jun 2025 12:49:15 +0000
-Message-ID: <415707.c2972742130@nixpkgs.nixlore.dev>
-In-Reply-To: <415707@nixpkgs.nixlore.dev>
-References: <415707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] container: init at 0.1.0
+Date: Sat, 14 Jun 2025 12:53:27 +0000
+Message-ID: <415888.rc2146931407@nixpkgs.nixlore.dev>
+In-Reply-To: <415888.rc2142123676@nixpkgs.nixlore.dev>
+References: <415888@nixpkgs.nixlore.dev> <415888.rc2142123676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415707#issuecomment-2972742130
-X-GitHub-Login: pinage404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415888#discussion_r2146931407
+X-GitHub-Login: dwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the very clear explanation !
+> diff --git a/pkgs/by-name/co/container/package.nix b/pkgs/by-name/co/container/package.nix
+> @@ -0,0 +1,60 @@
+> [...]
+> +    license = lib.licenses.asl20;
+> +    mainProgram = "container";
+> +    maintainers = with lib.maintainers; [
+> +      xiaoxiangmoe
+> +    ];
+> +    platforms = [
+> +      "aarch64-darwin"
+> +    ];
 
-Awesome that you found a solution
+@afh Building from Source is likely to be more involved to get working. I could appreciate getting something imperfect going and then refining later. I would be willing to help (at least as reviewer) a further pull request to build from source.
 
----
-
-I didn't had issue with `gk/dgraph/badger` even when re-using the same `HOME` (putting it before the function declaration)
-
----
-
-The generated file starts with
-
-```txt
-no config file found
-no config file found
-no config file found
-no config file found
-no config file found
-no config file found
-no config file found
-no config file found
-no config file found
-no config file found
-no config file found
-no config file found
-no config file found
-no config file found
-```
-
-Generating an empty config file solve this
-
----
-
-I didn't known the `timeout` command
-
-By setting `HOME` and without `timeout`, it works but it takes more times
-
-I reduced `timeout` from `3` to `1`, the build is faster
-
----
-
-I added a basic test
+Rationale could be, that [optimistic merging](http://hintjens.wikidot.com/blog:106) should lead to a better community in the long term.

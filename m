@@ -1,15 +1,22 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox-devedition-unwrapped: 140.0b4 -> 140.0b9
-Date: Sat, 14 Jun 2025 16:47:19 +0000
-Message-ID: <416696.c2972867655@nixpkgs.nixlore.dev>
-In-Reply-To: <416696@nixpkgs.nixlore.dev>
-References: <416696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] undmg-hdiutil: init
+Date: Sat, 14 Jun 2025 16:48:37 +0000
+Message-ID: <416666.rc2147023691@nixpkgs.nixlore.dev>
+In-Reply-To: <416666.rc2146978506@nixpkgs.nixlore.dev>
+References: <416666@nixpkgs.nixlore.dev> <416666.rc2146978506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416696#issuecomment-2972867655
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416666#discussion_r2147023691
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-25.05 with exitcode 1
+> diff --git a/pkgs/by-name/lm/lmstudio/darwin.nix b/pkgs/by-name/lm/lmstudio/darwin.nix
+> @@ -30,24 +29,5 @@ stdenv.mkDerivation {
+>    # LM Studio ships Scripts inside the App Bundle, which may be messed up by standard fixups
+>    dontFixup = true;
+>  
+> -  # undmg doesn't support APFS and 7zz does break the xattr. Took that approach from https://github.com/NixOS/nixpkgs/blob/a3c6ed7ad2649c1a55ffd94f7747e3176053b833/pkgs/by-name/in/insomnia/package.nix#L52
+
+They both create FODs so I think the point is still valid.

@@ -1,19 +1,26 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ipython: 9.2.0 -> 9.3.0
-Date: Sat, 14 Jun 2025 09:24:01 +0000
-Message-ID: <416640.r2928006154@nixpkgs.nixlore.dev>
-In-Reply-To: <416640@nixpkgs.nixlore.dev>
-References: <416640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jfbview: init at 0.6.0
+Date: Sat, 14 Jun 2025 09:25:02 +0000
+Message-ID: <416645.c2972548622@nixpkgs.nixlore.dev>
+In-Reply-To: <416645@nixpkgs.nixlore.dev>
+References: <416645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416640#pullrequestreview-2928006154
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416645#issuecomment-2972548622
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Thanks
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Command: `nixpkgs-review pr 416645`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- jfbview

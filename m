@@ -1,48 +1,63 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] CONTRIBUTING: Add guideline to document motivation for special packaging choices
-Date: Sat, 14 Jun 2025 16:01:23 +0000
-Message-ID: <416728@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] CONTRIBUTING: Add guideline to document motivation for special packaging choices
+Date: Sat, 14 Jun 2025 16:01:24 +0000
+Message-ID: <416728.patch.0930b566b81e@nixpkgs.nixlore.dev>
+In-Reply-To: <416728@nixpkgs.nixlore.dev>
+References: <416728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416728
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416728/commits/0930b566b81e632832a9b908470ce10541bd3c2c
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 This helps with retaining domain knowledge, sorely needed during treewide fixups and bumps.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/README.md | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/416728
-base-commit: 32f50d147a9808e232e980b86b4f02db3c8beadb
+diff --git a/pkgs/README.md b/pkgs/README.md
+index 6201839f23c4..e7388c40b3e9 100644
+--- a/pkgs/README.md
++++ b/pkgs/README.md
+@@ -946,6 +946,11 @@ Reviewing process:
+ - Verify any change of upstream.
+   - If switching from e.g. PyPi to GitHub, verify that the repo is the official one.
+   - If switching to a fork, check with external sources like other package repositories for community consensus.
++- Ensure any special packaging choices and required context are documented in i.e. the name of a patch or in a comment.
++  - If a special version of a package is pinned, document why, so others know if/when it can be unpinned.
++  - If any (especially opinionated) patch or `substituteInPlace` is applied, document why.
++  - If any non-default build flags are set, document why.
++  - If checks are partially or fully disabled, document why.
+ - Ensure that the code contains no typos.
+ - Build the package locally.
+   - Pull requests are often targeted to the master or staging branch, and building the pull request locally when it is submitted can trigger many source builds.
+@@ -977,6 +982,7 @@ Sample template for a package update review is provided below.
+ - [ ] package builds on ARCHITECTURE
+ - [ ] executables tested on ARCHITECTURE
+ - [ ] any change of upstream are verified
++- [ ] the motives for any special packaging choices are documented
+ - [ ] all depending packages build
+ - [ ] patches have a comment describing either the upstream URL or a reason why the patch wasn't upstreamed
+ - [ ] patches that are remotely available are fetched rather than vendored
+@@ -1002,6 +1008,11 @@ Review process:
+   - Platforms should be set (or the package will not get binary substitutes).
+   - Maintainers must be set. This can be the package submitter or a community member that accepts taking up maintainership of the package.
+   - The `meta.mainProgram` must be set if a main executable exists.
++- Ensure any special packaging choices and required context are documented in i.e. the name of a patch or in a comment.
++  - If a special version of a package is pinned, document why, so others know if/when it can be unpinned.
++  - If any (especially opinionated) patch or `substituteInPlace` is applied, document why.
++  - If any non-default build flags are set, document why.
++  - If checks are partially or fully disabled, document why.
+ - Report detected typos.
+ - Ensure the package source:
+   - Uses `mirror://` URLs when available.
+@@ -1027,6 +1038,7 @@ Sample template for a new package review is provided below.
+ - [ ] build time only dependencies are declared in `nativeBuildInputs`
+ - [ ] source is fetched from an official or trusted location
+ - [ ] source is fetched using the appropriate function
++- [ ] the motives for any special packaging choices are documented
+ - [ ] the list of `phases` is not overridden
+ - [ ] when a phase (like `installPhase`) is overridden it starts with `runHook preInstall` and ends with `runHook postInstall`.
+ - [ ] patches have a comment describing either the upstream URL or a reason why the patch wasn't upstreamed

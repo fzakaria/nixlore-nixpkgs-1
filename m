@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] wayland-protocols: 1.44 -> 1.45
-Date: Sat, 14 Jun 2025 07:54:27 +0000
-Message-ID: <416630.closed.1749887667@nixpkgs.nixlore.dev>
+Date: Sat, 14 Jun 2025 07:54:28 +0000
+Message-ID: <416630.reopened.1749887668@nixpkgs.nixlore.dev>
 In-Reply-To: <416630@nixpkgs.nixlore.dev>
 References: <416630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

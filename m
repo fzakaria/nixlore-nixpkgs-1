@@ -1,15 +1,17 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.google-cloud-iam: 2.19.0 -> 2.19.1
-Date: Sat, 14 Jun 2025 21:29:26 +0000
-Message-ID: <416764.closed.1749936566@nixpkgs.nixlore.dev>
-In-Reply-To: <416764@nixpkgs.nixlore.dev>
-References: <416764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.textual: 3.3.0 -> 3.4.0
+Date: Sat, 14 Jun 2025 21:30:24 +0000
+Message-ID: <416778.r2928854860@nixpkgs.nixlore.dev>
+In-Reply-To: <416778@nixpkgs.nixlore.dev>
+References: <416778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416764
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416778#pullrequestreview-2928854860
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>

@@ -1,27 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deark: init at 1.7.0
-Date: Sat, 14 Jun 2025 15:47:09 +0000
-Message-ID: <412132.rc2147007058@nixpkgs.nixlore.dev>
-In-Reply-To: <412132.rc2145364298@nixpkgs.nixlore.dev>
-References: <412132@nixpkgs.nixlore.dev> <412132.rc2145364298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] treewide: unpin python311
+Date: Sat, 14 Jun 2025 15:50:15 +0000
+Message-ID: <412204.c2972843005@nixpkgs.nixlore.dev>
+In-Reply-To: <412204@nixpkgs.nixlore.dev>
+References: <412204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412132#discussion_r2147007058
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412204#issuecomment-2972843005
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/de/deark/package.nix b/pkgs/by-name/de/deark/package.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +    longDescription = "Deark is a portable command-line utility that can decode certain types of files, and either convert them to a more-modern or more-readable format, or extract embedded files from them.";
-> +    homepage = "https://entropymine.com/deark/";
-> +    downloadPage = "https://github.com/jsummers/deark/";
-> +    sourceProvenance = with lib.sourceTypes; [ fromSource ];
-> +    license = with lib.licenses; [
-> +      mit
-> +      free
-> +      unfreeRedistributable
-
-Very good!
+* https://github.com/NixOS/nixpkgs/pull/416726

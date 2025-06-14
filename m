@@ -1,22 +1,19 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "txkyel" <txkyel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] net-tools: rename from nettools
-Date: Sat, 14 Jun 2025 10:43:57 +0000
-Message-ID: <416056.rc2146816219@nixpkgs.nixlore.dev>
-In-Reply-To: <416056.rc2146684145@nixpkgs.nixlore.dev>
-References: <416056@nixpkgs.nixlore.dev> <416056.rc2146684145@nixpkgs.nixlore.dev>
+Subject: Re: Backporting strategy for yazi plugins?
+Date: Sat, 14 Jun 2025 10:52:51 +0000
+Message-ID: <416356.c2972610818@nixpkgs.nixlore.dev>
+In-Reply-To: <416356@nixpkgs.nixlore.dev>
+References: <416356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416056#discussion_r2146816219
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/416356#issuecomment-2972610818
+X-GitHub-Login: txkyel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gnutls/default.nix b/pkgs/development/libraries/gnutls/default.nix
-> @@ -163,7 +163,7 @@ stdenv.mkDerivation rec {
->      ]
->      ++ lib.optionals doCheck [
->        which
-> -      nettools
+> I would opt for "backport everything" because there's no reason for gatekeeping users for half a year.
 
-So https://github.com/NixOS/cabal2nix/pull/661 , then bump cabal2nix, then wait for the haskell packages to get updated, and then I can merge this PR?
+I recently switched to stable to allow for frequent updates while avoiding having to manually fix breaking changes. If you guys opt for the "backport everything" approach then you would have to follow the [acceptable for release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases) guidelines more closely for backports.
+
+As the user who initiated this conversation, I don't mind being "gatekept" from changes until the next release. I would prefer just security updates if it helps reduce the burden on you guys (thanks for all the hard work). Perhaps the better approach to not backport unless a security update is included or a backport is requested? Instead of having to scrutinize and test every update's suitability for a backport.

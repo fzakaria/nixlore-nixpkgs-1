@@ -1,32 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "arthsmn" <arthsmn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] CONTRIBUTING: Add guideline to document motivation for special packaging choices
-Date: Sat, 14 Jun 2025 16:23:36 +0000
-Message-ID: <416728.rc2147016165@nixpkgs.nixlore.dev>
-In-Reply-To: <416728.patch.0930b566b81e@nixpkgs.nixlore.dev>
-References: <416728@nixpkgs.nixlore.dev> <416728.patch.0930b566b81e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] smfh: init at 1.1
+Date: Sat, 14 Jun 2025 16:23:48 +0000
+Message-ID: <416664.rc2147016226@nixpkgs.nixlore.dev>
+In-Reply-To: <416664.rc2147015581@nixpkgs.nixlore.dev>
+References: <416664@nixpkgs.nixlore.dev> <416664.rc2147015581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416728#discussion_r2147016165
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416664#discussion_r2147016226
+X-GitHub-Login: arthsmn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/README.md b/pkgs/README.md
-> @@ -977,6 +982,7 @@ Sample template for a package update review is provided below.
->  - [ ] package builds on ARCHITECTURE
->  - [ ] executables tested on ARCHITECTURE
->  - [ ] any change of upstream are verified
-> +- [ ] the motivation for any special packaging choices are documented
+> diff --git a/pkgs/by-name/sm/smfh/package.nix b/pkgs/by-name/sm/smfh/package.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +    hash = "sha256-/9Ww10kYopxfCNNnNDwENTubs7Wzqlw+O6PJAHNOYQw=";
+> +  };
+> +
+> +  cargoHash = "sha256-MpqbmhjNsE1krs7g3zWSXGxzb4G/A+cz/zxD2Jk2HC8=";
+> +
+> +  meta = {
+> +    description = "Sleek Manifest File Handler";
+> +    homepage = "https://github.com/Gerg-L/smfh";
 
-Either:
-
-```suggestion
-- [ ] the motivation for any special packaging choices is documented
-```
-
-Or:
-
-```suggestion
-- [ ] the motives for any special packaging choices are documented
-```
+Sorry! Done.

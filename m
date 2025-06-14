@@ -1,29 +1,62 @@
-From: "JollyDevelopment" <JollyDevelopment@users.noreply.github.com>
+From: "madonius" <madonius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] interstellar: init at 0.9.3
-Date: Sat, 14 Jun 2025 23:00:25 +0000
-Message-ID: <416560.rc2147371229@nixpkgs.nixlore.dev>
-In-Reply-To: <416560.rc2147029972@nixpkgs.nixlore.dev>
-References: <416560@nixpkgs.nixlore.dev> <416560.rc2147029972@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_ardour_8.11_=E2=86=92_8.12?=
+Date: Sat, 14 Jun 2025 23:03:27 +0000
+Message-ID: <416818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416560#discussion_r2147371229
-X-GitHub-Login: JollyDevelopment
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/416818
+X-GitHub-Login: madonius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/in/interstellar/package.nix b/pkgs/by-name/in/interstellar/package.nix
-> @@ -0,0 +1,145 @@
-> [...]
-> +    # TODO - improve jq to find the entry with a map() or select() rather than specifying 
-> +    # the second to last entry with [-2]
-> +    preBuild = ''
-> +        mkdir -p .dart_tool/flutter_gen
-> +        cp pubspec.yaml .dart_tool/flutter_gen/pubspec.yaml
-> +        cd .dart_tool/
-> +        mv package_config.json orig.package_config.json
-> +        jq '.packages[-2] |= {"name": "interstellar", "rootUri": "../", "packageUri": "lib/", "languageVersion": "3.7"}' orig.package_config.json > package_config.json
+### Nixpkgs version
 
-i did figure out what makes that entry actually - this bit here: https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/dart/build-dart-application/generators.nix#L74
+- Stable (25.05)
 
-I don't know if needing the 'languageVersion' is a new thing with json_serializable or what. I'll mark this as resolved and hope that I can improve/remove the need for that in a later iteration.
+### Package name
+
+ardour
+
+### Upstream version
+
+8.12
+
+### Nixpkgs version
+
+8.11
+
+### Changelog
+
+Ardour 8.12 is a hotfix release that contains an improved (hopefully correct this time) fix for a critical workflow-blocking bug. All users of 8.10 and/or 8.11 and all Linux distributions should upgrade to 8.12 as soon as possible.
+
+### Additional context
+
+> Ardour 8.12 is a hotfix release that contains an improved (hopefully correct this time) fix for a critical workflow-blocking bug. All users of 8.10 and/or 8.11 and all Linux distributions should upgrade to 8.12 as soon as possible.
+
+https://ardour.org/whatsnew.html on March 11th
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/416818

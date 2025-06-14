@@ -1,62 +1,45 @@
 From: "deng232" <deng232@purdue.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/29] remove file path option, merge suggested
-Date: Sat, 14 Jun 2025 02:01:22 +0000
-Message-ID: <416571.patch.9fca8d78b659@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/29] 2.2.3 drop capabilities inheritance due to wrapper raise caps to ambient set and inheritable
+Date: Sat, 14 Jun 2025 02:01:23 +0000
+Message-ID: <416571.patch.33d0758b29c6@nixpkgs.nixlore.dev>
 In-Reply-To: <416571@nixpkgs.nixlore.dev>
 References: <416571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416571/commits/9fca8d78b659d9e24fd20a02480e547222c068a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416571/commits/33d0758b29c6d256db76db4d8e7756295625c1e8
 X-GitHub-Login: deng232
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/networking/proxy-ns.nix | 18 +-----------------
- 1 file changed, 1 insertion(+), 17 deletions(-)
+ nixos/modules/services/networking/proxy-ns.nix | 2 +-
+ pkgs/by-name/pr/proxy-ns/package.nix           | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/nixos/modules/services/networking/proxy-ns.nix b/nixos/modules/services/networking/proxy-ns.nix
-index 3f2dc9663170..bd81638748f4 100644
+index bd81638748f4..22b6803fcb07 100644
 --- a/nixos/modules/services/networking/proxy-ns.nix
 +++ b/nixos/modules/services/networking/proxy-ns.nix
-@@ -8,9 +8,6 @@ let
- 
-   cfg = config.services.proxy-ns;
-   configFormat = pkgs.formats.json { };
--    name = "config.json";
--    text = builtins.toJSON cfg.config;
--  };
- in
- {
-   options.services.proxy-ns = {
-@@ -47,28 +44,15 @@ in
-   config = lib.mkIf cfg.enable {
-     assertions = [
-       {
--        assertion = isNull cfg.config != isNull cfg.configFile;
-         message = "can't have both setting and settingFile defined ";
-       }
-     ];
-     environment.systemPackages = [ cfg.package ];
-     environment.etc.proxy-ns =
--      let
--        _enable = {
--          enable = true;
--          target = "proxy-ns/config.json";
--        };
--      in
-       if !isNull cfg.config then
-         {
--          source = config_path;
--        }
--        // _enable
--      else if !isNull cfg.configFile then
--        {
--          source = cfg.configFile;
-+          source = builtins.toJSON cfg.config;
-         }
--        // _enable
-       else
-         { };
-     security.wrappers.proxy-ns = {
+@@ -59,7 +59,7 @@ in
+       source = "${cfg.package}/bin/proxy-ns";
+       owner = "root";
+       group = "root";
+-      capabilities = "cap_net_bind_service,cap_fowner,cap_chown,cap_sys_chroot,cap_sys_admin,cap_net_admin=ep";
++      capabilities = "cap_sys_admin,cap_net_admin,cap_net_bind_service,cap_sys_chroot,cap_chown=ep";
+     };
+   };
+ }
+diff --git a/pkgs/by-name/pr/proxy-ns/package.nix b/pkgs/by-name/pr/proxy-ns/package.nix
+index 6b32be1d931c..6b36f599c23d 100644
+--- a/pkgs/by-name/pr/proxy-ns/package.nix
++++ b/pkgs/by-name/pr/proxy-ns/package.nix
+@@ -7,7 +7,7 @@
+ let
+   proxyns = buildGoModule rec {
+     name = "proxy-ns";
+-    version = "2.2.2";
++    version = "2.2.3";
+     vendorHash = null;
+     src = fetchFromGitHub {
+       owner = "OkamiW";

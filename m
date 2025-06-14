@@ -1,38 +1,204 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cpr: 1.11.2 -> 1.12.0
-Date: Sat, 14 Jun 2025 14:26:54 +0000
-Message-ID: <416704.patch.cbfe24171a5f@nixpkgs.nixlore.dev>
-In-Reply-To: <416704@nixpkgs.nixlore.dev>
-References: <416704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.awkward: 2.8.3 -> 2.8.4
+Date: Sat, 14 Jun 2025 14:27:09 +0000
+Message-ID: <416694.c2972794014@nixpkgs.nixlore.dev>
+In-Reply-To: <416694@nixpkgs.nixlore.dev>
+References: <416694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416704/commits/cbfe24171a5f92777886440e75f0d52810a1c8a8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416694#issuecomment-2972794014
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cp/cpr/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/cp/cpr/package.nix b/pkgs/by-name/cp/cpr/package.nix
-index 7e9cc4aa2b4b..ef29bd248a54 100644
---- a/pkgs/by-name/cp/cpr/package.nix
-+++ b/pkgs/by-name/cp/cpr/package.nix
-@@ -13,13 +13,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "cpr";
--  version = "1.11.2";
-+  version = "1.12.0";
- 
-   src = fetchFromGitHub {
-     owner = "libcpr";
-     repo = "cpr";
-     tag = finalAttrs.version;
--    hash = "sha256-nKX9AYVC4e3B+vOzXWZu8S4I5BNpKnqkFJ2e8bVAUE4=";
-+    hash = "sha256-OkOyh2ibt/jX/Dc+TB1uSlWtzEhdSQwHVN96oCOh2yM=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 416694`
+Commit: `2264b4a21affcb43ccea94304a8a96b0cf9281d2`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 40 packages built:
+
+- python312Packages.awkward
+- python312Packages.awkward-pandas
+- python312Packages.awkward-pandas.dist
+- python312Packages.awkward.dist
+- python312Packages.coffea
+- python312Packages.coffea.dist
+- python312Packages.correctionlib
+- python312Packages.correctionlib.dist
+- python312Packages.dask-awkward
+- python312Packages.dask-awkward.dist
+- python312Packages.dask-histogram
+- python312Packages.dask-histogram.dist
+- python312Packages.fastjet
+- python312Packages.fastjet.dist
+- python312Packages.mplhep
+- python312Packages.mplhep.dist
+- python312Packages.uproot
+- python312Packages.uproot.dist
+- python312Packages.vector
+- python312Packages.vector.dist
+- python313Packages.awkward
+- python313Packages.awkward-pandas
+- python313Packages.awkward-pandas.dist
+- python313Packages.awkward.dist
+- python313Packages.coffea
+- python313Packages.coffea.dist
+- python313Packages.correctionlib
+- python313Packages.correctionlib.dist
+- python313Packages.dask-awkward
+- python313Packages.dask-awkward.dist
+- python313Packages.dask-histogram
+- python313Packages.dask-histogram.dist
+- python313Packages.fastjet
+- python313Packages.fastjet.dist
+- python313Packages.mplhep
+- python313Packages.mplhep.dist
+- python313Packages.uproot
+- python313Packages.uproot.dist
+- python313Packages.vector
+- python313Packages.vector.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 40 packages built:
+
+- python312Packages.awkward
+- python312Packages.awkward-pandas
+- python312Packages.awkward-pandas.dist
+- python312Packages.awkward.dist
+- python312Packages.coffea
+- python312Packages.coffea.dist
+- python312Packages.correctionlib
+- python312Packages.correctionlib.dist
+- python312Packages.dask-awkward
+- python312Packages.dask-awkward.dist
+- python312Packages.dask-histogram
+- python312Packages.dask-histogram.dist
+- python312Packages.fastjet
+- python312Packages.fastjet.dist
+- python312Packages.mplhep
+- python312Packages.mplhep.dist
+- python312Packages.uproot
+- python312Packages.uproot.dist
+- python312Packages.vector
+- python312Packages.vector.dist
+- python313Packages.awkward
+- python313Packages.awkward-pandas
+- python313Packages.awkward-pandas.dist
+- python313Packages.awkward.dist
+- python313Packages.coffea
+- python313Packages.coffea.dist
+- python313Packages.correctionlib
+- python313Packages.correctionlib.dist
+- python313Packages.dask-awkward
+- python313Packages.dask-awkward.dist
+- python313Packages.dask-histogram
+- python313Packages.dask-histogram.dist
+- python313Packages.fastjet
+- python313Packages.fastjet.dist
+- python313Packages.mplhep
+- python313Packages.mplhep.dist
+- python313Packages.uproot
+- python313Packages.uproot.dist
+- python313Packages.vector
+- python313Packages.vector.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 40 packages built:
+
+- python312Packages.awkward
+- python312Packages.awkward-pandas
+- python312Packages.awkward-pandas.dist
+- python312Packages.awkward.dist
+- python312Packages.coffea
+- python312Packages.coffea.dist
+- python312Packages.correctionlib
+- python312Packages.correctionlib.dist
+- python312Packages.dask-awkward
+- python312Packages.dask-awkward.dist
+- python312Packages.dask-histogram
+- python312Packages.dask-histogram.dist
+- python312Packages.fastjet
+- python312Packages.fastjet.dist
+- python312Packages.mplhep
+- python312Packages.mplhep.dist
+- python312Packages.uproot
+- python312Packages.uproot.dist
+- python312Packages.vector
+- python312Packages.vector.dist
+- python313Packages.awkward
+- python313Packages.awkward-pandas
+- python313Packages.awkward-pandas.dist
+- python313Packages.awkward.dist
+- python313Packages.coffea
+- python313Packages.coffea.dist
+- python313Packages.correctionlib
+- python313Packages.correctionlib.dist
+- python313Packages.dask-awkward
+- python313Packages.dask-awkward.dist
+- python313Packages.dask-histogram
+- python313Packages.dask-histogram.dist
+- python313Packages.fastjet
+- python313Packages.fastjet.dist
+- python313Packages.mplhep
+- python313Packages.mplhep.dist
+- python313Packages.uproot
+- python313Packages.uproot.dist
+- python313Packages.vector
+- python313Packages.vector.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 40 packages built:
+
+- python312Packages.awkward
+- python312Packages.awkward-pandas
+- python312Packages.awkward-pandas.dist
+- python312Packages.awkward.dist
+- python312Packages.coffea
+- python312Packages.coffea.dist
+- python312Packages.correctionlib
+- python312Packages.correctionlib.dist
+- python312Packages.dask-awkward
+- python312Packages.dask-awkward.dist
+- python312Packages.dask-histogram
+- python312Packages.dask-histogram.dist
+- python312Packages.fastjet
+- python312Packages.fastjet.dist
+- python312Packages.mplhep
+- python312Packages.mplhep.dist
+- python312Packages.uproot
+- python312Packages.uproot.dist
+- python312Packages.vector
+- python312Packages.vector.dist
+- python313Packages.awkward
+- python313Packages.awkward-pandas
+- python313Packages.awkward-pandas.dist
+- python313Packages.awkward.dist
+- python313Packages.coffea
+- python313Packages.coffea.dist
+- python313Packages.correctionlib
+- python313Packages.correctionlib.dist
+- python313Packages.dask-awkward
+- python313Packages.dask-awkward.dist
+- python313Packages.dask-histogram
+- python313Packages.dask-histogram.dist
+- python313Packages.fastjet
+- python313Packages.fastjet.dist
+- python313Packages.mplhep
+- python313Packages.mplhep.dist
+- python313Packages.uproot
+- python313Packages.uproot.dist
+- python313Packages.vector
+- python313Packages.vector.dist

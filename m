@@ -1,17 +1,17 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/pangolin: init
-Date: Sat, 14 Jun 2025 21:11:05 +0000
-Message-ID: <416148.r2928800775@nixpkgs.nixlore.dev>
-In-Reply-To: <416148@nixpkgs.nixlore.dev>
-References: <416148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] [Backport release-24.11] workflows/labels: manage approval labels
+Date: Sat, 14 Jun 2025 21:18:06 +0000
+Message-ID: <416409.r2928849297@nixpkgs.nixlore.dev>
+In-Reply-To: <416409@nixpkgs.nixlore.dev>
+References: <416409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416148#pullrequestreview-2928800775
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416409#pullrequestreview-2928849297
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please add a release note under "new modules" in the NixOS 25.11 release notes.
+Approved.
 
-Like with newt, do a final pass through the option descriptions and examples to ensure everything is properly capitalised, punctuated and the examples make sense.
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>

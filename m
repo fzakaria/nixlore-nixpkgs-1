@@ -1,15 +1,18 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Daru-san" <Daru-san@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.ms-ceintl.vscode-language-pack-fr: 1.100.2025051409 -> 1.101.2025061109
-Date: Sat, 14 Jun 2025 20:23:21 +0000
-Message-ID: <416588.merged.1749932601@nixpkgs.nixlore.dev>
-In-Reply-To: <416588@nixpkgs.nixlore.dev>
-References: <416588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hmcl: add multiple JDK support
+Date: Sat, 14 Jun 2025 20:24:09 +0000
+Message-ID: <416717.r2928766602@nixpkgs.nixlore.dev>
+In-Reply-To: <416717@nixpkgs.nixlore.dev>
+References: <416717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416588
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416717#pullrequestreview-2928766602
+X-GitHub-Login: Daru-san
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a07267ffd7a8d4da13549a9d85f08e932629fecf.
+Changes requested.
+
+Thanks, I'll test the changes a bit later.
+Could you remove `#c6c02e` and `#85f629`, the two extra commits, by rebasing?

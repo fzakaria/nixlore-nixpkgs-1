@@ -1,15 +1,15 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lmstudio: extract with 7zz on darwin
-Date: Sat, 14 Jun 2025 16:06:17 +0000
-Message-ID: <416729.c2972849717@nixpkgs.nixlore.dev>
-In-Reply-To: <416729@nixpkgs.nixlore.dev>
-References: <416729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] CONTRIBUTING: Add guideline to document motivation for special packaging choices
+Date: Sat, 14 Jun 2025 16:07:08 +0000
+Message-ID: <416728.c2972850079@nixpkgs.nixlore.dev>
+In-Reply-To: <416728@nixpkgs.nixlore.dev>
+References: <416728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416729#issuecomment-2972849717
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416728#issuecomment-2972850079
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do we really want to break notarized apps?
+Hey neat! These are not mutually exclusive however, and repetition legitimizes :+1:

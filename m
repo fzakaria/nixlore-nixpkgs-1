@@ -1,54 +1,20 @@
-From: "Marc Jakobi" <marc.jakobi@tiko.energy>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lux-cli: 0.7.0 -> 0.7.1
-Date: Sat, 14 Jun 2025 23:49:27 +0000
-Message-ID: <416825.patch.19c6358d41b3@nixpkgs.nixlore.dev>
-In-Reply-To: <416825@nixpkgs.nixlore.dev>
-References: <416825@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] lomiri.lomiri-indicator-network: 1.1.0 -> 1.1.1
+Date: Sat, 14 Jun 2025 23:55:05 +0000
+Message-ID: <416826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416825/commits/19c6358d41b369e520acdcc5a42f33e774691bd3
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416826
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lu/lux-cli/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #412649.
 
-diff --git a/pkgs/by-name/lu/lux-cli/package.nix b/pkgs/by-name/lu/lux-cli/package.nix
-index 6d3d19cf0dce..077dc9dd00c7 100644
---- a/pkgs/by-name/lu/lux-cli/package.nix
-+++ b/pkgs/by-name/lu/lux-cli/package.nix
-@@ -17,18 +17,18 @@
- rustPlatform.buildRustPackage rec {
-   pname = "lux-cli";
- 
--  version = "0.7.0";
-+  version = "0.7.1";
- 
-   src = fetchFromGitHub {
-     owner = "nvim-neorocks";
-     repo = "lux";
--    tag = "v0.7.0";
--    hash = "sha256-I0e9nOkY6+tYNORrS1AhgaFM2WtNNV2vFq6gh0YNOYE=";
-+    tag = "v0.7.1";
-+    hash = "sha256-x5Bs/Zq0gfJAC3VFKG1hCg95IZ0qpgf8kBfFccP5HgU=";
-   };
- 
-   buildAndTestSubdir = "lux-cli";
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-qtkyuTJNik+B9zaUgpKXBTAEqPbFQoPxqmlVJ/y0i7o=";
-+  cargoHash = "sha256-lGQToe1nM6tjcoxYy94wiGMevm3/B7MD6NOIX61GpMA=";
- 
-   nativeInstallCheckInputs = [
-     versionCheckHook
-@@ -79,7 +79,7 @@ rustPlatform.buildRustPackage rec {
-     '';
-     homepage = "https://nvim-neorocks.github.io/";
-     changelog = "https://github.com/nvim-neorocks/lux/blob/${src.tag}/CHANGELOG.md";
--    license = lib.licenses.mit;
-+    license = lib.licenses.lgpl3Plus;
-     maintainers = with lib.maintainers; [
-       mrcjkb
-     ];
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/416826
+base-commit: 5150b728c2a6859f6d80c22a5d4647a350454dba

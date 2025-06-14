@@ -1,43 +1,62 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.stdlibs: 2024.5.15 -> 2025.5.10
-Date: Sat, 14 Jun 2025 06:49:53 +0000
-Message-ID: <416613.patch.211be2db3b40@nixpkgs.nixlore.dev>
-In-Reply-To: <416613@nixpkgs.nixlore.dev>
-References: <416613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.pyswitchbot: 0.65.0 -> 0.66.0
+Date: Sat, 14 Jun 2025 06:56:33 +0000
+Message-ID: <416604.c2972370042@nixpkgs.nixlore.dev>
+In-Reply-To: <416604@nixpkgs.nixlore.dev>
+References: <416604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416613/commits/211be2db3b40e7d75781950b629f9c6e9a193d18
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416604#issuecomment-2972370042
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/omnilib/stdlibs/compare/refs/tags/v2024.5.15...refs/tags/v2025.5.10
+## `nixpkgs-review` result
 
-Changelog: https://github.com/omnilib/stdlibs/blob/2025.5.10/CHANGELOG.md
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 416604`
+Commit: `b3ed810a95ab4ea2302ae201f27ffe3dcc5fdd19`
+
 ---
- pkgs/development/python-modules/stdlibs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/stdlibs/default.nix b/pkgs/development/python-modules/stdlibs/default.nix
-index 0f6717aa0de9..7a6b4a145468 100644
---- a/pkgs/development/python-modules/stdlibs/default.nix
-+++ b/pkgs/development/python-modules/stdlibs/default.nix
-@@ -8,7 +8,7 @@
- 
- buildPythonPackage rec {
-   pname = "stdlibs";
--  version = "2024.5.15";
-+  version = "2025.5.10";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-     owner = "omnilib";
-     repo = "stdlibs";
-     tag = "v${version}";
--    hash = "sha256-DthHvL5x3HVwACLnxeyuoC0hb8OokabODircEY9eEhE=";
-+    hash = "sha256-pvQZ+sRmad5m274wbIulHh5Tifim35uH7mz69jopVRw=";
-   };
- 
-   build-system = [ flit-core ];
+  :x: 1 package failed to build:
+
+- home-assistant-component-tests.switchbot
+
+  :white_check_mark: 6 packages built:
+
+- home-assistant-component-tests.mopeka
+- home-assistant-component-tests.shelly
+- python312Packages.pyswitchbot
+- python312Packages.pyswitchbot.dist
+- python313Packages.pyswitchbot
+- python313Packages.pyswitchbot.dist
+
+---
+
+Error logs: `x86_64-linux`
+
+home-assistant-component-tests.switchbot
+<pre>2025-06-14 06:49:58.781 INFO     SyncWorker_0 homeassistant.loader:loader.py:774 Loaded bluetooth_adapters from homeassistant.components.bluetooth_adapters
+2025-06-14 06:49:58.782 INFO     MainThread homeassistant.setup:setup.py:394 Setting up bluetooth_adapters
+2025-06-14 06:49:58.782 INFO     MainThread homeassistant.setup:setup.py:394 Setting up switchbot
+2025-06-14 06:49:58.783 INFO     MainThread homeassistant.components.switchbot.coordinator:coordinator.py:118 Device test-name is online
+2025-06-14 06:49:58.784 INFO     SyncWorker_0 homeassistant.loader:loader.py:774 Loaded switch from homeassistant.components.switch
+2025-06-14 06:49:58.785 INFO     SyncWorker_0 homeassistant.loader:loader.py:774 Loaded sensor from homeassistant.components.sensor
+2025-06-14 06:49:58.786 INFO     MainThread homeassistant.setup:setup.py:394 Setting up switch
+2025-06-14 06:49:58.786 INFO     MainThread homeassistant.components.switch:entity_platform.py:367 Setting up switchbot.switch
+2025-06-14 06:49:58.786 INFO     MainThread homeassistant.helpers.entity_registry:entity_registry.py:967 Registered new switch.switchbot entity: switch.test_name
+2025-06-14 06:49:58.787 INFO     MainThread homeassistant.setup:setup.py:394 Setting up sensor
+2025-06-14 06:49:58.787 INFO     MainThread homeassistant.components.sensor:entity_platform.py:367 Setting up switchbot.sensor
+2025-06-14 06:49:58.787 INFO     MainThread homeassistant.helpers.entity_registry:entity_registry.py:967 Registered new sensor.switchbot entity: sensor.test_name_voltage
+2025-06-14 06:49:58.788 INFO     MainThread homeassistant.helpers.entity_registry:entity_registry.py:967 Registered new sensor.switchbot entity: sensor.test_name_current
+2025-06-14 06:49:58.788 INFO     MainThread homeassistant.helpers.entity_registry:entity_registry.py:967 Registered new sensor.switchbot entity: sensor.test_name_power
+2025-06-14 06:49:58.788 INFO     MainThread homeassistant.helpers.entity_registry:entity_registry.py:967 Registered new sensor.switchbot entity: sensor.test_name_bluetooth_signal
+--------------------------- snapshot report summary ----------------------------
+1 snapshot passed.
+=========================== short test summary info ============================
+FAILED tests/components/switchbot/test_sensor.py::test_relay_switch_1pm_power_sensor - AssertionError: assert '0' == '4.9'
+======================== 1 failed, 137 passed in 4.89s =========================</pre>

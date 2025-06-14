@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lux-cli: 0.6.0 -> 0.7.0
-Date: Sat, 14 Jun 2025 07:47:23 +0000
-Message-ID: <416627.closed.1749887243@nixpkgs.nixlore.dev>
+Date: Sat, 14 Jun 2025 07:47:24 +0000
+Message-ID: <416627.reopened.1749887244@nixpkgs.nixlore.dev>
 In-Reply-To: <416627@nixpkgs.nixlore.dev>
 References: <416627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

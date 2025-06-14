@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "Masrkai" <Masrkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gofaxip: init at 1.4-2
-Date: Sat, 14 Jun 2025 04:24:01 +0000
-Message-ID: <391990.merged.1749875041@nixpkgs.nixlore.dev>
-In-Reply-To: <391990@nixpkgs.nixlore.dev>
-References: <391990@nixpkgs.nixlore.dev>
+Subject: Re: Package request: python3packages.e2b-code-interpreter
+Date: Sat, 14 Jun 2025 12:04:09 +0000
+Message-ID: <391645.c2972679633@nixpkgs.nixlore.dev>
+In-Reply-To: <391645@nixpkgs.nixlore.dev>
+References: <391645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391990
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/391645#issuecomment-2972679633
+X-GitHub-Login: Masrkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 28c15c72dd8f260048762d4c632d48a0f7650c8d.
+can you look into it @GaetanLepage ?

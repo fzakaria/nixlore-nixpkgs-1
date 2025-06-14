@@ -1,15 +1,19 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "andre4ik3" <andre4ik3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] everforest-cursors: init at 3212590527
-Date: Sat, 14 Jun 2025 04:32:29 +0000
-Message-ID: <413378.r2927183257@nixpkgs.nixlore.dev>
-In-Reply-To: <413378@nixpkgs.nixlore.dev>
-References: <413378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fex: Add support for library forwarding
+Date: Sat, 14 Jun 2025 06:09:34 +0000
+Message-ID: <413255.r2927294624@nixpkgs.nixlore.dev>
+In-Reply-To: <413255@nixpkgs.nixlore.dev>
+References: <413255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413378#pullrequestreview-2927183257
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413255#pullrequestreview-2927294624
+X-GitHub-Login: andre4ik3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+LGTM, builds and runs the test suite OK. Also verified there's no longer a nested Nix directory in the result.
+
+Reviewed-by: andre4ik3 <andre4ik3@users.noreply.github.com>

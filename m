@@ -1,13 +1,13 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] opencv: fix cross compliation by patching protobuf
-Date: Sat, 14 Jun 2025 15:35:41 +0000
-Message-ID: <415591.rc2147004605@nixpkgs.nixlore.dev>
-In-Reply-To: <415591.patch.7b1dc1fb57c4@nixpkgs.nixlore.dev>
-References: <415591@nixpkgs.nixlore.dev> <415591.patch.7b1dc1fb57c4@nixpkgs.nixlore.dev>
+Date: Sat, 14 Jun 2025 15:42:01 +0000
+Message-ID: <415591.rc2147005845@nixpkgs.nixlore.dev>
+In-Reply-To: <415591.rc2147004605@nixpkgs.nixlore.dev>
+References: <415591@nixpkgs.nixlore.dev> <415591.rc2147004605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415591#discussion_r2147004605
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415591#discussion_r2147005845
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,8 @@ Content-Transfer-Encoding: 8bit
 > +      (fetchpatch2 {
 > +        url = "https://github.com/opencv/opencv/pull/27428.patch?full_index=1";
 
-We can't fetch PRs directly, they may change. Since the PR was merged we can use `https://github.com/opencv/opencv/commit/bbe2f50b5d50a282b2260100be9e559067e55fbf.patch?full_index=1` instead
+I believe we can use them only if they are merged, because then they won't change. only unmerged pr links aren't allowed. as per what I read here https://github.com/NixOS/nixpkgs/pull/405372#issuecomment-2869177801
+
+that pr url is as stable as it gets, unless someone asks github support to delete that pr.
+
+I'm willing to change it to the commit hash and add a comment with the link to the pr if you insist.

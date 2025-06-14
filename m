@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librewolf: fix extraPolicies
-Date: Fri, 13 Jun 2025 18:15:10 +0000
-Message-ID: <398612.c2971177190@nixpkgs.nixlore.dev>
-In-Reply-To: <398612@nixpkgs.nixlore.dev>
-References: <398612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openal: 1.24.2 -> 1.24.3
+Date: Sat, 14 Jun 2025 00:01:45 +0000
+Message-ID: <398932.c2971997501@nixpkgs.nixlore.dev>
+In-Reply-To: <398932@nixpkgs.nixlore.dev>
+References: <398932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398612#issuecomment-2971177190
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398932#issuecomment-2971997501
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #416510
+Replaced by https://github.com/NixOS/nixpkgs/pull/413216

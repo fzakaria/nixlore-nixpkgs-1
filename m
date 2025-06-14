@@ -1,24 +1,21 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] net-tools: rename from nettools
-Date: Sat, 14 Jun 2025 07:35:00 +0000
-Message-ID: <416056.rc2146684145@nixpkgs.nixlore.dev>
-In-Reply-To: <416056.patch.39c01d22bf5f@nixpkgs.nixlore.dev>
-References: <416056@nixpkgs.nixlore.dev> <416056.patch.39c01d22bf5f@nixpkgs.nixlore.dev>
+Subject: Re: Backporting strategy for yazi plugins?
+Date: Sat, 14 Jun 2025 07:35:47 +0000
+Message-ID: <416356.c2972432593@nixpkgs.nixlore.dev>
+In-Reply-To: <416356@nixpkgs.nixlore.dev>
+References: <416356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416056#discussion_r2146684145
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/416356#issuecomment-2972432593
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gnutls/default.nix b/pkgs/development/libraries/gnutls/default.nix
-> @@ -163,7 +163,7 @@ stdenv.mkDerivation rec {
->      ]
->      ++ lib.optionals doCheck [
->        which
-> -      nettools
+> Yazi does not follow semver, the version number only represents the release date
 
-@maralorn it looks like liquid-fixpoint is already marked as broken in https://github.com/zimbatm/nixpkgs/blob/4442a92514a1ae88e81d5969f4b43298735f0404/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml#L3646
+ah, TIL!
 
-Are those still being generated and pushed to nixpkgs?
+Well ... then we have to decide whether to backport nothing or everything. And if we opt for "nothing", we have to decide whether to revert changes that were made after the branchoff of the stable channel, right? 😆 
+
+I would opt for "backport everything" because there's no reason for gatekeeping users for half a year.

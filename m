@@ -1,65 +1,25 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lmstudio: extract with 7zz on darwin
-Date: Sat, 14 Jun 2025 16:02:18 +0000
-Message-ID: <416729.patch.39794fca089a@nixpkgs.nixlore.dev>
-In-Reply-To: <416729@nixpkgs.nixlore.dev>
-References: <416729@nixpkgs.nixlore.dev>
+Subject: Re: Workflow "Label PR" fails for old PRs ("Artifact has expired")
+Date: Sat, 14 Jun 2025 16:04:29 +0000
+Message-ID: <416719.c2972848744@nixpkgs.nixlore.dev>
+In-Reply-To: <416719@nixpkgs.nixlore.dev>
+References: <416719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416729/commits/39794fca089af60b1eb63b27e5b111930fbde2bd
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/416719#issuecomment-2972848744
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lm/lmstudio/darwin.nix | 23 ++---------------------
- 1 file changed, 2 insertions(+), 21 deletions(-)
+> I'd say after 90 days it makes sense to re-run eval, could actually be considered a feature in itself.
 
-diff --git a/pkgs/by-name/lm/lmstudio/darwin.nix b/pkgs/by-name/lm/lmstudio/darwin.nix
-index f18a880feabe..8666739fff90 100644
---- a/pkgs/by-name/lm/lmstudio/darwin.nix
-+++ b/pkgs/by-name/lm/lmstudio/darwin.nix
-@@ -1,7 +1,7 @@
- {
-   stdenv,
-   fetchurl,
--  undmg,
-+  _7zz,
-   meta,
-   pname,
-   version,
-@@ -16,7 +16,7 @@ stdenv.mkDerivation {
-     inherit url hash;
-   };
- 
--  nativeBuildInputs = [ undmg ];
-+  nativeBuildInputs = [ _7zz ];
- 
-   sourceRoot = ".";
- 
-@@ -30,24 +30,5 @@ stdenv.mkDerivation {
-   # LM Studio ships Scripts inside the App Bundle, which may be messed up by standard fixups
-   dontFixup = true;
- 
--  # undmg doesn't support APFS and 7zz does break the xattr. Took that approach from https://github.com/NixOS/nixpkgs/blob/a3c6ed7ad2649c1a55ffd94f7747e3176053b833/pkgs/by-name/in/insomnia/package.nix#L52
--  unpackCmd = ''
--    echo "Creating temp directory"
--    mnt=$(TMPDIR=/tmp mktemp -d -t nix-XXXXXXXXXX)
--    function finish {
--      echo "Ejecting temp directory"
--      /usr/bin/hdiutil detach $mnt -force
--      rm -rf $mnt
--    }
--    # Detach volume when receiving SIG "0"
--    trap finish EXIT
--    # Mount DMG file
--    echo "Mounting DMG file into \"$mnt\""
--    /usr/bin/hdiutil attach -nobrowse -mountpoint $mnt $curSrc
--    # Copy content to local dir for later use
--    echo 'Copying extracted content into "sourceRoot"'
--    cp -a $mnt/LM\ Studio.app $PWD/
--  '';
--
-   inherit passthru;
- }
+If we just re-run the same workflow, it will use a new merge commit, so test against the updated base branch. But it will not take the latest workflow files. So we'll be running an outdated workflow. This can potentially lead to problems. For example during the transition of Eval -> PR workflow in #415006.
+
+The only way to do that reliably would be to close & re-open the PR via API. Similar to how it's done when the base branch is changed. This will cause CI to re-run entirely from the latest master branch.
+
+Would that be acceptable? Or too much noise?
+
+The alternatives would be to either:
+- fail silently, in non-blocking way. This means approval labels would not be set (ugh).
+- fail loudly, which forces somebody to take action. Could be a rebase or anything. Annoying if the PR is actually good.

@@ -1,17 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/services.transmission: Service fails to launch
-Date: Sat, 14 Jun 2025 07:07:44 +0000
-Message-ID: <410761.c2972389225@nixpkgs.nixlore.dev>
-In-Reply-To: <410761@nixpkgs.nixlore.dev>
-References: <410761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hydra: 0-unstable-2025-04-23 -> 0-unstable-2025-05-27
+Date: Sat, 14 Jun 2025 14:07:43 +0000
+Message-ID: <411032.c2972783226@nixpkgs.nixlore.dev>
+In-Reply-To: <411032@nixpkgs.nixlore.dev>
+References: <411032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/410761#issuecomment-2972389225
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411032#issuecomment-2972783226
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> In my case, /var/lib/acme is a symlink pointing to /persist/var/lib/acme:
-
-Try with bind mount instead?
+Thanks. I was hoping to get to this but my time feels a bit sparse. Happy to see you're keeping up :smile: .

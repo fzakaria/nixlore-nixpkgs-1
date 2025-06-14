@@ -1,17 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lixPackageSets.git: 2.94.0-pre-20250516_a7634f87aac5 -> 2.94.0-pre-20250530_3815dd5e64fc
-Date: Sat, 14 Jun 2025 12:52:26 +0000
-Message-ID: <412637.r2928330056@nixpkgs.nixlore.dev>
-In-Reply-To: <412637@nixpkgs.nixlore.dev>
-References: <412637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crowdsec-firewall-bouncer: init at 0.0.33
+Date: Sat, 14 Jun 2025 14:12:45 +0000
+Message-ID: <412880.merged.1749910365@nixpkgs.nixlore.dev>
+In-Reply-To: <412880@nixpkgs.nixlore.dev>
+References: <412880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412637#pullrequestreview-2928330056
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412880
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>
+Merged into master as e2d93b5b6d5680dfe9ac191fc03b04132fd27bec.

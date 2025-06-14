@@ -1,15 +1,15 @@
-From: "BeatLink" <BeatLink@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] trilium-next-{desktop,server}: 0.93.0 -> 0.95.0
-Date: Sat, 14 Jun 2025 13:12:45 +0000
-Message-ID: <415039.c2972757797@nixpkgs.nixlore.dev>
-In-Reply-To: <415039@nixpkgs.nixlore.dev>
-References: <415039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yeahwm: switch lesstif to motif
+Date: Sat, 14 Jun 2025 13:13:58 +0000
+Message-ID: <414901.closed.1749906838@nixpkgs.nixlore.dev>
+In-Reply-To: <414901@nixpkgs.nixlore.dev>
+References: <414901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415039#issuecomment-2972757797
-X-GitHub-Login: BeatLink
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414901
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bump. Any Updates?
+Closed without merging.

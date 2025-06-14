@@ -1,21 +1,21 @@
-From: "pinage404" <pinage404@users.noreply.github.com>
+From: "rorosen" <rorosen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gk-cli: 2.1.2 -> 3.0.9
-Date: Sat, 14 Jun 2025 17:19:54 +0000
-Message-ID: <415707.c2972892721@nixpkgs.nixlore.dev>
-In-Reply-To: <415707@nixpkgs.nixlore.dev>
-References: <415707@nixpkgs.nixlore.dev>
+Subject: Re: k3s: no easy/convenient way to build from a fork or untagged commit
+Date: Sat, 14 Jun 2025 19:01:53 +0000
+Message-ID: <415969.c2973014574@nixpkgs.nixlore.dev>
+In-Reply-To: <415969@nixpkgs.nixlore.dev>
+References: <415969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415707#issuecomment-2972892721
-X-GitHub-Login: pinage404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/415969#issuecomment-2973014574
+X-GitHub-Login: rorosen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From what i've seen, the output comes fast
+> I looked so much at the builder.nix and still missed it.
 
-> While the completion commands are quick i'm not entirely comfortable with a timeout of 1, a slow builder would then be prone to produce empty completions making the build unreproducible
+Yeah it's not obvious and also not very convenient. For me it was always enough to use `overrideBundleAttrs` but it can get messy depending on what you want to do.
 
-I bumped `timeout` from `1` to `3`
+> If you agree then I'll open a small PR to document this
 
-But the argument can still apply : an even slower builder could have a timeout
+That would be great, very much appreciated.

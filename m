@@ -1,77 +1,88 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python3Packages.asyncstdlib-fw: init at 3.13.2
-Date: Sat, 14 Jun 2025 18:49:59 +0000
-Message-ID: <416762.patch.64deeffc0802@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.betterproto-rust-codec: init at 0.1.1
+Date: Sat, 14 Jun 2025 18:50:00 +0000
+Message-ID: <416762.patch.e2e861227212@nixpkgs.nixlore.dev>
 In-Reply-To: <416762@nixpkgs.nixlore.dev>
 References: <416762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416762/commits/64deeffc0802c55d9b6bc24ea8913fac0349b862
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416762/commits/e2e861227212a1e40d2f022949474cd281a0b984
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/asyncstdlib-fw/default.nix | 38 +++++++++++++++++++
+ .../betterproto-rust-codec/default.nix        | 49 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 40 insertions(+)
- create mode 100644 pkgs/development/python-modules/asyncstdlib-fw/default.nix
+ 2 files changed, 51 insertions(+)
+ create mode 100644 pkgs/development/python-modules/betterproto-rust-codec/default.nix
 
-diff --git a/pkgs/development/python-modules/asyncstdlib-fw/default.nix b/pkgs/development/python-modules/asyncstdlib-fw/default.nix
+diff --git a/pkgs/development/python-modules/betterproto-rust-codec/default.nix b/pkgs/development/python-modules/betterproto-rust-codec/default.nix
 new file mode 100644
-index 000000000000..2ffad097191a
+index 000000000000..b29c3d15b234
 --- /dev/null
-+++ b/pkgs/development/python-modules/asyncstdlib-fw/default.nix
-@@ -0,0 +1,38 @@
++++ b/pkgs/development/python-modules/betterproto-rust-codec/default.nix
+@@ -0,0 +1,49 @@
 +{
 +  lib,
 +  buildPythonPackage,
-+  fetchPypi,
++  fetchFromGitHub,
 +
-+  # build-system
-+  pdm-backend,
++  # build
++  cargo,
++  rustc,
++  rustPlatform,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "asyncstdlib-fw";
-+  version = "3.13.2";
++  pname = "betterproto-rust-codec";
++  version = "0.1.1";
 +  pyproject = true;
 +
-+  # Not available from any repo
-+  src = fetchPypi {
-+    pname = "asyncstdlib_fw";
-+    inherit version;
-+    hash = "sha256-Ua0JTCBMWTbDBA84wy/W1UmzkcmA8h8foJW2X7aAah8=";
++  src = fetchFromGitHub {
++    owner = "124C41p";
++    repo = "betterproto-rust-codec";
++    tag = "v${version}";
++    hash = "sha256-Q8oCk/VVe4Dcw6Z5PBFJBKRlsHgi6Jn+FWDqLH8BgYc=";
++  };
++
++  cargoDeps = rustPlatform.fetchCargoVendor {
++    inherit pname version src;
++    hash = "sha256-zYXE55o1/Tt6XJahV6WcGANPM/9xk6uYwQLazkIJj7A=";
 +  };
 +
 +  build-system = [
-+    pdm-backend
++    rustPlatform.maturinBuildHook
 +  ];
 +
-+  doCheck = false; # no tests supplied
++  nativeBuildInputs = [
++    cargo
++    rustPlatform.cargoSetupHook
++    rustc
++  ];
 +
 +  pythonImportsCheck = [
-+    "asyncstdlib"
++    "betterproto_rust_codec"
 +  ];
 +
 +  meta = {
-+    description = "Fork of asyncstdlib that work with fireworks-ai";
-+    homepage = "https://pypi.org/project/asyncstdlib-fw/";
++    description = "Converter between betterproto messages and the Protobuf wire format";
++    homepage = "https://github.com/124C41p/betterproto-rust-codec/releases/tag/${src.tag}";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ sarahec ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 366ee388f55b..6732f404a038 100644
+index 6732f404a038..eca2b8999fa4 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1046,6 +1046,8 @@ self: super: with self; {
+@@ -1806,6 +1806,8 @@ self: super: with self; {
  
-   asyncstdlib = callPackage ../development/python-modules/asyncstdlib { };
+   betterproto = callPackage ../development/python-modules/betterproto { };
  
-+  asyncstdlib-fw = callPackage ../development/python-modules/asyncstdlib-fw { };
++  betterproto-rust-codec = callPackage ../development/python-modules/betterproto-rust-codec { };
 +
-   asynctest = callPackage ../development/python-modules/asynctest { };
+   bezier = callPackage ../development/python-modules/bezier { };
  
-   asyncua = callPackage ../development/python-modules/asyncua { };
+   beziers = callPackage ../development/python-modules/beziers { };

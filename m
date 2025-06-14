@@ -1,27 +1,76 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] freecad: remove qt5 and explicit wayland builds
-Date: Sat, 14 Jun 2025 19:12:35 +0000
-Message-ID: <416741.rc2147179282@nixpkgs.nixlore.dev>
-In-Reply-To: <416741.patch.d72cbf576f98@nixpkgs.nixlore.dev>
-References: <416741@nixpkgs.nixlore.dev> <416741.patch.d72cbf576f98@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.e2b[-core-interpreter]: init at 1.5.1
+Date: Sat, 14 Jun 2025 19:14:27 +0000
+Message-ID: <416767.c2973023661@nixpkgs.nixlore.dev>
+In-Reply-To: <416767@nixpkgs.nixlore.dev>
+References: <416767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416741#discussion_r2147179282
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416767#issuecomment-2973023661
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fr/freecad/package.nix b/pkgs/by-name/fr/freecad/package.nix
-> @@ -158,54 +118,39 @@ freecad-utils.makeCustomizable (
-> [...]
-> +      "-DBUILD_QT6=ON"
-> +      "-DSHIBOKEN_INCLUDE_DIR=${python3Packages.shiboken6}/include"
-> +      "-DSHIBOKEN_LIBRARY=Shiboken6::libshiboken"
-> +      (
-> +        "-DPYSIDE_INCLUDE_DIR=${python3Packages.pyside6}/include"
-> +        + ";${python3Packages.pyside6}/include/PySide6/QtCore"
-> +        + ";${python3Packages.pyside6}/include/PySide6/QtWidgets"
-> +        + ";${python3Packages.pyside6}/include/PySide6/QtGui"
+## `nixpkgs-review` result
 
-`lib.getInclude`?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 416767`
+Commit: `99377b053ab2ea1240caac193b4880362b5410a4`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.e2b
+- python312Packages.e2b-code-interpreter
+- python312Packages.e2b-code-interpreter.dist
+- python312Packages.e2b.dist
+- python313Packages.e2b
+- python313Packages.e2b-code-interpreter
+- python313Packages.e2b-code-interpreter.dist
+- python313Packages.e2b.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.e2b
+- python312Packages.e2b-code-interpreter
+- python312Packages.e2b-code-interpreter.dist
+- python312Packages.e2b.dist
+- python313Packages.e2b
+- python313Packages.e2b-code-interpreter
+- python313Packages.e2b-code-interpreter.dist
+- python313Packages.e2b.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.e2b
+- python312Packages.e2b-code-interpreter
+- python312Packages.e2b-code-interpreter.dist
+- python312Packages.e2b.dist
+- python313Packages.e2b
+- python313Packages.e2b-code-interpreter
+- python313Packages.e2b-code-interpreter.dist
+- python313Packages.e2b.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.e2b
+- python312Packages.e2b-code-interpreter
+- python312Packages.e2b-code-interpreter.dist
+- python312Packages.e2b.dist
+- python313Packages.e2b
+- python313Packages.e2b-code-interpreter
+- python313Packages.e2b-code-interpreter.dist
+- python313Packages.e2b.dist

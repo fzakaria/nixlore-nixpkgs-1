@@ -1,40 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] edl: 3.52.1-unstable-2025-05-05 -> 3.52.1-unstable-2025-06-08
-Date: Sat, 14 Jun 2025 17:08:00 +0000
-Message-ID: <416742.patch.0934ae104f83@nixpkgs.nixlore.dev>
-In-Reply-To: <416742@nixpkgs.nixlore.dev>
-References: <416742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] undmg-hdiutil: init
+Date: Sat, 14 Jun 2025 17:08:04 +0000
+Message-ID: <416666.rc2147029846@nixpkgs.nixlore.dev>
+In-Reply-To: <416666.rc2146978506@nixpkgs.nixlore.dev>
+References: <416666@nixpkgs.nixlore.dev> <416666.rc2146978506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416742/commits/0934ae104f830bc9757cd6c2c2a76c4d5436abbd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416666#discussion_r2147029846
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ed/edl/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/lm/lmstudio/darwin.nix b/pkgs/by-name/lm/lmstudio/darwin.nix
+> @@ -30,24 +29,5 @@ stdenv.mkDerivation {
+>    # LM Studio ships Scripts inside the App Bundle, which may be messed up by standard fixups
+>    dontFixup = true;
+>  
+> -  # undmg doesn't support APFS and 7zz does break the xattr. Took that approach from https://github.com/NixOS/nixpkgs/blob/a3c6ed7ad2649c1a55ffd94f7747e3176053b833/pkgs/by-name/in/insomnia/package.nix#L52
 
-diff --git a/pkgs/by-name/ed/edl/package.nix b/pkgs/by-name/ed/edl/package.nix
-index 1c1c2f10a31f..3f5df7968f2f 100644
---- a/pkgs/by-name/ed/edl/package.nix
-+++ b/pkgs/by-name/ed/edl/package.nix
-@@ -8,14 +8,14 @@
- 
- python3Packages.buildPythonPackage {
-   pname = "edl";
--  version = "3.52.1-unstable-2025-05-05";
-+  version = "3.52.1-unstable-2025-06-08";
- 
-   src = fetchFromGitHub {
-     owner = "bkerler";
-     repo = "edl";
--    rev = "407f1a98572cd41bfb9fbda3c15db854d42a54f6";
-+    rev = "bc1534496c83571b199b30b64774abc495744418";
-     fetchSubmodules = true;
--    hash = "sha256-KISUWlQxblNMaBoL+cckgEBAIJUgBXBNr1w1Z2kVIIc=";
-+    hash = "sha256-aWNYTWbCHFhPBVH2tEfEdW3n35OKoQ2DPxnUDcSghWM=";
-   };
- 
-   propagatedBuildInputs = with python3Packages; [
+But with `fetchurl` I would probably call `/usr/bin/hdiutil` in a normal derivation, I guess?

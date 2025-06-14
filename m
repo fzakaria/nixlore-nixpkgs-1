@@ -1,12 +1,12 @@
 From: "JollyDevelopment" <JollyDevelopment@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] interstellar: init at 0.9.3
-Date: Sat, 14 Jun 2025 22:53:53 +0000
-Message-ID: <416560.rc2147370154@nixpkgs.nixlore.dev>
-In-Reply-To: <416560.rc2147027052@nixpkgs.nixlore.dev>
-References: <416560@nixpkgs.nixlore.dev> <416560.rc2147027052@nixpkgs.nixlore.dev>
+Date: Sat, 14 Jun 2025 22:54:25 +0000
+Message-ID: <416560.rc2147370315@nixpkgs.nixlore.dev>
+In-Reply-To: <416560.rc2147032392@nixpkgs.nixlore.dev>
+References: <416560@nixpkgs.nixlore.dev> <416560.rc2147032392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416560#discussion_r2147370154
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416560#discussion_r2147370315
 X-GitHub-Login: JollyDevelopment
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/in/interstellar/package.nix b/pkgs/by-name/in/interstellar/package.nix
 > @@ -0,0 +1,145 @@
 > [...]
-> +
-> +    # tweak the package_config.json to add a languageVersion to the self named entry
-> +    # json_serializable breaks if the "interstellar" entry does not have a version key.
-> +    # TODO - improve jq to find the entry with a map() or select() rather than specifying 
-> +    # the second to last entry with [-2]
-> +    preBuild = ''
-> +        mkdir -p .dart_tool/flutter_gen
-> +        cp pubspec.yaml .dart_tool/flutter_gen/pubspec.yaml
+> +        libuchardet
+> +        libunwind
+> +        libva
+> +        libvdpau
+> +        lua
+> +        mpv
+> +        mujs
+> +        nv-codec-headers-12
 
-got that to work.
+removed as many as I was able and still get it to build.

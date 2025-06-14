@@ -1,13 +1,13 @@
-From: "RAVENz46" <RAVENz46@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pipeline: 2.1.1 -> 2.5.0
-Date: Sat, 14 Jun 2025 06:49:05 +0000
-Message-ID: <416599.c2972352713@nixpkgs.nixlore.dev>
-In-Reply-To: <416599@nixpkgs.nixlore.dev>
-References: <416599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.pylitterbot: 2024.0.0 -> 2024.1.0
+Date: Sat, 14 Jun 2025 06:49:16 +0000
+Message-ID: <416603.c2972352973@nixpkgs.nixlore.dev>
+In-Reply-To: <416603@nixpkgs.nixlore.dev>
+References: <416603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416599#issuecomment-2972352713
-X-GitHub-Login: RAVENz46
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416603#issuecomment-2972352973
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,12 +16,16 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 416599`
-Commit: `0fc971589d9ff21233c7e4b8bbe64ecf6cbacb2f`
+Command: `nixpkgs-review pr 416603`
+Commit: `839faaead943b6ad2104e588c0aec2cdaaeb5aec`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 5 packages built:
 
-- pipeline
+- home-assistant-component-tests.litterrobot
+- python312Packages.pylitterbot
+- python312Packages.pylitterbot.dist
+- python313Packages.pylitterbot
+- python313Packages.pylitterbot.dist

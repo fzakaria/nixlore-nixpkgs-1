@@ -1,15 +1,23 @@
-From: "ProggerX" <ProggerX@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tshock: 5.2.3 -> 5.2.4
-Date: Sat, 14 Jun 2025 07:46:34 +0000
-Message-ID: <416460.c2972447544@nixpkgs.nixlore.dev>
-In-Reply-To: <416460@nixpkgs.nixlore.dev>
-References: <416460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] zarf: 0.55.6 -> 0.56.0
+Date: Sat, 14 Jun 2025 07:47:41 +0000
+Message-ID: <416477.r2927718093@nixpkgs.nixlore.dev>
+In-Reply-To: <416477@nixpkgs.nixlore.dev>
+References: <416477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416460#issuecomment-2972447544
-X-GitHub-Login: ProggerX
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416477#pullrequestreview-2927718093
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What is that cancelled check? Is it OK or I need to fix something?
+Changes requested.
+
+Please squash your changes as follows:
+
+* First add yourself as maintainer
+* Second add yourself as maintainer for the package
+* Update the package
+
+Also please change your commit message(s) to match the [commit message conventions of nixpkgs](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions)!

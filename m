@@ -1,15 +1,24 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] workflows/labels: count approving reviewers, not reviews
-Date: Sat, 14 Jun 2025 14:34:35 +0000
-Message-ID: <416668.merged.1749911675@nixpkgs.nixlore.dev>
+Date: Sat, 14 Jun 2025 14:35:19 +0000
+Message-ID: <416668.c2972799295@nixpkgs.nixlore.dev>
 In-Reply-To: <416668@nixpkgs.nixlore.dev>
 References: <416668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416668
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416668#issuecomment-2972799295
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f917df32194bebe2dc2aac1a648e59e46769273c.
+Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-24.11
+git worktree add -d .worktree/backport-416668-to-release-24.11 origin/release-24.11
+cd .worktree/backport-416668-to-release-24.11
+git switch --create backport-416668-to-release-24.11
+git cherry-pick -x 2e033512487f35ea755c8a42116c420568b8e14c
+```

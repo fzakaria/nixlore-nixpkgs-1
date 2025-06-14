@@ -1,32 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.bc-detect-secrets: 1.5.43 -> 1.5.44
-Date: Sat, 14 Jun 2025 07:18:39 +0000
-Message-ID: <416611.c2972407373@nixpkgs.nixlore.dev>
-In-Reply-To: <416611@nixpkgs.nixlore.dev>
-References: <416611@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] ente-auth: 4.3.6 -> 4.4.0
+Date: Sat, 14 Jun 2025 07:19:21 +0000
+Message-ID: <416617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416611#issuecomment-2972407373
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416617
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.05`, triggered by a label in #415963.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 416611`
-Commit: `0810081c892135dc1ad5e7668ba0c715c1bad09b`
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- checkov
-- checkov.dist
-- python312Packages.bc-detect-secrets
-- python312Packages.bc-detect-secrets.dist
-- python313Packages.bc-detect-secrets
-- python313Packages.bc-detect-secrets.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/416617
+base-commit: db926a14a923e4b14d474577efac0b6d93900941

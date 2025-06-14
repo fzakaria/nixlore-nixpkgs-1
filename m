@@ -1,27 +1,27 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protoc-gen-grpc-java: init at 1.73.0
-Date: Sat, 14 Jun 2025 15:42:27 +0000
-Message-ID: <415329.rc2147005935@nixpkgs.nixlore.dev>
-In-Reply-To: <415329.patch.e61405763d87@nixpkgs.nixlore.dev>
-References: <415329@nixpkgs.nixlore.dev> <415329.patch.e61405763d87@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tlsrpt-reporter: init at 0.5.0
+Date: Sat, 14 Jun 2025 16:30:07 +0000
+Message-ID: <415483.rc2147019426@nixpkgs.nixlore.dev>
+In-Reply-To: <415483.rc2140002006@nixpkgs.nixlore.dev>
+References: <415483@nixpkgs.nixlore.dev> <415483.rc2140002006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415329#discussion_r2147005935
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415483#discussion_r2147019426
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pr/protoc-gen-grpc-java/package.nix b/pkgs/by-name/pr/protoc-gen-grpc-java/package.nix
-> @@ -0,0 +1,90 @@
+> diff --git a/pkgs/by-name/tl/tlsrpt-reporter/package.nix b/pkgs/by-name/tl/tlsrpt-reporter/package.nix
+> @@ -0,0 +1,61 @@
 > [...]
-> +      This generates the Java interfaces out of the service definition from a `.proto` file.
-> +      It works with the Protobuf Compiler (`protoc`).
-> +    '';
-> +    changelog = "https://github.com/grpc/grpc-java/releases/tag/v${finalAttrs.version}";
-> +    sourceProvenance = [ lib.sourceTypes.binaryBytecode ];
-> +    license = lib.licenses.asl20;
-> +    maintainers = [ lib.maintainers.progrm_jarvis ];
-> +    homepage = "https://checkstyle.org/";
+> +  ];
+> +
+> +  pythonImportsCheck = [
+> +    "tlsrpt_reporter"
+> +  ];
+> +
+> +  meta = {
+> +    description = "An application suite to receive TLSRPT datagrams and to generate and deliver TLSRPT reports";
 
-This should point to the right homepage.
+@SuperSandro2000 Fixed, if you want to take another look.

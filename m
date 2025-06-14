@@ -1,31 +1,54 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] workflows/labels: count approving reviewers, not reviews
-Date: Sat, 14 Jun 2025 11:55:47 +0000
-Message-ID: <416668@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] workflows/labels: count approving reviewers, not reviews
+Date: Sat, 14 Jun 2025 11:55:48 +0000
+Message-ID: <416668.patch.2e033512487f@nixpkgs.nixlore.dev>
+In-Reply-To: <416668@nixpkgs.nixlore.dev>
+References: <416668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416668
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416668/commits/2e033512487f35ea755c8a42116c420568b8e14c
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A single reviewer approving a Pull Request multiple times should only count once.
-
-Example: #416076 - two approvals by make-42 resulted in an `approvals: 2` label.
-
-## Things done
-
-- [x] Tested in my fork.
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+A single reviewer approving a Pull Request multiple times should only
+count once.
 ---
+ .github/workflows/labels.yml | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/416668
-base-commit: 8f5d5315f52fed6fd600dd7719331a4e17f26d0a
+diff --git a/.github/workflows/labels.yml b/.github/workflows/labels.yml
+index 1a8595352950..d29df9002b44 100644
+--- a/.github/workflows/labels.yml
++++ b/.github/workflows/labels.yml
+@@ -96,7 +96,7 @@ jobs:
+                     name == '12.approved-by: package-maintainer'
+                   )
+ 
+-                const approvals =
++                const approvals = new Set(
+                   (await github.paginate(github.rest.pulls.listReviews, {
+                     owner: context.repo.owner,
+                     repo: context.repo.repo,
+@@ -104,15 +104,16 @@ jobs:
+                   }))
+                   .filter(review => review.state == 'APPROVED')
+                   .map(review => review.user.id)
++                )
+ 
+-                const maintainers = Object.keys(
++                const maintainers = new Set(Object.keys(
+                   JSON.parse(await readFile('comparison/maintainers.json', 'utf-8'))
+-                )
++                ))
+ 
+                 // And the labels that should be there
+                 const after = JSON.parse(await readFile('comparison/changed-paths.json', 'utf-8')).labels
+-                if (approvals.length > 0) after.push(`12.approvals: ${approvals.length > 2 ? '3+' : approvals.length}`)
+-                if (maintainers.some(id => approvals.includes(id))) after.push('12.approved-by: package-maintainer')
++                if (approvals.size > 0) after.push(`12.approvals: ${approvals.size > 2 ? '3+' : approvals.size}`)
++                if (Array.from(maintainers).some(approvals.has)) after.push('12.approved-by: package-maintainer')
+ 
+                 // Remove the ones not needed anymore
+                 await Promise.all(

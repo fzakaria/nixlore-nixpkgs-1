@@ -1,15 +1,27 @@
-From: "Svenum" <Svenum@users.noreply.github.com>
+From: "Rucadi" <Rucadi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build with dockerTools fails in GitHubRunnern
-Date: Sat, 14 Jun 2025 11:59:55 +0000
-Message-ID: <416467.c2972667215@nixpkgs.nixlore.dev>
-In-Reply-To: <416467@nixpkgs.nixlore.dev>
-References: <416467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ukmm: add desktop file
+Date: Sat, 14 Jun 2025 12:04:59 +0000
+Message-ID: <416364.rc2146891170@nixpkgs.nixlore.dev>
+In-Reply-To: <416364.rc2146390694@nixpkgs.nixlore.dev>
+References: <416364@nixpkgs.nixlore.dev> <416364.rc2146390694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/416467#issuecomment-2972667215
-X-GitHub-Login: Svenum
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416364#discussion_r2146891170
+X-GitHub-Login: Rucadi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My guess is that something is missing in the github runner.
+> diff --git a/pkgs/by-name/uk/ukmm/package.nix b/pkgs/by-name/uk/ukmm/package.nix
+> @@ -70,6 +73,25 @@ rustPlatform.buildRustPackage (finalAttrs: {
+> [...]
+>  
+> +  postInstall = ''
+> +    install -Dm444 assets/ukmm.png  $out/share/icons/hicolor/256x256/apps/ukmm.png
+> +  '';
+> +
+> +  desktopItems = [
+> +    (makeDesktopItem {
+> +      name = "Breath of the Wild Mod Manager";
+
+replaced :+1:

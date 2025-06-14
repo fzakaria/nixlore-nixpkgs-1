@@ -1,15 +1,21 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] cromite: drop
-Date: Sat, 14 Jun 2025 12:25:00 +0000
-Message-ID: <416353.merged.1749903900@nixpkgs.nixlore.dev>
-In-Reply-To: <416353@nixpkgs.nixlore.dev>
-References: <416353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] c-blosc2: 2.17.1 -> 2.18.0
+Date: Sat, 14 Jun 2025 12:31:47 +0000
+Message-ID: <416498.r2928320192@nixpkgs.nixlore.dev>
+In-Reply-To: <416498@nixpkgs.nixlore.dev>
+References: <416498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416353
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416498#pullrequestreview-2928320192
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as af279e9e4eaffc5914abee3fb425e21bc09c801f.
+Approved.
+
+`nixpkgs-review` reveals no new failures, macos 12 x86_64, nixos x86_64 & aarch64-linux.
+
+Also successfully built `pkgsi686Linux`, `pkgsStatic`, `pkgsMusl`, `pkgsLLVM`, `pkgsCross.aarch64-multiplatform`, `pkgsCross.riscv64` variants.
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>

@@ -1,13 +1,13 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pkgs/README.md: require to specify the purpose of the patch
-Date: Sat, 14 Jun 2025 16:21:42 +0000
-Message-ID: <416157.rc2147015608@nixpkgs.nixlore.dev>
+Date: Sat, 14 Jun 2025 16:27:49 +0000
+Message-ID: <416157.rc2147018743@nixpkgs.nixlore.dev>
 In-Reply-To: <416157.rc2147013100@nixpkgs.nixlore.dev>
 References: <416157@nixpkgs.nixlore.dev> <416157.rc2147013100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416157#discussion_r2147015608
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416157#discussion_r2147018743
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,6 +20,8 @@ Content-Transfer-Encoding: 8bit
 > +No matter which method you take to include the patch, you _must_ state the purpose of the patch clearly, either by adding a comment above it, or by setting the filename of the patch.
 > +A good explanation _should_ state what the fix addresses and, if not self-explanatory, how it resolves the issue. For example, "fix gcc14 build by adding missing includes".
 
-> `state clearly` -> `clearly state` in your suggestion?
+Not a native speaker, but I *think* the grammatically correct options are:
+- "you MUST clearly state the purpose of the patch" or
+- "you MUST state the purpose of the patch clearly"
 
-Preference, not a blocker /shrug
+But "state clearly the..." is imho not.

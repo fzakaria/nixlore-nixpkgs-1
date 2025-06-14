@@ -1,26 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rehex: 0.62.1 -> 0.63.0
-Date: Sat, 14 Jun 2025 10:46:31 +0000
-Message-ID: <416661.c2972608308@nixpkgs.nixlore.dev>
-In-Reply-To: <416661@nixpkgs.nixlore.dev>
-References: <416661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ipython: 9.2.0 -> 9.3.0
+Date: Sat, 14 Jun 2025 10:48:19 +0000
+Message-ID: <416640.r2928186247@nixpkgs.nixlore.dev>
+In-Reply-To: <416640@nixpkgs.nixlore.dev>
+References: <416640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416661#issuecomment-2972608308
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416640#pullrequestreview-2928186247
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 416661`
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- rehex
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>

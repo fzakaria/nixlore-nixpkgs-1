@@ -1,103 +1,159 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.betterproto-fw: init at 2.0.3
-Date: Sat, 14 Jun 2025 18:50:01 +0000
-Message-ID: <416762.patch.dea994cf5fa0@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python312Packages.fireworks-ai: 0.15.13 -> 0.17.16
+Date: Sat, 14 Jun 2025 18:50:02 +0000
+Message-ID: <416762.patch.c9be4e509ea3@nixpkgs.nixlore.dev>
 In-Reply-To: <416762@nixpkgs.nixlore.dev>
 References: <416762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416762/commits/dea994cf5fa0e83a0942859197336b3433fa2bcb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416762/commits/c9be4e509ea3e8a0614443a559ce4ad5f28c4be3
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/betterproto-fw/default.nix | 64 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 66 insertions(+)
- create mode 100644 pkgs/development/python-modules/betterproto-fw/default.nix
+ .../python-modules/fireworks-ai/default.nix   | 102 ++++++++++++++++--
+ 1 file changed, 91 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/python-modules/betterproto-fw/default.nix b/pkgs/development/python-modules/betterproto-fw/default.nix
-new file mode 100644
-index 000000000000..979710d92747
---- /dev/null
-+++ b/pkgs/development/python-modules/betterproto-fw/default.nix
-@@ -0,0 +1,64 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchPypi,
-+
-+  # build-system
+diff --git a/pkgs/development/python-modules/fireworks-ai/default.nix b/pkgs/development/python-modules/fireworks-ai/default.nix
+index acdbd3815c56..7006fbfddf3f 100644
+--- a/pkgs/development/python-modules/fireworks-ai/default.nix
++++ b/pkgs/development/python-modules/fireworks-ai/default.nix
+@@ -4,15 +4,26 @@
+   fetchPypi,
+ 
+   # build-system
+-  setuptools,
+-  versioneer,
 +  pdm-backend,
 +
-+  # dependencies
++  # local dependencies
++  black,
++  mypy,
+ 
+   # dependencies
+-  httpx,
+-  httpx-ws,
++  grpcio,
 +  grpclib,
+   httpx-sse,
+-  pydantic,
++  httpx-ws,
++  httpx,
++  mmh3,
++  openai,
+   pillow,
++  protobuf,
++  pydantic,
 +  python-dateutil,
++  rich,
 +  typing-extensions,
+ 
+   # optional dependencies
+   fastapi,
+@@ -25,29 +36,98 @@
+   tqdm,
+ }:
+ 
++let
++  asyncstdlib-fw = buildPythonPackage rec {
++    pname = "asyncstdlib_fw";
++    version = "3.13.2";
++    pyproject = true;
 +
-+  # optional dependencies
-+  jinja2,
-+  ruff,
-+  betterproto-rust-codec,
-+}:
++    src = fetchPypi {
++      inherit pname version;
++      hash = "sha256-Ua0JTCBMWTbDBA84wy/W1UmzkcmA8h8foJW2X7aAah8=";
++    };
 +
-+buildPythonPackage rec {
-+  pname = "betterproto-fw";
-+  version = "2.0.3";
-+  pyproject = true;
++    build-system = [
++      pdm-backend
++    ];
 +
-+  # Not available on Github
-+  src = fetchPypi {
-+    pname = "betterproto_fw";
-+    inherit version;
-+    hash = "sha256-ut5GchUiTygHhC2hj+gSWKCoVnZrrV8KIKFHTFzba5M=";
++    dependencies = [
++      black
++      mypy
++    ];
++
++    pythonImportsCheck = [
++      "asyncstdlib"
++    ];
 +  };
 +
-+  build-system = [
++  betterproto-fw = buildPythonPackage rec {
++    pname = "betterproto_fw";
++    version = "2.0.3";
++    pyproject = true;
++
++    src = fetchPypi {
++      inherit version pname;
++      hash = "sha256-ut5GchUiTygHhC2hj+gSWKCoVnZrrV8KIKFHTFzba5M=";
++    };
++
++    build-system = [
++      pdm-backend
++    ];
++
++    dependencies = [
++      grpclib
++      python-dateutil
++      typing-extensions
++    ];
++
++    pythonImportsCheck = [
++      "betterproto"
++    ];
++
++  };
++in
+ buildPythonPackage rec {
+   pname = "fireworks-ai";
+-  version = "0.15.13";
++  version = "0.17.16";
+   pyproject = true;
+ 
+   # no source available
+   src = fetchPypi {
+     pname = "fireworks_ai";
+     inherit version;
+-    hash = "sha256-ZZSF4R1HOYpNmKnL2OPWoUwdSJJ2j2e3+hzW0QH55io=";
++    hash = "sha256-WblcAaYjnzwPS4n5rixNHbHLNGTE3bTPXvQ9lYZ1f9A=";
+   };
+ 
+   build-system = [
+-    setuptools
+-    versioneer
 +    pdm-backend
 +  ];
 +
-+  dependencies = [
++  pythonRelaxDeps = [
++    "protobuf"
+   ];
+ 
+   dependencies = [
++    asyncstdlib-fw
++    betterproto-fw
++    grpcio
 +    grpclib
++    httpx
+     httpx
+-    httpx-ws
+     httpx-sse
+-    pydantic
++    httpx-sse
++    httpx-ws
++    httpx-ws
++    mmh3
++    openai
++    pillow
+     pillow
++    protobuf
++    pydantic
++    pydantic
 +    python-dateutil
++    rich
 +    typing-extensions
-+  ];
-+
-+  optional-dependencies = {
-+    compiler = [
-+      jinja2
-+      ruff
-+    ];
-+    rust-codec = [
-+      betterproto-rust-codec
-+    ];
-+  };
-+
-+  doCheck = false; # no tests supplied
-+
-+  pythonImportsCheck = [
-+    "betterproto"
-+  ];
-+
-+  meta = {
-+    description = "Fork of betterproto used in fireworks-ai";
-+    homepage = "https://pypi.org/project/betterproto-fw/";
-+    license = lib.licenses.mit;
-+    maintainers = [ lib.maintainers.sarahec ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index eca2b8999fa4..9e832ebb1b04 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1806,6 +1806,8 @@ self: super: with self; {
+   ];
  
-   betterproto = callPackage ../development/python-modules/betterproto { };
- 
-+  betterproto-fw = callPackage ../development/python-modules/betterproto-fw { };
-+
-   betterproto-rust-codec = callPackage ../development/python-modules/betterproto-rust-codec { };
- 
-   bezier = callPackage ../development/python-modules/bezier { };
+   optional-dependencies = {

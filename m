@@ -1,21 +1,30 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Workflow "Label PR" fails for old PRs ("Artifact has expired")
-Date: Sat, 14 Jun 2025 16:12:52 +0000
-Message-ID: <416719.c2972852378@nixpkgs.nixlore.dev>
-In-Reply-To: <416719@nixpkgs.nixlore.dev>
-References: <416719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] CONTRIBUTING: Add guideline to document motivation for special packaging choices
+Date: Sat, 14 Jun 2025 16:13:19 +0000
+Message-ID: <416728.rc2147013337@nixpkgs.nixlore.dev>
+In-Reply-To: <416728.patch.0930b566b81e@nixpkgs.nixlore.dev>
+References: <416728@nixpkgs.nixlore.dev> <416728.patch.0930b566b81e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/416719#issuecomment-2972852378
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416728#discussion_r2147013337
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The only way to do that reliably would be to close & re-open the PR via API. Similar to how it's done when the base branch is changed. This will cause CI to re-run entirely from the latest master branch.
-> 
-> Would that be acceptable? Or too much noise?
+> diff --git a/pkgs/README.md b/pkgs/README.md
+> @@ -946,6 +946,9 @@ Reviewing process:
+>  - Verify any change of upstream.
+>    - If switching from e.g. PyPi to GitHub, verify that the repo is the official one.
+>    - If switching to a fork, check with external sources like other package repositories for community consensus.
+> +- If a special packaging choice is made, ensure the context and reason is documented in i.e. a the name of the patch or in a comment.
 
-It would happen on every update to a PR more than 90 days old. Any simple comment, adding a label or so - would cause a re-run of Eval. That's bad.
+"Special packaging choices" refer to aspects of the packaging process that deviate from common practices. This include, but are not limited to:
 
-So maybe the better way is to keep changing the `12.approvals` labels in this case, but just give up on doing anything about the `12.approved-by: package-maintainer` label. That's the only reason why we need eval results.
+- Setting additional build parameters
+- Disabling check or selectively skipping some tests
+- Adding patches or substitute code
+
+-----
+
+Maybe add two or three more here

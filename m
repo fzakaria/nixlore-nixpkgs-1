@@ -1,19 +1,15 @@
-From: "jech" <jech@users.noreply.github.com>
+From: "conroy-cheers" <conroy-cheers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Galene: pleae don't require a cert
-Date: Fri, 13 Jun 2025 19:21:03 +0000
-Message-ID: <356170.c2971407999@nixpkgs.nixlore.dev>
-In-Reply-To: <356170@nixpkgs.nixlore.dev>
-References: <356170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zenoh-c: init at 1.0.2
+Date: Sat, 14 Jun 2025 04:24:26 +0000
+Message-ID: <356460.c2972244545@nixpkgs.nixlore.dev>
+In-Reply-To: <356460@nixpkgs.nixlore.dev>
+References: <356460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356170#issuecomment-2971407999
-X-GitHub-Login: jech
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356460#issuecomment-2972244545
+X-GitHub-Login: conroy-cheers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Right.
-
-Because it's impossible to use over HTTP, Galene supports running over TLS with a self-signed certificate.  If no certificate is provided, Galene will automatically generate an in-memory certificate when it's started, and will use it for communication with clients.
-
-Your packaging neuters this functionality, which I happen to think is important.  Please fix your packaging so that it does not disable this feature.
+Newer version already merged, closing.

@@ -1,46 +1,89 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python313Packages.pynetdicom: 2.1.1-unstable-2024-12-22 -> 3.0.2
-Date: Sat, 14 Jun 2025 07:58:15 +0000
-Message-ID: <416634@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python313Packages.pynetdicom: 2.1.1-unstable-2024-12-22 -> 3.0.2
+Date: Sat, 14 Jun 2025 07:58:16 +0000
+Message-ID: <416634.patch.7596f4cfe815@nixpkgs.nixlore.dev>
+In-Reply-To: <416634@nixpkgs.nixlore.dev>
+References: <416634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416634
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416634/commits/7596f4cfe81538910dd497ae6eab549d52bfe908
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+Diff: pydicom/pynetdicom@refs/tags/v2.1.1-unstable-2024-12-22...refs/tags/v3.0.2
 
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+Changelog: https://github.com/pydicom/pynetdicom/releases/tag/v3.0.2
 ---
+ .../python-modules/pynetdicom/default.nix     | 34 +++++--------------
+ 1 file changed, 9 insertions(+), 25 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/416634
-base-commit: 034ccc454c97721fd8b59dc465655782740ca397
+diff --git a/pkgs/development/python-modules/pynetdicom/default.nix b/pkgs/development/python-modules/pynetdicom/default.nix
+index 10c76d524a2b..0e403b473eb5 100644
+--- a/pkgs/development/python-modules/pynetdicom/default.nix
++++ b/pkgs/development/python-modules/pynetdicom/default.nix
+@@ -6,23 +6,19 @@
+   pydicom,
+   pyfakefs,
+   pytestCheckHook,
+-  pythonAtLeast,
+-  pythonOlder,
+   sqlalchemy,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "pynetdicom";
+-  version = "2.1.1-unstable-2024-12-22";
++  version = "3.0.2";
+   pyproject = true;
+ 
+-  disabled = pythonOlder "3.10";
+-
+   src = fetchFromGitHub {
+     owner = "pydicom";
+     repo = "pynetdicom";
+-    rev = "c22be4b79a20eea0f176340629b37c6e30dd10b2";
+-    hash = "sha256-ydNFlSR/h9xJcJxHyRLpLfkaQwJABPt9PJMkPEWzf3s=";
++    tag = "v${version}";
++    hash = "sha256-0ylx0EMPfvXxT7kQJYK+gsAFb/bkfRPDiC7Z7s/PvTk=";
+   };
+ 
+   build-system = [ flit-core ];
+@@ -62,30 +58,18 @@ buildPythonPackage rec {
+     "TestStoreSCUCLI"
+   ];
+ 
+-  disabledTestPaths =
+-    [
+-      # Ignore apps tests
+-      "pynetdicom/apps/tests/"
+-    ]
+-    ++ lib.optionals (pythonAtLeast "3.12") [
+-      # https://github.com/pydicom/pynetdicom/issues/924
+-      "pynetdicom/tests/test_assoc.py"
+-      "pynetdicom/tests/test_transport.py"
+-    ];
++  disabledTestPaths = [
++    # Ignore apps tests
++    "pynetdicom/apps/tests/"
++  ];
+ 
+   pythonImportsCheck = [ "pynetdicom" ];
+ 
+-  pytestFlagsArray = [
+-    # https://github.com/pydicom/pynetdicom/issues/923
+-    "-W"
+-    "ignore::pytest.PytestRemovedIn9Warning"
+-  ];
+-
+   meta = with lib; {
+     description = "Python implementation of the DICOM networking protocol";
+     homepage = "https://github.com/pydicom/pynetdicom";
+-    changelog = "https://github.com/pydicom/pynetdicom/releases/tag/v${version}";
+-    license = with licenses; [ mit ];
++    changelog = "https://github.com/pydicom/pynetdicom/releases/tag/${src.tag}";
++    license = licenses.mit;
+     maintainers = with maintainers; [ fab ];
+   };
+ }

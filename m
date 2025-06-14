@@ -1,88 +1,103 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python3Packages.betterproto-rust-codec: init at 0.1.1
-Date: Sat, 14 Jun 2025 18:50:00 +0000
-Message-ID: <416762.patch.e2e861227212@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3Packages.betterproto-fw: init at 2.0.3
+Date: Sat, 14 Jun 2025 18:50:01 +0000
+Message-ID: <416762.patch.dea994cf5fa0@nixpkgs.nixlore.dev>
 In-Reply-To: <416762@nixpkgs.nixlore.dev>
 References: <416762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416762/commits/e2e861227212a1e40d2f022949474cd281a0b984
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416762/commits/dea994cf5fa0e83a0942859197336b3433fa2bcb
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../betterproto-rust-codec/default.nix        | 49 +++++++++++++++++++
+ .../python-modules/betterproto-fw/default.nix | 64 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 51 insertions(+)
- create mode 100644 pkgs/development/python-modules/betterproto-rust-codec/default.nix
+ 2 files changed, 66 insertions(+)
+ create mode 100644 pkgs/development/python-modules/betterproto-fw/default.nix
 
-diff --git a/pkgs/development/python-modules/betterproto-rust-codec/default.nix b/pkgs/development/python-modules/betterproto-rust-codec/default.nix
+diff --git a/pkgs/development/python-modules/betterproto-fw/default.nix b/pkgs/development/python-modules/betterproto-fw/default.nix
 new file mode 100644
-index 000000000000..b29c3d15b234
+index 000000000000..979710d92747
 --- /dev/null
-+++ b/pkgs/development/python-modules/betterproto-rust-codec/default.nix
-@@ -0,0 +1,49 @@
++++ b/pkgs/development/python-modules/betterproto-fw/default.nix
+@@ -0,0 +1,64 @@
 +{
 +  lib,
 +  buildPythonPackage,
-+  fetchFromGitHub,
++  fetchPypi,
 +
-+  # build
-+  cargo,
-+  rustc,
-+  rustPlatform,
++  # build-system
++  pdm-backend,
++
++  # dependencies
++  grpclib,
++  python-dateutil,
++  typing-extensions,
++
++  # optional dependencies
++  jinja2,
++  ruff,
++  betterproto-rust-codec,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "betterproto-rust-codec";
-+  version = "0.1.1";
++  pname = "betterproto-fw";
++  version = "2.0.3";
 +  pyproject = true;
 +
-+  src = fetchFromGitHub {
-+    owner = "124C41p";
-+    repo = "betterproto-rust-codec";
-+    tag = "v${version}";
-+    hash = "sha256-Q8oCk/VVe4Dcw6Z5PBFJBKRlsHgi6Jn+FWDqLH8BgYc=";
-+  };
-+
-+  cargoDeps = rustPlatform.fetchCargoVendor {
-+    inherit pname version src;
-+    hash = "sha256-zYXE55o1/Tt6XJahV6WcGANPM/9xk6uYwQLazkIJj7A=";
++  # Not available on Github
++  src = fetchPypi {
++    pname = "betterproto_fw";
++    inherit version;
++    hash = "sha256-ut5GchUiTygHhC2hj+gSWKCoVnZrrV8KIKFHTFzba5M=";
 +  };
 +
 +  build-system = [
-+    rustPlatform.maturinBuildHook
++    pdm-backend
 +  ];
 +
-+  nativeBuildInputs = [
-+    cargo
-+    rustPlatform.cargoSetupHook
-+    rustc
++  dependencies = [
++    grpclib
++    python-dateutil
++    typing-extensions
 +  ];
++
++  optional-dependencies = {
++    compiler = [
++      jinja2
++      ruff
++    ];
++    rust-codec = [
++      betterproto-rust-codec
++    ];
++  };
++
++  doCheck = false; # no tests supplied
 +
 +  pythonImportsCheck = [
-+    "betterproto_rust_codec"
++    "betterproto"
 +  ];
 +
 +  meta = {
-+    description = "Converter between betterproto messages and the Protobuf wire format";
-+    homepage = "https://github.com/124C41p/betterproto-rust-codec/releases/tag/${src.tag}";
++    description = "Fork of betterproto used in fireworks-ai";
++    homepage = "https://pypi.org/project/betterproto-fw/";
 +    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ sarahec ];
++    maintainers = [ lib.maintainers.sarahec ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6732f404a038..eca2b8999fa4 100644
+index eca2b8999fa4..9e832ebb1b04 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
 @@ -1806,6 +1806,8 @@ self: super: with self; {
  
    betterproto = callPackage ../development/python-modules/betterproto { };
  
-+  betterproto-rust-codec = callPackage ../development/python-modules/betterproto-rust-codec { };
++  betterproto-fw = callPackage ../development/python-modules/betterproto-fw { };
 +
-   bezier = callPackage ../development/python-modules/bezier { };
+   betterproto-rust-codec = callPackage ../development/python-modules/betterproto-rust-codec { };
  
-   beziers = callPackage ../development/python-modules/beziers { };
+   bezier = callPackage ../development/python-modules/bezier { };

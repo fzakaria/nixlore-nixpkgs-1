@@ -1,17 +1,27 @@
-From: "lukasngl" <lukasngl@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php.extensions.systemd: init at 0.1.2-unstable-2018-06-11
-Date: Sat, 14 Jun 2025 19:11:48 +0000
-Message-ID: <416733.c2973022132@nixpkgs.nixlore.dev>
-In-Reply-To: <416733@nixpkgs.nixlore.dev>
-References: <416733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] freecad: remove qt5 and explicit wayland builds
+Date: Sat, 14 Jun 2025 19:12:35 +0000
+Message-ID: <416741.rc2147179282@nixpkgs.nixlore.dev>
+In-Reply-To: <416741.patch.d72cbf576f98@nixpkgs.nixlore.dev>
+References: <416741@nixpkgs.nixlore.dev> <416741.patch.d72cbf576f98@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416733#issuecomment-2973022132
-X-GitHub-Login: lukasngl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416741#discussion_r2147179282
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Although php-systemd sounds grand, to my knowledge they only export the `sd_journal_send` function.
-The open issues are more or less cosmetic in nature.
-So as long as systemd and php do not change their API (which they most likely wont) this is most likely fine.
+> diff --git a/pkgs/by-name/fr/freecad/package.nix b/pkgs/by-name/fr/freecad/package.nix
+> @@ -158,54 +118,39 @@ freecad-utils.makeCustomizable (
+> [...]
+> +      "-DBUILD_QT6=ON"
+> +      "-DSHIBOKEN_INCLUDE_DIR=${python3Packages.shiboken6}/include"
+> +      "-DSHIBOKEN_LIBRARY=Shiboken6::libshiboken"
+> +      (
+> +        "-DPYSIDE_INCLUDE_DIR=${python3Packages.pyside6}/include"
+> +        + ";${python3Packages.pyside6}/include/PySide6/QtCore"
+> +        + ";${python3Packages.pyside6}/include/PySide6/QtWidgets"
+> +        + ";${python3Packages.pyside6}/include/PySide6/QtGui"
+
+`lib.getInclude`?

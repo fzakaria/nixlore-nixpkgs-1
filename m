@@ -1,37 +1,84 @@
 From: "deng232" <deng232@purdue.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/29] remove configFile
-Date: Sat, 14 Jun 2025 02:01:25 +0000
-Message-ID: <416571.patch.c59f1d62cd19@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/29] refactor package.nix structure
+Date: Sat, 14 Jun 2025 02:01:26 +0000
+Message-ID: <416571.patch.755251f687d0@nixpkgs.nixlore.dev>
 In-Reply-To: <416571@nixpkgs.nixlore.dev>
 References: <416571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416571/commits/c59f1d62cd19b2fae1422d645eabbd0405362e1d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416571/commits/755251f687d05c540ad98b3882410d220c455a7b
 X-GitHub-Login: deng232
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/networking/proxy-ns.nix | 8 --------
- 1 file changed, 8 deletions(-)
+ pkgs/by-name/pr/proxy-ns/package.nix | 57 +++++++++++++---------------
+ 1 file changed, 27 insertions(+), 30 deletions(-)
 
-diff --git a/nixos/modules/services/networking/proxy-ns.nix b/nixos/modules/services/networking/proxy-ns.nix
-index 22b6803fcb07..ae0d013e57be 100644
---- a/nixos/modules/services/networking/proxy-ns.nix
-+++ b/nixos/modules/services/networking/proxy-ns.nix
-@@ -31,14 +31,6 @@ in
-         dns_server = "9.9.9.9";
-       };
-     };
--    configFile = lib.mkOption {
--      type = lib.types.nullOr lib.types.path;
--      description = ''
--        path to your config.json
--        See <https://github.com/OkamiW/proxy-ns>.
--      '';
--      default = null;
+diff --git a/pkgs/by-name/pr/proxy-ns/package.nix b/pkgs/by-name/pr/proxy-ns/package.nix
+index 3eb51d54ff77..21810b5afbd0 100644
+--- a/pkgs/by-name/pr/proxy-ns/package.nix
++++ b/pkgs/by-name/pr/proxy-ns/package.nix
+@@ -5,34 +5,31 @@
+   nix-update-script,
+   lib,
+ }:
+-let
+-  proxyns = buildGoModule rec {
+-    name = "proxy-ns";
+-    version = "2.2.3";
+-    vendorHash = null;
+-    src = fetchFromGitHub {
+-      owner = "OkamiW";
+-      repo = name;
+-      rev = "v${version}";
+-      hash = "sha256-km+Rd3oXeyOX7wCoLL9f67AU/AVZTuGlvU0jtgTvgJE=";
 -    };
-     package = lib.mkPackageOption pkgs "proxy-ns" { };
+-    ldflags = [
+-      "-s"
+-      "-w"
+-    ];
+-    GOFLAGS = [
+-      "-buildvcs=false"
+-      #"-trimpath" added by default by buildGoModule
+-    ];
+-    env.CGO_ENABLED = 0;
+-    passthru.updateScript = nix-update-script { };
+-    meta = {
+-      description = "Linux-specific command-line tool that can force any program to use your SOCKS5 proxy server.";
+-      mainProgram = "proxy-ns";
+-      homepage = "https://github.com/OkamiW/proxy-ns";
+-      license = with lib.licenses; [ gpl3Plus ];
+-      maintainers = with lib.maintainers; [ deng232 ];
+-    };
++buildGoModule rec {
++  name = "proxy-ns";
++  version = "2.2.3";
++  vendorHash = null;
++  src = fetchFromGitHub {
++    owner = "OkamiW";
++    repo = name;
++    rev = "v${version}";
++    hash = "sha256-km+Rd3oXeyOX7wCoLL9f67AU/AVZTuGlvU0jtgTvgJE=";
    };
-   config = lib.mkIf cfg.enable {
+-in
+-proxyns
++  ldflags = [
++    "-s"
++    "-w"
++  ];
++  GOFLAGS = [
++    "-buildvcs=false"
++    #"-trimpath" added by default by buildGoModule
++  ];
++  env.CGO_ENABLED = 0;
++  passthru.updateScript = nix-update-script { };
++  meta = {
++    description = "Linux-specific command-line tool that can force any program to use your SOCKS5 proxy server.";
++    mainProgram = "proxy-ns";
++    homepage = "https://github.com/OkamiW/proxy-ns";
++    license = with lib.licenses; [ gpl3Plus ];
++    maintainers = with lib.maintainers; [ deng232 ];
++  };
++}

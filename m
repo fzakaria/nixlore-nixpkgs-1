@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] n26: init at unstable-2025-04-24
-Date: Fri, 13 Jun 2025 22:01:06 +0000
-Message-ID: <401558.c2971822231@nixpkgs.nixlore.dev>
-In-Reply-To: <401558@nixpkgs.nixlore.dev>
-References: <401558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openblas: add x86_64-windows support
+Date: Sat, 14 Jun 2025 13:54:25 +0000
+Message-ID: <401827.c2972776151@nixpkgs.nixlore.dev>
+In-Reply-To: <401827@nixpkgs.nixlore.dev>
+References: <401827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401558#issuecomment-2971822231
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401827#issuecomment-2972776151
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for the misdirection, this PR should contain 3 commits indeed.
+Tested with FLINT and msolve cross-compiled on my machine, all calculations ran fine.

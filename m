@@ -1,13 +1,13 @@
-From: "MikeHorn-git" <MikeHorn-git@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] regrippy: init at 2.0.1
-Date: Sun, 15 Jun 2025 08:04:44 +0000
-Message-ID: <412366.rc2147485066@nixpkgs.nixlore.dev>
+Date: Sun, 15 Jun 2025 08:12:18 +0000
+Message-ID: <412366.rc2147486951@nixpkgs.nixlore.dev>
 In-Reply-To: <412366.rc2135993926@nixpkgs.nixlore.dev>
 References: <412366@nixpkgs.nixlore.dev> <412366.rc2135993926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412366#discussion_r2147485066
-X-GitHub-Login: MikeHorn-git
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412366#discussion_r2147486951
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    maintainers = with lib.maintainers; [ mikehorn ];
 > +    mainProgram = "regrip.py";
 
-Ok, so I need to add a ```installPhase``` to rename the output ?
+In `postInstall`

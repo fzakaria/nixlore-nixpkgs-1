@@ -1,52 +1,87 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter H. Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fbv: 1.0b -> 1.0c
-Date: Sun, 15 Jun 2025 19:42:21 +0000
-Message-ID: <417040@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fbv: 1.0b -> 1.0c
+Date: Sun, 15 Jun 2025 19:42:22 +0000
+Message-ID: <417040.patch.66eec4aad6b6@nixpkgs.nixlore.dev>
+In-Reply-To: <417040@nixpkgs.nixlore.dev>
+References: <417040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417040
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417040/commits/66eec4aad6b6fc2e33dcd4176bc4510b2531c17a
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Original upstream has gone to the great beyond.
-
-gifs are no longer supported.
-
-Fixes #410690
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/fb/fbv/package.nix | 37 ++++++++++++---------------------
+ 1 file changed, 13 insertions(+), 24 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/417040
-base-commit: edcaeb67ef6ef8d57443ddc35be953d8ac39258b
+diff --git a/pkgs/by-name/fb/fbv/package.nix b/pkgs/by-name/fb/fbv/package.nix
+index 16b813a2c1de..d1e51bc32807 100644
+--- a/pkgs/by-name/fb/fbv/package.nix
++++ b/pkgs/by-name/fb/fbv/package.nix
+@@ -1,39 +1,28 @@
+ {
+   lib,
+   stdenv,
+-  fetchurl,
+-  fetchpatch,
++  fetchFromGitHub,
+   getopt,
+   libjpeg,
+   libpng12,
+-  giflib,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "fbv";
+-  version = "1.0b";
++  version = "1.0c";
+ 
+-  src = fetchurl {
+-    url = "http://s-tech.elsat.net.pl/fbv/fbv-${version}.tar.gz";
+-    sha256 = "0g5b550vk11l639y8p5sx1v1i6ihgqk0x1hd0ri1bc2yzpdbjmcv";
++  src = fetchFromGitHub {
++    owner = "jstkdng";
++    repo = "fbv";
++    tag = finalAttrs.version;
++    hash = "sha256-4tAIFklKsx2uI+FQjq9vdolYm6d6YWugioG6k2ZUMrs=";
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      url = "https://raw.githubusercontent.com/void-linux/void-packages/4a5bfe522ea5afd8203e804dc6a642d0871cd6dd/srcpkgs/fbv/patches/giflib-5.1.patch";
+-      sha256 = "00q1zcn92yvvyij68bnq0m1sr3a411w914f4nyp6mpz0j5xc6dc7";
+-    })
+-  ];
+-
+-  patchFlags = [ "-p0" ];
+-
+   buildInputs = [
+     getopt
+     libjpeg
+     libpng12
+-    giflib
+   ];
+-  makeFlags = [ "LDFLAGS=-lgif" ];
+ 
+   enableParallelBuilding = true;
+ 
+@@ -41,11 +30,11 @@ stdenv.mkDerivation rec {
+     mkdir -p $out/{bin,man/man1}
+   '';
+ 
+-  meta = with lib; {
++  meta = {
+     description = "View pictures on a linux framebuffer device";
+-    homepage = "http://s-tech.elsat.net.pl/fbv/";
+-    license = licenses.gpl2Only;
+-    maintainers = with maintainers; [ peterhoeg ];
++    homepage = "https://github.com/jstkdng/fbv";
++    license = lib.licenses.gpl2Only;
++    maintainers = with lib.maintainers; [ peterhoeg ];
+     mainProgram = "fbv";
+   };
+-}
++})

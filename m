@@ -1,168 +1,46 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.test2ref: 0.8.2 -> 1.1.0
-Date: Sun, 15 Jun 2025 22:31:12 +0000
-Message-ID: <417066.c2974725730@nixpkgs.nixlore.dev>
-In-Reply-To: <417066@nixpkgs.nixlore.dev>
-References: <417066@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] libblake3: split dev outputs from runtime
+Date: Sun, 15 Jun 2025 22:44:04 +0000
+Message-ID: <417077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417066#issuecomment-2974725730
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417077
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 417066`
-Commit: `0a6e4565ca3a5ce227f9152f35924fa869314803`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 31 packages built:
-
-- bitbake-language-server
-- bitbake-language-server.dist
-- caerbannog
-- dpt-rp1-py
-- dpt-rp1-py.dist
-- oelint-adv
-- oelint-adv.dist
-- python312Packages.anytree
-- python312Packages.anytree.dist
-- python312Packages.devito
-- python312Packages.devito.dist
-- python312Packages.pickpack
-- python312Packages.pickpack.dist
-- python312Packages.pyebus
-- python312Packages.pyebus.dist
-- python312Packages.stytra
-- python312Packages.stytra.dist
-- python312Packages.test2ref
-- python312Packages.test2ref.dist
-- python313Packages.anytree
-- python313Packages.anytree.dist
-- python313Packages.devito
-- python313Packages.devito.dist
-- python313Packages.pickpack
-- python313Packages.pickpack.dist
-- python313Packages.pyebus
-- python313Packages.pyebus.dist
-- python313Packages.stytra
-- python313Packages.stytra.dist
-- python313Packages.test2ref
-- python313Packages.test2ref.dist
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
 
 ---
-### `aarch64-linux`
 
-  :white_check_mark: 31 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- bitbake-language-server
-- bitbake-language-server.dist
-- caerbannog
-- dpt-rp1-py
-- dpt-rp1-py.dist
-- oelint-adv
-- oelint-adv.dist
-- python312Packages.anytree
-- python312Packages.anytree.dist
-- python312Packages.devito
-- python312Packages.devito.dist
-- python312Packages.pickpack
-- python312Packages.pickpack.dist
-- python312Packages.pyebus
-- python312Packages.pyebus.dist
-- python312Packages.stytra
-- python312Packages.stytra.dist
-- python312Packages.test2ref
-- python312Packages.test2ref.dist
-- python313Packages.anytree
-- python313Packages.anytree.dist
-- python313Packages.devito
-- python313Packages.devito.dist
-- python313Packages.pickpack
-- python313Packages.pickpack.dist
-- python313Packages.pyebus
-- python313Packages.pyebus.dist
-- python313Packages.stytra
-- python313Packages.stytra.dist
-- python313Packages.test2ref
-- python313Packages.test2ref.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `x86_64-darwin`
-
-  :white_check_mark: 31 packages built:
-
-- bitbake-language-server
-- bitbake-language-server.dist
-- caerbannog
-- dpt-rp1-py
-- dpt-rp1-py.dist
-- oelint-adv
-- oelint-adv.dist
-- python312Packages.anytree
-- python312Packages.anytree.dist
-- python312Packages.devito
-- python312Packages.devito.dist
-- python312Packages.pickpack
-- python312Packages.pickpack.dist
-- python312Packages.pyebus
-- python312Packages.pyebus.dist
-- python312Packages.stytra
-- python312Packages.stytra.dist
-- python312Packages.test2ref
-- python312Packages.test2ref.dist
-- python313Packages.anytree
-- python313Packages.anytree.dist
-- python313Packages.devito
-- python313Packages.devito.dist
-- python313Packages.pickpack
-- python313Packages.pickpack.dist
-- python313Packages.pyebus
-- python313Packages.pyebus.dist
-- python313Packages.stytra
-- python313Packages.stytra.dist
-- python313Packages.test2ref
-- python313Packages.test2ref.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 31 packages built:
-
-- bitbake-language-server
-- bitbake-language-server.dist
-- caerbannog
-- dpt-rp1-py
-- dpt-rp1-py.dist
-- oelint-adv
-- oelint-adv.dist
-- python312Packages.anytree
-- python312Packages.anytree.dist
-- python312Packages.devito
-- python312Packages.devito.dist
-- python312Packages.pickpack
-- python312Packages.pickpack.dist
-- python312Packages.pyebus
-- python312Packages.pyebus.dist
-- python312Packages.stytra
-- python312Packages.stytra.dist
-- python312Packages.test2ref
-- python312Packages.test2ref.dist
-- python313Packages.anytree
-- python313Packages.anytree.dist
-- python313Packages.devito
-- python313Packages.devito.dist
-- python313Packages.pickpack
-- python313Packages.pickpack.dist
-- python313Packages.pyebus
-- python313Packages.pyebus.dist
-- python313Packages.stytra
-- python313Packages.stytra.dist
-- python313Packages.test2ref
-- python313Packages.test2ref.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/417077
+base-commit: 1f72498913eba0164c57b0b7c146ab8eb246fda2

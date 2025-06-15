@@ -1,55 +1,29 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] build(deps): bump cachix/install-nix-action from 31.3.0 to 31.4.0
-Date: Sun, 15 Jun 2025 10:44:16 +0000
-Message-ID: <416929.patch.14ff4bb5db0c@nixpkgs.nixlore.dev>
-In-Reply-To: <416929@nixpkgs.nixlore.dev>
-References: <416929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] smoked-salmon: init at 0.9.6
+Date: Sun, 15 Jun 2025 10:44:29 +0000
+Message-ID: <416926.rc2147523908@nixpkgs.nixlore.dev>
+In-Reply-To: <416926.patch.9c8e02a0a34e@nixpkgs.nixlore.dev>
+References: <416926@nixpkgs.nixlore.dev> <416926.patch.9c8e02a0a34e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416929/commits/14ff4bb5db0c03836f8f1e714d275316009f3cad
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416926#discussion_r2147523908
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bumps [cachix/install-nix-action](https://github.com/cachix/install-nix-action) from 31.3.0 to 31.4.0.
-- [Release notes](https://github.com/cachix/install-nix-action/releases)
-- [Changelog](https://github.com/cachix/install-nix-action/blob/master/RELEASE.md)
-- [Commits](https://github.com/cachix/install-nix-action/compare/31.3.0...17fe5fb4a23ad6cbbe47d6b3f359611ad276644c)
+> diff --git a/pkgs/by-name/sm/smoked-salmon/package.nix b/pkgs/by-name/sm/smoked-salmon/package.nix
+> @@ -0,0 +1,85 @@
+> [...]
+> +    lame
+> +    mp3val
+> +    sox
+> +  ];
+> +in
+> +python3Packages.buildPythonApplication rec {
+> +  pname = "smoked-salmon";
+> +  version = "0.9.5-unstable-2025-06-15";
 
----
-updated-dependencies:
-- dependency-name: cachix/install-nix-action
-  dependency-version: 31.4.0
-  dependency-type: direct:production
-  update-type: version-update:semver-minor
-...
+The 0.9.5 release has a couple of bugs/typos, but there hasn't been a release with the bug fixes yet.
 
-Signed-off-by: dependabot[bot] <support@github.com>
-(cherry picked from commit 3b2e355ae36eb92cea81612f604db79f1d9ebb14)
----
- .github/workflows/lint.yml | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/.github/workflows/lint.yml b/.github/workflows/lint.yml
-index 3b212a18e0e0..2c2401ecdfff 100644
---- a/.github/workflows/lint.yml
-+++ b/.github/workflows/lint.yml
-@@ -59,7 +59,7 @@ jobs:
-         with:
-           merged-as-untrusted: true
- 
--      - uses: cachix/install-nix-action@526118121621777ccd86f79b04685a9319637641 # v31
-+      - uses: cachix/install-nix-action@17fe5fb4a23ad6cbbe47d6b3f359611ad276644c # v31
-         with:
-           extra_nix_config: sandbox = true
- 
-@@ -82,7 +82,7 @@ jobs:
-           merged-as-untrusted: true
-           target-as-trusted: true
- 
--      - uses: cachix/install-nix-action@526118121621777ccd86f79b04685a9319637641 # v31
-+      - uses: cachix/install-nix-action@17fe5fb4a23ad6cbbe47d6b3f359611ad276644c # v31
-         with:
-           extra_nix_config: sandbox = true
- 
+Will update once they release `0.9.6`.

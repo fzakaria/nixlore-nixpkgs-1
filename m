@@ -1,17 +1,27 @@
-From: "chewblacka" <chewblacka@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: decent-sampler: cannot launch in REAPER due to missing library libnghttp2
-Date: Sun, 15 Jun 2025 11:58:54 +0000
-Message-ID: <416829.c2973718724@nixpkgs.nixlore.dev>
-In-Reply-To: <416829@nixpkgs.nixlore.dev>
-References: <416829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] freeswitch: fix build with gcc14
+Date: Sun, 15 Jun 2025 11:58:59 +0000
+Message-ID: <416938.c2973718840@nixpkgs.nixlore.dev>
+In-Reply-To: <416938@nixpkgs.nixlore.dev>
+References: <416938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/416829#issuecomment-2973718724
-X-GitHub-Login: chewblacka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416938#issuecomment-2973718840
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Wondering if maybe there's a way to reasonably fix this at the package level, i.e. statically link libnghttp2 when building (probably not; this is closed source software AFAIK), to avoid having to add this library to all VST host software to allow it to load decent-sampler.
+## `nixpkgs-review` result
 
-Thanks for that very detailed bug report. As you say Decent Sampler is closed source, so the logical option seems to be to add `libnghttp2` as an input to all the packages people want to load the Decent Sampler plugin (in this case REAPER). There may be a more meta way of handling this, but I can't see it. The PR's are pretty trivial to make, so I suggest people put in a PR (to the program loading the plugin) rather than a bug report. Open to any contrary suggestions, but I can't see any better way.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 416938`
+Commit: `dd00587bfb2d2a85ebd93b873ec178bcc6e15b6f`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- freeswitch

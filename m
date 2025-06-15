@@ -1,15 +1,16 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dsf2flac: fix build, clean up & unstable-2021-07-31 -> unstable-2025-01-31
-Date: Sun, 15 Jun 2025 13:06:49 +0000
-Message-ID: <414926.c2973818071@nixpkgs.nixlore.dev>
-In-Reply-To: <414926@nixpkgs.nixlore.dev>
-References: <414926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ats2: fix build
+Date: Sun, 15 Jun 2025 13:47:53 +0000
+Message-ID: <414951.c2973876469@nixpkgs.nixlore.dev>
+In-Reply-To: <414951@nixpkgs.nixlore.dev>
+References: <414951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414926#issuecomment-2973818071
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414951#issuecomment-2973876469
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+Successfully created backport PR for `release-25.05`:
+- #416974

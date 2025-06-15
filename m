@@ -1,46 +1,20 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] valkey: apply patch for CVE-2025-27151
-Date: Sun, 15 Jun 2025 12:51:20 +0000
-Message-ID: <416955.patch.bb451ede5ba7@nixpkgs.nixlore.dev>
-In-Reply-To: <416955@nixpkgs.nixlore.dev>
-References: <416955@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.05] gtkdialog: 0.8.3 -> 0.8.5e
+Date: Sun, 15 Jun 2025 12:53:26 +0000
+Message-ID: <416956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416955/commits/bb451ede5ba705b84cad60637f30213d453c688f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416956
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5afcbf84dc903829648a3a350ac7f0cc2e67ca3b)
----
- pkgs/by-name/va/valkey/package.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+Bot-based backport to `release-25.05`, triggered by a label in #414676.
 
-diff --git a/pkgs/by-name/va/valkey/package.nix b/pkgs/by-name/va/valkey/package.nix
-index 5f19308433d7..8c7155504ee9 100644
---- a/pkgs/by-name/va/valkey/package.nix
-+++ b/pkgs/by-name/va/valkey/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
-+  fetchpatch2,
-   lua,
-   jemalloc,
-   pkg-config,
-@@ -32,7 +33,13 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-IzerctJUc478dJu2AH20s/A3psiAZWDjQG3USQWqpos=";
-   };
- 
--  patches = lib.optional useSystemJemalloc ./use_system_jemalloc.patch;
-+  patches = [
-+    (fetchpatch2 {
-+      name = "CVE-2025-27151.patch";
-+      url = "https://github.com/valkey-io/valkey/commit/73696bf6e2cf754acc3ec24eaf9ca6b879bfc5d7.patch?full_index=1";
-+      hash = "sha256-9yt2GXfC8piyLskkMkXouEX5ZQwZLtL+MN6n6HuC/V4=";
-+    })
-+  ] ++ lib.optional useSystemJemalloc ./use_system_jemalloc.patch;
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/416956
+base-commit: 817c68e8c9c2d8506c1f6df5fc58582ebcbdaf6f

@@ -1,21 +1,46 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/buildDotnetModule -- cannot get package to build
-Date: Sun, 15 Jun 2025 18:35:41 +0000
-Message-ID: <417016.c2974535046@nixpkgs.nixlore.dev>
-In-Reply-To: <417016@nixpkgs.nixlore.dev>
-References: <417016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python312Packages.fireworks-ai: 0.15.13 -> 0.17.16
+Date: Sun, 15 Jun 2025 18:39:28 +0000
+Message-ID: <416762.c2974544906@nixpkgs.nixlore.dev>
+In-Reply-To: <416762@nixpkgs.nixlore.dev>
+References: <416762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/417016#issuecomment-2974535046
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416762#issuecomment-2974544906
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Gastove the first problem is that `projectFile` should be a string path to the project file in the build environment.  That's why it's trying to write to /nix/store.
+## `nixpkgs-review` result
 
-However, if you fix that, `fetch-deps` still won't work in a flake where `nugetDeps` is in the store, so you need to manually specify the output path, like:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-```
-$(nix build --no-link --print-out-paths path:#go-north-server.fetch-deps) deps.json
-```
+Command: `nixpkgs-review pr 416762`
+Commit: `c476ecc1d790ccfc45ab361b37b669c618c7d1a1`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 20 packages built:
+
+- python312Packages.asyncstdlib-fw
+- python312Packages.asyncstdlib-fw.dist
+- python312Packages.betterproto-fw
+- python312Packages.betterproto-fw.dist
+- python312Packages.betterproto-rust-codec
+- python312Packages.betterproto-rust-codec.dist
+- python312Packages.fireworks-ai
+- python312Packages.fireworks-ai.dist
+- python312Packages.langchain-fireworks
+- python312Packages.langchain-fireworks.dist
+- python313Packages.asyncstdlib-fw
+- python313Packages.asyncstdlib-fw.dist
+- python313Packages.betterproto-fw
+- python313Packages.betterproto-fw.dist
+- python313Packages.betterproto-rust-codec
+- python313Packages.betterproto-rust-codec.dist
+- python313Packages.fireworks-ai
+- python313Packages.fireworks-ai.dist
+- python313Packages.langchain-fireworks
+- python313Packages.langchain-fireworks.dist

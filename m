@@ -1,15 +1,17 @@
-From: "anpin" <anpin@users.noreply.github.com>
+From: "lucperkins" <lucperkins@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/buildDotnetModule -- cannot get package to build
-Date: Sun, 15 Jun 2025 17:26:20 +0000
-Message-ID: <417016.c2974320608@nixpkgs.nixlore.dev>
-In-Reply-To: <417016@nixpkgs.nixlore.dev>
-References: <417016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] twiggy: 0.7.0 -> 0.8.0
+Date: Sun, 15 Jun 2025 17:29:11 +0000
+Message-ID: <416953.r2930088029@nixpkgs.nixlore.dev>
+In-Reply-To: <416953@nixpkgs.nixlore.dev>
+References: <416953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/417016#issuecomment-2974320608
-X-GitHub-Login: anpin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416953#pullrequestreview-2930088029
+X-GitHub-Login: lucperkins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-does your generated project has a nuget.config file?
+Approved.
+
+Reviewed-by: lucperkins <lucperkins@users.noreply.github.com>

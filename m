@@ -1,50 +1,149 @@
-From: "Emantor" <Emantor@users.noreply.github.com>
+From: "Rouven Czerwinski" <rouven@czerwinskis.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] barebox: undrop & update code
-Date: Sun, 15 Jun 2025 15:20:34 +0000
-Message-ID: <416994@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] barebox: undrop package
+Date: Sun, 15 Jun 2025 15:20:35 +0000
+Message-ID: <416994.patch.645e76c0aaaf@nixpkgs.nixlore.dev>
+In-Reply-To: <416994@nixpkgs.nixlore.dev>
+References: <416994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416994
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416994/commits/645e76c0aaafd4d6f967c30d39429110cded43e2
 X-GitHub-Login: Emantor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-- Undrop barebox
-- run nixpkgs-fmt
-- update to 2025.04.0
-- adjust towards U-Boot derivation
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+This reverts commit 0a94677daadaa0a712a5a001c4578d5a094e1e9c.
 ---
+ pkgs/misc/barebox/default.nix   | 105 ++++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix |   6 ++
+ 2 files changed, 111 insertions(+)
+ create mode 100644 pkgs/misc/barebox/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/416994
-base-commit: e9e65db33d91c19e4da7ee8670b913ce9c3f1493
+diff --git a/pkgs/misc/barebox/default.nix b/pkgs/misc/barebox/default.nix
+new file mode 100644
+index 000000000000..f6bb7caa15f1
+--- /dev/null
++++ b/pkgs/misc/barebox/default.nix
+@@ -0,0 +1,105 @@
++{
++  stdenv,
++  lib,
++  fetchurl,
++  bison,
++  dtc,
++  flex,
++  libusb1,
++  lzop,
++  openssl,
++  pkg-config,
++  buildPackages,
++}:
++
++let
++  buildBarebox =
++    {
++      filesToInstall,
++      installDir ? "$out",
++      defconfig,
++      extraMeta ? { },
++      ...
++    }@args:
++    stdenv.mkDerivation rec {
++      pname = "barebox-${defconfig}";
++
++      version = "2020.12.0";
++
++      src = fetchurl {
++        url = "https://www.barebox.org/download/barebox-${version}.tar.bz2";
++        sha256 = "06vsd95ihaa2nywpqy6k0c7xwk2pzws4yvbp328yd2pfiigachrv";
++      };
++
++      postPatch = ''
++        patchShebangs scripts
++      '';
++
++      nativeBuildInputs = [
++        bison
++        dtc
++        flex
++        openssl
++        libusb1
++        lzop
++        pkg-config
++      ];
++      depsBuildBuild = [ buildPackages.stdenv.cc ];
++
++      hardeningDisable = [ "all" ];
++
++      makeFlags = [
++        "DTC=dtc"
++        "CROSS_COMPILE=${stdenv.cc.targetPrefix}"
++      ];
++
++      configurePhase = ''
++        runHook preConfigure
++
++        make ${defconfig}
++
++        runHook postConfigure
++      '';
++
++      installPhase = ''
++        runHook preInstall
++
++        mkdir -p ${installDir}
++        cp ${lib.concatStringsSep " " filesToInstall} ${installDir}
++
++        runHook postInstall
++      '';
++
++      enableParallelBuilding = true;
++
++      dontStrip = true;
++
++      meta =
++        with lib;
++        {
++          homepage = "https://www.barebox.org";
++          description = "Swiss Army Knive for bare metal";
++          license = licenses.gpl2Only;
++          maintainers = with maintainers; [ emantor ];
++        }
++        // extraMeta;
++    }
++    // removeAttrs args [ "extraMeta" ];
++
++in
++{
++  inherit buildBarebox;
++
++  bareboxTools = buildBarebox {
++    defconfig = "hosttools_defconfig";
++    installDir = "$out/bin";
++    extraMeta.platforms = lib.platforms.linux;
++    filesToInstall = [
++      "scripts/bareboximd"
++      "scripts/imx/imx-usb-loader"
++      "scripts/omap4_usbboot"
++      "scripts/omap3-usb-loader"
++      "scripts/kwboot"
++    ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4bb26534613f..d9130b53a7e8 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8243,6 +8243,12 @@ with pkgs;
+     ubootWandboard
+     ;
+ 
++  # Upstream Barebox:
++  inherit (callPackage ../misc/barebox { })
++    buildBarebox
++    bareboxTools
++    ;
++
+   usbrelay = callPackage ../os-specific/linux/usbrelay { };
+   usbrelayd = callPackage ../os-specific/linux/usbrelay/daemon.nix { };
+ 

@@ -1,12 +1,12 @@
 From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] cosmic: geoclue2 fixes
-Date: Sun, 15 Jun 2025 10:44:27 +0000
-Message-ID: <415901.rc2147523907@nixpkgs.nixlore.dev>
+Date: Sun, 15 Jun 2025 10:53:54 +0000
+Message-ID: <415901.rc2147526796@nixpkgs.nixlore.dev>
 In-Reply-To: <415901.rc2146549542@nixpkgs.nixlore.dev>
 References: <415901@nixpkgs.nixlore.dev> <415901.rc2146549542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415901#discussion_r2147523907
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415901#discussion_r2147526796
 X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +    services.geoclue2.agentWhitelist = [ "geoclue-demo-agent" ];
 >      services.geoclue2.enableDemoAgent = false;
 
-Got it, will do.
+Addressed in the latest force push :)

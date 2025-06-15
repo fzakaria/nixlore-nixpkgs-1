@@ -1,49 +1,27 @@
-From: "aldenparker" <aldenparker@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cyberchef: Add binary and desktop item
-Date: Sun, 15 Jun 2025 01:56:03 +0000
-Message-ID: <416329.c2973425226@nixpkgs.nixlore.dev>
-In-Reply-To: <416329@nixpkgs.nixlore.dev>
-References: <416329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.wslink: init at 2.3.4
+Date: Sun, 15 Jun 2025 02:15:17 +0000
+Message-ID: <416458.rc2147402247@nixpkgs.nixlore.dev>
+In-Reply-To: <416458.patch.55d86ec3e920@nixpkgs.nixlore.dev>
+References: <416458@nixpkgs.nixlore.dev> <416458.patch.55d86ec3e920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416329#issuecomment-2973425226
-X-GitHub-Login: aldenparker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416458#discussion_r2147402247
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/wslink/default.nix b/pkgs/development/python-modules/wslink/default.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +  # add missing version string to dist-info
+> +  postPatch = ''
+> +    sed -i "/name *= */a\    version='${version}'," python/setup.py
+> +  '';
+> +
+> +  preConfigure = ''
+> +    cd python
+> +  '';
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 416329`
-
-Logs: https://github.com/aldenparker/nixpkgs-workflows/actions/runs/15658241973
-
----
-### `x86_64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- cyberchef
-
----
-### `aarch64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- cyberchef
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- cyberchef
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- cyberchef
+How about using `sourceRoot = "${src.name}/python"` ?

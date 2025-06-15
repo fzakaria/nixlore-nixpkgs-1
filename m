@@ -1,55 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.certbot-dns-inwx: 3.0.2 -> 3.0.3
-Date: Sun, 15 Jun 2025 20:50:02 +0000
-Message-ID: <417057.patch.aaa6f379af77@nixpkgs.nixlore.dev>
-In-Reply-To: <417057@nixpkgs.nixlore.dev>
-References: <417057@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] departure-mono: 1.422 -> 1.500
+Date: Sun, 15 Jun 2025 20:51:39 +0000
+Message-ID: <417058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417057/commits/aaa6f379af77baa169cb373b4af22c4441db8237
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417058
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/certbot-dns-inwx/default.nix          | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+Diff: https://github.com/rektdeckard/departure-mono/compare/v1.422...v1.500
 
-diff --git a/pkgs/development/python-modules/certbot-dns-inwx/default.nix b/pkgs/development/python-modules/certbot-dns-inwx/default.nix
-index b7627f60f3ce..f2feccfe7f7d 100644
---- a/pkgs/development/python-modules/certbot-dns-inwx/default.nix
-+++ b/pkgs/development/python-modules/certbot-dns-inwx/default.nix
-@@ -6,18 +6,19 @@
-   acme,
-   certbot,
-   inwx-domrobot,
-+  idna,
- }:
- 
- buildPythonPackage rec {
-   pname = "certbot-dns-inwx";
--  version = "3.0.2";
-+  version = "3.0.3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "oGGy990";
-     repo = "certbot-dns-inwx";
-     tag = "v${version}";
--    hash = "sha256-x4wDg36J9MvXXHBxUMCoHO3p6c3FKBBB879CpxG/1NA=";
-+    hash = "sha256-bI/CSTYy/W1AwbxnBxhMp/yFnp68G25mTkNUbdNsRZ4=";
-   };
- 
-   build-system = [ setuptools ];
-@@ -28,6 +29,10 @@ buildPythonPackage rec {
-     inwx-domrobot
-   ];
- 
-+  optional-dependencies = {
-+    idna = [ idna ];
-+  };
-+
-   # Doesn't have any tests
-   doCheck = false;
- 
+Changelog: https://github.com/rektdeckard/departure-mono/releases/tag/v1.500
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/417058
+base-commit: c67bae8cd24f6ff98fedabbd6cca51d3f5848a6d

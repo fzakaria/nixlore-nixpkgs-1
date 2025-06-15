@@ -1,24 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [25.05] valkey: apply patch for CVE-2025-27151
-Date: Sun, 15 Jun 2025 08:23:06 +0000
-Message-ID: <416794.rc2147489604@nixpkgs.nixlore.dev>
-In-Reply-To: <416794.patch.5afcbf84dc90@nixpkgs.nixlore.dev>
-References: <416794@nixpkgs.nixlore.dev> <416794.patch.5afcbf84dc90@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atop: 2.11.1 -> 2.12.0
+Date: Sun, 15 Jun 2025 08:23:35 +0000
+Message-ID: <416837.r2929041908@nixpkgs.nixlore.dev>
+In-Reply-To: <416837@nixpkgs.nixlore.dev>
+References: <416837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416794#discussion_r2147489604
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416837#pullrequestreview-2929041908
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/va/valkey/package.nix b/pkgs/by-name/va/valkey/package.nix
-> @@ -32,7 +33,13 @@ stdenv.mkDerivation (finalAttrs: {
->      hash = "sha256-IzerctJUc478dJu2AH20s/A3psiAZWDjQG3USQWqpos=";
->    };
->  
-> -  patches = lib.optional useSystemJemalloc ./use_system_jemalloc.patch;
-> +  patches = [
-> +    (fetchpatch2 {
+Approved.
 
-Using fetchpatch2 requires adding `?full_index=1` to the patch URL.
+Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>

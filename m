@@ -1,37 +1,33 @@
-From: "Savyasachee Jha" <genghizkhan91@hawkradius.com>
+From: "lukasngl" <lukasngl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] firefly-iii-data-importer: fix version-regex so that ryantm can update package properly
-Date: Sun, 15 Jun 2025 19:13:19 +0000
-Message-ID: <417036.patch.174b93bf6198@nixpkgs.nixlore.dev>
-In-Reply-To: <417036@nixpkgs.nixlore.dev>
-References: <417036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php.extensions.systemd: init at 0.1.2-unstable-2018-06-11
+Date: Sun, 15 Jun 2025 19:15:39 +0000
+Message-ID: <416733.rc2148797523@nixpkgs.nixlore.dev>
+In-Reply-To: <416733.rc2148317979@nixpkgs.nixlore.dev>
+References: <416733@nixpkgs.nixlore.dev> <416733.rc2148317979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417036/commits/174b93bf619894c4e02cdb1d33c4c02b088f0f49
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416733#discussion_r2148797523
+X-GitHub-Login: lukasngl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 800a6e09e1fcd9e0f2643add68060db9dbcdc95d)
----
- pkgs/by-name/fi/firefly-iii-data-importer/package.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/development/php-packages/systemd/default.nix b/pkgs/development/php-packages/systemd/default.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +  '';
+> +
+> +  meta = {
+> +    description = "PHP extension allowing native interaction with systemd and its journal";
+> +    homepage = "https://github.com/systemd/php-systemd";
+> +    license = lib.licenses.mit;
+> +    teams = [ lib.teams.php ];
+> +  };
 
-diff --git a/pkgs/by-name/fi/firefly-iii-data-importer/package.nix b/pkgs/by-name/fi/firefly-iii-data-importer/package.nix
-index e80858c75720..3f5dbe669942 100644
---- a/pkgs/by-name/fi/firefly-iii-data-importer/package.nix
-+++ b/pkgs/by-name/fi/firefly-iii-data-importer/package.nix
-@@ -66,7 +66,12 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-   passthru = {
-     phpPackage = php84;
-     tests = nixosTests.firefly-iii-data-importer;
--    updateScript = nix-update-script { extraArgs = [ "--version-regex='v([0-9]+\.[0-9]+\.[0-9]+)'" ]; };
-+    updateScript = nix-update-script {
-+      extraArgs = [
-+        "--version-regex"
-+        "v(\\d+\\.\\d+\\.\\d+)"
-+      ];
-+    };
-   };
- 
-   postInstall = ''
+yes, tested with the following script:
+```sh
+for PKG in php php81 php82 php83 php84; do
+  nix-shell -I "nixpkgs=." -p "$PKG.withExtensions (_: [$PKG.extensions.systemd])" --command 'echo "<?php sd_journal_send(\'MESSAGE=Hello world.\'); ?>" | php'
+done
+```
+An error like `Fatal error: Uncaught Error: Call to undefined function sd_journal_send() in Standard input code:1` would mean failure, but was not present.

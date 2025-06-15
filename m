@@ -1,412 +1,150 @@
 From: "Luke Granger-Brown" <git@lukegb.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] nixos/nipap: init
-Date: Sun, 15 Jun 2025 22:30:08 +0000
-Message-ID: <417076.patch.a013d9258c51@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] nixosTests.nipap: init nipap test
+Date: Sun, 15 Jun 2025 22:30:09 +0000
+Message-ID: <417076.patch.9f7948fbecd6@nixpkgs.nixlore.dev>
 In-Reply-To: <417076@nixpkgs.nixlore.dev>
 References: <417076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417076/commits/a013d9258c510d8660e64aaf1200946864959d6a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417076/commits/9f7948fbecd670768e1372773a301d21916c6bb0
 X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../manual/release-notes/rl-2511.section.md   |   2 +
- nixos/modules/module-list.nix                 |   1 +
- nixos/modules/services/web-apps/nipap.nix     | 331 ++++++++++++++++++
- .../flask-xml-rpc-re/default.nix              |   4 +-
- pkgs/servers/sql/postgresql/ext/ip4r.nix      |   1 -
- 5 files changed, 337 insertions(+), 2 deletions(-)
- create mode 100644 nixos/modules/services/web-apps/nipap.nix
+ nixos/tests/all-tests.nix             |  1 +
+ nixos/tests/web-apps/nipap.nix        | 69 +++++++++++++++++++++++++++
+ pkgs/by-name/ni/nipap-cli/package.nix |  3 ++
+ pkgs/by-name/ni/nipap-www/package.nix |  2 +
+ 4 files changed, 75 insertions(+)
+ create mode 100644 nixos/tests/web-apps/nipap.nix
 
-diff --git a/nixos/doc/manual/release-notes/rl-2511.section.md b/nixos/doc/manual/release-notes/rl-2511.section.md
-index 295d9ede7118..68cb1da77d91 100644
---- a/nixos/doc/manual/release-notes/rl-2511.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2511.section.md
-@@ -40,6 +40,8 @@
- 
- - [Szurubooru](https://github.com/rr-/szurubooru), an image board engine inspired by services such as Danbooru, dedicated for small and medium communities. Available as [services.szurubooru](#opt-services.szurubooru.enable).
- 
-+- The [Neat IP Address Planner](https://spritelink.github.io/NIPAP/) (NIPAP) can now be enabled through [services.nipap.enable](#opt-services.nipap.enable).
-+
- - [nix-store-veritysetup](https://github.com/nikstur/nix-store-veritysetup-generator), a systemd generator to unlock the Nix Store as a dm-verity protected block device. Available as [boot.initrd.nix-store-veritysetup](options.html#opt-boot.initrd.nix-store-veritysetup.enable).
- 
- - [SuiteNumérique Docs](https://github.com/suitenumerique/docs), a collaborative note taking, wiki and documentation web platform and alternative to Notion or Outline. Available as [services.lasuite-docs](#opt-services.lasuite-docs.enable).
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 036490c9589a..7e14a5e809b5 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -1617,6 +1617,7 @@
-   ./services/web-apps/nextjs-ollama-llm-ui.nix
-   ./services/web-apps/nexus.nix
-   ./services/web-apps/nifi.nix
-+  ./services/web-apps/nipap.nix
-   ./services/web-apps/node-red.nix
-   ./services/web-apps/nostr-rs-relay.nix
-   ./services/web-apps/ocis.nix
-diff --git a/nixos/modules/services/web-apps/nipap.nix b/nixos/modules/services/web-apps/nipap.nix
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 60d118cba38f..7ef46a25e9cb 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -938,6 +938,7 @@ in
+   nginx-unix-socket = runTest ./nginx-unix-socket.nix;
+   nginx-variants = import ./nginx-variants.nix { inherit pkgs runTest; };
+   nifi = runTestOn [ "x86_64-linux" ] ./web-apps/nifi.nix;
++  nipap = runTest ./web-apps/nipap.nix;
+   nitter = runTest ./nitter.nix;
+   nix-config = runTest ./nix-config.nix;
+   nix-ld = runTest ./nix-ld.nix;
+diff --git a/nixos/tests/web-apps/nipap.nix b/nixos/tests/web-apps/nipap.nix
 new file mode 100644
-index 000000000000..3a8e082ad037
+index 000000000000..bb6f77a1e9d1
 --- /dev/null
-+++ b/nixos/modules/services/web-apps/nipap.nix
-@@ -0,0 +1,331 @@
-+{
-+  config,
-+  lib,
-+  pkgs,
-+  ...
-+}:
++++ b/nixos/tests/web-apps/nipap.nix
+@@ -0,0 +1,69 @@
++{ pkgs, lib, ... }:
 +
 +let
-+  cfg = config.services.nipap;
-+  iniFmt = pkgs.formats.ini { };
-+
-+  configFile = iniFmt.generate "nipap.conf" cfg.settings;
-+
-+  defaultUser = "nipap";
-+  defaultAuthBackend = "local";
-+  dataDir = "/var/lib/nipap";
-+
-+  defaultServiceConfig = {
-+    WorkingDirectory = dataDir;
-+    User = cfg.user;
-+    Group = config.users.users."${cfg.user}".group;
-+    Restart = "on-failure";
-+    RestartSec = 30;
-+  };
-+
-+  escapedHost = host: if lib.hasInfix ":" host then "[${host}]" else host;
++  nipapRc = pkgs.writeText "nipaprc" ''
++    [global]
++    hostname = [::1]
++    port = 1337
++    username = nixostest
++    password = nIx0st3st
++    default_vrf_rt = -
++    default_list_vrf_rt = all
++  '';
 +in
 +{
-+  options.services.nipap = {
-+    enable = lib.mkEnableOption "global Neat IP Address Planner (NIPAP) configuration";
++  name = "lukegb";
++  meta.maintainers = [ lib.maintainers.lukegb ];
 +
-+    user = lib.mkOption {
-+      type = lib.types.str;
-+      description = "User to use for running NIPAP services.";
-+      default = defaultUser;
++  nodes.main =
++    { ... }:
++    {
++      services.nipap = {
++        enable = true;
++      };
++
++      environment.systemPackages = [
++        pkgs.nipap-cli
++      ];
 +    };
 +
-+    settings = lib.mkOption {
-+      description = ''
-+        Configuration options to set in /etc/nipap/nipap.conf.
-+      '';
++  testScript = ''
++    main.wait_for_unit("nipapd.service")
++    main.wait_for_unit("nipap-www.service")
 +
-+      default = { };
++    # Make sure the web UI is up.
++    main.wait_for_open_port(21337)
++    main.succeed("curl -fvvv -Ls http://localhost:21337/ | grep 'NIPAP'")
 +
-+      type = lib.types.submodule {
-+        freeformType = iniFmt.type;
++    # Check that none of the files we created in /var/lib/nipap are readable.
++    out = main.succeed("ls -l /var/lib/nipap")
++    bad_perms = False
++    for ln in out.split("\n"):
++        ln = ln.strip()
++        if not ln or ln.startswith('total '):
++            continue
++        if not ln.startswith('-rw------- '):
++            print(f"Bad file permissions: {ln}")
++            bad_perms = True
++    if bad_perms:
++        t.fail("One or more files were overly permissive.")
 +
-+        options = {
-+          nipapd = {
-+            listen = lib.mkOption {
-+              type = lib.types.str;
-+              default = "::1";
-+              description = "IP address to bind nipapd to.";
-+            };
-+            port = lib.mkOption {
-+              type = lib.types.port;
-+              default = 1337;
-+              description = "Port to bind nipapd to.";
-+            };
++    # Check we created a web-frontend user.
++    main.succeed("nipap-passwd list | grep nipap-www")
 +
-+            foreground = lib.mkOption {
-+              type = lib.types.bool;
-+              default = true;
-+              description = "Remain in foreground rather than forking to background.";
-+            };
-+            debug = lib.mkOption {
-+              type = lib.types.bool;
-+              default = false;
-+              description = "Enable debug logging.";
-+            };
++    # Create a test user
++    main.succeed("nipap-passwd add -u nixostest -p nIx0st3st -n 'NixOS Test User'")
 +
-+            db_host = lib.mkOption {
-+              type = lib.types.str;
-+              default = "";
-+              description = "PostgreSQL host to connect to. Empty means use UNIX socket.";
-+            };
-+            db_name = lib.mkOption {
-+              type = lib.types.str;
-+              default = cfg.user;
-+              defaultText = defaultUser;
-+              description = "Name of database to use on PostgreSQL server.";
-+            };
-+          };
++    # Try to log in with it on the web frontend
++    main.succeed("curl -fvvv -Ls -b \"\" -d username=nixostest -d password=nIx0st3st http://localhost:21337/auth/login | grep 'PrefixListController'")
 +
-+          auth = {
-+            default_backend = lib.mkOption {
-+              type = lib.types.str;
-+              default = defaultAuthBackend;
-+              description = "Name of auth backend to use by default.";
-+            };
-+            auth_cache_timeout = lib.mkOption {
-+              type = lib.types.int;
-+              default = 3600;
-+              description = "Seconds to store cached auth entries for.";
-+            };
-+          };
-+        };
-+      };
-+    };
-+
-+    authBackendSettings = lib.mkOption {
-+      description = ''
-+        auth.backends options to set in /etc/nipap/nipap.conf.
-+      '';
-+
-+      default = {
-+        "${defaultAuthBackend}" = {
-+          type = "SqliteAuth";
-+          db_path = "${dataDir}/local_auth.db";
-+        };
-+      };
-+
-+      type = lib.types.submodule {
-+        freeformType = iniFmt.type;
-+      };
-+    };
-+
-+    nipapd = {
-+      enable = lib.mkEnableOption "nipapd server";
-+      package = lib.mkPackageOption pkgs "nipap" { };
-+
-+      database.createLocally = lib.mkOption {
-+        type = lib.types.bool;
-+        default = true;
-+        description = "Create a nipap database automatically.";
-+      };
-+    };
-+
-+    nipap-www = {
-+      enable = lib.mkEnableOption "nipap-www server";
-+      package = lib.mkPackageOption pkgs "nipap-www" { };
-+
-+      xmlrpcURIFile = lib.mkOption {
-+        type = lib.types.nullOr lib.types.path;
-+        default = null;
-+        description = "Path to file containing XMLRPC URI for use by web UI - this is a secret, since it contains auth credentials. If null, it will be initialized assuming that the auth database is local.";
-+      };
-+
-+      workers = lib.mkOption {
-+        type = lib.types.int;
-+        default = 4;
-+        description = "Number of worker processes for Gunicorn to fork.";
-+      };
-+      umask = lib.mkOption {
-+        type = lib.types.str;
-+        default = "0";
-+        description = "umask for files written by Gunicorn, including UNIX socket.";
-+      };
-+
-+      unixSocket = lib.mkOption {
-+        type = lib.types.nullOr lib.types.str;
-+        default = null;
-+        description = "Path to UNIX socket to bind to.";
-+        example = "/run/nipap/nipap-www.sock";
-+      };
-+      host = lib.mkOption {
-+        type = lib.types.nullOr lib.types.str;
-+        default = "::";
-+        description = "Host to bind to.";
-+      };
-+      port = lib.mkOption {
-+        type = lib.types.nullOr lib.types.port;
-+        default = 21337;
-+        description = "Port to bind to.";
-+      };
-+    };
-+  };
-+
-+  config = lib.mkIf cfg.enable (
-+    lib.mkMerge [
-+      {
-+        systemd.tmpfiles.rules = [
-+          "d '${dataDir}' - ${cfg.user} ${config.users.users."${cfg.user}".group} - -"
-+        ];
-+
-+        environment.etc."nipap/nipap.conf" = {
-+          source = configFile;
-+        };
-+
-+        services.nipap.settings = lib.attrsets.mapAttrs' (name: value: {
-+          name = "auth.backends.${name}";
-+          inherit value;
-+        }) cfg.authBackendSettings;
-+
-+        services.nipap.nipapd.enable = lib.mkDefault true;
-+        services.nipap.nipap-www.enable = lib.mkDefault true;
-+
-+        environment.systemPackages = [
-+          cfg.nipapd.package
-+        ];
-+      }
-+      (lib.mkIf (cfg.user == defaultUser) {
-+        users.users."${defaultUser}" = {
-+          isSystemUser = true;
-+          group = defaultUser;
-+          home = dataDir;
-+        };
-+        users.groups."${defaultUser}" = { };
-+      })
-+      (lib.mkIf (cfg.nipapd.enable && cfg.nipapd.database.createLocally) {
-+        services.postgresql = {
-+          enable = true;
-+          extensions = ps: with ps; [ ip4r ];
-+          ensureUsers = [
-+            {
-+              name = cfg.user;
-+            }
-+          ];
-+          ensureDatabases = [ cfg.settings.nipapd.db_name ];
-+        };
-+
-+        systemd.services.postgresql.serviceConfig.ExecStartPost =
-+          let
-+            sqlFile = pkgs.writeText "nipapd-setup.sql" ''
-+              CREATE EXTENSION IF NOT EXISTS ip4r;
-+
-+              ALTER SCHEMA public OWNER TO "${cfg.user}";
-+              ALTER DATABASE "${cfg.settings.nipapd.db_name}" OWNER TO "${cfg.user}";
-+            '';
-+          in
-+          [
-+            ''
-+              ${lib.getExe' config.services.postgresql.finalPackage "psql"} -d "${cfg.settings.nipapd.db_name}" -f "${sqlFile}"
-+            ''
-+          ];
-+      })
-+      (lib.mkIf cfg.nipapd.enable {
-+        systemd.services.nipapd =
-+          let
-+            pkg = cfg.nipapd.package;
-+          in
-+          {
-+            description = "Neat IP Address Planner";
-+            after = [
-+              "network.target"
-+              "systemd-tmpfiles-setup.service"
-+            ] ++ lib.optional (cfg.settings.nipapd.db_host == "") "postgresql.service";
-+            requires = lib.optional (cfg.settings.nipapd.db_host == "") "postgresql.service";
-+            wantedBy = [ "multi-user.target" ];
-+            preStart = lib.optionalString (cfg.settings.auth.default_backend == defaultAuthBackend) ''
-+              # Create/upgrade local auth database
-+              umask 077
-+              ${pkg}/bin/nipap-passwd create-database >/dev/null 2>&1
-+              ${pkg}/bin/nipap-passwd upgrade-database >/dev/null 2>&1
-+            '';
-+            serviceConfig = defaultServiceConfig // {
-+              KillSignal = "SIGINT";
-+              ExecStart = ''
-+                ${pkg}/bin/nipapd \
-+                  --auto-install-db \
-+                  --auto-upgrade-db \
-+                  --foreground \
-+                  --no-pid-file
-+              '';
-+            };
-+          };
-+      })
-+      (lib.mkIf cfg.nipap-www.enable {
-+        assertions = [
-+          {
-+            assertion =
-+              cfg.nipap-www.xmlrpcURIFile == null -> cfg.settings.auth.default_backend == defaultAuthBackend;
-+            message = "If no XMLRPC URI secret file is specified, then the default auth backend must be in use to automatically generate credentials.";
-+          }
-+        ];
-+
-+        # Ensure that _something_ exists in the [www] group.
-+        services.nipap.settings.www = lib.mkDefault { };
-+
-+        systemd.services.nipap-www =
-+          let
-+            pkg = cfg.nipap-www.package;
-+          in
-+          {
-+            description = "Neat IP Address Planner web server";
-+            after = [
-+              "network.target"
-+              "systemd-tmpfiles-setup.service"
-+            ] ++ lib.optional cfg.nipapd.enable "nipapd.service";
-+            wantedBy = [ "multi-user.target" ];
-+            environment = {
-+              PYTHONPATH = pkg.pythonPath;
-+            };
-+            serviceConfig = defaultServiceConfig;
-+            script =
-+              let
-+                bind =
-+                  if cfg.nipap-www.unixSocket != null then
-+                    "unix:${cfg.nipap-www.unixSocket}"
-+                  else
-+                    "${escapedHost cfg.nipap-www.host}:${toString cfg.nipap-www.port}";
-+                generateXMLRPC = cfg.nipap-www.xmlrpcURIFile == null;
-+                xmlrpcURIFile = if generateXMLRPC then "${dataDir}/www_xmlrpc_uri" else cfg.nipap-www.xmlrpcURIFile;
-+              in
-+              ''
-+                test -f "${dataDir}/www_secret" || {
-+                  umask 0077
-+                  ${pkg.python}/bin/python -c "import secrets; print(secrets.token_hex())" > "${dataDir}/www_secret"
-+                }
-+                export FLASK_SECRET_KEY="$(cat "${dataDir}/www_secret")"
-+
-+                # Ensure that we have an XMLRPC URI.
-+                ${
-+                  if generateXMLRPC then
-+                    ''
-+                      test -f "${dataDir}/www_xmlrpc_uri" || {
-+                        umask 0077
-+                        www_password="$(${pkg.python}/bin/python -c "import secrets; print(secrets.token_hex())")"
-+                        ${cfg.nipapd.package}/bin/nipap-passwd add --username nipap-www --password "''${www_password}" --name "User account for the web UI" --trusted
-+
-+                        echo "http://nipap-www@${defaultAuthBackend}:''${www_password}@${escapedHost cfg.settings.nipapd.listen}:${toString cfg.settings.nipapd.port}" > "${xmlrpcURIFile}"
-+                      }
-+                    ''
-+                  else
-+                    ""
-+                }
-+                export FLASK_XMLRPC_URI="$(cat "${xmlrpcURIFile}")"
-+
-+                exec "${pkg.gunicorn}/bin/gunicorn" \
-+                  --preload --workers ${toString cfg.nipap-www.workers} \
-+                  --pythonpath "${pkg}/${pkg.python.sitePackages}" \
-+                  --bind ${bind} --umask ${cfg.nipap-www.umask} \
-+                  "nipapwww:create_app()"
-+              '';
-+          };
-+      })
-+    ]
-+  );
-+
-+  meta.maintainers = with lib.maintainers; [ lukegb ];
++    # Try to log in with it using the CLI
++    main.copy_from_host("${nipapRc}", "/root/.nipaprc")
++    main.succeed("chmod u=rw,go= /root/.nipaprc")
++    main.succeed("nipap address add prefix 192.0.2.0/24 type assignment description RFC1166")
++    main.succeed("nipap address add prefix 192.0.2.1/32 type host description 'test host'")
++    main.succeed("nipap address add prefix 2001:db8::/32 type reservation description RFC3849")
++    main.succeed("nipap address add prefix 2001:db8:f00f::/48 type assignment description 'eye pee vee six'")
++    main.succeed("nipap address add prefix 2001:db8:f00f:face:dead:beef:cafe:feed/128 type host description 'test host 2'")
++  '';
 +}
-diff --git a/pkgs/development/python-modules/flask-xml-rpc-re/default.nix b/pkgs/development/python-modules/flask-xml-rpc-re/default.nix
-index ed85b18fab09..fd018de05e11 100644
---- a/pkgs/development/python-modules/flask-xml-rpc-re/default.nix
-+++ b/pkgs/development/python-modules/flask-xml-rpc-re/default.nix
-@@ -30,8 +30,10 @@ buildPythonPackage rec {
-     nose2
+diff --git a/pkgs/by-name/ni/nipap-cli/package.nix b/pkgs/by-name/ni/nipap-cli/package.nix
+index 4568bfe13755..aeb9f33236bf 100644
+--- a/pkgs/by-name/ni/nipap-cli/package.nix
++++ b/pkgs/by-name/ni/nipap-cli/package.nix
+@@ -1,6 +1,7 @@
+ {
+   lib,
+   python312Packages,
++  nixosTests,
+ }:
+ 
+ let
+@@ -35,6 +36,8 @@ python3Packages.buildPythonApplication rec {
+     "nipap_cli.nipap_cli"
    ];
  
--  checkPhase = ''
-+  installCheckPhase = ''
-+    runHook preInstallCheck
-     nose2 -v
-+    runHook postInstallCheck
-   '';
- 
-   pythonImportsCheck = [ "flask_xmlrpcre" ];
-diff --git a/pkgs/servers/sql/postgresql/ext/ip4r.nix b/pkgs/servers/sql/postgresql/ext/ip4r.nix
-index 277ec10618a6..142ea551c03f 100644
---- a/pkgs/servers/sql/postgresql/ext/ip4r.nix
-+++ b/pkgs/servers/sql/postgresql/ext/ip4r.nix
-@@ -1,6 +1,5 @@
++  passthru.tests.nixos = nixosTests.nipap;
++
+   meta = {
+     description = "Neat IP Address Planner CLI";
+     longDescription = ''
+diff --git a/pkgs/by-name/ni/nipap-www/package.nix b/pkgs/by-name/ni/nipap-www/package.nix
+index 33355ce94a28..420c7a913da8 100644
+--- a/pkgs/by-name/ni/nipap-www/package.nix
++++ b/pkgs/by-name/ni/nipap-www/package.nix
+@@ -1,6 +1,7 @@
  {
-   fetchFromGitHub,
--  gitUpdater,
    lib,
-   postgresql,
-   postgresqlBuildExtension,
+   python3Packages,
++  nixosTests,
+ }:
+ 
+ python3Packages.buildPythonApplication rec {
+@@ -32,6 +33,7 @@ python3Packages.buildPythonApplication rec {
+   passthru = {
+     inherit (python3Packages) gunicorn python;
+     pythonPath = python3Packages.makePythonPath dependencies;
++    tests.nixos = nixosTests.nipap;
+   };
+ 
+   meta = {

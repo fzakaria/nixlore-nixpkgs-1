@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "BeatLink" <BeatLink@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ats2: fix build
-Date: Sun, 15 Jun 2025 13:47:53 +0000
-Message-ID: <414951.c2973876469@nixpkgs.nixlore.dev>
-In-Reply-To: <414951@nixpkgs.nixlore.dev>
-References: <414951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] trilium-next-{desktop,server}: 0.93.0 -> 0.95.0
+Date: Sun, 15 Jun 2025 13:49:07 +0000
+Message-ID: <415039.c2973878236@nixpkgs.nixlore.dev>
+In-Reply-To: <415039@nixpkgs.nixlore.dev>
+References: <415039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414951#issuecomment-2973876469
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415039#issuecomment-2973878236
+X-GitHub-Login: BeatLink
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #416974
+Thanks!

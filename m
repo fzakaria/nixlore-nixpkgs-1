@@ -1,27 +1,27 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.wslink: init at 2.3.4
-Date: Sun, 15 Jun 2025 02:15:17 +0000
-Message-ID: <416458.rc2147402247@nixpkgs.nixlore.dev>
-In-Reply-To: <416458.patch.55d86ec3e920@nixpkgs.nixlore.dev>
-References: <416458@nixpkgs.nixlore.dev> <416458.patch.55d86ec3e920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/README.md: require to specify the purpose of the patch
+Date: Sun, 15 Jun 2025 02:49:30 +0000
+Message-ID: <416157.rc2147406945@nixpkgs.nixlore.dev>
+In-Reply-To: <416157.rc2147013100@nixpkgs.nixlore.dev>
+References: <416157@nixpkgs.nixlore.dev> <416157.rc2147013100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416458#discussion_r2147402247
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416157#discussion_r2147406945
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/wslink/default.nix b/pkgs/development/python-modules/wslink/default.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +  # add missing version string to dist-info
-> +  postPatch = ''
-> +    sed -i "/name *= */a\    version='${version}'," python/setup.py
-> +  '';
-> +
-> +  preConfigure = ''
-> +    cd python
-> +  '';
+> diff --git a/pkgs/README.md b/pkgs/README.md
+> @@ -521,6 +521,9 @@ When using the `patches` parameter to `mkDerivation`, make sure the patch name c
+>  >
+>  > See [Versioning](#versioning) for details on package versioning.
+>  
+> +No matter which method you take to include the patch, you _must_ state the purpose of the patch clearly, either by adding a comment above it, or by setting the filename of the patch.
+> +A good explanation _should_ state what the fix addresses and, if not self-explanatory, how it resolves the issue. For example, "fix gcc14 build by adding missing includes".
 
-How about using `sourceRoot = "${src.name}/python"` ?
+Others look good.
+
+> add missing include, fix gcc14 build
+
+Don't think this is a good one, as most of our previous examples should be the opposite. So is the patch name.

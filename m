@@ -1,12 +1,12 @@
 From: "Bruno Rodrigues" <bruno@brodrigues.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/15] rPackages.gglinedensity: fixed build
-Date: Sun, 15 Jun 2025 01:26:42 +0000
-Message-ID: <416842.patch.08e2c2dfb747@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/15] rPackages.red: fixed build
+Date: Sun, 15 Jun 2025 01:26:43 +0000
+Message-ID: <416842.patch.f3d037c7dd88@nixpkgs.nixlore.dev>
 In-Reply-To: <416842@nixpkgs.nixlore.dev>
 References: <416842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416842/commits/08e2c2dfb7474f5188907dc42eed6d46558244a9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416842/commits/f3d037c7dd88f6f1c0c5759a937531c9709a6ec2
 X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,14 +17,14 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 81bc738ad010..401bf48e26d3 100644
+index 81bc738ad010..8f7b6b9cdebd 100644
 --- a/pkgs/development/r-modules/default.nix
 +++ b/pkgs/development/r-modules/default.nix
-@@ -967,6 +967,7 @@ let
-       cargo
-       rustc
-     ];
-+    gglinedensity = [ pkgs.cargo ];
-     trackViewer = [ pkgs.zlib.dev ];
-     themetagenomics = [ pkgs.zlib.dev ];
-     Rsymphony = [ pkgs.pkg-config ];
+@@ -1568,6 +1568,7 @@ let
+     "PCRA"
+     "PSCBS"
+     "iemisc"
++    "red"
+     "repmis"
+     "R_cache"
+     "R_filesets"

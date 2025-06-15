@@ -1,24 +1,17 @@
-From: "soywod" <soywod@users.noreply.github.com>
+From: "flexiondotorg" <flexiondotorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atf: fix cross build
-Date: Sun, 15 Jun 2025 07:25:00 +0000
-Message-ID: <414036.rc2147476745@nixpkgs.nixlore.dev>
-In-Reply-To: <414036.rc2147387646@nixpkgs.nixlore.dev>
-References: <414036@nixpkgs.nixlore.dev> <414036.rc2147387646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] linuxPackages.mwprocapture: 1.3.0.4390 -> 1.3.4418
+Date: Sun, 15 Jun 2025 08:05:11 +0000
+Message-ID: <413608.r2929036892@nixpkgs.nixlore.dev>
+In-Reply-To: <413608@nixpkgs.nixlore.dev>
+References: <413608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414036#discussion_r2147476745
-X-GitHub-Login: soywod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413608#pullrequestreview-2929036892
+X-GitHub-Login: flexiondotorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/at/atf/package.nix b/pkgs/by-name/at/atf/package.nix
-> @@ -47,6 +47,14 @@ stdenv.mkDerivation (finalAttrs: {
->      "CXXFLAGS=-std=c++14"
->    ];
->  
-> +  # Needed for cross compilation to avoid check errors
-> +  # https://github.com/NixOS/nixpkgs/issues/413910
-> +  configureFlags = lib.optionals (!lib.systems.equals stdenv.buildPlatform stdenv.hostPlatform) [
+Approved.
 
-Changes done.
+Reviewed-by: flexiondotorg <flexiondotorg@users.noreply.github.com>

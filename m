@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tauno-monitor: 0.1.27 -> 0.1.28
-Date: Sun, 15 Jun 2025 18:57:10 +0000
-Message-ID: <417033.patch.5f695ca3c6bc@nixpkgs.nixlore.dev>
-In-Reply-To: <417033@nixpkgs.nixlore.dev>
-References: <417033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php.extensions.systemd: init at 0.1.2-unstable-2018-06-11
+Date: Sun, 15 Jun 2025 18:58:23 +0000
+Message-ID: <416733.rc2148763092@nixpkgs.nixlore.dev>
+In-Reply-To: <416733.rc2148314896@nixpkgs.nixlore.dev>
+References: <416733@nixpkgs.nixlore.dev> <416733.rc2148314896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417033/commits/5f695ca3c6bc45d5471e79fbbf9fe9f88af9a592
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416733#discussion_r2148763092
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ta/tauno-monitor/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/php-packages/systemd/default.nix b/pkgs/development/php-packages/systemd/default.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +  systemd,
+> +  lib,
+> +}:
+> +
+> +buildPecl {
+> +
+> +  pname = "systemd";
+> +  version = "0.1.2-5-g22cf92a";
 
-diff --git a/pkgs/by-name/ta/tauno-monitor/package.nix b/pkgs/by-name/ta/tauno-monitor/package.nix
-index 28be4982bffa..f3dd3945357b 100644
---- a/pkgs/by-name/ta/tauno-monitor/package.nix
-+++ b/pkgs/by-name/ta/tauno-monitor/package.nix
-@@ -13,14 +13,14 @@
- }:
- python3Packages.buildPythonApplication rec {
-   pname = "tauno-monitor";
--  version = "0.1.27";
-+  version = "0.1.28";
-   pyproject = false;
- 
-   src = fetchFromGitHub {
-     owner = "taunoe";
-     repo = "tauno-monitor";
-     tag = "v${version}";
--    hash = "sha256-QxapBgKKXuZxMIvZ8Z91cYhjE2/qxe9fC/eEaPpJWFg=";
-+    hash = "sha256-DxWB69bkDAe35ci/e18Dji0EpZvbz7Y5y+32ZchV/m8=";
-   };
- 
-   nativeBuildInputs = [
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#versioning

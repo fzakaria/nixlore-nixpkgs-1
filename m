@@ -1,17 +1,17 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nghttp3: add meta.changelog, modernize
-Date: Sun, 08 Jun 2025 13:22:15 +0000
-Message-ID: <400618.r2908473654@nixpkgs.nixlore.dev>
-In-Reply-To: <400618@nixpkgs.nixlore.dev>
-References: <400618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] suwayomi-server: 1.1.1 -> 2.1.1867
+Date: Sun, 15 Jun 2025 22:23:21 +0000
+Message-ID: <400589.c2974722523@nixpkgs.nixlore.dev>
+In-Reply-To: <400589@nixpkgs.nixlore.dev>
+References: <400589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400618#pullrequestreview-2908473654
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400589#issuecomment-2974722523
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: Izorkin <Izorkin@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5577

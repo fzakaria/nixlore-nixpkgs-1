@@ -1,15 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.tencentcloud-sdk-python: 3.0.1398 -> 3.0.1399
-Date: Sun, 15 Jun 2025 03:04:02 +0000
-Message-ID: <416754.merged.1749956642@nixpkgs.nixlore.dev>
-In-Reply-To: <416754@nixpkgs.nixlore.dev>
-References: <416754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] winhelpcgi: drop
+Date: Sun, 15 Jun 2025 03:05:45 +0000
+Message-ID: <416646.merged.1749956745@nixpkgs.nixlore.dev>
+In-Reply-To: <416646@nixpkgs.nixlore.dev>
+References: <416646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416754
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416646
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9586a1d1488661e6cf39b84d17be1a8652645c59.
+Merged into master as 253cb8234982bbf7ebb8da6a7721b5f901facb4d.

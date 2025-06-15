@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lighthouse: 6.0.1 -> 7.0.1
-Date: Sun, 15 Jun 2025 07:13:22 +0000
-Message-ID: <402444.merged.1749971602@nixpkgs.nixlore.dev>
-In-Reply-To: <402444@nixpkgs.nixlore.dev>
-References: <402444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/sysmodule: init
+Date: Sun, 15 Jun 2025 17:20:20 +0000
+Message-ID: <402455.c2974308360@nixpkgs.nixlore.dev>
+In-Reply-To: <402455@nixpkgs.nixlore.dev>
+References: <402455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402444
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402455#issuecomment-2974308360
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d3938d8d560731f98e8ace5e3654214dc4164ad4.
+Closing in favour of #391329.

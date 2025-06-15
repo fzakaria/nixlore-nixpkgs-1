@@ -1,21 +1,27 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: replace pname with string literal
-Date: Sun, 15 Jun 2025 15:34:59 +0000
-Message-ID: <416998.c2974092709@nixpkgs.nixlore.dev>
-In-Reply-To: <416998@nixpkgs.nixlore.dev>
-References: <416998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php.extensions.systemd: init at 0.1.2-unstable-2018-06-11
+Date: Sun, 15 Jun 2025 15:36:52 +0000
+Message-ID: <416733.rc2148314240@nixpkgs.nixlore.dev>
+In-Reply-To: <416733.patch.7c701efdc221@nixpkgs.nixlore.dev>
+References: <416733@nixpkgs.nixlore.dev> <416733.patch.7c701efdc221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416998#issuecomment-2974092709
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416733#discussion_r2148314240
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/php-packages/systemd/default.nix b/pkgs/development/php-packages/systemd/default.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +  buildPecl,
+> +  fetchpatch,
+> +  systemd,
+> +  lib,
+> +}:
+> +
+> +buildPecl {
+> +
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 416998`
-
-Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/15664730502
+optional: useless blank line

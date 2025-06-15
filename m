@@ -1,76 +1,60 @@
 From: "Luke Granger-Brown" <git@lukegb.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] nipap-www: init at 0.32.7
-Date: Sun, 15 Jun 2025 22:30:06 +0000
-Message-ID: <417076.patch.9c9c3642f0c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] postgresqlPackages.ip4r: init at 2.4.2
+Date: Sun, 15 Jun 2025 22:30:07 +0000
+Message-ID: <417076.patch.5a0374e20e33@nixpkgs.nixlore.dev>
 In-Reply-To: <417076@nixpkgs.nixlore.dev>
 References: <417076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417076/commits/9c9c3642f0c96aa81319e620b7233d84ba9da746
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417076/commits/5a0374e20e3377e95725c15eb304fe073ba72349
 X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ni/nipap-www/package.nix | 51 +++++++++++++++++++++++++++
- 1 file changed, 51 insertions(+)
- create mode 100644 pkgs/by-name/ni/nipap-www/package.nix
+ pkgs/servers/sql/postgresql/ext/ip4r.nix | 35 ++++++++++++++++++++++++
+ 1 file changed, 35 insertions(+)
+ create mode 100644 pkgs/servers/sql/postgresql/ext/ip4r.nix
 
-diff --git a/pkgs/by-name/ni/nipap-www/package.nix b/pkgs/by-name/ni/nipap-www/package.nix
+diff --git a/pkgs/servers/sql/postgresql/ext/ip4r.nix b/pkgs/servers/sql/postgresql/ext/ip4r.nix
 new file mode 100644
-index 000000000000..33355ce94a28
+index 000000000000..277ec10618a6
 --- /dev/null
-+++ b/pkgs/by-name/ni/nipap-www/package.nix
-@@ -0,0 +1,51 @@
++++ b/pkgs/servers/sql/postgresql/ext/ip4r.nix
+@@ -0,0 +1,35 @@
 +{
++  fetchFromGitHub,
++  gitUpdater,
 +  lib,
-+  python3Packages,
++  postgresql,
++  postgresqlBuildExtension,
++  postgresqlTestExtension,
 +}:
 +
-+python3Packages.buildPythonApplication rec {
-+  pname = "nipap-www";
-+  inherit (python3Packages.nipap) version src;
-+  pyproject = true;
++postgresqlBuildExtension (finalAttrs: {
++  pname = "ip4r";
++  version = "2.4.2";
 +
-+  sourceRoot = "${src.name}/nipap-www";
++  src = fetchFromGitHub {
++    owner = "RhodiumToad";
++    repo = "ip4r";
++    tag = "${finalAttrs.version}";
++    hash = "sha256-3chAD4f4A6VlXVSI0kfC/ANcnFy4vBp4FZpT6QRAueQ=";
++  };
 +
-+  postPatch = ''
-+    # Load Flask config additionally from FLASK_ environment variables.
-+    # This makes providing secrets easier.
-+    sed -i nipapwww/__init__.py \
-+      -e '/^\s*app =/a\    app.config.from_prefixed_env()'
-+  '';
-+
-+  pythonRelaxDeps = true; # deps are tightly specified
-+
-+  build-system = with python3Packages; [
-+    setuptools
-+  ];
-+
-+  dependencies = with python3Packages; [
-+    flask
-+    nipap
-+    pynipap
-+  ];
-+
-+  passthru = {
-+    inherit (python3Packages) gunicorn python;
-+    pythonPath = python3Packages.makePythonPath dependencies;
++  passthru.tests = {
++    extension = postgresqlTestExtension {
++      inherit (finalAttrs) finalPackage;
++      sql = "CREATE EXTENSION ip4r;";
++    };
 +  };
 +
 +  meta = {
-+    description = "Neat IP Address Planner CLI, web UI";
-+    longDescription = ''
-+      NIPAP is the best open source IPAM in the known universe,
-+      challenging classical IP address management (IPAM) systems in many areas.
-+    '';
-+    homepage = "https://github.com/SpriteLink/NIPAP";
-+    changelog = "https://github.com/SpriteLink/NIPAP/releases/tag/v${version}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [
-+      lukegb
-+    ];
-+    platforms = lib.platforms.all;
++    description = "IPv4/v6 and IPv4/v6 range index type for PostgreSQL";
++    homepage = "https://github.com/RhodiumToad/ip4r";
++    license = lib.licenses.postgresql;
++    maintainers = with lib.maintainers; [ lukegb ];
++    inherit (postgresql.meta) platforms;
 +  };
-+}
++})

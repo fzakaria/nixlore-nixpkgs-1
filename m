@@ -1,15 +1,17 @@
-From: "wulpine" <wulpine@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_fluxcd_2.5.1_=E2=86=92_2.6.1?=
-Date: Sun, 15 Jun 2025 21:55:24 +0000
-Message-ID: <417024.c2974711200@nixpkgs.nixlore.dev>
-In-Reply-To: <417024@nixpkgs.nixlore.dev>
-References: <417024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vaultwarden.webvault: 2025.5.0.0 -> 2025.6.0.0
+Date: Sun, 15 Jun 2025 21:59:47 +0000
+Message-ID: <416835.r2930346219@nixpkgs.nixlore.dev>
+In-Reply-To: <416835@nixpkgs.nixlore.dev>
+References: <416835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/417024#issuecomment-2974711200
-X-GitHub-Login: wulpine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416835#pullrequestreview-2930346219
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Addressed in #412121.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

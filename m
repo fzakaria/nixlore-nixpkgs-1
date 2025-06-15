@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openblas: add x86_64-windows support
-Date: Sat, 14 Jun 2025 13:54:32 +0000
-Message-ID: <401827.merged.1749909272@nixpkgs.nixlore.dev>
-In-Reply-To: <401827@nixpkgs.nixlore.dev>
-References: <401827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux_xanmod, linux_xanmod_latest: add update script
+Date: Sun, 15 Jun 2025 09:16:14 +0000
+Message-ID: <401636.c2973610417@nixpkgs.nixlore.dev>
+In-Reply-To: <401636@nixpkgs.nixlore.dev>
+References: <401636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401827
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401636#issuecomment-2973610417
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3a96b1f278313f26ae1455a7fd16e286630d4940.
+Since https://github.com/NixOS/nixpkgs/pull/412568 has been merged, this can now be tested with:
+
+```shellSession
+nix-shell maintainers/scripts/update.nix --argstr package linux_xanmod
+```

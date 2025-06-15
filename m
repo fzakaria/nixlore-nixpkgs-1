@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ci/nixpkgs-vet: fix random errors
-Date: Sun, 15 Jun 2025 18:02:32 +0000
-Message-ID: <413239.c2974422195@nixpkgs.nixlore.dev>
-In-Reply-To: <413239@nixpkgs.nixlore.dev>
-References: <413239@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: gnat
+Date: Sun, 15 Jun 2025 19:04:18 +0000
+Message-ID: <413309.c2974606410@nixpkgs.nixlore.dev>
+In-Reply-To: <413309@nixpkgs.nixlore.dev>
+References: <413309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413239#issuecomment-2974422195
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/413309#issuecomment-2974606410
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here's the upstream Nix issue that causes this: https://github.com/NixOS/nix/issues/2706
+I looked at this but failed to move the issue forward.
+
+BTW, I'm not interested in Ada stuff; it's just meta copied from gcc.

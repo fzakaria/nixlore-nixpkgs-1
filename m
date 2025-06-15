@@ -1,55 +1,61 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] build(deps): bump cachix/install-nix-action from 31.3.0 to 31.4.0
-Date: Sun, 15 Jun 2025 10:44:00 +0000
-Message-ID: <416927.patch.969933a43b31@nixpkgs.nixlore.dev>
-In-Reply-To: <416927@nixpkgs.nixlore.dev>
-References: <416927@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] prisma-engines: add setup hook for configuring environment variables
+Date: Sun, 15 Jun 2025 10:44:04 +0000
+Message-ID: <416928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416927/commits/969933a43b31a4fc243dad41d3fc88d9f080f777
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416928
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bumps [cachix/install-nix-action](https://github.com/cachix/install-nix-action) from 31.3.0 to 31.4.0.
-- [Release notes](https://github.com/cachix/install-nix-action/releases)
-- [Changelog](https://github.com/cachix/install-nix-action/blob/master/RELEASE.md)
-- [Commits](https://github.com/cachix/install-nix-action/compare/31.3.0...17fe5fb4a23ad6cbbe47d6b3f359611ad276644c)
+The primary use case of this package is to use it in a devShell to allow
+Prisma to work on NixOS. This setup hook simplifies this, by setting the
+environment variables automatically.
+
+Sample devShell to test this:
+```nix
+{pkgs ? import (fetchTarball "https://github.com/Scrumplex/nixpkgs/archive/74ab7622e712457dc57a5ec21905bb0586ff751b.tar.gz") {}}:
+pkgs.mkShell {
+  packages = [pkgs.prisma-engines];
+
+  shellHook = ''
+    env | grep PRISMA
+  '';
+}
+```
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
 
 ---
-updated-dependencies:
-- dependency-name: cachix/install-nix-action
-  dependency-version: 31.4.0
-  dependency-type: direct:production
-  update-type: version-update:semver-minor
-...
 
-Signed-off-by: dependabot[bot] <support@github.com>
-(cherry picked from commit 3b2e355ae36eb92cea81612f604db79f1d9ebb14)
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
 ---
- .github/workflows/lint.yml | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/.github/workflows/lint.yml b/.github/workflows/lint.yml
-index 3b212a18e0e0..2c2401ecdfff 100644
---- a/.github/workflows/lint.yml
-+++ b/.github/workflows/lint.yml
-@@ -59,7 +59,7 @@ jobs:
-         with:
-           merged-as-untrusted: true
- 
--      - uses: cachix/install-nix-action@526118121621777ccd86f79b04685a9319637641 # v31
-+      - uses: cachix/install-nix-action@17fe5fb4a23ad6cbbe47d6b3f359611ad276644c # v31
-         with:
-           extra_nix_config: sandbox = true
- 
-@@ -82,7 +82,7 @@ jobs:
-           merged-as-untrusted: true
-           target-as-trusted: true
- 
--      - uses: cachix/install-nix-action@526118121621777ccd86f79b04685a9319637641 # v31
-+      - uses: cachix/install-nix-action@17fe5fb4a23ad6cbbe47d6b3f359611ad276644c # v31
-         with:
-           extra_nix_config: sandbox = true
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/416928
+base-commit: 9cfad6b389199a0111e1d5b951dd8ff551db46e1

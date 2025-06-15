@@ -1,27 +1,23 @@
-From: "lukasngl" <lukasngl@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php.extensions.systemd: init at 0.1.2-unstable-2018-06-11
-Date: Sun, 15 Jun 2025 18:47:21 +0000
-Message-ID: <416733.rc2148740871@nixpkgs.nixlore.dev>
-In-Reply-To: <416733.rc2148316946@nixpkgs.nixlore.dev>
-References: <416733@nixpkgs.nixlore.dev> <416733.rc2148316946@nixpkgs.nixlore.dev>
+Subject: Re: Towards better maintainer pings: Split up package sets into separate files
+Date: Sun, 15 Jun 2025 18:50:57 +0000
+Message-ID: <417010.c2974574753@nixpkgs.nixlore.dev>
+In-Reply-To: <417010@nixpkgs.nixlore.dev>
+References: <417010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416733#discussion_r2148740871
-X-GitHub-Login: lukasngl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/417010#issuecomment-2974574753
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/php-packages/systemd/default.nix b/pkgs/development/php-packages/systemd/default.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +
-> +  configureFlags = [ "--with-systemd=${systemd.dev}" ];
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +    install -D .libs/systemd.so $out/lib/php/extensions/systemd.so
-> +    runHook postInstall
-> +  '';
+> `kdePackages` is already one file per package, there's just a lot of supporting infrastructure.
 
-no, thanks for pointing out.
+Ah, ok. My script to investigate maintainer/file relationships returns ~40 maintainers for `pkgs/applications/kde/default.nix`. So any change to this file would, in theory, ping 40 maintainers. That's not happening because of the limit of 15. This happens because `pname`, `src` and `version` are "redefined" in that file.
+
+(that's how KDE made my list. Of course there are *many* more cases like that, not just `kdePackages` - and those are a different problem to solve than the case here.)
+
+> Anyway, it's probably fine to ping the KDE maintainers on any change to `pkgs/kde`.
+
+To clarify: I assume with KDE maintainers you mean the codeowners. Or are you saying it would actually be *good* to ping the 40 maintainers mentioned above?

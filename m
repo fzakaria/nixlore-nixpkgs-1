@@ -1,17 +1,29 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] workflow/labels: switch to a scheduled trigger
-Date: Sun, 15 Jun 2025 09:23:43 +0000
-Message-ID: <416808.c2973613682@nixpkgs.nixlore.dev>
-In-Reply-To: <416808@nixpkgs.nixlore.dev>
-References: <416808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] mailutils: 3.18 -> 3.19, clean up
+Date: Sun, 15 Jun 2025 09:24:04 +0000
+Message-ID: <416667.rc2147504092@nixpkgs.nixlore.dev>
+In-Reply-To: <416667.rc2146923796@nixpkgs.nixlore.dev>
+References: <416667@nixpkgs.nixlore.dev> <416667.rc2146923796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416808#issuecomment-2973613682
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416667#discussion_r2147504092
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> *Speaking of concurrency, this makes me wonder if we should use a non-cancelling concurrency group for the scheduled runs, so that if we ever did get a scenario where a run is still going when the next one is scheduled, the next one will wait in the queue while the first continues.
+> diff --git a/pkgs/by-name/ma/mailutils/package.nix b/pkgs/by-name/ma/mailutils/package.nix
+> @@ -108,23 +112,10 @@ stdenv.mkDerivation rec {
+> [...]
+> -    sed -i '/AT_TESTED/d' libmu_scm/tests/testsuite.at
+> -    # Provide libraries for mhn.
+> -    export LD_LIBRARY_PATH=$(pwd)/lib/.libs
+> -  '';
+>  
+> -  postCheck = ''
+> -    unset LD_LIBRARY_PATH
+> -  '';
 
-This.. makes a lot of sense, yes. I pushed a fixup that we can discuss. Does this roughly make sense?
+> Since these affect only the checkPhase I assumed that a passing test suite would be enough verification (tests are disabled completely on Darwin anyway).
+
+I asked because sometimes we have test failures that only appear on certain architectures, certain OSes, certain CPUs, etc.  It's worth at least checking the original commit to see if the commit message or PR mentions in what situations the workarounds were added, so we can avoid reintroducing a failure, and indeed this is one of those cases — [one of the workarounds was required for one person, but not another](https://github.com/NixOS/nixpkgs/pull/27595#issuecomment-317652963), so it needs evaluation to see if the underlying issue has been solved.

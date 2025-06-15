@@ -1,58 +1,141 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "Tom Hunze" <dev@thunze.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sumatools: drop
-Date: Sun, 15 Jun 2025 17:18:18 +0000
-Message-ID: <417017@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sumatools: drop
+Date: Sun, 15 Jun 2025 17:18:19 +0000
+Message-ID: <417017.patch.6f20f07dd704@nixpkgs.nixlore.dev>
+In-Reply-To: <417017@nixpkgs.nixlore.dev>
+References: <417017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417017
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417017/commits/6f20f07dd704c4a83e8c236e51c04e2f1a05d6db
 X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All derivations fail to build with GCC 14 and their repositories were archived upstream.[^1][^2][^3]
+All derivations fail to build with GCC 14 and their repositories were
+archived upstream [1]-[3].
 
-[^1]: https://git.metabarcoding.org/obitools/sumaclust
-[^2]: https://git.metabarcoding.org/obitools/sumalibs
-[^3]: https://git.metabarcoding.org/obitools/sumatra
-
-Currently staying consistent with https://github.com/NixOS/nixpkgs/pull/58534/commits/90b4796c607962bed2ffd8dbe003def02a8c0aa9 for the commit message, but I'm also happy to split the changes into multiple commits if that's desired.
-
-Tracking: https://github.com/NixOS/nixpkgs/issues/388196, https://github.com/NixOS/nixpkgs/pull/356812
-
-cc @bzizou
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+[1] https://git.metabarcoding.org/obitools/sumaclust
+[2] https://git.metabarcoding.org/obitools/sumalibs
+[3] https://git.metabarcoding.org/obitools/sumatra
 ---
+ .../science/biology/sumatools/default.nix     | 77 -------------------
+ pkgs/top-level/aliases.nix                    |  3 +
+ pkgs/top-level/all-packages.nix               |  6 --
+ 3 files changed, 3 insertions(+), 83 deletions(-)
+ delete mode 100644 pkgs/applications/science/biology/sumatools/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/417017
-base-commit: c21a866d0b19c5965a45ae04b2c93f26cd04dcde
+diff --git a/pkgs/applications/science/biology/sumatools/default.nix b/pkgs/applications/science/biology/sumatools/default.nix
+deleted file mode 100644
+index fc07cd661c56..000000000000
+--- a/pkgs/applications/science/biology/sumatools/default.nix
++++ /dev/null
+@@ -1,77 +0,0 @@
+-{
+-  lib,
+-  gccStdenv,
+-  fetchFromGitLab,
+-  zlib,
+-}:
+-
+-let
+-  stdenv = gccStdenv;
+-  meta = with lib; {
+-    description = "Fast and exact comparison and clustering of sequences";
+-    homepage = "https://metabarcoding.org/sumatra";
+-    maintainers = [ maintainers.bzizou ];
+-    platforms = platforms.unix;
+-  };
+-
+-in
+-rec {
+-
+-  # Suma library
+-  sumalibs = stdenv.mkDerivation rec {
+-    version = "1.0.34";
+-    pname = "sumalibs";
+-    src = fetchFromGitLab {
+-      domain = "git.metabarcoding.org";
+-      owner = "obitools";
+-      repo = pname;
+-      rev = "sumalib_v${version}";
+-      sha256 = "0hwkrxzfz7m5wdjvmrhkjg8kis378iaqr5n4nhdhkwwhn8x1jn5a";
+-    };
+-    makeFlags = [ "PREFIX=$(out)" ];
+-    inherit meta;
+-  };
+-
+-  # Sumatra
+-  sumatra = stdenv.mkDerivation rec {
+-    version = "1.0.34";
+-    pname = "sumatra";
+-    src = fetchFromGitLab {
+-      domain = "git.metabarcoding.org";
+-      owner = "obitools";
+-      repo = pname;
+-      rev = "${pname}_v${version}";
+-      sha256 = "1bbpbdkshdc3xffqnr1qfy8qk64ldsmdc3s8mrcrlx132rgbi5f6";
+-    };
+-    buildInputs = [
+-      sumalibs
+-      zlib
+-    ];
+-    makeFlags = [
+-      "LIBSUMA=${sumalibs}/lib/libsuma.a"
+-      "LIBSUMAPATH=-L${sumalibs}"
+-      "PREFIX=$(out)"
+-    ];
+-    inherit meta;
+-  };
+-
+-  # Sumaclust
+-  sumaclust = stdenv.mkDerivation rec {
+-    version = "1.0.34";
+-    pname = "sumaclust";
+-    src = fetchFromGitLab {
+-      domain = "git.metabarcoding.org";
+-      owner = "obitools";
+-      repo = pname;
+-      rev = "${pname}_v${version}";
+-      sha256 = "0x8yi3k3jxhmv2krp4rcjlj2f9zg0qrk7gx4kpclf9c3yxgsgrds";
+-    };
+-    buildInputs = [ sumalibs ];
+-    makeFlags = [
+-      "LIBSUMA=${sumalibs}/lib/libsuma.a"
+-      "LIBSUMAPATH=-L${sumalibs}"
+-      "PREFIX=$(out)"
+-    ];
+-    inherit meta;
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 3f0235e09a09..783637970235 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1847,6 +1847,9 @@ mapAliases {
+   suidChroot = throw "'suidChroot' has been dropped as it was unmaintained, failed to build and had questionable security considerations"; # Added 2025-05-17
+   suitesparse_4_2 = throw "'suitesparse_4_2' has been removed as it was unmaintained upstream"; # Added 2025-05-17
+   suitesparse_4_4 = throw "'suitesparse_4_4' has been removed as it was unmaintained upstream"; # Added 2025-05-17
++  sumaclust = throw "'sumaclust' has been removed as it was archived upstream and broken with GCC 14"; # Added 2025-06-14
++  sumalibs = throw "'sumalibs' has been removed as it was archived upstream and broken with GCC 14"; # Added 2025-06-14
++  sumatra = throw "'sumatra' has been removed as it was archived upstream and broken with GCC 14"; # Added 2025-06-14
+   sumneko-lua-language-server = lua-language-server; # Added 2023-02-07
+   sumokoin = throw "sumokoin has been removed as it was abandoned upstream"; # Added 2024-11-23
+   supertag = throw "supertag has been removed as it was abandoned upstream and fails to build"; # Added 2025-04-20
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a7e155283026..7ad31ce75ac1 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15539,12 +15539,6 @@ with pkgs;
+ 
+   samtools = callPackage ../applications/science/biology/samtools { };
+ 
+-  inherit (callPackages ../applications/science/biology/sumatools { })
+-    sumalibs
+-    sumaclust
+-    sumatra
+-    ;
+-
+   trimmomatic = callPackage ../applications/science/biology/trimmomatic {
+     jdk = pkgs.jdk21_headless;
+     # Reduce closure size

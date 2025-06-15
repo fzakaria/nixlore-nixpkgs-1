@@ -1,20 +1,16 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] [25.05] valkey: apply patch for CVE-2025-27151
-Date: Sun, 15 Jun 2025 12:58:17 +0000
-Message-ID: <416957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [25.05] valkey: apply patch for CVE-2025-27151
+Date: Sun, 15 Jun 2025 12:58:18 +0000
+Message-ID: <416794.c2973805670@nixpkgs.nixlore.dev>
+In-Reply-To: <416794@nixpkgs.nixlore.dev>
+References: <416794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416957
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416794#issuecomment-2973805670
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #416794.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/416957
-base-commit: c64c24ce7d6766b863987c1d516e039c8cadd460
+Successfully created backport PR for `release-24.11`:
+- #416957

@@ -1,15 +1,59 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] s7: fix build
-Date: Sun, 15 Jun 2025 09:14:08 +0000
-Message-ID: <416797.merged.1749978848@nixpkgs.nixlore.dev>
-In-Reply-To: <416797@nixpkgs.nixlore.dev>
-References: <416797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] flint: 3.2.1 -> 3.3.1
+Date: Sun, 15 Jun 2025 09:16:41 +0000
+Message-ID: <416789.c2973610614@nixpkgs.nixlore.dev>
+In-Reply-To: <416789@nixpkgs.nixlore.dev>
+References: <416789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416797
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416789#issuecomment-2973610614
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c727190837be6aa306fe0cdf28ab6b6054c0207f.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 416789`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 34 packages built:
+
+- cantor (libsForQt5.cantor, plasma5Packages.cantor)
+- flint (flint3)
+- framac
+- haskellPackages.symengine-hs
+- haskellPackages.symengine-hs.doc
+- ikos
+- jasmin-compiler
+- jasmin-compiler.bin
+- jasmin-compiler.lib
+- labplot
+- mopsa (mopsa.bin)
+- msolve
+- normaliz
+- normaliz.dev
+- normaliz.lib
+- polymake
+- pplite
+- python312Packages.firedrake
+- python312Packages.firedrake-fiat
+- python312Packages.firedrake-fiat.dist
+- python312Packages.firedrake.dist
+- python312Packages.symengine
+- python312Packages.symengine.dist
+- python313Packages.firedrake
+- python313Packages.firedrake-fiat
+- python313Packages.firedrake-fiat.dist
+- python313Packages.firedrake.dist
+- python313Packages.symengine
+- python313Packages.symengine.dist
+- s7
+- sage
+- sageWithDoc
+- singular
+- symengine

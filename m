@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.langchain-google-genai: init at 2.1.5
-Date: Sun, 15 Jun 2025 17:00:24 +0000
-Message-ID: <416029.r2930022073@nixpkgs.nixlore.dev>
-In-Reply-To: <416029@nixpkgs.nixlore.dev>
-References: <416029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pan-bindings: update to version 1.1.1
+Date: Sun, 15 Jun 2025 17:15:38 +0000
+Message-ID: <416052.c2974298513@nixpkgs.nixlore.dev>
+In-Reply-To: <416052@nixpkgs.nixlore.dev>
+References: <416052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416029#pullrequestreview-2930022073
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416052#issuecomment-2974298513
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-First commit should say `maintainers: add eu90h`.
+@dwt I'm heading to https://www.scion.org/events/scion-hackathon-2025 soon anyway, so I'll ask about it, we'll get this merged soon.

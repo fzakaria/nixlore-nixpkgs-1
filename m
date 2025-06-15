@@ -1,27 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php.extensions.systemd: init at 0.1.2-unstable-2018-06-11
-Date: Sun, 15 Jun 2025 19:17:40 +0000
-Message-ID: <416733.rc2148800158@nixpkgs.nixlore.dev>
-In-Reply-To: <416733.rc2148317979@nixpkgs.nixlore.dev>
-References: <416733@nixpkgs.nixlore.dev> <416733.rc2148317979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/sourcehut,sourcehut.*,nixosTests.sourcehut: drop
+Date: Sun, 15 Jun 2025 19:17:45 +0000
+Message-ID: <417025.r2930308475@nixpkgs.nixlore.dev>
+In-Reply-To: <417025@nixpkgs.nixlore.dev>
+References: <417025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416733#discussion_r2148800158
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417025#pullrequestreview-2930308475
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/php-packages/systemd/default.nix b/pkgs/development/php-packages/systemd/default.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +  '';
-> +
-> +  meta = {
-> +    description = "PHP extension allowing native interaction with systemd and its journal";
-> +    homepage = "https://github.com/systemd/php-systemd";
-> +    license = lib.licenses.mit;
-> +    teams = [ lib.teams.php ];
-> +  };
+Approved.
 
-It would be nice to have such a test in the derivation directly.
+Reviewed-by: marcin-serwin <marcin-serwin@users.noreply.github.com>

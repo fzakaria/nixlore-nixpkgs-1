@@ -1,50 +1,4490 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "emilylange" <git@emilylange.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/sourcehut,sourcehut.*,nixosTests.sourcehut: drop
-Date: Sun, 15 Jun 2025 18:07:17 +0000
-Message-ID: <417025@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/sourcehut,sourcehut.*,nixosTests.sourcehut: drop
+Date: Sun, 15 Jun 2025 18:07:18 +0000
+Message-ID: <417025.patch.3a0327705878@nixpkgs.nixlore.dev>
+In-Reply-To: <417025@nixpkgs.nixlore.dev>
+References: <417025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417025
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417025/commits/3a0327705878ca4c2ee39655da2d98e4e9287805
 X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sourcehut went a year with no update in nixpkgs, the packages did not build for months, the module has issues at runtime, one of the maintainers stopped using NixOS entirely and the other two don't respond to issues.
+Sourcehut went a year with no update in nixpkgs, the packages did not
+build for months, the module has issues at runtime, one of the
+maintainers stopped using NixOS entirely and the other two don't respond
+to issues.
 
-Upstream has since also deprecated the Arch Linux and Debian repositories to install Sourcehut. The only official way that remains is Alpine Linux on x86_64-linux.
-
-Also see the conversation in https://github.com/NixOS/nixpkgs/pull/404203#issuecomment-2914337329.
-
-Closes #411553
-Closes #317865
-Closes #177423
-Closes #164440
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [x] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+Upstream has since also deprecated the Arch Linux and Debian
+repositories to install Sourcehut. The only official way that remains is
+Alpine Linux on x86_64-linux.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/417025
-base-commit: dcc4da22e1bf5ed04220e7c5ddaa80abc0dee646
+ nixos/doc/manual/redirects.json               |   19 +-
+ .../manual/release-notes/rl-2511.section.md   |    2 +
+ nixos/modules/module-list.nix                 |    1 -
+ nixos/modules/rename.nix                      |    3 +
+ .../services/misc/sourcehut/default.md        |   93 -
+ .../services/misc/sourcehut/default.nix       | 1568 -----------------
+ .../services/misc/sourcehut/service.nix       |  499 ------
+ nixos/tests/all-tests.nix                     |    1 -
+ nixos/tests/sourcehut/builds.nix              |   66 -
+ nixos/tests/sourcehut/default.nix             |    6 -
+ nixos/tests/sourcehut/git.nix                 |  109 --
+ nixos/tests/sourcehut/nodes/common.nix        |  117 --
+ .../version-management/sourcehut/builds.nix   |  111 --
+ .../version-management/sourcehut/core.nix     |  104 --
+ .../version-management/sourcehut/default.nix  |   56 -
+ .../sourcehut/fix-gqlgen-trimpath.nix         |   35 -
+ .../version-management/sourcehut/git.nix      |  153 --
+ .../version-management/sourcehut/hg.nix       |  117 --
+ .../version-management/sourcehut/hub.nix      |   90 -
+ .../version-management/sourcehut/lists.nix    |   92 -
+ .../version-management/sourcehut/man.nix      |   85 -
+ .../version-management/sourcehut/meta.nix     |   99 --
+ .../version-management/sourcehut/pages.nix    |   51 -
+ .../version-management/sourcehut/paste.nix    |   86 -
+ .../core-go-update/builds/patch-deps.patch    |   25 -
+ .../core-go-update/git/patch-deps.patch       |   26 -
+ .../core-go-update/hg/patch-deps.patch        |   25 -
+ .../core-go-update/hub/patch-deps.patch       |   25 -
+ .../core-go-update/lists/patch-deps.patch     |   26 -
+ .../core-go-update/man/patch-deps.patch       |   25 -
+ .../core-go-update/meta/patch-deps.patch      |   26 -
+ .../core-go-update/pages/patch-deps.patch     |   25 -
+ .../core-go-update/paste/patch-deps.patch     |   25 -
+ .../core-go-update/todo/patch-deps.patch      |   25 -
+ ...ocket-support-in-RedisQueueCollector.patch |   43 -
+ .../version-management/sourcehut/scm.nix      |   49 -
+ .../version-management/sourcehut/todo.nix     |   90 -
+ .../version-management/sourcehut/update.sh    |   95 -
+ .../by-name/sr/srht-gen-oauth-tok/package.nix |    2 -
+ pkgs/top-level/aliases.nix                    |    1 +
+ pkgs/top-level/all-packages.nix               |    2 -
+ 41 files changed, 13 insertions(+), 4085 deletions(-)
+ delete mode 100644 nixos/modules/services/misc/sourcehut/default.md
+ delete mode 100644 nixos/modules/services/misc/sourcehut/default.nix
+ delete mode 100644 nixos/modules/services/misc/sourcehut/service.nix
+ delete mode 100644 nixos/tests/sourcehut/builds.nix
+ delete mode 100644 nixos/tests/sourcehut/default.nix
+ delete mode 100644 nixos/tests/sourcehut/git.nix
+ delete mode 100644 nixos/tests/sourcehut/nodes/common.nix
+ delete mode 100644 pkgs/applications/version-management/sourcehut/builds.nix
+ delete mode 100644 pkgs/applications/version-management/sourcehut/core.nix
+ delete mode 100644 pkgs/applications/version-management/sourcehut/default.nix
+ delete mode 100644 pkgs/applications/version-management/sourcehut/fix-gqlgen-trimpath.nix
+ delete mode 100644 pkgs/applications/version-management/sourcehut/git.nix
+ delete mode 100644 pkgs/applications/version-management/sourcehut/hg.nix
+ delete mode 100644 pkgs/applications/version-management/sourcehut/hub.nix
+ delete mode 100644 pkgs/applications/version-management/sourcehut/lists.nix
+ delete mode 100644 pkgs/applications/version-management/sourcehut/man.nix
+ delete mode 100644 pkgs/applications/version-management/sourcehut/meta.nix
+ delete mode 100644 pkgs/applications/version-management/sourcehut/pages.nix
+ delete mode 100644 pkgs/applications/version-management/sourcehut/paste.nix
+ delete mode 100644 pkgs/applications/version-management/sourcehut/patches/core-go-update/builds/patch-deps.patch
+ delete mode 100644 pkgs/applications/version-management/sourcehut/patches/core-go-update/git/patch-deps.patch
+ delete mode 100644 pkgs/applications/version-management/sourcehut/patches/core-go-update/hg/patch-deps.patch
+ delete mode 100644 pkgs/applications/version-management/sourcehut/patches/core-go-update/hub/patch-deps.patch
+ delete mode 100644 pkgs/applications/version-management/sourcehut/patches/core-go-update/lists/patch-deps.patch
+ delete mode 100644 pkgs/applications/version-management/sourcehut/patches/core-go-update/man/patch-deps.patch
+ delete mode 100644 pkgs/applications/version-management/sourcehut/patches/core-go-update/meta/patch-deps.patch
+ delete mode 100644 pkgs/applications/version-management/sourcehut/patches/core-go-update/pages/patch-deps.patch
+ delete mode 100644 pkgs/applications/version-management/sourcehut/patches/core-go-update/paste/patch-deps.patch
+ delete mode 100644 pkgs/applications/version-management/sourcehut/patches/core-go-update/todo/patch-deps.patch
+ delete mode 100644 pkgs/applications/version-management/sourcehut/patches/redis-socket/core/0001-Fix-Unix-socket-support-in-RedisQueueCollector.patch
+ delete mode 100644 pkgs/applications/version-management/sourcehut/scm.nix
+ delete mode 100644 pkgs/applications/version-management/sourcehut/todo.nix
+ delete mode 100755 pkgs/applications/version-management/sourcehut/update.sh
+
+diff --git a/nixos/doc/manual/redirects.json b/nixos/doc/manual/redirects.json
+index 3cabffb61df8..922d806b4e16 100644
+--- a/nixos/doc/manual/redirects.json
++++ b/nixos/doc/manual/redirects.json
+@@ -1085,18 +1085,6 @@
+   "module-services-taskserver-manual-ca-management": [
+     "index.html#module-services-taskserver-manual-ca-management"
+   ],
+-  "module-services-sourcehut": [
+-    "index.html#module-services-sourcehut"
+-  ],
+-  "module-services-sourcehut-basic-usage": [
+-    "index.html#module-services-sourcehut-basic-usage"
+-  ],
+-  "module-services-sourcehut-configuration": [
+-    "index.html#module-services-sourcehut-configuration"
+-  ],
+-  "module-services-sourcehut-httpd": [
+-    "index.html#module-services-sourcehut-httpd"
+-  ],
+   "module-services-gitlab": [
+     "index.html#module-services-gitlab"
+   ],
+@@ -2049,6 +2037,13 @@
+   "sec-release-25.11-incompatibilities": [
+     "release-notes.html#sec-release-25.11-incompatibilities"
+   ],
++  "sec-release-25.11-incompatibilities-sourcehut-removed": [
++    "release-notes.html#sec-release-25.11-incompatibilities-sourcehut-removed",
++    "index.html#module-services-sourcehut",
++    "index.html#module-services-sourcehut-basic-usage",
++    "index.html#module-services-sourcehut-configuration",
++    "index.html#module-services-sourcehut-httpd"
++  ],
+   "sec-release-25.11-notable-changes": [
+     "release-notes.html#sec-release-25.11-notable-changes"
+   ],
+diff --git a/nixos/doc/manual/release-notes/rl-2511.section.md b/nixos/doc/manual/release-notes/rl-2511.section.md
+index 1d3c230e682d..936b7b6db516 100644
+--- a/nixos/doc/manual/release-notes/rl-2511.section.md
++++ b/nixos/doc/manual/release-notes/rl-2511.section.md
+@@ -62,6 +62,8 @@
+ 
+ - The Pocket ID module ([`services.pocket-id`][#opt-services.pocket-id.enable]) and package (`pocket-id`) has been updated to 1.0.0. Some environment variables have been changed or removed, see the [migration guide](https://pocket-id.org/docs/setup/migrate-to-v1/).
+ 
++- []{#sec-release-25.11-incompatibilities-sourcehut-removed} The `services.sourcehut` module and corresponding `sourcehut` packages were removed due to being broken and unmaintained.
++
+ - The `yeahwm` package and `services.xserver.windowManager.yeahwm` module were removed due to the package being broken and unmaintained upstream.
+ 
+ - The `services.postgresql` module now sets up a systemd unit `postgresql.target`. Depending on `postgresql.target` guarantees that postgres is in read-write mode and initial/ensure scripts were executed. Depending on `postgresql.service` only guarantees a read-only connection.
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 9e22b7f5f32b..0969cca32efe 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -915,7 +915,6 @@
+   ./services/misc/sickbeard.nix
+   ./services/misc/snapper.nix
+   ./services/misc/soft-serve.nix
+-  ./services/misc/sourcehut
+   ./services/misc/spice-autorandr.nix
+   ./services/misc/spice-vdagentd.nix
+   ./services/misc/spice-webdavd.nix
+diff --git a/nixos/modules/rename.nix b/nixos/modules/rename.nix
+index 965510d4a526..4956940c8349 100644
+--- a/nixos/modules/rename.nix
++++ b/nixos/modules/rename.nix
+@@ -236,6 +236,9 @@ in
+       the program being unmaintained. The options `programs.msmtp.*` can be
+       used instead.
+     '')
++    (mkRemovedOptionModule [ "services" "sourcehut" ] ''
++      The sourcehut packages and the corresponding module have been removed due to being broken and unmaintained.
++    '')
+     (mkRemovedOptionModule [ "services" "tvheadend" ]
+       "The tvheadend package and the corresponding module have been removed as nobody was willing to maintain them and they were stuck on an unmaintained version that required FFmpeg 4; please see https://github.com/NixOS/nixpkgs/pull/332259 if you are interested in maintaining a newer version."
+     )
+diff --git a/nixos/modules/services/misc/sourcehut/default.md b/nixos/modules/services/misc/sourcehut/default.md
+deleted file mode 100644
+index f965c395038a..000000000000
+--- a/nixos/modules/services/misc/sourcehut/default.md
++++ /dev/null
+@@ -1,93 +0,0 @@
+-# Sourcehut {#module-services-sourcehut}
+-
+-[Sourcehut](https://sr.ht.com/) is an open-source,
+-self-hostable software development platform. The server setup can be automated using
+-[services.sourcehut](#opt-services.sourcehut.enable).
+-
+-## Basic usage {#module-services-sourcehut-basic-usage}
+-
+-Sourcehut is a Python and Go based set of applications.
+-This NixOS module also provides basic configuration integrating Sourcehut into locally running
+-`services.nginx`, `services.redis.servers.sourcehut`, `services.postfix`
+-and `services.postgresql` services.
+-
+-A very basic configuration may look like this:
+-```nix
+-{ pkgs, ... }:
+-let
+-  fqdn =
+-    let
+-      join = hostName: domain: hostName + optionalString (domain != null) ".${domain}";
+-    in join config.networking.hostName config.networking.domain;
+-in {
+-
+-  networking = {
+-    hostName = "srht";
+-    domain = "tld";
+-    firewall.allowedTCPPorts = [ 22 80 443 ];
+-  };
+-
+-  services.sourcehut = {
+-    enable = true;
+-    git.enable = true;
+-    man.enable = true;
+-    meta.enable = true;
+-    nginx.enable = true;
+-    postfix.enable = true;
+-    postgresql.enable = true;
+-    redis.enable = true;
+-    settings = {
+-        "sr.ht" = {
+-          environment = "production";
+-          global-domain = fqdn;
+-          origin = "https://${fqdn}";
+-          # Produce keys with srht-keygen from sourcehut.coresrht.
+-          network-key = "/run/keys/path/to/network-key";
+-          service-key = "/run/keys/path/to/service-key";
+-        };
+-        webhooks.private-key= "/run/keys/path/to/webhook-key";
+-    };
+-  };
+-
+-  security.acme.certs."${fqdn}".extraDomainNames = [
+-    "meta.${fqdn}"
+-    "man.${fqdn}"
+-    "git.${fqdn}"
+-  ];
+-
+-  services.nginx = {
+-    enable = true;
+-    # only recommendedProxySettings are strictly required, but the rest make sense as well.
+-    recommendedTlsSettings = true;
+-    recommendedOptimisation = true;
+-    recommendedGzipSettings = true;
+-    recommendedProxySettings = true;
+-
+-    # Settings to setup what certificates are used for which endpoint.
+-    virtualHosts = {
+-      "${fqdn}".enableACME = true;
+-      "meta.${fqdn}".useACMEHost = fqdn;
+-      "man.${fqdn}".useACMEHost = fqdn;
+-      "git.${fqdn}".useACMEHost = fqdn;
+-    };
+-  };
+-}
+-```
+-
+-  The `hostName` option is used internally to configure the nginx
+-reverse-proxy. The `settings` attribute set is
+-used by the configuration generator and the result is placed in `/etc/sr.ht/config.ini`.
+-
+-## Configuration {#module-services-sourcehut-configuration}
+-
+-All configuration parameters are also stored in
+-`/etc/sr.ht/config.ini` which is generated by
+-the module and linked from the store to ensure that all values from `config.ini`
+-can be modified by the module.
+-
+-## Using an alternative webserver as reverse-proxy (e.g. `httpd`) {#module-services-sourcehut-httpd}
+-
+-By default, `nginx` is used as reverse-proxy for `sourcehut`.
+-However, it's possible to use e.g. `httpd` by explicitly disabling
+-`nginx` using [](#opt-services.nginx.enable) and fixing the
+-`settings`.
+diff --git a/nixos/modules/services/misc/sourcehut/default.nix b/nixos/modules/services/misc/sourcehut/default.nix
+deleted file mode 100644
+index b6e785802206..000000000000
+--- a/nixos/modules/services/misc/sourcehut/default.nix
++++ /dev/null
+@@ -1,1568 +0,0 @@
+-{
+-  config,
+-  pkgs,
+-  lib,
+-  ...
+-}:
+-
+-let
+-  inherit (builtins) head tail;
+-  inherit (lib) generators maintainers types;
+-  inherit (lib.attrsets)
+-    attrValues
+-    filterAttrs
+-    mapAttrs
+-    mapAttrsToList
+-    recursiveUpdate
+-    ;
+-  inherit (lib.lists) flatten optional optionals;
+-  inherit (lib.options)
+-    literalExpression
+-    mkEnableOption
+-    mkOption
+-    mkPackageOption
+-    ;
+-  inherit (lib.strings)
+-    concatMapStringsSep
+-    concatStringsSep
+-    optionalString
+-    versionOlder
+-    ;
+-  inherit (lib.trivial) mapNullable;
+-  inherit (lib.modules)
+-    mkBefore
+-    mkDefault
+-    mkForce
+-    mkIf
+-    mkMerge
+-    mkRemovedOptionModule
+-    mkRenamedOptionModule
+-    ;
+-  inherit (config.services)
+-    nginx
+-    postfix
+-    postgresql
+-    redis
+-    ;
+-  inherit (config.users) users groups;
+-  cfg = config.services.sourcehut;
+-  domain = cfg.settings."sr.ht".global-domain;
+-  settingsFormat = pkgs.formats.ini {
+-    listToValue = concatMapStringsSep "," (generators.mkValueStringDefault { });
+-    mkKeyValue =
+-      k: v:
+-      optionalString (v != null) (
+-        generators.mkKeyValueDefault {
+-          mkValueString =
+-            v:
+-            if v == true then
+-              "yes"
+-            else if v == false then
+-              "no"
+-            else
+-              generators.mkValueStringDefault { } v;
+-        } "=" k v
+-      );
+-  };
+-  configIniOfService =
+-    srv:
+-    settingsFormat.generate "sourcehut-${srv}-config.ini"
+-      # Each service needs access to only a subset of sections (and secrets).
+-      (
+-        filterAttrs (k: v: v != null) (
+-          mapAttrs
+-            (
+-              section: v:
+-              let
+-                srvMatch = builtins.match "^([a-z]*)\\.sr\\.ht(::.*)?$" section;
+-              in
+-              if
+-                srvMatch == null # Include sections shared by all services
+-                || head srvMatch == srv # Include sections for the service being configured
+-              then
+-                v
+-              # Enable Web links and integrations between services.
+-              else if tail srvMatch == [ null ] && cfg.${head srvMatch}.enable then
+-                {
+-                  inherit (v) origin;
+-                  # mansrht crashes without it
+-                  oauth-client-id = v.oauth-client-id or null;
+-                }
+-              # Drop sub-sections of other services
+-              else
+-                null
+-            )
+-            (
+-              recursiveUpdate cfg.settings {
+-                # Those paths are mounted using BindPaths= or BindReadOnlyPaths=
+-                # for services needing access to them.
+-                "builds.sr.ht::worker".buildlogs = "/var/log/sourcehut/buildsrht-worker";
+-                "git.sr.ht".post-update-script = "/usr/bin/git.sr.ht-update-hook";
+-                "git.sr.ht".repos = cfg.settings."git.sr.ht".repos;
+-                "hg.sr.ht".changegroup-script = "/usr/bin/hg.sr.ht-hook-changegroup";
+-                "hg.sr.ht".repos = cfg.settings."hg.sr.ht".repos;
+-                # Making this a per service option despite being in a global section,
+-                # so that it uses the redis-server used by the service.
+-                "sr.ht".redis-host = cfg.${srv}.redis.host;
+-                "sr.ht".assets = "${cfg.${srv}.package}/share/sourcehut";
+-              }
+-            )
+-        )
+-      );
+-  commonServiceSettings = srv: {
+-    origin = mkOption {
+-      description = "URL ${srv}.sr.ht is being served at (protocol://domain)";
+-      type = types.str;
+-      default = "https://${srv}.${domain}";
+-      defaultText = "https://${srv}.example.com";
+-    };
+-    debug-host = mkOption {
+-      description = "Address to bind the debug server to.";
+-      type = with types; nullOr str;
+-      default = null;
+-    };
+-    debug-port = mkOption {
+-      description = "Port to bind the debug server to.";
+-      type = with types; nullOr str;
+-      default = null;
+-    };
+-    connection-string = mkOption {
+-      description = "SQLAlchemy connection string for the database.";
+-      type = types.str;
+-      default = "postgresql:///localhost?user=${srv}srht&host=/run/postgresql";
+-    };
+-    migrate-on-upgrade = mkEnableOption "automatic migrations on package upgrade" // {
+-      default = true;
+-    };
+-    oauth-client-id = mkOption {
+-      description = "${srv}.sr.ht's OAuth client id for meta.sr.ht.";
+-      type = types.str;
+-    };
+-    oauth-client-secret = mkOption {
+-      description = "${srv}.sr.ht's OAuth client secret for meta.sr.ht.";
+-      type = types.path;
+-      apply = s: "<" + toString s;
+-    };
+-    api-origin = mkOption {
+-      description = "Origin URL for the API";
+-      type = types.str;
+-      default = "http://${cfg.listenAddress}:${toString (cfg.${srv}.port + 100)}";
+-      defaultText = lib.literalMD ''
+-        `"http://''${`[](#opt-services.sourcehut.listenAddress)`}:''${toString (`[](#opt-services.sourcehut.${srv}.port)` + 100)}"`
+-      '';
+-    };
+-  };
+-
+-  # Specialized python containing all the modules
+-  python = pkgs.sourcehut.python.withPackages (
+-    ps: with ps; [
+-      gunicorn
+-      eventlet
+-      # For monitoring Celery: sudo -u listssrht celery --app listssrht.process -b redis+socket:///run/redis-sourcehut/redis.sock?virtual_host=1 flower
+-      flower
+-      # Sourcehut services
+-      srht
+-      buildsrht
+-      gitsrht
+-      hgsrht
+-      hubsrht
+-      listssrht
+-      mansrht
+-      metasrht
+-      # Not a python package
+-      #pagessrht
+-      pastesrht
+-      todosrht
+-    ]
+-  );
+-  mkOptionNullOrStr =
+-    description:
+-    mkOption {
+-      description = description;
+-      type = with types; nullOr str;
+-      default = null;
+-    };
+-in
+-{
+-  options.services.sourcehut = {
+-    enable = mkEnableOption ''
+-      sourcehut - git hosting, continuous integration, mailing list, ticket tracking, wiki
+-      and account management services
+-    '';
+-
+-    listenAddress = mkOption {
+-      type = types.str;
+-      default = "localhost";
+-      description = "Address to bind to.";
+-    };
+-
+-    python = mkOption {
+-      internal = true;
+-      type = types.package;
+-      default = python;
+-      description = ''
+-        The python package to use. It should contain references to the *srht modules and also
+-        gunicorn.
+-      '';
+-    };
+-
+-    minio = {
+-      enable = mkEnableOption ''local minio integration'';
+-    };
+-
+-    nginx = {
+-      enable = mkEnableOption ''local nginx integration'';
+-      virtualHost = mkOption {
+-        type = types.attrs;
+-        default = { };
+-        description = "Virtual-host configuration merged with all Sourcehut's virtual-hosts.";
+-      };
+-    };
+-
+-    postfix = {
+-      enable = mkEnableOption ''local postfix integration'';
+-    };
+-
+-    postgresql = {
+-      enable = mkEnableOption ''local postgresql integration'';
+-    };
+-
+-    redis = {
+-      enable = mkEnableOption ''local redis integration in a dedicated redis-server'';
+-    };
+-
+-    settings = mkOption {
+-      type = lib.types.submodule {
+-        freeformType = settingsFormat.type;
+-        options."sr.ht" = {
+-          global-domain = mkOption {
+-            description = "Global domain name.";
+-            type = types.str;
+-            example = "example.com";
+-          };
+-          environment = mkOption {
+-            description = "Values other than \"production\" adds a banner to each page.";
+-            type = types.enum [
+-              "development"
+-              "production"
+-            ];
+-            default = "development";
+-          };
+-          network-key = mkOption {
+-            description = ''
+-              An absolute file path (which should be outside the Nix-store)
+-              to a secret key to encrypt internal messages with. Use `srht-keygen network` to
+-              generate this key. It must be consistent between all services and nodes.
+-            '';
+-            type = types.path;
+-            apply = s: "<" + toString s;
+-          };
+-          owner-email = mkOption {
+-            description = "Owner's email.";
+-            type = types.str;
+-            default = "contact@example.com";
+-          };
+-          owner-name = mkOption {
+-            description = "Owner's name.";
+-            type = types.str;
+-            default = "John Doe";
+-          };
+-          site-blurb = mkOption {
+-            description = "Blurb for your site.";
+-            type = types.str;
+-            default = "the hacker's forge";
+-          };
+-          site-info = mkOption {
+-            description = "The top-level info page for your site.";
+-            type = types.str;
+-            default = "https://sourcehut.org";
+-          };
+-          service-key = mkOption {
+-            description = ''
+-              An absolute file path (which should be outside the Nix-store)
+-              to a key used for encrypting session cookies. Use `srht-keygen service` to
+-              generate the service key. This must be shared between each node of the same
+-              service (e.g. git1.sr.ht and git2.sr.ht), but different services may use
+-              different keys. If you configure all of your services with the same
+-              config.ini, you may use the same service-key for all of them.
+-            '';
+-            type = types.path;
+-            apply = s: "<" + toString s;
+-          };
+-          site-name = mkOption {
+-            description = "The name of your network of sr.ht-based sites.";
+-            type = types.str;
+-            default = "sourcehut";
+-          };
+-          source-url = mkOption {
+-            description = "The source code for your fork of sr.ht.";
+-            type = types.str;
+-            default = "https://git.sr.ht/~sircmpwn/srht";
+-          };
+-        };
+-        options.mail = {
+-          smtp-host = mkOptionNullOrStr "Outgoing SMTP host.";
+-          smtp-port = mkOption {
+-            description = "Outgoing SMTP port.";
+-            type = with types; nullOr port;
+-            default = null;
+-          };
+-          smtp-user = mkOptionNullOrStr "Outgoing SMTP user.";
+-          smtp-password = mkOptionNullOrStr "Outgoing SMTP password.";
+-          smtp-from = mkOption {
+-            type = types.str;
+-            description = "Outgoing SMTP FROM.";
+-          };
+-          error-to = mkOptionNullOrStr "Address receiving application exceptions";
+-          error-from = mkOptionNullOrStr "Address sending application exceptions";
+-          pgp-privkey = mkOption {
+-            type = types.str;
+-            description = ''
+-              An absolute file path (which should be outside the Nix-store)
+-              to an OpenPGP private key.
+-
+-              Your PGP key information (DO NOT mix up pub and priv here)
+-              You must remove the password from your secret key, if present.
+-              You can do this with `gpg --edit-key [key-id]`,
+-              then use the `passwd` command and do not enter a new password.
+-            '';
+-          };
+-          pgp-pubkey = mkOption {
+-            type = with types; either path str;
+-            description = "OpenPGP public key.";
+-          };
+-          pgp-key-id = mkOption {
+-            type = types.str;
+-            description = "OpenPGP key identifier.";
+-          };
+-        };
+-        options.objects = {
+-          s3-upstream = mkOption {
+-            description = "Configure the S3-compatible object storage service.";
+-            type = with types; nullOr str;
+-            default = null;
+-          };
+-          s3-access-key = mkOption {
+-            description = "Access key to the S3-compatible object storage service";
+-            type = with types; nullOr str;
+-            default = null;
+-          };
+-          s3-secret-key = mkOption {
+-            description = ''
+-              An absolute file path (which should be outside the Nix-store)
+-              to the secret key of the S3-compatible object storage service.
+-            '';
+-            type = with types; nullOr path;
+-            default = null;
+-            apply = mapNullable (s: "<" + toString s);
+-          };
+-        };
+-        options.webhooks = {
+-          private-key = mkOption {
+-            description = ''
+-              An absolute file path (which should be outside the Nix-store)
+-              to a base64-encoded Ed25519 key for signing webhook payloads.
+-              This should be consistent for all *.sr.ht sites,
+-              as this key will be used to verify signatures
+-              from other sites in your network.
+-              Use the `srht-keygen webhook` command to generate a key.
+-            '';
+-            type = types.path;
+-            apply = s: "<" + toString s;
+-          };
+-        };
+-
+-        options."builds.sr.ht" = commonServiceSettings "builds" // {
+-          allow-free = mkEnableOption "nonpaying users to submit builds";
+-          redis = mkOption {
+-            description = "The Redis connection used for the Celery worker.";
+-            type = types.str;
+-            default = "redis+socket:///run/redis-sourcehut-builds.sr.ht/redis.sock?virtual_host=2";
+-          };
+-          shell = mkOption {
+-            description = ''
+-              Scripts used to launch on SSH connection.
+-              `/usr/bin/master-shell` on master,
+-              `/usr/bin/runner-shell` on runner.
+-              If master and worker are on the same system
+-              set to `/usr/bin/runner-shell`.
+-            '';
+-            type = types.enum [
+-              "/usr/bin/master-shell"
+-              "/usr/bin/runner-shell"
+-            ];
+-            default = "/usr/bin/master-shell";
+-          };
+-        };
+-        options."builds.sr.ht::worker" = {
+-          bind-address = mkOption {
+-            description = ''
+-              HTTP bind address for serving local build information/monitoring.
+-            '';
+-            type = types.str;
+-            default = "localhost:8080";
+-          };
+-          buildlogs = mkOption {
+-            description = "Path to write build logs.";
+-            type = types.str;
+-            default = "/var/log/sourcehut/buildsrht-worker";
+-          };
+-          name = mkOption {
+-            description = ''
+-              Listening address and listening port
+-              of the build runner (with HTTP port if not 80).
+-            '';
+-            type = types.str;
+-            default = "localhost:5020";
+-          };
+-          timeout = mkOption {
+-            description = ''
+-              Max build duration.
+-              See <https://golang.org/pkg/time/#ParseDuration>.
+-            '';
+-            type = types.str;
+-            default = "3m";
+-          };
+-        };
+-
+-        options."git.sr.ht" = commonServiceSettings "git" // {
+-          outgoing-domain = mkOption {
+-            description = "Outgoing domain.";
+-            type = types.str;
+-            default = "https://git.localhost.localdomain";
+-          };
+-          post-update-script = mkOption {
+-            description = ''
+-              A post-update script which is installed in every git repo.
+-              This setting is propagated to newer and existing repositories.
+-            '';
+-            type = types.path;
+-            default = "${cfg.git.package}/bin/git.sr.ht-update-hook";
+-            defaultText = "\${pkgs.sourcehut.gitsrht}/bin/git.sr.ht-update-hook";
+-          };
+-          repos = mkOption {
+-            description = ''
+-              Path to git repositories on disk.
+-              If changing the default, you must ensure that
+-              the gitsrht's user as read and write access to it.
+-            '';
+-            type = types.str;
+-            default = "/var/lib/sourcehut/git.sr.ht/repos";
+-          };
+-          webhooks = mkOption {
+-            description = "The Redis connection used for the webhooks worker.";
+-            type = types.str;
+-            default = "redis+socket:///run/redis-sourcehut-git.sr.ht/redis.sock?virtual_host=1";
+-          };
+-        };
+-        options."git.sr.ht::api" = {
+-          internal-ipnet = mkOption {
+-            description = ''
+-              Set of IP subnets which are permitted to utilize internal API
+-              authentication. This should be limited to the subnets
+-              from which your *.sr.ht services are running.
+-              See [](#opt-services.sourcehut.listenAddress).
+-            '';
+-            type = with types; listOf str;
+-            default = [
+-              "127.0.0.0/8"
+-              "::1/128"
+-            ];
+-          };
+-        };
+-
+-        options."hg.sr.ht" = commonServiceSettings "hg" // {
+-          changegroup-script = mkOption {
+-            description = ''
+-              A changegroup script which is installed in every mercurial repo.
+-              This setting is propagated to newer and existing repositories.
+-            '';
+-            type = types.str;
+-            default = "${cfg.hg.package}/bin/hg.sr.ht-hook-changegroup";
+-            defaultText = "\${pkgs.sourcehut.hgsrht}/bin/hg.sr.ht-hook-changegroup";
+-          };
+-          repos = mkOption {
+-            description = ''
+-              Path to mercurial repositories on disk.
+-              If changing the default, you must ensure that
+-              the hgsrht's user as read and write access to it.
+-            '';
+-            type = types.str;
+-            default = "/var/lib/sourcehut/hg.sr.ht/repos";
+-          };
+-          srhtext = mkOptionNullOrStr ''
+-            Path to the srht mercurial extension
+-            (defaults to where the hgsrht code is)
+-          '';
+-          clone_bundle_threshold = mkOption {
+-            description = ".hg/store size (in MB) past which the nightly job generates clone bundles.";
+-            type = types.ints.unsigned;
+-            default = 50;
+-          };
+-          hg_ssh = mkOption {
+-            description = "Path to hg-ssh (if not in $PATH).";
+-            type = types.str;
+-            default = "${pkgs.mercurial}/bin/hg-ssh";
+-            defaultText = "\${pkgs.mercurial}/bin/hg-ssh";
+-          };
+-          webhooks = mkOption {
+-            description = "The Redis connection used for the webhooks worker.";
+-            type = types.str;
+-            default = "redis+socket:///run/redis-sourcehut-hg.sr.ht/redis.sock?virtual_host=1";
+-          };
+-        };
+-
+-        options."hub.sr.ht" = commonServiceSettings "hub" // {
+-        };
+-
+-        options."lists.sr.ht" = commonServiceSettings "lists" // {
+-          allow-new-lists = mkEnableOption "creation of new lists";
+-          notify-from = mkOption {
+-            description = "Outgoing email for notifications generated by users.";
+-            type = types.str;
+-            default = "lists-notify@localhost.localdomain";
+-          };
+-          posting-domain = mkOption {
+-            description = "Posting domain.";
+-            type = types.str;
+-            default = "lists.localhost.localdomain";
+-          };
+-          redis = mkOption {
+-            description = "The Redis connection used for the Celery worker.";
+-            type = types.str;
+-            default = "redis+socket:///run/redis-sourcehut-lists.sr.ht/redis.sock?virtual_host=2";
+-          };
+-          webhooks = mkOption {
+-            description = "The Redis connection used for the webhooks worker.";
+-            type = types.str;
+-            default = "redis+socket:///run/redis-sourcehut-lists.sr.ht/redis.sock?virtual_host=1";
+-          };
+-        };
+-        options."lists.sr.ht::worker" = {
+-          reject-mimetypes = mkOption {
+-            description = ''
+-              Comma-delimited list of Content-Types to reject. Messages with Content-Types
+-              included in this list are rejected. Multipart messages are always supported,
+-              and each part is checked against this list.
+-
+-              Uses fnmatch for wildcard expansion.
+-            '';
+-            type = with types; listOf str;
+-            default = [ "text/html" ];
+-          };
+-          reject-url = mkOption {
+-            description = "Reject URL.";
+-            type = types.str;
+-            default = "https://man.sr.ht/lists.sr.ht/etiquette.md";
+-          };
+-          sock = mkOption {
+-            description = ''
+-              Path for the lmtp daemon's unix socket. Direct incoming mail to this socket.
+-              Alternatively, specify IP:PORT and an SMTP server will be run instead.
+-            '';
+-            type = types.str;
+-            default = "/tmp/lists.sr.ht-lmtp.sock";
+-          };
+-          sock-group = mkOption {
+-            description = ''
+-              The lmtp daemon will make the unix socket group-read/write
+-              for users in this group.
+-            '';
+-            type = types.str;
+-            default = "postfix";
+-          };
+-        };
+-
+-        options."man.sr.ht" = commonServiceSettings "man" // {
+-        };
+-
+-        options."meta.sr.ht" =
+-          removeAttrs (commonServiceSettings "meta") [
+-            "oauth-client-id"
+-            "oauth-client-secret"
+-          ]
+-          // {
+-            webhooks = mkOption {
+-              description = "The Redis connection used for the webhooks worker.";
+-              type = types.str;
+-              default = "redis+socket:///run/redis-sourcehut-meta.sr.ht/redis.sock?virtual_host=1";
+-            };
+-            welcome-emails = mkEnableOption "sending stock sourcehut welcome emails after signup";
+-          };
+-        options."meta.sr.ht::api" = {
+-          internal-ipnet = mkOption {
+-            description = ''
+-              Set of IP subnets which are permitted to utilize internal API
+-              authentication. This should be limited to the subnets
+-              from which your *.sr.ht services are running.
+-              See [](#opt-services.sourcehut.listenAddress).
+-            '';
+-            type = with types; listOf str;
+-            default = [
+-              "127.0.0.0/8"
+-              "::1/128"
+-            ];
+-          };
+-        };
+-        options."meta.sr.ht::aliases" = mkOption {
+-          description = "Aliases for the client IDs of commonly used OAuth clients.";
+-          type = with types; attrsOf int;
+-          default = { };
+-          example = {
+-            "git.sr.ht" = 12345;
+-          };
+-        };
+-        options."meta.sr.ht::billing" = {
+-          enabled = mkEnableOption "the billing system";
+-          stripe-public-key = mkOptionNullOrStr "Public key for Stripe. Get your keys at <https://dashboard.stripe.com/account/apikeys>";
+-          stripe-secret-key =
+-            mkOptionNullOrStr ''
+-              An absolute file path (which should be outside the Nix-store)
+-              to a secret key for Stripe. Get your keys at <https://dashboard.stripe.com/account/apikeys>
+-            ''
+-            // {
+-              apply = mapNullable (s: "<" + toString s);
+-            };
+-        };
+-        options."meta.sr.ht::settings" = {
+-          registration = mkEnableOption "public registration";
+-          onboarding-redirect = mkOption {
+-            description = "Where to redirect new users upon registration.";
+-            type = types.str;
+-            default = "https://meta.localhost.localdomain";
+-          };
+-          user-invites = mkOption {
+-            description = ''
+-              How many invites each user is issued upon registration
+-              (only applicable if open registration is disabled).
+-            '';
+-            type = types.ints.unsigned;
+-            default = 5;
+-          };
+-        };
+-
+-        options."pages.sr.ht" = commonServiceSettings "pages" // {
+-          gemini-certs = mkOption {
+-            description = ''
+-              An absolute file path (which should be outside the Nix-store)
+-              to Gemini certificates.
+-            '';
+-            type = with types; nullOr path;
+-            default = null;
+-          };
+-          max-site-size = mkOption {
+-            description = "Maximum size of any given site (post-gunzip), in MiB.";
+-            type = types.int;
+-            default = 1024;
+-          };
+-          user-domain = mkOption {
+-            description = ''
+-              Configures the user domain, if enabled.
+-              All users are given \<username\>.this.domain.
+-            '';
+-            type = with types; nullOr str;
+-            default = null;
+-          };
+-        };
+-        options."pages.sr.ht::api" = {
+-          internal-ipnet = mkOption {
+-            description = ''
+-              Set of IP subnets which are permitted to utilize internal API
+-              authentication. This should be limited to the subnets
+-              from which your *.sr.ht services are running.
+-              See [](#opt-services.sourcehut.listenAddress).
+-            '';
+-            type = with types; listOf str;
+-            default = [
+-              "127.0.0.0/8"
+-              "::1/128"
+-            ];
+-          };
+-        };
+-
+-        options."paste.sr.ht" = commonServiceSettings "paste" // {
+-        };
+-
+-        options."todo.sr.ht" = commonServiceSettings "todo" // {
+-          notify-from = mkOption {
+-            description = "Outgoing email for notifications generated by users.";
+-            type = types.str;
+-            default = "todo-notify@localhost.localdomain";
+-          };
+-          webhooks = mkOption {
+-            description = "The Redis connection used for the webhooks worker.";
+-            type = types.str;
+-            default = "redis+socket:///run/redis-sourcehut-todo.sr.ht/redis.sock?virtual_host=1";
+-          };
+-        };
+-        options."todo.sr.ht::mail" = {
+-          posting-domain = mkOption {
+-            description = "Posting domain.";
+-            type = types.str;
+-            default = "todo.localhost.localdomain";
+-          };
+-          sock = mkOption {
+-            description = ''
+-              Path for the lmtp daemon's unix socket. Direct incoming mail to this socket.
+-              Alternatively, specify IP:PORT and an SMTP server will be run instead.
+-            '';
+-            type = types.str;
+-            default = "/tmp/todo.sr.ht-lmtp.sock";
+-          };
+-          sock-group = mkOption {
+-            description = ''
+-              The lmtp daemon will make the unix socket group-read/write
+-              for users in this group.
+-            '';
+-            type = types.str;
+-            default = "postfix";
+-          };
+-        };
+-      };
+-      default = { };
+-      description = ''
+-        The configuration for the sourcehut network.
+-      '';
+-    };
+-
+-    builds = {
+-      enableWorker = mkEnableOption ''
+-        worker for builds.sr.ht
+-
+-        ::: {.warning}
+-        For smaller deployments, job runners can be installed alongside the master server
+-        but even if you only build your own software, integration with other services
+-        may cause you to run untrusted builds
+-        (e.g. automatic testing of patches via listssrht).
+-        See <https://man.sr.ht/builds.sr.ht/configuration.md#security-model>.
+-        :::
+-      '';
+-
+-      images = mkOption {
+-        type = with types; attrsOf (attrsOf (attrsOf package));
+-        default = { };
+-        example = lib.literalExpression ''
+-          (let
+-                      # Pinning unstable to allow usage with flakes and limit rebuilds.
+-                      pkgs_unstable = builtins.fetchGit {
+-                          url = "https://github.com/NixOS/nixpkgs";
+-                          rev = "ff96a0fa5635770390b184ae74debea75c3fd534";
+-                          ref = "nixos-unstable";
+-                      };
+-                      image_from_nixpkgs = (import ("''${pkgs.sourcehut.buildsrht}/lib/images/nixos/image.nix") {
+-                        pkgs = (import pkgs_unstable {});
+-                      });
+-                    in
+-                    {
+-                      nixos.unstable.x86_64 = image_from_nixpkgs;
+-                    }
+-                  )'';
+-        description = ''
+-          Images for builds.sr.ht. Each package should be distro.release.arch and point to a /nix/store/package/root.img.qcow2.
+-        '';
+-      };
+-    };
+-
+-    git = {
+-      gitPackage = mkPackageOption pkgs "git" {
+-        example = "gitFull";
+-      };
+-      fcgiwrap.preforkProcess = mkOption {
+-        description = "Number of fcgiwrap processes to prefork.";
+-        type = types.int;
+-        default = 4;
+-      };
+-    };
+-
+-    hg = {
+-      mercurialPackage = mkPackageOption pkgs "mercurial" { };
+-      cloneBundles = mkOption {
+-        type = types.bool;
+-        default = false;
+-        description = ''
+-          Generate clonebundles (which require more disk space but dramatically speed up cloning large repositories).
+-        '';
+-      };
+-    };
+-
+-    lists = {
+-      process = {
+-        extraArgs = mkOption {
+-          type = with types; listOf str;
+-          default = [
+-            "--loglevel DEBUG"
+-            "--pool eventlet"
+-            "--without-heartbeat"
+-          ];
+-          description = "Extra arguments passed to the Celery responsible for processing mails.";
+-        };
+-        celeryConfig = mkOption {
+-          type = types.lines;
+-          default = "";
+-          description = "Content of the `celeryconfig.py` used by the Celery of `listssrht-process`.";
+-        };
+-      };
+-    };
+-  };
+-
+-  config = mkIf cfg.enable (mkMerge [
+-    {
+-      # TODO: make configurable
+-      environment.systemPackages = [ pkgs.sourcehut.coresrht ];
+-
+-      services.sourcehut.settings = {
+-        "git.sr.ht".outgoing-domain = mkDefault "https://git.${domain}";
+-        "lists.sr.ht".notify-from = mkDefault "lists-notify@${domain}";
+-        "lists.sr.ht".posting-domain = mkDefault "lists.${domain}";
+-        "meta.sr.ht::settings".onboarding-redirect = mkDefault "https://meta.${domain}";
+-        "todo.sr.ht".notify-from = mkDefault "todo-notify@${domain}";
+-        "todo.sr.ht::mail".posting-domain = mkDefault "todo.${domain}";
+-      };
+-    }
+-    (mkIf cfg.postgresql.enable {
+-      assertions = [
+-        {
+-          assertion = postgresql.enable;
+-          message = "postgresql must be enabled and configured";
+-        }
+-      ];
+-    })
+-    (mkIf cfg.postfix.enable {
+-      assertions = [
+-        {
+-          assertion = postfix.enable;
+-          message = "postfix must be enabled and configured";
+-        }
+-      ];
+-      # Needed for sharing the LMTP sockets with JoinsNamespaceOf=
+-      systemd.services.postfix.serviceConfig.PrivateTmp = true;
+-    })
+-    (mkIf cfg.redis.enable {
+-      services.redis.vmOverCommit = mkDefault true;
+-    })
+-    (mkIf cfg.nginx.enable {
+-      assertions = [
+-        {
+-          assertion = nginx.enable;
+-          message = "nginx must be enabled and configured";
+-        }
+-      ];
+-      # For proxyPass= in virtual-hosts for Sourcehut services.
+-      services.nginx.recommendedProxySettings = mkDefault true;
+-    })
+-    (mkIf (cfg.builds.enable || cfg.git.enable || cfg.hg.enable) {
+-      services.openssh = {
+-        # Note that sshd will continue to honor AuthorizedKeysFile.
+-        # Note that you may want automatically rotate
+-        # or link to /dev/null the following log files:
+-        # - /var/log/gitsrht-dispatch
+-        # - /var/log/{build,git,hg}srht-keys
+-        # - /var/log/{git,hg}srht-shell
+-        # - /var/log/gitsrht-update-hook
+-        authorizedKeysCommand = ''/etc/ssh/sourcehut/subdir/srht-dispatch "%u" "%h" "%t" "%k"'';
+-        # srht-dispatch will setuid/setgid according to [git.sr.ht::dispatch]
+-        authorizedKeysCommandUser = "root";
+-        extraConfig = ''
+-          PermitUserEnvironment SRHT_*
+-        '';
+-        startWhenNeeded = false;
+-      };
+-      environment.etc."ssh/sourcehut/config.ini".source =
+-        settingsFormat.generate "sourcehut-dispatch-config.ini"
+-          (filterAttrs (k: v: k == "git.sr.ht::dispatch") cfg.settings);
+-      environment.etc."ssh/sourcehut/subdir/srht-dispatch" = {
+-        # sshd_config(5): The program must be owned by root, not writable by group or others
+-        mode = "0755";
+-        source = pkgs.writeShellScript "srht-dispatch-wrapper" ''
+-          set -e
+-          set -x
+-          cd /etc/ssh/sourcehut/subdir
+-          ${cfg.git.package}/bin/git.sr.ht-dispatch "$@"
+-        '';
+-      };
+-      systemd.tmpfiles.settings."10-sourcehut-gitsrht" = mkIf cfg.git.enable (mkMerge [
+-        (builtins.listToAttrs (
+-          map
+-            (name: {
+-              name = "/var/log/sourcehut/git.sr.ht-${name}";
+-              value.f = {
+-                inherit (cfg.git) user group;
+-                mode = "0644";
+-              };
+-            })
+-            [
+-              "keys"
+-              "shell"
+-              "update-hook"
+-            ]
+-        ))
+-        {
+-          ${cfg.settings."git.sr.ht".repos}.d = {
+-            inherit (cfg.git) user group;
+-            mode = "0644";
+-          };
+-        }
+-      ]);
+-      systemd.services.sshd = {
+-        preStart = mkIf cfg.hg.enable ''
+-          chown ${cfg.hg.user}:${cfg.hg.group} /var/log/sourcehut/hg.sr.ht-keys
+-        '';
+-        serviceConfig = {
+-          LogsDirectory = "sourcehut";
+-          BindReadOnlyPaths =
+-            # Note that those /usr/bin/* paths are hardcoded in multiple places in *.sr.ht,
+-            # for instance to get the user from the [git.sr.ht::dispatch] settings.
+-            # *srht-keys needs to:
+-            # - access a redis-server in [sr.ht] redis-host,
+-            # - access the PostgreSQL server in [*.sr.ht] connection-string,
+-            # - query metasrht-api (through the HTTP API).
+-            # Using this has the side effect of creating empty files in /usr/bin/
+-            optionals cfg.builds.enable [
+-              "${pkgs.writeShellScript "buildsrht-keys-wrapper" ''
+-                set -e
+-                cd /run/sourcehut/buildsrht/subdir
+-                exec -a "$0" ${cfg.builds.package}/bin/builds.sr.ht-keys "$@"
+-              ''}:/usr/bin/buildsrht-keys"
+-              "${cfg.builds.package}/bin/master-shell:/usr/bin/master-shell"
+-              "${cfg.builds.package}/bin/runner-shell:/usr/bin/runner-shell"
+-            ]
+-            ++ optionals cfg.git.enable [
+-              # /path/to/gitsrht-keys calls /path/to/gitsrht-shell,
+-              # or [git.sr.ht] shell= if set.
+-              "${pkgs.writeShellScript "gitsrht-keys-wrapper" ''
+-                set -e
+-                cd /run/sourcehut/git.sr.ht/subdir
+-                exec -a "$0" ${cfg.git.package}/bin/git.sr.ht-keys "$@"
+-              ''}:/usr/bin/git.sr.ht-keys"
+-              "${pkgs.writeShellScript "gitsrht-shell-wrapper" ''
+-                set -e
+-                cd /run/sourcehut/git.sr.ht/subdir
+-                export PATH="${cfg.git.gitPackage}/bin:$PATH"
+-                export SRHT_CONFIG=/run/sourcehut/git.sr.ht/config.ini
+-                exec -a "$0" ${cfg.git.package}/bin/git.sr.ht-shell "$@"
+-              ''}:/usr/bin/git.sr.ht-shell"
+-              "${pkgs.writeShellScript "gitsrht-update-hook" ''
+-                set -e
+-                export SRHT_CONFIG=/run/sourcehut/git.sr.ht/config.ini
+-                # hooks/post-update calls /usr/bin/gitsrht-update-hook as hooks/stage-3
+-                # but this wrapper being a bash script, it overrides $0 with /usr/bin/gitsrht-update-hook
+-                # hence this hack to put hooks/stage-3 back into gitsrht-update-hook's $0
+-                if test "''${STAGE3:+set}"
+-                then
+-                  exec -a hooks/stage-3 ${cfg.git.package}/bin/git.sr.ht-update-hook "$@"
+-                else
+-                  export STAGE3=set
+-                  exec -a "$0" ${cfg.git.package}/bin/git.sr.ht-update-hook "$@"
+-                fi
+-              ''}:/usr/bin/git.sr.ht-update-hook"
+-            ]
+-            ++ optionals cfg.hg.enable [
+-              # /path/to/hgsrht-keys calls /path/to/hgsrht-shell,
+-              # or [hg.sr.ht] shell= if set.
+-              "${pkgs.writeShellScript "hgsrht-keys-wrapper" ''
+-                set -e
+-                cd /run/sourcehut/hg.sr.ht/subdir
+-                exec -a "$0" ${cfg.hg.package}/bin/hg.sr.ht-keys "$@"
+-              ''}:/usr/bin/hg.sr.ht-keys"
+-              "${pkgs.writeShellScript "hg.sr.ht-shell-wrapper" ''
+-                set -e
+-                cd /run/sourcehut/hg.sr.ht/subdir
+-                exec -a "$0" ${cfg.hg.package}/bin/hg.sr.ht-shell "$@"
+-              ''}:/usr/bin/hg.sr.ht-shell"
+-              # Mercurial's changegroup hooks are run relative to their repository's directory,
+-              # but hgsrht-hook-changegroup looks up ./config.ini
+-              "${pkgs.writeShellScript "hgsrht-hook-changegroup" ''
+-                set -e
+-                test -e "''$PWD"/config.ini ||
+-                ln -s /run/sourcehut/hg.sr.ht/config.ini "''$PWD"/config.ini
+-                exec -a "$0" ${cfg.hg.package}/bin/hg.sr.ht-hook-changegroup "$@"
+-              ''}:/usr/bin/hg.sr.ht-hook-changegroup"
+-            ];
+-        };
+-      };
+-    })
+-  ]);
+-
+-  imports = [
+-
+-    (import ./service.nix "builds" {
+-      inherit configIniOfService;
+-      pkgname = "buildsrht";
+-      port = 5002;
+-      extraServices."build.sr.ht-api" = {
+-        serviceConfig.Restart = "always";
+-        serviceConfig.RestartSec = "5s";
+-        serviceConfig.ExecStart = "${cfg.builds.package}/bin/builds.sr.ht-api -b ${cfg.listenAddress}:${
+-          toString (cfg.builds.port + 100)
+-        }";
+-      };
+-      # TODO: a celery worker on the master and worker are apparently needed
+-      extraServices."build.sr.ht-worker" =
+-        let
+-          qemuPackage = pkgs.qemu_kvm;
+-          serviceName = "buildsrht-worker";
+-          statePath = "/var/lib/sourcehut/${serviceName}";
+-        in
+-        mkIf cfg.builds.enableWorker {
+-          path = [
+-            pkgs.openssh
+-            pkgs.docker
+-          ];
+-          preStart = ''
+-            set -x
+-            if test -z "$(docker images -q qemu:latest 2>/dev/null)" \
+-            || test "$(cat ${statePath}/docker-image-qemu)" != "${qemuPackage.version}"
+-            then
+-              # Create and import qemu:latest image for docker
+-              ${
+-                pkgs.dockerTools.streamLayeredImage {
+-                  name = "qemu";
+-                  tag = "latest";
+-                  contents = [ qemuPackage ];
+-                }
+-              } | docker load
+-              # Mark down current package version
+-              echo '${qemuPackage.version}' >${statePath}/docker-image-qemu
+-            fi
+-          '';
+-          serviceConfig = {
+-            ExecStart = "${cfg.builds.package}/bin/builds.sr.ht-worker";
+-            BindPaths = [ cfg.settings."builds.sr.ht::worker".buildlogs ];
+-            LogsDirectory = [ "sourcehut/${serviceName}" ];
+-            RuntimeDirectory = [ "sourcehut/${serviceName}/subdir" ];
+-            StateDirectory = [ "sourcehut/${serviceName}" ];
+-            TimeoutStartSec = "1800s";
+-            # buildsrht-worker looks up ../config.ini
+-            WorkingDirectory = "-" + "/run/sourcehut/${serviceName}/subdir";
+-          };
+-        };
+-      extraConfig =
+-        let
+-          image_dirs = flatten (
+-            mapAttrsToList (
+-              distro: revs:
+-              mapAttrsToList (
+-                rev: archs:
+-                mapAttrsToList (
+-                  arch: image:
+-                  pkgs.runCommand "buildsrht-images" { } ''
+-                    mkdir -p $out/${distro}/${rev}/${arch}
+-                    ln -s ${image}/*.qcow2 $out/${distro}/${rev}/${arch}/root.img.qcow2
+-                  ''
+-                ) archs
+-              ) revs
+-            ) cfg.builds.images
+-          );
+-          image_dir_pre = pkgs.symlinkJoin {
+-            name = "buildsrht-worker-images-pre";
+-            paths = image_dirs;
+-            # FIXME: not working, apparently because ubuntu/latest is a broken link
+-            # ++ [ "${cfg.builds.package}/lib/images" ];
+-          };
+-          image_dir = pkgs.runCommand "buildsrht-worker-images" { } ''
+-            mkdir -p $out/images
+-            cp -Lr ${image_dir_pre}/* $out/images
+-          '';
+-        in
+-        mkMerge [
+-          {
+-            users.users.${cfg.builds.user}.shell = pkgs.bash;
+-
+-            virtualisation.docker.enable = true;
+-
+-            services.sourcehut.settings = mkMerge [
+-              {
+-                # Note that git.sr.ht::dispatch is not a typo,
+-                # gitsrht-dispatch always use this section
+-                "git.sr.ht::dispatch"."/usr/bin/builds.sr.ht-keys" =
+-                  mkDefault "${cfg.builds.user}:${cfg.builds.group}";
+-              }
+-              (mkIf cfg.builds.enableWorker {
+-                "builds.sr.ht::worker".shell = "/usr/bin/runner-shell";
+-                "builds.sr.ht::worker".images = mkDefault "${image_dir}/images";
+-                "builds.sr.ht::worker".controlcmd = mkDefault "${image_dir}/images/control";
+-              })
+-            ];
+-          }
+-          (mkIf cfg.builds.enableWorker {
+-            users.groups = {
+-              docker.members = [ cfg.builds.user ];
+-            };
+-          })
+-          (mkIf (cfg.builds.enableWorker && cfg.nginx.enable) {
+-            # Allow nginx access to buildlogs
+-            users.users.${nginx.user}.extraGroups = [ cfg.builds.group ];
+-            systemd.services.nginx = {
+-              serviceConfig.BindReadOnlyPaths = [ cfg.settings."builds.sr.ht::worker".buildlogs ];
+-            };
+-            services.nginx.virtualHosts."logs.${domain}" = mkMerge [
+-              {
+-                /*
+-                  FIXME: is a listen needed?
+-                  listen = with builtins;
+-                    # FIXME: not compatible with IPv6
+-                    let address = split ":" cfg.settings."builds.sr.ht::worker".name; in
+-                    [{ addr = elemAt address 0; port = lib.toInt (elemAt address 2); }];
+-                */
+-                locations."/logs/".alias = cfg.settings."builds.sr.ht::worker".buildlogs + "/";
+-              }
+-              cfg.nginx.virtualHost
+-            ];
+-          })
+-        ];
+-    })
+-
+-    (import ./service.nix "git" (
+-      let
+-        baseService = {
+-          path = [ cfg.git.gitPackage ];
+-          serviceConfig.BindPaths = [
+-            "${cfg.settings."git.sr.ht".repos}:/var/lib/sourcehut/git.sr.ht/repos"
+-          ];
+-        };
+-      in
+-      {
+-        inherit configIniOfService;
+-        mainService = mkMerge [
+-          baseService
+-          {
+-            serviceConfig.StateDirectory = [
+-              "sourcehut/git.sr.ht"
+-              "sourcehut/git.sr.ht/repos"
+-            ];
+-            preStart = mkIf (versionOlder config.system.stateVersion "22.05") (mkBefore ''
+-              # Fix Git hooks of repositories pre-dating https://github.com/NixOS/nixpkgs/pull/133984
+-              (
+-              set +f
+-              shopt -s nullglob
+-              for h in /var/lib/sourcehut/git.sr.ht/repos/~*/*/hooks/{pre-receive,update,post-update}
+-              do ln -fnsv /usr/bin/git.sr.ht-update-hook "$h"; done
+-              )
+-            '');
+-          }
+-        ];
+-        port = 5001;
+-        webhooks = true;
+-        extraTimers."git.sr.ht-periodic" = {
+-          service = baseService;
+-          timerConfig.OnCalendar = [ "*:0/20" ];
+-        };
+-        extraConfig = mkMerge [
+-          {
+-            # https://stackoverflow.com/questions/22314298/git-push-results-in-fatal-protocol-error-bad-line-length-character-this
+-            # Probably could use gitsrht-shell if output is restricted to just parameters...
+-            users.users.${cfg.git.user}.shell = pkgs.bash;
+-            services.sourcehut.settings = {
+-              "git.sr.ht::dispatch"."/usr/bin/git.sr.ht-keys" = mkDefault "${cfg.git.user}:${cfg.git.group}";
+-            };
+-            systemd.services.sshd = baseService;
+-          }
+-          (mkIf cfg.nginx.enable {
+-            services.nginx.virtualHosts."git.${domain}" = {
+-              locations."/authorize" = {
+-                proxyPass = "http://${cfg.listenAddress}:${toString cfg.git.port}";
+-                extraConfig = ''
+-                  proxy_pass_request_body off;
+-                  proxy_set_header Content-Length "";
+-                  proxy_set_header X-Original-URI $request_uri;
+-                '';
+-              };
+-              locations."~ ^/([^/]+)/([^/]+)/(HEAD|info/refs|objects/info/.*|git-upload-pack).*$" = {
+-                root = "/var/lib/sourcehut/git.sr.ht/repos";
+-                fastcgiParams = {
+-                  GIT_HTTP_EXPORT_ALL = "";
+-                  GIT_PROJECT_ROOT = "$document_root";
+-                  PATH_INFO = "$uri";
+-                  SCRIPT_FILENAME = "${cfg.git.gitPackage}/bin/git-http-backend";
+-                };
+-                extraConfig = ''
+-                  auth_request /authorize;
+-                  fastcgi_read_timeout 500s;
+-                  fastcgi_pass unix:/run/git.sr.ht-fcgiwrap.sock;
+-                  gzip off;
+-                '';
+-              };
+-            };
+-            systemd.sockets."git.sr.ht-fcgiwrap" = {
+-              before = [ "nginx.service" ];
+-              wantedBy = [
+-                "sockets.target"
+-                "git.sr.ht.service"
+-              ];
+-              # This path remains accessible to nginx.service, which has no RootDirectory=
+-              socketConfig.ListenStream = "/run/git.sr.ht-fcgiwrap.sock";
+-              socketConfig.SocketUser = nginx.user;
+-              socketConfig.SocketMode = "600";
+-            };
+-          })
+-        ];
+-        extraServices."git.sr.ht-api".serviceConfig = {
+-          Restart = "always";
+-          RestartSec = "5s";
+-          ExecStart = "${cfg.git.package}/bin/git.sr.ht-api -b ${cfg.listenAddress}:${toString (cfg.git.port + 100)}";
+-          BindPaths = [ "${cfg.settings."git.sr.ht".repos}:/var/lib/sourcehut/git.sr.ht/repos" ];
+-        };
+-        extraServices."git.sr.ht-fcgiwrap" = mkIf cfg.nginx.enable {
+-          serviceConfig = {
+-            # Socket is passed by gitsrht-fcgiwrap.socket
+-            ExecStart = "${pkgs.fcgiwrap}/bin/fcgiwrap -c ${toString cfg.git.fcgiwrap.preforkProcess}";
+-            # No need for config.ini
+-            ExecStartPre = mkForce [ ];
+-            # FIXME: Fails to start with dynamic user
+-            # User = null;
+-            # DynamicUser = true;
+-            BindReadOnlyPaths = [ "${cfg.settings."git.sr.ht".repos}:/var/lib/sourcehut/git.sr.ht/repos" ];
+-            IPAddressDeny = "any";
+-            InaccessiblePaths = [
+-              "-+/run/postgresql"
+-              "-+/run/redis-sourcehut"
+-            ];
+-            PrivateNetwork = true;
+-            RestrictAddressFamilies = mkForce [ "none" ];
+-            SystemCallFilter = mkForce [
+-              "@system-service"
+-              "~@aio"
+-              "~@keyring"
+-              "~@memlock"
+-              "~@privileged"
+-              "~@resources"
+-              "~@setuid"
+-              # @timer is needed for alarm()
+-            ];
+-          };
+-        };
+-      }
+-    ))
+-
+-    (import ./service.nix "hg" (
+-      let
+-        baseService = {
+-          path = [ cfg.hg.mercurialPackage ];
+-          serviceConfig.BindPaths = [ "${cfg.settings."hg.sr.ht".repos}:/var/lib/sourcehut/hg.sr.ht/repos" ];
+-        };
+-      in
+-      {
+-        inherit configIniOfService;
+-        mainService = mkMerge [
+-          baseService
+-          {
+-            serviceConfig.StateDirectory = [
+-              "sourcehut/hg.sr.ht"
+-              "sourcehut/hg.sr.ht/repos"
+-            ];
+-          }
+-        ];
+-        port = 5010;
+-        webhooks = true;
+-        extraTimers."hg.sr.ht-periodic" = {
+-          service = baseService;
+-          timerConfig.OnCalendar = [ "*:0/20" ];
+-        };
+-        extraTimers."hg.sr.ht-clonebundles" = mkIf cfg.hg.cloneBundles {
+-          service = baseService;
+-          timerConfig.OnCalendar = [ "daily" ];
+-          timerConfig.AccuracySec = "1h";
+-        };
+-        extraServices."hg.sr.ht-api" = {
+-          serviceConfig.Restart = "always";
+-          serviceConfig.RestartSec = "5s";
+-          serviceConfig.ExecStart = "${cfg.hgsrht.package}/bin/hg.sr.ht-api -b ${cfg.listenAddress}:${toString (cfg.hg.port + 100)}";
+-        };
+-        extraConfig = mkMerge [
+-          {
+-            users.users.${cfg.hg.user}.shell = pkgs.bash;
+-            services.sourcehut.settings = {
+-              # Note that git.sr.ht::dispatch is not a typo,
+-              # gitsrht-dispatch always uses this section.
+-              "git.sr.ht::dispatch"."/usr/bin/hg.sr.ht-keys" = mkDefault "${cfg.hg.user}:${cfg.hg.group}";
+-            };
+-            systemd.services.sshd = baseService;
+-          }
+-          (mkIf cfg.nginx.enable {
+-            # Allow nginx access to repositories
+-            users.users.${nginx.user}.extraGroups = [ cfg.hg.group ];
+-            services.nginx.virtualHosts."hg.${domain}" = {
+-              locations."/authorize" = {
+-                proxyPass = "http://${cfg.listenAddress}:${toString cfg.hg.port}";
+-                extraConfig = ''
+-                  proxy_pass_request_body off;
+-                  proxy_set_header Content-Length "";
+-                  proxy_set_header X-Original-URI $request_uri;
+-                '';
+-              };
+-              # Let clients reach pull bundles. We don't really need to lock this down even for
+-              # private repos because the bundles are named after the revision hashes...
+-              # so someone would need to know or guess a SHA value to download anything.
+-              # TODO: proxyPass to an hg serve service?
+-              locations."~ ^/[~^][a-z0-9_]+/[a-zA-Z0-9_.-]+/\\.hg/bundles/.*$" = {
+-                root = "/var/lib/nginx/hg.sr.ht/repos";
+-                extraConfig = ''
+-                  auth_request /authorize;
+-                  gzip off;
+-                '';
+-              };
+-            };
+-            systemd.services.nginx = {
+-              serviceConfig.BindReadOnlyPaths = [
+-                "${cfg.settings."hg.sr.ht".repos}:/var/lib/nginx/hg.sr.ht/repos"
+-              ];
+-            };
+-          })
+-        ];
+-      }
+-    ))
+-
+-    (import ./service.nix "hub" {
+-      inherit configIniOfService;
+-      port = 5014;
+-      extraConfig = {
+-        services.nginx = mkIf cfg.nginx.enable {
+-          virtualHosts."hub.${domain}" = mkMerge [
+-            {
+-              serverAliases = [ domain ];
+-            }
+-            cfg.nginx.virtualHost
+-          ];
+-        };
+-      };
+-    })
+-
+-    (import ./service.nix "lists" (
+-      let
+-        srvsrht = "listssrht";
+-      in
+-      {
+-        inherit configIniOfService;
+-        port = 5006;
+-        webhooks = true;
+-        extraServices."lists.sr.ht-api" = {
+-          serviceConfig.Restart = "always";
+-          serviceConfig.RestartSec = "5s";
+-          serviceConfig.ExecStart = "${cfg.lists.package}/bin/lists.sr.ht-api -b ${cfg.listenAddress}:${
+-            toString (cfg.lists.port + 100)
+-          }";
+-        };
+-        # Receive the mail from Postfix and enqueue them into Redis and PostgreSQL
+-        extraServices."lists.sr.ht-lmtp" = {
+-          wants = [ "postfix.service" ];
+-          unitConfig.JoinsNamespaceOf = optional cfg.postfix.enable "postfix.service";
+-          serviceConfig.ExecStart = "${cfg.lists.package}/bin/lists.sr.ht-lmtp";
+-          # Avoid crashing: os.chown(sock, os.getuid(), sock_gid)
+-          serviceConfig.PrivateUsers = mkForce false;
+-        };
+-        # Dequeue the mails from Redis and dispatch them
+-        extraServices."lists.sr.ht-process" = {
+-          serviceConfig = {
+-            preStart = ''
+-              cp ${pkgs.writeText "${srvsrht}-webhooks-celeryconfig.py" cfg.lists.process.celeryConfig} \
+-                 /run/sourcehut/${srvsrht}-webhooks/celeryconfig.py
+-            '';
+-            ExecStart =
+-              "${cfg.python}/bin/celery --app listssrht.process worker --hostname listssrht-process@%%h "
+-              + concatStringsSep " " cfg.lists.process.extraArgs;
+-            # Avoid crashing: os.getloadavg()
+-            ProcSubset = mkForce "all";
+-          };
+-        };
+-        extraConfig = mkIf cfg.postfix.enable {
+-          users.groups.${postfix.group}.members = [ cfg.lists.user ];
+-          services.sourcehut.settings."lists.sr.ht::mail".sock-group = postfix.group;
+-          services.postfix = {
+-            destination = [ "lists.${domain}" ];
+-            # FIXME: an accurate recipient list should be queried
+-            # from the lists.sr.ht PostgreSQL database to avoid backscattering.
+-            # But usernames are unfortunately not in that database but in meta.sr.ht.
+-            # Note that two syntaxes are allowed:
+-            # - ~username/list-name@lists.${domain}
+-            # - u.username.list-name@lists.${domain}
+-            localRecipients = [ "@lists.${domain}" ];
+-            transport = ''
+-              lists.${domain} lmtp:unix:${cfg.settings."lists.sr.ht::worker".sock}
+-            '';
+-          };
+-        };
+-      }
+-    ))
+-
+-    (import ./service.nix "man" {
+-      inherit configIniOfService;
+-      port = 5004;
+-    })
+-
+-    (import ./service.nix "meta" {
+-      inherit configIniOfService;
+-      port = 5000;
+-      webhooks = true;
+-      extraTimers.metasrht-daily.timerConfig = {
+-        OnCalendar = [ "daily" ];
+-        AccuracySec = "1h";
+-      };
+-      extraServices."meta.sr.ht-api" = {
+-        serviceConfig.Restart = "always";
+-        serviceConfig.RestartSec = "5s";
+-        preStart =
+-          "set -x\n"
+-          + concatStringsSep "\n\n" (
+-            attrValues (
+-              mapAttrs (
+-                k: s:
+-                let
+-                  srvMatch = builtins.match "^([a-z]*)\\.sr\\.ht$" k;
+-                  srv = head srvMatch;
+-                in
+-                # Configure client(s) as "preauthorized"
+-                optionalString (srvMatch != null && cfg.${srv}.enable && ((s.oauth-client-id or null) != null)) ''
+-                  # Configure ${srv}'s OAuth client as "preauthorized"
+-                  ${postgresql.package}/bin/psql '${cfg.settings."meta.sr.ht".connection-string}' \
+-                    -c "UPDATE oauthclient SET preauthorized = true WHERE client_id = '${s.oauth-client-id}'"
+-                ''
+-              ) cfg.settings
+-            )
+-          );
+-        serviceConfig.ExecStart = "${cfg.meta.package}/bin/meta.sr.ht-api -b ${cfg.listenAddress}:${toString (cfg.meta.port + 100)}";
+-      };
+-      extraConfig = {
+-        assertions = [
+-          {
+-            assertion =
+-              let
+-                s = cfg.settings."meta.sr.ht::billing";
+-              in
+-              s.enabled == "yes" -> (s.stripe-public-key != null && s.stripe-secret-key != null);
+-            message = "If meta.sr.ht::billing is enabled, the keys must be defined.";
+-          }
+-        ];
+-        environment.systemPackages = optional cfg.meta.enable (
+-          pkgs.writeShellScriptBin "meta.sr.ht-manageuser" ''
+-            set -eux
+-            if test "$(${pkgs.coreutils}/bin/id -n -u)" != '${cfg.meta.user}'
+-            then exec sudo -u '${cfg.meta.user}' "$0" "$@"
+-            else
+-              # In order to load config.ini
+-              if cd /run/sourcehut/meta.sr.ht
+-              then exec ${cfg.meta.package}/bin/meta.sr.ht-manageuser "$@"
+-              else cat <<EOF
+-                Please run: sudo systemctl start metasrht
+-            EOF
+-                exit 1
+-              fi
+-            fi
+-          ''
+-        );
+-      };
+-    })
+-
+-    (import ./service.nix "pages" {
+-      inherit configIniOfService;
+-      port = 5112;
+-      mainService =
+-        let
+-          package = cfg.pages.package;
+-          srvsrht = "pagessrht";
+-          version = package.version;
+-          stateDir = "/var/lib/sourcehut/${srvsrht}";
+-          iniKey = "pages.sr.ht";
+-        in
+-        {
+-          preStart = mkBefore ''
+-            set -x
+-            # Use the /run/sourcehut/${srvsrht}/config.ini
+-            # installed by a previous ExecStartPre= in baseService
+-            cd /run/sourcehut/${srvsrht}
+-
+-            if test ! -e ${stateDir}/db; then
+-              ${postgresql.package}/bin/psql '${
+-                cfg.settings.${iniKey}.connection-string
+-              }' -f ${cfg.pages.package}/share/sql/schema.sql
+-              echo ${version} >${stateDir}/db
+-            fi
+-
+-            ${optionalString cfg.settings.${iniKey}.migrate-on-upgrade ''
+-              # Just try all the migrations because they're not linked to the version
+-              for sql in ${package}/share/sql/migrations/*.sql; do
+-                ${postgresql.package}/bin/psql '${cfg.settings.${iniKey}.connection-string}' -f "$sql" || true
+-              done
+-            ''}
+-
+-            # Disable webhook
+-            touch ${stateDir}/webhook
+-          '';
+-          serviceConfig = {
+-            ExecStart = mkForce "${cfg.pages.package}/bin/pages.sr.ht -b ${cfg.listenAddress}:${toString cfg.pages.port}";
+-          };
+-        };
+-    })
+-
+-    (import ./service.nix "paste" {
+-      inherit configIniOfService;
+-      port = 5011;
+-      extraServices."paste.sr.ht-api" = {
+-        serviceConfig.Restart = "always";
+-        serviceConfig.RestartSec = "5s";
+-        serviceConfig.ExecStart = "${cfg.paste.package}/bin/paste.sr.ht-api -b ${cfg.listenAddress}:${
+-          toString (cfg.paste.port + 100)
+-        }";
+-      };
+-    })
+-
+-    (import ./service.nix "todo" {
+-      inherit configIniOfService;
+-      port = 5003;
+-      webhooks = true;
+-      extraServices."todo.sr.ht-api" = {
+-        serviceConfig.Restart = "always";
+-        serviceConfig.RestartSec = "5s";
+-        serviceConfig.ExecStart = "${cfg.todo.package}/bin/todo.sr.ht-api -b ${cfg.listenAddress}:${toString (cfg.todo.port + 100)}";
+-      };
+-      extraServices."todo.sr.ht-lmtp" = {
+-        wants = [ "postfix.service" ];
+-        unitConfig.JoinsNamespaceOf = optional cfg.postfix.enable "postfix.service";
+-        serviceConfig.ExecStart = "${cfg.todo.package}/bin/todo.sr.ht-lmtp";
+-        # Avoid crashing: os.chown(sock, os.getuid(), sock_gid)
+-        serviceConfig.PrivateUsers = mkForce false;
+-      };
+-      extraConfig = mkIf cfg.postfix.enable {
+-        users.groups.${postfix.group}.members = [ cfg.todo.user ];
+-        services.sourcehut.settings."todo.sr.ht::mail".sock-group = postfix.group;
+-        services.postfix = {
+-          destination = [ "todo.${domain}" ];
+-          # FIXME: an accurate recipient list should be queried
+-          # from the todo.sr.ht PostgreSQL database to avoid backscattering.
+-          # But usernames are unfortunately not in that database but in meta.sr.ht.
+-          # Note that two syntaxes are allowed:
+-          # - ~username/tracker-name@todo.${domain}
+-          # - u.username.tracker-name@todo.${domain}
+-          localRecipients = [ "@todo.${domain}" ];
+-          transport = ''
+-            todo.${domain} lmtp:unix:${cfg.settings."todo.sr.ht::mail".sock}
+-          '';
+-        };
+-      };
+-    })
+-
+-    (mkRenamedOptionModule
+-      [ "services" "sourcehut" "originBase" ]
+-      [ "services" "sourcehut" "settings" "sr.ht" "global-domain" ]
+-    )
+-    (mkRenamedOptionModule
+-      [ "services" "sourcehut" "address" ]
+-      [ "services" "sourcehut" "listenAddress" ]
+-    )
+-
+-    (mkRemovedOptionModule [ "services" "sourcehut" "dispatch" ] ''
+-      dispatch is deprecated. See https://sourcehut.org/blog/2022-08-01-dispatch-deprecation-plans/
+-      for more information.
+-    '')
+-
+-    (mkRemovedOptionModule [ "services" "sourcehut" "services" ] ''
+-      This option was removed in favor of individual <service>.enable flags.
+-    '')
+-  ];
+-
+-  meta.doc = ./default.md;
+-  meta.maintainers = with maintainers; [
+-    tomberek
+-    nessdoor
+-    christoph-heiss
+-  ];
+-}
+diff --git a/nixos/modules/services/misc/sourcehut/service.nix b/nixos/modules/services/misc/sourcehut/service.nix
+deleted file mode 100644
+index 65df1a05b86e..000000000000
+--- a/nixos/modules/services/misc/sourcehut/service.nix
++++ /dev/null
+@@ -1,499 +0,0 @@
+-srv:
+-{
+-  configIniOfService,
+-  pkgname ? "${srv}srht", # Because "buildsrht" does not follow that pattern (missing an "s").
+-  srvsrht ? "${srv}.sr.ht",
+-  iniKey ? "${srv}.sr.ht",
+-  webhooks ? false,
+-  extraTimers ? { },
+-  mainService ? { },
+-  extraServices ? { },
+-  extraConfig ? { },
+-  port,
+-}:
+-{
+-  config,
+-  lib,
+-  pkgs,
+-  ...
+-}:
+-
+-let
+-  inherit (lib) types;
+-  inherit (lib.attrsets) mapAttrs optionalAttrs;
+-  inherit (lib.lists) optional;
+-  inherit (lib.modules)
+-    mkBefore
+-    mkDefault
+-    mkForce
+-    mkIf
+-    mkMerge
+-    ;
+-  inherit (lib.options) mkEnableOption mkOption mkPackageOption;
+-  inherit (lib.strings) concatStringsSep hasSuffix optionalString;
+-  inherit (config.services) postgresql;
+-  redis = config.services.redis.servers."sourcehut-${srvsrht}";
+-  inherit (config.users) users;
+-  cfg = config.services.sourcehut;
+-  configIni = configIniOfService srv;
+-  srvCfg = cfg.${srv};
+-  baseService =
+-    serviceName:
+-    {
+-      allowStripe ? false,
+-    }:
+-    extraService:
+-    let
+-      runDir = "/run/sourcehut/${serviceName}";
+-      rootDir = "/run/sourcehut/chroots/${serviceName}";
+-    in
+-    mkMerge [
+-      extraService
+-      {
+-        after =
+-          [ "network.target" ]
+-          ++ optional cfg.postgresql.enable "postgresql.target"
+-          ++ optional cfg.redis.enable "redis-sourcehut-${srvsrht}.service";
+-        requires =
+-          optional cfg.postgresql.enable "postgresql.target"
+-          ++ optional cfg.redis.enable "redis-sourcehut-${srvsrht}.service";
+-        path = [ pkgs.gawk ];
+-        environment.HOME = runDir;
+-        serviceConfig = {
+-          User = mkDefault srvCfg.user;
+-          Group = mkDefault srvCfg.group;
+-          RuntimeDirectory = [
+-            "sourcehut/${serviceName}"
+-            # Used by *srht-keys which reads ../config.ini
+-            "sourcehut/${serviceName}/subdir"
+-            "sourcehut/chroots/${serviceName}"
+-          ];
+-          RuntimeDirectoryMode = "2750";
+-          # No need for the chroot path once inside the chroot
+-          InaccessiblePaths = [ "-+${rootDir}" ];
+-          # g+rx is for group members (eg. fcgiwrap or nginx)
+-          # to read Git/Mercurial repositories, buildlogs, etc.
+-          # o+x is for intermediate directories created by BindPaths= and like,
+-          # as they're owned by root:root.
+-          UMask = "0026";
+-          RootDirectory = rootDir;
+-          RootDirectoryStartOnly = true;
+-          PrivateTmp = true;
+-          MountAPIVFS = true;
+-          # config.ini is looked up in there, before /etc/srht/config.ini
+-          # Note that it fails to be set in ExecStartPre=
+-          WorkingDirectory = mkDefault ("-" + runDir);
+-          BindReadOnlyPaths =
+-            [
+-              builtins.storeDir
+-              "/etc"
+-              "/run/booted-system"
+-              "/run/current-system"
+-              "/run/systemd"
+-            ]
+-            ++ optional cfg.postgresql.enable "/run/postgresql"
+-            ++ optional cfg.redis.enable "/run/redis-sourcehut-${srvsrht}";
+-          # LoadCredential= are unfortunately not available in ExecStartPre=
+-          # Hence this one is run as root (the +) with RootDirectoryStartOnly=
+-          # to reach credentials wherever they are.
+-          # Note that each systemd service gets its own ${runDir}/config.ini file.
+-          ExecStartPre = mkBefore [
+-            (
+-              "+"
+-              + pkgs.writeShellScript "${serviceName}-credentials" ''
+-                set -x
+-                # Replace values beginning with a '<' by the content of the file whose name is after.
+-                gawk '{ if (match($0,/^([^=]+=)<(.+)/,m)) { getline f < m[2]; print m[1] f } else print $0 }' ${configIni} |
+-                ${optionalString (!allowStripe) "gawk '!/^stripe-secret-key=/' |"}
+-                install -o ${srvCfg.user} -g root -m 400 /dev/stdin ${runDir}/config.ini
+-              ''
+-            )
+-          ];
+-          # The following options are only for optimizing:
+-          # systemd-analyze security
+-          AmbientCapabilities = "";
+-          CapabilityBoundingSet = "";
+-          # ProtectClock= adds DeviceAllow=char-rtc r
+-          DeviceAllow = "";
+-          LockPersonality = true;
+-          MemoryDenyWriteExecute = true;
+-          NoNewPrivileges = true;
+-          PrivateDevices = true;
+-          PrivateMounts = true;
+-          PrivateNetwork = mkDefault false;
+-          PrivateUsers = true;
+-          ProcSubset = "pid";
+-          ProtectClock = true;
+-          ProtectControlGroups = true;
+-          ProtectHome = true;
+-          ProtectHostname = true;
+-          ProtectKernelLogs = true;
+-          ProtectKernelModules = true;
+-          ProtectKernelTunables = true;
+-          ProtectProc = "invisible";
+-          ProtectSystem = "strict";
+-          RemoveIPC = true;
+-          RestrictAddressFamilies = [
+-            "AF_UNIX"
+-            "AF_INET"
+-            "AF_INET6"
+-          ];
+-          RestrictNamespaces = true;
+-          RestrictRealtime = true;
+-          RestrictSUIDSGID = true;
+-          #SocketBindAllow = [ "tcp:${toString srvCfg.port}" "tcp:${toString srvCfg.prometheusPort}" ];
+-          #SocketBindDeny = "any";
+-          SystemCallFilter = [
+-            "@system-service"
+-            "~@aio"
+-            "~@keyring"
+-            "~@memlock"
+-            "~@privileged"
+-            "~@timer"
+-            "@chown"
+-            "@setuid"
+-          ];
+-          SystemCallArchitectures = "native";
+-        };
+-      }
+-    ];
+-in
+-{
+-  options.services.sourcehut.${srv} =
+-    {
+-      enable = mkEnableOption "${srv} service";
+-
+-      package = mkPackageOption pkgs [ "sourcehut" pkgname ] { };
+-
+-      user = mkOption {
+-        type = types.str;
+-        default = srvsrht;
+-        description = ''
+-          User for ${srv}.sr.ht.
+-        '';
+-      };
+-
+-      group = mkOption {
+-        type = types.str;
+-        default = srvsrht;
+-        description = ''
+-          Group for ${srv}.sr.ht.
+-          Membership grants access to the Git/Mercurial repositories by default,
+-          but not to the config.ini file (where secrets are).
+-        '';
+-      };
+-
+-      port = mkOption {
+-        type = types.port;
+-        default = port;
+-        description = ''
+-          Port on which the "${srv}" backend should listen.
+-        '';
+-      };
+-
+-      redis = {
+-        host = mkOption {
+-          type = types.str;
+-          default = "unix:///run/redis-sourcehut-${srvsrht}/redis.sock?db=0";
+-          example = "redis://shared.wireguard:6379/0";
+-          description = ''
+-            The redis host URL. This is used for caching and temporary storage, and must
+-            be shared between nodes (e.g. git1.sr.ht and git2.sr.ht), but need not be
+-            shared between services. It may be shared between services, however, with no
+-            ill effect, if this better suits your infrastructure.
+-          '';
+-        };
+-      };
+-
+-      postgresql = {
+-        database = mkOption {
+-          type = types.str;
+-          default = "${srv}.sr.ht";
+-          description = ''
+-            PostgreSQL database name for the ${srv}.sr.ht service,
+-            used if [](#opt-services.sourcehut.postgresql.enable) is `true`.
+-          '';
+-        };
+-      };
+-
+-      gunicorn = {
+-        extraArgs = mkOption {
+-          type = with types; listOf str;
+-          default = [
+-            "--timeout 120"
+-            "--workers 1"
+-            "--log-level=info"
+-          ];
+-          description = "Extra arguments passed to Gunicorn.";
+-        };
+-      };
+-    }
+-    // optionalAttrs webhooks {
+-      webhooks = {
+-        extraArgs = mkOption {
+-          type = with types; listOf str;
+-          default = [
+-            "--loglevel DEBUG"
+-            "--pool eventlet"
+-            "--without-heartbeat"
+-          ];
+-          description = "Extra arguments passed to the Celery responsible for webhooks.";
+-        };
+-        celeryConfig = mkOption {
+-          type = types.lines;
+-          default = "";
+-          description = "Content of the `celeryconfig.py` used by the Celery responsible for webhooks.";
+-        };
+-      };
+-    };
+-
+-  config = lib.mkIf (cfg.enable && srvCfg.enable) (mkMerge [
+-    extraConfig
+-    {
+-      users = {
+-        users = {
+-          "${srvCfg.user}" = {
+-            isSystemUser = true;
+-            group = mkDefault srvCfg.group;
+-            description = mkDefault "sourcehut user for ${srv}.sr.ht";
+-          };
+-        };
+-        groups =
+-          {
+-            "${srvCfg.group}" = { };
+-          }
+-          //
+-            optionalAttrs
+-              (cfg.postgresql.enable && hasSuffix "0" (postgresql.settings.unix_socket_permissions or ""))
+-              {
+-                "postgres".members = [ srvCfg.user ];
+-              }
+-          // optionalAttrs (cfg.redis.enable && hasSuffix "0" (redis.settings.unixsocketperm or "")) {
+-            "redis-sourcehut-${srvsrht}".members = [ srvCfg.user ];
+-          };
+-      };
+-
+-      services.nginx = mkIf cfg.nginx.enable {
+-        virtualHosts."${srv}.${cfg.settings."sr.ht".global-domain}" = mkMerge [
+-          {
+-            forceSSL = mkDefault true;
+-            locations."/".proxyPass = "http://${cfg.listenAddress}:${toString srvCfg.port}";
+-            locations."/static" = {
+-              root = "${srvCfg.package}/${pkgs.sourcehut.python.sitePackages}/${srvsrht}";
+-              extraConfig = mkDefault ''
+-                expires 30d;
+-              '';
+-            };
+-            locations."/query" = mkIf (cfg.settings.${iniKey} ? api-origin) {
+-              proxyPass = cfg.settings.${iniKey}.api-origin;
+-              extraConfig = ''
+-                add_header 'Access-Control-Allow-Origin' '*';
+-                add_header 'Access-Control-Allow-Methods' 'GET, POST, OPTIONS';
+-                add_header 'Access-Control-Allow-Headers' 'User-Agent,X-Requested-With,If-Modified-Since,Cache-Control,Content-Type,Range';
+-
+-                if ($request_method = 'OPTIONS') {
+-                  add_header 'Access-Control-Max-Age' 1728000;
+-                  add_header 'Content-Type' 'text/plain; charset=utf-8';
+-                  add_header 'Content-Length' 0;
+-                  return 204;
+-                }
+-
+-                add_header 'Access-Control-Expose-Headers' 'Content-Length,Content-Range';
+-              '';
+-            };
+-          }
+-          cfg.nginx.virtualHost
+-        ];
+-      };
+-
+-      services.postgresql = mkIf cfg.postgresql.enable {
+-        authentication = ''
+-          local ${srvCfg.postgresql.database} ${srvCfg.user} trust
+-        '';
+-        ensureDatabases = [ srvCfg.postgresql.database ];
+-        ensureUsers = map (name: {
+-          inherit name;
+-          # We don't use it because we have a special default database name with dots.
+-          # TODO(for maintainers of sourcehut): migrate away from custom preStart script.
+-          ensureDBOwnership = false;
+-        }) [ srvCfg.user ];
+-      };
+-
+-      services.sourcehut.settings = mkMerge [
+-        {
+-          "${srv}.sr.ht".origin = mkDefault "https://${srv}.${cfg.settings."sr.ht".global-domain}";
+-        }
+-
+-        (mkIf cfg.postgresql.enable {
+-          "${srv}.sr.ht".connection-string =
+-            mkDefault "postgresql:///${srvCfg.postgresql.database}?user=${srvCfg.user}&host=/run/postgresql";
+-        })
+-      ];
+-
+-      services.redis.servers."sourcehut-${srvsrht}" = mkIf cfg.redis.enable {
+-        enable = true;
+-        databases = 3;
+-        syslog = true;
+-        # TODO: set a more informed value
+-        save = mkDefault [
+-          [
+-            1800
+-            10
+-          ]
+-          [
+-            300
+-            100
+-          ]
+-        ];
+-        settings = {
+-          # TODO: set a more informed value
+-          maxmemory = "128MB";
+-          maxmemory-policy = "volatile-ttl";
+-        };
+-      };
+-
+-      systemd.services = mkMerge [
+-        {
+-          "${srvsrht}" = baseService srvsrht { allowStripe = srv == "meta"; } (mkMerge [
+-            {
+-              description = "sourcehut ${srv}.sr.ht website service";
+-              before = optional cfg.nginx.enable "nginx.service";
+-              wants = optional cfg.nginx.enable "nginx.service";
+-              wantedBy = [ "multi-user.target" ];
+-              path = optional cfg.postgresql.enable postgresql.package;
+-              # Beware: change in credentials' content will not trigger restart.
+-              restartTriggers = [ configIni ];
+-              serviceConfig = {
+-                Type = "simple";
+-                Restart = mkDefault "always";
+-                #RestartSec = mkDefault "2min";
+-                StateDirectory = [ "sourcehut/${srvsrht}" ];
+-                StateDirectoryMode = "2750";
+-                ExecStart =
+-                  "${cfg.python}/bin/gunicorn ${pkgname}.app:app --name ${srvsrht} --bind ${cfg.listenAddress}:${toString srvCfg.port} "
+-                  + concatStringsSep " " srvCfg.gunicorn.extraArgs;
+-              };
+-              preStart =
+-                let
+-                  package = srvCfg.package;
+-                  version = package.version;
+-                  stateDir = "/var/lib/sourcehut/${srvsrht}";
+-                in
+-                mkBefore ''
+-                  set -x
+-                  # Use the /run/sourcehut/${srvsrht}/config.ini
+-                  # installed by a previous ExecStartPre= in baseService
+-                  cd /run/sourcehut/${srvsrht}
+-
+-                  if test ! -e ${stateDir}/db; then
+-                    # Setup the initial database.
+-                    # Note that it stamps the alembic head afterward
+-                    ${postgresql.package}/bin/psql -d ${srvsrht} -f ${package}/share/sourcehut/${srvsrht}-schema.sql
+-                    echo ${version} >${stateDir}/db
+-                  fi
+-
+-                  ${optionalString cfg.settings.${iniKey}.migrate-on-upgrade ''
+-                    if [ "$(cat ${stateDir}/db)" != "${version}" ]; then
+-                      # Manage schema migrations using alembic
+-                      ${package}/bin/${srvsrht}-migrate -a upgrade head
+-                      echo ${version} >${stateDir}/db
+-                    fi
+-                  ''}
+-
+-                  # Update copy of each users' profile to the latest
+-                  # See https://lists.sr.ht/~sircmpwn/sr.ht-admins/<20190302181207.GA13778%40cirno.my.domain>
+-                  if test ! -e ${stateDir}/webhook; then
+-                    # Update ${iniKey}'s users' profile copy to the latest
+-                    ${cfg.python}/bin/sr.ht-update-profiles ${iniKey}
+-                    touch ${stateDir}/webhook
+-                  fi
+-                '';
+-            }
+-            mainService
+-          ]);
+-        }
+-
+-        (mkIf webhooks {
+-          "${srvsrht}-webhooks" = baseService "${srvsrht}-webhooks" { } {
+-            description = "sourcehut ${srv}.sr.ht webhooks service";
+-            after = [ "${srvsrht}.service" ];
+-            wantedBy = [ "${srvsrht}.service" ];
+-            partOf = [ "${srvsrht}.service" ];
+-            preStart = ''
+-              cp ${pkgs.writeText "${srvsrht}-webhooks-celeryconfig.py" srvCfg.webhooks.celeryConfig} \
+-                 /run/sourcehut/${srvsrht}-webhooks/celeryconfig.py
+-            '';
+-            serviceConfig = {
+-              Type = "simple";
+-              Restart = "always";
+-              ExecStart =
+-                "${cfg.python}/bin/celery --app ${pkgname}.webhooks worker --hostname ${srvsrht}-webhooks@%%h "
+-                + concatStringsSep " " srvCfg.webhooks.extraArgs;
+-              # Avoid crashing: os.getloadavg()
+-              ProcSubset = mkForce "all";
+-            };
+-          };
+-        })
+-
+-        (mapAttrs (
+-          timerName: timer:
+-          (baseService timerName { } (mkMerge [
+-            {
+-              description = "sourcehut ${timerName} service";
+-              after = [
+-                "network.target"
+-                "${srvsrht}.service"
+-              ];
+-              serviceConfig = {
+-                Type = "oneshot";
+-                ExecStart = "${srvCfg.package}/bin/${timerName}";
+-              };
+-            }
+-            (timer.service or { })
+-          ]))
+-        ) extraTimers)
+-
+-        (mapAttrs (
+-          serviceName: extraService:
+-          baseService serviceName { } (mkMerge [
+-            {
+-              description = "sourcehut ${serviceName} service";
+-              # So that extraServices have the PostgreSQL database initialized.
+-              after = [ "${srvsrht}.service" ];
+-              wantedBy = [ "${srvsrht}.service" ];
+-              partOf = [ "${srvsrht}.service" ];
+-              serviceConfig = {
+-                Type = "simple";
+-                Restart = mkDefault "always";
+-              };
+-            }
+-            extraService
+-          ])
+-        ) extraServices)
+-
+-        # Work around 'pq: permission denied for schema public' with postgres v15.
+-        # See https://github.com/NixOS/nixpkgs/issues/216989
+-        # Workaround taken from nixos/forgejo: https://github.com/NixOS/nixpkgs/pull/262741
+-        # TODO(to maintainers of sourcehut): please migrate away from this workaround
+-        # by migrating away from database name defaults with dots.
+-        (lib.mkIf
+-          (
+-            cfg.postgresql.enable
+-            && lib.strings.versionAtLeast config.services.postgresql.package.version "15.0"
+-          )
+-          {
+-            postgresql-setup.postStart = ''
+-              psql -tAc 'ALTER DATABASE "${srvCfg.postgresql.database}" OWNER TO "${srvCfg.user}";'
+-            '';
+-          }
+-        )
+-      ];
+-
+-      systemd.timers = mapAttrs (timerName: timer: {
+-        description = "sourcehut timer for ${timerName}";
+-        wantedBy = [ "timers.target" ];
+-        inherit (timer) timerConfig;
+-      }) extraTimers;
+-    }
+-  ]);
+-}
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 25375b9bffbf..49df9d443a9c 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -1272,7 +1272,6 @@ in
+   solanum = runTest ./solanum.nix;
+   sonarr = runTest ./sonarr.nix;
+   sonic-server = runTest ./sonic-server.nix;
+-  sourcehut = handleTest ./sourcehut { };
+   spacecookie = runTest ./spacecookie.nix;
+   spark = handleTestOn [ "x86_64-linux" "aarch64-linux" ] ./spark { };
+   spiped = runTest ./spiped.nix;
+diff --git a/nixos/tests/sourcehut/builds.nix b/nixos/tests/sourcehut/builds.nix
+deleted file mode 100644
+index 1add972cc13f..000000000000
+--- a/nixos/tests/sourcehut/builds.nix
++++ /dev/null
+@@ -1,66 +0,0 @@
+-import ../make-test-python.nix (
+-  { pkgs, lib, ... }:
+-  let
+-    domain = "sourcehut.localdomain";
+-  in
+-  {
+-    name = "sourcehut";
+-
+-    meta.maintainers = with pkgs.lib.maintainers; [
+-      tomberek
+-      nessdoor
+-    ];
+-
+-    nodes.machine =
+-      {
+-        config,
+-        pkgs,
+-        nodes,
+-        ...
+-      }:
+-      {
+-        imports = [
+-          ./nodes/common.nix
+-        ];
+-
+-        networking.domain = domain;
+-        networking.extraHosts = ''
+-          ${config.networking.primaryIPAddress} builds.${domain}
+-          ${config.networking.primaryIPAddress} meta.${domain}
+-        '';
+-
+-        services.sourcehut = {
+-          builds = {
+-            enable = true;
+-            # FIXME: see why it does not seem to activate fully.
+-            #enableWorker = true;
+-            images = { };
+-          };
+-
+-          settings."builds.sr.ht" = {
+-            oauth-client-secret = pkgs.writeText "buildsrht-oauth-client-secret" "2260e9c4d9b8dcedcef642860e0504bc";
+-            oauth-client-id = "299db9f9c2013170";
+-          };
+-        };
+-      };
+-
+-    testScript = ''
+-      start_all()
+-      machine.wait_for_unit("multi-user.target")
+-
+-      with subtest("Check whether meta comes up"):
+-           machine.wait_for_unit("meta.sr.ht-api.service")
+-           machine.wait_for_unit("meta.sr.ht.service")
+-           machine.wait_for_unit("meta.sr.ht-webhooks.service")
+-           machine.wait_for_open_port(5000)
+-           machine.succeed("curl -sL http://localhost:5000 | grep meta.${domain}")
+-           machine.succeed("curl -sL http://meta.${domain} | grep meta.${domain}")
+-
+-      with subtest("Check whether builds comes up"):
+-           machine.wait_for_unit("builds.sr.ht.service")
+-           machine.wait_for_open_port(5002)
+-           machine.succeed("curl -sL http://localhost:5002 | grep builds.${domain}")
+-           #machine.wait_for_unit("buildsrht-worker.service")
+-    '';
+-  }
+-)
+diff --git a/nixos/tests/sourcehut/default.nix b/nixos/tests/sourcehut/default.nix
+deleted file mode 100644
+index 04f1551d70d9..000000000000
+--- a/nixos/tests/sourcehut/default.nix
++++ /dev/null
+@@ -1,6 +0,0 @@
+-{ system, pkgs, ... }:
+-
+-{
+-  git = import ./git.nix { inherit system pkgs; };
+-  builds = import ./builds.nix { inherit system pkgs; };
+-}
+diff --git a/nixos/tests/sourcehut/git.nix b/nixos/tests/sourcehut/git.nix
+deleted file mode 100644
+index a06281aafbb4..000000000000
+--- a/nixos/tests/sourcehut/git.nix
++++ /dev/null
+@@ -1,109 +0,0 @@
+-import ../make-test-python.nix (
+-  { pkgs, lib, ... }:
+-  let
+-    domain = "sourcehut.localdomain";
+-  in
+-  {
+-    name = "sourcehut";
+-
+-    meta.maintainers = with pkgs.lib.maintainers; [
+-      tomberek
+-      nessdoor
+-    ];
+-
+-    nodes.machine =
+-      {
+-        config,
+-        pkgs,
+-        nodes,
+-        ...
+-      }:
+-      {
+-        imports = [
+-          ./nodes/common.nix
+-        ];
+-
+-        networking.domain = domain;
+-        networking.extraHosts = ''
+-          ${config.networking.primaryIPAddress} git.${domain}
+-          ${config.networking.primaryIPAddress} meta.${domain}
+-        '';
+-
+-        services.sourcehut = {
+-          git.enable = true;
+-          settings."git.sr.ht" = {
+-            oauth-client-secret = pkgs.writeText "gitsrht-oauth-client-secret" "3597288dc2c716e567db5384f493b09d";
+-            oauth-client-id = "d07cb713d920702e";
+-          };
+-        };
+-
+-        environment.systemPackages = with pkgs; [
+-          git
+-        ];
+-      };
+-
+-    testScript =
+-      let
+-        userName = "nixos-test";
+-        userPass = "AutoNixosTestPwd";
+-        hutConfig = pkgs.writeText "hut-config" ''
+-          instance "${domain}" {
+-            # Will be replaced at runtime with the generated token
+-            access-token "OAUTH-TOKEN"
+-          }
+-        '';
+-        sshConfig = pkgs.writeText "ssh-config" ''
+-          Host git.${domain}
+-               IdentityFile = ~/.ssh/id_rsa
+-        '';
+-      in
+-      ''
+-        start_all()
+-        machine.wait_for_unit("multi-user.target")
+-        machine.wait_for_unit("sshd.service")
+-
+-        with subtest("Check whether meta comes up"):
+-             machine.wait_for_unit("meta.sr.ht-api.service")
+-             machine.wait_for_unit("meta.sr.ht.service")
+-             machine.wait_for_unit("meta.sr.ht-webhooks.service")
+-             machine.wait_for_open_port(5000)
+-             machine.succeed("curl -sL http://localhost:5000 | grep meta.${domain}")
+-             machine.succeed("curl -sL http://meta.${domain} | grep meta.${domain}")
+-
+-        with subtest("Create a new user account and OAuth access key"):
+-             machine.succeed("echo ${userPass} | meta.sr.ht-manageuser -ps -e ${userName}@${domain}\
+-                              -t USER ${userName}");
+-             cmd = "srht-gen-oauth-tok -i ${domain} -q ${userName} ${userPass}"
+-             (_, token) = machine.execute("srht-gen-oauth-tok -i ${domain} -q ${userName} ${userPass}")
+-             token = token.strip().replace("/", r"\\/") # Escape slashes in token before passing it to sed
+-             machine.execute("mkdir -p ~/.config/hut/")
+-             machine.execute("sed s/OAUTH-TOKEN/" + token + "/ ${hutConfig} > ~/.config/hut/config")
+-
+-        with subtest("Check whether git comes up"):
+-             machine.wait_for_unit("git.sr.ht-api.service")
+-             machine.wait_for_unit("git.sr.ht.service")
+-             machine.wait_for_unit("git.sr.ht-webhooks.service")
+-             machine.succeed("curl -sL http://git.${domain} | grep git.${domain}")
+-
+-        with subtest("Add an SSH key for Git access"):
+-             machine.execute("ssh-keygen -q -N \"\" -t rsa -f ~/.ssh/id_rsa")
+-             machine.execute("cat ${sshConfig} > ~/.ssh/config")
+-             machine.succeed("hut meta ssh-key create ~/.ssh/id_rsa.pub")
+-
+-        with subtest("Create a new repo and push contents to it"):
+-             machine.execute("git init test")
+-             machine.execute("echo \"Hello world!\" > test/hello.txt")
+-             machine.execute("cd test && git add .")
+-             machine.execute("cd test && git commit -m \"Initial commit\"")
+-             machine.execute("cd test && git tag v0.1")
+-             machine.succeed("cd test && git remote add origin git.sr.ht@git.${domain}:~${userName}/test")
+-             machine.execute("( echo -n 'git.${domain} '; cat /etc/ssh/ssh_host_ed25519_key.pub ) > ~/.ssh/known_hosts")
+-             machine.succeed("hut git create test")
+-             machine.succeed("cd test && git push --tags --set-upstream origin master")
+-
+-        with subtest("Verify that the repo is downloadable and its contents match the original"):
+-             machine.succeed("curl https://git.${domain}/~${userName}/test/archive/v0.1.tar.gz | tar -xz")
+-             machine.succeed("diff test-v0.1/hello.txt test/hello.txt")
+-      '';
+-  }
+-)
+diff --git a/nixos/tests/sourcehut/nodes/common.nix b/nixos/tests/sourcehut/nodes/common.nix
+deleted file mode 100644
+index 54660a4dade5..000000000000
+--- a/nixos/tests/sourcehut/nodes/common.nix
++++ /dev/null
+@@ -1,117 +0,0 @@
+-{
+-  config,
+-  pkgs,
+-  nodes,
+-  ...
+-}:
+-let
+-  domain = config.networking.domain;
+-
+-  # Note that wildcard certificates just under the TLD (eg. *.com)
+-  # would be rejected by clients like curl.
+-  tls-cert = pkgs.runCommand "selfSignedCerts" { buildInputs = [ pkgs.openssl ]; } ''
+-    openssl req -x509 -newkey rsa:4096 -keyout key.pem -out cert.pem -nodes -days 36500 \
+-      -subj '/CN=${domain}' -extensions v3_req \
+-      -addext 'subjectAltName = DNS:*.${domain}'
+-    install -D -t $out key.pem cert.pem
+-  '';
+-in
+-{
+-  # buildsrht needs space
+-  virtualisation.diskSize = 4 * 1024;
+-  virtualisation.memorySize = 2 * 1024;
+-  networking.enableIPv6 = false;
+-
+-  services.sourcehut = {
+-    enable = true;
+-    nginx.enable = true;
+-    nginx.virtualHost = {
+-      forceSSL = true;
+-      sslCertificate = "${tls-cert}/cert.pem";
+-      sslCertificateKey = "${tls-cert}/key.pem";
+-    };
+-    postgresql.enable = true;
+-    redis.enable = true;
+-
+-    meta.enable = true;
+-
+-    settings."sr.ht" = {
+-      environment = "production";
+-      global-domain = config.networking.domain;
+-      service-key = pkgs.writeText "service-key" "8b327279b77e32a3620e2fc9aabce491cc46e7d821fd6713b2a2e650ce114d01";
+-      network-key = pkgs.writeText "network-key" "cEEmc30BRBGkgQZcHFksiG7hjc6_dK1XR2Oo5Jb9_nQ=";
+-    };
+-    settings.webhooks.private-key = pkgs.writeText "webhook-key" "Ra3IjxgFiwG9jxgp4WALQIZw/BMYt30xWiOsqD0J7EA=";
+-    settings.mail = {
+-      smtp-from = "root+hut@${domain}";
+-      # WARNING: take care to keep pgp-privkey outside the Nix store in production,
+-      # or use LoadCredentialEncrypted=
+-      pgp-privkey = toString (
+-        pkgs.writeText "sourcehut.pgp-privkey" ''
+-          -----BEGIN PGP PRIVATE KEY BLOCK-----
+-
+-          lFgEZrFBKRYJKwYBBAHaRw8BAQdAS1Ffiytk0h0z0jfaT3qyiDUV/plVIUwOg1Yr
+-          AXP2YmsAAP0W6QMC3G2G41rzCGLeSHeGibor1+XuxvcwUpVdW7ge+BH/tDZuaXhv
+-          cy90ZXN0cy9zb3VyY2VodXQgPHJvb3QraHV0QHNvdXJjZWh1dC5sb2NhbGRvbWFp
+-          bj6IkwQTFgoAOxYhBMISh2Z08FCi969cq9R2wSP9QF2bBQJmsUEpAhsDBQsJCAcC
+-          AiICBhUKCQgLAgQWAgMBAh4HAheAAAoJENR2wSP9QF2b4JMA+wQLdxVcod/ppyvH
+-          QguGqqhkpk8KquCddOuFnQVAfHFWAQCK5putVk4mGzsoLTbOJCSGRC4pjEktZawQ
+-          MTqJmnOuC5xdBGaxQSkSCisGAQQBl1UBBQEBB0Aed6UYJyighTY+KuPNQ439st3x
+-          x04T1j58sx3AnKgYewMBCAcAAP9WLB79HO1zFRqTCnk7GIEWWogMFKVpazeBUNu9
+-          h9rzCA2+iHgEGBYKACAWIQTCEodmdPBQovevXKvUdsEj/UBdmwUCZrFBKQIbDAAK
+-          CRDUdsEj/UBdmwgJAQDVk/px/pSzqreSeDLzxlb6dOo+N1KcicsJ0akhSJUcvwD9
+-          EPhpEDZu/UBKchAutOhWwz+y6pyoF4Vt7XG+jbJQtA4=
+-          =KaQc
+-          -----END PGP PRIVATE KEY BLOCK-----
+-        ''
+-      );
+-      pgp-pubkey = pkgs.writeText "sourcehut.pgp-pubkey" ''
+-        -----BEGIN PGP PUBLIC KEY BLOCK-----
+-
+-        mDMEZrFBKRYJKwYBBAHaRw8BAQdAS1Ffiytk0h0z0jfaT3qyiDUV/plVIUwOg1Yr
+-        AXP2Ymu0Nm5peG9zL3Rlc3RzL3NvdXJjZWh1dCA8cm9vdCtodXRAc291cmNlaHV0
+-        LmxvY2FsZG9tYWluPoiTBBMWCgA7FiEEwhKHZnTwUKL3r1yr1HbBI/1AXZsFAmax
+-        QSkCGwMFCwkIBwICIgIGFQoJCAsCBBYCAwECHgcCF4AACgkQ1HbBI/1AXZvgkwD7
+-        BAt3FVyh3+mnK8dCC4aqqGSmTwqq4J1064WdBUB8cVYBAIrmm61WTiYbOygtNs4k
+-        JIZELimMSS1lrBAxOomac64LuDgEZrFBKRIKKwYBBAGXVQEFAQEHQB53pRgnKKCF
+-        Nj4q481Djf2y3fHHThPWPnyzHcCcqBh7AwEIB4h4BBgWCgAgFiEEwhKHZnTwUKL3
+-        r1yr1HbBI/1AXZsFAmaxQSkCGwwACgkQ1HbBI/1AXZsICQEA1ZP6cf6Us6q3kngy
+-        88ZW+nTqPjdSnInLCdGpIUiVHL8A/RD4aRA2bv1ASnIQLrToVsM/suqcqBeFbe1x
+-        vo2yULQO
+-        =luxZ
+-        -----END PGP PUBLIC KEY BLOCK-----
+-      '';
+-      pgp-key-id = "0xC212876674F050A2F7AF5CABD476C123FD405D9B";
+-    };
+-  };
+-
+-  networking.firewall.allowedTCPPorts = [
+-    80
+-    443
+-  ];
+-  security.pki.certificateFiles = [ "${tls-cert}/cert.pem" ];
+-  services.nginx = {
+-    enable = true;
+-    recommendedGzipSettings = true;
+-    recommendedOptimisation = true;
+-    recommendedTlsSettings = true;
+-    recommendedProxySettings = true;
+-  };
+-
+-  services.postgresql = {
+-    enable = true;
+-    enableTCPIP = false;
+-    settings.unix_socket_permissions = "0770";
+-  };
+-
+-  services.openssh = {
+-    enable = true;
+-    settings.PasswordAuthentication = false;
+-    settings.PermitRootLogin = "no";
+-  };
+-
+-  environment.systemPackages = with pkgs; [
+-    hut # For interacting with the Sourcehut APIs via CLI
+-    srht-gen-oauth-tok # To automatically generate user OAuth tokens
+-  ];
+-}
+diff --git a/pkgs/applications/version-management/sourcehut/builds.nix b/pkgs/applications/version-management/sourcehut/builds.nix
+deleted file mode 100644
+index 5896f6b68149..000000000000
+--- a/pkgs/applications/version-management/sourcehut/builds.nix
++++ /dev/null
+@@ -1,111 +0,0 @@
+-{
+-  lib,
+-  fetchFromSourcehut,
+-  buildGoModule,
+-  buildPythonPackage,
+-  srht,
+-  redis,
+-  celery,
+-  pyyaml,
+-  markdown,
+-  ansi2html,
+-  lxml,
+-  python,
+-  unzip,
+-  pip,
+-  pythonOlder,
+-  setuptools-scm,
+-}:
+-let
+-  version = "0.95.1";
+-  gqlgen = import ./fix-gqlgen-trimpath.nix {
+-    inherit unzip;
+-    gqlgenVersion = "0.17.64";
+-  };
+-
+-  patches = [ ./patches/core-go-update/builds/patch-deps.patch ];
+-
+-  src = fetchFromSourcehut {
+-    owner = "~sircmpwn";
+-    repo = "builds.sr.ht";
+-    rev = version;
+-    hash = "sha256-On/dKqIuqsCLAgYkJQOeYL7Ne983JzEYKhuLpD5vNu4=";
+-  };
+-
+-  buildsrht-api = buildGoModule (
+-    {
+-      inherit src version patches;
+-      pname = "buildsrht-api";
+-      modRoot = "api";
+-      vendorHash = "sha256-GOM7fmJvfPJW3+XzvlwQZ9hBknlXwBKjGSmtIiapleY=";
+-    }
+-    // gqlgen
+-  );
+-
+-  buildsrht-worker = buildGoModule (
+-    {
+-      inherit src version patches;
+-      pname = "buildsrht-worker";
+-      modRoot = "worker";
+-      vendorHash = "sha256-nEXnCeUxlUMNUqhe82MKREXcaC9pvqZqyqhyQW+jQjQ=";
+-    }
+-    // gqlgen
+-  );
+-in
+-buildPythonPackage rec {
+-  inherit src version patches;
+-  pname = "buildsrht";
+-  pyproject = true;
+-
+-  disabled = pythonOlder "3.7";
+-
+-  nativeBuildInputs = [
+-    pip
+-    setuptools-scm
+-  ];
+-
+-  propagatedBuildInputs = [
+-    srht
+-    redis
+-    celery
+-    pyyaml
+-    markdown
+-    # Unofficial dependencies
+-    ansi2html
+-    lxml
+-  ];
+-
+-  env = {
+-    PKGVER = version;
+-    SRHT_PATH = "${srht}/${python.sitePackages}/srht";
+-    PREFIX = placeholder "out";
+-  };
+-
+-  postBuild = ''
+-    make SASSC_INCLUDE=-I${srht}/share/sourcehut/scss/ all-share
+-  '';
+-
+-  postInstall = ''
+-    mkdir -p $out/lib
+-    mkdir -p $out/bin/builds.sr.ht
+-
+-    cp -r images $out/lib
+-    cp contrib/submit_image_build $out/bin/builds.sr.ht
+-    ln -s ${buildsrht-api}/bin/api $out/bin/builds.sr.ht-api
+-    ln -s ${buildsrht-worker}/bin/worker $out/bin/builds.sr.ht-worker
+-    install -Dm644 schema.sql $out/share/sourcehut/builds.sr.ht-schema.sql
+-    make install-share
+-  '';
+-
+-  pythonImportsCheck = [ "buildsrht" ];
+-
+-  meta = with lib; {
+-    homepage = "https://git.sr.ht/~sircmpwn/builds.sr.ht";
+-    description = "Continuous integration service for the sr.ht network";
+-    license = licenses.agpl3Only;
+-    maintainers = with maintainers; [
+-      eadwu
+-      christoph-heiss
+-    ];
+-  };
+-}
+diff --git a/pkgs/applications/version-management/sourcehut/core.nix b/pkgs/applications/version-management/sourcehut/core.nix
+deleted file mode 100644
+index d600117e225f..000000000000
+--- a/pkgs/applications/version-management/sourcehut/core.nix
++++ /dev/null
+@@ -1,104 +0,0 @@
+-{
+-  lib,
+-  fetchFromSourcehut,
+-  buildPythonPackage,
+-  flask,
+-  humanize,
+-  sqlalchemy,
+-  sqlalchemy-utils,
+-  psycopg2,
+-  markdown,
+-  mistletoe,
+-  bleach,
+-  requests,
+-  beautifulsoup4,
+-  pygments,
+-  cryptography,
+-  prometheus-client,
+-  alembic,
+-  redis,
+-  celery,
+-  html5lib,
+-  importlib-metadata,
+-  tinycss2,
+-  sassc,
+-  pythonOlder,
+-  minify,
+-  setuptools-scm,
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "srht";
+-  version = "0.76.1";
+-  pyproject = true;
+-
+-  disabled = pythonOlder "3.7";
+-
+-  src = fetchFromSourcehut {
+-    owner = "~sircmpwn";
+-    repo = "core.sr.ht";
+-    rev = version;
+-    hash = "sha256-lAN1JZXQuN2zxi/BdBtbNj52LPj9iYn0WB2OpyQcyuU=";
+-    fetchSubmodules = true;
+-  };
+-
+-  patches = [
+-    # Fix Unix socket support in RedisQueueCollector
+-    patches/redis-socket/core/0001-Fix-Unix-socket-support-in-RedisQueueCollector.patch
+-  ];
+-
+-  nativeBuildInputs = [
+-    setuptools-scm
+-  ];
+-
+-  propagatedNativeBuildInputs = [
+-    sassc
+-    minify
+-  ];
+-
+-  propagatedBuildInputs = [
+-    flask
+-    humanize
+-    sqlalchemy
+-    sqlalchemy-utils
+-    psycopg2
+-    markdown
+-    mistletoe
+-    bleach
+-    requests
+-    beautifulsoup4
+-    pygments
+-    cryptography
+-    prometheus-client
+-    alembic
+-    redis
+-    celery
+-    # Used transitively through beautifulsoup4
+-    html5lib
+-    # Used transitively trough bleach.css_sanitizer
+-    tinycss2
+-    # Used by srht.debug
+-    importlib-metadata
+-  ];
+-
+-  env = {
+-    PREFIX = placeholder "out";
+-    PKGVER = version;
+-  };
+-
+-  postInstall = ''
+-    make install
+-  '';
+-
+-  pythonImportsCheck = [ "srht" ];
+-
+-  meta = with lib; {
+-    homepage = "https://git.sr.ht/~sircmpwn/core.sr.ht";
+-    description = "Core modules for sr.ht";
+-    license = licenses.bsd3;
+-    maintainers = with maintainers; [
+-      eadwu
+-      christoph-heiss
+-    ];
+-  };
+-}
+diff --git a/pkgs/applications/version-management/sourcehut/default.nix b/pkgs/applications/version-management/sourcehut/default.nix
+deleted file mode 100644
+index ede187a215fc..000000000000
+--- a/pkgs/applications/version-management/sourcehut/default.nix
++++ /dev/null
+@@ -1,56 +0,0 @@
+-{
+-  lib,
+-  python3,
+-  callPackage,
+-  recurseIntoAttrs,
+-  nixosTests,
+-  config,
+-}:
+-
+-# To expose the *srht modules, they have to be a python module so we use `buildPythonModule`
+-# Then we expose them through all-packages.nix as an application through `toPythonApplication`
+-# https://github.com/NixOS/nixpkgs/pull/54425#discussion_r250688781
+-let
+-  python = python3.override {
+-    self = python;
+-    packageOverrides = self: super: {
+-      srht = self.callPackage ./core.nix { };
+-
+-      buildsrht = self.callPackage ./builds.nix { };
+-      gitsrht = self.callPackage ./git.nix { };
+-      hgsrht = self.callPackage ./hg.nix { };
+-      hubsrht = self.callPackage ./hub.nix { };
+-      listssrht = self.callPackage ./lists.nix { };
+-      mansrht = self.callPackage ./man.nix { };
+-      metasrht = self.callPackage ./meta.nix { };
+-      pastesrht = self.callPackage ./paste.nix { };
+-      todosrht = self.callPackage ./todo.nix { };
+-
+-      scmsrht = self.callPackage ./scm.nix { };
+-    };
+-  };
+-in
+-with python.pkgs;
+-recurseIntoAttrs (
+-  {
+-    inherit python;
+-    coresrht = toPythonApplication srht;
+-    buildsrht = toPythonApplication buildsrht;
+-    gitsrht = toPythonApplication gitsrht;
+-    hgsrht = toPythonApplication hgsrht;
+-    hubsrht = toPythonApplication hubsrht;
+-    listssrht = toPythonApplication listssrht;
+-    mansrht = toPythonApplication mansrht;
+-    metasrht = toPythonApplication metasrht;
+-    pagessrht = callPackage ./pages.nix { };
+-    pastesrht = toPythonApplication pastesrht;
+-    todosrht = toPythonApplication todosrht;
+-    passthru.tests = {
+-      nixos-sourcehut = nixosTests.sourcehut;
+-    };
+-  }
+-  // lib.optionalAttrs config.allowAliases {
+-    # Added 2022-10-29
+-    dispatchsrht = throw "dispatch is deprecated. See https://sourcehut.org/blog/2022-08-01-dispatch-deprecation-plans/ for more information.";
+-  }
+-)
+diff --git a/pkgs/applications/version-management/sourcehut/fix-gqlgen-trimpath.nix b/pkgs/applications/version-management/sourcehut/fix-gqlgen-trimpath.nix
+deleted file mode 100644
+index 562ce6e445d3..000000000000
+--- a/pkgs/applications/version-management/sourcehut/fix-gqlgen-trimpath.nix
++++ /dev/null
+@@ -1,35 +0,0 @@
+-{
+-  unzip,
+-  gqlgenVersion,
+-}:
+-{
+-  overrideModAttrs = (
+-    _: {
+-      # No need to workaround -trimpath: it's not used in goModules,
+-      # but do download `go generate`'s dependencies nonetheless.
+-      preBuild = ''
+-        if [ -d ./loaders ]; then go generate ./loaders; fi
+-        if [ -d ./graph ]; then go generate ./graph; fi
+-      '';
+-    }
+-  );
+-
+-  # Workaround this error:
+-  #   go: git.sr.ht/~emersion/go-emailthreads@v0.0.0-20220412093310-4fd792e343ba: module lookup disabled by GOPROXY=off
+-  #   tidy failed: go mod tidy failed: exit status 1
+-  #   graph/generate.go:10: running "go": exit status 1
+-  proxyVendor = true;
+-
+-  nativeBuildInputs = [ unzip ];
+-
+-  # Workaround -trimpath in the package derivation:
+-  # https://github.com/99designs/gqlgen/issues/1537
+-  # This is to give `go generate ./graph` access to gqlgen's *.gotpl files
+-  # If it fails, the gqlgenVersion may have to be updated.
+-  preBuild = ''
+-    unzip ''${GOPROXY#"file://"}/github.com/99designs/gqlgen/@v/v${gqlgenVersion}.zip
+-    if [ -d ./loaders ]; then go generate ./loaders; fi
+-    if [ -d ./graph ]; then go generate ./graph; fi
+-    rm -rf github.com
+-  '';
+-}
+diff --git a/pkgs/applications/version-management/sourcehut/git.nix b/pkgs/applications/version-management/sourcehut/git.nix
+deleted file mode 100644
+index cf58b41994e5..000000000000
+--- a/pkgs/applications/version-management/sourcehut/git.nix
++++ /dev/null
+@@ -1,153 +0,0 @@
+-{
+-  lib,
+-  fetchFromSourcehut,
+-  buildGoModule,
+-  buildPythonPackage,
+-  python,
+-  srht,
+-  scmsrht,
+-  pygit2,
+-  minio,
+-  pythonOlder,
+-  unzip,
+-  pip,
+-  setuptools-scm,
+-}:
+-let
+-  version = "0.88.10";
+-  gqlgen = import ./fix-gqlgen-trimpath.nix {
+-    inherit unzip;
+-    gqlgenVersion = "0.17.64";
+-  };
+-
+-  src = fetchFromSourcehut {
+-    owner = "~sircmpwn";
+-    repo = "git.sr.ht";
+-    rev = version;
+-    hash = "sha256-o7d2EIx9oJAQSIrMMG/TYjAo7PJwT6rE8kcVMKoYenY=";
+-  };
+-
+-  patches = [ ./patches/core-go-update/git/patch-deps.patch ];
+-
+-  gitApi = buildGoModule (
+-    {
+-      inherit src version patches;
+-      pname = "gitsrht-api";
+-      modRoot = "api";
+-      vendorHash = "sha256-20SxOZrvj41L8A5nuOro9DYiK6FyhwJK5cNAvxPB7qw=";
+-    }
+-    // gqlgen
+-  );
+-
+-  gitDispatch = buildGoModule (
+-    {
+-      inherit src version patches;
+-      pname = "gitsrht-dispatch";
+-      modRoot = "dispatch";
+-      vendorHash = "sha256-MXLF7vO8SmUkU1nOxhObuzjT2ZRQQluIX7TRrxL7/3Y=";
+-
+-      postPatch = ''
+-        substituteInPlace dispatch/main.go \
+-          --replace-fail /var/log/git.sr.ht-dispatch /var/log/sourcehut/git.sr.ht-dispatch
+-      '';
+-    }
+-    // gqlgen
+-  );
+-
+-  gitKeys = buildGoModule (
+-    {
+-      inherit src version patches;
+-      pname = "gitsrht-keys";
+-      modRoot = "keys";
+-      vendorHash = "sha256-MXLF7vO8SmUkU1nOxhObuzjT2ZRQQluIX7TRrxL7/3Y=";
+-
+-      postPatch = ''
+-        substituteInPlace keys/main.go \
+-          --replace-fail /var/log/git.sr.ht-keys /var/log/sourcehut/git.sr.ht-keys
+-      '';
+-    }
+-    // gqlgen
+-  );
+-
+-  gitShell = buildGoModule (
+-    {
+-      inherit src version patches;
+-      pname = "gitsrht-shell";
+-      modRoot = "shell";
+-      vendorHash = "sha256-MXLF7vO8SmUkU1nOxhObuzjT2ZRQQluIX7TRrxL7/3Y=";
+-
+-      postPatch = ''
+-        substituteInPlace shell/main.go \
+-          --replace-fail /var/log/git.sr.ht-shell /var/log/sourcehut/git.sr.ht-shell
+-      '';
+-    }
+-    // gqlgen
+-  );
+-
+-  gitUpdateHook = buildGoModule (
+-    {
+-      inherit src version patches;
+-      pname = "gitsrht-update-hook";
+-      modRoot = "update-hook";
+-      vendorHash = "sha256-MXLF7vO8SmUkU1nOxhObuzjT2ZRQQluIX7TRrxL7/3Y=";
+-
+-      postPatch = ''
+-        substituteInPlace update-hook/main.go \
+-          --replace-fail /var/log/git.sr.ht-update-hook /var/log/sourcehut/git.sr.ht-update-hook
+-      '';
+-    }
+-    // gqlgen
+-  );
+-in
+-buildPythonPackage rec {
+-  inherit src version patches;
+-  pname = "gitsrht";
+-  pyproject = true;
+-
+-  disabled = pythonOlder "3.7";
+-
+-  nativeBuildInputs = [
+-    pip
+-    setuptools-scm
+-  ];
+-
+-  propagatedBuildInputs = [
+-    srht
+-    scmsrht
+-    pygit2
+-    minio
+-  ];
+-
+-  env = {
+-    PKGVER = version;
+-    SRHT_PATH = "${srht}/${python.sitePackages}/srht";
+-    PREFIX = placeholder "out";
+-  };
+-
+-  postBuild = ''
+-    make SASSC_INCLUDE=-I${srht}/share/sourcehut/scss/ all-share
+-  '';
+-
+-  postInstall = ''
+-    mkdir -p $out/bin
+-    ln -s ${gitApi}/bin/api $out/bin/git.sr.ht-api
+-    ln -s ${gitDispatch}/bin/dispatch $out/bin/git.sr.ht-dispatch
+-    ln -s ${gitKeys}/bin/keys $out/bin/git.sr.ht-keys
+-    ln -s ${gitShell}/bin/shell $out/bin/git.sr.ht-shell
+-    ln -s ${gitUpdateHook}/bin/update-hook $out/bin/git.sr.ht-update-hook
+-    install -Dm644 schema.sql $out/share/sourcehut/git.sr.ht-schema.sql
+-    make PREFIX=$out install-share
+-  '';
+-
+-  pythonImportsCheck = [ "gitsrht" ];
+-
+-  meta = with lib; {
+-    homepage = "https://git.sr.ht/~sircmpwn/git.sr.ht";
+-    description = "Git repository hosting service for the sr.ht network";
+-    license = licenses.agpl3Only;
+-    maintainers = with maintainers; [
+-      eadwu
+-      christoph-heiss
+-    ];
+-  };
+-}
+diff --git a/pkgs/applications/version-management/sourcehut/hg.nix b/pkgs/applications/version-management/sourcehut/hg.nix
+deleted file mode 100644
+index 59642035e236..000000000000
+--- a/pkgs/applications/version-management/sourcehut/hg.nix
++++ /dev/null
+@@ -1,117 +0,0 @@
+-{
+-  lib,
+-  fetchFromSourcehut,
+-  fetchpatch,
+-  buildGoModule,
+-  buildPythonPackage,
+-  srht,
+-  python-hglib,
+-  scmsrht,
+-  unidiff,
+-  python,
+-  unzip,
+-  pip,
+-  pythonOlder,
+-  setuptools-scm,
+-}:
+-
+-let
+-  version = "0.36.1";
+-  gqlgen = import ./fix-gqlgen-trimpath.nix {
+-    inherit unzip;
+-    gqlgenVersion = "0.17.64";
+-  };
+-
+-  patches = [
+-    (fetchpatch {
+-      name = "update-core-go-and-gqlgen.patch";
+-      url = "https://hg.sr.ht/~sircmpwn/hg.sr.ht/rev/2765f086c3a67e00219cabe9a1dd01b2012c5c12.patch";
+-      hash = "sha256-MLZG07tD7vrfvx2GDRUvFd/7VxxZLrAa/C3bB/IvQpI=";
+-    })
+-    ./patches/core-go-update/hg/patch-deps.patch
+-  ];
+-
+-  src = fetchFromSourcehut {
+-    owner = "~sircmpwn";
+-    repo = "hg.sr.ht";
+-    rev = version;
+-    hash = "sha256-EeWRUb/BZ+KJXNqmzCFYHkvWUaPvF/F7ZaOYM0IEYwk=";
+-    vc = "hg";
+-  };
+-
+-  hgsrht-api = buildGoModule (
+-    {
+-      inherit src version patches;
+-      pname = "hgsrht-api";
+-      modRoot = "api";
+-      vendorHash = "sha256-elaVmyaO5IbzsnBYRjJvmoOFR8gx1xCfzd3z01KNXVA=";
+-    }
+-    // gqlgen
+-  );
+-
+-  hgsrht-keys = buildGoModule {
+-    inherit src version patches;
+-    pname = "hgsrht-keys";
+-    modRoot = "keys";
+-    vendorHash = "sha256-U5NtgyUgVqI25XBg51U7glNRpR5MZBCcsuuR6f+gZc8=";
+-
+-    postPatch = ''
+-      substituteInPlace keys/main.go \
+-        --replace-fail /var/log/hg.sr.ht-keys /var/log/sourcehut/hg.sr.ht-keys
+-    '';
+-  };
+-in
+-buildPythonPackage rec {
+-  inherit src version patches;
+-  pname = "hgsrht";
+-
+-  pyproject = true;
+-
+-  disabled = pythonOlder "3.7";
+-
+-  postPatch = ''
+-    substituteInPlace hg.sr.ht-shell \
+-      --replace-fail /var/log/hg.sr.ht-shell /var/log/sourcehut/hg.sr.ht-shell
+-  '';
+-
+-  nativeBuildInputs = [
+-    pip
+-    setuptools-scm
+-  ];
+-
+-  propagatedBuildInputs = [
+-    python-hglib
+-    scmsrht
+-    srht
+-    unidiff
+-  ];
+-
+-  env = {
+-    PKGVER = version;
+-    SRHT_PATH = "${srht}/${python.sitePackages}/srht";
+-    PREFIX = placeholder "out";
+-  };
+-
+-  postBuild = ''
+-    make SASSC_INCLUDE=-I${srht}/share/sourcehut/scss/ all-share
+-  '';
+-
+-  postInstall = ''
+-    ln -s ${hgsrht-api}/bin/api $out/bin/hg.sr.ht-api
+-    ln -s ${hgsrht-keys}/bin/hgsrht-keys $out/bin/hg.sr.ht-keys
+-    install -Dm644 schema.sql $out/share/sourcehut/hg.sr.ht-schema.sql
+-    make install-share
+-  '';
+-
+-  pythonImportsCheck = [ "hgsrht" ];
+-
+-  meta = with lib; {
+-    homepage = "https://hg.sr.ht/~sircmpwn/hg.sr.ht";
+-    description = "Mercurial repository hosting service for the sr.ht network";
+-    license = licenses.agpl3Only;
+-    maintainers = with maintainers; [
+-      eadwu
+-      christoph-heiss
+-    ];
+-  };
+-}
+diff --git a/pkgs/applications/version-management/sourcehut/hub.nix b/pkgs/applications/version-management/sourcehut/hub.nix
+deleted file mode 100644
+index 52b30b793ab6..000000000000
+--- a/pkgs/applications/version-management/sourcehut/hub.nix
++++ /dev/null
+@@ -1,90 +0,0 @@
+-{
+-  lib,
+-  fetchFromSourcehut,
+-  buildGoModule,
+-  buildPythonPackage,
+-  python,
+-  srht,
+-  setuptools-scm,
+-  pip,
+-  pyyaml,
+-  pythonOlder,
+-  unzip,
+-}:
+-
+-let
+-  version = "0.20.2";
+-  gqlgen = import ./fix-gqlgen-trimpath.nix {
+-    inherit unzip;
+-    gqlgenVersion = "0.17.64";
+-  };
+-
+-  patches = [ ./patches/core-go-update/hub/patch-deps.patch ];
+-
+-  src = fetchFromSourcehut {
+-    owner = "~sircmpwn";
+-    repo = "hub.sr.ht";
+-    rev = version;
+-    hash = "sha256-blaaJ7kQBkswmSpEVEsDm6vaxuMuCcW2wmeN+fbwzjg=";
+-  };
+-
+-  hubsrht-api = buildGoModule (
+-    {
+-      inherit src version patches;
+-      pname = "hubsrht-api";
+-      modRoot = "api";
+-      vendorHash = "sha256-jKNHZrFydp3+cD8MR2izzE8bi4H2uT/7+x/wmPkEIIc=";
+-    }
+-    // gqlgen
+-  );
+-in
+-buildPythonPackage rec {
+-  inherit src version patches;
+-  pname = "hubsrht";
+-  pyproject = true;
+-
+-  disabled = pythonOlder "3.7";
+-
+-  nativeBuildInputs = [
+-    pip
+-    setuptools-scm
+-  ];
+-
+-  propagatedBuildInputs = [
+-    srht
+-    pyyaml
+-  ];
+-
+-  env = {
+-    PKGVER = version;
+-    SRHT_PATH = "${srht}/${python.sitePackages}/srht";
+-    PREFIX = placeholder "out";
+-  };
+-
+-  postBuild = ''
+-    make SASSC_INCLUDE=-I${srht}/share/sourcehut/scss/ all-share
+-  '';
+-
+-  postInstall = ''
+-    ln -s ${hubsrht-api}/bin/api $out/bin/hub.sr.ht-api
+-    install -Dm644 schema.sql $out/share/sourcehut/hub.sr.ht-schema.sql
+-    make install-share
+-  '';
+-
+-  # Module has no tests
+-  doCheck = false;
+-
+-  pythonImportsCheck = [
+-    "hubsrht"
+-  ];
+-
+-  meta = with lib; {
+-    homepage = "https://git.sr.ht/~sircmpwn/hub.sr.ht";
+-    description = "Project hub service for the sr.ht network";
+-    license = licenses.agpl3Only;
+-    maintainers = with maintainers; [
+-      eadwu
+-      christoph-heiss
+-    ];
+-  };
+-}
+diff --git a/pkgs/applications/version-management/sourcehut/lists.nix b/pkgs/applications/version-management/sourcehut/lists.nix
+deleted file mode 100644
+index f36515a55b7b..000000000000
+--- a/pkgs/applications/version-management/sourcehut/lists.nix
++++ /dev/null
+@@ -1,92 +0,0 @@
+-{
+-  lib,
+-  fetchFromSourcehut,
+-  buildGoModule,
+-  buildPythonPackage,
+-  srht,
+-  aiosmtpd,
+-  asyncpg,
+-  pygit2,
+-  emailthreads,
+-  python,
+-  unzip,
+-  pip,
+-  pythonOlder,
+-  setuptools-scm,
+-}:
+-
+-let
+-  version = "0.62.3";
+-  gqlgen = import ./fix-gqlgen-trimpath.nix {
+-    inherit unzip;
+-    gqlgenVersion = "0.17.64";
+-  };
+-
+-  patches = [ ./patches/core-go-update/lists/patch-deps.patch ];
+-
+-  src = fetchFromSourcehut {
+-    owner = "~sircmpwn";
+-    repo = "lists.sr.ht";
+-    rev = version;
+-    hash = "sha256-HU3hnKdIoseCo1/lt3GIOQ5d3joykN11/Bzvk4xvH4Y=";
+-  };
+-
+-  listssrht-api = buildGoModule (
+-    {
+-      inherit src version patches;
+-      pname = "listssrht-api";
+-      modRoot = "api";
+-      vendorHash = "sha256-XKDEr8ESs9oBh7DKu2jgPEMDY99nN25inkNwU/rrza8=";
+-    }
+-    // gqlgen
+-  );
+-in
+-buildPythonPackage rec {
+-  inherit src version patches;
+-  pname = "listssrht";
+-  pyproject = true;
+-
+-  disabled = pythonOlder "3.7";
+-
+-  nativeBuildInputs = [
+-    pip
+-    setuptools-scm
+-  ];
+-
+-  propagatedBuildInputs = [
+-    srht
+-    aiosmtpd
+-    asyncpg
+-    pygit2
+-    # Unofficial dependency
+-    emailthreads
+-  ];
+-
+-  env = {
+-    PKGVER = version;
+-    SRHT_PATH = "${srht}/${python.sitePackages}/srht";
+-    PREFIX = placeholder "out";
+-  };
+-
+-  postBuild = ''
+-    make SASSC_INCLUDE=-I${srht}/share/sourcehut/scss/ all-share
+-  '';
+-
+-  postInstall = ''
+-    ln -s ${listssrht-api}/bin/api $out/bin/lists.sr.ht-api
+-    install -Dm644 schema.sql $out/share/sourcehut/lists.sr.ht-schema.sql
+-    make install-share
+-  '';
+-
+-  pythonImportsCheck = [ "listssrht" ];
+-
+-  meta = with lib; {
+-    homepage = "https://git.sr.ht/~sircmpwn/lists.sr.ht";
+-    description = "Mailing list service for the sr.ht network";
+-    license = licenses.agpl3Only;
+-    maintainers = with maintainers; [
+-      eadwu
+-      christoph-heiss
+-    ];
+-  };
+-}
+diff --git a/pkgs/applications/version-management/sourcehut/man.nix b/pkgs/applications/version-management/sourcehut/man.nix
+deleted file mode 100644
+index 8b9e0525a926..000000000000
+--- a/pkgs/applications/version-management/sourcehut/man.nix
++++ /dev/null
+@@ -1,85 +0,0 @@
+-{
+-  lib,
+-  fetchFromSourcehut,
+-  buildGoModule,
+-  buildPythonPackage,
+-  srht,
+-  pygit2,
+-  python,
+-  unzip,
+-  pip,
+-  pythonOlder,
+-  setuptools-scm,
+-}:
+-
+-let
+-  version = "0.18.1";
+-  gqlgen = import ./fix-gqlgen-trimpath.nix {
+-    inherit unzip;
+-    gqlgenVersion = "0.17.64";
+-  };
+-
+-  patches = [ ./patches/core-go-update/man/patch-deps.patch ];
+-
+-  src = fetchFromSourcehut {
+-    owner = "~sircmpwn";
+-    repo = "man.sr.ht";
+-    rev = version;
+-    hash = "sha256-c2xFC1pmOSGGMP4RVOmgFogj7CY2kHrADsWsm7M5ZK4=";
+-  };
+-
+-  mansrht-api = buildGoModule (
+-    {
+-      inherit src version patches;
+-      pname = "mansrht-api";
+-      modRoot = "api";
+-      vendorHash = "sha256-jKNHZrFydp3+cD8MR2izzE8bi4H2uT/7+x/wmPkEIIc=";
+-    }
+-    // gqlgen
+-  );
+-in
+-buildPythonPackage rec {
+-  inherit src version patches;
+-  pname = "mansrht";
+-  pyproject = true;
+-
+-  disabled = pythonOlder "3.7";
+-
+-  nativeBuildInputs = [
+-    pip
+-    setuptools-scm
+-  ];
+-
+-  propagatedBuildInputs = [
+-    srht
+-    pygit2
+-  ];
+-
+-  env = {
+-    PKGVER = version;
+-    SRHT_PATH = "${srht}/${python.sitePackages}/srht";
+-    PREFIX = placeholder "out";
+-  };
+-
+-  postBuild = ''
+-    make SASSC_INCLUDE=-I${srht}/share/sourcehut/scss/ all-share
+-  '';
+-
+-  postInstall = ''
+-    ln -s ${mansrht-api}/bin/api $out/bin/man.sr.ht-api
+-    install -Dm644 schema.sql $out/share/sourcehut/man.sr.ht-schema.sql
+-    make install-share
+-  '';
+-
+-  pythonImportsCheck = [ "mansrht" ];
+-
+-  meta = with lib; {
+-    homepage = "https://git.sr.ht/~sircmpwn/man.sr.ht";
+-    description = "Wiki service for the sr.ht network";
+-    license = licenses.agpl3Only;
+-    maintainers = with maintainers; [
+-      eadwu
+-      christoph-heiss
+-    ];
+-  };
+-}
+diff --git a/pkgs/applications/version-management/sourcehut/meta.nix b/pkgs/applications/version-management/sourcehut/meta.nix
+deleted file mode 100644
+index 356812b643d8..000000000000
+--- a/pkgs/applications/version-management/sourcehut/meta.nix
++++ /dev/null
+@@ -1,99 +0,0 @@
+-{
+-  lib,
+-  fetchFromSourcehut,
+-  buildPythonPackage,
+-  buildGoModule,
+-  alembic,
+-  bcrypt,
+-  dnspython,
+-  qrcode,
+-  redis,
+-  srht,
+-  stripe,
+-  prometheus-client,
+-  zxcvbn,
+-  python,
+-  unzip,
+-  pip,
+-  pythonOlder,
+-  setuptools-scm,
+-}:
+-let
+-  version = "0.72.11";
+-  gqlgen = import ./fix-gqlgen-trimpath.nix {
+-    inherit unzip;
+-    gqlgenVersion = "0.17.64";
+-  };
+-
+-  patches = [ ./patches/core-go-update/meta/patch-deps.patch ];
+-
+-  src = fetchFromSourcehut {
+-    owner = "~sircmpwn";
+-    repo = "meta.sr.ht";
+-    rev = version;
+-    hash = "sha256-dh+9wSQLL69xZ2Elmkyb9vEwpE7U7szz62VVS/0IM7Q=";
+-  };
+-
+-  metasrht-api = buildGoModule (
+-    {
+-      inherit src version patches;
+-      pname = "metasrht-api";
+-      modRoot = "api";
+-      vendorHash = "sha256-z4gRqI05t3m7ANyDJHmBcOCW476IG/eTfLetPRPbqtg=";
+-    }
+-    // gqlgen
+-  );
+-in
+-buildPythonPackage rec {
+-  pname = "metasrht";
+-  inherit version src patches;
+-  pyproject = true;
+-
+-  disabled = pythonOlder "3.7";
+-
+-  nativeBuildInputs = [
+-    pip
+-    setuptools-scm
+-  ];
+-
+-  propagatedBuildInputs = [
+-    alembic
+-    bcrypt
+-    dnspython
+-    qrcode
+-    redis
+-    srht
+-    stripe
+-    prometheus-client
+-    zxcvbn
+-  ];
+-
+-  env = {
+-    PKGVER = version;
+-    SRHT_PATH = "${srht}/${python.sitePackages}/srht";
+-    PREFIX = placeholder "out";
+-  };
+-
+-  postBuild = ''
+-    make SASSC_INCLUDE=-I${srht}/share/sourcehut/scss/ all-share
+-  '';
+-
+-  postInstall = ''
+-    mkdir -p $out/bin
+-    ln -s ${metasrht-api}/bin/api $out/bin/meta.sr.ht-api
+-    install -Dm644 schema.sql $out/share/sourcehut/meta.sr.ht-schema.sql
+-    make install-share
+-  '';
+-
+-  pythonImportsCheck = [ "metasrht" ];
+-
+-  meta = with lib; {
+-    homepage = "https://git.sr.ht/~sircmpwn/meta.sr.ht";
+-    description = "Account management service for the sr.ht network";
+-    license = licenses.agpl3Only;
+-    maintainers = with maintainers; [
+-      eadwu
+-      christoph-heiss
+-    ];
+-  };
+-}
+diff --git a/pkgs/applications/version-management/sourcehut/pages.nix b/pkgs/applications/version-management/sourcehut/pages.nix
+deleted file mode 100644
+index cd3aa0db0ce7..000000000000
+--- a/pkgs/applications/version-management/sourcehut/pages.nix
++++ /dev/null
+@@ -1,51 +0,0 @@
+-{
+-  lib,
+-  fetchFromSourcehut,
+-  buildGoModule,
+-  unzip,
+-}:
+-
+-buildGoModule (
+-  rec {
+-    pname = "pagessrht";
+-    version = "0.16.0";
+-
+-    src = fetchFromSourcehut {
+-      owner = "~sircmpwn";
+-      repo = "pages.sr.ht";
+-      rev = version;
+-      hash = "sha256-XnKNXYzg9wuL4U2twkAspaQJZy2HWLQQQl9AITtipVU=";
+-    };
+-
+-    patches = ./patches/core-go-update/pages/patch-deps.patch;
+-
+-    postPatch = ''
+-      substituteInPlace Makefile \
+-        --replace-fail "all: server daily" ""
+-    '';
+-
+-    vendorHash = "sha256-klDROxNvR7lk79ptckulImVVwsAfcnKtJJAaevlZSWU=";
+-
+-    postInstall = ''
+-      mkdir -p $out/share/sql/
+-      cp -r -t $out/share/sql/ schema.sql migrations
+-    '';
+-
+-    meta = with lib; {
+-      homepage = "https://git.sr.ht/~sircmpwn/pages.sr.ht";
+-      description = "Web hosting service for the sr.ht network";
+-      mainProgram = "pages.sr.ht";
+-      license = licenses.agpl3Only;
+-      maintainers = with maintainers; [
+-        eadwu
+-        christoph-heiss
+-      ];
+-    };
+-    # There is no ./loaders but this does not cause troubles
+-    # to go generate
+-  }
+-  // import ./fix-gqlgen-trimpath.nix {
+-    inherit unzip;
+-    gqlgenVersion = "0.17.64";
+-  }
+-)
+diff --git a/pkgs/applications/version-management/sourcehut/paste.nix b/pkgs/applications/version-management/sourcehut/paste.nix
+deleted file mode 100644
+index e4208de8cd08..000000000000
+--- a/pkgs/applications/version-management/sourcehut/paste.nix
++++ /dev/null
+@@ -1,86 +0,0 @@
+-{
+-  lib,
+-  fetchFromSourcehut,
+-  buildGoModule,
+-  buildPythonPackage,
+-  srht,
+-  pip,
+-  pyyaml,
+-  python,
+-  pythonOlder,
+-  setuptools-scm,
+-  unzip,
+-}:
+-
+-let
+-  version = "0.16.1";
+-  gqlgen = import ./fix-gqlgen-trimpath.nix {
+-    inherit unzip;
+-    gqlgenVersion = "0.17.64";
+-  };
+-
+-  patches = [ ./patches/core-go-update/paste/patch-deps.patch ];
+-
+-  src = fetchFromSourcehut {
+-    owner = "~sircmpwn";
+-    repo = "paste.sr.ht";
+-    rev = version;
+-    hash = "sha256-SWtkE2/sTTJo0zAVFRfsA7fVF359OvgiHOT+yRaiads=";
+-  };
+-
+-  pastesrht-api = buildGoModule (
+-    {
+-      inherit src version patches;
+-      pname = "pastesrht-api";
+-      modRoot = "api";
+-      vendorHash = "sha256-uVqxPa1YggPgdSzGzXxVNdf4dM2DPGDXajkSXz4NhFM=";
+-    }
+-    // gqlgen
+-  );
+-in
+-buildPythonPackage rec {
+-  inherit src version patches;
+-  pname = "pastesrht";
+-  pyproject = true;
+-
+-  disabled = pythonOlder "3.7";
+-
+-  nativeBuildInputs = [
+-    pip
+-    setuptools-scm
+-  ];
+-
+-  propagatedBuildInputs = [
+-    srht
+-    pyyaml
+-  ];
+-
+-  env = {
+-    PKGVER = version;
+-    SRHT_PATH = "${srht}/${python.sitePackages}/srht";
+-    PREFIX = placeholder "out";
+-  };
+-
+-  postBuild = ''
+-    make SASSC_INCLUDE=-I${srht}/share/sourcehut/scss/ all-share
+-  '';
+-
+-  postInstall = ''
+-    mkdir -p $out/bin
+-    ln -s ${pastesrht-api}/bin/api $out/bin/paste.sr.ht-api
+-    make install-share
+-  '';
+-
+-  pythonImportsCheck = [ "pastesrht" ];
+-
+-  meta = with lib; {
+-    homepage = "https://git.sr.ht/~sircmpwn/paste.sr.ht";
+-    description = "Ad-hoc text file hosting service for the sr.ht network";
+-    license = licenses.agpl3Only;
+-    maintainers = with maintainers; [
+-      eadwu
+-      nessdoor
+-      christoph-heiss
+-    ];
+-  };
+-}
+diff --git a/pkgs/applications/version-management/sourcehut/patches/core-go-update/builds/patch-deps.patch b/pkgs/applications/version-management/sourcehut/patches/core-go-update/builds/patch-deps.patch
+deleted file mode 100644
+index 27017b57ed8c..000000000000
+--- a/pkgs/applications/version-management/sourcehut/patches/core-go-update/builds/patch-deps.patch
++++ /dev/null
+@@ -1,25 +0,0 @@
+-diff --git a/go.mod b/go.mod
+-index 07f7c64..972b258 100644
+---- a/go.mod
+-+++ b/go.mod
+-@@ -5,7 +5,7 @@ go 1.22.5
+- toolchain go1.24.0
+- 
+- require (
+--	git.sr.ht/~sircmpwn/core-go v0.0.0-20250304085405-cbf919e45b5b
+-+	git.sr.ht/~sircmpwn/core-go v0.0.0-20250311210855-6ba248d8be1b
+- 	git.sr.ht/~sircmpwn/dowork v0.0.0-20241216125407-2b00aa42322c
+- 	github.com/99designs/gqlgen v0.17.64
+- 	github.com/Masterminds/squirrel v1.5.4
+-diff --git a/go.sum b/go.sum
+-index aaccf89..73bfe7c 100644
+---- a/go.sum
+-+++ b/go.sum
+-@@ -1,5 +1,7 @@
+- git.sr.ht/~sircmpwn/core-go v0.0.0-20250304085405-cbf919e45b5b h1:d76irAQODAtl5G1zmKfwf60544fyGz74YT9k+7yYVxc=
+- git.sr.ht/~sircmpwn/core-go v0.0.0-20250304085405-cbf919e45b5b/go.mod h1:UHi3kXwgfZ/DIbMu5LeqZb3KrY/jsdUDefc8+3YWC3c=
+-+git.sr.ht/~sircmpwn/core-go v0.0.0-20250311210855-6ba248d8be1b h1:UuQxEJrh/NNdmaVcK34opEz7ypXnPyxeRcT7Aigz+7E=
+-+git.sr.ht/~sircmpwn/core-go v0.0.0-20250311210855-6ba248d8be1b/go.mod h1:UHi3kXwgfZ/DIbMu5LeqZb3KrY/jsdUDefc8+3YWC3c=
+- git.sr.ht/~sircmpwn/dowork v0.0.0-20241216125407-2b00aa42322c h1:v2opuaN0C5ZpuCifRNR9ZQ8V9IG+Ja80otK1MFj5RnI=
+- git.sr.ht/~sircmpwn/dowork v0.0.0-20241216125407-2b00aa42322c/go.mod h1:8neHEO3503w/rNtttnR0JFpQgM/GFhaafVwvkPsFIDw=
+- git.sr.ht/~sircmpwn/getopt v0.0.0-20191230200459-23622cc906b3/go.mod h1:wMEGFFFNuPos7vHmWXfszqImLppbc0wEhh6JBfJIUgw=
+diff --git a/pkgs/applications/version-management/sourcehut/patches/core-go-update/git/patch-deps.patch b/pkgs/applications/version-management/sourcehut/patches/core-go-update/git/patch-deps.patch
+deleted file mode 100644
+index f6e1d18e3c5c..000000000000
+--- a/pkgs/applications/version-management/sourcehut/patches/core-go-update/git/patch-deps.patch
++++ /dev/null
+@@ -1,26 +0,0 @@
+-diff --git a/go.mod b/go.mod
+-index b1e0834..8299f9b 100644
+---- a/go.mod
+-+++ b/go.mod
+-@@ -5,7 +5,7 @@ go 1.22.5
+- toolchain go1.24.0
+- 
+- require (
+--	git.sr.ht/~sircmpwn/core-go v0.0.0-20250304085405-cbf919e45b5b
+-+	git.sr.ht/~sircmpwn/core-go v0.0.0-20250311210855-6ba248d8be1b
+- 	git.sr.ht/~sircmpwn/dowork v0.0.0-20241216125407-2b00aa42322c
+- 	git.sr.ht/~sircmpwn/scm.sr.ht/srht-keys v0.0.0-20241202093706-8da5ec7e6b94
+- 	git.sr.ht/~turminal/go-fnmatch v0.0.0-20211021204744-1a55764af6de
+-diff --git a/go.sum b/go.sum
+-index 193cce9..9b0bda4 100644
+---- a/go.sum
+-+++ b/go.sum
+-@@ -35,6 +35,8 @@ dmitri.shuralyov.com/gpu/mtl v0.0.0-20190408044501-666a987793e9/go.mod h1:H6x//7
+- git.sr.ht/~sircmpwn/core-go v0.0.0-20240124105042-864816cfbc0c/go.mod h1:OovCpg5LsbYJjmDTpk5wUgHM4tUor736Pmxekm9BUcQ=
+- git.sr.ht/~sircmpwn/core-go v0.0.0-20250304085405-cbf919e45b5b h1:d76irAQODAtl5G1zmKfwf60544fyGz74YT9k+7yYVxc=
+- git.sr.ht/~sircmpwn/core-go v0.0.0-20250304085405-cbf919e45b5b/go.mod h1:UHi3kXwgfZ/DIbMu5LeqZb3KrY/jsdUDefc8+3YWC3c=
+-+git.sr.ht/~sircmpwn/core-go v0.0.0-20250311210855-6ba248d8be1b h1:UuQxEJrh/NNdmaVcK34opEz7ypXnPyxeRcT7Aigz+7E=
+-+git.sr.ht/~sircmpwn/core-go v0.0.0-20250311210855-6ba248d8be1b/go.mod h1:UHi3kXwgfZ/DIbMu5LeqZb3KrY/jsdUDefc8+3YWC3c=
+- git.sr.ht/~sircmpwn/dowork v0.0.0-20221010085743-46c4299d76a1/go.mod h1:8neHEO3503w/rNtttnR0JFpQgM/GFhaafVwvkPsFIDw=
+- git.sr.ht/~sircmpwn/dowork v0.0.0-20241216125407-2b00aa42322c h1:v2opuaN0C5ZpuCifRNR9ZQ8V9IG+Ja80otK1MFj5RnI=
+- git.sr.ht/~sircmpwn/dowork v0.0.0-20241216125407-2b00aa42322c/go.mod h1:8neHEO3503w/rNtttnR0JFpQgM/GFhaafVwvkPsFIDw=
+diff --git a/pkgs/applications/version-management/sourcehut/patches/core-go-update/hg/patch-deps.patch b/pkgs/applications/version-management/sourcehut/patches/core-go-update/hg/patch-deps.patch
+deleted file mode 100644
+index 6ab931be71e9..000000000000
+--- a/pkgs/applications/version-management/sourcehut/patches/core-go-update/hg/patch-deps.patch
++++ /dev/null
+@@ -1,25 +0,0 @@
+-diff --git a/go.mod b/go.mod
+-index ba49458..3a31083 100644
+---- a/go.mod
+-+++ b/go.mod
+-@@ -5,7 +5,7 @@ go 1.22.5
+- toolchain go1.24.0
+- 
+- require (
+--	git.sr.ht/~sircmpwn/core-go v0.0.0-20250304085405-cbf919e45b5b
+-+	git.sr.ht/~sircmpwn/core-go v0.0.0-20250311210855-6ba248d8be1b
+- 	git.sr.ht/~sircmpwn/dowork v0.0.0-20241216125407-2b00aa42322c
+- 	github.com/99designs/gqlgen v0.17.64
+- 	github.com/Masterminds/squirrel v1.5.4
+-diff --git a/go.sum b/go.sum
+-index 61766aa..e01c045 100644
+---- a/go.sum
+-+++ b/go.sum
+-@@ -1,5 +1,7 @@
+- git.sr.ht/~sircmpwn/core-go v0.0.0-20250304085405-cbf919e45b5b h1:d76irAQODAtl5G1zmKfwf60544fyGz74YT9k+7yYVxc=
+- git.sr.ht/~sircmpwn/core-go v0.0.0-20250304085405-cbf919e45b5b/go.mod h1:UHi3kXwgfZ/DIbMu5LeqZb3KrY/jsdUDefc8+3YWC3c=
+-+git.sr.ht/~sircmpwn/core-go v0.0.0-20250311210855-6ba248d8be1b h1:UuQxEJrh/NNdmaVcK34opEz7ypXnPyxeRcT7Aigz+7E=
+-+git.sr.ht/~sircmpwn/core-go v0.0.0-20250311210855-6ba248d8be1b/go.mod h1:UHi3kXwgfZ/DIbMu5LeqZb3KrY/jsdUDefc8+3YWC3c=
+- git.sr.ht/~sircmpwn/dowork v0.0.0-20241216125407-2b00aa42322c h1:v2opuaN0C5ZpuCifRNR9ZQ8V9IG+Ja80otK1MFj5RnI=
+- git.sr.ht/~sircmpwn/dowork v0.0.0-20241216125407-2b00aa42322c/go.mod h1:8neHEO3503w/rNtttnR0JFpQgM/GFhaafVwvkPsFIDw=
+- git.sr.ht/~sircmpwn/getopt v0.0.0-20191230200459-23622cc906b3/go.mod h1:wMEGFFFNuPos7vHmWXfszqImLppbc0wEhh6JBfJIUgw=
+diff --git a/pkgs/applications/version-management/sourcehut/patches/core-go-update/hub/patch-deps.patch b/pkgs/applications/version-management/sourcehut/patches/core-go-update/hub/patch-deps.patch
+deleted file mode 100644
+index 495783f16b21..000000000000
+--- a/pkgs/applications/version-management/sourcehut/patches/core-go-update/hub/patch-deps.patch
++++ /dev/null
+@@ -1,25 +0,0 @@
+-diff --git a/go.mod b/go.mod
+-index ea624d5..3674152 100644
+---- a/go.mod
+-+++ b/go.mod
+-@@ -5,7 +5,7 @@ go 1.22.5
+- toolchain go1.24.0
+- 
+- require (
+--	git.sr.ht/~sircmpwn/core-go v0.0.0-20250304085405-cbf919e45b5b
+-+	git.sr.ht/~sircmpwn/core-go v0.0.0-20250311210855-6ba248d8be1b
+- 	git.sr.ht/~sircmpwn/dowork v0.0.0-20241216125407-2b00aa42322c
+- 	github.com/99designs/gqlgen v0.17.64
+- 	github.com/vektah/gqlparser/v2 v2.5.23
+-diff --git a/go.sum b/go.sum
+-index f67a555..a366a60 100644
+---- a/go.sum
+-+++ b/go.sum
+-@@ -1,5 +1,7 @@
+- git.sr.ht/~sircmpwn/core-go v0.0.0-20250304085405-cbf919e45b5b h1:d76irAQODAtl5G1zmKfwf60544fyGz74YT9k+7yYVxc=
+- git.sr.ht/~sircmpwn/core-go v0.0.0-20250304085405-cbf919e45b5b/go.mod h1:UHi3kXwgfZ/DIbMu5LeqZb3KrY/jsdUDefc8+3YWC3c=
+-+git.sr.ht/~sircmpwn/core-go v0.0.0-20250311210855-6ba248d8be1b h1:UuQxEJrh/NNdmaVcK34opEz7ypXnPyxeRcT7Aigz+7E=
+-+git.sr.ht/~sircmpwn/core-go v0.0.0-20250311210855-6ba248d8be1b/go.mod h1:UHi3kXwgfZ/DIbMu5LeqZb3KrY/jsdUDefc8+3YWC3c=
+- git.sr.ht/~sircmpwn/dowork v0.0.0-20241216125407-2b00aa42322c h1:v2opuaN0C5ZpuCifRNR9ZQ8V9IG+Ja80otK1MFj5RnI=
+- git.sr.ht/~sircmpwn/dowork v0.0.0-20241216125407-2b00aa42322c/go.mod h1:8neHEO3503w/rNtttnR0JFpQgM/GFhaafVwvkPsFIDw=
+- git.sr.ht/~sircmpwn/getopt v0.0.0-20191230200459-23622cc906b3/go.mod h1:wMEGFFFNuPos7vHmWXfszqImLppbc0wEhh6JBfJIUgw=
+diff --git a/pkgs/applications/version-management/sourcehut/patches/core-go-update/lists/patch-deps.patch b/pkgs/applications/version-management/sourcehut/patches/core-go-update/lists/patch-deps.patch
+deleted file mode 100644
+index cd6054d9408c..000000000000
+--- a/pkgs/applications/version-management/sourcehut/patches/core-go-update/lists/patch-deps.patch
++++ /dev/null
+@@ -1,26 +0,0 @@
+-diff --git a/go.mod b/go.mod
+-index da34484..24757a0 100644
+---- a/go.mod
+-+++ b/go.mod
+-@@ -6,7 +6,7 @@ toolchain go1.24.0
+- 
+- require (
+- 	git.sr.ht/~emersion/go-emailthreads v0.0.0-20230220165133-75c43015b6c2
+--	git.sr.ht/~sircmpwn/core-go v0.0.0-20250304085405-cbf919e45b5b
+-+	git.sr.ht/~sircmpwn/core-go v0.0.0-20250311210855-6ba248d8be1b
+- 	git.sr.ht/~sircmpwn/dowork v0.0.0-20241216125407-2b00aa42322c
+- 	github.com/99designs/gqlgen v0.17.64
+- 	github.com/Masterminds/squirrel v1.5.4
+-diff --git a/go.sum b/go.sum
+-index 4590dd5..0c49985 100644
+---- a/go.sum
+-+++ b/go.sum
+-@@ -2,6 +2,8 @@ git.sr.ht/~emersion/go-emailthreads v0.0.0-20230220165133-75c43015b6c2 h1:5CkkRD
+- git.sr.ht/~emersion/go-emailthreads v0.0.0-20230220165133-75c43015b6c2/go.mod h1:CQUF7XpyupxjwxlNX3PHRCYL+N2COXTRRRS4MgM49R4=
+- git.sr.ht/~sircmpwn/core-go v0.0.0-20250304085405-cbf919e45b5b h1:d76irAQODAtl5G1zmKfwf60544fyGz74YT9k+7yYVxc=
+- git.sr.ht/~sircmpwn/core-go v0.0.0-20250304085405-cbf919e45b5b/go.mod h1:UHi3kXwgfZ/DIbMu5LeqZb3KrY/jsdUDefc8+3YWC3c=
+-+git.sr.ht/~sircmpwn/core-go v0.0.0-20250311210855-6ba248d8be1b h1:UuQxEJrh/NNdmaVcK34opEz7ypXnPyxeRcT7Aigz+7E=
+-+git.sr.ht/~sircmpwn/core-go v0.0.0-20250311210855-6ba248d8be1b/go.mod h1:UHi3kXwgfZ/DIbMu5LeqZb3KrY/jsdUDefc8+3YWC3c=
+- git.sr.ht/~sircmpwn/dowork v0.0.0-20241216125407-2b00aa42322c h1:v2opuaN0C5ZpuCifRNR9ZQ8V9IG+Ja80otK1MFj5RnI=
+- git.sr.ht/~sircmpwn/dowork v0.0.0-20241216125407-2b00aa42322c/go.mod h1:8neHEO3503w/rNtttnR0JFpQgM/GFhaafVwvkPsFIDw=
+- git.sr.ht/~sircmpwn/getopt v0.0.0-20191230200459-23622cc906b3/go.mod h1:wMEGFFFNuPos7vHmWXfszqImLppbc0wEhh6JBfJIUgw=
+diff --git a/pkgs/applications/version-management/sourcehut/patches/core-go-update/man/patch-deps.patch b/pkgs/applications/version-management/sourcehut/patches/core-go-update/man/patch-deps.patch
+deleted file mode 100644
+index 581f42528f51..000000000000
+--- a/pkgs/applications/version-management/sourcehut/patches/core-go-update/man/patch-deps.patch
++++ /dev/null
+@@ -1,25 +0,0 @@
+-diff --git a/go.mod b/go.mod
+-index 21c7713..8f158a2 100644
+---- a/go.mod
+-+++ b/go.mod
+-@@ -5,7 +5,7 @@ go 1.22.5
+- toolchain go1.24.0
+- 
+- require (
+--	git.sr.ht/~sircmpwn/core-go v0.0.0-20250304085405-cbf919e45b5b
+-+	git.sr.ht/~sircmpwn/core-go v0.0.0-20250311210855-6ba248d8be1b
+- 	git.sr.ht/~sircmpwn/dowork v0.0.0-20241216125407-2b00aa42322c
+- 	github.com/99designs/gqlgen v0.17.64
+- 	github.com/vektah/gqlparser/v2 v2.5.23
+-diff --git a/go.sum b/go.sum
+-index f67a555..a366a60 100644
+---- a/go.sum
+-+++ b/go.sum
+-@@ -1,5 +1,7 @@
+- git.sr.ht/~sircmpwn/core-go v0.0.0-20250304085405-cbf919e45b5b h1:d76irAQODAtl5G1zmKfwf60544fyGz74YT9k+7yYVxc=
+- git.sr.ht/~sircmpwn/core-go v0.0.0-20250304085405-cbf919e45b5b/go.mod h1:UHi3kXwgfZ/DIbMu5LeqZb3KrY/jsdUDefc8+3YWC3c=
+-+git.sr.ht/~sircmpwn/core-go v0.0.0-20250311210855-6ba248d8be1b h1:UuQxEJrh/NNdmaVcK34opEz7ypXnPyxeRcT7Aigz+7E=
+-+git.sr.ht/~sircmpwn/core-go v0.0.0-20250311210855-6ba248d8be1b/go.mod h1:UHi3kXwgfZ/DIbMu5LeqZb3KrY/jsdUDefc8+3YWC3c=
+- git.sr.ht/~sircmpwn/dowork v0.0.0-20241216125407-2b00aa42322c h1:v2opuaN0C5ZpuCifRNR9ZQ8V9IG+Ja80otK1MFj5RnI=
+- git.sr.ht/~sircmpwn/dowork v0.0.0-20241216125407-2b00aa42322c/go.mod h1:8neHEO3503w/rNtttnR0JFpQgM/GFhaafVwvkPsFIDw=
+- git.sr.ht/~sircmpwn/getopt v0.0.0-20191230200459-23622cc906b3/go.mod h1:wMEGFFFNuPos7vHmWXfszqImLppbc0wEhh6JBfJIUgw=
+diff --git a/pkgs/applications/version-management/sourcehut/patches/core-go-update/meta/patch-deps.patch b/pkgs/applications/version-management/sourcehut/patches/core-go-update/meta/patch-deps.patch
+deleted file mode 100644
+index 7163246928a9..000000000000
+--- a/pkgs/applications/version-management/sourcehut/patches/core-go-update/meta/patch-deps.patch
++++ /dev/null
+@@ -1,26 +0,0 @@
+-diff --git a/go.mod b/go.mod
+-index 463f022..a7dc400 100644
+---- a/go.mod
+-+++ b/go.mod
+-@@ -8,7 +8,7 @@ require (
+- 	git.sr.ht/~emersion/go-oauth2 v0.0.0-20240217160856-2e0d6e20b088
+- 	git.sr.ht/~emersion/gqlclient v0.0.0-20230820050442-8873fe0204b9
+- 	git.sr.ht/~sircmpwn/abused v0.0.0-20240216134550-21e8606c6f89
+--	git.sr.ht/~sircmpwn/core-go v0.0.0-20250311090327-1e3cd785af1e
+-+	git.sr.ht/~sircmpwn/core-go v0.0.0-20250311210855-6ba248d8be1b
+- 	git.sr.ht/~sircmpwn/dowork v0.0.0-20241216125407-2b00aa42322c
+- 	github.com/99designs/gqlgen v0.17.64
+- 	github.com/Masterminds/squirrel v1.5.4
+-diff --git a/go.sum b/go.sum
+-index 9c08b1a..abf1a58 100644
+---- a/go.sum
+-+++ b/go.sum
+-@@ -6,6 +6,8 @@ git.sr.ht/~sircmpwn/abused v0.0.0-20240216134550-21e8606c6f89 h1:usW1i77LjfTfNzX
+- git.sr.ht/~sircmpwn/abused v0.0.0-20240216134550-21e8606c6f89/go.mod h1:A+FTCDOSRA0naGMcM9OenO7kMhBxj+Kbd+4nBpg6NO4=
+- git.sr.ht/~sircmpwn/core-go v0.0.0-20250311090327-1e3cd785af1e h1:epi/OdTKtazVbHHn1Qunx+nSHt96+xBBiNgs+SgRGwo=
+- git.sr.ht/~sircmpwn/core-go v0.0.0-20250311090327-1e3cd785af1e/go.mod h1:UHi3kXwgfZ/DIbMu5LeqZb3KrY/jsdUDefc8+3YWC3c=
+-+git.sr.ht/~sircmpwn/core-go v0.0.0-20250311210855-6ba248d8be1b h1:UuQxEJrh/NNdmaVcK34opEz7ypXnPyxeRcT7Aigz+7E=
+-+git.sr.ht/~sircmpwn/core-go v0.0.0-20250311210855-6ba248d8be1b/go.mod h1:UHi3kXwgfZ/DIbMu5LeqZb3KrY/jsdUDefc8+3YWC3c=
+- git.sr.ht/~sircmpwn/dowork v0.0.0-20241216125407-2b00aa42322c h1:v2opuaN0C5ZpuCifRNR9ZQ8V9IG+Ja80otK1MFj5RnI=
+- git.sr.ht/~sircmpwn/dowork v0.0.0-20241216125407-2b00aa42322c/go.mod h1:8neHEO3503w/rNtttnR0JFpQgM/GFhaafVwvkPsFIDw=
+- git.sr.ht/~sircmpwn/getopt v0.0.0-20191230200459-23622cc906b3/go.mod h1:wMEGFFFNuPos7vHmWXfszqImLppbc0wEhh6JBfJIUgw=
+diff --git a/pkgs/applications/version-management/sourcehut/patches/core-go-update/pages/patch-deps.patch b/pkgs/applications/version-management/sourcehut/patches/core-go-update/pages/patch-deps.patch
+deleted file mode 100644
+index fad46f85377b..000000000000
+--- a/pkgs/applications/version-management/sourcehut/patches/core-go-update/pages/patch-deps.patch
++++ /dev/null
+@@ -1,25 +0,0 @@
+-diff --git a/go.mod b/go.mod
+-index 67aa15c..baffe8e 100644
+---- a/go.mod
+-+++ b/go.mod
+-@@ -6,7 +6,7 @@ toolchain go1.24.0
+- 
+- require (
+- 	git.sr.ht/~adnano/go-gemini v0.2.3
+--	git.sr.ht/~sircmpwn/core-go v0.0.0-20250326085317-29a3ebfee9d0
+-+	git.sr.ht/~sircmpwn/core-go v0.0.0-20250311210855-6ba248d8be1b
+- 	git.sr.ht/~sircmpwn/dowork v0.0.0-20241216125407-2b00aa42322c
+- 	github.com/99designs/gqlgen v0.17.64
+- 	github.com/CAFxX/httpcompression v0.0.9
+-diff --git a/go.sum b/go.sum
+-index ccd1f94..0945505 100644
+---- a/go.sum
+-+++ b/go.sum
+-@@ -1,5 +1,7 @@
+- git.sr.ht/~adnano/go-gemini v0.2.3 h1:oJ+Y0/mheZ4Vg0ABjtf5dlmvq1yoONStiaQvmWWkofc=
+- git.sr.ht/~adnano/go-gemini v0.2.3/go.mod h1:hQ75Y0i5jSFL+FQ7AzWVAYr5LQsaFC7v3ZviNyj46dY=
+-+git.sr.ht/~sircmpwn/core-go v0.0.0-20250311210855-6ba248d8be1b h1:UuQxEJrh/NNdmaVcK34opEz7ypXnPyxeRcT7Aigz+7E=
+-+git.sr.ht/~sircmpwn/core-go v0.0.0-20250311210855-6ba248d8be1b/go.mod h1:UHi3kXwgfZ/DIbMu5LeqZb3KrY/jsdUDefc8+3YWC3c=
+- git.sr.ht/~sircmpwn/core-go v0.0.0-20250326085317-29a3ebfee9d0 h1:jFSTrW57GbcDoW850vw95zg0pLS1pe+cD5JtAQJ54ho=
+- git.sr.ht/~sircmpwn/core-go v0.0.0-20250326085317-29a3ebfee9d0/go.mod h1:UHi3kXwgfZ/DIbMu5LeqZb3KrY/jsdUDefc8+3YWC3c=
+- git.sr.ht/~sircmpwn/dowork v0.0.0-20241216125407-2b00aa42322c h1:v2opuaN0C5ZpuCifRNR9ZQ8V9IG+Ja80otK1MFj5RnI=
+diff --git a/pkgs/applications/version-management/sourcehut/patches/core-go-update/paste/patch-deps.patch b/pkgs/applications/version-management/sourcehut/patches/core-go-update/paste/patch-deps.patch
+deleted file mode 100644
+index f381b0f186d2..000000000000
+--- a/pkgs/applications/version-management/sourcehut/patches/core-go-update/paste/patch-deps.patch
++++ /dev/null
+@@ -1,25 +0,0 @@
+-diff --git a/go.mod b/go.mod
+-index bc39fc4..bd01e53 100644
+---- a/go.mod
+-+++ b/go.mod
+-@@ -5,7 +5,7 @@ go 1.22.5
+- toolchain go1.24.0
+- 
+- require (
+--	git.sr.ht/~sircmpwn/core-go v0.0.0-20250304085405-cbf919e45b5b
+-+	git.sr.ht/~sircmpwn/core-go v0.0.0-20250311210855-6ba248d8be1b
+- 	git.sr.ht/~sircmpwn/dowork v0.0.0-20241216125407-2b00aa42322c
+- 	github.com/99designs/gqlgen v0.17.64
+- 	github.com/Masterminds/squirrel v1.5.4
+-diff --git a/go.sum b/go.sum
+-index 61766aa..e01c045 100644
+---- a/go.sum
+-+++ b/go.sum
+-@@ -1,5 +1,7 @@
+- git.sr.ht/~sircmpwn/core-go v0.0.0-20250304085405-cbf919e45b5b h1:d76irAQODAtl5G1zmKfwf60544fyGz74YT9k+7yYVxc=
+- git.sr.ht/~sircmpwn/core-go v0.0.0-20250304085405-cbf919e45b5b/go.mod h1:UHi3kXwgfZ/DIbMu5LeqZb3KrY/jsdUDefc8+3YWC3c=
+-+git.sr.ht/~sircmpwn/core-go v0.0.0-20250311210855-6ba248d8be1b h1:UuQxEJrh/NNdmaVcK34opEz7ypXnPyxeRcT7Aigz+7E=
+-+git.sr.ht/~sircmpwn/core-go v0.0.0-20250311210855-6ba248d8be1b/go.mod h1:UHi3kXwgfZ/DIbMu5LeqZb3KrY/jsdUDefc8+3YWC3c=
+- git.sr.ht/~sircmpwn/dowork v0.0.0-20241216125407-2b00aa42322c h1:v2opuaN0C5ZpuCifRNR9ZQ8V9IG+Ja80otK1MFj5RnI=
+- git.sr.ht/~sircmpwn/dowork v0.0.0-20241216125407-2b00aa42322c/go.mod h1:8neHEO3503w/rNtttnR0JFpQgM/GFhaafVwvkPsFIDw=
+- git.sr.ht/~sircmpwn/getopt v0.0.0-20191230200459-23622cc906b3/go.mod h1:wMEGFFFNuPos7vHmWXfszqImLppbc0wEhh6JBfJIUgw=
+diff --git a/pkgs/applications/version-management/sourcehut/patches/core-go-update/todo/patch-deps.patch b/pkgs/applications/version-management/sourcehut/patches/core-go-update/todo/patch-deps.patch
+deleted file mode 100644
+index b54e77147ed8..000000000000
+--- a/pkgs/applications/version-management/sourcehut/patches/core-go-update/todo/patch-deps.patch
++++ /dev/null
+@@ -1,25 +0,0 @@
+-diff --git a/go.mod b/go.mod
+-index a352cfd..ab4beae 100644
+---- a/go.mod
+-+++ b/go.mod
+-@@ -5,7 +5,7 @@ go 1.22.5
+- toolchain go1.24.0
+- 
+- require (
+--	git.sr.ht/~sircmpwn/core-go v0.0.0-20250306104433-8e729e7539f4
+-+	git.sr.ht/~sircmpwn/core-go v0.0.0-20250311210855-6ba248d8be1b
+- 	git.sr.ht/~sircmpwn/dowork v0.0.0-20241216125407-2b00aa42322c
+- 	github.com/99designs/gqlgen v0.17.64
+- 	github.com/Masterminds/squirrel v1.5.4
+-diff --git a/go.sum b/go.sum
+-index 5342a85..50c87f1 100644
+---- a/go.sum
+-+++ b/go.sum
+-@@ -1,5 +1,7 @@
+- git.sr.ht/~sircmpwn/core-go v0.0.0-20250306104433-8e729e7539f4 h1:LvEcAyN0YDwqsa7QkFXne0bQEWAod6jAI2VIc+kk5sk=
+- git.sr.ht/~sircmpwn/core-go v0.0.0-20250306104433-8e729e7539f4/go.mod h1:UHi3kXwgfZ/DIbMu5LeqZb3KrY/jsdUDefc8+3YWC3c=
+-+git.sr.ht/~sircmpwn/core-go v0.0.0-20250311210855-6ba248d8be1b h1:UuQxEJrh/NNdmaVcK34opEz7ypXnPyxeRcT7Aigz+7E=
+-+git.sr.ht/~sircmpwn/core-go v0.0.0-20250311210855-6ba248d8be1b/go.mod h1:UHi3kXwgfZ/DIbMu5LeqZb3KrY/jsdUDefc8+3YWC3c=
+- git.sr.ht/~sircmpwn/dowork v0.0.0-20241216125407-2b00aa42322c h1:v2opuaN0C5ZpuCifRNR9ZQ8V9IG+Ja80otK1MFj5RnI=
+- git.sr.ht/~sircmpwn/dowork v0.0.0-20241216125407-2b00aa42322c/go.mod h1:8neHEO3503w/rNtttnR0JFpQgM/GFhaafVwvkPsFIDw=
+- git.sr.ht/~sircmpwn/getopt v0.0.0-20191230200459-23622cc906b3/go.mod h1:wMEGFFFNuPos7vHmWXfszqImLppbc0wEhh6JBfJIUgw=
+diff --git a/pkgs/applications/version-management/sourcehut/patches/redis-socket/core/0001-Fix-Unix-socket-support-in-RedisQueueCollector.patch b/pkgs/applications/version-management/sourcehut/patches/redis-socket/core/0001-Fix-Unix-socket-support-in-RedisQueueCollector.patch
+deleted file mode 100644
+index fb2c32033128..000000000000
+--- a/pkgs/applications/version-management/sourcehut/patches/redis-socket/core/0001-Fix-Unix-socket-support-in-RedisQueueCollector.patch
++++ /dev/null
+@@ -1,43 +0,0 @@
+-From 76dd636151735671be74ba9d55f773e190e22827 Mon Sep 17 00:00:00 2001
+-From: Julien Moutinho <julm+srht@sourcephile.fr>
+-Date: Fri, 13 May 2022 22:40:46 +0200
+-Subject: [PATCH core.sr.ht] Fix Unix socket support in RedisQueueCollector
+-
+-The broker URL is not necessarily in the format expected by Redis.from_url
+-
+-Especially, Redis.from_url supports this format for Unix sockets:
+-    unix:///run/redis-sourcehut-metasrht/redis.sock?db=0
+-See https://redis-py.readthedocs.io/en/stable/#redis.ConnectionPool.from_url
+-
+-Whereas Celery+Kombu support Redis but also other transports
+-and thus expect another scheme:
+-    redis+socket:///run/redis-sourcehut-metasrht/redis.sock?virtual_host=1
+-See https://docs.celeryproject.org/en/stable/userguide/configuration.html#redis-backend-settings
+-and https://github.com/celery/celery/blob/e5d99801e4b56a02af4a2e183879c767228d2817/celery/backends/redis.py#L299-L352
+-and https://github.com/celery/kombu/blob/master/kombu/utils/url.py
+----
+- srht/metrics.py | 3 ++-
+- 1 file changed, 2 insertions(+), 1 deletion(-)
+-
+-diff --git a/srht/metrics.py b/srht/metrics.py
+-index 68caf8e..2df5777 100644
+---- a/srht/metrics.py
+-+++ b/srht/metrics.py
+-@@ -1,12 +1,12 @@
+- import time
+-+from celery import Celery
+- from prometheus_client.metrics_core import GaugeMetricFamily
+- from redis import ResponseError
+--from srht.redis import from_url
+- 
+- 
+- class RedisQueueCollector:
+-     def __init__(self, broker, name, documentation, queue_name="celery"):
+--        self.redis = from_url(broker)
+-+        self.redis = Celery("collector", broker=broker).connection_for_read().channel().client
+-         self.queue_name = queue_name
+-         self.name = name
+-         self.documentation = documentation
+--- 
+-2.35.1
+-
+diff --git a/pkgs/applications/version-management/sourcehut/scm.nix b/pkgs/applications/version-management/sourcehut/scm.nix
+deleted file mode 100644
+index 0a9bf574620f..000000000000
+--- a/pkgs/applications/version-management/sourcehut/scm.nix
++++ /dev/null
+@@ -1,49 +0,0 @@
+-{
+-  lib,
+-  fetchFromSourcehut,
+-  buildPythonPackage,
+-  srht,
+-  pyyaml,
+-  buildsrht,
+-  pythonOlder,
+-  setuptools-scm,
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "scmsrht";
+-  version = "0.22.28";
+-  pyproject = true;
+-
+-  disabled = pythonOlder "3.7";
+-
+-  src = fetchFromSourcehut {
+-    owner = "~sircmpwn";
+-    repo = "scm.sr.ht";
+-    rev = version;
+-    hash = "sha256-+zxqiz5yPpgTwAw7w8GqJFb3OCcJEH/UhS5u2Xs7pzo=";
+-  };
+-
+-  nativeBuildInputs = [
+-    setuptools-scm
+-  ];
+-
+-  propagatedBuildInputs = [
+-    srht
+-    pyyaml
+-    buildsrht
+-  ];
+-
+-  env.PKGVER = version;
+-
+-  pythonImportsCheck = [ "scmsrht" ];
+-
+-  meta = with lib; {
+-    homepage = "https://git.sr.ht/~sircmpwn/scm.sr.ht";
+-    description = "Shared support code for sr.ht source control services";
+-    license = licenses.agpl3Only;
+-    maintainers = with maintainers; [
+-      eadwu
+-      christoph-heiss
+-    ];
+-  };
+-}
+diff --git a/pkgs/applications/version-management/sourcehut/todo.nix b/pkgs/applications/version-management/sourcehut/todo.nix
+deleted file mode 100644
+index 3d9374185563..000000000000
+--- a/pkgs/applications/version-management/sourcehut/todo.nix
++++ /dev/null
+@@ -1,90 +0,0 @@
+-{
+-  lib,
+-  fetchFromSourcehut,
+-  buildGoModule,
+-  buildPythonPackage,
+-  srht,
+-  alembic,
+-  pytest,
+-  factory-boy,
+-  python,
+-  unzip,
+-  pythonOlder,
+-  setuptools-scm,
+-}:
+-
+-let
+-  version = "0.77.5";
+-  gqlgen = import ./fix-gqlgen-trimpath.nix {
+-    inherit unzip;
+-    gqlgenVersion = "0.17.64";
+-  };
+-
+-  src = fetchFromSourcehut {
+-    owner = "~sircmpwn";
+-    repo = "todo.sr.ht";
+-    rev = version;
+-    hash = "sha256-P+ypiW3GHoMClBmW5lUNAG6/sydHHnFGyGajmC3WARg=";
+-  };
+-
+-  patches = [ ./patches/core-go-update/todo/patch-deps.patch ];
+-
+-  todosrht-api = buildGoModule (
+-    {
+-      inherit src version patches;
+-      pname = "todosrht-api";
+-      modRoot = "api";
+-      vendorHash = "sha256-ny6cyUIgmupeU8SFP8+RSQU7DD3Lk+j+mZQBoXKv63I=";
+-    }
+-    // gqlgen
+-  );
+-in
+-buildPythonPackage rec {
+-  inherit src version patches;
+-  pname = "todosrht";
+-  pyproject = true;
+-
+-  disabled = pythonOlder "3.7";
+-
+-  nativeBuildInputs = [
+-    setuptools-scm
+-  ];
+-
+-  propagatedBuildInputs = [
+-    srht
+-    alembic
+-  ];
+-
+-  env = {
+-    PKGVER = version;
+-    SRHT_PATH = "${srht}/${python.sitePackages}/srht";
+-    PREFIX = placeholder "out";
+-  };
+-
+-  postBuild = ''
+-    make SASSC_INCLUDE=-I${srht}/share/sourcehut/scss/ all-share
+-  '';
+-
+-  postInstall = ''
+-    ln -s ${todosrht-api}/bin/api $out/bin/todo.sr.ht-api
+-    install -Dm644 schema.sql $out/share/sourcehut/todo.sr.ht-schema.sql
+-    make install-share
+-  '';
+-
+-  # pytest tests fail
+-  nativeCheckInputs = [
+-    pytest
+-    factory-boy
+-  ];
+-  pythonImportsCheck = [ "todosrht" ];
+-
+-  meta = with lib; {
+-    homepage = "https://todo.sr.ht/~sircmpwn/todo.sr.ht";
+-    description = "Ticket tracking service for the sr.ht network";
+-    license = licenses.agpl3Only;
+-    maintainers = with maintainers; [
+-      eadwu
+-      christoph-heiss
+-    ];
+-  };
+-}
+diff --git a/pkgs/applications/version-management/sourcehut/update.sh b/pkgs/applications/version-management/sourcehut/update.sh
+deleted file mode 100755
+index e5dd0b5baed0..000000000000
+--- a/pkgs/applications/version-management/sourcehut/update.sh
++++ /dev/null
+@@ -1,95 +0,0 @@
+-#! /usr/bin/env nix-shell
+-#! nix-shell -i bash -p gnused git mercurial common-updater-scripts
+-set -eux -o pipefail
+-
+-cd "$(dirname "${BASH_SOURCE[0]}")" || exit 1
+-root=../../../..
+-tmp=$(mktemp -d)
+-trap 'rm -rf "$tmp"' EXIT
+-
+-attr_path() {
+-  case "$1" in
+-    pagessrht) printf "sourcehut.$1";;
+-    *) printf "sourcehut.python.pkgs.$1";;
+-  esac
+-}
+-
+-default() {
+-  local p="$(attr_path "$1")"
+-  (cd "$root" && nix-instantiate --eval --strict -A $p.meta.position | sed -re 's/^"(.*):[0-9]+"$/\1/')
+-}
+-
+-version() {
+-  local p="$(attr_path "$1")"
+-  (cd "$root" && nix-instantiate --eval --strict -A $p.version | tr -d '"')
+-}
+-
+-src_url() {
+-  local p="$(attr_path "$1")"
+-  nix-instantiate --eval --strict --expr " with import $root {}; let src = $p.drvAttrs.src; in src.meta.homepage" | tr -d '"'
+-}
+-
+-get_latest_version() {
+-  src="$(src_url "$1")"
+-  rm -rf "$tmp"
+-  if [ "$1" = "hgsrht" ]; then
+-    hg clone "$src" "$tmp" >/dev/null
+-    printf "%s %s\n" \
+-        "$(cd "$tmp" && hg log --limit 1 --template '{latesttag}')" \
+-        "$(cd "$tmp" && sed -ne 's/^\s*github\.com\/99designs\/gqlgen v\(.*\)$/\1/p' go.mod)"
+-  else
+-    git clone "$src" "$tmp" >/dev/null
+-    printf "%s %s\n" \
+-        "$(cd "$tmp" && git describe "$(git rev-list --tags --max-count=1)")" \
+-        "$(cd "$tmp" && sed -ne 's/^\s*github\.com\/99designs\/gqlgen v\(.*\)$/\1/p' go.mod)"
+-  fi
+-}
+-
+-update_version() {
+-  default_nix="$(default "$1")"
+-  oldVersion="$(version "$1")"
+-  read -r version gqlgen_ver < <(get_latest_version "$1")
+-  local p="$(attr_path "$1")"
+-
+-  (cd "$root" && update-source-version "$p" "$version")
+-
+-  # update `gqlgenVersion` if necessary
+-  old_gqlgen_ver="$(sed -ne 's/^.*gqlgenVersion = "\(.*\)".*$/\1/p' "$default_nix")"
+-  sed -ri "s|gqlgenVersion = \"$old_gqlgen_ver\";|gqlgenVersion = \"$gqlgen_ver\";|w /dev/stdout" "$default_nix"
+-
+-  # Update vendorHash of Go modules
+-  retry=true
+-  while "$retry"; do
+-    retry=false;
+-    exec < <(exec nix -L build -f "$root" sourcehut.python.pkgs."$1" 2>&1)
+-    while IFS=' :' read -r origin hash; do
+-      case "$origin" in
+-        (expected|specified) oldHash="$hash";;
+-        (got) sed -i "s|$oldHash|$hash|" "$default_nix"; retry=true; break;;
+-        (*) printf >&2 "%s\n" "$origin${hash:+:$hash}"
+-      esac
+-    done
+-  done
+-
+-  if [ "$oldVersion" != "$version" ] || [ "$old_gqlgen_ver" != "$gqlgen_ver" ]; then
+-    git add "$default_nix"
+-    git commit -m "sourcehut.$1: $oldVersion -> $version"
+-  fi
+-}
+-
+-if [ $# -gt 0 ]; then
+-  services=("$@")
+-else
+-  # Beware that some packages must be updated before others,
+-  # eg. buildsrht must be updated before gitsrht,
+-  # otherwise this script would enter an infinite loop
+-  # because the reported $oldHash to be changed
+-  # may not actually be in $default_nix
+-  # but in the file of one of its dependencies.
+-  services=( "srht" "scmsrht" "buildsrht" "gitsrht" "hgsrht" "hubsrht" "listssrht" "mansrht"
+-             "metasrht" "pagessrht" "pastesrht" "todosrht" )
+-fi
+-
+-for service in "${services[@]}"; do
+-  update_version "$service"
+-done
+diff --git a/pkgs/by-name/sr/srht-gen-oauth-tok/package.nix b/pkgs/by-name/sr/srht-gen-oauth-tok/package.nix
+index 547bd4ea229c..2dfa3fc2357c 100644
+--- a/pkgs/by-name/sr/srht-gen-oauth-tok/package.nix
++++ b/pkgs/by-name/sr/srht-gen-oauth-tok/package.nix
+@@ -32,8 +32,6 @@ stdenv.mkDerivation rec {
+ 
+   installPhase = "install -Dm755 srht-gen-oauth-tok $out/bin/srht-gen-oauth-tok";
+ 
+-  passthru.tests.sourcehut = nixosTests.sourcehut;
+-
+   meta = {
+     description = "Script to register a new Sourcehut OAuth token for a given user";
+     longDescription = ''
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index d10327ff4865..cfa5502fc7d2 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1846,6 +1846,7 @@ mapAliases {
+   source-han-serif-simplified-chinese = source-han-serif;
+   source-han-serif-traditional-chinese = source-han-serif;
+ 
++  sourcehut = throw "'sourcehut.*' has been removed due to being broken and unmaintained"; # Added 2025-06-15
+   solana-validator = throw "'solana-validator' is obsoleted by solana-cli, which also includes the validator binary"; # Added 2024-12-20
+   spectral = throw "'spectral' has been renamed to/replaced by 'neochat'"; # Converted to throw 2024-10-17
+   # spidermonkey is not ABI upwards-compatible, so only allow this for nix-shell
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 0b1f2dbefe4d..6f261471555c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4396,8 +4396,6 @@ with pkgs;
+ 
+   splot = haskell.lib.compose.justStaticExecutables haskellPackages.splot;
+ 
+-  sourcehut = callPackage ../applications/version-management/sourcehut { };
+-
+   sshfs = sshfs-fuse; # added 2017-08-14
+ 
+   inherit (callPackages ../tools/misc/sshx { })

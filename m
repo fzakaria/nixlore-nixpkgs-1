@@ -1,48 +1,95 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] firefox-bin: fix updateScript
-Date: Sun, 15 Jun 2025 11:45:57 +0000
-Message-ID: <416941@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] firefox-bin: fix updateScript
+Date: Sun, 15 Jun 2025 11:45:58 +0000
+Message-ID: <416941.patch.5c44b02d9561@nixpkgs.nixlore.dev>
+In-Reply-To: <416941@nixpkgs.nixlore.dev>
+References: <416941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416941
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416941/commits/5c44b02d95616376992513d02756104b311cf4cb
 X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In #414510 the `channel` argument has been removed from the call to `update.nix` without updating this file itself which causes the `updateScript` to fail to evaluate.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ .../networking/browsers/firefox-bin/default.nix      |  1 -
+ .../networking/browsers/firefox-bin/update.nix       | 12 ++----------
+ .../mailreaders/thunderbird-bin/default.nix          |  2 --
+ 3 files changed, 2 insertions(+), 13 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/416941
-base-commit: 371e4c2b7a251f839344bbfa013ef98065be5f07
+diff --git a/pkgs/applications/networking/browsers/firefox-bin/default.nix b/pkgs/applications/networking/browsers/firefox-bin/default.nix
+index 16529d7ed100..dba0cf0e30cb 100644
+--- a/pkgs/applications/networking/browsers/firefox-bin/default.nix
++++ b/pkgs/applications/networking/browsers/firefox-bin/default.nix
+@@ -142,7 +142,6 @@ stdenv.mkDerivation {
+     updateScript = import ./update.nix {
+       inherit
+         pname
+-        lib
+         writeScript
+         xidel
+         coreutils
+diff --git a/pkgs/applications/networking/browsers/firefox-bin/update.nix b/pkgs/applications/networking/browsers/firefox-bin/update.nix
+index 00f1c18dc422..991ebd844a67 100644
+--- a/pkgs/applications/networking/browsers/firefox-bin/update.nix
++++ b/pkgs/applications/networking/browsers/firefox-bin/update.nix
+@@ -1,7 +1,5 @@
+ {
+   pname,
+-  channel,
+-  lib,
+   writeScript,
+   xidel,
+   coreutils,
+@@ -16,10 +14,6 @@
+   versionSuffix ? "",
+ }:
+ 
+-let
+-  isBeta = channel != "release";
+-
+-in
+ writeScript "update-${pname}" ''
+   #!${runtimeShell}
+   PATH=${coreutils}/bin:${gnused}/bin:${gnugrep}/bin:${xidel}/bin:${curl}/bin:${gnupg}/bin
+@@ -49,9 +43,7 @@ writeScript "update-${pname}" ''
+            grep "^[0-9]" | \
+            sort --version-sort | \
+            grep -v "funnelcake" | \
+-           grep -e "${lib.optionalString isBeta "b"}\([[:digit:]]\|[[:digit:]][[:digit:]]\)${versionSuffix}$" | ${
+-             lib.optionalString (!isBeta) "grep -v \"b\" |"
+-           } \
++           grep -e "\([[:digit:]]\|[[:digit:]][[:digit:]]\)${versionSuffix}$" | grep -v "b" | \
+            tail -1`
+ 
+   curl --silent -o $HOME/shasums "$url$version/SHA256SUMS"
+@@ -94,7 +86,7 @@ writeScript "update-${pname}" ''
+   }
+   EOF
+ 
+-  mv $tmpfile ${channel}${if versionSuffix == "" then "" else "_${versionSuffix}"}_sources.nix
++  mv $tmpfile release${if versionSuffix == "" then "" else "_${versionSuffix}"}_sources.nix
+ 
+   popd
+ ''
+diff --git a/pkgs/applications/networking/mailreaders/thunderbird-bin/default.nix b/pkgs/applications/networking/mailreaders/thunderbird-bin/default.nix
+index f86e352bcc6a..a94c451aa0e7 100644
+--- a/pkgs/applications/networking/mailreaders/thunderbird-bin/default.nix
++++ b/pkgs/applications/networking/mailreaders/thunderbird-bin/default.nix
+@@ -104,7 +104,6 @@ stdenv.mkDerivation {
+   passthru.updateScript = import ./../../browsers/firefox-bin/update.nix {
+     inherit
+       pname
+-      lib
+       writeScript
+       xidel
+       coreutils
+@@ -116,7 +115,6 @@ stdenv.mkDerivation {
+       versionSuffix
+       ;
+     baseName = "thunderbird";
+-    channel = "release";
+     basePath = "pkgs/applications/networking/mailreaders/thunderbird-bin";
+     baseUrl = "http://archive.mozilla.org/pub/thunderbird/releases/";
+   };

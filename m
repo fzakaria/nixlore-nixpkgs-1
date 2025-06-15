@@ -1,15 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cryptography: 45.0.2 -> 45.0.4
-Date: Sun, 15 Jun 2025 20:09:20 +0000
-Message-ID: <416504.merged.1750018160@nixpkgs.nixlore.dev>
-In-Reply-To: <416504@nixpkgs.nixlore.dev>
-References: <416504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/pangolin: init
+Date: Sun, 15 Jun 2025 20:09:55 +0000
+Message-ID: <416148.rc2148813991@nixpkgs.nixlore.dev>
+In-Reply-To: <416148.patch.35a25c4bd2a3@nixpkgs.nixlore.dev>
+References: <416148@nixpkgs.nixlore.dev> <416148.patch.35a25c4bd2a3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416504
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416148#discussion_r2148813991
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 78a2fe26bdc01ebb7510f93b2a0e1a22c78a88e0.
+> diff --git a/nixos/modules/services/networking/pangolin.nix b/nixos/modules/services/networking/pangolin.nix
+> @@ -0,0 +1,435 @@
+> [...]
+> +    # make tunnels declarative by calling API
+> +    ###
+> +    systemd = {
+> +      tmpfiles.settings."10-fossorial-paths" = {
+> +        "${cfg.dataDir}".d = {
+> +          user = "pangolin";
+> +          group = "fossorial";
+> +          mode = "0771";
+
+```suggestion
+          mode = "0770";
+```

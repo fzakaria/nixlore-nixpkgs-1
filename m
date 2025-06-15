@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] quill: remove obsolete protobuf and openssl
-Date: Sun, 15 Jun 2025 21:01:05 +0000
-Message-ID: <371453.closed.1750021265@nixpkgs.nixlore.dev>
+Date: Sun, 15 Jun 2025 21:01:06 +0000
+Message-ID: <371453.reopened.1750021266@nixpkgs.nixlore.dev>
 In-Reply-To: <371453@nixpkgs.nixlore.dev>
 References: <371453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

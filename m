@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] yaziPlugins: fix description
-Date: Sun, 15 Jun 2025 02:52:42 +0000
-Message-ID: <416748.merged.1749955962@nixpkgs.nixlore.dev>
-In-Reply-To: <416748@nixpkgs.nixlore.dev>
-References: <416748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] renderdoc: fallback to python312 if shiboken2 is not available, adopt
+Date: Sun, 15 Jun 2025 02:56:24 +0000
+Message-ID: <416726.merged.1749956184@nixpkgs.nixlore.dev>
+In-Reply-To: <416726@nixpkgs.nixlore.dev>
+References: <416726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416748
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416726
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 3b803c38dd1f5ce6c2e0d2f266adbe6c1ec232f9.
+Merged into master as 82022abbe1d42e6f6f1af1a72b16b34b38734a90.

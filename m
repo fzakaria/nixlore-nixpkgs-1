@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [24.11] ci/treefmt: add yamlfmt
-Date: Sun, 15 Jun 2025 10:33:09 +0000
-Message-ID: <416922.r2929076911@nixpkgs.nixlore.dev>
-In-Reply-To: <416922@nixpkgs.nixlore.dev>
-References: <416922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [25.05] ci/treefmt: add yamlfmt
+Date: Sun, 15 Jun 2025 10:34:49 +0000
+Message-ID: <416923.r2929078515@nixpkgs.nixlore.dev>
+In-Reply-To: <416923@nixpkgs.nixlore.dev>
+References: <416923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416922#pullrequestreview-2929076911
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416923#pullrequestreview-2929078515
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,7 +21,7 @@ Please make sure to follow the [backporting guidelines](https://github.com/NixOS
 Occasionally, it is not possible to cherry-pick exactly the same patch. This most frequently happens when resolving merge conflicts while cherry-picking or when updating minor versions of packages which have already advanced to the next major on unstable. If you need to merge this PR despite the warnings, please [dismiss](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/dismissing-a-pull-request-review) this review.
 
 > [!WARNING]
-> Difference between d27c0d08ef25912c134b755d40a1bd1d843bfb7c and original 66981875e8cb8ab8a4bd0eb54bd1371de91d084d may warrant inspection.
+> Difference between 23be6b96937586d3a2dfecf6c9531c718c572b1a and original 66981875e8cb8ab8a4bd0eb54bd1371de91d084d may warrant inspection.
 > Show diff
 >
 > ```diff
@@ -29,22 +29,15 @@ Occasionally, it is not possible to cherry-pick exactly the same patch. This mos
 >      This applies changes from running yamlfmt with the `retain_line_breaks`
 >      formatting option enabled.
 >  
-> - ## .github/dependabot.yml ##
-> -@@ .github/dependabot.yml: updates:
-> -     directory: "/"
-> -     schedule:
-> -       interval: "weekly"
-> --    labels: [ ]
-> -+    labels: []
 > +    (cherry picked from commit 66981875e8cb8ab8a4bd0eb54bd1371de91d084d)
->  
->   ## .github/labeler-development-branches.yml ##
->  @@
+> +
+>   ## .github/dependabot.yml ##
+>  @@ .github/dependabot.yml: updates:
+>       directory: "/"
 > @@ .github/labeler-no-sync.yml
->  +          - any-glob-to-any-file:
 >  +              - doc/**/*
 >  +              - nixos/doc/**/*
-> - 
+>   
 > - "backport release-24.11":
 > -   - any:
 > --    - changed-files:
@@ -67,48 +60,9 @@ Occasionally, it is not possible to cherry-pick exactly the same patch. This mos
 > -+              - .github/workflows/*
 > -+              - ci/**/*.*
 > - 
-> - # keep-sorted end
+>   # keep-sorted end
 >  
 >   ## .github/labeler.yml ##
->  @@
-> @@ .github/labeler.yml
->  -    - changed-files:
->  -      - any-glob-to-any-file:
->  -        - .github/**/*
-> --        - ci/**/*.*
-> +-        - ci/**/*
->  +      - changed-files:
->  +          - any-glob-to-any-file:
->  +              - .github/**/*
-> -+              - ci/**/*.*
-> ++              - ci/**/*
->   
->   "6.topic: coq":
->     - any:
-> @@ .github/labeler.yml
->  +              - pkgs/development/coq-modules/**/*
->  +              - pkgs/top-level/coq-packages.nix
->   
-> - "6.topic: COSMIC":
-> -   - any:
-> --    - changed-files:
-> --      - any-glob-to-any-file:
-> --        - nixos/modules/services/desktop-managers/cosmic.nix
-> --        - nixos/modules/services/display-managers/cosmic-greeter.nix
-> --        - nixos/tests/cosmic.nix
-> --        - pkgs/by-name/co/cosmic-*/**/*
-> --        - pkgs/by-name/xd/xdg-desktop-portal-cosmic/*
-> -+      - changed-files:
-> -+          - any-glob-to-any-file:
-> -+              - nixos/modules/services/desktop-managers/cosmic.nix
-> -+              - nixos/modules/services/display-managers/cosmic-greeter.nix
-> -+              - nixos/tests/cosmic.nix
-> -+              - pkgs/by-name/co/cosmic-*/**/*
-> -+              - pkgs/by-name/xd/xdg-desktop-portal-cosmic/*
-> - 
->   "6.topic: crystal":
->     - any:
->  -    - changed-files:
 > @@ .github/labeler.yml
 >  -      - any-glob-to-any-file:
 >  -        - doc/languages-frameworks/gnome.section.md
@@ -128,284 +82,44 @@ Occasionally, it is not possible to cherry-pick exactly the same patch. This mos
 >  +              - nixos/tests/gnome.nix
 >  +              - pkgs/desktops/gnome/**/*
 > @@ .github/labeler.yml
->     - any:
->  -    - changed-files:
->  -      - any-glob-to-any-file:
-> --        # Distributions
-> --        - pkgs/development/compilers/adoptopenjdk-icedtea-web/**/*
-> --        - pkgs/development/compilers/corretto/**/*
-> +-        - nixos/modules/programs/java.nix
->  -        - pkgs/development/compilers/graalvm/**/*
->  -        - pkgs/development/compilers/openjdk/**/*
-> --        - pkgs/by-name/op/openjfx/**/*
-> --        - pkgs/development/compilers/semeru-bin/**/*
->  -        - pkgs/development/compilers/temurin-bin/**/*
->  -        - pkgs/development/compilers/zulu/**/*
-> --        # Documentation
-> --        - doc/languages-frameworks/java.section.md
-> --        # Gradle
-> --        - doc/languages-frameworks/gradle.section.md
-> --        - pkgs/development/tools/build-managers/gradle/**/*
-> --        - pkgs/by-name/gr/gradle-completion/**/*
-> --        # Maven
-> --        - pkgs/by-name/ma/maven/**/*
-> --        - doc/languages-frameworks/maven.section.md
-> --        # Ant
-> --        - pkgs/by-name/an/ant/**/*
-> --        # javaPackages attrset
->  -        - pkgs/development/java-modules/**/*
->  -        - pkgs/top-level/java-packages.nix
-> --        # Maintainer tooling
-> --        - pkgs/by-name/ni/nixpkgs-openjdk-updater/**/*
-> --        # Misc
-> --        - nixos/modules/programs/java.nix
->  +      - changed-files:
->  +          - any-glob-to-any-file:
-> -+              # Distributions
-> -+              - pkgs/development/compilers/adoptopenjdk-icedtea-web/**/*
-> -+              - pkgs/development/compilers/corretto/**/*
-> ++              - nixos/modules/programs/java.nix
->  +              - pkgs/development/compilers/graalvm/**/*
->  +              - pkgs/development/compilers/openjdk/**/*
-> -+              - pkgs/by-name/op/openjfx/**/*
-> -+              - pkgs/development/compilers/semeru-bin/**/*
->  +              - pkgs/development/compilers/temurin-bin/**/*
->  +              - pkgs/development/compilers/zulu/**/*
-> -+              # Documentation
-> -+              - doc/languages-frameworks/java.section.md
-> -+              # Gradle
-> -+              - doc/languages-frameworks/gradle.section.md
-> -+              - pkgs/development/tools/build-managers/gradle/**/*
-> -+              - pkgs/by-name/gr/gradle-completion/**/*
-> -+              # Maven
-> -+              - pkgs/by-name/ma/maven/**/*
-> -+              - doc/languages-frameworks/maven.section.md
-> -+              # Ant
-> -+              - pkgs/by-name/an/ant/**/*
-> -+              # javaPackages attrset
->  +              - pkgs/development/java-modules/**/*
->  +              - pkgs/top-level/java-packages.nix
-> -+              # Maintainer tooling
-> -+              - pkgs/by-name/ni/nixpkgs-openjdk-updater/**/*
-> -+              # Misc
-> -+              - nixos/modules/programs/java.nix
 >   
->   "6.topic: jitsi":
->     - any:
-> @@ .github/labeler.yml
->  +          - any-glob-to-any-file:
->  +              - pkgs/os-specific/linux/musl/**/*
->   
-> - "6.topic: nim":
-> -   - any:
-> --    - changed-files:
-> --      - any-glob-to-any-file:
-> --        - doc/languages-frameworks/nim.section.md
-> --        - pkgs/build-support/build-nim-package.nix
-> --        - pkgs/build-support/build-nim-sbom.nix
-> --        - pkgs/by-name/ni/nim*
-> --        - pkgs/top-level/nim-overrides.nix
-> -+      - changed-files:
-> -+          - any-glob-to-any-file:
-> -+              - doc/languages-frameworks/nim.section.md
-> -+              - pkgs/build-support/build-nim-package.nix
-> -+              - pkgs/build-support/build-nim-sbom.nix
-> -+              - pkgs/by-name/ni/nim*
-> -+              - pkgs/top-level/nim-overrides.nix
-> - 
->   "6.topic: nixos":
->     - any:
->  -    - changed-files:
->  -      - any-glob-to-any-file:
->  -        - nixos/**/*
->  -        - pkgs/by-name/sw/switch-to-configuration-ng/**/*
-> --        - pkgs/by-name/ni/nixos-rebuild-ng/**/*
->  -        - pkgs/os-specific/linux/nixos-rebuild/**/*
->  +      - changed-files:
->  +          - any-glob-to-any-file:
->  +              - nixos/**/*
->  +              - pkgs/by-name/sw/switch-to-configuration-ng/**/*
-> -+              - pkgs/by-name/ni/nixos-rebuild-ng/**/*
->  +              - pkgs/os-specific/linux/nixos-rebuild/**/*
->   
->   "6.topic: nixos-container":
-> @@ .github/labeler.yml
->  +              - nixos/modules/virtualisation/nixos-containers.nix
->  +              - pkgs/tools/virtualization/nixos-container/**/*
->   
-> + "6.topic: nim":
-> +   - any:
-> +-    - changed-files:
-> +-      - any-glob-to-any-file:
-> +-        - doc/languages-frameworks/nim.section.md
-> +-        - pkgs/build-support/build-nim-package.nix
-> +-        - pkgs/by-name/ni/nim*
-> +-        - pkgs/top-level/nim-overrides.nix
-> ++      - changed-files:
-> ++          - any-glob-to-any-file:
-> ++              - doc/languages-frameworks/nim.section.md
-> ++              - pkgs/build-support/build-nim-package.nix
-> ++              - pkgs/by-name/ni/nim*
-> ++              - pkgs/top-level/nim-overrides.nix
+>   # keep-sorted end
+>  
+> + ## .github/workflows/build.yml ##
+> +@@ .github/workflows/build.yml: jobs:
+> +         include:
+> +           - runner: ubuntu-24.04
+> +             system: x86_64-linux
+> +-            builds: [shell,manual-nixos,lib-tests]
+> ++            builds: [shell, manual-nixos, lib-tests]
+> +           - runner: ubuntu-24.04-arm
+> +             system: aarch64-linux
+> +-            builds: [shell,manual-nixos,manual-nixpkgs,manual-nixpkgs-tests]
+> ++            builds: [shell, manual-nixos, manual-nixpkgs, manual-nixpkgs-tests]
+> +           - runner: macos-13
+> +             system: x86_64-darwin
+> +             builds: [shell]
+> +
+>   ## .github/workflows/eval.yml ##
+>  @@ .github/workflows/eval.yml: jobs:
+>     outpaths:
+> @@ .github/workflows/eval.yml: jobs:
+>       permissions:
+>         issues: write # needed to create *new* labels
+>  @@ .github/workflows/eval.yml: jobs:
 > + 
->   "6.topic: nodejs":
->     - any:
->  -    - changed-files:
-> @@ .github/labeler.yml
->  -        - doc/languages-frameworks/ruby.section.md
->  -        - pkgs/development/interpreters/ruby/**/*
->  -        - pkgs/development/ruby-modules/**/*
-> --        - pkgs/top-level/ruby-packages.nix
->  +      - changed-files:
->  +          - any-glob-to-any-file:
->  +              - doc/languages-frameworks/ruby.section.md
->  +              - pkgs/development/interpreters/ruby/**/*
->  +              - pkgs/development/ruby-modules/**/*
-> -+              - pkgs/top-level/ruby-packages.nix
->   
->   "6.topic: rust":
->     - any:
-> @@ .github/labeler.yml
->  +              - pkgs/development/tcl-modules/**/*
->  +              - pkgs/top-level/tcl-packages.nix
->   
-> - "6.topic: teams":
-> + "6.topic: TeX":
->     - any:
->  -    - changed-files:
->  -      - any-glob-to-any-file:
-> --          - maintainers/team-list.nix
-> +-        - doc/languages-frameworks/texlive.section.md
-> +-        - pkgs/test/texlive/**
-> +-        - pkgs/tools/typesetting/tex/**/*
->  +      - changed-files:
->  +          - any-glob-to-any-file:
-> -+              - maintainers/team-list.nix
-> ++              - doc/languages-frameworks/texlive.section.md
-> ++              - pkgs/test/texlive/**
-> ++              - pkgs/tools/typesetting/tex/**/*
->   
->   "6.topic: testing":
->     - any:
-> @@ .github/labeler.yml
->  +              - nixos/tests/make-test-python.nix # legacy
->
-> [...truncated...]
+> +   labels:
+> +     name: Labels
+> +-    needs: [ compare ]
+> ++    needs: [compare]
+> +     uses: ./.github/workflows/labels.yml
+> +     permissions:
+> +       issues: write
+> +@@ .github/workflows/eval.yml: jobs:
+>       # No dependency on "compare", so that it can start at the same time.
+>       # We only wait for the "comparison" artifact to be available, which makes the start-to-finish time
+>       # for the eval workflow considerably faster.
 > ```
 >
 
-> [!WARNING]
-> Difference between 7379862ee4b6125c395c2612d682e67510256753 and original 8ec23df6f6c8e647719cbbded5376fd83679a28b may warrant inspection.
-> Show diff
->
-> ```diff
-> @@ Commit message
->      Some changes are made manually to the get-merge-commit action and the
->      issue templates. Those would otherwise make yamlfmt misbehave on those.
->  
-> - ## .github/ISSUE_TEMPLATE/01_bug_report.yml ##
-> -@@ .github/ISSUE_TEMPLATE/01_bug_report.yml: body:
-> -       label: "Notify maintainers"
-> -       description: |
-> -         Please mention the people who are in the **Maintainers** list of the offending package. This is done by by searching for the package on the [NixOS Package Search](https://search.nixos.org/packages) and mentioning the people listed under **Maintainers** by prefixing their GitHub usernames with an '@' character. Please add the mentions above the `---` characters in the template below.
-> --      value: |
-> -+      value: |2
-> - 
-> - 
-> -         ---
-> -
-> - ## .github/ISSUE_TEMPLATE/02_bug_report_darwin.yml ##
-> -@@ .github/ISSUE_TEMPLATE/02_bug_report_darwin.yml: body:
-> -         Please mention the people who are in the **Maintainers** list of the offending package. This is done by by searching for the package on the [NixOS Package Search](https://search.nixos.org/packages) and mentioning the people listed under **Maintainers** by prefixing their GitHub usernames with an '@' character. Please add the mentions above the `---` characters in the template below.
-> - 
-> -         If this issue is related to the Darwin packaging architecture as a whole, or is related to the core Darwin frameworks, consider mentioning the `@NixOS/darwin-core` team.
-> --      value: |
-> -+      value: |2
-> - 
-> - 
-> -         ---
-> -
-> - ## .github/ISSUE_TEMPLATE/03_bug_report_nixos.yml ##
-> -@@ .github/ISSUE_TEMPLATE/03_bug_report_nixos.yml: body:
-> -         Please note that the maintainer attribute name does not always match the maintainer's GitHub username. If that occurs, try looking in [`maintainers/maintainer-list.nix`](https://github.com/NixOS/nixpkgs/blob/master/maintainers/maintainer-list.nix) for the maintainer attribute name, and checking if the maintainer has a listed GitHub username.
-> - 
-> -         If in doubt, check `git blame` for whoever last touched the module, or check the associated package's maintainers. Please add the mentions above the `---` characters.
-> --      value: |
-> -+      value: |2
-> - 
-> - 
-> -         ---
-> -
-> - ## .github/ISSUE_TEMPLATE/04_build_failure.yml ##
-> -@@ .github/ISSUE_TEMPLATE/04_build_failure.yml: body:
-> -       label: "Notify maintainers"
-> -       description: |
-> -         Please mention the people who are in the **Maintainers** list of the offending package. This is done by by searching for the package on the [NixOS Package Search](https://search.nixos.org/packages) and mentioning the people listed under **Maintainers** by prefixing their GitHub usernames with an '@' character. Please add the mentions above the `---` characters in the template below.
-> --      value: |
-> -+      value: |2
-> - 
-> - 
-> -         ---
-> -
-> - ## .github/ISSUE_TEMPLATE/05_update_request.yml ##
-> -@@ .github/ISSUE_TEMPLATE/05_update_request.yml: body:
-> -       label: "Notify maintainers"
-> -       description: |
-> -         Please mention the people who are in the **Maintainers** list of the offending package. This is done by by searching for the package on the [NixOS Package Search](https://search.nixos.org/packages) and mentioning the people listed under **Maintainers** by prefixing their GitHub usernames with an '@' character. Please add the mentions above the `---` characters in the template below.
-> --      value: |
-> -+      value: |2
-> - 
-> - 
-> -         ---
-> -
-> - ## .github/ISSUE_TEMPLATE/06_module_request.yml ##
-> -@@ .github/ISSUE_TEMPLATE/06_module_request.yml: body:
-> -       label: "Notify maintainers"
-> -       description: |
-> -         Please mention the people who are in the **Maintainers** list of the offending package. This is done by by searching for the package on the [NixOS Package Search](https://search.nixos.org/packages) and mentioning the people listed under **Maintainers** by prefixing their GitHub usernames with an '@' character. Please add the mentions above the `---` characters in the template below.
-> --      value: |
-> -+      value: |2
-> - 
-> - 
-> -         ---
-> -
-> - ## .github/ISSUE_TEMPLATE/07_backport_request.yml ##
-> -@@ .github/ISSUE_TEMPLATE/07_backport_request.yml: body:
-> -       label: "Notify maintainers"
-> -       description: |
-> -         Please mention the people who are in the **Maintainers** list of the offending package. This is done by by searching for the package on the [NixOS Package Search](https://search.nixos.org/packages) and mentioning the people listed under **Maintainers** by prefixing their GitHub usernames with an '@' character. Please add the mentions above the `---` characters in the template below.
-> --      value: |
-> -+      value: |2
-> - 
-> - 
-> -         ---
-> -
-> - ## .github/ISSUE_TEMPLATE/08_documentation_request.yml ##
-> -@@ .github/ISSUE_TEMPLATE/08_documentation_request.yml: body:
-> -       label: "Notify maintainers"
-> -       description: |
-> -         Please mention the people who are in the **Maintainers** list of the offending package. This is done by by searching for the package on the [NixOS Package Search](https://search.nixos.org/packages) and mentioning the people listed under **Maintainers** by prefixing their GitHub usernames with an '@' character. Please add the mentions above the `---` characters in the template below.
-> --      value: |
-> -+      value: |2
-> - 
-> - 
-> -         ---
-> -
-> - ## .github/ISSUE_TEMPLATE/09_unreproducible_package.yml ##
-> -@@ .github/ISSUE_TEMPLATE/09_unreproducible_package.yml: body:
-> -       label: "Notify maintainers"
-> -       description: |
-> -         Please mention the people who are in the **Maintainers** list of the offending package. This is done by by searching for the package on the [NixOS Package Search](https://search.nixos.org/packages) and mentioning the people listed under **Maintainers** by prefixing their GitHub usernames with an '@' character. Please add the mentions above the `---` characters in the template below.
-> --      value: |
-> -+      value: |2
-> - 
-> - 
-> -         ---
-> +    (cherry picked from commit 8ec23df6f6c8e647719cbbded5376fd83679a28b)
->  
->   ## .github/actions/get-merge-commit/action.yml ##
->  @@ .github/actions/get-merge-commit/action.yml: runs:
-> ```
->
-
-_Hint: The full diffs are also available in the [runner logs](https://github.com/NixOS/nixpkgs/actions/runs/15662237519/job/44121620617?pr=416922) with slightly better highlighting._
+_Hint: The full diffs are also available in the [runner logs](https://github.com/NixOS/nixpkgs/actions/runs/15662243666/job/44121633668?pr=416923) with slightly better highlighting._

@@ -1,54 +1,82 @@
-From: "thefossguy" <thefossguy@users.noreply.github.com>
+From: "Pratham Patel" <prathampatel@thefossguy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/systemd-user: add options to enable/modify PATH
-Date: Sun, 15 Jun 2025 07:36:59 +0000
-Message-ID: <416896@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/systemd-user: add options to enable/modify PATH
+Date: Sun, 15 Jun 2025 07:37:00 +0000
+Message-ID: <416896.patch.670bd754d7f8@nixpkgs.nixlore.dev>
+In-Reply-To: <416896@nixpkgs.nixlore.dev>
+References: <416896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416896
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416896/commits/670bd754d7f85a97d099e17b5e9d06eb35e25121
 X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Missing and/or incorrect $PATH in the systemd user session can cause XDG-related operations like `xdg-open` to fail because said default application was not in any of the paths "discoverable" by the user session of systemd.
+Missing and/or incorrect $PATH in the systemd user session can cause
+XDG-related operations like `xdg-open` to fail because said default
+application was not in any of the paths "discoverable" by the user
+session of systemd.
 
-Two options are added here. One option is a list of strings, which are the paths to be added to $PATH. And another option is a toggle to weather add said paths to systemd's default environment (intended for units managed by systemd).
+Two options are added here. One option is a list of strings, which are
+the paths to be added to $PATH. And another option is a toggle to
+weather add said paths to systemd's default environment (intended for
+units managed by systemd).
 
 **This commit does not modify existing behaviour.** But it _should_.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ nixos/modules/system/boot/systemd/user.nix | 28 ++++++++++++++++++++++
+ 1 file changed, 28 insertions(+)
 
-cc: @NixOS/systemd
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/416896
-base-commit: dd767e5dcd0c094a0ac63c4ddaac218959d36169
+diff --git a/nixos/modules/system/boot/systemd/user.nix b/nixos/modules/system/boot/systemd/user.nix
+index 8f1d92c409b3..9af664c66f84 100644
+--- a/nixos/modules/system/boot/systemd/user.nix
++++ b/nixos/modules/system/boot/systemd/user.nix
+@@ -14,6 +14,12 @@ let
+ 
+   systemd = config.systemd.package;
+ 
++  # No need to have duplicate paths in PATH
++  uniquePATHs = lib.lists.unique config.systemd.user.config.DefaultEnvironment.paths;
++  # We do this to ensure that `$PATH` is at the very end
++  uniquePATHsWithoutPATH = lib.lists.remove "$PATH" uniquePATHs;
++  finalUniquePATHs = uniquePATHsWithoutPATH ++ [ "$PATH" ];
++
+   inherit (systemdUtils.lib)
+     makeUnit
+     generateUnits
+@@ -66,6 +72,27 @@ let
+ in
+ {
+   options = {
++    systemd.user.config.populatePATH = mkEnableOption ''
++      Weather to add the paths populated in the option
++      {option}`systemd.user.config.DefaultEnvironment.paths` to the
++      user's systemd config.
++    '';
++
++    systemd.user.config.DefaultEnvironment.paths = mkOption {
++      type = types.listOf types.str;
++      example = lib.literalExpression ''[ "%h/.nix-profile/bin" ]'';
++      default = [
++        "/run/wrappers/bin"
++        "/etc/profiles/per-user/%u/bin"
++        "/nix/var/nix/profiles/default/bin"
++        "/run/current-system/sw/bin"
++      ];
++      description = ''
++        The paths to include in the PATH environment variable for the
++        systemd units for the user.
++      '';
++    };
++
+     systemd.user.extraConfig = mkOption {
+       default = "";
+       type = types.lines;
+@@ -197,6 +224,7 @@ in
+ 
+       "systemd/user.conf".text = ''
+         [Manager]
++        ${lib.strings.optionalString config.systemd.user.config.populatePATH ''DefaultEnvironment="PATH=${lib.strings.concatStringsSep ":" finalUniquePATHs}"''}
+         ${cfg.extraConfig}
+       '';
+     };

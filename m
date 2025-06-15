@@ -1,15 +1,24 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Cameo007" <Cameo007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.05] firefly-iii: fix version-regex so that ryantm can update package properly & firefly-iii-data-importer: fix version-regex so that ryantm can update package properly
-Date: Sun, 15 Jun 2025 19:16:01 +0000
-Message-ID: <417036.merged.1750014961@nixpkgs.nixlore.dev>
-In-Reply-To: <417036@nixpkgs.nixlore.dev>
-References: <417036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] tauno-monitor: 0.1.27 -> 0.1.28
+Date: Sun, 15 Jun 2025 19:16:39 +0000
+Message-ID: <417034.r2930307026@nixpkgs.nixlore.dev>
+In-Reply-To: <417034@nixpkgs.nixlore.dev>
+References: <417034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417036
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417034#pullrequestreview-2930307026
+X-GitHub-Login: Cameo007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 3c8871bf610edf29ec7af0d798f1de2efdb796fe.
+Approved.
+
+Seems ok as it is only a minor update adding functionality
+
+Upstream changelog:
+```
+Show and select line endings (RX and tx).
+```
+
+Reviewed-by: Cameo007 <Cameo007@users.noreply.github.com>

@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pilz0" <pilz0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vcluster: 0.25.0 -> 0.25.1
-Date: Sun, 15 Jun 2025 08:12:23 +0000
-Message-ID: <416901.patch.fefa6091bed8@nixpkgs.nixlore.dev>
-In-Reply-To: <416901@nixpkgs.nixlore.dev>
-References: <416901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcp-k8s-go: init at 0.3.5
+Date: Sun, 15 Jun 2025 08:17:21 +0000
+Message-ID: <416765.rc2147487977@nixpkgs.nixlore.dev>
+In-Reply-To: <416765.rc2147281187@nixpkgs.nixlore.dev>
+References: <416765@nixpkgs.nixlore.dev> <416765.rc2147281187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416901/commits/fefa6091bed875ee10ce65711c511ac138246295
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416765#discussion_r2147487977
+X-GitHub-Login: pilz0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vc/vcluster/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/mc/mcp-k8s-go/package.nix b/pkgs/by-name/mc/mcp-k8s-go/package.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +    rev = "v${finalAttrs.version}";
+> +    hash = "sha256-6DKhcUwXBap7Ts+T46GJJxKS6LXTfScZZEQV0PhuVfQ=";
+> +  };
+> +
+> +  # remove e2e tests
+> +  postPatch = ''
+> +    rm -rf main_test.go
+> +  '';
 
-diff --git a/pkgs/by-name/vc/vcluster/package.nix b/pkgs/by-name/vc/vcluster/package.nix
-index 5a362c77a354..04bc46ca91bd 100644
---- a/pkgs/by-name/vc/vcluster/package.nix
-+++ b/pkgs/by-name/vc/vcluster/package.nix
-@@ -10,13 +10,13 @@
- 
- buildGoModule rec {
-   pname = "vcluster";
--  version = "0.25.0";
-+  version = "0.25.1";
- 
-   src = fetchFromGitHub {
-     owner = "loft-sh";
-     repo = "vcluster";
-     tag = "v${version}";
--    hash = "sha256-+hAY3aefLUD/Xh52yj5GmYt/U6yEg+snyyfq8AzgPrU=";
-+    hash = "sha256-kK9cLRgJH/JLmjlpEY6aRaQA/jCjIpKsCS1xQ8Bru6E=";
-   };
- 
-   vendorHash = null;
+Implemented :)

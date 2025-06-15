@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "h0nIg" <h0nIg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] basalt-monado: fix build with cuda
-Date: Sun, 15 Jun 2025 11:32:28 +0000
-Message-ID: <416935.merged.1749987148@nixpkgs.nixlore.dev>
-In-Reply-To: <416935@nixpkgs.nixlore.dev>
-References: <416935@nixpkgs.nixlore.dev>
+Subject: Re: libxml2: CVE-2025-6021 / CVE-2025-49794 / CVE-2025-49796
+Date: Sun, 15 Jun 2025 11:35:02 +0000
+Message-ID: <416933.c2973687723@nixpkgs.nixlore.dev>
+In-Reply-To: <416933@nixpkgs.nixlore.dev>
+References: <416933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416935
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/416933#issuecomment-2973687723
+X-GitHub-Login: h0nIg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as fd7e1ee74d576659e2d48dd42973f8ba1db7e112.
+staging-next is 25.11, so this means no planned fix for 25.05?

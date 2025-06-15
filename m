@@ -1,13 +1,13 @@
-From: "HyunggyuJang" <HyunggyuJang@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pngpaste: refactor package.nix and hardcode repo.
-Date: Sun, 15 Jun 2025 03:13:38 +0000
-Message-ID: <414766.rc2147410194@nixpkgs.nixlore.dev>
+Date: Sun, 15 Jun 2025 03:23:51 +0000
+Message-ID: <414766.rc2147411683@nixpkgs.nixlore.dev>
 In-Reply-To: <414766.rc2134030033@nixpkgs.nixlore.dev>
 References: <414766@nixpkgs.nixlore.dev> <414766.rc2134030033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414766#discussion_r2147410194
-X-GitHub-Login: HyunggyuJang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414766#discussion_r2147411683
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,9 +24,5 @@ Content-Transfer-Encoding: 8bit
 >      mkdir -p $out/bin
 >      cp pngpaste $out/bin
 
-Need 
-```diff
--install -Dm555 pngpaste $out/bin
-+install -Dm555 pngpaste -t $out/bin
-```
-instead
+thanks! please test
+* https://github.com/NixOS/nixpkgs/pull/416857

@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vaultwarden.webvault: 2025.5.0.0 -> 2025.6.0.0
-Date: Sun, 15 Jun 2025 00:28:22 +0000
-Message-ID: <416835@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vaultwarden.webvault: 2025.5.0.0 -> 2025.6.0.0
+Date: Sun, 15 Jun 2025 00:28:23 +0000
+Message-ID: <416835.patch.28ce5eda9676@nixpkgs.nixlore.dev>
+In-Reply-To: <416835@nixpkgs.nixlore.dev>
+References: <416835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416835
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416835/commits/28ce5eda96760a9274b3fdf4fbff057840fbf7c9
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,38 +15,54 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/vaultwarden/vw_web_builds/compare/refs/tags/v2025.5.0.0...refs/tags/v2025.6.0.0
 
 Changelog: https://github.com/dani-garcia/bw_web_builds/releases/tag/v2025.6.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ nixos/tests/vaultwarden.nix              | 2 +-
+ pkgs/by-name/va/vaultwarden/webvault.nix | 8 ++++----
+ 2 files changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/416835
-base-commit: b49f9222cd683837c28becdf09428b8990a551d1
+diff --git a/nixos/tests/vaultwarden.nix b/nixos/tests/vaultwarden.nix
+index 69436044ce47..2fd32b89caa3 100644
+--- a/nixos/tests/vaultwarden.nix
++++ b/nixos/tests/vaultwarden.nix
+@@ -69,7 +69,7 @@ let
+               driver.find_element(By.CSS_SELECTOR, 'input#input-password-form_new-password').send_keys(
+                   '${userPassword}'
+               )
+-              driver.find_element(By.CSS_SELECTOR, 'input#input-password-form_confirm-new-password').send_keys(
++              driver.find_element(By.CSS_SELECTOR, 'input#input-password-form_new-password-confirm').send_keys(
+                   '${userPassword}'
+               )
+               if driver.find_element(By.XPATH, '//input[@formcontrolname="checkForBreaches"]').is_selected():
+diff --git a/pkgs/by-name/va/vaultwarden/webvault.nix b/pkgs/by-name/va/vaultwarden/webvault.nix
+index dcd98cad345e..f14e49e80c86 100644
+--- a/pkgs/by-name/va/vaultwarden/webvault.nix
++++ b/pkgs/by-name/va/vaultwarden/webvault.nix
+@@ -9,16 +9,16 @@
+ 
+ buildNpmPackage rec {
+   pname = "vaultwarden-webvault";
+-  version = "2025.5.0.0";
++  version = "2025.6.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "vaultwarden";
+     repo = "vw_web_builds";
+     tag = "v${version}";
+-    hash = "sha256-Z3QPKeo7+QV3XnECvLXz2Upv41h579WoVH0Vev0fixk=";
++    hash = "sha256-hbuofQJOYpiaeK1tgJZeYVbuYbkhIHLEPYSUxvpkiRE=";
+   };
+ 
+-  npmDepsHash = "sha256-FC3x7H0MQDVGajtaMA2PUK5+soG6kD9AaDbq/s1pOnY=";
++  npmDepsHash = "sha256-Gx0Y1BXaQZtccdlpQhcY7LKm1cXup8sgZu/NZU3F/DM=";
+ 
+   nativeBuildInputs = [
+     python3
+@@ -59,7 +59,7 @@ buildNpmPackage rec {
+   meta = {
+     description = "Integrates the web vault into vaultwarden";
+     homepage = "https://github.com/dani-garcia/bw_web_builds";
+-    changelog = "https://github.com/dani-garcia/bw_web_builds/releases/tag/v${version}";
++    changelog = "https://github.com/dani-garcia/bw_web_builds/releases/tag/v${lib.concatStringsSep "." (lib.take 3 (lib.versions.splitVersion version))}";
+     platforms = lib.platforms.all;
+     license = lib.licenses.gpl3Plus;
+     inherit (vaultwarden.meta) maintainers;

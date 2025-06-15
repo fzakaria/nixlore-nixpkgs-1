@@ -1,23 +1,26 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] linux: add extra passthru
-Date: Sun, 15 Jun 2025 08:53:09 +0000
-Message-ID: <412568.rc2147496705@nixpkgs.nixlore.dev>
-In-Reply-To: <412568.patch.d19f6eaf6f46@nixpkgs.nixlore.dev>
-References: <412568@nixpkgs.nixlore.dev> <412568.patch.d19f6eaf6f46@nixpkgs.nixlore.dev>
+Date: Sun, 15 Jun 2025 08:56:04 +0000
+Message-ID: <412568.r2929050271@nixpkgs.nixlore.dev>
+In-Reply-To: <412568@nixpkgs.nixlore.dev>
+References: <412568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412568#discussion_r2147496705
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412568#pullrequestreview-2929050271
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/generic.nix b/pkgs/os-specific/linux/kernel/generic.nix
-> @@ -299,6 +300,7 @@ let
->  
->          passthru =
->            previousAttrs.passthru or { }
-> +          // extraPassthru
->            // basicArgs
+Approved.
 
-Not related to this PR but kind strange that we are merging `basicArgs` to `passthru`.
+LGTM:
+```
+nix-repl> :p legacyPackages.x86_64-linux.linuxPackages_zen.kernel.passthru.updateScript
+[
+  /nix/store/8ky1s7q96lz5n6gpyb6gdsiqhxin6dfr-source/pkgs/os-specific/linux/kernel/update-zen.py
+  "zen"
+]
+```
+
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>

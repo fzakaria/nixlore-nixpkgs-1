@@ -1,26 +1,15 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atf: fix cross build
-Date: Sun, 15 Jun 2025 02:07:01 +0000
-Message-ID: <414036.rc2147401316@nixpkgs.nixlore.dev>
-In-Reply-To: <414036.rc2147387646@nixpkgs.nixlore.dev>
-References: <414036@nixpkgs.nixlore.dev> <414036.rc2147387646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.b2sdk: 2.8.1 -> 2.9.4
+Date: Sun, 15 Jun 2025 02:16:02 +0000
+Message-ID: <413562.merged.1749953762@nixpkgs.nixlore.dev>
+In-Reply-To: <413562@nixpkgs.nixlore.dev>
+References: <413562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414036#discussion_r2147401316
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413562
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/at/atf/package.nix b/pkgs/by-name/at/atf/package.nix
-> @@ -47,6 +47,14 @@ stdenv.mkDerivation (finalAttrs: {
->      "CXXFLAGS=-std=c++14"
->    ];
->  
-> +  # Needed for cross compilation to avoid check errors
-> +  # https://github.com/NixOS/nixpkgs/issues/413910
-> +  configureFlags = lib.optionals (!lib.systems.equals stdenv.buildPlatform stdenv.hostPlatform) [
-
-> you'll need to figure out how to get atf to use the cross-compiled bash in those places. maybe as simple as setting `strictDeps = true;` and adding `buildInputs = [ bash ]`.
-
-ATF already sets `strictDeps = true`. You’ll probably also need to manually `patchShebangs --host` both `$out/bin` and `$out/libexec`.
+Merged into master as 1b686e6a1a625851e1f36e2805a061c665d87182.

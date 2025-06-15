@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] traccar: 6.7.2 -> 6.7.3
-Date: Sun, 15 Jun 2025 08:22:01 +0000
-Message-ID: <416905.patch.2561db9aea5a@nixpkgs.nixlore.dev>
-In-Reply-To: <416905@nixpkgs.nixlore.dev>
-References: <416905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [25.05] valkey: apply patch for CVE-2025-27151
+Date: Sun, 15 Jun 2025 08:23:06 +0000
+Message-ID: <416794.rc2147489604@nixpkgs.nixlore.dev>
+In-Reply-To: <416794.patch.5afcbf84dc90@nixpkgs.nixlore.dev>
+References: <416794@nixpkgs.nixlore.dev> <416794.patch.5afcbf84dc90@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416905/commits/2561db9aea5a4e82aa538575912ae4f81ef09f7c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416794#discussion_r2147489604
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tr/traccar/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/va/valkey/package.nix b/pkgs/by-name/va/valkey/package.nix
+> @@ -32,7 +33,13 @@ stdenv.mkDerivation (finalAttrs: {
+>      hash = "sha256-IzerctJUc478dJu2AH20s/A3psiAZWDjQG3USQWqpos=";
+>    };
+>  
+> -  patches = lib.optional useSystemJemalloc ./use_system_jemalloc.patch;
+> +  patches = [
+> +    (fetchpatch2 {
 
-diff --git a/pkgs/by-name/tr/traccar/package.nix b/pkgs/by-name/tr/traccar/package.nix
-index ce708ac8e469..dda2896d7d88 100644
---- a/pkgs/by-name/tr/traccar/package.nix
-+++ b/pkgs/by-name/tr/traccar/package.nix
-@@ -6,13 +6,13 @@
- }:
- stdenvNoCC.mkDerivation rec {
-   pname = "traccar";
--  version = "6.7.2";
-+  version = "6.7.3";
-   nativeBuildInputs = [ pkgs.makeWrapper ];
- 
-   src = fetchzip {
-     stripRoot = false;
-     url = "https://github.com/traccar/traccar/releases/download/v${version}/traccar-other-${version}.zip";
--    hash = "sha256-a6ZDJcviEPXLm91PnP6qflID2MLO4oD6MyVkQNRd688=";
-+    hash = "sha256-XUlGxOT9udJUy9tcdKeqvY2EbGokDcp+Wv3ShfHPoGA=";
-   };
- 
-   installPhase = ''
+Using fetchpatch2 requires adding `?full_index=1` to the patch URL.

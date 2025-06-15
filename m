@@ -1,48 +1,56 @@
-From: "aduh95" <aduh95@users.noreply.github.com>
+From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vscode-extensions.ph-hawkins.arc-plus: init at 1.0.2
-Date: Sun, 15 Jun 2025 15:25:00 +0000
-Message-ID: <416997@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vscode-extensions.ph-hawkins.arc-plus: init at 1.0.2
+Date: Sun, 15 Jun 2025 15:25:01 +0000
+Message-ID: <416997.patch.e5c4b01fc8e1@nixpkgs.nixlore.dev>
+In-Reply-To: <416997@nixpkgs.nixlore.dev>
+References: <416997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416997
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416997/commits/e5c4b01fc8e16e704ddc00b90074dbe9e5cd0b52
 X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There are already a few VSC themes available on nixpkgs, but I guess I'm a creature of habit and just want this one 😅
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ .../editors/vscode/extensions/default.nix       |  2 ++
+ .../extensions/ph-hawkins.arc-plus/default.nix  | 17 +++++++++++++++++
+ 2 files changed, 19 insertions(+)
+ create mode 100644 pkgs/applications/editors/vscode/extensions/ph-hawkins.arc-plus/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/416997
-base-commit: cf4ccbc4e22b20b035f13730d5d9d3199d1f6832
+diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+index 1c48755b68ad..c038df3d7ce0 100644
+--- a/pkgs/applications/editors/vscode/extensions/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/default.nix
+@@ -3842,6 +3842,8 @@ let
+ 
+       oops418.nix-env-picker = callPackage ./oops418.nix-env-picker { };
+ 
++      ph-hawkins.arc-plus = callPackage ./ph-hawkins.arc-plus { };
++
+       phind.phind = buildVscodeMarketplaceExtension {
+         mktplcRef = {
+           name = "phind";
+diff --git a/pkgs/applications/editors/vscode/extensions/ph-hawkins.arc-plus/default.nix b/pkgs/applications/editors/vscode/extensions/ph-hawkins.arc-plus/default.nix
+new file mode 100644
+index 000000000000..9534fa301bd7
+--- /dev/null
++++ b/pkgs/applications/editors/vscode/extensions/ph-hawkins.arc-plus/default.nix
+@@ -0,0 +1,17 @@
++{ lib, vscode-utils }:
++
++vscode-utils.buildVscodeMarketplaceExtension {
++  mktplcRef = {
++    name = "arc-plus";
++    publisher = "ph-hawkins";
++    version = "1.0.2";
++    hash = "sha256-kI8UHo16PbOSLXBG9du4Ceb+aorVGGOH17Vg6ufy/D0=";
++  };
++  meta = {
++    description = "UI theme based on the Arc GTK theme while also retaining some elements of the default VS Code theme";
++    downloadPage = "https://marketplace.visualstudio.com/items?itemName=ph-hawkins.arc-plus";
++    homepage = "https://github.com/phil-harmoniq/arc-plus";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ aduh95 ];
++  };
++}

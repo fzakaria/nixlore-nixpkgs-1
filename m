@@ -1,15 +1,27 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "DerRockWolf" <DerRockWolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] franz: Fix screensharing under wayland
-Date: Sun, 15 Jun 2025 10:30:45 +0000
-Message-ID: <416832.merged.1749983445@nixpkgs.nixlore.dev>
-In-Reply-To: <416832@nixpkgs.nixlore.dev>
-References: <416832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k3s: extend USAGE.md with package override instructions
+Date: Sun, 15 Jun 2025 10:31:07 +0000
+Message-ID: <416812.rc2147520309@nixpkgs.nixlore.dev>
+In-Reply-To: <416812.rc2147517609@nixpkgs.nixlore.dev>
+References: <416812@nixpkgs.nixlore.dev> <416812.rc2147517609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416832
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416812#discussion_r2147520309
+X-GitHub-Login: DerRockWolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f52e3a800281eb78938ea805a2fc88a058ae6d05.
+> diff --git a/pkgs/applications/networking/cluster/k3s/docs/USAGE.md b/pkgs/applications/networking/cluster/k3s/docs/USAGE.md
+> @@ -64,3 +64,37 @@ Tip: If you run into connectivity issues between nodes for specific applications
+> [...]
+> +    src = k3sRepo;
+> +    inherit vendorHash;
+> +  };
+> +}).overrideAttrs
+> +  (_: {
+> +    src = k3sRepo;
+> +    inherit vendorHash;
+> +  })
+
+Lol didn't know this was valid :eyes: thx :laughing:

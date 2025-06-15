@@ -1,37 +1,58 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/13] python312Packages.widgetsnbextension: 4.0.13 -> 4.0.14
-Date: Sun, 15 Jun 2025 06:07:15 +0000
-Message-ID: <416876.patch.13a6b7858bed@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/13] python3Packages.jupyterlab: 4.4.1 -> 4.4.3
+Date: Sun, 15 Jun 2025 06:07:16 +0000
+Message-ID: <416876.patch.6fe89b8ec30e@nixpkgs.nixlore.dev>
 In-Reply-To: <416876@nixpkgs.nixlore.dev>
 References: <416876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416876/commits/13a6b7858bedf0f5ec9e9679bc11a556fa44276d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416876/commits/6fe89b8ec30e6040ff4746432d86cc0e18b84c78
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/jupyterlab/jupyterlab/blob/v4.4.3/CHANGELOG.md
 ---
- .../development/python-modules/widgetsnbextension/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/jupyterlab/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/widgetsnbextension/default.nix b/pkgs/development/python-modules/widgetsnbextension/default.nix
-index e717e925cf16..e821fb93e80c 100644
---- a/pkgs/development/python-modules/widgetsnbextension/default.nix
-+++ b/pkgs/development/python-modules/widgetsnbextension/default.nix
-@@ -7,12 +7,12 @@
+diff --git a/pkgs/development/python-modules/jupyterlab/default.nix b/pkgs/development/python-modules/jupyterlab/default.nix
+index 30eb5286a7c6..d643e1b58d04 100644
+--- a/pkgs/development/python-modules/jupyterlab/default.nix
++++ b/pkgs/development/python-modules/jupyterlab/default.nix
+@@ -26,14 +26,14 @@
  
  buildPythonPackage rec {
-   pname = "widgetsnbextension";
--  version = "4.0.13";
-+  version = "4.0.14";
+   pname = "jupyterlab";
+-  version = "4.4.1";
++  version = "4.4.3";
    pyproject = true;
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-/8tnvJ/r0QI0o2J5X2Q5J/TgwF2TQscntl0jhPj+rLY=";
-+    hash = "sha256-o2KbBOPtuJMhLfhiA4xyMvYpczc4adtQhK7XObQ3ta8=";
+   src = fetchFromGitHub {
+     owner = "jupyterlab";
+     repo = "jupyterlab";
+     tag = "v${version}";
+-    hash = "sha256-j1K5aBLLGSWER3S0Vojrwdd+9T9vYbp1+XgxYD2NORY=";
++    hash = "sha256-ZenPoUnUlNLiOVI6tkF/Lq6l3tMA8WXKg9ENwOgS720=";
    };
  
-   nativeBuildInputs = [ jupyter-packaging ];
+   nativeBuildInputs = [
+@@ -48,7 +48,7 @@ buildPythonPackage rec {
+   offlineCache = yarn-berry_3.fetchYarnBerryDeps {
+     inherit src;
+     sourceRoot = "${src.name}/jupyterlab/staging";
+-    hash = "sha256-rko09rqT7UQUq/Ddi8lo3V02eJQEEnpjH5RaLSgqj/o=";
++    hash = "sha256-qW0SiISQhwVPk0wwnEtxB4fJMyVS3wzp/4pS8bPleM4=";
+   };
+ 
+   preBuild = ''
+@@ -91,7 +91,7 @@ buildPythonPackage rec {
+   pythonImportsCheck = [ "jupyterlab" ];
+ 
+   meta = with lib; {
+-    changelog = "https://github.com/jupyterlab/jupyterlab/blob/v${version}/CHANGELOG.md";
++    changelog = "https://github.com/jupyterlab/jupyterlab/blob/${src.tag}/CHANGELOG.md";
+     description = "Jupyter lab environment notebook server extension";
+     license = licenses.bsd3;
+     homepage = "https://jupyter.org/";

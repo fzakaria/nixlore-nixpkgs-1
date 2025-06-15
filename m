@@ -1,15 +1,37 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport staging-25.05] cpython: 3.13.3 -> 3.13.4; 3.12.10 -> 3.12.11; 3.11.12 -> 3.11.13; 3.10.17 -> 3.10.18
-Date: Sun, 15 Jun 2025 15:51:44 +0000
-Message-ID: <414871.c2974127611@nixpkgs.nixlore.dev>
-In-Reply-To: <414871@nixpkgs.nixlore.dev>
-References: <414871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsForQt5.timed,qt6Packages.timed: 3.6.23 -> 3.6.24
+Date: Sun, 15 Jun 2025 16:01:00 +0000
+Message-ID: <414968.c2974145489@nixpkgs.nixlore.dev>
+In-Reply-To: <414968@nixpkgs.nixlore.dev>
+References: <414968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414871#issuecomment-2974127611
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414968#issuecomment-2974145489
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Damn, I forgot about that. I hope these releases don't break any packages.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 414968`
+Commit: `cae972af0a7a293b6b17aa4afefda3d0db1a20da`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 11 packages built:
+
+- kdePackages.timed (qt6Packages.timed)
+- kdePackages.timed.dev (qt6Packages.timed.dev)
+- kdePackages.timed.lib (qt6Packages.timed.lib)
+- libsForQt5.timed (plasma5Packages.timed)
+- libsForQt5.timed.dev (plasma5Packages.timed.dev)
+- libsForQt5.timed.lib (plasma5Packages.timed.lib)
+- lomiri.lomiri-calendar-app
+- mkcal
+- mkcal.dev
+- mkcal.doc
+- qtorganizer-mkcal

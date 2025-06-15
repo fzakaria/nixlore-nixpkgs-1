@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sydbox: 3.34.0 -> 3.35.1
-Date: Sun, 15 Jun 2025 15:08:39 +0000
-Message-ID: <414819.c2974036491@nixpkgs.nixlore.dev>
-In-Reply-To: <414819@nixpkgs.nixlore.dev>
-References: <414819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport staging-25.05] cpython: 3.13.3 -> 3.13.4; 3.12.10 -> 3.12.11; 3.11.12 -> 3.11.13; 3.10.17 -> 3.10.18
+Date: Sun, 15 Jun 2025 15:51:44 +0000
+Message-ID: <414871.c2974127611@nixpkgs.nixlore.dev>
+In-Reply-To: <414871@nixpkgs.nixlore.dev>
+References: <414871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414819#issuecomment-2974036491
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414871#issuecomment-2974127611
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #416991
+Damn, I forgot about that. I hope these releases don't break any packages.

@@ -1,27 +1,27 @@
 From: "MikeHorn-git" <MikeHorn-git@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker-explorer: init at 20241004
-Date: Sun, 15 Jun 2025 07:58:31 +0000
-Message-ID: <412430.rc2147483875@nixpkgs.nixlore.dev>
-In-Reply-To: <412430.patch.b95ebf614c2c@nixpkgs.nixlore.dev>
-References: <412430@nixpkgs.nixlore.dev> <412430.patch.b95ebf614c2c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] regrippy: init at 2.0.1
+Date: Sun, 15 Jun 2025 08:04:44 +0000
+Message-ID: <412366.rc2147485066@nixpkgs.nixlore.dev>
+In-Reply-To: <412366.rc2135993926@nixpkgs.nixlore.dev>
+References: <412366@nixpkgs.nixlore.dev> <412366.rc2135993926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412430#discussion_r2147483875
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412366#discussion_r2147485066
 X-GitHub-Login: MikeHorn-git
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/do/docker-explorer/package.nix b/pkgs/by-name/do/docker-explorer/package.nix
-> @@ -0,0 +1,32 @@
+> diff --git a/pkgs/by-name/re/regrippy/package.nix b/pkgs/by-name/re/regrippy/package.nix
+> @@ -0,0 +1,34 @@
 > [...]
+> +
 > +  meta = {
-> +    description = "Forensicate offline docker acquisitions";
-> +    homepage = "https://github.com/google/docker-explorer";
-> +    changelog = "https://github.com/google/docker-explorer/releases/tag/${version}";
+> +    description = "Modern Python-3-based alternative to RegRipper";
+> +    homepage = "https://github.com/airbus-cert/regrippy";
 > +    license = lib.licenses.asl20;
 > +    platforms = lib.platforms.all;
 > +    maintainers = with lib.maintainers; [ mikehorn ];
-> +    mainProgram = "de.py";
+> +    mainProgram = "regrip.py";
 
-It's seem to be the more explicit.
+Ok, so I need to add a ```installPhase``` to rename the output ?

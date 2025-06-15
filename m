@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/dwm-status: use structured RFC42 style settings
-Date: Sun, 15 Jun 2025 09:33:35 +0000
-Message-ID: <416212.merged.1749980015@nixpkgs.nixlore.dev>
-In-Reply-To: <416212@nixpkgs.nixlore.dev>
-References: <416212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ci/treefmt: add yamlfmt
+Date: Sun, 15 Jun 2025 10:10:02 +0000
+Message-ID: <416115.merged.1749982202@nixpkgs.nixlore.dev>
+In-Reply-To: <416115@nixpkgs.nixlore.dev>
+References: <416115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416212
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416115
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6abfe96f75e09bed696f5d497fa5555d41bc2d60.
+Merged into master as 8ba5040b9c22ff8254d706828784cf9d488f11de.

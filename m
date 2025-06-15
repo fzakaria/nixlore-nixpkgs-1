@@ -1,23 +1,23 @@
-From: "adfaure" <adfaure@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kcc: 7.3.3 -> 7.4.1
-Date: Sun, 15 Jun 2025 07:32:42 +0000
-Message-ID: <416393.r2929029433@nixpkgs.nixlore.dev>
-In-Reply-To: <416393@nixpkgs.nixlore.dev>
-References: <416393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/README.md: require to specify the purpose of the patch
+Date: Sun, 15 Jun 2025 08:23:12 +0000
+Message-ID: <416157.rc2147489639@nixpkgs.nixlore.dev>
+In-Reply-To: <416157.rc2147013100@nixpkgs.nixlore.dev>
+References: <416157@nixpkgs.nixlore.dev> <416157.rc2147013100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416393#pullrequestreview-2929029433
-X-GitHub-Login: adfaure
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416157#discussion_r2147489639
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/README.md b/pkgs/README.md
+> @@ -521,6 +521,9 @@ When using the `patches` parameter to `mkDerivation`, make sure the patch name c
+>  >
+>  > See [Versioning](#versioning) for details on package versioning.
+>  
+> +No matter which method you take to include the patch, you _must_ state the purpose of the patch clearly, either by adding a comment above it, or by setting the filename of the patch.
+> +A good explanation _should_ state what the fix addresses and, if not self-explanatory, how it resolves the issue. For example, "fix gcc14 build by adding missing includes".
 
-Hi, thank you for the update.
-
-Everything seems to work fine.
-
-Looks good to me, since the package has been recently updated, and this PR only changes the version and the hash.
-
-Reviewed-by: adfaure <adfaure@users.noreply.github.com>
+Now you have plenty of options to choose from @Aleksanaa. One thing is clear though: We all agree with the intent of what you're adding here :)

@@ -1,12 +1,12 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] node-core-utils: init at 5.14.1
-Date: Sun, 15 Jun 2025 15:33:35 +0000
-Message-ID: <400366.rc2148305608@nixpkgs.nixlore.dev>
+Date: Sun, 15 Jun 2025 15:34:05 +0000
+Message-ID: <400366.rc2148306843@nixpkgs.nixlore.dev>
 In-Reply-To: <400366.patch.7b1ad552e154@nixpkgs.nixlore.dev>
 References: <400366@nixpkgs.nixlore.dev> <400366.patch.7b1ad552e154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400366#discussion_r2148305608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400366#discussion_r2148306843
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,16 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/no/node-core-utils/package.nix b/pkgs/by-name/no/node-core-utils/package.nix
 > @@ -0,0 +1,39 @@
 > [...]
-> +buildNpmPackage rec {
-> +  pname = "node-core-utils";
-> +  version = "5.14.0";
+> +  npmInstallFlags = [ "--omit=dev" ];
 > +
-> +  src = fetchFromGitHub {
-> +    owner = "nodejs";
-> +    repo = "node-core-utils";
-> +    rev = "v${version}";
+> +  passthru.updateScript = nix-update-script { extraArgs = [ "--generate-lockfile" ]; };
+> +
+> +  meta = {
+> +    changelog = "https://github.com/${src.owner}/${src.repo}/blob/${src.rev}/CHANGELOG.md";
+> +    description = "CLI tools for Node.js Core collaborators";
+> +    homepage = "https://github.com/${src.owner}/${src.repo}";
 
-```suggestion
-    tag = "v${version}";
-```
-This is the preferred way to fetch tagged releases.
+You could also use `inherit (src.meta) homepage;`, but I would just put the full URL here

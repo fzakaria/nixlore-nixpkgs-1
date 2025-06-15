@@ -1,49 +1,53 @@
-From: "aldenparker" <aldenparker@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asus-wmi-screenpad-ctl: init at 1.0.0
-Date: Sun, 15 Jun 2025 02:09:54 +0000
-Message-ID: <416563.c2973429577@nixpkgs.nixlore.dev>
-In-Reply-To: <416563@nixpkgs.nixlore.dev>
-References: <416563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.motionblinds: 0.6.27 -> 0.6.28
+Date: Sun, 15 Jun 2025 02:12:05 +0000
+Message-ID: <416752.c2973430407@nixpkgs.nixlore.dev>
+In-Reply-To: <416752@nixpkgs.nixlore.dev>
+References: <416752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416563#issuecomment-2973429577
-X-GitHub-Login: aldenparker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416752#issuecomment-2973430407
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`review.yml`](https://github.com/aldenparker/nixpkgs-workflows/blob/main/.github/workflows/review.yml)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 416563`
-
-Logs: https://github.com/aldenparker/nixpkgs-workflows/actions/runs/15658345988
+Command: `nixpkgs-review pr 416752`
 
 ---
-### `x86_64-linux` (sandbox = true)
+### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 3 packages built:
 
-- asus-wmi-screenpad-ctl
-
----
-### `aarch64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- asus-wmi-screenpad-ctl
+- home-assistant-component-tests.motion_blinds
+- python312Packages.motionblinds
+- python313Packages.motionblinds
 
 ---
-### `x86_64-darwin` (sandbox = true)
+### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 3 packages built:
 
-- asus-wmi-screenpad-ctl
+- home-assistant-component-tests.motion_blinds
+- python312Packages.motionblinds
+- python313Packages.motionblinds
 
 ---
-### `aarch64-darwin` (sandbox = true)
+### `x86_64-darwin`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- asus-wmi-screenpad-ctl
+- python312Packages.motionblinds
+- python313Packages.motionblinds
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- python312Packages.motionblinds
+- python313Packages.motionblinds

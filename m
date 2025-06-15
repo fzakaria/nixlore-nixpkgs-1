@@ -1,15 +1,15 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "MfCrizz" <MfCrizz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/sysmodule: init
-Date: Sun, 15 Jun 2025 17:20:20 +0000
-Message-ID: <402455.closed.1750008020@nixpkgs.nixlore.dev>
-In-Reply-To: <402455@nixpkgs.nixlore.dev>
-References: <402455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] firefly-iota-desktop: init at 2.0.12
+Date: Sun, 15 Jun 2025 19:41:27 +0000
+Message-ID: <402073.c2974659081@nixpkgs.nixlore.dev>
+In-Reply-To: <402073@nixpkgs.nixlore.dev>
+References: <402073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402455
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402073#issuecomment-2974659081
+X-GitHub-Login: MfCrizz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Who can merge this? :thinking:

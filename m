@@ -1,26 +1,34 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] treewide: pytestFlagsArray -> pytestFlags and join flag and option argument
-Date: Sun, 15 Jun 2025 16:47:53 +0000
-Message-ID: <416213.rc2148492973@nixpkgs.nixlore.dev>
-In-Reply-To: <416213@nixpkgs.nixlore.dev>
-References: <416213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sherlock-launcher: 0.1.12 -> 0.1.13
+Date: Sun, 15 Jun 2025 16:49:01 +0000
+Message-ID: <416466.c2974243972@nixpkgs.nixlore.dev>
+In-Reply-To: <416466@nixpkgs.nixlore.dev>
+References: <416466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416213#discussion_r2148492973
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416466#issuecomment-2974243972
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/aiocache/default.nix b/pkgs/development/python-modules/aiocache/default.nix
-> @@ -48,8 +48,9 @@ buildPythonPackage rec {
->      redisTestHook
->    ] ++ lib.flatten (lib.attrValues optional-dependencies);
->  
-> -  pytestFlags = [
-> -    "-Wignore::DeprecationWarning"
-> +  pytestFlagsArray = [
-> +    "-W"
-> +    "ignore::DeprecationWarning"
+## `nixpkgs-review` result
 
-Seems like some of the reverts / fixes have landed in the `pecan: format` commit. So you might want to either squash the whole thing or fix the first two commits accordingly.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 416466`
+Commit: `08ae57aa98c5000ae094e1d932d8961f3065e033`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- sherlock-launcher
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- sherlock-launcher

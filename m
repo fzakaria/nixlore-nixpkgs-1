@@ -1,17 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bitwarden-desktop: 2025.5.0 -> 2025.5.1
-Date: Sun, 15 Jun 2025 21:52:45 +0000
-Message-ID: <416906.r2930344943@nixpkgs.nixlore.dev>
+Date: Sun, 15 Jun 2025 21:52:57 +0000
+Message-ID: <416906.merged.1750024377@nixpkgs.nixlore.dev>
 In-Reply-To: <416906@nixpkgs.nixlore.dev>
 References: <416906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416906#pullrequestreview-2930344943
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416906
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Merged into master as 4e08736484b66f00f7af790ba208297d9109b079.

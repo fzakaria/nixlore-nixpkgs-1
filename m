@@ -1,48 +1,99 @@
-From: "mrtnvgr" <mrtnvgr@users.noreply.github.com>
+From: "mrtnvgr" <martynovegorOF@yandex.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sameboy: 0.16.7 -> 1.0.1
-Date: Sun, 15 Jun 2025 06:52:26 +0000
-Message-ID: <416887@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sameboy: 0.16.7 -> 1.0.1
+Date: Sun, 15 Jun 2025 06:52:27 +0000
+Message-ID: <416887.patch.7a53b85f92bf@nixpkgs.nixlore.dev>
+In-Reply-To: <416887@nixpkgs.nixlore.dev>
+References: <416887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416887
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416887/commits/7a53b85f92bf6c08321529904a70d885f7dcaaff
 X-GitHub-Login: mrtnvgr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updates the `sameboy` package to the [latest release](https://github.com/LIJI32/SameBoy/releases/tag/v1.0.1).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/sa/sameboy/package.nix           | 12 ++++++--
+ .../by-name/sa/sameboy/xdg-install-patch.diff | 29 +++++++++++++++++++
+ 2 files changed, 39 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/by-name/sa/sameboy/xdg-install-patch.diff
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/416887
-base-commit: 2b2fc135a9b0f8d0d67fddb2fb1f3dbd8b96ebf7
+diff --git a/pkgs/by-name/sa/sameboy/package.nix b/pkgs/by-name/sa/sameboy/package.nix
+index a2eb80b3c075..a242b5e6af42 100644
+--- a/pkgs/by-name/sa/sameboy/package.nix
++++ b/pkgs/by-name/sa/sameboy/package.nix
+@@ -7,22 +7,26 @@
+   SDL2,
+   wrapGAppsHook3,
+   glib,
++  gdk-pixbuf,
++  pkg-config,
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "sameboy";
+-  version = "0.16.7";
++  version = "1.0.1";
+ 
+   src = fetchFromGitHub {
+     owner = "LIJI32";
+     repo = "SameBoy";
+     rev = "v${version}";
+-    sha256 = "sha256-KUvhmORI3hIJFMCW8U2BZYnIwzg7h+GZZA4+U0IPS9E=";
++    sha256 = "sha256-rNP1jGnGqZG5jz8vQzqDNEKticg51uCcZQaUteawlPU=";
+   };
+ 
+   enableParallelBuilding = true;
+   # glib and wrapGAppsHook3 are needed to make the Open ROM menu work.
+   nativeBuildInputs = [
++    pkg-config
++    gdk-pixbuf
+     rgbds
+     glib
+     wrapGAppsHook3
+@@ -35,6 +39,10 @@ stdenv.mkDerivation rec {
+     "PREFIX=$(out)"
+   ];
+ 
++  patches = [
++    ./xdg-install-patch.diff
++  ];
++
+   postPatch = ''
+     substituteInPlace OpenDialog/gtk.c \
+       --replace '"libgtk-3.so"' '"${gtk3}/lib/libgtk-3.so"'
+diff --git a/pkgs/by-name/sa/sameboy/xdg-install-patch.diff b/pkgs/by-name/sa/sameboy/xdg-install-patch.diff
+new file mode 100644
+index 000000000000..91e09f5fa12e
+--- /dev/null
++++ b/pkgs/by-name/sa/sameboy/xdg-install-patch.diff
+@@ -0,0 +1,29 @@
++diff --git a/Makefile b/Makefile
++index 3377b3f..4492f96 100644
++--- a/Makefile
+++++ b/Makefile
++@@ -788,15 +788,7 @@ install: $(BIN)/XdgThumbnailer/sameboy-thumbnailer sdl $(shell find FreeDesktop)
++ 	install -m 755 $(BIN)/SDL/sameboy $(DESTDIR)$(PREFIX)/bin/sameboy
++ 	install -m 755 $(BIN)/XdgThumbnailer/sameboy-thumbnailer $(DESTDIR)$(PREFIX)/bin/sameboy-thumbnailer
++ 	install -m 644 XdgThumbnailer/sameboy.thumbnailer $(DESTDIR)$(PREFIX)/share/thumbnailers/sameboy.thumbnailer
++-ifeq ($(DESTDIR),)
++-	xdg-mime install --novendor FreeDesktop/sameboy.xml
++-	xdg-desktop-menu install --novendor FreeDesktop/sameboy.desktop
++-	for size in 16 32 64 128 256 512; do \
++-		xdg-icon-resource install --novendor --theme hicolor --size $$size --context apps FreeDesktop/AppIcon/$${size}x$${size}.png sameboy; \
++-		xdg-icon-resource install --novendor --theme hicolor --size $$size --context mimetypes FreeDesktop/Cartridge/$${size}x$${size}.png x-gameboy-rom; \
++-		xdg-icon-resource install --novendor --theme hicolor --size $$size --context mimetypes FreeDesktop/ColorCartridge/$${size}x$${size}.png x-gameboy-color-rom; \
++-	done
++-else
+++
++ 	install -m 644 FreeDesktop/sameboy.xml $(DESTDIR)$(PREFIX)/share/mime/sameboy.xml
++ 	install -m 644 FreeDesktop/sameboy.desktop $(DESTDIR)$(PREFIX)/share/applications/sameboy.desktop
++ 	for size in 16x16 32x32 64x64 128x128 256x256 512x512; do \
++@@ -807,7 +799,6 @@ else
++ 		install -m 644 FreeDesktop/ColorCartridge/$$size.png $(DESTDIR)$(PREFIX)/share/icons/hicolor/$$size/mimetypes/x-gameboy-color-rom.png; \
++ 	done
++ endif
++-endif
++ 
++ ios: bootroms
++ 	@$(MAKE) _ios

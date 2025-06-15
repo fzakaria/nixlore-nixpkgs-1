@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Mynacol" <Mynacol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/redis: Use valkey package by default
-Date: Sat, 31 May 2025 04:46:21 +0000
-Message-ID: <315557.c2924263980@nixpkgs.nixlore.dev>
-In-Reply-To: <315557@nixpkgs.nixlore.dev>
-References: <315557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nat: Add hairpin functionality for dmz host
+Date: Sun, 15 Jun 2025 19:24:47 +0000
+Message-ID: <315974.c2974652380@nixpkgs.nixlore.dev>
+In-Reply-To: <315974@nixpkgs.nixlore.dev>
+References: <315974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315557#issuecomment-2924263980
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315974#issuecomment-2974652380
+X-GitHub-Login: Mynacol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.gomomento.com/blog/valkey-turns-one-how-the-community-fork-left-redis-in-the-dust/
+@bjornfor Do you have any news on the iptables rule?

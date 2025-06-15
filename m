@@ -1,46 +1,102 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] veusz: 3.6.2 -> 4.1
-Date: Sun, 15 Jun 2025 22:10:26 +0000
-Message-ID: <417073@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] veusz: 3.6.2 -> 4.1
+Date: Sun, 15 Jun 2025 22:10:27 +0000
+Message-ID: <417073.patch.3b0f516d4c3d@nixpkgs.nixlore.dev>
+In-Reply-To: <417073@nixpkgs.nixlore.dev>
+References: <417073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417073
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417073/commits/3b0f516d4c3d1e0a8a95116b4303c7dd73084c6e
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/applications/graphics/veusz/default.nix | 31 ++++++++++++--------
+ 1 file changed, 19 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/417073
-base-commit: 9341a8b6a284cf1bac7181d9cd8b41400d7e19ac
+diff --git a/pkgs/applications/graphics/veusz/default.nix b/pkgs/applications/graphics/veusz/default.nix
+index 1974466317f8..47c4498f3ed0 100644
+--- a/pkgs/applications/graphics/veusz/default.nix
++++ b/pkgs/applications/graphics/veusz/default.nix
+@@ -2,25 +2,28 @@
+   lib,
+   python3Packages,
+   fetchPypi,
+-  libsForQt5,
++  qt6,
+ }:
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "veusz";
+-  version = "3.6.2";
++  version = "4.1";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "whcaxF5LMEJNj8NSYeLpnb5uJboRl+vCQ1WxBrJjldE=";
++    hash = "sha256-s7TaDnt+nEIAmAqiZf9aYPFWVtSX22Ruz8eMpxMRr0U=";
+   };
+ 
+   nativeBuildInputs = [
+-    libsForQt5.wrapQtAppsHook
+     python3Packages.sip
+     python3Packages.tomli
++    qt6.qmake
++    qt6.wrapQtAppsHook
+   ];
+ 
+-  buildInputs = [ libsForQt5.qtbase ];
++  dontUseQmakeConfigure = true;
++
++  buildInputs = [ qt6.qtbase ];
+ 
+   # veusz is a script and not an ELF-executable, so wrapQtAppsHook will not wrap
+   # it automatically -> we have to do it explicitly
+@@ -33,7 +36,7 @@ python3Packages.buildPythonApplication rec {
+   # really have a corresponding path, so patching the location of PyQt5 inplace
+   postPatch = ''
+     substituteInPlace pyqt_setuptools.py \
+-      --replace "get_path('platlib')" "'${python3Packages.pyqt5}/${python3Packages.python.sitePackages}'"
++      --replace-fail "get_path('platlib')" "'${python3Packages.pyqt5}/${python3Packages.python.sitePackages}'"
+     patchShebangs tests/runselftest.py
+   '';
+ 
+@@ -45,9 +48,9 @@ python3Packages.buildPythonApplication rec {
+     "--qt-libinfix="
+   ];
+ 
+-  propagatedBuildInputs = with python3Packages; [
++  dependencies = with python3Packages; [
+     numpy
+-    pyqt5
++    pyqt6
+     # optional requirements:
+     dbus-python
+     h5py
+@@ -56,16 +59,20 @@ python3Packages.buildPythonApplication rec {
+   ];
+ 
+   installCheckPhase = ''
++    runHook preInstallCheck
++
+     wrapQtApp "tests/runselftest.py"
+     QT_QPA_PLATFORM=minimal tests/runselftest.py
++
++    runHook postInstallCheck
+   '';
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Scientific plotting and graphing program with a GUI";
+     mainProgram = "veusz";
+     homepage = "https://veusz.github.io/";
+-    license = licenses.gpl2Plus;
+-    platforms = platforms.linux;
+-    maintainers = with maintainers; [ laikq ];
++    license = lib.licenses.gpl2Plus;
++    platforms = lib.platforms.linux;
++    maintainers = with lib.maintainers; [ laikq ];
+   };
+ }

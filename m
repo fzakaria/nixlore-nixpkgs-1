@@ -1,15 +1,17 @@
-From: "tarneaux" <tarneaux@users.noreply.github.com>
+From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zsh-abbr: >=v6.2.0 hangs on `_abbr_init:dependencies`
-Date: Sun, 15 Jun 2025 16:39:01 +0000
-Message-ID: <417007.c2974223766@nixpkgs.nixlore.dev>
-In-Reply-To: <417007@nixpkgs.nixlore.dev>
-References: <417007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] windsurf: 1.10.1 -> 1.10.3
+Date: Sun, 15 Jun 2025 16:39:45 +0000
+Message-ID: <416760.r2929971876@nixpkgs.nixlore.dev>
+In-Reply-To: <416760@nixpkgs.nixlore.dev>
+References: <416760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/417007#issuecomment-2974223766
-X-GitHub-Login: tarneaux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416760#pullrequestreview-2929971876
+X-GitHub-Login: xiaoxiangmoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Removing the "$JOB_QUEUE_TMPDIR/zsh-abbr" directory seems to suppress the bug... And I'm unable to reproduce it again for now.
+Approved.
+
+Reviewed-by: xiaoxiangmoe <xiaoxiangmoe@users.noreply.github.com>

@@ -1,27 +1,15 @@
-From: "nothingnesses" <nothingnesses@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/stage-1: always include util-linux mount
-Date: Sun, 15 Jun 2025 08:23:16 +0000
-Message-ID: <414391.rc2147489649@nixpkgs.nixlore.dev>
-In-Reply-To: <414391.patch.148d76c0b953@nixpkgs.nixlore.dev>
-References: <414391@nixpkgs.nixlore.dev> <414391.patch.148d76c0b953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dvc: 3.59.2 -> 3.60.0, python313Packages.dvc-objects: 5.1.0 -> 5.1.1, python313Packages.dvc-gs: 3.0.1 -> 3.0.2
+Date: Sun, 15 Jun 2025 08:31:04 +0000
+Message-ID: <414520.merged.1749976264@nixpkgs.nixlore.dev>
+In-Reply-To: <414520@nixpkgs.nixlore.dev>
+References: <414520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414391#discussion_r2147489649
-X-GitHub-Login: nothingnesses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414520
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/stage-1.nix b/nixos/modules/system/boot/stage-1.nix
-> @@ -225,17 +207,7 @@ let
-> [...]
-> -              $out/bin/mount.zfs -h 2>&1 | grep -q "Usage: mount.zfs"
-> -            ''
-> -          else
-> -            ''
-> -              $out/bin/mount --help 2>&1 | grep -q "BusyBox"
-> -            ''
-> -        }
-> +        $out/bin/mount -V 1>&1 | grep -q "mount from util-linux"
-
-That redirection looks wonky. Is that intended or should it have been `2>&1` instead, to redirect stderr to stdout?
+Merged into master as 9a2aa588d26b15286836d21524f9fa6a0f1dceb2.

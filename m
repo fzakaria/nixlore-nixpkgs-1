@@ -1,15 +1,17 @@
-From: "JarvisCraft" <JarvisCraft@users.noreply.github.com>
+From: "SerElliot" <SerElliot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protoc-gen-grpc-java: init at 1.73.0
-Date: Sun, 15 Jun 2025 14:59:34 +0000
-Message-ID: <415329.c2974018737@nixpkgs.nixlore.dev>
-In-Reply-To: <415329@nixpkgs.nixlore.dev>
-References: <415329@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Brother DCP-T430W Printer Driver
+Date: Sun, 15 Jun 2025 16:16:31 +0000
+Message-ID: <415547.c2974177127@nixpkgs.nixlore.dev>
+In-Reply-To: <415547@nixpkgs.nixlore.dev>
+References: <415547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415329#issuecomment-2974018737
-X-GitHub-Login: JarvisCraft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/415547#issuecomment-2974177127
+X-GitHub-Login: SerElliot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks a lot for your review!
+Maybe it's fixed in CUPS 2.4.12, I'll make a separate issue.
+
+Edit: I checked, and there seems to be an open pull request for the version bump for CUPS.

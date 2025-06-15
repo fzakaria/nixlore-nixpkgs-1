@@ -1,15 +1,33 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lux-cli: 0.7.0 -> 0.7.1
-Date: Sun, 15 Jun 2025 15:00:26 +0000
-Message-ID: <416825.merged.1749999626@nixpkgs.nixlore.dev>
-In-Reply-To: <416825@nixpkgs.nixlore.dev>
-References: <416825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] steel: fix update script
+Date: Sun, 15 Jun 2025 15:06:39 +0000
+Message-ID: <416942.rc2148235483@nixpkgs.nixlore.dev>
+In-Reply-To: <416942.patch.4d81e28f3ac5@nixpkgs.nixlore.dev>
+References: <416942@nixpkgs.nixlore.dev> <416942.patch.4d81e28f3ac5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416825
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416942#discussion_r2148235483
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 75a96e89d48e7d75779136aaeb1c08b49af1ecd1.
+> diff --git a/pkgs/by-name/st/steel/package.nix b/pkgs/by-name/st/steel/package.nix
+> @@ -95,21 +95,27 @@ rustPlatform.buildRustPackage {
+> [...]
+> +        test "$tag" = "0" && tag="$version"; echo "$tag"
+> +      '';
+> +    })
+> +    (nix-update-script {
+> +      # Updating `cargoHash`
+> +      extraArgs = [ "--version=skip" ];
+> +    })
+> +  ];
+
+Wouldn't the following work just as well?
+
+```suggestion
+  passthru.updateScript = nix-update-script {
+    extraArgs = [ "--version=branch" ];
+  };
+```

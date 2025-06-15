@@ -1,21 +1,39 @@
-From: "Flawake" <Flawake@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: unityhub: FontAsset.cs and Liberation Sans Do Not Exist
-Date: Sun, 15 Jun 2025 22:25:44 +0000
-Message-ID: <412803.c2974723451@nixpkgs.nixlore.dev>
-In-Reply-To: <412803@nixpkgs.nixlore.dev>
-References: <412803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xgboostWithCuda: 3.0.1 -> 3.0.2
+Date: Sun, 15 Jun 2025 23:29:03 +0000
+Message-ID: <412981.c2974755306@nixpkgs.nixlore.dev>
+In-Reply-To: <412981@nixpkgs.nixlore.dev>
+References: <412981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/412803#issuecomment-2974723451
-X-GitHub-Login: Flawake
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412981#issuecomment-2974755306
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm facing the same issue with my unity, tested on multiple 6000.x versions. I can confirm that the these issues are not present on:
-linux-mint
-and flatpak (on nixos)
+## `nixpkgs-review` result
 
-I have forced unity to run on vulkan backend since the editor crashed on openGL rendering. Altough I don't expect that to make any difference.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Hope this was helpful :)
+Command: `nixpkgs-review pr 412981`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 14 packages built:
+
+- python312Packages.flyingsquid
+- python312Packages.flyingsquid.dist
+- python312Packages.pgmpy
+- python312Packages.pgmpy.dist
+- python312Packages.xgboost
+- python312Packages.xgboost.dist
+- python313Packages.flyingsquid
+- python313Packages.flyingsquid.dist
+- python313Packages.pgmpy
+- python313Packages.pgmpy.dist
+- python313Packages.xgboost
+- python313Packages.xgboost.dist
+- xgboost
+- xgboostWithCuda

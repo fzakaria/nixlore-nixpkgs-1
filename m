@@ -1,48 +1,20 @@
-From: "Sefa Eyeoglu" <contact@scrumplex.net>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prisma-engines: add setup hook for configuring environment variables
-Date: Sun, 15 Jun 2025 10:44:05 +0000
-Message-ID: <416928.patch.74ab7622e712@nixpkgs.nixlore.dev>
-In-Reply-To: <416928@nixpkgs.nixlore.dev>
-References: <416928@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] build(deps): bump cachix/install-nix-action from 31.3.0 to 31.4.0
+Date: Sun, 15 Jun 2025 10:44:15 +0000
+Message-ID: <416929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416928/commits/74ab7622e712457dc57a5ec21905bb0586ff751b
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416929
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The primary use case of this package is to use it in a devShell to allow
-Prisma to work on NixOS. This setup hook simplifies this, by setting the
-environment variables automatically.
+Bot-based backport to `release-25.05`, triggered by a label in #416918.
 
-Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
 ---
- pkgs/by-name/pr/prisma-engines/package.nix   | 2 ++
- pkgs/by-name/pr/prisma-engines/setup-hook.sh | 4 ++++
- 2 files changed, 6 insertions(+)
- create mode 100644 pkgs/by-name/pr/prisma-engines/setup-hook.sh
-
-diff --git a/pkgs/by-name/pr/prisma-engines/package.nix b/pkgs/by-name/pr/prisma-engines/package.nix
-index 86518ccecf5c..9e7f036ee8e6 100644
---- a/pkgs/by-name/pr/prisma-engines/package.nix
-+++ b/pkgs/by-name/pr/prisma-engines/package.nix
-@@ -63,6 +63,8 @@ rustPlatform.buildRustPackage rec {
-   # Tests are long to compile
-   doCheck = false;
- 
-+  setupHook = ./setup-hook.sh;
-+
-   meta = with lib; {
-     description = "Collection of engines that power the core stack for Prisma";
-     homepage = "https://www.prisma.io/";
-diff --git a/pkgs/by-name/pr/prisma-engines/setup-hook.sh b/pkgs/by-name/pr/prisma-engines/setup-hook.sh
-new file mode 100644
-index 000000000000..9579b47666bf
---- /dev/null
-+++ b/pkgs/by-name/pr/prisma-engines/setup-hook.sh
-@@ -0,0 +1,4 @@
-+export PRISMA_SCHEMA_ENGINE_BINARY="@out@/bin/schema-engine"
-+export PRISMA_QUERY_ENGINE_BINARY="@out@/bin/query-engine"
-+export PRISMA_QUERY_ENGINE_LIBRARY="@out@/lib/libquery_engine.node"
-+export PRISMA_FMT_BINARY="@out@/bin/prisma-fmt"
+GitHub: https://github.com/NixOS/nixpkgs/pull/416929
+base-commit: f19b0fbf99317dd622b71e96ef6cde564972cd67

@@ -1,31 +1,27 @@
-From: "rorosen" <rorosen@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teams-for-linux: 2.0.14 -> 2.0.16
-Date: Sun, 15 Jun 2025 12:09:43 +0000
-Message-ID: <416875.r2929290579@nixpkgs.nixlore.dev>
-In-Reply-To: <416875@nixpkgs.nixlore.dev>
-References: <416875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [25.05] valkey: apply patch for CVE-2025-27151
+Date: Sun, 15 Jun 2025 12:12:22 +0000
+Message-ID: <416794.rc2147752848@nixpkgs.nixlore.dev>
+In-Reply-To: <416794.rc2147489604@nixpkgs.nixlore.dev>
+References: <416794@nixpkgs.nixlore.dev> <416794.rc2147489604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416875#pullrequestreview-2929290579
-X-GitHub-Login: rorosen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416794#discussion_r2147752848
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/va/valkey/package.nix b/pkgs/by-name/va/valkey/package.nix
+> @@ -32,7 +33,13 @@ stdenv.mkDerivation (finalAttrs: {
+>      hash = "sha256-IzerctJUc478dJu2AH20s/A3psiAZWDjQG3USQWqpos=";
+>    };
+>  
+> -  patches = lib.optional useSystemJemalloc ./use_system_jemalloc.patch;
+> +  patches = [
+> +    (fetchpatch2 {
 
-## `nixpkgs-review` result
+This bug in fetchpatch2: #257446
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 416875`
-Commit: `46c0493cc65d22bcc202a8185a6b93903c6c4ff2`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- teams-for-linux
-
-Reviewed-by: rorosen <rorosen@users.noreply.github.com>
+The test (for fetchpatch2) is a bit broken and was fixed at least once already: #323824
+I'll update the documentation to warn about this issue.

@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Rucadi" <Rucadi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] build(deps): bump cachix/install-nix-action from 31.3.0 to 31.4.0
-Date: Sun, 15 Jun 2025 10:15:35 +0000
-Message-ID: <416918.reopened.1749982535@nixpkgs.nixlore.dev>
-In-Reply-To: <416918@nixpkgs.nixlore.dev>
-References: <416918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] devcontainer: 0.76.0 -> 0.77.0
+Date: Sun, 15 Jun 2025 10:17:59 +0000
+Message-ID: <416917.c2973638579@nixpkgs.nixlore.dev>
+In-Reply-To: <416917@nixpkgs.nixlore.dev>
+References: <416917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416918
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416917#issuecomment-2973638579
+X-GitHub-Login: Rucadi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+@NixOS/nixpkgs-merge-bot merge

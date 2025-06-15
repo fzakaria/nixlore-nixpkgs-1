@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pcsx2-bin: 2.3.180 -> 2.4.0
-Date: Sun, 15 Jun 2025 13:56:46 +0000
-Message-ID: <416654.c2973889152@nixpkgs.nixlore.dev>
-In-Reply-To: <416654@nixpkgs.nixlore.dev>
-References: <416654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-update: 16.2.1 -> 16.3.2
+Date: Sun, 15 Jun 2025 13:57:34 +0000
+Message-ID: <416782.r2929577600@nixpkgs.nixlore.dev>
+In-Reply-To: <416782@nixpkgs.nixlore.dev>
+References: <416782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416654#issuecomment-2973889152
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416782#pullrequestreview-2929577600
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5576
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

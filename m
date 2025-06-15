@@ -1,15 +1,24 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ci/treefmt: add yamlfmt
-Date: Sun, 15 Jun 2025 10:10:02 +0000
-Message-ID: <416115.merged.1749982202@nixpkgs.nixlore.dev>
+Date: Sun, 15 Jun 2025 10:10:39 +0000
+Message-ID: <416115.c2973635169@nixpkgs.nixlore.dev>
 In-Reply-To: <416115@nixpkgs.nixlore.dev>
 References: <416115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416115
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416115#issuecomment-2973635169
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8ba5040b9c22ff8254d706828784cf9d488f11de.
+Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-24.11
+git worktree add -d .worktree/backport-416115-to-release-24.11 origin/release-24.11
+cd .worktree/backport-416115-to-release-24.11
+git switch --create backport-416115-to-release-24.11
+git cherry-pick -x 66981875e8cb8ab8a4bd0eb54bd1371de91d084d 8ec23df6f6c8e647719cbbded5376fd83679a28b
+```

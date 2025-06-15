@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cosmic: geoclue2 fixes
-Date: Sun, 15 Jun 2025 11:11:21 +0000
-Message-ID: <415901.c2973666731@nixpkgs.nixlore.dev>
-In-Reply-To: <415901@nixpkgs.nixlore.dev>
-References: <415901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zipline: properly built sharp dependency against system libvips
+Date: Sun, 15 Jun 2025 11:35:27 +0000
+Message-ID: <415805.r2929186309@nixpkgs.nixlore.dev>
+In-Reply-To: <415805@nixpkgs.nixlore.dev>
+References: <415805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415901#issuecomment-2973666731
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415805#pullrequestreview-2929186309
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nit: [cosmic/nixos: whitelist geoclue-demo-agent](https://github.com/NixOS/nixpkgs/pull/415901/commits/358d8a18bd778f688f6dea76f41afc2f5f5df031)
+Approved.
+
+Reviewed-by: Defelo <Defelo@users.noreply.github.com>

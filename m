@@ -1,20 +1,60 @@
-From: "tarneaux" <tarneaux@users.noreply.github.com>
+From: "theinhumaneme" <theinhumaneme@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zsh-abbr: >=v6.2.0 hangs on `_abbr_init:dependencies`
-Date: Sun, 15 Jun 2025 16:23:31 +0000
-Message-ID: <417007.c2974190875@nixpkgs.nixlore.dev>
-In-Reply-To: <417007@nixpkgs.nixlore.dev>
-References: <417007@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_postman_11.46.6_=E2=86=92_11.49.4?=
+Date: Sun, 15 Jun 2025 16:25:43 +0000
+Message-ID: <417009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/417007#issuecomment-2974190875
-X-GitHub-Login: tarneaux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/417009
+X-GitHub-Login: theinhumaneme
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So apparently the only change between v6.1.0 and v6.2.0 in the offending function is this added line:
-```sh
-source ${ABBR_SOURCE_PATH}/zsh-job-queue/zsh-job-queue.zsh __zsh-abbr
-```
+### Nixpkgs version
 
-... So the issue is with zsh-job-queue's initialization.
+- Unstable (25.11)
+
+### Package name
+
+postman
+
+### Upstream version
+
+11.49.4
+
+### Nixpkgs version
+
+11.46.6
+
+### Changelog
+
+https://www.postman.com/release-notes/postman-app/#11-49-4
+
+### Additional context
+
+please update the postman version if possible
+
+### Notify maintainers
+
+@johnrichardrinehart @evanjs @tricktron @Craftzman7
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/417009

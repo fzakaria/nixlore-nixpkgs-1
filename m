@@ -1,17 +1,17 @@
-From: "SerElliot" <SerElliot@users.noreply.github.com>
+From: "arunoruto" <arunoruto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Brother DCP-T430W Printer Driver
-Date: Sun, 15 Jun 2025 16:16:31 +0000
-Message-ID: <415547.c2974177127@nixpkgs.nixlore.dev>
-In-Reply-To: <415547@nixpkgs.nixlore.dev>
-References: <415547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flaresolverr: 3.3.21-unstable-2025-03-04 -> 3.3.24
+Date: Sun, 15 Jun 2025 23:03:14 +0000
+Message-ID: <415448.r2930362152@nixpkgs.nixlore.dev>
+In-Reply-To: <415448@nixpkgs.nixlore.dev>
+References: <415448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/415547#issuecomment-2974177127
-X-GitHub-Login: SerElliot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415448#pullrequestreview-2930362152
+X-GitHub-Login: arunoruto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe it's fixed in CUPS 2.4.12, I'll make a separate issue.
+Approved.
 
-Edit: I checked, and there seems to be an open pull request for the version bump for CUPS.
+Reviewed-by: arunoruto <arunoruto@users.noreply.github.com>

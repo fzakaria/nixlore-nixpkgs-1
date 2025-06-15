@@ -1,15 +1,17 @@
-From: "h0nIg" <h0nIg@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libxml2: CVE-2025-6021 / CVE-2025-49794 / CVE-2025-49796
-Date: Sun, 15 Jun 2025 11:35:02 +0000
-Message-ID: <416933.c2973687723@nixpkgs.nixlore.dev>
-In-Reply-To: <416933@nixpkgs.nixlore.dev>
-References: <416933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freeswitch: fix build with gcc14
+Date: Sun, 15 Jun 2025 11:36:01 +0000
+Message-ID: <416636.c2973688514@nixpkgs.nixlore.dev>
+In-Reply-To: <416636@nixpkgs.nixlore.dev>
+References: <416636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/416933#issuecomment-2973687723
-X-GitHub-Login: h0nIg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416636#issuecomment-2973688514
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-staging-next is 25.11, so this means no planned fix for 25.05?
+darwin is already marked as broken. Didn't test.
+
+A patch exists but doesn't look like ready: https://github.com/signalwire/freeswitch/pull/2496

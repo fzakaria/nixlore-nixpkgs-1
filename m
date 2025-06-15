@@ -1,17 +1,17 @@
-From: "flexiondotorg" <flexiondotorg@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] linuxPackages.mwprocapture: 1.3.0.4390 -> 1.3.4418
-Date: Sun, 15 Jun 2025 08:05:11 +0000
-Message-ID: <413608.r2929036892@nixpkgs.nixlore.dev>
-In-Reply-To: <413608@nixpkgs.nixlore.dev>
-References: <413608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.11] linux_xanmod, linux_xanmod_latest: 2025-05-29
+Date: Sun, 15 Jun 2025 09:23:20 +0000
+Message-ID: <413847.c2973613511@nixpkgs.nixlore.dev>
+In-Reply-To: <413847@nixpkgs.nixlore.dev>
+References: <413847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413608#pullrequestreview-2929036892
-X-GitHub-Login: flexiondotorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413847#issuecomment-2973613511
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+If you don't mind @FliegendeWurst, could you please merge this and https://github.com/NixOS/nixpkgs/pull/413848?
 
-Reviewed-by: flexiondotorg <flexiondotorg@users.noreply.github.com>
+We have another update at https://github.com/NixOS/nixpkgs/pull/414665, and these need to be merged before we can backport that.

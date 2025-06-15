@@ -1,43 +1,126 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/{budgie,cinnamon,mate}: gcr-ssh-agent follow-ups
-Date: Sun, 15 Jun 2025 06:08:05 +0000
-Message-ID: <416878@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/{budgie,cinnamon,mate}: Hack around SSH_AUTH_SOCK
+Date: Sun, 15 Jun 2025 06:08:06 +0000
+Message-ID: <416878.patch.cf39ba5e07cf@nixpkgs.nixlore.dev>
+In-Reply-To: <416878@nixpkgs.nixlore.dev>
+References: <416878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416878
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416878/commits/cf39ba5e07cf38a4171265c66a3fdfbca1c90c7a
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These sessions are not systemd managed.
-
-cc @getchoo @romildo @mkg20001  (I plan to merge this soon if there are no objections from users that use these desktops)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+Make sure SSH_AUTH_SOCK is known by these sessions, which are not
+systemd managed. It should not be a problem for users who know this
+environment variable and use multiple desktops environments to
+opt-out of this and I would prefer a more out-of-the-box experience
+for those who don't.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/416878
-base-commit: a3cd7c8a3c61db8687c62ab699d675d841127150
+ .../services/x11/desktop-managers/budgie.nix  | 28 ++++++++++-------
+ .../x11/desktop-managers/cinnamon.nix         | 30 ++++++++++++-------
+ .../services/x11/desktop-managers/mate.nix    |  8 +++++
+ 3 files changed, 45 insertions(+), 21 deletions(-)
+
+diff --git a/nixos/modules/services/x11/desktop-managers/budgie.nix b/nixos/modules/services/x11/desktop-managers/budgie.nix
+index cdd2e9453133..9d7161a7560c 100644
+--- a/nixos/modules/services/x11/desktop-managers/budgie.nix
++++ b/nixos/modules/services/x11/desktop-managers/budgie.nix
+@@ -130,17 +130,25 @@ in
+ 
+     services.xserver.desktopManager.budgie.sessionPath = [ pkgs.budgie-desktop-view ];
+ 
+-    environment.extraInit = ''
+-      ${concatMapStrings (p: ''
+-        if [ -d "${p}/share/gsettings-schemas/${p.name}" ]; then
+-          export XDG_DATA_DIRS=$XDG_DATA_DIRS''${XDG_DATA_DIRS:+:}${p}/share/gsettings-schemas/${p.name}
++    environment.extraInit =
++      ''
++        ${concatMapStrings (p: ''
++          if [ -d "${p}/share/gsettings-schemas/${p.name}" ]; then
++            export XDG_DATA_DIRS=$XDG_DATA_DIRS''${XDG_DATA_DIRS:+:}${p}/share/gsettings-schemas/${p.name}
++          fi
++          if [ -d "${p}/lib/girepository-1.0" ]; then
++            export GI_TYPELIB_PATH=$GI_TYPELIB_PATH''${GI_TYPELIB_PATH:+:}${p}/lib/girepository-1.0
++            export LD_LIBRARY_PATH=$LD_LIBRARY_PATH''${LD_LIBRARY_PATH:+:}${p}/lib
++          fi
++        '') cfg.sessionPath}
++      ''
++      + lib.optionalString config.services.gnome.gcr-ssh-agent.enable ''
++        # Hack: https://bugzilla.redhat.com/show_bug.cgi?id=2250704 still
++        # applies to sessions not managed by systemd.
++        if [ -z "$SSH_AUTH_SOCK" ] && [ -n "$XDG_RUNTIME_DIR" ]; then
++          export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/gcr/ssh"
+         fi
+-        if [ -d "${p}/lib/girepository-1.0" ]; then
+-          export GI_TYPELIB_PATH=$GI_TYPELIB_PATH''${GI_TYPELIB_PATH:+:}${p}/lib/girepository-1.0
+-          export LD_LIBRARY_PATH=$LD_LIBRARY_PATH''${LD_LIBRARY_PATH:+:}${p}/lib
+-        fi
+-      '') cfg.sessionPath}
+-    '';
++      '';
+ 
+     environment.systemPackages =
+       with pkgs;
+diff --git a/nixos/modules/services/x11/desktop-managers/cinnamon.nix b/nixos/modules/services/x11/desktop-managers/cinnamon.nix
+index 60880d826962..44068bfb62d6 100644
+--- a/nixos/modules/services/x11/desktop-managers/cinnamon.nix
++++ b/nixos/modules/services/x11/desktop-managers/cinnamon.nix
+@@ -87,18 +87,26 @@ in
+       };
+ 
+       # Have to take care of GDM + Cinnamon on Wayland users
+-      environment.extraInit = ''
+-        ${concatMapStrings (p: ''
+-          if [ -d "${p}/share/gsettings-schemas/${p.name}" ]; then
+-            export XDG_DATA_DIRS=$XDG_DATA_DIRS''${XDG_DATA_DIRS:+:}${p}/share/gsettings-schemas/${p.name}
++      environment.extraInit =
++        ''
++          ${concatMapStrings (p: ''
++            if [ -d "${p}/share/gsettings-schemas/${p.name}" ]; then
++              export XDG_DATA_DIRS=$XDG_DATA_DIRS''${XDG_DATA_DIRS:+:}${p}/share/gsettings-schemas/${p.name}
++            fi
++
++            if [ -d "${p}/lib/girepository-1.0" ]; then
++              export GI_TYPELIB_PATH=$GI_TYPELIB_PATH''${GI_TYPELIB_PATH:+:}${p}/lib/girepository-1.0
++              export LD_LIBRARY_PATH=$LD_LIBRARY_PATH''${LD_LIBRARY_PATH:+:}${p}/lib
++            fi
++          '') cfg.sessionPath}
++        ''
++        + lib.optionalString config.services.gnome.gcr-ssh-agent.enable ''
++          # Hack: https://bugzilla.redhat.com/show_bug.cgi?id=2250704 still
++          # applies to sessions not managed by systemd.
++          if [ -z "$SSH_AUTH_SOCK" ] && [ -n "$XDG_RUNTIME_DIR" ]; then
++            export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/gcr/ssh"
+           fi
+-
+-          if [ -d "${p}/lib/girepository-1.0" ]; then
+-            export GI_TYPELIB_PATH=$GI_TYPELIB_PATH''${GI_TYPELIB_PATH:+:}${p}/lib/girepository-1.0
+-            export LD_LIBRARY_PATH=$LD_LIBRARY_PATH''${LD_LIBRARY_PATH:+:}${p}/lib
+-          fi
+-        '') cfg.sessionPath}
+-      '';
++        '';
+ 
+       # Default services
+       services.blueman.enable = mkDefault (notExcluded pkgs.blueman);
+diff --git a/nixos/modules/services/x11/desktop-managers/mate.nix b/nixos/modules/services/x11/desktop-managers/mate.nix
+index dd8f10061910..74cbca78e6b2 100644
+--- a/nixos/modules/services/x11/desktop-managers/mate.nix
++++ b/nixos/modules/services/x11/desktop-managers/mate.nix
+@@ -59,6 +59,14 @@ in
+         pkgs.mate.mate-session-manager
+       ];
+ 
++      environment.extraInit = lib.optionalString config.services.gnome.gcr-ssh-agent.enable ''
++        # Hack: https://bugzilla.redhat.com/show_bug.cgi?id=2250704 still
++        # applies to sessions not managed by systemd.
++        if [ -z "$SSH_AUTH_SOCK" ] && [ -n "$XDG_RUNTIME_DIR" ]; then
++          export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/gcr/ssh"
++        fi
++      '';
++
+       # Debugging
+       environment.sessionVariables.MATE_SESSION_DEBUG = mkIf cfg.debug "1";
+ 

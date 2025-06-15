@@ -1,27 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.wslink: init at 2.3.4
-Date: Sun, 15 Jun 2025 04:09:22 +0000
-Message-ID: <416458.rc2147419477@nixpkgs.nixlore.dev>
-In-Reply-To: <416458.rc2147402247@nixpkgs.nixlore.dev>
-References: <416458@nixpkgs.nixlore.dev> <416458.rc2147402247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Pantheon updates 2025-06-13
+Date: Sun, 15 Jun 2025 04:11:26 +0000
+Message-ID: <416478.merged.1749960686@nixpkgs.nixlore.dev>
+In-Reply-To: <416478@nixpkgs.nixlore.dev>
+References: <416478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416458#discussion_r2147419477
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416478
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/wslink/default.nix b/pkgs/development/python-modules/wslink/default.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +  # add missing version string to dist-info
-> +  postPatch = ''
-> +    sed -i "/name *= */a\    version='${version}'," python/setup.py
-> +  '';
-> +
-> +  preConfigure = ''
-> +    cd python
-> +  '';
-
-May want to add a comment noting this
+Merged into master as 03eb0036a24bb1e0d4fe8fe26860a2e0509b8a3f.

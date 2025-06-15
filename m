@@ -1,13 +1,13 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] llvmPackages: llvmPackages_19 -> llvmPackages_21
-Date: Sun, 15 Jun 2025 10:47:43 +0000
-Message-ID: <407738.rc2147524582@nixpkgs.nixlore.dev>
-In-Reply-To: <407738.patch.059414afed58@nixpkgs.nixlore.dev>
-References: <407738@nixpkgs.nixlore.dev> <407738.patch.059414afed58@nixpkgs.nixlore.dev>
+Date: Sun, 15 Jun 2025 14:58:38 +0000
+Message-ID: <407738.rc2148218896@nixpkgs.nixlore.dev>
+In-Reply-To: <407738.rc2147524582@nixpkgs.nixlore.dev>
+References: <407738@nixpkgs.nixlore.dev> <407738.rc2147524582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407738#discussion_r2147524582
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407738#discussion_r2148218896
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,6 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +- LLVM has been updates from 19 to 20.
 
-```suggestion
-- LLVM has been updated from 19 to 20.
-```
+Fixed

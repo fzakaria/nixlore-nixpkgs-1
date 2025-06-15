@@ -1,19 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] anubis: refactor, add updateScript, adopt
-Date: Sun, 15 Jun 2025 21:27:39 +0000
-Message-ID: <415932.r2930339837@nixpkgs.nixlore.dev>
-In-Reply-To: <415932@nixpkgs.nixlore.dev>
-References: <415932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pngpaste: fix issue where file named bin was created
+Date: Sun, 15 Jun 2025 21:42:21 +0000
+Message-ID: <415998.merged.1750023741@nixpkgs.nixlore.dev>
+In-Reply-To: <415998@nixpkgs.nixlore.dev>
+References: <415998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415932#pullrequestreview-2930339837
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415998
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM, maybe @SigmaSquadron can take a look, too?
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Merged into master as 0e5891a061bfb168e428e42a5df6ba714e2164b9.

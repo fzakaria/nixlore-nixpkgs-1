@@ -1,15 +1,15 @@
-From: "salfel" <salfel@users.noreply.github.com>
+From: "TheColorman" <TheColorman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Introduce sessionizer
-Date: Sun, 15 Jun 2025 16:19:48 +0000
-Message-ID: <417003.closed.1750004388@nixpkgs.nixlore.dev>
-In-Reply-To: <417003@nixpkgs.nixlore.dev>
-References: <417003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yafc-ce: 2.13.0 -> 2.14.0
+Date: Sun, 15 Jun 2025 16:19:56 +0000
+Message-ID: <416959.c2974183799@nixpkgs.nixlore.dev>
+In-Reply-To: <416959@nixpkgs.nixlore.dev>
+References: <416959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417003
-X-GitHub-Login: salfel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416959#issuecomment-2974183799
+X-GitHub-Login: TheColorman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Works on my machine :+1:

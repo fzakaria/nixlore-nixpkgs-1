@@ -1,48 +1,88 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "aleksana" <me@aleksana.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] epapirus-icon-theme: drop
-Date: Sun, 15 Jun 2025 15:38:12 +0000
-Message-ID: <417002@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] epapirus-icon-theme: drop
+Date: Sun, 15 Jun 2025 15:38:13 +0000
+Message-ID: <417002.patch.6741a7d5256d@nixpkgs.nixlore.dev>
+In-Reply-To: <417002@nixpkgs.nixlore.dev>
+References: <417002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417002
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417002/commits/6741a7d5256d7e8177e8a6679a752b97fdc82588
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/PapirusDevelopmentTeam/papirus-icon-theme/releases/tag/20250501
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/data/icons/papirus-icon-theme/default.nix | 7 +------
+ pkgs/top-level/aliases.nix                     | 1 +
+ pkgs/top-level/all-packages.nix                | 3 ---
+ 3 files changed, 2 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/417002
-base-commit: 33fffd498727fffb3922533d38e60e846b0229bb
+diff --git a/pkgs/data/icons/papirus-icon-theme/default.nix b/pkgs/data/icons/papirus-icon-theme/default.nix
+index 73103d19964b..54632e1b4bd8 100644
+--- a/pkgs/data/icons/papirus-icon-theme/default.nix
++++ b/pkgs/data/icons/papirus-icon-theme/default.nix
+@@ -4,11 +4,9 @@
+   fetchFromGitHub,
+   gtk3,
+   breeze-icons,
+-  elementary-icon-theme,
+   hicolor-icon-theme,
+   papirus-folders,
+   color ? null,
+-  withElementary ? false,
+   gitUpdater,
+ }:
+ 
+@@ -32,9 +30,6 @@ stdenvNoCC.mkDerivation rec {
+     [
+       breeze-icons
+       hicolor-icon-theme
+-    ]
+-    ++ lib.optional withElementary [
+-      elementary-icon-theme
+     ];
+ 
+   dontDropIconThemeCache = true;
+@@ -43,7 +38,7 @@ stdenvNoCC.mkDerivation rec {
+     runHook preInstall
+ 
+     mkdir -p $out/share/icons
+-    mv ${lib.optionalString withElementary "{,e}"}Papirus* $out/share/icons
++    mv Papirus* $out/share/icons
+ 
+     for theme in $out/share/icons/*; do
+       ${lib.optionalString (
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index eee5469f6913..c02a19f71bf1 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -617,6 +617,7 @@ mapAliases {
+   EmptyEpsilon = empty-epsilon; # Added 2024-07-14
+   enyo-doom = enyo-launcher; # Added 2022-09-09
+   eolie = throw "'eolie' has been removed due to being unmaintained"; # Added 2025-04-15
++  epapirus-icon-theme = throw "'epapirus-icon-theme' has been removed because 'papirus-icon-theme' no longer supports building with elementaryOS icon support"; # Added 2025-06-15
+   epdfview = throw "'epdfview' has been removed due to lack of maintenance upstream. Consider using 'qpdfview' instead"; # Added 2024-10-19
+   ephemeral = throw "'ephemeral' has been archived upstream since 2022-04-02"; # added 2025-04-12
+   epoxy = throw "'epoxy' has been renamed to/replaced by 'libepoxy'"; # Converted to throw 2024-10-17
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1f588d01d107..8ad12cffccf3 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11612,8 +11612,6 @@ with pkgs;
+ 
+   documentation-highlighter = callPackage ../misc/documentation-highlighter { };
+ 
+-  epapirus-icon-theme = papirus-icon-theme.override { withElementary = true; };
+-
+   moeli = eduli;
+ 
+   emojione = callPackage ../data/fonts/emojione {
+@@ -11748,7 +11746,6 @@ with pkgs;
+   openmoji-black = callPackage ../data/fonts/openmoji { fontFormats = [ "glyf" ]; };
+ 
+   papirus-icon-theme = callPackage ../data/icons/papirus-icon-theme {
+-    inherit (pantheon) elementary-icon-theme;
+     inherit (plasma5Packages) breeze-icons;
+   };
+ 

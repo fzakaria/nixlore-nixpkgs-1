@@ -1,40 +1,75 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "h0nIg" <h0nIg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.google-cloud-artifact-registry: 1.16.0 -> 1.16.1
-Date: Sun, 15 Jun 2025 10:55:59 +0000
-Message-ID: <416932.patch.772b47210b4f@nixpkgs.nixlore.dev>
-In-Reply-To: <416932@nixpkgs.nixlore.dev>
-References: <416932@nixpkgs.nixlore.dev>
+Subject: libxml2: CVE-2025-6021 / CVE-2025-49794 / CVE-2025-49796
+Date: Sun, 15 Jun 2025 11:01:49 +0000
+Message-ID: <416933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416932/commits/772b47210b4fc0ce66e7cf13562c0fa3d8eab22e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/416933
+X-GitHub-Login: h0nIg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/google-cloud-artifact-registry/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/development/python-modules/google-cloud-artifact-registry/default.nix b/pkgs/development/python-modules/google-cloud-artifact-registry/default.nix
-index afa2e4d8dcd9..bb24a56b763f 100644
---- a/pkgs/development/python-modules/google-cloud-artifact-registry/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-artifact-registry/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-artifact-registry";
--  version = "1.16.0";
-+  version = "1.16.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "google_cloud_artifact_registry";
-     inherit version;
--    hash = "sha256-PDikL/ECsIdQn7gXoF04SVxpp7aZ9allTJL+pnd947E=";
-+    hash = "sha256-X3v503uTPImEhSFw/oQlAaitx/MSgagblK1hkkSL7M4=";
-   };
- 
-   build-system = [ setuptools ];
+- Stable (25.05)
+
+### Describe the bug
+
+libxml2 is 2.13.8 on 25.05 and has a several cve's
+
+9.1: https://nvd.nist.gov/vuln/detail/CVE-2025-49794
+9.1: https://nvd.nist.gov/vuln/detail/CVE-2025-49796
+7.3: https://nvd.nist.gov/vuln/detail/CVE-2025-6021
+
+### Steps to reproduce
+
+https://nvd.nist.gov/vuln/detail/CVE-2025-6021
+
+### Expected behaviour
+
+no CVE
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+25.05
+
+### Notify maintainers
+
+
+@jtojnar 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/416933

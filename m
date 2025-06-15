@@ -1,15 +1,26 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] virtiofsd: 1.31.1 -> 1.31.2
-Date: Sun, 15 Jun 2025 13:34:30 +0000
-Message-ID: <416518.merged.1749994470@nixpkgs.nixlore.dev>
-In-Reply-To: <416518@nixpkgs.nixlore.dev>
-References: <416518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] treewide: pytestFlagsArray -> pytestFlags and join flag and option argument
+Date: Sun, 15 Jun 2025 13:37:36 +0000
+Message-ID: <416213.rc2147999488@nixpkgs.nixlore.dev>
+In-Reply-To: <416213.rc2143636855@nixpkgs.nixlore.dev>
+References: <416213@nixpkgs.nixlore.dev> <416213.rc2143636855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416518
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416213#discussion_r2147999488
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 6f6f902fc977f38f2af647f86719cadeb4eac463.
+> diff --git a/pkgs/development/python-modules/pytest-mpi/default.nix b/pkgs/development/python-modules/pytest-mpi/default.nix
+> @@ -41,7 +41,7 @@ buildPythonPackage rec {
+>    # Tests cause the Python interpreter to crash from some reason, a hard issue
+>    # to debug. (TODO: discuss this with upstream)
+>    doCheck = false;
+> -  pytestFlagsArray = [
+> +  pytestFlags = [
+>      # https://github.com/aragilar/pytest-mpi/issues/4#issuecomment-634614337
+>      "-p"
+>      "pytester"
+
+Addressed.

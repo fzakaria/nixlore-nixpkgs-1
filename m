@@ -1,15 +1,40 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brewtarget: 4.1.1 -> 4.1.2
-Date: Sun, 15 Jun 2025 13:40:19 +0000
-Message-ID: <416580.merged.1749994819@nixpkgs.nixlore.dev>
-In-Reply-To: <416580@nixpkgs.nixlore.dev>
-References: <416580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keycastr: 0.10.1 -> 0.10.3
+Date: Sun, 15 Jun 2025 13:40:26 +0000
+Message-ID: <416960.r2929528105@nixpkgs.nixlore.dev>
+In-Reply-To: <416960@nixpkgs.nixlore.dev>
+References: <416960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416580
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416960#pullrequestreview-2929528105
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2ae803c7658db817b4a35bceb52c73673737ad0c.
+Approved.
+
+LGTM, thanks!
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 416960`
+Commit: `c1ad2463b0793e360709d782ebba8193759829c6`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- keycastr
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- keycastr
+
+Reviewed-by: matteo-pacini <matteo-pacini@users.noreply.github.com>

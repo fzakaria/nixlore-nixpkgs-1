@@ -1,51 +1,42 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/13] python312Packages.notebook: 7.4.1 -> 7.4.3
-Date: Sun, 15 Jun 2025 06:07:13 +0000
-Message-ID: <416876.patch.6bff6c6065c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/13] python312Packages.spyder-kernels: 3.1.0a1 -> 3.1.0a2
+Date: Sun, 15 Jun 2025 06:07:14 +0000
+Message-ID: <416876.patch.5203c84c62d4@nixpkgs.nixlore.dev>
 In-Reply-To: <416876@nixpkgs.nixlore.dev>
 References: <416876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416876/commits/6bff6c6065c732a56b0b19e1e1503c71d679cef4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416876/commits/5203c84c62d494c6644978118e5e058b2ae12618
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/jupyter/notebook/compare/refs/tags/v7.4.1...refs/tags/v7.4.3
+Diff: https://github.com/spyder-ide/spyder-kernels/compare/refs/tags/v3.1.0a1...refs/tags/v3.1.0a2
 
-Changelog: https://github.com/jupyter/notebook/blob/v7.4.3/CHANGELOG.md
+Changelog: https://github.com/spyder-ide/spyder-kernels/blob/v3.1.0a2/CHANGELOG.md
 ---
- pkgs/development/python-modules/notebook/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/spyder-kernels/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/notebook/default.nix b/pkgs/development/python-modules/notebook/default.nix
-index 114fb07b7b51..42100644f02a 100644
---- a/pkgs/development/python-modules/notebook/default.nix
-+++ b/pkgs/development/python-modules/notebook/default.nix
-@@ -27,14 +27,14 @@
+diff --git a/pkgs/development/python-modules/spyder-kernels/default.nix b/pkgs/development/python-modules/spyder-kernels/default.nix
+index 556f21fba780..779dd51505c8 100644
+--- a/pkgs/development/python-modules/spyder-kernels/default.nix
++++ b/pkgs/development/python-modules/spyder-kernels/default.nix
+@@ -18,14 +18,14 @@
  
  buildPythonPackage rec {
-   pname = "notebook";
--  version = "7.4.1";
-+  version = "7.4.3";
+   pname = "spyder-kernels";
+-  version = "3.1.0a1";
++  version = "3.1.0a2";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "jupyter";
-     repo = "notebook";
+     owner = "spyder-ide";
+     repo = "spyder-kernels";
      tag = "v${version}";
--    hash = "sha256-Xz9EZgYNJjWsN7tcTmwXLwH9VW7GnI0P/oNT0IFpkoE=";
-+    hash = "sha256-DpGWBV5MeCvoGSBadObVEaYwA5kRmHj8NdVWpJ+pHjA=";
+-    hash = "sha256-/Dd+yCLctOC7ao26EU6LrhBD1SKGd84XLepMdDJnFow=";
++    hash = "sha256-3P4id66b/URu1iNgLr0TWUz0xToqslhdIw52QCMbsMI=";
    };
  
-   postPatch = ''
-@@ -55,7 +55,7 @@ buildPythonPackage rec {
- 
-   offlineCache = yarn-berry_3.fetchYarnBerryDeps {
-     inherit src missingHashes;
--    hash = "sha256-IFLAwEFsI/GL26XAfiLDyW1mG72gcN2TH651x8Nbrtw=";
-+    hash = "sha256-S0lnRJ+9F1RhymlAOxo3sEJJrHYo5IWeWn80obcgVlM=";
-   };
- 
-   build-system = [
+   build-system = [ setuptools ];

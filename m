@@ -1,33 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.kddejong.vscode-cfn-lint: 0.26.5 -> 0.26.6
+Subject: [PATCH 1/1] python3Packages.llama-cloud-services: 0.6.28 -> 0.6.32
 Date: Sun, 15 Jun 2025 14:46:19 +0000
-Message-ID: <416987.patch.40dac54c03ea@nixpkgs.nixlore.dev>
-In-Reply-To: <416987@nixpkgs.nixlore.dev>
-References: <416987@nixpkgs.nixlore.dev>
+Message-ID: <416988.patch.3be9b0373a96@nixpkgs.nixlore.dev>
+In-Reply-To: <416988@nixpkgs.nixlore.dev>
+References: <416988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416987/commits/40dac54c03eac75c5c4d608ed2e43a8f13e22499
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416988/commits/3be9b0373a969011d73e99d1ec34b122b7f4bfa7
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
+ .../python-modules/llama-cloud-services/default.nix           | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index e0ba1ade18cd..7c362c772e4a 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -2884,8 +2884,8 @@ let
-           mktplcRef = {
-             name = "vscode-cfn-lint";
-             publisher = "kddejong";
--            version = "0.26.5";
--            hash = "sha256-/DSGwHkXu6auCN1KZ3pJnMC6PnCHIhXDkCD5oE2fYdk=";
-+            version = "0.26.6";
-+            hash = "sha256-83hvz4nqpOxou5tFmiXyuUgWjRnTrOu42R+pRJdNbwU=";
-           };
+diff --git a/pkgs/development/python-modules/llama-cloud-services/default.nix b/pkgs/development/python-modules/llama-cloud-services/default.nix
+index a890548e1c38..d70e1faafb76 100644
+--- a/pkgs/development/python-modules/llama-cloud-services/default.nix
++++ b/pkgs/development/python-modules/llama-cloud-services/default.nix
+@@ -17,14 +17,14 @@
  
-           nativeBuildInputs = [
+ buildPythonPackage rec {
+   pname = "llama-cloud-services";
+-  version = "0.6.28";
++  version = "0.6.32";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "run-llama";
+     repo = "llama_cloud_services";
+     tag = "v${version}";
+-    hash = "sha256-2ANsXUOTTWhIS6/BPvlOox4KJcQI0lngPMAf3Hous7s=";
++    hash = "sha256-18Rt+MCI5vNJGsao/NPgzXuT4+fYsqaQN2KfjAQtxTM=";
+   };
+ 
+   pythonRelaxDeps = [ "llama-cloud" ];

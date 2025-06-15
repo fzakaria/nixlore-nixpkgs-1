@@ -1,15 +1,15 @@
 From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] datafusion-cli: 47.0.0 -> 48.0.0
-Date: Sun, 15 Jun 2025 01:37:33 +0000
-Message-ID: <416583.merged.1749951453@nixpkgs.nixlore.dev>
-In-Reply-To: <416583@nixpkgs.nixlore.dev>
-References: <416583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pdfplumber: 0.11.6 -> 0.11.7
+Date: Sun, 15 Jun 2025 01:38:02 +0000
+Message-ID: <416795.merged.1749951482@nixpkgs.nixlore.dev>
+In-Reply-To: <416795@nixpkgs.nixlore.dev>
+References: <416795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416583
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416795
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 121aa14857a6e5e178379fe21b312dfc94d62e21.
+Merged into master as 7ddfc86a97f39c2e0fade50efce6ad12d2a17167.

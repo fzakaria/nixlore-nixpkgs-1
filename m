@@ -1,15 +1,48 @@
-From: "conroy-cheers" <conroy-cheers@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: mwprocapture
-Date: Sun, 15 Jun 2025 04:18:48 +0000
-Message-ID: <403297.c2973483614@nixpkgs.nixlore.dev>
-In-Reply-To: <403297@nixpkgs.nixlore.dev>
-References: <403297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyperledger-fabric: 2.5.5 -> 2.5.13
+Date: Sun, 15 Jun 2025 06:31:42 +0000
+Message-ID: <403220.c2973533880@nixpkgs.nixlore.dev>
+In-Reply-To: <403220@nixpkgs.nixlore.dev>
+References: <403220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/403297#issuecomment-2973483614
-X-GitHub-Login: conroy-cheers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403220#issuecomment-2973533880
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm very flattered for the credit but I didn't commit this, might be a mistake from rebase or something 😅. @flexiondotorg?
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 403220`
+Commit: `ac77763941394e13630578f1439ad73367100bad`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- hyperledger-fabric
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- hyperledger-fabric
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- hyperledger-fabric
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- hyperledger-fabric

@@ -1,15 +1,16 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] devmode: refactor, modernize
-Date: Sun, 15 Jun 2025 13:02:19 +0000
-Message-ID: <409766.c2973811657@nixpkgs.nixlore.dev>
-In-Reply-To: <409766@nixpkgs.nixlore.dev>
-References: <409766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] learn6502: init at 0.2.0
+Date: Sun, 15 Jun 2025 20:26:26 +0000
+Message-ID: <409659.c2974676624@nixpkgs.nixlore.dev>
+In-Reply-To: <409659@nixpkgs.nixlore.dev>
+References: <409659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409766#issuecomment-2973811657
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409659#issuecomment-2974676624
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry bot, `live-server` commit is temporary so it can be tested. Hooking up a seperate PR for `live-server` 0.10.1 now.
+Successfully created backport PR for `release-25.05`:
+- #417051

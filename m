@@ -1,15 +1,17 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "samfundev" <samfundev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] z3: build with cmake, 4.15.0 -> 4.15.1
-Date: Sun, 15 Jun 2025 00:50:13 +0000
-Message-ID: <415966.c2973401247@nixpkgs.nixlore.dev>
-In-Reply-To: <415966@nixpkgs.nixlore.dev>
-References: <415966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] grayjay: 7 -> 9
+Date: Sun, 15 Jun 2025 01:58:56 +0000
+Message-ID: <415674.r2928935462@nixpkgs.nixlore.dev>
+In-Reply-To: <415674@nixpkgs.nixlore.dev>
+References: <415674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415966#issuecomment-2973401247
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415674#pullrequestreview-2928935462
+X-GitHub-Login: samfundev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@LordGrimmauld Were you planning on backporting the Prusa Slicer changes? That will inform how we handle this one from a backport standpoint.
+Approved.
+
+Reviewed-by: samfundev <samfundev@users.noreply.github.com>

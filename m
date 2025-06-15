@@ -1,24 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode: 1.100.3 -> 1.101.0
-Date: Sun, 15 Jun 2025 17:49:05 +0000
-Message-ID: <416429.c2974373161@nixpkgs.nixlore.dev>
-In-Reply-To: <416429@nixpkgs.nixlore.dev>
-References: <416429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hamrs-pro: 2.38.0 -> 2.39.0
+Date: Sun, 15 Jun 2025 17:50:02 +0000
+Message-ID: <416282.c2974375998@nixpkgs.nixlore.dev>
+In-Reply-To: <416282@nixpkgs.nixlore.dev>
+References: <416282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416429#issuecomment-2974373161
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416282#issuecomment-2974375998
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
+## `nixpkgs-review` result
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.05
-git worktree add -d .worktree/backport-416429-to-release-25.05 origin/release-25.05
-cd .worktree/backport-416429-to-release-25.05
-git switch --create backport-416429-to-release-25.05
-git cherry-pick -x e7d2705e14eeea512abc6c4ce2470d2d9254a9ed
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 416282`
+Commit: `ebbfc8e261de35441ba8ba86b9675da43a1593e1`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- hamrs-pro

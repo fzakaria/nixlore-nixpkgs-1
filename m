@@ -1,43 +1,74 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/13] python312Packages.jupyter-core: 5.7.2 -> 5.8.1
-Date: Sun, 15 Jun 2025 06:07:08 +0000
-Message-ID: <416876.patch.31704beb75dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/13] python312Packages.jupyter-events: 0.11.0 -> 0.12.0
+Date: Sun, 15 Jun 2025 06:07:09 +0000
+Message-ID: <416876.patch.a5b4a0f70cb0@nixpkgs.nixlore.dev>
 In-Reply-To: <416876@nixpkgs.nixlore.dev>
 References: <416876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416876/commits/31704beb75ddf1ba08f6c3d00ee4ec44142aa32b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416876/commits/a5b4a0f70cb0235b25f371f1b3f40e935f69e4e2
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/jupyter/jupyter_core/compare/refs/tags/v5.7.2...refs/tags/v5.8.1
+Diff: https://github.com/jupyter/jupyter_events/compare/refs/tags/v0.11.0...refs/tags/v0.12.0
 
-Changelog: https://github.com/jupyter/jupyter_core/blob/refs/tags/v5.8.1/CHANGELOG.md
+Changelog: https://github.com/jupyter/jupyter_events/releases/tag/v0.12.0
 ---
- pkgs/development/python-modules/jupyter-core/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/jupyter-events/default.nix   | 17 ++++-------------
+ 1 file changed, 4 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/development/python-modules/jupyter-core/default.nix b/pkgs/development/python-modules/jupyter-core/default.nix
-index 9684013f350f..3241118b5d5a 100644
---- a/pkgs/development/python-modules/jupyter-core/default.nix
-+++ b/pkgs/development/python-modules/jupyter-core/default.nix
-@@ -15,7 +15,7 @@
+diff --git a/pkgs/development/python-modules/jupyter-events/default.nix b/pkgs/development/python-modules/jupyter-events/default.nix
+index 2af4cdc6b23c..35cf04742b57 100644
+--- a/pkgs/development/python-modules/jupyter-events/default.nix
++++ b/pkgs/development/python-modules/jupyter-events/default.nix
+@@ -2,14 +2,13 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  fetchpatch2,
+-  pythonOlder,
+ 
+   # build
+   hatchling,
+ 
+   # runtime
+   jsonschema,
++  packaging,
+   python-json-logger,
+   pyyaml,
+   referencing,
+@@ -29,29 +28,21 @@
  
  buildPythonPackage rec {
-   pname = "jupyter-core";
--  version = "5.7.2";
-+  version = "5.8.1";
-   disabled = pythonOlder "3.7";
- 
+   pname = "jupyter-events";
+-  version = "0.11.0";
++  version = "0.12.0";
    pyproject = true;
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
+ 
+   src = fetchFromGitHub {
      owner = "jupyter";
-     repo = "jupyter_core";
+     repo = "jupyter_events";
      tag = "v${version}";
--    hash = "sha256-qu25ryZreRPHoubFJTFusGdkTPHbl/yl94g+XU5A5Mc=";
-+    hash = "sha256-opTFYVDqzkjeFC+9IZXPRCoV2QCTm1ze6ldrOZN0aUc=";
+-    hash = "sha256-e+BxJc/i5lpljvv6Uwqwrog+nLJ4NOBSqd47Q7DELOE=";
++    hash = "sha256-l/u0XRP6mjqXywVzRXTWSm4E5a6o2oCdOBGGzLb85Ek=";
    };
  
-   patches = [ ./tests_respect_pythonpath.patch ];
+-  patches = [
+-    # https://github.com/jupyter/jupyter_events/pull/110
+-    (fetchpatch2 {
+-      name = "python-json-logger-compatibility.patch";
+-      url = "https://github.com/jupyter/jupyter_events/commit/6704ea630522f44542d83608f750da0068e41443.patch";
+-      hash = "sha256-PfmOlbXRFdQxhM3SngjjUNsiueuUfCO7xlyLDGSnzj4=";
+-    })
+-  ];
+-
+   build-system = [ hatchling ];
+ 
+   dependencies = [
+     jsonschema
++    packaging
+     python-json-logger
+     pyyaml
+     referencing

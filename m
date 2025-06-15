@@ -1,13 +1,13 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] workflow/labels: switch to a scheduled trigger
-Date: Sun, 15 Jun 2025 20:20:55 +0000
-Message-ID: <416808.rc2148816323@nixpkgs.nixlore.dev>
+Date: Sun, 15 Jun 2025 20:23:40 +0000
+Message-ID: <416808.rc2148817019@nixpkgs.nixlore.dev>
 In-Reply-To: <416808.rc2147427232@nixpkgs.nixlore.dev>
 References: <416808@nixpkgs.nixlore.dev> <416808.rc2147427232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416808#discussion_r2148816323
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416808#discussion_r2148817019
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,10 @@ Content-Transfer-Encoding: 8bit
 > +                workflow_id: 'labels.yml',
 > +                event: context.eventName,
 
-Ah, so either a scheduled or dispatched workflow run will have labelled "all" unlabelled PRs at that point in time, while a PR-triggered workflow would have only checked that PR.
+> I guess what we want is a `event != 'pull_request_target'` or `event == 'scheduled' || event == 'workflow_dispatch'`, however I assume that kinda syntax isn't available through the REST API.
 
-I guess what we want is a `event != 'pull_request_target'` or `event == 'scheduled' || event == 'workflow_dispatch'`, however I assume that kinda syntax isn't available through the REST API. Is it (easily) done with the graphql API?
+Precisely!
 
-If not, then hard-coding `'schedule'` is fine :+1:
+> Is it (easily) done with the graphql API?
+
+I only have very limited experience with the graphql API (the dismissal stuff) - and that was certainly **not** easy :D

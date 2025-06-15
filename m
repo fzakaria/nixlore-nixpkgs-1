@@ -1,16 +1,20 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wechat: init at 4.0.1.11
+Subject: [PATCH 0/1] [Backport release-25.05] wechat: init at 4.0.1.11
 Date: Sun, 15 Jun 2025 13:45:50 +0000
-Message-ID: <416642.c2973873824@nixpkgs.nixlore.dev>
-In-Reply-To: <416642@nixpkgs.nixlore.dev>
-References: <416642@nixpkgs.nixlore.dev>
+Message-ID: <416972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416642#issuecomment-2973873824
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416972
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #416972
+Bot-based backport to `release-25.05`, triggered by a label in #416642.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/416972
+base-commit: 6f6f902fc977f38f2af647f86719cadeb4eac463

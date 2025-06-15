@@ -1,15 +1,38 @@
-From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
+From: "arjan-s" <arjan-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pan-bindings: update to version 1.1.1
-Date: Sun, 15 Jun 2025 17:15:38 +0000
-Message-ID: <416052.c2974298513@nixpkgs.nixlore.dev>
-In-Reply-To: <416052@nixpkgs.nixlore.dev>
-References: <416052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.qtile: 0.31.0 -> 0.32.0 and python313Packages.qtile-extras: 0.31.0 -> 0.32.0
+Date: Sun, 15 Jun 2025 20:52:36 +0000
+Message-ID: <415827.c2974686657@nixpkgs.nixlore.dev>
+In-Reply-To: <415827@nixpkgs.nixlore.dev>
+References: <415827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416052#issuecomment-2974298513
-X-GitHub-Login: MatthewCroughan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415827#issuecomment-2974686657
+X-GitHub-Login: arjan-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dwt I'm heading to https://www.scion.org/events/scion-hackathon-2025 soon anyway, so I'll ask about it, we'll get this merged soon.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 415827`
+Commit: `9258f5aef29fb08f795ee151c710e815c3870788`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- python312Packages.qtile
+- python312Packages.qtile-bonsai
+- python312Packages.qtile-bonsai.dist
+- python312Packages.qtile-extras
+- python312Packages.qtile-extras.dist
+- python312Packages.qtile.dist
+- python313Packages.qtile
+- python313Packages.qtile-bonsai
+- python313Packages.qtile-bonsai.dist
+- python313Packages.qtile-extras
+- python313Packages.qtile-extras.dist
+- python313Packages.qtile.dist

@@ -1,15 +1,20 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gbsplay: 0.0.99 -> 0.0.100
-Date: Sun, 15 Jun 2025 13:42:10 +0000
-Message-ID: <416573.merged.1749994930@nixpkgs.nixlore.dev>
-In-Reply-To: <416573@nixpkgs.nixlore.dev>
-References: <416573@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] keycastr: 0.10.1 -> 0.10.3
+Date: Sun, 15 Jun 2025 13:42:39 +0000
+Message-ID: <416969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416573
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416969
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5abfd276727aeb5c43abb349f455108612b74db6.
+Bot-based backport to `release-25.05`, triggered by a label in #416960.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/416969
+base-commit: 6f6f902fc977f38f2af647f86719cadeb4eac463

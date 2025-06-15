@@ -1,27 +1,15 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ats2: fix build
-Date: Sun, 15 Jun 2025 11:25:31 +0000
-Message-ID: <414951.rc2147603199@nixpkgs.nixlore.dev>
-In-Reply-To: <414951.rc2147566654@nixpkgs.nixlore.dev>
-References: <414951@nixpkgs.nixlore.dev> <414951.rc2147566654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] libxml2: bump to tip of 2.14 branch
+Date: Sun, 15 Jun 2025 11:33:40 +0000
+Message-ID: <414734.r2929181980@nixpkgs.nixlore.dev>
+In-Reply-To: <414734@nixpkgs.nixlore.dev>
+References: <414734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414951#discussion_r2147603199
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414734#pullrequestreview-2929181980
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/at/ats2/package.nix b/pkgs/by-name/at/ats2/package.nix
-> @@ -37,9 +37,19 @@ stdenv.mkDerivation rec {
-> [...]
-> +    ''
-> +      ln -sf ../../../../../share/Makefile.gen contrib/atscntrb/atscntrb-hx-cstream/SATS/DOCUGEN/Makefile.gen
-> +      ln -sf ../../../../../share/Makefile.gen contrib/atscntrb/atscntrb-hx-intinf/SATS/DOCUGEN/Makefile.gen
-> +      ln -sf ../../../../../share/Makefile.gen contrib/atscntrb/atscntrb-hx-libgmp/SATS/DOCUGEN/Makefile.gen
-> +      ln -sf ../../../../../share/Makefile.gen contrib/atscntrb/atscntrb-hx-libjson-c/SATS/DOCUGEN/Makefile.gen
-> +      ln -sf ../../../../../share/Makefile.gen contrib/atscntrb/atscntrb-hx-libpcre/SATS/DOCUGEN/Makefile.gen
-> +      ln -sf ../../../../../../share/Makefile.gen npm-utils/contrib/atscntrb/atscntrb-hx-libcairo/SATS/DOCUGEN/Makefile.gen
-> +      ln -sf ../../../../../../share/Makefile.gen npm-utils/contrib/atscntrb/atscntrb-hx-libsdl2/SATS/DOCUGEN/Makefile.gen
-
-Sure.
+The version should have been changed to `2.14.3-unstable-...`.

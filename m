@@ -1,15 +1,23 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ats2: fix build
-Date: Sun, 15 Jun 2025 12:40:39 +0000
-Message-ID: <414951.c2973779530@nixpkgs.nixlore.dev>
-In-Reply-To: <414951@nixpkgs.nixlore.dev>
-References: <414951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dsf2flac: fix build, clean up & unstable-2021-07-31 -> unstable-2025-01-31
+Date: Sun, 15 Jun 2025 12:44:00 +0000
+Message-ID: <414926.rc2147838006@nixpkgs.nixlore.dev>
+In-Reply-To: <414926.rc2147820911@nixpkgs.nixlore.dev>
+References: <414926@nixpkgs.nixlore.dev> <414926.rc2147820911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414951#issuecomment-2973779530
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414926#discussion_r2147838006
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+> diff --git a/pkgs/by-name/ds/dsf2flac/package.nix b/pkgs/by-name/ds/dsf2flac/package.nix
+> @@ -13,13 +13,13 @@
+>  
+>  stdenv.mkDerivation {
+>    pname = "dsf2flac";
+> -  version = "unstable-2021-07-31";
+> +  version = "unstable-2025-01-31";
+
+No.

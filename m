@@ -1,55 +1,37 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/13] python312Packages.bqplot: 0.12.43 -> 0.12.45
-Date: Sun, 15 Jun 2025 06:07:06 +0000
-Message-ID: <416876.patch.1d7cc74b9fd2@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/13] python312Packages.ipywidgets: 8.1.5 -> 8.1.7
+Date: Sun, 15 Jun 2025 06:07:07 +0000
+Message-ID: <416876.patch.d37d2d312ba5@nixpkgs.nixlore.dev>
 In-Reply-To: <416876@nixpkgs.nixlore.dev>
 References: <416876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416876/commits/1d7cc74b9fd23ea69eaad420efc9b6dd7843d913
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416876/commits/d37d2d312ba57a11c39bbdbed52bc07d5ae0ff14
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/bqplot/default.nix | 12 +++++-------
- 1 file changed, 5 insertions(+), 7 deletions(-)
+ pkgs/development/python-modules/ipywidgets/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/bqplot/default.nix b/pkgs/development/python-modules/bqplot/default.nix
-index cd8495a818e6..09e8ba7da7a0 100644
---- a/pkgs/development/python-modules/bqplot/default.nix
-+++ b/pkgs/development/python-modules/bqplot/default.nix
-@@ -15,14 +15,12 @@
+diff --git a/pkgs/development/python-modules/ipywidgets/default.nix b/pkgs/development/python-modules/ipywidgets/default.nix
+index e21b5ac8bbf0..ba8080138a5c 100644
+--- a/pkgs/development/python-modules/ipywidgets/default.nix
++++ b/pkgs/development/python-modules/ipywidgets/default.nix
+@@ -16,12 +16,12 @@
  
  buildPythonPackage rec {
-   pname = "bqplot";
--  version = "0.12.43";
--
--  format = "pyproject";
--  disabled = pythonOlder "3.6";
-+  version = "0.12.45";
-+  pyproject = true;
+   pname = "ipywidgets";
+-  version = "8.1.5";
++  version = "8.1.7";
+   pyproject = true;
  
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-8rRp0fA99PUYc8sEBqJLVs30qDX8WqlWB3b8Y2uLNEk=";
-+    hash = "sha256-7eAOn999kuQ8wtG5aRx9oXa2IW/dGHyOkvGde+rKXio=";
+-    hash = "sha256-hw5DsaNWVqgMGMlQO78tFoAtsctIfuxvqyfWgzgd3hc=";
++    hash = "sha256-FfGsBQucy+/UXcz7su9r7QAp2CeGgtVp1xuN2WvuA3Y=";
    };
  
-   # upstream seems in flux for 0.13 release. they seem to want to migrate from
-@@ -33,12 +31,12 @@ buildPythonPackage rec {
-       --replace "jupyterlab~=" "jupyterlab>="
-   '';
- 
--  nativeBuildInputs = [
-+  build-system = [
-     jupyter-packaging
-     jupyterlab
-   ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     bqscales
-     ipywidgets
-     numpy
+   build-system = [ setuptools ];

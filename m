@@ -1,17 +1,17 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/26] nixos/auto-upgrade: introduce the concept of desync, for often-failing packages
-Date: Sat, 14 Jun 2025 14:42:56 +0000
-Message-ID: <385143.c2972803976@nixpkgs.nixlore.dev>
-In-Reply-To: <385143@nixpkgs.nixlore.dev>
-References: <385143@nixpkgs.nixlore.dev>
+Subject: Re: nixos/kmscon: prevents entering the desktop environment
+Date: Sun, 15 Jun 2025 12:21:07 +0000
+Message-ID: <385497.c2973751575@nixpkgs.nixlore.dev>
+In-Reply-To: <385497@nixpkgs.nixlore.dev>
+References: <385497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385143#issuecomment-2972803976
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385497#issuecomment-2973751575
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for the proposal! TBH I'm relatively happy with my current setup that just overrides the auto-upgrade module. If it could help other people if I upstream it to srvos then why not, but TBH I don't think I have the time/energy to do that without someone I'd know it'd help.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-But thanks! I'll leave the PR open for the day we get proper governance, to decide whether we should close or land it :smile:
+https://discourse.nixos.org/t/upgrade-to-nixos-25-05-in-old-hardware/65673/3

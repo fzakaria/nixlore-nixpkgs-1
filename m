@@ -1,31 +1,20 @@
-From: "aleksana" <me@aleksana.moe>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gtkdialog: add aleksana to maintainers
-Date: Sun, 15 Jun 2025 12:53:28 +0000
-Message-ID: <416956.patch.9ce284819836@nixpkgs.nixlore.dev>
-In-Reply-To: <416956@nixpkgs.nixlore.dev>
-References: <416956@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] [25.05] valkey: apply patch for CVE-2025-27151
+Date: Sun, 15 Jun 2025 12:58:17 +0000
+Message-ID: <416957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416956/commits/9ce284819836f7d715cf69ac4962d5dcf6e20be7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416957
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3e470a0f6738274e6c2354fa56f9e1869475e5f7)
----
- pkgs/by-name/gt/gtkdialog/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+Bot-based backport to `release-24.11`, triggered by a label in #416794.
 
-diff --git a/pkgs/by-name/gt/gtkdialog/package.nix b/pkgs/by-name/gt/gtkdialog/package.nix
-index 95be71d2f6e0..8a9ae323a2e7 100644
---- a/pkgs/by-name/gt/gtkdialog/package.nix
-+++ b/pkgs/by-name/gt/gtkdialog/package.nix
-@@ -50,6 +50,7 @@ stdenv.mkDerivation (finalAttrs: {
-     homepage = "https://github.com/puppylinux-woof-CE/gtkdialog";
-     description = "Small utility for fast and easy GUI building from many scripted and compiled languages";
-     mainProgram = "gtkdialog";
-+    maintainers = with lib.maintainers; [ aleksana ];
-     license = lib.licenses.gpl2Plus;
-     platforms = lib.platforms.unix;
-   };
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/416957
+base-commit: c64c24ce7d6766b863987c1d516e039c8cadd460

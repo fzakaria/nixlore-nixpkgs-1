@@ -1,15 +1,21 @@
-From: "YellowOnion" <YellowOnion@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] blender: 4.4 -> 4.5
-Date: Sun, 15 Jun 2025 22:12:00 +0000
-Message-ID: <415996.c2974717826@nixpkgs.nixlore.dev>
-In-Reply-To: <415996@nixpkgs.nixlore.dev>
-References: <415996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] anubis: refactor, add updateScript, adopt
+Date: Sun, 15 Jun 2025 23:01:20 +0000
+Message-ID: <415932.r2930359826@nixpkgs.nixlore.dev>
+In-Reply-To: <415932@nixpkgs.nixlore.dev>
+References: <415932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415996#issuecomment-2974717826
-X-GitHub-Login: YellowOnion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415932#pullrequestreview-2930359826
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@silvanshade it looks like TBB introduced cmake files with v2021.13.0, and blender killed manual TBB support with v4.5, depending on those introduced files, so this explains why it now requires v13, but it also complicates the heck out of trying to use older versions of TBB, I might try debugging the issue more before making random guesses about what is causing the issue, thanks for your input anyway.
+Approved.
+
+Sorry! I've been busy with the pangolin PRs.
+
+This is significantly better than splitting the derivation. Thanks for refactoring!
+
+Reviewed-by: SigmaSquadron <SigmaSquadron@users.noreply.github.com>

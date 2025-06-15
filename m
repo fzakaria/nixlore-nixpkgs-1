@@ -1,74 +1,40 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/13] python312Packages.jupyter-events: 0.11.0 -> 0.12.0
-Date: Sun, 15 Jun 2025 06:07:09 +0000
-Message-ID: <416876.patch.a5b4a0f70cb0@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/13] python312Packages.jupyter-server: 2.15.0 -> 2.16.0
+Date: Sun, 15 Jun 2025 06:07:10 +0000
+Message-ID: <416876.patch.51b353b81a32@nixpkgs.nixlore.dev>
 In-Reply-To: <416876@nixpkgs.nixlore.dev>
 References: <416876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416876/commits/a5b4a0f70cb0235b25f371f1b3f40e935f69e4e2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416876/commits/51b353b81a32e175bf0423362638068e48b18605
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/jupyter/jupyter_events/compare/refs/tags/v0.11.0...refs/tags/v0.12.0
-
-Changelog: https://github.com/jupyter/jupyter_events/releases/tag/v0.12.0
+Changelog: https://github.com/jupyter-server/jupyter_server/blob/v2.16.0/CHANGELOG.md
 ---
- .../python-modules/jupyter-events/default.nix   | 17 ++++-------------
- 1 file changed, 4 insertions(+), 13 deletions(-)
+ pkgs/development/python-modules/jupyter-server/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/jupyter-events/default.nix b/pkgs/development/python-modules/jupyter-events/default.nix
-index 2af4cdc6b23c..35cf04742b57 100644
---- a/pkgs/development/python-modules/jupyter-events/default.nix
-+++ b/pkgs/development/python-modules/jupyter-events/default.nix
-@@ -2,14 +2,13 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
--  fetchpatch2,
--  pythonOlder,
- 
-   # build
-   hatchling,
- 
-   # runtime
-   jsonschema,
-+  packaging,
-   python-json-logger,
-   pyyaml,
-   referencing,
-@@ -29,29 +28,21 @@
+diff --git a/pkgs/development/python-modules/jupyter-server/default.nix b/pkgs/development/python-modules/jupyter-server/default.nix
+index 449f13a74689..73e1548d9620 100644
+--- a/pkgs/development/python-modules/jupyter-server/default.nix
++++ b/pkgs/development/python-modules/jupyter-server/default.nix
+@@ -35,14 +35,14 @@
  
  buildPythonPackage rec {
-   pname = "jupyter-events";
--  version = "0.11.0";
-+  version = "0.12.0";
+   pname = "jupyter-server";
+-  version = "2.15.0";
++  version = "2.16.0";
    pyproject = true;
+   disabled = pythonOlder "3.9";
  
-   src = fetchFromGitHub {
-     owner = "jupyter";
-     repo = "jupyter_events";
-     tag = "v${version}";
--    hash = "sha256-e+BxJc/i5lpljvv6Uwqwrog+nLJ4NOBSqd47Q7DELOE=";
-+    hash = "sha256-l/u0XRP6mjqXywVzRXTWSm4E5a6o2oCdOBGGzLb85Ek=";
+   src = fetchPypi {
+     pname = "jupyter_server";
+     inherit version;
+-    hash = "sha256-nURrhpe09zN6G3zcrEB3i6vdk7phS21oqxwMkY8cQIQ=";
++    hash = "sha256-ZdS0T98ty73+CqGs5KhC1Kr3RqK3sWgTTVqu01Yht/Y=";
    };
  
--  patches = [
--    # https://github.com/jupyter/jupyter_events/pull/110
--    (fetchpatch2 {
--      name = "python-json-logger-compatibility.patch";
--      url = "https://github.com/jupyter/jupyter_events/commit/6704ea630522f44542d83608f750da0068e41443.patch";
--      hash = "sha256-PfmOlbXRFdQxhM3SngjjUNsiueuUfCO7xlyLDGSnzj4=";
--    })
--  ];
--
-   build-system = [ hatchling ];
- 
-   dependencies = [
-     jsonschema
-+    packaging
-     python-json-logger
-     pyyaml
-     referencing
+   build-system = [

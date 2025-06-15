@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencloud{,.web,.idp-web}: 2.3.0 -> 3.0.0
-Date: Sun, 15 Jun 2025 09:23:23 +0000
-Message-ID: <416807.merged.1749979403@nixpkgs.nixlore.dev>
-In-Reply-To: <416807@nixpkgs.nixlore.dev>
-References: <416807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] workflow/labels: switch to a scheduled trigger
+Date: Sun, 15 Jun 2025 09:23:43 +0000
+Message-ID: <416808.c2973613682@nixpkgs.nixlore.dev>
+In-Reply-To: <416808@nixpkgs.nixlore.dev>
+References: <416808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416807
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416808#issuecomment-2973613682
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 109b17dccdc8c80e2fc51ba84266d12e6f1eef7d.
+> *Speaking of concurrency, this makes me wonder if we should use a non-cancelling concurrency group for the scheduled runs, so that if we ever did get a scenario where a run is still going when the next one is scheduled, the next one will wait in the queue while the first continues.
+
+This.. makes a lot of sense, yes. I pushed a fixup that we can discuss. Does this roughly make sense?

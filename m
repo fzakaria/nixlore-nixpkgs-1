@@ -1,46 +1,75 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "Felix Singer" <felixsinger@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] converged-security-suite: init at 2.8.1
-Date: Sun, 15 Jun 2025 21:39:26 +0000
-Message-ID: <417069@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] converged-security-suite: init at 2.8.1
+Date: Sun, 15 Jun 2025 21:39:27 +0000
+Message-ID: <417069.patch.6df79a104ac3@nixpkgs.nixlore.dev>
+In-Reply-To: <417069@nixpkgs.nixlore.dev>
+References: <417069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417069
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417069/commits/6df79a104ac310baed6f44c1d106a016e3bf7854
 X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+Signed-off-by: Felix Singer <felixsinger@posteo.net>
 ---
+ .../co/converged-security-suite/package.nix   | 49 +++++++++++++++++++
+ 1 file changed, 49 insertions(+)
+ create mode 100644 pkgs/by-name/co/converged-security-suite/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/417069
-base-commit: cbb9bf84ff3e497091c5450032600fbff7a05589
+diff --git a/pkgs/by-name/co/converged-security-suite/package.nix b/pkgs/by-name/co/converged-security-suite/package.nix
+new file mode 100644
+index 000000000000..3a443b5ea733
+--- /dev/null
++++ b/pkgs/by-name/co/converged-security-suite/package.nix
+@@ -0,0 +1,49 @@
++{
++  lib,
++  fetchFromGitHub,
++  buildGoModule,
++}:
++
++buildGoModule (finalAttrs: {
++  pname = "converged-security-suite";
++
++  version = "2.8.1";
++
++  src = fetchFromGitHub {
++    owner = "9elements";
++    repo = "converged-security-suite";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-/TsKKBrwiwPVyfmDvzouVRyAPLVPsLZFmIIzl0gJWL4=";
++  };
++
++  vendorHash = "sha256-p1r6LS0h5NbUdGUHEPtZydXNOjyz7jXegmbFBl38MEI=";
++
++  subPackages = [
++    "cmd/core/bg-prov"
++    "cmd/core/bg-suite"
++    "cmd/core/txt-prov"
++    "cmd/core/txt-suite"
++    "cmd/exp/amd-suite"
++    "cmd/exp/pcr0tool"
++  ];
++
++  ldflags = [
++    "-s"
++    "-w"
++  ];
++
++  checkPhase = ''
++    go test -v ./pkg/...
++  '';
++
++  meta = {
++    homepage = "https://github.com/9elements/converged-security-suite";
++    changelog = "https://github.com/9elements/converged-security-suite/releases/tag/v${finalAttrs.version}";
++    description = "Converged Security Suite for Intel & AMD platform security features";
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [
++      felixsinger
++    ];
++    mainProgram = "bg-prov";
++  };
++})

@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gum: 0.16.0 -> 0.16.1
-Date: Sun, 15 Jun 2025 20:27:17 +0000
-Message-ID: <412457.merged.1750019237@nixpkgs.nixlore.dev>
-In-Reply-To: <412457@nixpkgs.nixlore.dev>
-References: <412457@nixpkgs.nixlore.dev>
+Subject: Re: qutebrowser: SIGSEGV
+Date: Sun, 15 Jun 2025 21:10:40 +0000
+Message-ID: <412280.c2974693856@nixpkgs.nixlore.dev>
+In-Reply-To: <412280@nixpkgs.nixlore.dev>
+References: <412280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412457
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/412280#issuecomment-2974693856
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f7a7f800dbecd681af868f4ddcd4ca236a257e7f.
+Do you see the same crash with another browser based on QtWebengine? Try with Falkon, for example.

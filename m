@@ -1,19 +1,34 @@
-From: "jessie-ross" <jessie-ross@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] command-not-found: fix fish db does not exist error
-Date: Sun, 15 Jun 2025 09:22:57 +0000
-Message-ID: <408910.c2973613350@nixpkgs.nixlore.dev>
-In-Reply-To: <408910@nixpkgs.nixlore.dev>
-References: <408910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opkg: 0.7.0 -> 0.8.0
+Date: Sun, 15 Jun 2025 15:57:33 +0000
+Message-ID: <408878.c2974138718@nixpkgs.nixlore.dev>
+In-Reply-To: <408878@nixpkgs.nixlore.dev>
+References: <408878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408910#issuecomment-2973613350
-X-GitHub-Login: jessie-ross
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408878#issuecomment-2974138718
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I've seen your PR draft, but I'm a bit confused--is there something I need to change with this PR? I'm not able to see what is relevant as the draft is breaking, while this is just more of a patch that imitates the fixes used for other major shells in the meantime.
+## `nixpkgs-review` result
 
-Yeah I ended up trying a deeper solution to the same issue, so https://github.com/NixOS/nixpkgs/pull/416425 would replace this PR. It disables this command by default, but when it is enabled now instead of printing a database not found message, it prints a more comprehensive message explaining how to fix it.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-This is my first contribution to nix btw so I guess I will see how it goes.
+Command: `nixpkgs-review pr 408878`
+Commit: `8353cbd71ef468ae1315f4e193c43078a0868274`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- opkg
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- opkg

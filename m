@@ -1,49 +1,86 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fisuri" <fisuri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.parselmouth: 0.4.5 -> 0.4.6
-Date: Sun, 15 Jun 2025 09:24:57 +0000
-Message-ID: <416913.patch.b6433f4867c2@nixpkgs.nixlore.dev>
-In-Reply-To: <416913@nixpkgs.nixlore.dev>
-References: <416913@nixpkgs.nixlore.dev>
+Subject: rpi-imager: module "adwaita-dark" is not installed
+Date: Sun, 15 Jun 2025 09:28:45 +0000
+Message-ID: <416914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416913/commits/b6433f4867c223f26f699dab3f4e431c9e6f8645
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/416914
+X-GitHub-Login: fisuri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/parselmouth/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/development/python-modules/parselmouth/default.nix b/pkgs/development/python-modules/parselmouth/default.nix
-index 183ee3100fd8..7256b9178a4e 100644
---- a/pkgs/development/python-modules/parselmouth/default.nix
-+++ b/pkgs/development/python-modules/parselmouth/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage rec {
-   pname = "parselmouth";
--  version = "0.4.5";
-+  version = "0.4.6";
-   pyproject = true;
-   disabled = pythonOlder "3.7";
- 
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     repo = "Parselmouth";
-     tag = "v${version}";
-     fetchSubmodules = true;
--    hash = "sha256-/Hde/DpSbmHs8WF3PAk4esYuMgOX6SxMaYJrrHYr/ZU=";
-+    hash = "sha256-ish9FQWdDCJ54S3s3ELZa40ttCs3opTRtFAQNg9lEIM=";
-   };
- 
-   configurePhase = ''
-@@ -57,7 +57,7 @@ buildPythonPackage rec {
-   meta = {
-     description = "Praat in Python, the Pythonic way";
-     homepage = "https://github.com/YannickJadoul/Parselmouth";
--    changelog = "https://github.com/YannickJadoul/Parselmouth/releases/tag/v${version}";
-+    changelog = "https://github.com/YannickJadoul/Parselmouth/releases/tag/${src.tag}";
-     license = lib.licenses.gpl3Plus;
-     maintainers = with lib.maintainers; [ derdennisop ];
-   };
+- Unstable (25.11)
+
+### Describe the bug
+
+I'm using gnome-48, and when I start the application, I get the following message
+
+```
+QQmlApplicationEngine failed to load component
+qrc:/main.qml: module "adwaita-dark" is not installed
+```
+
+### Steps to reproduce
+
+```nix run nixpkgs#rpi-imager```
+
+### Expected behaviour
+
+Launching the app
+
+### Screenshots
+
+![Image](https://github.com/user-attachments/assets/efdf5bf3-e508-4862-ad58-8179978dde92)
+
+### Relevant log output
+
+```console
+run nixpkgs#rpi-imager -- --debug
+
+
+QQmlApplicationEngine failed to load component
+qrc:/main.qml: module "adwaita-dark" is not installed
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.15.2-cachyos, NixOS, 25.11 (Xantusia), 25.11.20250613.ee930f9`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.3`
+ - nixpkgs: `/nix/store/xnr2xjs0clkhlhqfc3vqcmhnnwdk3c5p-source
+```
+
+### Notify maintainers
+
+@ymarkus @anthonyroussel 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/416914

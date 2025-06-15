@@ -1,29 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "wucke13" <wucke13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Introduce sessionizer
-Date: Sun, 15 Jun 2025 16:09:06 +0000
-Message-ID: <417003.rc2148396583@nixpkgs.nixlore.dev>
-In-Reply-To: <417003.patch.9e44043ede1e@nixpkgs.nixlore.dev>
-References: <417003@nixpkgs.nixlore.dev> <417003.patch.9e44043ede1e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] barebox: undrop & update code
+Date: Sun, 15 Jun 2025 16:09:13 +0000
+Message-ID: <416994.c2974162043@nixpkgs.nixlore.dev>
+In-Reply-To: <416994@nixpkgs.nixlore.dev>
+References: <416994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417003#discussion_r2148396583
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416994#issuecomment-2974162043
+X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/se/sessionizer/package.nix b/pkgs/by-name/se/sessionizer/package.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +buildGoModule {
-> +  pname = "sessionizer";
-> +  version = "0.1.4";
-> +
-> +  src = pkgs.fetchFromGitHub {
-> +    owner = "salfel";
-> +    repo = "sessionizer";
-> +    rev = "v0.1.4";
-
-```suggestion
-    tag = "v${finalAttrs.version}";
-```
+LGTM, `nix-review pr 416994` compiled fine.

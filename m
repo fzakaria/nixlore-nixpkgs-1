@@ -1,17 +1,45 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "ifurther" <ifurther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: signal-desktop: Unable to initialise group call
-Date: Sun, 15 Jun 2025 12:59:11 +0000
-Message-ID: <412646.c2973806839@nixpkgs.nixlore.dev>
-In-Reply-To: <412646@nixpkgs.nixlore.dev>
-References: <412646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] glueviz: init at 1.4.0
+Date: Sun, 15 Jun 2025 13:39:43 +0000
+Message-ID: <412734.c2973865874@nixpkgs.nixlore.dev>
+In-Reply-To: <412734@nixpkgs.nixlore.dev>
+References: <412734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/412646#issuecomment-2973806839
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412734#issuecomment-2973865874
+X-GitHub-Login: ifurther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think this issue might occur if you do not give signal permission to use the camera.
+## `nixpkgs-review` result
 
-Nice digging, I can reproduce it with the camera disabled. Since it also affects the `-bin` version then it's not really a problem with nixpkgs packaging, could you report the issue to the upstream repository?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 412734`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 20 packages built:
+
+- python312Packages.echo
+- python312Packages.echo.dist
+- python312Packages.glue-core
+- python312Packages.glue-core.dist
+- python312Packages.glue-qt
+- python312Packages.glue-qt.dist
+- python312Packages.glue-vispy-viewers
+- python312Packages.glue-vispy-viewers.dist
+- python312Packages.glueviz
+- python312Packages.glueviz.dist
+- python313Packages.echo
+- python313Packages.echo.dist
+- python313Packages.glue-core
+- python313Packages.glue-core.dist
+- python313Packages.glue-qt
+- python313Packages.glue-qt.dist
+- python313Packages.glue-vispy-viewers
+- python313Packages.glue-vispy-viewers.dist
+- python313Packages.glueviz
+- python313Packages.glueviz.dist

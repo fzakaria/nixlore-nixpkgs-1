@@ -1,42 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] phpPackages.phan: 5.4.5 -> 5.4.6
-Date: Sun, 15 Jun 2025 05:05:15 +0000
-Message-ID: <416869.patch.5200ca4c505a@nixpkgs.nixlore.dev>
-In-Reply-To: <416869@nixpkgs.nixlore.dev>
-References: <416869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] workflow/labels: switch to a scheduled trigger
+Date: Sun, 15 Jun 2025 05:05:56 +0000
+Message-ID: <416808.r2928962493@nixpkgs.nixlore.dev>
+In-Reply-To: <416808@nixpkgs.nixlore.dev>
+References: <416808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416869/commits/5200ca4c505a48092db3c8c65ee2590426fc276d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416808#pullrequestreview-2928962493
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/php-packages/phan/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+My JavaScript is feeling rusty and I haven't really internalized this workflow yet. But here's my initial feedback :slightly_smiling_face: 
 
-diff --git a/pkgs/development/php-packages/phan/default.nix b/pkgs/development/php-packages/phan/default.nix
-index 731a459578c1..fac0b0cb1ab9 100644
---- a/pkgs/development/php-packages/phan/default.nix
-+++ b/pkgs/development/php-packages/phan/default.nix
-@@ -7,16 +7,16 @@
- (php.withExtensions ({ enabled, all }: enabled ++ (with all; [ ast ]))).buildComposerProject
-   (finalAttrs: {
-     pname = "phan";
--    version = "5.4.5";
-+    version = "5.4.6";
- 
-     src = fetchFromGitHub {
-       owner = "phan";
-       repo = "phan";
-       rev = finalAttrs.version;
--      hash = "sha256-CSV+kapCzGOCBaYnX0lJVlDdZGNBCKZ/nogOac1xj1A=";
-+      hash = "sha256-627Vc8jFrC2wifvGoZ18w72mp43myk4/adyJR28sFEw=";
-     };
- 
--    vendorHash = "sha256-qRcB0KmUJWRQaMlnK1JdUsZrikThD6nQnrqQZm9yROk=";
-+    vendorHash = "sha256-Ake5/7IyoweC2ONDuWt9jJSbG0JbnU9lmCRu2p6uUQM=";
- 
-     meta = {
-       description = "Static analyzer for PHP";
+> Depending on how long the job normally runs we can adjust the frequency.
+
+I suspect that given how many PR events nixpkgs gets, more or less _any_ value will still be an improvement, even ridiculously small intervals like running every few minutes. Although in reality such short intervals would likely run into issues with concurrency\* and/or cancellation.
+
+Depending on how long the workflow actually takes to run, maybe the interval should be some multiplier of a typical run length? E.g. 2x or 3x average run?
+
+\*Speaking of concurrency, this makes me wonder if we should use a non-cancelling concurrency group for the scheduled runs, so that if we ever did get a scenario where a run is still going when the next one is scheduled, the next one will wait in the queue while the first continues.

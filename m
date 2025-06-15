@@ -1,27 +1,15 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] zbctl: 8.2.11 -> 8.4.19
-Date: Sun, 15 Jun 2025 04:50:46 +0000
-Message-ID: <414108.c2973494011@nixpkgs.nixlore.dev>
+Date: Sun, 15 Jun 2025 04:50:53 +0000
+Message-ID: <414108.merged.1749963053@nixpkgs.nixlore.dev>
 In-Reply-To: <414108@nixpkgs.nixlore.dev>
 References: <414108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414108#issuecomment-2973494011
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414108
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 414108`
-Commit: `418b4e0ab1ccbc7b132b8b186c8361b356fbeb18`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- zbctl
+Merged into master as d5cf94c9f94286e4fde28c2caaba2bb0d949242d.

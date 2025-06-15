@@ -1,15 +1,17 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pngpaste: fix binary output path
-Date: Sun, 15 Jun 2025 21:44:28 +0000
-Message-ID: <416855.closed.1750023868@nixpkgs.nixlore.dev>
-In-Reply-To: <416855@nixpkgs.nixlore.dev>
-References: <416855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitwarden-desktop: 2025.5.0 -> 2025.5.1
+Date: Sun, 15 Jun 2025 21:52:45 +0000
+Message-ID: <416906.r2930344943@nixpkgs.nixlore.dev>
+In-Reply-To: <416906@nixpkgs.nixlore.dev>
+References: <416906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416855
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416906#pullrequestreview-2930344943
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

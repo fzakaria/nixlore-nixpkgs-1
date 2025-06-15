@@ -1,46 +1,227 @@
-From: "ereslibre" <ereslibre@users.noreply.github.com>
+From: =?utf-8?q?Rafael_Fern=C3=A1ndez_L=C3=B3pez?= <ereslibre@ereslibre.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fastly: move to pkgs/by-name
-Date: Sun, 15 Jun 2025 09:24:36 +0000
-Message-ID: <416912@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fastly: move to pkgs/by-name
+Date: Sun, 15 Jun 2025 09:24:37 +0000
+Message-ID: <416912.patch.5092a04e66aa@nixpkgs.nixlore.dev>
+In-Reply-To: <416912@nixpkgs.nixlore.dev>
+References: <416912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416912
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416912/commits/5092a04e66aad786f37551c1295f7fc5a614a38d
 X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/fa/fastly/package.nix | 89 ++++++++++++++++++++++++++++++
+ pkgs/misc/fastly/default.nix       | 89 ------------------------------
+ pkgs/top-level/all-packages.nix    |  4 --
+ 3 files changed, 89 insertions(+), 93 deletions(-)
+ create mode 100644 pkgs/by-name/fa/fastly/package.nix
+ delete mode 100644 pkgs/misc/fastly/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/416912
-base-commit: 109b17dccdc8c80e2fc51ba84266d12e6f1eef7d
+diff --git a/pkgs/by-name/fa/fastly/package.nix b/pkgs/by-name/fa/fastly/package.nix
+new file mode 100644
+index 000000000000..184861961908
+--- /dev/null
++++ b/pkgs/by-name/fa/fastly/package.nix
+@@ -0,0 +1,89 @@
++{
++  lib,
++  fetchurl,
++  fetchFromGitHub,
++  installShellFiles,
++  buildGoModule,
++  go,
++  makeWrapper,
++  viceroy,
++}:
++
++buildGoModule rec {
++  pname = "fastly";
++  version = "11.3.0";
++
++  src = fetchFromGitHub {
++    owner = "fastly";
++    repo = "cli";
++    tag = "v${version}";
++    hash = "sha256-SFBKu30C92BbbwSlmlRU/66mBywROktWUiw8fltFXoA=";
++    # The git commit is part of the `fastly version` original output;
++    # leave that output the same in nixpkgs. Use the `.git` directory
++    # to retrieve the commit SHA, and remove the directory afterwards,
++    # since it is not needed after that.
++    leaveDotGit = true;
++    postFetch = ''
++      cd "$out"
++      git rev-parse --short HEAD > $out/COMMIT
++      find "$out" -name .git -print0 | xargs -0 rm -rf
++    '';
++  };
++
++  subPackages = [
++    "cmd/fastly"
++  ];
++
++  vendorHash = "sha256-ypimv9xi3mKL6xmmkAYdUO+lspafXpJsP8StaniboE0=";
++
++  nativeBuildInputs = [
++    installShellFiles
++    makeWrapper
++  ];
++
++  # Flags as provided by the build automation of the project:
++  #   https://github.com/fastly/cli/blob/7844f9f54d56f8326962112b5534e5c40e91bf09/.goreleaser.yml#L14-L18
++  ldflags = [
++    "-s"
++    "-w"
++    "-X github.com/fastly/cli/pkg/revision.AppVersion=v${version}"
++    "-X github.com/fastly/cli/pkg/revision.Environment=release"
++    "-X github.com/fastly/cli/pkg/revision.GoHostOS=${go.GOHOSTOS}"
++    "-X github.com/fastly/cli/pkg/revision.GoHostArch=${go.GOHOSTARCH}"
++  ];
++  preBuild =
++    let
++      cliConfigToml = fetchurl {
++        url = "https://web.archive.org/web/20240910172801/https://developer.fastly.com/api/internal/cli-config";
++        hash = "sha256-r4ahroyU4hyTN88UK02FvXU8OTQ6OoNInt9WrzZk7Bk=";
++      };
++    in
++    ''
++      cp ${cliConfigToml} ./pkg/config/config.toml
++      ldflags+=" -X github.com/fastly/cli/pkg/revision.GitCommit=$(cat COMMIT)"
++    '';
++
++  preFixup = ''
++    wrapProgram $out/bin/fastly --prefix PATH : ${lib.makeBinPath [ viceroy ]} \
++      --set FASTLY_VICEROY_USE_PATH 1
++  '';
++
++  postInstall = ''
++    export HOME="$(mktemp -d)"
++    installShellCompletion --cmd fastly \
++      --bash <($out/bin/fastly --completion-script-bash) \
++      --zsh <($out/bin/fastly --completion-script-zsh)
++  '';
++
++  meta = with lib; {
++    description = "Command line tool for interacting with the Fastly API";
++    homepage = "https://github.com/fastly/cli";
++    changelog = "https://github.com/fastly/cli/blob/v${version}/CHANGELOG.md";
++    license = licenses.asl20;
++    maintainers = with maintainers; [
++      ereslibre
++      shyim
++    ];
++    mainProgram = "fastly";
++  };
++}
+diff --git a/pkgs/misc/fastly/default.nix b/pkgs/misc/fastly/default.nix
+deleted file mode 100644
+index 184861961908..000000000000
+--- a/pkgs/misc/fastly/default.nix
++++ /dev/null
+@@ -1,89 +0,0 @@
+-{
+-  lib,
+-  fetchurl,
+-  fetchFromGitHub,
+-  installShellFiles,
+-  buildGoModule,
+-  go,
+-  makeWrapper,
+-  viceroy,
+-}:
+-
+-buildGoModule rec {
+-  pname = "fastly";
+-  version = "11.3.0";
+-
+-  src = fetchFromGitHub {
+-    owner = "fastly";
+-    repo = "cli";
+-    tag = "v${version}";
+-    hash = "sha256-SFBKu30C92BbbwSlmlRU/66mBywROktWUiw8fltFXoA=";
+-    # The git commit is part of the `fastly version` original output;
+-    # leave that output the same in nixpkgs. Use the `.git` directory
+-    # to retrieve the commit SHA, and remove the directory afterwards,
+-    # since it is not needed after that.
+-    leaveDotGit = true;
+-    postFetch = ''
+-      cd "$out"
+-      git rev-parse --short HEAD > $out/COMMIT
+-      find "$out" -name .git -print0 | xargs -0 rm -rf
+-    '';
+-  };
+-
+-  subPackages = [
+-    "cmd/fastly"
+-  ];
+-
+-  vendorHash = "sha256-ypimv9xi3mKL6xmmkAYdUO+lspafXpJsP8StaniboE0=";
+-
+-  nativeBuildInputs = [
+-    installShellFiles
+-    makeWrapper
+-  ];
+-
+-  # Flags as provided by the build automation of the project:
+-  #   https://github.com/fastly/cli/blob/7844f9f54d56f8326962112b5534e5c40e91bf09/.goreleaser.yml#L14-L18
+-  ldflags = [
+-    "-s"
+-    "-w"
+-    "-X github.com/fastly/cli/pkg/revision.AppVersion=v${version}"
+-    "-X github.com/fastly/cli/pkg/revision.Environment=release"
+-    "-X github.com/fastly/cli/pkg/revision.GoHostOS=${go.GOHOSTOS}"
+-    "-X github.com/fastly/cli/pkg/revision.GoHostArch=${go.GOHOSTARCH}"
+-  ];
+-  preBuild =
+-    let
+-      cliConfigToml = fetchurl {
+-        url = "https://web.archive.org/web/20240910172801/https://developer.fastly.com/api/internal/cli-config";
+-        hash = "sha256-r4ahroyU4hyTN88UK02FvXU8OTQ6OoNInt9WrzZk7Bk=";
+-      };
+-    in
+-    ''
+-      cp ${cliConfigToml} ./pkg/config/config.toml
+-      ldflags+=" -X github.com/fastly/cli/pkg/revision.GitCommit=$(cat COMMIT)"
+-    '';
+-
+-  preFixup = ''
+-    wrapProgram $out/bin/fastly --prefix PATH : ${lib.makeBinPath [ viceroy ]} \
+-      --set FASTLY_VICEROY_USE_PATH 1
+-  '';
+-
+-  postInstall = ''
+-    export HOME="$(mktemp -d)"
+-    installShellCompletion --cmd fastly \
+-      --bash <($out/bin/fastly --completion-script-bash) \
+-      --zsh <($out/bin/fastly --completion-script-zsh)
+-  '';
+-
+-  meta = with lib; {
+-    description = "Command line tool for interacting with the Fastly API";
+-    homepage = "https://github.com/fastly/cli";
+-    changelog = "https://github.com/fastly/cli/blob/v${version}/CHANGELOG.md";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [
+-      ereslibre
+-      shyim
+-    ];
+-    mainProgram = "fastly";
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 2e8ab56d029b..ea80b6761dfa 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2174,10 +2174,6 @@ with pkgs;
+     espanso = espanso-wayland;
+   };
+ 
+-  fastly = callPackage ../misc/fastly {
+-    # If buildGoModule is overridden, provide a matching version of the go attribute
+-  };
+-
+   f3d_egl = f3d.override { vtk_9 = vtk_9_egl; };
+ 
+   fast-cli = nodePackages.fast-cli;

@@ -1,40 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.bthome-ble: 3.13.0 -> 3.13.1
-Date: Sun, 15 Jun 2025 11:26:36 +0000
-Message-ID: <416937.patch.717e2e52722e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.bthome-ble: remove disabled
+Date: Sun, 15 Jun 2025 11:26:37 +0000
+Message-ID: <416937.patch.84eeb43a8e3a@nixpkgs.nixlore.dev>
 In-Reply-To: <416937@nixpkgs.nixlore.dev>
 References: <416937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416937/commits/717e2e52722e9f431bab0c173b75328d0ac1fdc9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416937/commits/84eeb43a8e3a86fe577281495e7b471369c0fd16
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/bthome-ble/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/bthome-ble/default.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/bthome-ble/default.nix b/pkgs/development/python-modules/bthome-ble/default.nix
-index 15a164235268..9e45c3f9c4d7 100644
+index 9e45c3f9c4d7..5d9294e1b658 100644
 --- a/pkgs/development/python-modules/bthome-ble/default.nix
 +++ b/pkgs/development/python-modules/bthome-ble/default.nix
-@@ -15,7 +15,7 @@
- 
- buildPythonPackage rec {
-   pname = "bthome-ble";
--  version = "3.13.0";
-+  version = "3.13.1";
+@@ -8,7 +8,6 @@
+   poetry-core,
+   pytest-cov-stub,
+   pytestCheckHook,
+-  pythonOlder,
+   pytz,
+   sensor-state-data,
+ }:
+@@ -18,8 +17,6 @@ buildPythonPackage rec {
+   version = "3.13.1";
    pyproject = true;
  
-   disabled = pythonOlder "3.9";
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
+-  disabled = pythonOlder "3.9";
+-
+   src = fetchFromGitHub {
      owner = "Bluetooth-Devices";
      repo = "bthome-ble";
-     tag = "v${version}";
--    hash = "sha256-e6R3Qjj82z0E+gIxqDVM08Op3KlK9ZG1iNmkqqIEjWY=";
-+    hash = "sha256-oGFjWe9e386EPAJGKL8Qk55iXoyW3rXuyG7ElyQYurg=";
-   };
- 
-   build-system = [ poetry-core ];

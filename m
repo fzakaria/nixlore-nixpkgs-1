@@ -1,15 +1,15 @@
-From: "thefossguy" <thefossguy@users.noreply.github.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cosmic: geoclue2 fixes
-Date: Sun, 15 Jun 2025 11:42:03 +0000
-Message-ID: <415901.c2973694018@nixpkgs.nixlore.dev>
-In-Reply-To: <415901@nixpkgs.nixlore.dev>
-References: <415901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pan-bindings: update to version 1.1.1
+Date: Sun, 15 Jun 2025 12:21:21 +0000
+Message-ID: <416052.c2973752007@nixpkgs.nixlore.dev>
+In-Reply-To: <416052@nixpkgs.nixlore.dev>
+References: <416052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415901#issuecomment-2973694018
-X-GitHub-Login: thefossguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416052#issuecomment-2973752007
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for the merge. But I don't understand your comment about the "nit."
+@dwt I would expect that this version bump would break a lot of other applications that depend on pan-bindings, since the ecosystem is pretty small and they break things quite often.

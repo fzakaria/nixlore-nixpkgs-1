@@ -1,88 +1,51 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "Shawn8901" <shawn8901@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] epson-escpr2: 1.2.28 -> 1.2.34
-Date: Sun, 15 Jun 2025 21:36:25 +0000
-Message-ID: <417068@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] epson-escpr2: 1.2.28 -> 1.2.34
+Date: Sun, 15 Jun 2025 21:36:26 +0000
+Message-ID: <417068.patch.72e8adbc4977@nixpkgs.nixlore.dev>
+In-Reply-To: <417068@nixpkgs.nixlore.dev>
+References: <417068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417068
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417068/commits/72e8adbc49771a50bdc38f74ce6303a1b8bf4c5d
 X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-printed CUPS test page for test/verification on my ET-3650.
-
-News according package. But i have the feeling they use "supported new models" as default message..  :laughing:
-```
-NEWS -- an overview of user-visible changes with each release
-
-----------------------------------------------------------------------
-epson-inkjet-printer-escpr2-1.2.34                        (2025-06-03)
-----------------------------------------------------------------------
- * Supported new models
-
-----------------------------------------------------------------------
-epson-inkjet-printer-escpr2-1.2.33                        (2025-05-27)
-----------------------------------------------------------------------
- * Supported new models
-
-----------------------------------------------------------------------
-epson-inkjet-printer-escpr2-1.2.32                        (2025-05-26)
-----------------------------------------------------------------------
- * Supported new models
-
-----------------------------------------------------------------------
-epson-inkjet-printer-escpr2-1.2.31.1                      (2025-05-02)
-----------------------------------------------------------------------
- * Supported new models
-
-----------------------------------------------------------------------
-epson-inkjet-printer-escpr2-1.2.31                        (2025-04-16)
-----------------------------------------------------------------------
- * Supported new models
-
-----------------------------------------------------------------------
-epson-inkjet-printer-escpr2-1.2.30                        (2025-04-09)
-----------------------------------------------------------------------
- * Supported new models
-
-----------------------------------------------------------------------
-epson-inkjet-printer-escpr2-1.2.29                        (2025-03-21)
-----------------------------------------------------------------------
- * Supported new models
-
-```
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/ep/epson-escpr2/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/417068
-base-commit: 2a6b2e7b90d49a121a1b055306f70a1cad59839d
+diff --git a/pkgs/by-name/ep/epson-escpr2/package.nix b/pkgs/by-name/ep/epson-escpr2/package.nix
+index 7861ad96ceb3..179b82113ff6 100644
+--- a/pkgs/by-name/ep/epson-escpr2/package.nix
++++ b/pkgs/by-name/ep/epson-escpr2/package.nix
+@@ -8,14 +8,14 @@
+ 
+ stdenv.mkDerivation {
+   pname = "epson-inkjet-printer-escpr2";
+-  version = "1.2.28";
++  version = "1.2.34";
+ 
+   src = fetchurl {
+     # To find the most recent version go to
+     # https://support.epson.net/linux/Printer/LSB_distribution_pages/en/escpr2.php
+     # and retrieve the download link for source package for arm CPU for the tar.gz (the x86 link targets to rpm source files)
+-    url = "https://download3.ebz.epson.net/dsc/f/03/00/16/80/15/8bd63ccd14a1966e9c3658d374686c5bb104bb04/epson-inkjet-printer-escpr2-1.2.28-1.tar.gz";
+-    hash = "sha256-lv8Hgo7JzT4igY8ek7EXdyFO34l735dpMC+gWkO5rvY=";
++    url = "https://download3.ebz.epson.net/dsc/f/03/00/17/17/88/53f956e8d0a0dfc9cb7d0c35907183deb028a8b7/epson-inkjet-printer-escpr2-1.2.34-1.tar.gz";
++    hash = "sha256-7EpK/EI9MHTX2z+JtMB2Urt/e893cwNX5DAGSbjDyj4=";
+   };
+ 
+   buildInputs = [ cups ];
+@@ -27,8 +27,8 @@ stdenv.mkDerivation {
+     # Fixes "implicit declaration of function" errors
+     # source of patch: https://aur.archlinux.org/packages/epson-inkjet-printer-escpr2
+     (fetchurl {
+-      url = "https://aur.archlinux.org/cgit/aur.git/plain/bug_x86_64.patch?h=epson-inkjet-printer-escpr2&id=575d1b959063044f233cca099caceec8e6d5c02f";
+-      sha256 = "sha256-G6/3oj25FUT+xv9aJ7qP5PBZWLfy+V8MCHUYucDhtzM=";
++      url = "https://aur.archlinux.org/cgit/aur.git/plain/bug_x86_64.patch?h=epson-inkjet-printer-escpr2&id=8fbca325d6d39fa3ffe001f90a432380bdeacc2f";
++      sha256 = "sha256-V8ejK33qyHPX4x8EOgR+XWW44KR8DQwHx2w+O71gQwo=";
+     })
+   ];
+ 

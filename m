@@ -1,20 +1,46 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Sizhe Zhao" <prc.zhao@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.05] dqlite: refactor
-Date: Sun, 15 Jun 2025 13:51:17 +0000
-Message-ID: <416979@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] dqlite: use finalAttrs
+Date: Sun, 15 Jun 2025 13:51:18 +0000
+Message-ID: <416979.patch.46a38af8a7e8@nixpkgs.nixlore.dev>
+In-Reply-To: <416979@nixpkgs.nixlore.dev>
+References: <416979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416979
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416979/commits/46a38af8a7e8ce5c7f2dcc25018aa879301d98d3
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #414919.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit aec172c0dffbffdd741aee0fe64f0aa87b7cf7ef)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/416979
-base-commit: 541bca7056defd8be231e194863291aa53f74e8b
+ pkgs/by-name/dq/dqlite/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/dq/dqlite/package.nix b/pkgs/by-name/dq/dqlite/package.nix
+index 0405502e9ac1..7c8a9226671e 100644
+--- a/pkgs/by-name/dq/dqlite/package.nix
++++ b/pkgs/by-name/dq/dqlite/package.nix
+@@ -11,14 +11,14 @@
+   lxd-lts,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "dqlite";
+   version = "1.18.1";
+ 
+   src = fetchFromGitHub {
+     owner = "canonical";
+     repo = "dqlite";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-7ou077ozbpH21PcvEEcprr4UYJ/X398Ph9dh5C3YyBQ=";
+   };
+ 
+@@ -57,4 +57,4 @@ stdenv.mkDerivation rec {
+     maintainers = [ ];
+     platforms = platforms.linux;
+   };
+-}
++})

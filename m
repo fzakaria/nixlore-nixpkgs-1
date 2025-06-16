@@ -1,15 +1,34 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/32] Nixos render docs split pages
-Date: Mon, 16 Jun 2025 13:35:38 +0000
-Message-ID: <409083.c2976690610@nixpkgs.nixlore.dev>
-In-Reply-To: <409083@nixpkgs.nixlore.dev>
-References: <409083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osmscout-server: 3.1.0 -> 3.1.5
+Date: Mon, 16 Jun 2025 15:47:21 +0000
+Message-ID: <409176.c2977152029@nixpkgs.nixlore.dev>
+In-Reply-To: <409176@nixpkgs.nixlore.dev>
+References: <409176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409083#issuecomment-2976690610
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409176#issuecomment-2977152029
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Hsjobeki agreed, the trick here would be to allow gradually migrating to an explicit TOC (splitting implicitly by chapter or section if not otherwise specified). @adfaure apart from implementation details the main gap is to keep rendering a single page by default, and add redirects in the split-page rendering in a way that doesn't break anyone's bookmarks. Once we finally swap the entry point to the split page rendering, with JS enabled people should still find the content they expect.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 409176`
+Commit: `9e5d98ae0649cfc08f58659ff7d6ea3f76c9d8dd`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- osmscout-server
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- osmscout-server

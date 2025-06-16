@@ -1,27 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] usbguard-notifier: 0.1.0 -> 0.1.1
-Date: Mon, 16 Jun 2025 22:27:37 +0000
-Message-ID: <417086.rc2150999320@nixpkgs.nixlore.dev>
-In-Reply-To: <417086.rc2150901736@nixpkgs.nixlore.dev>
-References: <417086@nixpkgs.nixlore.dev> <417086.rc2150901736@nixpkgs.nixlore.dev>
+Date: Mon, 16 Jun 2025 22:27:50 +0000
+Message-ID: <417086.r2933670226@nixpkgs.nixlore.dev>
+In-Reply-To: <417086@nixpkgs.nixlore.dev>
+References: <417086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417086#discussion_r2150999320
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417086#pullrequestreview-2933670226
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/us/usbguard-notifier/package.nix b/pkgs/by-name/us/usbguard-notifier/package.nix
-> @@ -13,32 +12,29 @@
-> [...]
-> -      hash = "sha256-2q/qD6yEQUPxA/UutGIZKFJ3hHJ8ZlGMZI1wJyMRbmo=";
-> -    })
-> -  ];
-> +  postPatch = ''
-> +    substituteInPlace configure.ac \
-> +      --replace-fail 'AC_MSG_FAILURE([Cannot detect the systemd system unit dir])' \
-> +        'systemd_unit_dir="$out/lib/systemd/user"'
-> +  '';
+Approved.
 
-LLM is right this time!
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

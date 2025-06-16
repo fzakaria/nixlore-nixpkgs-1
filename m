@@ -1,20 +1,19 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "appleboblin" <appleboblin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/kanidm: make db_path option writeable
-Date: Mon, 16 Jun 2025 06:10:19 +0000
-Message-ID: <407768.c2975223824@nixpkgs.nixlore.dev>
-In-Reply-To: <407768@nixpkgs.nixlore.dev>
-References: <407768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.backtesting: 0.6.3 -> 0.6.4
+Date: Mon, 16 Jun 2025 07:20:31 +0000
+Message-ID: <407930.r2930903944@nixpkgs.nixlore.dev>
+In-Reply-To: <407930@nixpkgs.nixlore.dev>
+References: <407930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407768#issuecomment-2975223824
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407930#pullrequestreview-2930903944
+X-GitHub-Login: appleboblin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->     * I thought more about using `BindPaths` as mentioned above, setting the option in the toml file to `/var/lib/kanidm/kanidm.db` unconditionally, so that `BindPaths` could mount the user specified directory on top - but realized that in doing so, the config file in `/etc/` would not point to the correct location when the unit is stopped - this matters because `kanidmd domain upgrade-check` is run outside of the systemd unit, and accesses the database using the path in the config file
-> 
-> 
-> Let me know what your thoughts are!
+Approved.
 
-What about system-wide bind mounts? (`fileSystems."/path" = { device = "/persist/path"; options = [ "bind" ]; };`) They should also work for not-running-from-systemd situations.
+Looks good to me
+
+Reviewed-by: appleboblin <appleboblin@users.noreply.github.com>

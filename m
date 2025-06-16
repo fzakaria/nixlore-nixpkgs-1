@@ -1,19 +1,17 @@
-From: "fisuri" <fisuri@users.noreply.github.com>
+From: "de11n" <de11n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rpi-imager: module "adwaita-dark" is not installed
-Date: Mon, 16 Jun 2025 15:47:02 +0000
-Message-ID: <416914.c2977150686@nixpkgs.nixlore.dev>
-In-Reply-To: <416914@nixpkgs.nixlore.dev>
-References: <416914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-fastly-exporter: 9.2.0 -> 9.4.0
+Date: Mon, 16 Jun 2025 16:20:43 +0000
+Message-ID: <416904.r2932762113@nixpkgs.nixlore.dev>
+In-Reply-To: <416904@nixpkgs.nixlore.dev>
+References: <416904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/416914#issuecomment-2977150686
-X-GitHub-Login: fisuri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416904#pullrequestreview-2932762113
+X-GitHub-Login: de11n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-yep, it works
+Approved.
 
-![Image](https://github.com/user-attachments/assets/be18f0de-0e41-47c5-8461-fbd1e33cf1b6)
-
-UPD: rpi-imager in master, it works too
+Reviewed-by: de11n <de11n@users.noreply.github.com>

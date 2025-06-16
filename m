@@ -1,74 +1,27 @@
-From: "Guillaume Girol" <symphorien+git@xlumurb.eu>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rofi-rbw: 1.4.2 -> 1.5.1
-Date: Mon, 16 Jun 2025 21:15:10 +0000
-Message-ID: <417355.patch.5bd5b31aa635@nixpkgs.nixlore.dev>
-In-Reply-To: <417355@nixpkgs.nixlore.dev>
-References: <417355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] usbguard-notifier: 0.1.0 -> 0.1.1
+Date: Mon, 16 Jun 2025 21:15:14 +0000
+Message-ID: <417086.rc2150901736@nixpkgs.nixlore.dev>
+In-Reply-To: <417086.patch.b49208bf55e4@nixpkgs.nixlore.dev>
+References: <417086@nixpkgs.nixlore.dev> <417086.patch.b49208bf55e4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417355/commits/5bd5b31aa635572c232ff658074b4bb2167f3625
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417086#discussion_r2150901736
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog:
+> diff --git a/pkgs/by-name/us/usbguard-notifier/package.nix b/pkgs/by-name/us/usbguard-notifier/package.nix
+> @@ -13,32 +12,29 @@
+> [...]
+> -      hash = "sha256-2q/qD6yEQUPxA/UutGIZKFJ3hHJ8ZlGMZI1wJyMRbmo=";
+> -    })
+> -  ];
+> +  postPatch = ''
+> +    substituteInPlace configure.ac \
+> +      --replace-fail 'AC_MSG_FAILURE([Cannot detect the systemd system unit dir])' \
+> +        'systemd_unit_dir="$out/lib/systemd/user"'
+> +  '';
 
-https://github.com/fdw/rofi-rbw/releases
-
-1.5.1: Fix release process Latest
-
-Unfortunately, the new automatic build process with uv was broken, resulting in useless wheel files.
-
-1.5.0: It's time
-Changed
-
-    Fields are shown in plain text or hidden based on their type. (#17)
-    Stopped support for Python 3.8.
-
-Added
-
-    Show a notification after copying TOTP. (#101)
-    Support for fuzzel. (#109)
-    Support cards.
----
- pkgs/applications/misc/rofi-rbw/default.nix | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/applications/misc/rofi-rbw/default.nix b/pkgs/applications/misc/rofi-rbw/default.nix
-index 4e69d743cd05..f9504220ef5a 100644
---- a/pkgs/applications/misc/rofi-rbw/default.nix
-+++ b/pkgs/applications/misc/rofi-rbw/default.nix
-@@ -3,8 +3,7 @@
-   buildPythonApplication,
-   fetchFromGitHub,
-   configargparse,
--  setuptools,
--  poetry-core,
-+  hatchling,
-   rbw,
- 
-   waylandSupport ? false,
-@@ -18,19 +17,18 @@
- 
- buildPythonApplication rec {
-   pname = "rofi-rbw";
--  version = "1.4.2";
-+  version = "1.5.1";
-   format = "pyproject";
- 
-   src = fetchFromGitHub {
-     owner = "fdw";
-     repo = "rofi-rbw";
-     tag = version;
--    hash = "sha256-wUb89GkNB2lEfb42hMvcxpbjc1O+wx8AkFjq7aJwAko=";
-+    hash = "sha256-Qdbz3UjWMCuJUzR6UMt/apt+OjMAr2U7uMtv9wxEZKE=";
-   };
- 
-   nativeBuildInputs = [
--    setuptools
--    poetry-core
-+    hatchling
-   ];
- 
-   buildInputs =
+Does setting `systemd_unit_dir=...` in `configureFlags` work?

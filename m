@@ -1,40 +1,24 @@
-From: "aleksana" <me@aleksana.moe>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] doc/installShellFiles: describe fifo more accurately
-Date: Mon, 16 Jun 2025 12:18:04 +0000
-Message-ID: <417230.patch.b0c8f2be7d92@nixpkgs.nixlore.dev>
-In-Reply-To: <417230@nixpkgs.nixlore.dev>
-References: <417230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker: use new completions
+Date: Mon, 16 Jun 2025 12:20:56 +0000
+Message-ID: <417218.rc2149881091@nixpkgs.nixlore.dev>
+In-Reply-To: <417218.rc2149819590@nixpkgs.nixlore.dev>
+References: <417218@nixpkgs.nixlore.dev> <417218.rc2149819590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417230/commits/b0c8f2be7d92d1c93b05d0f3307295ca5ea80cc7
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417218#discussion_r2149881091
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/hooks/installShellFiles.section.md | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/virtualization/docker/default.nix b/pkgs/applications/virtualization/docker/default.nix
+> @@ -330,11 +332,16 @@ rec {
+>              ln -s ${moby}/etc/systemd/system/docker.service $out/etc/systemd/system/docker.service
+>              ln -s ${moby}/etc/systemd/system/docker.socket $out/etc/systemd/system/docker.socket
+>            ''
+> +          # Required to avoid breaking cross builds
+> +          + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+> +            # completion (cli), using named fd
 
-diff --git a/doc/hooks/installShellFiles.section.md b/doc/hooks/installShellFiles.section.md
-index edaea5895a3b..223c47f2e684 100644
---- a/doc/hooks/installShellFiles.section.md
-+++ b/doc/hooks/installShellFiles.section.md
-@@ -84,7 +84,7 @@ zsh).
- }
- ```
- 
--The path may also be a fifo or named fd (such as produced by `<(cmd)`), in which
-+The path may also be the result of process substitution (e.g. `<(cmd)`), in which
- case the shell and name must be provided (see below).
- 
- If the destination shell completion file is not actually present or consists of
-@@ -100,7 +100,7 @@ failure. To prevent this, guard the completion generation commands.
- {
-   nativeBuildInputs = [ installShellFiles ];
-   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
--    # using named fd
-+    # using process substitution
-     installShellCompletion --cmd foobar \
-       --bash <($out/bin/foobar --bash-completion) \
-       --fish <($out/bin/foobar --fish-completion) \
+Fixed in https://github.com/NixOS/nixpkgs/commit/40d5a353e8bcfb3c8d52a8379ad4c88a8c7bc045 by removing that part of the comment.

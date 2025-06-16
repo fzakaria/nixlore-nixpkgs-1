@@ -1,13 +1,13 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "angelodlfrtr" <angelodlfrtr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] swagger-typescript-api: init at 13.2.2
-Date: Mon, 16 Jun 2025 11:43:36 +0000
-Message-ID: <362472.rc2149744925@nixpkgs.nixlore.dev>
-In-Reply-To: <362472.patch.8fc6b9d57215@nixpkgs.nixlore.dev>
-References: <362472@nixpkgs.nixlore.dev> <362472.patch.8fc6b9d57215@nixpkgs.nixlore.dev>
+Date: Mon, 16 Jun 2025 15:28:16 +0000
+Message-ID: <362472.rc2150296277@nixpkgs.nixlore.dev>
+In-Reply-To: <362472.rc2149744925@nixpkgs.nixlore.dev>
+References: <362472@nixpkgs.nixlore.dev> <362472.rc2149744925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362472#discussion_r2149744925
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362472#discussion_r2150296277
+X-GitHub-Login: angelodlfrtr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    # Use yarn/lockfile v1 for usage with mkYarnPackage and fetchYarnDeps.
 > +    patches = [ ./yarnv1.patch ];
 
-Have you tried the new yarn-berry fetcher? https://nixos.org/manual/nixpkgs/unstable/#javascript-yarn-v3-v4
+Updated in the last commit! I didn't know about it, thanks.

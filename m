@@ -1,27 +1,27 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "mhanberg" <mhanberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nipap: init at v0.32.7
-Date: Mon, 16 Jun 2025 01:40:28 +0000
-Message-ID: <417076.rc2148914681@nixpkgs.nixlore.dev>
-In-Reply-To: <417076.rc2148906919@nixpkgs.nixlore.dev>
-References: <417076@nixpkgs.nixlore.dev> <417076.rc2148906919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radarr: 5.25.0.10024 -> 5.26.2.10099
+Date: Mon, 16 Jun 2025 01:42:53 +0000
+Message-ID: <417113.c2974873998@nixpkgs.nixlore.dev>
+In-Reply-To: <417113@nixpkgs.nixlore.dev>
+References: <417113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417076#discussion_r2148914681
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417113#issuecomment-2974873998
+X-GitHub-Login: mhanberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nipap-www/package.nix b/pkgs/by-name/ni/nipap-www/package.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +  postPatch = ''
-> +    # Load Flask config additionally from FLASK_ environment variables.
-> +    # This makes providing secrets easier.
-> +    sed -i nipapwww/__init__.py \
-> +      -e '/^\s*app =/a\    app.config.from_prefixed_env()'
-> +  '';
-> +
-> +  pythonRelaxDeps = true; # deps are tightly specified
+## `nixpkgs-review` result
 
-TIL. Thanks.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 417113`
+Commit: `21f02f5d57a0d736fe3d81817f0ad5cbdc3d0719`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- radarr

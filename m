@@ -1,38 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pfetch: 1.9.0 -> 1.9.1
-Date: Mon, 16 Jun 2025 02:28:54 +0000
-Message-ID: <417120.patch.78a023058c34@nixpkgs.nixlore.dev>
-In-Reply-To: <417120@nixpkgs.nixlore.dev>
-References: <417120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.django-mcp-server: init at 0.5.4
+Date: Mon, 16 Jun 2025 02:28:55 +0000
+Message-ID: <417101.rc2148943686@nixpkgs.nixlore.dev>
+In-Reply-To: <417101.patch.a81ebaf39e1b@nixpkgs.nixlore.dev>
+References: <417101@nixpkgs.nixlore.dev> <417101.patch.a81ebaf39e1b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417120/commits/78a023058c3489904c6f570d0fd512b316d7cb2d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417101#discussion_r2148943686
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pf/pfetch/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/django-mcp-server/default.nix b/pkgs/development/python-modules/django-mcp-server/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +  version = "unstable-2025-06-16";
+> +  format = "pyproject";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "omarbenhamid";
+> +    repo = "django-mcp-server";
+> +    rev = "6be13da2434ba0e5a414d692b999e88122b37e0d";
+> +    sha256 = "sha256-MaJq+NCfYuNyvDhz5oZ3po5+XkJeE1qSOwcaqJfJl+o=";
 
-diff --git a/pkgs/by-name/pf/pfetch/package.nix b/pkgs/by-name/pf/pfetch/package.nix
-index 1a559db35571..78e373fa4bc2 100644
---- a/pkgs/by-name/pf/pfetch/package.nix
-+++ b/pkgs/by-name/pf/pfetch/package.nix
-@@ -8,13 +8,13 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "pfetch";
--  version = "1.9.0";
-+  version = "1.9.1";
- 
-   src = fetchFromGitHub {
-     owner = "Un1q32";
-     repo = "pfetch";
-     tag = version;
--    hash = "sha256-DWntcAowiia4gEiYcZCJ6+uDGQ5h2eh/XwSSW+ThPKY=";
-+    hash = "sha256-a2ay+Ag9vYwGGENRPCcFLCmtyOCyHhF6/P7NAn/CzSI=";
-   };
- 
-   dontBuild = true;
+```suggestion
+    hash = "sha256-MaJq+NCfYuNyvDhz5oZ3po5+XkJeE1qSOwcaqJfJl+o=";
+```

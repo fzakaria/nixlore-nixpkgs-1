@@ -1,35 +1,27 @@
-From: "soyouzpanda" <soyouzpanda@soyouzpanda.fr>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jetbrains: fix plugins.addPlugins
-Date: Mon, 16 Jun 2025 09:52:58 +0000
-Message-ID: <417186.patch.74e398442f2b@nixpkgs.nixlore.dev>
-In-Reply-To: <417186@nixpkgs.nixlore.dev>
-References: <417186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pytestCheckHook: reference to installed site packgaes by default
+Date: Mon, 16 Jun 2025 09:53:45 +0000
+Message-ID: <417079.c2975878918@nixpkgs.nixlore.dev>
+In-Reply-To: <417079@nixpkgs.nixlore.dev>
+References: <417079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417186/commits/74e398442f2b3c3b3af6c9483b1afc584cc6e19a
-X-GitHub-Login: soyouzpanda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417079#issuecomment-2975878918
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/jetbrains/plugins/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> Could someone help test `python3Packages.dtw-python` after this change?
 
-diff --git a/pkgs/applications/editors/jetbrains/plugins/default.nix b/pkgs/applications/editors/jetbrains/plugins/default.nix
-index 6a369768fd1d..86efec069f95 100644
---- a/pkgs/applications/editors/jetbrains/plugins/default.nix
-+++ b/pkgs/applications/editors/jetbrains/plugins/default.nix
-@@ -134,9 +134,9 @@ in
-               fi
-             done
- 
--            for exe in $out/bin/${meta.mainProgram}*; do
--              if [[ -x "$exe" ]]; then
--                substituteInPlace $(realpath "$exe") --replace-warn '${ide.outPath}' $out
-+            for exe in $out/${rootDir}/bin/*; do
-+              if [ -x "$exe" ] && ( file "$exe" | grep -q 'text' ); then
-+                substituteInPlace "$exe" --replace-quiet '${ide}' $out
-               fi
-             done
-           )
+I mean,
+
+```sh
+nix build --impure --no-link --print-out-paths -L --expr '(builtins.getFlake "github:NixOS/nixpkgs/refs/pull/417079/head").legacyPackages.${builtins.currentSystem}.python3Packages.dtw-python.overridePythonAttrs (_: { preCheck = ""; })'
+```
+
+versus
+
+```sh
+nix build --impure --no-link --print-out-paths -L --expr '(builtins.getFlake "github:NixOS/nixpkgs").legacyPackages.${builtins.currentSystem}.python3Packages.dtw-python.overridePythonAttrs (_: { preCheck = ""; })'
+```

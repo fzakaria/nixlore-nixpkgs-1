@@ -1,38 +1,27 @@
-From: "Peter Waller" <p@pwaller.net>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] llvmPackages.libunwind: condition doFakeLibgcc on !stdenv.hostPlatform.isStatic
-Date: Mon, 16 Jun 2025 20:52:08 +0000
-Message-ID: <417354.patch.8f10f4f46933@nixpkgs.nixlore.dev>
-In-Reply-To: <417354@nixpkgs.nixlore.dev>
-References: <417354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cdncheck: 1.1.22 -> 1.1.23
+Date: Mon, 16 Jun 2025 20:53:00 +0000
+Message-ID: <417325.c2978101925@nixpkgs.nixlore.dev>
+In-Reply-To: <417325@nixpkgs.nixlore.dev>
+References: <417325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417354/commits/8f10f4f46933b60711e16ef2fd9bf7e33f69dae7
-X-GitHub-Login: pwaller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417325#issuecomment-2978101925
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since #380683, broken symlinks prevent the package from building on
-pkgsStatic.pkgsLLVM.
+## `nixpkgs-review` result
 
-So far as I know, isStatic builds don't have shared objects, so don't
-emit these broken symlinks for them.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Signed-off-by: Peter Waller <p@pwaller.net>
+Command: `nixpkgs-review pr 417325`
+Commit: `348d33d018c66269538e0d671908a5e824ea8dae`
+
 ---
- pkgs/development/compilers/llvm/common/libunwind/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/compilers/llvm/common/libunwind/default.nix b/pkgs/development/compilers/llvm/common/libunwind/default.nix
-index 25520428bacb..b30b7947c502 100644
---- a/pkgs/development/compilers/llvm/common/libunwind/default.nix
-+++ b/pkgs/development/compilers/llvm/common/libunwind/default.nix
-@@ -12,7 +12,7 @@
-   python3,
-   libcxx,
-   enableShared ? !stdenv.hostPlatform.isStatic,
--  doFakeLibgcc ? stdenv.hostPlatform.useLLVM,
-+  doFakeLibgcc ? stdenv.hostPlatform.useLLVM && !stdenv.hostPlatform.isStatic,
-   devExtraCmakeFlags ? [ ],
-   getVersionFile,
- }:
+  :white_check_mark: 1 package built:
+
+- cdncheck

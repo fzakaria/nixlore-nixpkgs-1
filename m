@@ -1,17 +1,15 @@
-From: "yzx9" <yzx9@users.noreply.github.com>
+From: "nyanloutre" <nyanloutre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] s-search: 0.7.2 -> 0.7.3
-Date: Mon, 16 Jun 2025 08:41:43 +0000
-Message-ID: <417165.c2975615153@nixpkgs.nixlore.dev>
-In-Reply-To: <417165@nixpkgs.nixlore.dev>
-References: <417165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radarr: 5.25.0.10024 -> 5.26.2.10099
+Date: Mon, 16 Jun 2025 08:56:55 +0000
+Message-ID: <417113.c2975666725@nixpkgs.nixlore.dev>
+In-Reply-To: <417113@nixpkgs.nixlore.dev>
+References: <417113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417165#issuecomment-2975615153
-X-GitHub-Login: yzx9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417113#issuecomment-2975666725
+X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Easy version bump which only contains 1 commit: 
-
-https://github.com/zquestz/s/compare/v0.7.2...v0.7.3
+Hello, I will include the update in  #384974 that should be merged soon

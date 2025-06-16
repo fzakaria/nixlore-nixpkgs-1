@@ -1,54 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] snapcraft: 8.9.2 -> 8.9.4
-Date: Mon, 16 Jun 2025 15:22:22 +0000
-Message-ID: <416454.c2977074047@nixpkgs.nixlore.dev>
+Date: Mon, 16 Jun 2025 15:24:01 +0000
+Message-ID: <416454.c2977079093@nixpkgs.nixlore.dev>
 In-Reply-To: <416454@nixpkgs.nixlore.dev>
 References: <416454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416454#issuecomment-2977074047
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416454#issuecomment-2977079093
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@drupol could you perhaps give this another look before I press the big green button?
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 416454`
-Commit: `752deb82fd0bf408ff624b1642c541fe3b3022ea`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- charmcraft
-- charmcraft.dist
-- snapcraft
-- snapcraft.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 14 packages built:
-
-- charmcraft
-- charmcraft.dist
-- python312Packages.craft-application
-- python312Packages.craft-application.dist
-- python312Packages.craft-parts
-- python312Packages.craft-parts.dist
-- python313Packages.craft-application
-- python313Packages.craft-application.dist
-- python313Packages.craft-parts
-- python313Packages.craft-parts.dist
-- rockcraft
-- rockcraft.dist
-- snapcraft
-- snapcraft.dist
-
----
-
-Yes :)
+@wolfgangwalther thanks so much for the help with the aarch64 builder! :)

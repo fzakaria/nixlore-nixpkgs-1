@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] kdePackages: Frameworks 6.14 -> 6.15
-Date: Mon, 16 Jun 2025 11:09:00 +0000
-Message-ID: <416534.closed.1750072140@nixpkgs.nixlore.dev>
-In-Reply-To: <416534@nixpkgs.nixlore.dev>
-References: <416534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kcc: 7.3.3 -> 7.4.1
+Date: Mon, 16 Jun 2025 11:12:38 +0000
+Message-ID: <416393.merged.1750072358@nixpkgs.nixlore.dev>
+In-Reply-To: <416393@nixpkgs.nixlore.dev>
+References: <416393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416534
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416393
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 17aae6d2f7f6ea6e843027ae1ba9e43c4561a1d1.

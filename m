@@ -1,27 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "yannham" <yannham@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spicedb: 1.44.0 -> 1.44.3
-Date: Mon, 16 Jun 2025 15:20:10 +0000
-Message-ID: <417088.c2977067341@nixpkgs.nixlore.dev>
-In-Reply-To: <417088@nixpkgs.nixlore.dev>
-References: <417088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nickel: 1.11.0 -> 1.12.0 (plus small tweaks)
+Date: Mon, 16 Jun 2025 15:20:11 +0000
+Message-ID: <417245.rc2150280189@nixpkgs.nixlore.dev>
+In-Reply-To: <417245.rc2150040058@nixpkgs.nixlore.dev>
+References: <417245@nixpkgs.nixlore.dev> <417245.rc2150040058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417088#issuecomment-2977067341
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417245#discussion_r2150280189
+X-GitHub-Login: yannham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ni/nickel/package.nix b/pkgs/by-name/ni/nickel/package.nix
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 417088`
-Commit: `232f4cd18de51765ea4044115c6bac38656c945f`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- spicedb
+Yes, sorry, the diff was so small that I was tempted to only make one commit, but that's not very good practice. Fixed in latest force push.

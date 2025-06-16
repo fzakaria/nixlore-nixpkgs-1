@@ -1,13 +1,13 @@
-From: "apgrucza" <apgrucza@users.noreply.github.com>
+From: "commiterate" <commiterate@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] sonar-scanner-cli-minimal: init at 7.1.0.4889
-Date: Mon, 16 Jun 2025 02:11:10 +0000
-Message-ID: <409394.rc2148932911@nixpkgs.nixlore.dev>
+Date: Mon, 16 Jun 2025 04:21:06 +0000
+Message-ID: <409394.rc2149015410@nixpkgs.nixlore.dev>
 In-Reply-To: <409394.rc2115070916@nixpkgs.nixlore.dev>
 References: <409394@nixpkgs.nixlore.dev> <409394.rc2115070916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409394#discussion_r2148932911
-X-GitHub-Login: apgrucza
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409394#discussion_r2149015410
+X-GitHub-Login: commiterate
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  sonar-scanner-cli-minimal = (
 
-@commiterate Do you have permission to merge this?
+I don't have merge permissions unfortunately. You might want to post this into a review request Discourse thread or Matrix channel.

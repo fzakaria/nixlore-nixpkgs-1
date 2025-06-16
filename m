@@ -1,15 +1,27 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "ungeskriptet" <ungeskriptet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] steel: fix update script
-Date: Mon, 16 Jun 2025 13:10:51 +0000
-Message-ID: <416942.merged.1750079451@nixpkgs.nixlore.dev>
-In-Reply-To: <416942@nixpkgs.nixlore.dev>
-References: <416942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] samfirm-js: init at 0.3.0-unstable-2023-12-27
+Date: Mon, 16 Jun 2025 13:13:58 +0000
+Message-ID: <416737.rc2149982070@nixpkgs.nixlore.dev>
+In-Reply-To: <416737.rc2149799146@nixpkgs.nixlore.dev>
+References: <416737@nixpkgs.nixlore.dev> <416737.rc2149799146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416942
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416737#discussion_r2149982070
+X-GitHub-Login: ungeskriptet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0c017a5715ffd31565861b1b4130f0d695178d64.
+> diff --git a/pkgs/by-name/sa/samfirm-js/package.nix b/pkgs/by-name/sa/samfirm-js/package.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +  lib,
+> +  buildNpmPackage,
+> +  fetchFromGitHub,
+> +}:
+> +
+> +buildNpmPackage rec {
+> +  pname = "samfirm-js";
+> +  version = "0.3.0+git5e2537c";
+
+Hold on, forgot to update the commit message

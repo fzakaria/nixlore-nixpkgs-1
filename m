@@ -1,16 +1,22 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "apgrucza" <apgrucza@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beetsPackages.audible: 1.0.1 -> 1.0.2
-Date: Sun, 15 Jun 2025 21:31:53 +0000
-Message-ID: <409272.c2974702423@nixpkgs.nixlore.dev>
-In-Reply-To: <409272@nixpkgs.nixlore.dev>
-References: <409272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] sonar-scanner-cli-minimal: init at 7.1.0.4889
+Date: Mon, 16 Jun 2025 02:11:10 +0000
+Message-ID: <409394.rc2148932911@nixpkgs.nixlore.dev>
+In-Reply-To: <409394.rc2115070916@nixpkgs.nixlore.dev>
+References: <409394@nixpkgs.nixlore.dev> <409394.rc2115070916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409272#issuecomment-2974702423
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409394#discussion_r2148932911
+X-GitHub-Login: apgrucza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #417065
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -1164,6 +1164,24 @@ with pkgs;
+>      jdk = jdk8;
+>    };
+>  
+> +  sonar-scanner-cli-minimal = (
+
+@commiterate Do you have permission to merge this?

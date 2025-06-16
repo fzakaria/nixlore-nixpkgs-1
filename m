@@ -1,22 +1,23 @@
-From: "commiterate" <commiterate@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] sonar-scanner-cli-minimal: init at 7.1.0.4889
-Date: Mon, 16 Jun 2025 04:21:06 +0000
-Message-ID: <409394.rc2149015410@nixpkgs.nixlore.dev>
-In-Reply-To: <409394.rc2115070916@nixpkgs.nixlore.dev>
-References: <409394@nixpkgs.nixlore.dev> <409394.rc2115070916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/32] Nixos render docs split pages
+Date: Mon, 16 Jun 2025 12:54:50 +0000
+Message-ID: <409083.rc2149943972@nixpkgs.nixlore.dev>
+In-Reply-To: <409083.patch.3e166129fc7a@nixpkgs.nixlore.dev>
+References: <409083@nixpkgs.nixlore.dev> <409083.patch.3e166129fc7a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409394#discussion_r2149015410
-X-GitHub-Login: commiterate
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409083#discussion_r2149943972
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -1164,6 +1164,24 @@ with pkgs;
->      jdk = jdk8;
->    };
+> diff --git a/pkgs/by-name/ni/nixos-render-docs/src/nixos_render_docs/manual.py b/pkgs/by-name/ni/nixos-render-docs/src/nixos_render_docs/manual.py
+> @@ -681,7 +740,8 @@ def _postprocess(self, infile: Path, outfile: Path, tokens: Sequence[Token]) ->
+>                      drop_target=True
+>                  )
 >  
-> +  sonar-scanner-cli-minimal = (
+> -        TocEntry.collect_and_link(self._xref_targets, tokens)
+> +        res = TocEntry.collect_and_link(self._xref_targets, tokens)
 
-I don't have merge permissions unfortunately. You might want to post this into a review request Discourse thread or Matrix channel.
+That `res` seems to be unused

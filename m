@@ -1,44 +1,20 @@
-From: "SchweGELBin" <abramjannikmichael06@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] meowlnir: 0.5.0 -> 0.6.0
-Date: Mon, 16 Jun 2025 19:25:46 +0000
-Message-ID: <417316.patch.a4b63f46ac7b@nixpkgs.nixlore.dev>
-In-Reply-To: <417316@nixpkgs.nixlore.dev>
-References: <417316@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [Backport release-25.05] erlang_26: 26.2.5.12 -> 26.2.5.13, erlang_27: 27.3.4 -> 27.3.4.1, erlang_28: 28.0 -> 28.0.1
+Date: Mon, 16 Jun 2025 19:26:25 +0000
+Message-ID: <417317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417316/commits/a4b63f46ac7b28924b9c65d76a7c80692e5d4cbc
-X-GitHub-Login: SchweGELBin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417317
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/me/meowlnir/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #417248.
 
-diff --git a/pkgs/by-name/me/meowlnir/package.nix b/pkgs/by-name/me/meowlnir/package.nix
-index 6c9fda7e91ba..14b662d2dc2a 100644
---- a/pkgs/by-name/me/meowlnir/package.nix
-+++ b/pkgs/by-name/me/meowlnir/package.nix
-@@ -9,18 +9,18 @@
- 
- buildGoModule rec {
-   pname = "meowlnir";
--  version = "0.5.0";
-+  version = "0.6.0";
- 
-   src = fetchFromGitHub {
-     owner = "maunium";
-     repo = "meowlnir";
-     tag = "v${version}";
--    hash = "sha256-1YuSXKRiMUCRbxGIDOQKGKK7CxM3VD0LLEeULQJ/zRo=";
-+    hash = "sha256-TKt6uwj3RdhSEjGnWmYybJFaQ82qf3tXY4PPUAm6juQ=";
-   };
- 
-   buildInputs = [ olm ];
- 
--  vendorHash = "sha256-g0be4ftBRV6Ver1kULfhnVBAF+iL3+/4e25sozpJ7+s=";
-+  vendorHash = "sha256-rFk4QUAI/Brclt/X/T7O0T6v2dTxpqbNLtoi0twYliw=";
- 
-   doCheck = true;
-   doInstallCheck = true;
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/417317
+base-commit: 57450880373907011f47a9f0835396fd329abb01

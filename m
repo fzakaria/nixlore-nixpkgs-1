@@ -1,54 +1,27 @@
-From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
+From: "a-kenji" <a-kenji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] docker_25: 25.0.8 -> 25.0.10
-Date: Mon, 16 Jun 2025 11:15:16 +0000
-Message-ID: <417213.patch.4f9de98eeb06@nixpkgs.nixlore.dev>
-In-Reply-To: <417213@nixpkgs.nixlore.dev>
-References: <417213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claude-code: 1.0.21 -> 1.0.24
+Date: Mon, 16 Jun 2025 11:15:47 +0000
+Message-ID: <417176.c2976143678@nixpkgs.nixlore.dev>
+In-Reply-To: <417176@nixpkgs.nixlore.dev>
+References: <417176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417213/commits/4f9de98eeb069b01b761da77fc24fa5248d017fe
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417176#issuecomment-2976143678
+X-GitHub-Login: a-kenji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/moby/moby/milestone/184
-https://github.com/moby/moby/milestone/196
+## `nixpkgs-review` result
 
-Upstream did not tag a new release for docker/cli, and there are no new
-commits in the 25.0 branch:
-https://github.com/docker/cli/compare/43987fca488a535d810c429f75743d8c7b63bf4f...25.0
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-https://github.com/moby/moby/compare/v25.0.8...v25.0.10
+Command: `nixpkgs-review pr 417176`
+Commit: `e53b1743e65c76e970612f51972b7ee87e380729`
+
 ---
- pkgs/applications/virtualization/docker/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/applications/virtualization/docker/default.nix b/pkgs/applications/virtualization/docker/default.nix
-index fd980618de81..f47ac2808be5 100644
---- a/pkgs/applications/virtualization/docker/default.nix
-+++ b/pkgs/applications/virtualization/docker/default.nix
-@@ -360,17 +360,17 @@ rec {
-   # Get revisions from
-   # https://github.com/moby/moby/tree/${version}/hack/dockerfile/install/*
-   docker_25 = callPackage dockerGen rec {
--    version = "25.0.8";
-+    version = "25.0.10";
-     # Upstream forgot to tag release
-     # https://github.com/docker/cli/issues/5789
-     cliRev = "43987fca488a535d810c429f75743d8c7b63bf4f";
-     cliHash = "sha256-OwufdfuUPbPtgqfPeiKrQVkOOacU2g4ommHb770gV40=";
-     mobyRev = "v${version}";
--    mobyHash = "sha256-n7GdjQEceqyC7E2sPXQWyxpRThtH35eM/J20yLa5NSs=";
--    runcRev = "v1.2.4";
--    runcHash = "sha256-LdYCMxdqDP7rKo6Ek/B1DE6QvUFrltbSJVggkVkXQZo=";
--    containerdRev = "v1.7.25";
--    containerdHash = "sha256-T0F5bwxSCqa4Czs/W01NaAlJJFvgrzkBC1y/r+muivA=";
-+    mobyHash = "sha256-57iXL+QYtbEz099yOTR4k/2Z7CT08OAkQ3kVJSmsa/U=";
-+    runcRev = "v1.2.5";
-+    runcHash = "sha256-J/QmOZxYnMPpzm87HhPTkYdt+fN+yeSUu2sv6aUeTY4=";
-+    containerdRev = "v1.7.27";
-+    containerdHash = "sha256-H94EHnfW2Z59KcHcbfJn+BipyZiNUvHe50G5EXbrIps=";
-     tiniRev = "v0.19.0";
-     tiniHash = "sha256-ZDKu/8yE5G0RYFJdhgmCdN3obJNyRWv6K/Gd17zc1sI=";
-   };
+  :white_check_mark: 1 package built:
+
+- claude-code

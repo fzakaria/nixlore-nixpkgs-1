@@ -1,15 +1,34 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mcp-grafana: init at 0.4.2
-Date: Mon, 16 Jun 2025 12:33:25 +0000
-Message-ID: <414556.merged.1750077205@nixpkgs.nixlore.dev>
-In-Reply-To: <414556@nixpkgs.nixlore.dev>
-References: <414556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mihomo-party: 1.7.4 -> 1.7.5
+Date: Mon, 16 Jun 2025 15:47:51 +0000
+Message-ID: <414906.c2977153836@nixpkgs.nixlore.dev>
+In-Reply-To: <414906@nixpkgs.nixlore.dev>
+References: <414906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414556
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414906#issuecomment-2977153836
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 01d7cd28174b45f7bafa89c3d8b04879bc392b53.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 414906`
+Commit: `26312ac83a569dedd9a3932b775f6f240c36f079`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mihomo-party
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mihomo-party

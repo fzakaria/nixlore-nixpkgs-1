@@ -1,30 +1,25 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] samfirm-js: init at 0.3.0-unstable-2023-12-27
-Date: Mon, 16 Jun 2025 11:57:55 +0000
-Message-ID: <416737.rc2149799146@nixpkgs.nixlore.dev>
-In-Reply-To: <416737.patch.e1d7968b15a0@nixpkgs.nixlore.dev>
-References: <416737@nixpkgs.nixlore.dev> <416737.patch.e1d7968b15a0@nixpkgs.nixlore.dev>
+Subject: Re: Workflow "Label PR" fails for old PRs ("Artifact has expired")
+Date: Mon, 16 Jun 2025 11:58:04 +0000
+Message-ID: <416719.c2976296780@nixpkgs.nixlore.dev>
+In-Reply-To: <416719@nixpkgs.nixlore.dev>
+References: <416719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416737#discussion_r2149799146
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/416719#issuecomment-2976296780
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sa/samfirm-js/package.nix b/pkgs/by-name/sa/samfirm-js/package.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +  lib,
-> +  buildNpmPackage,
-> +  fetchFromGitHub,
-> +}:
-> +
-> +buildNpmPackage rec {
-> +  pname = "samfirm-js";
-> +  version = "0.3.0+git5e2537c";
+> This map idea only really works if we don't take eval results into account for maintainer pings - but do so only based on changed files. However, this would cause bigger changes for package sets, see [#417010](https://github.com/NixOS/nixpkgs/issues/417010).
 
-Forgot to mention: for commits outside of tags the convention is to use `VERSION-unstable-YYYY-MM-DD`, where version is a tag or, if no tags or versioning whatsoever, 0
-```suggestion
-  version = "0.3.0-unstable-2023-12-27";
-```
+Agree that the eval results on the PR mostly don't matter for pings.
+
+For larger files, we do have a sneaky option we could use if we wanted: instead of only mapping files or directories to groups of people, map spans of those files also. So `polyclot` would map to this portion of `pkgs/development/lisp-modules/packages.nix`.
+
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/lisp-modules/packages.nix#L396-L413
+
+I'm following the lead of @lf-'s excellent tool [`nix-doc`](https://github.com/lf-/nix-doc) here, especially `nix-doc tags`.
+
+The point is that the diff is over a section of the file, so the natural data structure for the owners can encode that detail as well without complicating the process too much.

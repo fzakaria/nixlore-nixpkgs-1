@@ -1,27 +1,48 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "wrbbz" <wrbbz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos-rebuild-ng: fix switch inside a path symlinked to nix store
-Date: Mon, 16 Jun 2025 10:38:08 +0000
-Message-ID: <417191.c2976040110@nixpkgs.nixlore.dev>
-In-Reply-To: <417191@nixpkgs.nixlore.dev>
-References: <417191@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cloudflared: 2025.5.0 -> 2025.6.0
+Date: Mon, 16 Jun 2025 10:39:57 +0000
+Message-ID: <417204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417191#issuecomment-2976040110
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417204
+X-GitHub-Login: wrbbz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> * Running the commands in a temp dir or `/` seems prone to error due to needing to convert relative flake urls to absolute in every case where a flake url can somehow be related to the pwd. I doubt you'd get all the cases correct.
+https://github.com/cloudflare/cloudflared/compare/2025.5.0...2025.6.0
 
-I don't think it is that difficult to be honest. From what I understand it is just the `nix build` command that needs to be run inside a temporary directory, and this can be done easily in `subprocess.run` by setting `cwd` parameter.
+## Things done
 
-I gave it a try here: https://github.com/NixOS/nixpkgs/pull/417203.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
 
-> Validating that the path looks roughly like a nixos generation seems like a decent thing to do anyway, even if only to deal with cases where people exposed strange things under nixosConfigurations in their flake while flailing around trying to understand flakes or just poking things to see what happens. More effort than a simple reversion, though.
+---
 
-I want to avoid depending more in the NixOS implementation details to be honest.
+Add a :+1: [reaction] to [pull requests you find important].
 
-> Yet another alternative would be to fix the systemd-boot menu builder (and any others affected) to fail gracefully when given weird generations. Also more effort than a reversion... and also probably a good idea regardless.
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-This probably still needs to be done either way.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/417204
+base-commit: c1da900e73bb674160d0e538621a4f9ee392c072

@@ -1,41 +1,41 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] workflows/labels: fix syntax error
-Date: Mon, 16 Jun 2025 12:25:11 +0000
-Message-ID: <417233.patch.3ec7829b84ff@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] workflows/labels: fix first scheduled run
+Date: Mon, 16 Jun 2025 12:25:12 +0000
+Message-ID: <417233.patch.f8d1970c8e6d@nixpkgs.nixlore.dev>
 In-Reply-To: <417233@nixpkgs.nixlore.dev>
 References: <417233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417233/commits/3ec7829b84ff926f09aa4d201708b4d6f97ce107
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417233/commits/f8d1970c8e6d61b4ac6b203355a95b529eeeaddb
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2f3970c5d80b6320bd773163945037b7b4debb7c)
+This would fail, because no previous workflow can be found.
+
+(cherry picked from commit 4425979533e2c2264613454739a77c55063cbbf2)
 ---
- .github/workflows/labels.yml | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .github/workflows/labels.yml | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/.github/workflows/labels.yml b/.github/workflows/labels.yml
-index 2b487dc00407..1a3571ac0212 100644
+index 1a3571ac0212..6e025a8a36ce 100644
 --- a/.github/workflows/labels.yml
 +++ b/.github/workflows/labels.yml
-@@ -173,7 +173,7 @@ jobs:
-                   before.filter(name => !after.includes(name))
-                   .map(name => github.rest.issues.removeLabel({
-                     ...context.repo,
--                    issue_number: pull_request.number
-+                    issue_number: pull_request.number,
-                     name
-                   }))
-                 )
-@@ -183,7 +183,7 @@ jobs:
-                 if (added.length > 0) {
-                   await github.rest.issues.addLabels({
-                     ...context.repo,
--                    issue_number: pull_request.number
-+                    issue_number: pull_request.number,
-                     labels: added
-                   })
-                 }
+@@ -69,13 +69,14 @@ jobs:
+               // Normally a scheduled run, but could be workflow_dispatch, see above. Go back as far
+               // as the last successful run of this workflow to make sure we are not leaving anyone
+               // behind on GHA failures.
++              // Defaults to go back 1 hour on the first run.
+               return (await github.rest.actions.listWorkflowRuns({
+                 ...context.repo,
+                 workflow_id: 'labels.yml',
+                 event: 'schedule',
+                 status: 'success',
+                 exclude_pull_requests: true
+-              })).data.workflow_runs[0]?.created_at
++              })).data.workflow_runs[0]?.created_at ?? new Date().getTime() - 1 * 60 * 60 * 1000
+             })())
+             core.info('cutoff timestamp: ' + cutoff.toISOString())
+ 

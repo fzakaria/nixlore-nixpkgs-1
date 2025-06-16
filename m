@@ -1,17 +1,19 @@
-From: "petrzjunior" <petrzjunior@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mermaid-cli: 11.4.2 -> 11.4.3
-Date: Mon, 16 Jun 2025 12:47:48 +0000
-Message-ID: <417220.r2932002655@nixpkgs.nixlore.dev>
-In-Reply-To: <417220@nixpkgs.nixlore.dev>
-References: <417220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.django-mcp-server: init at 0.5.4
+Date: Mon, 16 Jun 2025 12:47:51 +0000
+Message-ID: <417101.c2976529599@nixpkgs.nixlore.dev>
+In-Reply-To: <417101@nixpkgs.nixlore.dev>
+References: <417101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417220#pullrequestreview-2932002655
-X-GitHub-Login: petrzjunior
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417101#issuecomment-2976529599
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> > `pythonImportsCheck` missing
+> 
+> can't add it as it requires a configured django app
 
-Reviewed-by: petrzjunior <petrzjunior@users.noreply.github.com>
+See other Django packages for how to deal with that.

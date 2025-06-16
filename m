@@ -1,17 +1,17 @@
-From: "lierdakil" <lierdakil@users.noreply.github.com>
+From: "javierhonduco" <javierhonduco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: niri: mesa error
-Date: Thu, 12 Jun 2025 22:28:25 +0000
-Message-ID: <373273.c2968324876@nixpkgs.nixlore.dev>
-In-Reply-To: <373273@nixpkgs.nixlore.dev>
-References: <373273@nixpkgs.nixlore.dev>
+Subject: Re: elfutils: Error linking libraries against `elfutils` with `undefined symbol: eu_search_tree_init`
+Date: Mon, 16 Jun 2025 16:13:34 +0000
+Message-ID: <373516.c2977240523@nixpkgs.nixlore.dev>
+In-Reply-To: <373516@nixpkgs.nixlore.dev>
+References: <373516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/373273#issuecomment-2968324876
-X-GitHub-Login: lierdakil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/373516#issuecomment-2977240523
+X-GitHub-Login: javierhonduco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Things work if `dri_gbm.so` is, in fact, in `/run/opengl-drivers/...` -- so the issue here is _something_ hard-codes the path into `libgbm` -- I checked, and `strings` does find a hard-coded `/run/opengl-drivers/...` string in `libgbm.so`.
+Closing as this is now fixed. Thanks again!
 
-Edit: nevermind, seems like setting `GBM_BACKENDS_PATH` is the actual answer here. Which nixGL unfortunately doesn't.
+cc @saschagrunert @EHfive as this might interest you

@@ -1,53 +1,74 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "Niklas Korz" <niklas@niklaskorz.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] kdePackages.koi: 0.4 -> 0.5.1
-Date: Mon, 16 Jun 2025 14:41:24 +0000
-Message-ID: <417259@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] kdePackages.koi: refactor
+Date: Mon, 16 Jun 2025 14:41:25 +0000
+Message-ID: <417259.patch.c37694ce04bd@nixpkgs.nixlore.dev>
+In-Reply-To: <417259@nixpkgs.nixlore.dev>
+References: <417259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417259
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417259/commits/c37694ce04bd01d00d358873a192a1e5c1738229
 X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelogs:
-
-- https://github.com/baduhai/Koi/releases/tag/0.5.1
-- https://github.com/baduhai/Koi/releases/tag/0.5
-
-Supersedes #396826 and #344580
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+- `rec` -> `finalAttrs`
+- `rev` -> `tag`
+- `sha256` -> `hash`
+- remove meta `with lib;`
+- add changelog URL
 ---
+ pkgs/kde/third-party/koi/default.nix | 17 +++++++++--------
+ 1 file changed, 9 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/417259
-base-commit: 7d66df760c0d524479a6f946e34963fb055211e0
+diff --git a/pkgs/kde/third-party/koi/default.nix b/pkgs/kde/third-party/koi/default.nix
+index 3a7e8ceda25d..787abe7e8a30 100644
+--- a/pkgs/kde/third-party/koi/default.nix
++++ b/pkgs/kde/third-party/koi/default.nix
+@@ -8,19 +8,19 @@
+   kwidgetsaddons,
+   wrapQtAppsHook,
+ }:
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "koi";
+   version = "0.4";
+ 
+   src = fetchFromGitHub {
+     owner = "baduhai";
+     repo = "Koi";
+-    rev = version;
+-    sha256 = "sha256-ip7e/Sz/l5UiTFUTLJPorPO7NltE2Isij2MCmvHZV40=";
++    tag = finalAttrs.version;
++    hash = "sha256-ip7e/Sz/l5UiTFUTLJPorPO7NltE2Isij2MCmvHZV40=";
+   };
+ 
+   # See https://github.com/baduhai/Koi/blob/master/development/Nix%20OS/dev.nix
+-  sourceRoot = "${src.name}/src";
++  sourceRoot = "${finalAttrs.src.name}/src";
+   nativeBuildInputs = [
+     cmake
+     wrapQtAppsHook
+@@ -31,7 +31,7 @@ stdenv.mkDerivation rec {
+     kwidgetsaddons
+   ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Scheduling LIGHT/DARK Theme Converter for the KDE Plasma Desktop";
+     longDescription = ''
+       Koi is a program designed to provide the KDE Plasma Desktop functionality to automatically switch between light and dark themes. Koi is under semi-active development, and while it is stable enough to use daily, expect bugs. Koi is designed to be used with Plasma, and while some features may function under different desktop environments, they are unlikely to work and untested.
+@@ -47,9 +47,10 @@ stdenv.mkDerivation rec {
+       - Hide application to system tray
+       - Toggle between LIGHT/DARK themes by clicking mouse wheel
+     '';
+-    license = licenses.lgpl3;
+-    platforms = platforms.linux;
++    license = lib.licenses.lgpl3;
++    platforms = lib.platforms.linux;
++    changelog = "https://github.com/baduhai/Koi/releases/tag/${finalAttrs.version}";
+     homepage = "https://github.com/baduhai/Koi";
+     maintainers = with lib.maintainers; [ fnune ];
+   };
+-}
++})

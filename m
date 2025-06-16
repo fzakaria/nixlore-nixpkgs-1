@@ -2,14 +2,14 @@ From: "juliusrickert" <juliusrickert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cloudprober: init at 0.14.0
 Date: Mon, 16 Jun 2025 10:01:01 +0000
-Message-ID: <406437.c2975907449@nixpkgs.nixlore.dev>
+Message-ID: <406437.closed.1750068061@nixpkgs.nixlore.dev>
 In-Reply-To: <406437@nixpkgs.nixlore.dev>
 References: <406437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406437#issuecomment-2975907449
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406437
 X-GitHub-Login: juliusrickert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Superseded by #406810.
+Closed without merging.

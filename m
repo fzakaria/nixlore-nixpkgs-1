@@ -1,19 +1,27 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "arthsmn" <arthsmn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains: fix plugins.addPlugins
-Date: Mon, 16 Jun 2025 17:52:35 +0000
-Message-ID: <417186.r2932989696@nixpkgs.nixlore.dev>
-In-Reply-To: <417186@nixpkgs.nixlore.dev>
-References: <417186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] azahar: 2121.2 -> 2122
+Date: Mon, 16 Jun 2025 17:55:44 +0000
+Message-ID: <417292.c2977521527@nixpkgs.nixlore.dev>
+In-Reply-To: <417292@nixpkgs.nixlore.dev>
+References: <417292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417186#pullrequestreview-2932989696
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417292#issuecomment-2977521527
+X-GitHub-Login: arthsmn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: MattSturgeon <MattSturgeon@users.noreply.github.com>
+Command: `nixpkgs-review pr 417292`
+Commit: `bcebb4f77218c1e2f841ecbe5754deca2c1f716b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- azahar

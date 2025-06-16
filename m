@@ -1,15 +1,15 @@
-From: "sebastianrasor" <sebastianrasor@users.noreply.github.com>
+From: "YellowOnion" <YellowOnion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix minor issue in actual service
-Date: Mon, 16 Jun 2025 00:35:30 +0000
-Message-ID: <415852.closed.1750034130@nixpkgs.nixlore.dev>
-In-Reply-To: <415852@nixpkgs.nixlore.dev>
-References: <415852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] blender: 4.4 -> 4.5
+Date: Mon, 16 Jun 2025 01:17:48 +0000
+Message-ID: <415996.c2974847126@nixpkgs.nixlore.dev>
+In-Reply-To: <415996@nixpkgs.nixlore.dev>
+References: <415996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415852
-X-GitHub-Login: sebastianrasor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415996#issuecomment-2974847126
+X-GitHub-Login: YellowOnion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Found out the issue, I had to fetch with LFS, otherwise it would crash during runtime looking for files, No clue why it allows you to build and install without tossing errors, but I now have 4.5 working.

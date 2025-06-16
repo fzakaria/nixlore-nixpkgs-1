@@ -1,23 +1,21 @@
-From: "DaniD3v" <DaniD3v@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] sddm.theme => sddm.themePackage
-Date: Mon, 16 Jun 2025 07:47:31 +0000
-Message-ID: <412905.c2975454044@nixpkgs.nixlore.dev>
-In-Reply-To: <412905@nixpkgs.nixlore.dev>
-References: <412905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pam_mountns: init at 0.1.1
+Date: Mon, 16 Jun 2025 08:40:02 +0000
+Message-ID: <412779.r2931145212@nixpkgs.nixlore.dev>
+In-Reply-To: <412779@nixpkgs.nixlore.dev>
+References: <412779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412905#issuecomment-2975454044
-X-GitHub-Login: DaniD3v
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412779#pullrequestreview-2931145212
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Any reason to leave this marked as a draft?
+Changes requested.
 
-Check the TODO in the top comment.
-I still need to add a few core features.
+The upstream repository was only created half a month ago, and only has 4 commits, without stars, forks, issues or pull requests. Based on this, it is speculated that this project has not received much adoption and is not mature enough.
 
-I'm thinking about making a follow-up PR that ports all of the packages tho because that will probably take a bit longer.
-The only problem is that I need to keep the old themeName option in that case because unported themes couldn't be used otherwise.
+A pam module can be considered security-related. I don't think it's responsible to start distributing this project at this time.
 
-If someone wants to help with porting the packages (/ testing the themes) feel free to.
+See https://github.com/NixOS/nixpkgs/tree/master/pkgs#quick-start-to-adding-a-package

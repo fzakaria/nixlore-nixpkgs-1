@@ -1,86 +1,279 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos-rebuild-ng: fix switch inside a path symlinked to nix store
-Date: Mon, 16 Jun 2025 10:01:46 +0000
-Message-ID: <417191@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos-rebuild-ng: fix switch inside a path symlinked to nix store
+Date: Mon, 16 Jun 2025 10:01:47 +0000
+Message-ID: <417191.patch.96bc121b5058@nixpkgs.nixlore.dev>
+In-Reply-To: <417191@nixpkgs.nixlore.dev>
+References: <417191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417191
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417191/commits/96bc121b5058509c61687798b02250141295f118
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-PR #375493 was introduced to fix an issue of different behavior between `nixos-rebuild repl` and `nixos-rebuild switch` by forcing usage of `git+file://` protocol when evaluating the Flake. This sadly reintroduced an older issue from the original `nixos-rebuild` that is caused by a pretty nasty bug in `nix`:
+PR #375493 was introduced to fix an issue of different behavior between
+`nixos-rebuild repl` and `nixos-rebuild switch` by forcing usage of
+`git+file://` protocol when evaluating the Flake. This sadly
+reintroduced an older issue from the original `nixos-rebuild` that is
+caused by a pretty nasty bug in `nix`:
 - https://github.com/NixOS/nixpkgs/issues/144811
 
-Let's do the same fix we did for `nixos-rebuild` and just stopping normalizing the Flake (https://github.com/NixOS/nixpkgs/pull/153515). This will bring back the original issues this code is supposed to fix, but I argue that a difference between `nixos-rebuild repl` and `nixos-rebuild switch` is better than having a broken system.
-
-Fix: #144811.
-
-**Before**
-```
-/run/opengl-driver/lib
-❯ sudo nixos-rebuild switch
-[sudo] password for thiagoko:
-warning: could not re-exec in a newer version of nixos-rebuild, using current version
-warning:nixos_rebuild:could not re-exec in a newer version of nixos-rebuild, using current version
-building the system configuration...
-Failed to find executable /nix/store/ijz8g3gibqyr2zqfkrhshb5f50a46dv5-mesa-25.1.3/bin/switch-to-configuration: No such file or directory
-Command '['systemd-run', '-E', 'LOCALE_ARCHIVE', '-E', 'NIXOS_INSTALL_BOOTLOADER', '--collect', '--no-ask-password', '--pipe', '--quiet', '--service-type=exec', '--unit=nixos-rebuild-switch-to-configuration', PosixPath('/nix/store/ijz8g3gibqyr2zqfkrhshb5f50a46dv5-mesa-25.1.3/bin/switch-to-configuration'), 'switch']' returned non-zero exit status 1.
-```
-**After**
-```
-# need to remove the broken generations first
-~/Projects/nixpkgs master*
-❯ sudo nix-env -p /nix/var/nix/profiles/system --delete-generations old #
-removing profile version 288
-removing profile version 289
-/run/opengl-driver/lib
-❯ sudo ~/Projects/nixpkgs/result/bin/nixos-rebuild-ng switch
-building the system configuration...
-activating the configuration...
-showing changes compared to /run/current-system...
-<<< /run/current-system
->>> /nix/store/fbgjjkgwpg6cgzyv8sq7rxvnnvgha91h-nixos-system-sankyuu-nixos-25.11.20250613.ee930f9
-No version or selection state changes.
-Closure size: 3679 -> 3679 (0 paths added, 0 paths removed, delta +0, disk usage +0B).
-setting up /etc...
-reloading user units for thiagoko...
-restarting sysinit-reactivation.target
-the following new units were started: libvirtd.service, NetworkManager-dispatcher.service
-Done. The new configuration is /nix/store/fbgjjkgwpg6cgzyv8sq7rxvnnvgha91h-nixos-system-sankyuu-nixos-25.11.20250613.ee930f9
-```
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+Let's do the same fix we did for `nixos-rebuild` and just stopping
+normalizing the Flake (https://github.com/NixOS/nixpkgs/pull/153515).
+This will bring back the original issues this code is supposed to fix,
+but I argue that a difference between `nixos-rebuild repl` and
+`nixos-rebuild switch` is better than having a broken system.
 ---
+ .../src/nixos_rebuild/models.py               | 68 +++++--------------
+ .../nixos-rebuild-ng/src/tests/test_models.py | 63 ++---------------
+ .../ni/nixos-rebuild-ng/src/tests/test_nix.py | 12 ++--
+ 3 files changed, 25 insertions(+), 118 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/417191
-base-commit: 3b07ab4df95b7bf90854083cc7e0d8bd9e6e2462
+diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/models.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/models.py
+index 0d67bc81aed9..6bfce0be0d64 100644
+--- a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/models.py
++++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/models.py
+@@ -61,45 +61,6 @@ class BuildAttr:
+         return cls(Path(file or "default.nix"), attr)
+ 
+ 
+-def discover_git(location: Path) -> Path | None:
+-    """
+-    Discover the current git repository in the given location.
+-    """
+-    current = location.resolve()
+-    previous = None
+-
+-    while current.is_dir() and current != previous:
+-        dotgit = current / ".git"
+-        if dotgit.is_dir():
+-            return current
+-        elif dotgit.is_file():  # this is a worktree
+-            with dotgit.open() as f:
+-                dotgit_content = f.read().strip()
+-                if dotgit_content.startswith("gitdir: "):
+-                    return Path(dotgit_content.split("gitdir: ")[1])
+-        previous = current
+-        current = current.parent
+-
+-    return None
+-
+-
+-def discover_closest_flake(location: Path) -> Path | None:
+-    """
+-    Discover the closest flake.nix file starting from the given location upwards.
+-    """
+-    current = location.resolve()
+-    previous = None
+-
+-    while current.is_dir() and current != previous:
+-        flake_file = current / "flake.nix"
+-        if flake_file.is_file():
+-            return current
+-        previous = current
+-        current = current.parent
+-
+-    return None
+-
+-
+ @dataclass(frozen=True)
+ class Flake:
+     path: Path | str
+@@ -127,19 +88,22 @@ class Flake:
+         if ":" in path_str:
+             return cls(path_str, nixos_attr)
+         else:
+-            path = Path(path_str)
+-            git_repo = discover_git(path)
+-            if git_repo is not None:
+-                url = f"git+file://{git_repo}"
+-                flake_path = discover_closest_flake(path)
+-                if (
+-                    flake_path is not None
+-                    and flake_path != git_repo
+-                    and flake_path.is_relative_to(git_repo)
+-                ):
+-                    url += f"?dir={flake_path.relative_to(git_repo)}"
+-                return cls(url, nixos_attr)
+-            return cls(path, nixos_attr)
++            # Since we use builtins.getFlake we have behavior differences
++            # between normal nix build and the nix repl because
++            # builtins.getFlake won't pick up local flakes as git+file
++            # but assumes path:// flakes instead.
++            # This can have surprising effects such as beeing able to access
++            # untracked files that would lead to build failures otherwise
++            # or copying large files to the nix store.
++            # We could force git+file:// protocol to fix this, but thanks to
++            # another issue in nix this causes a nasty issue where
++            # nixos-rebuild is run inside a symlink to a nix store path
++            # (e.g. /run/opengl-driver/lib).
++            # See:
++            # - https://github.com/NixOS/nixpkgs/pull/375493
++            # - https://github.com/NixOS/nixpkgs/pull/410498
++            # - https://github.com/NixOS/nixpkgs/issues/93694
++            return cls(Path(path_str), nixos_attr)
+ 
+     @classmethod
+     def from_arg(cls, flake_arg: Any, target_host: Remote | None) -> Self | None:
+diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_models.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_models.py
+index 2cc450e00a36..b5498077c7ae 100644
+--- a/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_models.py
++++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_models.py
+@@ -2,12 +2,8 @@ import subprocess
+ from pathlib import Path
+ from unittest.mock import Mock, patch
+ 
+-from pytest import MonkeyPatch
+-
+ import nixos_rebuild.models as m
+ 
+-from .helpers import get_qualified_name
+-
+ 
+ def test_build_attr_from_arg() -> None:
+     assert m.BuildAttr.from_arg(None, None) == m.BuildAttr("<nixpkgs/nixos>", None)
+@@ -30,7 +26,7 @@ def test_build_attr_to_attr() -> None:
+     )
+ 
+ 
+-def test_flake_parse(tmpdir: Path, monkeypatch: MonkeyPatch) -> None:
++def test_flake_parse() -> None:
+     assert m.Flake.parse("/path/to/flake#attr") == m.Flake(
+         Path("/path/to/flake"), 'nixosConfigurations."attr"'
+     )
+@@ -40,35 +36,12 @@ def test_flake_parse(tmpdir: Path, monkeypatch: MonkeyPatch) -> None:
+     assert m.Flake.parse("/path/to/flake", lambda: "hostname") == m.Flake(
+         Path("/path/to/flake"), 'nixosConfigurations."hostname"'
+     )
+-    # change directory to tmpdir
+-    with monkeypatch.context() as patch_context:
+-        patch_context.chdir(tmpdir)
+-        assert m.Flake.parse(".#attr") == m.Flake(
+-            Path("."), 'nixosConfigurations."attr"'
+-        )
+-        assert m.Flake.parse("#attr") == m.Flake(
+-            Path("."), 'nixosConfigurations."attr"'
+-        )
+-        assert m.Flake.parse(".") == m.Flake(Path("."), 'nixosConfigurations."default"')
+     assert m.Flake.parse("path:/to/flake#attr") == m.Flake(
+         "path:/to/flake", 'nixosConfigurations."attr"'
+     )
+     assert m.Flake.parse("github:user/repo/branch") == m.Flake(
+         "github:user/repo/branch", 'nixosConfigurations."default"'
+     )
+-    git_root = tmpdir / "git_root"
+-    git_root.mkdir()
+-    (git_root / ".git").mkdir()
+-    assert m.Flake.parse(str(git_root)) == m.Flake(
+-        f"git+file://{git_root}", 'nixosConfigurations."default"'
+-    )
+-
+-    work_tree = tmpdir / "work_tree"
+-    work_tree.mkdir()
+-    (work_tree / ".git").write_text("gitdir: /path/to/git", "utf-8")
+-    assert m.Flake.parse(str(work_tree)) == m.Flake(
+-        "git+file:///path/to/git", 'nixosConfigurations."default"'
+-    )
+ 
+ 
+ def test_flake_to_attr() -> None:
+@@ -81,9 +54,7 @@ def test_flake_to_attr() -> None:
+ 
+ 
+ @patch("platform.node", autospec=True)
+-def test_flake_from_arg(
+-    mock_node: Mock, monkeypatch: MonkeyPatch, tmpdir: Path
+-) -> None:
++def test_flake_from_arg(mock_node: Mock) -> None:
+     mock_node.return_value = "hostname"
+ 
+     # Flake string
+@@ -95,11 +66,9 @@ def test_flake_from_arg(
+     assert m.Flake.from_arg(False, None) is None
+ 
+     # True
+-    with monkeypatch.context() as patch_context:
+-        patch_context.chdir(tmpdir)
+-        assert m.Flake.from_arg(True, None) == m.Flake(
+-            Path("."), 'nixosConfigurations."hostname"'
+-        )
++    assert m.Flake.from_arg(True, None) == m.Flake(
++        Path("."), 'nixosConfigurations."hostname"'
++    )
+ 
+     # None when we do not have /etc/nixos/flake.nix
+     with patch(
+@@ -109,28 +78,6 @@ def test_flake_from_arg(
+     ):
+         assert m.Flake.from_arg(None, None) is None
+ 
+-    # None when we have a file in /etc/nixos/flake.nix
+-    with (
+-        patch(
+-            "pathlib.Path.exists",
+-            autospec=True,
+-            return_value=True,
+-        ),
+-        patch(
+-            "pathlib.Path.is_symlink",
+-            autospec=True,
+-            return_value=False,
+-        ),
+-        patch(
+-            get_qualified_name(m.discover_git),
+-            autospec=True,
+-            return_value="/etc/nixos",
+-        ),
+-    ):
+-        assert m.Flake.from_arg(None, None) == m.Flake(
+-            "git+file:///etc/nixos", 'nixosConfigurations."hostname"'
+-        )
+-
+     with (
+         patch(
+             "pathlib.Path.exists",
+diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_nix.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_nix.py
+index 195f929aaf53..c50839b78fc4 100644
+--- a/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_nix.py
++++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_nix.py
+@@ -56,8 +56,7 @@ def test_build(mock_run: Mock) -> None:
+     autospec=True,
+     return_value=CompletedProcess([], 0, stdout=" \n/path/to/file\n "),
+ )
+-def test_build_flake(mock_run: Mock, monkeypatch: MonkeyPatch, tmpdir: Path) -> None:
+-    monkeypatch.chdir(tmpdir)
++def test_build_flake(mock_run: Mock) -> None:
+     flake = m.Flake.parse(".#hostname")
+ 
+     assert n.build_flake(
+@@ -193,10 +192,7 @@ def test_build_remote(
+     autospec=True,
+     return_value=CompletedProcess([], 0, stdout=" \n/path/to/file\n "),
+ )
+-def test_build_remote_flake(
+-    mock_run: Mock, monkeypatch: MonkeyPatch, tmpdir: Path
+-) -> None:
+-    monkeypatch.chdir(tmpdir)
++def test_build_remote_flake(mock_run: Mock, monkeypatch: MonkeyPatch) -> None:
+     flake = m.Flake.parse(".#hostname")
+     build_host = m.Remote("user@host", [], None)
+     monkeypatch.setenv("NIX_SSHOPTS", "--ssh opts")
+@@ -318,7 +314,7 @@ def test_copy_closure(monkeypatch: MonkeyPatch) -> None:
+ @patch(get_qualified_name(n.run_wrapper, n), autospec=True)
+ def test_edit(mock_run: Mock, monkeypatch: MonkeyPatch, tmpdir: Path) -> None:
+     # Flake
+-    flake = m.Flake.parse(f"{tmpdir}#attr")
++    flake = m.Flake.parse("#attr")
+     n.edit(flake, {"commit_lock_file": True})
+     mock_run.assert_called_with(
+         [
+@@ -328,7 +324,7 @@ def test_edit(mock_run: Mock, monkeypatch: MonkeyPatch, tmpdir: Path) -> None:
+             "edit",
+             "--commit-lock-file",
+             "--",
+-            f'{tmpdir}#nixosConfigurations."attr"',
++            '.#nixosConfigurations."attr"',
+         ],
+         check=False,
+     )

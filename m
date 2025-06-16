@@ -1,49 +1,15 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openomf: 0.8.2 -> 0.8.3
-Date: Mon, 16 Jun 2025 17:30:45 +0000
-Message-ID: <417284.c2977453638@nixpkgs.nixlore.dev>
-In-Reply-To: <417284@nixpkgs.nixlore.dev>
-References: <417284@nixpkgs.nixlore.dev>
+Subject: Re: python313Packages.pygments: Fails to build with `attempt to call something which is not a function`
+Date: Mon, 16 Jun 2025 17:32:42 +0000
+Message-ID: <417286.c2977458939@nixpkgs.nixlore.dev>
+In-Reply-To: <417286@nixpkgs.nixlore.dev>
+References: <417286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417284#issuecomment-2977453638
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/417286#issuecomment-2977458939
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result for [#417284](https://github.com/NixOS/nixpkgs/pull/417284)
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 417284`
-
-Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/15687587754
-
----
-### `x86_64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- openomf
-
----
-### `aarch64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- openomf
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- openomf
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- openomf
+I'm looking right into this!

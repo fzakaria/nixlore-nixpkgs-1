@@ -1,33 +1,31 @@
 From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] erlang_27: 27.3.4 -> 27.3.4.1
-Date: Mon, 16 Jun 2025 13:38:14 +0000
-Message-ID: <417248.patch.818fb54d4939@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] erlang_28: 28.0 -> 28.0.1
+Date: Mon, 16 Jun 2025 13:38:15 +0000
+Message-ID: <417248.patch.ce4a261b9d77@nixpkgs.nixlore.dev>
 In-Reply-To: <417248@nixpkgs.nixlore.dev>
 References: <417248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417248/commits/818fb54d493983ac869f8eda3180158017f06b52
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417248/commits/ce4a261b9d77542b6e62a299467f5e4df0f8129f
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/erlang/otp/releases/tag/OTP-27.3.4.1
-https://cna.erlef.org/cves/cve-2025-4748.html
 ---
- pkgs/development/interpreters/erlang/27.nix | 4 ++--
+ pkgs/development/interpreters/erlang/28.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/interpreters/erlang/27.nix b/pkgs/development/interpreters/erlang/27.nix
-index c2fe8772b4df..599cebd342bc 100644
---- a/pkgs/development/interpreters/erlang/27.nix
-+++ b/pkgs/development/interpreters/erlang/27.nix
+diff --git a/pkgs/development/interpreters/erlang/28.nix b/pkgs/development/interpreters/erlang/28.nix
+index 93e9e596b0c7..8c6e4ee19148 100644
+--- a/pkgs/development/interpreters/erlang/28.nix
++++ b/pkgs/development/interpreters/erlang/28.nix
 @@ -1,6 +1,6 @@
  { mkDerivation }:
  
  mkDerivation {
--  version = "27.3.4";
--  sha256 = "sha256-RZiN17k5fSIQUYxOoAts5iy/obgoPM0RFB5YXAfkTSk=";
-+  version = "27.3.4.1";
-+  sha256 = "sha256-L9VgcdO1TyLNm+vke90w6Xuq/T3uKzmU4d0uYEfyQlc=";
+-  version = "28.0";
+-  sha256 = "sha256-ZqND4bOp0vUkBKznhojwsN3MygDf3I7OLkR05EUnSRg=";
++  version = "28.0.1";
++  sha256 = "sha256-eWDDreijr7RRmr6sVNuGpQ0qmynN4FTsiBXB8DOWKr4=";
  }

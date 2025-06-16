@@ -1,27 +1,26 @@
-From: "xokdvium" <xokdvium@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] naja: 0-unstable-2025-01-13 -> 0.1.16; libdwarf-lite: drop
-Date: Mon, 16 Jun 2025 13:26:42 +0000
-Message-ID: <417226.rc2150010053@nixpkgs.nixlore.dev>
-In-Reply-To: <417226.patch.b953f82fdc85@nixpkgs.nixlore.dev>
-References: <417226@nixpkgs.nixlore.dev> <417226.patch.b953f82fdc85@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains: fix plugins.addPlugins
+Date: Mon, 16 Jun 2025 13:27:29 +0000
+Message-ID: <417186.rc2150011652@nixpkgs.nixlore.dev>
+In-Reply-To: <417186.rc2149856811@nixpkgs.nixlore.dev>
+References: <417186@nixpkgs.nixlore.dev> <417186.rc2149856811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417226#discussion_r2150010053
-X-GitHub-Login: xokdvium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417186#discussion_r2150011652
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libdwarf-lite/package.nix b/pkgs/by-name/li/libdwarf-lite/package.nix
-> @@ -1,39 +0,0 @@
-> [...]
-> -  lib,
-> -  stdenv,
-> -  fetchFromGitHub,
-> -  cmake,
-> -}:
-> -stdenv.mkDerivation (finalAttrs: {
-> -  pname = "libdwarf-lite";
-> -  version = "0.12.0";
+> diff --git a/pkgs/applications/editors/jetbrains/plugins/default.nix b/pkgs/applications/editors/jetbrains/plugins/default.nix
+> @@ -137,6 +137,11 @@ in
+>              for exe in $out/bin/${meta.mainProgram}*; do
+>                if [[ -x "$exe" ]]; then
+>                  substituteInPlace $(realpath "$exe") --replace-warn '${ide.outPath}' $out
+> +
+> +                sh_file="$(realpath "$exe").sh"
+> +                if [[ -f "$sh_file" ]]; then
+> +                  substituteInPlace "$sh_file" --replace-warn '${ide.outPath}' $out
+> +                fi
 
-Should we add that to `aliases.nix` or do you think it's fine to just drop it without an alias?
+All correct, yes!

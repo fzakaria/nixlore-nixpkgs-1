@@ -1,44 +1,50 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "mfrw" <mfrw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] nixos/network-interfaces-scripted: disable DAD
+Subject: [PATCH 0/1] difftastic: 0.63.0 -> 0.64.0
 Date: Mon, 16 Jun 2025 06:49:12 +0000
-Message-ID: <417150.patch.a1a86470e399@nixpkgs.nixlore.dev>
-In-Reply-To: <417150@nixpkgs.nixlore.dev>
-References: <417150@nixpkgs.nixlore.dev>
+Message-ID: <417151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417150/commits/a1a86470e399843e4e44f47e11ab3bcfefe5d2f2
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417151
+X-GitHub-Login: mfrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Duplicate address detection (DAD) causes newly added IPv6 addresses to
-be effectively unusable for an unpredictable amount of time, introducing
-race conditions in the network setup.
-For example, a "tentative" addresses is not considered a valid source
-address, so installing routes can fail unpredictably.
+Signed-off-by: Muhammad Falak R Wani <falakreyaz@gmail.com>
 
-This change disables DAD for static IPv6 addresses, with the assumption
-that the user already made sure they are unique when configuring the
-network.
+## Things done
+Diff: https://github.com/wilfred/difftastic/compare/refs/tags/0.63.0...0.64.0
+Changelog: https://github.com/Wilfred/difftastic/blob/refs/tags/0.64.0/CHANGELOG.md
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
 ---
- nixos/modules/tasks/network-interfaces-scripted.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/tasks/network-interfaces-scripted.nix b/nixos/modules/tasks/network-interfaces-scripted.nix
-index 7bc059d61ea6..394a43941dfa 100644
---- a/nixos/modules/tasks/network-interfaces-scripted.nix
-+++ b/nixos/modules/tasks/network-interfaces-scripted.nix
-@@ -240,10 +240,10 @@ let
-                 ''
-                   echo "${cidr}" >> $state
-                   echo -n "adding address ${cidr}... "
--                  if out=$(ip addr replace "${cidr}" dev "${i.name}" 2>&1); then
-+                  if out=$(ip addr replace "${cidr}" dev "${i.name}" nodad 2>&1); then
-                     echo "done"
-                   else
--                    echo "'ip addr replace \"${cidr}\" dev \"${i.name}\"' failed: $out"
-+                    echo "'ip addr replace \"${cidr}\" dev \"${i.name}\"' nodad failed: $out"
-                     exit 1
-                   fi
-                 ''
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/417151
+base-commit: 65e448a314f548c643f15cb579657370e172c99e

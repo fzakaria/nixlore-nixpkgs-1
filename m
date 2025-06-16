@@ -1,45 +1,17 @@
-From: "SchweGELBin" <abramjannikmichael06@gmail.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mautrix-whatsapp: 0.12.1 -> 0.12.2
-Date: Mon, 16 Jun 2025 19:14:59 +0000
-Message-ID: <417310.patch.08821f9752aa@nixpkgs.nixlore.dev>
-In-Reply-To: <417310@nixpkgs.nixlore.dev>
-References: <417310@nixpkgs.nixlore.dev>
+Subject: Re: nixos-rebuild-ng: Deadlock when building
+Date: Mon, 16 Jun 2025 19:16:12 +0000
+Message-ID: <417303.c2977798310@nixpkgs.nixlore.dev>
+In-Reply-To: <417303@nixpkgs.nixlore.dev>
+References: <417303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417310/commits/08821f9752aa26610f90aae104c261e137229420
-X-GitHub-Login: SchweGELBin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/417303#issuecomment-2977798310
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/mautrix-whatsapp/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Not a deadlock, this was just building `nixos-rebuild-ng` to re-exec and taking a while (and to be clear, it probably took a while because you are using a dirty tree and it was copying everything to nix store).
 
-diff --git a/pkgs/by-name/ma/mautrix-whatsapp/package.nix b/pkgs/by-name/ma/mautrix-whatsapp/package.nix
-index b38f13c39c4e..ccf7bf9138d9 100644
---- a/pkgs/by-name/ma/mautrix-whatsapp/package.nix
-+++ b/pkgs/by-name/ma/mautrix-whatsapp/package.nix
-@@ -14,19 +14,19 @@
- 
- buildGoModule rec {
-   pname = "mautrix-whatsapp";
--  version = "0.12.1";
-+  version = "0.12.2";
- 
-   src = fetchFromGitHub {
-     owner = "mautrix";
-     repo = "whatsapp";
-     rev = "v${version}";
--    hash = "sha256-WZPmSIkRSCrI1krIWJ2abVw1t81vjcqewTdx0W2aD+Q=";
-+    hash = "sha256-Es6RWUo/e25wYGIz6feVNXIQbMCDPl1iZoKT3x8vHtA=";
-   };
- 
-   buildInputs = lib.optional (!withGoolm) olm;
-   tags = lib.optional withGoolm "goolm";
- 
--  vendorHash = "sha256-jgwi0ENJ064gWJWyvlSlaEicC+NAtn0Tdbnu6mzmLoE=";
-+  vendorHash = "sha256-/R6MI6egGV1E1YzKcxBSOb2z97kA1HCK5GdMgfR1vSM=";
- 
-   doCheck = false;
- 
+The only reason switching back to `nixos-rebuild` worked fine is because it eventually built and put the result in your nix store. And the proof is because it is very likely `nixos-rebuild` re-exec'd to `nixos-rebuild-ng` since you didn't explicitly opt-out to `nixos-rebuild` using `system.rebuild.enableNg = false`.

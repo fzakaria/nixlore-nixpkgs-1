@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uefitool: A71 -> A72
-Date: Mon, 16 Jun 2025 21:27:30 +0000
-Message-ID: <417169.merged.1750109250@nixpkgs.nixlore.dev>
-In-Reply-To: <417169@nixpkgs.nixlore.dev>
-References: <417169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python3Packages.shiboken2: reverse dependencies have to use python312
+Date: Mon, 16 Jun 2025 21:27:35 +0000
+Message-ID: <417345.merged.1750109255@nixpkgs.nixlore.dev>
+In-Reply-To: <417345@nixpkgs.nixlore.dev>
+References: <417345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417169
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417345
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ad72e206b17ab5d7a6cedb38ba76fb024f54a7b7.
+Merged into staging-next as fe3bde7524e2f920d8fbb4d4765a84599d8a6938.

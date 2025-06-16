@@ -1,32 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.tencentcloud-sdk-python: 3.0.1400 -> 3.0.1401
-Date: Mon, 16 Jun 2025 19:49:37 +0000
-Message-ID: <417319.c2977907697@nixpkgs.nixlore.dev>
-In-Reply-To: <417319@nixpkgs.nixlore.dev>
-References: <417319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aiohttp: fix tests on aarch64-darwin
+Date: Mon, 16 Jun 2025 19:50:19 +0000
+Message-ID: <417277.merged.1750103419@nixpkgs.nixlore.dev>
+In-Reply-To: <417277@nixpkgs.nixlore.dev>
+References: <417277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417319#issuecomment-2977907697
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417277
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 417319`
-Commit: `02f4cb452d1c3798df29f229131997d13590ef6b`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- open-webui
-- open-webui.dist
-- python312Packages.tencentcloud-sdk-python
-- python312Packages.tencentcloud-sdk-python.dist
-- python313Packages.tencentcloud-sdk-python
-- python313Packages.tencentcloud-sdk-python.dist
+Merged into staging-next as e6dcfeb48b98cf19c16262dd82f5573efd71d8ff.

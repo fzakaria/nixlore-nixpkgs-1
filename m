@@ -1,36 +1,28 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "codebam" <codebam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.rstcheck-core: 1.2.1 -> 1.2.2
-Date: Mon, 16 Jun 2025 20:56:11 +0000
-Message-ID: <417327.c2978114211@nixpkgs.nixlore.dev>
-In-Reply-To: <417327@nixpkgs.nixlore.dev>
-References: <417327@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: power-profiles-daemon
+Date: Mon, 16 Jun 2025 21:00:51 +0000
+Message-ID: <417341.c2978128600@nixpkgs.nixlore.dev>
+In-Reply-To: <417341@nixpkgs.nixlore.dev>
+References: <417341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417327#issuecomment-2978114211
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/417341#issuecomment-2978128600
+X-GitHub-Login: codebam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 417327`
-Commit: `ecf4406c635465199bebc71901a8ea0a547734d9`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 10 packages built:
-
-- rstcheck (python312Packages.rstcheck)
-- python312Packages.rstcheck-core
-- python312Packages.rstcheck-core.dist
-- rstcheck.dist (python312Packages.rstcheck.dist)
-- python313Packages.rstcheck
-- python313Packages.rstcheck-core
-- python313Packages.rstcheck-core.dist
-- python313Packages.rstcheck.dist
-- rstcheckWithSphinx
-- rstcheckWithSphinx.dist
+```
+FAIL: test_amd_pstate_min_freq (__main__.Tests.test_amd_pstate_min_freq)
+AMD P-State driver min freq support
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/build/source/build/../tests/integration_test.py", line 1299, in test_amd_pstate_min_freq
+    self.start_daemon()
+  File "/build/source/build/../tests/integration_test.py", line 218, in start_daemon
+    self.assert_eventually(
+  File "/build/source/build/../tests/integration_test.py", line 445, in assert_eventually
+    self.fail(message() if message else f"timed out waiting for {condition}")
+AssertionError: daemon did not start in 5 seconds: proxy is <Gio.DBusProxy object at 0x7ffff52ae380 (GDBusProxy at 0xc8fd80)> and owner None
+```
+This is the error from `nix log`

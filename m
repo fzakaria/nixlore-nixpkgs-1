@@ -1,27 +1,19 @@
-From: "mhanberg" <mhanberg@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] radarr: 5.25.0.10024 -> 5.26.2.10099
-Date: Mon, 16 Jun 2025 14:41:39 +0000
-Message-ID: <417258.c2976933743@nixpkgs.nixlore.dev>
-In-Reply-To: <417258@nixpkgs.nixlore.dev>
-References: <417258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.z3: propagate libz3
+Date: Mon, 16 Jun 2025 14:42:11 +0000
+Message-ID: <417157.r2932433076@nixpkgs.nixlore.dev>
+In-Reply-To: <417157@nixpkgs.nixlore.dev>
+References: <417157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417258#issuecomment-2976933743
-X-GitHub-Login: mhanberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417157#pullrequestreview-2932433076
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Yes, this works. I like this much better. Thank you @vbgl
 
-Command: `nixpkgs-review pr 417258`
-Commit: `c450adc8b080ef6bc88fe2b4987997525f7209f0`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- radarr
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>

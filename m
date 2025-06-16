@@ -1,20 +1,26 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elmPackages.elm: Fix runtime TLS connection to package.elm-lang.org
-Date: Mon, 16 Jun 2025 21:17:17 +0000
-Message-ID: <414495.c2978177733@nixpkgs.nixlore.dev>
-In-Reply-To: <414495@nixpkgs.nixlore.dev>
-References: <414495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] groovy: 4.0.26 -> 4.0.27
+Date: Mon, 16 Jun 2025 21:28:41 +0000
+Message-ID: <414090.c2978205454@nixpkgs.nixlore.dev>
+In-Reply-To: <414090@nixpkgs.nixlore.dev>
+References: <414090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414495#issuecomment-2978177733
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414090#issuecomment-2978205454
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the ping and the summary @ElvishJerricco !
-I'm not used to Elm but from what I can see the last release of Elm was 6 years ago and parts of the ecosystem seem to be behind in terms of maintenance.
+## `nixpkgs-review` result
 
-Downgrading the TLS library does not seem like an appropriate solution (there are pretty good reasons why TLS 1.0 and 1.1 and some setups are disabled).
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-That does not seem like a nixpkgs specific issue. Given it seems there is little chance for short term progress upstream, is there any reason left for us at nixpkgs to tag the whole thing with `knownVulnerabilities` due to lack of upstream maintenance?
+Command: `nixpkgs-review pr 414090`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- groovy

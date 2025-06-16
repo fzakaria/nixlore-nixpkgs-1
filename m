@@ -1,15 +1,15 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `hardware.nvidia-container-toolkit.enable` doesn't work with Jetson devices
-Date: Wed, 28 May 2025 15:13:30 +0000
-Message-ID: <344729.closed.1748445210@nixpkgs.nixlore.dev>
-In-Reply-To: <344729@nixpkgs.nixlore.dev>
-References: <344729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kdePackages.koi: Fix changing theme and icons
+Date: Mon, 16 Jun 2025 15:18:24 +0000
+Message-ID: <344580.c2977061650@nixpkgs.nixlore.dev>
+In-Reply-To: <344580@nixpkgs.nixlore.dev>
+References: <344580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344729
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344580#issuecomment-2977061650
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+see https://github.com/NixOS/nixpkgs/pull/417259

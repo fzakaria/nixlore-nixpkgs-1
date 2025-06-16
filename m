@@ -1,17 +1,17 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_fluxcd_2.5.1_=E2=86=92_2.6.1?=
-Date: Mon, 16 Jun 2025 20:24:06 +0000
-Message-ID: <417024.c2978011815@nixpkgs.nixlore.dev>
-In-Reply-To: <417024@nixpkgs.nixlore.dev>
-References: <417024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-repo: 2.55.1 -> 2.55.2
+Date: Mon, 16 Jun 2025 20:42:58 +0000
+Message-ID: <417011.r2933456681@nixpkgs.nixlore.dev>
+In-Reply-To: <417011@nixpkgs.nixlore.dev>
+References: <417011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/417024#issuecomment-2978011815
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417011#pullrequestreview-2933456681
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What is delaying the merging of FluxCD upgrade is lack of testers and approvals.
+Approved.
 
-Please review and approve [if valid/tested] the [FluxCD PR](https://github.com/NixOS/nixpkgs/pull/412121) [to speed up the merging process].
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

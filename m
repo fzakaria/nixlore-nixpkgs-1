@@ -1,15 +1,15 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "Thatoo" <Thatoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] llvmPackages.libc: fix infinite recursion
-Date: Thu, 05 Jun 2025 16:46:22 +0000
-Message-ID: <375330.c2945222857@nixpkgs.nixlore.dev>
-In-Reply-To: <375330@nixpkgs.nixlore.dev>
-References: <375330@nixpkgs.nixlore.dev>
+Subject: Re: nextcloud-client: freezes
+Date: Mon, 16 Jun 2025 06:58:12 +0000
+Message-ID: <375503.c2975324813@nixpkgs.nixlore.dev>
+In-Reply-To: <375503@nixpkgs.nixlore.dev>
+References: <375503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375330#issuecomment-2945222857
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/375503#issuecomment-2975324813
+X-GitHub-Login: Thatoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased + redid the way the infinite recursion was worked around. Now it shouldn't break every time someone adds something to python.
+Since NixOS 25.04, I don't face this issue anymore.

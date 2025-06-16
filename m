@@ -1,35 +1,19 @@
-From: "Antoine Sauzeau" <antoine.sauzeau3@gmail.com>
+From: "huantianad" <huantianad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] dward2json: add myself as maintainer
-Date: Mon, 16 Jun 2025 18:33:20 +0000
-Message-ID: <417297.patch.2f4a719c68ab@nixpkgs.nixlore.dev>
-In-Reply-To: <417297@nixpkgs.nixlore.dev>
-References: <417297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unityhub: add missing dependencies for font rendering
+Date: Mon, 16 Jun 2025 18:35:26 +0000
+Message-ID: <417264.c2977659413@nixpkgs.nixlore.dev>
+In-Reply-To: <417264@nixpkgs.nixlore.dev>
+References: <417264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417297/commits/2f4a719c68ab8c3063779ec517eddf485f67db9d
-X-GitHub-Login: asauzeau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417264#issuecomment-2977659413
+X-GitHub-Login: huantianad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Antoine Sauzeau <antoine.sauzeau3@gmail.com>
----
- pkgs/by-name/dw/dwarf2json/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+Why doesn't Untiy come with these fonts preinstalled??? That's so strange, it has other fonts bundled with it, wonder if we should open a bug report...
 
-diff --git a/pkgs/by-name/dw/dwarf2json/package.nix b/pkgs/by-name/dw/dwarf2json/package.nix
-index 8c6fef5fe753..7b910440c0ce 100644
---- a/pkgs/by-name/dw/dwarf2json/package.nix
-+++ b/pkgs/by-name/dw/dwarf2json/package.nix
-@@ -26,7 +26,10 @@ buildGoModule (finalAttrs: {
-     homepage = "https://github.com/volatilityfoundation/dwarf2json";
-     description = "Convert ELF/DWARF symbol and type information into vol3's intermediate JSON";
-     license = licenses.vol-sl;
--    maintainers = with maintainers; [ arkivm ];
-+    maintainers = with maintainers; [
-+      arkivm
-+      asauzeau
-+    ];
-     mainProgram = "dwarf2json";
-   };
- })
+Have you confirmed all 3 fonts are needed? I only saw that Liberation Sans was needed for some situations.
+
+Can you also add a comment noting that these are "fonts used by built-in and third party editor tools" something like that

@@ -1,15 +1,15 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-ipmi: clean up dependencies
-Date: Mon, 16 Jun 2025 20:00:54 +0000
-Message-ID: <417116.merged.1750104054@nixpkgs.nixlore.dev>
-In-Reply-To: <417116@nixpkgs.nixlore.dev>
-References: <417116@nixpkgs.nixlore.dev>
+Subject: Re: python313Package.python-ipmi: future-1.0.0 not supported for interpreter python3.13
+Date: Mon, 16 Jun 2025 20:00:55 +0000
+Message-ID: <417098.closed.1750104055@nixpkgs.nixlore.dev>
+In-Reply-To: <417098@nixpkgs.nixlore.dev>
+References: <417098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417116
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/417098
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a9cfab152e8f3416d65406488e0c72dfb187de2d.
+Closed.

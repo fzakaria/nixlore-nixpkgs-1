@@ -1,28 +1,24 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] checkov: 3.2.441 -> 3.2.442
-Date: Mon, 16 Jun 2025 20:54:08 +0000
-Message-ID: <417326.c2978105348@nixpkgs.nixlore.dev>
-In-Reply-To: <417326@nixpkgs.nixlore.dev>
-References: <417326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages.libunwind: condition doFakeLibgcc on !stdenv.hostPlatform.isStatic
+Date: Mon, 16 Jun 2025 20:54:42 +0000
+Message-ID: <417354.rc2150867523@nixpkgs.nixlore.dev>
+In-Reply-To: <417354.patch.8f10f4f46933@nixpkgs.nixlore.dev>
+References: <417354@nixpkgs.nixlore.dev> <417354.patch.8f10f4f46933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417326#issuecomment-2978105348
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417354#discussion_r2150867523
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/compilers/llvm/common/libunwind/default.nix b/pkgs/development/compilers/llvm/common/libunwind/default.nix
+> @@ -12,7 +12,7 @@
+>    python3,
+>    libcxx,
+>    enableShared ? !stdenv.hostPlatform.isStatic,
+> -  doFakeLibgcc ? stdenv.hostPlatform.useLLVM,
+> +  doFakeLibgcc ? stdenv.hostPlatform.useLLVM && !stdenv.hostPlatform.isStatic,
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 417326`
-Commit: `7a80d20772be4c738bb0dcb577b60cebcac3090c`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- checkov
-- checkov.dist
+This isn't right, we can easily fix the error by referring to the library extension in `hostPlatform`.
+https://github.com/NixOS/nixpkgs/blob/f4c841ae5ea4b08546489a4d93b3ea583f3049d6/lib/systems/default.nix#L192

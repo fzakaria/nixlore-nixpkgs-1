@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] workflow/labels: switch to a scheduled trigger
-Date: Mon, 16 Jun 2025 12:25:09 +0000
-Message-ID: <416808.c2976458738@nixpkgs.nixlore.dev>
-In-Reply-To: <416808@nixpkgs.nixlore.dev>
-References: <416808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] prusa-slicer: 2.9.0 -> 2.9.2
+Date: Mon, 16 Jun 2025 12:25:46 +0000
+Message-ID: <417043.r2931936473@nixpkgs.nixlore.dev>
+In-Reply-To: <417043@nixpkgs.nixlore.dev>
+References: <417043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416808#issuecomment-2976458738
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417043#pullrequestreview-2931936473
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #417233
+Approved.
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

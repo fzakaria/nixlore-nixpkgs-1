@@ -1,12 +1,12 @@
 From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] rcon-cli: init at 1.7.0
-Date: Mon, 16 Jun 2025 05:34:07 +0000
-Message-ID: <417108.rc2149077907@nixpkgs.nixlore.dev>
+Date: Mon, 16 Jun 2025 05:34:23 +0000
+Message-ID: <417108.rc2149078151@nixpkgs.nixlore.dev>
 In-Reply-To: <417108.patch.752d6a93ba9f@nixpkgs.nixlore.dev>
 References: <417108@nixpkgs.nixlore.dev> <417108.patch.752d6a93ba9f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417108#discussion_r2149077907
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417108#discussion_r2149078151
 X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,15 +14,16 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/rc/rcon-cli/package.nix b/pkgs/by-name/rc/rcon-cli/package.nix
 > @@ -0,0 +1,38 @@
-> +{
-> +  buildGoModule,
-> +  fetchFromGitHub,
-> +  lib,
-> +  nix-update-script,
-> +}:
-> +buildGoModule rec {
+> [...]
+> +    changelog = "https://github.com/itzg/rcon-cli/releases/tag/${version}";
+> +    license = lib.licenses.asl20;
+> +    maintainers = with lib.maintainers; [
+> +      link00000000
+> +    ];
+> +    mainProgram = "rcon-cli";
+> +  };
+> +}
 
 ```suggestion
-buildGoModule (finalAttrs: {
+})
 ```
-this builder already supports such lambdas, prefer them over `rec` attrsets

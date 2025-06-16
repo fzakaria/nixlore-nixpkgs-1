@@ -1,19 +1,27 @@
-From: "pen-siv" <pen-siv@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vcv-rack 2.6.0: Fails to launch with segfault
-Date: Sun, 15 Jun 2025 22:31:04 +0000
-Message-ID: <393113.c2974725680@nixpkgs.nixlore.dev>
-In-Reply-To: <393113@nixpkgs.nixlore.dev>
-References: <393113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clean: init at 3.1
+Date: Mon, 16 Jun 2025 04:35:55 +0000
+Message-ID: <393363.rc2149026679@nixpkgs.nixlore.dev>
+In-Reply-To: <393363.patch.e9b6f129ae67@nixpkgs.nixlore.dev>
+References: <393363@nixpkgs.nixlore.dev> <393363.patch.e9b6f129ae67@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/393113#issuecomment-2974725680
-X-GitHub-Login: pen-siv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393363#discussion_r2149026679
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am noticing the same issue as the OP, but would also like to add that I am also getting a popup telling me that the Fundamental plugins are not installed. I can confirm that the ~/.local/share/Rack2/plugins-lin-x64 folder is empty as well. This is on a new install of NixOS 25.05 (also tried unstable) on a new laptop.
+> diff --git a/pkgs/by-name/cl/clean/package.nix b/pkgs/by-name/cl/clean/package.nix
+> @@ -0,0 +1,79 @@
+> [...]
+> +    maintainers = with lib.maintainers; [
+> +      bmrips
+> +      erin
+> +    ];
+> +    platforms = [
+> +      "i686-linux"
+> +      "x86_64-linux"
+> +    ];
 
-![Image](https://github.com/user-attachments/assets/c51000c8-d9cb-460c-9390-168b1e6e854a)
-
-(I get this issue with the proposed 2.6.3/2.6.4 package, as well, but the actual popups are missing their text)
+missing `mainProgram`

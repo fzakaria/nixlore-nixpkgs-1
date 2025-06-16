@@ -1,13 +1,13 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] haskellPackages.yaml: build executables
-Date: Mon, 16 Jun 2025 11:51:50 +0000
-Message-ID: <416121.rc2149772447@nixpkgs.nixlore.dev>
-In-Reply-To: <416121@nixpkgs.nixlore.dev>
-References: <416121@nixpkgs.nixlore.dev>
+Date: Mon, 16 Jun 2025 11:56:17 +0000
+Message-ID: <416121.rc2149791515@nixpkgs.nixlore.dev>
+In-Reply-To: <416121.rc2149772447@nixpkgs.nixlore.dev>
+References: <416121@nixpkgs.nixlore.dev> <416121.rc2149772447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416121#discussion_r2149772447
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416121#discussion_r2149791515
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +  # https://github.com/snoyberg/yaml/issues/194
 > +  yaml = addBuildDepend self.optparse-applicative (disableCabalFlag "no-exe" super.yaml);
 
-Can you also add `enableSeparateBinOutput`?
+OK, you've convinced me this should go in `configuration-nix.nix` since that's where all the other `enableSeparateBinOutput`s are :)

@@ -1,34 +1,30 @@
 From: "Yann Hamdaoui" <yann.hamdaoui@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] Add yannham to the maintainer list
-Date: Mon, 16 Jun 2025 13:01:18 +0000
-Message-ID: <417245.patch.00eae402c32e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] nickel: add yannham to maintainers
+Date: Mon, 16 Jun 2025 13:01:19 +0000
+Message-ID: <417245.patch.c7082db884a5@nixpkgs.nixlore.dev>
 In-Reply-To: <417245@nixpkgs.nixlore.dev>
 References: <417245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417245/commits/00eae402c32eb23a7be320a9bbb40d2021befd82
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417245/commits/c7082db884a50d425c1c07bf871fef6a07a12d87
 X-GitHub-Login: yannham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/ni/nickel/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 4ca444cecfd5..7f2e1acd7d99 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -27363,6 +27363,11 @@
-     github = "yanganto";
-     githubId = 10803111;
+diff --git a/pkgs/by-name/ni/nickel/package.nix b/pkgs/by-name/ni/nickel/package.nix
+index 5435356e206e..c60a028d5388 100644
+--- a/pkgs/by-name/ni/nickel/package.nix
++++ b/pkgs/by-name/ni/nickel/package.nix
+@@ -99,6 +99,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     maintainers = with lib.maintainers; [
+       felschr
+       matthiasbeyer
++      yannham
+     ];
+     mainProgram = "nickel";
    };
-+  yannham = {
-+    github = "yannham";
-+    githubId = 6530104;
-+    name = "Yann Hamdaoui";
-+  };
-   yannickulrich = {
-     email = "yannick.ulrich@proton.me";
-     github = "yannickulrich";

@@ -1,27 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cdncheck: 1.1.22 -> 1.1.23
-Date: Mon, 16 Jun 2025 20:53:00 +0000
-Message-ID: <417325.c2978101925@nixpkgs.nixlore.dev>
-In-Reply-To: <417325@nixpkgs.nixlore.dev>
-References: <417325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] dput-ng: Add missing dependency python3Packages.distro-info, install required configuration files
+Date: Mon, 16 Jun 2025 20:53:07 +0000
+Message-ID: <417346.r2933484083@nixpkgs.nixlore.dev>
+In-Reply-To: <417346@nixpkgs.nixlore.dev>
+References: <417346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417325#issuecomment-2978101925
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417346#pullrequestreview-2933484083
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Curious that this wasn't a thing when I first looked at the requirements, but I'll take your word for it
 
-Command: `nixpkgs-review pr 417325`
-Commit: `348d33d018c66269538e0d671908a5e824ea8dae`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- cdncheck
+Reviewed-by: pluiedev <pluiedev@users.noreply.github.com>

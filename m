@@ -1,15 +1,17 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mongosh: 2.5.1 -> 2.5.2
-Date: Mon, 16 Jun 2025 12:39:45 +0000
-Message-ID: <413611.closed.1750077585@nixpkgs.nixlore.dev>
-In-Reply-To: <413611@nixpkgs.nixlore.dev>
-References: <413611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/ssh-serve: wrapper for SSH ForceCommand
+Date: Mon, 16 Jun 2025 12:46:38 +0000
+Message-ID: <413627.c2976525976@nixpkgs.nixlore.dev>
+In-Reply-To: <413627@nixpkgs.nixlore.dev>
+References: <413627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413611
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413627#issuecomment-2976525976
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5579

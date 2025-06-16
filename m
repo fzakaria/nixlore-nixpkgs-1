@@ -1,17 +1,23 @@
-From: "pilz0" <pilz0@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mcp-k8s-go: init at 0.3.5
-Date: Mon, 16 Jun 2025 11:04:12 +0000
-Message-ID: <416765.c2976112416@nixpkgs.nixlore.dev>
-In-Reply-To: <416765@nixpkgs.nixlore.dev>
-References: <416765@nixpkgs.nixlore.dev>
+Subject: Re: Feature request: Deprecation detection mechanism for NixOS module options
+Date: Mon, 16 Jun 2025 11:04:30 +0000
+Message-ID: <416984.c2976113175@nixpkgs.nixlore.dev>
+In-Reply-To: <416984@nixpkgs.nixlore.dev>
+References: <416984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416765#issuecomment-2976112416
-X-GitHub-Login: pilz0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/416984#issuecomment-2976113175
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Squash commits into one
+Unrelated to the issue, but you should be using `lib.mkMerge` (not `//`) in the module system.
 
-sqaushed em :)
+
+
+> Being able to reuse configuration across work and home; servers, laptops, and desktops; or any other combination of use cases; is one of the great strengths of NixOS.
+
+I somewhat disagree in that people take it too far by trying to write modules that do too much. This might be one of them.
+
+To be clear, the deprecation mechanism is not for backwards compatibility, it's to give a full release cycle before removing the option.

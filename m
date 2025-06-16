@@ -1,25 +1,27 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/gitea: fix using sendmail
-Date: Mon, 16 Jun 2025 07:33:14 +0000
-Message-ID: <414965.rc2149241588@nixpkgs.nixlore.dev>
-In-Reply-To: <414965.rc2139564471@nixpkgs.nixlore.dev>
-References: <414965@nixpkgs.nixlore.dev> <414965.rc2139564471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcp-grafana: init at 0.4.2
+Date: Mon, 16 Jun 2025 08:54:02 +0000
+Message-ID: <414556.rc2149403708@nixpkgs.nixlore.dev>
+In-Reply-To: <414556.patch.231e7bf148b4@nixpkgs.nixlore.dev>
+References: <414556@nixpkgs.nixlore.dev> <414556.patch.231e7bf148b4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414965#discussion_r2149241588
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414556#discussion_r2149403708
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/gitea.nix b/nixos/modules/services/misc/gitea.nix
-> @@ -638,9 +649,15 @@ in
->            })
->          ]);
->  
-> -        mailer = mkIf (cfg.mailerPasswordFile != null) {
-> -          PASSWD = "#mailerpass#";
-> -        };
-> +        mailer = mkIf ((cfg.mailerPasswordFile != null) || cfg.mailerUseSendmail) (mkMerge [
+> diff --git a/pkgs/by-name/mc/mcp-grafana/package.nix b/pkgs/by-name/mc/mcp-grafana/package.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +  };
+> +
+> +  vendorHash = "sha256-61nn/p6Un+uHuPK4hipJ3A2DhAEqpWTGefM8ENAOP1E=";
+> +
+> +  ldflags = [
+> +    "-s"
+> +    "-w"
+> +    "-X main.version=${finalAttrs.version}"
 
-Thanks, fixed.
+Consider adding https://nixos.org/manual/nixpkgs/unstable/#versioncheckhook

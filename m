@@ -1,12 +1,12 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python313Packages.pyside6-fluent-widgets: init at 1.8.1
-Date: Mon, 16 Jun 2025 20:19:45 +0000
-Message-ID: <415446.rc2150801773@nixpkgs.nixlore.dev>
-In-Reply-To: <415446.patch.ffb1eb55aeda@nixpkgs.nixlore.dev>
-References: <415446@nixpkgs.nixlore.dev> <415446.patch.ffb1eb55aeda@nixpkgs.nixlore.dev>
+Date: Mon, 16 Jun 2025 20:24:57 +0000
+Message-ID: <415446.rc2150811555@nixpkgs.nixlore.dev>
+In-Reply-To: <415446.rc2150801773@nixpkgs.nixlore.dev>
+References: <415446@nixpkgs.nixlore.dev> <415446.rc2150801773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415446#discussion_r2150801773
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415446#discussion_r2150811555
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    hash = "sha256-PMpbGUFN7bb9jKBF+596x4WLqoHjjNN2gX0c4G+lCHo=";
 > +  };
 
-Why not `fetchFromGitHub` then?
+Ah ok.

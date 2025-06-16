@@ -1,17 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] difftastic: 0.63.0 -> 0.64.0
-Date: Mon, 16 Jun 2025 13:07:22 +0000
-Message-ID: <417151.c2976588774@nixpkgs.nixlore.dev>
-In-Reply-To: <417151@nixpkgs.nixlore.dev>
-References: <417151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/installShellFiles: describe fifo more accurately
+Date: Mon, 16 Jun 2025 13:10:21 +0000
+Message-ID: <417230.r2932074103@nixpkgs.nixlore.dev>
+In-Reply-To: <417230@nixpkgs.nixlore.dev>
+References: <417230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417151#issuecomment-2976588774
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417230#pullrequestreview-2932074103
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthiasbeyer merge not permitted (#305350): 
-CommitterPR: pr author is not committer
-R-Ryantm Maintainer merge: pr author is not r-ryantm
+Approved.
+
+Reviewed-by: teto <teto@users.noreply.github.com>

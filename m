@@ -1,28 +1,40 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] workflows/labels: fix syntax error
-Date: Mon, 16 Jun 2025 12:45:51 +0000
-Message-ID: <417241@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] workflows/labels: fix syntax error
+Date: Mon, 16 Jun 2025 12:45:52 +0000
+Message-ID: <417241.patch.2f3970c5d80b@nixpkgs.nixlore.dev>
+In-Reply-To: <417241@nixpkgs.nixlore.dev>
+References: <417241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417241
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417241/commits/2f3970c5d80b6320bd773163945037b7b4debb7c
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Introduced in #416808, 4d537009c6d2bf00f7177571909f61debff796c4.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ .github/workflows/labels.yml | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/417241
-base-commit: 11594d976a8376d16bf9aa3cee3a54404eef05dd
+diff --git a/.github/workflows/labels.yml b/.github/workflows/labels.yml
+index 2b487dc00407..1a3571ac0212 100644
+--- a/.github/workflows/labels.yml
++++ b/.github/workflows/labels.yml
+@@ -173,7 +173,7 @@ jobs:
+                   before.filter(name => !after.includes(name))
+                   .map(name => github.rest.issues.removeLabel({
+                     ...context.repo,
+-                    issue_number: pull_request.number
++                    issue_number: pull_request.number,
+                     name
+                   }))
+                 )
+@@ -183,7 +183,7 @@ jobs:
+                 if (added.length > 0) {
+                   await github.rest.issues.addLabels({
+                     ...context.repo,
+-                    issue_number: pull_request.number
++                    issue_number: pull_request.number,
+                     labels: added
+                   })
+                 }

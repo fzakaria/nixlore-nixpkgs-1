@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eksctl: 0.209.0 -> 0.210.0
-Date: Mon, 16 Jun 2025 02:29:35 +0000
-Message-ID: <416981.c2974928458@nixpkgs.nixlore.dev>
-In-Reply-To: <416981@nixpkgs.nixlore.dev>
-References: <416981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docs: fix fetchpatch2 example, warn about short hashes
+Date: Mon, 16 Jun 2025 03:28:06 +0000
+Message-ID: <416950.merged.1750044486@nixpkgs.nixlore.dev>
+In-Reply-To: <416950@nixpkgs.nixlore.dev>
+References: <416950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416981#issuecomment-2974928458
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416950
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Merged into master as f0872655835cd4cd4c61bf1538a73e5ba212d40e.

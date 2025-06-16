@@ -1,25 +1,25 @@
-From: "xyven1" <xyven1@users.noreply.github.com>
+From: "MrMebelMan" <MrMebelMan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sioyek: no window on wayland
-Date: Mon, 16 Jun 2025 19:06:46 +0000
-Message-ID: <417301.c2977767543@nixpkgs.nixlore.dev>
-In-Reply-To: <417301@nixpkgs.nixlore.dev>
-References: <417301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.django-mcp-server: init at 0.5.4
+Date: Mon, 16 Jun 2025 19:07:03 +0000
+Message-ID: <417101.c2977768629@nixpkgs.nixlore.dev>
+In-Reply-To: <417101@nixpkgs.nixlore.dev>
+References: <417101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/417301#issuecomment-2977767543
-X-GitHub-Login: xyven1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417101#issuecomment-2977768629
+X-GitHub-Login: MrMebelMan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm yeah, I can run the version in `nixos-25.05` on wayland just fine, no issues on my end. For reference my environment variables are as follows:
-```
-QT_STYLE_OVERRIDE=adwaita-dark
-QT_QPA_PLATFORMTHEME=adwaita
-XDG_SESSION_TYPE=wayland
-```
-You can try running a more recent version with 
-```
-nix run github:nixos/nixpkgs/nixpkgs-unstable#sioyek
-```
-and if that works it can be back-ported to the previous release.
+@dotlambda any specific examples? I'm on my 20th django nix package and they just use pythonImportsCheck and skip tests :sweat_smile: 
+
+I'm afraid that this case is different as upstream imports Django settings at import time and not dynamically, but I''ve managed to avoid this error by doing the following:
+
+import django
+from django.conf import settings
+settings.configure()  # Add your settings here if needed
+django.setup()
+import mcp_server
+
+Not sure if it's the correct way, but I'll try to add this to pythonImportsCheck

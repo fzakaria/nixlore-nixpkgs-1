@@ -1,40 +1,63 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jellyfin-ffmpeg: 7.1.1-4 -> 7.1.1-6
-Date: Mon, 16 Jun 2025 09:07:25 +0000
-Message-ID: <417172.patch.e9b231479004@nixpkgs.nixlore.dev>
-In-Reply-To: <417172@nixpkgs.nixlore.dev>
-References: <417172@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_miru_5.5.10_=E2=86=92_6.3.9?=
+Date: Mon, 16 Jun 2025 09:11:38 +0000
+Message-ID: <417173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417172/commits/e9b2314790049d769037f126db6d9597d055cbbc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/417173
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/je/jellyfin-ffmpeg/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/je/jellyfin-ffmpeg/package.nix b/pkgs/by-name/je/jellyfin-ffmpeg/package.nix
-index 5acab4363d02..0748c895def5 100644
---- a/pkgs/by-name/je/jellyfin-ffmpeg/package.nix
-+++ b/pkgs/by-name/je/jellyfin-ffmpeg/package.nix
-@@ -5,7 +5,7 @@
- }:
- 
- let
--  version = "7.1.1-4";
-+  version = "7.1.1-6";
- in
- 
- (ffmpeg_7-full.override {
-@@ -14,7 +14,7 @@ in
-     owner = "jellyfin";
-     repo = "jellyfin-ffmpeg";
-     rev = "v${version}";
--    hash = "sha256-7KHo+kVZl/fkXiChFJ5L+WhuFPx0oqQG+/CQQwTH+/4=";
-+    hash = "sha256-mXPiNSI/c1CEblUxOC69gRRcPgDlopmHGHFE2r7RaHk=";
-   };
- }).overrideAttrs
-   (old: {
+- Unstable (25.11)
+
+### Package name
+
+miru
+
+### Upstream version
+
+6.3.9
+
+### Nixpkgs version
+
+5.5.10
+
+### Changelog
+
+_No response_
+
+### Additional context
+
+License needs to be updated to [business source license](https://github.com/NixOS/nixpkgs/blob/master/lib/licenses.nix#L265) since it's [not stated](https://github.com/ThaUnknown/miru/issues/658) in the [changelog](https://github.com/ThaUnknown/miru/compare/v5.5.10...v6.3.9#diff-c693279643b8cd5d248172d9c22cb7cf4ed163a3c98c8a3f69c2717edd3eacb7).
+
+
+Being worked in: https://github.com/NixOS/nixpkgs/pull/416897
+
+### Notify maintainers
+
+@d4ilyrun @matteo-pacini
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/417173

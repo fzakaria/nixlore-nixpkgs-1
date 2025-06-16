@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] suwayomi-server: 1.1.1 -> 2.1.1867
-Date: Sun, 15 Jun 2025 22:23:21 +0000
-Message-ID: <400589.c2974722523@nixpkgs.nixlore.dev>
-In-Reply-To: <400589@nixpkgs.nixlore.dev>
-References: <400589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc: stop passing --with-ld when cross compiling
+Date: Mon, 16 Jun 2025 05:26:27 +0000
+Message-ID: <400734.c2975148347@nixpkgs.nixlore.dev>
+In-Reply-To: <400734@nixpkgs.nixlore.dev>
+References: <400734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400589#issuecomment-2974722523
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400734#issuecomment-2975148347
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5577
+Bisect says that this merge broke `gnat` build with:
+```
+error while loading shared libraries: libisl.so.19: cannot open shared object file
+```
+https://github.com/NixOS/nixpkgs/issues/413309

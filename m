@@ -1,12 +1,12 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] php.extensions.systemd: init at 0.1.2-unstable-2018-06-11
-Date: Mon, 16 Jun 2025 10:18:57 +0000
-Message-ID: <416733.rc2149591371@nixpkgs.nixlore.dev>
-In-Reply-To: <416733.patch.7c701efdc221@nixpkgs.nixlore.dev>
-References: <416733@nixpkgs.nixlore.dev> <416733.patch.7c701efdc221@nixpkgs.nixlore.dev>
+Date: Mon, 16 Jun 2025 10:19:18 +0000
+Message-ID: <416733.rc2149592189@nixpkgs.nixlore.dev>
+In-Reply-To: <416733.rc2149591371@nixpkgs.nixlore.dev>
+References: <416733@nixpkgs.nixlore.dev> <416733.rc2149591371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416733#discussion_r2149591371
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416733#discussion_r2149592189
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  patches = [
 > +    # Add missing arginfo to supress the warning
 
-```suggestion
-    # Add missing arginfo to suppress the warning
-```
+Sorry about this one :(

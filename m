@@ -1,8 +1,8 @@
 From: "fisuri" <fisuri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: rpi-imager: module "adwaita-dark" is not installed
-Date: Mon, 16 Jun 2025 15:35:53 +0000
-Message-ID: <416914.closed.1750088153@nixpkgs.nixlore.dev>
+Date: Mon, 16 Jun 2025 15:36:05 +0000
+Message-ID: <416914.reopened.1750088165@nixpkgs.nixlore.dev>
 In-Reply-To: <416914@nixpkgs.nixlore.dev>
 References: <416914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Reopened.

@@ -1,15 +1,26 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libgig: 4.4.1 -> 4.5.0
-Date: Mon, 16 Jun 2025 22:02:12 +0000
-Message-ID: <413762.merged.1750111332@nixpkgs.nixlore.dev>
-In-Reply-To: <413762@nixpkgs.nixlore.dev>
-References: <413762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] handlr-regex: 0.12.1 -> 0.13.0
+Date: Mon, 16 Jun 2025 22:02:21 +0000
+Message-ID: <413711.c2978296359@nixpkgs.nixlore.dev>
+In-Reply-To: <413711@nixpkgs.nixlore.dev>
+References: <413711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413762
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413711#issuecomment-2978296359
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9fbcfa5dd2864e7513c9f8d8c1d94516fb9f590c.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 413711`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- handlr-regex

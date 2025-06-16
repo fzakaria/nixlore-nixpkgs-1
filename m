@@ -1,131 +1,51 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] sl1-to-photon: move to pkgs/by-name
-Date: Mon, 16 Jun 2025 20:23:32 +0000
-Message-ID: <417345.patch.b513b2a6e67e@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] kohighlights: use python312Packages
+Date: Mon, 16 Jun 2025 20:23:33 +0000
+Message-ID: <417345.patch.71c373c41e64@nixpkgs.nixlore.dev>
 In-Reply-To: <417345@nixpkgs.nixlore.dev>
 References: <417345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417345/commits/b513b2a6e67e50d1555047cf6171d638468e7c81
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417345/commits/71c373c41e6456dc4c0d76f95be3319f8b887ef6
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Shiboken2, and thus pyside2, is broken on Python 3.13.
 ---
- .../misc/sl1-to-photon/default.nix            | 42 -------------------
- pkgs/by-name/sl/sl1-to-photon/package.nix     | 42 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 42 insertions(+), 44 deletions(-)
- delete mode 100644 pkgs/applications/misc/sl1-to-photon/default.nix
- create mode 100644 pkgs/by-name/sl/sl1-to-photon/package.nix
+ pkgs/by-name/ko/kohighlights/package.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/misc/sl1-to-photon/default.nix b/pkgs/applications/misc/sl1-to-photon/default.nix
-deleted file mode 100644
-index f763d9fcb90d..000000000000
---- a/pkgs/applications/misc/sl1-to-photon/default.nix
-+++ /dev/null
-@@ -1,42 +0,0 @@
--{
--  lib,
--  fetchFromGitHub,
--  python312Packages,
--}:
--let
--  version = "0.1.3+";
--in
--python312Packages.buildPythonApplication rec {
--  pname = "sl1-to-photon";
--  inherit version;
--
--  src = fetchFromGitHub {
--    owner = "cab404";
--    repo = "SL1toPhoton";
--    rev = "7edc6ea99818622f5d49ac7af80ddd4916b8c19f";
--    sha256 = "ssFfjlBMi3FHosDBUA2gs71VUIBkEdPVcV3STNxmOIM=";
--  };
--
--  pythonPath = with python312Packages; [
--    pyphotonfile
--    pillow
--    numpy
--    pyside2
--    shiboken2
--  ];
--
--  format = "setuptools";
--
--  installPhase = ''
--    install -D -m 0755 SL1_to_Photon.py $out/bin/${pname}
--  '';
--
--  meta = with lib; {
--    maintainers = [ maintainers.cab404 ];
--    license = licenses.gpl3Plus;
--    description = "Tool for converting Slic3r PE's SL1 files to Photon files for the Anycubic Photon 3D-Printer";
--    homepage = "https://github.com/cab404/SL1toPhoton";
--    mainProgram = "sl1-to-photon";
--  };
--
--}
-diff --git a/pkgs/by-name/sl/sl1-to-photon/package.nix b/pkgs/by-name/sl/sl1-to-photon/package.nix
-new file mode 100644
-index 000000000000..f763d9fcb90d
---- /dev/null
-+++ b/pkgs/by-name/sl/sl1-to-photon/package.nix
-@@ -0,0 +1,42 @@
-+{
-+  lib,
-+  fetchFromGitHub,
+diff --git a/pkgs/by-name/ko/kohighlights/package.nix b/pkgs/by-name/ko/kohighlights/package.nix
+index 59e0094288bf..b1b64f33e504 100644
+--- a/pkgs/by-name/ko/kohighlights/package.nix
++++ b/pkgs/by-name/ko/kohighlights/package.nix
+@@ -2,14 +2,16 @@
+   stdenv,
+   lib,
+   fetchFromGitHub,
+-  python3,
+-  python3Packages,
 +  python312Packages,
-+}:
+   qt5,
+   makeWrapper,
+   copyDesktopItems,
+   makeDesktopItem,
+ }:
+ 
 +let
-+  version = "0.1.3+";
++  python3Packages = python312Packages;
 +in
-+python312Packages.buildPythonApplication rec {
-+  pname = "sl1-to-photon";
-+  inherit version;
-+
-+  src = fetchFromGitHub {
-+    owner = "cab404";
-+    repo = "SL1toPhoton";
-+    rev = "7edc6ea99818622f5d49ac7af80ddd4916b8c19f";
-+    sha256 = "ssFfjlBMi3FHosDBUA2gs71VUIBkEdPVcV3STNxmOIM=";
-+  };
-+
-+  pythonPath = with python312Packages; [
-+    pyphotonfile
-+    pillow
-+    numpy
-+    pyside2
-+    shiboken2
-+  ];
-+
-+  format = "setuptools";
-+
-+  installPhase = ''
-+    install -D -m 0755 SL1_to_Photon.py $out/bin/${pname}
-+  '';
-+
-+  meta = with lib; {
-+    maintainers = [ maintainers.cab404 ];
-+    license = licenses.gpl3Plus;
-+    description = "Tool for converting Slic3r PE's SL1 files to Photon files for the Anycubic Photon 3D-Printer";
-+    homepage = "https://github.com/cab404/SL1toPhoton";
-+    mainProgram = "sl1-to-photon";
-+  };
-+
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 918e3cf05fd7..73c6de8f98c3 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2823,8 +2823,6 @@ with pkgs;
- 
-   dotnetfx40 = callPackage ../development/libraries/dotnetfx40 { };
- 
--  sl1-to-photon = callPackage ../applications/misc/sl1-to-photon { };
--
-   drone = callPackage ../development/tools/continuous-integration/drone { };
-   drone-oss = callPackage ../development/tools/continuous-integration/drone {
-     enableUnfree = false;
+ python3Packages.buildPythonApplication rec {
+   pname = "kohighlights";
+   version = "2.3.1.0";
+@@ -65,7 +67,7 @@ python3Packages.buildPythonApplication rec {
+     mkdir -p $out/bin $out/share/KoHighlights
+     rm -rf docs screens
+     cp -r * $out/share/KoHighlights
+-    makeWrapper ${python3.interpreter} $out/bin/KoHighlights \
++    makeWrapper ${python3Packages.python.interpreter} $out/bin/KoHighlights \
+       --add-flags "$out/share/KoHighlights/main.py" \
+       --set PYTHONPATH "${python3Packages.makePythonPath dependencies}" \
+       ''${qtWrapperArgs[@]}

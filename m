@@ -1,48 +1,75 @@
-From: "theobori" <theobori@users.noreply.github.com>
+From: =?utf-8?q?Th=C3=A9o_Bori?= <theo1.bori@epitech.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.tmdbsimple: init at 2.9.2-unstable-2025-01-07
-Date: Mon, 16 Jun 2025 16:16:02 +0000
-Message-ID: <417272@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.tmdbsimple: init at 2.9.2-unstable-2025-01-07
+Date: Mon, 16 Jun 2025 16:16:03 +0000
+Message-ID: <417272.patch.e5fe9cc5ac70@nixpkgs.nixlore.dev>
+In-Reply-To: <417272@nixpkgs.nixlore.dev>
+References: <417272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417272
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417272/commits/e5fe9cc5ac7025dc75136dbab3c1ac7abfb5ecfd
 X-GitHub-Login: theobori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Initialize a Python package (https://github.com/celiao/tmdbsimple) that wrap The Movie Database API .
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ .../python-modules/tmdbsimple/default.nix     | 36 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/development/python-modules/tmdbsimple/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/417272
-base-commit: 3e919736b226935a050daffee35127b7cdca837e
+diff --git a/pkgs/development/python-modules/tmdbsimple/default.nix b/pkgs/development/python-modules/tmdbsimple/default.nix
+new file mode 100644
+index 000000000000..d629e66ac1ce
+--- /dev/null
++++ b/pkgs/development/python-modules/tmdbsimple/default.nix
+@@ -0,0 +1,36 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  setuptools,
++  requests,
++}:
++
++buildPythonPackage {
++  pname = "tmdbsimple";
++  version = "2.9.2-unstable-2025-01-07";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "celiao";
++    repo = "tmdbsimple";
++    rev = "0b3359f7bab3ade391b2e5de964ed115b00984a6";
++    hash = "sha256-usyL2lHSJwvPnWncI3K+yTmeU5DN1AkRzHC5nFh3vxs=";
++  };
++
++  build-system = [ setuptools ];
++
++  dependencies = [ requests ];
++
++  pythonImportsCheck = [ "tmdbsimple" ];
++
++  # The tests require an internet connection and an API key
++  doCheck = false;
++
++  meta = {
++    description = "Wrapper for The Movie Database API v3";
++    homepage = "https://github.com/celiao/tmdbsimple";
++    license = lib.licenses.gpl3Plus;
++    maintainers = with lib.maintainers; [ theobori ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 366ee388f55b..b2a639418e10 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -17722,6 +17722,8 @@ self: super: with self; {
+ 
+   tmb = callPackage ../development/python-modules/tmb { };
+ 
++  tmdbsimple = callPackage ../development/python-modules/tmdbsimple { };
++
+   tnefparse = callPackage ../development/python-modules/tnefparse { };
+ 
+   todoist = callPackage ../development/python-modules/todoist { };

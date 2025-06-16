@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fishPlugins.exercism-cli-fish-wrapper: 0-unstable-2024-11-29 -> 0-unstable-2025-06-12
-Date: Mon, 16 Jun 2025 05:45:56 +0000
-Message-ID: <417143.patch.eb84bcf9c9a4@nixpkgs.nixlore.dev>
-In-Reply-To: <417143@nixpkgs.nixlore.dev>
-References: <417143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nipap: init at v0.32.7
+Date: Mon, 16 Jun 2025 05:47:36 +0000
+Message-ID: <417076.rc2149093914@nixpkgs.nixlore.dev>
+In-Reply-To: <417076.r2930708046@nixpkgs.nixlore.dev>
+References: <417076@nixpkgs.nixlore.dev> <417076.r2930708046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417143/commits/eb84bcf9c9a4a6d2ed8493a6017ea860655cf528
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417076#discussion_r2149093914
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/fish/plugins/exercism-cli-fish-wrapper.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/doc/release-notes/rl-2511.section.md b/doc/release-notes/rl-2511.section.md
+> @@ -9,6 +9,8 @@
+>    and newer series. However, embedded chips without LSX (Loongson SIMD eXtension), such as 2K0300 SoC, are not
+>    supported. `pkgsCross.loongarch64-linux-embedded` can be used to build software and systems for these platforms.
+>  
+> +- `nipap`: Created a new package and NixOS modules (`services.nipap`) for [NIPAP](https://spritelink.github.io/NIPAP/), the Neat IP Address Planner.
 
-diff --git a/pkgs/shells/fish/plugins/exercism-cli-fish-wrapper.nix b/pkgs/shells/fish/plugins/exercism-cli-fish-wrapper.nix
-index d2681ea48c33..de8e68b55288 100644
---- a/pkgs/shells/fish/plugins/exercism-cli-fish-wrapper.nix
-+++ b/pkgs/shells/fish/plugins/exercism-cli-fish-wrapper.nix
-@@ -6,13 +6,13 @@
- }:
- buildFishPlugin {
-   pname = "exercism-cli-fish-wrapper";
--  version = "0-unstable-2024-11-29";
-+  version = "0-unstable-2025-06-12";
- 
-   src = fetchFromGitHub {
-     owner = "glennj";
-     repo = "exercism-cli-fish-wrapper";
--    rev = "f25f76dcc9bf164c30a9292a16a2159c9350a146";
--    hash = "sha256-R9Vf8tlLytqvMlJdWGyTy1g0TUhOcp7tifz0Bxb4Gts=";
-+    rev = "fc00e992b73adc63596e1406a8554313d642204f";
-+    hash = "sha256-w2aGakB/Kel0TMaZ44/WC6syhetohJzn5kgwgW7Kdqs=";
-   };
- 
-   passthru.updateScript = unstableGitUpdater { };
+```suggestion
+- [NIPAP](https://spritelink.github.io/NIPAP/), the Neat IP Address Planner. Available at [](#opt-services.nipap).
+```
+This wording is better.
+
+But **do not** put it in here, update `nixos/doc/manual/release-notes/rl-2511.section.md` instead.

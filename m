@@ -1,29 +1,24 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "pbek" <pbek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] node-core-utils: init at 5.14.1
-Date: Sun, 15 Jun 2025 15:36:22 +0000
-Message-ID: <400366.rc2148312838@nixpkgs.nixlore.dev>
-In-Reply-To: <400366.patch.7b1ad552e154@nixpkgs.nixlore.dev>
-References: <400366@nixpkgs.nixlore.dev> <400366.patch.7b1ad552e154@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: jetbrains-plugin (github-copilot)
+Date: Mon, 16 Jun 2025 06:32:54 +0000
+Message-ID: <400317.c2975269192@nixpkgs.nixlore.dev>
+In-Reply-To: <400317@nixpkgs.nixlore.dev>
+References: <400317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400366#discussion_r2148312838
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/400317#issuecomment-2975269192
+X-GitHub-Login: pbek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/no/node-core-utils/package.nix b/pkgs/by-name/no/node-core-utils/package.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +  };
-> +
-> +  npmDepsHash = "sha256-z9IvBpT+EmR0aTeP6bvIhDb9OIzW5miOdZ4EiyobGXo=";
-> +
-> +  # Upstream doesn't provide any lock file so we provide our own:
-> +  postPatch = ''
-> +    cp ${./package-lock.json} package-lock.json
-> +  '';
+@SamueleFacenda, I updated my flake on Sunday to the latest NixOS unstable ('ee930f9755f58096ac6e8ca94a1887e0534e2d81') and I can build the plugin anymore.
 
-It would be good to provide the lockfile upstream. (#327064)
+```
+error: output '/nix/store/r49qs4zfs8n2jqblmizmlxhw8bs0jyvk-phpstorm-with-plugins-2025.1.1' is not allowed to refer to the following paths:
+         /nix/store/8cwzzc20r4dnaz4ii9bp91w5v1g52biq-phpstorm-2025.1.1
+error: 1 dependencies of derivation '/nix/store/yc9m2dfrh6clm3lhxnjyfvwn5hdfvrh3-man-paths.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/l6rlgdcrzvgk20cqj3zajj9bcz48x3nw-phpstorm-with-plugins-2025.1.1_fish-completions.drv' failed to build
+```
 
-Upstream discussion suggests it would be uncontroversial to add it back, now that a use case exists: https://github.com/nodejs/node-core-utils/issues/311
+Do you get the same issue?

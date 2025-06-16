@@ -1,40 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.google-cloud-network-connectivity: 2.8.0 -> 2.8.1
-Date: Mon, 16 Jun 2025 04:05:01 +0000
-Message-ID: <417126.patch.c71a6b140cb9@nixpkgs.nixlore.dev>
-In-Reply-To: <417126@nixpkgs.nixlore.dev>
-References: <417126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hydra: avoid drawing in development dependencies from nix 2.29 on runtime
+Date: Mon, 16 Jun 2025 04:31:56 +0000
+Message-ID: <417078.c2975070147@nixpkgs.nixlore.dev>
+In-Reply-To: <417078@nixpkgs.nixlore.dev>
+References: <417078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417126/commits/c71a6b140cb9758e5c3284dc6ada6e95826ea427
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417078#issuecomment-2975070147
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../google-cloud-network-connectivity/default.nix             | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The VM test still seems to be happy, I only see this but it doesn't seem to affect the result:
 
-diff --git a/pkgs/development/python-modules/google-cloud-network-connectivity/default.nix b/pkgs/development/python-modules/google-cloud-network-connectivity/default.nix
-index b3ea85b95c11..74c9bc3524ac 100644
---- a/pkgs/development/python-modules/google-cloud-network-connectivity/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-network-connectivity/default.nix
-@@ -15,7 +15,7 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-network-connectivity";
--  version = "2.8.0";
-+  version = "2.8.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     inherit version;
-     pname = "google_cloud_network_connectivity";
--    hash = "sha256-NHZII5BYlysvlPBxXSu9nN7uqh/Ly3dLtgEuTS9eQOw=";
-+    hash = "sha256-U8czLn5ttFuJ2VynJ0R/fJlK9r0zC43qpP1aU8coorA=";
-   };
- 
-   build-system = [ setuptools ];
+```
+machine # [   32.811979] hydra-server[1329]: Attempt to call undefined import method with arguments ("5.70") via package "Catalyst::Runtime" (Perhaps you forgot to load the package?) at /nix/store/0lnla6ngbv4cxsjd0q02g95jj481ksrl-hydra-0-unstable-2025-05-27/libexec/hydra/lib/Hydra.pm line 10.
+machine: (finished: must succeed: hydra-create-user admin --role admin --password admin, in 8.26 seconds)
+```
+
+Otherwise I think this makes sense, though my perl knowledge is not the greatest.

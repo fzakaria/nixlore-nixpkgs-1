@@ -1,30 +1,24 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] nixos/tests/networking: add rnhmjoj as maintainer
-Date: Mon, 16 Jun 2025 06:49:20 +0000
-Message-ID: <417150.patch.632c8f720eb7@nixpkgs.nixlore.dev>
-In-Reply-To: <417150@nixpkgs.nixlore.dev>
-References: <417150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] station: drop
+Date: Mon, 16 Jun 2025 06:49:46 +0000
+Message-ID: <417103.c2975305301@nixpkgs.nixlore.dev>
+In-Reply-To: <417103@nixpkgs.nixlore.dev>
+References: <417103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417150/commits/632c8f720eb7ed2a4ba341adff303378820f61b7
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417103#issuecomment-2975305301
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/networking/networkd-and-scripted.nix | 1 +
- 1 file changed, 1 insertion(+)
+Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
 
-diff --git a/nixos/tests/networking/networkd-and-scripted.nix b/nixos/tests/networking/networkd-and-scripted.nix
-index 8678e6b6ee17..c5b8b213098d 100644
---- a/nixos/tests/networking/networkd-and-scripted.nix
-+++ b/nixos/tests/networking/networkd-and-scripted.nix
-@@ -1458,6 +1458,7 @@ lib.mapAttrs (lib.const (
-     attrs
-     // {
-       name = "${attrs.name}-Networking-${if networkd then "Networkd" else "Scripted"}";
-+      meta.maintainers = with lib.maintainers; [ rnhmjoj ];
-     }
-   )
- )) testCases
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.05
+git worktree add -d .worktree/backport-417103-to-release-25.05 origin/release-25.05
+cd .worktree/backport-417103-to-release-25.05
+git switch --create backport-417103-to-release-25.05
+git cherry-pick -x b96ba61ce130cdd621d8468c8e11cd021d63fb96
+```

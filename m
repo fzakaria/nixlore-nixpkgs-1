@@ -1,15 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] heroku: 10.6.1 -> 10.10.0
-Date: Sat, 14 Jun 2025 11:36:53 +0000
-Message-ID: <406000.merged.1749901013@nixpkgs.nixlore.dev>
-In-Reply-To: <406000@nixpkgs.nixlore.dev>
-References: <406000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sgdboop: init at 1.3.1
+Date: Mon, 16 Jun 2025 09:01:38 +0000
+Message-ID: <405710.c2975682679@nixpkgs.nixlore.dev>
+In-Reply-To: <405710@nixpkgs.nixlore.dev>
+References: <405710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406000
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405710#issuecomment-2975682679
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5cfe0cd77890a45fc6b13c178606e7a3ea66c8d2.
+@fxzzi I've force pushed to your branch, replacing patch with a vendored file. Hope you don't mind. See https://github.com/NixOS/nixpkgs/tree/master/pkgs#patches

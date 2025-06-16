@@ -1,32 +1,25 @@
-From: "K900" <me@0upti.me>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] linux_testing: 6.16-rc1 -> 6.16-rc2
-Date: Mon, 16 Jun 2025 09:39:18 +0000
-Message-ID: <417182.patch.aebe0591a964@nixpkgs.nixlore.dev>
-In-Reply-To: <417182@nixpkgs.nixlore.dev>
-References: <417182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pytestCheckHook: reference to installed site packgaes by default
+Date: Mon, 16 Jun 2025 09:40:17 +0000
+Message-ID: <417079.c2975835414@nixpkgs.nixlore.dev>
+In-Reply-To: <417079@nixpkgs.nixlore.dev>
+References: <417079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417182/commits/aebe0591a964446d608666b24fb2767ed4d21f48
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417079#issuecomment-2975835414
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> This looks pretty good. I'm not sure though how is hiding `-m pytest` necessary, or how is it related.
 
-diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index 2d18f73d36c6..6c7ddb2bbea1 100644
---- a/pkgs/os-specific/linux/kernel/kernels-org.json
-+++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -1,7 +1,7 @@
- {
-     "testing": {
--        "version": "6.16-rc1",
--        "hash": "sha256:0wi66d2wma4lfs3pbwqg7k1pavxc3wyr54yxii3mmaab81pfdx27"
-+        "version": "6.16-rc2",
-+        "hash": "sha256:1hzkpp5161ss40d8j9nzvzyw6vljslx0pk5fin0klj884l5i8igh"
-     },
-     "6.1": {
-         "version": "6.1.141",
+It is in fact not related. I hide them because the flags are displayed as "pytest flags," which I think should be "flags passed to pytest." Since `-m pytest` are passed to `python` to invoke `pytest`, they should not be listed as pytest flags.
+
+> Also, have you checked whether this fixes the issue on some packages that currently e.g do a `cd $out` in `preCheck`?
+
+I tried, but the internet connection in our lab is not stable enough for a long build.
+
+Could someone help test `python3Packages.dtw-python` after this change?
+
+@ofborg build python3Packages.dtw-python

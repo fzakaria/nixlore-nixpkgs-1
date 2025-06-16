@@ -1,78 +1,50 @@
-From: =?utf-8?b?UMOpdGVyIEJvaG5lciAoeHp2Zik=?= <peter@bohner.me>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/services/zerotierone: add setting to auto-configure DNS
-Date: Mon, 16 Jun 2025 00:02:17 +0000
-Message-ID: <417102.patch.e64f6b49ffa3@nixpkgs.nixlore.dev>
-In-Reply-To: <417102@nixpkgs.nixlore.dev>
-References: <417102@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] station: drop
+Date: Mon, 16 Jun 2025 00:21:09 +0000
+Message-ID: <417103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417102/commits/e64f6b49ffa3d1df3ffbb1123b7109bbf1a3b147
-X-GitHub-Login: x-zvf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417103
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This commit adds the boolean
-services.zerotierone.generateSystemdNetworkdConfig
-(and the related services.zerotierone.systemdManagerPackage)
-which enables running zerotier-systemd-manager after starting zerotier.
-This is done in postStart, because the connection needs to be established
-for the zerotier-systemd-manager to work. Currently, this is done with
-a sleep command. There may be a better way, but I think this suffices.
----
- .../services/networking/zerotierone.nix       | 28 ++++++++++++++++++-
- 1 file changed, 27 insertions(+), 1 deletion(-)
+Per the contributing guidelines there must be a committer in meta.maintainers to unblock fast updates.
 
-diff --git a/nixos/modules/services/networking/zerotierone.nix b/nixos/modules/services/networking/zerotierone.nix
-index ebf800cf3f26..b61a1a33eb7a 100644
---- a/nixos/modules/services/networking/zerotierone.nix
-+++ b/nixos/modules/services/networking/zerotierone.nix
-@@ -38,6 +38,20 @@ in
- 
-   options.services.zerotierone.package = mkPackageOption pkgs "zerotierone" { };
- 
-+  options.services.zerotierone.systemdManagerPackage =
-+    mkPackageOption pkgs "zerotier-systemd-manager"
-+      { };
-+
-+  options.services.zerotierone.generateSystemdNetworkdConfig = mkOption {
-+    default = false;
-+    type = types.bool;
-+    example = true;
-+    description = ''
-+      Generate the files necessary for resoltion of zerotier DNS names to work
-+      with systemd-networkd using the zerotier-systemd-manager tool.
-+    '';
-+  };
-+
-   options.services.zerotierone.localConf = mkOption {
-     default = { };
-     description = ''
-@@ -83,6 +97,16 @@ in
-           ln -s ${localConfFile} ${localConfFilePath}
-         '';
- 
-+      postStart = lib.optionalString cfg.generateSystemdNetworkdConfig ''
-+        # zerotier-systemd-manager requires http://localhost:9993 to be available,
-+        # which may take some short time.
-+
-+        sleep 5
-+
-+        # a failure of zerotier-systemd-manager should not take down the zerotierone service.
-+        ${lib.getExe cfg.systemdManagerPackage} || true
-+      '';
-+
-       serviceConfig = {
-         ExecStart = "${cfg.package}/bin/zerotier-one -p${toString cfg.port}";
-         Restart = "always";
-@@ -97,7 +121,9 @@ in
-     # ZeroTier receives UDP transmissions
-     networking.firewall.allowedUDPPorts = [ cfg.port ];
- 
--    environment.systemPackages = [ cfg.package ];
-+    environment.systemPackages = [
-+      cfg.package
-+    ] ++ lib.optional cfg.generateSystemdNetworkdConfig cfg.systemdManagerPackage;
- 
-     # Prevent systemd from potentially changing the MAC address
-     systemd.network.links."50-zerotier" = {
+But this browser is a joke, all electron browser are. They cannot be safe browsers by design. And this one pins Electron 27 and we ship its vendored Electron version. It went EOL on 2024-04-16.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/417103
+base-commit: 5a0be37d950a180a4853647674c89ec286e538c1

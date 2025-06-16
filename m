@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "ninjack-dev" <ninjack-dev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pypck: 0.8.6 -> 0.8.8
-Date: Mon, 16 Jun 2025 13:05:44 +0000
-Message-ID: <403936.merged.1750079144@nixpkgs.nixlore.dev>
-In-Reply-To: <403936@nixpkgs.nixlore.dev>
-References: <403936@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_oh-my-posh_24.11.4_=E2=86=92_25.21.0?=
+Date: Mon, 16 Jun 2025 22:38:54 +0000
+Message-ID: <404020.c2978376420@nixpkgs.nixlore.dev>
+In-Reply-To: <404020@nixpkgs.nixlore.dev>
+References: <404020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403936
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/404020#issuecomment-2978376420
+X-GitHub-Login: ninjack-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e9aad22d6aac3a6a0fd58d00bd4f51dacf3d0079.
+Closed with [#406808](https://github.com/NixOS/nixpkgs/pull/406808).

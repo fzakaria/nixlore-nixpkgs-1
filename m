@@ -1,27 +1,22 @@
-From: "dbreyfogle" <dbreyfogle@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dbt-fusion: init at 2.0.0-beta.33
-Date: Mon, 16 Jun 2025 22:19:39 +0000
-Message-ID: <417372.c2978328168@nixpkgs.nixlore.dev>
-In-Reply-To: <417372@nixpkgs.nixlore.dev>
-References: <417372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nipap: init at v0.32.7
+Date: Mon, 16 Jun 2025 22:21:59 +0000
+Message-ID: <417076.rc2150993895@nixpkgs.nixlore.dev>
+In-Reply-To: <417076.rc2149093914@nixpkgs.nixlore.dev>
+References: <417076@nixpkgs.nixlore.dev> <417076.rc2149093914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417372#issuecomment-2978328168
-X-GitHub-Login: dbreyfogle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417076#discussion_r2150993895
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/doc/release-notes/rl-2511.section.md b/doc/release-notes/rl-2511.section.md
+> @@ -9,6 +9,8 @@
+>    and newer series. However, embedded chips without LSX (Loongson SIMD eXtension), such as 2K0300 SoC, are not
+>    supported. `pkgsCross.loongarch64-linux-embedded` can be used to build software and systems for these platforms.
+>  
+> +- `nipap`: Created a new package and NixOS modules (`services.nipap`) for [NIPAP](https://spritelink.github.io/NIPAP/), the Neat IP Address Planner.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 417372`
-Commit: `5b162ff73879605995f78500b0b9538d1691d1a0`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- dbt-fusion
+D'oh, I'm an idiot.

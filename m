@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "nyanloutre" <nyanloutre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] claude-code: init at 0.2.9
-Date: Sun, 15 Jun 2025 04:51:09 +0000
-Message-ID: <384860.c2973494099@nixpkgs.nixlore.dev>
-In-Reply-To: <384860@nixpkgs.nixlore.dev>
-References: <384860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] radarr: build from source
+Date: Mon, 16 Jun 2025 09:02:07 +0000
+Message-ID: <384974.c2975684252@nixpkgs.nixlore.dev>
+In-Reply-To: <384974@nixpkgs.nixlore.dev>
+References: <384974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384860#issuecomment-2973494099
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384974#issuecomment-2975684252
+X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/how-to-run-an-update-script-from-an-installed-package/65667/1
+@niklaskorz I also included the latest update, is it good for a merge as it is ?

@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] kdePackages: Frameworks 6.14 -> 6.15
-Date: Mon, 16 Jun 2025 10:20:49 +0000
-Message-ID: <416534.c2975981150@nixpkgs.nixlore.dev>
-In-Reply-To: <416534@nixpkgs.nixlore.dev>
-References: <416534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] snapcraft: 8.9.2 -> 8.9.4
+Date: Mon, 16 Jun 2025 10:25:18 +0000
+Message-ID: <416454.c2975998339@nixpkgs.nixlore.dev>
+In-Reply-To: <416454@nixpkgs.nixlore.dev>
+References: <416454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416534#issuecomment-2975981150
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416454#issuecomment-2975998339
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Drafting until nixpkgs-review is done.
+> Ah, seems like the overridden version (older) in `charmcraft` doesn't have that failing test, yet?
+
+Ah yes, that's probably it -- do you have the list of tests/test files currently failing? I'll make sure they're skipped in the overridden version.

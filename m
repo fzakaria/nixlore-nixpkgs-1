@@ -1,27 +1,19 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] samfirm-js: init at 0.3.0-unstable-2023-12-27
-Date: Mon, 16 Jun 2025 11:58:20 +0000
-Message-ID: <416737.rc2149800794@nixpkgs.nixlore.dev>
-In-Reply-To: <416737.rc2149799146@nixpkgs.nixlore.dev>
-References: <416737@nixpkgs.nixlore.dev> <416737.rc2149799146@nixpkgs.nixlore.dev>
+Subject: Re: Workflow "Label PR" fails for old PRs ("Artifact has expired")
+Date: Mon, 16 Jun 2025 12:15:07 +0000
+Message-ID: <416719.c2976427139@nixpkgs.nixlore.dev>
+In-Reply-To: <416719@nixpkgs.nixlore.dev>
+References: <416719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416737#discussion_r2149800794
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/416719#issuecomment-2976427139
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sa/samfirm-js/package.nix b/pkgs/by-name/sa/samfirm-js/package.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +  lib,
-> +  buildNpmPackage,
-> +  fetchFromGitHub,
-> +}:
-> +
-> +buildNpmPackage rec {
-> +  pname = "samfirm-js";
-> +  version = "0.3.0+git5e2537c";
+> For larger files, we do have a sneaky option we could use if we wanted: instead of only mapping files or directories to groups of people, map spans of those files also.
 
-Source: https://github.com/NixOS/nixpkgs/tree/master/pkgs#versioning
+I'm currently looking into getting `meta.position` (and along with that `meta.maintainersPosition`, `meta.teamsPosition` and the related lookups in the `eval/compare/maintainers.nix`) to be more reliable.. and I have a feeling we're just going to open another can of worms, if we tried to get this right in multi-package files as well.
+
+But maybe it's possible. I don't have experience with `nix-doc`, yet. First, those positions would need to more reliably point at the right file, then we could look at whether we can get line ranges out of it as well.

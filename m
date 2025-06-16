@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] radarr: 5.25.0.10024 -> 5.26.2.10099
-Date: Mon, 16 Jun 2025 03:27:03 +0000
-Message-ID: <417113.r2930539403@nixpkgs.nixlore.dev>
-In-Reply-To: <417113@nixpkgs.nixlore.dev>
-References: <417113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpPackages.php-codesniffer: 3.13.0 -> 3.13.1
+Date: Mon, 16 Jun 2025 03:29:15 +0000
+Message-ID: <417100.merged.1750044555@nixpkgs.nixlore.dev>
+In-Reply-To: <417100@nixpkgs.nixlore.dev>
+References: <417100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417113#pullrequestreview-2930539403
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417100
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please add `meta.sourceProvenance`.
+Merged into master as 30f1a520cb025160f6e8549bfb089122fb803b70.

@@ -1,61 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages.WWWCurl: fix build with gcc 14
-Date: Mon, 16 Jun 2025 13:47:48 +0000
-Message-ID: <416801.c2976737081@nixpkgs.nixlore.dev>
-In-Reply-To: <416801@nixpkgs.nixlore.dev>
-References: <416801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] workflow/labels: switch to a scheduled trigger
+Date: Mon, 16 Jun 2025 13:49:44 +0000
+Message-ID: <416808.c2976743766@nixpkgs.nixlore.dev>
+In-Reply-To: <416808@nixpkgs.nixlore.dev>
+References: <416808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416801#issuecomment-2976737081
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416808#issuecomment-2976743766
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Not sure how to add more context nicely... but it wouldn't really help in this specific case. The problem is simple and stupid: All PRs download their artifacts to the exact same location `comparison/`...
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 416801`
-
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/15682141587
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- perl538Packages.WWWCurl
-- perl538Packages.WWWCurl.devdoc
-- perl540Packages.WWWCurl
-- perl540Packages.WWWCurl.devdoc
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- perl538Packages.WWWCurl
-- perl538Packages.WWWCurl.devdoc
-- perl540Packages.WWWCurl
-- perl540Packages.WWWCurl.devdoc
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- perl538Packages.WWWCurl
-- perl538Packages.WWWCurl.devdoc
-- perl540Packages.WWWCurl
-- perl540Packages.WWWCurl.devdoc
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- perl538Packages.WWWCurl
-- perl538Packages.WWWCurl.devdoc
-- perl540Packages.WWWCurl
-- perl540Packages.WWWCurl.devdoc
+This means they overwrite each other and just happen to be reading an incomplete file while it's being saved.

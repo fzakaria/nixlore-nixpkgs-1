@@ -1,17 +1,27 @@
-From: "mgttlinger" <mgttlinger@users.noreply.github.com>
+From: "lukasngl" <lukasngl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nushellPlugins.highlight: 1.4.5+0.104.0 -> 1.4.7+0.105.1
-Date: Mon, 16 Jun 2025 06:21:43 +0000
-Message-ID: <416888.r2930769928@nixpkgs.nixlore.dev>
-In-Reply-To: <416888@nixpkgs.nixlore.dev>
-References: <416888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php.extensions.systemd: init at 0.1.2-unstable-2018-06-11
+Date: Mon, 16 Jun 2025 06:40:40 +0000
+Message-ID: <416733.rc2149158011@nixpkgs.nixlore.dev>
+In-Reply-To: <416733.rc2148314896@nixpkgs.nixlore.dev>
+References: <416733@nixpkgs.nixlore.dev> <416733.rc2148314896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416888#pullrequestreview-2930769928
-X-GitHub-Login: mgttlinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416733#discussion_r2149158011
+X-GitHub-Login: lukasngl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/php-packages/systemd/default.nix b/pkgs/development/php-packages/systemd/default.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +  systemd,
+> +  lib,
+> +}:
+> +
+> +buildPecl {
+> +
+> +  pname = "systemd";
+> +  version = "0.1.2-5-g22cf92a";
 
-Reviewed-by: mgttlinger <mgttlinger@users.noreply.github.com>
+thanks, sorry RTFM i guess.

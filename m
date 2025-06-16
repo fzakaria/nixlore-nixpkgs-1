@@ -1,107 +1,51 @@
-From: "mjoerg" <mjoerg@users.noreply.github.com>
+From: "Peter3579" <Peter3579@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] edk2: run pre/postInstall hook
-Date: Mon, 16 Jun 2025 10:48:05 +0000
-Message-ID: <417163.r2931603502@nixpkgs.nixlore.dev>
-In-Reply-To: <417163@nixpkgs.nixlore.dev>
-References: <417163@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.control: init at 0.10.1
+Date: Mon, 16 Jun 2025 10:48:11 +0000
+Message-ID: <417209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417163#pullrequestreview-2931603502
-X-GitHub-Login: mjoerg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417209
+X-GitHub-Login: Peter3579
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+New package for: Python Control Systems Library ("import control").
+Homepage: https://github.com/python-control/python-control
 
-Thanks!
+Partly resolves: #416787
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 417163`
-Commit: `7ca04a135e4dfc19990d2b233ecbc785230e9173`
+- Built on platform(s)
+  - [x ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 75 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- OVMF
-- OVMF-cloud-hypervisor
-- OVMF-cloud-hypervisor.fd
-- OVMF.fd
-- OVMFFull
-- OVMFFull.fd
-- appvm
-- collectd
-- diffoscope
-- diffoscope.dist
-- diffoscope.man
-- docker-machine-kvm2
-- edk2
-- edk2-uefi-shell
-- fdroidserver
-- fdroidserver.dist
-- gnome-boxes
-- goldboot
-- libguestfs
-- libguestfs.guestfsd
-- librenms
-- libvirt
-- libvirt-glib
-- libvirt-glib.dev
-- libvirt-glib.devdoc
-- libvmi
-- libvmi.dev
-- libvmi.lib
-- lxd-lts
-- mgmt
-- minikube
-- multipass
-- perl538Packages.SysVirt
-- perl538Packages.SysVirt.devdoc
-- perl540Packages.SysVirt
-- perl540Packages.SysVirt.devdoc
-- podman-bootc
-- prometheus-libvirt-exporter
-- python312Packages.guestfs
-- python312Packages.guestfs.dist
-- python312Packages.libvirt
-- python312Packages.libvirt.dist
-- xen (python312Packages.xen)
-- xen.boot (python312Packages.xen.boot)
-- xen.dev (python312Packages.xen.dev)
-- xen.doc (python312Packages.xen.doc)
-- xen.man (python312Packages.xen.man)
-- python313Packages.libvirt
-- python313Packages.libvirt.dist
-- python313Packages.xen
-- python313Packages.xen.boot
-- python313Packages.xen.dev
-- python313Packages.xen.doc
-- python313Packages.xen.man
-- qemu_xen
-- qemu_xen.debug
-- qemu_xen.doc
-- qemu_xen.ga
-- quickemu
-- quickgui
-- quickgui.debug
-- quickgui.pubcache
-- rubyPackages.ruby-libvirt (rubyPackages_3_3.ruby-libvirt)
-- rubyPackages_3_1.ruby-libvirt
-- rubyPackages_3_2.ruby-libvirt
-- rubyPackages_3_4.ruby-libvirt
-- vagrant
-- virt-manager
-- virt-manager-qt
-- virt-top
-- virt-v2v
-- virt-viewer
-- virtnbdbackup
-- virtnbdbackup.dist
-- xen-guest-agent
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-Reviewed-by: mjoerg <mjoerg@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/417209
+base-commit: acb82e12f9caeed479e28ac84c4912e9462f699d

@@ -1,17 +1,15 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] naja: 0-unstable-2025-01-13 -> 0.1.16; libdwarf-lite: drop
-Date: Mon, 16 Jun 2025 17:42:19 +0000
-Message-ID: <417226.r2932964260@nixpkgs.nixlore.dev>
-In-Reply-To: <417226@nixpkgs.nixlore.dev>
-References: <417226@nixpkgs.nixlore.dev>
+Subject: Re: python313Packages.pygments: Fails to build with `attempt to call something which is not a function`
+Date: Mon, 16 Jun 2025 17:42:28 +0000
+Message-ID: <417286.closed.1750095748@nixpkgs.nixlore.dev>
+In-Reply-To: <417286@nixpkgs.nixlore.dev>
+References: <417286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417226#pullrequestreview-2932964260
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/417286
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Didn't look much at code, but there seems to be a typo in PR title/commit message. Commit/title refers to `libdrwarf-lite`, but the package was named `libdwarf-lite`.
+Closed as not planned.

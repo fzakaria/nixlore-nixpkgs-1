@@ -1,15 +1,15 @@
-From: "jnsgruk" <jnsgruk@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] snapcraft: 8.9.2 -> 8.9.4
-Date: Mon, 16 Jun 2025 10:34:35 +0000
-Message-ID: <416454.c2976026935@nixpkgs.nixlore.dev>
-In-Reply-To: <416454@nixpkgs.nixlore.dev>
-References: <416454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] kdePackages: Frameworks 6.14 -> 6.15
+Date: Mon, 16 Jun 2025 11:09:00 +0000
+Message-ID: <416534.c2976125388@nixpkgs.nixlore.dev>
+In-Reply-To: <416534@nixpkgs.nixlore.dev>
+References: <416534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416454#issuecomment-2976026935
-X-GitHub-Login: jnsgruk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416534#issuecomment-2976125388
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah okay, latest commit might have sorted that
+OK I think I'm just going to roll this into https://github.com/NixOS/nixpkgs/pull/407400 because The Stack is becoming unmanageable.

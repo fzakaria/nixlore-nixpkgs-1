@@ -1,10 +1,12 @@
-From: "DavHau" <DavHau@users.noreply.github.com>
+From: "DavHau" <hsngrmpf+github@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] generic-builder: optimize - reduce execve calls when sourcing
-Date: Mon, 16 Jun 2025 04:57:07 +0000
-Message-ID: <417132@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] generic-builder: optimize - reduce execve calls when sourcing
+Date: Mon, 16 Jun 2025 04:57:08 +0000
+Message-ID: <417132.patch.4a42314f7245@nixpkgs.nixlore.dev>
+In-Reply-To: <417132@nixpkgs.nixlore.dev>
+References: <417132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417132
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417132/commits/4a42314f724525d77499f3d6be39bcd5db3fdd6b
 X-GitHub-Login: DavHau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,39 +18,100 @@ This improves performance when sourcing setup.sh by more than 10%
 It should also improve the performance when transitioning between build phases significantly as no process executions are issued anymore,
 
 A test is added, which ensures that no extra execve calls are issued while sourcing setup.sh.
-This test can also be used to benchmark the sourcing of different implementations of setup.sh.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/stdenv/generic/setup.sh | 19 +++++++++------
+ pkgs/test/stdenv/default.nix | 45 +++++++++++++++++++++++++++++++++++-
+ 2 files changed, 56 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/417132
-base-commit: 9abc01219098be923fbae884c58b7a366ed0e4c8
+diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
+index 344906eb34fa..3635e0edba1d 100644
+--- a/pkgs/stdenv/generic/setup.sh
++++ b/pkgs/stdenv/generic/setup.sh
+@@ -1181,13 +1181,18 @@ substituteAllInPlace() {
+ # the environment used for building.
+ dumpVars() {
+     if [ "${noDumpEnvVars:-0}" != 1 ]; then
+-        # On darwin, install(1) cannot be called with /dev/stdin or fd from process substitution
+-        # so first we create the file and then write to it
+-        # See https://github.com/NixOS/nixpkgs/issues/335016
+-        {
+-            install -m 0600 /dev/null "$NIX_BUILD_TOP/env-vars" &&
+-            export 2>/dev/null >| "$NIX_BUILD_TOP/env-vars"
+-        } || true
++        # Don't use `install` here to prevent executing a process each time.
++
++        # Set umask to create env-vars file with 0600 permissions (owner read/write only)
++        local old_umask
++        old_umask=$(umask)
++        umask 0077
++
++        # Dump all environment variables to the env-vars file
++        export 2>/dev/null > "$NIX_BUILD_TOP/env-vars"
++
++        # Restore original umask
++        umask "$old_umask"
+     fi
+ }
+ 
+diff --git a/pkgs/test/stdenv/default.nix b/pkgs/test/stdenv/default.nix
+index c961d37f409d..98fd7ebd61ef 100644
+--- a/pkgs/test/stdenv/default.nix
++++ b/pkgs/test/stdenv/default.nix
+@@ -404,6 +404,50 @@ in
+     stdenv' = bootStdenv;
+   };
+ 
++  ensure-no-execve-in-setup-sh =
++    derivation {
++      name = "ensure-no-execve-in-setup-sh";
++      system = stdenv.system;
++      builder = "${stdenv.bootstrapTools}/bin/bash";
++      PATH = "${pkgs.strace}/bin:${stdenv.bootstrapTools}/bin";
++      initialPath = [
++        stdenv.bootstrapTools
++        pkgs.strace
++      ];
++      args = [
++        "-c"
++        ''
++          countCall() {
++            echo "$stats" | tr -s ' ' | grep "$1" | cut -d ' ' -f5
++          }
++
++          # prevent setup.sh from running `nproc` when cores=0
++          # (this would mess up the syscall stats)
++          export NIX_BUILD_CORES=1
++
++          echo "Analyzing setup.sh with strace"
++          stats=$(strace -fc bash -c ". ${../../stdenv/generic/setup.sh}" 2>&1)
++          echo "$stats" | head -n15
++
++          # fail if execve calls is > 1
++          stats=$(strace -fc bash -c ". ${../../stdenv/generic/setup.sh}" 2>&1)
++          execveCalls=$(countCall execve)
++          if [ "$execveCalls" -gt 1 ]; then
++            echo "execve calls: $execveCalls; expected: 1"
++            echo "ERROR: setup.sh should not launch additional processes when being sourced"
++            exit 1
++          else
++            echo "setup.sh doesn't launch extra processes when sourcing, as expected"
++          fi
++
++          touch $out
++        ''
++      ];
++    }
++    // {
++      meta = { };
++    };
++
+   structuredAttrsByDefault = lib.recurseIntoAttrs {
+ 
+     hooks = lib.recurseIntoAttrs (
+@@ -570,6 +614,5 @@ in
+           diff $out/json $goldenJson
+         '';
+       };
+-
+   };
+ }

@@ -1,27 +1,15 @@
-From: "Ten0" <Ten0@users.noreply.github.com>
+From: "rc-zb" <rc-zb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/i3: fix i3lock default enable-ing
-Date: Mon, 16 Jun 2025 11:37:57 +0000
-Message-ID: <417193.rc2149729701@nixpkgs.nixlore.dev>
-In-Reply-To: <417193.rc2149665785@nixpkgs.nixlore.dev>
-References: <417193@nixpkgs.nixlore.dev> <417193.rc2149665785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] s7: 11.5-unstable-2025-06-14 -> 11.5-unstable-2025-06-15
+Date: Mon, 16 Jun 2025 11:41:49 +0000
+Message-ID: <417167.c2976215913@nixpkgs.nixlore.dev>
+In-Reply-To: <417167@nixpkgs.nixlore.dev>
+References: <417167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417193#discussion_r2149729701
-X-GitHub-Login: Ten0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417167#issuecomment-2976215913
+X-GitHub-Login: rc-zb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/window-managers/i3.nix b/nixos/modules/services/x11/window-managers/i3.nix
-> @@ -52,13 +52,12 @@ in
-> [...]
-> -        i3lock
->        ];
->        defaultText = literalExpression ''
->          with pkgs; [
->            dmenu
->            i3status
-> -          i3lock
-> +          # i3lock also gets enabled by default via programs.i3lock.enable
-
-done
+@NixOS/nixpkgs-merge-bot merge

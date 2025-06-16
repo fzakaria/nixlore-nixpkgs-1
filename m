@@ -1,17 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] e2fsprogs: support mkfs.ext4 -d with libarchive
-Date: Sun, 15 Jun 2025 21:31:23 +0000
-Message-ID: <408333.r2930340567@nixpkgs.nixlore.dev>
-In-Reply-To: <408333@nixpkgs.nixlore.dev>
-References: <408333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nvim-treesitter grammars updater: avoid silent fails
+Date: Mon, 16 Jun 2025 08:25:13 +0000
+Message-ID: <408463.merged.1750062313@nixpkgs.nixlore.dev>
+In-Reply-To: <408463@nixpkgs.nixlore.dev>
+References: <408463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408333#pullrequestreview-2930340567
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408463
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: 7c6f434c <7c6f434c@users.noreply.github.com>
+Merged into master as e4424cba4a0ca7b95d205b3948a3eca5a1a19d8c.

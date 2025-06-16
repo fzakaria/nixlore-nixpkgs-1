@@ -1,19 +1,28 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] dput-ng: Add missing dependency python3Packages.distro-info, install required configuration files
-Date: Mon, 16 Jun 2025 20:53:07 +0000
-Message-ID: <417346.r2933484083@nixpkgs.nixlore.dev>
-In-Reply-To: <417346@nixpkgs.nixlore.dev>
-References: <417346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] checkov: 3.2.441 -> 3.2.442
+Date: Mon, 16 Jun 2025 20:54:08 +0000
+Message-ID: <417326.c2978105348@nixpkgs.nixlore.dev>
+In-Reply-To: <417326@nixpkgs.nixlore.dev>
+References: <417326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417346#pullrequestreview-2933484083
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417326#issuecomment-2978105348
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Curious that this wasn't a thing when I first looked at the requirements, but I'll take your word for it
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: pluiedev <pluiedev@users.noreply.github.com>
+Command: `nixpkgs-review pr 417326`
+Commit: `7a80d20772be4c738bb0dcb577b60cebcac3090c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- checkov
+- checkov.dist

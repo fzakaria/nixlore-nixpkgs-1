@@ -1,27 +1,20 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] samfirm-js: init at 0.3.0-unstable-2023-12-27
-Date: Mon, 16 Jun 2025 13:35:51 +0000
-Message-ID: <416737.rc2150031463@nixpkgs.nixlore.dev>
-In-Reply-To: <416737.rc2149799146@nixpkgs.nixlore.dev>
-References: <416737@nixpkgs.nixlore.dev> <416737.rc2149799146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] workflow/labels: switch to a scheduled trigger
+Date: Mon, 16 Jun 2025 13:37:35 +0000
+Message-ID: <416808.c2976697215@nixpkgs.nixlore.dev>
+In-Reply-To: <416808@nixpkgs.nixlore.dev>
+References: <416808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416737#discussion_r2150031463
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416808#issuecomment-2976697215
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sa/samfirm-js/package.nix b/pkgs/by-name/sa/samfirm-js/package.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +  lib,
-> +  buildNpmPackage,
-> +  fetchFromGitHub,
-> +}:
-> +
-> +buildNpmPackage rec {
-> +  pname = "samfirm-js";
-> +  version = "0.3.0+git5e2537c";
+I think the best way would be to:
+- Catch and log those errors nicely, ideally with more context.
+- Continue handling all non-failing PRs.
+- Still return an exit code at the end, so the action is marked as failed.
 
-No, not today's date, the commit's date (which i wrote in the diff)
+I'll try to set it up this way.

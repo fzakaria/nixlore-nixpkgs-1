@@ -1,48 +1,85 @@
-From: "mahyarmirrashed" <mahyarmirrashed@users.noreply.github.com>
+From: "Mahyar Mirrashed" <mah.mirr@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.search-and-replace-nvim: init at 2025-06-16
-Date: Mon, 16 Jun 2025 05:52:02 +0000
-Message-ID: <417144@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.search-and-replace-nvim: init at 2025-06-16
+Date: Mon, 16 Jun 2025 05:52:03 +0000
+Message-ID: <417144.patch.204f3d137ca5@nixpkgs.nixlore.dev>
+In-Reply-To: <417144@nixpkgs.nixlore.dev>
+References: <417144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417144
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417144/commits/204f3d137ca52305dbe80e141e5b4642b9e70b04
 X-GitHub-Login: mahyarmirrashed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This adds `search-and-replace.nvim`, a Neovim plugin for fast, interactive, project-wide search and replace. It offers a minimal UI, with minimal dependencies. WYSIWYG
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+chore: add runtime dependencies
 ---
+ pkgs/applications/editors/vim/plugins/generated.nix | 13 +++++++++++++
+ pkgs/applications/editors/vim/plugins/overrides.nix | 10 ++++++++++
+ .../editors/vim/plugins/vim-plugin-names            |  1 +
+ 3 files changed, 24 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/417144
-base-commit: a8cf52487b3d97f7f0fd6bf2bd484457adad063c
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 211674e389da..b51ff99c10b0 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -13199,6 +13199,19 @@ final: prev: {
+     meta.hydraPlatforms = [ ];
+   };
+ 
++  search-and-replace-nvim = buildVimPlugin {
++    pname = "search-and-replace.nvim";
++    version = "2025-06-16";
++    src = fetchFromGitHub {
++      owner = "mahyarmirrashed";
++      repo = "search-and-replace.nvim";
++      rev = "12dce26afc7f3c66d6ffbf2eae91ce19d4cdcc74";
++      sha256 = "0i197fs58qk6mgqsxi7cacba8sya7kh9cdnnz6sa79ry42cdff6a";
++    };
++    meta.homepage = "https://github.com/mahyarmirrashed/search-and-replace.nvim/";
++    meta.hydraPlatforms = [ ];
++  };
++
+   searchbox-nvim = buildVimPlugin {
+     pname = "searchbox.nvim";
+     version = "2025-01-09";
+diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+index a96ed59fe44b..821a7be77646 100644
+--- a/pkgs/applications/editors/vim/plugins/overrides.nix
++++ b/pkgs/applications/editors/vim/plugins/overrides.nix
+@@ -124,6 +124,9 @@
+   uv,
+   # nvim-vstsl dependencies
+   vtsls,
++  # search-and-replace.nvim dependencies
++  fd,
++  sad,
+ }:
+ self: super:
+ let
+@@ -3022,6 +3025,13 @@ in
+     dependencies = [ self.nui-nvim ];
+   };
+ 
++  search-and-replace-nvim = super.search-and-replace-nvim.overrideAttrs {
++    runtimeDeps = [
++      fd
++      sad
++    ];
++  };
++
+   skim = buildVimPlugin {
+     pname = "skim";
+     inherit (skim) version;
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 219c65e60e87..860ce0bc9942 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -1013,6 +1013,7 @@ https://github.com/tiagovla/scope.nvim/,HEAD,
+ https://github.com/0xJohnnyboy/scretch.nvim/,HEAD,
+ https://github.com/Xuyuanp/scrollbar.nvim/,,
+ https://github.com/cakebaker/scss-syntax.vim/,,
++https://github.com/mahyarmirrashed/search-and-replace.nvim/,HEAD,
+ https://github.com/VonHeikemen/searchbox.nvim/,,
+ https://github.com/RobertAudi/securemodelines/,,
+ https://github.com/megaannum/self/,,

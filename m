@@ -1,12 +1,12 @@
 From: "Anders Kaseorg" <andersk@mit.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] distro-info-data: init at 0.67
-Date: Mon, 16 Jun 2025 20:24:39 +0000
-Message-ID: <417346.patch.69972cd34d8e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.distro-info: init at 1.14
+Date: Mon, 16 Jun 2025 20:24:40 +0000
+Message-ID: <417346.patch.96eca034d0b7@nixpkgs.nixlore.dev>
 In-Reply-To: <417346@nixpkgs.nixlore.dev>
 References: <417346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417346/commits/69972cd34d8e074d8c0d8d74eceb3d193023fc8c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417346/commits/96eca034d0b7b397ad4c89c299f07e2d5f738a91
 X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,42 +14,72 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Anders Kaseorg <andersk@mit.edu>
 ---
- pkgs/by-name/di/distro-info-data/package.nix | 29 ++++++++++++++++++++
- 1 file changed, 29 insertions(+)
- create mode 100644 pkgs/by-name/di/distro-info-data/package.nix
+ .../python-modules/distro-info/default.nix    | 45 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/development/python-modules/distro-info/default.nix
 
-diff --git a/pkgs/by-name/di/distro-info-data/package.nix b/pkgs/by-name/di/distro-info-data/package.nix
+diff --git a/pkgs/development/python-modules/distro-info/default.nix b/pkgs/development/python-modules/distro-info/default.nix
 new file mode 100644
-index 000000000000..bb8f4edc7747
+index 000000000000..debef819aef3
 --- /dev/null
-+++ b/pkgs/by-name/di/distro-info-data/package.nix
-@@ -0,0 +1,29 @@
++++ b/pkgs/development/python-modules/distro-info/default.nix
+@@ -0,0 +1,45 @@
 +{
-+  fetchFromGitLab,
++  buildPythonPackage,
++  distro-info-data,
++  fetchurl,
 +  lib,
-+  stdenv,
++  setuptools,
++  unittestCheckHook,
 +}:
 +
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "distro-info-data";
-+  version = "0.67";
++buildPythonPackage rec {
++  pname = "distro-info";
++  version = "1.14";
++  pyproject = true;
 +
-+  src = fetchFromGitLab {
-+    domain = "salsa.debian.org";
-+    owner = "debian";
-+    repo = "distro-info-data";
-+    tag = "debian/${finalAttrs.version}";
-+    hash = "sha256-xm/ajsPKtnmuyEkVxM1AxV7Tl0njkqjOmhE5rKRQ36Q=";
++  # Not using fetchFromGitLab because it incorrectly sets
++  # SOURCE_DATE_EPOCH=315619200 (1980-01-02) and breaks tests.
++  src = fetchurl {
++    url = "https://salsa.debian.org/debian/distro-info/-/archive/debian/${version}/distro-info-debian-${version}.tar.gz";
++    hash = "sha256-nRLTlDPnll1jvwfg9FSxs9TmImvQkn9DVqSRSOKTAGI=";
 +  };
 +
-+  makeFlags = [ "PREFIX=$(out)" ];
++  postPatch = ''
++    substituteInPlace python/distro_info.py \
++      --replace-fail /usr/share/distro-info ${distro-info-data}/share/distro-info
++  '';
++
++  build-system = [ setuptools ];
++  pypaBuildFlags = "python";
++  nativeCheckInputs = [
++    unittestCheckHook
++  ];
++  preCheck = ''
++    cd python
++    rm distro_info_test/test_flake8.py distro_info_test/test_pylint.py
++  '';
 +
 +  meta = {
 +    description = "Information about Debian and Ubuntu releases";
-+    homepage = "https://salsa.debian.org/debian/distro-info-data";
-+    changelog = "https://salsa.debian.org/debian/distro-info-data/-/blob/${finalAttrs.src.tag}/debian/changelog";
++    homepage = "https://salsa.debian.org/debian/distro-info";
++    changelog = "https://salsa.debian.org/debian/distro-info/-/blob/debian/${version}/debian/changelog";
 +    license = lib.licenses.isc;
 +    maintainers = with lib.maintainers; [ andersk ];
 +    platforms = lib.platforms.all;
 +  };
-+})
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 4ee283b41fc4..44fa60ab8683 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3645,6 +3645,8 @@ self: super: with self; {
+ 
+   distro = callPackage ../development/python-modules/distro { };
+ 
++  distro-info = callPackage ../development/python-modules/distro-info { };
++
+   distutils =
+     if pythonOlder "3.12" then null else callPackage ../development/python-modules/distutils { };
+ 

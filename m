@@ -1,25 +1,27 @@
-From: "rbpdt" <rbpdt@users.noreply.github.com>
+From: "link00000000" <link00000000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.torch: use the addr2line from nix
-Date: Mon, 16 Jun 2025 01:43:58 +0000
-Message-ID: <417110.rc2148916716@nixpkgs.nixlore.dev>
-In-Reply-To: <417110.rc2148906552@nixpkgs.nixlore.dev>
-References: <417110@nixpkgs.nixlore.dev> <417110.rc2148906552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rcon-cli: init at 1.7.0
+Date: Mon, 16 Jun 2025 01:44:13 +0000
+Message-ID: <417108.rc2148916910@nixpkgs.nixlore.dev>
+In-Reply-To: <417108.rc2148907837@nixpkgs.nixlore.dev>
+References: <417108@nixpkgs.nixlore.dev> <417108.rc2148907837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417110#discussion_r2148916716
-X-GitHub-Login: rbpdt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417108#discussion_r2148916910
+X-GitHub-Login: link00000000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/torch/source/default.nix b/pkgs/development/python-modules/torch/source/default.nix
-> @@ -331,6 +332,10 @@ buildPythonPackage rec {
->        # flag from cmakeFlags doesn't work, not clear why
->        # setting it at the top of NNPACK's own CMakeLists does
->        sed -i '2s;^;set(PYTHON_SIX_SOURCE_DIR ${six.src})\n;' third_party/NNPACK/CMakeLists.txt
+> diff --git a/pkgs/by-name/rc/rcon-cli/package.nix b/pkgs/by-name/rc/rcon-cli/package.nix
+> @@ -0,0 +1,56 @@
+> [...]
+> +  subPackages = [ "cmd/gorcon" ];
 > +
-> +      # Ensure that torch profiler unwind uses addr2line from nix
-> +      substituteInPlace torch/csrc/profiler/unwind/unwind.cpp \
-> +        --replace-fail 'addr2line_binary_ = "addr2line"' 'addr2line_binary_ = "${binutils}/bin/addr2line"'
+> +  ldflags = [
+> +    "-X main.Version=${version}"
+> +  ];
+> +
+> +  passthru = {
+> +    tests.version = testers.testVersion { package = lazygit; };
 
-Fixed
+Oops, thanks! I was using the lazygit package as a template and forgot to update that.

@@ -1,25 +1,19 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pytestCheckHook: reference to installed site packgaes by default
-Date: Mon, 16 Jun 2025 09:40:17 +0000
-Message-ID: <417079.c2975835414@nixpkgs.nixlore.dev>
-In-Reply-To: <417079@nixpkgs.nixlore.dev>
-References: <417079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] termscp: 0.17.0 -> 0.18.0
+Date: Mon, 16 Jun 2025 09:40:19 +0000
+Message-ID: <417161.r2931369265@nixpkgs.nixlore.dev>
+In-Reply-To: <417161@nixpkgs.nixlore.dev>
+References: <417161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417079#issuecomment-2975835414
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417161#pullrequestreview-2931369265
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This looks pretty good. I'm not sure though how is hiding `-m pytest` necessary, or how is it related.
+Approved.
 
-It is in fact not related. I hide them because the flags are displayed as "pytest flags," which I think should be "flags passed to pytest." Since `-m pytest` are passed to `python` to invoke `pytest`, they should not be listed as pytest flags.
+Tested the binary, looks good
 
-> Also, have you checked whether this fixes the issue on some packages that currently e.g do a `cd $out` in `preCheck`?
-
-I tried, but the internet connection in our lab is not stable enough for a long build.
-
-Could someone help test `python3Packages.dtw-python` after this change?
-
-@ofborg build python3Packages.dtw-python
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>

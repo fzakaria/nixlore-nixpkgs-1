@@ -1,30 +1,32 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] cpupower: prepare for 6.16-rc2
-Date: Mon, 16 Jun 2025 09:39:17 +0000
-Message-ID: <417182.patch.ed717ed01d44@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] linux_testing: 6.16-rc1 -> 6.16-rc2
+Date: Mon, 16 Jun 2025 09:39:18 +0000
+Message-ID: <417182.patch.aebe0591a964@nixpkgs.nixlore.dev>
 In-Reply-To: <417182@nixpkgs.nixlore.dev>
 References: <417182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417182/commits/ed717ed01d44b1b3f330e5a384efed5354308045
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417182/commits/aebe0591a964446d608666b24fb2767ed4d21f48
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/cpupower/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/cpupower/default.nix b/pkgs/os-specific/linux/cpupower/default.nix
-index c80352a1e7e3..e439be715d9a 100644
---- a/pkgs/os-specific/linux/cpupower/default.nix
-+++ b/pkgs/os-specific/linux/cpupower/default.nix
-@@ -42,6 +42,7 @@ stdenv.mkDerivation {
-     doc = "share/doc/cpupower";
-     conf = "etc";
-     bash_completion_ = "share/bash-completion/completions";
-+    unit = "lib/systemd/system";
-   };
- 
-   enableParallelBuilding = true;
+diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
+index 2d18f73d36c6..6c7ddb2bbea1 100644
+--- a/pkgs/os-specific/linux/kernel/kernels-org.json
++++ b/pkgs/os-specific/linux/kernel/kernels-org.json
+@@ -1,7 +1,7 @@
+ {
+     "testing": {
+-        "version": "6.16-rc1",
+-        "hash": "sha256:0wi66d2wma4lfs3pbwqg7k1pavxc3wyr54yxii3mmaab81pfdx27"
++        "version": "6.16-rc2",
++        "hash": "sha256:1hzkpp5161ss40d8j9nzvzyw6vljslx0pk5fin0klj884l5i8igh"
+     },
+     "6.1": {
+         "version": "6.1.141",

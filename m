@@ -1,15 +1,19 @@
-From: "Alxandr" <Alxandr@users.noreply.github.com>
+From: "PierreBeucher" <PierreBeucher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_fluxcd_2.5.1_=E2=86=92_2.6.1?=
-Date: Mon, 16 Jun 2025 07:07:45 +0000
-Message-ID: <417024.c2975347755@nixpkgs.nixlore.dev>
-In-Reply-To: <417024@nixpkgs.nixlore.dev>
-References: <417024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] novops: 0.19.0 -> 0.20.0
+Date: Mon, 16 Jun 2025 07:24:26 +0000
+Message-ID: <416968.r2930914567@nixpkgs.nixlore.dev>
+In-Reply-To: <416968@nixpkgs.nixlore.dev>
+References: <416968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/417024#issuecomment-2975347755
-X-GitHub-Login: Alxandr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416968#pullrequestreview-2930914567
+X-GitHub-Login: PierreBeucher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Weird. I seached for both issues and PRs with `fluxcd`. Sorry for the noise then.
+Approved.
+
+LGTM
+
+Reviewed-by: PierreBeucher <PierreBeucher@users.noreply.github.com>

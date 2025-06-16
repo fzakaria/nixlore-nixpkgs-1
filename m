@@ -1,50 +1,17 @@
-From: "Thomas BESSOU" <thomas.bessou@hotmail.fr>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/i3: fix i3lock default enable-ing
-Date: Mon, 16 Jun 2025 10:08:46 +0000
-Message-ID: <417193.patch.e82c7e5b8350@nixpkgs.nixlore.dev>
-In-Reply-To: <417193@nixpkgs.nixlore.dev>
-References: <417193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos-rebuild-ng: fix switch inside a path symlinked to nix store
+Date: Mon, 16 Jun 2025 10:08:48 +0000
+Message-ID: <417191.c2975932612@nixpkgs.nixlore.dev>
+In-Reply-To: <417191@nixpkgs.nixlore.dev>
+References: <417191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417193/commits/e82c7e5b8350bb36e56091477541a1d89763f46b
-X-GitHub-Login: Ten0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417191#issuecomment-2975932612
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Prior to this commit, i3lock was enabled by default in a way that doesn't work as of https://github.com/NixOS/nixpkgs/commit/317c972e8af2092c95e1f30028f8b7366b4ab4b9#diff-aef862f6fd2c25092a3f17f974d8757285bf7baff6b80822cd142b7de1903ccfR451-R454
-Users attempting to use i3lock with this default setup would get locked out of their system.
-
-This fixes it by enabling i3lock via its `programs` option instead of specifying the package directly.
-
-Discussion over at https://github.com/NixOS/nixpkgs/issues/401891#issuecomment-2963378189
----
- nixos/modules/services/x11/window-managers/i3.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
-
-diff --git a/nixos/modules/services/x11/window-managers/i3.nix b/nixos/modules/services/x11/window-managers/i3.nix
-index 47c927b85456..ea594a1ee585 100644
---- a/nixos/modules/services/x11/window-managers/i3.nix
-+++ b/nixos/modules/services/x11/window-managers/i3.nix
-@@ -52,13 +52,11 @@ in
-       default = with pkgs; [
-         dmenu
-         i3status
--        i3lock
-       ];
-       defaultText = literalExpression ''
-         with pkgs; [
-           dmenu
-           i3status
--          i3lock
-         ]
-       '';
-       description = ''
-@@ -81,6 +79,7 @@ in
-         '';
-       }
-     ];
-+    programs.i3lock.enable = mkDefault true;
-     environment.systemPackages = [ cfg.package ] ++ cfg.extraPackages;
-     environment.etc."i3/config" = mkIf (cfg.configFile != null) {
-       source = cfg.configFile;
+Other options here:
+- Validate the path returned from `nix build` is actually a NixOS generation (suggestion from @tejing1: check for the bootspec files) and bail out if isn't.
+- Run the build commands in a temporary directory or even in `/`.

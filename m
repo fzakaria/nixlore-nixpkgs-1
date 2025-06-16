@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unicode-emoji: 16.0 -> 17.0
-Date: Mon, 16 Jun 2025 15:30:09 +0000
-Message-ID: <417134.reopened.1750087809@nixpkgs.nixlore.dev>
-In-Reply-To: <417134@nixpkgs.nixlore.dev>
-References: <417134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kapitano: init at 1.1.2
+Date: Mon, 16 Jun 2025 15:30:38 +0000
+Message-ID: <417133.rc2150301062@nixpkgs.nixlore.dev>
+In-Reply-To: <417133.rc2150225054@nixpkgs.nixlore.dev>
+References: <417133@nixpkgs.nixlore.dev> <417133.rc2150225054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417134
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417133#discussion_r2150301062
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+> diff --git a/pkgs/by-name/ka/kapitano/package.nix b/pkgs/by-name/ka/kapitano/package.nix
+> @@ -0,0 +1,121 @@
+> [...]
+> +    for svg in $out/share/icons/hicolor/*/apps/page.codeberg.zynequ.Kapitano*.svg; do
+> +          if [ -f "$svg" ]; then
+> +            rm "$svg"
+> +            echo "Removed SVG icon: $svg"
+> +          fi
+> +        done
+> +        ${gtk4}/bin/gtk4-update-icon-cache -f -t $out/share/icons/hicolor
+> +  '';
+
+What's the error?

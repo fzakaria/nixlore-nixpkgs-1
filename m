@@ -1,64 +1,55 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "Anders Kaseorg" <andersk@mit.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] dput-ng: Add missing dependency python3Packages.distro-info, install required configuration files
-Date: Mon, 16 Jun 2025 20:24:38 +0000
-Message-ID: <417346@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] distro-info-data: init at 0.67
+Date: Mon, 16 Jun 2025 20:24:39 +0000
+Message-ID: <417346.patch.69972cd34d8e@nixpkgs.nixlore.dev>
+In-Reply-To: <417346@nixpkgs.nixlore.dev>
+References: <417346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417346
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417346/commits/69972cd34d8e074d8c0d8d74eceb3d193023fc8c
 X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I needed these fixes to get dput-ng to run successfully.
-```console
-$ dput ppa:andersk/ppa hello_2.10-5~ppa1_source.changes
-Uploading hello using ftp to ppa (host: ppa.launchpad.net; directory: ~andersk/ppa)
-running supported-distribution: check whether the target distribution is currently supported (using distro-info)
-{'allowed': ['release'], 'known': ['release', 'proposed', 'updates', 'backports', 'security']}
-running required-fields: check whether a field is present and non-empty in the changes file
-running checksum: verify checksums before uploading
-running suite-mismatch: check the target distribution for common errors
-running check-debs: makes sure the upload contains a binary package
-running gpg: check GnuPG signatures before the upload
-Uploading hello_2.10-5~ppa1.dsc
-Uploading hello_2.10.orig.tar.gz
-Uploading hello_2.10.orig.tar.gz.asc
-Uploading hello_2.10-5~ppa1.debian.tar.xz
-Uploading hello_2.10-5~ppa1_source.buildinfo
-Uploading hello_2.10-5~ppa1_source.changes
-```
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+Signed-off-by: Anders Kaseorg <andersk@mit.edu>
 ---
+ pkgs/by-name/di/distro-info-data/package.nix | 29 ++++++++++++++++++++
+ 1 file changed, 29 insertions(+)
+ create mode 100644 pkgs/by-name/di/distro-info-data/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/417346
-base-commit: fc430b0bdf9a58513b9f4607ef6f283f5c262e78
+diff --git a/pkgs/by-name/di/distro-info-data/package.nix b/pkgs/by-name/di/distro-info-data/package.nix
+new file mode 100644
+index 000000000000..bb8f4edc7747
+--- /dev/null
++++ b/pkgs/by-name/di/distro-info-data/package.nix
+@@ -0,0 +1,29 @@
++{
++  fetchFromGitLab,
++  lib,
++  stdenv,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "distro-info-data";
++  version = "0.67";
++
++  src = fetchFromGitLab {
++    domain = "salsa.debian.org";
++    owner = "debian";
++    repo = "distro-info-data";
++    tag = "debian/${finalAttrs.version}";
++    hash = "sha256-xm/ajsPKtnmuyEkVxM1AxV7Tl0njkqjOmhE5rKRQ36Q=";
++  };
++
++  makeFlags = [ "PREFIX=$(out)" ];
++
++  meta = {
++    description = "Information about Debian and Ubuntu releases";
++    homepage = "https://salsa.debian.org/debian/distro-info-data";
++    changelog = "https://salsa.debian.org/debian/distro-info-data/-/blob/${finalAttrs.src.tag}/debian/changelog";
++    license = lib.licenses.isc;
++    maintainers = with lib.maintainers; [ andersk ];
++    platforms = lib.platforms.all;
++  };
++})

@@ -1,48 +1,50 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] debian-devscripts: 2.25.14 -> 2.25.15
-Date: Mon, 16 Jun 2025 20:28:57 +0000
-Message-ID: <417349@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] debian-devscripts: 2.25.14 -> 2.25.15
+Date: Mon, 16 Jun 2025 20:28:58 +0000
+Message-ID: <417349.patch.b5621256703a@nixpkgs.nixlore.dev>
+In-Reply-To: <417349@nixpkgs.nixlore.dev>
+References: <417349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417349
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417349/commits/b5621256703aefa5bbb6230eec58afc51c4924d7
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolves #414165
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/de/debian-devscripts/package.nix | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/417349
-base-commit: 56856ab2ecd85e66894aaad784839c7a15b52eb9
+diff --git a/pkgs/by-name/de/debian-devscripts/package.nix b/pkgs/by-name/de/debian-devscripts/package.nix
+index c37453bfbfe2..f276a0d33477 100644
+--- a/pkgs/by-name/de/debian-devscripts/package.nix
++++ b/pkgs/by-name/de/debian-devscripts/package.nix
+@@ -1,7 +1,7 @@
+ {
+   lib,
+   stdenv,
+-  fetchurl,
++  fetchFromGitLab,
+   fetchpatch,
+   xz,
+   dpkg,
+@@ -29,11 +29,14 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "debian-devscripts";
+-  version = "2.25.14";
++  version = "2.25.15";
+ 
+-  src = fetchurl {
+-    url = "mirror://debian/pool/main/d/devscripts/devscripts_${finalAttrs.version}.tar.xz";
+-    hash = "sha256-z95BOgGNYFvleqCv8e6B7Tl91xPzgQHkcxIg55maXvQ=";
++  src = fetchFromGitLab {
++    domain = "salsa.debian.org";
++    owner = "debian";
++    repo = "devscripts";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-s2QSfJyHsFr1eiia/yFj3jsS5k38xNewEe/g5PFpqag=";
+   };
+ 
+   patches = [

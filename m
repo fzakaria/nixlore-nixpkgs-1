@@ -1,28 +1,23 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.sv-ttk: 2.6.0 -> 2.6.1
-Date: Mon, 16 Jun 2025 20:53:39 +0000
-Message-ID: <417021.rc2150864496@nixpkgs.nixlore.dev>
-In-Reply-To: <417021.patch.172acfc47b7e@nixpkgs.nixlore.dev>
-References: <417021@nixpkgs.nixlore.dev> <417021.patch.172acfc47b7e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pocket-id: 1.2.0 -> 1.3.1
+Date: Mon, 16 Jun 2025 22:11:32 +0000
+Message-ID: <416908.r2933649304@nixpkgs.nixlore.dev>
+In-Reply-To: <416908@nixpkgs.nixlore.dev>
+References: <416908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417021#discussion_r2150864496
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416908#pullrequestreview-2933649304
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/sv-ttk/default.nix b/pkgs/development/python-modules/sv-ttk/default.nix
-> @@ -8,15 +8,15 @@
->  
->  buildPythonPackage rec {
->    pname = "sv-ttk";
-> -  version = "2.6.0";
-> +  version = "2.6.1";
->    format = "setuptools";
->  
->    disabled = pythonOlder "3.7";
+Approved.
 
-```suggestion
-  disabled = pythonOlder "3.9";
-```
+We tested with @ymstnt and changes look good
+
+> add unix socket support (https://github.com/pocket-id/pocket-id/issues/615 by CnTeng)
+
+In the future this would be a nice addition for the NixOS module
+
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>

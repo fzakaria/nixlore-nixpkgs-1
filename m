@@ -1,15 +1,44 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "YievCkim" <YievCkim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.robotframework-databaselibrary: fix build by adding missing dep
-Date: Mon, 16 Jun 2025 15:46:00 +0000
-Message-ID: <414258.merged.1750088760@nixpkgs.nixlore.dev>
-In-Reply-To: <414258@nixpkgs.nixlore.dev>
-References: <414258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elmPackages.elm: Fix runtime TLS connection to package.elm-lang.org
+Date: Mon, 16 Jun 2025 16:54:57 +0000
+Message-ID: <414495.c2977358230@nixpkgs.nixlore.dev>
+In-Reply-To: <414495@nixpkgs.nixlore.dev>
+References: <414495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414258
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414495#issuecomment-2977358230
+X-GitHub-Login: YievCkim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 08e7d25169af3b1ecab1a859a53266f5ea57f93f.
+Hello,
+
+I still have the issue:
+```
+$ elm init
+Hello! Elm projects always start with an elm.json file. I can create them!
+
+Now you may be wondering, what will be in this file? How do I add Elm files to
+my project? How do I see it in the browser? How will my code grow? Do I need
+more directories? What about tests? Etc.
+
+Check out <https://elm-lang.org/0.19.1/init> for all the answers!
+
+Knowing all that, would you like me to create an elm.json file now? [Y/n]: 
+-- PROBLEM LOADING PACKAGE LIST ------------------------------------------------
+
+I need the list of published packages before I can start initializing projects,
+so I tried to fetch:
+
+    https://package.elm-lang.org/all-packages
+
+But my HTTP library is giving me the following error message:
+
+    InternalException (HandshakeFailed (Error_Protocol "peer does not support Extended Main Secret" HandshakeFailure))
+
+Are you somewhere with a slow internet connection? Or no internet? Does the link
+I am trying to fetch work in your browser? Maybe the site is down? Does your
+internet connection have a firewall that blocks certain domains? It is usually
+something like that!
+```

@@ -1,27 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kapitano: init at 1.1.2
-Date: Mon, 16 Jun 2025 15:30:38 +0000
-Message-ID: <417133.rc2150301062@nixpkgs.nixlore.dev>
-In-Reply-To: <417133.rc2150225054@nixpkgs.nixlore.dev>
-References: <417133@nixpkgs.nixlore.dev> <417133.rc2150225054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.orange-widget-base: 4.25.1 -> 4.26.0
+Date: Mon, 16 Jun 2025 15:33:10 +0000
+Message-ID: <417119.c2977108049@nixpkgs.nixlore.dev>
+In-Reply-To: <417119@nixpkgs.nixlore.dev>
+References: <417119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417133#discussion_r2150301062
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417119#issuecomment-2977108049
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ka/kapitano/package.nix b/pkgs/by-name/ka/kapitano/package.nix
-> @@ -0,0 +1,121 @@
-> [...]
-> +    for svg in $out/share/icons/hicolor/*/apps/page.codeberg.zynequ.Kapitano*.svg; do
-> +          if [ -f "$svg" ]; then
-> +            rm "$svg"
-> +            echo "Removed SVG icon: $svg"
-> +          fi
-> +        done
-> +        ${gtk4}/bin/gtk4-update-icon-cache -f -t $out/share/icons/hicolor
-> +  '';
+> `meta.changelog` missing
 
-What's the error?
+Only commiters can edit r-ryantm PRs

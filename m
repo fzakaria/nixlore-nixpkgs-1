@@ -1,12 +1,12 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kapitano: init at 1.1.2
-Date: Mon, 16 Jun 2025 14:58:32 +0000
-Message-ID: <417133.rc2150233748@nixpkgs.nixlore.dev>
+Date: Mon, 16 Jun 2025 14:59:15 +0000
+Message-ID: <417133.rc2150235285@nixpkgs.nixlore.dev>
 In-Reply-To: <417133.patch.aa8481ac52cf@nixpkgs.nixlore.dev>
 References: <417133@nixpkgs.nixlore.dev> <417133.patch.aa8481ac52cf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417133#discussion_r2150233748
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417133#discussion_r2150235285
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,17 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/ka/kapitano/package.nix b/pkgs/by-name/ka/kapitano/package.nix
 > @@ -0,0 +1,121 @@
 > [...]
-> +    librsvg
-> +    pythonEnv
-> +  ];
+> +  '';
 > +
-> +  setupHooks = [
-> +    gobject-introspection.setupHook
-> +  ];
-> +
+> +  meta = {
+> +    description = "Modern ClamAV front-end that uses gtk4/libadwaita";
+> +    homepage = "https://codeberg.org/zynequ/Kapitano";
+> +    license = lib.licenses.gpl3Plus;
+> +    platforms = lib.platforms.linux;
+> +    maintainers = with lib.maintainers; [ lonerOrz ];
 
-```suggestion
-
-  dependencies = with python3Packages; [ pygobject3 ];
-
-```
+missing `mainProgram`

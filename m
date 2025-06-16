@@ -1,38 +1,25 @@
-From: "9999years" <9999years@users.noreply.github.com>
+From: "siryoussef" <siryoussef@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] `lib.debug.throwTestFailures`: init
-Date: Mon, 16 Jun 2025 17:29:06 +0000
-Message-ID: <416207.rc2150507007@nixpkgs.nixlore.dev>
-In-Reply-To: <416207.rc2145942389@nixpkgs.nixlore.dev>
-References: <416207@nixpkgs.nixlore.dev> <416207.rc2145942389@nixpkgs.nixlore.dev>
+Subject: Re: blivet-gui: not opening
+Date: Mon, 16 Jun 2025 20:47:58 +0000
+Message-ID: <416549.c2978083781@nixpkgs.nixlore.dev>
+In-Reply-To: <416549@nixpkgs.nixlore.dev>
+References: <416549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416207#discussion_r2150507007
-X-GitHub-Login: 9999years
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/416549#issuecomment-2978083781
+X-GitHub-Login: siryoussef
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/debug.nix b/lib/debug.nix
-> @@ -454,6 +456,114 @@ rec {
-> [...]
-> +      description ? "tests",
-> +      ...
-> +    }:
-> +    if failures == [ ] then
-> +      null
-> +    else
-> +      let
-> +        toPretty = generators.toPretty { allowPrettyValues = true; };
+> > blivet-gui doesn't start from it's icon on my kde-plasma, the created desktop icon is faulty (it fails giving an error: can't find /usr/bin/blivet-gui) ,
+> 
+> Sounds like we need to patch the path there
+> 
+> 
+> 
+> > from the terminal it tries to launch the gtk app but fails with the error in the log
+> 
+> That looks like you need to install LVM?
 
-Great idea! I added the `unsafeDiscardStringContext` but just opted to put the values on their own lines to simplify making the indent line up:
-
-```
-trace: FAIL "bar":
-Expected:
-null
-
-Result:
-{
-  a = 2;
-}
-```
+I installed lvm (enabled services.lvm.enable) , but still the same!

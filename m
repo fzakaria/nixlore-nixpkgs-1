@@ -1,17 +1,33 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ladybird: add .desktop item
-Date: Mon, 16 Jun 2025 21:24:35 +0000
-Message-ID: <417352.r2933558804@nixpkgs.nixlore.dev>
-In-Reply-To: <417352@nixpkgs.nixlore.dev>
-References: <417352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python3Packages.shiboken2: reverse dependencies have to use python312
+Date: Mon, 16 Jun 2025 21:24:55 +0000
+Message-ID: <417345.c2978197492@nixpkgs.nixlore.dev>
+In-Reply-To: <417345@nixpkgs.nixlore.dev>
+References: <417345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417352#pullrequestreview-2933558804
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417345#issuecomment-2978197492
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 417345`
+Commit: `899493a396b127326cceb33db93345ebb932c7f1`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- kohighlights
+- napari
+- napari.dist
+- patray
+- patray.dist
+- sl1-to-photon
+- sl1-to-photon.dist

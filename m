@@ -1,15 +1,26 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] osmscout-server: 3.1.0 -> 3.1.5
-Date: Mon, 16 Jun 2025 15:48:35 +0000
-Message-ID: <409176.merged.1750088915@nixpkgs.nixlore.dev>
-In-Reply-To: <409176@nixpkgs.nixlore.dev>
-References: <409176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] magic-vlsi: 8.3.526 -> 8.3.528
+Date: Mon, 16 Jun 2025 20:35:23 +0000
+Message-ID: <409422.c2978047452@nixpkgs.nixlore.dev>
+In-Reply-To: <409422@nixpkgs.nixlore.dev>
+References: <409422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409176
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409422#issuecomment-2978047452
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b19b8e3b2dd8af7e381111e703f385fc4392fba9.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 409422`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- magic-vlsi

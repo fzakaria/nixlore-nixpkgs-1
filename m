@@ -1,26 +1,15 @@
-From: "alexfmpe" <alexfmpe@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] haskellPackages: fix GHC 9.12 on android
-Date: Mon, 16 Jun 2025 03:38:52 +0000
-Message-ID: <414317.rc2148988641@nixpkgs.nixlore.dev>
-In-Reply-To: <414317.rc2130038594@nixpkgs.nixlore.dev>
-References: <414317@nixpkgs.nixlore.dev> <414317.rc2130038594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] owi: init at 0.2-unstable-2025-05-05
+Date: Mon, 16 Jun 2025 07:15:48 +0000
+Message-ID: <414133.c2975367586@nixpkgs.nixlore.dev>
+In-Reply-To: <414133@nixpkgs.nixlore.dev>
+References: <414133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414317#discussion_r2148988641
-X-GitHub-Login: alexfmpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414133#issuecomment-2975367586
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/ghc/common-hadrian.nix b/pkgs/development/compilers/ghc/common-hadrian.nix
-> @@ -291,6 +291,11 @@
->            url = "https://gitlab.haskell.org/ghc/ghc/-/commit/39bb6e583d64738db51441a556d499aa93a4fc4a.patch";
->            sha256 = "0w5fx413z924bi2irsy1l4xapxxhrq158b5gn6jzrbsmhvmpirs0";
->          })
-> +      ]
-> +
-> +      # Missing ELF symbols
-> +      ++ lib.optionals stdenv.targetPlatform.isAndroid [
-> +        ./ghc-define-undefined-elf-st-visibility.patch
-
-Derp, I reference it here but had forgotten to commit the file itself. `git commit -a` strikes again
+I could indeed reproduce the issue with `z3`. I propose an other (much simpler) fix there: https://github.com/NixOS/nixpkgs/pull/417157 What do you think?

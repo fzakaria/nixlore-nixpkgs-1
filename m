@@ -1,38 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ipv6calc: 4.3.1 -> 4.3.2
+Subject: [PATCH 0/1] workflows/labels: fix syntax error
 Date: Mon, 16 Jun 2025 12:45:51 +0000
-Message-ID: <417240.patch.34ff14e2b41a@nixpkgs.nixlore.dev>
-In-Reply-To: <417240@nixpkgs.nixlore.dev>
-References: <417240@nixpkgs.nixlore.dev>
+Message-ID: <417241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417240/commits/34ff14e2b41ac39f2fe83b7a8d93828f9559c101
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417241
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ip/ipv6calc/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Introduced in #416808, 4d537009c6d2bf00f7177571909f61debff796c4.
 
-diff --git a/pkgs/by-name/ip/ipv6calc/package.nix b/pkgs/by-name/ip/ipv6calc/package.nix
-index 78b613046583..18405199e661 100644
---- a/pkgs/by-name/ip/ipv6calc/package.nix
-+++ b/pkgs/by-name/ip/ipv6calc/package.nix
-@@ -12,13 +12,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "ipv6calc";
--  version = "4.3.1";
-+  version = "4.3.2";
- 
-   src = fetchFromGitHub {
-     owner = "pbiering";
-     repo = "ipv6calc";
-     rev = version;
--    sha256 = "sha256-zQ8azAd6q7mY3Jtx58cI2OL/xNZi+aA03y5QWHWjnm4=";
-+    sha256 = "sha256-s+B549Ni0AnvAeHD9VnDB67j3quFlqzF1pV/fpvCnlM=";
-   };
- 
-   buildInputs = [
+## Things done
+
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/417241
+base-commit: 11594d976a8376d16bf9aa3cee3a54404eef05dd

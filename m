@@ -1,17 +1,15 @@
-From: "Nivalux" <Nivalux@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] caddy-plugin: added support for alias handling
-Date: Mon, 16 Jun 2025 14:13:26 +0000
-Message-ID: <415790.c2976827933@nixpkgs.nixlore.dev>
-In-Reply-To: <415790@nixpkgs.nixlore.dev>
-References: <415790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] coredns: 1.11.3 -> 1.12.2
+Date: Mon, 16 Jun 2025 15:43:34 +0000
+Message-ID: <416006.c2977139331@nixpkgs.nixlore.dev>
+In-Reply-To: <416006@nixpkgs.nixlore.dev>
+References: <416006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415790#issuecomment-2976827933
-X-GitHub-Login: Nivalux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416006#issuecomment-2977139331
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I did force push via the git cli, after I used the git commit --amend , but that broke it, probably because I had the repo with depth=1 and it lost it's parent. Next time I will try it on github itself.
-I probably could have just created a new branch, apply the change, force push it to my fork.
-That is basically what I have done after breaking it, to fix it.
+I can replicate the same `x86_64-darwin` failure on `master`.

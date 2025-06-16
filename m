@@ -1,17 +1,29 @@
-From: "vaavaav" <vaavaav@users.noreply.github.com>
+From: "alexfmpe" <alexfmpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] autenticacao-gov-pt-bin: init at 13.3.3
-Date: Sun, 15 Jun 2025 23:20:58 +0000
-Message-ID: <414318.c2974750556@nixpkgs.nixlore.dev>
-In-Reply-To: <414318@nixpkgs.nixlore.dev>
-References: <414318@nixpkgs.nixlore.dev>
+Date: Mon, 16 Jun 2025 00:06:15 +0000
+Message-ID: <414318.rc2148870535@nixpkgs.nixlore.dev>
+In-Reply-To: <414318.patch.b116a64056a1@nixpkgs.nixlore.dev>
+References: <414318@nixpkgs.nixlore.dev> <414318.patch.b116a64056a1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414318#issuecomment-2974750556
-X-GitHub-Login: vaavaav
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414318#discussion_r2148870535
+X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I see there's a similar packaged app for the [Belgian eID](https://github.com/NixOS/nixpkgs/blob/9255ecfc7746a238d3a924506bbd688f573d5830/pkgs/tools/security/eid-mw/default.nix#L95) and wouldn't you know it, just such a trivial module for the [German eID](https://github.com/NixOS/nixpkgs/blob/9255ecfc7746a238d3a924506bbd688f573d5830/nixos/modules/programs/ausweisapp.nix)
+> diff --git a/pkgs/by-name/au/autenticacao-gov-pt-bin/package.nix b/pkgs/by-name/au/autenticacao-gov-pt-bin/package.nix
+> @@ -0,0 +1,169 @@
+> [...]
+> +
+> +        - A desktop entry is included for integration with graphical environments.
+> +
+> +      Building from source is possible, but upstream disables signing in source builds. Using the
+> +      official binary avoids this limitation and provides full functionality.
+> +    '';
+> +    maintainers = with lib.maintainers; [ vaavaav ];
+> +    platforms = lib.platforms.unix;
 
-I noticed that the Belgian eID uses the long description attribute to warn about certain requisites of the app, maybe I'll do the same for this one.
+The derivation itself is linux only for now due to `proot`
+
+https://github.com/NixOS/nixpkgs/blob/41ace8639329b3f18e0a6e595e42bb74f1297db4/pkgs/by-name/pr/proot/package.nix#L62

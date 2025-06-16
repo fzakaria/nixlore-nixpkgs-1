@@ -1,77 +1,105 @@
-From: "emaryn" <emaryn@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] unhide: 20220611 -> 20240510
-Date: Mon, 16 Jun 2025 05:03:22 +0000
-Message-ID: <417136.patch.2e734b7fb17f@nixpkgs.nixlore.dev>
-In-Reply-To: <417136@nixpkgs.nixlore.dev>
-References: <417136@nixpkgs.nixlore.dev>
+Subject: jetbrains.addPlugins: not allowed to refer to input path
+Date: Mon, 16 Jun 2025 05:05:07 +0000
+Message-ID: <417137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417136/commits/2e734b7fb17f4ec7ffe94927aba9c2106b2f5b2a
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/417137
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/YJesus/Unhide/compare/v20220611...v20240510
+### Nixpkgs version
 
-Changelog: https://github.com/YJesus/Unhide/blob/v20240510/NEWS
+- Unstable (25.11)
+
+### Describe the bug
+
+After [updating my lockfile](https://github.com/MattSturgeon/nix-config/pull/62) to include #409655, I get a "not allowed to refer to paths" error from `jetbrains.plugins.addPlugins`:
+
+```
+error: output '/nix/store/8n1swxynr169skvvb7ha1ns31sfazxgb-idea-community-with-plugins-2025.1.1.1' is not allowed to refer to the following paths:
+         /nix/store/6sq5z51k9s162y45pnafqnwmbh2dccm9-idea-community-2025.1.1.1
+```
+
+See https://github.com/NixOS/nixpkgs/pull/409655#issuecomment-2974742600
+
+### Steps to reproduce
+
+Attempt to build a package produced using `addPlugins`, e.g.:
+
+```nix
+{
+  pkgs ? import ./. {}
+}:
+pkgs.jetbrains.plugins.addPlugins pkgs.jetbrains.idea-community-bin [
+  "ideavim"
+]
+```
+
+```sh
+nix-build --expr '{ pkgs ? import ./. {} }: with pkgs.jetbrains; plugins.addPlugins idea-community-bin [ "ideavim" ]'
+```
+
+
+I have reproduced this with `idea-community-bin` and `idea-community-src`, but I suspect it applies to any input to `addPlugins`.
+
+
+
+
+### Expected behaviour
+
+`addPlugins` should produce a buildable derivation
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+If we don't have one already, we should add regression tests to ensure `addPlugins` doesn't break again in the future.
+
+Simply checking that a package with plugins can build should be enough to catch issues like this.
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.30, NixOS, 25.11 (Xantusia), 25.11.20250525.62b852f`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.3`
+ - nixpkgs: `/nix/store/nfqw3h3qc2mq37v6amw80b1rpi0g9x61-source`
+
+
+
+### Notify maintainers
+
+@zlepper @JohnRTitor @leona-ya 
+
 ---
- pkgs/by-name/un/unhide/package.nix | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/by-name/un/unhide/package.nix b/pkgs/by-name/un/unhide/package.nix
-index e6dd2c8ec8aa..eede250876f5 100644
---- a/pkgs/by-name/un/unhide/package.nix
-+++ b/pkgs/by-name/un/unhide/package.nix
-@@ -1,15 +1,15 @@
- {
--  cmake,
-+  lib,
-+  stdenv,
-   fetchFromGitHub,
-   fetchurl,
-+  cmake,
-   iproute2,
--  lib,
-   lsof,
-   nettools,
-   pkg-config,
-   procps,
-   psmisc,
--  stdenv,
- }:
- 
- let
-@@ -18,15 +18,15 @@ let
-     hash = "sha256-bSo3EzpcsFmVvwyPgjCCDOJLbzNpxJ6Eptp2hNK7ZXk=";
-   };
- in
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "unhide";
--  version = "20220611";
-+  version = "20240510";
- 
-   src = fetchFromGitHub {
-     owner = "YJesus";
-     repo = "Unhide";
--    rev = "v${version}";
--    hash = "sha256-v4otbDhKKRLywH6aP+mbMR0olHbW+jk4TXTBY+iaxdo=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-CcS/rR/jPgbcF09aM4l6z52kwFhdQI1VZOyDF2/X6Us=";
-   };
- 
-   postPatch = ''
-@@ -55,10 +55,10 @@ stdenv.mkDerivation rec {
-   meta = {
-     description = "Forensic tool to find hidden processes and TCP/UDP ports by rootkits/LKMs";
-     homepage = "https://github.com/YJesus/Unhide";
--    changelog = "https://github.com/YJesus/Unhide/blob/${src.rev}/NEWS";
-+    changelog = "https://github.com/YJesus/Unhide/blob/${finalAttrs.src.rev}/NEWS";
-     license = lib.licenses.gpl3Only;
-     maintainers = with lib.maintainers; [ tochiaha ];
-     mainProgram = "unhide";
-     platforms = lib.platforms.all;
-   };
--}
-+})
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/417137

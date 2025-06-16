@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pulumi-bin: 3.175.0 -> 3.177.0
-Date: Mon, 16 Jun 2025 21:31:38 +0000
-Message-ID: <417201.merged.1750109498@nixpkgs.nixlore.dev>
-In-Reply-To: <417201@nixpkgs.nixlore.dev>
-References: <417201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gosec: 2.22.4 -> 2.22.5
+Date: Mon, 16 Jun 2025 21:33:02 +0000
+Message-ID: <417263.r2933578112@nixpkgs.nixlore.dev>
+In-Reply-To: <417263@nixpkgs.nixlore.dev>
+References: <417263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417201
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417263#pullrequestreview-2933578112
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c297c2d4b316f647bde44aeeb6222de43769726e.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

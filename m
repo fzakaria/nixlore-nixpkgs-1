@@ -1,27 +1,25 @@
-From: "mhanberg" <mhanberg@users.noreply.github.com>
+From: "rbpdt" <rbpdt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] radarr: 5.25.0.10024 -> 5.26.2.10099
-Date: Mon, 16 Jun 2025 01:42:53 +0000
-Message-ID: <417113.c2974873998@nixpkgs.nixlore.dev>
-In-Reply-To: <417113@nixpkgs.nixlore.dev>
-References: <417113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.torch: use the addr2line from nix
+Date: Mon, 16 Jun 2025 01:43:58 +0000
+Message-ID: <417110.rc2148916716@nixpkgs.nixlore.dev>
+In-Reply-To: <417110.rc2148906552@nixpkgs.nixlore.dev>
+References: <417110@nixpkgs.nixlore.dev> <417110.rc2148906552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417113#issuecomment-2974873998
-X-GitHub-Login: mhanberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417110#discussion_r2148916716
+X-GitHub-Login: rbpdt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/torch/source/default.nix b/pkgs/development/python-modules/torch/source/default.nix
+> @@ -331,6 +332,10 @@ buildPythonPackage rec {
+>        # flag from cmakeFlags doesn't work, not clear why
+>        # setting it at the top of NNPACK's own CMakeLists does
+>        sed -i '2s;^;set(PYTHON_SIX_SOURCE_DIR ${six.src})\n;' third_party/NNPACK/CMakeLists.txt
+> +
+> +      # Ensure that torch profiler unwind uses addr2line from nix
+> +      substituteInPlace torch/csrc/profiler/unwind/unwind.cpp \
+> +        --replace-fail 'addr2line_binary_ = "addr2line"' 'addr2line_binary_ = "${binutils}/bin/addr2line"'
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 417113`
-Commit: `21f02f5d57a0d736fe3d81817f0ad5cbdc3d0719`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- radarr
+Fixed

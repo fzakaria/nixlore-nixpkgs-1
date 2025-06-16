@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Hasnep" <Hasnep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] MMA: 21.09 -> 25.05.0
-Date: Sun, 15 Jun 2025 21:27:44 +0000
-Message-ID: <413286.merged.1750022864@nixpkgs.nixlore.dev>
-In-Reply-To: <413286@nixpkgs.nixlore.dev>
-References: <413286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.detachhead.basedpyright: init at 1.29.2
+Date: Mon, 16 Jun 2025 03:23:16 +0000
+Message-ID: <413088.c2974988580@nixpkgs.nixlore.dev>
+In-Reply-To: <413088@nixpkgs.nixlore.dev>
+References: <413088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413286
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413088#issuecomment-2974988580
+X-GitHub-Login: Hasnep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a4e36eeb07248a4599e63ed82ad79317a53edb31.
+Okay, I've moved the extension to a separate directory :)

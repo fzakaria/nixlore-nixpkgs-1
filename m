@@ -1,16 +1,17 @@
-From: "griffi-gh" <griffi-gh@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pixieditor: init at 2.0.0.98-dev
-Date: Fri, 13 Jun 2025 11:37:54 +0000
-Message-ID: <396644.c2970123928@nixpkgs.nixlore.dev>
-In-Reply-To: <396644@nixpkgs.nixlore.dev>
-References: <396644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdePackages.koi: 0.4 -> 0.5
+Date: Mon, 16 Jun 2025 14:42:39 +0000
+Message-ID: <396826.c2976937187@nixpkgs.nixlore.dev>
+In-Reply-To: <396826@nixpkgs.nixlore.dev>
+References: <396826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396644#issuecomment-2970123928
-X-GitHub-Login: griffi-gh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396826#issuecomment-2976937187
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-tagged as WIP as the package is out of date;  
-latest is [2.0.0.94-dev](https://github.com/PixiEditor/PixiEditor-development-channel/releases/tag/2.0.0.94-dev)
+> It has a few hardcoded references to external programs, these should be patched: https://github.com/baduhai/Koi/blob/7f4b314f2ffadb60a371f1842e8953ea5acde44c/src/utils.cpp#L243
+
+Addressed in #417259

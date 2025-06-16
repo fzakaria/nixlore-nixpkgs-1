@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xdg-desktop-portal-shana: 0.3.14 -> 0.3.15
-Date: Mon, 16 Jun 2025 21:20:01 +0000
-Message-ID: <417107.merged.1750108801@nixpkgs.nixlore.dev>
-In-Reply-To: <417107@nixpkgs.nixlore.dev>
-References: <417107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] rofi-wayland-unwrapped: 1.7.8+wayland1 -> 1.7.9+wayland1
+Date: Mon, 16 Jun 2025 21:20:08 +0000
+Message-ID: <417356.c2978185671@nixpkgs.nixlore.dev>
+In-Reply-To: <417356@nixpkgs.nixlore.dev>
+References: <417356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417107
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417356#issuecomment-2978185671
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 300319f682d85dba22c16fad6855b4c3498eaf53.
+I don't see any breaking change in https://github.com/davatorium/rofi/releases/tag/1.7.9 and this should fix https://github.com/NixOS/nixpkgs/issues/402031

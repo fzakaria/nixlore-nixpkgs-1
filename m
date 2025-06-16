@@ -1,15 +1,29 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "ungeskriptet" <ungeskriptet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] workflow/labels: switch to a scheduled trigger
-Date: Mon, 16 Jun 2025 13:58:41 +0000
-Message-ID: <416808.c2976774804@nixpkgs.nixlore.dev>
-In-Reply-To: <416808@nixpkgs.nixlore.dev>
-References: <416808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] samfirm-js: init at 0.3.0-unstable-2023-12-27
+Date: Mon, 16 Jun 2025 14:08:10 +0000
+Message-ID: <416737.rc2150104521@nixpkgs.nixlore.dev>
+In-Reply-To: <416737.rc2149799146@nixpkgs.nixlore.dev>
+References: <416737@nixpkgs.nixlore.dev> <416737.rc2149799146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416808#issuecomment-2976774804
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416737#discussion_r2150104521
+X-GitHub-Login: ungeskriptet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes - we use that already. I just copied the hardcoded `comparison/` value from the `actions/download-artifact` action that we had set up previously and somehow... this didn't fail in my fork, even though it ran with multiple PRs. I think it had only one artifact to download, the other one was expired and the remaining two PRs didn't have any or so :)
+> diff --git a/pkgs/by-name/sa/samfirm-js/package.nix b/pkgs/by-name/sa/samfirm-js/package.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +  lib,
+> +  buildNpmPackage,
+> +  fetchFromGitHub,
+> +}:
+> +
+> +buildNpmPackage rec {
+> +  pname = "samfirm-js";
+> +  version = "0.3.0+git5e2537c";
+
+> No, not today's date, the commit's date (which i wrote in the diff)
+
+Sorry, I didn't read that carefully. Should be fixed now.

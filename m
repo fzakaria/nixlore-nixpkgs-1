@@ -1,15 +1,20 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oxigraph: 0.4.9 -> 0.4.11
-Date: Mon, 16 Jun 2025 16:00:56 +0000
-Message-ID: <407506.merged.1750089656@nixpkgs.nixlore.dev>
-In-Reply-To: <407506@nixpkgs.nixlore.dev>
-References: <407506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/22] Feat/build deno package
+Date: Mon, 16 Jun 2025 16:47:26 +0000
+Message-ID: <407434.r2932831962@nixpkgs.nixlore.dev>
+In-Reply-To: <407434@nixpkgs.nixlore.dev>
+References: <407434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407506
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407434#pullrequestreview-2932831962
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7f06b11f32b2c5574c86fc7ed00b97401179965f.
+Approved.
+
+I think this is lgtm. I wouldn't add more features to this PR.
+Using this already in a downstream project :+1:
+
+Reviewed-by: hsjobeki <hsjobeki@users.noreply.github.com>

@@ -1,46 +1,80 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.aiohttp: fix tests on aarch64-darwin
-Date: Mon, 16 Jun 2025 16:34:13 +0000
-Message-ID: <417277@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.aiohttp: fix tests on aarch64-darwin
+Date: Mon, 16 Jun 2025 16:34:14 +0000
+Message-ID: <417277.patch.801c894f1040@nixpkgs.nixlore.dev>
+In-Reply-To: <417277@nixpkgs.nixlore.dev>
+References: <417277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417277
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417277/commits/801c894f10409d2b247fd01e895b7af5d3f0f518
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ .../python-modules/aiohttp/default.nix        |  8 ++++++-
+ .../python-modules/aiohttp/remove-isal.patch  | 21 +++++++++++++++++++
+ 2 files changed, 28 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/python-modules/aiohttp/remove-isal.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/417277
-base-commit: 73e4d026a94772f71c68ee118f4d61a7eaee3ee5
+diff --git a/pkgs/development/python-modules/aiohttp/default.nix b/pkgs/development/python-modules/aiohttp/default.nix
+index d331adf8f8cb..1bde94676217 100644
+--- a/pkgs/development/python-modules/aiohttp/default.nix
++++ b/pkgs/development/python-modules/aiohttp/default.nix
+@@ -34,6 +34,7 @@
+   blockbuster,
+   freezegun,
+   gunicorn,
++  isa-l,
+   isal,
+   proxy-py,
+   pytest-codspeed,
+@@ -59,6 +60,10 @@ buildPythonPackage rec {
+     hash = "sha256-ciZGOOfVXYoLzYNIkota3MXMRMxlztf+mFFo0y9r+Lk=";
+   };
+ 
++  patches = lib.optionals (!lib.meta.availableOn stdenv.hostPlatform isa-l) [
++    ./remove-isal.patch
++  ];
++
+   postPatch = ''
+     rm -r vendor
+     patchShebangs tools
+@@ -105,7 +110,8 @@ buildPythonPackage rec {
+     blockbuster
+     freezegun
+     gunicorn
+-    isal
++    # broken on aarch64-darwin
++    (if lib.meta.availableOn stdenv.hostPlatform isa-l then isal else null)
+     proxy-py
+     pytest-codspeed
+     pytest-cov-stub
+diff --git a/pkgs/development/python-modules/aiohttp/remove-isal.patch b/pkgs/development/python-modules/aiohttp/remove-isal.patch
+new file mode 100644
+index 000000000000..4a91fca368ae
+--- /dev/null
++++ b/pkgs/development/python-modules/aiohttp/remove-isal.patch
+@@ -0,0 +1,21 @@
++diff --git a/tests/conftest.py b/tests/conftest.py
++index 62fb04f2e..bb5b279dd 100644
++--- a/tests/conftest.py
+++++ b/tests/conftest.py
++@@ -12,7 +12,6 @@ from typing import Any, AsyncIterator, Callable, Generator, Iterator
++ from unittest import mock
++ from uuid import uuid4
++ 
++-import isal.isal_zlib
++ import pytest
++ import zlib_ng.zlib_ng
++ from blockbuster import blockbuster_ctx
++@@ -333,7 +332,7 @@ def unused_port_socket() -> Generator[socket.socket, None, None]:
++         s.close()
++ 
++ 
++-@pytest.fixture(params=[zlib, zlib_ng.zlib_ng, isal.isal_zlib])
+++@pytest.fixture(params=[zlib, zlib_ng.zlib_ng])
++ def parametrize_zlib_backend(
++     request: pytest.FixtureRequest,
++ ) -> Generator[None, None, None]:

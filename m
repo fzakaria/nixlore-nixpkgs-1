@@ -1,36 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] okteta: 0.26.21 -> 0.26.22
-Date: Mon, 16 Jun 2025 09:14:26 +0000
-Message-ID: <417175.patch.e2234b824cc4@nixpkgs.nixlore.dev>
-In-Reply-To: <417175@nixpkgs.nixlore.dev>
-References: <417175@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_miru_5.5.10_=E2=86=92_6.3.9?=
+Date: Mon, 16 Jun 2025 09:16:20 +0000
+Message-ID: <417173.c2975731737@nixpkgs.nixlore.dev>
+In-Reply-To: <417173@nixpkgs.nixlore.dev>
+References: <417173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417175/commits/e2234b824cc4db2f806ab736c7f5e6fa9194e8b4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/417173#issuecomment-2975731737
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/okteta/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@Saterfield990 thanks for tracking this - I have noticed that upstream has closed the ticket without replying, which feels a bit dodgy in my opinion.
 
-diff --git a/pkgs/applications/editors/okteta/default.nix b/pkgs/applications/editors/okteta/default.nix
-index e371605d341f..2d3e52da3b63 100644
---- a/pkgs/applications/editors/okteta/default.nix
-+++ b/pkgs/applications/editors/okteta/default.nix
-@@ -19,11 +19,11 @@
- 
- mkDerivation rec {
-   pname = "okteta";
--  version = "0.26.21";
-+  version = "0.26.22";
- 
-   src = fetchurl {
-     url = "mirror://kde/stable/okteta/${version}/src/${pname}-${version}.tar.xz";
--    sha256 = "sha256-tuYvcfcxdX1nzTR603rEYIgXLEjnZH3mDRJUD/BVRJs=";
-+    sha256 = "sha256-vi7XhMj/PaMeK4V6FxU7Yi7XyWMaOBUenafZPpaP+n0=";
-   };
- 
-   nativeBuildInputs = [
+I'm going to update license and version in my open PR, cheers!

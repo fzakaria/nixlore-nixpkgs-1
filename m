@@ -1,27 +1,40 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "AdrienLemaire" <AdrienLemaire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bash-pinyin-completion-rs: init at 0.2.3
-Date: Mon, 16 Jun 2025 11:41:32 +0000
-Message-ID: <416030.rc2149736789@nixpkgs.nixlore.dev>
-In-Reply-To: <416030.rc2149395636@nixpkgs.nixlore.dev>
-References: <416030@nixpkgs.nixlore.dev> <416030.rc2149395636@nixpkgs.nixlore.dev>
+Subject: Re: vectorcode: fails to start bundled chromadb
+Date: Mon, 16 Jun 2025 12:11:24 +0000
+Message-ID: <415770.c2976395346@nixpkgs.nixlore.dev>
+In-Reply-To: <415770@nixpkgs.nixlore.dev>
+References: <415770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416030#discussion_r2149736789
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/415770#issuecomment-2976395346
+X-GitHub-Login: AdrienLemaire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ba/bash-pinyin-completion-rs/package.nix b/pkgs/by-name/ba/bash-pinyin-completion-rs/package.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +    tag = "v${finalAttrs.version}";
-> +    hash = "sha256-h4l4plGMn5WMhU60+m60Uf45UfPNDb0X+E2LK3U3jxw=";
-> +  };
-> +
-> +  cargoHash = "sha256-SAegFsmn91xrWg0o7lHgk+vRqTQhabev9dP+Lbk/h5s=";
-> +
-> +  postInstall = ''
-> +    install -Dm644 scripts/bash_pinyin_completion $out/etc/bash_completion.d/pinyin_completion.bash
+it seems like @sarahec already set chromadb_0 [last week](2e6caf7dcf5ab710d45451ea048b8554da609cc4)
 
-Just add `strictDeps = true;` and `buildInputs = [ bash ];`, and it should work
+Getting the `Error while finding module specification for 'chromadb.cli.cli' (ModuleNotFoundError: No module named 'chromadb')` from both stable vectorcode 0.6.7 and unstable 0.6.10
+
+I had to install from unstable `vectorcode` and `python3Packages.chromadb_0`, then exec `chroma run` in order for `vectorcode vectorize` to work.
+
+Edit: finally understood @auipga's message about the chromadb service.
+
+Works with this setup.
+```nix
+  services.chromadb = {
+    enable = true;
+    package = pkgs.userPkgs.python3Packages.chromadb_0;
+  };
+
+  home.packages = [
+    pkgs.userPkgs.vectorecode
+  ];
+```
+
+In projects using `.env` files, vectorize fails with error
+```
+ImportError: python-dotenv is not installed, run `pip install pydantic[dotenv]`
+```
+maybe we should have it installed in vectorize.nix as well? 
+edit: I see it's been reported in #412043 already

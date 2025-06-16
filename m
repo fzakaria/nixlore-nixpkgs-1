@@ -1,15 +1,27 @@
-From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pan-bindings: update to version 1.1.1
-Date: Mon, 16 Jun 2025 08:45:29 +0000
-Message-ID: <416052.c2975627106@nixpkgs.nixlore.dev>
-In-Reply-To: <416052@nixpkgs.nixlore.dev>
-References: <416052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bash-pinyin-completion-rs: init at 0.2.3
+Date: Mon, 16 Jun 2025 08:49:55 +0000
+Message-ID: <416030.rc2149395636@nixpkgs.nixlore.dev>
+In-Reply-To: <416030.patch.d1cbf3d36fd3@nixpkgs.nixlore.dev>
+References: <416030@nixpkgs.nixlore.dev> <416030.patch.d1cbf3d36fd3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416052#issuecomment-2975627106
-X-GitHub-Login: MatthewCroughan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416030#discussion_r2149395636
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The ecosystem of path aware networking is too young to do that, there are very few applications and very few libs, so everything breaks when one lib changes, and we are better off making as many apps work as we can, instead of being up to date with version numbers that don't matter if you actually pay attention to the development of the upstream applications.
+> diff --git a/pkgs/by-name/ba/bash-pinyin-completion-rs/package.nix b/pkgs/by-name/ba/bash-pinyin-completion-rs/package.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +    tag = "v${finalAttrs.version}";
+> +    hash = "sha256-h4l4plGMn5WMhU60+m60Uf45UfPNDb0X+E2LK3U3jxw=";
+> +  };
+> +
+> +  cargoHash = "sha256-SAegFsmn91xrWg0o7lHgk+vRqTQhabev9dP+Lbk/h5s=";
+> +
+> +  postInstall = ''
+> +    install -Dm644 scripts/bash_pinyin_completion $out/etc/bash_completion.d/pinyin_completion.bash
+
+Don't know if `installShellFiles` would be better here. Also the file contains a shebang, which could be a problem for cross compilation, if not substituted correctly. Please first try if `installShellFiles` handles that.

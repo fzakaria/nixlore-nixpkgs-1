@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wiremock: 3.13.0 -> 3.13.1
-Date: Mon, 16 Jun 2025 21:16:59 +0000
-Message-ID: <417139.merged.1750108619@nixpkgs.nixlore.dev>
-In-Reply-To: <417139@nixpkgs.nixlore.dev>
-References: <417139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] v2ray-domain-list-community: 20250605152911 -> 20250608120644
+Date: Mon, 16 Jun 2025 21:17:27 +0000
+Message-ID: <417125.r2933543568@nixpkgs.nixlore.dev>
+In-Reply-To: <417125@nixpkgs.nixlore.dev>
+References: <417125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417139
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417125#pullrequestreview-2933543568
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c8e11f9c7886ae8946cef2427b076f96b7375182.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

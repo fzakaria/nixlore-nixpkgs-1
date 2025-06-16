@@ -1,29 +1,28 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "tejing1" <tejing1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] naja: 0-unstable-2025-01-13 -> 0.1.16; libdwarf-lite: drop
-Date: Mon, 16 Jun 2025 12:27:53 +0000
-Message-ID: <417226.rc2149893617@nixpkgs.nixlore.dev>
-In-Reply-To: <417226.rc2149889786@nixpkgs.nixlore.dev>
-References: <417226@nixpkgs.nixlore.dev> <417226.rc2149889786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos-rebuild-ng: fix switch inside a path symlinked to nix store
+Date: Mon, 16 Jun 2025 12:29:05 +0000
+Message-ID: <417191.c2976470327@nixpkgs.nixlore.dev>
+In-Reply-To: <417191@nixpkgs.nixlore.dev>
+References: <417191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417226#discussion_r2149893617
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417191#issuecomment-2976470327
+X-GitHub-Login: tejing1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/na/naja/package.nix b/pkgs/by-name/na/naja/package.nix
-> @@ -63,27 +63,26 @@ stdenv.mkDerivation {
-> [...]
-> -    libdwarf-lite
->      tbb_2021_11
->      python3
->    ];
->  
->    cmakeFlags = [
-> -    (lib.cmakeBool "CPPTRACE_USE_EXTERNAL_LIBDWARF" true)
-> -    (lib.cmakeBool "CPPTRACE_USE_EXTERNAL_ZSTD" true)
+> Do we always have a bootspec though?
 
-Doesn't look like it: https://github.com/search?q=repo%3Anajaeda%2Fnaja%20cpptrace&type=code
+I guess not. There is an internal option to disable it, so there is at least some degree of expectation that it may not exist:
+https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/system/activation/bootspec.nix#L101-L107
 
-Although this might be a temporary thing.
+It sure looks like `nixos-version` is dependable, though: https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/system/activation/top-level.nix#L42
+
+> Also reverting this change matches the behavior of old nixos-rebuild that for the last 4 years at least didn't seem to cause any further issue.
+
+I had the idea this was fixing something a little more pervasive. Sounds like I misunderstood by a bit.
+
+> Just checking for the bootspec files or anything else will still cause the bad behavior of `nixos-rebuild switch` just randomly failing inside some directories, the only change is that it will not break the whole system. I would prefer to make sure that `nixos-rebuild` always works.
+
+Fair point. Though I do think if the error message mentions it may be caused by running from the nix store it's not much of an issue.

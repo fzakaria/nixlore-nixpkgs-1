@@ -1,29 +1,49 @@
-From: "lonerOrz" <lonerOrz@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kapitano: init at 1.1.2
-Date: Mon, 16 Jun 2025 16:18:24 +0000
-Message-ID: <417133.rc2150392908@nixpkgs.nixlore.dev>
-In-Reply-To: <417133.rc2150225054@nixpkgs.nixlore.dev>
-References: <417133@nixpkgs.nixlore.dev> <417133.rc2150225054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] slint-viewer: 1.11.0 -> 1.12.0
+Date: Mon, 16 Jun 2025 16:23:50 +0000
+Message-ID: <417269.c2977271081@nixpkgs.nixlore.dev>
+In-Reply-To: <417269@nixpkgs.nixlore.dev>
+References: <417269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417133#discussion_r2150392908
-X-GitHub-Login: lonerOrz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417269#issuecomment-2977271081
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ka/kapitano/package.nix b/pkgs/by-name/ka/kapitano/package.nix
-> @@ -0,0 +1,121 @@
-> [...]
-> +    for svg in $out/share/icons/hicolor/*/apps/page.codeberg.zynequ.Kapitano*.svg; do
-> +          if [ -f "$svg" ]; then
-> +            rm "$svg"
-> +            echo "Removed SVG icon: $svg"
-> +          fi
-> +        done
-> +        ${gtk4}/bin/gtk4-update-icon-cache -f -t $out/share/icons/hicolor
-> +  '';
+## `nixpkgs-review` result
 
-> How does it look like exactly?
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-![图片](https://github.com/user-attachments/assets/c6b89d24-9f8d-4e1c-8dd5-bc089c024938)
+Command: `nixpkgs-review pr 417269`
+
+Logs: https://github.com/dtomvan/nixpkgs-review-gha/actions/runs/15685658642
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- slint-viewer
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- slint-viewer
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- slint-viewer
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- slint-viewer

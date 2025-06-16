@@ -1,35 +1,108 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bootstrap-studio: 7.0.3 -> 7.1.1
-Date: Mon, 16 Jun 2025 22:23:25 +0000
-Message-ID: <417374.patch.1a55efcac1bd@nixpkgs.nixlore.dev>
-In-Reply-To: <417374@nixpkgs.nixlore.dev>
-References: <417374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] usage: 2.0.5 -> 2.1.1
+Date: Mon, 16 Jun 2025 22:25:16 +0000
+Message-ID: <417087.c2978337516@nixpkgs.nixlore.dev>
+In-Reply-To: <417087@nixpkgs.nixlore.dev>
+References: <417087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417374/commits/1a55efcac1bdf898c7329cb166fa0cef4fd7f63d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417087#issuecomment-2978337516
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bo/bootstrap-studio/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/bo/bootstrap-studio/package.nix b/pkgs/by-name/bo/bootstrap-studio/package.nix
-index 7b891dfdf98e..c98eb7e5e54c 100644
---- a/pkgs/by-name/bo/bootstrap-studio/package.nix
-+++ b/pkgs/by-name/bo/bootstrap-studio/package.nix
-@@ -6,10 +6,10 @@
- 
- let
-   pname = "bootstrap-studio";
--  version = "7.0.3";
-+  version = "7.1.1";
-   src = fetchurl {
-     url = "https://releases.bootstrapstudio.io/${version}/Bootstrap%20Studio.AppImage";
--    sha256 = "sha256-QfIZ2Gn1XT27Y6B0452MMWiHnJfPEWy79VY5vZxtlyE=";
-+    sha256 = "sha256-R9cgCLJGFO8B1PB/7YHtWyXidElW84hJCwxRME5kYGc=";
-   };
-   appimageContents = appimageTools.extractType2 { inherit pname version src; };
- in
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 417087`
+Commit: `5b7f120650da263f593dee55dbfdf3dac8bf7d01`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- mise
+- usage
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- mise
+- usage
+
+---
+### `x86_64-darwin`
+
+  :x: 1 package failed to build:
+
+- mise
+
+  :white_check_mark: 1 package built:
+
+- usage
+
+---
+### `aarch64-darwin`
+
+  :x: 1 package failed to build:
+
+- mise
+
+  :white_check_mark: 1 package built:
+
+- usage
+
+---
+
+Error logs: `x86_64-darwin`
+
+mise
+<pre>
+---- toolset::tool_version_list::tests::test_tool_version_list stdout ----
+
+thread 'toolset::tool_version_list::tests::test_tool_version_list' panicked at /private/tmp/nix-build-rustc-1.86.0.drv-0/rustc-1.86.0-src/library/std/src/sync/lazy_lock.rs:209:19:
+Once instance has previously been poisoned
+
+failures:
+    task::task_script_parser::tests::test_task_nested_template
+    task::task_script_parser::tests::test_task_parse_arg
+    task::task_script_parser::tests::test_task_parse_arg_var
+    task::task_script_parser::tests::test_task_parse_flag
+    task::task_script_parser::tests::test_task_parse_multi_use_arg
+    task::task_script_parser::tests::test_task_parse_option
+    task::tests::test_from_path
+    toolset::tool_version_list::tests::test_tool_version_list
+
+test result: FAILED. 193 passed; 8 failed; 0 ignored; 0 measured; 3 filtered out; finished in 1.07s
+
+error: test failed, to rerun pass `--bin mise`</pre>
+
+---
+
+Error logs: `aarch64-darwin`
+
+mise
+<pre>
+thread 'toolset::tool_version_list::tests::test_tool_version_list' panicked at /private/tmp/nix-build-rustc-1.86.0.drv-0/rustc-1.86.0-src/library/std/src/sync/lazy_lock.rs:209:19:
+Once instance has previously been poisoned
+
+failures:
+    task::task_file_providers::remote_task_http::tests::test_http_remote_task_get_local_path_with_cache
+    task::task_file_providers::remote_task_http::tests::test_http_remote_task_get_local_path_without_cache
+    task::task_script_parser::tests::test_task_nested_template
+    task::task_script_parser::tests::test_task_parse_arg
+    task::task_script_parser::tests::test_task_parse_arg_var
+    task::task_script_parser::tests::test_task_parse_flag
+    task::task_script_parser::tests::test_task_parse_multi_use_arg
+    task::task_script_parser::tests::test_task_parse_option
+    task::tests::test_from_path
+    toolset::tool_version_list::tests::test_tool_version_list
+
+test result: FAILED. 193 passed; 10 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.67s
+
+error: test failed, to rerun pass `--bin mise`</pre>

@@ -1,48 +1,48 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ical: 10.0.1 -> 10.0.3
-Date: Mon, 16 Jun 2025 21:49:08 +0000
-Message-ID: <417318.c2978263759@nixpkgs.nixlore.dev>
-In-Reply-To: <417318@nixpkgs.nixlore.dev>
-References: <417318@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rav1e: 0.8.0 -> 0.8.1
+Date: Mon, 16 Jun 2025 21:49:12 +0000
+Message-ID: <417366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417318#issuecomment-2978263759
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417366
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Changes: https://github.com/xiph/rav1e/releases/tag/v0.8.1
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 417318`
-Commit: `38768420c22a0e8f58f8c786b7cbe84378305683`
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 22 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- home-assistant-component-tests.google
-- home-assistant-component-tests.husqvarna_automower
-- home-assistant-component-tests.local_calendar
-- home-assistant-component-tests.local_todo
-- home-assistant-component-tests.rainbird
-- home-assistant-component-tests.remote_calendar
-- python312Packages.aioautomower
-- python312Packages.aioautomower.dist
-- python312Packages.gcal-sync
-- python312Packages.gcal-sync.dist
-- python312Packages.ical
-- python312Packages.ical.dist
-- python312Packages.pyrainbird
-- python312Packages.pyrainbird.dist
-- python313Packages.aioautomower
-- python313Packages.aioautomower.dist
-- python313Packages.gcal-sync
-- python313Packages.gcal-sync.dist
-- python313Packages.ical
-- python313Packages.ical.dist
-- python313Packages.pyrainbird
-- python313Packages.pyrainbird.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/417366
+base-commit: 6229aa55d1430c1766c3d9b2baf5d83cccfd9241

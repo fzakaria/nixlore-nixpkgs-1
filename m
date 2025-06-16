@@ -1,15 +1,17 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] naja: 0-unstable-2025-01-13 -> 0.1.16; libdwarf-lite: drop
-Date: Mon, 16 Jun 2025 12:41:10 +0000
-Message-ID: <417226.r2931982498@nixpkgs.nixlore.dev>
-In-Reply-To: <417226@nixpkgs.nixlore.dev>
-References: <417226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-djvulibre: fix eval
+Date: Mon, 16 Jun 2025 12:41:14 +0000
+Message-ID: <417228.r2931983145@nixpkgs.nixlore.dev>
+In-Reply-To: <417228@nixpkgs.nixlore.dev>
+References: <417228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417226#pullrequestreview-2931982498
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417228#pullrequestreview-2931983145
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>

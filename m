@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python313Packages.mcpadapt: 0.1.9 -> 0.1.10
-Date: Mon, 16 Jun 2025 21:43:55 +0000
-Message-ID: <417324.r2933600137@nixpkgs.nixlore.dev>
+Date: Mon, 16 Jun 2025 21:44:00 +0000
+Message-ID: <417324.merged.1750110240@nixpkgs.nixlore.dev>
 In-Reply-To: <417324@nixpkgs.nixlore.dev>
 References: <417324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417324#pullrequestreview-2933600137
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417324
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as bc736fcdc8afbc056fca54455cba46ee6a8b8a22.

@@ -1,13 +1,13 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "pilz0" <pilz0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mcp-grafana: init at 0.4.2
-Date: Mon, 16 Jun 2025 08:54:02 +0000
-Message-ID: <414556.rc2149403708@nixpkgs.nixlore.dev>
-In-Reply-To: <414556.patch.231e7bf148b4@nixpkgs.nixlore.dev>
-References: <414556@nixpkgs.nixlore.dev> <414556.patch.231e7bf148b4@nixpkgs.nixlore.dev>
+Date: Mon, 16 Jun 2025 10:55:22 +0000
+Message-ID: <414556.rc2149661083@nixpkgs.nixlore.dev>
+In-Reply-To: <414556.rc2149403708@nixpkgs.nixlore.dev>
+References: <414556@nixpkgs.nixlore.dev> <414556.rc2149403708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414556#discussion_r2149403708
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414556#discussion_r2149661083
+X-GitHub-Login: pilz0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    "-w"
 > +    "-X main.version=${finalAttrs.version}"
 
-Consider adding https://nixos.org/manual/nixpkgs/unstable/#versioncheckhook
+the package doesnt have a version check, i can look into implementing one upstream. I will still look into implementing this on my other PRs :)

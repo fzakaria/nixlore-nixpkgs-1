@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "cilki" <cilki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtkdialog: 0.8.3 -> 0.8.6-pre
-Date: Sun, 15 Jun 2025 13:09:43 +0000
-Message-ID: <398551.c2973822172@nixpkgs.nixlore.dev>
-In-Reply-To: <398551@nixpkgs.nixlore.dev>
-References: <398551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruxguitar: init at 0.5.8
+Date: Mon, 16 Jun 2025 02:17:13 +0000
+Message-ID: <398425.c2974914141@nixpkgs.nixlore.dev>
+In-Reply-To: <398425@nixpkgs.nixlore.dev>
+References: <398425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398551#issuecomment-2973822172
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398425#issuecomment-2974914141
+X-GitHub-Login: cilki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-done in #414676
+Updated as 0.5.8 was just released. Anyone available to check this out?

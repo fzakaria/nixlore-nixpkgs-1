@@ -1,43 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mdbook-admonish: 1.19.0 -> 1.20.0
-Date: Mon, 16 Jun 2025 17:16:13 +0000
-Message-ID: <417283.patch.2803234b39a4@nixpkgs.nixlore.dev>
-In-Reply-To: <417283@nixpkgs.nixlore.dev>
-References: <417283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fedigroups: 0.4.5 -> 0.4.6
+Date: Mon, 16 Jun 2025 17:18:03 +0000
+Message-ID: <417276.c2977420123@nixpkgs.nixlore.dev>
+In-Reply-To: <417276@nixpkgs.nixlore.dev>
+References: <417276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417283/commits/2803234b39a4fa4f08b62ef9b7f10d98c3eeae0a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417276#issuecomment-2977420123
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/md/mdbook-admonish/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/md/mdbook-admonish/package.nix b/pkgs/by-name/md/mdbook-admonish/package.nix
-index 460edfd2f972..007ced9f32bf 100644
---- a/pkgs/by-name/md/mdbook-admonish/package.nix
-+++ b/pkgs/by-name/md/mdbook-admonish/package.nix
-@@ -6,17 +6,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "mdbook-admonish";
--  version = "1.19.0";
-+  version = "1.20.0";
- 
-   src = fetchFromGitHub {
-     owner = "tommilligan";
-     repo = "mdbook-admonish";
-     tag = "v${version}";
--    hash = "sha256-rlJowyyB83bNqzOavggbwVJg9/GYZLYjGr8Pv/O6UBE=";
-+    hash = "sha256-5SVYfXXY1EmEMuhPHao3w9OzSayQDOWWvhL+1JoudzA=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-ilX/Tky3eQB0Aumz+gRRyaVz/MAM/qiNrGulZSPGUg0=";
-+  cargoHash = "sha256-PwYtqde8ZccMqlkKy7i/qjWDYsUoxs2cMWOWrChjMM4=";
- 
-   meta = {
-     description = "Preprocessor for mdbook to add Material Design admonishments";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 417276 `
+
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/15687295165
+
+---
+### `x86_64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- fedigroups
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- fedigroups
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- fedigroups
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- fedigroups

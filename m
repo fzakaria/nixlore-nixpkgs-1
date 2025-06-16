@@ -1,27 +1,19 @@
 From: "lschuermann" <lschuermann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] usbkvm: 0.2.0 -> 0.3.0
-Date: Mon, 16 Jun 2025 20:46:29 +0000
-Message-ID: <417085.rc2150849963@nixpkgs.nixlore.dev>
-In-Reply-To: <417085.rc2150827313@nixpkgs.nixlore.dev>
-References: <417085@nixpkgs.nixlore.dev> <417085.rc2150827313@nixpkgs.nixlore.dev>
+Date: Mon, 16 Jun 2025 20:47:32 +0000
+Message-ID: <417085.r2933432729@nixpkgs.nixlore.dev>
+In-Reply-To: <417085@nixpkgs.nixlore.dev>
+References: <417085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417085#discussion_r2150849963
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417085#pullrequestreview-2933432729
 X-GitHub-Login: lschuermann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/us/usbkvm/package.nix b/pkgs/by-name/us/usbkvm/package.nix
-> @@ -1,50 +1,75 @@
-> [...]
-> +    hash = "sha256-urexPODXU69QfSRHtJVpoDx/6mbPcv6EQ3mR0VRHNiY=";
-> +  };
-> +
-> +  metaCommon = {
-> +    homepage = "https://github.com/carrotIndustries/usbkvm";
-> +    description = "Open-source USB KVM (Keyboard, Video and Mouse) adapter";
-> +    changelog = "https://github.com/carrotIndustries/usbkvm/releases/tag/v${version}";
-> +    license = lib.licenses.gpl3Plus;
+Changes requested.
 
-In addition, the `description`, `homepage`, and `changelog` fields don't really apply to this library either.
+Thanks! I tested the `usbkvm` binary, and it all looks good (mine also successfully updated the capture chip EEPROM firmware from 2020-07-07 to 2025-05-24).
+
+I like the idea of extracting the metadata into a common expression; however, the `ms-tools` library is a mostly separate component with separate license, homepage and description. Maybe adding a separate, proper meta attrset is best?

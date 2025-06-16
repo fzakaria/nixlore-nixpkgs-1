@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "OulipianSummer" <OulipianSummer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.graphviz: 0.20.3 -> 0.21
-Date: Mon, 16 Jun 2025 19:31:28 +0000
-Message-ID: <417019.merged.1750102288@nixpkgs.nixlore.dev>
-In-Reply-To: <417019@nixpkgs.nixlore.dev>
-References: <417019@nixpkgs.nixlore.dev>
+Subject: Re: nixos/drupal: caddy webserver uses http for virtual hosts
+Date: Mon, 16 Jun 2025 19:40:03 +0000
+Message-ID: <416993.c2977873730@nixpkgs.nixlore.dev>
+In-Reply-To: <416993@nixpkgs.nixlore.dev>
+References: <416993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417019
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/416993#issuecomment-2977873730
+X-GitHub-Login: OulipianSummer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 93e7341e846323fb6f31fdfa5c558ba2d03e5c53.
+@GiggleSquid Hey, thanks for filing this issue. We used the Wordpress implementation as a guide for setting up the Drupal integration, so parts of it are pretty similar to that project. However, we didn't do a full port, so some parts (possibly this one) may still be missing. I'll take a look and see what I can find.

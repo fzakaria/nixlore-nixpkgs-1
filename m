@@ -1,22 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] kdePackages: Frameworks 6.14 -> 6.15
-Date: Sun, 15 Jun 2025 22:58:23 +0000
-Message-ID: <416534.c2974736573@nixpkgs.nixlore.dev>
-In-Reply-To: <416534@nixpkgs.nixlore.dev>
-References: <416534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/37] [Backport 25.05]: yaziPlugins
+Date: Mon, 16 Jun 2025 01:25:14 +0000
+Message-ID: <416358.merged.1750037114@nixpkgs.nixlore.dev>
+In-Reply-To: <416358@nixpkgs.nixlore.dev>
+References: <416358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416534#issuecomment-2974736573
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416358
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Somehow solid now draws in dev dependencies. Otherwise LGTM
-
-```
- ➜ rg "(bison|flex|clang)" /nix/store/52fz51mv5z8wl3li4hkxv8p9vhdlyjg0-solid-6.15.0 --binary
-/nix/store/52fz51mv5z8wl3li4hkxv8p9vhdlyjg0-solid-6.15.0/bin/solid-hardware6: binary file matches (found "\0" byte around offset 7)
-
-/nix/store/52fz51mv5z8wl3li4hkxv8p9vhdlyjg0-solid-6.15.0/lib/libKF6Solid.so.6.15.0: binary file matches (found "\0" byte around offset 8)
-```
+Merged into release-25.05 as 779299d6272192d2211ff6fc644573240d9fd07a.

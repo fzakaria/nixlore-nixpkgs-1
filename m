@@ -1,31 +1,15 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "Alxandr" <Alxandr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rocmPackages.migraphx: override oneDNN
-Date: Mon, 16 Jun 2025 07:00:51 +0000
-Message-ID: <416821.rc2149187195@nixpkgs.nixlore.dev>
-In-Reply-To: <416821.patch.f596809779fa@nixpkgs.nixlore.dev>
-References: <416821@nixpkgs.nixlore.dev> <416821.patch.f596809779fa@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_fluxcd_2.5.1_=E2=86=92_2.6.1?=
+Date: Mon, 16 Jun 2025 07:07:45 +0000
+Message-ID: <417024.c2975347755@nixpkgs.nixlore.dev>
+In-Reply-To: <417024@nixpkgs.nixlore.dev>
+References: <417024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416821#discussion_r2149187195
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/417024#issuecomment-2975347755
+X-GitHub-Login: Alxandr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/on/oneDNN_2/package.nix b/pkgs/by-name/on/oneDNN_2/package.nix
-> @@ -1,53 +0,0 @@
-> -{
-
-Maybe leave oneDNN_2 package but like this?
-```
-{ oneDNN }:
-oneDNN.overrideAttrs rec {
-  version = "2.7.5";
-  src = fetchFromGitHub {
-    owner = "oneapi-src";
-    repo = "oneDNN";
-    tag = "v${version}";
-    hash = "sha256-oMPBORAdL2rk2ewyUrInYVHYBRvuvNX4p4rwykO3Rhs=";
-  };
-}
-```
+Weird. I seached for both issues and PRs with `fluxcd`. Sorry for the noise then.

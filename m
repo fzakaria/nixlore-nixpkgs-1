@@ -1,27 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tlsrpt-reporter: init at 0.5.0
-Date: Mon, 16 Jun 2025 16:35:03 +0000
-Message-ID: <415483.rc2150421986@nixpkgs.nixlore.dev>
-In-Reply-To: <415483.rc2150395252@nixpkgs.nixlore.dev>
-References: <415483@nixpkgs.nixlore.dev> <415483.rc2150395252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.pyside6-fluent-widgets: init at 1.8.1
+Date: Mon, 16 Jun 2025 17:37:51 +0000
+Message-ID: <415446.rc2150519745@nixpkgs.nixlore.dev>
+In-Reply-To: <415446.patch.ffb1eb55aeda@nixpkgs.nixlore.dev>
+References: <415446@nixpkgs.nixlore.dev> <415446.patch.ffb1eb55aeda@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415483#discussion_r2150421986
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415446#discussion_r2150519745
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/mail/tlsrpt.nix b/nixos/modules/services/mail/tlsrpt.nix
-> @@ -0,0 +1,324 @@
+> diff --git a/pkgs/development/python-modules/pyside6-fluent-widgets/default.nix b/pkgs/development/python-modules/pyside6-fluent-widgets/default.nix
+> @@ -0,0 +1,40 @@
 > [...]
-> +              default = "/var/lib/tlsrpt/reportd.sqlite";
-> +              description = ''
-> +                Path to the sqlite database.
-> +              '';
-> +            };
+> +  pyside6,
+> +  pysidesix-frameless-window,
+> +  darkdetect,
+> +}:
 > +
-> +            fetchers = mkOption {
-> +              type = types.str;
+> +buildPythonPackage {
+> +  pname = "pyside6-fluent-widgets";
+> +  version = "1.8.1-unstable-2025-06-01";
 
-Yeah, true :)
+Can you add a comment saying why we don't simply use `1.8.1` please?

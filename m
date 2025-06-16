@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "azuwis" <azuwis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux-firmware: 20250509 -> 20250613
-Date: Mon, 16 Jun 2025 02:04:33 +0000
-Message-ID: <416468.c2974897208@nixpkgs.nixlore.dev>
-In-Reply-To: <416468@nixpkgs.nixlore.dev>
-References: <416468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] teams/ci: init
+Date: Mon, 16 Jun 2025 02:23:03 +0000
+Message-ID: <416459.c2974921273@nixpkgs.nixlore.dev>
+In-Reply-To: <416459@nixpkgs.nixlore.dev>
+References: <416459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416468#issuecomment-2974897208
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416459#issuecomment-2974921273
+X-GitHub-Login: azuwis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Possible regression: https://gitlab.freedesktop.org/drm/amd/-/issues/4329
+I'm currently busy with other things, please drop me for now.

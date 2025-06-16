@@ -1,35 +1,58 @@
 From: "link00000000" <crandall.logan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add link00000000
-Date: Mon, 16 Jun 2025 01:08:47 +0000
-Message-ID: <417108.patch.12ad15ed611a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] rcon-cli: init at 1.7.0
+Date: Mon, 16 Jun 2025 01:08:48 +0000
+Message-ID: <417108.patch.752d6a93ba9f@nixpkgs.nixlore.dev>
 In-Reply-To: <417108@nixpkgs.nixlore.dev>
 References: <417108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417108/commits/12ad15ed611a630f333515fd28b20702831b497a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417108/commits/752d6a93ba9f67cec2ce28177d7551f9323c317d
 X-GitHub-Login: link00000000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/rc/rcon-cli/package.nix | 33 ++++++++++++++++++++++++++++
+ 1 file changed, 33 insertions(+)
+ create mode 100644 pkgs/by-name/rc/rcon-cli/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 3d3cb1386478..ad9899754b2a 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -14288,6 +14288,12 @@
-     githubId = 75130626;
-     keys = [ { fingerprint = "80EE AAD8 43F9 3097 24B5  3D7E 27E9 7B91 E63A 7FF8"; } ];
-   };
-+  link00000000 = {
-+    email = "crandall.logan@gmail.com";
-+    github = "link00000000";
-+    githubId = 9771505;
-+    name = "Logan Crandall";
+diff --git a/pkgs/by-name/rc/rcon-cli/package.nix b/pkgs/by-name/rc/rcon-cli/package.nix
+new file mode 100644
+index 000000000000..1080d7ed1dc4
+--- /dev/null
++++ b/pkgs/by-name/rc/rcon-cli/package.nix
+@@ -0,0 +1,33 @@
++{
++  buildGoModule,
++  fetchFromGitHub,
++  lib,
++  nix-update-script,
++}:
++buildGoModule (finalAttrs: {
++  pname = "rcon-cli";
++  version = "1.7.0";
++
++  src = fetchFromGitHub {
++    owner = "itzg";
++    repo = "rcon-cli";
++    tag = finalAttrs.version;
++    hash = "sha256-1dexjVfbqTzq9RLhVPn0gRcdJTa/AFj8BiQLoD0/L5c=";
 +  };
-   link2xt = {
-     email = "link2xt@testrun.org";
-     githubId = 18373967;
++
++  vendorHash = "sha256-xq1Z6cgUqXXVzc/j54Nul6xAXa5gKh3NeenQoMW+Xpg=";
++  subPackages = [ "." ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Little RCON cli based on james4k's RCON library for golang";
++    homepage = "https://github.com/itzg/rcon-cli";
++    changelog = "https://github.com/itzg/rcon-cli/releases/tag/${finalAttrs.version}";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [
++      link00000000
++    ];
++    mainProgram = "rcon-cli";
++  };
++})

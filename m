@@ -1,32 +1,23 @@
-From: "Jules Aguillon" <jules@j3s.fr>
+From: "MrMebelMan" <MrMebelMan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] notmuch: Fix RUBYLIB path in the Vim plugin
-Date: Mon, 16 Jun 2025 10:12:32 +0000
-Message-ID: <417194.patch.add8c2c3fb45@nixpkgs.nixlore.dev>
-In-Reply-To: <417194@nixpkgs.nixlore.dev>
-References: <417194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.django-mcp-server: init at 0.5.4
+Date: Mon, 16 Jun 2025 10:13:44 +0000
+Message-ID: <417101.rc2149579098@nixpkgs.nixlore.dev>
+In-Reply-To: <417101.rc2148943604@nixpkgs.nixlore.dev>
+References: <417101@nixpkgs.nixlore.dev> <417101.rc2148943604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417194/commits/add8c2c3fb458bd36c4193dde2cc98fe32033cd5
-X-GitHub-Login: Julow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417101#discussion_r2149579098
+X-GitHub-Login: MrMebelMan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It was pointing to the wrong location since 0082fde.
----
- pkgs/applications/networking/mailreaders/notmuch/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/python-modules/django-mcp-server/default.nix b/pkgs/development/python-modules/django-mcp-server/default.nix
+> @@ -0,0 +1,33 @@
+> +{ lib, python, fetchFromGitHub, buildPythonPackage, }:
+> +
+> +buildPythonPackage rec {
+> +  pname = "django-mcp-server";
+> +  version = "unstable-2025-06-16";
 
-diff --git a/pkgs/applications/networking/mailreaders/notmuch/default.nix b/pkgs/applications/networking/mailreaders/notmuch/default.nix
-index bf1c439bbc3b..a00eb83a2a5e 100644
---- a/pkgs/applications/networking/mailreaders/notmuch/default.nix
-+++ b/pkgs/applications/networking/mailreaders/notmuch/default.nix
-@@ -190,7 +190,7 @@ stdenv.mkDerivation (finalAttrs: {
-       PLUG=$vim/share/vim-plugins/notmuch/plugin/notmuch.vim
-       cat >> $PLUG << EOF
-         let \$GEM_PATH=\$GEM_PATH . ":${finalAttrs.passthru.gemEnv}/${ruby.gemPath}"
--        let \$RUBYLIB=\$RUBYLIB . ":$vim/${ruby.libPath}/${ruby.system}"
-+        let \$RUBYLIB=\$RUBYLIB . ":$out/${ruby.libPath}/${ruby.system}"
-         if has('nvim')
-       EOF
-       for gem in ${finalAttrs.passthru.gemEnv}/${ruby.gemPath}/gems/*/lib; do
+updated the version + asked to add tags

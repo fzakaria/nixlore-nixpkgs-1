@@ -1,15 +1,15 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "azzz23" <azzz23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lint-staged: 16.1.0 -> 16.1.1
-Date: Mon, 16 Jun 2025 09:00:14 +0000
-Message-ID: <416693.merged.1750064414@nixpkgs.nixlore.dev>
-In-Reply-To: <416693@nixpkgs.nixlore.dev>
-References: <416693@nixpkgs.nixlore.dev>
+Subject: Re: docker: home-assistant container fails to probe zigbee usb coordinator
+Date: Mon, 16 Jun 2025 09:00:21 +0000
+Message-ID: <416817.c2975678014@nixpkgs.nixlore.dev>
+In-Reply-To: <416817@nixpkgs.nixlore.dev>
+References: <416817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416693
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/416817#issuecomment-2975678014
+X-GitHub-Login: azzz23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8c35c2b446905e51dff757746075459eab861648.
+Same problem when using podman as an OCI runtime.

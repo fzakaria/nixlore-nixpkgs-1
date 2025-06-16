@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.llama-cloud-services: 0.6.28 -> 0.6.32
-Date: Mon, 16 Jun 2025 20:46:56 +0000
-Message-ID: <416988.merged.1750106816@nixpkgs.nixlore.dev>
-In-Reply-To: <416988@nixpkgs.nixlore.dev>
-References: <416988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.github.copilot: 1.326.0 -> 1.335.0
+Date: Mon, 16 Jun 2025 20:47:19 +0000
+Message-ID: <416985.r2933467034@nixpkgs.nixlore.dev>
+In-Reply-To: <416985@nixpkgs.nixlore.dev>
+References: <416985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416988
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416985#pullrequestreview-2933467034
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c6ea44c7b11ad150aa214e1b89edfcb39a7f7f13.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

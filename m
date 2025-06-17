@@ -1,31 +1,39 @@
 From: "qbisi" <qbisicwate@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] netgen: typo fixup
-Date: Tue, 17 Jun 2025 03:36:47 +0000
-Message-ID: <417423.patch.d79bf1271470@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] netgen: 6.2.2501 -> 6.2.2504
+Date: Tue, 17 Jun 2025 03:36:48 +0000
+Message-ID: <417423.patch.ed83268acabc@nixpkgs.nixlore.dev>
 In-Reply-To: <417423@nixpkgs.nixlore.dev>
 References: <417423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417423/commits/d79bf12714703a6f316360b9361baeea43c4639b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417423/commits/ed83268acabc365dd8de9c63f1e883518c83fc97
 X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/NGSolve/netgen/compare/v6.2.2501...v6.2.2504
 ---
- pkgs/by-name/ne/netgen/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/ne/netgen/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/ne/netgen/package.nix b/pkgs/by-name/ne/netgen/package.nix
-index 2d277ca556d8..0fed04a8f5b7 100644
+index 0fed04a8f5b7..99882939612c 100644
 --- a/pkgs/by-name/ne/netgen/package.nix
 +++ b/pkgs/by-name/ne/netgen/package.nix
-@@ -164,7 +164,7 @@ stdenv.mkDerivation (finalAttrs: {
-       mkdir -p $out/Applications/netgen.app/Contents/{MacOS,Resouces}
-       substituteInPlace $out/Info.plist --replace-fail "Netgen1" "netgen"
-       mv $out/Info.plist $out/Applications/netgen.app/Contents
--      mv $out/Netgen.icns $out/Applications/netgen.app/Contents/Resouces
-+      mv $out/Netgen.icns $out/Applications/netgen.app/Contents/Resources
-       ln -s $out/bin/netgen $out/Applications/netgen.app/Contents/MacOS/netgen
-     ''
-     + lib.optionalString stdenv.hostPlatform.isLinux ''
+@@ -35,13 +35,13 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "netgen";
+-  version = "6.2.2501";
++  version = "6.2.2504";
+ 
+   src = fetchFromGitHub {
+     owner = "ngsolve";
+     repo = "netgen";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-IzYulT3bo7XZiEEy8vNCct0zqHCnbQaH+y4fHMorzZw=";
++    hash = "sha256-N4mmh2H2qvc+3Pa9CHm38arViI76Qvwp8fOVGZbMv1M=";
+   };
+ 
+   patches = [

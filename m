@@ -1,15 +1,26 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ayatana-indicator-datetime: 24.5.1 -> 25.4.0, init lomiri-indicator-datetime
-Date: Tue, 17 Jun 2025 13:01:54 +0000
-Message-ID: <415356.merged.1750165314@nixpkgs.nixlore.dev>
-In-Reply-To: <415356@nixpkgs.nixlore.dev>
-References: <415356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-swagger: 0.31.0 -> 0.32.3
+Date: Tue, 17 Jun 2025 14:44:36 +0000
+Message-ID: <415319.c2980669560@nixpkgs.nixlore.dev>
+In-Reply-To: <415319@nixpkgs.nixlore.dev>
+References: <415319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415356
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415319#issuecomment-2980669560
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5d44e716f4fb1b567c729c8dc333672c5479432c.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 415319`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- go-swagger

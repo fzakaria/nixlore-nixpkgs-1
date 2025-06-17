@@ -1,20 +1,23 @@
-From: "limwa" <limwa@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] deno: 2.3.5 -> 2.3.6, fix tests
-Date: Tue, 17 Jun 2025 17:11:21 +0000
-Message-ID: <416177.c2981159113@nixpkgs.nixlore.dev>
-In-Reply-To: <416177@nixpkgs.nixlore.dev>
-References: <416177@nixpkgs.nixlore.dev>
+Subject: Re: blivet-gui: not opening
+Date: Tue, 17 Jun 2025 17:12:46 +0000
+Message-ID: <416549.c2981162644@nixpkgs.nixlore.dev>
+In-Reply-To: <416549@nixpkgs.nixlore.dev>
+References: <416549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416177#issuecomment-2981159113
-X-GitHub-Login: limwa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/416549#issuecomment-2981162644
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> That sounds like it'd be a problem upstream too? Or does it run fine upstream?
+> * Can confirm a few files, including `blivet-gui.desktop`, still have `/usr/bin/<something>` hardcoded.
 
-Yeah, I'd think so too, but like @b-rodrigues just said, they might just be flaky on our end.
-I'll do some more testing later to check if that can really be the cause but it'll take some time... (using `dontUseCargoParallelTests=true;` the test suite now takes 15+ minutes to run :smiling_face_with_tear:)
+This should be an easy fix. I might get around to make a PR for this later.
 
-Questions: Could it be because we're not compiling rusty_v8 from source? Could it be because in `x86_64-linux` the sandbox is more strict?
+> * Cannot reproduce the failure on launch on non-NixOS GNOME with LVM installed.
+
+The failure on launch is trickier. I can reproduce the issue on NixOS. From what I can tell, there is no LVM D-Bus service because the `lvm2` package doesn't configure building it (there would be `--enable-dbus-service` for that).
+
+However, this makes me wonder, was this application never tested on NixOS?

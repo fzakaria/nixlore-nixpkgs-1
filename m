@@ -1,40 +1,40 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/35] python3Packages.deltalake: use pytest-cov-stub
-Date: Tue, 17 Jun 2025 04:23:15 +0000
-Message-ID: <417430.patch.c275c5bf0785@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/35] python3Packages.dramatiq-abort: use pytest-cov-stub
+Date: Tue, 17 Jun 2025 04:23:16 +0000
+Message-ID: <417430.patch.d12fe2ec5b67@nixpkgs.nixlore.dev>
 In-Reply-To: <417430@nixpkgs.nixlore.dev>
 References: <417430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417430/commits/c275c5bf0785b3fde3ab7020b83794311d8d0e4e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417430/commits/d12fe2ec5b67fee11d776bc540985ad9d96ddf38
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/deltalake/default.nix | 4 ++--
+ pkgs/development/python-modules/dramatiq-abort/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/deltalake/default.nix b/pkgs/development/python-modules/deltalake/default.nix
-index 93b592d465d4..208b8ecf5f38 100644
---- a/pkgs/development/python-modules/deltalake/default.nix
-+++ b/pkgs/development/python-modules/deltalake/default.nix
-@@ -11,7 +11,7 @@
-   pkg-config,
+diff --git a/pkgs/development/python-modules/dramatiq-abort/default.nix b/pkgs/development/python-modules/dramatiq-abort/default.nix
+index 165a209f21ee..b4130f701bfe 100644
+--- a/pkgs/development/python-modules/dramatiq-abort/default.nix
++++ b/pkgs/development/python-modules/dramatiq-abort/default.nix
+@@ -4,7 +4,7 @@
+   fetchFromGitHub,
+   gevent,
    pytestCheckHook,
-   pytest-benchmark,
 -  pytest-cov,
 +  pytest-cov-stub,
-   pytest-mock,
-   pandas,
-   azure-storage-blob,
-@@ -62,7 +62,7 @@ buildPythonPackage rec {
+   dramatiq,
+   redis,
+   setuptools,
+@@ -37,7 +37,7 @@ buildPythonPackage rec {
+   nativeCheckInputs = [
+     redis
      pytestCheckHook
-     pandas
-     pytest-benchmark
 -    pytest-cov
 +    pytest-cov-stub
-     pytest-mock
-     azure-storage-blob
    ];
+ 
+   pythonImportsCheck = [ "dramatiq_abort" ];

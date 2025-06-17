@@ -1,20 +1,52 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "nilathedragon" <nilathedragon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-rebuild-ng: confusing warning with `--use-remote-sudo` -> `--sudo` transition
-Date: Tue, 17 Jun 2025 17:58:55 +0000
-Message-ID: <417609.c2981312803@nixpkgs.nixlore.dev>
-In-Reply-To: <417609@nixpkgs.nixlore.dev>
-References: <417609@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] high-tide: 0.1.5 -> 0.1.7
+Date: Tue, 17 Jun 2025 18:02:12 +0000
+Message-ID: <417622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/417609#issuecomment-2981312803
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417622
+X-GitHub-Login: nilathedragon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So to be clear, what is happening here:
-- `nixos-rebuild` (and `-ng`) has this feature called "re-exec" that basically builds a newer version of `nixos-rebuild` and switches to it before running the commands. This allow it to support any bug fixes before switching to the new system
-- after #415640, you will automatically use `nixos-rebuild-ng` if you're using `unstable`, so if you update your system you will switch to `nixos-rebuild-ng` automatically and thanks to re-exec, you will run the switch with `nixos-rebuild-ng` too, even if you are not actually using `nixos-rebuild-ng` yet
-- `--fast` ignores the re-exec process, this is why you're not seeing this warning anymore since this comes from `nixos-rebuild-ng` (not `nixos-rebuild`)
-- `nixos-rebuild-ng` introduced `--sudo` and deprecated `--use-remote-sudo` because `--sudo` now works anywhere
-- warnings in `nixos-rebuild-ng` are warnings: they don't mean the feature is not working, it is just to educate users to stop using the old flag. While I will probably remove those deprecated flags in the future, this will not happen before the old `nixos-rebuild` is removed first, so there is always a migration path
+Updates High Tide to version 0.1.7
+
+Due to the introduction of Discord Rich Presence, a new dependency has been added (pypresence).
+
+I also removed gst-plugins-bad and gst-plugins-ugly as per https://github.com/Nokse22/high-tide/commit/f4e59550326054072f385b6521dd47262f8f0ba5
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/417622
+base-commit: 0a6dd9759a6640156355c14fad7392308dfa8b84

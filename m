@@ -1,15 +1,15 @@
-From: "3pleX-dev" <3pleX-dev@users.noreply.github.com>
+From: "imxade" <imxade@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: jfsutils: not reproducible
-Date: Mon, 14 Apr 2025 15:01:39 +0000
-Message-ID: <276433.c2802014157@nixpkgs.nixlore.dev>
-In-Reply-To: <276433@nixpkgs.nixlore.dev>
-References: <276433@nixpkgs.nixlore.dev>
+Subject: Re: hibernation not being automatic using a swap file
+Date: Tue, 17 Jun 2025 14:07:45 +0000
+Message-ID: <276374.c2980533157@nixpkgs.nixlore.dev>
+In-Reply-To: <276374@nixpkgs.nixlore.dev>
+References: <276374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/276433#issuecomment-2802014157
-X-GitHub-Login: 3pleX-dev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/276374#issuecomment-2980533157
+X-GitHub-Login: imxade
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Kamillaova I've giving up at this point, I tried this for over 3 hours in a vm and wasn't able to reproduce 😆.
+@ElvishJerricco I'm on nixos-unstable x86_64, and enabling boot.initrd.systemd is not adding resume_offset to kernel parameters

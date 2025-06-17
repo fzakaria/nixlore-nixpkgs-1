@@ -1,15 +1,26 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gretl: 2025a -> 2025b
-Date: Tue, 17 Jun 2025 15:24:19 +0000
-Message-ID: <414384.merged.1750173859@nixpkgs.nixlore.dev>
-In-Reply-To: <414384@nixpkgs.nixlore.dev>
-References: <414384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] airgeddon: 11.41 -> 11.50
+Date: Tue, 17 Jun 2025 15:25:03 +0000
+Message-ID: <414340.c2980818613@nixpkgs.nixlore.dev>
+In-Reply-To: <414340@nixpkgs.nixlore.dev>
+References: <414340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414384
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414340#issuecomment-2980818613
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 598ba4bc5268322229500a814d22dce26c1ac758.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 414340`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- airgeddon

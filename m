@@ -1,20 +1,18 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] proxsuite: ctestCheckHook + disable failing one
+Subject: [PATCH 0/1] gdcm: fix deprecated api in vtk
 Date: Tue, 17 Jun 2025 22:19:20 +0000
-Message-ID: <417664@nixpkgs.nixlore.dev>
+Message-ID: <417665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417664
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417665
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ref. https://github.com/NixOS/nixpkgs/pull/403612#issuecomment-2979215280
-
-Unfortunately, I don't have a linux arm system to test this :(
-
-At least, it is not breaking my x64 one :)
+Implcit conversion of vtkStdString to const char* has been deprecated since vtk-9.3.0 and removed since vtk-9.5.0.
+See https://docs.vtk.org/en/latest/release_details/9.3.html#id13.
+required for upgrading vtk to 9.5.0.
 
 ## Things done
 
@@ -22,7 +20,7 @@ At least, it is not breaking my x64 one :)
   - [x] x86_64-linux
   - [ ] aarch64-linux
   - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
+  - [x] aarch64-darwin
 - For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
   - [ ] `sandbox = relaxed`
   - [ ] `sandbox = true`
@@ -48,5 +46,5 @@ Add a :+1: [reaction] to [pull requests you find important].
 [pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/417664
-base-commit: c7661dfc33f947d81443ec911549e2d0f6414085
+GitHub: https://github.com/NixOS/nixpkgs/pull/417665
+base-commit: aa7ef564b3ab46bfc91ce10d3378f2a104868a36

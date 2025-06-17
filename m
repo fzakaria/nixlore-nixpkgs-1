@@ -1,27 +1,17 @@
 From: "devusb" <devusb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] chawan: 0-unstable-2025-05-25 -> 0-unstable-2025-06-14
-Date: Tue, 17 Jun 2025 12:31:11 +0000
-Message-ID: <414272.c2980193591@nixpkgs.nixlore.dev>
+Date: Tue, 17 Jun 2025 12:31:13 +0000
+Message-ID: <414272.r2935463514@nixpkgs.nixlore.dev>
 In-Reply-To: <414272@nixpkgs.nixlore.dev>
 References: <414272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414272#issuecomment-2980193591
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414272#pullrequestreview-2935463514
 X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 414272`
-Commit: `82fba9def6927246ababb645829362a56a291e8b`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- chawan
+Reviewed-by: devusb <devusb@users.noreply.github.com>

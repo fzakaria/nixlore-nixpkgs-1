@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] turso-cli: 1.0.10 -> 1.0.11
-Date: Tue, 17 Jun 2025 21:10:09 +0000
-Message-ID: <417616.c2981842218@nixpkgs.nixlore.dev>
-In-Reply-To: <417616@nixpkgs.nixlore.dev>
-References: <417616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-rebuild: fix --sudo flag completion
+Date: Tue, 17 Jun 2025 21:11:40 +0000
+Message-ID: <417639.merged.1750194700@nixpkgs.nixlore.dev>
+In-Reply-To: <417639@nixpkgs.nixlore.dev>
+References: <417639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417616#issuecomment-2981842218
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417639
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Merged into master as b59aa338d5c84f61430c601107c9c221954cafde.

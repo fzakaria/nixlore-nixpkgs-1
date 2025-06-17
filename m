@@ -1,40 +1,40 @@
 From: "Kerstin Humm" <kerstin@erictapen.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.altcha: 0.1.9 -> 0.2.0
-Date: Tue, 17 Jun 2025 11:01:40 +0000
-Message-ID: <417505.patch.7659cb12078e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.weblate-schemas: 2025.1 -> 2025.2
+Date: Tue, 17 Jun 2025 11:01:41 +0000
+Message-ID: <417505.patch.f00b346e5694@nixpkgs.nixlore.dev>
 In-Reply-To: <417505@nixpkgs.nixlore.dev>
 References: <417505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417505/commits/7659cb12078e847197ee73b5c1689c1980476f1d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417505/commits/f00b346e5694464fab812fa5c157d08d31a776fe
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/altcha-org/altcha-lib-py/compare/refs/tags/v0.1.9...refs/tags/v0.2.0
+Changelog: https://github.com/WeblateOrg/weblate_schemas/blob/2025.2/CHANGES.rst
 ---
- pkgs/development/python-modules/altcha/default.nix | 4 ++--
+ pkgs/development/python-modules/weblate-schemas/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/altcha/default.nix b/pkgs/development/python-modules/altcha/default.nix
-index 5928aa0bce7a..d087445691a7 100644
---- a/pkgs/development/python-modules/altcha/default.nix
-+++ b/pkgs/development/python-modules/altcha/default.nix
-@@ -8,14 +8,14 @@
+diff --git a/pkgs/development/python-modules/weblate-schemas/default.nix b/pkgs/development/python-modules/weblate-schemas/default.nix
+index ac974171355b..c46d422612ff 100644
+--- a/pkgs/development/python-modules/weblate-schemas/default.nix
++++ b/pkgs/development/python-modules/weblate-schemas/default.nix
+@@ -13,14 +13,14 @@
  
  buildPythonPackage rec {
-   pname = "altcha";
--  version = "0.1.9";
-+  version = "0.2.0";
+   pname = "weblate-schemas";
+-  version = "2025.1";
++  version = "2025.2";
+ 
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "altcha-org";
-     repo = "altcha-lib-py";
-     tag = "v${version}";
--    hash = "sha256-54v8c/yp5zhJU151UaTxeJ1FDmbPs2TcfxomrMhFVZc=";
-+    hash = "sha256-QZSj24dyfdgAeHSCWcmWKr35VWjGM3kQyh9o77bHOgY=";
+   src = fetchPypi {
+     pname = "weblate_schemas";
+     inherit version;
+-    hash = "sha256-R2G5s51XmZfc3qewNGv5D9K03pvCFeod4RH4VtY9cAA=";
++    hash = "sha256-C8+p+NHCAbLnHh8ujV5YdbjFSzXsKAoUyNhM3iIRPG4=";
    };
  
    build-system = [ setuptools ];

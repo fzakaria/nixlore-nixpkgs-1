@@ -1,15 +1,21 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "CPlusPatch" <CPlusPatch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubeshark: 52.7.0 -> 52.7.7
-Date: Tue, 17 Jun 2025 16:33:19 +0000
-Message-ID: <414960.merged.1750177999@nixpkgs.nixlore.dev>
-In-Reply-To: <414960@nixpkgs.nixlore.dev>
-References: <414960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pkgs/build-support/node: add fetchBunDeps and bun build hooks
+Date: Tue, 17 Jun 2025 19:14:58 +0000
+Message-ID: <414837.c2981564099@nixpkgs.nixlore.dev>
+In-Reply-To: <414837@nixpkgs.nixlore.dev>
+References: <414837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414960
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414837#issuecomment-2981564099
+X-GitHub-Login: CPlusPatch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3c89a477a611578a371623211eb452c998fec6a1.
+Hey, I noticed an issue when using this PR to build one of my Bun apps.
+
+With [this `bun.lock` file](https://pastebin.com/TnivCM36), the `stripJsonComments` function in `parser.js` incorrectly removes the `//` characters on line 358 of the lockfile (as well as about 20 other lines with the `//` characters in a hash), resulting in a broken output file.
+
+When I removed the `stripJsonComments` function, the lockfile was processed as expected.
+
+(also thanks for this PR, i've been stuck for months trying to properly package my Bun apps)

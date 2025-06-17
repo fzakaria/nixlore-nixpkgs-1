@@ -1,75 +1,57 @@
-From: "Tor" <torberge@outlook.com>
+From: "acuteaangle" <acuteaangle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] speki: init at 0.1.0
-Date: Tue, 17 Jun 2025 05:56:24 +0000
-Message-ID: <417442.patch.f95deb11280e@nixpkgs.nixlore.dev>
-In-Reply-To: <417442@nixpkgs.nixlore.dev>
-References: <417442@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [DRAFT] fenrir: init at 2025.06.07
+Date: Tue, 17 Jun 2025 05:56:32 +0000
+Message-ID: <417443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417442/commits/f95deb11280ed87f99008b9e470bbd2cff42098c
-X-GitHub-Login: TBS1996
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417443
+X-GitHub-Login: acuteaangle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sp/speki/package.nix | 50 +++++++++++++++++++++++++++++++
- 1 file changed, 50 insertions(+)
- create mode 100644 pkgs/by-name/sp/speki/package.nix
+Add `fenrir` – a modern, modular, flexible, and fast console screen reader.
 
-diff --git a/pkgs/by-name/sp/speki/package.nix b/pkgs/by-name/sp/speki/package.nix
-new file mode 100644
-index 000000000000..e7ef3570c378
---- /dev/null
-+++ b/pkgs/by-name/sp/speki/package.nix
-@@ -0,0 +1,50 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  pkg-config,
-+  openssl,
-+  libiconv,
-+  glib,
-+  gtk3,
-+  libsoup_3,
-+  webkitgtk_4_1,
-+  xdotool,
-+  wrapGAppsHook3,
-+}:
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "speki";
-+  version = "0.1.0-unstable-2025-06-17";
-+
-+  src = fetchFromGitHub {
-+    owner = "tbs1996";
-+    repo = "spekispace";
-+    rev = "cc11bce95f63eda31f4e5fdf9df9736a36fe17b5";
-+    hash = "sha256-bv3WOw1FyfBTombSqyAVEWnP092s8OQzkKr5TwnyplE=";
-+  };
-+
-+  cargoHash = "sha256-ZHjompyL8xx9r5DWqIsyRa0Zq33f4Xngz8kNF0mdIzY=";
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+    wrapGAppsHook3
-+  ];
-+
-+  buildInputs = [
-+    openssl
-+    libiconv
-+    glib
-+    gtk3
-+    libsoup_3
-+    webkitgtk_4_1
-+    xdotool
-+  ];
-+
-+  meta = {
-+    description = "Ontological flashcard app";
-+    homepage = "https://github.com/tbs1996/spekispace";
-+    license = lib.licenses.gpl3;
-+    maintainers = with lib.maintainers; [ tbs1996 ];
-+    mainProgram = "speki";
-+  };
-+})
+Homepage: https://git.stormux.org/storm/fenrir
+License: LGPL-3.0-only (lgpl3Only)
+
+This will need a module as well.
+
+e443a1770f5e builds, but I still need to hack together a configuration so that I can determine what non-python dependencies it needs and test the functionality.
+
+I believe it also checks a directory under `/usr` for themes that may need to be patched.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/417443
+base-commit: 4b6976860bdd02ac171baf2631e1af1a084b9173

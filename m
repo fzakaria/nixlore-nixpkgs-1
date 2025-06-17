@@ -1,15 +1,15 @@
-From: "benley" <benley@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mixxx: 2.5.1 -> 2.5.2
-Date: Tue, 17 Jun 2025 16:17:15 +0000
-Message-ID: <416530.merged.1750177035@nixpkgs.nixlore.dev>
-In-Reply-To: <416530@nixpkgs.nixlore.dev>
-References: <416530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] deno: 2.3.5 -> 2.3.6, fix tests
+Date: Tue, 17 Jun 2025 16:18:37 +0000
+Message-ID: <416177.c2981004525@nixpkgs.nixlore.dev>
+In-Reply-To: <416177@nixpkgs.nixlore.dev>
+References: <416177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416530
-X-GitHub-Login: benley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416177#issuecomment-2981004525
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 66f4e33f513cdc1798a8d015e2927459e743eecb.
+Thanks for looking into it. That sounds like it'd be a problem upstream too? Or does it run fine upstream?

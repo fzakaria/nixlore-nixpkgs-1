@@ -1,27 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "bmillwood" <bmillwood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cef-binary: 136.1.6 -> 137.0.17
-Date: Tue, 17 Jun 2025 15:39:04 +0000
-Message-ID: <414328.c2980868364@nixpkgs.nixlore.dev>
-In-Reply-To: <414328@nixpkgs.nixlore.dev>
-References: <414328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elmPackages.elm: Fix runtime TLS connection to package.elm-lang.org
+Date: Tue, 17 Jun 2025 15:44:28 +0000
+Message-ID: <414495.c2980887118@nixpkgs.nixlore.dev>
+In-Reply-To: <414495@nixpkgs.nixlore.dev>
+References: <414495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414328#issuecomment-2980868364
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414495#issuecomment-2980887118
+X-GitHub-Login: bmillwood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Fix purely in elm-compiler: https://github.com/bmillwood/elm-compiler/commit/c8ca5e14650a77446a6577eb356ddd09c3928bac
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 414328`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- cef-binary
-- libcef
+I tested that a previously-failing `elm install` was able to go ahead with the binary compiled from this branch. I haven't yet gone so far as to make this version of `elm` the one I use daily. I'm perhaps still hoping that @supermario will get hold of Evan and get this sorted on the server side.

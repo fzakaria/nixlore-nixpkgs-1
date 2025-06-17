@@ -1,40 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.azure-keyvault-administration: 4.5.0 -> 4.6.0
-Date: Tue, 17 Jun 2025 20:19:03 +0000
-Message-ID: <417643.patch.639d4e2503a9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.azure-keyvault-administration: drop support for python 3.8
+Date: Tue, 17 Jun 2025 20:19:04 +0000
+Message-ID: <417643.patch.8bc030b53688@nixpkgs.nixlore.dev>
 In-Reply-To: <417643@nixpkgs.nixlore.dev>
 References: <417643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417643/commits/639d4e2503a9557d28504e0a36f12918c0296e98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417643/commits/8bc030b5368866186fe840b1c200db521d8583c7
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Nick Cao <nickcao@nichi.co>
 ---
- .../python-modules/azure-keyvault-administration/default.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/azure-keyvault-administration/default.nix    | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/azure-keyvault-administration/default.nix b/pkgs/development/python-modules/azure-keyvault-administration/default.nix
-index fc667dbcbf1e..27a1763dc54d 100644
+index 27a1763dc54d..862b6a84d39a 100644
 --- a/pkgs/development/python-modules/azure-keyvault-administration/default.nix
 +++ b/pkgs/development/python-modules/azure-keyvault-administration/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage rec {
-   pname = "azure-keyvault-administration";
--  version = "4.5.0";
-+  version = "4.6.0";
+@@ -14,7 +14,7 @@ buildPythonPackage rec {
+   version = "4.6.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.8";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
+-  disabled = pythonOlder "3.8";
++  disabled = pythonOlder "3.9";
+ 
    src = fetchPypi {
      pname = "azure_keyvault_administration";
-     inherit version;
--    hash = "sha256-ZTlnbspwVgrXaruNW9OviuyxcVgX7ZFe5gCGfyZbfpU=";
-+    hash = "sha256-1YMCni76oJ4eHEb3wBuxvB+JA4isvyNUpC0fM3n3NOQ=";
-   };
- 
-   nativeBuildInputs = [ setuptools ];

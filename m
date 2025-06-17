@@ -1,16 +1,16 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uae: drop
-Date: Tue, 17 Jun 2025 02:33:39 +0000
-Message-ID: <415956.c2978731741@nixpkgs.nixlore.dev>
-In-Reply-To: <415956@nixpkgs.nixlore.dev>
-References: <415956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnum4: 1.4.19 -> 1.4.20
+Date: Tue, 17 Jun 2025 05:27:37 +0000
+Message-ID: <416046.c2978990954@nixpkgs.nixlore.dev>
+In-Reply-To: <416046@nixpkgs.nixlore.dev>
+References: <416046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415956#issuecomment-2978731741
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416046#issuecomment-2978990954
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #417414
+This broke darwin stdenv!
+https://hydra.nixos.org/build/300264726/nixlog/3/tail

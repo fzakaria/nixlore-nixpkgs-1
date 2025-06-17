@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ners" <ners@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs_22: re-add patch to fix sandboxed builds using gyp on Darwin
-Date: Tue, 17 Jun 2025 07:23:17 +0000
-Message-ID: <416077.c2979235123@nixpkgs.nixlore.dev>
-In-Reply-To: <416077@nixpkgs.nixlore.dev>
-References: <416077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains-toolbox: correctly pass ICU dependency
+Date: Tue, 17 Jun 2025 07:33:18 +0000
+Message-ID: <416422.c2979263190@nixpkgs.nixlore.dev>
+In-Reply-To: <416422@nixpkgs.nixlore.dev>
+References: <416422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416077#issuecomment-2979235123
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416422#issuecomment-2979263190
+X-GitHub-Login: ners
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-25.05`:
-- #417453
+@emaryn I've managed to repackage the new version. As it's a conflicting change I'd like to merge this one first. Can we get it merged?

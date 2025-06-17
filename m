@@ -1,15 +1,19 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Ramblurr" <Ramblurr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains-toolbox: correctly pass ICU dependency
-Date: Tue, 17 Jun 2025 14:29:46 +0000
-Message-ID: <416422.merged.1750170586@nixpkgs.nixlore.dev>
-In-Reply-To: <416422@nixpkgs.nixlore.dev>
-References: <416422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] davis: 5.0.2 -> 5.1.2
+Date: Tue, 17 Jun 2025 15:15:13 +0000
+Message-ID: <416345.c2980782720@nixpkgs.nixlore.dev>
+In-Reply-To: <416345@nixpkgs.nixlore.dev>
+References: <416345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416422
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416345#issuecomment-2980782720
+X-GitHub-Login: Ramblurr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f0544b7c346940b0c87d8ab6f47872127e476eb8.
+@pbsds Which failures do you mean? Do you mean the skipped checks?
+
+
+
+![image](https://github.com/user-attachments/assets/471eda1d-56de-4527-84a9-999e5deca347)

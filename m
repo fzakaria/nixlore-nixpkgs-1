@@ -1,23 +1,27 @@
-From: "marijanp" <marijanp@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] caqti: 2.1.1 -> 2.2.4 and init caqti-eio at 2.2.4
-Date: Tue, 17 Jun 2025 17:54:37 +0000
-Message-ID: <417289.rc2152847306@nixpkgs.nixlore.dev>
-In-Reply-To: <417289.rc2151230130@nixpkgs.nixlore.dev>
-References: <417289@nixpkgs.nixlore.dev> <417289.rc2151230130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tile38: 1.34.4 -> 1.35.0
+Date: Tue, 17 Jun 2025 18:11:27 +0000
+Message-ID: <417471.c2981350483@nixpkgs.nixlore.dev>
+In-Reply-To: <417471@nixpkgs.nixlore.dev>
+References: <417471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417289#discussion_r2152847306
-X-GitHub-Login: marijanp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417471#issuecomment-2981350483
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/caqti/driver-sqlite3.nix b/pkgs/development/ocaml-modules/caqti/driver-sqlite3.nix
-> @@ -14,7 +15,7 @@ buildDunePackage {
->      ocaml_sqlite3
->    ];
->  
-> -  checkInputs = [ alcotest ];
-> +  checkInputs = [ alcotest dune-site ];
+## `nixpkgs-review` result
 
-fixed
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 417471`
+Commit: `6890c905c20512915d31906bcb33fe3d5194c8b5`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- tile38

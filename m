@@ -1,32 +1,118 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linkerd_edge: 25.6.1 -> 25.6.2
-Date: Tue, 17 Jun 2025 05:57:04 +0000
-Message-ID: <417444.patch.9d246dc2054c@nixpkgs.nixlore.dev>
-In-Reply-To: <417444@nixpkgs.nixlore.dev>
-References: <417444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mtools: 4.0.48 -> 4.0.49
+Date: Tue, 17 Jun 2025 06:02:46 +0000
+Message-ID: <417436.c2979052973@nixpkgs.nixlore.dev>
+In-Reply-To: <417436@nixpkgs.nixlore.dev>
+References: <417436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417444/commits/9d246dc2054c5c1b86e0057f8234b7d294d93573
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417436#issuecomment-2979052973
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/linkerd/edge.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/networking/cluster/linkerd/edge.nix b/pkgs/applications/networking/cluster/linkerd/edge.nix
-index ea8d7e5ac924..5fe88ae348a8 100644
---- a/pkgs/applications/networking/cluster/linkerd/edge.nix
-+++ b/pkgs/applications/networking/cluster/linkerd/edge.nix
-@@ -2,7 +2,7 @@
- 
- (callPackage ./generic.nix { }) {
-   channel = "edge";
--  version = "25.6.1";
--  sha256 = "0lpf9f5bj6x8b21xak6dzwscj0w9jcdvz83fl6nymy8z8y0dybq7";
-+  version = "25.6.2";
-+  sha256 = "0499zs1iq1a8i2xyg5yb59c8r08nw3zlahbn8w4rsrfb5099924p";
-   vendorHash = "sha256-ePioPHA9gps76VncdPkDEDE3sLUlrCxr7CFsXqoR6KM=";
- }
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 417436`
+Commit: `9d0f3f0b9f39a6aebd2818b3c6456911f72b9b7d`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 3 packages marked as broken and skipped:
+
+- htcondor
+- ocamlPackages.ocaml-freestanding
+- qubes-core-vchan-xen
+
+  :white_check_mark: 86 packages built:
+
+- OVMFFull
+- OVMFFull.fd
+- appvm
+- bootiso
+- collectd
+- diffoscope
+- diffoscope.dist
+- diffoscope.man
+- distrobuilder
+- docker-machine-kvm2
+- fdroidserver
+- fdroidserver.dist
+- fwanalyzer
+- fwup
+- gnome-boxes
+- gparted
+- guestfs-tools
+- ipxe
+- libguestfs
+- libguestfs-with-appliance
+- libguestfs-with-appliance.guestfsd
+- libguestfs.guestfsd
+- librenms
+- libvirt
+- libvirt-glib
+- libvirt-glib.dev
+- libvirt-glib.devdoc
+- libvmi
+- libvmi.dev
+- libvmi.lib
+- memtest86-efi
+- mgmt
+- minikube
+- mtools
+- multipass
+- ocamlPackages.ocaml_libvirt
+- perl538Packages.SysVirt
+- perl538Packages.SysVirt.devdoc
+- perl540Packages.SysVirt
+- perl540Packages.SysVirt.devdoc
+- podman-bootc
+- prometheus-libvirt-exporter
+- python312Packages.guestfs
+- python312Packages.guestfs.dist
+- python312Packages.libvirt
+- python312Packages.libvirt.dist
+- xen (python312Packages.xen)
+- xen.boot (python312Packages.xen.boot)
+- xen.dev (python312Packages.xen.dev)
+- xen.doc (python312Packages.xen.doc)
+- xen.man (python312Packages.xen.man)
+- python313Packages.libvirt
+- python313Packages.libvirt.dist
+- python313Packages.xen
+- python313Packages.xen.boot
+- python313Packages.xen.dev
+- python313Packages.xen.doc
+- python313Packages.xen.man
+- qemu_xen
+- qemu_xen.debug
+- qemu_xen.doc
+- qemu_xen.ga
+- quickemu
+- quickgui
+- quickgui.debug
+- quickgui.pubcache
+- rubyPackages.ruby-libvirt
+- rubyPackages_3_1.ruby-libvirt
+- rubyPackages_3_2.ruby-libvirt
+- rubyPackages_3_4.ruby-libvirt
+- solo5
+- solo5.debug
+- syslinux
+- ubports-pdk
+- unetbootin
+- vagrant
+- virt-manager
+- virt-manager-qt
+- virt-top
+- virt-v2v
+- virt-viewer
+- virtnbdbackup
+- virtnbdbackup.dist
+- wimlib
+- woeusb
+- xen-guest-agent

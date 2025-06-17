@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "genga898" <genga898@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fluffychat: 1.26.1 -> 1.27.0
-Date: Tue, 17 Jun 2025 09:21:59 +0000
-Message-ID: <416687.c2979612516@nixpkgs.nixlore.dev>
-In-Reply-To: <416687@nixpkgs.nixlore.dev>
-References: <416687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gollama: v1.33.2 -> v1.34.0
+Date: Tue, 17 Jun 2025 09:28:50 +0000
+Message-ID: <416930.c2979634210@nixpkgs.nixlore.dev>
+In-Reply-To: <416930@nixpkgs.nixlore.dev>
+References: <416930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416687#issuecomment-2979612516
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416930#issuecomment-2979634210
+X-GitHub-Login: genga898
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(Next version will include breaking change)
+@NixOS/nixpkgs-merge-bot merge

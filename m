@@ -1,15 +1,21 @@
-From: "paperdigits" <paperdigits@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openexr: 3.2.4 -> 3.3.4
-Date: Tue, 17 Jun 2025 16:52:34 +0000
-Message-ID: <416931.c2981098569@nixpkgs.nixlore.dev>
-In-Reply-To: <416931@nixpkgs.nixlore.dev>
-References: <416931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos-rebuild: restore local sudo functionality
+Date: Tue, 17 Jun 2025 17:47:07 +0000
+Message-ID: <416616.r2936563795@nixpkgs.nixlore.dev>
+In-Reply-To: <416616@nixpkgs.nixlore.dev>
+References: <416616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416931#issuecomment-2981098569
-X-GitHub-Login: paperdigits
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416616#pullrequestreview-2936563795
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We need to make sure that jpeg-xl builds against this, there was an open issue with jpeg-xl not building with newer versions of openexr, so we've been holding off on updates. I will try and build this shortly.
+Approved.
+
+Ok, changed my mind about this. I think there isn't many changes here except for renaming the flag, and it will also probably offer a better migration path for `nixos-rebuild-ng` (that already supports `--sudo` flag).
+
+Should also fix https://github.com/NixOS/nixpkgs/issues/417609.
+
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>

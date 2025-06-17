@@ -1,17 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] GCC: document & refactor patches
-Date: Tue, 17 Jun 2025 12:36:05 +0000
-Message-ID: <413617.c2980209297@nixpkgs.nixlore.dev>
-In-Reply-To: <413617@nixpkgs.nixlore.dev>
-References: <413617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dolphin-emu-primehack: 1.0.7a -> 1.0.8
+Date: Tue, 17 Jun 2025 14:29:35 +0000
+Message-ID: <413732.merged.1750170575@nixpkgs.nixlore.dev>
+In-Reply-To: <413732@nixpkgs.nixlore.dev>
+References: <413732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413617#issuecomment-2980209297
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413732
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This will cause a mass-rebuild due to some patches which used to be paths becoming derivations.
-
-I think you only change derivation for non-default `gcc`. Should not bee too large a rebuild.
+Merged into master as 3a231497a621912361b73de4ed88f139de43a451.

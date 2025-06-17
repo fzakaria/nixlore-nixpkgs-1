@@ -1,26 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] chawan: 0-unstable-2025-05-25 -> 0-unstable-2025-06-14
-Date: Tue, 17 Jun 2025 16:15:35 +0000
-Message-ID: <414272.c2980995672@nixpkgs.nixlore.dev>
+Date: Tue, 17 Jun 2025 16:16:42 +0000
+Message-ID: <414272.merged.1750177002@nixpkgs.nixlore.dev>
 In-Reply-To: <414272@nixpkgs.nixlore.dev>
 References: <414272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414272#issuecomment-2980995672
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414272
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 414272`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- chawan
+Merged into master as f4b6023f469d680fab615b01a46646e7cdc3be77.

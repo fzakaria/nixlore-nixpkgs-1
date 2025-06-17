@@ -1,40 +1,58 @@
 From: "Kerstin Humm" <kerstin@erictapen.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.weblate-schemas: 2025.1 -> 2025.2
-Date: Tue, 17 Jun 2025 11:01:41 +0000
-Message-ID: <417505.patch.f00b346e5694@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] weblate: 5.11.4 -> 5.12.1
+Date: Tue, 17 Jun 2025 11:01:42 +0000
+Message-ID: <417505.patch.956537f83f15@nixpkgs.nixlore.dev>
 In-Reply-To: <417505@nixpkgs.nixlore.dev>
 References: <417505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417505/commits/f00b346e5694464fab812fa5c157d08d31a776fe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417505/commits/956537f83f1515ca889eaa9f97e858ef650404de
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/WeblateOrg/weblate_schemas/blob/2025.2/CHANGES.rst
+Changelog: https://github.com/WeblateOrg/weblate/releases/tag/weblate-5.12.1
 ---
- pkgs/development/python-modules/weblate-schemas/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/we/weblate/package.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/weblate-schemas/default.nix b/pkgs/development/python-modules/weblate-schemas/default.nix
-index ac974171355b..c46d422612ff 100644
---- a/pkgs/development/python-modules/weblate-schemas/default.nix
-+++ b/pkgs/development/python-modules/weblate-schemas/default.nix
-@@ -13,14 +13,14 @@
- 
- buildPythonPackage rec {
-   pname = "weblate-schemas";
--  version = "2025.1";
-+  version = "2025.2";
+diff --git a/pkgs/by-name/we/weblate/package.nix b/pkgs/by-name/we/weblate/package.nix
+index 0c963455797f..259f5d06c125 100644
+--- a/pkgs/by-name/we/weblate/package.nix
++++ b/pkgs/by-name/we/weblate/package.nix
+@@ -27,7 +27,7 @@ let
+ in
+ python.pkgs.buildPythonApplication rec {
+   pname = "weblate";
+-  version = "5.11.4";
++  version = "5.12.1";
  
    pyproject = true;
  
-   src = fetchPypi {
-     pname = "weblate_schemas";
-     inherit version;
--    hash = "sha256-R2G5s51XmZfc3qewNGv5D9K03pvCFeod4RH4VtY9cAA=";
-+    hash = "sha256-C8+p+NHCAbLnHh8ujV5YdbjFSzXsKAoUyNhM3iIRPG4=";
+@@ -40,7 +40,7 @@ python.pkgs.buildPythonApplication rec {
+     owner = "WeblateOrg";
+     repo = "weblate";
+     tag = "weblate-${version}";
+-    hash = "sha256-0/PYl8A95r0xulaSawnSyrSqB7SiEBgd9TVP7OIla00=";
++    hash = "sha256-8tqPxvSvVG1j/TGMozihtBYsn7oly41lP4iK3BwTmVk=";
    };
  
-   build-system = [ setuptools ];
+   patches = [
+@@ -135,6 +135,7 @@ python.pkgs.buildPythonApplication rec {
+       siphashc
+       social-auth-app-django
+       social-auth-core
++      standardwebhooks
+       tesserocr
+       translate-toolkit
+       translation-finder
+@@ -149,7 +150,7 @@ python.pkgs.buildPythonApplication rec {
+     ++ drf-spectacular.optional-dependencies.sidecar
+     ++ drf-standardized-errors.optional-dependencies.openapi;
+ 
+-  pythonRelaxDeps = [ "django-otp-webauthn" ];
++  pythonRelaxDeps = [ "certifi" ];
+ 
+   optional-dependencies = {
+     postgres = with python.pkgs; [ psycopg ];

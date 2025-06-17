@@ -1,48 +1,83 @@
-From: "feathecutie" <feathecutie@users.noreply.github.com>
+From: "Fea" <feathecutie@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] steel: Add shell completions
-Date: Tue, 17 Jun 2025 12:43:20 +0000
-Message-ID: <417522@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] steel: Add shell completions
+Date: Tue, 17 Jun 2025 12:43:21 +0000
+Message-ID: <417522.patch.0b3f6d181b89@nixpkgs.nixlore.dev>
+In-Reply-To: <417522@nixpkgs.nixlore.dev>
+References: <417522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417522
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417522/commits/0b3f6d181b89fae6a7a5c97514244e05f7e45718
 X-GitHub-Login: feathecutie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This adds shell completions for `steel` for bash, fish and zsh.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/st/steel/package.nix | 36 ++++++++++++++++++++-----------
+ 1 file changed, 23 insertions(+), 13 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/417522
-base-commit: 4b6976860bdd02ac171baf2631e1af1a084b9173
+diff --git a/pkgs/by-name/st/steel/package.nix b/pkgs/by-name/st/steel/package.nix
+index 103eea30bb3b..b6c4f1f7c257 100644
+--- a/pkgs/by-name/st/steel/package.nix
++++ b/pkgs/by-name/st/steel/package.nix
+@@ -1,10 +1,12 @@
+ {
+   lib,
++  stdenv,
+   rustPlatform,
+   fetchFromGitHub,
+   curl,
+   pkg-config,
+   makeBinaryWrapper,
++  installShellFiles,
+   libgit2,
+   oniguruma,
+   openssl,
+@@ -34,6 +36,7 @@ rustPlatform.buildRustPackage {
+     makeBinaryWrapper
+     pkg-config
+     rustPlatform.bindgenHook
++    installShellFiles
+   ];
+ 
+   buildInputs = [
+@@ -68,19 +71,26 @@ rustPlatform.buildRustPackage {
+   # Tests are disabled since they always fail when building with Nix
+   doCheck = false;
+ 
+-  postInstall = ''
+-    mkdir -p $out/lib/steel
+-
+-    substituteInPlace cogs/installer/download.scm \
+-      --replace-fail '"cargo-steel-lib"' '"$out/bin/cargo-steel-lib"'
+-
+-    pushd cogs
+-    $out/bin/steel install.scm
+-    popd
+-
+-    mv $out/lib/steel/bin/repl-connect $out/bin
+-    rm -rf $out/lib/steel/bin
+-  '';
++  postInstall =
++    ''
++      mkdir -p $out/lib/steel
++
++      substituteInPlace cogs/installer/download.scm \
++        --replace-fail '"cargo-steel-lib"' '"$out/bin/cargo-steel-lib"'
++
++      pushd cogs
++      $out/bin/steel install.scm
++      popd
++
++      mv $out/lib/steel/bin/repl-connect $out/bin
++      rm -rf $out/lib/steel/bin
++    ''
++    + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
++      installShellCompletion --cmd steel \
++        --bash <($out/bin/steel completions bash) \
++        --fish <($out/bin/steel completions fish) \
++        --zsh <($out/bin/steel completions zsh)
++    '';
+ 
+   postFixup = ''
+     wrapProgram $out/bin/steel --set-default STEEL_HOME "$out/lib/steel"

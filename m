@@ -1,17 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/22] Feat/build deno package
-Date: Mon, 16 Jun 2025 22:26:44 +0000
-Message-ID: <407434.c2978339971@nixpkgs.nixlore.dev>
-In-Reply-To: <407434@nixpkgs.nixlore.dev>
-References: <407434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dwarfs: 0.12.3 -> 0.12.4, enable brotli support, correct license
+Date: Tue, 17 Jun 2025 02:44:46 +0000
+Message-ID: <407550.merged.1750128286@nixpkgs.nixlore.dev>
+In-Reply-To: <407550@nixpkgs.nixlore.dev>
+References: <407550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407434#issuecomment-2978339971
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407550
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Oh i am very sorry, i thought to squash the commits 🙂‍↕️ Not sure how to fix this afterwards. Any ideas?
-
-I recommend talking to [your mentor](https://github.com/NixOS/nixpkgs-committers/issues/50#issuecomment-2602383805) @infinisil on this and making a "merge checklist" before clicking merge. It helped me when I made similar errors.
+Merged into master as 488377690fd038da933e7e7952221bae15a0f4ee.

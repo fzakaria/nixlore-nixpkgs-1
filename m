@@ -1,29 +1,15 @@
-From: "faukah" <faukah@users.noreply.github.com>
+From: "mhanberg" <mhanberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bink-player: init at 2025.05
-Date: Tue, 17 Jun 2025 19:16:41 +0000
-Message-ID: <417387.rc2153005657@nixpkgs.nixlore.dev>
-In-Reply-To: <417387.patch.a476a98b1221@nixpkgs.nixlore.dev>
-References: <417387@nixpkgs.nixlore.dev> <417387.patch.a476a98b1221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radarr: 5.25.0.10024 -> 5.26.2.10099
+Date: Tue, 17 Jun 2025 19:17:45 +0000
+Message-ID: <417258.c2981572773@nixpkgs.nixlore.dev>
+In-Reply-To: <417258@nixpkgs.nixlore.dev>
+References: <417258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417387#discussion_r2153005657
-X-GitHub-Login: faukah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417258#issuecomment-2981572773
+X-GitHub-Login: mhanberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bi/bink-player/package.nix b/pkgs/by-name/bi/bink-player/package.nix
-> @@ -0,0 +1,54 @@
-> [...]
-> +
-> +    runHook postInstall
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "Play videos in the Bink format";
-> +    homepage = "https://www.radgametools.com/bnkmain.htm";
-> +    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
-
-```suggestion
-    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-```
+@niklaskorz as a new contributor, i'm not really sure what to do about that github bot's comment. when you target this branch, does it normally already live on master and it tries to cherry pick from master?

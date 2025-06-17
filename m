@@ -1,34 +1,23 @@
-From: "l4b4r4b4b4" <l4b4r4b4b4@users.noreply.github.com>
+From: "johanot" <johanot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: k3s: failed to prepare subPath
-Date: Tue, 17 Jun 2025 10:32:36 +0000
-Message-ID: <408044.c2979835852@nixpkgs.nixlore.dev>
+Date: Tue, 17 Jun 2025 10:55:28 +0000
+Message-ID: <408044.c2979899918@nixpkgs.nixlore.dev>
 In-Reply-To: <408044@nixpkgs.nixlore.dev>
 References: <408044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/408044#issuecomment-2979835852
-X-GitHub-Login: l4b4r4b4b4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/408044#issuecomment-2979899918
+X-GitHub-Login: johanot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@numinit 🙏 thx a lot for osting the pr tracker! Been hoping for this tool but havent come across to this point! 
-interestingly, I have tried applying this patch in various ways but none resolved the volume mount issue on my rke2 setup. However the following does:
-```nix
-overlays =
-  [
-    # Manual patch overlay to fix util-linux 2.41
-    (final: prev: {
-      util-linux = prev.util-linux.overrideAttrs (oldAttrs: {
-        patches =
-          oldAttrs.patches or []
-          ++ final.lib.singleton (final.fetchpatch {
-            url = "https://github.com/util-linux/util-linux/pull/3479.patch";
-            hash = "sha256-bJqpZiPli5Pm/XpDA445Ab5jesXrlcnaO6e4V0B3rSw=";
-          });
-      });
-    })
-  ]
-```
+@l4b4r4b4b4 in my case (on rke2), it's my CSI-driver that tries to mount a subPath and fails. It runs as a separate process (pod/container) with host privileges and ultimately it ends up using `/run/wrappers/bin/mount` on the system, which comes from https://github.com/NixOS/nixpkgs/blob/nixos-25.05/nixos/modules/security/wrappers/default.nix#L258-L273
 
-What am I missing?
+Even if your problem is with the kubelet (not a separate CSI-driver), I think the embedded kubelet is spawned by rke2 with a separate environment - i.e. not the same PATH as the main rke2 process.
+
+So.. it doesn't help much to try to inject util-linux.withPatches to the rke2 service path or similar.
+
+But overlaying globally - as you do - works.
+
+**EDIT:** Of course, nothing prevents you from trying to overwrite the wrapper :)

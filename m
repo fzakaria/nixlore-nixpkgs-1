@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-25.05] gwc: fix build with gcc14
-Date: Tue, 17 Jun 2025 15:52:32 +0000
-Message-ID: <414423.closed.1750175552@nixpkgs.nixlore.dev>
-In-Reply-To: <414423@nixpkgs.nixlore.dev>
-References: <414423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ente-web: 1.0.10 -> 1.1.0
+Date: Tue, 17 Jun 2025 15:53:31 +0000
+Message-ID: <414491.merged.1750175611@nixpkgs.nixlore.dev>
+In-Reply-To: <414491@nixpkgs.nixlore.dev>
+References: <414491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414423
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414491
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 95863f771b12bc79e2e2450d9fe2124187e1c1b6.

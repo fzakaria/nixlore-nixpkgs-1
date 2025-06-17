@@ -1,30 +1,22 @@
-From: "Bruno Rodrigues" <bruno@brodrigues.co>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rPackages.gglinedensity: fixed build
-Date: Tue, 17 Jun 2025 13:03:42 +0000
-Message-ID: <417529.patch.08e2c2dfb747@nixpkgs.nixlore.dev>
-In-Reply-To: <417529@nixpkgs.nixlore.dev>
-References: <417529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nano: unbreak on darwin
+Date: Tue, 17 Jun 2025 13:07:16 +0000
+Message-ID: <417500.c2980319221@nixpkgs.nixlore.dev>
+In-Reply-To: <417500@nixpkgs.nixlore.dev>
+References: <417500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417529/commits/08e2c2dfb7474f5188907dc42eed6d46558244a9
-X-GitHub-Login: b-rodrigues
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417500#issuecomment-2980319221
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/r-modules/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+```
+--------- Report for 'aarch64-darwin' ---------
+1 package marked as broken and skipped:
+debian-devscripts
 
-diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 81bc738ad010..401bf48e26d3 100644
---- a/pkgs/development/r-modules/default.nix
-+++ b/pkgs/development/r-modules/default.nix
-@@ -967,6 +967,7 @@ let
-       cargo
-       rustc
-     ];
-+    gglinedensity = [ pkgs.cargo ];
-     trackViewer = [ pkgs.zlib.dev ];
-     themetagenomics = [ pkgs.zlib.dev ];
-     Rsymphony = [ pkgs.pkg-config ];
+15 packages built:
+cabal2nix cvs cvs-fast-export cvs2svn cvs2svn.dist cvsps cvsq luarocks-packages-updater luarocks-packages-updater.dist nano nano.info nix-prefetch-cvs nix-prefetch-scripts nix-update-source nix-update-source.dist
+```

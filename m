@@ -1,13 +1,13 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] workflows/labels: add bottleneck for throttling
-Date: Tue, 17 Jun 2025 13:21:24 +0000
-Message-ID: <417512.rc2152263901@nixpkgs.nixlore.dev>
+Date: Tue, 17 Jun 2025 13:22:48 +0000
+Message-ID: <417512.rc2152267274@nixpkgs.nixlore.dev>
 In-Reply-To: <417512.rc2152260402@nixpkgs.nixlore.dev>
 References: <417512@nixpkgs.nixlore.dev> <417512.rc2152260402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417512#discussion_r2152263901
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417512#discussion_r2152267274
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +              // Hourly limit is at 5000, but other jobs need some, too!
 > +              // https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api
 
-Yeah, I read that as well, but the reponse headers I got when it went bad (and also the preliminary testing in my fork on the `/rate_limit` endpoint) all tell me it's 5000.
+Ok, SGTM. We're logging the rate limit as-of this PR, so at least we can monitor and see what it is in practice!

@@ -1,13 +1,13 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] {_cuda.extensions,pkgsCuda,pkgsForCudaArch}: init
 Date: Tue, 17 Jun 2025 15:05:25 +0000
-Message-ID: <406568.rc2152517690@nixpkgs.nixlore.dev>
-In-Reply-To: <406568.rc2152503731@nixpkgs.nixlore.dev>
-References: <406568@nixpkgs.nixlore.dev> <406568.rc2152503731@nixpkgs.nixlore.dev>
+Message-ID: <406568.rc2152517696@nixpkgs.nixlore.dev>
+In-Reply-To: <406568.rc2152516486@nixpkgs.nixlore.dev>
+References: <406568@nixpkgs.nixlore.dev> <406568.rc2152516486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406568#discussion_r2152517690
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406568#discussion_r2152517696
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/doc/languages-frameworks/cuda.section.md b/doc/languages-frameworks/cuda.section.md
 > @@ -1,69 +1,195 @@
 > [...]
-> +Fixups are chosen from `_cuda.fixups` by `pname`. As a result, packages with multiple versions (e.g., `cudnn`, `cudnn_8_9`, etc.) all share a single fixup function (i.e., `_cuda.fixups.cudnn`, which is `pkgs/development/cuda-modules/_cuda/fixups/cudnn.nix`).
-> +:::
-> +
-> +As an example, you can change the fixup function used for cuDNN for only the default CUDA package set with this overlay:
-> +
-> +```nix
-> +final: prev: {
-> +  cudaPackages = prev.cudaPackages.override (prevAttrs: {
+> -    callPackage { inherit cudaPackages; };
+> +  mypkg = callPackage { cudaPackages = cudaPackages_12_2; };
+>  }
+>  ```
+> -The CUDA NVCC compiler requires flags to determine which hardware you
+> -want to target for in terms of SASS (real hardware) or PTX (JIT kernels).
+> +::: {.important}
+> +Overriding the CUDA package set used by a package may cause inconsistencies, since the override does not affect dependencies of the package. As a result, it is easy to end up with a package which uses a different CUDA package set than its dependencies. If at all possible, it is recommended to change the default CUDA package set globally, to ensure a consistent environment.
 
-Good point
+"change ... globally": "using an overlay"?

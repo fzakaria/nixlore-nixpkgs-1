@@ -1,19 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/postgresql: make postgresql_17 the new default
-Date: Tue, 17 Jun 2025 11:50:50 +0000
-Message-ID: <417502.r2935338145@nixpkgs.nixlore.dev>
-In-Reply-To: <417502@nixpkgs.nixlore.dev>
-References: <417502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nano: unbreak on darwin
+Date: Tue, 17 Jun 2025 11:52:56 +0000
+Message-ID: <417500.c2980078739@nixpkgs.nixlore.dev>
+In-Reply-To: <417500@nixpkgs.nixlore.dev>
+References: <417500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417502#pullrequestreview-2935338145
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417500#issuecomment-2980078739
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+https://fossies.org/diffs/gettext/0.23_vs_0.23.1/gettext-tools/gnulib-lib/openat-die.c-diff.html
 
-LGTM
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+This is probably fixing the issue. As a workaround, `hardeningDisable` should be turned on unconditionally.

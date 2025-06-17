@@ -1,44 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] telegraf: 1.34.4 -> 1.35.0
-Date: Tue, 17 Jun 2025 01:19:29 +0000
-Message-ID: <417400.patch.6f7795afeb73@nixpkgs.nixlore.dev>
-In-Reply-To: <417400@nixpkgs.nixlore.dev>
-References: <417400@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_tulip_5.7.4_=E2=86=92_6.0.1?=
+Date: Tue, 17 Jun 2025 01:19:46 +0000
+Message-ID: <417401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417400/commits/6f7795afeb7336a32bbb37b608d16b77cbc691d0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/417401
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/te/telegraf/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/te/telegraf/package.nix b/pkgs/by-name/te/telegraf/package.nix
-index b70798c67d9b..dc609c2f012f 100644
---- a/pkgs/by-name/te/telegraf/package.nix
-+++ b/pkgs/by-name/te/telegraf/package.nix
-@@ -10,7 +10,7 @@
- 
- buildGoModule rec {
-   pname = "telegraf";
--  version = "1.34.4";
-+  version = "1.35.0";
- 
-   subPackages = [ "cmd/telegraf" ];
- 
-@@ -18,10 +18,10 @@ buildGoModule rec {
-     owner = "influxdata";
-     repo = "telegraf";
-     rev = "v${version}";
--    hash = "sha256-oFhSCBGS8brXBxUiuXTCQiwRWuLvjDPte2Zi6BwelJs=";
-+    hash = "sha256-lBD+GzFlm1CRfOQORYCDndNvObzxkkCijsGu2YsagYI=";
-   };
- 
--  vendorHash = "sha256-C4p+dZkudSIJI4036RR5J8rokEUB1Vi+xTC6Ijf9gUc=";
-+  vendorHash = "sha256-RVpw94W8rrJSIsFmZRSo29h6ZN9xzYBqbGs46ZIwzKc=";
-   proxyVendor = true;
- 
-   ldflags = [
+- Unstable (25.11)
+
+### Package name
+
+tulip
+
+### Upstream version
+
+6.0.1
+
+### Nixpkgs version
+
+5.7.4
+
+### Changelog
+
+_No response_
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/417401

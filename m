@@ -1,17 +1,30 @@
-From: "Vladimir-csp" <Vladimir-csp@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/uwsm: arguments cannot be passed to compositor binaries
-Date: Tue, 17 Jun 2025 15:15:24 +0000
-Message-ID: <417468.c2980783277@nixpkgs.nixlore.dev>
-In-Reply-To: <417468@nixpkgs.nixlore.dev>
-References: <417468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sudo-rs: add regex to avoid ryantm PRs for the `-man` releases
+Date: Tue, 17 Jun 2025 15:16:54 +0000
+Message-ID: <417551.rc2152543498@nixpkgs.nixlore.dev>
+In-Reply-To: <417551.patch.ac55f4a31aa8@nixpkgs.nixlore.dev>
+References: <417551@nixpkgs.nixlore.dev> <417551.patch.ac55f4a31aa8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/417468#issuecomment-2980783277
-X-GitHub-Login: Vladimir-csp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417551#discussion_r2152543498
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`--` is not present on the resulting command line, so uwsm behaves as written.
+> diff --git a/pkgs/by-name/su/sudo-rs/package.nix b/pkgs/by-name/su/sudo-rs/package.nix
+> @@ -75,7 +75,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>    ];
+>  
+>    passthru = {
+> -    updateScript = nix-update-script { };
+> +    updateScript = nix-update-script {
+> +      extraArgs = [
+> +        "--version-regex=^v([0-9]+\\.[0-9]+\\.[0-9])$"
 
-BTW, `-S` is no longer needed, it is the default behavior now.
+What most people do is the following:
+```suggestion
+        "--version-regex"
+        "^v([0-9.]+)$"
+```
+Of course there is nothing wrong with forcing more specific 3-number semver.

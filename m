@@ -1,76 +1,60 @@
-From: "emilylange" <git@emilylange.de>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chromium,chromedriver: 137.0.7151.103 -> 137.0.7151.119
-Date: Tue, 17 Jun 2025 20:42:05 +0000
-Message-ID: <417647.patch.1a5698953623@nixpkgs.nixlore.dev>
-In-Reply-To: <417647@nixpkgs.nixlore.dev>
-References: <417647@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_linux-wallpaperengine_0-unstable-2024-11-8_?= =?utf-8?q?=E2=86=92_0-unstable-2025-05-17?=
+Date: Tue, 17 Jun 2025 20:43:18 +0000
+Message-ID: <417648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417647/commits/1a56989536230f8174c210d4c8b4b68cfcde2c05
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/417648
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://chromereleases.googleblog.com/2025/06/stable-channel-update-for-desktop_17.html
+### Nixpkgs version
 
-This update includes 3 security fixes.
+- Unstable (25.11)
 
-CVEs:
-CVE-2025-6191 CVE-2025-6192
+### Package name
+
+linux-wallpaperengine
+
+### Upstream version
+
+0-unstable-2025-05-17
+
+### Nixpkgs version
+
+0-unstable-2024-11-8
+
+### Changelog
+
+_No response_
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+
+
 ---
- .../networking/browsers/chromium/info.json    | 20 +++++++++----------
- 1 file changed, 10 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/chromium/info.json b/pkgs/applications/networking/browsers/chromium/info.json
-index f8f9d7253c9f..5e25fbd81c59 100644
---- a/pkgs/applications/networking/browsers/chromium/info.json
-+++ b/pkgs/applications/networking/browsers/chromium/info.json
-@@ -1,10 +1,10 @@
- {
-   "chromium": {
--    "version": "137.0.7151.103",
-+    "version": "137.0.7151.119",
-     "chromedriver": {
--      "version": "137.0.7151.104",
--      "hash_darwin": "sha256-K7kixWvPmTX35LB6whyHetvtaGxCBYoyr30LozPjQxI=",
--      "hash_darwin_aarch64": "sha256-57cLYzeZi1jKTBQcsSP0JD2RJDIl9RVQSGdY6cz3J68="
-+      "version": "137.0.7151.120",
-+      "hash_darwin": "sha256-3NECoMlK57ZlCUPra20rJrZcx9FnMWvTXlcdksn8FUc=",
-+      "hash_darwin_aarch64": "sha256-P1trGStKjTD/h+avjAXE5N6nqvAra9RDsSvrR/pTRUA="
-     },
-     "deps": {
-       "depot_tools": {
-@@ -20,8 +20,8 @@
-     "DEPS": {
-       "src": {
-         "url": "https://chromium.googlesource.com/chromium/src.git",
--        "rev": "3dcc738117a3439068c9773ccd31f9858923fc4a",
--        "hash": "sha256-MIEjHLpfKIBiTFh+bO+NUf6iDpizTP9yfXQqbHfiDwo=",
-+        "rev": "e0ac9d12dff5f2d33c935958b06bf1ded7f1c08c",
-+        "hash": "sha256-+3C2n/7bbIOpXGvBrFnSMNlgLVRMoPtOF14CDROVClI=",
-         "recompress": true
-       },
-       "src/third_party/clang-format/script": {
-@@ -241,8 +241,8 @@
-       },
-       "src/third_party/devtools-frontend/src": {
-         "url": "https://chromium.googlesource.com/devtools/devtools-frontend",
--        "rev": "e423961606946be24c8c1ec0d1ec91511efbabc5",
--        "hash": "sha256-MhooXuF6aw+ixPzvVCBl+6T+79cTReCYx86qqXAZ6bg="
-+        "rev": "afc8e923a37090445d6d97ca23fea49d9eb7b9cf",
-+        "hash": "sha256-io0J6tt0RXumjjSklZyJpALV5IikPbROd40xcrX4iBs="
-       },
-       "src/third_party/dom_distiller_js/dist": {
-         "url": "https://chromium.googlesource.com/chromium/dom-distiller/dist.git",
-@@ -791,8 +791,8 @@
-       },
-       "src/v8": {
-         "url": "https://chromium.googlesource.com/v8/v8.git",
--        "rev": "41f53aba7095888c959932bd8f2ee8b4e16af223",
--        "hash": "sha256-ICrdvHA6fe2CUphRgPdlofazr0L+NFypWDNOI5e5QIM="
-+        "rev": "075234cf3d7622d9d588a6f748fc4501aa23080c",
-+        "hash": "sha256-wrLxRuJ3rq1yC0PIUGPsuDB/YNee1x3J/i6ZSLk70HM="
-       }
-     }
-   },
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/417648

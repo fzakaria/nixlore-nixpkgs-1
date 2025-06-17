@@ -1,15 +1,18 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] biplanes-revival: init at 1.2.1
-Date: Tue, 17 Jun 2025 10:01:28 +0000
-Message-ID: <416836.merged.1750154488@nixpkgs.nixlore.dev>
-In-Reply-To: <416836@nixpkgs.nixlore.dev>
-References: <416836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert --set to --prefix to enable custom R and Python locations
+Date: Tue, 17 Jun 2025 10:21:54 +0000
+Message-ID: <416671.c2979805620@nixpkgs.nixlore.dev>
+In-Reply-To: <416671@nixpkgs.nixlore.dev>
+References: <416671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416836
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416671#issuecomment-2979805620
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ebd52ab878600d37bf0e5e9960121855c3d965ce.
+You could also just use --set-default instead.
+Don't know why I didn't use it in my original PR.
+
+--prefix is almost certainly wrong to keep.

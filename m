@@ -1,27 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.testcontainers: 4.10.0 -> 4.11.0
-Date: Tue, 17 Jun 2025 15:44:28 +0000
-Message-ID: <417242.rc2152603748@nixpkgs.nixlore.dev>
-In-Reply-To: <417242.patch.99cced3edae4@nixpkgs.nixlore.dev>
-References: <417242@nixpkgs.nixlore.dev> <417242.patch.99cced3edae4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] workflows/labels: add bottleneck for throttling
+Date: Tue, 17 Jun 2025 15:44:46 +0000
+Message-ID: <417512.c2980888518@nixpkgs.nixlore.dev>
+In-Reply-To: <417512@nixpkgs.nixlore.dev>
+References: <417512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417242#discussion_r2152603748
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417512#issuecomment-2980888518
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/testcontainers/default.nix b/pkgs/development/python-modules/testcontainers/default.nix
-> @@ -16,16 +17,27 @@
-> [...]
->  
-> +  patches = [
-> +    # Bypass the socket address inference logic which fails in the nix sandbox:
-> +    # docker.errors.DockerException: Error while fetching server API version: ('Connection aborted.', FileNotFoundError(2, 'No such file or directory'))
-> +    # https://github.com/testcontainers/testcontainers-python/pull/832
-> +    (fetchpatch {
-> +      name = "fix-get-docker-socket";
-> +      url = "https://github.com/testcontainers/testcontainers-python/pull/832/commits/a6bcc12153c17b2aa498148af8b9a8258d86476b.patch";
+> I can definitely see this creeping up over time, if we're not careful; both due to increasing workflows and increasing PR events.
 
-This URL returns 406 for me.
+Yes, I think so, too. I *think* that this is actually across the whole org, at least that's what I conclude from the docs, where they talk about "installation" and increasing rate limits with the number of repos. Since the error message we hit was about "this installation", I assume it's a limit enforced at the org level.
+
+We'll certainly have to keep this in mind. Something that I will explore eventually: The codeowners job checks whether all codeowners are valid by making an API request for each of them. Also the "request reviewers" job makes quite a few API requests, at least one for each *potential* reviewer. That's actually quite a lot on bigger PRs, even if those are ultimately not pinged.

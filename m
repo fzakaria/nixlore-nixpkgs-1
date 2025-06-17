@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "EliRibble" <EliRibble@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.snes9x: 0-unstable-2025-05-03 -> 0-unstable-2025-06-13
-Date: Tue, 17 Jun 2025 21:38:37 +0000
-Message-ID: <417657.patch.a482b3f2af2c@nixpkgs.nixlore.dev>
-In-Reply-To: <417657@nixpkgs.nixlore.dev>
-References: <417657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add additional options for vikunja database, auth, and mailer
+Date: Tue, 17 Jun 2025 21:39:57 +0000
+Message-ID: <417597.c2981917864@nixpkgs.nixlore.dev>
+In-Reply-To: <417597@nixpkgs.nixlore.dev>
+References: <417597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417657/commits/a482b3f2af2cf3ad0696ef5a231f4be6d2c0c2e9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417597#issuecomment-2981917864
+X-GitHub-Login: EliRibble
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/libretro/cores/snes9x.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Fair enough, I can't argue against the justifications in the RFC, especially given that this PR is exactly doing what the RFC argues against in [part 2](https://github.com/NixOS/rfcs/blob/master/rfcs/0042-config-option.md#part-2-balancing-module-option-count).
 
-diff --git a/pkgs/applications/emulators/libretro/cores/snes9x.nix b/pkgs/applications/emulators/libretro/cores/snes9x.nix
-index d2031ec06789..d206e6afbe98 100644
---- a/pkgs/applications/emulators/libretro/cores/snes9x.nix
-+++ b/pkgs/applications/emulators/libretro/cores/snes9x.nix
-@@ -5,13 +5,13 @@
- }:
- mkLibretroCore {
-   core = "snes9x";
--  version = "0-unstable-2025-05-03";
-+  version = "0-unstable-2025-06-13";
- 
-   src = fetchFromGitHub {
-     owner = "snes9xgit";
-     repo = "snes9x";
--    rev = "97bc6b08b1da511fa449ecb412ca74fa54f4a3fb";
--    hash = "sha256-BZTpQACkjFxk9QsDievu8NHYkJiRAQ0jAuD4LlkrZ7A=";
-+    rev = "a93dd67c516061c3390506eb26e0457a264f86b6";
-+    hash = "sha256-IOxYhDkrd9TgzEGiCM2HQxUiTv3Icmc0JE6216PqbYg=";
-   };
- 
-   makefile = "Makefile";
+It seems this RFC is 5 years old - older than the vikunja module. Why enforce this now?

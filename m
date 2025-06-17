@@ -1,31 +1,24 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] speki: init at 0.1.0
-Date: Tue, 17 Jun 2025 08:22:45 +0000
-Message-ID: <417442.rc2151643545@nixpkgs.nixlore.dev>
-In-Reply-To: <417442.patch.f95deb11280e@nixpkgs.nixlore.dev>
-References: <417442@nixpkgs.nixlore.dev> <417442.patch.f95deb11280e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] workflow/labels: fix approved-by-maintainer label
+Date: Tue, 17 Jun 2025 08:22:59 +0000
+Message-ID: <417463.rc2151644080@nixpkgs.nixlore.dev>
+In-Reply-To: <417463.patch.656b53b0dd7b@nixpkgs.nixlore.dev>
+References: <417463@nixpkgs.nixlore.dev> <417463.patch.656b53b0dd7b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417442#discussion_r2151643545
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417463#discussion_r2151644080
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sp/speki/package.nix b/pkgs/by-name/sp/speki/package.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +  pname = "speki";
-> +  version = "0.1.0";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "tbs1996";
-> +    repo = "spekispace";
-> +    hash = "sha256-bv3WOw1FyfBTombSqyAVEWnP092s8OQzkKr5TwnyplE=";
-> +    rev = "cc11bce95f63eda31f4e5fdf9df9736a36fe17b5";
+> diff --git a/.github/workflows/labels.yml b/.github/workflows/labels.yml
+> @@ -105,6 +105,7 @@ jobs:
+> 
+>                    log('Last updated at', pull_request.updated_at)
+>                    if (new Date(pull_request.updated_at) < cutoff) return done()
+> +                  log('URL', pull_request.html_url)
 
-And a little stylistic convention: put the hash last
-```suggestion
-    rev = "cc11bce95f63eda31f4e5fdf9df9736a36fe17b5";
-    hash = "sha256-bv3WOw1FyfBTombSqyAVEWnP092s8OQzkKr5TwnyplE=";
-```
+I nearly commented _"should these logs be combined to avoid race conditions"_, then I remembered this is concurrent code not parallel code; so there's no race conditions unless we yield (e.g. with another `await`)
+
+Some of the other logs later on (after yielding with `await`) could run into race conditions though... But, looking closer at your `log` function, race conditions are handled by prefixing all logs with `pull_request.number`. So this entire comment was basically pointless :see_no_evil:

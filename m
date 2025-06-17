@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.sqlmap: 1.9.5 -> 1.9.6
-Date: Tue, 17 Jun 2025 15:21:06 +0000
-Message-ID: <417582.patch.a2a606ad7211@nixpkgs.nixlore.dev>
-In-Reply-To: <417582@nixpkgs.nixlore.dev>
-References: <417582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nominatim: 4.4.0 -> 5.1.0
+Date: Tue, 17 Jun 2025 15:21:49 +0000
+Message-ID: <417561.rc2152555724@nixpkgs.nixlore.dev>
+In-Reply-To: <417561.patch.d9113fc57eec@nixpkgs.nixlore.dev>
+References: <417561@nixpkgs.nixlore.dev> <417561.patch.d9113fc57eec@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417582/commits/a2a606ad721129bb9f6417c7865a2c672cf94226
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417561#discussion_r2152555724
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/sqlmap/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/no/nominatim/package.nix b/pkgs/by-name/no/nominatim/package.nix
+> @@ -1,89 +1,76 @@
+> [...]
+>      homepage = "https://nominatim.org/";
+> -    license = licenses.gpl2Plus;
+> -    platforms = platforms.unix;
+> -    maintainers = [ maintainers.mausch ];
+> +    license = lib.licenses.gpl2Plus;
+> +    platforms = lib.platforms.unix;
+> +    maintainers = with lib.maintainers; [ mausch ];
+> +    teams = [ lib.teams.geospatial ];
 
-diff --git a/pkgs/development/python-modules/sqlmap/default.nix b/pkgs/development/python-modules/sqlmap/default.nix
-index 4f864da9c6cc..7de7eb2564f3 100644
---- a/pkgs/development/python-modules/sqlmap/default.nix
-+++ b/pkgs/development/python-modules/sqlmap/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage rec {
-   pname = "sqlmap";
--  version = "1.9.5";
-+  version = "1.9.6";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-eiX5kg/euf+V9x8tBtzMhq8b7xaFbMww5DuQIKWoBQs=";
-+    hash = "sha256-/uzLkxqSVKjSYmFeDMo7EzcLbxGXGHlkg0ufhPRsGpY=";
-   };
- 
-   postPatch = ''
+Could you please add the NGI team as well? (since it's an [NGI project](https://github.com/ngi-nix/ngipkgs/issues/1085))

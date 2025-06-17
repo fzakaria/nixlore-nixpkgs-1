@@ -1,45 +1,20 @@
-From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] quarto: use --set-default instead of --set
-Date: Tue, 17 Jun 2025 10:29:35 +0000
-Message-ID: <417498.patch.edbd1acbcbf7@nixpkgs.nixlore.dev>
-In-Reply-To: <417498@nixpkgs.nixlore.dev>
-References: <417498@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.05] nixos/postgresql: fix docs on default package
+Date: Tue, 17 Jun 2025 10:30:34 +0000
+Message-ID: <417499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417498/commits/edbd1acbcbf7d7ae970c8f064eaa76b17d8ae159
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417499
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/quarto/default.nix | 16 +++++++++-------
- 1 file changed, 9 insertions(+), 7 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #416806.
 
-diff --git a/pkgs/development/libraries/quarto/default.nix b/pkgs/development/libraries/quarto/default.nix
-index aa0eb6dae381..831e78e01817 100644
---- a/pkgs/development/libraries/quarto/default.nix
-+++ b/pkgs/development/libraries/quarto/default.nix
-@@ -58,13 +58,15 @@ stdenv.mkDerivation (final: {
- 
-   preFixup = ''
-     wrapProgram $out/bin/quarto \
--      --set QUARTO_DENO ${lib.getExe deno} \
--      --set QUARTO_PANDOC ${lib.getExe pandoc} \
--      --set QUARTO_ESBUILD ${lib.getExe esbuild} \
--      --set QUARTO_DART_SASS ${lib.getExe dart-sass} \
--      --set QUARTO_TYPST ${lib.getExe typst} \
--      ${lib.optionalString (rWrapper != null) "--set QUARTO_R ${rWithPackages}/bin/R"} \
--      ${lib.optionalString (python3 != null) "--set QUARTO_PYTHON ${pythonWithPackages}/bin/python3"}
-+      --set-default QUARTO_DENO ${lib.getExe deno} \
-+      --set-default QUARTO_PANDOC ${lib.getExe pandoc} \
-+      --set-default QUARTO_ESBUILD ${lib.getExe esbuild} \
-+      --set-default QUARTO_DART_SASS ${lib.getExe dart-sass} \
-+      --set-default QUARTO_TYPST ${lib.getExe typst} \
-+      ${lib.optionalString (rWrapper != null) "--set-default QUARTO_R ${rWithPackages}/bin/R"} \
-+      ${lib.optionalString (
-+        python3 != null
-+      ) "--set-default QUARTO_PYTHON ${pythonWithPackages}/bin/python3"}
-   '';
- 
-   installPhase = ''
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/417499
+base-commit: 5b5b46259bef947314345ab3f702c56b7788cab8

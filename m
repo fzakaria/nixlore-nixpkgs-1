@@ -1,17 +1,16 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "junjihashimoto" <junjihashimoto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] lib: Add documentation for `mkOverride`
-Date: Tue, 17 Jun 2025 21:48:46 +0000
-Message-ID: <412746.r2937160214@nixpkgs.nixlore.dev>
-In-Reply-To: <412746@nixpkgs.nixlore.dev>
-References: <412746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libtorch-bin: 2.5.0 -> 2.7.0
+Date: Tue, 17 Jun 2025 23:59:47 +0000
+Message-ID: <412902.c2982152488@nixpkgs.nixlore.dev>
+In-Reply-To: <412902@nixpkgs.nixlore.dev>
+References: <412902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412746#pullrequestreview-2937160214
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412902#issuecomment-2982152488
+X-GitHub-Login: junjihashimoto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Very cool PR 👍 Its really nice to see those docs getting improved finally
+We should bump libtorch-ffi of hasktorch to 2.0.1.5.
+https://hackage.haskell.org/package/libtorch-ffi-2.0.1.5

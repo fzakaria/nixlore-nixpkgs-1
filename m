@@ -1,15 +1,27 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] c-stdaux: 1.5.0 -> 1.6.0
-Date: Tue, 17 Jun 2025 13:29:22 +0000
-Message-ID: <417533.closed.1750166962@nixpkgs.nixlore.dev>
-In-Reply-To: <417533@nixpkgs.nixlore.dev>
-References: <417533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] workflows/labels: add bottleneck for throttling
+Date: Tue, 17 Jun 2025 13:30:39 +0000
+Message-ID: <417512.rc2152287368@nixpkgs.nixlore.dev>
+In-Reply-To: <417512.rc2152249375@nixpkgs.nixlore.dev>
+References: <417512@nixpkgs.nixlore.dev> <417512.rc2152249375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417533
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417512#discussion_r2152287368
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/.github/workflows/labels.yml b/.github/workflows/labels.yml
+> @@ -101,10 +134,14 @@ jobs:
+> [...]
+> +                  const log = (k,v,skip) => {
+> +                    core.info(`PR #${pull_request.number} - ${k}: ${v}` + skip ? ' (skipped)' : '')
+> +                    return skip
+> +                  }
+> 
+> -                  log('Last updated at', pull_request.updated_at)
+> -                  if (new Date(pull_request.updated_at) < cutoff) return done()
+> +                  if (log('Last updated at', pull_request.updated_at, new Date(pull_request.updated_at) < cutoff))
+
+The `/pulls` endpoint doesn't return the `last-modified` header. This only works for a single "item", I think, not for a list of things.

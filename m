@@ -1,51 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.pyahocorasick: 2.1.0 -> 2.2.0
-Date: Tue, 17 Jun 2025 22:13:57 +0000
-Message-ID: <417661.patch.ace7a6b7167c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.pyahocorasick: refactor
+Date: Tue, 17 Jun 2025 22:13:58 +0000
+Message-ID: <417661.patch.63524c68dbad@nixpkgs.nixlore.dev>
 In-Reply-To: <417661@nixpkgs.nixlore.dev>
 References: <417661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417661/commits/ace7a6b7167c4f3e6f216854bde6f59d2598b812
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417661/commits/63524c68dbad4be7ed13315cff8bf17430559031
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyahocorasick/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../development/python-modules/pyahocorasick/default.nix | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/development/python-modules/pyahocorasick/default.nix b/pkgs/development/python-modules/pyahocorasick/default.nix
-index 83e75000f19d..96ffd7aad6ce 100644
+index 96ffd7aad6ce..8ed4bf2659ac 100644
 --- a/pkgs/development/python-modules/pyahocorasick/default.nix
 +++ b/pkgs/development/python-modules/pyahocorasick/default.nix
-@@ -8,7 +8,7 @@
+@@ -3,15 +3,12 @@
+   buildPythonPackage,
+   fetchFromGitHub,
+   pytestCheckHook,
+-  pythonOlder,
++  setuptools,
+ }:
  
  buildPythonPackage rec {
    pname = "pyahocorasick";
--  version = "2.1.0";
-+  version = "2.2.0";
-   format = "setuptools";
+   version = "2.2.0";
+-  format = "setuptools";
+-
+-  disabled = pythonOlder "3.7";
  
-   disabled = pythonOlder "3.7";
-@@ -16,8 +16,8 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
      owner = "WojciechMula";
-     repo = "pyahocorasick";
--    tag = version;
--    hash = "sha256-SCIgu0uEjiSUiIP0WesJG+y+3ZqFBfI5PdgUzviOVrs=";
-+    tag = "v${version}";
-+    hash = "sha256-lFJhHDN9QAKw5dqzgjRxcs+7+LuTqP9qQ68B5LlCNmU=";
+@@ -20,6 +17,8 @@ buildPythonPackage rec {
+     hash = "sha256-lFJhHDN9QAKw5dqzgjRxcs+7+LuTqP9qQ68B5LlCNmU=";
    };
  
++  build-system = [ setuptools ];
++
    nativeCheckInputs = [ pytestCheckHook ];
-@@ -32,7 +32,7 @@ buildPythonPackage rec {
-       key strings occurrences at once in some input text.
+ 
+   pythonImportsCheck = [ "ahocorasick" ];
+@@ -33,7 +32,7 @@ buildPythonPackage rec {
      '';
      homepage = "https://github.com/WojciechMula/pyahocorasick";
--    changelog = "https://github.com/WojciechMula/pyahocorasick/blob/${version}/CHANGELOG.rst";
-+    changelog = "https://github.com/WojciechMula/pyahocorasick/blob/${src.tag}/CHANGELOG.rst";
-     license = with licenses; [ bsd3 ];
+     changelog = "https://github.com/WojciechMula/pyahocorasick/blob/${src.tag}/CHANGELOG.rst";
+-    license = with licenses; [ bsd3 ];
++    license = licenses.bsd3;
      maintainers = with maintainers; [ fab ];
    };
+ }

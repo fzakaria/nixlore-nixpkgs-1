@@ -1,13 +1,13 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nano: unbreak on darwin
-Date: Tue, 17 Jun 2025 11:28:15 +0000
-Message-ID: <417500.rc2152024593@nixpkgs.nixlore.dev>
+Date: Tue, 17 Jun 2025 11:29:50 +0000
+Message-ID: <417500.rc2152027201@nixpkgs.nixlore.dev>
 In-Reply-To: <417500.rc2151963309@nixpkgs.nixlore.dev>
 References: <417500@nixpkgs.nixlore.dev> <417500.rc2151963309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417500#discussion_r2152024593
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417500#discussion_r2152027201
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +  # openat-die.c:57:10: error: format string is not a string literal (potentially insecure) [-Werror,-Wformat-security]
 > +  hardeningDisable = lib.optionals stdenv.hostPlatform.isDarwin [ "format" ];
 
-No, I mean whether this should be `isDarwin` or `isClang`
+Oh, my bad. This should be `isDarwin` as the failures happen specifically on those platforms. Though, I haven't tested clang

@@ -1,45 +1,34 @@
-From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] rPackages.sparklyr: improve onLoad logic
-Date: Tue, 17 Jun 2025 15:16:42 +0000
-Message-ID: <417578.patch.0d8030ace63f@nixpkgs.nixlore.dev>
-In-Reply-To: <417578@nixpkgs.nixlore.dev>
-References: <417578@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mariadb: fix client/server passthru with overrideAttrs
+Date: Tue, 17 Jun 2025 15:19:17 +0000
+Message-ID: <417579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417578/commits/0d8030ace63fb06caf481dc58dd21225266199e2
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417579
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/r-modules/default.nix | 16 +++++++++++-----
- 1 file changed, 11 insertions(+), 5 deletions(-)
+Any attribute concatenation onto the result of mkDerivation will break overrideability.
 
-diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index c2532f197e4a..cfe8af1583b3 100644
---- a/pkgs/development/r-modules/default.nix
-+++ b/pkgs/development/r-modules/default.nix
-@@ -2572,11 +2572,17 @@ let
-     sparklyr = old.sparklyr.overrideAttrs (attrs: {
-       # Pyspark's spark is full featured and better maintained than pkgs.spark
-       preConfigure = ''
--        substituteInPlace R/zzz.R \
--          --replace ".onLoad <- function(...) {" \
--            ".onLoad <- function(...) {
--          Sys.setenv(\"SPARK_HOME\" = Sys.getenv(\"SPARK_HOME\", unset = \"${pkgs.python3Packages.pyspark}/${pkgs.python3Packages.python.sitePackages}/pyspark\"))
--          Sys.setenv(\"JAVA_HOME\" = Sys.getenv(\"JAVA_HOME\", unset = \"${pkgs.jdk}\"))"
-+        if grep "onLoad" R/zzz.R; then
-+          echo "onLoad is already present, patch needs to be updated!"
-+          exit 1
-+        fi
-+
-+        cat >> R/zzz.R <<EOF
-+        .onLoad <- function(...) {
-+          Sys.setenv("SPARK_HOME" = Sys.getenv("SPARK_HOME", unset = "${pkgs.python3Packages.pyspark}/${pkgs.python3Packages.python.sitePackages}/pyspark"))
-+          Sys.setenv("JAVA_HOME" = Sys.getenv("JAVA_HOME", unset = "${pkgs.jdk}"))
-+        }
-+        EOF
-       '';
-     });
- 
+In this case, `(mariadb.overrideAttrs { }).client` will complain, because `client` is not available, anymore.
+
+This commit fixes that. `.server` will be what you expect after the override, while `.client` will just expose the un-overriden client as before. Making the `overrideAttrs` also affect the client in a sensible well is unfortunately not easily done. At all. I think... or maybe @philiptaron you have a better idea?
+
+## Things done
+
+Should cause no rebuilds.
+
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/417579
+base-commit: bc2d33a1bbb5847292dc8b9c36a9deb622bff3df

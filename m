@@ -1,15 +1,19 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teams-for-linux: 2.0.16 -> 2.0.18
-Date: Tue, 17 Jun 2025 16:10:49 +0000
-Message-ID: <417580.merged.1750176649@nixpkgs.nixlore.dev>
-In-Reply-To: <417580@nixpkgs.nixlore.dev>
-References: <417580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "Feat/build deno package"
+Date: Tue, 17 Jun 2025 16:11:41 +0000
+Message-ID: <417591.r2936295658@nixpkgs.nixlore.dev>
+In-Reply-To: <417591@nixpkgs.nixlore.dev>
+References: <417591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417580
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417591#pullrequestreview-2936295658
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e461e53222d389e0bc28ffba9af08aa87886473a.
+Approved.
+
+Happy to help with a revised PR
+
+Reviewed-by: 06kellyjac <06kellyjac@users.noreply.github.com>

@@ -1,19 +1,16 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] steel: Add shell completions
-Date: Tue, 17 Jun 2025 15:59:11 +0000
-Message-ID: <417522.r2936253469@nixpkgs.nixlore.dev>
-In-Reply-To: <417522@nixpkgs.nixlore.dev>
-References: <417522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] notmuch: Fix RUBYLIB path in the Vim plugin
+Date: Tue, 17 Jun 2025 16:06:46 +0000
+Message-ID: <417194.c2980964238@nixpkgs.nixlore.dev>
+In-Reply-To: <417194@nixpkgs.nixlore.dev>
+References: <417194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417522#pullrequestreview-2936253469
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417194#issuecomment-2980964238
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM! Thanks :)
-
-Reviewed-by: HeitorAugustoLN <HeitorAugustoLN@users.noreply.github.com>
+Successfully created backport PR for `release-25.05`:
+- #417595

@@ -1,48 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Phillip Seeber" <phillip.seeber@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] openmm: 8.2.0 -> 8.3.0
-Date: Tue, 17 Jun 2025 07:45:18 +0000
-Message-ID: <417464.patch.8615db5da2c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.pdbfixer: 1.10 -> 1.11
+Date: Tue, 17 Jun 2025 07:45:19 +0000
+Message-ID: <417464.patch.e6a949f3d609@nixpkgs.nixlore.dev>
 In-Reply-To: <417464@nixpkgs.nixlore.dev>
 References: <417464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417464/commits/8615db5da2c2f794406ced93d938ea602d46fc41
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417464/commits/e6a949f3d609642cadb26b2e663f38223588d38c
 X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/op/openmm/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/pdbfixer/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/op/openmm/package.nix b/pkgs/by-name/op/openmm/package.nix
-index 0ffc4da34d1f..4f8c4ba7077e 100644
---- a/pkgs/by-name/op/openmm/package.nix
-+++ b/pkgs/by-name/op/openmm/package.nix
-@@ -18,15 +18,15 @@
-   addDriverRunpath,
- }:
+diff --git a/pkgs/development/python-modules/pdbfixer/default.nix b/pkgs/development/python-modules/pdbfixer/default.nix
+index f140a4cf9c5d..aed34f07d255 100644
+--- a/pkgs/development/python-modules/pdbfixer/default.nix
++++ b/pkgs/development/python-modules/pdbfixer/default.nix
+@@ -11,14 +11,14 @@
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "openmm";
--  version = "8.2.0";
-+  version = "8.3.0";
+ buildPythonPackage rec {
+   pname = "pdbfixer";
+-  version = "1.10";
++  version = "1.11";
+   pyproject = true;
  
    src = fetchFromGitHub {
      owner = "openmm";
-     repo = "openmm";
--    rev = version;
--    hash = "sha256-p0zjr8ONqGK4Vbnhljt16DeyeZ0bR1kE+YdiIlw/1L0=";
-+    rev = finalAttrs.version;
-+    hash = "sha256-wXk5s6OascFWjHs4WpxGU9TcX0gSiOZ3BRusIH1NjpI=";
+     repo = "pdbfixer";
+     tag = "v${version}";
+-    hash = "sha256-7bg/i7nhbBw/DCc7Rabt5pwUUPF27Iiy2dMQnV6GTiM=";
++    hash = "sha256-Xk3m2w1p3Wu4g6qKGOH679wkKT0LKZLgGn/ARn219fQ=";
    };
  
-   # "This test is stochastic and may occasionally fail". It does.
-@@ -128,4 +128,4 @@ stdenv.mkDerivation rec {
-     platforms = platforms.linux;
-     maintainers = [ maintainers.sheepforce ];
-   };
--}
-+})
+   nativeBuildInputs = [
+@@ -48,6 +48,10 @@ buildPythonPackage rec {
+     "test_mutate_multiple_copies_of_chain_A"
+     "test_pdbid"
+     "test_url"
++    "test_charge_and_solvate"
++    "test_download_template"
++    "test_nonstandard"
++    "test_leaving_atoms"
+   ];
+ 
+   pythonImportsCheck = [ "pdbfixer" ];

@@ -1,43 +1,85 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxPackages.nvidiaPackages.latest: 575.57.08 -> 575.64
-Date: Tue, 17 Jun 2025 18:42:29 +0000
-Message-ID: <417626.patch.6a6d39847a47@nixpkgs.nixlore.dev>
-In-Reply-To: <417626@nixpkgs.nixlore.dev>
-References: <417626@nixpkgs.nixlore.dev>
+Subject: Workflow "Labels" fails with NPE
+Date: Tue, 17 Jun 2025 18:43:13 +0000
+Message-ID: <417627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417626/commits/6a6d39847a476b9aec6b132e72069cc470b5557b
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/417627
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/nvidia-x11/default.nix | 14 ++++++--------
- 1 file changed, 6 insertions(+), 8 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/os-specific/linux/nvidia-x11/default.nix b/pkgs/os-specific/linux/nvidia-x11/default.nix
-index 8064396631b4..7856f0c1ac5f 100644
---- a/pkgs/os-specific/linux/nvidia-x11/default.nix
-+++ b/pkgs/os-specific/linux/nvidia-x11/default.nix
-@@ -83,14 +83,12 @@ rec {
-   };
- 
-   latest = selectHighestVersion production (generic {
--    version = "575.57.08";
--    sha256_64bit = "sha256-KqcB2sGAp7IKbleMzNkB3tjUTlfWBYDwj50o3R//xvI=";
--    sha256_aarch64 = "sha256-VJ5z5PdAL2YnXuZltuOirl179XKWt0O4JNcT8gUgO98=";
--    openSha256 = "sha256-DOJw73sjhQoy+5R0GHGnUddE6xaXb/z/Ihq3BKBf+lg=";
--    settingsSha256 = "sha256-AIeeDXFEo9VEKCgXnY3QvrW5iWZeIVg4LBCeRtMs5Io=";
--    persistencedSha256 = "sha256-Len7Va4HYp5r3wMpAhL4VsPu5S0JOshPFywbO7vYnGo=";
--
--    patches = [ gpl_symbols_linux_615_patch ];
-+    version = "575.64";
-+    sha256_64bit = "sha256-6wG8/nOwbH0ktgg8J+ZBT2l5VC8G5lYBQhtkzMCtaLE=";
-+    sha256_aarch64 = "sha256-uHj8fB1sSJfX0NWZEE1eZN1LQQkf7J0jPV3EeQCSG10=";
-+    openSha256 = "sha256-y93FdR5TZuurDlxc/p5D5+a7OH93qU4hwQqMXorcs/g=";
-+    settingsSha256 = "sha256-3BvryH7p0ioweNN4S8oLDCTSS47fQPWVYwNq4AuWQgQ=";
-+    persistencedSha256 = "sha256-QkDNQKwCsakZOLcSie1NBiFCM5e5NFGiIKtPSFeWdXs=";
-   });
- 
-   beta = selectHighestVersion latest (generic {
+- Unstable (25.11)
+
+### Describe the bug
+
+The workflow failed in #357086 https://github.com/NixOS/nixpkgs/actions/runs/15714120733/job/44280732234?pr=357086#logs
+
+### Steps to reproduce
+
+I'd guess pushing the current contents of the PR
+
+### Expected behaviour
+
+workflow should not fail
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+```console
+cutoff timestamp: 1970-01-01T00:00:00.000Z
+PR #357086 - Last updated at: 2025-06-17T17:31:21Z
+PR #357086 - URL: https://github.com/NixOS/nixpkgs/pull/357086
+PR #357086 - Last eval run: 15714120733
+PR #357086 - Artifact expires at: 2025-09-15T17:30:39Z
+Downloading artifact '3347724880' from 'NixOS/nixpkgs'
+Redirecting to blob download url: https://productionresultssa16.blob.core.windows.net/actions-results/2ca62348-e7c3-42f4-a1a7-99853665ef8b/workflow-job-run-d1e45e94-ad8d-5c9c-9e36-2a6d5421c3f0/artifacts/c271f2bb931810eef633f7c736d1dd934fbd6ed5f62ac8d8ea39ade811190622.zip
+Starting download of artifact to: /home/runner/work/nixpkgs/nixpkgs/357086
+SHA256 digest of downloaded artifact is c170e075d71e550eeea12a20df55a3973c1ae847c2c2804db69e477fda8a74d9
+Artifact download completed successfully.
+Error: Labeling PR #357086 failed.
+TypeError: Cannot read properties of null (reading 'id')
+    at eval (eval at callAsyncFunction (/home/runner/work/_actions/actions/github-script/60a0d83039c74a4aee543508d2ffcb1c3799cdea/dist/index.js:35424:16), <anonymous>:152:36)
+    at Array.map (<anonymous>)
+    at eval (eval at callAsyncFunction (/home/runner/work/_actions/actions/github-script/60a0d83039c74a4aee543508d2ffcb1c3799cdea/dist/index.js:35424:16), <anonymous>:152:10)
+    at async Promise.allSettled (index 0)
+    at async eval (eval at callAsyncFunction (/home/runner/work/_actions/actions/github-script/60a0d83039c74a4aee543508d2ffcb1c3799cdea/dist/index.js:35424:16), <anonymous>:189:2)
+    at async main (/home/runner/work/_actions/actions/github-script/60a0d83039c74a4aee543508d2ffcb1c3799cdea/dist/index.js:35522:20)
+Notice: Processed 1 PRs, made 5 API requests and downloaded 1 artifacts.
+```
+### Additional context
+
+_No response_
+
+### System metadata
+
+N/A
+
+### Notify maintainers
+
+@wolfgangwalther @MattSturgeon  @philiptaron
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/417627

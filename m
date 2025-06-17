@@ -1,15 +1,15 @@
-From: "jnsgruk" <jnsgruk@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] snapcraft: 8.9.2 -> 8.9.4
-Date: Tue, 17 Jun 2025 09:47:12 +0000
-Message-ID: <416454.merged.1750153632@nixpkgs.nixlore.dev>
-In-Reply-To: <416454@nixpkgs.nixlore.dev>
-References: <416454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] varnish: fix builds of `varnish`, `varnish77`, and `varnish60` on macOS
+Date: Tue, 17 Jun 2025 10:03:06 +0000
+Message-ID: <416291.merged.1750154586@nixpkgs.nixlore.dev>
+In-Reply-To: <416291@nixpkgs.nixlore.dev>
+References: <416291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416454
-X-GitHub-Login: jnsgruk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416291
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as db03ff3848cf848408b97c9d63ee7adc67c7d5dc.
+Merged into master as 6d5d1ad9b2daa3e937812b068dcd472f764a2da9.

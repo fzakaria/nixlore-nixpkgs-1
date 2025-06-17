@@ -1,29 +1,31 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nominatim: 4.4.0 -> 5.1.0
-Date: Tue, 17 Jun 2025 14:45:17 +0000
-Message-ID: <417561.rc2152466245@nixpkgs.nixlore.dev>
-In-Reply-To: <417561.patch.d9113fc57eec@nixpkgs.nixlore.dev>
-References: <417561@nixpkgs.nixlore.dev> <417561.patch.d9113fc57eec@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] bash: improvements to derivation (no rebuild)
+Date: Tue, 17 Jun 2025 14:46:52 +0000
+Message-ID: <417564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417561#discussion_r2152466245
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417564
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/no/nominatim/nominatim-api.nix b/pkgs/by-name/no/nominatim/nominatim-api.nix
-> @@ -0,0 +1,57 @@
-> [...]
-> +  pname = "nominatim";
-> +  version = "5.1.0";
-> +  pyproject = true;
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "osm-search";
-> +    repo = "Nominatim";
-> +    rev = "v${version}";
+Some minor improvements relating to bash:
+- Fetches the patch gpg key from a more well known location
+- Comment a patch
+- Improve formatting
 
-```suggestion
-    tag = "v${version}";
-```
+## Things done
+
+- [x] Ran `update-patch-set.sh` -> no diff
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/417564
+base-commit: e64bc272b78f777292c0c1143784dbdfa3e0c181

@@ -1,40 +1,27 @@
-From: "Naora" <jorisgundermann@gmail.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.dream-html: fix adding ppxlib
-Date: Tue, 17 Jun 2025 13:24:16 +0000
-Message-ID: <417536.patch.f919026c2672@nixpkgs.nixlore.dev>
-In-Reply-To: <417536@nixpkgs.nixlore.dev>
-References: <417536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] workflows/labels: add bottleneck for throttling
+Date: Tue, 17 Jun 2025 13:24:20 +0000
+Message-ID: <417512.rc2152271709@nixpkgs.nixlore.dev>
+In-Reply-To: <417512.rc2152249375@nixpkgs.nixlore.dev>
+References: <417512@nixpkgs.nixlore.dev> <417512.rc2152249375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417536/commits/f919026c26729a69c1f2050455f51322ac71afe3
-X-GitHub-Login: Naora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417512#discussion_r2152271709
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/dream-html/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+> diff --git a/.github/workflows/labels.yml b/.github/workflows/labels.yml
+> @@ -101,10 +134,14 @@ jobs:
+> [...]
+> +                  const log = (k,v,skip) => {
+> +                    core.info(`PR #${pull_request.number} - ${k}: ${v}` + skip ? ' (skipped)' : '')
+> +                    return skip
+> +                  }
+> 
+> -                  log('Last updated at', pull_request.updated_at)
+> -                  if (new Date(pull_request.updated_at) < cutoff) return done()
+> +                  if (log('Last updated at', pull_request.updated_at, new Date(pull_request.updated_at) < cutoff))
 
-diff --git a/pkgs/development/ocaml-modules/dream-html/default.nix b/pkgs/development/ocaml-modules/dream-html/default.nix
-index 30eb1d295781..35138a6ceeaf 100644
---- a/pkgs/development/ocaml-modules/dream-html/default.nix
-+++ b/pkgs/development/ocaml-modules/dream-html/default.nix
-@@ -3,12 +3,17 @@
-   buildDunePackage,
-   dream,
-   pure-html,
-+  ppxlib,
- }:
- 
- buildDunePackage {
-   pname = "dream-html";
-   inherit (pure-html) src version;
- 
-+  buildInputs = [
-+    ppxlib
-+  ];
-+
-   propagatedBuildInputs = [
-     pure-html
-     dream
+If this is appropriate, it doesn't have to be done as part of this PR. There's value in keeping each individual focused and minimal where possible :grin:

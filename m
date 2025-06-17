@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zim-tools: 3.5.0 -> 3.6.0
-Date: Tue, 17 Jun 2025 21:20:11 +0000
-Message-ID: <413816.merged.1750195211@nixpkgs.nixlore.dev>
-In-Reply-To: <413816@nixpkgs.nixlore.dev>
-References: <413816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] renode: use buildDotnetModule
+Date: Tue, 17 Jun 2025 22:08:38 +0000
+Message-ID: <413997.c2981974386@nixpkgs.nixlore.dev>
+In-Reply-To: <413997@nixpkgs.nixlore.dev>
+References: <413997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413816
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413997#issuecomment-2981974386
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 607446841d02102ccb8fb18065a563dbbde32230.
+Having only the unstable version is not ideal; it would be preferable to include both stable and unstable versions. Additionally, I believe it's essential to implement automatic updates for Git revisions, allowing the process to occur automatically without manual intervention.
+
+Is the reason we can't implement the changes you proposed to the stable version?

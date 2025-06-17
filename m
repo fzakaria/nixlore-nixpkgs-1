@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.bandit: 1.8.3 -> 1.8.5
-Date: Tue, 17 Jun 2025 12:49:28 +0000
-Message-ID: <417525.patch.4e9273127020@nixpkgs.nixlore.dev>
-In-Reply-To: <417525@nixpkgs.nixlore.dev>
-References: <417525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] ovn: 25.03.0 -> 25.03.1
+Date: Tue, 17 Jun 2025 12:50:58 +0000
+Message-ID: <417520.merged.1750164658@nixpkgs.nixlore.dev>
+In-Reply-To: <417520@nixpkgs.nixlore.dev>
+References: <417520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417525/commits/4e9273127020ed4155883fda1cac2a952e2f440d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417520
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/bandit/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/bandit/default.nix b/pkgs/development/python-modules/bandit/default.nix
-index bf04f04d575e..983ef8fba2e7 100644
---- a/pkgs/development/python-modules/bandit/default.nix
-+++ b/pkgs/development/python-modules/bandit/default.nix
-@@ -12,14 +12,14 @@
- 
- buildPythonPackage rec {
-   pname = "bandit";
--  version = "1.8.3";
-+  version = "1.8.5";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-9YR762VNMJQimFw2ZEZJkk4OpEJcdt7C6JEQuHUGGTo=";
-+    hash = "sha256-24EunDm4howP7VJ4t3//u6uoKLSJG8gONLnFA3MgHP0=";
-   };
- 
-   nativeBuildInputs = [ pbr ];
+Merged into release-25.05 as 06bac7b68cf1994de76d87e6c90dd816245ca286.

@@ -1,38 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] poptracker: 0.31.0 -> 0.32.1
-Date: Tue, 17 Jun 2025 09:39:22 +0000
-Message-ID: <417486.patch.5d00a6bc3ae8@nixpkgs.nixlore.dev>
-In-Reply-To: <417486@nixpkgs.nixlore.dev>
-References: <417486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] workflow/labels: fix approved-by-maintainer label
+Date: Tue, 17 Jun 2025 09:41:02 +0000
+Message-ID: <417463.c2979673788@nixpkgs.nixlore.dev>
+In-Reply-To: <417463@nixpkgs.nixlore.dev>
+References: <417463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417486/commits/5d00a6bc3ae82b8e3902c4b1e5305eb4d55e34ec
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417463#issuecomment-2979673788
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/po/poptracker/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+So... big problem now:
 
-diff --git a/pkgs/by-name/po/poptracker/package.nix b/pkgs/by-name/po/poptracker/package.nix
-index 285f106a6648..8ce7a266e95f 100644
---- a/pkgs/by-name/po/poptracker/package.nix
-+++ b/pkgs/by-name/po/poptracker/package.nix
-@@ -19,13 +19,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "poptracker";
--  version = "0.31.0";
-+  version = "0.32.1";
- 
-   src = fetchFromGitHub {
-     owner = "black-sliver";
-     repo = "PopTracker";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-uGzgkXOXmpByXewDuo0NieXHYT6fzaHqyfP60V5fMOY=";
-+    hash = "sha256-DFJfuDOzcVdiXLv5EzO5TL3UJLCZPM1bTZharp2ww5U=";
-     fetchSubmodules = true;
-   };
- 
+```
+Unhandled error: HttpError: API rate limit exceeded for installation.
+```
+
+And this seems to now affect *all* CI jobs, not just the label job. That's... bad.
+
+I disabled the label workflow and will reach out to GitHub Support ASAP.
+
+Edit: Seems to be lifted again already, jobs are starting to pass again, so won't contact support. Still: We gotta be careful about the api requests with this job.

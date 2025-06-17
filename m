@@ -1,17 +1,19 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.nvidiaPackages.latest: 575.57.08 -> 575.64
-Date: Tue, 17 Jun 2025 21:35:53 +0000
-Message-ID: <417626.r2937156382@nixpkgs.nixlore.dev>
-In-Reply-To: <417626@nixpkgs.nixlore.dev>
-References: <417626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ignition: 2.1.1 -> 2.21.0
+Date: Tue, 17 Jun 2025 21:35:59 +0000
+Message-ID: <417653.c2981907041@nixpkgs.nixlore.dev>
+In-Reply-To: <417653@nixpkgs.nixlore.dev>
+References: <417653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417626#pullrequestreview-2937156382
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417653#issuecomment-2981907041
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This is wrong, you are using the wrong "ignition" project.
+There are several projects called "ignition".
+The correct one (the one that is packaged in nixpkgs) is https://github.com/flattool/ignition
 
-Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
+The build only "worked" because you didn't invalidate the source hash, so it just used the old 2.1.1 sources.

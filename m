@@ -1,15 +1,24 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fedigroups: 0.4.5 -> 0.4.6
-Date: Tue, 17 Jun 2025 03:28:49 +0000
-Message-ID: <417276.merged.1750130929@nixpkgs.nixlore.dev>
+Date: Tue, 17 Jun 2025 03:29:46 +0000
+Message-ID: <417276.c2978806375@nixpkgs.nixlore.dev>
 In-Reply-To: <417276@nixpkgs.nixlore.dev>
 References: <417276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417276
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417276#issuecomment-2978806375
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 45f2b0617735c637513641bb50c6206a7636d077.
+Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-24.11
+git worktree add -d .worktree/backport-417276-to-release-24.11 origin/release-24.11
+cd .worktree/backport-417276-to-release-24.11
+git switch --create backport-417276-to-release-24.11
+git cherry-pick -x cf25a0014a45f551fa93752e9389dace663e8598
+```

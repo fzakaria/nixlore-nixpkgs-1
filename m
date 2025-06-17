@@ -1,19 +1,16 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] workflow/labels: fix approved-by-maintainer label
-Date: Tue, 17 Jun 2025 08:31:49 +0000
-Message-ID: <417463.c2979442075@nixpkgs.nixlore.dev>
-In-Reply-To: <417463@nixpkgs.nixlore.dev>
-References: <417463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Revert "nixos-rebuild-ng: silence reexec messages"
+Date: Tue, 17 Jun 2025 08:33:49 +0000
+Message-ID: <417338.c2979449438@nixpkgs.nixlore.dev>
+In-Reply-To: <417338@nixpkgs.nixlore.dev>
+References: <417338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417463#issuecomment-2979442075
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417338#issuecomment-2979449438
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Would you like to handle the `2.status: stale` labels as follows?
-
-We'll need a new workflow/job/step/approach for this, because we currently only look at "most recently updated".. and here we have quite the opposite ;)
-
-But yeah, a quick search finds ~350 PRs which are not labeled stale even though they should be... so this bot doesn't seem to be too reliable (?). I think we can do better with GHA.
+Yeah, the current behaviour is very confusing, also the output with `--debug` is not ideal.
+I'll try out this patch to see how it goes.

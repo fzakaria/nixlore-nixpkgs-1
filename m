@@ -1,42 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pca006132" <pca006132@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] seaweedfs: 3.89 -> 3.91
-Date: Tue, 17 Jun 2025 00:28:22 +0000
-Message-ID: <417391.patch.3f3b0c083c80@nixpkgs.nixlore.dev>
-In-Reply-To: <417391@nixpkgs.nixlore.dev>
-References: <417391@nixpkgs.nixlore.dev>
+Subject: Re: sioyek: no window on wayland
+Date: Tue, 17 Jun 2025 00:32:16 +0000
+Message-ID: <417301.c2978556361@nixpkgs.nixlore.dev>
+In-Reply-To: <417301@nixpkgs.nixlore.dev>
+References: <417301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417391/commits/3f3b0c083c8066b3a821d936aa10cc04fe0fabe9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/417301#issuecomment-2978556361
+X-GitHub-Login: pca006132
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/se/seaweedfs/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> Hmm yeah, I can run the version in `nixos-25.05` on wayland just fine, no issues on my end. For reference my environment variables are as follows:
+> 
+> ```
+> QT_STYLE_OVERRIDE=adwaita-dark
+> QT_QPA_PLATFORMTHEME=adwaita
+> XDG_SESSION_TYPE=wayland
+> ```
+> 
+> You can try running a more recent version with
+> 
+> ```
+> nix run github:nixos/nixpkgs/nixpkgs-unstable#sioyek
+> ```
+> 
+> and if that works it can be back-ported to the previous release.
 
-diff --git a/pkgs/by-name/se/seaweedfs/package.nix b/pkgs/by-name/se/seaweedfs/package.nix
-index 0024c9c74e2d..d674528ca532 100644
---- a/pkgs/by-name/se/seaweedfs/package.nix
-+++ b/pkgs/by-name/se/seaweedfs/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule rec {
-   pname = "seaweedfs";
--  version = "3.89";
-+  version = "3.91";
- 
-   src = fetchFromGitHub {
-     owner = "seaweedfs";
-     repo = "seaweedfs";
-     rev = version;
--    hash = "sha256-qIbqgcm+qqmbKU+BZ9wrKW16yH7qz5WPijtGz2pusNg=";
-+    hash = "sha256-wKllXSOYxBtWrncTXa/nXYVke9ZNDL8QND5Sk5gmJW4=";
-   };
- 
--  vendorHash = "sha256-Y1ST5wKIkVKOhNVV1V9eDZ5DupQNm9mcA90Kqt3dQYQ=";
-+  vendorHash = "sha256-6qMBiXYSpv6ibuH0Ro8y72a2cIdB9RMuD6j/E8ILkvs=";
- 
-   subPackages = [ "weed" ];
- 
+It doesn't work either.

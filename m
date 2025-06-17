@@ -1,8 +1,8 @@
 From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rPackages.tergo: fixed build
-Date: Tue, 17 Jun 2025 14:42:06 +0000
-Message-ID: <417449.closed.1750171326@nixpkgs.nixlore.dev>
+Date: Tue, 17 Jun 2025 14:42:12 +0000
+Message-ID: <417449.reopened.1750171332@nixpkgs.nixlore.dev>
 In-Reply-To: <417449@nixpkgs.nixlore.dev>
 References: <417449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

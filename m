@@ -1,15 +1,23 @@
 From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.optuna-dashboard: init at 0.18.0
-Date: Tue, 17 Jun 2025 10:13:18 +0000
-Message-ID: <417487.c2979778763@nixpkgs.nixlore.dev>
-In-Reply-To: <417487@nixpkgs.nixlore.dev>
-References: <417487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gnum4: 1.4.19 -> 1.4.20 (take 2)
+Date: Tue, 17 Jun 2025 10:15:02 +0000
+Message-ID: <417460.rc2151889885@nixpkgs.nixlore.dev>
+In-Reply-To: <417460.patch.434fce63ce93@nixpkgs.nixlore.dev>
+References: <417460@nixpkgs.nixlore.dev> <417460.patch.434fce63ce93@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417487#issuecomment-2979778763
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417460#discussion_r2151889885
 X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-then don't forget to delete it from whichever merges second 😉
+> diff --git a/pkgs/by-name/gn/gnum4/package.nix b/pkgs/by-name/gn/gnum4/package.nix
+> @@ -11,15 +11,13 @@
+>  
+>  stdenv.mkDerivation rec {
+
+```suggestion
+stdenv.mkDerivation (finalAttrs: {
+```
+Awkward to tell this to a Nix veteran, but let's modernize 😅

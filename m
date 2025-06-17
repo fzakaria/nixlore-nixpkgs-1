@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "turboMaCk" <turboMaCk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nwjs-ffmpeg-prebuilt: 0.100.0 -> 0.100.1
-Date: Tue, 17 Jun 2025 22:31:19 +0000
-Message-ID: <414425.merged.1750199479@nixpkgs.nixlore.dev>
-In-Reply-To: <414425@nixpkgs.nixlore.dev>
-References: <414425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elmPackages.elm: Fix runtime TLS connection to package.elm-lang.org
+Date: Tue, 17 Jun 2025 22:47:30 +0000
+Message-ID: <414495.c2982044417@nixpkgs.nixlore.dev>
+In-Reply-To: <414495@nixpkgs.nixlore.dev>
+References: <414495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414425
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414495#issuecomment-2982044417
+X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 754e9c20cff8f3ec37bf08cbdcd0e0fc73906251.
+@bmillwood thanks for stepping up. I think I can open PR for nixpkgs side of things.

@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "bmillwood" <bmillwood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] steel: Add shell completions
-Date: Tue, 17 Jun 2025 16:08:28 +0000
-Message-ID: <417522.merged.1750176508@nixpkgs.nixlore.dev>
-In-Reply-To: <417522@nixpkgs.nixlore.dev>
-References: <417522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teams-for-linux: 2.0.16 -> 2.0.17
+Date: Tue, 17 Jun 2025 16:08:40 +0000
+Message-ID: <417493.c2980969983@nixpkgs.nixlore.dev>
+In-Reply-To: <417493@nixpkgs.nixlore.dev>
+References: <417493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417522
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417493#issuecomment-2980969983
+X-GitHub-Login: bmillwood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 92bc97f2de1008dfd2cede121c38293c6d4edb79.
+- see also: #417580

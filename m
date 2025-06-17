@@ -1,61 +1,33 @@
-From: "Atry" <Atry@users.noreply.github.com>
+From: "Yang, Bo" <yang-bo@yang-bo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/avahi-daemon: add dependency to ensure `/run/avahi-daemon` is created before socket activation
-Date: Tue, 17 Jun 2025 19:26:14 +0000
-Message-ID: <417635@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/avahi-daemon: add dependency to ensure `/run/avahi-daemon` is created before socket activation
+Date: Tue, 17 Jun 2025 19:26:15 +0000
+Message-ID: <417635.patch.c859713a7515@nixpkgs.nixlore.dev>
+In-Reply-To: <417635@nixpkgs.nixlore.dev>
+References: <417635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417635
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417635/commits/c859713a7515b878393960bb0c92d320c7960da1
 X-GitHub-Login: Atry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR ensures that `/run/avahi-daemon` owned by `avahi` is created by `systemd.tmpfiles.rules` before the `avahi-daemon.socket`, otherwise `avahi-daemon.socket` will automatically create it owned by `root`, which will cause `avahi-daemon.service` to fail.
-
-
-## Things done
-
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
-Without this PR, I saw `avahi-daemon` failed to start sometimes (depending on race condition between `avahi-daemon.socket` and `systemd-tmpfiles-setup.service`)
-
-```
-$ sudo systemctl start avahi-daemon
-Job for avahi-daemon.service failed because the control process exited with error code.
-See "systemctl status avahi-daemon.service" and "journalctl -xeu avahi-daemon.service" for details.
-```
-
-With this PR, `sudo systemctl start avahi-daemon` would not fail
-
-
 ---
+ nixos/modules/services/networking/avahi-daemon.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/417635
-base-commit: b43f9aaebca9ddfce8d5d93c5e7df1ead80cff71
+diff --git a/nixos/modules/services/networking/avahi-daemon.nix b/nixos/modules/services/networking/avahi-daemon.nix
+index 3ba61a6598ad..788d397d387f 100644
+--- a/nixos/modules/services/networking/avahi-daemon.nix
++++ b/nixos/modules/services/networking/avahi-daemon.nix
+@@ -323,6 +323,10 @@ in
+       description = "Avahi mDNS/DNS-SD Stack Activation Socket";
+       listenStreams = [ "/run/avahi-daemon/socket" ];
+       wantedBy = [ "sockets.target" ];
++      after = [
++        # Ensure that `/run/avahi-daemon` owned by `avahi` is created by `systemd.tmpfiles.rules` before the `avahi-daemon.socket`, otherwise `avahi-daemon.socket` will automatically create it owned by `root`, which will cause `avahi-daemon.service` to fail.
++        "systemd-tmpfiles-setup.service"
++      ];
+     };
+ 
+     systemd.tmpfiles.rules = [ "d /run/avahi-daemon - avahi avahi -" ];

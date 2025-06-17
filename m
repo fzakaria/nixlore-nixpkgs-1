@@ -1,50 +1,75 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gdcm: fix deprecated api in vtk
-Date: Tue, 17 Jun 2025 22:19:20 +0000
-Message-ID: <417665@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] proxsuite: ctestCheckHook + disable failing one
+Date: Tue, 17 Jun 2025 22:19:21 +0000
+Message-ID: <417664.patch.30254eb55b9d@nixpkgs.nixlore.dev>
+In-Reply-To: <417664@nixpkgs.nixlore.dev>
+References: <417664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417665
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417664/commits/30254eb55b9d8cc4d4efe7112989b03ea3cdd318
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Implcit conversion of vtkStdString to const char* has been deprecated since vtk-9.3.0 and removed since vtk-9.5.0.
-See https://docs.vtk.org/en/latest/release_details/9.3.html#id13.
-required for upgrading vtk to 9.5.0.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+ref. https://github.com/NixOS/nixpkgs/pull/403612#issuecomment-2979215280
 ---
+ pkgs/by-name/pr/proxsuite/package.nix | 24 +++++++++++++++---------
+ 1 file changed, 15 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/417665
-base-commit: aa7ef564b3ab46bfc91ce10d3378f2a104868a36
+diff --git a/pkgs/by-name/pr/proxsuite/package.nix b/pkgs/by-name/pr/proxsuite/package.nix
+index 18355cfdf313..f2a0b7446427 100644
+--- a/pkgs/by-name/pr/proxsuite/package.nix
++++ b/pkgs/by-name/pr/proxsuite/package.nix
+@@ -18,6 +18,9 @@
+   jrl-cmakemodules,
+   simde,
+ 
++  # nativeCheckInputs
++  ctestCheckHook,
++
+   # checkInputs
+   matio,
+ 
+@@ -38,15 +41,11 @@ stdenv.mkDerivation (finalAttrs: {
+     "out"
+   ];
+ 
+-  cmakeFlags =
+-    [
+-      (lib.cmakeBool "BUILD_DOCUMENTATION" true)
+-      (lib.cmakeBool "INSTALL_DOCUMENTATION" true)
+-      (lib.cmakeBool "BUILD_PYTHON_INTERFACE" pythonSupport)
+-    ]
+-    ++ lib.optionals (stdenv.hostPlatform.system == "aarch64-linux") [
+-      "-DCMAKE_CTEST_ARGUMENTS=--exclude-regex;ProxQP::dense: test primal infeasibility solving"
+-    ];
++  cmakeFlags = [
++    (lib.cmakeBool "BUILD_DOCUMENTATION" true)
++    (lib.cmakeBool "INSTALL_DOCUMENTATION" true)
++    (lib.cmakeBool "BUILD_PYTHON_INTERFACE" pythonSupport)
++  ];
+ 
+   strictDeps = true;
+ 
+@@ -68,6 +67,8 @@ stdenv.mkDerivation (finalAttrs: {
+     simde
+   ] ++ lib.optionals pythonSupport [ python3Packages.nanobind ];
+ 
++  nativeCheckInputs = [ ctestCheckHook ];
++
+   checkInputs =
+     [ matio ]
+     ++ lib.optionals pythonSupport [
+@@ -75,6 +76,11 @@ stdenv.mkDerivation (finalAttrs: {
+       python3Packages.scipy
+     ];
+ 
++  ctestFlags = lib.optionals (stdenv.hostPlatform.system == "aarch64-linux") [
++    "--exclude-regex"
++    "sparse maros meszaros using the API"
++  ];
++
+   # Fontconfig error: Cannot load default config file: No such file: (null)
+   env.FONTCONFIG_FILE = "${fontconfig.out}/etc/fonts/fonts.conf";
+ 

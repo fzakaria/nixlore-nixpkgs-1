@@ -1,48 +1,213 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] treewide: remove bluescreen303 as maintainer
-Date: Tue, 17 Jun 2025 02:19:33 +0000
-Message-ID: <417412@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] treewide: remove bluescreen303 as maintainer
+Date: Tue, 17 Jun 2025 02:19:34 +0000
+Message-ID: <417412.patch.d5f2c159eb5d@nixpkgs.nixlore.dev>
+In-Reply-To: <417412@nixpkgs.nixlore.dev>
+References: <417412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417412
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417412/commits/d5f2c159eb5d291aab2239a53996f29ce6a508c5
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bluescreen303 has been totally inactive on GitHub since January, and inactive on nixpkgs since December 2022. Removal of them as a maintainer (assuming they do not become active in the next week) would help ensure that we don't wait unnecessarily for them, and could help others adopt their packages.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ nixos/tests/mongodb.nix                    | 1 -
+ pkgs/by-name/an/andyetitmoves/package.nix  | 1 -
+ pkgs/by-name/du/duperemove/package.nix     | 1 -
+ pkgs/by-name/gp/gpac/package.nix           | 1 -
+ pkgs/by-name/li/liblockfile/package.nix    | 2 --
+ pkgs/by-name/lo/lockfileProgs/package.nix  | 2 --
+ pkgs/by-name/lo/logcheck/package.nix       | 1 -
+ pkgs/by-name/sa/safecopy/package.nix       | 1 -
+ pkgs/by-name/sp/spice-protocol/package.nix | 1 -
+ pkgs/by-name/sp/spice/package.nix          | 1 -
+ pkgs/by-name/vo/vobcopy/package.nix        | 2 --
+ pkgs/os-specific/linux/i7z/default.nix     | 1 -
+ pkgs/servers/nosql/mongodb/mongodb.nix     | 1 -
+ pkgs/servers/nosql/rethinkdb/default.nix   | 1 -
+ pkgs/tools/misc/youtube-dl/default.nix     | 1 -
+ 15 files changed, 18 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/417412
-base-commit: 53e9df4911732dae9766aa4c09922f69b4510a61
+diff --git a/nixos/tests/mongodb.nix b/nixos/tests/mongodb.nix
+index 2b4b0fbe6a50..e0174d4dd345 100644
+--- a/nixos/tests/mongodb.nix
++++ b/nixos/tests/mongodb.nix
+@@ -12,7 +12,6 @@ in
+ {
+   name = "mongodb";
+   meta.maintainers = with pkgs.lib.maintainers; [
+-    bluescreen303
+     offline
+     phile314
+     niklaskorz
+diff --git a/pkgs/by-name/an/andyetitmoves/package.nix b/pkgs/by-name/an/andyetitmoves/package.nix
+index 26f1705d2261..3a3e09e8048b 100644
+--- a/pkgs/by-name/an/andyetitmoves/package.nix
++++ b/pkgs/by-name/an/andyetitmoves/package.nix
+@@ -95,6 +95,5 @@ stdenv.mkDerivation rec {
+     '';
+     homepage = "http://www.andyetitmoves.net/";
+     license = licenses.unfree;
+-    maintainers = with maintainers; [ bluescreen303 ];
+   };
+ }
+diff --git a/pkgs/by-name/du/duperemove/package.nix b/pkgs/by-name/du/duperemove/package.nix
+index 1d47f31fe07d..aac966beef44 100644
+--- a/pkgs/by-name/du/duperemove/package.nix
++++ b/pkgs/by-name/du/duperemove/package.nix
+@@ -57,7 +57,6 @@ stdenv.mkDerivation rec {
+     homepage = "https://github.com/markfasheh/duperemove";
+     license = licenses.gpl2Only;
+     maintainers = with maintainers; [
+-      bluescreen303
+       thoughtpolice
+     ];
+     platforms = platforms.linux;
+diff --git a/pkgs/by-name/gp/gpac/package.nix b/pkgs/by-name/gp/gpac/package.nix
+index 3bbb52e5fb7a..837ea06a44ae 100644
+--- a/pkgs/by-name/gp/gpac/package.nix
++++ b/pkgs/by-name/gp/gpac/package.nix
+@@ -51,7 +51,6 @@ stdenv.mkDerivation rec {
+     homepage = "https://gpac.wp.imt.fr";
+     license = licenses.lgpl21;
+     maintainers = with maintainers; [
+-      bluescreen303
+       mgdelacroix
+     ];
+     platforms = platforms.unix;
+diff --git a/pkgs/by-name/li/liblockfile/package.nix b/pkgs/by-name/li/liblockfile/package.nix
+index 7d1d1b576933..50e3b308e016 100644
+--- a/pkgs/by-name/li/liblockfile/package.nix
++++ b/pkgs/by-name/li/liblockfile/package.nix
+@@ -27,8 +27,6 @@ stdenv.mkDerivation rec {
+     mainProgram = "dotlockfile";
+     homepage = "http://packages.debian.org/unstable/libs/liblockfile1";
+     license = lib.licenses.gpl2Plus;
+-
+-    maintainers = [ lib.maintainers.bluescreen303 ];
+     platforms = lib.platforms.all;
+   };
+ }
+diff --git a/pkgs/by-name/lo/lockfileProgs/package.nix b/pkgs/by-name/lo/lockfileProgs/package.nix
+index 10605e8c6703..1040d43fc0e1 100644
+--- a/pkgs/by-name/lo/lockfileProgs/package.nix
++++ b/pkgs/by-name/lo/lockfileProgs/package.nix
+@@ -33,8 +33,6 @@ stdenv.mkDerivation rec {
+     description = "Programs for locking and unlocking files and mailboxes";
+     homepage = "http://packages.debian.org/sid/lockfile-progs";
+     license = lib.licenses.gpl2Only;
+-
+-    maintainers = [ lib.maintainers.bluescreen303 ];
+     platforms = lib.platforms.all;
+   };
+ }
+diff --git a/pkgs/by-name/lo/logcheck/package.nix b/pkgs/by-name/lo/logcheck/package.nix
+index 83c54e62f1c6..26e6d87115a7 100644
+--- a/pkgs/by-name/lo/logcheck/package.nix
++++ b/pkgs/by-name/lo/logcheck/package.nix
+@@ -49,6 +49,5 @@ stdenv.mkDerivation rec {
+     '';
+     homepage = "https://salsa.debian.org/debian/logcheck";
+     license = licenses.gpl2Plus;
+-    maintainers = [ maintainers.bluescreen303 ];
+   };
+ }
+diff --git a/pkgs/by-name/sa/safecopy/package.nix b/pkgs/by-name/sa/safecopy/package.nix
+index 14cc7418a8ef..530f596a5435 100644
+--- a/pkgs/by-name/sa/safecopy/package.nix
++++ b/pkgs/by-name/sa/safecopy/package.nix
+@@ -30,7 +30,6 @@ stdenv.mkDerivation rec {
+     license = lib.licenses.gpl2Plus;
+ 
+     platforms = lib.platforms.linux;
+-    maintainers = [ lib.maintainers.bluescreen303 ];
+     mainProgram = "safecopy";
+   };
+ }
+diff --git a/pkgs/by-name/sp/spice-protocol/package.nix b/pkgs/by-name/sp/spice-protocol/package.nix
+index 88d12a7ff1cb..7abb0ab672c0 100644
+--- a/pkgs/by-name/sp/spice-protocol/package.nix
++++ b/pkgs/by-name/sp/spice-protocol/package.nix
+@@ -29,7 +29,6 @@ stdenv.mkDerivation rec {
+     description = "Protocol headers for the SPICE protocol";
+     homepage = "https://www.spice-space.org/";
+     license = licenses.bsd3;
+-    maintainers = with maintainers; [ bluescreen303 ];
+     platforms = platforms.all;
+   };
+ }
+diff --git a/pkgs/by-name/sp/spice/package.nix b/pkgs/by-name/sp/spice/package.nix
+index d3a4c9df6a08..f70b1c85b0c3 100644
+--- a/pkgs/by-name/sp/spice/package.nix
++++ b/pkgs/by-name/sp/spice/package.nix
+@@ -108,7 +108,6 @@ stdenv.mkDerivation rec {
+     license = licenses.lgpl21;
+ 
+     maintainers = with maintainers; [
+-      bluescreen303
+       atemu
+     ];
+     platforms = with platforms; linux ++ darwin;
+diff --git a/pkgs/by-name/vo/vobcopy/package.nix b/pkgs/by-name/vo/vobcopy/package.nix
+index 3ad1ccb30de2..fbbd641f0910 100644
+--- a/pkgs/by-name/vo/vobcopy/package.nix
++++ b/pkgs/by-name/vo/vobcopy/package.nix
+@@ -28,8 +28,6 @@ stdenv.mkDerivation rec {
+     description = "Copies DVD .vob files to harddisk, decrypting them on the way";
+     homepage = "http://vobcopy.org/projects/c/c.shtml";
+     license = lib.licenses.gpl2Plus;
+-
+-    maintainers = [ lib.maintainers.bluescreen303 ];
+     platforms = lib.platforms.all;
+     mainProgram = "vobcopy";
+   };
+diff --git a/pkgs/os-specific/linux/i7z/default.nix b/pkgs/os-specific/linux/i7z/default.nix
+index cb01e684735a..904e459e3351 100644
+--- a/pkgs/os-specific/linux/i7z/default.nix
++++ b/pkgs/os-specific/linux/i7z/default.nix
+@@ -58,7 +58,6 @@ stdenv.mkDerivation rec {
+     mainProgram = "i7z";
+     homepage = "https://github.com/DimitryAndric/i7z";
+     license = licenses.gpl2Only;
+-    maintainers = with maintainers; [ bluescreen303 ];
+     # broken on ARM
+     platforms = [ "x86_64-linux" ];
+   };
+diff --git a/pkgs/servers/nosql/mongodb/mongodb.nix b/pkgs/servers/nosql/mongodb/mongodb.nix
+index 9839b4ca949f..1448fed7faaa 100644
+--- a/pkgs/servers/nosql/mongodb/mongodb.nix
++++ b/pkgs/servers/nosql/mongodb/mongodb.nix
+@@ -188,7 +188,6 @@ stdenv.mkDerivation rec {
+     inherit license;
+ 
+     maintainers = with maintainers; [
+-      bluescreen303
+       offline
+     ];
+     platforms = subtractLists systems.doubles.i686 systems.doubles.unix;
+diff --git a/pkgs/servers/nosql/rethinkdb/default.nix b/pkgs/servers/nosql/rethinkdb/default.nix
+index 686ad7eadc74..f1c3cf02c331 100644
+--- a/pkgs/servers/nosql/rethinkdb/default.nix
++++ b/pkgs/servers/nosql/rethinkdb/default.nix
+@@ -83,7 +83,6 @@ stdenv.mkDerivation rec {
+     platforms = lib.platforms.unix;
+     maintainers = with lib.maintainers; [
+       thoughtpolice
+-      bluescreen303
+     ];
+   };
+ }
+diff --git a/pkgs/tools/misc/youtube-dl/default.nix b/pkgs/tools/misc/youtube-dl/default.nix
+index 06cef5d1288d..1edb287d4121 100644
+--- a/pkgs/tools/misc/youtube-dl/default.nix
++++ b/pkgs/tools/misc/youtube-dl/default.nix
+@@ -104,7 +104,6 @@ buildPythonPackage rec {
+     '';
+     license = licenses.publicDomain;
+     maintainers = with maintainers; [
+-      bluescreen303
+       fpletz
+     ];
+     platforms = with platforms; linux ++ darwin;

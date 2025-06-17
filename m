@@ -1,50 +1,45 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] quarto: use --set-default instead of --set
-Date: Tue, 17 Jun 2025 10:29:34 +0000
-Message-ID: <417498@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] quarto: use --set-default instead of --set
+Date: Tue, 17 Jun 2025 10:29:35 +0000
+Message-ID: <417498.patch.edbd1acbcbf7@nixpkgs.nixlore.dev>
+In-Reply-To: <417498@nixpkgs.nixlore.dev>
+References: <417498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417498
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417498/commits/edbd1acbcbf7d7ae970c8f064eaa76b17d8ae159
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Supersedes https://github.com/NixOS/nixpkgs/pull/416671
-
-Unfortunately this makes the auto-formatting a bit weird, but we'll just have to deal with it.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/development/libraries/quarto/default.nix | 16 +++++++++-------
+ 1 file changed, 9 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/417498
-base-commit: 00445ae3e089319fa78a5bda5be893794cec6f27
+diff --git a/pkgs/development/libraries/quarto/default.nix b/pkgs/development/libraries/quarto/default.nix
+index aa0eb6dae381..831e78e01817 100644
+--- a/pkgs/development/libraries/quarto/default.nix
++++ b/pkgs/development/libraries/quarto/default.nix
+@@ -58,13 +58,15 @@ stdenv.mkDerivation (final: {
+ 
+   preFixup = ''
+     wrapProgram $out/bin/quarto \
+-      --set QUARTO_DENO ${lib.getExe deno} \
+-      --set QUARTO_PANDOC ${lib.getExe pandoc} \
+-      --set QUARTO_ESBUILD ${lib.getExe esbuild} \
+-      --set QUARTO_DART_SASS ${lib.getExe dart-sass} \
+-      --set QUARTO_TYPST ${lib.getExe typst} \
+-      ${lib.optionalString (rWrapper != null) "--set QUARTO_R ${rWithPackages}/bin/R"} \
+-      ${lib.optionalString (python3 != null) "--set QUARTO_PYTHON ${pythonWithPackages}/bin/python3"}
++      --set-default QUARTO_DENO ${lib.getExe deno} \
++      --set-default QUARTO_PANDOC ${lib.getExe pandoc} \
++      --set-default QUARTO_ESBUILD ${lib.getExe esbuild} \
++      --set-default QUARTO_DART_SASS ${lib.getExe dart-sass} \
++      --set-default QUARTO_TYPST ${lib.getExe typst} \
++      ${lib.optionalString (rWrapper != null) "--set-default QUARTO_R ${rWithPackages}/bin/R"} \
++      ${lib.optionalString (
++        python3 != null
++      ) "--set-default QUARTO_PYTHON ${pythonWithPackages}/bin/python3"}
+   '';
+ 
+   installPhase = ''

@@ -1,17 +1,15 @@
 From: "BonusPlay" <BonusPlay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghidra-extensions.ghidra-firmware-utils: init at 2024.04.20
-Date: Tue, 17 Jun 2025 16:51:26 +0000
-Message-ID: <415414.r2936405957@nixpkgs.nixlore.dev>
-In-Reply-To: <415414@nixpkgs.nixlore.dev>
-References: <415414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghidra: Prevent lock file creation in with-extensions directory
+Date: Tue, 17 Jun 2025 16:52:04 +0000
+Message-ID: <415412.c2981097168@nixpkgs.nixlore.dev>
+In-Reply-To: <415412@nixpkgs.nixlore.dev>
+References: <415412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415414#pullrequestreview-2936405957
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415412#issuecomment-2981097168
 X-GitHub-Login: BonusPlay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-one small nitpick :)
+Mind sharing why this is needed - as in why other extensions didn't have problem without this?

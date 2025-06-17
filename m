@@ -1,13 +1,13 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] workflow/labels: fix approved-by-maintainer label
-Date: Tue, 17 Jun 2025 09:01:15 +0000
-Message-ID: <417463.rc2151728976@nixpkgs.nixlore.dev>
+Date: Tue, 17 Jun 2025 09:05:18 +0000
+Message-ID: <417463.rc2151737807@nixpkgs.nixlore.dev>
 In-Reply-To: <417463.rc2151644080@nixpkgs.nixlore.dev>
 References: <417463@nixpkgs.nixlore.dev> <417463.rc2151644080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417463#discussion_r2151728976
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417463#discussion_r2151737807
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,26 +19,8 @@ Content-Transfer-Encoding: 8bit
 >                    if (new Date(pull_request.updated_at) < cutoff) return done()
 > +                  log('URL', pull_request.html_url)
 
-Makes me wonder if the "updated at" log should also print whether the PR is going to be skipped or acted upon.
+Yeah, this would work for the manually logged lines, but not for those coming from artifact download etc. - those would still run wild, so we'd probably need to be more sophisticated than that.
 
-E.g.
-```js
-const previouslyLabelled = new Date(pull_request.updated_at) < cutoff
-log(
-  'Last updated at',
-  pull_request.updated_at + (previouslyLabelled ? " (skipping)" : "")
-)
-if (previouslyLabelled) return done()
-```
-> The problem is that the `core` logging functions always print to stdout/stderr immediately, so all those logs _will_ be interleaved
+> Makes me wonder if the "updated at" log should also print whether the PR is going to be skipped or acted upon.
 
-I actually started typing out a suggestion based on `try {} finally {}`, then deleted it because I figured you already had a solution...
-```js
-const logs = []
-const log = (k, v) => logs.push(`PR #${pull_request.number} - ${k}: ${v}`)
-try {
-  // existing code
-} finally {
-  logs.forEach(core.info)
-}
-```
+I think that would improve clarity, yes - also for the other conditions, too.

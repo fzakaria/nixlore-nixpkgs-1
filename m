@@ -1,42 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] crowdsec: 1.6.8 -> 1.6.9
-Date: Tue, 17 Jun 2025 14:32:47 +0000
-Message-ID: <417557.patch.c426bfa9a8fc@nixpkgs.nixlore.dev>
-In-Reply-To: <417557@nixpkgs.nixlore.dev>
-References: <417557@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] esp-generate: 0.3.1 -> 0.4.0
+Date: Tue, 17 Jun 2025 14:33:36 +0000
+Message-ID: <417558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417557/commits/c426bfa9a8fcdc2ed771a8e2c50f45d7dd7729ce
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417558
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cr/crowdsec/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #417211.
 
-diff --git a/pkgs/by-name/cr/crowdsec/package.nix b/pkgs/by-name/cr/crowdsec/package.nix
-index dac2621c3506..4d0ec7135a5c 100644
---- a/pkgs/by-name/cr/crowdsec/package.nix
-+++ b/pkgs/by-name/cr/crowdsec/package.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule rec {
-   pname = "crowdsec";
--  version = "1.6.8";
-+  version = "1.6.9";
- 
-   src = fetchFromGitHub {
-     owner = "crowdsecurity";
-     repo = "crowdsec";
-     tag = "v${version}";
--    hash = "sha256-/NTlj0kYCOMxShfoKdmouJTiookDjccUj5HFHLPn5HI=";
-+    hash = "sha256-Gu4Ds9o4CsimMoKqJV2weAQYH34Z7GN3rPbhbtoVuHU=";
-   };
- 
--  vendorHash = "sha256-7587ezh/9C69UzzQGq3DVGBzNEvTzho/zhRlG6g6tkk=";
-+  vendorHash = "sha256-xUzYHVhqyMUQQH5ICkwgaDiFi/L4exROjvJNWS2j9ZU=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/417558
+base-commit: 9e9b52b60c51dc04e2c99418a2b6865d49127395

@@ -1,43 +1,88 @@
-From: "Jonathan Bowman" <git@bowmanjd.com>
+From: "LeaderbotX400" <LeaderbotX400@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] goose-cli: 1.0.27 -> 1.0.28
-Date: Tue, 17 Jun 2025 22:34:35 +0000
-Message-ID: <417669.patch.d21dd09d6b92@nixpkgs.nixlore.dev>
-In-Reply-To: <417669@nixpkgs.nixlore.dev>
-References: <417669@nixpkgs.nixlore.dev>
+Subject: dotnet 9: Miss-match between `dotnetCorePackages.dotnet_9.sdk` and `dotnet-sdk_9`
+Date: Tue, 17 Jun 2025 22:39:16 +0000
+Message-ID: <417670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417669/commits/d21dd09d6b920aa77411461f321c091fc4875f54
-X-GitHub-Login: bowmanjd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/417670
+X-GitHub-Login: LeaderbotX400
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/goose-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/go/goose-cli/package.nix b/pkgs/by-name/go/goose-cli/package.nix
-index 07313b8da664..098363f50f5e 100644
---- a/pkgs/by-name/go/goose-cli/package.nix
-+++ b/pkgs/by-name/go/goose-cli/package.nix
-@@ -27,17 +27,17 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "goose-cli";
--  version = "1.0.27";
-+  version = "1.0.28";
- 
-   src = fetchFromGitHub {
-     owner = "block";
-     repo = "goose";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-+HNAOw/BJVNHiDHeEBKoAAs66IXCdYhm1VzVFIzk4m8=";
-+    hash = "sha256-ExFVgG05jlcz3nP6n94324sgXbIHpj8L30oNuqKyfto=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-v+UQFbFpkwX+7oNFvKf2v2u3OSkPdgOWntXLW6XJibE=";
-+  cargoHash = "sha256-sW4rWLElTPVzD+KCOrikEFcoIRGujMz+wHOWlYBpi0o=";
- 
-   nativeBuildInputs = [
-     pkg-config
+- Unstable (25.11)
+
+### Describe the bug
+
+When installing dotnet 9 via `dotnetCorePackages.dotnet_9.sdk`  you get version `9.0.106` with commit `3d441471e6`
+
+While `dotnet-sdk_9`, which appears to build from the same source, is version `9.0.204` commit `23062858b9`
+
+### Steps to reproduce
+
+```bash
+nix run nixpkgs#dotnetCorePackages.dotnet_9.sdk -- --info
+```
+
+```bash
+nix run nixpkgs#dotnet-sdk_9 -- --info
+```
+
+### Expected behaviour
+
+Versions should match
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+Using a flake with the unstable branch.
+
+I can't use `dotnet-sdk_9` due to #226107
+
+Same with any `dotnetCorePackages.sdk_*` as they run into the same issue that `dotnetCorePackages.dotnet_9.sdk` fixes
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.33, NixOS, 25.11 (Xantusia), 25.11.20250613.ee930f9`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Determinate Nix 3.6.5) 2.29.0`
+ - channels(root): `"nixos-24.11"`
+ - nixpkgs: `/nix/store/xnr2xjs0clkhlhqfc3vqcmhnnwdk3c5p-source`
+
+### Notify maintainers
+
+@corngood 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/417670

@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] harbor-cli: 0.0.6 -> 0.0.7
-Date: Tue, 17 Jun 2025 14:17:12 +0000
-Message-ID: <417545.c2980565795@nixpkgs.nixlore.dev>
-In-Reply-To: <417545@nixpkgs.nixlore.dev>
-References: <417545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ipset: add meta.mainProgram
+Date: Tue, 17 Jun 2025 14:19:57 +0000
+Message-ID: <417492.merged.1750169997@nixpkgs.nixlore.dev>
+In-Reply-To: <417492@nixpkgs.nixlore.dev>
+References: <417492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417545#issuecomment-2980565795
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417492
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Merged into master as 903af7b00391f847193ff79bbce143b0fd4ccbd6.

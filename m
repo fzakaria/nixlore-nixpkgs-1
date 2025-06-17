@@ -1,35 +1,50 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] workflow/labels: fix approved-by-maintainer label
-Date: Tue, 17 Jun 2025 07:43:50 +0000
-Message-ID: <417463@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] workflows/labels: improve logging
+Date: Tue, 17 Jun 2025 07:43:51 +0000
+Message-ID: <417463.patch.022bbfd66331@nixpkgs.nixlore.dev>
+In-Reply-To: <417463@nixpkgs.nixlore.dev>
+References: <417463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417463
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417463/commits/022bbfd6633166d168512fbc3f53e9e6b8c1680b
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `12.approved-by: package-maintainer` label was broken and always removed. Random example: #417222.
-
-This happened because of a type-mismatch, comparing integers from the API with strings from the JSON file.
-
-Also fixes an edge-case for old PRs, where the "comparison" artifact still had a different name. The new error logging came in **really** handy here. Still, improve logging a bit more as well.
-
-Also added two commits to disable the scheduled runs in forks and increase the frequency to every 10 minutes.
-
-## Things done
-
-- [x] Tested my manually via `node`, but not in my fork.
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+Printing the URL to the PR in the logs allows clicking on it directly in
+the GitHub runner logs for easy reference.
 ---
+ .github/workflows/labels.yml | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/417463
-base-commit: 02cad84bb5e9d526479dfc24ad1c602240ad9960
+diff --git a/.github/workflows/labels.yml b/.github/workflows/labels.yml
+index 5d69dfe4e071..1eabb41ab558 100644
+--- a/.github/workflows/labels.yml
++++ b/.github/workflows/labels.yml
+@@ -105,6 +105,7 @@ jobs:
+ 
+                   log('Last updated at', pull_request.updated_at)
+                   if (new Date(pull_request.updated_at) < cutoff) return done()
++                  log('URL', pull_request.html_url)
+ 
+                   const run_id = (await github.rest.actions.listWorkflowRuns({
+                     ...context.repo,
+@@ -118,7 +119,7 @@ jobs:
+ 
+                   // Newer PRs might not have run Eval to completion, yet. We can skip them, because this
+                   // job will be run as part of that Eval run anyway.
+-                  log('Last eval run', run_id)
++                  log('Last eval run', run_id ?? '<pending>')
+                   if (!run_id) return;
+ 
+                   const artifact = (await github.rest.actions.listWorkflowRunArtifacts({
+@@ -129,7 +130,7 @@ jobs:
+ 
+                   // Instead of checking the boolean artifact.expired, we will give us a minute to
+                   // actually download the artifact in the next step and avoid that race condition.
+-                  log('Artifact expires at', artifact.expires_at)
++                  log('Artifact expires at', artifact?.expires_at ?? '<not found>')
+                   if (new Date(artifact.expires_at) < new Date(new Date().getTime() + 60 * 1000)) return;
+ 
+                   await artifactClient.downloadArtifact(artifact.id, {

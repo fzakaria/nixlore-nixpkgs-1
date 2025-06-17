@@ -1,15 +1,28 @@
 From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.optuna-dashboard: init at 0.18.0
-Date: Tue, 17 Jun 2025 10:00:41 +0000
-Message-ID: <417487.r2934998777@nixpkgs.nixlore.dev>
-In-Reply-To: <417487@nixpkgs.nixlore.dev>
-References: <417487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-slurm-exporter: init at 0.20
+Date: Tue, 17 Jun 2025 10:02:05 +0000
+Message-ID: <417482.rc2151864476@nixpkgs.nixlore.dev>
+In-Reply-To: <417482.patch.1b621248486f@nixpkgs.nixlore.dev>
+References: <417482@nixpkgs.nixlore.dev> <417482.patch.1b621248486f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417487#pullrequestreview-2934998777
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417482#discussion_r2151864476
 X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/pr/prometheus-slurm-exporter/package.nix b/pkgs/by-name/pr/prometheus-slurm-exporter/package.nix
+> @@ -0,0 +1,31 @@
+> +{
+> +  lib,
+> +  buildGoModule,
+> +  fetchFromGitHub,
+> +}:
+> +
+> +buildGoModule rec {
+
+```suggestion
+buildGoModule (finalAttrs: {
+```
+Go builder now supports lambdas, prefer them over rec attrs

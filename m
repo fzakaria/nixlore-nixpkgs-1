@@ -1,27 +1,26 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "momeemt" <momeemt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] workflows/labels: add bottleneck for throttling
-Date: Tue, 17 Jun 2025 13:24:20 +0000
-Message-ID: <417512.rc2152271709@nixpkgs.nixlore.dev>
-In-Reply-To: <417512.rc2152249375@nixpkgs.nixlore.dev>
-References: <417512@nixpkgs.nixlore.dev> <417512.rc2152249375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snipe-it: 8.1.15 -> 8.1.16
+Date: Tue, 17 Jun 2025 13:25:19 +0000
+Message-ID: <417253.c2980381651@nixpkgs.nixlore.dev>
+In-Reply-To: <417253@nixpkgs.nixlore.dev>
+References: <417253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417512#discussion_r2152271709
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417253#issuecomment-2980381651
+X-GitHub-Login: momeemt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/labels.yml b/.github/workflows/labels.yml
-> @@ -101,10 +134,14 @@ jobs:
-> [...]
-> +                  const log = (k,v,skip) => {
-> +                    core.info(`PR #${pull_request.number} - ${k}: ${v}` + skip ? ' (skipped)' : '')
-> +                    return skip
-> +                  }
-> 
-> -                  log('Last updated at', pull_request.updated_at)
-> -                  if (new Date(pull_request.updated_at) < cutoff) return done()
-> +                  if (log('Last updated at', pull_request.updated_at, new Date(pull_request.updated_at) < cutoff))
+## `nixpkgs-review` result
 
-If this is appropriate, it doesn't have to be done as part of this PR. There's value in keeping each individual focused and minimal where possible :grin:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 417253`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- snipe-it

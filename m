@@ -1,42 +1,48 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/9] vimPlugins.nvim-treesitter: allow ipkg failure in check
-Date: Tue, 17 Jun 2025 13:54:27 +0000
-Message-ID: <417546.patch.3c863c31953b@nixpkgs.nixlore.dev>
+Subject: [PATCH 9/9] vimPlugins.nvim-treesitter: check-queries use writableTmpDirAsHomeHook
+Date: Tue, 17 Jun 2025 13:54:28 +0000
+Message-ID: <417546.patch.510ac1d05176@nixpkgs.nixlore.dev>
 In-Reply-To: <417546@nixpkgs.nixlore.dev>
 References: <417546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417546/commits/3c863c31953bd558151f93c00d6c4c32f040833e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417546/commits/510ac1d051764cdc4d42789961c953976a8ea0e2
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-removed in b057317d
-
 Signed-off-by: Austin Horstman <khaneliman12@gmail.com>
 ---
- .../editors/vim/plugins/nvim-treesitter/overrides.nix       | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../editors/vim/plugins/nvim-treesitter/overrides.nix      | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/editors/vim/plugins/nvim-treesitter/overrides.nix b/pkgs/applications/editors/vim/plugins/nvim-treesitter/overrides.nix
-index 515107aa923e..4f929a099113 100644
+index 4f929a099113..e7ff898d8257 100644
 --- a/pkgs/applications/editors/vim/plugins/nvim-treesitter/overrides.nix
 +++ b/pkgs/applications/editors/vim/plugins/nvim-treesitter/overrides.nix
-@@ -95,13 +95,13 @@ in
+@@ -7,6 +7,7 @@
+   runCommand,
+   vimPlugins,
+   tree-sitter-grammars,
++  writableTmpDirAsHomeHook,
+ }:
+ 
+ self: super:
+@@ -88,12 +89,14 @@ in
+         in
+         runCommand "nvim-treesitter-check-queries"
+           {
+-            nativeBuildInputs = [ nvimWithAllGrammars ];
++            nativeBuildInputs = [
++              nvimWithAllGrammars
++              writableTmpDirAsHomeHook
++            ];
+             CI = true;
+           }
+           ''
              touch $out
-             export HOME=$(mktemp -d)
+-            export HOME=$(mktemp -d)
              ln -s ${withAllGrammars}/CONTRIBUTING.md .
--            export ALLOWED_INSTALLATION_FAILURES=norg
-+            export ALLOWED_INSTALLATION_FAILURES=ipkg,norg
- 
-             nvim --headless "+luafile ${withAllGrammars}/scripts/check-queries.lua" | tee log
- 
-             if grep -q Warning log; then
--              echo "Error: warnings were emitted by the check"
--              exit 1
-+              echo "WARNING: warnings were emitted by the check"
-+              echo "Check if they were expected warnings!"
-             fi
-           '';
+             export ALLOWED_INSTALLATION_FAILURES=ipkg,norg
  

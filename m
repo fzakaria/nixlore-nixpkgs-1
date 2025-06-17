@@ -1,17 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs_20: fix fetchpatch2 usage
-Date: Tue, 17 Jun 2025 06:46:34 +0000
-Message-ID: <417447.r2934342338@nixpkgs.nixlore.dev>
-In-Reply-To: <417447@nixpkgs.nixlore.dev>
-References: <417447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lua51Packages.rocks-dev-nvim: run tests
+Date: Tue, 17 Jun 2025 06:48:31 +0000
+Message-ID: <417200.r2934347609@nixpkgs.nixlore.dev>
+In-Reply-To: <417200@nixpkgs.nixlore.dev>
+References: <417200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417447#pullrequestreview-2934342338
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417200#pullrequestreview-2934347609
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Reviewed-by: mrcjkb <mrcjkb@users.noreply.github.com>

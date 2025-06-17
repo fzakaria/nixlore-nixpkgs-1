@@ -1,116 +1,16 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "chrjabs" <chrjabs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.python-sat: 0.1.7.dev1 -> 0.1.8.dev17
-Date: Tue, 17 Jun 2025 03:10:28 +0000
-Message-ID: <408996.c2978781091@nixpkgs.nixlore.dev>
+Date: Tue, 17 Jun 2025 13:22:53 +0000
+Message-ID: <408996.c2980373420@nixpkgs.nixlore.dev>
 In-Reply-To: <408996@nixpkgs.nixlore.dev>
 References: <408996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408996#issuecomment-2978781091
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408996#issuecomment-2980373420
+X-GitHub-Login: chrjabs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 408996`
-Commit: `a0b96e3e69b75451a90b4af99a1b2074bedee625`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- portmod
-- portmod.dist
-- python312Packages.python-sat
-- python312Packages.python-sat.dist
-- python313Packages.python-sat
-- python313Packages.python-sat.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- portmod
-- portmod.dist
-- python312Packages.python-sat
-- python312Packages.python-sat.dist
-- python313Packages.python-sat
-- python313Packages.python-sat.dist
-
----
-### `x86_64-darwin`
-
-  :x: 4 packages failed to build:
-
-- python312Packages.python-sat
-- python312Packages.python-sat.dist
-- python313Packages.python-sat
-- python313Packages.python-sat.dist
-
----
-### `aarch64-darwin`
-
-  :x: 4 packages failed to build:
-
-- python312Packages.python-sat
-- python312Packages.python-sat.dist
-- python313Packages.python-sat
-- python313Packages.python-sat.dist
-
----
-
-Error logs: `x86_64-darwin`
-
-python312Packages.python-sat
-<pre>ld: warning: directory not found for option '-L/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-xz-5.8.1/lib'
-ld: warning: directory not found for option '-L/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-zlib-1.3.1/lib'
-ld: warning: directory not found for option '-L/nix/store/aksbfjni9x81vs0g4c1nyzbkmk89anhx-tzdata-2025b/lib'
-ld: warning: directory not found for option '-L/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-gdbm-1.25-lib/lib'
-ld: warning: directory not found for option '-L/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-readline-8.2p13/lib'
-ld: warning: directory not found for option '-L/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-bzip2-1.0.8/lib'
-ld: warning: directory not found for option '-L/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-expat-2.7.1/lib'
-ld: warning: directory not found for option '-L/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-libffi-39/lib'
-ld: warning: directory not found for option '-L/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-mpdecimal-4.0.0/lib'
-ld: warning: directory not found for option '-L/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-ncurses-6.5/lib'
-ld: warning: directory not found for option '-L/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-openssl-3.4.1/lib'
-ld: warning: directory not found for option '-L/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-sqlite-3.48.0/lib'
-ld: warning: directory not found for option '-L/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-xz-5.8.1/lib'
-ld: warning: directory not found for option '-L/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-zlib-1.3.1/lib'
-ld: warning: directory not found for option '-L/nix/store/aksbfjni9x81vs0g4c1nyzbkmk89anhx-tzdata-2025b/lib'
-ld: warning: directory not found for option '-L/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-gdbm-1.25-lib/lib'
-ld: warning: directory not found for option '-L/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-readline-8.2p13/lib'
-ld: library not found for -lglucose421
-clang++: error: linker command failed with exit code 1 (use -v to see invocation)
-error: command '/nix/store/cm1kj0v0xpsql7fww3hv7f3z930k2fnw-clang-wrapper-19.1.7/bin/clang++' failed with exit code 1</pre>
-
----
-
-Error logs: `aarch64-darwin`
-
-python312Packages.python-sat
-<pre>ld: warning: directory not found for option '-L/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-xz-5.8.1/lib'
-ld: warning: directory not found for option '-L/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-zlib-1.3.1/lib'
-ld: warning: directory not found for option '-L/nix/store/f545i7prifny24kk1zfjf3z3bg7p05zg-tzdata-2025b/lib'
-ld: warning: directory not found for option '-L/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-gdbm-1.25-lib/lib'
-ld: warning: directory not found for option '-L/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-readline-8.2p13/lib'
-ld: warning: directory not found for option '-L/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-bzip2-1.0.8/lib'
-ld: warning: directory not found for option '-L/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-expat-2.7.1/lib'
-ld: warning: directory not found for option '-L/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-libffi-39/lib'
-ld: warning: directory not found for option '-L/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-mpdecimal-4.0.0/lib'
-ld: warning: directory not found for option '-L/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-ncurses-6.5/lib'
-ld: warning: directory not found for option '-L/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-openssl-3.4.1/lib'
-ld: warning: directory not found for option '-L/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-sqlite-3.48.0/lib'
-ld: warning: directory not found for option '-L/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-xz-5.8.1/lib'
-ld: warning: directory not found for option '-L/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-zlib-1.3.1/lib'
-ld: warning: directory not found for option '-L/nix/store/f545i7prifny24kk1zfjf3z3bg7p05zg-tzdata-2025b/lib'
-ld: warning: directory not found for option '-L/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-gdbm-1.25-lib/lib'
-ld: warning: directory not found for option '-L/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-readline-8.2p13/lib'
-ld: library not found for -lglucose421
-clang++: error: linker command failed with exit code 1 (use -v to see invocation)
-error: command '/nix/store/cvhbqa01i5yy7xmmpqp1hbnvq7kpvgsx-clang-wrapper-19.1.7/bin/clang++' failed with exit code 1</pre>
+Since I don't have access to a darwin machine, I can't replicate or fix this. However, looking at hydra builds, it looks like non-linux builds have already been broken before this PR ([`x86_64-darwin`](https://hydra.nixos.org/job/nixos/trunk-combined/nixpkgs.python313Packages.python-sat.x86_64-darwin), [`aarch64-darwin`](https://hydra.nixos.org/job/nixos/trunk-combined/nixpkgs.python313Packages.python-sat.aarch64-darwin), and even [`i686-linux`](https://hydra.nixos.org/job/nixos/trunk-combined/nixpkgs.python313Packages.python-sat.i686-linux)).
+I'll mark these targets as known bad, for lack of a better solution for now.

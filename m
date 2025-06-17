@@ -1,17 +1,17 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] faircamp: 1.4.0 -> 1.4.2
-Date: Tue, 17 Jun 2025 06:53:43 +0000
-Message-ID: <417394.r2934361337@nixpkgs.nixlore.dev>
-In-Reply-To: <417394@nixpkgs.nixlore.dev>
-References: <417394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] treewide: remove bluescreen303 as maintainer
+Date: Tue, 17 Jun 2025 06:54:42 +0000
+Message-ID: <417412.r2934364001@nixpkgs.nixlore.dev>
+In-Reply-To: <417412@nixpkgs.nixlore.dev>
+References: <417412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417394#pullrequestreview-2934361337
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417412#pullrequestreview-2934364001
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: fgaz <fgaz@users.noreply.github.com>
+Reviewed-by: drupol <drupol@users.noreply.github.com>

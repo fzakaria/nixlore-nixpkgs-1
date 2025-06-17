@@ -1,155 +1,201 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/35] treewide: use pytest-cov-stub
-Date: Tue, 17 Jun 2025 04:22:58 +0000
-Message-ID: <417430@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/35] treewide: don't propagate pytest-cov-stubs in optional-dependencies
+Date: Tue, 17 Jun 2025 04:22:59 +0000
+Message-ID: <417430.patch.74ad9649fce5@nixpkgs.nixlore.dev>
+In-Reply-To: <417430@nixpkgs.nixlore.dev>
+References: <417430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417430
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417430/commits/74ad9649fce5b01a7363d4a286486013a143fd27
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not scripted
-
 ---
+ pkgs/development/python-modules/haystack-ai/default.nix       | 4 ++--
+ pkgs/development/python-modules/pyscaffold/default.nix        | 4 ++--
+ .../python-modules/pyscaffoldext-cookiecutter/default.nix     | 4 ++--
+ .../python-modules/pyscaffoldext-custom-extension/default.nix | 4 ++--
+ .../python-modules/pyscaffoldext-django/default.nix           | 4 ++--
+ .../python-modules/pyscaffoldext-dsproject/default.nix        | 4 ++--
+ .../python-modules/pyscaffoldext-markdown/default.nix         | 4 ++--
+ .../python-modules/pyscaffoldext-travis/default.nix           | 4 ++--
+ 8 files changed, 16 insertions(+), 16 deletions(-)
 
-- **treewide: don't propagate pytest-cov-stubs in optional-dependencies**
-- **python3Packages.plaster: add meta**
-- **gitfs: mark broken**
-- **vim-vint: run tests**
-
----
-
-- **beetsPackages.beets-minimal: use pytest-cov-stub**
-- **bepasty: use pytest-cov-stub**
-- **buku: use pytest-cov-stub**
-- **canaille: use pytest-cov-stub**
-- **cloudsmith-cli: use pytest-cov-stub**
-- **deluge-2_x: use pytest-cov-stub**
-- **isso: use pytest-cov-stub**
-- **logitech-udev-rules: use pytest-cov-stub**
-- **memray: use pytest-cov-stub**
-- **patroni: use pytest-cov-stub**
-- **python3Packages.colcon-mixin: use pytest-cov-stub**
-- **python3Packages.colcon-ros-domain-id-coordinator: use pytest-cov-stub**
-- **python3Packages.deltalake: use pytest-cov-stub**
-- **python3Packages.dramatiq-abort: use pytest-cov-stub**
-- **python3Packages.langchain-perplexity: use pytest-cov-stub**
-- **python3Packages.nonbloat-db: use pytest-cov-stub**
-- **python3Packages.pdfplumber: use pytest-cov-stub**
-- **python3Packages.polars: use pytest-cov-stub**
-- **python3Packages.sklearn-compat: use pytest-cov-stub**
-- **rexi: use pytest-cov-stub**
-- **vulnix: use pytest-cov-stub**
-- **zulip-term: use pytest-cov-stub**
-- **python3Packages.sanic-ext: use pytest-cov-stub**
-
----
-
-- **unblob: add note about how pytest-cov-stub cannot be used**
-- **python3Packages.pygerber: remove pytest-cov**
-
----
-
-- **fastcov: use pytestCheckHook**
-- **git-pw: use pytestCheckHook**
-- **python3Packages.iocapture: use pytestCheckHook**
-- **python3Packages.plaster: use pytestCheckHook**
-- **python3Packages.property-manager: use pytestCheckHook**
-- **python3Packages.reikna: use pytestCheckHook**
-
----
-
-I built the following packages:
-
-beets
-beetsPackages.beets
-beetsPackages.beets-minimal
-beetsPackages.beets-stable
-beetsPackages.beets-unstable
-beets-unstable
-bepasty
-buku
-bump-my-version
-canaille
-cloudsmith-cli
-deluge
-deluge-2_x
-deluged
-deluge-gtk
-fastcov
-galario
-git-pw
-isso
-logitech-udev-rules
-memray
-patroni
-python312Packages.bump-my-version
-python312Packages.colcon-mixin
-python312Packages.colcon-ros-domain-id-coordinator
-python312Packages.deltalake
-python312Packages.dramatiq-abort
-python312Packages.iocapture
-python312Packages.langchain-perplexity
-python312Packages.nonbloat-db
-python312Packages.plaster
-python312Packages.polars
-python312Packages.property-manager
-python312Packages.pygerber
-python312Packages.reikna
-python312Packages.sklearn-compat
-python313Packages.bump-my-version
-python313Packages.colcon-mixin
-python313Packages.colcon-ros-domain-id-coordinator
-python313Packages.deltalake
-python313Packages.dramatiq-abort
-python313Packages.iocapture
-python313Packages.langchain-perplexity
-python313Packages.nonbloat-db
-python313Packages.plaster
-python313Packages.polars
-python313Packages.property-manager
-python313Packages.pygerber
-python313Packages.reikna
-python313Packages.sklearn-compat
-rexi
-solaar
-unblob
-vulnix
-zulip-term
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
----
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/417430
-base-commit: 9e83b64f727c88a7711a2c463a7b16eedb69a84c
+diff --git a/pkgs/development/python-modules/haystack-ai/default.nix b/pkgs/development/python-modules/haystack-ai/default.nix
+index 2c367cc70cb1..dec9d6684d27 100644
+--- a/pkgs/development/python-modules/haystack-ai/default.nix
++++ b/pkgs/development/python-modules/haystack-ai/default.nix
+@@ -42,7 +42,7 @@
+   pylint,
+   pytest,
+   pytest-asyncio,
+-  pytest-cov-stub,
++  pytest-cov,
+   # , pytest-custom-exit-code
+   python-multipart,
+   reno,
+@@ -167,7 +167,7 @@ buildPythonPackage rec {
+       pylint
+       pytest
+       pytest-asyncio
+-      pytest-cov-stub
++      pytest-cov
+       # pytest-custom-exit-code
+       python-multipart
+       reno
+diff --git a/pkgs/development/python-modules/pyscaffold/default.nix b/pkgs/development/python-modules/pyscaffold/default.nix
+index 5a0b13086071..127ca5bb96c2 100644
+--- a/pkgs/development/python-modules/pyscaffold/default.nix
++++ b/pkgs/development/python-modules/pyscaffold/default.nix
+@@ -23,7 +23,7 @@
+   certifi,
+   flake8,
+   pytest,
+-  pytest-cov-stub,
++  pytest-cov,
+   pytest-randomly,
+   pytest-xdist,
+   sphinx,
+@@ -80,7 +80,7 @@ buildPythonPackage rec {
+       flake8
+       pre-commit
+       pytest
+-      pytest-cov-stub
++      pytest-cov
+       pytest-randomly
+       pytest-xdist
+       setuptools
+diff --git a/pkgs/development/python-modules/pyscaffoldext-cookiecutter/default.nix b/pkgs/development/python-modules/pyscaffoldext-cookiecutter/default.nix
+index d5ba7c9b6d82..a34bf93334e9 100644
+--- a/pkgs/development/python-modules/pyscaffoldext-cookiecutter/default.nix
++++ b/pkgs/development/python-modules/pyscaffoldext-cookiecutter/default.nix
+@@ -11,7 +11,7 @@
+   configupdater,
+   pre-commit,
+   pytest,
+-  pytest-cov-stub,
++  pytest-cov,
+   pytest-xdist,
+   tox,
+   virtualenv,
+@@ -44,7 +44,7 @@ buildPythonPackage rec {
+       configupdater
+       pre-commit
+       pytest
+-      pytest-cov-stub
++      pytest-cov
+       pytest-xdist
+       setuptools-scm
+       tox
+diff --git a/pkgs/development/python-modules/pyscaffoldext-custom-extension/default.nix b/pkgs/development/python-modules/pyscaffoldext-custom-extension/default.nix
+index 0ee14743b5e9..ee4bc3aa728b 100644
+--- a/pkgs/development/python-modules/pyscaffoldext-custom-extension/default.nix
++++ b/pkgs/development/python-modules/pyscaffoldext-custom-extension/default.nix
+@@ -11,7 +11,7 @@
+   pyscaffold,
+   pre-commit,
+   pytest,
+-  pytest-cov-stub,
++  pytest-cov,
+   pytest-xdist,
+   tox,
+   virtualenv,
+@@ -45,7 +45,7 @@ buildPythonPackage rec {
+       configupdater
+       pre-commit
+       pytest
+-      pytest-cov-stub
++      pytest-cov
+       pytest-xdist
+       setuptools-scm
+       tox
+diff --git a/pkgs/development/python-modules/pyscaffoldext-django/default.nix b/pkgs/development/python-modules/pyscaffoldext-django/default.nix
+index 6270dbc2d1d5..e0e9ca4cf69f 100644
+--- a/pkgs/development/python-modules/pyscaffoldext-django/default.nix
++++ b/pkgs/development/python-modules/pyscaffoldext-django/default.nix
+@@ -10,7 +10,7 @@
+   configupdater,
+   pre-commit,
+   pytest,
+-  pytest-cov-stub,
++  pytest-cov,
+   pytest-xdist,
+   tox,
+   virtualenv,
+@@ -42,7 +42,7 @@ buildPythonPackage rec {
+       configupdater
+       pre-commit
+       pytest
+-      pytest-cov-stub
++      pytest-cov
+       pytest-xdist
+       setuptools-scm
+       tox
+diff --git a/pkgs/development/python-modules/pyscaffoldext-dsproject/default.nix b/pkgs/development/python-modules/pyscaffoldext-dsproject/default.nix
+index cc70d4098ab8..9763ba8ace95 100644
+--- a/pkgs/development/python-modules/pyscaffoldext-dsproject/default.nix
++++ b/pkgs/development/python-modules/pyscaffoldext-dsproject/default.nix
+@@ -11,7 +11,7 @@
+   configupdater,
+   pre-commit,
+   pytest,
+-  pytest-cov-stub,
++  pytest-cov,
+   pytest-xdist,
+   tox,
+   virtualenv,
+@@ -44,7 +44,7 @@ buildPythonPackage rec {
+       configupdater
+       pre-commit
+       pytest
+-      pytest-cov-stub
++      pytest-cov
+       pytest-xdist
+       setuptools-scm
+       tox
+diff --git a/pkgs/development/python-modules/pyscaffoldext-markdown/default.nix b/pkgs/development/python-modules/pyscaffoldext-markdown/default.nix
+index d84320a77a95..4d6157ed4d99 100644
+--- a/pkgs/development/python-modules/pyscaffoldext-markdown/default.nix
++++ b/pkgs/development/python-modules/pyscaffoldext-markdown/default.nix
+@@ -11,7 +11,7 @@
+   configupdater,
+   pre-commit,
+   pytest,
+-  pytest-cov-stub,
++  pytest-cov,
+   pytest-xdist,
+   tox,
+   twine,
+@@ -46,7 +46,7 @@ buildPythonPackage rec {
+       configupdater
+       pre-commit
+       pytest
+-      pytest-cov-stub
++      pytest-cov
+       pytest-xdist
+       setuptools-scm
+       tox
+diff --git a/pkgs/development/python-modules/pyscaffoldext-travis/default.nix b/pkgs/development/python-modules/pyscaffoldext-travis/default.nix
+index 4eeaafd14c22..6c08f6c23adc 100644
+--- a/pkgs/development/python-modules/pyscaffoldext-travis/default.nix
++++ b/pkgs/development/python-modules/pyscaffoldext-travis/default.nix
+@@ -10,7 +10,7 @@
+   configupdater,
+   pre-commit,
+   pytest,
+-  pytest-cov-stub,
++  pytest-cov,
+   pytest-xdist,
+   tox,
+   virtualenv,
+@@ -42,7 +42,7 @@ buildPythonPackage rec {
+       configupdater
+       pre-commit
+       pytest
+-      pytest-cov-stub
++      pytest-cov
+       pytest-xdist
+       setuptools-scm
+       tox

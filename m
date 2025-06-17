@@ -1,22 +1,17 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "Vladimir-csp" <Vladimir-csp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] garage_2: init at 2.0.0, move tests to runTest
-Date: Tue, 17 Jun 2025 15:13:52 +0000
-Message-ID: <417549.c2980778423@nixpkgs.nixlore.dev>
-In-Reply-To: <417549@nixpkgs.nixlore.dev>
-References: <417549@nixpkgs.nixlore.dev>
+Subject: Re: nixos/uwsm: arguments cannot be passed to compositor binaries
+Date: Tue, 17 Jun 2025 15:15:24 +0000
+Message-ID: <417468.c2980783277@nixpkgs.nixlore.dev>
+In-Reply-To: <417468@nixpkgs.nixlore.dev>
+References: <417468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417549#issuecomment-2980778423
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/417468#issuecomment-2980783277
+X-GitHub-Login: Vladimir-csp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ups, i see i'm a bit too late. :sweat_smile:
+`--` is not present on the resulting command line, so uwsm behaves as written.
 
-My proposal woud've been to mark the 0.x revisions as EoL now:
-
-https://github.com/herbetom/nixpkgs/commit/4eaecae8e0747cb3f401dc845eb4a7d41c199abb
-
-And v2 requires a few changes to make the garge test work:
-https://github.com/herbetom/nixpkgs/commit/b3ced65efc65527495d6ec3e014724fbd7f0bf17
+BTW, `-S` is no longer needed, it is the default behavior now.

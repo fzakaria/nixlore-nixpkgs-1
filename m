@@ -1,46 +1,55 @@
-From: "AidanWelch" <AidanWelch@users.noreply.github.com>
+From: "Aidan Welch" <aidan@freedwave.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.vim-moonfly-colors: init at 2025-05-28
-Date: Tue, 17 Jun 2025 01:29:57 +0000
-Message-ID: <417405@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.vim-moonfly-colors: init at 2025-05-28
+Date: Tue, 17 Jun 2025 01:29:58 +0000
+Message-ID: <417405.patch.009a9b25fa4d@nixpkgs.nixlore.dev>
+In-Reply-To: <417405@nixpkgs.nixlore.dev>
+References: <417405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417405
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417405/commits/009a9b25fa4d55a41e7d1f81d11191517602a7b4
 X-GitHub-Login: AidanWelch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add [vim-moonfly-colors](https://github.com/bluz71/vim-moonfly-colors) a feature-full dark charcoal theme for modern Neovim and classic Vim.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/applications/editors/vim/plugins/generated.nix | 13 +++++++++++++
+ .../editors/vim/plugins/vim-plugin-names            |  1 +
+ 2 files changed, 14 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/417405
-base-commit: c539ae8d21e49776966d714f82fba33b1fca78bc
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index b51ff99c10b0..4130d533d7eb 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -18827,6 +18827,19 @@ final: prev: {
+     meta.hydraPlatforms = [ ];
+   };
+ 
++  vim-moonfly-colors = buildVimPlugin {
++    pname = "vim-moonfly-colors";
++    version = "2025-05-28";
++    src = fetchFromGitHub {
++      owner = "bluz71";
++      repo = "vim-moonfly-colors";
++      rev = "ff822100c5d268e0db79e8e725cbd3ade3470de3";
++      sha256 = "14ffclg7yjkyw05bdqwc7rmzf195vjswfpmcfi7sd85rr4d3midz";
++    };
++    meta.homepage = "https://github.com/bluz71/vim-moonfly-colors/";
++    meta.hydraPlatforms = [ ];
++  };
++
+   vim-move = buildVimPlugin {
+     pname = "vim-move";
+     version = "2023-10-08";
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 860ce0bc9942..b6d004ea7b52 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -1445,6 +1445,7 @@ https://github.com/delroth/vim-molokai-delroth/,HEAD,
+ https://github.com/crusoexia/vim-monokai/,,
+ https://github.com/phanviet/vim-monokai-pro/,,
+ https://github.com/patstockwell/vim-monokai-tasty/,HEAD,
++https://github.com/bluz71/vim-moonfly-colors/,HEAD,
+ https://github.com/matze/vim-move/,,
+ https://github.com/lifepillar/vim-mucomplete/,,
+ https://github.com/terryma/vim-multiple-cursors/,,

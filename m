@@ -1,22 +1,22 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] workflow/labels: fix approved-by-maintainer label
-Date: Tue, 17 Jun 2025 08:35:54 +0000
-Message-ID: <417463.rc2151673055@nixpkgs.nixlore.dev>
-In-Reply-To: <417463.rc2151644080@nixpkgs.nixlore.dev>
-References: <417463@nixpkgs.nixlore.dev> <417463.rc2151644080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/postgresql: avoid errors with locale
+Date: Tue, 17 Jun 2025 08:36:13 +0000
+Message-ID: <417474.rc2151673777@nixpkgs.nixlore.dev>
+In-Reply-To: <417474.patch.08d754feaeab@nixpkgs.nixlore.dev>
+References: <417474@nixpkgs.nixlore.dev> <417474.patch.08d754feaeab@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417463#discussion_r2151673055
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417474#discussion_r2151673777
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/labels.yml b/.github/workflows/labels.yml
-> @@ -105,6 +105,7 @@ jobs:
-> 
->                    log('Last updated at', pull_request.updated_at)
->                    if (new Date(pull_request.updated_at) < cutoff) return done()
-> +                  log('URL', pull_request.html_url)
+> diff --git a/nixos/modules/services/databases/postgresql.md b/nixos/modules/services/databases/postgresql.md
+> @@ -240,6 +240,8 @@ For an upgrade, a script like this can be used to simplify the process:
+>        export OLDDATA="${cfg.dataDir}"
+>        export OLDBIN="${cfg.finalPackage}/bin"
+>  
+> +      unset LANG LC_CTYPE LC_COLLATE LC_MESSAGES LC_MONETARY LC_NUMERIC LC_TIME LC_ADDRESS LC_IDENTIFICATION LC_MEASUREMENT LC_NAME LC_PAPER LC_TELEPHONE
 
-Unrelated: what's the thought process behind _always_ printing the "updated at" date, but only printing the URL for _matching_ PRs?
+I think something like `export LC_ALL=C.UTF-8` should work as well.

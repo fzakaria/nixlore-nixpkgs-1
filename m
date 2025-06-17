@@ -1,19 +1,21 @@
-From: "limwa" <limwa@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: deno
-Date: Tue, 17 Jun 2025 12:36:45 +0000
-Message-ID: <417331.c2980211328@nixpkgs.nixlore.dev>
-In-Reply-To: <417331@nixpkgs.nixlore.dev>
-References: <417331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] qq: 3.2.17-2025.5.21 -> 3.2.18-2025.6.16 and init darwin at 6.9.75-2025.6.16
+Date: Tue, 17 Jun 2025 12:37:20 +0000
+Message-ID: <417506.r2935483618@nixpkgs.nixlore.dev>
+In-Reply-To: <417506@nixpkgs.nixlore.dev>
+References: <417506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/417331#issuecomment-2980211328
-X-GitHub-Login: limwa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417506#pullrequestreview-2935483618
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofalvai I don't know for certain if it's the test or the test runner causing the crashes.
+Approved.
 
-From my empirical testing, I do know that skipping that test reduces the crash rate from ~50% to 0%, in Deno 2.3.5, based on 500 executions. In Deno 2.3.6, the test `ops::tests::tcp_set_keepalive` also needs to be skipped to completely eliminate SIGSEGV crashes.
+LGTM.
 
-EDIT: the coredump suggests that these tests might not be the true causes of the SIGSEGV crashes
+But I know nothing about darwin.
+
+Reviewed-by: Bot-wxt1221 <Bot-wxt1221@users.noreply.github.com>

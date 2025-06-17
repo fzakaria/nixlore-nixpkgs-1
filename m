@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pgmoneta: 0.17.1 -> 0.17.2
-Date: Tue, 17 Jun 2025 13:20:27 +0000
-Message-ID: <417535.patch.fa86f0522f8b@nixpkgs.nixlore.dev>
-In-Reply-To: <417535@nixpkgs.nixlore.dev>
-References: <417535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] workflows/labels: add bottleneck for throttling
+Date: Tue, 17 Jun 2025 13:21:24 +0000
+Message-ID: <417512.rc2152263901@nixpkgs.nixlore.dev>
+In-Reply-To: <417512.rc2152260402@nixpkgs.nixlore.dev>
+References: <417512@nixpkgs.nixlore.dev> <417512.rc2152260402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417535/commits/fa86f0522f8b0beb1645589dacb399303cde4918
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417512#discussion_r2152263901
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pg/pgmoneta/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/.github/workflows/labels.yml b/.github/workflows/labels.yml
+> @@ -39,20 +39,53 @@ jobs:
+> [...]
+> +            // Rate-Limiting and Throttling, see for details:
+> +            //   https://github.com/octokit/octokit.js/issues/1069#throttling
+> +            //   https://docs.github.com/en/rest/using-the-rest-api/best-practices-for-using-the-rest-api
+> +            const allLimits = new Bottleneck({
+> +              // Avoid concurrent requests
+> +              maxConcurrent: 1,
+> +              // Hourly limit is at 5000, but other jobs need some, too!
+> +              // https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api
 
-diff --git a/pkgs/by-name/pg/pgmoneta/package.nix b/pkgs/by-name/pg/pgmoneta/package.nix
-index fd898ea8dd3b..31a0471e48d3 100644
---- a/pkgs/by-name/pg/pgmoneta/package.nix
-+++ b/pkgs/by-name/pg/pgmoneta/package.nix
-@@ -20,13 +20,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "pgmoneta";
--  version = "0.17.1";
-+  version = "0.17.2";
- 
-   src = fetchFromGitHub {
-     owner = "pgmoneta";
-     repo = "pgmoneta";
-     rev = version;
--    hash = "sha256-5yatgiNl9szTnZbn6nKaGKgfnm2bOG4gvXGN5SqtbJI=";
-+    hash = "sha256-d0F+gbYZ9qWRvbOXdKRQS0Rkcvsa5zzu2kiqwLiXpxw=";
-   };
- 
-   nativeBuildInputs = [
+Yeah, I read that as well, but the reponse headers I got when it went bad (and also the preliminary testing in my fork on the `/rate_limit` endpoint) all tell me it's 5000.

@@ -1,27 +1,17 @@
-From: "TBS1996" <TBS1996@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] speki: init at 0.1.0
-Date: Tue, 17 Jun 2025 18:25:54 +0000
-Message-ID: <417442.rc2152905335@nixpkgs.nixlore.dev>
-In-Reply-To: <417442.rc2152407411@nixpkgs.nixlore.dev>
-References: <417442@nixpkgs.nixlore.dev> <417442.rc2152407411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] garage_2: init at 2.0.0, move tests to runTest
+Date: Tue, 17 Jun 2025 18:29:42 +0000
+Message-ID: <417549.c2981416733@nixpkgs.nixlore.dev>
+In-Reply-To: <417549@nixpkgs.nixlore.dev>
+References: <417549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417442#discussion_r2152905335
-X-GitHub-Login: TBS1996
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417549#issuecomment-2981416733
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sp/speki/package.nix b/pkgs/by-name/sp/speki/package.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +    xdotool
-> +  ];
-> +
-> +  meta = {
-> +    description = "Ontological flashcard app";
-> +    license = lib.licenses.gpl3;
-> +    maintainers = with lib.maintainers; [ tbs1996 ];
-> +    platforms = lib.platforms.all;
+Glad it was at least of some use :)
 
-added :)
+Yeah, my plan would have been to just manually cherry pick the v2 stuff. But automatic is better and we can just do it in a sepearte PR. That then can also change the `garage` package to point to garage_2.

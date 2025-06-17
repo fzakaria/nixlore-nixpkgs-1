@@ -1,200 +1,61 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "Atry" <Atry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.nvidiaPackages.production: 570.153.02 -> 570.169
-Date: Tue, 17 Jun 2025 19:25:16 +0000
-Message-ID: <417624.c2981593183@nixpkgs.nixlore.dev>
-In-Reply-To: <417624@nixpkgs.nixlore.dev>
-References: <417624@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/avahi-daemon: add dependency to ensure `/run/avahi-daemon` is created before socket activation
+Date: Tue, 17 Jun 2025 19:26:14 +0000
+Message-ID: <417635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417624#issuecomment-2981593183
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417635
+X-GitHub-Login: Atry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+This PR ensures that `/run/avahi-daemon` owned by `avahi` is created by `systemd.tmpfiles.rules` before the `avahi-daemon.socket`, otherwise `avahi-daemon.socket` will automatically create it owned by `root`, which will cause `avahi-daemon.service` to fail.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 417624 --extra-nixpkgs-config '{ nvidia.acceptLicense = true; }' --checkout commit`
-Commit: `2858c43dfe524fc33234b1cc8a0c04c6665ab403`
+## Things done
 
----
-### `x86_64-linux`
 
-  :fast_forward: 5 packages marked as broken and skipped:
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
 
-- linuxKernel.packages.linux_5_4_hardened.nvidia_x11
-- linuxKernel.packages.linux_5_4_hardened.nvidia_x11.bin
-- linuxKernel.packages.linux_5_4_hardened.nvidia_x11.firmware
-- linuxKernel.packages.linux_5_4_hardened.nvidia_x11.lib32
-- linuxKernel.packages.linux_5_4_hardened.nvidia_x11_production_open
+Without this PR, I saw `avahi-daemon` failed to start sometimes (depending on race condition between `avahi-daemon.socket` and `systemd-tmpfiles-setup.service`)
 
-  :x: 7 packages failed to build:
+```
+$ sudo systemctl start avahi-daemon
+Job for avahi-daemon.service failed because the control process exited with error code.
+See "systemctl status avahi-daemon.service" and "journalctl -xeu avahi-daemon.service" for details.
+```
 
-- linuxKernel.packages.linux_libre.nvidia_x11
-- linuxKernel.packages.linux_libre.nvidia_x11.bin
-- linuxKernel.packages.linux_libre.nvidia_x11.firmware
-- linuxKernel.packages.linux_libre.nvidia_x11.lib32
-- linuxKernel.packages.linux_libre.nvidia_x11_production_open
-- xpraWithNvenc
-- xpraWithNvenc.dist
+With this PR, `sudo systemctl start avahi-daemon` would not fail
 
-  :white_check_mark: 130 packages built:
-
-- bottles
-- bottles-unwrapped
-- bumblebee
-- gl-gsync-demo
-- gwe
-- heroic
-- libvibrant
-- linuxKernel.packages.linux_5_10.nvidia_x11
-- linuxKernel.packages.linux_5_10.nvidia_x11.bin
-- linuxKernel.packages.linux_5_10.nvidia_x11.firmware
-- linuxKernel.packages.linux_5_10.nvidia_x11.lib32
-- linuxKernel.packages.linux_5_10.nvidia_x11_production_open
-- linuxKernel.packages.linux_5_10_hardened.nvidia_x11
-- linuxKernel.packages.linux_5_10_hardened.nvidia_x11.bin
-- linuxKernel.packages.linux_5_10_hardened.nvidia_x11.firmware
-- linuxKernel.packages.linux_5_10_hardened.nvidia_x11.lib32
-- linuxKernel.packages.linux_5_10_hardened.nvidia_x11_production_open
-- linuxKernel.packages.linux_5_15.nvidia_x11
-- linuxKernel.packages.linux_5_15.nvidia_x11.bin
-- linuxKernel.packages.linux_5_15.nvidia_x11.firmware
-- linuxKernel.packages.linux_5_15.nvidia_x11.lib32
-- linuxKernel.packages.linux_5_15.nvidia_x11_production_open
-- linuxKernel.packages.linux_5_15_hardened.nvidia_x11
-- linuxKernel.packages.linux_5_15_hardened.nvidia_x11.bin
-- linuxKernel.packages.linux_5_15_hardened.nvidia_x11.firmware
-- linuxKernel.packages.linux_5_15_hardened.nvidia_x11.lib32
-- linuxKernel.packages.linux_5_15_hardened.nvidia_x11_production_open
-- linuxKernel.packages.linux_5_4.nvidia_x11
-- linuxKernel.packages.linux_5_4.nvidia_x11.bin
-- linuxKernel.packages.linux_5_4.nvidia_x11.firmware
-- linuxKernel.packages.linux_5_4.nvidia_x11.lib32
-- linuxKernel.packages.linux_5_4.nvidia_x11_production_open
-- linuxKernel.packages.linux_6_1.nvidia_x11
-- linuxKernel.packages.linux_6_1.nvidia_x11.bin
-- linuxKernel.packages.linux_6_1.nvidia_x11.firmware
-- linuxKernel.packages.linux_6_1.nvidia_x11.lib32
-- linuxKernel.packages.linux_6_1.nvidia_x11_production_open
-- linuxKernel.packages.linux_6_12.nvidia_x11
-- linuxKernel.packages.linux_6_12.nvidia_x11.bin
-- linuxKernel.packages.linux_6_12.nvidia_x11.firmware
-- linuxKernel.packages.linux_6_12.nvidia_x11.lib32
-- linuxKernel.packages.linux_6_12.nvidia_x11_production_open
-- linuxKernel.packages.linux_hardened.nvidia_x11 (linuxKernel.packages.linux_6_12_hardened.nvidia_x11)
-- linuxKernel.packages.linux_hardened.nvidia_x11.bin (linuxKernel.packages.linux_6_12_hardened.nvidia_x11.bin)
-- linuxKernel.packages.linux_hardened.nvidia_x11.firmware (linuxKernel.packages.linux_6_12_hardened.nvidia_x11.firmware)
-- linuxKernel.packages.linux_hardened.nvidia_x11.lib32 (linuxKernel.packages.linux_6_12_hardened.nvidia_x11.lib32)
-- linuxKernel.packages.linux_hardened.nvidia_x11_production_open (linuxKernel.packages.linux_6_12_hardened.nvidia_x11_production_open)
-- linuxKernel.packages.linux_6_13.nvidia_x11
-- linuxKernel.packages.linux_6_13.nvidia_x11.bin
-- linuxKernel.packages.linux_6_13.nvidia_x11.firmware
-- linuxKernel.packages.linux_6_13.nvidia_x11.lib32
-- linuxKernel.packages.linux_6_13.nvidia_x11_production_open
-- linuxKernel.packages.linux_6_13_hardened.nvidia_x11
-- linuxKernel.packages.linux_6_13_hardened.nvidia_x11.bin
-- linuxKernel.packages.linux_6_13_hardened.nvidia_x11.firmware
-- linuxKernel.packages.linux_6_13_hardened.nvidia_x11.lib32
-- linuxKernel.packages.linux_6_13_hardened.nvidia_x11_production_open
-- linuxKernel.packages.linux_6_14.nvidia_x11
-- linuxKernel.packages.linux_6_14.nvidia_x11.bin
-- linuxKernel.packages.linux_6_14.nvidia_x11.firmware
-- linuxKernel.packages.linux_6_14.nvidia_x11.lib32
-- linuxKernel.packages.linux_6_14.nvidia_x11_production_open
-- linuxKernel.packages.linux_6_14_hardened.nvidia_x11
-- linuxKernel.packages.linux_6_14_hardened.nvidia_x11.bin
-- linuxKernel.packages.linux_6_14_hardened.nvidia_x11.firmware
-- linuxKernel.packages.linux_6_14_hardened.nvidia_x11.lib32
-- linuxKernel.packages.linux_6_14_hardened.nvidia_x11_production_open
-- linuxKernel.packages.linux_6_15.nvidia_x11
-- linuxKernel.packages.linux_6_15.nvidia_x11.bin
-- linuxKernel.packages.linux_6_15.nvidia_x11.firmware
-- linuxKernel.packages.linux_6_15.nvidia_x11.lib32
-- linuxKernel.packages.linux_6_15.nvidia_x11_production_open
-- linuxKernel.packages.linux_6_1_hardened.nvidia_x11
-- linuxKernel.packages.linux_6_1_hardened.nvidia_x11.bin
-- linuxKernel.packages.linux_6_1_hardened.nvidia_x11.firmware
-- linuxKernel.packages.linux_6_1_hardened.nvidia_x11.lib32
-- linuxKernel.packages.linux_6_1_hardened.nvidia_x11_production_open
-- linuxKernel.packages.linux_6_6.nvidia_x11
-- linuxKernel.packages.linux_6_6.nvidia_x11.bin
-- linuxKernel.packages.linux_6_6.nvidia_x11.firmware
-- linuxKernel.packages.linux_6_6.nvidia_x11.lib32
-- linuxKernel.packages.linux_6_6.nvidia_x11_production_open
-- linuxKernel.packages.linux_6_6_hardened.nvidia_x11
-- linuxKernel.packages.linux_6_6_hardened.nvidia_x11.bin
-- linuxKernel.packages.linux_6_6_hardened.nvidia_x11.firmware
-- linuxKernel.packages.linux_6_6_hardened.nvidia_x11.lib32
-- linuxKernel.packages.linux_6_6_hardened.nvidia_x11_production_open
-- linuxKernel.packages.linux_ham.nvidia_x11
-- linuxKernel.packages.linux_ham.nvidia_x11.bin
-- linuxKernel.packages.linux_ham.nvidia_x11.firmware
-- linuxKernel.packages.linux_ham.nvidia_x11.lib32
-- linuxKernel.packages.linux_ham.nvidia_x11_production_open
-- linuxKernel.packages.linux_latest_libre.nvidia_x11
-- linuxKernel.packages.linux_latest_libre.nvidia_x11.bin
-- linuxKernel.packages.linux_latest_libre.nvidia_x11.firmware
-- linuxKernel.packages.linux_latest_libre.nvidia_x11.lib32
-- linuxKernel.packages.linux_latest_libre.nvidia_x11_production_open
-- linuxKernel.packages.linux_lqx.nvidia_x11
-- linuxKernel.packages.linux_lqx.nvidia_x11.bin
-- linuxKernel.packages.linux_lqx.nvidia_x11.firmware
-- linuxKernel.packages.linux_lqx.nvidia_x11.lib32
-- linuxKernel.packages.linux_lqx.nvidia_x11_production_open
-- linuxKernel.packages.linux_xanmod.nvidia_x11
-- linuxKernel.packages.linux_xanmod.nvidia_x11.bin
-- linuxKernel.packages.linux_xanmod.nvidia_x11.firmware
-- linuxKernel.packages.linux_xanmod.nvidia_x11.lib32
-- linuxKernel.packages.linux_xanmod.nvidia_x11_production_open
-- linuxKernel.packages.linux_xanmod_latest.nvidia_x11 (linuxKernel.packages.linux_xanmod_stable.nvidia_x11)
-- linuxKernel.packages.linux_xanmod_latest.nvidia_x11.bin (linuxKernel.packages.linux_xanmod_stable.nvidia_x11.bin)
-- linuxKernel.packages.linux_xanmod_latest.nvidia_x11.firmware (linuxKernel.packages.linux_xanmod_stable.nvidia_x11.firmware)
-- linuxKernel.packages.linux_xanmod_latest.nvidia_x11.lib32 (linuxKernel.packages.linux_xanmod_stable.nvidia_x11.lib32)
-- linuxKernel.packages.linux_xanmod_latest.nvidia_x11_production_open (linuxKernel.packages.linux_xanmod_stable.nvidia_x11_production_open)
-- linuxKernel.packages.linux_zen.nvidia_x11
-- linuxKernel.packages.linux_zen.nvidia_x11.bin
-- linuxKernel.packages.linux_zen.nvidia_x11.firmware
-- linuxKernel.packages.linux_zen.nvidia_x11.lib32
-- linuxKernel.packages.linux_zen.nvidia_x11_production_open
-- mangohud
-- mangohud.doc
-- mangohud.man
-- mangojuice
-- monitor
-- nixpkgs-manual
-- nvfancontrol
-- primus
-- tuxclocker
-- tuxclocker-nvidia-plugin
-- tuxclocker-plugins-with-unfree
-- vibrantlinux
-- xfce.xfce4-sensors-plugin
 
 ---
 
-Error logs: `x86_64-linux`
+Add a :+1: [reaction] to [pull requests you find important].
 
-xpraWithNvenc
-<pre>
-/nix/store/r25srliigrrv5q3n7y8ms6z10spvjcd9-glibc-2.40-66-dev/include/bits/stdio2.h(305): error: linkage specification is incompatible with previous "fgets" (declared at line 654 of /nix/store/r25srliigrrv5q3n7y8ms6z10spvjcd9-glibc-2.40-66-dev/include/stdio.h)
-  fgets (char * __restrict const __attribute__ ((__pass_object_size__ (2 > 1))) __s, int __n,
-  ^
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-/nix/store/r25srliigrrv5q3n7y8ms6z10spvjcd9-glibc-2.40-66-dev/include/bits/stdio2.h(322): error: linkage specification is incompatible with previous "fread" (declared at line 728 of /nix/store/r25srliigrrv5q3n7y8ms6z10spvjcd9-glibc-2.40-66-dev/include/stdio.h)
-  fread (void * __restrict const __attribute__ ((__pass_object_size__ (2 > 1))) __ptr,
-  ^
-
-/nix/store/r25srliigrrv5q3n7y8ms6z10spvjcd9-glibc-2.40-66-dev/include/bits/stdio2.h(342): error: linkage specification is incompatible with previous "fgets_unlocked" (declared at line 677 of /nix/store/r25srliigrrv5q3n7y8ms6z10spvjcd9-glibc-2.40-66-dev/include/stdio.h)
-  fgets_unlocked (char * __restrict const __attribute__ ((__pass_object_size__ (2 > 1))) __s,
-  ^
-
-/nix/store/r25srliigrrv5q3n7y8ms6z10spvjcd9-glibc-2.40-66-dev/include/bits/stdio2.h(362): error: linkage specification is incompatible with previous "fread_unlocked" (declared at line 756 of /nix/store/r25srliigrrv5q3n7y8ms6z10spvjcd9-glibc-2.40-66-dev/include/stdio.h)
-  fread_unlocked (void * __restrict const __attribute__ ((__pass_object_size__ (0))) __ptr,
-  ^
-
-21 errors detected in the compilation of "fs/share/xpra/cuda/XRGB_to_YUV444.cu".
-
-failed to rebuild the cuda kernels ['XRGB_to_NV12', 'XRGB_to_YUV444', 'BGRX_to_NV12', 'BGRX_to_YUV444', 'BGRX_to_RGB', 'RGBX_to_RGB', 'RGBA_to_RGBAP', 'BGRA_to_RGBAP']</pre>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/417635
+base-commit: b43f9aaebca9ddfce8d5d93c5e7df1ead80cff71

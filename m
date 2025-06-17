@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rPackages.tergo: fixed build
-Date: Tue, 17 Jun 2025 14:42:12 +0000
-Message-ID: <417449.reopened.1750171332@nixpkgs.nixlore.dev>
-In-Reply-To: <417449@nixpkgs.nixlore.dev>
-References: <417449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-24.11] workflows/labels: add bottleneck for throttling
+Date: Tue, 17 Jun 2025 14:43:13 +0000
+Message-ID: <417547.merged.1750171393@nixpkgs.nixlore.dev>
+In-Reply-To: <417547@nixpkgs.nixlore.dev>
+References: <417547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417449
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417547
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into release-24.11 as 15ed09ba06d8ebee16299efccc129ca3d4261eb1.

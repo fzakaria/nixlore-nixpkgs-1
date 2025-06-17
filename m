@@ -1,27 +1,17 @@
-From: "fugidev" <fugidev@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] joplin-desktop: build from source
-Date: Tue, 17 Jun 2025 07:14:57 +0000
-Message-ID: <417048.rc2151504388@nixpkgs.nixlore.dev>
-In-Reply-To: <417048.rc2150145247@nixpkgs.nixlore.dev>
-References: <417048@nixpkgs.nixlore.dev> <417048.rc2150145247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [25.05] sqlite: apply patch for CVE-2025-3277/CVE-2025-29087
+Date: Tue, 17 Jun 2025 07:43:19 +0000
+Message-ID: <416819.rc2151559842@nixpkgs.nixlore.dev>
+In-Reply-To: <416819@nixpkgs.nixlore.dev>
+References: <416819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417048#discussion_r2151504388
-X-GitHub-Login: fugidev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416819#discussion_r2151559842
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/jo/joplin-desktop/source/buildPlugin.nix b/pkgs/by-name/jo/joplin-desktop/source/buildPlugin.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +  src = fetchzip {
-> +    inherit url hash;
-> +    postFetch = ''
-> +      # Add missing integrity and resolved fields
-> +      ${lib.getExe npm-lockfile-fix} $out/package-lock.json
-> +    '';
-> +  };
-> +  package = (lib.importJSON (src + "/package.json")) // {
+> diff --git a/pkgs/development/libraries/sqlite/CVE-2025-29087_CVE-2025-29087.patch b/pkgs/development/libraries/sqlite/CVE-2025-29087_CVE-2025-29087.patch
 
-I see, thank you.
+I think you meant to include `CVE-2025-3277` in this filename, not the other CVE number twice.

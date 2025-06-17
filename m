@@ -1,15 +1,16 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] komikku: 1.77.0 -> 1.79.1
-Date: Tue, 17 Jun 2025 13:37:45 +0000
-Message-ID: <416327.closed.1750167465@nixpkgs.nixlore.dev>
-In-Reply-To: <416327@nixpkgs.nixlore.dev>
-References: <416327@nixpkgs.nixlore.dev>
+Subject: Re: Package Request: langflow
+Date: Tue, 17 Jun 2025 13:40:53 +0000
+Message-ID: <416525.c2980434617@nixpkgs.nixlore.dev>
+In-Reply-To: <416525@nixpkgs.nixlore.dev>
+References: <416525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416327
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/416525#issuecomment-2980434617
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Maybe we should wait a bit until they've cleared up their code?
+See https://github.com/langflow-ai/langflow/issues/7900 and CVE-2025-3248; they seem to have a knack for allowing arbitrary python code execution.

@@ -1,20 +1,42 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Benson Chu" <dev@mail.pestctrl.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] Add libXrandr as build input for Emacs
-Date: Tue, 17 Jun 2025 05:14:08 +0000
-Message-ID: <417438@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] emacs: Add libXrandr as build input
+Date: Tue, 17 Jun 2025 05:14:09 +0000
+Message-ID: <417438.patch.be59a9c1575b@nixpkgs.nixlore.dev>
+In-Reply-To: <417438@nixpkgs.nixlore.dev>
+References: <417438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417438
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417438/commits/be59a9c1575bc765928f8f66f81ec0fabba41318
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #417001.
+This is an optional dependency for when Emacs is configured with
+--with-x.
 
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit a6edb0a9922c8f717513e7eda223ae0109520a1c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/417438
-base-commit: 36ab78dab7da2e4e27911007033713bab534187b
+ pkgs/applications/editors/emacs/make-emacs.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/applications/editors/emacs/make-emacs.nix b/pkgs/applications/editors/emacs/make-emacs.nix
+index 69f98acb6859..24cf3124b815 100644
+--- a/pkgs/applications/editors/emacs/make-emacs.nix
++++ b/pkgs/applications/editors/emacs/make-emacs.nix
+@@ -35,6 +35,7 @@
+   libXft,
+   libXi,
+   libXpm,
++  libXrandr,
+   libgccjit,
+   libjpeg,
+   libotf,
+@@ -339,6 +340,7 @@ mkDerivation (finalAttrs: {
+       giflib
+       libXaw
+       libXpm
++      libXrandr
+       libjpeg
+       libpng
+       librsvg

@@ -1,27 +1,26 @@
-From: "faukah" <faukah@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] formats.kdl: init
-Date: Tue, 17 Jun 2025 19:23:06 +0000
-Message-ID: <412029.rc2153015789@nixpkgs.nixlore.dev>
-In-Reply-To: <412029.patch.e41739278171@nixpkgs.nixlore.dev>
-References: <412029@nixpkgs.nixlore.dev> <412029.patch.e41739278171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] renode-unstable: 1.15.3+20250507git91a4bb342 -> 1.15.3+20250528gitc8bcc4cd7
+Date: Tue, 17 Jun 2025 19:59:11 +0000
+Message-ID: <411978.c2981660646@nixpkgs.nixlore.dev>
+In-Reply-To: <411978@nixpkgs.nixlore.dev>
+References: <411978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412029#discussion_r2153015789
-X-GitHub-Login: faukah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411978#issuecomment-2981660646
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/pkgs-lib/formats.nix b/pkgs/pkgs-lib/formats.nix
-> @@ -118,6 +118,26 @@ optionalAttrs allowAliases aliases
-> [...]
-> +    nullOr
-> +    number
-> +    oneOf
-> +    path
-> +    str
-> +    submodule
-> +    submoduleWith
-> +    ;
+## `nixpkgs-review` result
 
-Most of these are already inherited at the top of the file. This makes no sense here, add the missing types at the top.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 411978`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- renode-unstable

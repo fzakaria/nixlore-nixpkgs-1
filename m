@@ -1,20 +1,16 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] pyp: 1.2.0 -> 1.3.0
-Date: Tue, 17 Jun 2025 16:31:49 +0000
-Message-ID: <417601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyp: 1.2.0 -> 1.3.0
+Date: Tue, 17 Jun 2025 16:31:50 +0000
+Message-ID: <417556.c2981040052@nixpkgs.nixlore.dev>
+In-Reply-To: <417556@nixpkgs.nixlore.dev>
+References: <417556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417601
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417556#issuecomment-2981040052
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #417556.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/417601
-base-commit: 039a141bba7f420de644845ff7b05d2d7faa4012
+Successfully created backport PR for `release-25.05`:
+- #417601

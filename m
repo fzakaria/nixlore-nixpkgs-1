@@ -1,35 +1,15 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] maintainers: removing bluescreen303
-Date: Tue, 17 Jun 2025 02:19:35 +0000
-Message-ID: <417412.patch.08836434bdd6@nixpkgs.nixlore.dev>
-In-Reply-To: <417412@nixpkgs.nixlore.dev>
-References: <417412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] labwc-tweaks-gtk: 0-unstable-2025-04-01 -> 0-unstable-2025-06-14
+Date: Tue, 17 Jun 2025 02:22:08 +0000
+Message-ID: <417362.merged.1750126928@nixpkgs.nixlore.dev>
+In-Reply-To: <417362@nixpkgs.nixlore.dev>
+References: <417362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417412/commits/08836434bdd6db54b6fb598d0f67fc336492d71f
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417362
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 6 ------
- 1 file changed, 6 deletions(-)
-
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 4ca444cecfd5..8f80c54e9f0e 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -3432,12 +3432,6 @@
-     githubId = 75451918;
-     name = "Charlie Root";
-   };
--  bluescreen303 = {
--    email = "mathijs@bluescreen303.nl";
--    github = "bluescreen303";
--    githubId = 16330;
--    name = "Mathijs Kwik";
--  };
-   blusk = {
-     email = "bluskript@gmail.com";
-     github = "bluskript";
+Merged into master as 29972a895603a31ffd9ee5fc86232c68de27736a.

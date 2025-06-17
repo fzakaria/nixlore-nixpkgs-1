@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next 2025-05-30
-Date: Tue, 17 Jun 2025 15:59:18 +0000
-Message-ID: <412425.c2980940178@nixpkgs.nixlore.dev>
-In-Reply-To: <412425@nixpkgs.nixlore.dev>
-References: <412425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] njq: init at 0.0.3.1
+Date: Tue, 17 Jun 2025 16:35:04 +0000
+Message-ID: <412433.merged.1750178104@nixpkgs.nixlore.dev>
+In-Reply-To: <412433@nixpkgs.nixlore.dev>
+References: <412433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412425#issuecomment-2980940178
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412433
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think we should just adapt the test output and move on. A newline here doesn't matter for us. cc @Stunkymonkey @h7x4
+Merged into master as 7450dc50b4bf626863aec1f432b967b44f56258e.

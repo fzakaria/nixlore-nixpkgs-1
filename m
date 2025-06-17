@@ -1,35 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] listen1: 2.32.0 -> 2.33.0
-Date: Tue, 17 Jun 2025 19:42:34 +0000
-Message-ID: <417637.patch.8e2b79500d59@nixpkgs.nixlore.dev>
-In-Reply-To: <417637@nixpkgs.nixlore.dev>
-References: <417637@nixpkgs.nixlore.dev>
+Subject: Re: Workflow "Labels" fails with NPE
+Date: Tue, 17 Jun 2025 19:49:06 +0000
+Message-ID: <417627.c2981641819@nixpkgs.nixlore.dev>
+In-Reply-To: <417627@nixpkgs.nixlore.dev>
+References: <417627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417637/commits/8e2b79500d59b3b41a4de77a92e9c3d8f532102b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/417627#issuecomment-2981641819
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/listen1/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> `TypeError: Cannot read properties of null (reading 'id')`
 
-diff --git a/pkgs/by-name/li/listen1/package.nix b/pkgs/by-name/li/listen1/package.nix
-index 30f32f42b0e1..db06b72058f1 100644
---- a/pkgs/by-name/li/listen1/package.nix
-+++ b/pkgs/by-name/li/listen1/package.nix
-@@ -6,10 +6,10 @@
- 
- let
-   pname = "listen1";
--  version = "2.32.0";
-+  version = "2.33.0";
-   src = fetchurl {
-     url = "https://github.com/listen1/listen1_desktop/releases/download/v${version}/listen1_${version}_linux_x86_64.AppImage";
--    hash = "sha256-+whoBVl3pg6pnM1DR7FiBFTU1i9MsauUnnU76mOF6Qk=";
-+    hash = "sha256-RMpusz9bNrHpN23HrncjteiIGkLJgsP7FS2t7zD1Ud0=";
-   };
-   appimageContents = appimageTools.extractType2 { inherit pname version src; };
- in
+I'm dumb...
+
+---
+
+Sounds like this line: https://github.com/NixOS/nixpkgs/blob/3c41bceaba90bdd86f8178d39e027f0df19cf4e3/.github/workflows/eval.yml#L115
+
+and `.data.workflow_runs[0]` was somehow null?
+
+EDIT: although then we'd expect to see `"Could not find an eval.yml workflow run for ${targetSha}"`
+EDIT2: Oh, I'm looking at the wrong workflow file! The run links to `eval.yml` because `labels.yml` was triggered by `workflow_call`
+
+---
+
+In `labels.yml`, we have these lines reading `id` properties:
+
+The first already has a null check: https://github.com/NixOS/nixpkgs/blob/3c41bceaba90bdd86f8178d39e027f0df19cf4e3/.github/workflows/labels.yml#L156
+
+This one does not: https://github.com/NixOS/nixpkgs/blob/3c41bceaba90bdd86f8178d39e027f0df19cf4e3/.github/workflows/labels.yml#L178
+
+Neither does this: https://github.com/NixOS/nixpkgs/blob/3c41bceaba90bdd86f8178d39e027f0df19cf4e3/.github/workflows/labels.yml#L204

@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gopls: 0.18.1 -> 0.19.0
-Date: Tue, 17 Jun 2025 14:38:27 +0000
-Message-ID: <417503.merged.1750171107@nixpkgs.nixlore.dev>
-In-Reply-To: <417503@nixpkgs.nixlore.dev>
-References: <417503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rPackages.orbweaver: fixed build
+Date: Tue, 17 Jun 2025 14:41:56 +0000
+Message-ID: <417448.c2980660120@nixpkgs.nixlore.dev>
+In-Reply-To: <417448@nixpkgs.nixlore.dev>
+References: <417448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417503
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417448#issuecomment-2980660120
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as afd8864148db7968aafc299d31d49b7e3d829f47.
+Re-running CI

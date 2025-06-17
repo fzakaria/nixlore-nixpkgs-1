@@ -1,24 +1,15 @@
-From: "ryand56" <ryand56@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nano: unbreak on darwin
-Date: Tue, 17 Jun 2025 11:29:50 +0000
-Message-ID: <417500.rc2152027201@nixpkgs.nixlore.dev>
-In-Reply-To: <417500.rc2151963309@nixpkgs.nixlore.dev>
-References: <417500@nixpkgs.nixlore.dev> <417500.rc2151963309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.05] Revert "nixos-rebuild-ng: silence reexec messages"
+Date: Tue, 17 Jun 2025 11:30:14 +0000
+Message-ID: <417476.merged.1750159814@nixpkgs.nixlore.dev>
+In-Reply-To: <417476@nixpkgs.nixlore.dev>
+References: <417476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417500#discussion_r2152027201
-X-GitHub-Login: ryand56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417476
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/na/nano/package.nix b/pkgs/by-name/na/nano/package.nix
-> @@ -64,6 +64,10 @@ stdenv.mkDerivation rec {
->          cp ${nixSyntaxHighlight}/nix.nanorc $out/share/nano/
->        '';
->  
-> +  # https://hydra.nixos.org/build/300187289/nixlog/1
-> +  # openat-die.c:57:10: error: format string is not a string literal (potentially insecure) [-Werror,-Wformat-security]
-> +  hardeningDisable = lib.optionals stdenv.hostPlatform.isDarwin [ "format" ];
-
-Oh, my bad. This should be `isDarwin` as the failures happen specifically on those platforms. Though, I haven't tested clang
+Merged into release-25.05 as 10c4aef76f588477212b42891dbf3560ece12243.

@@ -1,15 +1,15 @@
-From: "497a" <497a@users.noreply.github.com>
+From: "codebam" <codebam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] deppa: init at 1.2
-Date: Tue, 17 Jun 2025 02:10:25 +0000
-Message-ID: <417396.c2978697006@nixpkgs.nixlore.dev>
-In-Reply-To: <417396@nixpkgs.nixlore.dev>
-References: <417396@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: power-profiles-daemon
+Date: Tue, 17 Jun 2025 02:16:55 +0000
+Message-ID: <417341.c2978708306@nixpkgs.nixlore.dev>
+In-Reply-To: <417341@nixpkgs.nixlore.dev>
+References: <417341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417396#issuecomment-2978697006
-X-GitHub-Login: 497a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/417341#issuecomment-2978708306
+X-GitHub-Login: codebam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-TODO: Add manpage
+I guess this report is obsolete. I can download it from cache

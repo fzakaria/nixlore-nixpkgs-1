@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "Xaver106" <Xaver106@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bash-pinyin-completion-rs: init at 0.2.3
-Date: Tue, 17 Jun 2025 09:27:28 +0000
-Message-ID: <416030.c2979629938@nixpkgs.nixlore.dev>
-In-Reply-To: <416030@nixpkgs.nixlore.dev>
-References: <416030@nixpkgs.nixlore.dev>
+Subject: Re: prusa-slicer: Blank plater view with OpenGL error 1286
+Date: Tue, 17 Jun 2025 10:24:36 +0000
+Message-ID: <415703.c2979813287@nixpkgs.nixlore.dev>
+In-Reply-To: <415703@nixpkgs.nixlore.dev>
+References: <415703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416030#issuecomment-2979629938
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/415703#issuecomment-2979813287
+X-GitHub-Login: Xaver106
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh I see. Yes it should work
+@LordGrimmauld The 2.9.2 update still has the plater screen go blank with the same OpenGL error. The 2.9.1 update still works.

@@ -1,100 +1,67 @@
-From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nodejs_20: use stable URL for GYP patches
-Date: Tue, 17 Jun 2025 17:10:09 +0000
-Message-ID: <417612.patch.998e9f016173@nixpkgs.nixlore.dev>
-In-Reply-To: <417612@nixpkgs.nixlore.dev>
-References: <417612@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] vtk: 9.2.6 -> 9.5.0
+Date: Tue, 17 Jun 2025 17:12:21 +0000
+Message-ID: <417613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417612/commits/998e9f0161736542459b3099accd5ced79716ef9
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417613
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/nodejs/gyp-patches.nix | 24 +++++++++++++--------
- pkgs/development/web/nodejs/v22.nix         | 15 +++++--------
- 2 files changed, 20 insertions(+), 19 deletions(-)
+VTK introduces deprecated APIs in every minor release. These deprecated APIs are typically removed after two subsequent minor versions, which often leads to compatibility issues for downstream packages. Since VTK currently publishes a new minor version approximately every six months, I plan to start creating separate package variants for each minor release starting from VTK 9.5. I intend to maintain at least three concurrent minor versions of VTK.
 
-diff --git a/pkgs/development/web/nodejs/gyp-patches.nix b/pkgs/development/web/nodejs/gyp-patches.nix
-index 67a2a2a12844..9b8f98f0630f 100644
---- a/pkgs/development/web/nodejs/gyp-patches.nix
-+++ b/pkgs/development/web/nodejs/gyp-patches.nix
-@@ -1,22 +1,28 @@
--{ fetchpatch2 }:
-+{
-+  lib,
-+  fetchpatch2,
-+  patch_npm ? true,
-+  patch_tools ? true,
-+}:
- let
--  name = "gyp-darwin-sandbox.patch";
--  url = "https://github.com/nodejs/gyp-next/commit/706d04aba5bd18f311dc56f84720e99f64c73466.patch";
-+  url = "https://github.com/nodejs/gyp-next/commit/706d04aba5bd18f311dc56f84720e99f64c73466.patch?full_index=1";
- in
--[
-+lib.optionals patch_tools ([
-   # Fixes builds with Nix sandbox on Darwin for gyp.
-   # See https://github.com/NixOS/nixpkgs/issues/261820
-   # and https://github.com/nodejs/gyp-next/pull/216
-   (fetchpatch2 {
--    inherit name url;
--    hash = "sha256-l8FzgLq9CbVJCkXfnTyDQ+vXKCz65wpaffE74oSU+kY=";
-+    inherit url;
-+    hash = "sha256-iV9qvj0meZkgRzFNur2v1jtLZahbqvSJ237NoM8pPZc=";
-     stripLen = 1;
-     extraPrefix = "tools/gyp/";
-   })
-+])
-+++ lib.optionals patch_npm ([
-   (fetchpatch2 {
--    inherit name url;
--    hash = "sha256-UVUn4onXfJgFoAdApLAbliiBgM9rxDdIo53WjFryoBI=";
-+    inherit url;
-+    hash = "sha256-1iyeeAprmWpmLafvOOXW45iZ4jWFSloWJxQ0reAKBOo=";
-     stripLen = 1;
-     extraPrefix = "deps/npm/node_modules/node-gyp/gyp/";
-   })
--]
-+])
-diff --git a/pkgs/development/web/nodejs/v22.nix b/pkgs/development/web/nodejs/v22.nix
-index f850d04d575d..5a23b348221f 100644
---- a/pkgs/development/web/nodejs/v22.nix
-+++ b/pkgs/development/web/nodejs/v22.nix
-@@ -14,6 +14,10 @@ let
-     inherit openssl;
-     python = python3;
-   };
-+
-+  gypPatches = callPackage ./gyp-patches.nix {
-+    patch_tools = false;
-+  };
- in
- buildNodejs {
-   inherit enableNpm;
-@@ -44,6 +48,7 @@ buildNodejs {
-         hash = "sha256-hSTLljmVzYmc3WAVeRq9EPYluXGXFeWVXkykufGQPVw=";
-       })
-     ]
-+    ++ gypPatches
-     ++ [
-       ./configure-armv6-vfpv2.patch
-       ./disable-darwin-v8-system-instrumentation-node19.patch
-@@ -58,15 +63,5 @@ buildNodejs {
-         hash = "sha256-k3h8mPgvaIYGAkGmaL+ix7kUnyLw4/PF7wXMAWrPMXo=";
-         revert = true;
-       })
--      # Fixes builds with Nix sandbox on Darwin for gyp.
--      # See https://github.com/NixOS/nixpkgs/issues/261820
--      # and https://github.com/nodejs/gyp-next/pull/216
--      (fetchpatch2 {
--        name = "gyp-darwin-sandbox.patch";
--        url = "https://github.com/nodejs/gyp-next/commit/706d04aba5bd18f311dc56f84720e99f64c73466.patch?full_index=1";
--        hash = "sha256-1iyeeAprmWpmLafvOOXW45iZ4jWFSloWJxQ0reAKBOo=";
--        stripLen = 1;
--        extraPrefix = "deps/npm/node_modules/node-gyp/gyp/";
--      })
-     ];
- }
+changes:
+1. ~~add headlessDisplayHook doing check for vtk~~. I will maintain the graphical test presonly.
+2. drop alias 'vtk_9', add alias 'vtk_9_5'.
+3. drop 'f3d_egl/vtk_9_egl'. As vtk_9_5 has been built with egl support by default and will not cause a headless display in f3d.
+
+optional dependent pr:
+1. https://github.com/NixOS/nixpkgs/pull/415234
+2. https://github.com/NixOS/nixpkgs/pull/423726
+3. https://github.com/NixOS/nixpkgs/pull/422597
+
+dependent pr:
+
+4. https://github.com/NixOS/nixpkgs/pull/416458
+5. https://github.com/NixOS/nixpkgs/pull/414827
+6. https://github.com/NixOS/nixpkgs/pull/417665
+7. https://github.com/NixOS/nixpkgs/pull/421276
+8. https://github.com/NixOS/nixpkgs/pull/422203
+9. https://github.com/pyvista/pyvista/pull/7690
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/417613
+base-commit: 01acd8966a61b29e50f0b554b0723b0e0b0fbcce

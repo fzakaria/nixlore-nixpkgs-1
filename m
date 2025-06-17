@@ -1,15 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] intune-portal: 1.2405.17-jammy -> 1.2503.10-jammy
-Date: Tue, 17 Jun 2025 20:04:52 +0000
-Message-ID: <409618.closed.1750190692@nixpkgs.nixlore.dev>
-In-Reply-To: <409618@nixpkgs.nixlore.dev>
-References: <409618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] devmode: refactor, modernize
+Date: Tue, 17 Jun 2025 20:06:43 +0000
+Message-ID: <409766.rc2153078023@nixpkgs.nixlore.dev>
+In-Reply-To: <409766.rc2150062957@nixpkgs.nixlore.dev>
+References: <409766@nixpkgs.nixlore.dev> <409766.rc2150062957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409618
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409766#discussion_r2153078023
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/de/devmode/package.nix b/pkgs/by-name/de/devmode/package.nix
+> @@ -1,123 +1,122 @@
+> [...]
+> -  server = writeShellScriptBin "server" ''
+> -    set -euxo pipefail
+> +  # https://crates.io/crates/live-server
+> +  server = writeShellApplication {
+> +    name = "server";
+> +    runtimeInputs = [ live-server ];
+> +    text = ''
+> +      set -euxo pipefail
+
+Okay, just got rid of the line then.

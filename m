@@ -1,58 +1,117 @@
-From: "luigifab" <luigifab@users.noreply.github.com>
+From: "luigifab" <31816829+luigifab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] awf: 1.4.0 -> 3.0.0
-Date: Tue, 17 Jun 2025 08:31:28 +0000
-Message-ID: <417475@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] awf: 1.4.0 -> 3.0.0
+Date: Tue, 17 Jun 2025 08:31:29 +0000
+Message-ID: <417475.patch.59658a5df737@nixpkgs.nixlore.dev>
+In-Reply-To: <417475@nixpkgs.nixlore.dev>
+References: <417475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417475
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417475/commits/59658a5df737e638efd087abaa9868252ddd90f8
 X-GitHub-Login: luigifab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix #386930. I'm not sure if it's working or not, ChatGPT says "why not", but it's not a good dev.
-From [awf](https://github.com/valr/awf/tags) -> To [awf-extended](https://github.com/luigifab/awf-extended/releases)
-
-Changelog:
-- gtk3 (all versions)
-- gtk4 (all versions)
-- libnotify
-- man page _(in installPhase)_
-- bash completion _(in installPhase)_
-- translation _(in installPhase)_
-- icons and .desktop _in installPhase_
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/aw/awf/package.nix | 66 +++++++++++++++++++++++++--------
+ 1 file changed, 50 insertions(+), 16 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/417475
-base-commit: da06e88307b993febde8155e9f90f444a6bfb3a0
+diff --git a/pkgs/by-name/aw/awf/package.nix b/pkgs/by-name/aw/awf/package.nix
+index 9423dda218c6..37189e8866fa 100644
+--- a/pkgs/by-name/aw/awf/package.nix
++++ b/pkgs/by-name/aw/awf/package.nix
+@@ -5,19 +5,22 @@
+   autoreconfHook,
+   gtk2,
+   gtk3,
++  gtk4,
++  libnotify,
++  hicolor-icon-theme,
+   pkg-config,
+-  wrapGAppsHook3,
++  wrapGAppsHook3
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "awf";
+-  version = "1.4.0";
++  version = "3.0.0";
+ 
+   src = fetchFromGitHub {
+-    owner = "valr";
+-    repo = "awf";
+-    rev = "v${version}";
+-    sha256 = "0jl2kxwpvf2n8974zzyp69mqhsbjnjcqm39y0jvijvjb1iy8iman";
++    owner = "luigifab";
++    repo = "awf-extended";
++    tag = "v${version}";
++    sha256 = "60e71e05a6620b54debc0a148ddbf911fc314b1e0cf6c9cf159a104bfca57bb6";
+   };
+ 
+   nativeBuildInputs = [
+@@ -29,24 +32,55 @@ stdenv.mkDerivation rec {
+   buildInputs = [
+     gtk2
+     gtk3
++    gtk4
+   ];
+ 
++  configureFlags = [ "--disable-gtk5" ];
++
+   autoreconfPhase = ''
+-    patchShebangs ./autogen.sh
+-    ./autogen.sh
++    autoreconf -fi
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    for gtk in "gtk2" "gtk3" "gtk4"; do
++
++        install -Dpm 644 data/awf-$$gtk.desktop $out/share/applications/awf-$$gtk.desktop
++
++        cp -ar data/icons/ icons-$$gtk/
++        for file in icons-$$gtk/*/*/awf.png; do mv $$file `dirname $$file`/awf-$$gtk.png; done
++        for file in icons-$$gtk/*/*/awf.svg; do mv $$file `dirname $$file`/awf-$$gtk.svg; done
++        install -dm 755 $out/share/icons/hicolor/
++        cp -a icons-$$gtk/* $out/share/icons/hicolor/
++
++        install -Dpm 644 data/awf-$$gtk.bash $out/share/bash-completion/completions/awf-$$gtk
++        install -Dpm 644 data/awf-$$gtk.1 $out/share/man/man1/awf-$$gtk.1
++        install -Dpm 644 data/awf-$$gtk.fr.1 $out/share/man/fr/man1/awf-$$gtk.1
++
++        for file in src/po/*.po; do
++            code=`basename "$$file" .po`
++            mkdir -p locale-$$gtk/$$code/LC_MESSAGES/
++            msgfmt src/po/$$code.po -o locale-$$gtk/$$code/LC_MESSAGES/awf-$$gtk.mo
++            install -Dpm 644 locale-$$gtk/$$code/LC_MESSAGES/awf-$$gtk.mo $out/share/locale/$$code/LC_MESSAGES/awf-$$gtk.mo
++        done
++    done
++
++    rm -rf icons-gtk*/ locale-gtk*/
++
++    runHook postInstall
+   '';
+ 
+   meta = with lib; {
+-    description = "Widget Factory";
++    description = "Theme preview application for GTK";
+     longDescription = ''
+-      A widget factory is a theme preview application for gtk2 and
+-      gtk3. It displays the various widget types provided by gtk2/gtk3
+-      in a single window allowing to see the visual effect of the
+-      applied theme.
++      A widget factory is a theme preview application for GTK. It displays the
++      various widget types provided by GTK in a single window allowing to see
++      the visual effect of the applied theme.
+     '';
+-    homepage = "https://github.com/valr/awf";
+-    license = licenses.gpl3;
++    homepage = "https://github.com/luigifab/awf-extended";
++    license = licenses.gpl3Plus;
+     platforms = platforms.all;
+-    maintainers = with maintainers; [ michalrus ];
++    maintainers = with maintainers; [ luigifab ];
+   };
+ }

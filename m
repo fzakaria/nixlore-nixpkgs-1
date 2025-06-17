@@ -1,26 +1,38 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xorg.xorgserver: 21.1.16 -> 21.1.17
-Date: Tue, 17 Jun 2025 15:38:42 +0000
-Message-ID: <417569.rc2152592137@nixpkgs.nixlore.dev>
-In-Reply-To: <417569.rc2152559819@nixpkgs.nixlore.dev>
-References: <417569@nixpkgs.nixlore.dev> <417569.rc2152559819@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] mastodon: refactor passthru on source
+Date: Tue, 17 Jun 2025 15:38:56 +0000
+Message-ID: <417584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417569#discussion_r2152592137
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417584
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
-> @@ -7518,7 +7518,7 @@ self: with self; {
->      }:
->      stdenv.mkDerivation (finalAttrs: {
->        pname = "xorg-server";
-> -      version = "21.1.16";
-> +      version = "21.1.17";
->        builder = ./builder.sh;
->        src = fetchurl {
->          url = "mirror://xorg/individual/xserver/xorg-server-21.1.16.tar.xz";
+Any attribute concatenation onto the result of mkDerivation will break *some* overrideability.
 
-Ugh, I blame nix-update. Doing a second PR now...
+This case is rather obscure. You'd have to do something like this to get an eval failure:
+
+```
+(mastodon.override { srcOverride = mastodon.src.overrideAttrs { }; })
+```
+
+This is not what I'am actually doing: I am calling `overrideAttrs` on every `callPackage` call for an experiment - and this break with it.
+
+## Things done
+
+Should cause no rebuilds.
+
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/417584
+base-commit: decf49a38ec63776798bc220147a92d2dc8c9039

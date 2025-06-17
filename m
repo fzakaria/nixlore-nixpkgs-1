@@ -1,15 +1,23 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "marijanp" <marijanp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] open-webui: 0.6.14 -> 0.6.15
-Date: Tue, 17 Jun 2025 17:33:06 +0000
-Message-ID: <417294.merged.1750181586@nixpkgs.nixlore.dev>
-In-Reply-To: <417294@nixpkgs.nixlore.dev>
-References: <417294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] caqti: 2.1.1 -> 2.2.4 and init caqti-eio at 2.2.4
+Date: Tue, 17 Jun 2025 17:54:37 +0000
+Message-ID: <417289.rc2152847306@nixpkgs.nixlore.dev>
+In-Reply-To: <417289.rc2151230130@nixpkgs.nixlore.dev>
+References: <417289@nixpkgs.nixlore.dev> <417289.rc2151230130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417294
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417289#discussion_r2152847306
+X-GitHub-Login: marijanp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 449891333e208ad99ccedf8a8ccfeeb173614191.
+> diff --git a/pkgs/development/ocaml-modules/caqti/driver-sqlite3.nix b/pkgs/development/ocaml-modules/caqti/driver-sqlite3.nix
+> @@ -14,7 +15,7 @@ buildDunePackage {
+>      ocaml_sqlite3
+>    ];
+>  
+> -  checkInputs = [ alcotest ];
+> +  checkInputs = [ alcotest dune-site ];
+
+fixed

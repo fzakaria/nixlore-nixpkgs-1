@@ -1,50 +1,80 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Nix: Remove boost env vars
-Date: Tue, 17 Jun 2025 16:20:20 +0000
-Message-ID: <417598@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Nix: Remove boost env vars
+Date: Tue, 17 Jun 2025 16:20:21 +0000
+Message-ID: <417598.patch.e6165dbd487f@nixpkgs.nixlore.dev>
+In-Reply-To: <417598@nixpkgs.nixlore.dev>
+References: <417598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417598
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417598/commits/e6165dbd487fa1b3a04a7ba188266ee5522c8805
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Because https://github.com/NixOS/nixpkgs/issues/86131 is fixed --- this is not actually a Nix-version-specific thing, but a Nixpkgs-specific thing.
+Because https://github.com/NixOS/nixpkgs/issues/86131 is fixed --- this
+is not actually a Nix-version-specific thing, but a Nixpkgs-specific
+thing.
 
-Counterpart to https://github.com/NixOS/nix/pull/12772/commits/459fb59493d62b97e7e5219d542fcddc62aab0b5
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+Counterpart to
+https://github.com/NixOS/nix/pull/12772/commits/459fb59493d62b97e7e5219d542fcddc62aab0b5
 ---
+ .../package-management/nix/modular/src/libexpr/package.nix | 7 -------
+ .../nix/modular/src/libstore/package.nix                   | 7 -------
+ .../package-management/nix/modular/src/libutil/package.nix | 7 -------
+ 3 files changed, 21 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/417598
-base-commit: 66f4e33f513cdc1798a8d015e2927459e743eecb
+diff --git a/pkgs/tools/package-management/nix/modular/src/libexpr/package.nix b/pkgs/tools/package-management/nix/modular/src/libexpr/package.nix
+index 5ff60bbf9c1b..d4cc448a07f5 100644
+--- a/pkgs/tools/package-management/nix/modular/src/libexpr/package.nix
++++ b/pkgs/tools/package-management/nix/modular/src/libexpr/package.nix
+@@ -63,13 +63,6 @@ mkMesonLibrary (finalAttrs: {
+     (lib.mesonEnable "gc" enableGC)
+   ];
+ 
+-  env = {
+-    # Needed for Meson to find Boost.
+-    # https://github.com/NixOS/nixpkgs/issues/86131.
+-    BOOST_INCLUDEDIR = "${lib.getDev boost}/include";
+-    BOOST_LIBRARYDIR = "${lib.getLib boost}/lib";
+-  };
+-
+   meta = {
+     platforms = lib.platforms.unix ++ lib.platforms.windows;
+   };
+diff --git a/pkgs/tools/package-management/nix/modular/src/libstore/package.nix b/pkgs/tools/package-management/nix/modular/src/libstore/package.nix
+index e005000a737b..e08658a32761 100644
+--- a/pkgs/tools/package-management/nix/modular/src/libstore/package.nix
++++ b/pkgs/tools/package-management/nix/modular/src/libstore/package.nix
+@@ -56,13 +56,6 @@ mkMesonLibrary (finalAttrs: {
+       (lib.mesonOption "sandbox-shell" "${busybox-sandbox-shell}/bin/busybox")
+     ];
+ 
+-  env = lib.optionalAttrs (!lib.versionAtLeast version "2.27") {
+-    # Needed for Meson to find Boost.
+-    # https://github.com/NixOS/nixpkgs/issues/86131.
+-    BOOST_INCLUDEDIR = "${lib.getDev boost}/include";
+-    BOOST_LIBRARYDIR = "${lib.getLib boost}/lib";
+-  };
+-
+   meta = {
+     platforms = lib.platforms.unix ++ lib.platforms.windows;
+   };
+diff --git a/pkgs/tools/package-management/nix/modular/src/libutil/package.nix b/pkgs/tools/package-management/nix/modular/src/libutil/package.nix
+index 3e96aa0660c8..5b1723b8ac2d 100644
+--- a/pkgs/tools/package-management/nix/modular/src/libutil/package.nix
++++ b/pkgs/tools/package-management/nix/modular/src/libutil/package.nix
+@@ -46,13 +46,6 @@ mkMesonLibrary (finalAttrs: {
+     (lib.mesonEnable "cpuid" stdenv.hostPlatform.isx86_64)
+   ];
+ 
+-  env = lib.optionalAttrs (!lib.versionAtLeast version "2.27") {
+-    # Needed for Meson to find Boost.
+-    # https://github.com/NixOS/nixpkgs/issues/86131.
+-    BOOST_INCLUDEDIR = "${lib.getDev boost}/include";
+-    BOOST_LIBRARYDIR = "${lib.getLib boost}/lib";
+-  };
+-
+   meta = {
+     platforms = lib.platforms.unix ++ lib.platforms.windows;
+   };

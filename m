@@ -1,29 +1,26 @@
-From: "okwilkins" <okwilkins@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tmuxPlugins.tmux-sessionx: 0-unstable-2024-09-22 -> 0-unstable-2025-01-07
-Date: Tue, 17 Jun 2025 15:57:12 +0000
-Message-ID: <415643.rc2152631990@nixpkgs.nixlore.dev>
-In-Reply-To: <415643.rc2151198478@nixpkgs.nixlore.dev>
-References: <415643@nixpkgs.nixlore.dev> <415643.rc2151198478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubevirt: 1.5.1 -> 1.5.2
+Date: Tue, 17 Jun 2025 16:03:51 +0000
+Message-ID: <415667.c2980955219@nixpkgs.nixlore.dev>
+In-Reply-To: <415667@nixpkgs.nixlore.dev>
+References: <415667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415643#discussion_r2152631990
-X-GitHub-Login: okwilkins
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415667#issuecomment-2980955219
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/tmux-plugins/default.nix b/pkgs/misc/tmux-plugins/default.nix
-> @@ -870,21 +870,21 @@ in
-> [...]
-> -        --replace-fail "\$CURRENT_DIR/scripts/sessionx.sh" "$out/share/tmux-plugins/sessionx/scripts/sessionx.sh"
-> +        --replace "\$CURRENT_DIR/scripts/sessionx.sh" "$out/share/tmux-plugins/sessionx/scripts/sessionx.sh"
->        substituteInPlace scripts/sessionx.sh \
-> -        --replace-fail "/tmux-sessionx/scripts/preview.sh" "$out/share/tmux-plugins/sessionx/scripts/preview.sh"
-> +        --replace "/tmux-sessionx/scripts/preview.sh" "$out/share/tmux-plugins/sessionx/scripts/preview.sh"
->        substituteInPlace scripts/sessionx.sh \
-> -        --replace-fail "/tmux-sessionx/scripts/reload_sessions.sh" "$out/share/tmux-plugins/sessionx/scripts/reload_sessions.sh"
-> +        --replace "/tmux-sessionx/scripts/reload_sessions.sh" "$out/share/tmux-plugins/sessionx/scripts/reload_sessions.sh";
+## `nixpkgs-review` result
 
-https://github.com/omerxx/tmux-sessionx/blob/42c18389e73b80381d054dd1005b8c9a66942248/flake.nix#L29-L36
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-It's to keep it inline with that can be found in the repository's `flake.nix`.
+Command: `nixpkgs-review pr 415667`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- kubevirt

@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "brianmay" <brianmay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] python314: 3.14.0b2 -> 3.14.0b3
-Date: Tue, 17 Jun 2025 23:23:44 +0000
-Message-ID: <417681.merged.1750202624@nixpkgs.nixlore.dev>
-In-Reply-To: <417681@nixpkgs.nixlore.dev>
-References: <417681@nixpkgs.nixlore.dev>
+Subject: Re: piper-tts: Illegal instruction on RPI4
+Date: Tue, 17 Jun 2025 23:25:29 +0000
+Message-ID: <417684.c2982098479@nixpkgs.nixlore.dev>
+In-Reply-To: <417684@nixpkgs.nixlore.dev>
+References: <417684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417681
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/417684#issuecomment-2982098479
+X-GitHub-Login: brianmay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as cc40c7381f5c41f4b51c97afe3f0cd163e8794da.
+Sorry, you are correct. Fixed.

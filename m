@@ -1,78 +1,53 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: "TBS1996" <TBS1996@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Revert "gnum4: 1.4.19 -> 1.4.20"
-Date: Tue, 17 Jun 2025 05:53:25 +0000
-Message-ID: <417441.patch.fdf412c6cbda@nixpkgs.nixlore.dev>
-In-Reply-To: <417441@nixpkgs.nixlore.dev>
-References: <417441@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] speki: init at 0.1.0
+Date: Tue, 17 Jun 2025 05:56:22 +0000
+Message-ID: <417442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417441/commits/fdf412c6cbda7287c00b7869d3ccf56cdfbba112
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417442
+X-GitHub-Login: TBS1996
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gn/gnum4/loong-fix-build.patch | 30 +++++++++++++++++++++
- pkgs/by-name/gn/gnum4/package.nix           |  6 +++--
- 2 files changed, 34 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/by-name/gn/gnum4/loong-fix-build.patch
 
-diff --git a/pkgs/by-name/gn/gnum4/loong-fix-build.patch b/pkgs/by-name/gn/gnum4/loong-fix-build.patch
-new file mode 100644
-index 000000000000..d5243357928b
---- /dev/null
-+++ b/pkgs/by-name/gn/gnum4/loong-fix-build.patch
-@@ -0,0 +1,30 @@
-+[xen0n: this is https://github.com/sunhaiyong1978/CLFS-for-LoongArch/blob/1.0/patches/stack-direction-add-loongarch.patch with line number tweak, and change to generated file added as well.]
-+From: Sun Haiyong <youbest@sina.com>
-+Date: Tue, 31 Aug 2021 11:11:52 +0800
-+Subject: [PATCH] stack-direction: Add support for loongarch CPU
-+
-+* m4/stack-direction.m4 (SV_STACK_DIRECTION): When the CPU is loongarch,
-+set "sv_cv_stack_direction" to "-1" .
-+--- a/m4/stack-direction.m4
-++++ b/m4/stack-direction.m4
-+@@ -31,6 +31,7 @@ AC_DEFUN([SV_STACK_DIRECTION],
-+       i?86 | x86_64 | \
-+       i860 | \
-+       ia64 | \
-++      loongarch* | \
-+       m32r | \
-+       m68* | \
-+       m88k | \
-+--- a/configure
-++++ b/configure
-+@@ -46399,6 +46399,7 @@ else $as_nop
-+       i?86 | x86_64 | \
-+       i860 | \
-+       ia64 | \
-++      loongarch* | \
-+       m32r | \
-+       m68* | \
-+       m88k | \
-+-- 
-+2.17.2
-+
-diff --git a/pkgs/by-name/gn/gnum4/package.nix b/pkgs/by-name/gn/gnum4/package.nix
-index 991acc179af0..1b264ffc1290 100644
---- a/pkgs/by-name/gn/gnum4/package.nix
-+++ b/pkgs/by-name/gn/gnum4/package.nix
-@@ -11,13 +11,15 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gnum4";
--  version = "1.4.20";
-+  version = "1.4.19";
- 
-   src = fetchurl {
-     url = "mirror://gnu/m4/m4-${version}.tar.bz2";
--    hash = "sha256-rGmJ7l0q7YFzl4BjDMLOCX4qZUb+uWpKVNs31GoUUuQ=";
-+    sha256 = "sha256-swapHA/ZO8QoDPwumMt6s5gf91oYe+oyk4EfRSyJqMg=";
-   };
- 
-+  # https://gitweb.gentoo.org/repo/gentoo.git/tree/sys-devel/m4/m4-1.4.19-r1.ebuild
-+  patches = lib.optional stdenv.hostPlatform.isLoongArch64 ./loong-fix-build.patch;
-   # this could be accomplished by updateAutotoolsGnuConfigScriptsHook, but that causes infinite recursion
-   # necessary for FreeBSD code path in configure
-   postPatch =
+Adds the flashcard app 'speki' to nixpkgs and myself (tbs1996) as a maintainer.
+
+It currently does not have any users but i'm very serious about the project, been developing it for almost a year, and I'm ready to publish it.
+
+repo: https://github.com/TBS1996/spekispace
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/417442
+base-commit: 3078b9a9e75f1790e6d6ef9955fdc6a2d1740cc6

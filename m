@@ -1,34 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] usbkvm: 0.2.0 -> 0.3.0
-Date: Tue, 17 Jun 2025 16:25:46 +0000
-Message-ID: <417085.c2981024030@nixpkgs.nixlore.dev>
-In-Reply-To: <417085@nixpkgs.nixlore.dev>
-References: <417085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] workflows/labels: add bottleneck for throttling
+Date: Tue, 17 Jun 2025 16:25:57 +0000
+Message-ID: <417512.c2981024585@nixpkgs.nixlore.dev>
+In-Reply-To: <417512@nixpkgs.nixlore.dev>
+References: <417512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417085#issuecomment-2981024030
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417512#issuecomment-2981024585
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+If using the Search API, we should be aware of this [recent changelog](https://github.blog/changelog/2025-03-06-github-issues-projects-api-support-for-issues-advanced-search-and-more/#clock1-timeline-events-for-issue-types).
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+TL;DR issue/pr search is transitioning to "advanced" search syntax; IIUC this means support for `"AND"`, `"OR"` keywords. Right now this can be enabled using `advanced_search=true` in REST requests or `type: ISSUE_ADVANCED` in graphql.
 
-Command: `nixpkgs-review pr 417085`
-Commit: `74e4428092a515cf856ae2cf126688988bbfdbd1`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- usbkvm
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- usbkvm
+But as of the 4th of September, these will be removed and advanced search becomes the default behaviour. IIUC there is no transition period where the default behaviour changes _before_ the explicit parameters get deprecated and removed...

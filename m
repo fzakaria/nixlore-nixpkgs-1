@@ -1,39 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.signalfx: 9.15.0 -> 9.16.0
-Date: Tue, 17 Jun 2025 05:05:10 +0000
-Message-ID: <417437.patch.7c37b4f4ff1e@nixpkgs.nixlore.dev>
-In-Reply-To: <417437@nixpkgs.nixlore.dev>
-References: <417437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] circt: 1.119.0 -> 1.122.0
+Date: Tue, 17 Jun 2025 05:10:38 +0000
+Message-ID: <417357.r2934153275@nixpkgs.nixlore.dev>
+In-Reply-To: <417357@nixpkgs.nixlore.dev>
+References: <417357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417437/commits/7c37b4f4ff1e6097abe958b097ed190186332bec
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417357#pullrequestreview-2934153275
+X-GitHub-Login: pineapplehunter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index d6ebbe65584d..383bc5aec0a5 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -1192,13 +1192,13 @@
-     "vendorHash": "sha256-MIO0VHofPtKPtynbvjvEukMNr5NXHgk7BqwIhbc9+u0="
-   },
-   "signalfx": {
--    "hash": "sha256-VDBnZMvXEDjyDCC0fbm+kppglY9W83re6ABBsX6Ur+M=",
-+    "hash": "sha256-8G+IYK3vt6kyNtccmuz0OtTWvZPH8p9kWSY0guAdASo=",
-     "homepage": "https://registry.terraform.io/providers/splunk-terraform/signalfx",
-     "owner": "splunk-terraform",
-     "repo": "terraform-provider-signalfx",
--    "rev": "v9.15.0",
-+    "rev": "v9.16.0",
-     "spdx": "MPL-2.0",
--    "vendorHash": "sha256-2q3IMGzGm7CVuzs+jfU2oUD+NGwck+ny8GwcMnKfU9U="
-+    "vendorHash": "sha256-1iRf42VxhKvmmasQ3IaPBbLcRmB8SavFXzwXlmFwYfU="
-   },
-   "skytap": {
-     "hash": "sha256-JII4czazo6Di2sad1uFHMKDO2gWgZlQE8l/+IRYHQHU=",
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 417357`
+Commit: `ee12a46c61856415301cec5f6a917a1ff9059c0b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- circt
+- circt.dev
+- circt.lib
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- circt
+- circt.dev
+- circt.lib
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 3 packages built:
+
+- circt
+- circt.dev
+- circt.lib
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 3 packages built:
+
+- circt
+- circt.dev
+- circt.lib
+
+Reviewed-by: pineapplehunter <pineapplehunter@users.noreply.github.com>

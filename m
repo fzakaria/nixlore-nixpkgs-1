@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] veridian: init at 0-unstable-2024-12-25
-Date: Fri, 06 Jun 2025 20:28:32 +0000
-Message-ID: <382957.merged.1749241712@nixpkgs.nixlore.dev>
-In-Reply-To: <382957@nixpkgs.nixlore.dev>
-References: <382957@nixpkgs.nixlore.dev>
+Subject: Re: strip-nondeterminism: doesn't work without setting the type
+Date: Tue, 17 Jun 2025 13:11:29 +0000
+Message-ID: <382824.c2980334608@nixpkgs.nixlore.dev>
+In-Reply-To: <382824@nixpkgs.nixlore.dev>
+References: <382824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382957
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/382824#issuecomment-2980334608
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a1ddc453e4d153d5ea7138f8ab8f4da1173b2e3e.
+Maybe we should set the type whenever we use strip-nondeterminism in case file doesn't work.

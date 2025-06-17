@@ -1,18 +1,26 @@
-From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_follow_0.3.7_=E2=86=92_0.6.3?=
-Date: Mon, 16 Jun 2025 16:12:33 +0000
-Message-ID: <408263.c2977236959@nixpkgs.nixlore.dev>
-In-Reply-To: <408263@nixpkgs.nixlore.dev>
-References: <408263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] saxon-he: 12.6 -> 12.7
+Date: Tue, 17 Jun 2025 16:48:17 +0000
+Message-ID: <408448.c2981087784@nixpkgs.nixlore.dev>
+In-Reply-To: <408448@nixpkgs.nixlore.dev>
+References: <408448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/408263#issuecomment-2977236959
-X-GitHub-Login: amadejkastelic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408448#issuecomment-2981087784
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@f1shjwj 
-> However, the right-click menu options on the Waybar icon still show no response
+## `nixpkgs-review` result
 
-This seems to be an upstream bug: https://github.com/RSSNext/Folo/issues/3207.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 408448`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- saxon-he (saxon_12-he)

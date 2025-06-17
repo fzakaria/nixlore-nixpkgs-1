@@ -1,15 +1,15 @@
-From: "schrobingus" <schrobingus@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] macmon: 0.5.1 -> 0.6.0
-Date: Sat, 14 Jun 2025 19:53:32 +0000
-Message-ID: <394428.c2973112952@nixpkgs.nixlore.dev>
-In-Reply-To: <394428@nixpkgs.nixlore.dev>
-References: <394428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obs-studio-plugins.advanced-scene-switcher: 1.28.1 -> 1.30.1
+Date: Tue, 17 Jun 2025 02:16:17 +0000
+Message-ID: <394248.merged.1750126577@nixpkgs.nixlore.dev>
+In-Reply-To: <394248@nixpkgs.nixlore.dev>
+References: <394248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394428#issuecomment-2973112952
-X-GitHub-Login: schrobingus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394248
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Going to make a new pull request with the newer version. Sorry for the absence, I've been busy with university work lately.
+Merged into master as 90073a5168347784db71fc25dfacb8c3046e14eb.

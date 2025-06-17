@@ -1,51 +1,15 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 35/35] python3Packages.reikna: use pytestCheckHook
-Date: Tue, 17 Jun 2025 04:23:33 +0000
-Message-ID: <417430.patch.f5d779c77797@nixpkgs.nixlore.dev>
-In-Reply-To: <417430@nixpkgs.nixlore.dev>
-References: <417430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xrdp: fix invalid substitution in sesman.ini
+Date: Tue, 17 Jun 2025 04:27:03 +0000
+Message-ID: <417091.merged.1750134423@nixpkgs.nixlore.dev>
+In-Reply-To: <417091@nixpkgs.nixlore.dev>
+References: <417091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417430/commits/f5d779c77797886607507eebb556a1e2f1949c67
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417091
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/reikna/default.nix | 8 ++------
- 1 file changed, 2 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/development/python-modules/reikna/default.nix b/pkgs/development/python-modules/reikna/default.nix
-index 6dee74d2b712..ab32dd6e5aaf 100644
---- a/pkgs/development/python-modules/reikna/default.nix
-+++ b/pkgs/development/python-modules/reikna/default.nix
-@@ -4,7 +4,7 @@
-   buildPythonPackage,
-   sphinx,
-   pytest-cov-stub,
--  pytest,
-+  pytestCheckHook,
-   mako,
-   numpy,
-   funcsigs,
-@@ -27,7 +27,7 @@ buildPythonPackage rec {
-   nativeCheckInputs = [
-     sphinx
-     pytest-cov-stub
--    pytest
-+    pytestCheckHook
-   ];
- 
-   propagatedBuildInputs =
-@@ -39,10 +39,6 @@ buildPythonPackage rec {
-     ++ lib.optional withCuda pycuda
-     ++ lib.optional withOpenCL pyopencl;
- 
--  checkPhase = ''
--    py.test
--  '';
--
-   # Requires device
-   doCheck = false;
- 
+Merged into master as 453eaeddb021bff23a92370ac4353d702741c593.

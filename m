@@ -1,24 +1,15 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fediwall: init at 0.4.0
-Date: Tue, 17 Jun 2025 17:12:03 +0000
-Message-ID: <413666.rc2152774028@nixpkgs.nixlore.dev>
-In-Reply-To: <413666.patch.af56f66ea846@nixpkgs.nixlore.dev>
-References: <413666@nixpkgs.nixlore.dev> <413666.patch.af56f66ea846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ts-warp: 1.5.7 -> 1.5.8
+Date: Tue, 17 Jun 2025 20:23:41 +0000
+Message-ID: <414015.merged.1750191821@nixpkgs.nixlore.dev>
+In-Reply-To: <414015@nixpkgs.nixlore.dev>
+References: <414015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413666#discussion_r2152774028
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414015
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fe/fediwall-unwrapped/package.nix b/pkgs/by-name/fe/fediwall-unwrapped/package.nix
-> @@ -0,0 +1,41 @@
-> +{
-> +  lib,
-> +  stdenv,
-> +  fetchFromGitHub,
-> +  makeBinaryWrapper,
-> +  nodejs,
-
-unused arguments (also stdenv), please remove
+Merged into master as 087208739f89e281ebe71135174ed58e2f8578af.

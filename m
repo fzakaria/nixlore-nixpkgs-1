@@ -1,70 +1,66 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] workflows/labels: add bottleneck for throttling
-Date: Tue, 17 Jun 2025 13:57:07 +0000
-Message-ID: <417547.patch.945ffffaff83@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] workflows/labels: improve logging for skipped PRs
+Date: Tue, 17 Jun 2025 13:57:08 +0000
+Message-ID: <417547.patch.848bddaff05d@nixpkgs.nixlore.dev>
 In-Reply-To: <417547@nixpkgs.nixlore.dev>
 References: <417547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417547/commits/945ffffaff83f248e2b7cd177af403c4b83f4206
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417547/commits/848bddaff05df3bb2be178286c839a052271ea8a
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should prevent us from hitting API rate limits, even when we run
-huge manual jobs. It just takes a bit longer.
+Conditions that cause a PR to be skipped are now marked clearly in the
+log output.
 
-(cherry picked from commit 114b4fcf48b1df8acd21082c89ee84cac704bc76)
+(cherry picked from commit f3b67f4eb5a1f757a0e784f6197e14a9d9cbcd80)
 ---
- .github/workflows/labels.yml | 24 +++++++++++++++++++++++-
- 1 file changed, 23 insertions(+), 1 deletion(-)
+ .github/workflows/labels.yml | 18 +++++++++++-------
+ 1 file changed, 11 insertions(+), 7 deletions(-)
 
 diff --git a/.github/workflows/labels.yml b/.github/workflows/labels.yml
-index 06f205f838e3..d1d846aa9fa1 100644
+index d1d846aa9fa1..ce126788ea69 100644
 --- a/.github/workflows/labels.yml
 +++ b/.github/workflows/labels.yml
-@@ -39,7 +39,7 @@ jobs:
-     if: github.event_name != 'schedule' || github.repository_owner == 'NixOS'
-     steps:
-       - name: Install dependencies
--        run: npm install @actions/artifact
-+        run: npm install @actions/artifact bottleneck
+@@ -128,10 +128,13 @@ jobs:
+               },
+               async (response, done) => (await Promise.allSettled(response.data.map(async (pull_request) => {
+                 try {
+-                  const log = (k,v) => core.info(`PR #${pull_request.number} - ${k}: ${v}`)
++                  const log = (k,v,skip) => {
++                    core.info(`PR #${pull_request.number} - ${k}: ${v}` + (skip ? ' (skipped)' : ''))
++                    return skip
++                  }
  
-       - name: Log current API rate limits
-         env:
-@@ -52,12 +52,34 @@ jobs:
-           UPDATED_WITHIN: ${{ inputs.updatedWithin }}
-         with:
-           script: |
-+            const Bottleneck = require('bottleneck')
-             const path = require('node:path')
-             const { DefaultArtifactClient } = require('@actions/artifact')
-             const { readFile } = require('node:fs/promises')
+-                  log('Last updated at', pull_request.updated_at)
+-                  if (new Date(pull_request.updated_at) < cutoff) return done()
++                  if (log('Last updated at', pull_request.updated_at, new Date(pull_request.updated_at) < cutoff))
++                    return done()
+                   log('URL', pull_request.html_url)
  
-             const artifactClient = new DefaultArtifactClient()
+                   const run_id = (await github.rest.actions.listWorkflowRuns({
+@@ -146,8 +149,8 @@ jobs:
  
-+            // Rate-Limiting and Throttling, see for details:
-+            //   https://github.com/octokit/octokit.js/issues/1069#throttling
-+            //   https://docs.github.com/en/rest/using-the-rest-api/best-practices-for-using-the-rest-api
-+            const allLimits = new Bottleneck({
-+              // Avoid concurrent requests
-+              maxConcurrent: 1,
-+              // Hourly limit is at 5000, but other jobs need some, too!
-+              // https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api
-+              reservoir: 1000,
-+              reservoirRefreshAmount: 1000,
-+              reservoirRefreshInterval: 60 * 60 * 1000
-+            })
-+            // Pause between mutative requests
-+            const writeLimits = new Bottleneck({ minTime: 1000 }).chain(allLimits)
-+            github.hook.wrap('request', async (request, options) => {
-+              if (['POST', 'PUT', 'PATCH', 'DELETE'].includes(options.method))
-+                return writeLimits.schedule(request.bind(null, options))
-+              else
-+                return allLimits.schedule(request.bind(null, options))
-+            })
-+
-             if (process.env.UPDATED_WITHIN && !/^\d+$/.test(process.env.UPDATED_WITHIN))
-               throw new Error('Please enter "updated within" as integer in hours.')
+                   // Newer PRs might not have run Eval to completion, yet. We can skip them, because this
+                   // job will be run as part of that Eval run anyway.
+-                  log('Last eval run', run_id ?? '<pending>')
+-                  if (!run_id) return;
++                  if (log('Last eval run', run_id ?? '<pending>', !run_id))
++                    return;
  
+                   const artifact = (await github.rest.actions.listWorkflowRunArtifacts({
+                     ...context.repo,
+@@ -159,8 +162,9 @@ jobs:
+                   // actually download the artifact in the next step and avoid that race condition.
+                   // Older PRs, where the workflow run was already eval.yml, but the artifact was not
+                   // called "comparison", yet, will be skipped as well.
+-                  log('Artifact expires at', artifact?.expires_at ?? '<not found>')
+-                  if (new Date(artifact?.expires_at ?? 0) < new Date(new Date().getTime() + 60 * 1000)) return;
++                  const expired = new Date(artifact?.expires_at ?? 0) < new Date(new Date().getTime() + 60 * 1000)
++                  if (log('Artifact expires at', artifact?.expires_at ?? '<not found>', expired))
++                    return;
+ 
+                   await artifactClient.downloadArtifact(artifact.id, {
+                     findBy: {

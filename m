@@ -1,15 +1,15 @@
-From: "greg-hellings" <greg-hellings@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fyne: 2.6.1 -> 1.26.1 (new tools repo)
-Date: Tue, 17 Jun 2025 20:35:06 +0000
-Message-ID: <417095.c2981757643@nixpkgs.nixlore.dev>
-In-Reply-To: <417095@nixpkgs.nixlore.dev>
-References: <417095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs_20: fix fetchpatch2 usage
+Date: Tue, 17 Jun 2025 20:36:51 +0000
+Message-ID: <417447.closed.1750192611@nixpkgs.nixlore.dev>
+In-Reply-To: <417447@nixpkgs.nixlore.dev>
+References: <417447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417095#issuecomment-2981757643
-X-GitHub-Login: greg-hellings
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417447
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, I know this looks like it's moving backwards in terms of version, but in the past 12 months the project moved the executable tool out of the library repository and into the tools repository, which has its own versioning scheme.
+Closed without merging.

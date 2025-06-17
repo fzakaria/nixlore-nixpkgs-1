@@ -1,19 +1,17 @@
-From: "eetwas" <eetwas@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mcp-k8s-go: init at 0.3.5
-Date: Tue, 17 Jun 2025 15:10:18 +0000
-Message-ID: <416765.r2936080675@nixpkgs.nixlore.dev>
-In-Reply-To: <416765@nixpkgs.nixlore.dev>
-References: <416765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hmcl: add multiple JDK support
+Date: Tue, 17 Jun 2025 16:50:37 +0000
+Message-ID: <416717.c2981093460@nixpkgs.nixlore.dev>
+In-Reply-To: <416717@nixpkgs.nixlore.dev>
+References: <416717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416765#pullrequestreview-2936080675
-X-GitHub-Login: eetwas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416717#issuecomment-2981093460
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-builds and works on both x86_64 and arm64; lgtm
-
-Reviewed-by: eetwas <eetwas@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5584

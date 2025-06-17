@@ -1,58 +1,50 @@
-From: "Kerstin Humm" <kerstin@erictapen.name>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] weblate: 5.11.4 -> 5.12.1
-Date: Tue, 17 Jun 2025 11:01:42 +0000
-Message-ID: <417505.patch.956537f83f15@nixpkgs.nixlore.dev>
-In-Reply-To: <417505@nixpkgs.nixlore.dev>
-References: <417505@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] qq: 3.2.17-2025.5.21 -> 3.2.18-2025.6.16 and init darwin at 6.9.75-2025.6.16
+Date: Tue, 17 Jun 2025 11:02:23 +0000
+Message-ID: <417506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417505/commits/956537f83f1515ca889eaa9f97e858ef650404de
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417506
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/WeblateOrg/weblate/releases/tag/weblate-5.12.1
----
- pkgs/by-name/we/weblate/package.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+This PR updates the package and adds darwin support.
 
-diff --git a/pkgs/by-name/we/weblate/package.nix b/pkgs/by-name/we/weblate/package.nix
-index 0c963455797f..259f5d06c125 100644
---- a/pkgs/by-name/we/weblate/package.nix
-+++ b/pkgs/by-name/we/weblate/package.nix
-@@ -27,7 +27,7 @@ let
- in
- python.pkgs.buildPythonApplication rec {
-   pname = "weblate";
--  version = "5.11.4";
-+  version = "5.12.1";
- 
-   pyproject = true;
- 
-@@ -40,7 +40,7 @@ python.pkgs.buildPythonApplication rec {
-     owner = "WeblateOrg";
-     repo = "weblate";
-     tag = "weblate-${version}";
--    hash = "sha256-0/PYl8A95r0xulaSawnSyrSqB7SiEBgd9TVP7OIla00=";
-+    hash = "sha256-8tqPxvSvVG1j/TGMozihtBYsn7oly41lP4iK3BwTmVk=";
-   };
- 
-   patches = [
-@@ -135,6 +135,7 @@ python.pkgs.buildPythonApplication rec {
-       siphashc
-       social-auth-app-django
-       social-auth-core
-+      standardwebhooks
-       tesserocr
-       translate-toolkit
-       translation-finder
-@@ -149,7 +150,7 @@ python.pkgs.buildPythonApplication rec {
-     ++ drf-spectacular.optional-dependencies.sidecar
-     ++ drf-standardized-errors.optional-dependencies.openapi;
- 
--  pythonRelaxDeps = [ "django-otp-webauthn" ];
-+  pythonRelaxDeps = [ "certifi" ];
- 
-   optional-dependencies = {
-     postgres = with python.pkgs; [ psycopg ];
+The design of sources.nix is similar to https://github.com/NixOS/nixpkgs/pull/416709.
+
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [X] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/417506
+base-commit: 30d6978d25ba2348a9f4042a99fb8f3e10776c64

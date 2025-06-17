@@ -1,50 +1,45 @@
-From: "EliRibble" <EliRibble@users.noreply.github.com>
+From: "Eli Ribble" <eli@gleipnir.technology>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/onlyoffice: add wopi setting
-Date: Tue, 17 Jun 2025 15:55:24 +0000
-Message-ID: <417590@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/onlyoffice: add wopi setting
+Date: Tue, 17 Jun 2025 15:55:25 +0000
+Message-ID: <417590.patch.9319694d2581@nixpkgs.nixlore.dev>
+In-Reply-To: <417590@nixpkgs.nixlore.dev>
+References: <417590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417590
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417590/commits/9319694d25812fbf490fef499f117d5d96e8e40d
 X-GitHub-Login: EliRibble
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added a boolean flag to enable WOPI support for OnlyOffice.
+Expose setting for enabling WOPI support flag in onlyoffice. It's useful
+and previously was hard-coded to disabled.
 
-This makes it possible for users to opt-in to this feature without having to find other ways to modify the configuration file.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+See https://api.onlyoffice.com/docs/docs-api/more-information/faq/using-wopi/
 ---
+ nixos/modules/services/web-apps/onlyoffice.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/417590
-base-commit: ac3f8faff5c1a4191489c7b2f006d9adf4797425
+diff --git a/nixos/modules/services/web-apps/onlyoffice.nix b/nixos/modules/services/web-apps/onlyoffice.nix
+index 2d0316761ab3..181baceb3c4c 100644
+--- a/nixos/modules/services/web-apps/onlyoffice.nix
++++ b/nixos/modules/services/web-apps/onlyoffice.nix
+@@ -97,6 +97,8 @@ in
+       default = "amqp://guest:guest@localhost:5672";
+       description = "The Rabbitmq in amqp URI style OnlyOffice should connect to.";
+     };
++
++    wopi = lib.mkEnableOption "Enable WOPI support";
+   };
+ 
+   config = lib.mkIf cfg.enable {
+@@ -314,7 +316,8 @@ in
+               .services.CoAuthoring.secret.outbox.string = "'"$(cat ${cfg.jwtSecretFile})"'" |
+               .services.CoAuthoring.secret.session.string = "'"$(cat ${cfg.jwtSecretFile})"'" |
+             ''}
+-              .rabbitmq.url = "${cfg.rabbitmqUrl}"
++              .rabbitmq.url = "${cfg.rabbitmqUrl}" |
++              .wopi.enable = "${toString cfg.wopi}"
+               ' /run/onlyoffice/config/default.json | sponge /run/onlyoffice/config/default.json
+ 
+             chmod u+w /run/onlyoffice/config/production-linux.json

@@ -1,38 +1,59 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mastodon: refactor passthru on source
-Date: Tue, 17 Jun 2025 15:38:56 +0000
-Message-ID: <417584@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mastodon: refactor passthru on source
+Date: Tue, 17 Jun 2025 15:38:57 +0000
+Message-ID: <417584.patch.85cecf033416@nixpkgs.nixlore.dev>
+In-Reply-To: <417584@nixpkgs.nixlore.dev>
+References: <417584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417584
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417584/commits/85cecf033416b2efc8426c46c05bb2d182336c75
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any attribute concatenation onto the result of mkDerivation will break *some* overrideability.
+Any attribute concatenation onto the result of mkDerivation will break
+*some* overrideability.
 
-This case is rather obscure. You'd have to do something like this to get an eval failure:
+This case is rather obscure. You'd have to do something like this to get
+an eval failure:
 
 ```
 (mastodon.override { srcOverride = mastodon.src.overrideAttrs { }; })
 ```
 
-This is not what I'am actually doing: I am calling `overrideAttrs` on every `callPackage` call for an experiment - and this break with it.
-
-## Things done
-
-Should cause no rebuilds.
-
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+This is not what I'am actually doing: I am calling `overrideAttrs` on
+every `callPackage` call for an experiment - and this break with it.
 ---
+ pkgs/servers/mastodon/source.nix | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/417584
-base-commit: decf49a38ec63776798bc220147a92d2dc8c9039
+diff --git a/pkgs/servers/mastodon/source.nix b/pkgs/servers/mastodon/source.nix
+index 4dcc524f01b3..63f408e1f81e 100644
+--- a/pkgs/servers/mastodon/source.nix
++++ b/pkgs/servers/mastodon/source.nix
+@@ -7,17 +7,18 @@
+ let
+   version = "4.3.8";
+ in
+-(applyPatches {
++applyPatches {
+   src = fetchFromGitHub {
+     owner = "mastodon";
+     repo = "mastodon";
+     rev = "v${version}";
+     hash = "sha256-08AApylDOz8oExZ0cRaZTgNAuP+1wiLkx0SDhkO2fMM=";
++
++    passthru = {
++      inherit version;
++      yarnHash = "sha256-IC4d/skIHEzJPuKlq4rMAqV+ydqquA6toq4WWCfuDxo=";
++      yarnMissingHashes = null;
++    };
+   };
+   patches = patches ++ [ ];
+-})
+-// {
+-  inherit version;
+-  yarnHash = "sha256-IC4d/skIHEzJPuKlq4rMAqV+ydqquA6toq4WWCfuDxo=";
+-  yarnMissingHashes = null;
+ }

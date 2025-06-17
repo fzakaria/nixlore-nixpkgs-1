@@ -1,60 +1,35 @@
-From: "DimitarNestorov" <DimitarNestorov@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tuist: 4.38.2 -> 4.53.4
-Date: Tue, 17 Jun 2025 12:12:42 +0000
-Message-ID: <417403.r2935407779@nixpkgs.nixlore.dev>
-In-Reply-To: <417403@nixpkgs.nixlore.dev>
-References: <417403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] workflows/labels: add bottleneck for throttling
+Date: Tue, 17 Jun 2025 12:12:53 +0000
+Message-ID: <417512.rc2152108854@nixpkgs.nixlore.dev>
+In-Reply-To: <417512.rc2152082760@nixpkgs.nixlore.dev>
+References: <417512@nixpkgs.nixlore.dev> <417512.rc2152082760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417403#pullrequestreview-2935407779
-X-GitHub-Login: DimitarNestorov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417512#discussion_r2152108854
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/.github/workflows/labels.yml b/.github/workflows/labels.yml
+> @@ -39,20 +39,43 @@ jobs:
+> [...]
+>  
+> +            // Rate-Limiting and Throttling, see for details:
+> +            //   https://github.com/octokit/octokit.js/issues/1069#throttling
+> +            //   https://docs.github.com/en/rest/using-the-rest-api/best-practices-for-using-the-rest-api
+> +            const allLimits = new Bottleneck({
+> +              // Avoid concurrent requests
+> +              maxConcurrent: 1,
+> +              reservoir: 2500, // Half of the actual limit, because other jobs need some, too!
 
-All good. Tested on `aarch64-darwin` with following commands:
-```sh
-$ nix run nixpkgs#nixpkgs-review pr 417403
-$ xcode-select -p
-/nix/store/i7m8av0nxj79z857bnjwcp0cvfry4bp5-Xcode.app/Contents/Developer
-$ ~/.cache/nixpkgs-review/pr-417403/results/tuist-aarch64-darwin/bin/tuist version
-4.53.4
-$ mkdir TuistTest
-$ cat >TuistTest/Project.swift <<EOF
-import ProjectDescription
-let project = Project(name: "Test", targets: [])
-EOF
-$  ~/.cache/nixpkgs-review/pr-417403/results/tuist-aarch64-darwin/bin/tuist generate --no-open --path TuistTest
-Loading and constructing the graph
-It might take a while if the cache is empty
-Using cache binaries for the following targets: 
-Generating workspace Test.xcworkspace
-Generating project Test
-Total time taken: 0.718s
+Can the comment change to "hourly" limit instead of "actual" limit, just to be clearer?
 
+We could even add a link to the relevant API limit docs :rocket: 
 
-✔ Success 
-  Project generated. 
-$ ls -1a TuistTest/
-.
-..
-Project.swift
-Test.xcodeproj
-Test.xcworkspace
-```
-## `nixpkgs-review` result
+> We should go lower, like 1500 imo
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+The last run was ~25 PRs. If we assume an average of 30, how many requests would that be?
 
-Command: `nixpkgs-review pr 417403`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- tuist
-
-Reviewed-by: DimitarNestorov <DimitarNestorov@users.noreply.github.com>
+If the numbers are reasonable, we could calibrate the reservoir such that a typical run would not be affected by our internal bottleneck, while still being maximally restrictive to avoid atypical runs impacting on our overall limits.

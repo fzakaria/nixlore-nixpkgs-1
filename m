@@ -1,38 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] whitesur-gtk-theme: 2025-04-03 -> 2025-06-14
-Date: Tue, 17 Jun 2025 08:47:26 +0000
-Message-ID: <417477.patch.4fadd5211e37@nixpkgs.nixlore.dev>
-In-Reply-To: <417477@nixpkgs.nixlore.dev>
-References: <417477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] workflow/labels: fix approved-by-maintainer label
+Date: Tue, 17 Jun 2025 08:50:45 +0000
+Message-ID: <417463.rc2151704970@nixpkgs.nixlore.dev>
+In-Reply-To: <417463.rc2151644080@nixpkgs.nixlore.dev>
+References: <417463@nixpkgs.nixlore.dev> <417463.rc2151644080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417477/commits/4fadd5211e377aff787e7e78dd743371c814c71f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417463#discussion_r2151704970
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wh/whitesur-gtk-theme/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/.github/workflows/labels.yml b/.github/workflows/labels.yml
+> @@ -105,6 +105,7 @@ jobs:
+> 
+>                    log('Last updated at', pull_request.updated_at)
+>                    if (new Date(pull_request.updated_at) < cutoff) return done()
+> +                  log('URL', pull_request.html_url)
 
-diff --git a/pkgs/by-name/wh/whitesur-gtk-theme/package.nix b/pkgs/by-name/wh/whitesur-gtk-theme/package.nix
-index 0fdb72fd553e..050a2c88ac2a 100644
---- a/pkgs/by-name/wh/whitesur-gtk-theme/package.nix
-+++ b/pkgs/by-name/wh/whitesur-gtk-theme/package.nix
-@@ -94,13 +94,13 @@ lib.checkListOfEnum "${pname}: window control buttons variants" [ "normal" "alt"
-   stdenv.mkDerivation
-   rec {
-     pname = "whitesur-gtk-theme";
--    version = "2025-04-03";
-+    version = "2025-06-14";
- 
-     src = fetchFromGitHub {
-       owner = "vinceliuice";
-       repo = pname;
-       rev = version;
--      hash = "sha256-XSghDBpxAjdQMB9tyV2NIM6j/AzmzsnybGGDYi7u3BQ=";
-+      hash = "sha256-+K2HAnpcCqfSw3WmiklMPnJTDuCSBiWe3aGNq2mnFLA=";
-     };
- 
-     nativeBuildInputs = [
+The idea is to be able to click through all PRs that were of *any interest* quickly. I'm fairly confident of the "updated since check" - and there's not much to check in this case. But all the other cases are more interesting: Why was there no eval run? Why was there no matching artifact? And most importantly: What the hell did the job *actually do* to the PR?

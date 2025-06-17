@@ -1,15 +1,24 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "BonusPlay" <BonusPlay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnunet: 0.24.1 -> 0.24.2
-Date: Tue, 17 Jun 2025 16:35:45 +0000
-Message-ID: <415488.merged.1750178145@nixpkgs.nixlore.dev>
-In-Reply-To: <415488@nixpkgs.nixlore.dev>
-References: <415488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghidra-extensions.ghidra-firmware-utils: init at 2024.04.20
+Date: Tue, 17 Jun 2025 16:51:10 +0000
+Message-ID: <415414.rc2152734142@nixpkgs.nixlore.dev>
+In-Reply-To: <415414.patch.1155da2fa740@nixpkgs.nixlore.dev>
+References: <415414@nixpkgs.nixlore.dev> <415414.patch.1155da2fa740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415488
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415414#discussion_r2152734142
+X-GitHub-Login: BonusPlay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a18e4adc22d797802997c17e7e9a126f372be041.
+> diff --git a/pkgs/tools/security/ghidra/extensions/ghidra-firmware-utils/default.nix b/pkgs/tools/security/ghidra/extensions/ghidra-firmware-utils/default.nix
+> @@ -0,0 +1,24 @@
+> +{
+> +  buildGhidraExtension,
+> +  fetchFromGitHub,
+> +  lib,
+> +}:
+> +buildGhidraExtension rec {
+
+prefer `let in` to `rec` https://github.com/NixOS/nixpkgs/issues/315337

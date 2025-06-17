@@ -1,25 +1,28 @@
-From: "YievCkim" <YievCkim@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elmPackages.elm: Fix runtime TLS connection to package.elm-lang.org
-Date: Tue, 17 Jun 2025 12:56:36 +0000
-Message-ID: <414495.c2980281920@nixpkgs.nixlore.dev>
-In-Reply-To: <414495@nixpkgs.nixlore.dev>
-References: <414495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xeus: 5.2.2 -> 5.2.3
+Date: Tue, 17 Jun 2025 14:34:18 +0000
+Message-ID: <414080.c2980631969@nixpkgs.nixlore.dev>
+In-Reply-To: <414080@nixpkgs.nixlore.dev>
+References: <414080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414495#issuecomment-2980281920
-X-GitHub-Login: YievCkim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414080#issuecomment-2980631969
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-unstable:
-> Could you please tell me when this fix will be available in unstable channel ?
+## `nixpkgs-review` result
 
-But we can continue on discourse with pleasure:
-https://discourse.elm-lang.org/t/elm-init-tls-issue/10231/14
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Or slack:
-https://elmlang.slack.com/archives/C0K8VHA6B/p1750090559103629
+Command: `nixpkgs-review pr 414080`
 
-or matrix:
-https://matrix.to/#/!6oudZq5zJjAyrxL2uY:0upti.me/$xpU6Z99Rmd-7IY2nJhkspT6nVxtNdIrQXYJ3dv3rsxg?via=lossy.network&via=matrix.org&via=envs.net
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- xeus
+- xeus-cling
+- xeus-zmq

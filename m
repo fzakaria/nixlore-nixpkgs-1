@@ -1,15 +1,29 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mermaid-cli: 11.4.2 -> 11.4.3
-Date: Tue, 17 Jun 2025 12:38:57 +0000
-Message-ID: <417220.c2980217924@nixpkgs.nixlore.dev>
-In-Reply-To: <417220@nixpkgs.nixlore.dev>
-References: <417220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.{kokoro, misaki}: init at 0-unstable-2025-06-16
+Date: Tue, 17 Jun 2025 12:40:04 +0000
+Message-ID: <417378.rc2152163109@nixpkgs.nixlore.dev>
+In-Reply-To: <417378.patch.b08e5d1b4b45@nixpkgs.nixlore.dev>
+References: <417378@nixpkgs.nixlore.dev> <417378.patch.b08e5d1b4b45@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417220#issuecomment-2980217924
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417378#discussion_r2152163109
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for review and merge :pray:
+> diff --git a/pkgs/development/python-modules/misaki/default.nix b/pkgs/development/python-modules/misaki/default.nix
+> @@ -0,0 +1,117 @@
+> [...]
+> +    })
+> +  ];
+> +
+> +  nativeBuildInputs = [
+> +    hatchling
+> +  ];
+> +
+> +  propagatedBuildInputs = [
+
+```suggestion
+  dependencies = [
+```

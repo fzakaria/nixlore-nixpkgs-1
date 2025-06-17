@@ -1,15 +1,27 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trzsz-ssh: init at 0.1.22
-Date: Tue, 17 Jun 2025 18:33:26 +0000
-Message-ID: <417517.r2936691537@nixpkgs.nixlore.dev>
-In-Reply-To: <417517@nixpkgs.nixlore.dev>
-References: <417517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] garage_2: init at 2.0.0, move tests to runTest
+Date: Tue, 17 Jun 2025 18:41:02 +0000
+Message-ID: <417549.rc2152936919@nixpkgs.nixlore.dev>
+In-Reply-To: <417549.rc2152913574@nixpkgs.nixlore.dev>
+References: <417549@nixpkgs.nixlore.dev> <417549.rc2152913574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417517#pullrequestreview-2936691537
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417549#discussion_r2152936919
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/nixos/tests/garage/basic.nix b/nixos/tests/garage/basic.nix
+> @@ -1,106 +1,40 @@
+> [...]
+> +          {
+> +            replication_factor = 1;
+> +            consistency_mode = "consistent";
+> +          }
+> +        else
+> +          {
+> +            replication_mode = "none";
+> +          };
+
+Hmm, I didn't realize that and hadn't even tried using the newer settings. I was trying to keep the behavior of the 1.x tests the same. I'm inclined to leave as is, but thanks for pointing it out.

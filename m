@@ -1,27 +1,15 @@
-From: "henrispriet" <henrispriet@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: styluslabs-write: fails to launch on x86_64-linux
-Date: Tue, 17 Jun 2025 14:16:55 +0000
-Message-ID: <416488.c2980564820@nixpkgs.nixlore.dev>
-In-Reply-To: <416488@nixpkgs.nixlore.dev>
-References: <416488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains-toolbox: correctly pass ICU dependency
+Date: Tue, 17 Jun 2025 14:29:46 +0000
+Message-ID: <416422.merged.1750170586@nixpkgs.nixlore.dev>
+In-Reply-To: <416422@nixpkgs.nixlore.dev>
+References: <416422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/416488#issuecomment-2980564820
-X-GitHub-Login: henrispriet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416422
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So the previous working version of nixpkgs was `NixOS, 25.05 (Warbler), 25.05.20250513.adaa24f`. When I
-
-1. reset `flake.lock` to that version
-2. rebuild switch
-3. reboot
-
-The program launches fine again. The restart is really necessary. But then when I
-
-1. reset `flake.lock` to the newer version (`NixOS, 25.11 (Xantusia), 25.11.20250607.3e3afe5
-`)
-2. rebuild switch
-
-It still launches, but as soon as i reboot, I get the segmentation fault again :/.
+Merged into master as f0544b7c346940b0c87d8ab6f47872127e476eb8.

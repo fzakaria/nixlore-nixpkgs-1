@@ -1,50 +1,62 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "Sizhe Zhao" <prc.zhao@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gqlgenc: use patch from upstream
-Date: Wed, 18 Jun 2025 09:14:20 +0000
-Message-ID: <417786@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gqlgenc: use patch from upstream
+Date: Wed, 18 Jun 2025 09:14:21 +0000
+Message-ID: <417786.patch.e6e69118f71d@nixpkgs.nixlore.dev>
+In-Reply-To: <417786@nixpkgs.nixlore.dev>
+References: <417786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417786
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417786/commits/e6e69118f71dadec088bac26daf9062a16aa05a0
 X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Follow up of https://github.com/NixOS/nixpkgs/pull/398878.
-
-Related: https://github.com/Yamashou/gqlgenc/pull/288.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [X] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/gq/gqlgenc/fix-version.patch | 11 -----------
+ pkgs/by-name/gq/gqlgenc/package.nix       |  7 ++++++-
+ 2 files changed, 6 insertions(+), 12 deletions(-)
+ delete mode 100644 pkgs/by-name/gq/gqlgenc/fix-version.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/417786
-base-commit: 0c9e0c242afdaf5042406fd1f6b7bc424493a409
+diff --git a/pkgs/by-name/gq/gqlgenc/fix-version.patch b/pkgs/by-name/gq/gqlgenc/fix-version.patch
+deleted file mode 100644
+index 083660c9b2f7..000000000000
+--- a/pkgs/by-name/gq/gqlgenc/fix-version.patch
++++ /dev/null
+@@ -1,11 +0,0 @@
+---- a/main.go
+-+++ b/main.go
+-@@ -9,7 +9,7 @@
+- 	"github.com/urfave/cli/v2"
+- )
+- 
+--const version = "0.31.0"
+-+var version string
+- 
+- var versionCmd = &cli.Command{
+- 	Name:  "version",
+diff --git a/pkgs/by-name/gq/gqlgenc/package.nix b/pkgs/by-name/gq/gqlgenc/package.nix
+index fdf28ea3d6db..e7fbbffdf53c 100644
+--- a/pkgs/by-name/gq/gqlgenc/package.nix
++++ b/pkgs/by-name/gq/gqlgenc/package.nix
+@@ -1,6 +1,7 @@
+ {
+   buildGoModule,
+   fetchFromGitHub,
++  fetchpatch2,
+   lib,
+   versionCheckHook,
+ }:
+@@ -17,7 +18,11 @@ buildGoModule (finalAttrs: {
+   };
+ 
+   patches = [
+-    ./fix-version.patch
++    (fetchpatch2 {
++      name = "fix-version.patch";
++      url = "https://github.com/Yamashou/gqlgenc/commit/aad0599a70780696a9530a7adffebfff53538695.patch?full_index=1";
++      hash = "sha256-moidhkkO/5It8kH1VlwbV+YLlMOTXKH3RyLKGCA2chw=";
++    })
+   ];
+ 
+   excludedPackages = [ "example" ];

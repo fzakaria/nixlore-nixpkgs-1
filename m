@@ -1,35 +1,29 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vobcopy: 1.2.0 -> 1.2.1; change upstream
-Date: Wed, 18 Jun 2025 15:10:45 +0000
-Message-ID: <416156.c2984629094@nixpkgs.nixlore.dev>
-In-Reply-To: <416156@nixpkgs.nixlore.dev>
-References: <416156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: 0.189.5 -> 0.190.6
+Date: Wed, 18 Jun 2025 15:48:47 +0000
+Message-ID: <416071.c2984780715@nixpkgs.nixlore.dev>
+In-Reply-To: <416071@nixpkgs.nixlore.dev>
+References: <416071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416156#issuecomment-2984629094
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416071#issuecomment-2984780715
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result for [#416156](https://github.com/NixOS/nixpkgs/pull/416156)
+## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 416156 `
-
-Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/15736525239
-
----
-### `x86_64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- vobcopy
+Command: `nixpkgs-review pr 416071`
+Commit: `488bd5924932353873400ec7298726c0ff740916`
 
 ---
-### `aarch64-linux` (sandbox = true)
+### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 3 packages built:
 
-- vobcopy
+- zed-editor
+- zed-editor-fhs
+- zed-editor.remote_server

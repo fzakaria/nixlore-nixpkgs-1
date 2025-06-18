@@ -1,44 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "cybardev" <cybardev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fish-lsp: 1.0.9-1 -> 1.0.9
-Date: Wed, 18 Jun 2025 22:03:01 +0000
-Message-ID: <417974.patch.422efc9fd1be@nixpkgs.nixlore.dev>
-In-Reply-To: <417974@nixpkgs.nixlore.dev>
-References: <417974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyrefly: 0.17.1 -> 0.20.2; refactor
+Date: Wed, 18 Jun 2025 22:06:29 +0000
+Message-ID: <417968.rc2155583262@nixpkgs.nixlore.dev>
+In-Reply-To: <417968.rc2155563758@nixpkgs.nixlore.dev>
+References: <417968@nixpkgs.nixlore.dev> <417968.rc2155563758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417974/commits/422efc9fd1bea1a010ccbafbd1c3a0e3382b6672
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417968#discussion_r2155583262
+X-GitHub-Login: cybardev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fi/fish-lsp/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/py/pyrefly/package.nix b/pkgs/by-name/py/pyrefly/package.nix
+> @@ -1,41 +1,30 @@
+> [...]
+> -  build-system = [ maturin ];
+> -
+> -  nativeBuildInputs = with rustPlatform; [
+> -    cargoSetupHook
+> -    maturinBuildHook
+> -  ];
+> +  buildAndTestSubdir = "pyrefly";
+> +  cargoHash = "sha256-EkGw7y5NtJ6Yd3DzL4z+81I0v5WyIwZ28klHXMqHjJc=";
 
-diff --git a/pkgs/by-name/fi/fish-lsp/package.nix b/pkgs/by-name/fi/fish-lsp/package.nix
-index 52f6af662810..d641245d7a42 100644
---- a/pkgs/by-name/fi/fish-lsp/package.nix
-+++ b/pkgs/by-name/fi/fish-lsp/package.nix
-@@ -15,18 +15,18 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "fish-lsp";
--  version = "1.0.9-1";
-+  version = "1.0.9";
- 
-   src = fetchFromGitHub {
-     owner = "ndonfris";
-     repo = "fish-lsp";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-NyEhvW5NMqvESdbauxur7xWAzQiQdTVklGMYhckNAnw=";
-+    hash = "sha256-8Rt9BTeDhF/UbkGdRODF0477YCmTDjjUL11545uYyAI=";
-   };
- 
-   yarnOfflineCache = fetchYarnDeps {
-     yarnLock = finalAttrs.src + "/yarn.lock";
--    hash = "sha256-xB4kWpPQbA1OkXNr5sozPIP96dLJhwoDUpesE6DORzg=";
-+    hash = "sha256-fe6aUesx6bgwPXSykugdVLHnHwDlHROFjtEQyxIwtvY=";
-   };
- 
-   nativeBuildInputs = [
+@dtomvan Not anymore: https://github.com/NixOS/nixpkgs/blob/329fd2121fe48e2e6ce16fb018133a5c19e6d377/doc/release-notes/rl-2505.section.md?plain=1#L163

@@ -1,13 +1,13 @@
-From: "jkachmar" <jkachmar@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pyroscope: init at 1.13.4
-Date: Wed, 18 Jun 2025 03:36:41 +0000
-Message-ID: <417723.rc2153569359@nixpkgs.nixlore.dev>
+Date: Wed, 18 Jun 2025 03:41:41 +0000
+Message-ID: <417723.rc2153572953@nixpkgs.nixlore.dev>
 In-Reply-To: <417723.rc2153542034@nixpkgs.nixlore.dev>
 References: <417723@nixpkgs.nixlore.dev> <417723.rc2153542034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417723#discussion_r2153569359
-X-GitHub-Login: jkachmar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417723#discussion_r2153572953
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +  meta = {
 > +    description = "Continuous Profiling Platform. Debug performance issues down to a single line of code";
 
-for what it's worth, "Debug performance issues [..]" is what Grafana has as the repo description upstream (even if it isn't phrased the way I would say it, myself).
+You can change it yourself, but it must be one sentence:
+
+> Be short, just one sentence.
+
+https://github.com/NixOS/nixpkgs/tree/master/pkgs#meta-attributes

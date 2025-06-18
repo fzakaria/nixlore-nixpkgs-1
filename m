@@ -1,15 +1,27 @@
-From: "tetov" <tetov@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] abb-libegm: init at 0-unstable-2023-02-22
-Date: Wed, 18 Jun 2025 12:18:45 +0000
-Message-ID: <417824.c2983971148@nixpkgs.nixlore.dev>
-In-Reply-To: <417824@nixpkgs.nixlore.dev>
-References: <417824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nero-umu: init at 1.1.1
+Date: Wed, 18 Jun 2025 12:19:59 +0000
+Message-ID: <417756.rc2154456645@nixpkgs.nixlore.dev>
+In-Reply-To: <417756.patch.07bf7cc418af@nixpkgs.nixlore.dev>
+References: <417756@nixpkgs.nixlore.dev> <417756.patch.07bf7cc418af@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417824#issuecomment-2983971148
-X-GitHub-Login: tetov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417756#discussion_r2154456645
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sibling package: #417825
+> diff --git a/pkgs/by-name/ne/nero-umu/package.nix b/pkgs/by-name/ne/nero-umu/package.nix
+> @@ -0,0 +1,96 @@
+> [...]
+> +
+> +  preFixup = ''
+> +    qtWrapperArgs+=(
+> +      --prefix PATH : $out/bin:${
+> +        lib.makeBinPath [
+> +          icoextract
+> +          icoutils
+> +          winetricks
+
+Also `curl`

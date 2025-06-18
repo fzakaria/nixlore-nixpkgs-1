@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flyctl: 0.3.140 -> 0.3.144
-Date: Wed, 18 Jun 2025 21:19:25 +0000
-Message-ID: <417962.patch.b1ff84ac9ca8@nixpkgs.nixlore.dev>
-In-Reply-To: <417962@nixpkgs.nixlore.dev>
-References: <417962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] vscode-extensions.ph-hawkins.arc-plus: init at 1.0.2
+Date: Wed, 18 Jun 2025 21:26:28 +0000
+Message-ID: <417955.c2985741214@nixpkgs.nixlore.dev>
+In-Reply-To: <417955@nixpkgs.nixlore.dev>
+References: <417955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417962/commits/b1ff84ac9ca8b45b1182729eeecce37a0b4a8eaa
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417955#issuecomment-2985741214
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fl/flyctl/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/fl/flyctl/package.nix b/pkgs/by-name/fl/flyctl/package.nix
-index 045a4154b49a..2b029b290541 100644
---- a/pkgs/by-name/fl/flyctl/package.nix
-+++ b/pkgs/by-name/fl/flyctl/package.nix
-@@ -9,16 +9,16 @@
- 
- buildGoModule rec {
-   pname = "flyctl";
--  version = "0.3.140";
-+  version = "0.3.144";
- 
-   src = fetchFromGitHub {
-     owner = "superfly";
-     repo = "flyctl";
-     rev = "v${version}";
--    hash = "sha256-YlpK0gRHk9LbzDwSSJAc05ZYHRWPZ67Qi6SxImNzUTE=";
-+    hash = "sha256-Uk6XeqdNXDs9H1Dzxy2uiF1ulIPoOxtZSoe2XU/6f0Q=";
-   };
- 
--  vendorHash = "sha256-mOPOVVG7c3PI/ltlwHBzNGqSyj6nMIvemYObrWezrqQ=";
-+  vendorHash = "sha256-GWEEhn2O6Wxrd3y7w4h8Qz8/4GA1z++QsrOi9r58Rg8=";
- 
-   subPackages = [ "." ];
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 417955`
+Commit: `4ce1353faa8ab2070642e14bfcb983fb0b313115`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vscode-extensions.ph-hawkins.arc-plus

@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] evcc: 0.204.2 -> 0.204.3
-Date: Wed, 18 Jun 2025 16:31:04 +0000
-Message-ID: <417868.merged.1750264264@nixpkgs.nixlore.dev>
-In-Reply-To: <417868@nixpkgs.nixlore.dev>
-References: <417868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcphost: 0.8.0 -> 0.13.1
+Date: Wed, 18 Jun 2025 16:34:28 +0000
+Message-ID: <417812.merged.1750264468@nixpkgs.nixlore.dev>
+In-Reply-To: <417812@nixpkgs.nixlore.dev>
+References: <417812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417868
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417812
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 20792e283d6d3cf62ce1ede15738f5e87bc0ab7c.
+Merged into master as b3f0ecbe54ebde240bc3e86d2452d1c5256b1fb0.

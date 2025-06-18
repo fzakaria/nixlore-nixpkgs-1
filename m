@@ -1,15 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fcitx5-table-other: 5.1.4 -> 5.1.5
-Date: Wed, 18 Jun 2025 20:26:31 +0000
-Message-ID: <417702.merged.1750278391@nixpkgs.nixlore.dev>
-In-Reply-To: <417702@nixpkgs.nixlore.dev>
-References: <417702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] structurizr-cli: init at 2025.05.28
+Date: Wed, 18 Jun 2025 20:28:16 +0000
+Message-ID: <417630.rc2155438526@nixpkgs.nixlore.dev>
+In-Reply-To: <417630.patch.8dd338f83179@nixpkgs.nixlore.dev>
+References: <417630@nixpkgs.nixlore.dev> <417630.patch.8dd338f83179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417702
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417630#discussion_r2155438526
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 95893b5c5dcdc37f1098c3d570859a1582b3ec7d.
+> diff --git a/pkgs/by-name/st/structurizr-cli/package.nix b/pkgs/by-name/st/structurizr-cli/package.nix
+> @@ -0,0 +1,61 @@
+> [...]
+> +    runHook postInstall
+> +  '';
+> +
+> +  doInstallCheck = true;
+> +
+> +  installCheckPhase = ''
+> +    $out/bin/structurizr-cli help > /dev/null
+> +  '';
+
+I think that this can be removed if you use `versionCheckHook`.

@@ -1,36 +1,15 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_jasmin-compiler:_2025.02.1_=E2=86=92_2025.06.0?=
-Date: Wed, 18 Jun 2025 13:10:27 +0000
-Message-ID: <417837.patch.ff1f8c0787ed@nixpkgs.nixlore.dev>
-In-Reply-To: <417837@nixpkgs.nixlore.dev>
-References: <417837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloudflared: 2025.6.0 -> 2025.6.1
+Date: Wed, 18 Jun 2025 13:10:30 +0000
+Message-ID: <417721.merged.1750252230@nixpkgs.nixlore.dev>
+In-Reply-To: <417721@nixpkgs.nixlore.dev>
+References: <417721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417837/commits/ff1f8c0787ed156104097337dc988c438d7aa977
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417721
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ja/jasmin-compiler/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ja/jasmin-compiler/package.nix b/pkgs/by-name/ja/jasmin-compiler/package.nix
-index c9d3350ea293..78617d04a8bd 100644
---- a/pkgs/by-name/ja/jasmin-compiler/package.nix
-+++ b/pkgs/by-name/ja/jasmin-compiler/package.nix
-@@ -9,11 +9,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "jasmin-compiler";
--  version = "2025.02.1";
-+  version = "2025.06.0";
- 
-   src = fetchurl {
-     url = "https://github.com/jasmin-lang/jasmin/releases/download/v${version}/jasmin-compiler-v${version}.tar.bz2";
--    hash = "sha256-7WGEtsTJ4/R+30gzFlYpCvZrZyziZ6gDCemWEFX+5hk=";
-+    hash = "sha256-VjWNvg/aF+omobF8b4YpRwVYM5K/b0GLoe1P/83ilk8=";
-   };
- 
-   nativeBuildInputs = with ocamlPackages; [
+Merged into master as 839a9e34094b8945d9f34029936d7c648e2a1910.

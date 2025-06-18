@@ -1,17 +1,15 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "pilz0" <pilz0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] vectorcode.chromadb: enable check phase
-Date: Wed, 18 Jun 2025 19:18:56 +0000
-Message-ID: <417811.c2985437434@nixpkgs.nixlore.dev>
-In-Reply-To: <417811@nixpkgs.nixlore.dev>
-References: <417811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcp-grafana: 0.4.2 -> 0.5.0
+Date: Wed, 18 Jun 2025 19:26:38 +0000
+Message-ID: <417816.c2985454663@nixpkgs.nixlore.dev>
+In-Reply-To: <417816@nixpkgs.nixlore.dev>
+References: <417816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417811#issuecomment-2985437434
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417816#issuecomment-2985454663
+X-GitHub-Login: pilz0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for building on Darwin! I only have x86_64-linux machines... I need to get around to setting up the GitHub action that runs nixpkgs-review on all platforms!
-
-Back on topic... Is there an easy way to tell the tests to run sequentially? E.g. some pytest flag? This _looks_ like a concurrency issue.
+Thx for the review

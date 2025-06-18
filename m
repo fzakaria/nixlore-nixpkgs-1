@@ -1,30 +1,19 @@
-From: "Zane van Iperen" <zane@zanevaniperen.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rpcs3: remove me as maintainer
-Date: Wed, 18 Jun 2025 14:12:24 +0000
-Message-ID: <417862.patch.6ecce07cc743@nixpkgs.nixlore.dev>
-In-Reply-To: <417862@nixpkgs.nixlore.dev>
-References: <417862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] various: remove useless callPackage
+Date: Wed, 18 Jun 2025 14:14:07 +0000
+Message-ID: <417818.c2984396957@nixpkgs.nixlore.dev>
+In-Reply-To: <417818@nixpkgs.nixlore.dev>
+References: <417818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417862/commits/6ecce07cc74304b7a0ef344ddd14a443bb182c72
-X-GitHub-Login: vs49688
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417818#issuecomment-2984396957
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/rp/rpcs3/package.nix | 1 -
- 1 file changed, 1 deletion(-)
+Yeah, the ability to call `override {}` (without arguments!) is kind of pointless ;)
 
-diff --git a/pkgs/by-name/rp/rpcs3/package.nix b/pkgs/by-name/rp/rpcs3/package.nix
-index d45d14703673..607f0728b6d7 100644
---- a/pkgs/by-name/rp/rpcs3/package.nix
-+++ b/pkgs/by-name/rp/rpcs3/package.nix
-@@ -162,7 +162,6 @@ stdenv.mkDerivation {
-       abbradar
-       neonfuz
-       ilian
--      zane
-     ];
-     license = licenses.gpl2Only;
-     platforms = [
+Also see the commit about `rustPlatform`: Here, there was already a call of `callPackages` (plural!) around it, so the inner `callPackage` really didn't do a thing, at all. It wasn't even possible to access `.override` there.
+
+I tried adding `callPackages` to the lua and octave cases, but it seems like that's not too easy, because `makeScope` and `makeScopeWithSplicing` don't provide `callPackages`, yet - only `callPackage`. But that's what *should* have been done, I think.

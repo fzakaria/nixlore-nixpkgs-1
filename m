@@ -1,70 +1,60 @@
 From: "jkachmar" <j@mercury.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pyroscope: init at 1.13.4
-Date: Wed, 18 Jun 2025 03:00:18 +0000
-Message-ID: <417723.patch.64bb4f9bf17f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pyroscope: address review feedback
+Date: Wed, 18 Jun 2025 03:00:19 +0000
+Message-ID: <417723.patch.6fb2de92136f@nixpkgs.nixlore.dev>
 In-Reply-To: <417723@nixpkgs.nixlore.dev>
 References: <417723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417723/commits/64bb4f9bf17f61cb851ea90f5e7d5a57904b4fde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417723/commits/6fb2de92136f4839c44c31021868a51a849e45dd
 X-GitHub-Login: jkachmar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/py/pyroscope/package.nix | 45 +++++++++++++++++++++++++++
- 1 file changed, 45 insertions(+)
- create mode 100644 pkgs/by-name/py/pyroscope/package.nix
+ pkgs/by-name/py/pyroscope/package.nix | 20 +++++++++++++++++++-
+ 1 file changed, 19 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/py/pyroscope/package.nix b/pkgs/by-name/py/pyroscope/package.nix
-new file mode 100644
-index 000000000000..0f9422f598fe
---- /dev/null
+index 0f9422f598fe..aa3269d674b1 100644
+--- a/pkgs/by-name/py/pyroscope/package.nix
 +++ b/pkgs/by-name/py/pyroscope/package.nix
-@@ -0,0 +1,45 @@
-+{
-+  buildGoModule,
-+  lib,
-+  fetchFromGitHub,
-+  nix-update-script,
-+  ...
-+}:
+@@ -1,7 +1,10 @@
+ {
++  stdenv,
+   buildGoModule,
+   lib,
+   fetchFromGitHub,
++  versionCheckHook,
++  installShellFiles,
+   nix-update-script,
+   ...
+ }:
+@@ -32,10 +35,25 @@ buildGoModule (finalAttrs: {
+     "-X=github.com/grafana/pyroscope/pkg/util/build.BuildDate=1970-01-01T00:00:00Z"
+   ];
+ 
++  # We're overriding the version in 'ldFlags', so we should check that the
++  # derivation 'version' string is found in 'pyroscope --version'.
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  doInstallCheck = true;
++  versionCheckProgram = "${placeholder "out"}/bin/${finalAttrs.meta.mainProgram}";
++  versionCheckProgramArg = "--version";
 +
-+buildGoModule (finalAttrs: {
-+  pname = "pyroscope";
-+  version = "1.13.4";
++  nativeBuildInputs = [ installShellFiles ];
++  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
++    installShellCompletion --cmd pyroscope \
++      --bash <($out/bin/pyroscope completion bash) \
++      --fish <($out/bin/pyroscope completion fish) \
++      --zsh <($out/bin/pyroscope completion zsh)
++  '';
 +
-+  src = fetchFromGitHub {
-+    owner = "grafana";
-+    repo = "pyroscope";
-+    rev = "v1.13.4";
-+    hash = "sha256-nyb91BO4zzJl3AG/ojBO+q7WiicZYmOtztW6FTlQHMM=";
-+  };
-+
-+  vendorHash = "sha256-GZMoXsoE3pL0T3tkWY7i1f9sGy5uVDqeurCvBteqV9A=";
-+  proxyVendor = true;
-+
-+  subPackages = [
-+    "cmd/pyroscope"
-+    "cmd/profilecli"
-+  ];
-+
-+  ldflags = [
-+    "-X=github.com/grafana/pyroscope/pkg/util/build.Branch=${finalAttrs.src.rev}"
-+    "-X=github.com/grafana/pyroscope/pkg/util/build.Version=${finalAttrs.version}"
-+    "-X=github.com/grafana/pyroscope/pkg/util/build.Revision=${finalAttrs.src.rev}"
-+    "-X=github.com/grafana/pyroscope/pkg/util/build.BuildDate=1970-01-01T00:00:00Z"
-+  ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Continuous Profiling Platform. Debug performance issues down to a single line of code";
-+    homepage = "https://github.com/grafana/pyroscope";
-+    changelog = "https://github.com/grafana/pyroscope/blob/${finalAttrs.src.rev}/CHANGELOG.md";
-+    license = lib.licenses.agpl3Only;
-+    maintainers = [ lib.teams.mercury ];
-+    mainProgram = "pyroscope";
-+  };
-+})
+   passthru.updateScript = nix-update-script { };
+ 
+   meta = {
+-    description = "Continuous Profiling Platform. Debug performance issues down to a single line of code";
++    description = "Continuous profiling platform; debug performance issues down to a single line of code";
+     homepage = "https://github.com/grafana/pyroscope";
+     changelog = "https://github.com/grafana/pyroscope/blob/${finalAttrs.src.rev}/CHANGELOG.md";
+     license = lib.licenses.agpl3Only;

@@ -1,15 +1,15 @@
-From: "brianmay" <brianmay@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: piper-tts: Illegal instruction on RPI4
-Date: Wed, 18 Jun 2025 01:02:38 +0000
-Message-ID: <417684.c2982271270@nixpkgs.nixlore.dev>
-In-Reply-To: <417684@nixpkgs.nixlore.dev>
-References: <417684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromium,chromedriver: 137.0.7151.103 -> 137.0.7151.119
+Date: Wed, 18 Jun 2025 01:03:40 +0000
+Message-ID: <417647.merged.1750208620@nixpkgs.nixlore.dev>
+In-Reply-To: <417647@nixpkgs.nixlore.dev>
+References: <417647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/417684#issuecomment-2982271270
-X-GitHub-Login: brianmay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417647
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That command appears to work... But suspect you might be correct that onnxruntime is be to blame regardless. Just need to be able to prove it :-)
+Merged into master as 4e5b6983841f695a70f4086d9c82297bcd16307c.

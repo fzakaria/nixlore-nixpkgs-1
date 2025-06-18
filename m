@@ -1,22 +1,17 @@
-From: "pilz0" <pilz0@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] fixVersioneerSourcesHook: init
-Date: Wed, 18 Jun 2025 18:53:22 +0000
-Message-ID: <417859.rc2155280463@nixpkgs.nixlore.dev>
-In-Reply-To: <417859.patch.fb340ffeeb67@nixpkgs.nixlore.dev>
-References: <417859@nixpkgs.nixlore.dev> <417859.patch.fb340ffeeb67@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] niri: explicitly set commit hash to "Nixpkgs"
+Date: Wed, 18 Jun 2025 18:55:05 +0000
+Message-ID: <417830.c2985376071@nixpkgs.nixlore.dev>
+In-Reply-To: <417830@nixpkgs.nixlore.dev>
+References: <417830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417859#discussion_r2155280463
-X-GitHub-Login: pilz0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417830#issuecomment-2985376071
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/birch/default.nix b/pkgs/development/python-modules/birch/default.nix
-> @@ -20,6 +21,7 @@ buildPythonPackage rec {
->      repo = "birch";
->      rev = "v${version}";
+> Nice idea, but I think this isn't possible even with a raw archive from github; `curl -fsSL https://github.com/apple/pkl/archive/master.tar.gz | git get-tar-commit-id` returns nothing...
 
-```suggestion
-    tag = "v${version}";
-```
+I think it might be because you used an untagged release? https://github.com/YaLTeR/niri/archive/refs/tags/v25.05.1.tar.gz works for me for instance.

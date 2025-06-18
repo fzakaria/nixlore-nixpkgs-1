@@ -1,27 +1,42 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] illuminanced: init at 1.0.2
-Date: Wed, 18 Jun 2025 11:40:24 +0000
-Message-ID: <416655.rc2154382926@nixpkgs.nixlore.dev>
-In-Reply-To: <416655.patch.5e3c0b8ab39f@nixpkgs.nixlore.dev>
-References: <416655@nixpkgs.nixlore.dev> <416655.patch.5e3c0b8ab39f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.yte: 1.8.0 -> 1.8.1
+Date: Wed, 18 Jun 2025 12:13:08 +0000
+Message-ID: <416632.c2983954430@nixpkgs.nixlore.dev>
+In-Reply-To: <416632@nixpkgs.nixlore.dev>
+References: <416632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416655#discussion_r2154382926
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416632#issuecomment-2983954430
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/il/illuminanced/package.nix b/pkgs/by-name/il/illuminanced/package.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +    substituteInPlace src/main.rs \
-> +      --replace-fail /usr/local/etc/illuminanced.toml $out/usr/local/etc/illuminanced.toml
-> +  '';
-> +
-> +  postInstall = ''
-> +    install -Dm0644 illuminanced.toml $out/usr/local/etc/illuminanced.toml
-> +  '';
-> +
+## `nixpkgs-review` result
 
-Would be good to add https://nixos.org/manual/nixpkgs/unstable/#versioncheckhook
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 416632`
+Commit: `69ccaf97cc37b88bbe2d8b0f33da3acc36612a95`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 16 packages built:
+
+- python312Packages.snakemake
+- python312Packages.snakemake-storage-plugin-s3
+- python312Packages.snakemake-storage-plugin-s3.dist
+- python312Packages.snakemake-storage-plugin-xrootd
+- python312Packages.snakemake-storage-plugin-xrootd.dist
+- python312Packages.snakemake.dist
+- python312Packages.yte
+- python312Packages.yte.dist
+- snakemake (python313Packages.snakemake)
+- python313Packages.snakemake-storage-plugin-s3
+- python313Packages.snakemake-storage-plugin-s3.dist
+- python313Packages.snakemake-storage-plugin-xrootd
+- python313Packages.snakemake-storage-plugin-xrootd.dist
+- snakemake.dist (python313Packages.snakemake.dist)
+- python313Packages.yte
+- python313Packages.yte.dist

@@ -1,57 +1,170 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] go-mockery: 2.53.3 -> 3.4.0
-Date: Wed, 18 Jun 2025 14:43:04 +0000
-Message-ID: <417877@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] go-mockery: 2.53.3 -> 3.4.0
+Date: Wed, 18 Jun 2025 14:43:05 +0000
+Message-ID: <417877.patch.01ba6830dec8@nixpkgs.nixlore.dev>
+In-Reply-To: <417877@nixpkgs.nixlore.dev>
+References: <417877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417877
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417877/commits/01ba6830dec8c9de82a24eebffd15f51414867b1
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/vektra/mockery/compare/refs/tags/v2.53.3...refs/tags/v3.4.0
 
-## Things done
-
-- **go-mockery: 2.53.3 -> 3.4.0**
-- **go-mockery_2: init at 2.53.4**
-
-replaces: #404433
-
-I started by doing https://github.com/opencloud-eu/opencloud/pull/1070 for opencloud and when I went to adjust git-teams the migration path wasn't obvious.
-Then I noticed the migration guide listed a very very generous support window to the end of 2029.
-
-I'd prefer if we could drop go-mockery_2 but for now it'll give is some padding while projects move over.
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - `sandbox = relaxed`
-  - [X] `sandbox = true`
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [X] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - (Module updates) Added a release notes entry if the change is significant
-  - (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+Move to finalAttrs func
+Replace version check test with version check hook
+Added release note
 ---
+ doc/release-notes/rl-2511.section.md   |  2 +
+ pkgs/by-name/go/go-mockery/package.nix | 94 ++++++++++++--------------
+ 2 files changed, 45 insertions(+), 51 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/417877
-base-commit: 9e9554c0b5273a8193aefcd8ba04b793be1dbad9
+diff --git a/doc/release-notes/rl-2511.section.md b/doc/release-notes/rl-2511.section.md
+index 1f28d5222632..3538d45a7817 100644
+--- a/doc/release-notes/rl-2511.section.md
++++ b/doc/release-notes/rl-2511.section.md
+@@ -43,6 +43,8 @@
+   of the [4.3 release](https://github.com/netbox-community/netbox/releases/tag/v4.2.0),
+   make the required changes to your database, if needed, then upgrade by setting `services.netbox.package = pkgs.netbox_4_3;` in your configuration.
+ 
++- `go-mockery` has been updated to v3. For migration instructions see the [upstream documentation](https://vektra.github.io/mockery/latest/v3/).
++
+ ## Other Notable Changes {#sec-nixpkgs-release-25.11-notable-changes}
+ 
+ <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
+diff --git a/pkgs/by-name/go/go-mockery/package.nix b/pkgs/by-name/go/go-mockery/package.nix
+index 99cd99afeaaa..ecc0dddaf54e 100644
+--- a/pkgs/by-name/go/go-mockery/package.nix
++++ b/pkgs/by-name/go/go-mockery/package.nix
+@@ -1,80 +1,72 @@
+ {
+   lib,
+-  buildGoModule, # sync with go below, update to latest release
++  stdenv,
++  buildGoModule,
+   fetchFromGitHub,
+-
+-  # passthru test
+-  go-mockery,
+-  runCommand,
+-  go,
++  versionCheckHook,
++  go-task,
++  gotestsum,
+ }:
+ 
+-buildGoModule rec {
++buildGoModule (finalAttrs: {
+   pname = "go-mockery";
+-  version = "2.53.3";
++  version = "3.4.0";
+ 
+   src = fetchFromGitHub {
+     owner = "vektra";
+     repo = "mockery";
+-    rev = "v${version}";
+-    sha256 = "sha256-X0cHpv4o6pzgjg7+ULCuFkspeff95WFtJbVHqy4LxAg=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-qcK0FXtAL7kJ+dotthmnMcGa9wu97UsDKBoKy5lD2W4=";
+   };
+ 
++  proxyVendor = true;
++  vendorHash = "sha256-Xy2w61ATNDOZKtdekeA9NSdyJq2/eiEZ9iJ3PDSUm9Q=";
++
+   ldflags = [
+     "-s"
+     "-w"
+-    "-X"
+-    "github.com/vektra/mockery/v${lib.versions.major version}/pkg/logging.SemVer=v${version}"
++    "-X github.com/vektra/mockery/v${lib.versions.major finalAttrs.version}/internal/logging.SemVer=v${finalAttrs.version}"
+   ];
+ 
+   env.CGO_ENABLED = false;
+ 
+-  proxyVendor = true;
+-  vendorHash = "sha256-AQY4x2bLqMwHIjoKHzEm1hebR29gRs3LJN8i00Uup5o=";
+-
+   subPackages = [ "." ];
+ 
+-  preCheck = ''
+-    # check all paths
+-    unset subPackages
+-
+-    substituteInPlace ./pkg/generator_test.go --replace-fail 0.0.0-dev ${version}
+-    substituteInPlace ./pkg/logging/logging_test.go --replace-fail v0.0 v${lib.versions.majorMinor version}
+-  '';
+-
+-  passthru.tests = {
+-    generateMock =
+-      runCommand "${pname}-test"
+-        {
+-          nativeBuildInputs = [ go-mockery ];
+-          buildInputs = [ go ];
+-        }
+-        ''
+-          if [[ $(${meta.mainProgram} --version) != *"${version}"* ]]; then
+-            echo "Error: program version does not match package version"
+-            exit 1
+-          fi
++  nativeCheckInputs = [
++    versionCheckHook
++    go-task
++    gotestsum
++  ];
+ 
+-          export HOME=$TMPDIR
++  prePatch = ''
++    # remove test.ci's dependency on lint since we don't need it and
++    # it tries to use remote golangci-lint
++    substituteInPlace Taskfile.yml \
++      --replace-fail "deps: [lint]" "" \
++      --replace-fail "go run gotest.tools/gotestsum" "gotestsum"
+ 
+-          cat <<EOF > foo.go
+-          package main
++    # patch scripts used in e2e testing
++    patchShebangs e2e
++  '';
+ 
+-          type Foo interface {
+-            Bark() string
+-          }
+-          EOF
++  checkPhase = ''
++    runHook preCheck
+ 
+-          ${meta.mainProgram} --name Foo --dir .
++    ${
++      # TestRemoteTemplates/schema_validation_OK fails only on x86_64-darwin
++      (lib.optionalString (
++        stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86
++      ) "rm -rf e2e/test_remote_templates/")
++    }
++    # run unit tests and e2e tests plus pre-gen necessary mocks
++    task test.ci
+ 
+-          if [[ ! -f "mocks/Foo.go" ]]; then
+-            echo "Error: mocks/Foo.go was not generated by ${pname}"
+-            exit 1
+-          fi
++    runHook postCheck
++  '';
+ 
+-          touch $out
+-        '';
+-  };
++  doInstallCheck = true;
++  versionCheckProgram = "${placeholder "out"}/bin/mockery";
++  versionCheckProgramArg = "version";
+ 
+   meta = {
+     homepage = "https://github.com/vektra/mockery";
+@@ -86,4 +78,4 @@ buildGoModule rec {
+     mainProgram = "mockery";
+     license = lib.licenses.bsd3;
+   };
+-}
++})

@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.stem: 1.8.3-unstable-2024-02-13 -> 1.8.3
-Date: Wed, 18 Jun 2025 17:44:25 +0000
-Message-ID: <417918@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.stem: 1.8.3-unstable-2024-02-13 -> 1.8.3
+Date: Wed, 18 Jun 2025 17:44:26 +0000
+Message-ID: <417918.patch.a816ae735933@nixpkgs.nixlore.dev>
+In-Reply-To: <417918@nixpkgs.nixlore.dev>
+References: <417918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417918
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417918/commits/a816ae73593323627ae29f005cb1620ddcf5b697
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,41 +15,87 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/torproject/stem/compare/9a9c7d43a7fdcde6d4a9cf95b831fb5e5923a160...refs/tags/1.8.3
 
 Changelog: https://github.com/torproject/stem/blob/refs/tags/1.8.3/docs/change_log.rst
-
-fixes https://github.com/NixOS/nixpkgs/issues/417871
-cc @ForgottenBeast
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ .../python-modules/stem/default.nix           | 40 +++++++++++--------
+ 1 file changed, 23 insertions(+), 17 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/417918
-base-commit: 106daa382b3a5625c9698cbff9f13bbee8c62dbe
+diff --git a/pkgs/development/python-modules/stem/default.nix b/pkgs/development/python-modules/stem/default.nix
+index fd7cf8c9d6bf..21924aee174f 100644
+--- a/pkgs/development/python-modules/stem/default.nix
++++ b/pkgs/development/python-modules/stem/default.nix
+@@ -1,9 +1,8 @@
+ {
+   lib,
+   buildPythonPackage,
+-  pythonOlder,
+   fetchFromGitHub,
+-  fetchpatch,
++  fetchurl,
+   setuptools,
+   cryptography,
+   mock,
+@@ -12,28 +11,35 @@
+ 
+ buildPythonPackage rec {
+   pname = "stem";
+-  version = "1.8.3-unstable-2024-02-13";
+-
+-  disabled = pythonOlder "3.6";
+-
++  version = "1.8.3";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "torproject";
+     repo = "stem";
+-    rev = "9a9c7d43a7fdcde6d4a9cf95b831fb5e5923a160";
+-    hash = "sha256-Oc73Jx31SLzuhT9Iym5HHszKfflKZ+3aky5flXudvmI=";
++    tag = version;
++    hash = "sha256-FK7ldpOGEQ+VYLgwL7rGSGNtD/2iz11b0YOa78zNGDk=";
+   };
+ 
+   patches = [
+-    # fixes deprecated test assertion, assertRaisesRegexp in python 3
+-    (fetchpatch {
+-      url = "https://github.com/trishtzy/stem/commit/d5012a1039f05c69ebe832723ce96ecbe8f79fe1.patch";
+-      hash = "sha256-ozOTx4/c86sW/9Ss5eZ6ZxX63ByJT5x7JF6wBBd+VFY=";
++    (fetchurl {
++      url = "https://gitlab.archlinux.org/archlinux/packaging/packages/python-stem/-/raw/729ce635a4dbf519bab0cd4195d507b0b9bf6c9a/fix-build-cryptography.patch";
++      hash = "sha256-RTh3RVpDaNRFrSoAEfMVAO1VPWmnhdd5W+M0N9AEr24=";
++    })
++    (fetchurl {
++      name = "cryptography-42-compat.patch";
++      url = "https://gitlab.archlinux.org/archlinux/packaging/packages/python-stem/-/raw/main/9f1fa4ac.patch";
++      hash = "sha256-2pj5eeurGN9HC02U2gZibt8gNWHYU92tlETZlbaT35A=";
+     })
+   ];
+ 
+-  nativeBuildInputs = [ setuptools ];
++  postPatch = ''
++    # https://github.com/torproject/stem/pull/155
++    substituteInPlace stem/util/test_tools.py test/integ/*/*.py test/unit/*/*.py test/unit/version.py \
++      --replace-quiet assertRaisesRegexp assertRaisesRegex
++  '';
++
++  build-system = [ setuptools ];
+ 
+   nativeCheckInputs = [
+     cryptography
+@@ -48,13 +54,13 @@ buildPythonPackage rec {
+     runHook postCheck
+   '';
+ 
+-  meta = with lib; {
+-    changelog = "https://github.com/torproject/stem/blob/${src.rev}/docs/change_log.rst";
++  meta = {
++    changelog = "https://github.com/torproject/stem/blob/${src.tag}/docs/change_log.rst";
+     description = "Controller library that allows applications to interact with Tor";
+     mainProgram = "tor-prompt";
+     downloadPage = "https://github.com/torproject/stem";
+     homepage = "https://stem.torproject.org/";
+-    license = licenses.lgpl3Only;
+-    maintainers = with maintainers; [ dotlambda ];
++    license = lib.licenses.lgpl3Only;
++    maintainers = with lib.maintainers; [ dotlambda ];
+   };
+ }

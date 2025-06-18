@@ -1,54 +1,30 @@
-From: "robsliwi" <robsliwi@users.noreply.github.com>
+From: "sodiboo" <sodiboo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ansible: 11.5.0 -> 11.7.0
-Date: Wed, 18 Jun 2025 08:38:42 +0000
-Message-ID: <411654.c2983246296@nixpkgs.nixlore.dev>
-In-Reply-To: <411654@nixpkgs.nixlore.dev>
-References: <411654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] formats.kdl: init
+Date: Wed, 18 Jun 2025 08:59:24 +0000
+Message-ID: <412029.rc2154058014@nixpkgs.nixlore.dev>
+In-Reply-To: <412029.patch.e41739278171@nixpkgs.nixlore.dev>
+References: <412029@nixpkgs.nixlore.dev> <412029.patch.e41739278171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411654#issuecomment-2983246296
-X-GitHub-Login: robsliwi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412029#discussion_r2154058014
+X-GitHub-Login: sodiboo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/doc/manual/development/settings-options.section.md b/nixos/doc/manual/development/settings-options.section.md
+> @@ -364,6 +364,67 @@ have a predefined type and string generator already declared under
+>      and returning a set with [CDN](https://github.com/dzikoysk/cdn)-specific
+>      attributes `type` and `generate` as specified [below](#pkgs-formats-result).
+>  
+> +`pkgs.formats.kdl` { }
+> +
+> +:   A function taking an empty attribute set (for future extensibility)
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+you added the version like i asked, but forgot to update this part of the manual
 
-Command: `nixpkgs-review pr 411654`
-Commit: `9f15b838ec5464ce6232de8d1113880d0c91b895`
+```suggestion
+`pkgs.formats.kdl` { `version` }
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 28 packages built:
-
-- ansible (ansible_2_18, python312Packages.ansible-core)
-- ansible-later
-- ansible-later.dist
-- ansible-lint
-- ansible-lint.dist
-- ansible-navigator
-- ansible-navigator.dist
-- ansible.dist (ansible_2_18.dist, python312Packages.ansible-core.dist)
-- ansible_2_16
-- ansible_2_16.dist
-- ansible_2_17
-- ansible_2_17.dist
-- molecule (python312Packages.molecule)
-- molecule.dist (python312Packages.molecule.dist)
-- python312Packages.ansible
-- python312Packages.ansible-compat
-- python312Packages.ansible-compat.dist
-- python312Packages.ansible-kernel
-- python312Packages.ansible-kernel.dist
-- python312Packages.ansible-runner
-- python312Packages.ansible-runner.dist
-- python312Packages.ansible-vault-rw
-- python312Packages.ansible-vault-rw.dist
-- python312Packages.ansible.dist
-- python312Packages.pytest-ansible
-- python312Packages.pytest-ansible.dist
-- python312Packages.pytest-testinfra
-- python312Packages.pytest-testinfra.dist
+:   A function taking a version number (which must be exactly `1`, for future extensibility)
+```

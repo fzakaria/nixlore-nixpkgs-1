@@ -1,24 +1,17 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] awf: 1.4.0 -> 3.0.0
-Date: Wed, 18 Jun 2025 20:17:51 +0000
-Message-ID: <417475.rc2155423597@nixpkgs.nixlore.dev>
-In-Reply-To: <417475.patch.1f1b9885e7df@nixpkgs.nixlore.dev>
-References: <417475@nixpkgs.nixlore.dev> <417475.patch.1f1b9885e7df@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdePackages.sierra-breeze-enhanced: 2.1.0 -> 2.1.1
+Date: Wed, 18 Jun 2025 20:18:05 +0000
+Message-ID: <417542.r2940550333@nixpkgs.nixlore.dev>
+In-Reply-To: <417542@nixpkgs.nixlore.dev>
+References: <417542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417475#discussion_r2155423597
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417542#pullrequestreview-2940550333
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/aw/awf/package.nix b/pkgs/by-name/aw/awf/package.nix
-> @@ -5,19 +5,22 @@
->    autoreconfHook,
->    gtk2,
->    gtk3,
-> +  gtk4,
-> +  libnotify,
-> +  hicolor-icon-theme,
+Approved.
 
-These are unused. Although `libnotify` should be added to `buildInputs`.
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

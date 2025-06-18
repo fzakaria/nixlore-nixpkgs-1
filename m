@@ -1,15 +1,18 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "scarlet-storm" <scarlet-storm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] objfw: 1.3.1 -> 1.3.2
-Date: Wed, 18 Jun 2025 12:09:21 +0000
-Message-ID: <417485.merged.1750248561@nixpkgs.nixlore.dev>
-In-Reply-To: <417485@nixpkgs.nixlore.dev>
-References: <417485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libvirt: 11.0.0 -> 11.4.0
+Date: Wed, 18 Jun 2025 12:24:18 +0000
+Message-ID: <417265.c2983988793@nixpkgs.nixlore.dev>
+In-Reply-To: <417265@nixpkgs.nixlore.dev>
+References: <417265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417485
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417265#issuecomment-2983988793
+X-GitHub-Login: scarlet-storm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 371f309c92e3de52d288a11915e0331485b95d6f.
+
+> Btw: What is the best practice to run the update script?! I used a `nix repl` with `:b pkgs.libvirt.updateScript` and then manually executed the script that was build..
+
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#how-are-update-scripts-executed

@@ -1,13 +1,13 @@
-From: "DavHau" <DavHau@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] nixos: Add meta.tests
-Date: Wed, 18 Jun 2025 08:34:15 +0000
-Message-ID: <413892.rc2153999424@nixpkgs.nixlore.dev>
+Date: Wed, 18 Jun 2025 08:59:23 +0000
+Message-ID: <413892.rc2154057975@nixpkgs.nixlore.dev>
 In-Reply-To: <413892.rc2153770515@nixpkgs.nixlore.dev>
 References: <413892@nixpkgs.nixlore.dev> <413892.rc2153770515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413892#discussion_r2153999424
-X-GitHub-Login: DavHau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413892#discussion_r2154057975
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +  Example:
 > +    nix-build maintainers/nixos-tests-for-files.nix --arg files '[ nixos/modules/services/databases/postgresql.nix ]'
 
-`nix-build` builds whatever you provide it with. If the function returns an attrset, it will build all those attributes.
+I guess the question is whether we should be suggesting `nix-instantiate` instead of or alongside `nix-build`

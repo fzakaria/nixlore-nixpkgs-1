@@ -1,26 +1,31 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nero-umu: init at 1.1.1
-Date: Wed, 18 Jun 2025 11:50:53 +0000
-Message-ID: <417756.rc2154402362@nixpkgs.nixlore.dev>
-In-Reply-To: <417756.rc2154248542@nixpkgs.nixlore.dev>
-References: <417756@nixpkgs.nixlore.dev> <417756.rc2154248542@nixpkgs.nixlore.dev>
+Date: Wed, 18 Jun 2025 11:52:16 +0000
+Message-ID: <417756.rc2154404895@nixpkgs.nixlore.dev>
+In-Reply-To: <417756.rc2154359077@nixpkgs.nixlore.dev>
+References: <417756@nixpkgs.nixlore.dev> <417756.rc2154359077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417756#discussion_r2154402362
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417756#discussion_r2154404895
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ne/nero-umu/neroprefix.patch b/pkgs/by-name/ne/nero-umu/neroprefix.patch
-> @@ -0,0 +1,11 @@
-> +--- neroprefixsettings.cpp.orig	2025-06-18 12:51:30.701739072 +0300
-> ++++ neroprefixsettings.cpp	2025-06-18 12:52:48.981782336 +0300
-> +@@ -598,7 +598,7 @@
-> +         tmpDir.mkdir("nero-manager");
-> +     QProcess process;
-> +     process.setWorkingDirectory(tmpDir.path()+"/nero-manager");
-> +-    process.start("/usr/bin/curl", { "-o", "bridge.zip", "-L", "https://github.com/EnderIce2/rpc-bridge/releases/latest/download/bridge.zip" });
-> ++    process.start(QStandardPaths::findExecutable("curl"), { "-o", "bridge.zip", "-L", "https://github.com/EnderIce2/rpc-bridge/releases/latest/download/bridge.zip" });
+> diff --git a/pkgs/by-name/ne/nero-umu/package.nix b/pkgs/by-name/ne/nero-umu/package.nix
+> @@ -0,0 +1,96 @@
+> [...]
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +    install -Dm755 "nero-umu" "$out/bin/nero-umu"
+> +    for size in 32 48 64 128; do
+> +      install -Dm644 "${src}/img/ico/ico_"$size".png" "$out/share/icons/hicolor/"$size"x"$size"/apps/xyz.TOS.Nero.png"
+> +    done
+> +    install -Dm644 "${src}/xyz.TOS.Nero.desktop" "$out/share/applications/xyz.TOS.Nero.desktop"
 
-Oh, I see, it's a windows executable running inside wine. Fine.
+```suggestion
+      install -Dm644 "$src/img/ico/ico_"$size".png" "$out/share/icons/hicolor/"$size"x"$size"/apps/xyz.TOS.Nero.png"
+    done
+    install -Dm644 "$src/xyz.TOS.Nero.desktop" "$out/share/applications/xyz.TOS.Nero.desktop"
+```

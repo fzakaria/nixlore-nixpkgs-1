@@ -1,15 +1,23 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openrazer: 3.10.1 -> 3.10.3
-Date: Wed, 18 Jun 2025 04:59:36 +0000
-Message-ID: <413803.merged.1750222776@nixpkgs.nixlore.dev>
-In-Reply-To: <413803@nixpkgs.nixlore.dev>
-References: <413803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] nixos: Add meta.tests
+Date: Wed, 18 Jun 2025 06:31:38 +0000
+Message-ID: <413892.rc2153756402@nixpkgs.nixlore.dev>
+In-Reply-To: <413892.rc2133796019@nixpkgs.nixlore.dev>
+References: <413892@nixpkgs.nixlore.dev> <413892.rc2133796019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413803
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413892#discussion_r2153756402
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e7673f96305230a1d18d712edf6b65d708a38e37.
+> diff --git a/maintainers/nixos-tests-for-files.nix b/maintainers/nixos-tests-for-files.nix
+
+> I guess computing a list in nix is too expensive
+
+The file header literally says:
+
+> Returns a list of tests for a given list of NixOS module files (and/or other files which will be ignored).
+
+I think you assume I meant to *eval* all tests for difference. I did not. Same approach, just based on changed files. The goal of this PR is clearly to run stuff in any of the CIs - and I think the location of the file is just wrong for that.

@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] oxide-rs: 0.9.0+20241204.0.0 -> 0.12.0+20250604.0.0
-Date: Wed, 18 Jun 2025 03:01:18 +0000
-Message-ID: <403094.merged.1750215678@nixpkgs.nixlore.dev>
-In-Reply-To: <403094@nixpkgs.nixlore.dev>
-References: <403094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zrok: 0.4.46 -> 1.0.3
+Date: Wed, 18 Jun 2025 21:14:33 +0000
+Message-ID: <403364.c2985713261@nixpkgs.nixlore.dev>
+In-Reply-To: <403364@nixpkgs.nixlore.dev>
+References: <403364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403094
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403364#issuecomment-2985713261
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5395fb3ab3f97b9b7abca147249fa2e8ed27b192.
+Closed by #411911.

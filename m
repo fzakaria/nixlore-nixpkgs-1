@@ -1,29 +1,15 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] smoked-salmon: init at 0.9.6
-Date: Wed, 18 Jun 2025 16:06:25 +0000
-Message-ID: <416926.rc2154998487@nixpkgs.nixlore.dev>
-In-Reply-To: <416926.patch.9c8e02a0a34e@nixpkgs.nixlore.dev>
-References: <416926@nixpkgs.nixlore.dev> <416926.patch.9c8e02a0a34e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] caesura: init at 0.25.2
+Date: Wed, 18 Jun 2025 16:10:59 +0000
+Message-ID: <417031.c2984873124@nixpkgs.nixlore.dev>
+In-Reply-To: <417031@nixpkgs.nixlore.dev>
+References: <417031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416926#discussion_r2154998487
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417031#issuecomment-2984873124
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sm/smoked-salmon/package.nix b/pkgs/by-name/sm/smoked-salmon/package.nix
-> @@ -0,0 +1,85 @@
-> [...]
-> +    "--suffix"
-> +    "PATH"
-> +    ":"
-> +    (lib.makeBinPath runtimeDeps)
-> +  ];
-> +
-> +  meta = with lib; {
-> +    description = "an uploading script for Gazelle-based music trackers";
-
-```suggestion
-    description = "Uploading script for Gazelle-based music trackers";
-```
+I've unresolved the suggested change you've not applied above, and you resolved it again. Do you have any objections or you just overlooked that?

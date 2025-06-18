@@ -1,85 +1,40 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "Krutonium" <Krutonium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mandelbulber: cleanup/add tests
-Date: Wed, 18 Jun 2025 21:54:52 +0000
-Message-ID: <417971.patch.fff79c396505@nixpkgs.nixlore.dev>
-In-Reply-To: <417971@nixpkgs.nixlore.dev>
-References: <417971@nixpkgs.nixlore.dev>
+Subject: [Request] (optional?) patch to disable grabbing file associations in Wine
+Date: Wed, 18 Jun 2025 21:55:53 +0000
+Message-ID: <417972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417971/commits/fff79c396505b9ff3afcc1398704009629058581
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/417972
+X-GitHub-Login: Krutonium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The package has a test suite, but it's run by just using the --test option on
-the main program. So I added it to passthru.tests. This required switching to
-finalAttrs (so I could use finalPackage).
----
- .../graphics/mandelbulber/default.nix         | 23 +++++++++++++++----
- 1 file changed, 19 insertions(+), 4 deletions(-)
+One of the biggest gripes I see people including myself have with Wine is that it loves grabbing your default file associations and changing them to whatever it wants, for example opening images in Wine Internet Explorer - And frequently *re-doing this* after you fix it. (I have gone as far as setting up xdg manually on my system via nix and it still manages to steal file associations.)
 
-diff --git a/pkgs/applications/graphics/mandelbulber/default.nix b/pkgs/applications/graphics/mandelbulber/default.nix
-index c00ba7439514..00e61c66a7f1 100644
---- a/pkgs/applications/graphics/mandelbulber/default.nix
-+++ b/pkgs/applications/graphics/mandelbulber/default.nix
-@@ -2,6 +2,9 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
-+  runCommand,
-+  writableTmpDirAsHomeHook,
-+  nix-update-script,
-   libpng,
-   gsl,
-   libsndfile,
-@@ -15,14 +18,14 @@
- assert withOpenCL -> opencl-clhpp != null;
- assert withOpenCL -> ocl-icd != null;
+It turns out the solution is pretty simple to fix it: 
+
+You remove -a from the `winemenubuilder` arguments.
+
+Thus I would love to ask if you'd be willing to add either as a default, or an easy enable that will be built by Hydra (because lord knows Wine takes forever to compile) the attached patch. I have verified this works on my system against `pkgs.wineWowPackages.stable`. I don't *think* it will automatically effect older wine prefixes, but it should effect all future ones.
+
+```
+diff --git a/loader/wine.inf.in b/loader/wine.inf.in
+index 8e6956b3e9f..261a16dc5b9 100644
+--- a/loader/wine.inf.in
++++ b/loader/wine.inf.in
+@@ -2587,7 +2587,7 @@ StartType=3
+ ErrorControl=1
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "mandelbulber";
-   version = "2.33";
- 
-   src = fetchFromGitHub {
-     owner = "buddhi1980";
-     repo = "mandelbulber2";
--    rev = version;
-+    rev = finalAttrs.version;
-     sha256 = "sha256-3PPgH9E+k2DFm8ib1bmvTsllQ9kYi3oLDwPHcs1Otac=";
-   };
- 
-@@ -45,13 +48,25 @@ stdenv.mkDerivation rec {
-       ocl-icd
-     ];
- 
--  sourceRoot = "${src.name}/mandelbulber2";
-+  sourceRoot = "${finalAttrs.src.name}/mandelbulber2";
- 
-   qmakeFlags = [
-     "SHARED_PATH=${placeholder "out"}"
-     (if withOpenCL then "qmake/mandelbulber-opencl.pro" else "qmake/mandelbulber.pro")
-   ];
- 
-+  passthru = {
-+    tests = {
-+      test = runCommand "mandelbulber2-test" {
-+        nativeBuildInputs = [
-+          finalAttrs.finalPackage
-+          writableTmpDirAsHomeHook
-+        ];
-+      } "mandelbulber2 --test && touch $out";
-+    };
-+    updateScript = nix-update-script { };
-+  };
-+
-   meta = with lib; {
-     description = "3D fractal rendering engine";
-     mainProgram = "mandelbulber2";
-@@ -61,4 +76,4 @@ stdenv.mkDerivation rec {
-     platforms = platforms.linux;
-     maintainers = with maintainers; [ kovirobi ];
-   };
--}
-+})
+ [Services]
+-HKLM,%CurrentVersion%\RunServices,"winemenubuilder",2,"%11%\winemenubuilder.exe -a -r"
++HKLM,%CurrentVersion%\RunServices,"winemenubuilder",2,"%11%\winemenubuilder.exe -r"
+ HKLM,"System\CurrentControlSet\Services\Eventlog\Application",,16
+ HKLM,"System\CurrentControlSet\Services\Eventlog\System","Sources",0x10000,""
+```
+
+(Tagging Maintainers according to search.nixos.org)
+@avnik @bendlas @jmc-figueira @kira-bruneau @7c6f434c @reckenrode
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/417972

@@ -1,41 +1,71 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pantheon.switchboard-plug-keyboard: 8.0.2 -> 8.1.0
-Date: Wed, 18 Jun 2025 16:10:01 +0000
-Message-ID: <417904@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pantheon.switchboard-plug-keyboard: 8.0.2 -> 8.1.0
+Date: Wed, 18 Jun 2025 16:10:02 +0000
+Message-ID: <417904.patch.e7cddde7a47b@nixpkgs.nixlore.dev>
+In-Reply-To: <417904@nixpkgs.nixlore.dev>
+References: <417904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417904
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417904/commits/e7cddde7a47bb8806ed4bf0a2686db2c815dd15b
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/elementary/settings-keyboard/compare/8.0.2...8.1.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/417904
-base-commit: 764aa689a5e7975c2e2c6f4514fa99c271b9d692
+ .../pantheon/apps/switchboard-plugs/keyboard/default.nix    | 6 ++++--
+ .../apps/switchboard-plugs/keyboard/fix-paths.patch         | 4 ++--
+ 2 files changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/desktops/pantheon/apps/switchboard-plugs/keyboard/default.nix b/pkgs/desktops/pantheon/apps/switchboard-plugs/keyboard/default.nix
+index 032758e1fb27..bf6b223048df 100644
+--- a/pkgs/desktops/pantheon/apps/switchboard-plugs/keyboard/default.nix
++++ b/pkgs/desktops/pantheon/apps/switchboard-plugs/keyboard/default.nix
+@@ -8,6 +8,7 @@
+   ninja,
+   pkg-config,
+   vala,
++  elementary-settings-daemon,
+   libadwaita,
+   libgee,
+   gettext,
+@@ -25,13 +26,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "switchboard-plug-keyboard";
+-  version = "8.0.2";
++  version = "8.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "elementary";
+     repo = "settings-keyboard";
+     rev = version;
+-    sha256 = "sha256-j2D6NSwHTZQJaHm664fHF4VkcExpYwoq/J3SXus30nw=";
++    sha256 = "sha256-8lgoR7nYqUJfLr9UhqnFJWw9x9l97RxgIkAwodHgrzI=";
+   };
+ 
+   patches = [
+@@ -54,6 +55,7 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   buildInputs = [
++    elementary-settings-daemon # io.elementary.settings-daemon.applications
+     gnome-settings-daemon # media-keys
+     granite7
+     gsettings-desktop-schemas
+diff --git a/pkgs/desktops/pantheon/apps/switchboard-plugs/keyboard/fix-paths.patch b/pkgs/desktops/pantheon/apps/switchboard-plugs/keyboard/fix-paths.patch
+index 47f29161c472..e88453433c07 100644
+--- a/pkgs/desktops/pantheon/apps/switchboard-plugs/keyboard/fix-paths.patch
++++ b/pkgs/desktops/pantheon/apps/switchboard-plugs/keyboard/fix-paths.patch
+@@ -6,8 +6,8 @@ index bd461685..b6371096 100644
+  
+          onscreen_keyboard_settings.clicked.connect (() => {
+              try {
+--                var appinfo = AppInfo.create_from_commandline ("onboard-settings", null, NONE);
+-+                var appinfo = AppInfo.create_from_commandline ("@onboard@/bin/onboard-settings", null, NONE);
++-                var appinfo = GLib.AppInfo.create_from_commandline ("onboard-settings", null, NONE);
+++                var appinfo = GLib.AppInfo.create_from_commandline ("@onboard@/bin/onboard-settings", null, NONE);
+                  appinfo.launch (null, null);
+              } catch (Error e) {
+                  critical ("Unable to launch onboard-settings: %s", e.message);

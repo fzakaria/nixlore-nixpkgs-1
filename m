@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-25.05] qemu: 9.2.3 -> 9.2.4
-Date: Wed, 18 Jun 2025 18:09:58 +0000
-Message-ID: <415943.merged.1750270198@nixpkgs.nixlore.dev>
-In-Reply-To: <415943@nixpkgs.nixlore.dev>
-References: <415943@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_zed-editor_0.189.5_=E2=86=92_0.190.4?=
+Date: Wed, 18 Jun 2025 18:32:45 +0000
+Message-ID: <415962.closed.1750271565@nixpkgs.nixlore.dev>
+In-Reply-To: <415962@nixpkgs.nixlore.dev>
+References: <415962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415943
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/415962
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-25.05 as 13092e62784f998945b94300185527568966054f.
+Closed.

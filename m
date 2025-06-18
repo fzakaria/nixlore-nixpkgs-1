@@ -1,27 +1,21 @@
-From: "limwa" <limwa@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] deno: 2.3.5 -> 2.3.6, fix tests
-Date: Wed, 18 Jun 2025 18:27:07 +0000
-Message-ID: <416177.rc2155239042@nixpkgs.nixlore.dev>
-In-Reply-To: <416177.rc2155237184@nixpkgs.nixlore.dev>
-References: <416177@nixpkgs.nixlore.dev> <416177.rc2155237184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: 0.189.5 -> 0.190.6
+Date: Wed, 18 Jun 2025 18:30:53 +0000
+Message-ID: <416071.c2985315701@nixpkgs.nixlore.dev>
+In-Reply-To: <416071@nixpkgs.nixlore.dev>
+References: <416071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416177#discussion_r2155239042
-X-GitHub-Login: limwa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416071#issuecomment-2985315701
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/de/deno/package.nix b/pkgs/by-name/de/deno/package.nix
-> @@ -21,25 +22,33 @@
-> [...]
-> -  cargoHash = "sha256-XJy7+cARYEX8tAPXLHJnEwXyZIwPaqhM7ZUzoem1Wo0=";
-> +  cargoHash = "sha256-UTnT+spuP9EJmvDDzDLJ4pxbIJhryzwBEU9SQi1UbVM=";
-> +  cargoPatches = [
-> +    (fetchpatch {
-> +      name = "fix-sigsegv-on-x86_64-unknown-linux-gnu-targets";
-> +      url = "https://github.com/denoland/deno/commit/9dd0e9aa15dfab867c16155aa719a2ed38b23308.patch";
-> +      hash = "sha256-gf0seGjeS7yyXIRZq/XMKqhtvXkv1+TufCBcCudv+gA=";
-> +    })
+Result of `nixpkgs-review pr 416071` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Ah, this can be applied in `patches` instead of `cargoPatches` now, by the way, because there are no changes to `Cargo.lock`.
+  3 packages built:
+
+- zed-editor
+- zed-editor-fhs
+- zed-editor.remote_server

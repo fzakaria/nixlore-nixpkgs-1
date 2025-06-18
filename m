@@ -1,15 +1,17 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] caqti: 2.1.1 -> 2.2.4 and init caqti-eio at 2.2.4
-Date: Wed, 18 Jun 2025 20:05:29 +0000
-Message-ID: <417289.merged.1750277129@nixpkgs.nixlore.dev>
-In-Reply-To: <417289@nixpkgs.nixlore.dev>
-References: <417289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tipp10: 3.3.3 -> 3.3.4
+Date: Wed, 18 Jun 2025 20:05:44 +0000
+Message-ID: <417524.r2940519768@nixpkgs.nixlore.dev>
+In-Reply-To: <417524@nixpkgs.nixlore.dev>
+References: <417524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417289
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417524#pullrequestreview-2940519768
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eab40fa4f2af2b8214d192d81b8366c5efed20b3.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

@@ -1,17 +1,21 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "fugidev" <fugidev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pihole-ftl: fix settings.webserver.tls.cert
-Date: Wed, 18 Jun 2025 08:06:22 +0000
-Message-ID: <415532.c2983144692@nixpkgs.nixlore.dev>
-In-Reply-To: <415532@nixpkgs.nixlore.dev>
-References: <415532@nixpkgs.nixlore.dev>
+Subject: Re: fetchYarnBerryDeps: "bad certificate format" error on macOS
+Date: Wed, 18 Jun 2025 08:59:56 +0000
+Message-ID: <415328.c2983312664@nixpkgs.nixlore.dev>
+In-Reply-To: <415328@nixpkgs.nixlore.dev>
+References: <415328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415532#issuecomment-2983144692
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/415328#issuecomment-2983312664
+X-GitHub-Login: fugidev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> This should be solved after [#401942](https://github.com/NixOS/nixpkgs/pull/401942) hits the non-staging branches.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2427
+I tried it on staging-next and it seems like it isn't fixed, unfortunately.
+
+But yes, it is only a problem with sandbox enabled. If anyone has further ideas for troubleshooting, I'd gladly help, but so far I'm stabbing in the dark.
+
+Edit: `cat "$NIX_SSL_CERT_FILE"` in the fetcher's buildPhase does work (even on master).

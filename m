@@ -1,15 +1,15 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openal: 1.24.2 -> 1.24.3
-Date: Sat, 14 Jun 2025 00:01:45 +0000
-Message-ID: <398932.closed.1749859305@nixpkgs.nixlore.dev>
-In-Reply-To: <398932@nixpkgs.nixlore.dev>
-References: <398932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coqPackages.mathcomp: 2.3.0 -> 2.4.0
+Date: Wed, 18 Jun 2025 21:11:05 +0000
+Message-ID: <398611.c2985700333@nixpkgs.nixlore.dev>
+In-Reply-To: <398611@nixpkgs.nixlore.dev>
+References: <398611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398932
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398611#issuecomment-2985700333
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed by #398851.

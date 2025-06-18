@@ -1,15 +1,15 @@
-From: "olets" <olets@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zsh-abbr: >=v6.2.0 hangs on `_abbr_init:dependencies`
-Date: Wed, 18 Jun 2025 16:15:08 +0000
-Message-ID: <417007.c2984886025@nixpkgs.nixlore.dev>
-In-Reply-To: <417007@nixpkgs.nixlore.dev>
-References: <417007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.danielsanmedium.dscodegpt: 3.12.39 -> 3.12.81
+Date: Wed, 18 Jun 2025 16:15:11 +0000
+Message-ID: <416949.merged.1750263311@nixpkgs.nixlore.dev>
+In-Reply-To: <416949@nixpkgs.nixlore.dev>
+References: <416949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/417007#issuecomment-2984886025
-X-GitHub-Login: olets
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416949
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for investigating, I'll look into it
+Merged into master as 2ab821505d2f1b10db7fe0f0a0bc73c1dd6a0e84.

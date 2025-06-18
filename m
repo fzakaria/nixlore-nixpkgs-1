@@ -1,15 +1,15 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] helix: refactor, use nixpkgs tree-sitter grammars
-Date: Tue, 17 Jun 2025 20:20:25 +0000
-Message-ID: <412169.closed.1750191625@nixpkgs.nixlore.dev>
-In-Reply-To: <412169@nixpkgs.nixlore.dev>
-References: <412169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next 2025-05-30
+Date: Wed, 18 Jun 2025 08:46:50 +0000
+Message-ID: <412425.merged.1750236410@nixpkgs.nixlore.dev>
+In-Reply-To: <412425@nixpkgs.nixlore.dev>
+References: <412425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412169
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412425
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as a03f275babf1205b99825636c470a87f763f0f3f.

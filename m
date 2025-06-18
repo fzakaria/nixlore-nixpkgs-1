@@ -1,77 +1,40 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] esphome: 2025.5.2 -> 2025.6.0
-Date: Wed, 18 Jun 2025 17:10:46 +0000
-Message-ID: <417912.patch.2b691da79482@nixpkgs.nixlore.dev>
-In-Reply-To: <417912@nixpkgs.nixlore.dev>
-References: <417912@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tmuxPlugins: allow simple overrideAttrs without function
+Date: Wed, 18 Jun 2025 17:12:05 +0000
+Message-ID: <417913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417912/commits/2b691da794820bba85c64b2c250a48809e74d042
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417913
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/esphome/esphome/releases/tag/2025.6.0
----
- pkgs/by-name/es/esphome/package.nix | 25 ++++++++++++++++++++++---
- 1 file changed, 22 insertions(+), 3 deletions(-)
+Regular `overrideAttrs` also supports passing a plain attribute set.
 
-diff --git a/pkgs/by-name/es/esphome/package.nix b/pkgs/by-name/es/esphome/package.nix
-index da6e54c817bf..90425e24d9d4 100644
---- a/pkgs/by-name/es/esphome/package.nix
-+++ b/pkgs/by-name/es/esphome/package.nix
-@@ -33,14 +33,14 @@ let
- in
- python.pkgs.buildPythonApplication rec {
-   pname = "esphome";
--  version = "2025.5.2";
-+  version = "2025.6.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "esphome";
-     repo = "esphome";
-     tag = version;
--    hash = "sha256-p4+OuBGS9OJxxiQ4xOO2WseUrw3yXWyCZn7jilnh06E=";
-+    hash = "sha256-tjjBz3XWCRHMCWWaNJ7LIRwBiWYbNaciVKLvQqcy9DM=";
-   };
- 
-   build-systems = with python.pkgs; [
-@@ -61,7 +61,7 @@ python.pkgs.buildPythonApplication rec {
- 
-   postPatch = ''
-     substituteInPlace pyproject.toml \
--      --replace-fail "setuptools==80.4.0" "setuptools"
-+      --replace-fail "setuptools==80.9.0" "setuptools"
-   '';
- 
-   # Remove esptool and platformio from requirements
-@@ -136,8 +136,27 @@ python.pkgs.buildPythonApplication rec {
-     # race condition, also visible in upstream tests
-     # tests/dashboard/test_web_server.py:78: IndexError
-     "test_devices_page"
-+
-+    # platformio builds; requires networking for dependency resolution
-+    "test_api_message_size_batching"
-+    "test_host_mode_basic"
-+    "test_host_mode_batch_delay"
-+    "test_host_mode_empty_string_options"
-+    "test_host_mode_entity_fields"
-+    "test_host_mode_fan_preset"
-+    "test_host_mode_many_entities"
-+    "test_host_mode_many_entities_multiple_connections"
-+    "test_host_mode_noise_encryption"
-+    "test_host_mode_noise_encryption_wrong_key"
-+    "test_host_mode_reconnect"
-+    "test_host_mode_with_sensor"
-+    "test_large_message_batching"
-   ];
- 
-+  preCheck = ''
-+    export PATH=$PATH:$out/bin
-+  '';
-+
-   postCheck = ''
-     $out/bin/esphome --help > /dev/null
-   '';
+Before this PR:
+
+```
+nix-repl> tmuxPlugins.battery.overrideAttrs { pname = "my-battery"; }
+error: attempt to call something which is not a function but a set: {
+pname = "my-battery"; }
+```
+
+After, it works.
+
+## Things done
+
+Should cause no rebuilds.
+
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/417913
+base-commit: cf4ccbc4e22b20b035f13730d5d9d3199d1f6832

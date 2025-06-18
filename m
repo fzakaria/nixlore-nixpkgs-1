@@ -1,50 +1,67 @@
-From: "tetov" <tetov@users.noreply.github.com>
+From: "Anton Tetov" <anton@tetov.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] abb-libegm: init at 0-unstable-2023-02-22
-Date: Wed, 18 Jun 2025 12:15:07 +0000
-Message-ID: <417824@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] abb_libegm: init at 0-unstable-2023-02-22
+Date: Wed, 18 Jun 2025 12:15:08 +0000
+Message-ID: <417824.patch.471736bb42e5@nixpkgs.nixlore.dev>
+In-Reply-To: <417824@nixpkgs.nixlore.dev>
+References: <417824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417824
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417824/commits/471736bb42e5542b00e9e032f2e4ca4905954429
 X-GitHub-Login: tetov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Package developed for [ros-industrial abb_robot_driver](https://github.com/ros-industrial/abb_robot_driver/), however this library is ROS agnostic. (There is a ROS 2 package using this too: [abb_ros2](https://github.com/PickNikRobotics/abb_ros2))
-
-Facilitates communication with ABB robot controllers using protobuf packets in an option called EGM (Externally Guided Motion).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/ab/abb-libegm/package.nix | 42 ++++++++++++++++++++++++++
+ 1 file changed, 42 insertions(+)
+ create mode 100644 pkgs/by-name/ab/abb-libegm/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/417824
-base-commit: c1ae8549d7ad3e8f711f673e393adef718b85ae4
+diff --git a/pkgs/by-name/ab/abb-libegm/package.nix b/pkgs/by-name/ab/abb-libegm/package.nix
+new file mode 100644
+index 000000000000..19617821c207
+--- /dev/null
++++ b/pkgs/by-name/ab/abb-libegm/package.nix
+@@ -0,0 +1,42 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  unstableGitUpdater,
++  cmake,
++  boost186,
++  protobuf,
++}:
++
++stdenv.mkDerivation {
++  pname = "abb-libegm";
++  version = "0-unstable-2023-02-22";
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "ros-industrial";
++    repo = "abb_libegm";
++    rev = "2c9350abfb67131cae796805fed8cd6eeb2ab7f9";
++    hash = "sha256-jZ5MDYwviID55ltcnmM0XlWkvubRizHB7KCeF6JuQdg=";
++  };
++
++  buildInputs = [
++    boost186
++    protobuf
++  ];
++
++  nativeBuildInputs = [
++    cmake
++  ];
++
++  passthru.updateScript = unstableGitUpdater { };
++
++  meta = {
++    description = "C++ library for interfacing with ABB robot controllers through the Externally Guided Motion (EGM) interface";
++    homepage = "https://github.com/ros-industrial/abb_libegm";
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [ tetov ];
++  };
++}

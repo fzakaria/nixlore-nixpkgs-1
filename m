@@ -1,35 +1,73 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains: fix plugins.addPlugins
-Date: Wed, 18 Jun 2025 22:50:17 +0000
-Message-ID: <417186.rc2155662498@nixpkgs.nixlore.dev>
-In-Reply-To: <417186.rc2154694647@nixpkgs.nixlore.dev>
-References: <417186@nixpkgs.nixlore.dev> <417186.rc2154694647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mpi-pytest: 2025.5.0 -> 2025.6.0
+Date: Wed, 18 Jun 2025 22:56:24 +0000
+Message-ID: <417422.c2985962129@nixpkgs.nixlore.dev>
+In-Reply-To: <417422@nixpkgs.nixlore.dev>
+References: <417422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417186#discussion_r2155662498
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417422#issuecomment-2985962129
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/jetbrains/plugins/default.nix b/pkgs/applications/editors/jetbrains/plugins/default.nix
-> @@ -134,9 +134,9 @@ in
-> [...]
->              done
->  
-> -            for exe in $out/bin/${meta.mainProgram}*; do
-> -              if [[ -x "$exe" ]]; then
-> -                substituteInPlace $(realpath "$exe") --replace-warn '${ide.outPath}' $out
-> +            for exe in $out/${rootDir}/bin/*; do
-> +              if [ -x "$exe" ] && ( file "$exe" | grep -q 'text' ); then
-> +                substituteInPlace "$exe" --replace-quiet '${ide}' $out
+## `nixpkgs-review` result
 
-> Would be nice to get those changes in a next PR.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-I had a quick look. The path relies on `loName` (i.e. `toLower productShort`), and neither `loName` nor `productShort` are exposed as attributes on the IDE packages (AFAICT).
+Command: `nixpkgs-review pr 417422`
 
-So I think calculating the paths explicitly would require some additional passthrus or other refactoring.
+Logs: https://github.com/NickCao/nixpkgs-review-gha/actions/runs/15745210557
 
-TBH I don't see it as worth the effort; replacing one `$out` path with another is analogous to a lot of "fixup" stage hooks, such as shebang patching. Such hooks simply fix all occurrences of a problem, without really caring if no problems are found.
+---
+### `x86_64-linux` (sandbox = true)
 
-Maybe it'd be worth moving from the `build` phase to the `fixup` phase, but that's subjective and nit-picky :grin:
+  :white_check_mark: 8 packages built:
+
+- python312Packages.firedrake
+- python312Packages.firedrake.dist
+- python312Packages.mpi-pytest
+- python312Packages.mpi-pytest.dist
+- python313Packages.firedrake
+- python313Packages.firedrake.dist
+- python313Packages.mpi-pytest
+- python313Packages.mpi-pytest.dist
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.firedrake
+- python312Packages.firedrake.dist
+- python312Packages.mpi-pytest
+- python312Packages.mpi-pytest.dist
+- python313Packages.firedrake
+- python313Packages.firedrake.dist
+- python313Packages.mpi-pytest
+- python313Packages.mpi-pytest.dist
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.mpi-pytest
+- python312Packages.mpi-pytest.dist
+- python313Packages.mpi-pytest
+- python313Packages.mpi-pytest.dist
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.firedrake
+- python312Packages.firedrake.dist
+- python312Packages.mpi-pytest
+- python312Packages.mpi-pytest.dist
+- python313Packages.firedrake
+- python313Packages.firedrake.dist
+- python313Packages.mpi-pytest
+- python313Packages.mpi-pytest.dist

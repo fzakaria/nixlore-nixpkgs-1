@@ -1,16 +1,23 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nero-umu: init at 1.1.1
-Date: Wed, 18 Jun 2025 08:27:29 +0000
-Message-ID: <417756.c2983210586@nixpkgs.nixlore.dev>
-In-Reply-To: <417756@nixpkgs.nixlore.dev>
-References: <417756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] swagger-typescript-api: 13.2.2 -> 13.2.3; add `meta.changelog`
+Date: Wed, 18 Jun 2025 08:27:55 +0000
+Message-ID: <417667.rc2153985911@nixpkgs.nixlore.dev>
+In-Reply-To: <417667.patch.0711c5e181d1@nixpkgs.nixlore.dev>
+References: <417667@nixpkgs.nixlore.dev> <417667.patch.0711c5e181d1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417756#issuecomment-2983210586
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417667#discussion_r2153985911
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ern775 merge not permitted (#305350): 
-maintainers/maintainer-list.nix is not in pkgs/by-name/
+> diff --git a/pkgs/by-name/sw/swagger-typescript-api/package.nix b/pkgs/by-name/sw/swagger-typescript-api/package.nix
+> @@ -57,9 +57,10 @@ stdenv.mkDerivation (finalAttrs: {
+>    '';
+>  
+>    meta = {
+> -    mainProgram = "swagger-typescript-api";
+> +    mainProgram = pname;
+
+Please revert this part, #277994

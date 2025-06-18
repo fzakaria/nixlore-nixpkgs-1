@@ -1,31 +1,45 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains: fix plugins.addPlugins
-Date: Wed, 18 Jun 2025 16:20:22 +0000
-Message-ID: <417186.rc2155028353@nixpkgs.nixlore.dev>
-In-Reply-To: <417186.rc2154694647@nixpkgs.nixlore.dev>
-References: <417186@nixpkgs.nixlore.dev> <417186.rc2154694647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] caddy: added support for plugin alias handling
+Date: Wed, 18 Jun 2025 16:25:27 +0000
+Message-ID: <417247.c2984917685@nixpkgs.nixlore.dev>
+In-Reply-To: <417247@nixpkgs.nixlore.dev>
+References: <417247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417186#discussion_r2155028353
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417247#issuecomment-2984917685
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/jetbrains/plugins/default.nix b/pkgs/applications/editors/jetbrains/plugins/default.nix
-> @@ -134,9 +134,9 @@ in
-> [...]
->              done
->  
-> -            for exe in $out/bin/${meta.mainProgram}*; do
-> -              if [[ -x "$exe" ]]; then
-> -                substituteInPlace $(realpath "$exe") --replace-warn '${ide.outPath}' $out
-> +            for exe in $out/${rootDir}/bin/*; do
-> +              if [ -x "$exe" ] && ( file "$exe" | grep -q 'text' ); then
-> +                substituteInPlace "$exe" --replace-quiet '${ide}' $out
+Thank you for the contribution!
 
-The ideal would be to know in advance which files should be substituted and use `--replace-fail` to ensure we notice if it changes.
+When I was reading the diff, I feel like this script had become too complex to grasp on a quick glance.
 
-If that can be easily constructed from the IDE name (etc), then great!
+I thought about rewriting `installCheckPhase` script in Python or some other more readable language, but IMHO it's unnecessary to introduce another dependency to the Caddy during build time (since whoever is using `caddy.withPlugins` is almost guaranteed to hit a rebuild).
 
-But for simplicity, and landing the fix quickly, I previously suggested just iterating over all executable text files with `--replace-quiet`.
+Before this PR, errors raised for using go.mod alias look like this:
+
+```
+       > Running phase: installCheckPhase
+       > Plugin "github.com/caddy-dns/netcup=github.com/oltdaniel/caddy-dns-netcup" not found in build:
+       >   specified: "github.com/caddy-dns/netcup=github.com/oltdaniel/caddy-dns-netcup@v0.0.0-20250609190907-1de4cf24d747"
+       >   plugin does not exist in the xcaddy build output, open an issue in nixpkgs or upstream
+```
+
+Since the error is caused by `installCheckPhase`, allowing advanced users to disable the check or bring their own `installCheckPhase` script might be more sensible and it'll definitely be easier to maintain.
+
+Maybe change the error to something like this?
+
+```
+       > Running phase: installCheckPhase
+       > Plugin "github.com/caddy-dns/netcup=github.com/oltdaniel/caddy-dns-netcup" not found in build:
+       >   specified: "github.com/caddy-dns/netcup=github.com/oltdaniel/caddy-dns-netcup@v0.0.0-20250609190907-1de4cf24d747"
+       >   plugin does not exist in the xcaddy build output:
+       >   - if you are using `go.mod` alias or other advanced usage(s), set `doInstallCheck = false` or write your own `installCheckPhase` in `caddy.withPlugins` call
+       >   - if you are sure this error is caused by packaging, or caused by caddy/xcaddy, raise an issue with nixpkgs or upstream
+```
+
+This way we can keep the borderline unreadable check script ;) and "resolve" this issue... What do you think?
+
+cc @vincentbernat

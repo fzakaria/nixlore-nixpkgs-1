@@ -1,43 +1,37 @@
 From: "Matt Sturgeon" <matt@sturgeon.me.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] vectorcode: move installShellFiles to nativeBuildInputs
-Date: Wed, 18 Jun 2025 11:46:27 +0000
-Message-ID: <417811.patch.663fb4f23e83@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] vectorcode: add python passthru
+Date: Wed, 18 Jun 2025 11:46:28 +0000
+Message-ID: <417811.patch.f40c50966574@nixpkgs.nixlore.dev>
 In-Reply-To: <417811@nixpkgs.nixlore.dev>
 References: <417811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417811/commits/663fb4f23e837d1094fba8f6f2449deeae1b560a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417811/commits/f40c50966574298066d4a16b54053affd15bfda1
 X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It was accidentally in `nativeCheckInputs`, so the build fails when
-`doCheck = false`.
+This allows accessing the overridden chromadb in the overridden python
+instance.
 ---
- pkgs/by-name/ve/vectorcode/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/by-name/ve/vectorcode/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
 diff --git a/pkgs/by-name/ve/vectorcode/package.nix b/pkgs/by-name/ve/vectorcode/package.nix
-index 8d69ef0eb627..6113bfa084ca 100644
+index 6113bfa084ca..ca61d11be394 100644
 --- a/pkgs/by-name/ve/vectorcode/package.nix
 +++ b/pkgs/by-name/ve/vectorcode/package.nix
-@@ -107,6 +107,10 @@ python.pkgs.buildPythonApplication rec {
-     ];
-   };
+@@ -148,6 +148,12 @@ python.pkgs.buildPythonApplication rec {
+     "test_supported_rerankers_initialization"
+   ];
  
-+  nativeBuildInputs = [
-+    installShellFiles
-+  ];
++  passthru = {
++    # Expose these overridden inputs for debugging
++    inherit python;
++    inherit (python.pkgs) chromadb;
++  };
 +
-   postInstall = ''
-     $out/bin/vectorcode --print-completion=bash >vectorcode.bash
-     $out/bin/vectorcode --print-completion=zsh >vectorcode.zsh
-@@ -127,7 +131,6 @@ python.pkgs.buildPythonApplication rec {
- 
-   nativeCheckInputs =
-     [
--      installShellFiles
-       versionCheckHook
-     ]
-     ++ (with python.pkgs; [
+   meta = {
+     description = "Code repository indexing tool to supercharge your LLM experience";
+     homepage = "https://github.com/Davidyz/VectorCode";

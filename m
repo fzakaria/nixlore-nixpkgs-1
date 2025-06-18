@@ -1,15 +1,15 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] z3: build with cmake, 4.15.0 -> 4.15.1
-Date: Wed, 18 Jun 2025 06:37:32 +0000
-Message-ID: <415966.c2982876163@nixpkgs.nixlore.dev>
-In-Reply-To: <415966@nixpkgs.nixlore.dev>
-References: <415966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] jikespg: drop
+Date: Wed, 18 Jun 2025 11:00:20 +0000
+Message-ID: <415928.closed.1750244420@nixpkgs.nixlore.dev>
+In-Reply-To: <415928@nixpkgs.nixlore.dev>
+References: <415928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415966#issuecomment-2982876163
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415928
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport: https://github.com/NixOS/nixpkgs/pull/417755
+Closed without merging.

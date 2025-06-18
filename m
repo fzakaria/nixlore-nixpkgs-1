@@ -1,15 +1,23 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] reaper: 7.39 -> 7.40
-Date: Wed, 18 Jun 2025 23:14:19 +0000
-Message-ID: <417823.merged.1750288459@nixpkgs.nixlore.dev>
-In-Reply-To: <417823@nixpkgs.nixlore.dev>
-References: <417823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] vectorcode.chromadb: enable check phase
+Date: Wed, 18 Jun 2025 23:32:55 +0000
+Message-ID: <417811.c2986027434@nixpkgs.nixlore.dev>
+In-Reply-To: <417811@nixpkgs.nixlore.dev>
+References: <417811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417823
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417811#issuecomment-2986027434
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0e2d1a789c2b3c12a85b168f9e40428af00cacab.
+> > Use `nixpkgs-review --build-args "\-j1"`.
+> 
+> Is this an issue for hydra too, or just nixpkgs-review?
+> 
+> I'd prefer to have as many tests enabled as possible, but if this will cause disruption for the package maintainers then disabling is fine too.
+> 
+> If it can cause problems on hydra, then it should be disabled; no question.
+
+It can cause problems on Hydra as well, depending on timing. Better to disable the file.

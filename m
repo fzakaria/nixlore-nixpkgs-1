@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport staging-25.05] libarchive: 3.7.8 -> 3.8.0
-Date: Wed, 18 Jun 2025 17:38:05 +0000
-Message-ID: <411754.merged.1750268285@nixpkgs.nixlore.dev>
-In-Reply-To: <411754@nixpkgs.nixlore.dev>
-References: <411754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/boot/kernel: allow kernel without MODULES support
+Date: Wed, 18 Jun 2025 19:22:03 +0000
+Message-ID: <411792.c2985444300@nixpkgs.nixlore.dev>
+In-Reply-To: <411792@nixpkgs.nixlore.dev>
+References: <411792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411754
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411792#issuecomment-2985444300
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-25.05 as 5b7aacc7d616a13643ff66a2ecb3b3afc9299d93.
+> Not happy with the isSet approach. Because you can also set it to no depending on how you generate the config.
+
+Huh? `isSet "MODULES -> isYes "MODULES"` will return false if it is set and set to no. The meaning of it is to just ensure that it returns true if `isSet "MODULES"` is false.

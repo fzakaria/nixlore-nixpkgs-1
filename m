@@ -1,15 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "rski" <rski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.dash-bootstrap-templates: 1.3.0 -> 2.1.0
-Date: Wed, 18 Jun 2025 14:58:18 +0000
-Message-ID: <417796.merged.1750258698@nixpkgs.nixlore.dev>
-In-Reply-To: <417796@nixpkgs.nixlore.dev>
-References: <417796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] gopls: 0.18.1 -> 0.19.0
+Date: Wed, 18 Jun 2025 14:59:06 +0000
+Message-ID: <417870.r2939602583@nixpkgs.nixlore.dev>
+In-Reply-To: <417870@nixpkgs.nixlore.dev>
+References: <417870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417796
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417870#pullrequestreview-2939602583
+X-GitHub-Login: rski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b1f010280b4deb0d13f33a358f5801555b3ec8d9.
+Approved.
+
+Reviewed-by: rski <rski@users.noreply.github.com>

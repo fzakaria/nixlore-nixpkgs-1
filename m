@@ -1,35 +1,88 @@
-From: "Katherine Jamison" <axertheaxe@proton.me>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] linuxKernel.kernels.linux_lqx: 6.14.9-lqx1 -> 6.14.11-lqx1
-Date: Wed, 18 Jun 2025 13:19:34 +0000
-Message-ID: <417841.patch.44868e009197@nixpkgs.nixlore.dev>
-In-Reply-To: <417841@nixpkgs.nixlore.dev>
-References: <417841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.rlcard: fix build
+Date: Wed, 18 Jun 2025 13:21:56 +0000
+Message-ID: <417828.c2984196569@nixpkgs.nixlore.dev>
+In-Reply-To: <417828@nixpkgs.nixlore.dev>
+References: <417828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417841/commits/44868e00919765c88bf1f11b6d66c5615722e7a0
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417828#issuecomment-2984196569
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 633910b9b59190a6065e9dd92ecf833580aa791c)
----
- pkgs/os-specific/linux/kernel/zen-kernels.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/os-specific/linux/kernel/zen-kernels.nix b/pkgs/os-specific/linux/kernel/zen-kernels.nix
-index dafa2a896629..f21dd57041e5 100644
---- a/pkgs/os-specific/linux/kernel/zen-kernels.nix
-+++ b/pkgs/os-specific/linux/kernel/zen-kernels.nix
-@@ -19,9 +19,9 @@ let
-     };
-     # ./update-zen.py lqx
-     lqx = {
--      version = "6.14.9"; # lqx
-+      version = "6.14.11"; # lqx
-       suffix = "lqx1"; # lqx
--      sha256 = "1f8sram3xabv119pznpixpm5igyxf33wkg4v8fm5nh9c9g91q19j"; # lqx
-+      sha256 = "0gpg1rad2ljnnszpz78shsm98zw5bj6arr3xnsb2nanvx6axwbbw"; # lqx
-       isLqx = true;
-     };
-   };
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 417828`
+Commit: `64d05dde63b91f3006c8a48057afe9d9e7953065`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- python312Packages.pettingzoo
+- python312Packages.pettingzoo.dist
+- python312Packages.rlcard
+- python312Packages.rlcard.dist
+- python312Packages.shimmy
+- python312Packages.shimmy.dist
+- python312Packages.tianshou
+- python312Packages.tianshou.dist
+- python313Packages.rlcard
+- python313Packages.rlcard.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- python312Packages.pettingzoo
+- python312Packages.pettingzoo.dist
+- python312Packages.rlcard
+- python312Packages.rlcard.dist
+- python312Packages.shimmy
+- python312Packages.shimmy.dist
+- python312Packages.tianshou
+- python312Packages.tianshou.dist
+- python313Packages.rlcard
+- python313Packages.rlcard.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 12 packages built:
+
+- python312Packages.pettingzoo
+- python312Packages.pettingzoo.dist
+- python312Packages.rlcard
+- python312Packages.rlcard.dist
+- python312Packages.tianshou
+- python312Packages.tianshou.dist
+- python313Packages.pettingzoo
+- python313Packages.pettingzoo.dist
+- python313Packages.rlcard
+- python313Packages.rlcard.dist
+- python313Packages.tianshou
+- python313Packages.tianshou.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 12 packages built:
+
+- python312Packages.pettingzoo
+- python312Packages.pettingzoo.dist
+- python312Packages.rlcard
+- python312Packages.rlcard.dist
+- python312Packages.tianshou
+- python312Packages.tianshou.dist
+- python313Packages.pettingzoo
+- python313Packages.pettingzoo.dist
+- python313Packages.rlcard
+- python313Packages.rlcard.dist
+- python313Packages.tianshou
+- python313Packages.tianshou.dist

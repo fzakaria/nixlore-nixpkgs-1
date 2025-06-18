@@ -1,30 +1,40 @@
 From: "Wulpey" <wulpine@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] jjui: set version in ldflags
-Date: Wed, 18 Jun 2025 08:28:35 +0000
-Message-ID: <417773.patch.5c6891d0b148@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] jjui: add versionCheckHook
+Date: Wed, 18 Jun 2025 08:28:36 +0000
+Message-ID: <417773.patch.35601881adb5@nixpkgs.nixlore.dev>
 In-Reply-To: <417773@nixpkgs.nixlore.dev>
 References: <417773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417773/commits/5c6891d0b148e2f71c2484e53a1cb3d81203e5ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417773/commits/35601881adb5d0b0fa948230ab3d9936d5332edc
 X-GitHub-Login: wulpine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/jj/jjui/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/by-name/jj/jjui/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
 diff --git a/pkgs/by-name/jj/jjui/package.nix b/pkgs/by-name/jj/jjui/package.nix
-index bf047485534d..b3e2b80a1315 100644
+index b3e2b80a1315..4c963b3e3670 100644
 --- a/pkgs/by-name/jj/jjui/package.nix
 +++ b/pkgs/by-name/jj/jjui/package.nix
-@@ -17,6 +17,8 @@ buildGoModule (finalAttrs: {
+@@ -3,6 +3,7 @@
+   buildGoModule,
+   fetchFromGitHub,
+   nix-update-script,
++  versionCheckHook,
+ }:
+ buildGoModule (finalAttrs: {
+   pname = "jjui";
+@@ -19,6 +20,10 @@ buildGoModule (finalAttrs: {
  
-   vendorHash = "sha256-2nUU5rrVWBk+9ljC+OiAVLcRnWghPPfpvq5yoNSRdVk=";
+   ldflags = [ "-X main.Version=${finalAttrs.version}" ];
  
-+  ldflags = [ "-X main.Version=${finalAttrs.version}" ];
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  versionCheckProgramArg = "-version";
 +
    passthru.updateScript = nix-update-script { };
  

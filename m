@@ -1,15 +1,27 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "ern775" <ern775@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gqlgenc: use patch from upstream
-Date: Wed, 18 Jun 2025 10:05:34 +0000
-Message-ID: <417786.c2983566498@nixpkgs.nixlore.dev>
-In-Reply-To: <417786@nixpkgs.nixlore.dev>
-References: <417786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nero-umu: init at 1.1.1
+Date: Wed, 18 Jun 2025 10:10:57 +0000
+Message-ID: <417756.rc2154220966@nixpkgs.nixlore.dev>
+In-Reply-To: <417756.rc2154207225@nixpkgs.nixlore.dev>
+References: <417756@nixpkgs.nixlore.dev> <417756.rc2154207225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417786#issuecomment-2983566498
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417756#discussion_r2154220966
+X-GitHub-Login: ern775
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+> diff --git a/pkgs/by-name/ne/nero-umu/package.nix b/pkgs/by-name/ne/nero-umu/package.nix
+> @@ -0,0 +1,84 @@
+> [...]
+> +    install -Dm755 "nero-umu" "$out/bin/nero-umu"
+> +    for size in 32 48 64 128; do
+> +      install -Dm644 "${src}/img/ico/ico_"$size".png" "$out/share/icons/hicolor/"$size"x"$size"/apps/xyz.TOS.Nero.png"
+> +    done
+> +    install -Dm644 "${src}/xyz.TOS.Nero.desktop" "$out/share/applications/xyz.TOS.Nero.desktop"
+> +    runHook postInstall
+> +  '';
+> +
+
+Added in a seperate line

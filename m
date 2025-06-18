@@ -1,26 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "eilvelia" <eilvelia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nero-umu: init at 1.1.1
-Date: Wed, 18 Jun 2025 09:29:36 +0000
-Message-ID: <417756.rc2154129199@nixpkgs.nixlore.dev>
-In-Reply-To: <417756.rc2154096518@nixpkgs.nixlore.dev>
-References: <417756@nixpkgs.nixlore.dev> <417756.rc2154096518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] check-sieve: 0.10-unstable-2025-05-06 -> 0.10
+Date: Wed, 18 Jun 2025 09:30:52 +0000
+Message-ID: <417742.closed.1750239052@nixpkgs.nixlore.dev>
+In-Reply-To: <417742@nixpkgs.nixlore.dev>
+References: <417742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417756#discussion_r2154129199
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417742
+X-GitHub-Login: eilvelia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ne/nero-umu/nero-binary.patch b/pkgs/by-name/ne/nero-umu/nero-binary.patch
-> @@ -0,0 +1,47 @@
-> +--- a/src/nerofs.cpp
-> ++++ b/src/nerofs.cpp
-> +@@ -175,7 +175,7 @@
-> + {
-> +     // TODO: this is for flexibility in sandboxed environments(?)
-> +     // idk what the "good" path should be for Flatpak, so...
-> +-    if(QDir("/usr/bin").exists("icoextract")) {
-> ++    if(QFile::exists("/usr/bin/icoextract")) {
-
-But `/usr/bin` should not be required by packages in Nixpkgs?
+Closed without merging.

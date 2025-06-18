@@ -1,122 +1,50 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "starius" <starius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: linuxPackages_5_{10,15}_hardened.ajantv2
-Date: Wed, 18 Jun 2025 19:46:58 +0000
-Message-ID: <417937@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lightning-loop: 0.31.1 -> 0.31.2
+Date: Wed, 18 Jun 2025 19:48:34 +0000
+Message-ID: <417938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/417937
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417938
+X-GitHub-Login: starius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## Things done
 
-- Unstable (25.11)
+Release notes https://github.com/lightninglabs/loop/releases
 
-### Steps to reproduce
+CC @ProofOfKeags @prusnak
 
-Hydra
-
-### Can Hydra reproduce this build failure?
-
-Yes, Hydra can reproduce this build failure.
-
-### Link to Hydra build job
-
-https://hydra.nixos.org/build/285940098 https://hydra.nixos.org/build/285929027
-
-### Relevant log output
-```console
-/nix/store/pwgzd9xh1hjw81l7n2y7n09sab6x0nxl-linux-hardened-5.15.175-dev/lib/modules/5.15.175-hardened1/source/include/linux/stddef.h:8:14: error: positional initialization of field in 'struct' declared with 'designated_init' attribute [8;;https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Warning-Options.html#index-Wdesignated-init-Werror=designated-init8;;]
-    8 | #define NULL ((void *)0)
-      |              ^
-/build/source/driver/linux/ntv2dma.c:32:44: note: in expansion of macro 'NULL'
-   32 | static struct ntv2_page_fops rdma_fops = { NULL, NULL, NULL, NULL};
-      |                                            ^~~~
-/nix/store/pwgzd9xh1hjw81l7n2y7n09sab6x0nxl-linux-hardened-5.15.175-dev/lib/modules/5.15.175-hardened1/source/include/linux/stddef.h:8:14: note: (near initialization for 'rdma_fops')
-    8 | #define NULL ((void *)0)
-      |              ^
-/build/source/driver/linux/ntv2dma.c:32:44: note: in expansion of macro 'NULL'
-   32 | static struct ntv2_page_fops rdma_fops = { NULL, NULL, NULL, NULL};
-      |                                            ^~~~
-/nix/store/pwgzd9xh1hjw81l7n2y7n09sab6x0nxl-linux-hardened-5.15.175-dev/lib/modules/5.15.175-hardened1/source/include/linux/stddef.h:8:14: error: invalid initializer
-    8 | #define NULL ((void *)0)
-      |              ^
-/build/source/driver/linux/ntv2dma.c:32:44: note: in expansion of macro 'NULL'
-   32 | static struct ntv2_page_fops rdma_fops = { NULL, NULL, NULL, NULL};
-      |                                            ^~~~
-/nix/store/pwgzd9xh1hjw81l7n2y7n09sab6x0nxl-linux-hardened-5.15.175-dev/lib/modules/5.15.175-hardened1/source/include/linux/stddef.h:8:14: note: (near initialization for 'rdma_fops.<anonymous>')
-    8 | #define NULL ((void *)0)
-      |              ^
-/build/source/driver/linux/ntv2dma.c:32:44: note: in expansion of macro 'NULL'
-   32 | static struct ntv2_page_fops rdma_fops = { NULL, NULL, NULL, NULL};
-      |                                            ^~~~
-/nix/store/pwgzd9xh1hjw81l7n2y7n09sab6x0nxl-linux-hardened-5.15.175-dev/lib/modules/5.15.175-hardened1/source/include/linux/stddef.h:8:14: error: positional initialization of field in 'struct' declared with 'designated_init' attribute [8;;https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Warning-Options.html#index-Wdesignated-init-Werror=designated-init8;;]
-    8 | #define NULL ((void *)0)
-      |              ^
-/build/source/driver/linux/ntv2dma.c:32:50: note: in expansion of macro 'NULL'
-   32 | static struct ntv2_page_fops rdma_fops = { NULL, NULL, NULL, NULL};
-      |                                                  ^~~~
-/nix/store/pwgzd9xh1hjw81l7n2y7n09sab6x0nxl-linux-hardened-5.15.175-dev/lib/modules/5.15.175-hardened1/source/include/linux/stddef.h:8:14: note: (near initialization for 'rdma_fops')
-    8 | #define NULL ((void *)0)
-      |              ^
-/build/source/driver/linux/ntv2dma.c:32:50: note: in expansion of macro 'NULL'
-   32 | static struct ntv2_page_fops rdma_fops = { NULL, NULL, NULL, NULL};
-      |                                                  ^~~~
-/nix/store/pwgzd9xh1hjw81l7n2y7n09sab6x0nxl-linux-hardened-5.15.175-dev/lib/modules/5.15.175-hardened1/source/include/linux/stddef.h:8:14: error: positional initialization of field in 'struct' declared with 'designated_init' attribute [8;;https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Warning-Options.html#index-Wdesignated-init-Werror=designated-init8;;]
-    8 | #define NULL ((void *)0)
-      |              ^
-/build/source/driver/linux/ntv2dma.c:32:56: note: in expansion of macro 'NULL'
-   32 | static struct ntv2_page_fops rdma_fops = { NULL, NULL, NULL, NULL};
-      |                                                        ^~~~
-/nix/store/pwgzd9xh1hjw81l7n2y7n09sab6x0nxl-linux-hardened-5.15.175-dev/lib/modules/5.15.175-hardened1/source/include/linux/stddef.h:8:14: note: (near initialization for 'rdma_fops')
-    8 | #define NULL ((void *)0)
-      |              ^
-/build/source/driver/linux/ntv2dma.c:32:56: note: in expansion of macro 'NULL'
-   32 | static struct ntv2_page_fops rdma_fops = { NULL, NULL, NULL, NULL};
-      |                                                        ^~~~
-/nix/store/pwgzd9xh1hjw81l7n2y7n09sab6x0nxl-linux-hardened-5.15.175-dev/lib/modules/5.15.175-hardened1/source/include/linux/stddef.h:8:14: error: positional initialization of field in 'struct' declared with 'designated_init' attribute [8;;https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Warning-Options.html#index-Wdesignated-init-Werror=designated-init8;;]
-    8 | #define NULL ((void *)0)
-      |              ^
-/build/source/driver/linux/ntv2dma.c:32:62: note: in expansion of macro 'NULL'
-   32 | static struct ntv2_page_fops rdma_fops = { NULL, NULL, NULL, NULL};
-      |                                                              ^~~~
-/nix/store/pwgzd9xh1hjw81l7n2y7n09sab6x0nxl-linux-hardened-5.15.175-dev/lib/modules/5.15.175-hardened1/source/include/linux/stddef.h:8:14: note: (near initialization for 'rdma_fops')
-    8 | #define NULL ((void *)0)
-      |              ^
-/build/source/driver/linux/ntv2dma.c:32:62: note: in expansion of macro 'NULL'
-   32 | static struct ntv2_page_fops rdma_fops = { NULL, NULL, NULL, NULL};
-      |                                                              ^~~~
-```
-### Additional context
-
-Tracking: #388196
-
-### System metadata
-
-Hydra
-
-### Notify maintainers
-
-@lukegb
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/417937
+GitHub: https://github.com/NixOS/nixpkgs/pull/417938
+base-commit: 7318bf44791281bc614149718f46c5878feafd43

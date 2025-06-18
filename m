@@ -1,71 +1,60 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "DieracDelta" <DieracDelta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: linuxKernel.packages.linux_6_1_hardened.dddvb.x86_64-linux
-Date: Wed, 18 Jun 2025 20:00:46 +0000
-Message-ID: <417942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] readest: 0.9.57 -> 0.9.58
+Date: Wed, 18 Jun 2025 20:01:50 +0000
+Message-ID: <417929.c2985537225@nixpkgs.nixlore.dev>
+In-Reply-To: <417929@nixpkgs.nixlore.dev>
+References: <417929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/417942
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417929#issuecomment-2985537225
+X-GitHub-Login: DieracDelta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Unstable (25.11)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-### Steps to reproduce
+Command: `nixpkgs-review pr 417929`
+Commit: `c807b6b9fb30b449b454813140858cf27219b76f`
 
-Hydra
+---
+### `x86_64-linux`
 
-### Can Hydra reproduce this build failure?
+  :white_check_mark: 1 package built:
 
-Yes, Hydra can reproduce this build failure.
+- readest
 
-### Link to Hydra build job
+---
+### `aarch64-linux`
 
-https://hydra.nixos.org/build/299245319
+  :x: 1 package failed to build:
 
-### Relevant log output
-```console
-modconfig.c: In function 'mci_lic':
-modconfig.c:461:14: error: passing argument 1 of 'dump' from incompatible pointer type []
-  461 |         dump(&res->license, sizeof(res->license));
-      |              ^~~~~~~~~~~~~
-      |              |
-      |              struct <anonymous> *
-modconfig.c:252:26: note: expected 'const uint8_t *' {aka 'const unsigned char *'} but argument is of type 'struct <anonymous> *'
-  252 | void dump(const uint8_t *b, int l)
-      |           ~~~~~~~~~~~~~~~^
-```
-### Additional context
-
-Tracking: #388196
-
-### System metadata
-
-Hydra
-
-### Notify maintainers
-
-unmaintained
+- readest
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+Error logs: `aarch64-linux`
 
-### I assert that this issue is relevant for Nixpkgs
+readest
+<pre>┌   /_app                                      0 B         199 kB
+├ ƒ /api/deepl/translate                       0 B         199 kB
+├ ƒ /api/storage/delete                        0 B         199 kB
+├ ƒ /api/storage/download                      0 B         199 kB
+├ ƒ /api/storage/upload                        0 B         199 kB
+├ ƒ /api/sync                                  0 B         199 kB
+├ ƒ /api/user/delete                           0 B         199 kB
+└ ○ /reader/[ids] (6100 ms)                 349 kB         548 kB
++ First Load JS shared by all               338 kB
+  ├ chunks/framework-4d214977d9f6b1b8.js   57.5 kB
+  ├ chunks/main-3c5cd10fa0fca7b6.js        33.9 kB
+  ├ chunks/pages/_app-587de876567e9bfb.js   105 kB
+  ├ css/2670fea8e491006b.css                139 kB
+  └ other shared chunks (total)            2.58 kB
 
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
 
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/417942
+       Error failed to build app:
+    - Target aarch64-unknown-linux-gnu does not exist. Please run `rustup target list` to see the available targets.</pre>

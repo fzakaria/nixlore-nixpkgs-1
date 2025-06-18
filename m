@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quarto: use --set-default instead of --set
-Date: Wed, 18 Jun 2025 20:10:37 +0000
-Message-ID: <417498.r2940530278@nixpkgs.nixlore.dev>
-In-Reply-To: <417498@nixpkgs.nixlore.dev>
-References: <417498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jbang: 0.126.2 -> 0.126.3
+Date: Wed, 18 Jun 2025 20:11:24 +0000
+Message-ID: <417484.r2940531895@nixpkgs.nixlore.dev>
+In-Reply-To: <417484@nixpkgs.nixlore.dev>
+References: <417484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417498#pullrequestreview-2940530278
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417484#pullrequestreview-2940531895
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

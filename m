@@ -1,12 +1,12 @@
 From: "lucasew" <lucas59356@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] zed-editor: 0.189.5 -> 0.190.6
-Date: Wed, 18 Jun 2025 14:31:08 +0000
-Message-ID: <417872.patch.0e816b46be03@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] zed-editor: deal with the cant write .checksum issue
+Date: Wed, 18 Jun 2025 14:31:09 +0000
+Message-ID: <417872.patch.a1d455fa6613@nixpkgs.nixlore.dev>
 In-Reply-To: <417872@nixpkgs.nixlore.dev>
 References: <417872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417872/commits/0e816b46be03e4e4e956763d38025af2db44891c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417872/commits/a1d455fa66137de9e93dae49dc8eea2a99a6ad68
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,37 +14,18 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: lucasew <lucas59356@gmail.com>
 ---
- pkgs/by-name/ze/zed-editor/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ze/zed-editor/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/by-name/ze/zed-editor/package.nix b/pkgs/by-name/ze/zed-editor/package.nix
-index b195ac4a8f42..9af2a7018ace 100644
+index 9af2a7018ace..8150702e4385 100644
 --- a/pkgs/by-name/ze/zed-editor/package.nix
 +++ b/pkgs/by-name/ze/zed-editor/package.nix
-@@ -99,7 +99,7 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "zed-editor";
--  version = "0.189.5";
-+  version = "0.190.6";
- 
-   outputs =
-     [ "out" ]
-@@ -111,7 +111,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "zed-industries";
-     repo = "zed";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-d1d3WgUVamrYWVosljQiEPZGNNDldtM1YwZhxseX4+w=";
-+    hash = "sha256-wtzTdYUgP/YOHE21HFH/+DYjBRviVxjr+Rb5SQ0cWvc=";
+@@ -332,6 +332,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+         withGles = zed-editor.override { withGLES = true; };
+       };
    };
++  env.CARGO_INCREMENTAL = 0;
  
-   patches = [
-@@ -138,7 +138,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     '';
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-YhdwCNTbBphWugguoWQqrGf2fRB5Jv40MElW6hbcxtk=";
-+  cargoHash = "sha256-wTdsXNw9wPikpRIRMR19x8DrHJD4mxIKdAz/L/HMCII=";
- 
-   nativeBuildInputs =
-     [
+   meta = {
+     description = "High-performance, multiplayer code editor from the creators of Atom and Tree-sitter";

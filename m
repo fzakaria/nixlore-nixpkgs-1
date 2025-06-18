@@ -1,29 +1,25 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdqsort: init at unstable-2021-03-14
-Date: Wed, 18 Jun 2025 10:58:23 +0000
-Message-ID: <417794.rc2154307198@nixpkgs.nixlore.dev>
-In-Reply-To: <417794.patch.c4f7b48d2c55@nixpkgs.nixlore.dev>
-References: <417794@nixpkgs.nixlore.dev> <417794.patch.c4f7b48d2c55@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.dtschema: 2024.02 -> 2025.06.1, nix-update-script, add myself to maintainer
+Date: Wed, 18 Jun 2025 10:58:40 +0000
+Message-ID: <417747.rc2154307644@nixpkgs.nixlore.dev>
+In-Reply-To: <417747.patch.8c699dcfb2fe@nixpkgs.nixlore.dev>
+References: <417747@nixpkgs.nixlore.dev> <417747.patch.8c699dcfb2fe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417794#discussion_r2154307198
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417747#discussion_r2154307644
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pd/pdqsort/package.nix b/pkgs/by-name/pd/pdqsort/package.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +    checkPhase = ''
-> +      g++ bench/bench.cpp -o bench/bench
-> +      ./bench/bench > $out
-> +    '';
-> +  };
-> +
-> +  meta = {
-> +    description = "A novel sorting algorithm that combines the fast average case of randomized quicksort with the fast worst case of heapsort";
+> diff --git a/pkgs/development/python-modules/dtschema/default.nix b/pkgs/development/python-modules/dtschema/default.nix
+> @@ -22,7 +23,7 @@ buildPythonPackage rec {
+>      owner = "devicetree-org";
+>      repo = "dt-schema";
+>      tag = "v${version}";
+> -    sha256 = "sha256-UJU8b9BzuuUSHRjnA6hOd1bMPNOlk4LNtrQV5aZmGhI=";
+> +    sha256 = "sha256-OWpMBXwEX7QHA7ahM6m1NN/aY17lA0pANPaekJjRv1c=";
 
 ```suggestion
-    description = "Novel sorting algorithm that combines the fast average case of randomized quicksort with the fast worst case of heapsort";
+    hash = "sha256-OWpMBXwEX7QHA7ahM6m1NN/aY17lA0pANPaekJjRv1c=";
 ```

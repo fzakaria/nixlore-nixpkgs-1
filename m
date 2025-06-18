@@ -1,27 +1,21 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nero-umu: init at 1.1.1
-Date: Wed, 18 Jun 2025 12:44:28 +0000
-Message-ID: <417756.rc2154506116@nixpkgs.nixlore.dev>
-In-Reply-To: <417756.rc2154487180@nixpkgs.nixlore.dev>
-References: <417756@nixpkgs.nixlore.dev> <417756.rc2154487180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] fctix5 packages and module update
+Date: Wed, 18 Jun 2025 12:46:10 +0000
+Message-ID: <417815.c2984055571@nixpkgs.nixlore.dev>
+In-Reply-To: <417815@nixpkgs.nixlore.dev>
+References: <417815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417756#discussion_r2154506116
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417815#issuecomment-2984055571
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ne/nero-umu/package.nix b/pkgs/by-name/ne/nero-umu/package.nix
-> @@ -0,0 +1,102 @@
-> [...]
-> +    icoutils
-> +    umu-launcher
-> +    winetricks
-> +    mangohud
-> +    gamescope
-> +    gamemode
-> +  ];
-> +
+> Re-triggering CI, because it hit the transition in #415006 on the spot.
 
-rewrite `lib.makeBinPath [ ... ]` to `lib.makeBinPath finalAttrs.runtimeDeps` in `preFixup`
+Looks like the failing checks may not disappear, as the new checks have a different name and don't _replace_ them in the status checks list.
+
+One option is to `git commit --amend --allow-empty --no-edit` to re-create the last commit with no changes (other than commit date and potentially committer name/email). This can then be force-pushed to get a fresh CI run.
+
+Since it would be a different commit, the prior status checks would not be shown.

@@ -1,21 +1,25 @@
-From: "mhemeryck" <mhemeryck@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] structurizr-cli: init at 2025.05.28
-Date: Wed, 18 Jun 2025 17:48:17 +0000
-Message-ID: <417630.c2985192581@nixpkgs.nixlore.dev>
-In-Reply-To: <417630@nixpkgs.nixlore.dev>
-References: <417630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] niri: explicitly set commit hash to "Nixpkgs"
+Date: Wed, 18 Jun 2025 17:49:26 +0000
+Message-ID: <417830.c2985195617@nixpkgs.nixlore.dev>
+In-Reply-To: <417830@nixpkgs.nixlore.dev>
+References: <417830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417630#issuecomment-2985192581
-X-GitHub-Login: mhemeryck
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417830#issuecomment-2985195617
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I submitted a PR to upstream so that `versionCheckHook` will work and to make building from source possible (e.g. dependency resolution doesn't work yet with a mitmcache) [structurizr/cli#175](https://github.com/structurizr/cli/pull/175)
+Nice idea, but I think this isn't possible even with a raw archive from github; `curl -fsSL https://github.com/apple/pkl/archive/master.tar.gz | git get-tar-commit-id` returns nothing...
 
-Ah, you were already working on this?
+But in my local copy of pkl:
 
-I was at some point also thinking of seeing how to build it from source, such I would have a nix flake as part of the structurizr-cli repo -- but I didn't think I'd know enough about java nor nix, never mind the combination of these two.
+```ShellSession
+$ git archive HEAD | git get-tar-commit-id
+8bd738ec0b707cf11c8a1b8a816d497a9cd28c7d
 
-Would you rather wait for your PR to be merged in and then be able to build from source instead?
+$ git rev-parse HEAD
+8bd738ec0b707cf11c8a1b8a816d497a9cd28c7d
+```

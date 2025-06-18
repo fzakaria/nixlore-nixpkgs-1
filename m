@@ -1,15 +1,15 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] zed-editor: 0.189.5 -> 0.190.6
-Date: Wed, 18 Jun 2025 18:40:26 +0000
-Message-ID: <417872.c2985341000@nixpkgs.nixlore.dev>
-In-Reply-To: <417872@nixpkgs.nixlore.dev>
-References: <417872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.trimesh: 4.6.11 -> 4.6.12
+Date: Wed, 18 Jun 2025 18:48:03 +0000
+Message-ID: <417740.merged.1750272483@nixpkgs.nixlore.dev>
+In-Reply-To: <417740@nixpkgs.nixlore.dev>
+References: <417740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417872#issuecomment-2985341000
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417740
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Duplicate of https://github.com/NixOS/nixpkgs/pull/416071 and I can't reproduce the fingerprint issue that is supposedly fixed by `env.CARGO_INCREMENTAL = 0;`
+Merged into master as b8f9a05bf90a10b64f01bc5c1ff8e86058ee3ebe.

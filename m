@@ -1,84 +1,52 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Vonfry" <Vonfry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] python312Packages.mypy-boto3-*: updates
-Date: Wed, 18 Jun 2025 12:04:08 +0000
-Message-ID: <417675.c2983925373@nixpkgs.nixlore.dev>
-In-Reply-To: <417675@nixpkgs.nixlore.dev>
-References: <417675@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/16] fctix5 packages and module update
+Date: Wed, 18 Jun 2025 12:04:15 +0000
+Message-ID: <417815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417675#issuecomment-2983925373
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417815
+X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+[changelog](https://groups.google.com/g/fcitx/c/ng7y3skpFmc)
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Highlight
+fcitx5-configtool is only based on qt6 now, so I remove qt5 support in nixos module. fcitx5-qt can work with qt5 as before.
+Ones who want to use qt5 version's fcitx5, should wrap it manually with addons by overriding it without fcitx5-configtool.
 
-Command: `nixpkgs-review pr 417675`
-Commit: `de46008beccbb9dcdf915e55e2517ea629695703`
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 58 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- aws-sam-cli
-- aws-sam-cli.dist
-- python312Packages.boto3-stubs
-- python312Packages.boto3-stubs.dist
-- python312Packages.mypy-boto3-accessanalyzer
-- python312Packages.mypy-boto3-accessanalyzer.dist
-- python312Packages.mypy-boto3-acm
-- python312Packages.mypy-boto3-acm.dist
-- python312Packages.mypy-boto3-backup
-- python312Packages.mypy-boto3-backup.dist
-- python312Packages.mypy-boto3-dms
-- python312Packages.mypy-boto3-dms.dist
-- python312Packages.mypy-boto3-ecr
-- python312Packages.mypy-boto3-ecr.dist
-- python312Packages.mypy-boto3-guardduty
-- python312Packages.mypy-boto3-guardduty.dist
-- python312Packages.mypy-boto3-inspector2
-- python312Packages.mypy-boto3-inspector2.dist
-- python312Packages.mypy-boto3-network-firewall
-- python312Packages.mypy-boto3-network-firewall.dist
-- python312Packages.mypy-boto3-organizations
-- python312Packages.mypy-boto3-organizations.dist
-- python312Packages.mypy-boto3-sagemaker
-- python312Packages.mypy-boto3-sagemaker.dist
-- python312Packages.mypy-boto3-securityhub
-- python312Packages.mypy-boto3-securityhub.dist
-- python312Packages.mypy-boto3-sts
-- python312Packages.mypy-boto3-sts.dist
-- python312Packages.mypy-boto3-wafv2
-- python312Packages.mypy-boto3-wafv2.dist
-- python313Packages.boto3-stubs
-- python313Packages.boto3-stubs.dist
-- python313Packages.mypy-boto3-accessanalyzer
-- python313Packages.mypy-boto3-accessanalyzer.dist
-- python313Packages.mypy-boto3-acm
-- python313Packages.mypy-boto3-acm.dist
-- python313Packages.mypy-boto3-backup
-- python313Packages.mypy-boto3-backup.dist
-- python313Packages.mypy-boto3-dms
-- python313Packages.mypy-boto3-dms.dist
-- python313Packages.mypy-boto3-ecr
-- python313Packages.mypy-boto3-ecr.dist
-- python313Packages.mypy-boto3-guardduty
-- python313Packages.mypy-boto3-guardduty.dist
-- python313Packages.mypy-boto3-inspector2
-- python313Packages.mypy-boto3-inspector2.dist
-- python313Packages.mypy-boto3-network-firewall
-- python313Packages.mypy-boto3-network-firewall.dist
-- python313Packages.mypy-boto3-organizations
-- python313Packages.mypy-boto3-organizations.dist
-- python313Packages.mypy-boto3-sagemaker
-- python313Packages.mypy-boto3-sagemaker.dist
-- python313Packages.mypy-boto3-securityhub
-- python313Packages.mypy-boto3-securityhub.dist
-- python313Packages.mypy-boto3-sts
-- python313Packages.mypy-boto3-sts.dist
-- python313Packages.mypy-boto3-wafv2
-- python313Packages.mypy-boto3-wafv2.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/417815
+base-commit: 1c3dafe9e9bdd05616f2dbb685ab5e8081122932

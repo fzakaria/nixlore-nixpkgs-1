@@ -1,43 +1,38 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.thinqconnect: 1.0.6 -> 1.0.7
-Date: Wed, 18 Jun 2025 12:06:48 +0000
-Message-ID: <417817.patch.39d03ef4300b@nixpkgs.nixlore.dev>
-In-Reply-To: <417817@nixpkgs.nixlore.dev>
-References: <417817@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] various: remove useless callPackage
+Date: Wed, 18 Jun 2025 12:07:55 +0000
+Message-ID: <417818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417817/commits/39d03ef4300b043e21a712621d520ee74691f696
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417818
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/thinq-connect/pythinqconnect/compare/refs/tags/1.0.6...refs/tags/1.0.7
+The pattern of `callPackage ({ }: ...) { };` is quite pointless - or I'm missing its purpose.
 
-Changelog: https://github.com/thinq-connect/pythinqconnect/blob/1.0.7/RELEASE_NOTES.md
+The only remotely useful case is where you have an expression calling `callPackage` on multiple functions, some of which might need arguments and some don't. This happens for example in `pkgs/development/cuda-modules/generic-builders/manifest.nix` or `pkgs/development/compilers/flutter/artifacts/prepare-artifacts.nix`.
+
+For this reason, I couldn't add an error thrown to `callPackge` directly.
+
+Maybe we can instead add a linting rule to `nixpkgs-vet`, where patterns that `callPackage` on a specific file or an inlined function, must have arguments? This would still allow importing variable-defined files/functions without arguments in edge-cases.
+
+*Background: I'm trying to find the position of a package via `callPackage`, which could be much more precise than the current approach in `meta.position`. But this only works for functions with arguments. I could special case the position-code, but I figured that this more likely than not something that people run into accidentally and not on purpose.*
+
+## Things done
+
+Should not cause rebuilds.
+
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
 ---
- pkgs/development/python-modules/thinqconnect/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/thinqconnect/default.nix b/pkgs/development/python-modules/thinqconnect/default.nix
-index 3fd9d7730e1b..5de2a85ccc2d 100644
---- a/pkgs/development/python-modules/thinqconnect/default.nix
-+++ b/pkgs/development/python-modules/thinqconnect/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage rec {
-   pname = "thinqconnect";
--  version = "1.0.6";
-+  version = "1.0.7";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.10";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "thinq-connect";
-     repo = "pythinqconnect";
-     tag = version;
--    hash = "sha256-K2IkXUbJubSDE4uvR+Fu6uQADJMGNo7ZQDccZs3BOF8=";
-+    hash = "sha256-wnlUwThmDRNosdWVvzqB3KP0LPL37+MnXXD84AeIUL8=";
-   };
- 
-   build-system = [ setuptools ];
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/417818
+base-commit: 2ed8cd393566ef7bc18575b39689ac519d03a892

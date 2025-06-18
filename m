@@ -1,46 +1,31 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] kbd: set strictDeps, and put bash explicitly in buildInputs for wrapping
-Date: Wed, 18 Jun 2025 11:08:31 +0000
-Message-ID: <417804.patch.bfbd17b6e1b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] kbd: use --replace-fail in unicode_{start,stop} scripts
+Date: Wed, 18 Jun 2025 11:08:32 +0000
+Message-ID: <417804.patch.75c8f84d1f6a@nixpkgs.nixlore.dev>
 In-Reply-To: <417804@nixpkgs.nixlore.dev>
 References: <417804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417804/commits/bfbd17b6e1b5f8ef007b8c44fa824f450a657650
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417804/commits/75c8f84d1f6aeddd25601e820cb8d6ce115d3409
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/kb/kbd/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/by-name/kb/kbd/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/kb/kbd/package.nix b/pkgs/by-name/kb/kbd/package.nix
-index c85e05fc552f..734931a4b972 100644
+index 734931a4b972..194d713a0c1f 100644
 --- a/pkgs/by-name/kb/kbd/package.nix
 +++ b/pkgs/by-name/kb/kbd/package.nix
-@@ -8,6 +8,7 @@
-   flex,
-   check,
-   pam,
-+  bash,
-   coreutils,
-   gzip,
-   bzip2,
-@@ -85,6 +86,7 @@ stdenv.mkDerivation rec {
-   buildInputs = [
-     check
-     pam
-+    bash
-   ];
-   NIX_LDFLAGS = lib.optional stdenv.hostPlatform.isStatic "-laudit";
-   nativeBuildInputs = [
-@@ -92,6 +94,7 @@ stdenv.mkDerivation rec {
-     pkg-config
-     flex
-   ];
-+  strictDeps = true;
+@@ -79,7 +79,7 @@ stdenv.mkDerivation rec {
+   postInstall = ''
+     for i in $out/bin/unicode_{start,stop}; do
+       substituteInPlace "$i" \
+-        --replace /usr/bin/tty ${coreutils}/bin/tty
++        --replace-fail /usr/bin/tty ${coreutils}/bin/tty
+     done
+   '';
  
-   passthru.tests = {
-     inherit (nixosTests) keymap kbd-setfont-decompress kbd-update-search-paths-patch;

@@ -1,31 +1,35 @@
 From: "Keegan Carruthers-Smith" <keegan.csmith@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] src-cli: 6.3.0 -> 6.4.0
-Date: Wed, 18 Jun 2025 10:40:31 +0000
-Message-ID: <417799.patch.20607c08a132@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] src-cli: add keegancsmith as a maintainer
+Date: Wed, 18 Jun 2025 10:40:32 +0000
+Message-ID: <417799.patch.e8a260685001@nixpkgs.nixlore.dev>
 In-Reply-To: <417799@nixpkgs.nixlore.dev>
 References: <417799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417799/commits/20607c08a132de3ef86c2a63ae42af3a2e8e59a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417799/commits/e8a26068500150634aa7d9be1ee14a4b9f593558
 X-GitHub-Login: keegancsmith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Note: I work at Sourcegraph.
 ---
- pkgs/by-name/sr/src-cli/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/sr/src-cli/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/sr/src-cli/package.nix b/pkgs/by-name/sr/src-cli/package.nix
-index 0f84a15a6ea3..2e0d217a2553 100644
+index 2e0d217a2553..5ff1cee38c90 100644
 --- a/pkgs/by-name/sr/src-cli/package.nix
 +++ b/pkgs/by-name/sr/src-cli/package.nix
-@@ -10,7 +10,7 @@
- 
- buildGoModule rec {
-   pname = "src-cli";
--  version = "6.3.0";
-+  version = "6.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "sourcegraph";
+@@ -43,7 +43,10 @@ buildGoModule rec {
+     homepage = "https://github.com/sourcegraph/src-cli";
+     changelog = "https://github.com/sourcegraph/src-cli/blob/${src.rev}/CHANGELOG.md";
+     license = licenses.asl20;
+-    maintainers = with maintainers; [ figsoda ];
++    maintainers = with maintainers; [
++      figsoda
++      keegancsmith
++    ];
+     mainProgram = "src";
+   };
+ }

@@ -1,15 +1,15 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] flint: 3.2.1 -> 3.3.1
-Date: Wed, 18 Jun 2025 14:47:09 +0000
-Message-ID: <416789.c2984520619@nixpkgs.nixlore.dev>
-In-Reply-To: <416789@nixpkgs.nixlore.dev>
-References: <416789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] caesura: init at 0.25.2
+Date: Wed, 18 Jun 2025 16:04:54 +0000
+Message-ID: <417031.c2984852568@nixpkgs.nixlore.dev>
+In-Reply-To: <417031@nixpkgs.nixlore.dev>
+References: <417031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416789#issuecomment-2984520619
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417031#issuecomment-2984852568
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR depends on #415252, but should be good to go otherwise.
+@Aleksanaa friendly ping.

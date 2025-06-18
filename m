@@ -1,26 +1,26 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "angelodlfrtr" <angelodlfrtr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nero-umu: init at 1.1.1
-Date: Wed, 18 Jun 2025 09:41:23 +0000
-Message-ID: <417756.rc2154153736@nixpkgs.nixlore.dev>
-In-Reply-To: <417756.rc2154096518@nixpkgs.nixlore.dev>
-References: <417756@nixpkgs.nixlore.dev> <417756.rc2154096518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] swagger-typescript-api: 13.2.2 -> 13.2.3; add `meta.changelog`
+Date: Wed, 18 Jun 2025 09:46:01 +0000
+Message-ID: <417667.c2983485954@nixpkgs.nixlore.dev>
+In-Reply-To: <417667@nixpkgs.nixlore.dev>
+References: <417667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417756#discussion_r2154153736
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417667#issuecomment-2983485954
+X-GitHub-Login: angelodlfrtr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ne/nero-umu/nero-binary.patch b/pkgs/by-name/ne/nero-umu/nero-binary.patch
-> @@ -0,0 +1,47 @@
-> +--- a/src/nerofs.cpp
-> ++++ b/src/nerofs.cpp
-> +@@ -175,7 +175,7 @@
-> + {
-> +     // TODO: this is for flexibility in sandboxed environments(?)
-> +     // idk what the "good" path should be for Flatpak, so...
-> +-    if(QDir("/usr/bin").exists("icoextract")) {
-> ++    if(QFile::exists("/usr/bin/icoextract")) {
+## `nixpkgs-review` result
 
-It would be good if you replace them with `QStandardPaths::findExecutable("icoextract");` and submit the patch upstream
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 417667`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- swagger-typescript-api

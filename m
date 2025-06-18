@@ -1,15 +1,24 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.swcgeom: enable tests
-Date: Wed, 18 Jun 2025 20:17:22 +0000
-Message-ID: <417555.merged.1750277842@nixpkgs.nixlore.dev>
-In-Reply-To: <417555@nixpkgs.nixlore.dev>
-References: <417555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] awf: 1.4.0 -> 3.0.0
+Date: Wed, 18 Jun 2025 20:17:51 +0000
+Message-ID: <417475.rc2155423597@nixpkgs.nixlore.dev>
+In-Reply-To: <417475.patch.1f1b9885e7df@nixpkgs.nixlore.dev>
+References: <417475@nixpkgs.nixlore.dev> <417475.patch.1f1b9885e7df@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417555
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417475#discussion_r2155423597
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fa4f79b9ddb7a509a9a353569df58434007d409e.
+> diff --git a/pkgs/by-name/aw/awf/package.nix b/pkgs/by-name/aw/awf/package.nix
+> @@ -5,19 +5,22 @@
+>    autoreconfHook,
+>    gtk2,
+>    gtk3,
+> +  gtk4,
+> +  libnotify,
+> +  hicolor-icon-theme,
+
+These are unused. Although `libnotify` should be added to `buildInputs`.

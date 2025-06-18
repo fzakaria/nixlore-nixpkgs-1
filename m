@@ -1,58 +1,67 @@
-From: "Defelo" <mail@defelo.de>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wofi-power-menu: 0.2.6 -> 0.2.7
-Date: Wed, 18 Jun 2025 15:16:46 +0000
-Message-ID: <417887.patch.5929a11a168b@nixpkgs.nixlore.dev>
-In-Reply-To: <417887@nixpkgs.nixlore.dev>
-References: <417887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] zed-editor: 0.189.5 -> 0.190.6
+Date: Wed, 18 Jun 2025 15:19:50 +0000
+Message-ID: <417872.c2984662627@nixpkgs.nixlore.dev>
+In-Reply-To: <417872@nixpkgs.nixlore.dev>
+References: <417872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417887/commits/5929a11a168b7d728628f86a2a1bcb27d5e5ece5
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417872#issuecomment-2984662627
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wo/wofi-power-menu/package.nix | 16 ++++++++++++----
- 1 file changed, 12 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/wo/wofi-power-menu/package.nix b/pkgs/by-name/wo/wofi-power-menu/package.nix
-index 06a8674e632f..49f04b70a13b 100644
---- a/pkgs/by-name/wo/wofi-power-menu/package.nix
-+++ b/pkgs/by-name/wo/wofi-power-menu/package.nix
-@@ -6,23 +6,31 @@
-   wofi,
-   versionCheckHook,
-   nix-update-script,
-+  yq,
- }:
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "wofi-power-menu";
--  version = "0.2.6";
-+  version = "0.2.7";
- 
-   src = fetchFromGitHub {
-     owner = "szaffarano";
-     repo = "wofi-power-menu";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-UDDDtI6wnx64KG+1/S6bYTc1xi1vOFuZOmRCLK2Yzew=";
-+    hash = "sha256-WPTK9izFU8xZ5YVFuEGO5EoOzgpXWXQnGgeNYjnb/zA=";
-   };
- 
-+  postPatch = ''
-+    tomlq -ti '.package.version = "0.2.7"' Cargo.toml
-+  '';
-+
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-rlEjktBGBrOqG82PA7LSiXo0iyEPpeWgLix/sVd/dTM=";
-+  cargoHash = "sha256-oJd2ymNkNSGUD3cQ+bEHooAJQNeSarkIHWvGNXezwrM=";
- 
--  nativeBuildInputs = [ makeWrapper ];
-+  nativeBuildInputs = [
-+    makeWrapper
-+    yq # for `tomlq`
-+  ];
- 
-   postInstall = ''
-     wrapProgram $out/bin/wofi-power-menu \
+
+```
+zed-editor> error: failed to write `/build/source/target/x86_64-unknown-linux-gnu/release/.fingerprint/prettier-ceb7d4a53dcf91de/invoked.timestamp`
+zed-editor> 
+zed-editor> Caused by:
+zed-editor>   No such file or directory (os error 2)
+zed-editor> warning: build failed, waiting for other jobs to finish...
+zed-editor> error: failed to write `/build/source/target/x86_64-unknown-linux-gnu/release/.fingerprint/worktree-256d485a66a176ba/invoked.timestamp`
+zed-editor> 
+zed-editor> Caused by:
+zed-editor>   No such file or directory (os error 2)
+zed-editor> error: failed to write `/build/source/target/x86_64-unknown-linux-gnu/release/.fingerprint/markdown-80019b35ef1aaf68/invoked.timestamp`
+zed-editor> 
+zed-editor> Caused by:
+zed-editor>   No such file or directory (os error 2)
+zed-editor> error: failed to write `/build/source/target/x86_64-unknown-linux-gnu/release/.fingerprint/buffer_diff-f6fdb06d255a888d/invoked.timestamp`
+zed-editor> 
+zed-editor> Caused by:
+zed-editor>   No such file or directory (os error 2)
+zed-editor> error: failed to write `/build/source/target/x86_64-unknown-linux-gnu/release/.fingerprint/lsp-8e1d0f37e04f401c/lib-lsp`
+zed-editor> 
+zed-editor> Caused by:
+zed-editor>   No such file or directory (os error 2)
+zed-editor> error: failed to write `/build/source/target/x86_64-unknown-linux-gnu/release/.fingerprint/terminal-2367dc383a49c99f/lib-terminal`
+zed-editor> 
+zed-editor> Caused by:
+zed-editor>   No such file or directory (os error 2)
+zed-editor> error: failed to write `/build/source/target/x86_64-unknown-linux-gnu/release/.fingerprint/fs-bac352ef12dd3e4d/lib-fs`
+zed-editor> 
+zed-editor> Caused by:
+zed-editor>   No such file or directory (os error 2)
+zed-editor> error: failed to write `/build/source/target/x86_64-unknown-linux-gnu/release/.fingerprint/ui-13c540d5f99d5e8a/lib-ui`
+zed-editor> 
+zed-editor> Caused by:
+zed-editor>   No such file or directory (os error 2)
+zed-editor> error: failed to write `/build/source/target/x86_64-unknown-linux-gnu/release/.fingerprint/theme-6793d7346c65f675/lib-theme`
+zed-editor> 
+zed-editor> Caused by:
+zed-editor>   No such file or directory (os error 2)
+zed-editor> error: failed to write `/build/source/target/x86_64-unknown-linux-gnu/release/.fingerprint/remote-5e05053762637f44/lib-remote`
+zed-editor> 
+zed-editor> Caused by:
+zed-editor>   No such file or directory (os error 2)
+zed-editor> error: failed to write `/build/source/target/x86_64-unknown-linux-gnu/release/.fingerprint/language-966e416729b87a9d/lib-language`
+zed-editor> 
+zed-editor> Caused by:
+zed-editor>   No such file or directory (os error 2)
+zed-editor> error: failed to write `/build/source/target/x86_64-unknown-linux-gnu/release/.fingerprint/gpui-4183134b29f097e6/lib-gpui`
+zed-editor> 
+zed-editor> Caused by:
+zed-editor>   No such file or directory (os error 2)
+```

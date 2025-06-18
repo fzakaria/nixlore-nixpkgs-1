@@ -1,122 +1,33 @@
 From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/9] python3Packages.pytestCheckHook: take pytestDefaultMode and default to "importlib"
-Date: Wed, 18 Jun 2025 13:02:36 +0000
-Message-ID: <417836.patch.f909a4733b40@nixpkgs.nixlore.dev>
+Subject: [PATCH 9/9] rl-2611.section.md: document pytestCheckHook prioritising installed modules
+Date: Wed, 18 Jun 2025 13:02:37 +0000
+Message-ID: <417836.patch.dc991e8f6730@nixpkgs.nixlore.dev>
 In-Reply-To: <417836@nixpkgs.nixlore.dev>
 References: <417836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417836/commits/f909a4733b40983004fb1c678645606b0af4c3d8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417836/commits/dc991e8f6730be78b0afb6a09cec2672f848519b
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- doc/languages-frameworks/python.section.md    | 10 ++++
- .../test_pytest_get_value.py                  |  3 +
- .../python/hooks/pytest-check-hook.sh         | 60 +++++++++++++++++++
- 3 files changed, 73 insertions(+)
- create mode 100644 pkgs/development/interpreters/python/hooks/pytest-check-hook-resources/test_pytest_get_value.py
+ doc/release-notes/rl-2611.section.md | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
-index 0a69d93bb745..63fd41aaabd6 100644
---- a/doc/languages-frameworks/python.section.md
-+++ b/doc/languages-frameworks/python.section.md
-@@ -1321,6 +1321,16 @@ Adding `pytest` is not required, since it is included with `pytestCheckHook`.
+diff --git a/doc/release-notes/rl-2611.section.md b/doc/release-notes/rl-2611.section.md
+index 863f2ceaba9b..8a6bcb9b3cbe 100644
+--- a/doc/release-notes/rl-2611.section.md
++++ b/doc/release-notes/rl-2611.section.md
+@@ -48,6 +48,10 @@
+   By the time of this release, Homebrew will offer only limited [Tier 3](https://docs.brew.sh/Support-Tiers#tier-3) support for the platform, but MacPorts will likely continue to support it for a long time.
+   We also recommend users consider installing NixOS, which should continue to run on essentially all Intel Macs, especially after Apple stops security support for macOS 26 in 2028.
  
- `pytestCheckHook` recognizes the following attributes:
- 
-+`pytestImportMode` (default to `"importlib"`)
++- With the following changes, `pytestCheckHook` now prefer the installed module over the current working directory one:
++  - Invoke the `pytest` command directly instead of using `python3 -m pytest`, preventing Python from prepending the current working directory to `sys.path`.
++  - Take attribute/variable `pytestDefaultMode` and default it to `"importlib"` so that pytest imports the test modules without touching `sys.path`.
 +
-+:   To specify how pytest imports test modules it discovers to `sys.path`.
-+
-+    Its value should be one of `"prepend"`, `"append"`, or `"importlib"`.
-+
-+    `pytestCheckHook` default to choose `"importlib"`, as it can import test modules without touching `sys.path`, making the test modules use the installed module instead of the unbuilt module in the build directory.
-+
-+    (For reference, pytest defaults to use the `"append"` behaviour.)
-+
- `enabledTestPaths` and `disabledTestPaths`
- 
- :   To specify path globs (files or directories) or test items.
-diff --git a/pkgs/development/interpreters/python/hooks/pytest-check-hook-resources/test_pytest_get_value.py b/pkgs/development/interpreters/python/hooks/pytest-check-hook-resources/test_pytest_get_value.py
-new file mode 100644
-index 000000000000..ea6886a34235
---- /dev/null
-+++ b/pkgs/development/interpreters/python/hooks/pytest-check-hook-resources/test_pytest_get_value.py
-@@ -0,0 +1,3 @@
-+def test_pytestconfig_getoption_addopts(pytestconfig):
-+    with open(3, "w") as output_file:
-+        print(pytestconfig.getoption("addopts", ""), end="", file=output_file)
-diff --git a/pkgs/development/interpreters/python/hooks/pytest-check-hook.sh b/pkgs/development/interpreters/python/hooks/pytest-check-hook.sh
-index 68effd8ea9f0..c84be5301c3f 100644
---- a/pkgs/development/interpreters/python/hooks/pytest-check-hook.sh
-+++ b/pkgs/development/interpreters/python/hooks/pytest-check-hook.sh
-@@ -27,6 +27,66 @@ function pytestCheckPhase() {
-     # Compose arguments
-     local -a flagsArray=()
- 
-+    local _pytestFlags_asArray=()
-+    concatTo _pytestFlags_asArray pytestFlags
-+
-+    local -a overrideIniFlags=()
-+    local _flag
-+    for _flag in $_pytest_config_addopts; do
-+        if [[ "$_flag" =~ ^(-o|--override-ini[=\ ])(.*)$ ]]; then
-+            overrideIniFlags+=("$_flag")
-+        fi
-+    done
-+
-+    # For backward compatibility to existing `--import-mode` flag in `pytestFlags`
-+    if [[ -z "${pytestImportMode-}" ]]; then
-+        local _flag
-+        for _flag in "${_pytestFlags_asArray[@]}"; do
-+            if [[ "$_flag" =~ ^--import-mode[=\ ](.+)$ ]]; then
-+                pytestImportMode="${BASH_REMATCH[1]}"
-+            fi
-+        done
-+        if [[ -n "${pytestImportMode-}" ]]; then
-+            echo "pytestCheckHook: --import-mode flag has been added with pytestFlags" >&2
-+            dontAddPytestImportMode=1
-+        fi
-+    fi
-+
-+    # In case pytest configuration addopts set --import-mode, observe its value.
-+    if [[ -z "${pytestImportMode-}" ]]; then
-+        local _flag _pytest_config_addopts
-+        _pytest_config_addopts="$(
-+            echo "pytestCheckHook: getting pytestconfig.addopts value by running pytest" >&2
-+            pytest \
-+              -p no:cacheprovider "${overrideIniFlags[@]}" \
-+              @pytestCheckHookResources@/test_pytest_get_value.py::test_pytestconfig_getoption_addopts \
-+              3>&1 1>/dev/null
-+            echo "pytestCheckHook: finished getting pytestconfig.addopts value by running pytest" >&2
-+        )"
-+        if [[ -n "$_pytest_config_addopts" ]]; then
-+            for _flag in $_pytest_config_addopts; do
-+                if [[ "$_flag" =~ ^--import-mode[=\ ](.*)$ ]]; then
-+                    pytestImportMode="${BASH_REMATCH[1]}"
-+                fi
-+            done
-+        fi
-+        if [[ -n "${pytestImportMode-}" ]]; then
-+            echo "--import-mode flag has been added with pytest configuration addopts" >&2
-+            dontAddPytestImportMode=1
-+        fi
-+    fi
-+
-+    # Default pytestImportMode to "importlib", contrary to pytest's default behaviour "prepend".
-+    # pytestImportMode = "importlib" makes pytest import the test modules without modifying `sys.path`,
-+    # allowing installed modules (instead of the unbuilt modules in CWD) to be used by the test modules.
-+    : "${pytestImportMode:=importlib}"
-+
-+    echo "pytestCheckHook: pytestImprotMode is $pytestImportMode" >&2
-+
-+    if [[ -z "${dontAddPytestImportMode-}" ]]; then
-+        flagsArray+=(--import-mode="$pytestImportMode")
-+    fi
-+
-     local -a _pathsArray
-     local path
+ - `bundlerApp` now sets `__structuredAttrs = true` for its result package.
+   Out-of-tree packages passing `postBuild` to `bundlerApp` should examine if their `postBuild` commands are compatible with structured attributes.
  

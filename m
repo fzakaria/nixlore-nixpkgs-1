@@ -1,15 +1,19 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.detachhead.basedpyright: init at 1.29.2
-Date: Wed, 18 Jun 2025 16:16:25 +0000
-Message-ID: <413088.merged.1750263385@nixpkgs.nixlore.dev>
-In-Reply-To: <413088@nixpkgs.nixlore.dev>
-References: <413088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librewolf-bin-unwrapped: 139.0-1 -> 139.0.4-1
+Date: Wed, 18 Jun 2025 20:11:49 +0000
+Message-ID: <413233.r2940532827@nixpkgs.nixlore.dev>
+In-Reply-To: <413233@nixpkgs.nixlore.dev>
+References: <413233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413088
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413233#pullrequestreview-2940532827
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9e4ef7665db0395e963f262a91452070d2cd30fc.
+Approved.
+
+Browsed a few pages on Linux x86_64, looks fine.
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>

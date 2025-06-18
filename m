@@ -1,15 +1,41 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "emenel" <emenel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] meshoptimizer: 0.23 -> 0.24
-Date: Wed, 18 Jun 2025 13:09:46 +0000
-Message-ID: <417695.merged.1750252186@nixpkgs.nixlore.dev>
-In-Reply-To: <417695@nixpkgs.nixlore.dev>
-References: <417695@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: manifold
+Date: Wed, 18 Jun 2025 13:10:07 +0000
+Message-ID: <417728.c2984152638@nixpkgs.nixlore.dev>
+In-Reply-To: <417728@nixpkgs.nixlore.dev>
+References: <417728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417695
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/417728#issuecomment-2984152638
+X-GitHub-Login: emenel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4525b67eae65e93362d75ff312de8253a7c4f718.
+> I think this is due to clipper2. It should be fine to just disable that specific test.
+
+I tried this via an overlay and it results in an failure to build openscad-unstable for reasons that look related to the same failed CrossSection test:
+```
+       > ld.lld: error: undefined symbol: manifold::CrossSection::CrossSection(std::vector<std::vector<linalg::vec<double, 2>, std::allocator<linalg::vec<double, 2>>>, std::allocator<std::vector<linalg::vec<double, 2>, std::allocator<linalg::vec<double, 2>>>>> const&, manifold::CrossSection::FillRule)
+       > >>> referenced by ManifoldGeometry.cc
+       > >>>               CMakeFiles/OpenSCAD.dir/src/geometry/manifold/openscad.lto.ManifoldGeometry.cc.o:(ManifoldGeometry::slice() const)
+       > >>> referenced by ManifoldGeometry.cc
+       > >>>               CMakeFiles/OpenSCAD.dir/src/geometry/manifold/openscad.lto.ManifoldGeometry.cc.o:(ManifoldGeometry::project() const)
+       >
+       > ld.lld: error: undefined symbol: manifold::CrossSection::ToPolygons() const
+       > >>> referenced by ManifoldGeometry.cc
+       > >>>               CMakeFiles/OpenSCAD.dir/src/geometry/manifold/openscad.lto.ManifoldGeometry.cc.o:(ManifoldGeometry::slice() const)
+       > >>> referenced by ManifoldGeometry.cc
+       > >>>               CMakeFiles/OpenSCAD.dir/src/geometry/manifold/openscad.lto.ManifoldGeometry.cc.o:(ManifoldGeometry::project() const)
+       >
+       > ld.lld: error: undefined symbol: manifold::CrossSection::~CrossSection()
+       > >>> referenced by ManifoldGeometry.cc
+       > >>>               CMakeFiles/OpenSCAD.dir/src/geometry/manifold/openscad.lto.ManifoldGeometry.cc.o:(ManifoldGeometry::slice() const)
+       > >>> referenced by ManifoldGeometry.cc
+       > >>>               CMakeFiles/OpenSCAD.dir/src/geometry/manifold/openscad.lto.ManifoldGeometry.cc.o:(ManifoldGeometry::slice() const)
+       > >>> referenced by ManifoldGeometry.cc
+       > >>>               CMakeFiles/OpenSCAD.dir/src/geometry/manifold/openscad.lto.ManifoldGeometry.cc.o:(ManifoldGeometry::project() const)
+       > >>> referenced 1 more times
+       > clang++: error: linker command failed with exit code 1 (use -v to see invocation)
+       > ninja: build stopped: subcommand failed.
+```

@@ -1,21 +1,19 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] vectorcode.chromadb: enable check phase
-Date: Wed, 18 Jun 2025 21:33:26 +0000
-Message-ID: <417811.c2985754865@nixpkgs.nixlore.dev>
-In-Reply-To: <417811@nixpkgs.nixlore.dev>
-References: <417811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nero-umu: init at 1.1.1
+Date: Wed, 18 Jun 2025 21:36:12 +0000
+Message-ID: <417756.r2940750603@nixpkgs.nixlore.dev>
+In-Reply-To: <417756@nixpkgs.nixlore.dev>
+References: <417756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417811#issuecomment-2985754865
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417756#pullrequestreview-2940750603
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Use `nixpkgs-review --build-args "\-j1"`.
+Approved.
 
-Is this an issue for hydra too, or just nixpkgs-review?
+Working great! I think it can be merged. The obs-vkcapture issue I was having is because Nero sets `OBS_VKCAPTURE=1` as a variable, which supports only Vulkan games. I'll be submitting something upstream to make it work for OpenGL.
 
-I'd prefer to have as many tests enabled as possible, but if this will cause disruption for the package maintainers then disabling is fine too.
-
-If it can cause problems on hydra, then it should be disabled; no question.
+Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>

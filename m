@@ -1,23 +1,26 @@
-From: "alinarielle" <alinarielle@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] unbound: support DNS over QUIC (RFC 9250)
-Date: Wed, 18 Jun 2025 17:42:19 +0000
-Message-ID: <417917@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.stem: 1.8.3-unstable-2024-02-13 -> 1.8.3
+Date: Wed, 18 Jun 2025 17:44:25 +0000
+Message-ID: <417918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417917
-X-GitHub-Login: alinarielle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417918
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have added a new parameter `withDoQ` that enables support for DNS over QUIC (RFC 9250) by swapping out openssl with quictls and compiling unbound with ngtcp2, as is advised in their (very outdated) manual here: https://unbound.docs.nlnetlabs.nl/en/latest/topics/privacy/dns-over-quic.html
+Diff: https://github.com/torproject/stem/compare/9a9c7d43a7fdcde6d4a9cf95b831fb5e5923a160...refs/tags/1.8.3
 
-because unbound depends on a really old version of ngtcp2 (0.19.2, nixpkgs version is 1.13.0), their 27 thousand lines of autoconfigure don't recognize ngtcp2 to support quictls, and the build fails. please give me feedback on how to proceed. should i contact upstream about updating to a newer version, or keep trying to patch their broken configure setup?
+Changelog: https://github.com/torproject/stem/blob/refs/tags/1.8.3/docs/change_log.rst
+
+fixes https://github.com/NixOS/nixpkgs/issues/417871
+cc @ForgottenBeast
 
 ## Things done
 
 - Built on platform(s)
-  - [ ] x86_64-linux
+  - [x] x86_64-linux
   - [ ] aarch64-linux
   - [ ] x86_64-darwin
   - [ ] aarch64-darwin
@@ -36,7 +39,7 @@ because unbound depends on a really old version of ngtcp2 (0.19.2, nixpkgs versi
 - [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
   - [ ] (Module updates) Added a release notes entry if the change is significant
   - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
 
 ---
 
@@ -46,5 +49,5 @@ Add a :+1: [reaction] to [pull requests you find important].
 [pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/417917
-base-commit: 5b2b2d6226968d9e63c4b093a8f42f68a13a254b
+GitHub: https://github.com/NixOS/nixpkgs/pull/417918
+base-commit: 106daa382b3a5625c9698cbff9f13bbee8c62dbe

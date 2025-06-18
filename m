@@ -1,57 +1,20 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxPackages.rtw88: 0-unstable-2024-08-22 -> 0-unstable-2025-05-08
-Date: Wed, 18 Jun 2025 20:53:04 +0000
-Message-ID: <417954.patch.5254700b73d8@nixpkgs.nixlore.dev>
-In-Reply-To: <417954@nixpkgs.nixlore.dev>
-References: <417954@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] vscode-extensions.ph-hawkins.arc-plus: init at 1.0.2
+Date: Wed, 18 Jun 2025 20:53:07 +0000
+Message-ID: <417955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417954/commits/5254700b73d8a15489248ef8008dccd89a90692e
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417955
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: lwfinger/rtw88@764a1ee307..461b696b51
----
- pkgs/os-specific/linux/rtw88/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #416997.
 
-diff --git a/pkgs/os-specific/linux/rtw88/default.nix b/pkgs/os-specific/linux/rtw88/default.nix
-index 70c36a670bc9..f29474ae34b8 100644
---- a/pkgs/os-specific/linux/rtw88/default.nix
-+++ b/pkgs/os-specific/linux/rtw88/default.nix
-@@ -4,6 +4,7 @@
-   fetchFromGitHub,
-   kernel,
-   kernelModuleMakeFlags,
-+  unstableGitUpdater,
- }:
- 
- let
-@@ -11,13 +12,13 @@ let
- in
- stdenv.mkDerivation {
-   pname = "rtw88";
--  version = "0-unstable-2024-08-22";
-+  version = "0-unstable-2025-05-08";
- 
-   src = fetchFromGitHub {
-     owner = "lwfinger";
-     repo = "rtw88";
--    rev = "764a1ee307d7e5720a93b8139c94d76737eced91";
--    hash = "sha256-xHo9Qww3w36/UFhMhoLjSzZKpC2VKywJZlCPL30XirA=";
-+    rev = "461b696b51317ba4ca585a4ddb32f2e72cd4efc9";
-+    hash = "sha256-PBAON2s7gKvpO40vppahEtkWJ4HIjbOjfUz+fx87gIA=";
-   };
- 
-   nativeBuildInputs = kernel.moduleBuildDependencies;
-@@ -37,6 +38,8 @@ stdenv.mkDerivation {
-     runHook postInstall
-   '';
- 
-+  passthru.updateScript = unstableGitUpdater { hardcodeZeroVersion = true; };
-+
-   meta = with lib; {
-     description = "Backport of the latest Realtek RTW88 driver from wireless-next for older kernels";
-     homepage = "https://github.com/lwfinger/rtw88";
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/417955
+base-commit: 4140f835a6aa2269db33b4428a06850e2213011f

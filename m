@@ -1,17 +1,31 @@
-From: "xokdvium" <xokdvium@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proxsuite: ctestCheckHook + disable failing one
-Date: Wed, 18 Jun 2025 12:30:54 +0000
-Message-ID: <417664.c2984008471@nixpkgs.nixlore.dev>
-In-Reply-To: <417664@nixpkgs.nixlore.dev>
-References: <417664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nero-umu: init at 1.1.1
+Date: Wed, 18 Jun 2025 12:31:41 +0000
+Message-ID: <417756.rc2154480685@nixpkgs.nixlore.dev>
+In-Reply-To: <417756.patch.07bf7cc418af@nixpkgs.nixlore.dev>
+References: <417756@nixpkgs.nixlore.dev> <417756.patch.07bf7cc418af@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417664#issuecomment-2984008471
-X-GitHub-Login: xokdvium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417756#discussion_r2154480685
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Ok, that is an issue with ctestCheckHook and spaces
+> diff --git a/pkgs/by-name/ne/nero-umu/package.nix b/pkgs/by-name/ne/nero-umu/package.nix
+> @@ -0,0 +1,102 @@
+> [...]
+> +    done
+> +    install -Dm644 "$src/xyz.TOS.Nero.desktop" "$out/share/applications/xyz.TOS.Nero.desktop"
+> +    runHook postInstall
+> +  '';
+> +
+> +  preFixup = ''
+> +    qtWrapperArgs+=(
+> +      --prefix PATH : $out/bin:${
 
-Yeah, spaces don't work without `__structuredAttrs`. You can enable it though for this derivation and spaces should work fine.
+```suggestion
+      --prefix PATH : ${
+```
+
+I thought `umu-run` should come from `$out`

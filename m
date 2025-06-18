@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: bitwarden-cli
-Date: Wed, 04 Jun 2025 22:11:54 +0000
-Message-ID: <339576.c2941723711@nixpkgs.nixlore.dev>
-In-Reply-To: <339576@nixpkgs.nixlore.dev>
-References: <339576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.caqti: 2.1.1 -> 2.1.2
+Date: Wed, 18 Jun 2025 20:41:37 +0000
+Message-ID: <339676.c2985629142@nixpkgs.nixlore.dev>
+In-Reply-To: <339676@nixpkgs.nixlore.dev>
+References: <339676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/339576#issuecomment-2941723711
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339676#issuecomment-2985629142
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's now an upstream issue: https://github.com/bitwarden/clients/issues/15000
+Closed by #417289.

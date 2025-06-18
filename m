@@ -1,24 +1,32 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mastodon: set services.postgresql.package in remote-databases test
-Date: Wed, 18 Jun 2025 15:00:56 +0000
-Message-ID: <417821.rc2154845564@nixpkgs.nixlore.dev>
-In-Reply-To: <417821.rc2154701759@nixpkgs.nixlore.dev>
-References: <417821@nixpkgs.nixlore.dev> <417821.rc2154701759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] league-mono: init at 2.300
+Date: Wed, 18 Jun 2025 15:06:31 +0000
+Message-ID: <417865.rc2154863733@nixpkgs.nixlore.dev>
+In-Reply-To: <417865.patch.32c195332c7c@nixpkgs.nixlore.dev>
+References: <417865@nixpkgs.nixlore.dev> <417865.patch.32c195332c7c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417821#discussion_r2154845564
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417865#discussion_r2154863733
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/web-apps/mastodon/remote-databases.nix b/nixos/tests/web-apps/mastodon/remote-databases.nix
-> @@ -146,6 +151,9 @@ import ../../make-test-python.nix (
->              ];
->            };
->  
-> +          # We need this for the mastodon-init-db.service
-> +          services.postgresql.package = nodes.databases.services.postgresql.package;
+> diff --git a/pkgs/by-name/le/league-mono/package.nix b/pkgs/by-name/le/league-mono/package.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +    url = "https://github.com/theleagueof/league-mono/releases/download/${finalAttrs.version}/LeagueMono-${finalAttrs.version}.tar.xz";
+> +    hash = "sha256-b945/ej5jVzq5enyiCmgdtqB7CcfxBGR7NJFWlydK0c=";
+> +  };
 > +
+> +  outputs = [
+> +    "out"
+> +    "web"
+> +    "variable"
 
-That would mean that on a system that has a difference between `services.postgresql.package` and `pkgs.postgresql` (e.g. through an older stateVersion), two PostgreSQL installations would end up in the closure.
+Don't know if this is correct. There are two precedence though:
+
+https://github.com/NixOS/nixpkgs/pull/396746
+https://github.com/NixOS/nixpkgs/pull/319822
+
+The problem is we don't handle this output in any ways, in our nixos modules.

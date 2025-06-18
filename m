@@ -1,27 +1,25 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdqsort: init at unstable-2021-03-14
-Date: Wed, 18 Jun 2025 11:17:26 +0000
-Message-ID: <417794.rc2154340593@nixpkgs.nixlore.dev>
-In-Reply-To: <417794.rc2154309115@nixpkgs.nixlore.dev>
-References: <417794@nixpkgs.nixlore.dev> <417794.rc2154309115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kbd: split man & scripts outputs
+Date: Wed, 18 Jun 2025 11:17:59 +0000
+Message-ID: <417804.rc2154341544@nixpkgs.nixlore.dev>
+In-Reply-To: <417804.rc2154333090@nixpkgs.nixlore.dev>
+References: <417804@nixpkgs.nixlore.dev> <417804.rc2154333090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417794#discussion_r2154340593
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417804#discussion_r2154341544
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pd/pdqsort/package.nix b/pkgs/by-name/pd/pdqsort/package.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +  };
-> +
-> +  installPhase = ''
-> +    mkdir -p $out/lib/pkgconfig $out/include
-> +    cp -r *.h $out/include/
-> +  '';
-> +
-> +  # The benchmark takes too long to run as a regular checkPhase here.
+> diff --git a/doc/release-notes/rl-2511.section.md b/doc/release-notes/rl-2511.section.md
+> @@ -19,7 +19,7 @@
+>  - `gentium` package now provides `Gentium-*.ttf` files, and not `GentiumPlus-*.ttf` files like before. The font identifiers `Gentium Plus*` are available in the `gentium-plus` package, and if you want to use the more recently updated package `gentium` [by sil](https://software.sil.org/gentium/), you should update your configuration files to use the `Gentium` font identifier.
+>  - `space-orbit` package has been removed due to lack of upstream maintenance. Debian upstream stopped tracking it in 2011.
+>  - `command-not-found` package is now disabled by default; it works only for nix-channels based systems, and requires setup for it to work.
+> -
+> +- `kbd` package's `outputs` now include a `bin` and `man` outputs. In particular, the `unicode_start` and `unicode_stop` Bash scripts are now not installed by default, making pulling `bash` optional.
 
-it's ok to include part of checkPhase, but I'll leave this up to you
+> I notice that now `bash` is included by default.
+
+It is included by default, but Nix shouldn't pull it by default. I rephrased it, tell me what you think.

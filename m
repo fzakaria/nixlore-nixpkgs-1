@@ -1,13 +1,13 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] nixos: Add meta.tests
-Date: Wed, 18 Jun 2025 09:52:18 +0000
-Message-ID: <413892.rc2154181243@nixpkgs.nixlore.dev>
-In-Reply-To: <413892.rc2153770515@nixpkgs.nixlore.dev>
-References: <413892@nixpkgs.nixlore.dev> <413892.rc2153770515@nixpkgs.nixlore.dev>
+Date: Wed, 18 Jun 2025 10:04:52 +0000
+Message-ID: <413892.rc2154208151@nixpkgs.nixlore.dev>
+In-Reply-To: <413892.rc2126565360@nixpkgs.nixlore.dev>
+References: <413892@nixpkgs.nixlore.dev> <413892.rc2126565360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413892#discussion_r2154181243
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413892#discussion_r2154208151
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,32 @@ Content-Transfer-Encoding: 8bit
 > +  Example:
 > +    nix-build maintainers/nixos-tests-for-files.nix --arg files '[ nixos/modules/services/databases/postgresql.nix ]'
 
-And/or rephrase the comment, because that's where my expectation came from.
+> I've never seen a nix path that didn't start with either `.` or `/` before.
+
+Ah, I see. Nix treats any literal containing a `/` as a path.
+
+So while `[ foo ]` is a "`undefined variable 'foo'`" error, `[ foo/bar ]` is valid syntax.
+
+```
+$ nix-instantiate --eval -E '[ test/foo ]'
+[ /home/matt/test/foo ]
+$ nix-instantiate --eval -E '[ ./test/foo ]'
+[ /home/matt/test/foo ]
+$ nix-instantiate --eval -E '[ ./test ]'
+[ /home/matt/test ]
+$ nix-instantiate --eval -E '[ test ]'
+error: undefined variable 'test'
+       at «string»:1:3:
+            1| [ test ]
+             |   ^
+```
+
+TIL.
+
+---
+
+Therefore my suggestion would be to clarify that these are in-fact paths by using the more traditional `./` prefix:
+
+```suggestion
+    nix-build maintainers/nixos-tests-for-files.nix --arg files '[ ./nixos/modules/services/databases/postgresql.nix ]'
+```

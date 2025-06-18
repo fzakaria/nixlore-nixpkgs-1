@@ -1,12 +1,12 @@
 From: "jkachmar" <jkachmar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pyroscope: init at 1.13.4
-Date: Wed, 18 Jun 2025 03:47:54 +0000
-Message-ID: <417723.rc2153577641@nixpkgs.nixlore.dev>
-In-Reply-To: <417723.rc2153544118@nixpkgs.nixlore.dev>
-References: <417723@nixpkgs.nixlore.dev> <417723.rc2153544118@nixpkgs.nixlore.dev>
+Date: Wed, 18 Jun 2025 03:48:01 +0000
+Message-ID: <417723.rc2153577696@nixpkgs.nixlore.dev>
+In-Reply-To: <417723.rc2153543948@nixpkgs.nixlore.dev>
+References: <417723@nixpkgs.nixlore.dev> <417723.rc2153543948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417723#discussion_r2153577641
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417723#discussion_r2153577696
 X-GitHub-Login: jkachmar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/py/pyroscope/package.nix b/pkgs/by-name/py/pyroscope/package.nix
 > @@ -0,0 +1,45 @@
 > [...]
-> +buildGoModule (finalAttrs: {
-> +  pname = "pyroscope";
-> +  version = "1.13.4";
 > +
-> +  src = fetchFromGitHub {
-> +    owner = "grafana";
-> +    repo = "pyroscope";
-> +    rev = "v1.13.4";
+> +  ldflags = [
+> +    "-X=github.com/grafana/pyroscope/pkg/util/build.Branch=${finalAttrs.src.rev}"
+> +    "-X=github.com/grafana/pyroscope/pkg/util/build.Version=${finalAttrs.version}"
+> +    "-X=github.com/grafana/pyroscope/pkg/util/build.Revision=${finalAttrs.src.rev}"
+> +    "-X=github.com/grafana/pyroscope/pkg/util/build.BuildDate=1970-01-01T00:00:00Z"
+> +  ];
+> +
 
 done

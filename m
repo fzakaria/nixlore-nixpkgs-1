@@ -1,29 +1,30 @@
-From: "pilz0" <pilz0@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xtensor-blas: init at 0.21.0
-Date: Wed, 18 Jun 2025 18:49:00 +0000
-Message-ID: <417857.rc2155273903@nixpkgs.nixlore.dev>
-In-Reply-To: <417857.patch.bed3f503627c@nixpkgs.nixlore.dev>
-References: <417857@nixpkgs.nixlore.dev> <417857.patch.bed3f503627c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] niri: explicitly set commit hash to "Nixpkgs"
+Date: Wed, 18 Jun 2025 18:50:56 +0000
+Message-ID: <417830.rc2155276791@nixpkgs.nixlore.dev>
+In-Reply-To: <417830.rc2155213488@nixpkgs.nixlore.dev>
+References: <417830@nixpkgs.nixlore.dev> <417830.rc2155213488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417857#discussion_r2155273903
-X-GitHub-Login: pilz0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417830#discussion_r2155276791
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/xt/xtensor-blas/package.nix b/pkgs/by-name/xt/xtensor-blas/package.nix
-> @@ -0,0 +1,58 @@
-> [...]
-> +stdenv.mkDerivation (finalAttrs: {
-> +  pname = "xtensor-blas";
-> +  version = "0.21.0";
+> diff --git a/pkgs/by-name/ni/niri/package.nix b/pkgs/by-name/ni/niri/package.nix
+> @@ -110,6 +110,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>          "-Wl,--pop-state"
+>        ]
+>      );
 > +
-> +  src = fetchFromGitHub {
-> +    owner = "xtensor-stack";
-> +    repo = "xtensor-blas";
-> +    rev = finalAttrs.version;
+> +    # Upstream recommends setting the commit hash manually when in a
+> +    # build environment where the Git repository is unavailable.
+> +    # See https://github.com/YaLTeR/niri/wiki/Packaging-niri#version-string
+> +    NIRI_BUILD_COMMIT = "Nixpkgs";
 
-```suggestion
-    tag = finalAttrs.version;
-```
+It's spelled "Nixpkgs" wherever people actually care about proper capitalization, such as in the [manual](https://nixos.org/manual/nixpkgs/unstable/#chap-stdenv):
+
+> The Nix Packages collection (Nixpkgs) is a set of thousands of packages for the Nix package manager, [...]
+
+Same goes for Nix itself and NixOS.

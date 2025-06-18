@@ -1,13 +1,13 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] nixos: Add meta.tests
-Date: Wed, 18 Jun 2025 08:59:23 +0000
-Message-ID: <413892.rc2154057975@nixpkgs.nixlore.dev>
+Date: Wed, 18 Jun 2025 09:52:18 +0000
+Message-ID: <413892.rc2154181243@nixpkgs.nixlore.dev>
 In-Reply-To: <413892.rc2153770515@nixpkgs.nixlore.dev>
 References: <413892@nixpkgs.nixlore.dev> <413892.rc2153770515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413892#discussion_r2154057975
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413892#discussion_r2154181243
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +  Example:
 > +    nix-build maintainers/nixos-tests-for-files.nix --arg files '[ nixos/modules/services/databases/postgresql.nix ]'
 
-I guess the question is whether we should be suggesting `nix-instantiate` instead of or alongside `nix-build`
+And/or rephrase the comment, because that's where my expectation came from.

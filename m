@@ -1,33 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nero-umu: init at 1.1.1
-Date: Wed, 18 Jun 2025 12:34:50 +0000
-Message-ID: <417756.rc2154487180@nixpkgs.nixlore.dev>
-In-Reply-To: <417756.patch.07bf7cc418af@nixpkgs.nixlore.dev>
-References: <417756@nixpkgs.nixlore.dev> <417756.patch.07bf7cc418af@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.litestar-htmx: 0.4.1 -> 0.5.0
+Date: Wed, 18 Jun 2025 12:37:00 +0000
+Message-ID: <417761.r2939034704@nixpkgs.nixlore.dev>
+In-Reply-To: <417761@nixpkgs.nixlore.dev>
+References: <417761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417756#discussion_r2154487180
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417761#pullrequestreview-2939034704
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ne/nero-umu/package.nix b/pkgs/by-name/ne/nero-umu/package.nix
-> @@ -0,0 +1,102 @@
-> [...]
-> +    icoutils
-> +    umu-launcher
-> +    winetricks
-> +    mangohud
-> +    gamescope
-> +    gamemode
-> +  ];
-> +
+Approved.
 
-```suggestion
-  runtimeDeps = [
-
-  ];
-```
-
-Put all stuff previously in `lib.makeBinPath` here and rewrite `lib.makeBinPath [ ... ]` to `lib.makeBinPath finalAttrs.runtimeDeps`. This is to make it overridable.
+Reviewed-by: Bot-wxt1221 <Bot-wxt1221@users.noreply.github.com>

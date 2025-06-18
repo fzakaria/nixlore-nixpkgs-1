@@ -1,51 +1,62 @@
-From: "Pilz" <48645439+pilz0@users.noreply.github.com>
+From: "thotypous" <thotypous@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubectl-ai: 0.0.12 -> 0.0.14
-Date: Wed, 18 Jun 2025 11:43:59 +0000
-Message-ID: <417809.patch.d96f04d931af@nixpkgs.nixlore.dev>
-In-Reply-To: <417809@nixpkgs.nixlore.dev>
-References: <417809@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_wstunnel_10.4.2_=E2=86=92_10.4.3_(fix_critical_?= =?utf-8?q?regression)?=
+Date: Wed, 18 Jun 2025 11:45:33 +0000
+Message-ID: <417810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417809/commits/d96f04d931affe55712ee978c8c74d337cb0be64
-X-GitHub-Login: pilz0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/417810
+X-GitHub-Login: thotypous
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ku/kubectl-ai/package.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/ku/kubectl-ai/package.nix b/pkgs/by-name/ku/kubectl-ai/package.nix
-index c1e207211910..2a7a93b8403e 100644
---- a/pkgs/by-name/ku/kubectl-ai/package.nix
-+++ b/pkgs/by-name/ku/kubectl-ai/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "kubectl-ai";
--  version = "0.0.12";
-+  version = "0.0.14";
- 
-   src = fetchFromGitHub {
-     owner = "GoogleCloudPlatform";
-     repo = "kubectl-ai";
--    rev = "v${finalAttrs.version}";
--    hash = "sha256-S2+WIg+sXkQ8Muu9c2IRqaqRLEbYqd0upRGGxx0awQU=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-W3HY47ALhUl79TvLc8MMAZ1ixYnWkNF931dvzL9T8Jg=";
-   };
- 
--  vendorHash = "sha256-td693IU+Ms2pvMHDh2kMJsFwuwnx8dY6fmoE1Xwji8c=";
-+  vendorHash = "sha256-ixuSGh7HvS2POs2J8sNBObtbiZqegftCAE2JEVBR/Hc=";
- 
-   # Build the main command
-   subPackages = [ "cmd" ];
-@@ -30,7 +30,6 @@ buildGoModule (finalAttrs: {
-     "-X main.version=${finalAttrs.version}"
-   ];
- 
--  # Disable the automatic subpackage detection
-   doCheck = false;
- 
-   meta = {
+- Unstable (25.11)
+
+### Package name
+
+wstunnel
+
+### Upstream version
+
+10.4.3
+
+### Nixpkgs version
+
+10.4.2
+
+### Changelog
+
+https://github.com/erebe/wstunnel/releases/tag/v10.4.3
+
+### Additional context
+
+Version 10.4.2, currently in nixpkgs, has a critical regression which breaks the client completely when the stdio mode is used.
+
+Please update to 10.4.3 which fixes (erebe/wstunnel@892632ac597e2e354a7d94a6347c10a0b487af17) that regression.
+
+### Notify maintainers
+
+@r-vdp 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/417810

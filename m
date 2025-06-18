@@ -1,15 +1,17 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "ofalvai" <ofalvai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: 0.189.5 -> 0.190.6
-Date: Wed, 18 Jun 2025 18:32:44 +0000
-Message-ID: <416071.merged.1750271564@nixpkgs.nixlore.dev>
-In-Reply-To: <416071@nixpkgs.nixlore.dev>
-References: <416071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] deno: 2.3.5 -> 2.3.6, fix tests
+Date: Wed, 18 Jun 2025 19:00:11 +0000
+Message-ID: <416177.c2985388064@nixpkgs.nixlore.dev>
+In-Reply-To: <416177@nixpkgs.nixlore.dev>
+References: <416177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416071
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416177#issuecomment-2985388064
+X-GitHub-Login: ofalvai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e64f0d50ac79b47ba5b70ec1b1214ad03032224c.
+I'm pretty sure we hit this bug in the recently upgraded Rust + LLVM combination: https://github.com/rust-lang/rust/issues/141737
+
+The good news is disabling LTO fixes the build.

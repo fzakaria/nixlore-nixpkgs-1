@@ -1,28 +1,27 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] crc64fast-nvme: init at 1.2.0
-Date: Wed, 18 Jun 2025 03:16:50 +0000
-Message-ID: <411239.rc2153554741@nixpkgs.nixlore.dev>
-In-Reply-To: <411239.patch.b097a16254b3@nixpkgs.nixlore.dev>
-References: <411239@nixpkgs.nixlore.dev> <411239.patch.b097a16254b3@nixpkgs.nixlore.dev>
+Date: Wed, 18 Jun 2025 03:22:48 +0000
+Message-ID: <411239.c2982521533@nixpkgs.nixlore.dev>
+In-Reply-To: <411239@nixpkgs.nixlore.dev>
+References: <411239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411239#discussion_r2153554741
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411239#issuecomment-2982521533
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cr/crc64fast-nvme/package.nix b/pkgs/by-name/cr/crc64fast-nvme/package.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +    repo = "crc64fast-nvme";
-> +    tag = finalAttrs.version;
-> +    hash = "sha256-BEFdVspQU2exj6ndULCs0TfH7aIx/NvfUkTSL32bIPk=";
-> +  };
-> +
-> +  postPatch = ''
-> +    cp -L ${./Cargo.lock} Cargo.lock
-> +    chmod 664 Cargo.lock
+You didn't install the header:
 
-```suggestion
 ```
+./results/crc64fast-nvme-x86_64-linux
+├── bin
+│   ├── calculate_pclmulqdq_artifacts
+│   ├── crc_64_nvme_checksum
+│   └── pclmulqdq_build_table
+└── lib
+    └── libcrc64fast_nvme.so
+```
+
+https://github.com/awesomized/crc64fast-nvme/blob/main/crc64fast_nvme.h

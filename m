@@ -2,14 +2,14 @@ From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fcitx5-gtk: 5.1.3 -> 5.1.4
 Date: Wed, 18 Jun 2025 12:46:32 +0000
-Message-ID: <417699.c2984056744@nixpkgs.nixlore.dev>
+Message-ID: <417699.closed.1750250792@nixpkgs.nixlore.dev>
 In-Reply-To: <417699@nixpkgs.nixlore.dev>
 References: <417699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417699#issuecomment-2984056744
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417699
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/417815
+Closed without merging.

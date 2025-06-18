@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "musjj" <musjj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] workflows/{pr,push}: init
-Date: Wed, 18 Jun 2025 12:18:00 +0000
-Message-ID: <415006.c2983968950@nixpkgs.nixlore.dev>
-In-Reply-To: <415006@nixpkgs.nixlore.dev>
-References: <415006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcat-unwrapped: add shell completions
+Date: Wed, 18 Jun 2025 12:46:07 +0000
+Message-ID: <415029.c2984055420@nixpkgs.nixlore.dev>
+In-Reply-To: <415029@nixpkgs.nixlore.dev>
+References: <415029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415006#issuecomment-2983968950
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415029#issuecomment-2984055420
+X-GitHub-Login: musjj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #417827
+[v0.3.4](https://github.com/Skardyy/mcat/releases/tag/v0.3.4) is out now, can the PR be updated?

@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "m04f" <m04f@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quill: remove obsolete protobuf and openssl
-Date: Sun, 15 Jun 2025 21:01:06 +0000
-Message-ID: <371453.reopened.1750021266@nixpkgs.nixlore.dev>
-In-Reply-To: <371453@nixpkgs.nixlore.dev>
-References: <371453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hunspellDicts.ar: init at 3.7
+Date: Wed, 18 Jun 2025 09:52:10 +0000
+Message-ID: <371073.c2983521973@nixpkgs.nixlore.dev>
+In-Reply-To: <371073@nixpkgs.nixlore.dev>
+References: <371073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371453
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371073#issuecomment-2983521973
+X-GitHub-Login: m04f
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Is this ever going to be merged?

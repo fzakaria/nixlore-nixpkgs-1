@@ -1,35 +1,35 @@
 From: "Katherine Jamison" <axertheaxe@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] linuxKernel.kernels.linux_zen: 6.14.9-zen1 -> 6.15.2-zen1
-Date: Wed, 18 Jun 2025 13:19:33 +0000
-Message-ID: <417841.patch.29057923194b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] linuxKernel.kernels.linux_lqx: 6.14.9-lqx1 -> 6.14.11-lqx1
+Date: Wed, 18 Jun 2025 13:19:34 +0000
+Message-ID: <417841.patch.44868e009197@nixpkgs.nixlore.dev>
 In-Reply-To: <417841@nixpkgs.nixlore.dev>
 References: <417841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417841/commits/29057923194b25719f82bdf6ae6438e1389770f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417841/commits/44868e00919765c88bf1f11b6d66c5615722e7a0
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5acf5f82d19a61409e324f7b35cc1b9326c95fcf)
+(cherry picked from commit 633910b9b59190a6065e9dd92ecf833580aa791c)
 ---
  pkgs/os-specific/linux/kernel/zen-kernels.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/kernel/zen-kernels.nix b/pkgs/os-specific/linux/kernel/zen-kernels.nix
-index b9ae7d0ed6f9..dafa2a896629 100644
+index dafa2a896629..f21dd57041e5 100644
 --- a/pkgs/os-specific/linux/kernel/zen-kernels.nix
 +++ b/pkgs/os-specific/linux/kernel/zen-kernels.nix
-@@ -12,9 +12,9 @@ let
-   variants = {
-     # ./update-zen.py zen
-     zen = {
--      version = "6.14.9"; # zen
-+      version = "6.15.2"; # zen
-       suffix = "zen1"; # zen
--      sha256 = "1v28cdv8dyn5181z242f63ns6b472jx8a7wmw77n5wijj8fv5ba1"; # zen
-+      sha256 = "196vc361fqpiwqgpxa0kp1nfqs6gplah2qw48yrwlzxp08q9sfqn"; # zen
-       isLqx = false;
+@@ -19,9 +19,9 @@ let
      };
      # ./update-zen.py lqx
+     lqx = {
+-      version = "6.14.9"; # lqx
++      version = "6.14.11"; # lqx
+       suffix = "lqx1"; # lqx
+-      sha256 = "1f8sram3xabv119pznpixpm5igyxf33wkg4v8fm5nh9c9g91q19j"; # lqx
++      sha256 = "0gpg1rad2ljnnszpz78shsm98zw5bj6arr3xnsb2nanvx6axwbbw"; # lqx
+       isLqx = true;
+     };
+   };

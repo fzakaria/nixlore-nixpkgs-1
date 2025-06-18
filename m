@@ -1,31 +1,30 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.aiorussound: 4.5.2 -> 4.6.0
-Date: Wed, 18 Jun 2025 12:21:13 +0000
-Message-ID: <417676.c2983979644@nixpkgs.nixlore.dev>
-In-Reply-To: <417676@nixpkgs.nixlore.dev>
-References: <417676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nero-umu: init at 1.1.1
+Date: Wed, 18 Jun 2025 12:22:11 +0000
+Message-ID: <417756.rc2154461138@nixpkgs.nixlore.dev>
+In-Reply-To: <417756.patch.07bf7cc418af@nixpkgs.nixlore.dev>
+References: <417756@nixpkgs.nixlore.dev> <417756.patch.07bf7cc418af@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417676#issuecomment-2983979644
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417756#discussion_r2154461138
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ne/nero-umu/package.nix b/pkgs/by-name/ne/nero-umu/package.nix
+> @@ -0,0 +1,102 @@
+> [...]
+> +    qt6.qt5compat
+> +    qt6Packages.quazip
+> +    icu
+> +    icoextract
+> +    icoutils
+> +    umu-launcher
+> +    winetricks
+> +    curl
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+```suggestion
+```
 
-Command: `nixpkgs-review pr 417676`
-Commit: `272de9cc635999e8ca38ab3d14b1dc5f6137e98d`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- home-assistant-component-tests.russound_rio
-- python312Packages.aiorussound
-- python312Packages.aiorussound.dist
-- python313Packages.aiorussound
-- python313Packages.aiorussound.dist
+Isn't used as a library

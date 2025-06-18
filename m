@@ -1,25 +1,19 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "vincentbernat" <vincentbernat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] garage_2: init at 2.0.0, move tests to runTest
-Date: Wed, 18 Jun 2025 19:07:14 +0000
-Message-ID: <417549.rc2155301142@nixpkgs.nixlore.dev>
-In-Reply-To: <417549.rc2155194591@nixpkgs.nixlore.dev>
-References: <417549@nixpkgs.nixlore.dev> <417549.rc2155194591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] caddy: added support for plugin alias handling
+Date: Wed, 18 Jun 2025 19:14:51 +0000
+Message-ID: <417247.c2985425459@nixpkgs.nixlore.dev>
+In-Reply-To: <417247@nixpkgs.nixlore.dev>
+References: <417247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417549#discussion_r2155301142
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417247#issuecomment-2985425459
+X-GitHub-Login: vincentbernat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/garage/basic.nix b/nixos/tests/garage/basic.nix
-> @@ -1,106 +1,40 @@
-> -args@{ mkNode, ver, ... }:
-> -(import ../make-test-python.nix (
-> -  { pkgs, ... }:
-> -  {
-> -    name = "garage-basic";
-> -    meta = {
-> -      maintainers = with pkgs.lib.maintainers; [ raitobezarius ];
+> > I don't mind the feature but I have a hard time understanding why you don't just reference the fork directly.
+> 
+> You mean in my example, to just use the forked repo URL and not prefix it with the original URL? I tried that actually, but then the build phase failed, if I remember correctly.
 
-I would suspect it's a cleanup after #312989 / https://github.com/NixOS/nixpkgs/commit/2759c33ca322e7f0de302157feb941dab416a7e1
+Yes, that what I meant. But now I understand you can't just do that in Go as the code also contains the reference to the orignal name (at least `go.mod`). So, nevermind!

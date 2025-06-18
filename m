@@ -1,102 +1,50 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "sascha8a" <sascha8a@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pypcap: drop
-Date: Wed, 18 Jun 2025 20:15:20 +0000
-Message-ID: <417945.patch.870c0b72faeb@nixpkgs.nixlore.dev>
-In-Reply-To: <417945@nixpkgs.nixlore.dev>
-References: <417945@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ptouch-driver: 1.7 -> 1.7.1
+Date: Wed, 18 Jun 2025 20:17:07 +0000
+Message-ID: <417946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417945/commits/870c0b72faeb3436e6b772974dcd7835a17956d8
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417946
+X-GitHub-Login: sascha8a
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does not build with gcc 14, unmaintained upstream.
----
- .../python-modules/pypcap/default.nix         | 47 -------------------
- pkgs/top-level/python-aliases.nix             |  1 +
- pkgs/top-level/python-packages.nix            |  4 --
- 3 files changed, 1 insertion(+), 51 deletions(-)
- delete mode 100644 pkgs/development/python-modules/pypcap/default.nix
+See the original release notes at [https://github.com/philpem/printer-driver-ptouch/releases/tag/v1.7.1](https://github.com/philpem/printer-driver-ptouch/releases/tag/v1.7.1). A short summary is below:
+* Bump version 1.7 to 1.7.1
+* Remove patch, as it was upstreamed
 
-diff --git a/pkgs/development/python-modules/pypcap/default.nix b/pkgs/development/python-modules/pypcap/default.nix
-deleted file mode 100644
-index 01bf26b699e1..000000000000
---- a/pkgs/development/python-modules/pypcap/default.nix
-+++ /dev/null
-@@ -1,47 +0,0 @@
--{
--  lib,
--  buildPythonPackage,
--  dpkt,
--  fetchFromGitHub,
--  libpcap,
--  pytestCheckHook,
--}:
--
--buildPythonPackage {
--  pname = "pypcap";
--  version = "1.3.0";
--  format = "setuptools";
--
--  src = fetchFromGitHub {
--    owner = "pynetwork";
--    repo = "pypcap";
--    # No release was tagged and PyPI doesn't contain tests.
--    rev = "968859f0ffb5b7c990506dffe82457b7de23a026";
--    hash = "sha256-NfyEC3qEBm6TjebcDIsoz8tJWaJ625ZFPfx7AMyynWE=";
--  };
--
--  postPatch = ''
--    # Add the path to libpcap in the nix-store
--    substituteInPlace setup.py --replace "('/usr', sys.prefix)" "'${libpcap}'"
--    # Remove coverage from test run
--    sed -i "/--cov/d" setup.cfg
--  '';
--
--  buildInputs = [ libpcap ];
--
--  nativeCheckInputs = [
--    dpkt
--    pytestCheckHook
--  ];
--
--  pytestFlagsArray = [ "tests" ];
--
--  pythonImportsCheck = [ "pcap" ];
--
--  meta = with lib; {
--    homepage = "https://github.com/pynetwork/pypcap";
--    description = "Simplified object-oriented Python wrapper for libpcap";
--    license = licenses.bsd3;
--    maintainers = with maintainers; [ oxzi ];
--  };
--}
-diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index 0083ce7d6dcc..52611eb4f2a8 100644
---- a/pkgs/top-level/python-aliases.nix
-+++ b/pkgs/top-level/python-aliases.nix
-@@ -526,6 +526,7 @@ mapAliases ({
-   pwndbg = throw "'pwndbg' has been removed due to dependency version incompatibilities that are infeasible to maintain in nixpkgs. Use the downstream flake that pwndbg provides instead: https://github.com/pwndbg/pwndbg"; # Added 2025-02-09
-   pxml = throw "pxml was removed, because it was disabled on all python version since 3.8 and last updated in 2020."; # added 2024-05-13
-   py3to2 = throw "py3to2 is unmaintained and source is no longer available"; # added 2024-10-23
-+  pypcap = throw "pypcap has been removed because it is broken and unmaintained upstream."; # added 2025-06-18
-   pytricia = throw "pytricia has been removed, since it is unmaintained"; # added 2025-05-25
-   py-radix = throw "py-radix has been removed, since it abandoned"; # added 2023-07-07
-   py_stringmatching = py-stringmatching; # added 2023-11-12
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 95f3fe42791a..f74cb3da4391 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -13262,10 +13262,6 @@ self: super: with self; {
- 
-   pypca = callPackage ../development/python-modules/pypca { };
- 
--  pypcap = callPackage ../development/python-modules/pypcap {
--    inherit (pkgs) libpcap; # Avoid confusion with python package of the same name
--  };
--
-   pypck = callPackage ../development/python-modules/pypck { };
- 
-   pypdf = callPackage ../development/python-modules/pypdf { };
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/417946
+base-commit: 1d99d0cc7c75df9c721f4bd3e64ebe90b73c690c

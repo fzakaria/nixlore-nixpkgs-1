@@ -1,17 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lstr: init at 0.2.0
-Date: Wed, 18 Jun 2025 16:29:39 +0000
-Message-ID: <417878.c2984929672@nixpkgs.nixlore.dev>
-In-Reply-To: <417878@nixpkgs.nixlore.dev>
-References: <417878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] evcc: 0.204.2 -> 0.204.3
+Date: Wed, 18 Jun 2025 16:31:04 +0000
+Message-ID: <417868.merged.1750264264@nixpkgs.nixlore.dev>
+In-Reply-To: <417868@nixpkgs.nixlore.dev>
+References: <417868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417878#issuecomment-2984929672
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417868
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This is a duplicate of #417874, which was created earlier.
-
-Thanks for the heads up. Looks like we raced (both PRs opened within minutes of each other). Mea culpa.
+Merged into master as 20792e283d6d3cf62ce1ede15738f5e87bc0ab7c.

@@ -1,12 +1,12 @@
 From: "ern775" <eren.demir2479090@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] maintainers: add ern775
-Date: Wed, 18 Jun 2025 06:16:39 +0000
-Message-ID: <417752.patch.2a0c865dd7c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] maintainers: add blghnks
+Date: Wed, 18 Jun 2025 06:16:40 +0000
+Message-ID: <417752.patch.fbf496b6ceac@nixpkgs.nixlore.dev>
 In-Reply-To: <417752@nixpkgs.nixlore.dev>
 References: <417752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417752/commits/2a0c865dd7c133064a731617c31a54d633f739cf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417752/commits/fbf496b6ceacf181c03d01171df9c2c3e6a4c467
 X-GitHub-Login: ern775
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,19 +17,19 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 6 insertions(+)
 
 diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 2e29fd89dc3d..14161ca124e7 100644
+index 14161ca124e7..9302d2f524da 100644
 --- a/maintainers/maintainer-list.nix
 +++ b/maintainers/maintainer-list.nix
-@@ -7651,6 +7651,12 @@
-     github = "ErinvanderVeen";
-     githubId = 10973664;
+@@ -3407,6 +3407,12 @@
+     github = "blenderfreaky";
+     githubId = 14351657;
    };
-+  ern775 = {
-+    email = "eren.demir2479090@gmail.com";
-+    github = "ern775";
-+    githubId = 	188162351;
-+    name = "Eren Demir";
++  blghnks = {
++    email = "bilgehankuch@gmail.com";
++    name = "Bilgehan Kuş";
++    github = "blghnks";
++    githubId = "175811412";
 +  };
-   erooke = {
-     email = "ethan@roo.ke";
-     name = "Ethan Rooke";
+   blinry = {
+     name = "blinry";
+     email = "mail@blinry.org";

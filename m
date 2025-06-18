@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] legendsviewer-next: init at 1.2.5
-Date: Wed, 18 Jun 2025 15:40:45 +0000
-Message-ID: <405918.c2984749672@nixpkgs.nixlore.dev>
-In-Reply-To: <405918@nixpkgs.nixlore.dev>
-References: <405918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.elasticsearch-dsl: 8.17.1 -> 8.18.0
+Date: Wed, 18 Jun 2025 21:42:40 +0000
+Message-ID: <405794.c2985776071@nixpkgs.nixlore.dev>
+In-Reply-To: <405794@nixpkgs.nixlore.dev>
+References: <405794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405918#issuecomment-2984749672
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405794#issuecomment-2985776071
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5587
+Closed by https://github.com/NixOS/nixpkgs/commit/03ad4eda990d734a1fc94fffcacca5094605fd47.

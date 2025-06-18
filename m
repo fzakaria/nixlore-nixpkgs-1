@@ -1,33 +1,30 @@
-From: "goyalyashpal" <goyalyashpal@users.noreply.github.com>
+From: "vitto4" <vitto4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Switch from `mkYarnPackage` to `yarn{Config,Build}Hook`.
-Date: Wed, 28 May 2025 05:43:35 +0000
-Message-ID: <324246.c2915013222@nixpkgs.nixlore.dev>
-In-Reply-To: <324246@nixpkgs.nixlore.dev>
-References: <324246@nixpkgs.nixlore.dev>
+Subject: Re: services.uptime-kuma.settings.DATA_DIR is not defined as default value
+Date: Wed, 18 Jun 2025 20:07:48 +0000
+Message-ID: <324105.c2985552281@nixpkgs.nixlore.dev>
+In-Reply-To: <324105@nixpkgs.nixlore.dev>
+References: <324105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/324246#issuecomment-2915013222
-X-GitHub-Login: goyalyashpal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/324105#issuecomment-2985552281
+X-GitHub-Login: vitto4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-_self-hiding_ as resolved.
+> I feel like this should be updated or mentioned in the `services.uptime-kuma.settings`
 
-----
-[nix IFD]: https://duckduckgo.com/?t=ffab&q=nix+IFD&ia=web "nix IFD at DuckDuckGo"
+Agreed :)
 
-[nixos.asia/ifd]: https://nixos.asia/en/ifd "Import From Derivation \(IFD\) – NixOS Asia"
-[nixacademy/ifd]: https://nixcademy.com/posts/what-is-ifd-ups-and-downs/ "Nix IFD: A Ticking Time Bomb in Your Build Pipeline?"
-[nix.dev/man/Ifd]: https://nix.dev/manual/nix/latest/language/import-from-derivation "Import From Derivation - Nix 2.28.1 Reference Manual"
-[wiki.nixos/ifd]: https://wiki.nixos.org/wiki/Import_From_Derivation "Import From Derivation - NixOS Wiki"
-[nixbuild/remote-builds]: https://docs.nixbuild.net/remote-builds/index.html#ifd-builds-import-from-derivation "Running Remote Builds - nixbuild.net documentation"
+For anyone facing this issue, I believe something like
+```nix
+fileSystems."/var/lib/private/uptime-kuma" = {
+  device = YOUR_PATH_HERE;
+  fsType = "none";
+  options = [ "bind" ];
+};
+```
+would also work (and is perhaps more idiomatic ?)
+Am pretty new to NixOS, so not too sure ^^
 
-
-
-_update:_ okay, "[nix ifd]" brought relevant results.  it means "Import From Derivation" and is addressed at these articles: [nixos.asia/ifd], [nixacademy/ifd], [nix.dev/man/ifd], [wiki.nixos/ifd], [nixbuild/remote-builds]
-
-
-
-
-what does IFD mean?  web search with duckduckgo fetches no relevant results.
+See : [Filesystems — NixOS Wiki](https://wiki.nixos.org/wiki/Filesystems)

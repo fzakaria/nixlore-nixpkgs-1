@@ -1,25 +1,32 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "transcaffeine" <transcaffeine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] niri: explicitly set commit hash to "Nixpkgs"
-Date: Wed, 18 Jun 2025 17:49:26 +0000
-Message-ID: <417830.c2985195617@nixpkgs.nixlore.dev>
-In-Reply-To: <417830@nixpkgs.nixlore.dev>
-References: <417830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] forgejo: 11.0.1 -> 11.0.2
+Date: Wed, 18 Jun 2025 18:00:56 +0000
+Message-ID: <417851.r2940206091@nixpkgs.nixlore.dev>
+In-Reply-To: <417851@nixpkgs.nixlore.dev>
+References: <417851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417830#issuecomment-2985195617
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417851#pullrequestreview-2940206091
+X-GitHub-Login: transcaffeine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nice idea, but I think this isn't possible even with a raw archive from github; `curl -fsSL https://github.com/apple/pkl/archive/master.tar.gz | git get-tar-commit-id` returns nothing...
+Approved.
 
-But in my local copy of pkl:
+## `nixpkgs-review` result
 
-```ShellSession
-$ git archive HEAD | git get-tar-commit-id
-8bd738ec0b707cf11c8a1b8a816d497a9cd28c7d
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-$ git rev-parse HEAD
-8bd738ec0b707cf11c8a1b8a816d497a9cd28c7d
-```
+Command: `nixpkgs-review pr 417851`
+Commit: `7aa82f5b9881306da8d6bada94f52eab5ed4525e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- forgejo (forgejo-lts)
+- forgejo.data (forgejo-lts.data)
+
+Reviewed-by: transcaffeine <transcaffeine@users.noreply.github.com>

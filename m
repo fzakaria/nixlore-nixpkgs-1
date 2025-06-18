@@ -1,27 +1,19 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.chromadb_0: drop
-Date: Wed, 18 Jun 2025 03:03:38 +0000
-Message-ID: <416834.rc2153541359@nixpkgs.nixlore.dev>
-In-Reply-To: <416834.rc2153315104@nixpkgs.nixlore.dev>
-References: <416834@nixpkgs.nixlore.dev> <416834.rc2153315104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rocmPackages.migraphx: override oneDNN
+Date: Wed, 18 Jun 2025 04:30:26 +0000
+Message-ID: <416821.rc2153611870@nixpkgs.nixlore.dev>
+In-Reply-To: <416821.rc2149187195@nixpkgs.nixlore.dev>
+References: <416821@nixpkgs.nixlore.dev> <416821.rc2149187195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416834#discussion_r2153541359
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416821#discussion_r2153611870
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ve/vectorcode/package.nix b/pkgs/by-name/ve/vectorcode/package.nix
-> @@ -27,7 +27,7 @@ python3Packages.buildPythonApplication rec {
->    dependencies =
->      with python3Packages;
->      [
-> -      chromadb_0
-> +      chromadb
+> diff --git a/pkgs/by-name/on/oneDNN_2/package.nix b/pkgs/by-name/on/oneDNN_2/package.nix
+> @@ -1,53 +0,0 @@
+> -{
 
-Thanks for linking to the context!
-
-Based on that, I'd say this PR should have waited until the `_0` package was moved into vectorcode. There shouldn't have been any urgency, at least not enough urgency to justify breaking things 😅
-
-Thanks for addressing it in https://github.com/NixOS/nixpkgs/pull/417720 though. 🎉
+I don't see a point.

@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "JulienMalka" <JulienMalka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocrodjvu: 0.13.2 -> 0.14; python3Packages.python-djvulibre: 0.9.1 -> 0.9.3
-Date: Mon, 16 Jun 2025 12:14:59 +0000
-Message-ID: <381285.c2976426411@nixpkgs.nixlore.dev>
-In-Reply-To: <381285@nixpkgs.nixlore.dev>
-References: <381285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quartz: init at 4.4.0
+Date: Wed, 18 Jun 2025 16:19:37 +0000
+Message-ID: <381186.c2984898788@nixpkgs.nixlore.dev>
+In-Reply-To: <381186@nixpkgs.nixlore.dev>
+References: <381186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381285#issuecomment-2976426411
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381186#issuecomment-2984898788
+X-GitHub-Login: JulienMalka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Euh, `python3Packages.python-djvulibre` doesn't even evaluate on master...
+I'll close it for now, I think the software is in a state where it will be very difficult to package

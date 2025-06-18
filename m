@@ -1,48 +1,38 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] lua54Packages.luarocksCheckHook: remove unused callPackage
-Date: Wed, 18 Jun 2025 12:07:58 +0000
-Message-ID: <417818.patch.c6918cc335cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] neovimUtils.grammarToPlugin: remove useless callPackage
+Date: Wed, 18 Jun 2025 12:07:59 +0000
+Message-ID: <417818.patch.56c87d948927@nixpkgs.nixlore.dev>
 In-Reply-To: <417818@nixpkgs.nixlore.dev>
 References: <417818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417818/commits/c6918cc335cfaae159dc5420efe32a8e42b810ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417818/commits/56c87d94892723e12a7cb3a601bba5d28c625088
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../interpreters/lua-5/hooks/default.nix            | 13 ++++---------
- 1 file changed, 4 insertions(+), 9 deletions(-)
+ pkgs/applications/editors/neovim/utils.nix | 9 +++------
+ 1 file changed, 3 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/interpreters/lua-5/hooks/default.nix b/pkgs/development/interpreters/lua-5/hooks/default.nix
-index cdc44e344d62..9f7396f2a518 100644
---- a/pkgs/development/interpreters/lua-5/hooks/default.nix
-+++ b/pkgs/development/interpreters/lua-5/hooks/default.nix
-@@ -1,9 +1,7 @@
- # Hooks for building lua packages.
- {
-   lua,
--  lib,
-   makeSetupHook,
--  runCommand,
- }:
+diff --git a/pkgs/applications/editors/neovim/utils.nix b/pkgs/applications/editors/neovim/utils.nix
+index 69aa638d05a0..490753ebb840 100644
+--- a/pkgs/applications/editors/neovim/utils.nix
++++ b/pkgs/applications/editors/neovim/utils.nix
+@@ -227,12 +227,9 @@ let
+       ) vimPlugins.nvim-treesitter.grammarPlugins;
+       isNvimGrammar = x: builtins.elem x nvimGrammars;
  
- let
-@@ -21,11 +19,8 @@ in
+-      toNvimTreesitterGrammar = callPackage (
+-        { }:
+-        makeSetupHook {
+-          name = "to-nvim-treesitter-grammar";
+-        } ./to-nvim-treesitter-grammar.sh
+-      ) { };
++      toNvimTreesitterGrammar = makeSetupHook {
++        name = "to-nvim-treesitter-grammar";
++      } ./to-nvim-treesitter-grammar.sh;
+     in
  
-   # luarocks installs data in a non-overridable location. Until a proper luarocks patch,
-   # we move the files around ourselves
--  luarocksMoveDataFolder = callPackage (
--    { }:
--    makeSetupHook {
--      name = "luarocks-move-rock";
--      propagatedBuildInputs = [ ];
--    } ./luarocks-move-data.sh
--  ) { };
-+  luarocksMoveDataFolder = makeSetupHook {
-+    name = "luarocks-move-rock";
-+    propagatedBuildInputs = [ ];
-+  } ./luarocks-move-data.sh;
- }
+     (toVimPlugin (

@@ -1,25 +1,25 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sudo-rs: add regex to avoid ryantm PRs for the `-man` releases
-Date: Wed, 18 Jun 2025 17:51:39 +0000
-Message-ID: <417551.rc2155183865@nixpkgs.nixlore.dev>
-In-Reply-To: <417551.rc2152543498@nixpkgs.nixlore.dev>
-References: <417551@nixpkgs.nixlore.dev> <417551.rc2152543498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] garage_2: init at 2.0.0, move tests to runTest
+Date: Wed, 18 Jun 2025 17:57:43 +0000
+Message-ID: <417549.rc2155194591@nixpkgs.nixlore.dev>
+In-Reply-To: <417549.patch.b9700f766a10@nixpkgs.nixlore.dev>
+References: <417549@nixpkgs.nixlore.dev> <417549.patch.b9700f766a10@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417551#discussion_r2155183865
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417549#discussion_r2155194591
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/su/sudo-rs/package.nix b/pkgs/by-name/su/sudo-rs/package.nix
-> @@ -75,7 +75,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
->    ];
->  
->    passthru = {
-> -    updateScript = nix-update-script { };
-> +    updateScript = nix-update-script {
-> +      extraArgs = [
-> +        "--version-regex=^v([0-9]+\\.[0-9]+\\.[0-9])$"
+> diff --git a/nixos/tests/garage/basic.nix b/nixos/tests/garage/basic.nix
+> @@ -1,106 +1,40 @@
+> -args@{ mkNode, ver, ... }:
+> -(import ../make-test-python.nix (
+> -  { pkgs, ... }:
+> -  {
+> -    name = "garage-basic";
+> -    meta = {
+> -      maintainers = with pkgs.lib.maintainers; [ raitobezarius ];
 
-Eh, either works. I just wanted to make sure you knew about the simple version, but i will not block on this. Splitting the lines instead of `=` seems common, but i also don't see any doc about that, and no doc = no block. Restricting the update script seems fine, if you have a look and make sure it works in the future, then you can probably merge as-is.
+Why are we dropping `meta.maintainers`?

@@ -1,15 +1,15 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tomcat10: 10.1.41 -> 10.1.42
-Date: Wed, 18 Jun 2025 20:04:32 +0000
-Message-ID: <417470.c2985543468@nixpkgs.nixlore.dev>
-In-Reply-To: <417470@nixpkgs.nixlore.dev>
-References: <417470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] caqti: 2.1.1 -> 2.2.4 and init caqti-eio at 2.2.4
+Date: Wed, 18 Jun 2025 20:05:29 +0000
+Message-ID: <417289.merged.1750277129@nixpkgs.nixlore.dev>
+In-Reply-To: <417289@nixpkgs.nixlore.dev>
+References: <417289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417470#issuecomment-2985543468
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417289
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2025-49125 and CVE-2025-48988.
+Merged into master as eab40fa4f2af2b8214d192d81b8366c5efed20b3.

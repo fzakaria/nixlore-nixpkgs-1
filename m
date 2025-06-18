@@ -1,17 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "peigongdsd" <peigongdsd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] microsoft-edge: re-init at 137.0.3296.68
-Date: Wed, 18 Jun 2025 16:45:18 +0000
-Message-ID: <411663.c2984986829@nixpkgs.nixlore.dev>
-In-Reply-To: <411663@nixpkgs.nixlore.dev>
-References: <411663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] d2hs: init at v4.1
+Date: Wed, 18 Jun 2025 16:57:58 +0000
+Message-ID: <412049.c2985044835@nixpkgs.nixlore.dev>
+In-Reply-To: <412049@nixpkgs.nixlore.dev>
+References: <412049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411663#issuecomment-2984986829
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412049#issuecomment-2985044835
+X-GitHub-Login: peigongdsd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://nixpkgs-update-logs.nix-community.org/microsoft-edge/2025-06-14.log
-
-The update script was re-inited with the wrong permissions. cc @ulrikstrid
+Hello, are there other things I need to do before it get merged? :)

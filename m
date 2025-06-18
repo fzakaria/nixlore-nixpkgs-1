@@ -1,15 +1,15 @@
-From: "vincentbernat" <vincentbernat@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] caddy: added support for plugin alias handling
-Date: Wed, 18 Jun 2025 18:10:13 +0000
-Message-ID: <417247.c2985258433@nixpkgs.nixlore.dev>
-In-Reply-To: <417247@nixpkgs.nixlore.dev>
-References: <417247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-25.05] nodejs_22: re-add patch to fix sandboxed builds using gyp on Darwin
+Date: Wed, 18 Jun 2025 18:15:31 +0000
+Message-ID: <417453.merged.1750270531@nixpkgs.nixlore.dev>
+In-Reply-To: <417453@nixpkgs.nixlore.dev>
+References: <417453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417247#issuecomment-2985258433
-X-GitHub-Login: vincentbernat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417453
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't mind the feature but I have a hard time understanding why you don't just reference the fork directly.
+Merged into staging-25.05 as 39b50d518232927619bbce63c64ee7d7f3f3ff29.

@@ -1,90 +1,96 @@
 From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] python3Packages.object-ql: init at 0.1.3
-Date: Wed, 18 Jun 2025 11:18:25 +0000
-Message-ID: <417806.patch.a416db96821c@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] python3Packages.sifts: init at 1.0.0
+Date: Wed, 18 Jun 2025 11:18:26 +0000
+Message-ID: <417806.patch.d83990f3166b@nixpkgs.nixlore.dev>
 In-Reply-To: <417806@nixpkgs.nixlore.dev>
 References: <417806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417806/commits/a416db96821cd0c36a10323f1959ee5019ff9e40
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417806/commits/d83990f3166bfb5221b32d50d4e1f6dd271e4857
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/object-ql/default.nix      | 51 +++++++++++++++++++
+ .../python-modules/sifts/default.nix          | 57 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 53 insertions(+)
- create mode 100644 pkgs/development/python-modules/object-ql/default.nix
+ 2 files changed, 59 insertions(+)
+ create mode 100644 pkgs/development/python-modules/sifts/default.nix
 
-diff --git a/pkgs/development/python-modules/object-ql/default.nix b/pkgs/development/python-modules/object-ql/default.nix
+diff --git a/pkgs/development/python-modules/sifts/default.nix b/pkgs/development/python-modules/sifts/default.nix
 new file mode 100644
-index 000000000000..693ffbc662d0
+index 000000000000..0d61cd7078a7
 --- /dev/null
-+++ b/pkgs/development/python-modules/object-ql/default.nix
-@@ -0,0 +1,51 @@
++++ b/pkgs/development/python-modules/sifts/default.nix
+@@ -0,0 +1,57 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
 +
 +  setuptools,
++  setuptools-scm,
 +
-+  gramps,
-+  pyparsing,
++  numpy,
++  psycopg2,
++  sqlalchemy,
 +
 +  pytestCheckHook,
-+  writableTmpDirAsHomeHook,
 +}:
 +
-+buildPythonPackage {
-+  pname = "object-ql";
-+  version = "0.1.3";
++buildPythonPackage rec {
++  pname = "sifts";
++  version = "1.0.0";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "dsblank";
-+    repo = "object-ql";
-+    rev = "81809e980faed7e8a5b5ba661b6b271d18408747"; # releases were not tagged
-+    hash = "sha256-N1RucnR/QQvFf+RzSv45T5neU8QR2UN+nftZAy5LUkg=";
++    owner = "DavidMStraub";
++    repo = "sifts";
++    rev = "v${version}";
++    hash = "sha256-n1lPV9EqibrYjwC7IOQ8lYcNLLfQLmMvZteIJ2fcKVs=";
 +  };
 +
 +  build-system = [
 +    setuptools
++    setuptools-scm
 +  ];
 +
 +  dependencies = [
-+    gramps
-+    pyparsing
++    numpy
++    psycopg2
++    sqlalchemy
 +  ];
 +
 +  nativeCheckInputs = [
 +    pytestCheckHook
-+    writableTmpDirAsHomeHook
++  ];
++
++  disabledTestPaths = [
++    "tests/sifts/test_postgres.py" # requires pytest-docker
 +  ];
 +
 +  pythonImportsCheck = [
-+    "object_ql"
++    "sifts"
 +  ];
 +
 +  meta = {
-+    description = "Object query language for dictionary-like data";
-+    homepage = "https://github.com/dsblank/object-ql";
++    description = "Simple full-text & vector search library with SQL backend";
++    homepage = "https://github.com/DavidMStraub/sifts";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ tomasajt ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 235e6b9221ab..4500424ff494 100644
+index 4500424ff494..af8bc3878d0d 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -10585,6 +10585,8 @@ self: super: with self; {
+@@ -16416,6 +16416,8 @@ self: super: with self; {
  
-   objax = callPackage ../development/python-modules/objax { };
+   sievelib = callPackage ../development/python-modules/sievelib { };
  
-+  object-ql = callPackage ../development/python-modules/object-ql { };
++  sifts = callPackage ../development/python-modules/sifts { };
 +
-   objexplore = callPackage ../development/python-modules/objexplore { };
+   signalslot = callPackage ../development/python-modules/signalslot { };
  
-   objgraph = callPackage ../development/python-modules/objgraph {
+   signedjson = callPackage ../development/python-modules/signedjson { };

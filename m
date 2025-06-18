@@ -1,15 +1,15 @@
-From: "pompydev" <pompydev@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] anytype: 0.46.5 -> 0.49.2
-Date: Wed, 18 Jun 2025 02:58:57 +0000
-Message-ID: <411491.c2982478384@nixpkgs.nixlore.dev>
-In-Reply-To: <411491@nixpkgs.nixlore.dev>
-References: <411491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] autokuma: init at 1.0.0
+Date: Wed, 18 Jun 2025 03:43:12 +0000
+Message-ID: <411493.merged.1750218192@nixpkgs.nixlore.dev>
+In-Reply-To: <411493@nixpkgs.nixlore.dev>
+References: <411493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411491#issuecomment-2982478384
-X-GitHub-Login: pompydev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411493
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Anytype [0.47.0](https://community.anytype.io/t/anytype-desktop-0-47-0-released/28081) has been released
+Merged into master as afa7590aab4c7a453b37279dc60f790e8ace6afa.

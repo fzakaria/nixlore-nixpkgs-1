@@ -1,35 +1,44 @@
 From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] python3Packages.z3-solver: fix z3 override
-Date: Wed, 18 Jun 2025 06:33:46 +0000
-Message-ID: <417755.patch.56dc650e27fd@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] simbaplusplus: add missing python to checkInputs
+Date: Wed, 18 Jun 2025 06:33:47 +0000
+Message-ID: <417755.patch.cf49a06b4359@nixpkgs.nixlore.dev>
 In-Reply-To: <417755@nixpkgs.nixlore.dev>
 References: <417755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417755/commits/56dc650e27fdb9efc89eca0541a3cd128927c5ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417755/commits/cf49a06b435998485f913e2ce642d64bf3232deb
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-z3 now uses python3Packages, which is arguably the more correct way.
-However, this requires adjusting the overlay interface.
+Required for checks, see https://github.com/pgarba/SiMBA-/blob/64be925af27387b912cf159fbce3392f767a03c9/CMakeLists.txt#L124-L140
 
-(cherry picked from commit bd9c4aee47f3778809b8e5c7ee6a3e18a2745c64)
+(cherry picked from commit 316390d2276364cf38813d91e55acd14b40cfbe6)
 ---
- pkgs/top-level/python-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/si/simbaplusplus/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 212a9f001d90..cf29590efc11 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -19394,7 +19394,7 @@ self: super: with self; {
+diff --git a/pkgs/by-name/si/simbaplusplus/package.nix b/pkgs/by-name/si/simbaplusplus/package.nix
+index 9876b9ad1db7..43b67ebd5c56 100644
+--- a/pkgs/by-name/si/simbaplusplus/package.nix
++++ b/pkgs/by-name/si/simbaplusplus/package.nix
+@@ -5,6 +5,7 @@
+   cmake,
+   llvmPackages,
+   z3,
++  python3,
+ }:
  
-   yubico-client = callPackage ../development/python-modules/yubico-client { };
+ stdenv.mkDerivation (finalAttrs: {
+@@ -33,6 +34,10 @@ stdenv.mkDerivation (finalAttrs: {
+     z3
+   ];
  
--  z3-solver = (toPythonModule (pkgs.z3.override { python3 = python; })).python;
-+  z3-solver = (toPythonModule (pkgs.z3.override { python3Packages = self; })).python;
++  checkInputs = [
++    python3
++  ];
++
+   doCheck = true;
  
-   z3c-checkversions = callPackage ../development/python-modules/z3c-checkversions { };
- 
+   meta = {

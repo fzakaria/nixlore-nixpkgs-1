@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] zed-editor: 0.189.5 -> 0.190.6
-Date: Wed, 18 Jun 2025 15:51:42 +0000
-Message-ID: <416071.closed.1750261902@nixpkgs.nixlore.dev>
+Date: Wed, 18 Jun 2025 15:51:43 +0000
+Message-ID: <416071.reopened.1750261903@nixpkgs.nixlore.dev>
 In-Reply-To: <416071@nixpkgs.nixlore.dev>
 References: <416071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

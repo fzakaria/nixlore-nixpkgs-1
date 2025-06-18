@@ -1,41 +1,54 @@
-From: "emenel" <emenel@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: manifold
-Date: Wed, 18 Jun 2025 13:10:07 +0000
-Message-ID: <417728.c2984152638@nixpkgs.nixlore.dev>
-In-Reply-To: <417728@nixpkgs.nixlore.dev>
-References: <417728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] pytestCheckHook: prioritise installed modules over source ones in the build directory
+Date: Wed, 18 Jun 2025 13:10:16 +0000
+Message-ID: <417836.c2984153117@nixpkgs.nixlore.dev>
+In-Reply-To: <417836@nixpkgs.nixlore.dev>
+References: <417836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/417728#issuecomment-2984152638
-X-GitHub-Login: emenel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417836#issuecomment-2984153117
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think this is due to clipper2. It should be fine to just disable that specific test.
+Tested on the `master` branch by overriding the `dtw-python` minus the `cd $out` workaround to use the changed `pytestCheckHook` on x86_64-linux NixOS.
 
-I tried this via an overlay and it results in an failure to build openscad-unstable for reasons that look related to the same failed CrossSection test:
+This works:
+```bash
+nix build --no-link --print-out-paths -L --impure --expr '
+let
+  urlNixpkgs = "github:NixOS/nixpkgs";
+  nixpkgsBase = builtins.getFlake "${urlNixpkgs}/nixos-unstable";
+  lib = nixpkgsBase.lib;
+  pkgs = nixpkgsBase.legacyPackages.${builtins.currentSystem};
+  nixpkgsChanged = builtins.getFlake "${urlNixpkgs}/refs/pull/417836/head";
+  python3PackagesHooks = (
+    pkgs.python3.override {
+      packageOverrides = import "${nixpkgsChanged}/pkgs/development/interpreters/python/hooks/default.nix";
+    }
+  ).pkgs;
+in (
+  pkgs.python3Packages.dtw-python.override {
+    inherit (python3PackagesHooks) pytestCheckHook;
+  }
+).overridePythonAttrs (_: {
+  preCheck = "";
+})
+'
 ```
-       > ld.lld: error: undefined symbol: manifold::CrossSection::CrossSection(std::vector<std::vector<linalg::vec<double, 2>, std::allocator<linalg::vec<double, 2>>>, std::allocator<std::vector<linalg::vec<double, 2>, std::allocator<linalg::vec<double, 2>>>>> const&, manifold::CrossSection::FillRule)
-       > >>> referenced by ManifoldGeometry.cc
-       > >>>               CMakeFiles/OpenSCAD.dir/src/geometry/manifold/openscad.lto.ManifoldGeometry.cc.o:(ManifoldGeometry::slice() const)
-       > >>> referenced by ManifoldGeometry.cc
-       > >>>               CMakeFiles/OpenSCAD.dir/src/geometry/manifold/openscad.lto.ManifoldGeometry.cc.o:(ManifoldGeometry::project() const)
-       >
-       > ld.lld: error: undefined symbol: manifold::CrossSection::ToPolygons() const
-       > >>> referenced by ManifoldGeometry.cc
-       > >>>               CMakeFiles/OpenSCAD.dir/src/geometry/manifold/openscad.lto.ManifoldGeometry.cc.o:(ManifoldGeometry::slice() const)
-       > >>> referenced by ManifoldGeometry.cc
-       > >>>               CMakeFiles/OpenSCAD.dir/src/geometry/manifold/openscad.lto.ManifoldGeometry.cc.o:(ManifoldGeometry::project() const)
-       >
-       > ld.lld: error: undefined symbol: manifold::CrossSection::~CrossSection()
-       > >>> referenced by ManifoldGeometry.cc
-       > >>>               CMakeFiles/OpenSCAD.dir/src/geometry/manifold/openscad.lto.ManifoldGeometry.cc.o:(ManifoldGeometry::slice() const)
-       > >>> referenced by ManifoldGeometry.cc
-       > >>>               CMakeFiles/OpenSCAD.dir/src/geometry/manifold/openscad.lto.ManifoldGeometry.cc.o:(ManifoldGeometry::slice() const)
-       > >>> referenced by ManifoldGeometry.cc
-       > >>>               CMakeFiles/OpenSCAD.dir/src/geometry/manifold/openscad.lto.ManifoldGeometry.cc.o:(ManifoldGeometry::project() const)
-       > >>> referenced 1 more times
-       > clang++: error: linker command failed with exit code 1 (use -v to see invocation)
-       > ninja: build stopped: subcommand failed.
+
+This fails:
+```bash
+nix build --no-link --print-out-paths -L --impure --expr '
+let
+  urlNixpkgs = "github:NixOS/nixpkgs";
+  nixpkgsBase = builtins.getFlake "${urlNixpkgs}/nixos-unstable";
+  lib = nixpkgsBase.lib;
+  pkgs = nixpkgsBase.legacyPackages.${builtins.currentSystem};
+in
+pkgs.python3Packages.dtw-python.overridePythonAttrs (_: {
+  preCheck = "";
+})
+'
 ```

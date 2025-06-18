@@ -1,15 +1,17 @@
-From: "Xaver106" <Xaver106@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prusa-slicer: allow wayland
-Date: Wed, 18 Jun 2025 13:16:20 +0000
-Message-ID: <417751.c2984178423@nixpkgs.nixlore.dev>
-In-Reply-To: <417751@nixpkgs.nixlore.dev>
-References: <417751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dbus-cxx: init at 2.6.1
+Date: Wed, 18 Jun 2025 13:17:44 +0000
+Message-ID: <417589.r2939196820@nixpkgs.nixlore.dev>
+In-Reply-To: <417589@nixpkgs.nixlore.dev>
+References: <417589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417751#issuecomment-2984178423
-X-GitHub-Login: Xaver106
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417589#pullrequestreview-2939196820
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Was able to build and works as expected. Thanks!
+Approved.
+
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>

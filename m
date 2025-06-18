@@ -1,73 +1,17 @@
-From: "julian1" <git@julian1.io>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Freecad: fix cursor.pcf font load crash
-Date: Wed, 18 Jun 2025 13:32:55 +0000
-Message-ID: <417848.patch.af8b87d67608@nixpkgs.nixlore.dev>
-In-Reply-To: <417848@nixpkgs.nixlore.dev>
-References: <417848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] structurizr-cli: init at 2025.05.28
+Date: Wed, 18 Jun 2025 13:34:00 +0000
+Message-ID: <417630.c2984240189@nixpkgs.nixlore.dev>
+In-Reply-To: <417630@nixpkgs.nixlore.dev>
+References: <417630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417848/commits/af8b87d6760801546744289ffaaa9e182960ae48
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417630#issuecomment-2984240189
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-update
+> Update: I did have a look at some of the remarks, not everything yet. Thanks for all the feedback, I was first doubting to push a PR, certainly since I really don't feel that knowledgeable about nix / functional programming, but I feel I'm already learning a lot in the process!
 
-update
-
-update
-
-(cherry picked from commit f1c4f54fb0b744bb53d2136c24b366aad8f5ee94)
----
- .../0003-FreeCad-fix-font-load-crash.patch    | 26 +++++++++++++++++++
- pkgs/by-name/fr/freecad/package.nix           |  3 +++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/by-name/fr/freecad/0003-FreeCad-fix-font-load-crash.patch
-
-diff --git a/pkgs/by-name/fr/freecad/0003-FreeCad-fix-font-load-crash.patch b/pkgs/by-name/fr/freecad/0003-FreeCad-fix-font-load-crash.patch
-new file mode 100644
-index 000000000000..aedb74361fd4
---- /dev/null
-+++ b/pkgs/by-name/fr/freecad/0003-FreeCad-fix-font-load-crash.patch
-@@ -0,0 +1,26 @@
-+diff --git a/src/Gui/PreferencePages/DlgSettingsEditor.cpp b/src/Gui/PreferencePages/DlgSettingsEditor.cpp
-+index 0dda987..01568f1 100755
-+--- a/src/Gui/PreferencePages/DlgSettingsEditor.cpp
-++++ b/src/Gui/PreferencePages/DlgSettingsEditor.cpp
-+@@ -288,7 +288,9 @@ void DlgSettingsEditor::loadSettings()
-+     QStringList fixedFamilyNames;
-+     for (const auto& name : familyNames) {
-+         if (QFontDatabase().isFixedPitch(name)) {
-+-            if (name.compare(QLatin1String("8514oem"), Qt::CaseInsensitive) != 0) {
-++            if (name.compare(QLatin1String("8514oem"), Qt::CaseInsensitive) != 0
-++                && name.compare(QLatin1String("cursor.pcf"), Qt::CaseInsensitive) != 0)
-++              {
-+                 fixedFamilyNames.append(name);
-+             }
-+         }
-+@@ -298,7 +300,9 @@ void DlgSettingsEditor::loadSettings()
-+     QStringList fixedFamilyNames;
-+     for (const auto& name : familyNames) {
-+         if (QFontDatabase::isFixedPitch(name)) {
-+-            if (name.compare(QLatin1String("8514oem"), Qt::CaseInsensitive) != 0) {
-++            if (name.compare(QLatin1String("8514oem"), Qt::CaseInsensitive) != 0
-++                && name.compare(QLatin1String("cursor.pcf"), Qt::CaseInsensitive) != 0)
-++              {
-+                 fixedFamilyNames.append(name);
-+             }
-+         }
-diff --git a/pkgs/by-name/fr/freecad/package.nix b/pkgs/by-name/fr/freecad/package.nix
-index 844285ba5bbc..8320ef1bb8f8 100644
---- a/pkgs/by-name/fr/freecad/package.nix
-+++ b/pkgs/by-name/fr/freecad/package.nix
-@@ -152,6 +152,9 @@ freecad-utils.makeCustomizable (
-     patches = [
-       ./0001-NIXOS-don-t-ignore-PYTHONPATH.patch
-       ./0002-FreeCad-OndselSolver-pkgconfig.patch
-+
-+      # https://github.com/FreeCAD/FreeCAD/pull/21710
-+      ./0003-FreeCad-fix-font-load-crash.patch
-       (fetchpatch {
-         url = "https://github.com/FreeCAD/FreeCAD/commit/8e04c0a3dd9435df0c2dec813b17d02f7b723b19.patch?full_index=1";
-         hash = "sha256-H6WbJFTY5/IqEdoi5N+7D4A6pVAmZR4D+SqDglwS18c=";
+Welcome! If you want any real-time help, you can reach out to me on [Matrix](https://github.com/NixOS/nixpkgs/blob/aab7595e9af97cc74f3326305d0a8af8b1c3790a/maintainers/maintainer-list.nix#L21682) and I'd be happy to help out. Or just ask in the Matrix channels for general help, people are usually friendly.

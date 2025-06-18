@@ -1,15 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] taproot-assets: 0.5.1 -> 0.6.0
-Date: Wed, 18 Jun 2025 05:16:17 +0000
-Message-ID: <417712.merged.1750223777@nixpkgs.nixlore.dev>
-In-Reply-To: <417712@nixpkgs.nixlore.dev>
-References: <417712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ty: 0.0.1-alpha.10 -> 0.0.1-alpha.11
+Date: Wed, 18 Jun 2025 05:22:43 +0000
+Message-ID: <417656.merged.1750224163@nixpkgs.nixlore.dev>
+In-Reply-To: <417656@nixpkgs.nixlore.dev>
+References: <417656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417712
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417656
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as edfdd804941d337f36879e64faa67f438cf57829.
+Merged into master as c9ec9668793b8e6c3297b36f04974d297f793451.

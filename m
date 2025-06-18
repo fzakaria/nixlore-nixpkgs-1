@@ -1,15 +1,27 @@
-From: "XYenon" <XYenon@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librime-qjs: init at 0-unstable-2025-03-14
-Date: Wed, 18 Jun 2025 03:18:04 +0000
-Message-ID: <390095.reopened.1750216684@nixpkgs.nixlore.dev>
-In-Reply-To: <390095@nixpkgs.nixlore.dev>
-References: <390095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] poco: add checkPhase
+Date: Wed, 18 Jun 2025 05:19:10 +0000
+Message-ID: <390150.c2982723476@nixpkgs.nixlore.dev>
+In-Reply-To: <390150@nixpkgs.nixlore.dev>
+References: <390150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390095
-X-GitHub-Login: XYenon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390150#issuecomment-2982723476
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 390150 --package poco`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- poco
+- poco.dev (poco.dev.dev)

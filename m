@@ -1,17 +1,27 @@
-From: "jcs090218" <jcs090218@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eask-cli: 0.11.5 -> 0.11.6
-Date: Wed, 18 Jun 2025 15:20:09 +0000
-Message-ID: <417876.r2939696757@nixpkgs.nixlore.dev>
-In-Reply-To: <417876@nixpkgs.nixlore.dev>
-References: <417876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] league-mono: init at 2.300
+Date: Wed, 18 Jun 2025 15:20:26 +0000
+Message-ID: <417865.rc2154895967@nixpkgs.nixlore.dev>
+In-Reply-To: <417865.rc2154863733@nixpkgs.nixlore.dev>
+References: <417865@nixpkgs.nixlore.dev> <417865.rc2154863733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417876#pullrequestreview-2939696757
-X-GitHub-Login: jcs090218
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417865#discussion_r2154895967
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/le/league-mono/package.nix b/pkgs/by-name/le/league-mono/package.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +    url = "https://github.com/theleagueof/league-mono/releases/download/${finalAttrs.version}/LeagueMono-${finalAttrs.version}.tar.xz";
+> +    hash = "sha256-b945/ej5jVzq5enyiCmgdtqB7CcfxBGR7NJFWlydK0c=";
+> +  };
+> +
+> +  outputs = [
+> +    "out"
+> +    "web"
+> +    "variable"
 
-Reviewed-by: jcs090218 <jcs090218@users.noreply.github.com>
+Fonts use up a lot of space & rarely do you want all four of these types of outputs. Your desktop system doesn’t need webfonts, but if you use this in a web application (like I am planning to do… hence trying to upstream), then you _only_ want the webfonts.

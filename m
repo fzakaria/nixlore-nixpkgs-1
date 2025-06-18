@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aliyun-cli: 3.0.282 -> 3.0.284
-Date: Wed, 18 Jun 2025 10:54:35 +0000
-Message-ID: <417802.patch.8c65196c20fe@nixpkgs.nixlore.dev>
-In-Reply-To: <417802@nixpkgs.nixlore.dev>
-References: <417802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdqsort: init at unstable-2021-03-14
+Date: Wed, 18 Jun 2025 10:56:07 +0000
+Message-ID: <417794.rc2154303396@nixpkgs.nixlore.dev>
+In-Reply-To: <417794.patch.c4f7b48d2c55@nixpkgs.nixlore.dev>
+References: <417794@nixpkgs.nixlore.dev> <417794.patch.c4f7b48d2c55@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417802/commits/8c65196c20fe2d010694035d3c2a2ac933b03ad7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417794#discussion_r2154303396
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/al/aliyun-cli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/pd/pdqsort/package.nix b/pkgs/by-name/pd/pdqsort/package.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +    owner = "orlp";
+> +    repo = "pdqsort";
+> +    rev = "b1ef26a55cdb60d236a5cb199c4234c704f46726";
+> +    sha256 = "sha256-xn3Jjn/jxJBckpg1Tx3HHVAWYPVTFMiDFiYgB2WX7Sc=";
+> +  };
+> +
+> +  installPhase = ''
+> +    mkdir -p $out/lib/pkgconfig $out/include
 
-diff --git a/pkgs/by-name/al/aliyun-cli/package.nix b/pkgs/by-name/al/aliyun-cli/package.nix
-index 462d2953d73d..36803b0c3acc 100644
---- a/pkgs/by-name/al/aliyun-cli/package.nix
-+++ b/pkgs/by-name/al/aliyun-cli/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule rec {
-   pname = "aliyun-cli";
--  version = "3.0.282";
-+  version = "3.0.284";
- 
-   src = fetchFromGitHub {
-     owner = "aliyun";
-     repo = "aliyun-cli";
-     tag = "v${version}";
--    hash = "sha256-EjswkbQVwFx6Z3HeHcB5A7xtjjllRGWLuVFfKvrURDg=";
-+    hash = "sha256-NIj5lTvqHtfaORhdAFrt3KBAh1r0YTiWFe3jXYAF19E=";
-     fetchSubmodules = true;
-   };
- 
+why create pkgsconfig, if it's empty

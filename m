@@ -1,28 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "jkachmar" <jkachmar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vectorcode: pin chromadb at 0.6.3
-Date: Wed, 18 Jun 2025 03:48:17 +0000
-Message-ID: <417720.rc2153577863@nixpkgs.nixlore.dev>
-In-Reply-To: <417720.rc2153550800@nixpkgs.nixlore.dev>
-References: <417720@nixpkgs.nixlore.dev> <417720.rc2153550800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pyroscope: init at 1.13.4
+Date: Wed, 18 Jun 2025 03:48:47 +0000
+Message-ID: <417723.rc2153578216@nixpkgs.nixlore.dev>
+In-Reply-To: <417723.rc2153542034@nixpkgs.nixlore.dev>
+References: <417723@nixpkgs.nixlore.dev> <417723.rc2153542034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417720#discussion_r2153577863
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417723#discussion_r2153578216
+X-GitHub-Login: jkachmar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ve/vectorcode/package.nix b/pkgs/by-name/ve/vectorcode/package.nix
-> @@ -1,14 +1,55 @@
+> diff --git a/pkgs/by-name/py/pyroscope/package.nix b/pkgs/by-name/py/pyroscope/package.nix
+> @@ -0,0 +1,45 @@
 > [...]
-> +          protobuf
-> +          rustc
-> +          rustPlatform.cargoSetupHook
-> +        ];
-> +        dependencies = old.dependencies ++ [
-> +          self.chroma-hnswlib
-> +        ];
-> +        doCheck = false;
+> +    "-X=github.com/grafana/pyroscope/pkg/util/build.Revision=${finalAttrs.src.rev}"
+> +    "-X=github.com/grafana/pyroscope/pkg/util/build.BuildDate=1970-01-01T00:00:00Z"
+> +  ];
+> +
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  meta = {
+> +    description = "Continuous Profiling Platform. Debug performance issues down to a single line of code";
 
-I couldn't get them to work, see e.g. https://github.com/NixOS/nixpkgs/issues/417287.
-Feel free to work on the tests.
+gotcha, fixed.

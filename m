@@ -1,15 +1,28 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gramps: 6.0.1 -> 6.0.2
-Date: Wed, 18 Jun 2025 09:37:58 +0000
-Message-ID: <417490.c2983438717@nixpkgs.nixlore.dev>
-In-Reply-To: <417490@nixpkgs.nixlore.dev>
-References: <417490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.django-mcp-server: init at 0.5.4
+Date: Wed, 18 Jun 2025 10:00:28 +0000
+Message-ID: <417101.rc2154199349@nixpkgs.nixlore.dev>
+In-Reply-To: <417101.rc2154110751@nixpkgs.nixlore.dev>
+References: <417101@nixpkgs.nixlore.dev> <417101.rc2154110751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417490#issuecomment-2983438717
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417101#discussion_r2154199349
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just having it packaged would be a great first step, can always work on the module in a second PR :slightly_smiling_face:
+> diff --git a/pkgs/development/python-modules/django-mcp-server/default.nix b/pkgs/development/python-modules/django-mcp-server/default.nix
+> @@ -0,0 +1,55 @@
+> [...]
+> +    django
+> +    djangorestframework
+> +    inflection
+> +    mcp
+> +    uritemplate
+> +  ];
+> +
+> +  postInstall = ''
+
+`postFixup` even
+Sadly, there is no `prePythonImportsCheck`.

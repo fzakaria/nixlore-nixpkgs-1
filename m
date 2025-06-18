@@ -1,47 +1,67 @@
-From: "nukdokplex" <nukdokplex@users.noreply.github.com>
+From: "nukdokplex" <nukdokplex@nukdokplex.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] age-plugin-openpgp-card: init at 0.1.1
-Date: Wed, 18 Jun 2025 18:50:16 +0000
-Message-ID: <417923@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] age-plugin-openpgp-card: init at 0.1.1
+Date: Wed, 18 Jun 2025 18:50:17 +0000
+Message-ID: <417923.patch.6514e0d864b5@nixpkgs.nixlore.dev>
+In-Reply-To: <417923@nixpkgs.nixlore.dev>
+References: <417923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417923
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417923/commits/6514e0d864b5e0ecf26e171d1d846811d8ec05f4
 X-GitHub-Login: nukdokplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-added age-plugin-openpgp-card package [wiktor-k/age-plugin-openpgp-card](https://github.com/wiktor-k/age-plugin-openpgp-card)
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ .../ag/age-plugin-openpgp-card/package.nix    | 42 +++++++++++++++++++
+ 1 file changed, 42 insertions(+)
+ create mode 100644 pkgs/by-name/ag/age-plugin-openpgp-card/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/417923
-base-commit: dbbcee5d834dc91f97d0c0d5f6f2bffa120add98
+diff --git a/pkgs/by-name/ag/age-plugin-openpgp-card/package.nix b/pkgs/by-name/ag/age-plugin-openpgp-card/package.nix
+new file mode 100644
+index 000000000000..878e174579a4
+--- /dev/null
++++ b/pkgs/by-name/ag/age-plugin-openpgp-card/package.nix
+@@ -0,0 +1,42 @@
++{
++  lib,
++  fetchFromGitHub,
++
++  rustPlatform,
++
++  pcsclite,
++  pkg-config,
++}:
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "age-plugin-openpgp-card";
++  version = "0.1.1";
++
++  src = fetchFromGitHub {
++    owner = "wiktor-k";
++    repo = "age-plugin-openpgp-card";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-uJmYtc+GxJZtCjLQla/h9vpTzPcsL+zbM2uvAQsfwIY=";
++  };
++
++  cargoHash = "sha256-YZGrEO6SOS0Kir+1d8shf54420cYjvcfKYS+T2NlEug=";
++
++  buildInputs = [ pcsclite ];
++  nativeBuildInputs = [ pkg-config ];
++
++  meta = {
++    description = "Age plugin for using ed25519 on OpenPGP Card devices (Yubikeys, Nitrokeys)";
++    homepage = "https://github.com/wiktor-k/age-plugin-openpgp-card";
++    license = with lib.licenses; [
++      asl20
++      mit
++    ];
++    platforms = [
++      "x86_64-linux"
++      "aarch64-linux"
++      "x86_64-darwin"
++      "aarch64-darwin"
++    ];
++    mainProgram = "age-plugin-openpgp-card";
++    maintainers = with lib.maintainers; [ nukdokplex ];
++  };
++})

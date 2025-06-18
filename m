@@ -1,19 +1,28 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] speki: init at 0.1.0
-Date: Wed, 18 Jun 2025 02:51:06 +0000
-Message-ID: <417442.r2937579158@nixpkgs.nixlore.dev>
-In-Reply-To: <417442@nixpkgs.nixlore.dev>
-References: <417442@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-25.05]_radicle-{explorer,http?= =?utf-8?q?d}:_0.18.1_=E2=86=92_0.19.1?=
+Date: Wed, 18 Jun 2025 03:04:10 +0000
+Message-ID: <417491.c2982485787@nixpkgs.nixlore.dev>
+In-Reply-To: <417491@nixpkgs.nixlore.dev>
+References: <417491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417442#pullrequestreview-2937579158
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417491#issuecomment-2982485787
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Now let's wait for someone with merge perms. Welcome and good luck
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: acid-bong <acid-bong@users.noreply.github.com>
+Command: `nixpkgs-review pr 417491`
+Commit: `d8c8e24027ccb5cf411a44e2cbd9e63af02428df`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- radicle-explorer
+- radicle-httpd

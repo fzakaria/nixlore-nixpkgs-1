@@ -1,17 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] [25.05] z3: build with cmake, 4.15.0 -> 4.15.1
-Date: Wed, 18 Jun 2025 16:10:55 +0000
-Message-ID: <417755.c2984872712@nixpkgs.nixlore.dev>
-In-Reply-To: <417755@nixpkgs.nixlore.dev>
-References: <417755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libvncserver: 0.9.14 -> 0.9.15
+Date: Wed, 18 Jun 2025 16:10:59 +0000
+Message-ID: <417844.c2984873123@nixpkgs.nixlore.dev>
+In-Reply-To: <417844@nixpkgs.nixlore.dev>
+References: <417844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417755#issuecomment-2984872712
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417844#issuecomment-2984873123
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> haskellPackages.copilot-verifier
-
-Already fails on 25.05 https://hydra.nixos.org/build/298186321
+the missing dep for animeko seems to be fallout from libxml2 update: They updated their .so-name which breaks here.

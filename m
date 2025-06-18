@@ -1,27 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "Kernald" <Kernald@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crc64fast-nvme: init at 1.2.0
-Date: Wed, 18 Jun 2025 03:22:48 +0000
-Message-ID: <411239.c2982521533@nixpkgs.nixlore.dev>
-In-Reply-To: <411239@nixpkgs.nixlore.dev>
-References: <411239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [staging-25.05] python313Packages.pydantic-core: 2.33.0 -> 2.33.2; python313Packages.pydantic: 2.11.1 -> 2.11.4
+Date: Wed, 18 Jun 2025 09:54:49 +0000
+Message-ID: <411096.c2983531396@nixpkgs.nixlore.dev>
+In-Reply-To: <411096@nixpkgs.nixlore.dev>
+References: <411096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411239#issuecomment-2982521533
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411096#issuecomment-2983531396
+X-GitHub-Login: Kernald
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You didn't install the header:
-
-```
-./results/crc64fast-nvme-x86_64-linux
-├── bin
-│   ├── calculate_pclmulqdq_artifacts
-│   ├── crc_64_nvme_checksum
-│   └── pclmulqdq_build_table
-└── lib
-    └── libcrc64fast_nvme.so
-```
-
-https://github.com/awesomized/crc64fast-nvme/blob/main/crc64fast_nvme.h
+Out of curiosity,  is there a way to track when this might land in `nixos-25.05`/get an ETA?

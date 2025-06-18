@@ -1,27 +1,32 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "transcaffeine" <transcaffeine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tlsrpt-reporter: init at 0.5.0
-Date: Wed, 18 Jun 2025 15:45:36 +0000
-Message-ID: <415483.rc2154955593@nixpkgs.nixlore.dev>
-In-Reply-To: <415483.rc2150392440@nixpkgs.nixlore.dev>
-References: <415483@nixpkgs.nixlore.dev> <415483.rc2150392440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onlyoffice-documentserver: 8.3.2 -> 8.3.3
+Date: Wed, 18 Jun 2025 16:53:38 +0000
+Message-ID: <415415.r2940030744@nixpkgs.nixlore.dev>
+In-Reply-To: <415415@nixpkgs.nixlore.dev>
+References: <415415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415483#discussion_r2154955593
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415415#pullrequestreview-2940030744
+X-GitHub-Login: transcaffeine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/mail/tlsrpt.nix b/nixos/modules/services/mail/tlsrpt.nix
-> @@ -0,0 +1,324 @@
-> [...]
-> +              '';
-> +            };
-> +
-> +            sendmail_script = mkOption {
-> +              type = with types; nullOr str;
-> +              default = if config.services.postfix.enable then "sendmail" else null;
-> +              defaultText = lib.literalExpression ''
-> +                if any [ config.services.postfix.enable ] then "sendmail" else null
+Approved.
 
-I do wonder where the hunk went, because I made this change locally.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 415415`
+Commit: `30ef91f2d70614c424160ba8fd784bfe99076b6e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- onlyoffice-documentserver
+- x2t
+
+Reviewed-by: transcaffeine <transcaffeine@users.noreply.github.com>

@@ -1,36 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] museeks: 0.20.9 -> 0.21.1
-Date: Wed, 18 Jun 2025 23:05:41 +0000
-Message-ID: <417987.patch.4470ba7621be@nixpkgs.nixlore.dev>
-In-Reply-To: <417987@nixpkgs.nixlore.dev>
-References: <417987@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] linuxKernel.kernels.linux_lqx: 6.14.11-lqx1 -> 6.15.2-lqx1
+Date: Wed, 18 Jun 2025 23:09:03 +0000
+Message-ID: <417988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417987/commits/4470ba7621be01dc5b679a69022b4ae8fd008032
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417988
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mu/museeks/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #417687.
 
-diff --git a/pkgs/by-name/mu/museeks/package.nix b/pkgs/by-name/mu/museeks/package.nix
-index 86d0f0e85459..8ad5aac0f8da 100644
---- a/pkgs/by-name/mu/museeks/package.nix
-+++ b/pkgs/by-name/mu/museeks/package.nix
-@@ -16,11 +16,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "museeks";
--  version = "0.20.9";
-+  version = "0.21.1";
- 
-   src = fetchurl {
-     url = "https://github.com/martpie/museeks/releases/download/${finalAttrs.version}/Museeks_${finalAttrs.version}_amd64.deb";
--    hash = "sha256-7jRgMpfQTJr3yW3YAPTnPSvtrqumScN3Tr7YXQX3Fi8=";
-+    hash = "sha256-4UHMh8rZUDGNlz59EMGTgV/jfd6K9RyXVpMr2sinPUQ=";
-   };
- 
-   nativeBuildInputs = [
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/417988
+base-commit: d0a996c7ebbed9844e100653b27a41dba9f2a4ff

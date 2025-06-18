@@ -1,23 +1,26 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "Nivalux" <Nivalux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] awf: 1.4.0 -> 3.0.0
-Date: Wed, 18 Jun 2025 20:12:38 +0000
-Message-ID: <417475.rc2155414967@nixpkgs.nixlore.dev>
-In-Reply-To: <417475.patch.1f1b9885e7df@nixpkgs.nixlore.dev>
-References: <417475@nixpkgs.nixlore.dev> <417475.patch.1f1b9885e7df@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] caddy: added support for plugin alias handling
+Date: Wed, 18 Jun 2025 20:12:58 +0000
+Message-ID: <417247.c2985563987@nixpkgs.nixlore.dev>
+In-Reply-To: <417247@nixpkgs.nixlore.dev>
+References: <417247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417475#discussion_r2155414967
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417247#issuecomment-2985563987
+X-GitHub-Login: Nivalux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/aw/awf/package.nix b/pkgs/by-name/aw/awf/package.nix
-> @@ -29,23 +32,54 @@ stdenv.mkDerivation rec {
->    buildInputs = [
->      gtk2
->      gtk3
-> +    gtk4
->    ];
-
-Not sure wether we (nixpkgs) should still support gtk2. Don't know what specific issue/pr @johnrtitor meant with this but [there has been efforts to reduce gtk2 usage](https://github.com/NixOS/nixpkgs/pull/374302#discussion_r2070508852)
+Maybe we could reduce the change to (pseudo code): 
+```
+If notFound[I].contains("=")
+{
+ if notFound[I].contains(module)
+      Remove from notFound
+}
+else if notFound[I] = module
+... Like before
+```
+Maybe for this to work we need to also include the lines that start with the arrow (=>) and not just with dep, like this PR does. 
+This way the check is weaker, but only for aliased plugins.

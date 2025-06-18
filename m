@@ -1,27 +1,15 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] devmode: refactor, modernize
-Date: Tue, 17 Jun 2025 20:06:43 +0000
-Message-ID: <409766.rc2153078023@nixpkgs.nixlore.dev>
-In-Reply-To: <409766.rc2150062957@nixpkgs.nixlore.dev>
-References: <409766@nixpkgs.nixlore.dev> <409766.rc2150062957@nixpkgs.nixlore.dev>
+Subject: Re: melonDS: fails to resolve audio backends when launched on NixOS due to missing `pipewire-0.3` symbols
+Date: Wed, 18 Jun 2025 09:06:45 +0000
+Message-ID: <409850.closed.1750237605@nixpkgs.nixlore.dev>
+In-Reply-To: <409850@nixpkgs.nixlore.dev>
+References: <409850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409766#discussion_r2153078023
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/409850
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/de/devmode/package.nix b/pkgs/by-name/de/devmode/package.nix
-> @@ -1,123 +1,122 @@
-> [...]
-> -  server = writeShellScriptBin "server" ''
-> -    set -euxo pipefail
-> +  # https://crates.io/crates/live-server
-> +  server = writeShellApplication {
-> +    name = "server";
-> +    runtimeInputs = [ live-server ];
-> +    text = ''
-> +      set -euxo pipefail
-
-Okay, just got rid of the line then.
+Closed.

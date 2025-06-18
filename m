@@ -1,17 +1,20 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyp: cleanup
-Date: Wed, 18 Jun 2025 14:32:35 +0000
-Message-ID: <417604.c2984466315@nixpkgs.nixlore.dev>
-In-Reply-To: <417604@nixpkgs.nixlore.dev>
-References: <417604@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] pyp: cleanup
+Date: Wed, 18 Jun 2025 14:33:29 +0000
+Message-ID: <417873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417604#issuecomment-2984466315
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417873
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thanks! Are these hooks also in stable and should be backported to there as well?
+Bot-based backport to `release-25.05`, triggered by a label in #417604.
 
-Yes, this builds on stable as well. Will add the label.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/417873
+base-commit: fa78e4d7ca3a0bec152b5fd9cf1840af11dbe550

@@ -1,10 +1,12 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tmuxPlugins: allow simple overrideAttrs without function
-Date: Wed, 18 Jun 2025 17:12:05 +0000
-Message-ID: <417913@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tmuxPlugins: allow simple overrideAttrs without function
+Date: Wed, 18 Jun 2025 17:12:06 +0000
+Message-ID: <417913.patch.37fda8bd49f6@nixpkgs.nixlore.dev>
+In-Reply-To: <417913@nixpkgs.nixlore.dev>
+References: <417913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417913
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417913/commits/37fda8bd49f673ab2a87eb19e19f83f3923beb49
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,20 +23,20 @@ pname = "my-battery"; }
 ```
 
 After, it works.
-
-## Things done
-
-Should cause no rebuilds.
-
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/misc/tmux-plugins/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/417913
-base-commit: cf4ccbc4e22b20b035f13730d5d9d3199d1f6832
+diff --git a/pkgs/misc/tmux-plugins/default.nix b/pkgs/misc/tmux-plugins/default.nix
+index 8cc8f8200cd5..a9bb41c56b00 100644
+--- a/pkgs/misc/tmux-plugins/default.nix
++++ b/pkgs/misc/tmux-plugins/default.nix
+@@ -16,7 +16,7 @@ let
+       rtp = "${derivation}/${path}/${rtpFilePath}";
+     }
+     // {
+-      overrideAttrs = f: mkTmuxPlugin (attrs // f attrs);
++      overrideAttrs = f: mkTmuxPlugin (attrs // (if lib.isFunction f then f attrs else f));
+     };
+ 
+   mkTmuxPlugin =

@@ -1,46 +1,64 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] workflows/pr: preparation for required status checks
-Date: Wed, 18 Jun 2025 20:56:14 +0000
-Message-ID: <417957@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] workflows/eval: small improvements
+Date: Wed, 18 Jun 2025 20:56:15 +0000
+Message-ID: <417957.patch.69ab2f4347f8@nixpkgs.nixlore.dev>
+In-Reply-To: <417957@nixpkgs.nixlore.dev>
+References: <417957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417957
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417957/commits/69ab2f4347f82e3d28932e71ed5ef8630a41a19c
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This adds a `PR / required to merge` job, which:
-- is skipped when Check / Lint / Eval / Build all succeed,
-- fails when any of them fail.
-
-Once merged, this job can be used for the "Required Status Checks" branch protection rule. Once we enable that, merging PRs will only be possible when CI succeeds.
-
-Before adding this job, I restructed the PR workflow slightly: Labels and Reviewers were previously part of Eval, but that would make them required as well. By moving them up into the PR workflow, they can be optional for the `required` job. They don't really need to block a merge.
-
-While doing that, I also fixed the merge commit inconsistencies described in https://github.com/NixOS/nixpkgs/pull/406825#issuecomment-2888568813.
-
-Roadmap to Required Status Checks:
-- [x] Review, approve, merge this PR
-- [ ] Optional: Wait a while, so that the required job has made its way into a few more PRs.
-- [ ] Enable the branch protection rule. See https://github.com/NixOS/org/issues/130
-
-I'm not sure if we need to wait and if yes, how long, before enabling the checks. Every PR that ran its CI the last time before the merge of this PR, will be blocked from merging until CI is triggered again.
-
-Note: Any discussion around *if and how to implement the branch protection rules* is better placed in https://github.com/NixOS/org/issues/130.
-
-## Things done
-
-- [x] Tested in my fork.
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+Some naming improvements after we introduced the PR / Push workflows and
+small refactors.
 ---
+ .github/workflows/eval.yml | 13 +++++--------
+ 1 file changed, 5 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/417957
-base-commit: 618b6dbfc21097d3101f3fc23e6597a2621eb04e
+diff --git a/.github/workflows/eval.yml b/.github/workflows/eval.yml
+index f7ce71e4dde1..c17b1304deca 100644
+--- a/.github/workflows/eval.yml
++++ b/.github/workflows/eval.yml
+@@ -92,14 +92,13 @@ jobs:
+             let run_id
+             try {
+               run_id = (await github.rest.actions.listWorkflowRuns({
+-                owner: context.repo.owner,
+-                repo: context.repo.repo,
++                ...context.repo,
+                 workflow_id: 'push.yml',
+                 event: 'push',
+                 head_sha: targetSha
+               })).data.workflow_runs[0].id
+             } catch {
+-              throw new Error(`Could not find an push.yml workflow run for ${targetSha}.`)
++              throw new Error(`Could not find a push.yml workflow run for ${targetSha}.`)
+             }
+ 
+             core.setOutput('targetRunId', run_id)
+@@ -108,8 +107,7 @@ jobs:
+             // Eval takes max 5-6 minutes, normally.
+             for (let i = 0; i < 120; i++) {
+               const result = await github.rest.actions.listWorkflowRunArtifacts({
+-                owner: context.repo.owner,
+-                repo: context.repo.repo,
++                ...context.repo,
+                 run_id,
+                 name: `merged-${system}`
+               })
+@@ -224,10 +222,9 @@ jobs:
+               `${serverUrl}/${repo.owner}/${repo.repo}/actions/runs/${runId}?pr=${payload.pull_request.number}`
+ 
+             await github.rest.repos.createCommitStatus({
+-              owner: repo.owner,
+-              repo: repo.repo,
++              ...repo,
+               sha: payload.pull_request.head.sha,
+-              context: 'Eval / Summary',
++              context: 'Eval Summary',
+               state: 'success',
+               description,
+               target_url

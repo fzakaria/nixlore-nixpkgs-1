@@ -1,21 +1,15 @@
-From: "reedrw" <reedrw@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] shticker-book-unwritten: 1.2.0 -> 1.3.0, shticker-book-unwritten-unwrapped: init at 1.3.0
-Date: Sun, 15 Jun 2025 13:14:34 +0000
-Message-ID: <392239.c2973828841@nixpkgs.nixlore.dev>
-In-Reply-To: <392239@nixpkgs.nixlore.dev>
-References: <392239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.diagrams: 0.24.2 -> 0.24.4
+Date: Wed, 18 Jun 2025 21:04:37 +0000
+Message-ID: <392370.c2985686017@nixpkgs.nixlore.dev>
+In-Reply-To: <392370@nixpkgs.nixlore.dev>
+References: <392370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392239#issuecomment-2973828841
-X-GitHub-Login: reedrw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392370#issuecomment-2985686017
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @reedrw I suggest that you make it clearer that you are adding a new package here. Both in the commits and the pr title.
-> 
-> `shticker-book-unwritten: 1.2.0 -> 1.3.0, shticker-book-unwritten-unwrapped: init at 1.3.0`
-> 
-> You should use `finalAttrs` pattern instead of `rec` see https://nixos.org/manual/nixpkgs/stable/#tauri-hook-example-code-snippet and #119942
-
-Done and done.
+Closed by https://github.com/NixOS/nixpkgs/commit/0b91cf8e46afbaeae55dc91b0d7e51dd5e99dd1b.

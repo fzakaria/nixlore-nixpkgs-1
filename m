@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clean: init at 3.1
-Date: Mon, 16 Jun 2025 08:24:30 +0000
-Message-ID: <393363.merged.1750062270@nixpkgs.nixlore.dev>
-In-Reply-To: <393363@nixpkgs.nixlore.dev>
-References: <393363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cbqn: 0.8.0 -> 0.9.0
+Date: Wed, 18 Jun 2025 21:02:53 +0000
+Message-ID: <393072.c2985681343@nixpkgs.nixlore.dev>
+In-Reply-To: <393072@nixpkgs.nixlore.dev>
+References: <393072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393363
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393072#issuecomment-2985681343
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 559a668d8e5e00af3bccdb081f184ad02fe94cef.
+cbqn is at 0.9.0 on master, please rebase.

@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] warehouse: 2.0.2 -> 2.1.0
-Date: Wed, 18 Jun 2025 00:15:26 +0000
-Message-ID: <417693.patch.cc442d01b09e@nixpkgs.nixlore.dev>
-In-Reply-To: <417693@nixpkgs.nixlore.dev>
-References: <417693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plasma-panel-colorizer: 4.3.0 -> 4.3.1
+Date: Wed, 18 Jun 2025 00:21:39 +0000
+Message-ID: <417685.c2982195596@nixpkgs.nixlore.dev>
+In-Reply-To: <417685@nixpkgs.nixlore.dev>
+References: <417685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417693/commits/cc442d01b09e52074807ff7e61256ad4ff51465c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417685#issuecomment-2982195596
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wa/warehouse/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/wa/warehouse/package.nix b/pkgs/by-name/wa/warehouse/package.nix
-index 7fd50af13e08..b07aff78550a 100644
---- a/pkgs/by-name/wa/warehouse/package.nix
-+++ b/pkgs/by-name/wa/warehouse/package.nix
-@@ -20,13 +20,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "warehouse";
--  version = "2.0.2";
-+  version = "2.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "flattool";
-     repo = "warehouse";
-     tag = finalAttrs.version;
--    hash = "sha256-EcpHFS0EczUDFs0A/7IuNs1082hsuuS0J6wxSq47vaQ=";
-+    hash = "sha256-3xtC6pcZo6MTypeILy+cNMBaPK+PlshIXaeJW6KGyV0=";
-   };
- 
-   nativeBuildInputs = [
+@NixOS/nixpkgs-merge-bot merge

@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "scarlet-storm" <scarlet-storm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-25.05]_radicle-{explorer,http?= =?utf-8?q?d}:_0.18.1_=E2=86=92_0.19.1?=
-Date: Wed, 18 Jun 2025 03:05:18 +0000
-Message-ID: <417491.merged.1750215918@nixpkgs.nixlore.dev>
-In-Reply-To: <417491@nixpkgs.nixlore.dev>
-References: <417491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libvirt: 11.0.0 -> 11.4.0
+Date: Wed, 18 Jun 2025 03:19:24 +0000
+Message-ID: <417265.c2982512402@nixpkgs.nixlore.dev>
+In-Reply-To: <417265@nixpkgs.nixlore.dev>
+References: <417265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417491
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417265#issuecomment-2982512402
+X-GitHub-Login: scarlet-storm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as ef94f13c72fa86957d5fcc5ee48ac49d34063bce.
+I think existing updateScript can be used which also updates the dependent packages.

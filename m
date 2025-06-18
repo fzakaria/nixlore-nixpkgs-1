@@ -1,20 +1,36 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] python313Packages.streaming-form-data: fix build
-Date: Wed, 18 Jun 2025 22:23:29 +0000
-Message-ID: <417975@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python313Packages.streaming-form-data: fix build
+Date: Wed, 18 Jun 2025 22:23:30 +0000
+Message-ID: <417975.patch.7ea68e715e7a@nixpkgs.nixlore.dev>
+In-Reply-To: <417975@nixpkgs.nixlore.dev>
+References: <417975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417975
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417975/commits/7ea68e715e7a76a7502cd4718a52fbafcc6a4398
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport of 18590d1e372a8e4414120da1a0c497e1ed353454 to `release-25.05`. Fixes Hydra build.
-
-- [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-    * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 18590d1e372a8e4414120da1a0c497e1ed353454)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/417975
-base-commit: 4140f835a6aa2269db33b4428a06850e2213011f
+ .../python-modules/streaming-form-data/default.nix          | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/development/python-modules/streaming-form-data/default.nix b/pkgs/development/python-modules/streaming-form-data/default.nix
+index 0d13b9db97cc..12d8b464ab73 100644
+--- a/pkgs/development/python-modules/streaming-form-data/default.nix
++++ b/pkgs/development/python-modules/streaming-form-data/default.nix
+@@ -26,6 +26,12 @@ buildPythonPackage rec {
+   # So, just drop the dependency to not have to deal with it.
+   patches = [ ./drop-smart-open.patch ];
+ 
++  # The repo has a vendored copy of the cython output, which doesn't build on 3.13,
++  # so regenerate it with our cython, which does.
++  preBuild = ''
++    cython streaming_form_data/_parser.pyx
++  '';
++
+   nativeBuildInputs = [ cython ];
+ 
+   nativeCheckInputs = [

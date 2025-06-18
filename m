@@ -1,26 +1,21 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mastodon: set services.postgresql.package in remote-databases test
-Date: Wed, 18 Jun 2025 15:11:00 +0000
-Message-ID: <417821.rc2154874605@nixpkgs.nixlore.dev>
-In-Reply-To: <417821.rc2154701759@nixpkgs.nixlore.dev>
-References: <417821@nixpkgs.nixlore.dev> <417821.rc2154701759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: replace pname with string literal
+Date: Wed, 18 Jun 2025 15:13:44 +0000
+Message-ID: <417886.c2984640633@nixpkgs.nixlore.dev>
+In-Reply-To: <417886@nixpkgs.nixlore.dev>
+References: <417886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417821#discussion_r2154874605
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417886#issuecomment-2984640633
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/web-apps/mastodon/remote-databases.nix b/nixos/tests/web-apps/mastodon/remote-databases.nix
-> @@ -146,6 +151,9 @@ import ../../make-test-python.nix (
->              ];
->            };
->  
-> +          # We need this for the mastodon-init-db.service
-> +          services.postgresql.package = nodes.databases.services.postgresql.package;
-> +
+## `nixpkgs-review` result
 
-Correct, that's ultimately only a problem because we don't have a nice small "postgresql client" package (which I don't propose to introduce here :D).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Of course, the `mastodon-init-db.service` could also check whether the PostgreSQL service is enabled and then re-use that package - and only if it's disabled fallback to `pkgs.postgresql`. In any case, solving this for the test only, will break it for users in the same situation.
+Command: `nixpkgs-review pr 417886`
+
+Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/15736599530

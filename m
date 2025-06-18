@@ -1,40 +1,50 @@
-From: "Krutonium" <Krutonium@users.noreply.github.com>
+From: "nomis" <nomis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [Request] (optional?) patch to disable grabbing file associations in Wine
-Date: Wed, 18 Jun 2025 21:55:53 +0000
-Message-ID: <417972@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] dtee: init at 1.1.3
+Date: Wed, 18 Jun 2025 22:01:47 +0000
+Message-ID: <417973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/417972
-X-GitHub-Login: Krutonium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417973
+X-GitHub-Login: nomis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One of the biggest gripes I see people including myself have with Wine is that it loves grabbing your default file associations and changing them to whatever it wants, for example opening images in Wine Internet Explorer - And frequently *re-doing this* after you fix it. (I have gone as far as setting up xdg manually on my system via nix and it still manages to steal file associations.)
+Packages [dtee](https://dtee.readthedocs.io/) which allows capturing stdout and stderr separately while maintaining the original output order. Intended for use with cron to suppress all output unless there's an error.
 
-It turns out the solution is pretty simple to fix it: 
+This package only works on Linux because no other platform has reliable local datagram sockets.
 
-You remove -a from the `winemenubuilder` arguments.
+## Things done
 
-Thus I would love to ask if you'd be willing to add either as a default, or an easy enable that will be built by Hydra (because lord knows Wine takes forever to compile) the attached patch. I have verified this works on my system against `pkgs.wineWowPackages.stable`. I don't *think* it will automatically effect older wine prefixes, but it should effect all future ones.
-
-```
-diff --git a/loader/wine.inf.in b/loader/wine.inf.in
-index 8e6956b3e9f..261a16dc5b9 100644
---- a/loader/wine.inf.in
-+++ b/loader/wine.inf.in
-@@ -2587,7 +2587,7 @@ StartType=3
- ErrorControl=1
- 
- [Services]
--HKLM,%CurrentVersion%\RunServices,"winemenubuilder",2,"%11%\winemenubuilder.exe -a -r"
-+HKLM,%CurrentVersion%\RunServices,"winemenubuilder",2,"%11%\winemenubuilder.exe -r"
- HKLM,"System\CurrentControlSet\Services\Eventlog\Application",,16
- HKLM,"System\CurrentControlSet\Services\Eventlog\System","Sources",0x10000,""
-```
-
-(Tagging Maintainers according to search.nixos.org)
-@avnik @bendlas @jmc-figueira @kira-bruneau @7c6f434c @reckenrode
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/417972
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/417973
+base-commit: e25925708ed1bac5f67f28c22fc058f616b02650

@@ -1,15 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyosohotwaterapi: 1.1.4 -> 1.1.5
-Date: Wed, 18 Jun 2025 12:05:48 +0000
-Message-ID: <417789.merged.1750248348@nixpkgs.nixlore.dev>
-In-Reply-To: <417789@nixpkgs.nixlore.dev>
-References: <417789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.asdf-wcs-schemas: 0.4.0 -> 0.5.0
+Date: Wed, 18 Jun 2025 12:06:16 +0000
+Message-ID: <417692.r2938939221@nixpkgs.nixlore.dev>
+In-Reply-To: <417692@nixpkgs.nixlore.dev>
+References: <417692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417789
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417692#pullrequestreview-2938939221
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bec922951ad8486969f43e640bcadd732418c2aa.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

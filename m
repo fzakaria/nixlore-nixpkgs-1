@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.google-cloud-language: 2.17.1 -> 2.17.2
-Date: Wed, 18 Jun 2025 20:36:27 +0000
-Message-ID: <417671.merged.1750278987@nixpkgs.nixlore.dev>
-In-Reply-To: <417671@nixpkgs.nixlore.dev>
-References: <417671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elmerfem: replace opencascade-occt_7_6 with opencascade-occt
+Date: Wed, 18 Jun 2025 20:37:32 +0000
+Message-ID: <417762.r2940592258@nixpkgs.nixlore.dev>
+In-Reply-To: <417762@nixpkgs.nixlore.dev>
+References: <417762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417671
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417762#pullrequestreview-2940592258
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d46a0827dee6a9e932553425676caa6ef613347f.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

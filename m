@@ -1,36 +1,35 @@
 From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] python3Packages.gramps-ql: init at 0.4.0
-Date: Wed, 18 Jun 2025 11:18:24 +0000
-Message-ID: <417806.patch.460f7b58afd6@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] python3Packages.object-ql: init at 0.1.3
+Date: Wed, 18 Jun 2025 11:18:25 +0000
+Message-ID: <417806.patch.a416db96821c@nixpkgs.nixlore.dev>
 In-Reply-To: <417806@nixpkgs.nixlore.dev>
 References: <417806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417806/commits/460f7b58afd6132c6a292cfb4fac15ed8e5583d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417806/commits/a416db96821cd0c36a10323f1959ee5019ff9e40
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/gramps-ql/default.nix      | 53 +++++++++++++++++++
+ .../python-modules/object-ql/default.nix      | 51 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 55 insertions(+)
- create mode 100644 pkgs/development/python-modules/gramps-ql/default.nix
+ 2 files changed, 53 insertions(+)
+ create mode 100644 pkgs/development/python-modules/object-ql/default.nix
 
-diff --git a/pkgs/development/python-modules/gramps-ql/default.nix b/pkgs/development/python-modules/gramps-ql/default.nix
+diff --git a/pkgs/development/python-modules/object-ql/default.nix b/pkgs/development/python-modules/object-ql/default.nix
 new file mode 100644
-index 000000000000..15124f408820
+index 000000000000..693ffbc662d0
 --- /dev/null
-+++ b/pkgs/development/python-modules/gramps-ql/default.nix
-@@ -0,0 +1,53 @@
++++ b/pkgs/development/python-modules/object-ql/default.nix
+@@ -0,0 +1,51 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
 +
 +  setuptools,
-+  setuptools-scm,
 +
 +  gramps,
 +  pyparsing,
@@ -39,21 +38,20 @@ index 000000000000..15124f408820
 +  writableTmpDirAsHomeHook,
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "gramps-ql";
-+  version = "0.4.0";
++buildPythonPackage {
++  pname = "object-ql";
++  version = "0.1.3";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "DavidMStraub";
-+    repo = "gramps-ql";
-+    tag = "v${version}";
-+    hash = "sha256-PdPkvZnEoe3xUt3xFmBu7cZEt609mNcADzpTHQ5jDtA=";
++    owner = "dsblank";
++    repo = "object-ql";
++    rev = "81809e980faed7e8a5b5ba661b6b271d18408747"; # releases were not tagged
++    hash = "sha256-N1RucnR/QQvFf+RzSv45T5neU8QR2UN+nftZAy5LUkg=";
 +  };
 +
 +  build-system = [
 +    setuptools
-+    setuptools-scm
 +  ];
 +
 +  dependencies = [
@@ -67,26 +65,26 @@ index 000000000000..15124f408820
 +  ];
 +
 +  pythonImportsCheck = [
-+    "gramps_ql"
++    "object_ql"
 +  ];
 +
 +  meta = {
-+    description = "Library to filter Gramps database objects by a query syntax";
-+    homepage = "https://github.com/DavidMStraub/gramps-ql";
++    description = "Object query language for dictionary-like data";
++    homepage = "https://github.com/dsblank/object-ql";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ tomasajt ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 285582c66298..235e6b9221ab 100644
+index 235e6b9221ab..4500424ff494 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -6193,6 +6193,8 @@ self: super: with self; {
+@@ -10585,6 +10585,8 @@ self: super: with self; {
  
-   gramps = callPackage ../development/python-modules/gramps { };
+   objax = callPackage ../development/python-modules/objax { };
  
-+  gramps-ql = callPackage ../development/python-modules/gramps-ql { };
++  object-ql = callPackage ../development/python-modules/object-ql { };
 +
-   grandalf = callPackage ../development/python-modules/grandalf { };
+   objexplore = callPackage ../development/python-modules/objexplore { };
  
-   granian = callPackage ../development/python-modules/granian { };
+   objgraph = callPackage ../development/python-modules/objgraph {

@@ -1,49 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "brianmay" <brianmay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.asdf-wcs-schemas: 0.4.0 -> 0.5.0
-Date: Wed, 18 Jun 2025 00:10:33 +0000
-Message-ID: <417692.patch.64d4df728e56@nixpkgs.nixlore.dev>
-In-Reply-To: <417692@nixpkgs.nixlore.dev>
-References: <417692@nixpkgs.nixlore.dev>
+Subject: Re: piper-tts: Illegal instruction on RPI4
+Date: Wed, 18 Jun 2025 00:10:44 +0000
+Message-ID: <417684.c2982178144@nixpkgs.nixlore.dev>
+In-Reply-To: <417684@nixpkgs.nixlore.dev>
+References: <417684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417692/commits/64d4df728e566bf5056e95ee03a3a1733097e92c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/417684#issuecomment-2982178144
+X-GitHub-Login: brianmay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/asdf-wcs-schemas/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Sorry, my bad. Nothing appears in dmesg, no audit, nothing.
 
-diff --git a/pkgs/development/python-modules/asdf-wcs-schemas/default.nix b/pkgs/development/python-modules/asdf-wcs-schemas/default.nix
-index 6ee324929305..30e8f9b0b15b 100644
---- a/pkgs/development/python-modules/asdf-wcs-schemas/default.nix
-+++ b/pkgs/development/python-modules/asdf-wcs-schemas/default.nix
-@@ -15,7 +15,7 @@
- 
- buildPythonPackage rec {
-   pname = "asdf-wcs-schemas";
--  version = "0.4.0";
-+  version = "0.5.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.10";
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-     owner = "asdf-format";
-     repo = "asdf-wcs-schemas";
-     tag = version;
--    hash = "sha256-4CxKLMYXdNkNwkfFRX3YKkS4e+Z3wQgmz8ogbC4Z1vI=";
-+    hash = "sha256-S9SAQzy+FQ2idNDydYnexb3QJfd6vG/JKYg5z0tjkNo=";
-   };
- 
-   build-system = [
-@@ -49,7 +49,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "World Coordinate System (WCS) ASDF schemas";
-     homepage = "https://github.com/asdf-format/asdf-wcs-schemas";
--    changelog = "https://github.com/asdf-format/asdf-wcs-schemas/blob/${version}/CHANGES.rst";
-+    changelog = "https://github.com/asdf-format/asdf-wcs-schemas/blob/${src.tag}/CHANGES.rst";
-     license = licenses.bsd3;
-     maintainers = with maintainers; [ fab ];
-   };
+This is the command that works under 24.11 (and it also works under 25.05 too):
+
+```
+[robotica@brian:/root]$ echo "I am robotica"  | /nix/store/00k2csxxf49fmgc7m4irj9rxmfxydn9z-piper-2023.11.14-2/bin/piper --model /nix/store/5d8x738x59dcss9h9agcn706bqzvnl1w-en_GB-alba-medium.onnx --config /nix/store/xcksfpr5d8qaf6vn3rvj0lrnbxhbffq7-en_GB-alba-medium.onnx.json --output_file /tmp/aaa
+```
+
+This is the failing command:
+
+```
+[robotica@brian:/root]$ echo "I am robotica" | /nix/store/xi7ms9dzgvkxrgqi2ik385ygcb8j4lpq-piper-2023.11.14-2/bin/piper --model /nix/store/5d8x738x59dcss9h9agcn706bqzvnl1w-en_GB-alba-medium.onnx --config /nix/store/xcksfpr5d8qaf6vn3rvj0lrnbxhbffq7-en_GB-alba-medium.onnx.json --output_file /tmp/aaa
+Illegal instruction (core dumped)
+```

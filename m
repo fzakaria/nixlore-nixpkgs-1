@@ -1,27 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdqsort: init at unstable-2021-03-14
-Date: Wed, 18 Jun 2025 10:56:07 +0000
-Message-ID: <417794.rc2154303396@nixpkgs.nixlore.dev>
-In-Reply-To: <417794.patch.c4f7b48d2c55@nixpkgs.nixlore.dev>
-References: <417794@nixpkgs.nixlore.dev> <417794.patch.c4f7b48d2c55@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers/team-list: Add OPNA2608 to NGI team
+Date: Wed, 18 Jun 2025 10:56:33 +0000
+Message-ID: <417797.merged.1750244193@nixpkgs.nixlore.dev>
+In-Reply-To: <417797@nixpkgs.nixlore.dev>
+References: <417797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417794#discussion_r2154303396
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417797
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pd/pdqsort/package.nix b/pkgs/by-name/pd/pdqsort/package.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +    owner = "orlp";
-> +    repo = "pdqsort";
-> +    rev = "b1ef26a55cdb60d236a5cb199c4234c704f46726";
-> +    sha256 = "sha256-xn3Jjn/jxJBckpg1Tx3HHVAWYPVTFMiDFiYgB2WX7Sc=";
-> +  };
-> +
-> +  installPhase = ''
-> +    mkdir -p $out/lib/pkgconfig $out/include
-
-why create pkgsconfig, if it's empty
+Merged into master as 032c30ba7d2bc45ed186fe277c4932441e12a869.

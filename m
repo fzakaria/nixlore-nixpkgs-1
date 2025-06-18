@@ -1,26 +1,16 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "JuliusFreudenberger" <JuliusFreudenberger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cosmic: add orca (screen reader) support
-Date: Wed, 18 Jun 2025 19:08:42 +0000
-Message-ID: <417847.rc2155303261@nixpkgs.nixlore.dev>
-In-Reply-To: <417847.patch.4b3f38fb7708@nixpkgs.nixlore.dev>
-References: <417847@nixpkgs.nixlore.dev> <417847.patch.4b3f38fb7708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lstr: init at 0.2.0
+Date: Wed, 18 Jun 2025 19:09:37 +0000
+Message-ID: <417878.c2985411078@nixpkgs.nixlore.dev>
+In-Reply-To: <417878@nixpkgs.nixlore.dev>
+References: <417878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417847#discussion_r2155303261
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417878#issuecomment-2985411078
+X-GitHub-Login: JuliusFreudenberger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/desktop-managers/cosmic.nix b/nixos/modules/services/desktop-managers/cosmic.nix
-> @@ -162,6 +162,7 @@ in
->      services.avahi.enable = lib.mkDefault true;
->      services.gnome.gnome-keyring.enable = lib.mkDefault true;
->      services.gvfs.enable = lib.mkDefault true;
-> +    services.orca.enable = lib.mkDefault true;
-
-Most other DEs that enable it do something like the following, so we probably should too?
-
-```nix
-services.orca.enable = mkDefault (notExcluded pkgs.orca);
-```
+I couldn't see the fact that of was just minutes as I were on mobile.
+But I think communication and the other PR turned out very nicely, so this ended in a very good way,

@@ -1,13 +1,13 @@
-From: "DynamicGoose" <DynamicGoose@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] illuminanced: init at 1.0.2
-Date: Wed, 18 Jun 2025 11:37:28 +0000
-Message-ID: <416655.rc2154376356@nixpkgs.nixlore.dev>
-In-Reply-To: <416655.patch.5e3c0b8ab39f@nixpkgs.nixlore.dev>
-References: <416655@nixpkgs.nixlore.dev> <416655.patch.5e3c0b8ab39f@nixpkgs.nixlore.dev>
+Date: Wed, 18 Jun 2025 11:38:57 +0000
+Message-ID: <416655.rc2154378951@nixpkgs.nixlore.dev>
+In-Reply-To: <416655.rc2154376356@nixpkgs.nixlore.dev>
+References: <416655@nixpkgs.nixlore.dev> <416655.rc2154376356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416655#discussion_r2154376356
-X-GitHub-Login: DynamicGoose
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416655#discussion_r2154378951
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +    substituteInPlace src/main.rs \
 > +      --replace-fail /usr/local/etc/illuminanced.toml $out/usr/local/etc/illuminanced.toml
 
-yes
+```suggestion
+      --replace-fail /usr/local/etc/illuminanced.toml $out/share/illuminanced/illuminanced.toml
+```
+
+Use this

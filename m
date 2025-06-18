@@ -1,19 +1,25 @@
-From: "JerrySM64" <JerrySM64@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxKernel.kernels.linux_lqx: 6.14.11-lqx1 -> 6.15.2-lqx1
-Date: Wed, 18 Jun 2025 22:32:17 +0000
-Message-ID: <417687.r2940907386@nixpkgs.nixlore.dev>
-In-Reply-To: <417687@nixpkgs.nixlore.dev>
-References: <417687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] structurizr-cli: init at 2025.05.28
+Date: Wed, 18 Jun 2025 22:40:12 +0000
+Message-ID: <417630.c2985923026@nixpkgs.nixlore.dev>
+In-Reply-To: <417630@nixpkgs.nixlore.dev>
+References: <417630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417687#pullrequestreview-2940907386
-X-GitHub-Login: JerrySM64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417630#issuecomment-2985923026
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Oh nice. If it the patch can, you could apply that PR
 
-LGTM
+This PR is not from source so not needed yet.
 
-Reviewed-by: JerrySM64 <JerrySM64@users.noreply.github.com>
+> Ah, you were already working on this?
+
+Yes, I have a derivation on my PC. I'll post it tomorrow.
+
+> Would you rather wait for your PR to be merged in and then be able to build from source instead?
+
+I think it's fine to merge this before they include my patch (they might not even accept it). We'd have to wait for it to end up into a release too. Or if you want we could package it from source in one fell swoop right in this PR, but that is ultimately up to you. Nobody said that packaging from source is _required_, just _preferred_. If we do this we'd indeed have to `fetchpatch2` my PR in the meantime as @RossSmyth said.

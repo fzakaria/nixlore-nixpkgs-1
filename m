@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gst_all_1.gst-devtools: update static-files for reproduciblity
-Date: Wed, 18 Jun 2025 07:56:05 +0000
-Message-ID: <415568.rc2153919450@nixpkgs.nixlore.dev>
+Date: Wed, 18 Jun 2025 08:06:46 +0000
+Message-ID: <415568.rc2153941629@nixpkgs.nixlore.dev>
 In-Reply-To: <415568.rc2142494617@nixpkgs.nixlore.dev>
 References: <415568@nixpkgs.nixlore.dev> <415568.rc2142494617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415568#discussion_r2153919450
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415568#discussion_r2153941629
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > -    hash = "sha256-7/M9fcKSuwdKJ4jqiHtigzmP/e+vpJ+30I7+ZlimVkg=";
 > +  src = fetchFromGitLab {
 
-In the absence of a policy to use Git sources, I prefer the upstream recommended distribution method.
+OK, I thought we had that convention/policy, but I guess not then. I've split that change out of this PR.

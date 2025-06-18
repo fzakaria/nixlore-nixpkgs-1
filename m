@@ -1,37 +1,43 @@
 From: "Matt Sturgeon" <matt@sturgeon.me.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] vectorcode: add python passthru
-Date: Wed, 18 Jun 2025 11:46:28 +0000
-Message-ID: <417811.patch.f40c50966574@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] vectorcode: inherit `doCheck` from chromadb
+Date: Wed, 18 Jun 2025 11:46:29 +0000
+Message-ID: <417811.patch.57c2c422b2b6@nixpkgs.nixlore.dev>
 In-Reply-To: <417811@nixpkgs.nixlore.dev>
 References: <417811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417811/commits/f40c50966574298066d4a16b54053affd15bfda1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417811/commits/57c2c422b2b655e1b9baa698a4df5b6e8a31defd
 X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This allows accessing the overridden chromadb in the overridden python
-instance.
+The tests need to import onnxruntime (a transitive of chromadb),
+however it has issues running in the build sandbox on aarch64-linux.
+
+It may work at runtime, so the package is not marked broken, however it
+will break tests, so the check phase is disabled when building on
+aarch64-linux.
+
+Since the issue comes via chromadb, we inherit its `doCheck` attribute.
 ---
  pkgs/by-name/ve/vectorcode/package.nix | 6 ++++++
  1 file changed, 6 insertions(+)
 
 diff --git a/pkgs/by-name/ve/vectorcode/package.nix b/pkgs/by-name/ve/vectorcode/package.nix
-index 6113bfa084ca..ca61d11be394 100644
+index ca61d11be394..7ada551b10b0 100644
 --- a/pkgs/by-name/ve/vectorcode/package.nix
 +++ b/pkgs/by-name/ve/vectorcode/package.nix
-@@ -148,6 +148,12 @@ python.pkgs.buildPythonApplication rec {
-     "test_supported_rerankers_initialization"
-   ];
+@@ -127,6 +127,12 @@ python.pkgs.buildPythonApplication rec {
+       };
+   '';
  
-+  passthru = {
-+    # Expose these overridden inputs for debugging
-+    inherit python;
-+    inherit (python.pkgs) chromadb;
-+  };
++  # Test collection breaks on aarch64-linux, because the transitive onnxruntime
++  # tries to read /sys/devices/system/cpu, which does not exist in the sandbox.
++  #
++  # We inherit the issue from chromadb, so inherit its `doCheck` attribute.
++  inherit (python.pkgs.chromadb) doCheck;
 +
-   meta = {
-     description = "Code repository indexing tool to supercharge your LLM experience";
-     homepage = "https://github.com/Davidyz/VectorCode";
+   pythonImportsCheck = [ "vectorcode" ];
+ 
+   nativeCheckInputs =

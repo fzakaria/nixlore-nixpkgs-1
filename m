@@ -1,15 +1,18 @@
-From: "ern775" <ern775@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nero-umu: init at 1.1.1
-Date: Wed, 18 Jun 2025 18:02:18 +0000
-Message-ID: <417756.c2985236223@nixpkgs.nixlore.dev>
-In-Reply-To: <417756@nixpkgs.nixlore.dev>
-References: <417756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] vectorcode.chromadb: enable check phase
+Date: Wed, 18 Jun 2025 18:03:00 +0000
+Message-ID: <417811.c2985237933@nixpkgs.nixlore.dev>
+In-Reply-To: <417811@nixpkgs.nixlore.dev>
+References: <417811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417756#issuecomment-2985236223
-X-GitHub-Login: ern775
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417811#issuecomment-2985237933
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed add maintainer commits, let me know if this is not the correct format.
+When running nixpkgs-review on Darwin:
+       > FAILED chromadb/test/test_chroma.py::GetAPITest::test_local_db - ValueError: An instance of Chroma already exists for ephemeral with different settings
+
+Please disable that test (preferably on Darwin alone)

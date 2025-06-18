@@ -1,23 +1,26 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python312Packages.fireworks-ai: 0.15.13 -> 0.17.16
-Date: Wed, 18 Jun 2025 23:20:58 +0000
-Message-ID: <416762.rc2155708572@nixpkgs.nixlore.dev>
-In-Reply-To: <416762.rc2147400006@nixpkgs.nixlore.dev>
-References: <416762@nixpkgs.nixlore.dev> <416762.rc2147400006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox-devedition: fix remoting name
+Date: Wed, 18 Jun 2025 23:31:53 +0000
+Message-ID: <416736.rc2155717159@nixpkgs.nixlore.dev>
+In-Reply-To: <416736@nixpkgs.nixlore.dev>
+References: <416736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416762#discussion_r2155708572
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416736#discussion_r2155717159
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/fireworks-ai/default.nix b/pkgs/development/python-modules/fireworks-ai/default.nix
-> @@ -25,29 +36,98 @@
->    tqdm,
->  }:
->  
-> +let
-> +  asyncstdlib-fw = buildPythonPackage rec {
+> diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
+> @@ -339,6 +339,10 @@ buildStdenv.mkDerivation {
+>      + lib.optionalString (lib.versionAtLeast version "134") ''
+>        sed -i "s/icu-i18n/icu-uc &/" js/moz.configure
+>      ''
+> +    # This entry in the branding file will override our environment variable, if we let it.
+> +    + lib.optionalString (branding == "browser/branding/aurora") ''
+> +      sed -i '/^MOZ_APP_REMOTINGNAME=/d' browser/branding/aurora/configure.sh
+> +    ''
+>      + extraPostPatch;
 
-@natsukium please re-review, thanks.
+Why here and not in `extraPostPatch`? This looks very devedition specific right now.

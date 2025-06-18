@@ -1,35 +1,68 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nero-umu: init at 1.1.1
-Date: Wed, 18 Jun 2025 11:42:14 +0000
-Message-ID: <417756.r2938780119@nixpkgs.nixlore.dev>
-In-Reply-To: <417756@nixpkgs.nixlore.dev>
-References: <417756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] gramps-web: init at 25.6.0; python3Packages.gramps-web-api: init at 3.2.0
+Date: Wed, 18 Jun 2025 11:43:40 +0000
+Message-ID: <417806.c2983859129@nixpkgs.nixlore.dev>
+In-Reply-To: <417806@nixpkgs.nixlore.dev>
+References: <417806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417756#pullrequestreview-2938780119
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417806#issuecomment-2983859129
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+(If you don't want to wait for the `gramps-web-api` tests to run, just add `doCheck = false` to the derivation)
 
-Thank you so much for packaging this! Functionality is nearly perfect. I noticed some errors when checking boxes for stuff I don't have installed system-wide (notably `gamemode`): `env: ‘gamemoderun’: No such file or directory`. I know packages like Bottles include this as inputs. `obs-vkcapture` isn't working very reliably in either GE-Proton or UMU prefixes; unsure if this is an upstream issue or Nix packaging.
+To test it, I have created this `shell.nix`
+```
+let
+  pkgs = import ../nixpkgs { };
 
-Here are my suggestions.
+  # change this to whatever path you want your files to be placed
+  BASE = "/home/toma/projects/gramps-env/base";
 
-Please also squash all commits and rebase when you're done so all the package ones are in an 'init' commit and the maintainer commits are two separate ones.
+  shellFunc =
+    {
+      mkShell,
+      python3Packages,
+      wrapGAppsHook3,
+      gexiv2,
+      osm-gps-map,
+      glib-networking,
+      gramps-web,
+    }:
+    mkShell {
+      packages = [
+        python3Packages.gunicorn
+        python3Packages.gramps-web-api
 
-## `nixpkgs-review` result
+        # Somehow, this wrapping should be done on the python package itself and not the binary that calls the python package
+        # so that we don't have to re-specify these
+        wrapGAppsHook3
+        gexiv2
+        osm-gps-map
+        glib-networking
+      ];
+      env = {
+        LANGUAGE = "en";
+        GRAMPSWEB_USER_DB_URI = "sqlite:///${BASE}/users.sqlite";
+        GRAMPSWEB_MEDIA_BASE_DIR = "${BASE}/media";
+        GRAMPSWEB_SEARCH_INDEX_DB_URI = "sqlite:///${BASE}/indexdir/search_index.db";
+        GRAMPSWEB_STATIC_PATH = "${gramps-web}/share/gramps-web/static";
+        GRAMPSWEB_THUMBNAIL_CACHE_CONFIG__CACHE_DIR = "${BASE}/thumbnail_cache";
+        GRAMPSWEB_REPORT_DIR = "${BASE}/reports_cache";
+        GRAMPSWEB_EXPORT_DIR = "${BASE}/export_cache";
+        GRAMPSHOME = "${BASE}";
+        GRAMPS_DATABASE_PATH = "${BASE}/grampsdb";
+        GRAMPS_FLASK_INSTANCE_PATH = "${BASE}/instance"; # ???? maybe not needed
+        GRAMPSWEB_TREE = "Gramps Web"; # Name of the family tree
+        GRAMPSWEB_SECRET_KEY = "QAVoeYDzkQves9iDZ5PkxfdUoVElVMVYPqz-QXha6yE"; # Don't use in production
+        GRAMPSWEB_LOG_LEVEL = "DEBUG";
+      };
+    };
+in
+pkgs.callPackage shellFunc { }
+```
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 417756`
-Commit: `00722c513264358ede71964e52a9648624150d0d`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- nero-umu
+Then, all you have to do is run `gunicorn gramps_webapi.wsgi:app` to start the webapp

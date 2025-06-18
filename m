@@ -1,45 +1,49 @@
-From: "Grimmauld" <Grimmauld@grimmauld.de>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] fuse3: Disable failing example builds on musl
-Date: Wed, 18 Jun 2025 15:50:52 +0000
-Message-ID: <417899.patch.eeee1ff9877e@nixpkgs.nixlore.dev>
-In-Reply-To: <417899@nixpkgs.nixlore.dev>
-References: <417899@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] build-support/rust: support multiple git dependencies with the same version
+Date: Wed, 18 Jun 2025 15:57:46 +0000
+Message-ID: <417900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417899/commits/eeee1ff9877e5c91c0d17f83a8acfc9716ee5036
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417900
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/fuse/common.nix | 16 +++++++++++-----
- 1 file changed, 11 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/fuse/common.nix b/pkgs/os-specific/linux/fuse/common.nix
-index 5a98a21e46c8..7b8bb3b4d631 100644
---- a/pkgs/os-specific/linux/fuse/common.nix
-+++ b/pkgs/os-specific/linux/fuse/common.nix
-@@ -76,11 +76,17 @@ stdenv.mkDerivation rec {
-     "man"
-   ] ++ lib.optional isFuse3 "udev";
- 
--  mesonFlags = lib.optionals isFuse3 [
--    "-Dudevrulesdir=/udev/rules.d"
--    "-Duseroot=false"
--    "-Dinitscriptdir="
--  ];
-+  mesonFlags = lib.optionals isFuse3 (
-+    [
-+      "-Dudevrulesdir=/udev/rules.d"
-+      "-Duseroot=false"
-+      "-Dinitscriptdir="
-+    ]
-+    # examples fail to build on musl
-+    # error: ‘RENAME_NOREPLACE’ was not declared in this scope
-+    # lib.optionals instead of lib.mesonBool to avoid rebuilds
-+    ++ lib.optionals (stdenv.hostPlatform.isMusl) [ "-Dexamples=false" ]
-+  );
- 
-   # Ensure that FUSE calls the setuid wrapper, not
-   # $out/bin/fusermount. It falls back to calling fusermount in
+Add the SHA hash to vendored git dependencies to make sure there are no clashes, since the dependencies might have the same version but point to different git commits.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/417900
+base-commit: 82ff9c75332113f6791b8f729821b159d09e2cfe

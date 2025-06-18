@@ -1,36 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qtcreator: 16.0.2 -> 17.0.0
-Date: Wed, 18 Jun 2025 13:27:31 +0000
-Message-ID: <417845.patch.f5b6e17548e7@nixpkgs.nixlore.dev>
-In-Reply-To: <417845@nixpkgs.nixlore.dev>
-References: <417845@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] pay-respects: fix error `--set: command not found` on AI integration
+Date: Wed, 18 Jun 2025 13:31:22 +0000
+Message-ID: <417846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417845/commits/f5b6e17548e7a55817d7e9df81c542da9da578fb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417846
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/qtcreator/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #414691.
 
-diff --git a/pkgs/development/tools/qtcreator/default.nix b/pkgs/development/tools/qtcreator/default.nix
-index 9e5eb09afb9c..3d0589530d79 100644
---- a/pkgs/development/tools/qtcreator/default.nix
-+++ b/pkgs/development/tools/qtcreator/default.nix
-@@ -32,11 +32,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "qtcreator";
--  version = "16.0.2";
-+  version = "17.0.0";
- 
-   src = fetchurl {
-     url = "mirror://qt/official_releases/${pname}/${lib.versions.majorMinor version}/${version}/qt-creator-opensource-src-${version}.tar.xz";
--    hash = "sha256-UWyxZK4XzL8SqUkfqNU+cb22P9jExjn6RkLV1Es32YI=";
-+    hash = "sha256-YW3+pDphYrwajM9EDh32p0uXf8sCjXa3x3mh+43jnow=";
-   };
- 
-   nativeBuildInputs = [
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/417846
+base-commit: 2d4f745144d566c67504b61fbd92495e99940443

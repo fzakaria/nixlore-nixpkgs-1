@@ -1,15 +1,17 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mlton 20210117 -> 20241230
-Date: Wed, 18 Jun 2025 03:20:25 +0000
-Message-ID: <414990.c2982514135@nixpkgs.nixlore.dev>
-In-Reply-To: <414990@nixpkgs.nixlore.dev>
-References: <414990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: remove Perl-based switch-to-configuration
+Date: Wed, 18 Jun 2025 03:30:06 +0000
+Message-ID: <414882.c2982539961@nixpkgs.nixlore.dev>
+In-Reply-To: <414882@nixpkgs.nixlore.dev>
+References: <414882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414990#issuecomment-2982514135
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414882#issuecomment-2982539961
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build mlton
+> LGTM in principle, some comments about the messaging.
+
+@emilazy  anything else that looks off?

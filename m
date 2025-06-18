@@ -1,15 +1,26 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "MikeHorn-git" <MikeHorn-git@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next 2025-05-30
-Date: Wed, 18 Jun 2025 08:46:50 +0000
-Message-ID: <412425.merged.1750236410@nixpkgs.nixlore.dev>
-In-Reply-To: <412425@nixpkgs.nixlore.dev>
-References: <412425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] timeliner: init at 0-unstable-2024-08-05
+Date: Wed, 18 Jun 2025 10:41:21 +0000
+Message-ID: <412417.c2983675707@nixpkgs.nixlore.dev>
+In-Reply-To: <412417@nixpkgs.nixlore.dev>
+References: <412417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412425
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412417#issuecomment-2983675707
+X-GitHub-Login: MikeHorn-git
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a03f275babf1205b99825636c470a87f763f0f3f.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 412417`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- timeliner

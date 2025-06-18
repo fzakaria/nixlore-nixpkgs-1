@@ -1,31 +1,23 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nero-umu: init at 1.1.1
-Date: Wed, 18 Jun 2025 11:27:34 +0000
-Message-ID: <417756.rc2154359077@nixpkgs.nixlore.dev>
-In-Reply-To: <417756.patch.07bf7cc418af@nixpkgs.nixlore.dev>
-References: <417756@nixpkgs.nixlore.dev> <417756.patch.07bf7cc418af@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kbd: split man & scripts outputs
+Date: Wed, 18 Jun 2025 11:31:32 +0000
+Message-ID: <417804.rc2154366233@nixpkgs.nixlore.dev>
+In-Reply-To: <417804.rc2154333090@nixpkgs.nixlore.dev>
+References: <417804@nixpkgs.nixlore.dev> <417804.rc2154333090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417756#discussion_r2154359077
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417804#discussion_r2154366233
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ne/nero-umu/package.nix b/pkgs/by-name/ne/nero-umu/package.nix
-> @@ -0,0 +1,96 @@
-> [...]
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +    install -Dm755 "nero-umu" "$out/bin/nero-umu"
-> +    for size in 32 48 64 128; do
-> +      install -Dm644 "${src}/img/ico/ico_"$size".png" "$out/share/icons/hicolor/"$size"x"$size"/apps/xyz.TOS.Nero.png"
-> +    done
-> +    install -Dm644 "${src}/xyz.TOS.Nero.desktop" "$out/share/applications/xyz.TOS.Nero.desktop"
+> diff --git a/doc/release-notes/rl-2511.section.md b/doc/release-notes/rl-2511.section.md
+> @@ -19,7 +19,7 @@
+>  - `gentium` package now provides `Gentium-*.ttf` files, and not `GentiumPlus-*.ttf` files like before. The font identifiers `Gentium Plus*` are available in the `gentium-plus` package, and if you want to use the more recently updated package `gentium` [by sil](https://software.sil.org/gentium/), you should update your configuration files to use the `Gentium` font identifier.
+>  - `space-orbit` package has been removed due to lack of upstream maintenance. Debian upstream stopped tracking it in 2011.
+>  - `command-not-found` package is now disabled by default; it works only for nix-channels based systems, and requires setup for it to work.
+> -
+> +- `kbd` package's `outputs` now include a `bin` and `man` outputs. In particular, the `unicode_start` and `unicode_stop` Bash scripts are now not installed by default, making pulling `bash` optional.
 
-```suggestion
-      install -Dm644 "${finalAttrs.src}/img/ico/ico_"$size".png" "$out/share/icons/hicolor/"$size"x"$size"/apps/xyz.TOS.Nero.png"
-    done
-    install -Dm644 "${finalAttrs.src}/xyz.TOS.Nero.desktop" "$out/share/applications/xyz.TOS.Nero.desktop"
-```
+Yes much better :) thank you !

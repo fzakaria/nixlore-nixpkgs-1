@@ -1,42 +1,23 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.yte: 1.8.0 -> 1.8.1
-Date: Wed, 18 Jun 2025 12:13:08 +0000
-Message-ID: <416632.c2983954430@nixpkgs.nixlore.dev>
-In-Reply-To: <416632@nixpkgs.nixlore.dev>
-References: <416632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] joplin-desktop: build from source
+Date: Wed, 18 Jun 2025 13:46:26 +0000
+Message-ID: <417048.rc2154658399@nixpkgs.nixlore.dev>
+In-Reply-To: <417048.rc2154297225@nixpkgs.nixlore.dev>
+References: <417048@nixpkgs.nixlore.dev> <417048.rc2154297225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416632#issuecomment-2983954430
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417048#discussion_r2154658399
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/doc/release-notes/rl-2511.section.md b/doc/release-notes/rl-2511.section.md
+> @@ -27,6 +27,8 @@
+>  
+>  - Added `rewriteURL` attribute to the nixpkgs `config`, to allow for rewriting the URLs downloaded by `fetchurl`.
+>  
+> +- `joplin-desktop` has been migrated to a from source build. No state migration is necessary. On Darwin, the binary package is still being used for now, until some problems with sandbox-enabled builds are ironed out.
+> +
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 416632`
-Commit: `69ccaf97cc37b88bbe2d8b0f33da3acc36612a95`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 16 packages built:
-
-- python312Packages.snakemake
-- python312Packages.snakemake-storage-plugin-s3
-- python312Packages.snakemake-storage-plugin-s3.dist
-- python312Packages.snakemake-storage-plugin-xrootd
-- python312Packages.snakemake-storage-plugin-xrootd.dist
-- python312Packages.snakemake.dist
-- python312Packages.yte
-- python312Packages.yte.dist
-- snakemake (python313Packages.snakemake)
-- python313Packages.snakemake-storage-plugin-s3
-- python313Packages.snakemake-storage-plugin-s3.dist
-- python313Packages.snakemake-storage-plugin-xrootd
-- python313Packages.snakemake-storage-plugin-xrootd.dist
-- snakemake.dist (python313Packages.snakemake.dist)
-- python313Packages.yte
-- python313Packages.yte.dist
+Same thought. If there is no action for users then we can omit it.

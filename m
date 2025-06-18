@@ -1,56 +1,51 @@
-From: "OPNA2608" <opna2608@protonmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] imake: Fix missing preInstall code
-Date: Wed, 18 Jun 2025 12:08:35 +0000
-Message-ID: <417819.patch.7484b304b534@nixpkgs.nixlore.dev>
-In-Reply-To: <417819@nixpkgs.nixlore.dev>
-References: <417819@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.autograd: 1.7.0 -> 1.8.0
+Date: Wed, 18 Jun 2025 12:08:48 +0000
+Message-ID: <417820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417819/commits/7484b304b534abe3adf3580a18051f0427cb210a
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417820
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The builder.sh would previously source a specified x11BuildHook. Now that imake was pulled out from the big xorg code, there's nothing to actually handle a set x11BuildHook.
+## Things done
 
-In imake's case, this hook added code to preInstall to symlink some config and template files from xorg-cf-files. This was causing x11_ssh_askpass to FTBFS.
+Diff: https://github.com/HIPS/autograd/compare/v1.7.0...v1.8.0
+Changelog: https://github.com/HIPS/autograd/releases/tag/v1.8.0
 
-Drop the separate file & x11BuildHook attribute, and put its code into the package file proper.
+cc @jluttine
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
 ---
- pkgs/by-name/im/imake/package.nix       | 6 +++++-
- pkgs/by-name/im/imake/x11-build-hook.sh | 6 ------
- 2 files changed, 5 insertions(+), 7 deletions(-)
- delete mode 100644 pkgs/by-name/im/imake/x11-build-hook.sh
 
-diff --git a/pkgs/by-name/im/imake/package.nix b/pkgs/by-name/im/imake/package.nix
-index a04cbadc8527..7cb1ec18db4c 100644
---- a/pkgs/by-name/im/imake/package.nix
-+++ b/pkgs/by-name/im/imake/package.nix
-@@ -55,9 +55,13 @@ stdenv.mkDerivation (finalAttrs: {
-     }\"'";
-   };
- 
-+  preInstall = ''
-+    mkdir -p $out/lib/X11/config
-+    ln -s ${xorg-cf-files}/lib/X11/config/* $out/lib/X11/config
-+  '';
-+
-   inherit tradcpp xorg-cf-files;
-   setupHook = ./setup-hook.sh;
--  x11BuildHook = ./x11-build-hook.sh;
- 
-   passthru = {
-     updateScript = writeScript "update-${finalAttrs.pname}" ''
-diff --git a/pkgs/by-name/im/imake/x11-build-hook.sh b/pkgs/by-name/im/imake/x11-build-hook.sh
-deleted file mode 100644
-index 4ab5e2ae160b..000000000000
---- a/pkgs/by-name/im/imake/x11-build-hook.sh
-+++ /dev/null
-@@ -1,6 +0,0 @@
--preInstall() {
--    mkdir -p $out/lib/X11/config
--    ln -s $xorgcffiles/lib/X11/config/* $out/lib/X11/config
--    #touch $out/lib/X11/config/host.def # !!! hack
--    #touch $out/lib/X11/config/date.def # !!! hack
--}
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/417820
+base-commit: 04cc94c8f2efa2c071a5563e7b15853e869223a1

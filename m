@@ -1,27 +1,16 @@
-From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
+From: "limwa" <limwa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/pangolin: init
-Date: Tue, 17 Jun 2025 21:04:45 +0000
-Message-ID: <416148.rc2153168182@nixpkgs.nixlore.dev>
-In-Reply-To: <416148.rc2153140957@nixpkgs.nixlore.dev>
-References: <416148@nixpkgs.nixlore.dev> <416148.rc2153140957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] deno: 2.3.5 -> 2.3.6, fix tests
+Date: Wed, 18 Jun 2025 01:29:46 +0000
+Message-ID: <416177.c2982312649@nixpkgs.nixlore.dev>
+In-Reply-To: <416177@nixpkgs.nixlore.dev>
+References: <416177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416148#discussion_r2153168182
-X-GitHub-Login: jackrosenberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416177#issuecomment-2982312649
+X-GitHub-Login: limwa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/pangolin.nix b/nixos/modules/services/networking/pangolin.nix
-> @@ -0,0 +1,558 @@
-> [...]
-> +          The domain where the application will be hosted. This is used for many things, including generating links. You can run Pangolin on a subdomain or root domain. Do not prefix with http or https.
-> +        '';
-> +        example = "pangolin.example.com";
-> +      };
-> +
-> +      letsEncryptEmail = lib.mkOption {
-> +        type = lib.types.str;
-> +        default = "";
-
-good catch
+The upstream PR (https://github.com/denoland/deno/pull/29794) was merged.
+The equivalent patch is available at https://github.com/denoland/deno/pull/29794.patch.

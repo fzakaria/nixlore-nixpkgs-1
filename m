@@ -1,43 +1,17 @@
-From: "Sepero" <Sepero@users.noreply.github.com>
+From: "allumik" <allumik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/jellyfin: unable to transcode videos with Nvidia
-Date: Wed, 18 Jun 2025 06:35:52 +0000
-Message-ID: <417038.c2982872727@nixpkgs.nixlore.dev>
-In-Reply-To: <417038@nixpkgs.nixlore.dev>
-References: <417038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert --set to --prefix to enable custom R and Python locations
+Date: Wed, 18 Jun 2025 07:44:44 +0000
+Message-ID: <416671.c2983062889@nixpkgs.nixlore.dev>
+In-Reply-To: <416671@nixpkgs.nixlore.dev>
+References: <416671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/417038#issuecomment-2982872727
-X-GitHub-Login: Sepero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416671#issuecomment-2983062889
+X-GitHub-Login: allumik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What other options do you enable related to graphics?
+@TomaSajt Thanks for the fix. Your proposed `--set-default` works. Looking at the wrapper I now realise also that `--prefix` wouldn't be the best option here. I just reverted it to `--prefix` as it was the latest working version. I think this could be closed now with #417498 
 
-My nvidia.nix module
-```
-{ config, pkgs, ... }:
-
-{
-  services.xserver.videoDrivers = [ "nvidia" ]; # x11 and Wayland
-  hardware = {
-    graphics.enable = true;
-    nvidia = {
-      # Last checked driver on nvidia site v550.
-      package = config.boot.kernelPackages.nvidiaPackages.stable;
-      modesetting.enable = true; # fix issues in Wayland?
-      powerManagement.enable = false;
-      powerManagement.finegrained = false;
-      nvidiaSettings = true;
-      open = false;
-    };
-  };
-
-  environment.systemPackages = with pkgs; [
-  ];
-}
-```
-
-> Is this a desktop or headless installation?
-
-I run Cinnamon (x11) Desktop on this machine.
+@b-rodrigues I will take a look, thanks for the recommendation!

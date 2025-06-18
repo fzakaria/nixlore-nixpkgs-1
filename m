@@ -1,62 +1,26 @@
-From: "Sizhe Zhao" <prc.zhao@outlook.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gqlgenc: use patch from upstream
-Date: Wed, 18 Jun 2025 09:14:21 +0000
-Message-ID: <417786.patch.e6e69118f71d@nixpkgs.nixlore.dev>
-In-Reply-To: <417786@nixpkgs.nixlore.dev>
-References: <417786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nero-umu: init at 1.1.1
+Date: Wed, 18 Jun 2025 09:15:22 +0000
+Message-ID: <417756.rc2154096518@nixpkgs.nixlore.dev>
+In-Reply-To: <417756@nixpkgs.nixlore.dev>
+References: <417756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417786/commits/e6e69118f71dadec088bac26daf9062a16aa05a0
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417756#discussion_r2154096518
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gq/gqlgenc/fix-version.patch | 11 -----------
- pkgs/by-name/gq/gqlgenc/package.nix       |  7 ++++++-
- 2 files changed, 6 insertions(+), 12 deletions(-)
- delete mode 100644 pkgs/by-name/gq/gqlgenc/fix-version.patch
+> diff --git a/pkgs/by-name/ne/nero-umu/nero-binary.patch b/pkgs/by-name/ne/nero-umu/nero-binary.patch
+> @@ -0,0 +1,47 @@
+> +--- a/src/nerofs.cpp
+> ++++ b/src/nerofs.cpp
+> +@@ -175,7 +175,7 @@
+> + {
+> +     // TODO: this is for flexibility in sandboxed environments(?)
+> +     // idk what the "good" path should be for Flatpak, so...
+> +-    if(QDir("/usr/bin").exists("icoextract")) {
+> ++    if(QFile::exists("/usr/bin/icoextract")) {
 
-diff --git a/pkgs/by-name/gq/gqlgenc/fix-version.patch b/pkgs/by-name/gq/gqlgenc/fix-version.patch
-deleted file mode 100644
-index 083660c9b2f7..000000000000
---- a/pkgs/by-name/gq/gqlgenc/fix-version.patch
-+++ /dev/null
-@@ -1,11 +0,0 @@
----- a/main.go
--+++ b/main.go
--@@ -9,7 +9,7 @@
-- 	"github.com/urfave/cli/v2"
-- )
-- 
---const version = "0.31.0"
--+var version string
-- 
-- var versionCmd = &cli.Command{
-- 	Name:  "version",
-diff --git a/pkgs/by-name/gq/gqlgenc/package.nix b/pkgs/by-name/gq/gqlgenc/package.nix
-index fdf28ea3d6db..e7fbbffdf53c 100644
---- a/pkgs/by-name/gq/gqlgenc/package.nix
-+++ b/pkgs/by-name/gq/gqlgenc/package.nix
-@@ -1,6 +1,7 @@
- {
-   buildGoModule,
-   fetchFromGitHub,
-+  fetchpatch2,
-   lib,
-   versionCheckHook,
- }:
-@@ -17,7 +18,11 @@ buildGoModule (finalAttrs: {
-   };
- 
-   patches = [
--    ./fix-version.patch
-+    (fetchpatch2 {
-+      name = "fix-version.patch";
-+      url = "https://github.com/Yamashou/gqlgenc/commit/aad0599a70780696a9530a7adffebfff53538695.patch?full_index=1";
-+      hash = "sha256-moidhkkO/5It8kH1VlwbV+YLlMOTXKH3RyLKGCA2chw=";
-+    })
-   ];
- 
-   excludedPackages = [ "example" ];
+What is this trying to achieve?

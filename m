@@ -1,26 +1,21 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "DieracDelta" <DieracDelta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] pytestCheckHook: prioritise installed modules over source ones in the build directory
-Date: Wed, 18 Jun 2025 16:26:12 +0000
-Message-ID: <417836.c2984919842@nixpkgs.nixlore.dev>
-In-Reply-To: <417836@nixpkgs.nixlore.dev>
-References: <417836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lstr: add DieracDelta as maintainer; slim derivation
+Date: Wed, 18 Jun 2025 16:27:48 +0000
+Message-ID: <417874.c2984924559@nixpkgs.nixlore.dev>
+In-Reply-To: <417874@nixpkgs.nixlore.dev>
+References: <417874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417836#issuecomment-2984919842
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417874#issuecomment-2984924559
+X-GitHub-Login: DieracDelta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Tested on the `master` branch by overriding the `dtw-python` minus the `cd $out` workaround to use the changed `pytestCheckHook` on x86_64-linux NixOS.
-> 
-> Could you please also perform a few tests of packages that don't use `cd $out`? Just to make sure we are not breaking these...
+@philiptaron No worries, it's a useful learning experience for me to see how others would package it! Yes, I'd like to be added as a maintainer as well.
 
-`pytest.tests` contains one of them. I'll test some others.
+Couple of questions about #417874  :
 
-@ofborg build python3Packages.pip
-@pfborg build python3Packages.build
-@ofborg build python3Packages.hatchling
-@ofborg build python3Packages.uv
-@ofborg build python3Packages.six
-@ofborg build python3Packages.numpy
+- Git only seems to be needed for tests (e.g. I think we can remove `libgit2` from `buildINputs`)
+- I didn't seem to need `zlib` either when building. Is this needed? 
+- Is there a standard way to decide when to use `fetchCrate` or `fetchFromGithub`  ?

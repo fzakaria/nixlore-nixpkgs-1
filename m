@@ -1,16 +1,15 @@
-From: "limwa" <limwa@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] deno: 2.3.5 -> 2.3.6, fix tests
-Date: Wed, 18 Jun 2025 01:29:46 +0000
-Message-ID: <416177.c2982312649@nixpkgs.nixlore.dev>
-In-Reply-To: <416177@nixpkgs.nixlore.dev>
-References: <416177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.vllm: 0.9.0.1 -> 0.9.1
+Date: Wed, 18 Jun 2025 01:35:14 +0000
+Message-ID: <416385.merged.1750210514@nixpkgs.nixlore.dev>
+In-Reply-To: <416385@nixpkgs.nixlore.dev>
+References: <416385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416177#issuecomment-2982312649
-X-GitHub-Login: limwa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416385
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The upstream PR (https://github.com/denoland/deno/pull/29794) was merged.
-The equivalent patch is available at https://github.com/denoland/deno/pull/29794.patch.
+Merged into master as a4421c33fbdb8bf9727d9fcacb838e5b2f8e8a43.

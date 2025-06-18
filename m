@@ -1,26 +1,27 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] nixos: Add meta.tests
-Date: Wed, 18 Jun 2025 13:48:23 +0000
-Message-ID: <413892.rc2154663167@nixpkgs.nixlore.dev>
-In-Reply-To: <413892.rc2126565360@nixpkgs.nixlore.dev>
-References: <413892@nixpkgs.nixlore.dev> <413892.rc2126565360@nixpkgs.nixlore.dev>
+Date: Wed, 18 Jun 2025 13:54:31 +0000
+Message-ID: <413892.rc2154677838@nixpkgs.nixlore.dev>
+In-Reply-To: <413892.rc2133075695@nixpkgs.nixlore.dev>
+References: <413892@nixpkgs.nixlore.dev> <413892.rc2133075695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413892#discussion_r2154663167
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413892#discussion_r2154677838
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/nixos-tests-for-files.nix b/maintainers/nixos-tests-for-files.nix
-> @@ -0,0 +1,25 @@
-> +/**
-> +  Returns a list of tests for a given list of NixOS module files (and/or other files which will be ignored).
-> +
-> +  A more detailed structure than a list is available in the `meta.tests` option value.
-> +
-> +  Example:
-> +    nix-build maintainers/nixos-tests-for-files.nix --arg files '[ nixos/modules/services/databases/postgresql.nix ]'
+> diff --git a/nixos/modules/misc/meta.nix b/nixos/modules/misc/meta.nix
+> @@ -39,6 +39,64 @@ let
+> [...]
+> +          # evaluation, you can likely resume from a given point in the nested
+> +          # attrset without encountering already evaluated tests again. (or
+> +          # split work across multiple processes)
+> +          /**
+> +            An attrset structure of <testName>.<fileName> = derivation;
+> +          */
+> +          transposed = lib.zipAttrsWith (_k: lib.mergeAttrsList) (
+> +            lib.mapAttrsToList (fileName: values: lib.mapAttrs (k: v: { "${fileName}" = v; }) values) relevant
 
-If anything, I think this shows that we've done a good job at eradicating that syntax, even without a big push.
-- Opened https://github.com/NixOS/nix/issues/13374
+Both are ok. I only have a preference in code that's performance critical, where eta-reduced performs better, producing fewer calls. Shorter error traces can also be nice.

@@ -1,43 +1,66 @@
 From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] bash-language-server: remove unnecessary and non-deterministic files
-Date: Thu, 19 Jun 2025 10:38:48 +0000
-Message-ID: <418130.patch.c38f7a2581fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] bash-language-server: refactor
+Date: Thu, 19 Jun 2025 10:38:49 +0000
+Message-ID: <418130.patch.32d89fb6188c@nixpkgs.nixlore.dev>
 In-Reply-To: <418130@nixpkgs.nixlore.dev>
 References: <418130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418130/commits/c38f7a2581fa15b88b5b1be139721c8735a88506
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418130/commits/32d89fb6188c3bebf749a12a4fddcbd866179882
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ba/bash-language-server/package.nix | 14 ++++++++++++--
- 1 file changed, 12 insertions(+), 2 deletions(-)
+ pkgs/by-name/ba/bash-language-server/package.nix | 16 +++++++++-------
+ 1 file changed, 9 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/by-name/ba/bash-language-server/package.nix b/pkgs/by-name/ba/bash-language-server/package.nix
-index 8f5ff7f2bafc..5de20c97e641 100644
+index 5de20c97e641..ee5312d2a2b8 100644
 --- a/pkgs/by-name/ba/bash-language-server/package.nix
 +++ b/pkgs/by-name/ba/bash-language-server/package.nix
-@@ -45,8 +45,18 @@ stdenv.mkDerivation (finalAttrs: {
-     runHook postBuild
-   '';
+@@ -1,6 +1,6 @@
+ {
+   lib,
+-  stdenv,
++  stdenvNoCC,
+   fetchFromGitHub,
+   pnpm_10,
+   nodejs,
+@@ -9,14 +9,14 @@
+   versionCheckHook,
+ }:
  
--  # will be fixed in a later commit
--  dontCheckForBrokenSymlinks = true;
-+  preInstall = ''
-+    # remove unnecessary files
-+    rm node_modules/.modules.yaml
-+    pnpm --ignore-scripts --prod prune
-+    rm -r node_modules/.pnpm/@mixmark-io*/node_modules/@mixmark-io/domino/{test,.yarn}
-+    find -type f \( -name "*.ts" -o -name "*.map" \) -exec rm -rf {} +
-+    # https://github.com/pnpm/pnpm/issues/3645
-+    find node_modules server/node_modules -xtype l -delete
-+
-+    # remove non-deterministic files
-+    rm node_modules/{.modules.yaml,.pnpm-workspace-state.json}
-+  '';
+-stdenv.mkDerivation (finalAttrs: {
++stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "bash-language-server";
+   version = "5.6.0";
  
-   installPhase = ''
-     runHook preInstall
+   src = fetchFromGitHub {
+     owner = "bash-lsp";
+     repo = "bash-language-server";
+-    rev = "server-${finalAttrs.version}";
++    tag = "server-${finalAttrs.version}";
+     hash = "sha256-Pe32lQSlyWcyUbqwhfoulwNwhrnWdRcKFIl3Jj0Skac=";
+   };
+ 
+@@ -75,12 +75,14 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   doInstallCheck = true;
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Language server for Bash";
+     homepage = "https://github.com/bash-lsp/bash-language-server";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ doronbehar ];
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [
++      doronbehar
++    ];
+     mainProgram = "bash-language-server";
+-    platforms = platforms.all;
++    platforms = lib.platforms.all;
+   };
+ })

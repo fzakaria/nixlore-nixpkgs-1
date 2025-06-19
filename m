@@ -1,15 +1,15 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xmake: 2.9.9 -> 3.0.0
-Date: Thu, 19 Jun 2025 10:37:51 +0000
-Message-ID: <418125.r2942466662@nixpkgs.nixlore.dev>
-In-Reply-To: <418125@nixpkgs.nixlore.dev>
-References: <418125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] google-chrome: 137.0.7151.103 -> 137.0.7151.119
+Date: Thu, 19 Jun 2025 10:38:27 +0000
+Message-ID: <418121.merged.1750329507@nixpkgs.nixlore.dev>
+In-Reply-To: <418121@nixpkgs.nixlore.dev>
+References: <418121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418125#pullrequestreview-2942466662
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418121
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into release-24.11 as 63b42720fe69dcf09033dbac539986b92232faa8.

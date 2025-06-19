@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] telepresence2: 2.22.6 -> 2.23.0
-Date: Thu, 19 Jun 2025 07:26:03 +0000
-Message-ID: <418034.c2987034659@nixpkgs.nixlore.dev>
-In-Reply-To: <418034@nixpkgs.nixlore.dev>
-References: <418034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quicksynergy: drop
+Date: Thu, 19 Jun 2025 07:27:58 +0000
+Message-ID: <418001.c2987039251@nixpkgs.nixlore.dev>
+In-Reply-To: <418001@nixpkgs.nixlore.dev>
+References: <418001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418034#issuecomment-2987034659
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418001#issuecomment-2987039251
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Also looks like it's been obsolete for a long time: https://bugs.launchpad.net/ubuntu/+source/quicksynergy/+bug/1189231

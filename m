@@ -1,18 +1,30 @@
 From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] Solved an issue with the update.sh command
-Date: Thu, 19 Jun 2025 09:54:45 +0000
-Message-ID: <418053.r2942346202@nixpkgs.nixlore.dev>
-In-Reply-To: <418053@nixpkgs.nixlore.dev>
-References: <418053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] foxglove-studio: init at 2.37.0
+Date: Thu, 19 Jun 2025 10:02:50 +0000
+Message-ID: <417985.rc2156630269@nixpkgs.nixlore.dev>
+In-Reply-To: <417985.patch.6f6eb93373d1@nixpkgs.nixlore.dev>
+References: <417985@nixpkgs.nixlore.dev> <417985.patch.6f6eb93373d1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418053#pullrequestreview-2942346202
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417985#discussion_r2156630269
 X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/fo/foxglove-studio/package.nix b/pkgs/by-name/fo/foxglove-studio/package.nix
+> @@ -0,0 +1,130 @@
+> [...]
+> +  mesa,
+> +  nspr,
+> +  nss,
+> +  pango,
+> +  udev,
+> +  x11basic,
+> +}:
+> +stdenv.mkDerivation rec {
 
-1. Rename all commits (and the PR title) according to conventions in `CONTRIBUTING.md` and `pkgs/README.md` (have you read them?)
-2. Regroup your edits by what was changed: updates separately, script edits separately
+```suggestion
+stdenv.mkDerivation (finalAttrs: {
+```
+Prefer such lambdas to rec attrs whenever possible

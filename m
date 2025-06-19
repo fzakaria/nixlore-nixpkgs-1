@@ -1,31 +1,84 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/karakeep: linkify link
-Date: Thu, 19 Jun 2025 12:34:32 +0000
-Message-ID: <418146.patch.828e7a12a032@nixpkgs.nixlore.dev>
-In-Reply-To: <418146@nixpkgs.nixlore.dev>
-References: <418146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ray: 2.47.0 -> 2.47.1
+Date: Thu, 19 Jun 2025 12:36:41 +0000
+Message-ID: <418123.c2987953561@nixpkgs.nixlore.dev>
+In-Reply-To: <418123@nixpkgs.nixlore.dev>
+References: <418123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418146/commits/828e7a12a0324ba2ee9dff61c775e403714f16d6
-X-GitHub-Login: tetov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418123#issuecomment-2987953561
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/web-apps/karakeep.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/nixos/modules/services/web-apps/karakeep.nix b/nixos/modules/services/web-apps/karakeep.nix
-index 2f288f02a534..795df4db22db 100644
---- a/nixos/modules/services/web-apps/karakeep.nix
-+++ b/nixos/modules/services/web-apps/karakeep.nix
-@@ -102,7 +102,7 @@ in
-             {option}`services.meilisearch.settings.experimental_dumpless_upgrade`
-             overrides this option if set explicitly.
- 
--            More information at https://www.meilisearch.com/docs/learn/update_and_migration/updating#dumpless-upgrade
-+            More information at <https://www.meilisearch.com/docs/learn/update_and_migration/updating#dumpless-upgrade>.
-           '';
-           type = lib.types.bool;
-         };
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 418123`
+Commit: `4f6c942f7a68ee2c05832531d42370c6268e7ff1`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- python312Packages.kserve
+- python312Packages.kserve.dist
+- python312Packages.pyiceberg
+- python312Packages.pyiceberg.dist
+- python312Packages.ray
+- python312Packages.ray.dist
+- python312Packages.vllm
+- python312Packages.vllm.dist
+- python313Packages.pyiceberg
+- python313Packages.pyiceberg.dist
+- python313Packages.ray
+- python313Packages.ray.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- python312Packages.kserve
+- python312Packages.kserve.dist
+- python312Packages.pyiceberg
+- python312Packages.pyiceberg.dist
+- python312Packages.ray
+- python312Packages.ray.dist
+- python312Packages.vllm
+- python312Packages.vllm.dist
+- python313Packages.pyiceberg
+- python313Packages.pyiceberg.dist
+- python313Packages.ray
+- python313Packages.ray.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.pyiceberg
+- python312Packages.pyiceberg.dist
+- python312Packages.ray
+- python312Packages.ray.dist
+- python313Packages.pyiceberg
+- python313Packages.pyiceberg.dist
+- python313Packages.ray
+- python313Packages.ray.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.pyiceberg
+- python312Packages.pyiceberg.dist
+- python312Packages.ray
+- python312Packages.ray.dist
+- python313Packages.pyiceberg
+- python313Packages.pyiceberg.dist
+- python313Packages.ray
+- python313Packages.ray.dist

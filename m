@@ -1,12 +1,12 @@
 From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] lib/types: init types.setWith
-Date: Thu, 19 Jun 2025 12:38:15 +0000
-Message-ID: <413162.rc2156923827@nixpkgs.nixlore.dev>
+Date: Thu, 19 Jun 2025 12:43:37 +0000
+Message-ID: <413162.rc2156936563@nixpkgs.nixlore.dev>
 In-Reply-To: <413162.patch.1434636117d0@nixpkgs.nixlore.dev>
 References: <413162@nixpkgs.nixlore.dev> <413162.patch.1434636117d0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413162#discussion_r2156923827
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413162#discussion_r2156936563
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,24 +15,17 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/lib/types.nix b/lib/types.nix
 > @@ -737,6 +737,118 @@ let
 > [...]
-> +        inherit value;
-> +      };
-> +
-> +      /**
-> +        TODO: Docs
-> +      */
-> +      setWith =
-> +        { elemType, toKey }:
+> +                                file = def.file;
+> +                              }
+> +                            ]).mergedValue;
+> +                        in
+> +                        if optionalValue ? value then
+> +                          {
+> +                            value = optionalValue.value;
+> +                            name = toKey optionalValue;
 
 ```suggestion
-        { elemType, toKey ? null }@attrs:
-        
-        if lhs.toKey == null then
-          rhs.toKey
-        else if rhs.toKey == null then
-          lhs.toKey
-        else
-          throw "Cannot merge"
+                            name = toKey optionalValue.value;
 ```
 
-Similar to how `submoduleWith` merges some fields.
+Make sure the tests catch this :)

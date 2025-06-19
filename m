@@ -1,46 +1,40 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] grimblast: 0.1-unstable-2025-05-18 -> 0.1-unstable-2025-06-14
-Date: Thu, 19 Jun 2025 04:29:30 +0000
-Message-ID: <418049@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] grimblast: 0.1-unstable-2025-05-18 -> 0.1-unstable-2025-06-14
+Date: Thu, 19 Jun 2025 04:29:31 +0000
+Message-ID: <418049.patch.888f523682c1@nixpkgs.nixlore.dev>
+In-Reply-To: <418049@nixpkgs.nixlore.dev>
+References: <418049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418049
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418049/commits/888f523682c1e74f13366faad02f48d915d15339
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+Signed-off-by: Austin Horstman <khaneliman12@gmail.com>
 ---
+ pkgs/by-name/gr/grimblast/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/418049
-base-commit: 6d8d6b77a14dbf71bf7da5a773af52eb31678d5a
+diff --git a/pkgs/by-name/gr/grimblast/package.nix b/pkgs/by-name/gr/grimblast/package.nix
+index 51f533ccc4f3..108aa2a2633a 100644
+--- a/pkgs/by-name/gr/grimblast/package.nix
++++ b/pkgs/by-name/gr/grimblast/package.nix
+@@ -18,13 +18,13 @@
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "grimblast";
+-  version = "0.1-unstable-2025-05-18";
++  version = "0.1-unstable-2025-06-14";
+ 
+   src = fetchFromGitHub {
+     owner = "hyprwm";
+     repo = "contrib";
+-    rev = "910dad4c5755c1735d30da10c96d9086aa2a608d";
+-    hash = "sha256-PMQoXbfmWPuXnF8EaWqRmvTvl7+WFUrDVgufFRPgOM4=";
++    rev = "9d4963e7394485ba4735779519c59275901de6ab";
++    hash = "sha256-nlmU6lpm8zGe6EnexauHr9Y/4AknE4j+ATcyjIsO1jw=";
+   };
+ 
+   strictDeps = true;

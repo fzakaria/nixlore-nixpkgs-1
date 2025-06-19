@@ -1,39 +1,51 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] workflows/pr: preparation for required status checks
-Date: Thu, 19 Jun 2025 11:07:02 +0000
-Message-ID: <417957.rc2156738639@nixpkgs.nixlore.dev>
-In-Reply-To: <417957.patch.caf4ced10048@nixpkgs.nixlore.dev>
-References: <417957@nixpkgs.nixlore.dev> <417957.patch.caf4ced10048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dtee: init at 1.1.3
+Date: Thu, 19 Jun 2025 11:07:54 +0000
+Message-ID: <417973.rc2156740827@nixpkgs.nixlore.dev>
+In-Reply-To: <417973.patch.ca596975ab05@nixpkgs.nixlore.dev>
+References: <417973@nixpkgs.nixlore.dev> <417973.patch.ca596975ab05@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417957#discussion_r2156738639
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417973#discussion_r2156740827
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/pr.yml b/.github/workflows/pr.yml
-> @@ -27,21 +48,68 @@ jobs:
+> diff --git a/pkgs/by-name/dt/dtee/package.nix b/pkgs/by-name/dt/dtee/package.nix
+> @@ -0,0 +1,93 @@
 > [...]
-> +    needs:
-> +      - check
-> +      - lint
-> +      - eval
-> +      - build
-> +    # WARNING: Do NOT change the name of this job, otherwise branch protection rules
-> +    # will not catch it anymore. This will prevent all Pull Requests from merging.
-> +    name: required to merge
+> +    sourceProvenance = [ sourceTypes.fromSource ];
+> +    maintainers = with maintainers; [ nomis ];
+> +
+> +    mainProgram = "dtee";
+> +
+> +    # Only Linux has reliable local datagram sockets
+> +    platforms = platforms.linux;
+> +  };
 
-[In my personal config](https://github.com/MattSturgeon/nix-config/blob/4bf1f4e4a13b86a08c6551d8c89529eb48695f5c/.github/workflows/check.yml#L76) I named it "success", to indicate that this would happen at the end of the workflow run.
+```suggestion
+  meta = {
+    description = "Run a program with standard output and standard error copied to files";
+    longDescription = ''
+      Run a program with standard output and standard error copied to files
+      while maintaining the original standard output and standard error in
+      the original order. When invoked as "cronty", allows programs to be run
+      from cron, suppressing all output unless the process outputs an error
+      message or has a non-zero exit status whereupon the original output
+      will be written as normal and the exit code will be appended to standard
+      error.
+    '';
 
-That'd show up as "1 pending check: PR / success"
-Vs the current: "1 pending check: PR / required to merge"
+    homepage = "https://dtee.readthedocs.io/";
+    downloadPage = "https://github.com/nomis/dtee/releases/tag/${finalAttrs.version}";
+    changelog = "https://dtee.readthedocs.io/en/${finalAttrs.version}/changelog.html";
 
-Another option: "1 pending check: PR / ok"
-Another option: "1 pending check: PR / passes"
-Another option: "1 pending check: PR / no issues"
-Another option: "1 pending check: PR / no failures"
-
-Naming this meta job isn't easy; I'm not sure _any_ name really makes sense for a job that is required to be skipped :grin: 
-
-But worth getting more nit-picky over the name now, _before_ we hardcode it into our ruleset!
+    license = lib.licenses.gpl3Plus;
+    sourceProvenance = [ lib.sourceTypes.fromSource ];
+    maintainers = with lib.maintainers; [ nomis ];
+    mainProgram = "dtee";
+    # Only Linux has reliable local datagram sockets
+    platforms = lib.platforms.linux;
+  };
+```

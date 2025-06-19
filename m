@@ -1,27 +1,37 @@
-From: "wulpine" <wulpine@users.noreply.github.com>
+From: "tetov" <tetov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python312Packages.ossapi: init at 5.2.1
-Date: Thu, 19 Jun 2025 12:22:54 +0000
-Message-ID: <412122.rc2156891752@nixpkgs.nixlore.dev>
-In-Reply-To: <412122.rc2156859307@nixpkgs.nixlore.dev>
-References: <412122@nixpkgs.nixlore.dev> <412122.rc2156859307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] karakeep: module tweaks and added module test
+Date: Thu, 19 Jun 2025 12:28:00 +0000
+Message-ID: <412414.c2987924769@nixpkgs.nixlore.dev>
+In-Reply-To: <412414@nixpkgs.nixlore.dev>
+References: <412414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412122#discussion_r2156891752
-X-GitHub-Login: wulpine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412414#issuecomment-2987924769
+X-GitHub-Login: tetov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/typing-utils/default.nix b/pkgs/development/python-modules/typing-utils/default.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +  };
-> +
-> +  build-system = [ setuptools ];
-> +
-> +  optional-dependencies = {
-> +    test = [ pytest ];
-> +  };
-> +
+## `nixpkgs-review` result
 
-Good to know, thanks! Removed `dev` optional dependencies in `osrparse` as well.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 412414`
+
+Logs: https://github.com/tetov/nixpkgs-review-gha/actions/runs/15757816518
+
+---
+### `x86_64-linux` (sandbox = true)
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test

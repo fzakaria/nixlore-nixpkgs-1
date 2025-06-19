@@ -1,15 +1,15 @@
 From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qemu_kvm: 10.0.0 -> 10.0.2
-Date: Thu, 19 Jun 2025 03:21:50 +0000
-Message-ID: <418028.c2986465292@nixpkgs.nixlore.dev>
-In-Reply-To: <418028@nixpkgs.nixlore.dev>
-References: <418028@nixpkgs.nixlore.dev>
+Subject: Re: Package Request: Fingwit
+Date: Thu, 19 Jun 2025 03:22:38 +0000
+Message-ID: <417966.c2986466144@nixpkgs.nixlore.dev>
+In-Reply-To: <417966@nixpkgs.nixlore.dev>
+References: <417966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418028#issuecomment-2986465292
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/417966#issuecomment-2986466144
 X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#415682
+Hi! Thanks for opening this issue. Have you considered contributing this application with a pull request [by packaging it yourself](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md)? If you plan on using this application on the long term, it will certainly be beneficial to have you as its maintainer. Should you need help with packaging, feel free to reach out on [Matrix](https://matrix.to/#/#dev:nixos.org) or [Discourse](https://discourse.nixos.org/c/dev/14).

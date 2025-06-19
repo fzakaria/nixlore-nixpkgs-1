@@ -1,28 +1,33 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/lomiri: remove unneded options, refactor
-Date: Thu, 19 Jun 2025 12:53:11 +0000
-Message-ID: <418138.c2988011647@nixpkgs.nixlore.dev>
-In-Reply-To: <418138@nixpkgs.nixlore.dev>
-References: <418138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] bash-language-server: 5.4.0 -> 5.6.0, make reproducible
+Date: Thu, 19 Jun 2025 12:53:32 +0000
+Message-ID: <418130.c2988012738@nixpkgs.nixlore.dev>
+In-Reply-To: <418130@nixpkgs.nixlore.dev>
+References: <418130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418138#issuecomment-2988011647
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418130#issuecomment-2988012738
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Some stats about the different versions of this package:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Package on master (5.4.0)
 
-Command: `nixpkgs-review pr 418138`
-Commit: `ca73386569aaced16779969be9021c1baea7bdaa`
+Size: 9.5M
+Build time: 13s
+Reproducible: no
 
----
-### `x86_64-linux`
+## Package in the first commit of this PR (5.6.0 with minimal diff that just works)
 
-  :fast_forward: 2 packages blacklisted:
+Size: 120M (many unnecessary node modules)
+Build time: 31s (fixupPhase does a lot of checks for unnecessary node modules)
+Reproducible: no (pnpm generates node_modules/.modules.yaml which contains timestamps)
 
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
+## Final package in this PR
+
+Size: 7.4M
+Build time: 12s
+Reproducible: yes

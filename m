@@ -1,17 +1,27 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "greg-hellings" <greg-hellings@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clamav: 1.4.2 -> 1.4.3
-Date: Thu, 19 Jun 2025 05:01:45 +0000
-Message-ID: <418013.r2941568735@nixpkgs.nixlore.dev>
-In-Reply-To: <418013@nixpkgs.nixlore.dev>
-References: <418013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages.libunwind: fix Windows paths
+Date: Thu, 19 Jun 2025 05:06:00 +0000
+Message-ID: <418054.rc2156123588@nixpkgs.nixlore.dev>
+In-Reply-To: <418054.rc2156101622@nixpkgs.nixlore.dev>
+References: <418054@nixpkgs.nixlore.dev> <418054.rc2156101622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418013#pullrequestreview-2941568735
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418054#discussion_r2156123588
+X-GitHub-Login: greg-hellings
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/compilers/llvm/common/libunwind/default.nix b/pkgs/development/compilers/llvm/common/libunwind/default.nix
+> @@ -107,9 +107,13 @@ stdenv.mkDerivation (
+> [...]
+> -      + lib.optionalString (doFakeLibgcc) ''
+> +      + lib.optionalString (doFakeLibgcc && !stdenv.hostPlatform.isWindows) ''
+>          ln -s $out/lib/libunwind.so $out/lib/libgcc_s.so
+>          ln -s $out/lib/libunwind.so $out/lib/libgcc_s.so.1
+> +      ''
+> +      + lib.optionalString (doFakeLibgcc && stdenv.hostPlatform.isWindows) ''
+> +        ln -s $out/bin/libunwind.dll $out/bin/libgcc_s.so
+> +        ln -s $out/bin/libunwind.dll $out/bin/libgcc_s.so.1
 
-Reviewed-by: Gliczy <Gliczy@users.noreply.github.com>
+A quick look through and `libDir` is undefined for all three of the Windows cross targets.

@@ -1,13 +1,13 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] xmake: 2.9.9 -> 3.0.0
-Date: Thu, 19 Jun 2025 10:20:46 +0000
-Message-ID: <418125.rc2156663256@nixpkgs.nixlore.dev>
+Date: Thu, 19 Jun 2025 10:21:35 +0000
+Message-ID: <418125.rc2156664708@nixpkgs.nixlore.dev>
 In-Reply-To: <418125.rc2156656903@nixpkgs.nixlore.dev>
 References: <418125@nixpkgs.nixlore.dev> <418125.rc2156656903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418125#discussion_r2156663256
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418125#discussion_r2156664708
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +    fetchSubmodules = true;
 >    };
 
-Have you tried `fetchSubmodules = true`?
-
-https://nixos.org/manual/nixpkgs/unstable/#fetchfromgithub
-
-> If leaveDotGit, deepClone or fetchSubmodules are set to true, fetchFromGitHub will use fetchgit instead.
+yes
+try it yourself and see if there is anything in $sourceRoot/core/src/lua/lua and other such folders in $sourceRoot/core/src

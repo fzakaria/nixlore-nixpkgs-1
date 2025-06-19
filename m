@@ -1,17 +1,17 @@
-From: "Blezz-tech" <Blezz-tech@users.noreply.github.com>
+From: "Ramblurr" <Ramblurr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: clr-6.3.3 is not allowed to refer to ...
-Date: Thu, 19 Jun 2025 10:33:40 +0000
-Message-ID: <417992.c2987590931@nixpkgs.nixlore.dev>
-In-Reply-To: <417992@nixpkgs.nixlore.dev>
-References: <417992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] claude-code: 1.0.24 -> 1.0.29
+Date: Thu, 19 Jun 2025 10:35:18 +0000
+Message-ID: <417927.r2942460551@nixpkgs.nixlore.dev>
+In-Reply-To: <417927@nixpkgs.nixlore.dev>
+References: <417927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/417992#issuecomment-2987590931
-X-GitHub-Login: Blezz-tech
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417927#pullrequestreview-2942460551
+X-GitHub-Login: Ramblurr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @lovesegfault
+Approved.
 
-Am I correct in understanding that you are the maintainer of the `rocmPackages.clr` package? If so, could you please take a look at a build failure?
+Reviewed-by: Ramblurr <Ramblurr@users.noreply.github.com>

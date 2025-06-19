@@ -1,17 +1,17 @@
-From: "limwa" <limwa@users.noreply.github.com>
+From: "aksiksi" <aksiksi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: deno
-Date: Thu, 19 Jun 2025 19:30:31 +0000
-Message-ID: <417331.c2988979955@nixpkgs.nixlore.dev>
-In-Reply-To: <417331@nixpkgs.nixlore.dev>
-References: <417331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.google-cloud-network-connectivity: 2.8.0 -> 2.8.1
+Date: Thu, 19 Jun 2025 19:39:43 +0000
+Message-ID: <417126.r2943895832@nixpkgs.nixlore.dev>
+In-Reply-To: <417126@nixpkgs.nixlore.dev>
+References: <417126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/417331#issuecomment-2988979955
-X-GitHub-Login: limwa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417126#pullrequestreview-2943895832
+X-GitHub-Login: aksiksi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can someone please close this issue? The fix for the build failure has already been merged to master.
+Approved.
 
-https://nixpk.gs/pr-tracker.html?pr=416177
+Reviewed-by: aksiksi <aksiksi@users.noreply.github.com>

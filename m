@@ -1,13 +1,13 @@
-From: "wulpine" <wulpine@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] python312Packages.ossapi: init at 5.2.1
-Date: Thu, 19 Jun 2025 12:31:11 +0000
-Message-ID: <412122.rc2156906423@nixpkgs.nixlore.dev>
+Date: Thu, 19 Jun 2025 12:42:02 +0000
+Message-ID: <412122.rc2156932723@nixpkgs.nixlore.dev>
 In-Reply-To: <412122.rc2156904458@nixpkgs.nixlore.dev>
 References: <412122@nixpkgs.nixlore.dev> <412122.rc2156904458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412122#discussion_r2156906423
-X-GitHub-Login: wulpine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412122#discussion_r2156932723
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    setuptools
 > +    wheel
 
-Just curious, is it included by default?
+I think it comes with our python "building" environment.

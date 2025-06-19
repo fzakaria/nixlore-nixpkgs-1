@@ -1,79 +1,17 @@
-From: "Naora" <jorisgundermann@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.argon2: init at 1.0.2
-Date: Thu, 19 Jun 2025 13:02:54 +0000
-Message-ID: <418152.patch.b2a585336d4e@nixpkgs.nixlore.dev>
-In-Reply-To: <418152@nixpkgs.nixlore.dev>
-References: <418152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ray: 2.47.0 -> 2.47.1
+Date: Thu, 19 Jun 2025 13:04:46 +0000
+Message-ID: <418123.r2942951352@nixpkgs.nixlore.dev>
+In-Reply-To: <418123@nixpkgs.nixlore.dev>
+References: <418123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418152/commits/b2a585336d4ef955439306f43b06d69fcca1f996
-X-GitHub-Login: Naora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418123#pullrequestreview-2942951352
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ocaml-modules/argon2/default.nix          | 40 +++++++++++++++++++
- pkgs/top-level/ocaml-packages.nix             |  2 +
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/argon2/default.nix
+Approved.
 
-diff --git a/pkgs/development/ocaml-modules/argon2/default.nix b/pkgs/development/ocaml-modules/argon2/default.nix
-new file mode 100644
-index 000000000000..0690ce740d3b
---- /dev/null
-+++ b/pkgs/development/ocaml-modules/argon2/default.nix
-@@ -0,0 +1,40 @@
-+{
-+  lib,
-+  fetchurl,
-+  ctypes,
-+  ctypes-foreign,
-+  dune-configurator,
-+  result,
-+  libargon2,
-+  buildDunePackage,
-+}:
-+
-+buildDunePackage rec {
-+  pname = "argon2";
-+  version = "1.0.2";
-+
-+  minimalOCamlVersion = "4.02.3";
-+
-+  src = fetchurl {
-+    url = "https://github.com/Khady/ocaml-argon2/releases/download/${version}/argon2-${version}.tbz";
-+    hash = "sha256-NDsOV4kPT2SnSfNHDBAK+VKZgHDIKxW+dNJ/C5bQ8gU=";
-+  };
-+
-+  buildInputs = [
-+    dune-configurator
-+  ];
-+
-+  propagatedBuildInputs = [
-+    ctypes
-+    ctypes-foreign
-+    libargon2
-+    result
-+  ];
-+
-+  meta = {
-+    homepage = "https://github.com/Khady/ocaml-argon2";
-+    description = "Ocaml bindings to Argon2";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ naora ];
-+  };
-+}
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 0233f6df225a..2e4d7ebe1074 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -46,6 +46,8 @@ let
- 
-         apron = callPackage ../development/ocaml-modules/apron { };
- 
-+        argon2 = callPackage ../development/ocaml-modules/argon2 { };
-+
-         arg-complete = callPackage ../development/ocaml-modules/arg-complete { };
- 
-         arp = callPackage ../development/ocaml-modules/arp { };
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

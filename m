@@ -1,15 +1,15 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: galene: easier secure declarative way to set up groups
-Date: Thu, 19 Jun 2025 08:25:32 +0000
-Message-ID: <416440.c2987192046@nixpkgs.nixlore.dev>
-In-Reply-To: <416440@nixpkgs.nixlore.dev>
-References: <416440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vectorcode: 0.6.10 -> 0.6.12
+Date: Thu, 19 Jun 2025 08:26:32 +0000
+Message-ID: <416102.merged.1750321592@nixpkgs.nixlore.dev>
+In-Reply-To: <416102@nixpkgs.nixlore.dev>
+References: <416102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/416440#issuecomment-2987192046
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416102
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-currently doing this like: https://codeberg.org/raboof/nix-engelenos/src/branch/main/configuration.nix#L54
+Merged into master as 9f1f92785c6f3dd6e7aa8f3ee23214d475e9c33a.

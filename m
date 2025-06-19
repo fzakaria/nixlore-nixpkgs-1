@@ -1,80 +1,29 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.apache-beam: relax numpy
-Date: Thu, 19 Jun 2025 10:26:33 +0000
-Message-ID: <418106.c2987567463@nixpkgs.nixlore.dev>
-In-Reply-To: <418106@nixpkgs.nixlore.dev>
-References: <418106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xmake: 2.9.9 -> 3.0.0
+Date: Thu, 19 Jun 2025 10:27:49 +0000
+Message-ID: <418125.rc2156676108@nixpkgs.nixlore.dev>
+In-Reply-To: <418125.rc2156657479@nixpkgs.nixlore.dev>
+References: <418125@nixpkgs.nixlore.dev> <418125.rc2156657479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418106#issuecomment-2987567463
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418125#discussion_r2156676108
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/xm/xmake/package.nix b/pkgs/by-name/xm/xmake/package.nix
+> @@ -1,28 +1,38 @@
+> [...]
+> +
+>    passthru = {
+>      updateScript = nix-update-script { };
+>    };
+>  
+> -  meta = with lib; {
+> +  meta = {
+> +    chagelog = "https://github.com/xmake-io/xmake/releases/tag/v{finalAttrs.version}";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+in that case it should be https://github.com/xmake-io/xmake/releases/tag/${finalAttrs.src.tag} without the v since src.tag already adds the v
 
-Command: `nixpkgs-review pr 418106`
-Commit: `74b75681ca33a6d2c9e4d64dfeacffeae08c4453`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 12 packages built:
-
-- python312Packages.apache-beam
-- python312Packages.apache-beam.dist
-- python312Packages.dm-sonnet
-- python312Packages.dm-sonnet.dist
-- python312Packages.mlcroissant
-- python312Packages.mlcroissant.dist
-- python312Packages.tensorflow-datasets
-- python312Packages.tensorflow-datasets.dist
-- python313Packages.apache-beam
-- python313Packages.apache-beam.dist
-- python313Packages.mlcroissant
-- python313Packages.mlcroissant.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- python312Packages.apache-beam
-- python312Packages.apache-beam.dist
-- python312Packages.mlcroissant
-- python312Packages.mlcroissant.dist
-- python313Packages.apache-beam
-- python313Packages.apache-beam.dist
-- python313Packages.mlcroissant
-- python313Packages.mlcroissant.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 8 packages built:
-
-- python312Packages.apache-beam
-- python312Packages.apache-beam.dist
-- python312Packages.mlcroissant
-- python312Packages.mlcroissant.dist
-- python313Packages.apache-beam
-- python313Packages.apache-beam.dist
-- python313Packages.mlcroissant
-- python313Packages.mlcroissant.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 8 packages built:
-
-- python312Packages.apache-beam
-- python312Packages.apache-beam.dist
-- python312Packages.mlcroissant
-- python312Packages.mlcroissant.dist
-- python313Packages.apache-beam
-- python313Packages.apache-beam.dist
-- python313Packages.mlcroissant
-- python313Packages.mlcroissant.dist
+but is there any difference between the two? like... it shouldn't, right? since in the end it's the same thing

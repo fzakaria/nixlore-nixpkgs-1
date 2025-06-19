@@ -1,34 +1,29 @@
-From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] bash-language-server: add meta.changelog and maintainer gepbird
-Date: Thu, 19 Jun 2025 10:38:50 +0000
-Message-ID: <418130.patch.32a1066961d1@nixpkgs.nixlore.dev>
-In-Reply-To: <418130@nixpkgs.nixlore.dev>
-References: <418130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xmake: 2.9.9 -> 3.0.0
+Date: Thu, 19 Jun 2025 10:39:06 +0000
+Message-ID: <418125.rc2156695170@nixpkgs.nixlore.dev>
+In-Reply-To: <418125.rc2156692597@nixpkgs.nixlore.dev>
+References: <418125@nixpkgs.nixlore.dev> <418125.rc2156692597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418130/commits/32a1066961d14f6c79ab1222d95b344826e489e9
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418125#discussion_r2156695170
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ba/bash-language-server/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/pkgs/by-name/xm/xmake/package.nix b/pkgs/by-name/xm/xmake/package.nix
+> @@ -1,28 +1,39 @@
+> [...]
+> -  meta = with lib; {
+> +  meta = {
+> +    changelog = "https://github.com/xmake-io/xmake/releases/tag/v${finalAttrs.version}";
+>      description = "Cross-platform build utility based on Lua";
+>      homepage = "https://xmake.io";
+> -    license = licenses.asl20;
+> -    maintainers = with maintainers; [
+> +    license = lib.licenses.asl20;
 
-diff --git a/pkgs/by-name/ba/bash-language-server/package.nix b/pkgs/by-name/ba/bash-language-server/package.nix
-index ee5312d2a2b8..49e85c9f6661 100644
---- a/pkgs/by-name/ba/bash-language-server/package.nix
-+++ b/pkgs/by-name/ba/bash-language-server/package.nix
-@@ -78,9 +78,11 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-   meta = {
-     description = "Language server for Bash";
-     homepage = "https://github.com/bash-lsp/bash-language-server";
-+    changelog = "https://github.com/bash-lsp/bash-language-server/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [
-       doronbehar
-+      gepbird
-     ];
-     mainProgram = "bash-language-server";
-     platforms = lib.platforms.all;
+This should be split into a separate commit.
+
+https://github.com/NixOS/nixpkgs/issues/371862

@@ -1,17 +1,18 @@
-From: "fufexan" <fufexan@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grimblast: 0.1-unstable-2025-05-18 -> 0.1-unstable-2025-06-14
-Date: Thu, 19 Jun 2025 09:50:01 +0000
-Message-ID: <418049.r2942332996@nixpkgs.nixlore.dev>
-In-Reply-To: <418049@nixpkgs.nixlore.dev>
-References: <418049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] Solved an issue with the update.sh command
+Date: Thu, 19 Jun 2025 09:54:45 +0000
+Message-ID: <418053.r2942346202@nixpkgs.nixlore.dev>
+In-Reply-To: <418053@nixpkgs.nixlore.dev>
+References: <418053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418049#pullrequestreview-2942332996
-X-GitHub-Login: fufexan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418053#pullrequestreview-2942346202
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-Reviewed-by: fufexan <fufexan@users.noreply.github.com>
+1. Rename all commits (and the PR title) according to conventions in `CONTRIBUTING.md` and `pkgs/README.md` (have you read them?)
+2. Regroup your edits by what was changed: updates separately, script edits separately

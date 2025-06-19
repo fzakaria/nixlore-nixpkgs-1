@@ -1,15 +1,15 @@
-From: "heitorPB" <heitorPB@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: telegram-desktop: package renamed on Linux
-Date: Thu, 19 Jun 2025 18:01:43 +0000
-Message-ID: <417883.c2988821298@nixpkgs.nixlore.dev>
-In-Reply-To: <417883@nixpkgs.nixlore.dev>
-References: <417883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] burpsuite: 2025.6 -> 2025.6.1
+Date: Thu, 19 Jun 2025 18:13:15 +0000
+Message-ID: <417822.merged.1750356795@nixpkgs.nixlore.dev>
+In-Reply-To: <417822@nixpkgs.nixlore.dev>
+References: <417822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/417883#issuecomment-2988821298
-X-GitHub-Login: heitorPB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417822
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for clarifying this. Why was this rename needed?
+Merged into master as a824879747a9a7b28dd23b93d292f0493451dfa3.

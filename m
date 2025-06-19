@@ -1,17 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "tejing1" <tejing1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: Migrate rev -> tag batch 1
-Date: Thu, 19 Jun 2025 20:04:53 +0000
-Message-ID: <418147.c2989061293@nixpkgs.nixlore.dev>
-In-Reply-To: <418147@nixpkgs.nixlore.dev>
-References: <418147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos-rebuild-ng: validate NixOS configuration path
+Date: Thu, 19 Jun 2025 20:05:29 +0000
+Message-ID: <418243.c2989062085@nixpkgs.nixlore.dev>
+In-Reply-To: <418243@nixpkgs.nixlore.dev>
+References: <418243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418147#issuecomment-2989061293
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418243#issuecomment-2989062085
+X-GitHub-Login: tejing1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> yes I confirm the versions are human readable, but what makes me sure the tags didn't move is the existence of sha-256 beside the tags. I already approved. 🙂
+Well, you already know I agree about going with validation. :-)
 
-Of course, but a hash is mandatory if you have a `rev` as well! :)
+Implementation looks fine, though I didn't go over it in great detail. Hopefully the escape hatch is unnecessary, but better to have it and not need it than to need it and not have it...

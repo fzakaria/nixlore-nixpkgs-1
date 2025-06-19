@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pipeline: 2.1.1 -> 2.5.0
-Date: Thu, 19 Jun 2025 00:17:59 +0000
-Message-ID: <416599.merged.1750292279@nixpkgs.nixlore.dev>
-In-Reply-To: <416599@nixpkgs.nixlore.dev>
-References: <416599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.python-wayland-extra: init at 0.7.0, python3Packages.streamcontroller-streamdeck: init at 0.1.5, Streamcontroller: 1.5.0-beta.8 -> 1.5.0-beta.12
+Date: Thu, 19 Jun 2025 03:33:15 +0000
+Message-ID: <416567.c2986480220@nixpkgs.nixlore.dev>
+In-Reply-To: <416567@nixpkgs.nixlore.dev>
+References: <416567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416599
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416567#issuecomment-2986480220
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d7e9efbd1fbd6d29a2b4fa3114b6c91b8a10f390.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5589

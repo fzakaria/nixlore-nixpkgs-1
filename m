@@ -1,28 +1,27 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] timeliner: init at 0-unstable-2024-08-05
-Date: Thu, 19 Jun 2025 08:04:21 +0000
-Message-ID: <412417.rc2156402132@nixpkgs.nixlore.dev>
-In-Reply-To: <412417.patch.dafd0230ce99@nixpkgs.nixlore.dev>
-References: <412417@nixpkgs.nixlore.dev> <412417.patch.dafd0230ce99@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python312Packages.ossapi: init at 5.2.1
+Date: Thu, 19 Jun 2025 12:08:11 +0000
+Message-ID: <412122.rc2156859307@nixpkgs.nixlore.dev>
+In-Reply-To: <412122.patch.5e1e35996b90@nixpkgs.nixlore.dev>
+References: <412122@nixpkgs.nixlore.dev> <412122.patch.5e1e35996b90@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412417#discussion_r2156402132
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412122#discussion_r2156859307
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ti/timeliner/package.nix b/pkgs/by-name/ti/timeliner/package.nix
-> @@ -0,0 +1,32 @@
+> diff --git a/pkgs/development/python-modules/typing-utils/default.nix b/pkgs/development/python-modules/typing-utils/default.nix
+> @@ -0,0 +1,39 @@
 > [...]
-> +    mv $out/bin/main $out/bin/timeliner
-> +  '';
+> +  };
 > +
-> +  meta = {
-> +    description = "Rewrite of mactime, a bodyfile reader";
-> +    homepage = "https://github.com/airbus-cert/timeliner";
-> +    license = lib.licenses.asl20;
-> +    platforms = lib.platforms.all;
+> +  build-system = [ setuptools ];
+> +
+> +  optional-dependencies = {
+> +    test = [ pytest ];
+> +  };
+> +
 
-```suggestion
-```
+`tests`/`develop`/`ci` optional dependencies are not worth adding.

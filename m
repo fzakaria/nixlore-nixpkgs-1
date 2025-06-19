@@ -1,45 +1,17 @@
-From: "tetov" <tetov@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] karakeep: changing cache dir location away from nix store
-Date: Thu, 19 Jun 2025 12:43:38 +0000
-Message-ID: <416531.c2987977931@nixpkgs.nixlore.dev>
-In-Reply-To: <416531@nixpkgs.nixlore.dev>
-References: <416531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] deno: 2.3.5 -> 2.3.6, fix tests
+Date: Thu, 19 Jun 2025 13:06:00 +0000
+Message-ID: <416177.r2942955408@nixpkgs.nixlore.dev>
+In-Reply-To: <416177@nixpkgs.nixlore.dev>
+References: <416177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416531#issuecomment-2987977931
-X-GitHub-Login: tetov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416177#pullrequestreview-2942955408
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 416531`
-
-Logs: https://github.com/tetov/nixpkgs-review-gha/actions/runs/15757864012
-
----
-### `x86_64-linux` (sandbox = true)
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 1 package built:
-
-- karakeep
-
----
-### `aarch64-linux` (sandbox = true)
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 1 package built:
-
-- karakeep
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

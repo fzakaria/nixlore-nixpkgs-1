@@ -1,15 +1,31 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ushitora-anqou" <ushitora-anqou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] deno: 2.3.5 -> 2.3.6, fix tests
-Date: Thu, 19 Jun 2025 13:06:29 +0000
-Message-ID: <416177.merged.1750338389@nixpkgs.nixlore.dev>
-In-Reply-To: <416177@nixpkgs.nixlore.dev>
-References: <416177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux-firmware: 20250509 -> 20250613
+Date: Thu, 19 Jun 2025 13:20:26 +0000
+Message-ID: <416468.c2988083114@nixpkgs.nixlore.dev>
+In-Reply-To: <416468@nixpkgs.nixlore.dev>
+References: <416468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416177
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416468#issuecomment-2988083114
+X-GitHub-Login: ushitora-anqou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dee0fb226de4d8f963a756b8554e5d5a6b220f89.
+This breaks for me too on 7950X3D + RTX 4070 Ti Super. It fixed after reverting to 20250509.
+
+Edit: After some struggle I ended up the following setting:
+
+```nix
+  nixpkgs.config = {
+    packageOverrides = pkgs: {
+      linux-firmware = pkgs.linux-firmware.overrideAttrs rec {
+        version = "20250509";
+        src = pkgs.fetchzip {
+          url = "https://cdn.kernel.org/pub/linux/kernel/firmware/linux-firmware-${version}.tar.xz ";
+          hash = "sha256-0FrhgJQyCeRCa3s0vu8UOoN0ZgVCahTQsSH0o6G6hhY=";
+        };
+      };
+    };
+  };
+```

@@ -1,27 +1,27 @@
-From: "DynamicGoose" <DynamicGoose@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] illuminanced: init at 1.0.2
-Date: Thu, 19 Jun 2025 10:32:00 +0000
-Message-ID: <416655.rc2156683963@nixpkgs.nixlore.dev>
-In-Reply-To: <416655.rc2156570887@nixpkgs.nixlore.dev>
-References: <416655@nixpkgs.nixlore.dev> <416655.rc2156570887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rehex: 0.62.1 -> 0.63.0
+Date: Thu, 19 Jun 2025 10:35:54 +0000
+Message-ID: <416661.c2987596553@nixpkgs.nixlore.dev>
+In-Reply-To: <416661@nixpkgs.nixlore.dev>
+References: <416661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416655#discussion_r2156683963
-X-GitHub-Login: DynamicGoose
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416661#issuecomment-2987596553
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/il/illuminanced/package.nix b/pkgs/by-name/il/illuminanced/package.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +  postInstall = ''
-> +    install -Dm0644 illuminanced.toml $out/share/illuminanced/illuminanced.toml
-> +  '';
-> +
-> +  passthru.updateScript = nix-update-script { };
-> +
-> +  meta = {
-> +    description = "Ambient Light Sensor Daemon for Linux ";
+## `nixpkgs-review` result
 
-Done. Sry i forgot before.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 416661`
+Commit: `6d420dea8296e1e53037c3386357543554bf75af`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- rehex

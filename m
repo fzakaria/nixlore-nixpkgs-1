@@ -1,83 +1,46 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.rtw88: 0-unstable-2024-08-22 -> 0-unstable-2025-05-08
-Date: Thu, 19 Jun 2025 03:30:23 +0000
-Message-ID: <417954.c2986475995@nixpkgs.nixlore.dev>
-In-Reply-To: <417954@nixpkgs.nixlore.dev>
-References: <417954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.htmlmin: fix build on python 3.13
+Date: Thu, 19 Jun 2025 03:32:56 +0000
+Message-ID: <417983.c2986479784@nixpkgs.nixlore.dev>
+In-Reply-To: <417983@nixpkgs.nixlore.dev>
+References: <417983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417954#issuecomment-2986475995
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417983#issuecomment-2986479784
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not really sure what to do with these failures...
+## `nixpkgs-review` result
 
-## `nixpkgs-review` result for [#417954](https://github.com/NixOS/nixpkgs/pull/417954)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 417954 `
-
-Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/15743402048
+Command: `nixpkgs-review pr 417983`
+Commit: `2e3453d5cc233072f39a20a829bb60d808b8169f`
 
 ---
-### `x86_64-linux` (sandbox = true)
+### `x86_64-linux`
 
-  :x: 3 packages failed to build:
+  :x: 4 packages failed to build:
 
-- linuxKernel.packages.linux_5_10.rtw88
-- linuxPackages-libre.rtw88 (linuxKernel.packages.linux_libre.rtw88)
-- linuxPackages_lqx.rtw88 (linuxKernel.packages.linux_lqx.rtw88)
+- python312Packages.ydata-profiling
+- python312Packages.ydata-profiling.dist
+- python313Packages.ydata-profiling
+- python313Packages.ydata-profiling.dist
 
-  :white_check_mark: 20 packages built:
+  :white_check_mark: 13 packages built:
 
-- linuxPackages_5_10_hardened.rtw88 (linuxKernel.packages.linux_5_10_hardened.rtw88)
-- linuxKernel.packages.linux_5_15.rtw88
-- linuxPackages_5_15_hardened.rtw88 (linuxKernel.packages.linux_5_15_hardened.rtw88)
-- linuxKernel.packages.linux_5_4.rtw88
-- linuxKernel.packages.linux_6_1.rtw88
-- linuxPackages.rtw88 (linuxKernel.packages.linux_6_12.rtw88)
-- linuxPackages_hardened.rtw88 (linuxPackages_6_12_hardened.rtw88)
-- linuxKernel.packages.linux_6_13.rtw88
-- linuxPackages_6_13_hardened.rtw88 (linuxKernel.packages.linux_6_13_hardened.rtw88)
-- linuxKernel.packages.linux_6_14.rtw88
-- linuxPackages_6_14_hardened.rtw88 (linuxKernel.packages.linux_6_14_hardened.rtw88)
-- linuxPackages_latest.rtw88 (linuxKernel.packages.linux_6_15.rtw88)
-- linuxPackages_6_1_hardened.rtw88 (linuxKernel.packages.linux_6_1_hardened.rtw88)
-- linuxKernel.packages.linux_6_6.rtw88
-- linuxPackages_6_6_hardened.rtw88 (linuxKernel.packages.linux_6_6_hardened.rtw88)
-- linuxPackages_ham.rtw88 (linuxKernel.packages.linux_ham.rtw88)
-- linuxPackages_latest-libre.rtw88 (linuxKernel.packages.linux_latest_libre.rtw88)
-- linuxPackages_xanmod.rtw88 (linuxKernel.packages.linux_xanmod.rtw88)
-- linuxPackages_xanmod_latest.rtw88 (linuxKernel.packages.linux_xanmod_latest.rtw88, linuxPackages_xanmod_stable.rtw88)
-- linuxPackages_zen.rtw88 (linuxKernel.packages.linux_zen.rtw88)
-
----
-### `aarch64-linux` (sandbox = true)
-
-  :x: 1 package failed to build:
-
-- linuxKernel.packages.linux_5_4.rtw88
-
-  :white_check_mark: 18 packages built:
-
-- linuxKernel.packages.linux_5_10.rtw88
-- linuxPackages_5_10_hardened.rtw88 (linuxKernel.packages.linux_5_10_hardened.rtw88)
-- linuxKernel.packages.linux_5_15.rtw88
-- linuxPackages_5_15_hardened.rtw88 (linuxKernel.packages.linux_5_15_hardened.rtw88)
-- linuxKernel.packages.linux_6_1.rtw88
-- linuxPackages.rtw88 (linuxKernel.packages.linux_6_12.rtw88)
-- linuxPackages_hardened.rtw88 (linuxPackages_6_12_hardened.rtw88)
-- linuxKernel.packages.linux_6_13.rtw88
-- linuxPackages_6_13_hardened.rtw88 (linuxKernel.packages.linux_6_13_hardened.rtw88)
-- linuxKernel.packages.linux_6_14.rtw88
-- linuxPackages_6_14_hardened.rtw88 (linuxKernel.packages.linux_6_14_hardened.rtw88)
-- linuxPackages_latest.rtw88 (linuxKernel.packages.linux_6_15.rtw88)
-- linuxPackages_6_1_hardened.rtw88 (linuxKernel.packages.linux_6_1_hardened.rtw88)
-- linuxKernel.packages.linux_6_6.rtw88
-- linuxPackages_6_6_hardened.rtw88 (linuxKernel.packages.linux_6_6_hardened.rtw88)
-- linuxPackages_ham.rtw88 (linuxKernel.packages.linux_ham.rtw88)
-- linuxPackages_latest-libre.rtw88 (linuxKernel.packages.linux_latest_libre.rtw88)
-- linuxPackages-libre.rtw88 (linuxKernel.packages.linux_libre.rtw88)
+- json-schema-for-humans (python313Packages.json-schema-for-humans)
+- json-schema-for-humans.dist (python313Packages.json-schema-for-humans.dist)
+- ntfy-sh
+- python312Packages.htmlmin
+- python312Packages.htmlmin.dist
+- python312Packages.json-schema-for-humans
+- python312Packages.json-schema-for-humans.dist
+- python312Packages.mkdocs-minify-plugin
+- python312Packages.mkdocs-minify-plugin.dist
+- python313Packages.htmlmin
+- python313Packages.htmlmin.dist
+- python313Packages.mkdocs-minify-plugin
+- python313Packages.mkdocs-minify-plugin.dist

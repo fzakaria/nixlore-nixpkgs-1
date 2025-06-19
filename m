@@ -1,41 +1,23 @@
-From: "Brian McGillion" <bmg.avoin@gmail.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.mitmproxy: Fix broken build
-Date: Thu, 19 Jun 2025 03:13:40 +0000
-Message-ID: <418038.patch.98702f22b120@nixpkgs.nixlore.dev>
-In-Reply-To: <418038@nixpkgs.nixlore.dev>
-References: <418038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: remove maintainers with deleted GitHub accounts
+Date: Thu, 19 Jun 2025 03:14:02 +0000
+Message-ID: <418024.rc2155993540@nixpkgs.nixlore.dev>
+In-Reply-To: <418024.patch.f8776aff4772@nixpkgs.nixlore.dev>
+References: <418024@nixpkgs.nixlore.dev> <418024.patch.f8776aff4772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418038/commits/98702f22b1209825a960d3366fdeb66b77cb0f8c
-X-GitHub-Login: brianmcgillion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418024#discussion_r2155993540
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes: #418030
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -5286,13 +5272,6 @@
+>      name = "Carl Richard Theodor Schneider";
+>      keys = [ { fingerprint = "2017 E152 BB81 5C16 955C  E612 45BC C1E2 709B 1788"; } ];
+>    };
+> -  cryo = {
+> -    email = "cryo@disroot.org";
 
-Relax dependencies
-
-Signed-off-by: Brian McGillion <bmg.avoin@gmail.com>
----
- pkgs/development/python-modules/mitmproxy/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/mitmproxy/default.nix b/pkgs/development/python-modules/mitmproxy/default.nix
-index 8db9550256a3..2632ecf82108 100644
---- a/pkgs/development/python-modules/mitmproxy/default.nix
-+++ b/pkgs/development/python-modules/mitmproxy/default.nix
-@@ -49,10 +49,11 @@ buildPythonPackage rec {
-   };
- 
-   pythonRelaxDeps = [
--    "h11" # https://github.com/NixOS/nixpkgs/pull/399393
-+    "cryptography"
-+    "flask"
-     "h2"
-     "passlib"
--    "typing-extensions" # https://github.com/NixOS/nixpkgs/pull/397082
-+    "pyopenssl"
-     "tornado"
-   ];
- 
+Invalid address

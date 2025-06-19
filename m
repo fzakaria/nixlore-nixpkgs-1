@@ -1,29 +1,39 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dtee: init at 1.1.3
-Date: Thu, 19 Jun 2025 11:01:49 +0000
-Message-ID: <417973.rc2156731060@nixpkgs.nixlore.dev>
-In-Reply-To: <417973.patch.ca596975ab05@nixpkgs.nixlore.dev>
-References: <417973@nixpkgs.nixlore.dev> <417973.patch.ca596975ab05@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] workflows/pr: preparation for required status checks
+Date: Thu, 19 Jun 2025 11:07:02 +0000
+Message-ID: <417957.rc2156738639@nixpkgs.nixlore.dev>
+In-Reply-To: <417957.patch.caf4ced10048@nixpkgs.nixlore.dev>
+References: <417957@nixpkgs.nixlore.dev> <417957.patch.caf4ced10048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417973#discussion_r2156731060
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417957#discussion_r2156738639
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/dt/dtee/package.nix b/pkgs/by-name/dt/dtee/package.nix
-> @@ -0,0 +1,93 @@
+> diff --git a/.github/workflows/pr.yml b/.github/workflows/pr.yml
+> @@ -27,21 +48,68 @@ jobs:
 > [...]
-> +    diffutils
-> +    findutils
-> +    glibcLocales # For tests that check translations work
-> +  ];
-> +
-> +  # Use the correct copyright year on the man page (workaround for https://github.com/sphinx-doc/sphinx/issues/13231)
-> +  preBuild = ''
-> +    SOURCE_DATE_EPOCH=$(python3 $NIX_BUILD_TOP/$sourceRoot/release_date.py -e ${version}) || exit 1
+> +    needs:
+> +      - check
+> +      - lint
+> +      - eval
+> +      - build
+> +    # WARNING: Do NOT change the name of this job, otherwise branch protection rules
+> +    # will not catch it anymore. This will prevent all Pull Requests from merging.
+> +    name: required to merge
 
-```suggestion
-    SOURCE_DATE_EPOCH=$(python3 $NIX_BUILD_TOP/$sourceRoot/release_date.py -e ${finalAttrs.version}) || exit 1
-```
+[In my personal config](https://github.com/MattSturgeon/nix-config/blob/4bf1f4e4a13b86a08c6551d8c89529eb48695f5c/.github/workflows/check.yml#L76) I named it "success", to indicate that this would happen at the end of the workflow run.
+
+That'd show up as "1 pending check: PR / success"
+Vs the current: "1 pending check: PR / required to merge"
+
+Another option: "1 pending check: PR / ok"
+Another option: "1 pending check: PR / passes"
+Another option: "1 pending check: PR / no issues"
+Another option: "1 pending check: PR / no failures"
+
+Naming this meta job isn't easy; I'm not sure _any_ name really makes sense for a job that is required to be skipped :grin: 
+
+But worth getting more nit-picky over the name now, _before_ we hardcode it into our ruleset!

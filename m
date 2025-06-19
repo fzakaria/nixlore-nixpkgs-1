@@ -1,15 +1,15 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] drf-pydantic: init at 2.7.1
-Date: Thu, 19 Jun 2025 10:26:36 +0000
-Message-ID: <411728.c2987567654@nixpkgs.nixlore.dev>
-In-Reply-To: <411728@nixpkgs.nixlore.dev>
-References: <411728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.django-pydantic-field: init at 0.3.13
+Date: Thu, 19 Jun 2025 10:48:17 +0000
+Message-ID: <411727.c2987628345@nixpkgs.nixlore.dev>
+In-Reply-To: <411727@nixpkgs.nixlore.dev>
+References: <411727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411728#issuecomment-2987567654
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411727#issuecomment-2987628345
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I thought we usually required Python modules to be required by a packaged application before adding them to the package set? Am I misremembering?
+Well, these are essentially Django plugins, so if you want to build some Django thing you can just pop them into your `python.withPackages` when they're in Nixpkgs. In that sense one could argue they *are* standalone packages, like C libraries.

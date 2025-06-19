@@ -1,28 +1,53 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "llakala" <llakala@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] lib.modules: init types checkAndMerge to allow adding 'valueMeta'
-Date: Thu, 19 Jun 2025 17:48:33 +0000
-Message-ID: <391544.rc2157455254@nixpkgs.nixlore.dev>
-In-Reply-To: <391544.rc2133792163@nixpkgs.nixlore.dev>
-References: <391544@nixpkgs.nixlore.dev> <391544.rc2133792163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] tree-sitter-grammars: Enable grammar testing
+Date: Thu, 19 Jun 2025 18:47:21 +0000
+Message-ID: <391520.c2988891125@nixpkgs.nixlore.dev>
+In-Reply-To: <391520@nixpkgs.nixlore.dev>
+References: <391520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391544#discussion_r2157455254
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391520#issuecomment-2988891125
+X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/modules.nix b/lib/modules.nix
-> @@ -1143,6 +1151,32 @@ let
-> [...]
-> +              defs = defsFinal;
-> +            }
-> +          else
-> +            {
-> +              headError = null;
-> +              value = mergedValue;
-> +              valueMeta = { };
-> +            }
+I don't want to block this, just want some clarity - what will be the effects of this PR on consumers?
 
-I think we want to avoid double exposing the same data if there is not explicit need for it.
-That would only create confusion about the option api. If we want to move type from options into valueMeta that should be a seperate migration, might involve double exposing, but unless there is an explicit benefit, right now i would not do it.
+I went through and made a list of the broken grammars after this:
+```
+dart
+eex
+elisp
+elixir 
+elm 
+fish 
+gleam 
+glimmer
+graphql 
+haskell 
+hcl
+just 
+latex 
+lua 
+make 
+nix 
+norg 
+perl 
+r 
+river 
+scss 
+solidity 
+sparql 
+sql 
+tiger 
+tsq 
+typst 
+vim 
+vue 
+wing 
+yaml
+```
+Is the intention to fix some of the more high profile ones in staging, or just push this out quickly to unstable, and hope that upstream issues are resolved? I worry that some of the more high-profile grammars being marked as broken based on failing tests (especially if they seem to be working fine in practice) will leave their consumers to come into this PR to yell at us for merging this.
+
+Not against this PR, to be clear! I just want to mention this kind of thing before we get an angry mob mentioning it after-the-fact.

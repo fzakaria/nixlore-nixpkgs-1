@@ -1,23 +1,17 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] vectorcode.chromadb: enable check phase
-Date: Wed, 18 Jun 2025 23:32:55 +0000
-Message-ID: <417811.c2986027434@nixpkgs.nixlore.dev>
-In-Reply-To: <417811@nixpkgs.nixlore.dev>
-References: <417811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.autograd: 1.7.0 -> 1.8.0
+Date: Thu, 19 Jun 2025 00:19:00 +0000
+Message-ID: <417820.r2941066090@nixpkgs.nixlore.dev>
+In-Reply-To: <417820@nixpkgs.nixlore.dev>
+References: <417820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417811#issuecomment-2986027434
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417820#pullrequestreview-2941066090
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Use `nixpkgs-review --build-args "\-j1"`.
-> 
-> Is this an issue for hydra too, or just nixpkgs-review?
-> 
-> I'd prefer to have as many tests enabled as possible, but if this will cause disruption for the package maintainers then disabling is fine too.
-> 
-> If it can cause problems on hydra, then it should be disabled; no question.
+Approved.
 
-It can cause problems on Hydra as well, depending on timing. Better to disable the file.
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>

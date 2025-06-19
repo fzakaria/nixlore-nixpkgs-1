@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] actual-server: 25.5.0 -> 25.6.1
-Date: Thu, 19 Jun 2025 09:04:09 +0000
-Message-ID: <417771.c2987322759@nixpkgs.nixlore.dev>
-In-Reply-To: <417771@nixpkgs.nixlore.dev>
-References: <417771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] mcaselector: 2.5.2 -> 2.5.3
+Date: Thu, 19 Jun 2025 09:09:42 +0000
+Message-ID: <417753.merged.1750324182@nixpkgs.nixlore.dev>
+In-Reply-To: <417753@nixpkgs.nixlore.dev>
+References: <417753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417771#issuecomment-2987322759
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417753
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #418110
+Merged into release-25.05 as f2292fb9fe01c7bf371ca73c04d7ee23da3e45d2.

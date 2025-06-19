@@ -1,15 +1,27 @@
-From: "fisuri" <fisuri@users.noreply.github.com>
+From: "DynamicGoose" <DynamicGoose@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rpi-imager: module "adwaita-dark" is not installed
-Date: Thu, 19 Jun 2025 12:29:26 +0000
-Message-ID: <416914.closed.1750336166@nixpkgs.nixlore.dev>
-In-Reply-To: <416914@nixpkgs.nixlore.dev>
-References: <416914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] illuminanced: init at 1.0.2
+Date: Thu, 19 Jun 2025 12:42:45 +0000
+Message-ID: <416655.rc2156934437@nixpkgs.nixlore.dev>
+In-Reply-To: <416655.rc2156708624@nixpkgs.nixlore.dev>
+References: <416655@nixpkgs.nixlore.dev> <416655.rc2156708624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/416914
-X-GitHub-Login: fisuri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416655#discussion_r2156934437
+X-GitHub-Login: DynamicGoose
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/by-name/il/illuminanced/package.nix b/pkgs/by-name/il/illuminanced/package.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +  pname = "illuminanced";
+> +  version = "1.0.2";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "mikhail-m1";
+> +    repo = "illuminanced";
+> +    tag = "${finalAttrs.version}";
+> +    sha256 = "sha256-ZEVma0uj9rsWB+vfUL7w3dHxI/ppBCG23TirGE+RREk=";
+
+oh right. will do.

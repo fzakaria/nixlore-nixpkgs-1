@@ -1,15 +1,29 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Cynerd" <Cynerd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fbthrift: 2025.02.10.00 -> 2025.03.10.00
-Date: Wed, 18 Jun 2025 20:56:47 +0000
-Message-ID: <385732.closed.1750280207@nixpkgs.nixlore.dev>
-In-Reply-To: <385732@nixpkgs.nixlore.dev>
-References: <385732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.hawkmoth: init at version 0.21.0
+Date: Thu, 19 Jun 2025 12:02:46 +0000
+Message-ID: <385824.c2987843072@nixpkgs.nixlore.dev>
+In-Reply-To: <385824@nixpkgs.nixlore.dev>
+References: <385824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385732
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385824#issuecomment-2987843072
+X-GitHub-Login: Cynerd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.hawkmoth
+- python312Packages.hawkmoth.dist
+- python313Packages.hawkmoth
+- python313Packages.hawkmoth.dist

@@ -1,17 +1,17 @@
-From: "MisileLab" <MisileLab@users.noreply.github.com>
+From: "apgrucza" <apgrucza@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amnezia-vpn: 4.8.6.0 -> 4.8.7.2
-Date: Thu, 19 Jun 2025 00:59:42 +0000
-Message-ID: <409251.c2986176489@nixpkgs.nixlore.dev>
-In-Reply-To: <409251@nixpkgs.nixlore.dev>
-References: <409251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] sonar-scanner-cli-minimal: init at 7.1.0.4889
+Date: Thu, 19 Jun 2025 10:09:49 +0000
+Message-ID: <409394.c2987521417@nixpkgs.nixlore.dev>
+In-Reply-To: <409394@nixpkgs.nixlore.dev>
+References: <409394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409251#issuecomment-2986176489
-X-GitHub-Login: MisileLab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409394#issuecomment-2987521417
+X-GitHub-Login: apgrucza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please remove the vendored openssl copy at `/build/source/service/server/../../client/3rd-prebuilt/3rd-prebuilt/openssl//linux/x86_64/libcrypto.a`
+> LGTM but I usually write the modules into the package file itself to make it easier to discover and know about it as jre usually is not the minimal variant,
 
-Can you do that? I don't have time to maintain this PR for now.
+@SuperSandro2000 I've now moved them out of `all-packages.nix` and into `pkgs/by-name/so/sonar-scanner-cli/minimal.nix` which is a pattern that is used in several other places.

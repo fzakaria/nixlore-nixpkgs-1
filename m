@@ -1,13 +1,13 @@
-From: "rennsax" <rennsax@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] xmake: 2.9.9 -> 3.0.0
 Date: Thu, 19 Jun 2025 10:39:30 +0000
-Message-ID: <418125.rc2156695865@nixpkgs.nixlore.dev>
-In-Reply-To: <418125.rc2156693061@nixpkgs.nixlore.dev>
-References: <418125@nixpkgs.nixlore.dev> <418125.rc2156693061@nixpkgs.nixlore.dev>
+Message-ID: <418125.rc2156695866@nixpkgs.nixlore.dev>
+In-Reply-To: <418125.rc2156690611@nixpkgs.nixlore.dev>
+References: <418125@nixpkgs.nixlore.dev> <418125.rc2156690611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418125#discussion_r2156695865
-X-GitHub-Login: rennsax
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418125#discussion_r2156695866
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/xm/xmake/package.nix b/pkgs/by-name/xm/xmake/package.nix
 > @@ -1,28 +1,39 @@
 > [...]
+> -    url = "https://github.com/xmake-io/xmake/releases/download/v${version}/xmake-v${version}.tar.gz";
+> -    hash = "sha256-6SUFuDvJd2KG6ucZ1YvOp/8ld6/hLLXMsnnIHn28cC0=";
 > +  version = "3.0.0";
 > +
 > +  src = fetchgit {
 > +    url = "https://github.com/xmake-io/xmake.git";
 > +    tag = "v${finalAttrs.version}";
 > +    hash = "sha256-JY94DaSZ12pRrcCPxoPaECRA8rMK6/fNNyr/F8Htu8A=";
-> +    fetchSubmodules = true;
->    };
 
-IIRC this is broken on macOS. I may test it later.
+See https://github.com/NixOS/nixpkgs/pull/418125#discussion_r2156693061.

@@ -1,33 +1,17 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.derivations: avoid common double-warn with warnOnInstantiate
-Date: Thu, 19 Jun 2025 11:38:36 +0000
-Message-ID: <414606.r2942623605@nixpkgs.nixlore.dev>
-In-Reply-To: <414606@nixpkgs.nixlore.dev>
-References: <414606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchtor: init
+Date: Thu, 19 Jun 2025 11:51:02 +0000
+Message-ID: <414912.c2987809045@nixpkgs.nixlore.dev>
+In-Reply-To: <414912@nixpkgs.nixlore.dev>
+References: <414912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414606#pullrequestreview-2942623605
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414912#issuecomment-2987809045
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Wouldn't it make more sense to extend existing fetchers to recognize the `http://....onion` scheme?
 
-Approving, neat fix.
-
-I think this needs a little more explaining why the double warning happens in the first place.
-In order to understand how the fix works:
-
-`nix-build` / `nix-instantiate` commands require both `drvPath` and `outputName`
- 
-drvPath ->evaluation warning: 'opensycl' has been renamed to 'adaptivecpp'
-outputName -> evaluation warning: 'opensycl' has been renamed to 'adaptivecpp'
-
-Excluding `outputName` from the warning is fine i think.
-
-And all other attributes still contain the warning.
-
-Skimming through the nix manual i didn't find any commands that would only interact with ignored attributes (i.e. `outputName`) Which would lead to *non-warning* behavior. So i think this good to go.
-
-Reviewed-by: hsjobeki <hsjobeki@users.noreply.github.com>
+Current solution does seem hacky and does not extend to fetchpatch, etc.

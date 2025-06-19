@@ -1,59 +1,56 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "qbisi" <qbisicwate@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libxml2: 2.14.3 -> 2.14.4-unstable-06-20
-Date: Thu, 19 Jun 2025 22:20:48 +0000
-Message-ID: <418280@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libxml2: 2.14.3 -> 2.14.4-unstable-06-20
+Date: Thu, 19 Jun 2025 22:20:49 +0000
+Message-ID: <418280.patch.5ce9f8bc2ff4@nixpkgs.nixlore.dev>
+In-Reply-To: <418280@nixpkgs.nixlore.dev>
+References: <418280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418280
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418280/commits/5ce9f8bc2ff42a437d83c5f7e228f88277556ed7
 X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Missing endif() statement in libxml2-config.cmake file since v2.14.4~7.
-Causing find_package(libxml2) failed in many cmake projects.
+Diff: https://gitlab.gnome.org/GNOME/libxml2/-/compare/5133461b05f0f66e6c5b0fecd5f29dc5cd967302...356542324fa439de544b5e419b91ae68d42c306c
 
-This bug was introduced in
-    https://gitlab.gnome.org/GNOME/libxml2/-/commit/28ccdaf93c6d114408bae446f1c8c0d16e9e3fc3
-fixed in master branch by removing httpsupport
-    https://gitlab.gnome.org/GNOME/libxml2/-/commit/b85d77d156476bcb910b2a25b21a091957d10de6
-fixed in 2.14 branch by adding missing endif() statement
-    https://gitlab.gnome.org/GNOME/libxml2/-/commit/d3e33dc214276498e73b61188be02b2863c9670a
-
-Related upstream issue:
-https://gitlab.gnome.org/GNOME/libxml2/-/issues/943
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+This diff includes several bug fixes related to the CMake config file.
 ---
+ pkgs/development/libraries/libxml2/default.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/418280
-base-commit: 97fc42524411e67d2c2ddc4032702db8b961051c
+diff --git a/pkgs/development/libraries/libxml2/default.nix b/pkgs/development/libraries/libxml2/default.nix
+index b24fa3eeacd6..a778859a1265 100644
+--- a/pkgs/development/libraries/libxml2/default.nix
++++ b/pkgs/development/libraries/libxml2/default.nix
+@@ -33,7 +33,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libxml2";
+-  version = "2.14.3";
++  version = "2.14.4-unstable-2025-06-20";
+ 
+   outputs =
+     [
+@@ -50,8 +50,8 @@ stdenv.mkDerivation (finalAttrs: {
+     domain = "gitlab.gnome.org";
+     owner = "GNOME";
+     repo = "libxml2";
+-    rev = "5133461b05f0f66e6c5b0fecd5f29dc5cd967302"; # some security- and bugfixes ahead of 2.14
+-    hash = "sha256-xLRey6mRsRhgfASIQWOTofcQcLU0Daeg33pxGN0l66I=";
++    rev = "356542324fa439de544b5e419b91ae68d42c306c"; # some bugfixes right behind 2.14.4
++    hash = "sha256-0jo08ECX+oP7Ekjgw3ZgOh+fSiNjlbjoZc4p3PqomJA=";
+   };
+ 
+   strictDeps = true;
+@@ -142,6 +142,10 @@ stdenv.mkDerivation (finalAttrs: {
+       pkg-config = testers.hasPkgConfigModules {
+         package = finalAttrs.finalPackage;
+       };
++      cmake-config = testers.hasCmakeConfigModules {
++        moduleNames = [ "LibXml2" ];
++        package = finalAttrs.finalPackage;
++      };
+     };
+   };
+ 

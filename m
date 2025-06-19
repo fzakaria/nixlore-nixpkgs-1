@@ -1,17 +1,48 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ci/eval: specify temp Nix store for Nix commands
-Date: Thu, 19 Jun 2025 13:22:03 +0000
-Message-ID: <418153.r2943005649@nixpkgs.nixlore.dev>
-In-Reply-To: <418153@nixpkgs.nixlore.dev>
-References: <418153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vassal: add desktop entry
+Date: Thu, 19 Jun 2025 13:25:45 +0000
+Message-ID: <418154.c2988097027@nixpkgs.nixlore.dev>
+In-Reply-To: <418154@nixpkgs.nixlore.dev>
+References: <418154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418153#pullrequestreview-2943005649
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418154#issuecomment-2988097027
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## `nixpkgs-review` result
 
-Judging by the number of rebuilds.. this change proposed here seems to throw off the comparison between master branch and the PR. No attrpaths match anymore, thus *everything* is supposedly rebuilt. Thus, I'd say this doesn't work as is.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 418154`
+Commit: `35bbc83f153a3d1cb51a805d63a77bf9dffbdb1c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vassal
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vassal
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vassal
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vassal

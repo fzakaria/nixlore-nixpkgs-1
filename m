@@ -1,86 +1,100 @@
-From: =?utf-8?q?Federico_Dami=C3=A1n_Schonborn?= <federicoschonborn@disroot.org>
+From: "shaunkh" <shaunkh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kdePackages.dynamic-workspaces: init at 3.2
-Date: Thu, 19 Jun 2025 01:57:17 +0000
-Message-ID: <418025.patch.54c77e4dab34@nixpkgs.nixlore.dev>
-In-Reply-To: <418025@nixpkgs.nixlore.dev>
-References: <418025@nixpkgs.nixlore.dev>
+Subject: pythonPackages.ckzg: build failing on NixOS
+Date: Thu, 19 Jun 2025 01:58:26 +0000
+Message-ID: <418026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418025/commits/54c77e4dab347b53e51ec41530da8f443ad5dfa4
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/418026
+X-GitHub-Login: shaunkh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Federico Damián Schonborn <federicoschonborn@disroot.org>
----
- pkgs/kde/default.nix                          |  1 +
- .../dynamic-workspaces/default.nix            | 47 +++++++++++++++++++
- 2 files changed, 48 insertions(+)
- create mode 100644 pkgs/kde/third-party/dynamic-workspaces/default.nix
+### Nixpkgs version
 
-diff --git a/pkgs/kde/default.nix b/pkgs/kde/default.nix
-index fd8953071bc2..d10821d91da3 100644
---- a/pkgs/kde/default.nix
-+++ b/pkgs/kde/default.nix
-@@ -90,6 +90,7 @@ let
-         pulseaudio-qt = self.callPackage ./misc/pulseaudio-qt { };
- 
-         applet-window-buttons6 = self.callPackage ./third-party/applet-window-buttons6 { };
-+        dynamic-workspaces = self.callPackage ./third-party/dynamic-workspaces { };
-         karousel = self.callPackage ./third-party/karousel { };
-         koi = self.callPackage ./third-party/koi { };
-         krohnkite = self.callPackage ./third-party/krohnkite { };
-diff --git a/pkgs/kde/third-party/dynamic-workspaces/default.nix b/pkgs/kde/third-party/dynamic-workspaces/default.nix
-new file mode 100644
-index 000000000000..39837e11d96c
---- /dev/null
-+++ b/pkgs/kde/third-party/dynamic-workspaces/default.nix
-@@ -0,0 +1,47 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  kpackage,
-+  kwin,
-+}:
-+
-+stdenv.mkDerivation {
-+  pname = "dynamic-workspaces";
-+  version = "3.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "d86leader";
-+    repo = "dynamic_workspaces";
-+    # 3.2 was released on KDE Store but not tagged.
-+    rev = "a06e723804398d672be74eba0cd4ccee062e1410";
-+    hash = "sha256-fOxWVj6bB5nBiPXvVvjwc3MVjKWaOniqPe7UnsPsusE=";
-+  };
-+
-+  nativeBuildInputs = [
-+    kpackage
-+  ];
-+
-+  buildInputs = [
-+    kwin
-+  ];
-+
-+  dontBuild = true;
-+  dontWrapQtApps = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    kpackagetool6 --type KWin/Script --install $src --packageroot $out/share/kwin/scripts
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "KWin script that automatically adds/removes virtual desktops";
-+    homepage = "https://github.com/maurges/dynamic_workspaces";
-+    license = lib.licenses.bsd3;
-+    maintainers = with lib.maintainers; [ federicoschonborn ];
-+    platforms = lib.platforms.all;
-+  };
-+}
+- Unstable (25.11)
+
+### Describe the bug
+
+When building web3py for a devshell on NixOS, getting this error:
+
+```
+error: builder for '/nix/store/f0lkh4vc5x6170w2vxp9c97v7br7hd6g-python3.12-ckzg-2.1.1.drv' failed with exit code 1;
+       last 16 log lines:
+       > Sourcing python-remove-tests-dir-hook
+       > Sourcing python-catch-conflicts-hook.sh
+       > Sourcing python-remove-bin-bytecode-hook.sh
+       > Sourcing wheel setup hook
+       > Using wheelUnpackPhase
+       > Sourcing pypa-install-hook
+       > Using pypaInstallPhase
+       > Sourcing python-imports-check-hook.sh
+       > Using pythonImportsCheckPhase
+       > Sourcing python-namespaces-hook
+       > Sourcing python-catch-conflicts-hook.sh
+       > Running phase: unpackPhase
+       > Executing wheelUnpackPhase
+       > Finished executing wheelUnpackPhase
+       > Running phase: patchPhase
+       > substitute(): ERROR: file 'src/Makefile' does not exist
+       For full logs, run:
+         nix log /nix/store/f0lkh4vc5x6170w2vxp9c97v7br7hd6g-python3.12-ckzg-2.1.1.drv
+error: 1 dependencies of derivation '/nix/store/aw7lzqlv5mqqka9sas5288rh6qnp2bw1-python3-3.12.10-env.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/mc48rpi1gyph8wbzi4yxyxlpsyyz5vxs-nix-shell-env.drv' failed to build
+```
+
+### Steps to reproduce
+
+Create a devShell in a flake for FastAPI python project with Web3.py and try to build the project. 
+
+### Expected behaviour
+
+Build was supposed to succeed and immediately get put into the development shell
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.32, NixOS, 25.11 (Xantusia), 25.11.20250607.3e3afe5`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.3`
+ - channels(root): `"home-manager, nixos"`
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/418026

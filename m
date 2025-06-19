@@ -1,12 +1,12 @@
 From: "nomis" <nomis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] dtee: init at 1.1.3
-Date: Thu, 19 Jun 2025 19:24:12 +0000
-Message-ID: <417973.rc2157553738@nixpkgs.nixlore.dev>
-In-Reply-To: <417973.rc2156729750@nixpkgs.nixlore.dev>
-References: <417973@nixpkgs.nixlore.dev> <417973.rc2156729750@nixpkgs.nixlore.dev>
+Date: Thu, 19 Jun 2025 19:24:17 +0000
+Message-ID: <417973.rc2157553825@nixpkgs.nixlore.dev>
+In-Reply-To: <417973.rc2156730116@nixpkgs.nixlore.dev>
+References: <417973@nixpkgs.nixlore.dev> <417973.rc2156730116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417973#discussion_r2157553738
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417973#discussion_r2157553825
 X-GitHub-Login: nomis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/dt/dtee/package.nix b/pkgs/by-name/dt/dtee/package.nix
 > @@ -0,0 +1,93 @@
 > [...]
-> +  bash,
-> +  coreutils,
-> +  diffutils,
-> +  findutils,
-> +  glibcLocales,
-> +}:
-> +
 > +stdenv.mkDerivation rec {
+> +  pname = "dtee";
+> +  version = "1.1.3";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "nomis";
+> +    repo = "dtee";
+> +    tag = version;
 
 Changed

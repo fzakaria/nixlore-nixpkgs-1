@@ -1,13 +1,13 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "MisterRager" <MisterRager@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oh-my-posh: 24.11.4 -> 24.18.0
-Date: Wed, 18 Jun 2025 20:50:16 +0000
-Message-ID: <371853.closed.1750279816@nixpkgs.nixlore.dev>
-In-Reply-To: <371853@nixpkgs.nixlore.dev>
-References: <371853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] Update Kubernetes CoreDNS to 1.12.0
+Date: Thu, 19 Jun 2025 04:26:13 +0000
+Message-ID: <371557.closed.1750307173@nixpkgs.nixlore.dev>
+In-Reply-To: <371557@nixpkgs.nixlore.dev>
+References: <371557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371853
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371557
+X-GitHub-Login: MisterRager
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit

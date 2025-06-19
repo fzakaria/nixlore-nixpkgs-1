@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] btrfs-assistant: 2.1.1 -> 2.2
-Date: Thu, 19 Jun 2025 15:03:43 +0000
-Message-ID: <418050.merged.1750345423@nixpkgs.nixlore.dev>
-In-Reply-To: <418050@nixpkgs.nixlore.dev>
-References: <418050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] unbound: support DNS over QUIC (RFC 9250)
+Date: Thu, 19 Jun 2025 15:06:35 +0000
+Message-ID: <417917.c2988438208@nixpkgs.nixlore.dev>
+In-Reply-To: <417917@nixpkgs.nixlore.dev>
+References: <417917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418050
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417917#issuecomment-2988438208
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 330102adb9b3f410d51b71d6a20ab8a538714c01.
+~~Ah yeah you'll need to rebase to the new master branch (*after* the recent staging-next merge) to get openssl 3.5.0 as base~~ or quictls, but dunno why its not picking up

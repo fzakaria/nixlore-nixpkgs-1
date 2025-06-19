@@ -1,15 +1,15 @@
 From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdePackages.dynamic-workspaces: init at 3.2
-Date: Thu, 19 Jun 2025 07:20:42 +0000
-Message-ID: <418025.merged.1750317642@nixpkgs.nixlore.dev>
-In-Reply-To: <418025@nixpkgs.nixlore.dev>
-References: <418025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] python313Packages.streaming-form-data: fix build
+Date: Thu, 19 Jun 2025 07:21:06 +0000
+Message-ID: <417975.merged.1750317666@nixpkgs.nixlore.dev>
+In-Reply-To: <417975@nixpkgs.nixlore.dev>
+References: <417975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418025
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417975
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8a19416b5ef4e25b976cdd686e978c05a60071b3.
+Merged into release-25.05 as c49c482d40df6ddbf16a58b6224338bc021a208f.

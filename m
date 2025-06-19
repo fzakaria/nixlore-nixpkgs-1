@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.datalad: 1.1.5 -> 1.2.0
-Date: Wed, 18 Jun 2025 21:49:57 +0000
-Message-ID: <409455.closed.1750283397@nixpkgs.nixlore.dev>
-In-Reply-To: <409455@nixpkgs.nixlore.dev>
-References: <409455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amnezia-vpn: 4.8.6.0 -> 4.8.7.2
+Date: Thu, 19 Jun 2025 00:59:42 +0000
+Message-ID: <409251.c2986176489@nixpkgs.nixlore.dev>
+In-Reply-To: <409251@nixpkgs.nixlore.dev>
+References: <409251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409455
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409251#issuecomment-2986176489
+X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> Please remove the vendored openssl copy at `/build/source/service/server/../../client/3rd-prebuilt/3rd-prebuilt/openssl//linux/x86_64/libcrypto.a`
+
+Can you do that? I don't have time to maintain this PR for now.

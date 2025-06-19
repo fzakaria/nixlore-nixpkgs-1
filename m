@@ -1,55 +1,190 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] nixos-rebuild-ng: validate NixOS configuration path
-Date: Thu, 19 Jun 2025 19:40:14 +0000
-Message-ID: <418243@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] nixos-rebuild-ng: validate NixOS configuration path
+Date: Thu, 19 Jun 2025 19:40:15 +0000
+Message-ID: <418243.patch.0dce56f3f52e@nixpkgs.nixlore.dev>
+In-Reply-To: <418243@nixpkgs.nixlore.dev>
+References: <418243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418243
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418243/commits/0dce56f3f52ee767c6d7aa816675d33c1c12a630
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When `path://` or `git+file://` protocol is used in Flake mode (that is the most common case since we normalize the paths, see PR #375493) and the current working directory in a symlink pointing base store path to the Nix store (e.g., /run/opengl-driver/lib), there is a nasty bug where Nix resolves the path as the Nix store path of the current derivation instead of the target derivation.
+When `path://` or `git+file://` protocol is used in Flake mode (that is
+the most common case since we normalize the paths, see PR #375493) and
+the current working directory in a symlink pointing base store path to
+the Nix store (e.g., /run/opengl-driver/lib), there is a nasty bug where
+Nix resolves the path as the Nix store path of the current derivation
+instead of the target derivation.
 
-Since we blindly activate this path, this can corrupt the installation and break some other activation scripts, like `systemd-boot-builder.py`. While it is possible to recover this situation using `nix-env -p /nix/var/nix/profiles/system --delete-generations old`, this is far from ideal.
+Since we blindly activate this path, this can corrupt the installation
+and break some other activation scripts, like `systemd-boot-builder.py`.
+While it is possible to recover this situation using `nix-env -p
+/nix/var/nix/profiles/system --delete-generations old`, this is far from
+ideal.
 
-This commit solves it by validating that the resolved NixOS configuration path includes at least `$out/nixos-version`. I am not sure if this is going to break some cases so there is a escape hatch in the form of the environment variable
-`NIXOS_REBUILD_I_UNDERSTAND_THE_CONSEQUENCES_PLEASE_BREAK_MY_SYSTEM`, but in general it looks safe.
-
-Fix: #144811.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+This commit solves it by validating that the resolved NixOS
+configuration path includes at least `$out/nixos-version`. I am not sure
+if this is going to break some cases so there is a escape hatch in the
+form of the environment variable
+`NIXOS_REBUILD_I_UNDERSTAND_THE_CONSEQUENCES_PLEASE_BREAK_MY_SYSTEM`,
+but in general it looks safe.
 ---
+ .../src/nixos_rebuild/__init__.py             | 26 ++++++++++
+ .../nixos-rebuild-ng/src/tests/test_main.py   | 50 ++++++++++++++++---
+ 2 files changed, 69 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/418243
-base-commit: 7c80f6caa44b529d76d0b0c825d7f056fcf76ad9
+diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py
+index 838b8913abb3..fb68b219c1f9 100644
+--- a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py
++++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py
+@@ -5,6 +5,7 @@ import os
+ import sys
+ from pathlib import Path
+ from subprocess import CalledProcessError, run
++from textwrap import dedent
+ from typing import Final, assert_never
+ 
+ from . import nix, tmpdir
+@@ -329,6 +330,30 @@ def reexec(
+                 os.execve(current, argv, os.environ | {"_NIXOS_REBUILD_REEXEC": "1"})
+ 
+ 
++def validate_nixos_config(path_to_config: Path) -> None:
++    if not (path_to_config / "nixos-version").exists() and not os.environ.get(
++        "NIXOS_REBUILD_I_UNDERSTAND_THE_CONSEQUENCES_PLEASE_BREAK_MY_SYSTEM"
++    ):
++        msg = dedent(
++            # the lowercase for the first letter below is proposital
++            f"""
++                your NixOS configuration path seems to be missing essential files.
++                To avoid corrupting your current NixOS installation, the activation will abort.
++
++                This could be caused by Nix bug: https://github.com/NixOS/nix/issues/13367.
++                This is the evaluated NixOS configuration path: {path_to_config}.
++                Change the directory to somewhere else (e.g., `cd $HOME`) before trying again.
++
++                If you think this is a mistake, you can set the environment variable
++                NIXOS_REBUILD_I_UNDERSTAND_THE_CONSEQUENCES_PLEASE_BREAK_MY_SYSTEM to 1
++                and re-run the command to continue.
++                Please open an issue if this is the case.
++            """
++        ).strip()
++        logger.error(msg)
++        sys.exit(1)
++
++
+ def execute(argv: list[str]) -> None:
+     args, args_groups = parse_args(argv)
+ 
+@@ -488,6 +513,7 @@ def execute(argv: list[str]) -> None:
+                     copy_flags=copy_flags,
+                 )
+                 if action in (Action.SWITCH, Action.BOOT):
++                    validate_nixos_config(path_to_config)
+                     nix.set_profile(
+                         profile,
+                         path_to_config,
+diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_main.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_main.py
+index a66d70498c5f..345c8bd32f79 100644
+--- a/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_main.py
++++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_main.py
+@@ -213,7 +213,11 @@ def test_reexec_flake(
+     )
+ 
+ 
+-@patch.dict(os.environ, {}, clear=True)
++@patch.dict(
++    os.environ,
++    {"NIXOS_REBUILD_I_UNDERSTAND_THE_CONSEQUENCES_PLEASE_BREAK_MY_SYSTEM": "1"},
++    clear=True,
++)
+ @patch("subprocess.run", autospec=True)
+ def test_execute_nix_boot(mock_run: Mock, tmp_path: Path) -> None:
+     nixpkgs_path = tmp_path / "nixpkgs"
+@@ -291,7 +295,15 @@ def test_execute_nix_boot(mock_run: Mock, tmp_path: Path) -> None:
+                     "boot",
+                 ],
+                 check=True,
+-                **(DEFAULT_RUN_KWARGS | {"env": {"NIXOS_INSTALL_BOOTLOADER": "0"}}),
++                **(
++                    DEFAULT_RUN_KWARGS
++                    | {
++                        "env": {
++                            "NIXOS_INSTALL_BOOTLOADER": "0",
++                            "NIXOS_REBUILD_I_UNDERSTAND_THE_CONSEQUENCES_PLEASE_BREAK_MY_SYSTEM": "1",
++                        }
++                    }
++                ),
+             ),
+         ]
+     )
+@@ -421,7 +433,11 @@ def test_execute_nix_build_image_flake(mock_run: Mock, tmp_path: Path) -> None:
+     )
+ 
+ 
+-@patch.dict(os.environ, {}, clear=True)
++@patch.dict(
++    os.environ,
++    {"NIXOS_REBUILD_I_UNDERSTAND_THE_CONSEQUENCES_PLEASE_BREAK_MY_SYSTEM": "1"},
++    clear=True,
++)
+ @patch("subprocess.run", autospec=True)
+ def test_execute_nix_switch_flake(mock_run: Mock, tmp_path: Path) -> None:
+     config_path = tmp_path / "test"
+@@ -498,13 +514,25 @@ def test_execute_nix_switch_flake(mock_run: Mock, tmp_path: Path) -> None:
+                     "switch",
+                 ],
+                 check=True,
+-                **(DEFAULT_RUN_KWARGS | {"env": {"NIXOS_INSTALL_BOOTLOADER": "1"}}),
++                **(
++                    DEFAULT_RUN_KWARGS
++                    | {
++                        "env": {
++                            "NIXOS_INSTALL_BOOTLOADER": "1",
++                            "NIXOS_REBUILD_I_UNDERSTAND_THE_CONSEQUENCES_PLEASE_BREAK_MY_SYSTEM": "1",
++                        }
++                    }
++                ),
+             ),
+         ]
+     )
+ 
+ 
+-@patch.dict(os.environ, {}, clear=True)
++@patch.dict(
++    os.environ,
++    {"NIXOS_REBUILD_I_UNDERSTAND_THE_CONSEQUENCES_PLEASE_BREAK_MY_SYSTEM": "1"},
++    clear=True,
++)
+ @patch("subprocess.run", autospec=True)
+ @patch("uuid.uuid4", autospec=True)
+ @patch(get_qualified_name(nr.cleanup_ssh), autospec=True)
+@@ -714,7 +742,11 @@ def test_execute_nix_switch_build_target_host(
+     )
+ 
+ 
+-@patch.dict(os.environ, {}, clear=True)
++@patch.dict(
++    os.environ,
++    {"NIXOS_REBUILD_I_UNDERSTAND_THE_CONSEQUENCES_PLEASE_BREAK_MY_SYSTEM": "1"},
++    clear=True,
++)
+ @patch("subprocess.run", autospec=True)
+ @patch(get_qualified_name(nr.cleanup_ssh), autospec=True)
+ def test_execute_nix_switch_flake_target_host(
+@@ -817,7 +849,11 @@ def test_execute_nix_switch_flake_target_host(
+     )
+ 
+ 
+-@patch.dict(os.environ, {}, clear=True)
++@patch.dict(
++    os.environ,
++    {"NIXOS_REBUILD_I_UNDERSTAND_THE_CONSEQUENCES_PLEASE_BREAK_MY_SYSTEM": "1"},
++    clear=True,
++)
+ @patch("subprocess.run", autospec=True)
+ @patch(get_qualified_name(nr.cleanup_ssh), autospec=True)
+ def test_execute_nix_switch_flake_build_host(

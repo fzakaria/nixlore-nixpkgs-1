@@ -1,91 +1,48 @@
-From: "DieracDelta" <DieracDelta@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] matrix-synapse: 1.131.0 -> 1.132.0
-Date: Thu, 19 Jun 2025 00:34:02 +0000
-Message-ID: <417990.c2986134005@nixpkgs.nixlore.dev>
-In-Reply-To: <417990@nixpkgs.nixlore.dev>
-References: <417990@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sage: pin python to 3.12 for getrandbits() compat
+Date: Thu, 19 Jun 2025 00:37:00 +0000
+Message-ID: <418009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417990#issuecomment-2986134005
-X-GitHub-Login: DieracDelta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418009
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+https://github.com/python/cpython/issues/135326 is an unintended regression in Python 3.13.4 that directly hits Sage. It is fixed in Python 3.13.5, which is already in staging (#416039), but let's temporarily pin Sage to avoid disturbing users in the meantime.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 417990`
-Commit: `83ef4fc3871086eb93bebd10adcf2a7cdd3c3f97`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 1 package blacklisted:
-
-- nixos-install-tools
-
-  :white_check_mark: 13 packages built:
-
-- matrix-synapse
-- matrix-synapse-plugins.matrix-synapse-ldap3
-- matrix-synapse-plugins.matrix-synapse-ldap3.dist
-- matrix-synapse-plugins.matrix-synapse-mjolnir-antispam
-- matrix-synapse-plugins.matrix-synapse-mjolnir-antispam.dist
-- matrix-synapse-plugins.matrix-synapse-s3-storage-provider
-- matrix-synapse-plugins.matrix-synapse-s3-storage-provider.dist
-- matrix-synapse-plugins.matrix-synapse-shared-secret-auth
-- matrix-synapse-plugins.matrix-synapse-shared-secret-auth.dist
-- matrix-synapse-plugins.synapse-http-antispam
-- matrix-synapse-plugins.synapse-http-antispam.dist
-- matrix-synapse-unwrapped
-- matrix-synapse-unwrapped.dist
-
----
-### `aarch64-linux`
-
-  :fast_forward: 1 package blacklisted:
-
-- nixos-install-tools
-
-  :x: 13 packages failed to build:
-
-- matrix-synapse
-- matrix-synapse-plugins.matrix-synapse-ldap3
-- matrix-synapse-plugins.matrix-synapse-ldap3.dist
-- matrix-synapse-plugins.matrix-synapse-mjolnir-antispam
-- matrix-synapse-plugins.matrix-synapse-mjolnir-antispam.dist
-- matrix-synapse-plugins.matrix-synapse-s3-storage-provider
-- matrix-synapse-plugins.matrix-synapse-s3-storage-provider.dist
-- matrix-synapse-plugins.matrix-synapse-shared-secret-auth
-- matrix-synapse-plugins.matrix-synapse-shared-secret-auth.dist
-- matrix-synapse-plugins.synapse-http-antispam
-- matrix-synapse-plugins.synapse-http-antispam.dist
-- matrix-synapse-unwrapped
-- matrix-synapse-unwrapped.dist
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
 
 ---
 
-Error logs: `aarch64-linux`
+Add a :+1: [reaction] to [pull requests you find important].
 
-matrix-synapse-unwrapped
-<pre>  File "/nix/store/laagvlyfad27kp38y4lz0zkm5ji1ck0s-python3.13-twisted-24.11.0/lib/python3.13/site-packages/twisted/internet/defer.py", line 1088, in _runCallbacks
-    current.result = callback(  # type: ignore[misc]
-  File "/build/source/tests/server.py", line 771, in <lambda>
-    d.addCallback(lambda x: function(*args, **kwargs))
-  File "/nix/store/laagvlyfad27kp38y4lz0zkm5ji1ck0s-python3.13-twisted-24.11.0/lib/python3.13/site-packages/twisted/enterprise/adbapi.py", line 282, in _runWithConnection
-    result = func(conn, *args, **kw)
-  File "/nix/store/k4pfvyj69jabbylklcvs7mdzpyby8bri-matrix-synapse-1.132.0/lib/python3.13/site-packages/synapse/storage/database.py", line 1000, in inner_func
-    str(curr_context), parent_context=parent_context
-  File "/nix/store/k4pfvyj69jabbylklcvs7mdzpyby8bri-matrix-synapse-1.132.0/lib/python3.13/site-packages/synapse/logging/context.py", line 243, in __str__
-    def __str__(self) -> str:
-  File "/build/source/tests/utils.py", line 424, in handle_timeout
-    raise TestTimeout(self.error_message)
-tests.utils.TestTimeout: Test timed out after 5s
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-tests.handlers.test_worker_lock.WorkerLockTestCase.test_lock_contention
--------------------------------------------------------------------------------
-Ran 4108 tests in 2484.540s
-
-FAILED (skips=168, failures=1, successes=3939)</pre>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/418009
+base-commit: 31f909a0654bfc6aabfced4cfc3cf60ac8b4f6b9

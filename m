@@ -1,42 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hermitcli: 0.44.8 -> 0.44.9
-Date: Thu, 19 Jun 2025 01:32:50 +0000
-Message-ID: <418022.patch.f3a8b9b2a069@nixpkgs.nixlore.dev>
-In-Reply-To: <418022@nixpkgs.nixlore.dev>
-References: <418022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.semchunk: 3.2.1 -> 3.2.2
+Date: Thu, 19 Jun 2025 01:33:46 +0000
+Message-ID: <418006.rc2155839286@nixpkgs.nixlore.dev>
+In-Reply-To: <418006.patch.60d3651e0f71@nixpkgs.nixlore.dev>
+References: <418006@nixpkgs.nixlore.dev> <418006.patch.60d3651e0f71@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418022/commits/f3a8b9b2a0692d0b2192f6b04d3fbb445643d397
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418006#discussion_r2155839286
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/he/hermitcli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/python-modules/semchunk/default.nix b/pkgs/development/python-modules/semchunk/default.nix
+> @@ -9,12 +9,12 @@
+>  
+>  buildPythonPackage rec {
+>    pname = "semchunk";
+> -  version = "3.2.1";
+> +  version = "3.2.2";
+>    pyproject = true;
+>  
+>    src = fetchPypi {
 
-diff --git a/pkgs/by-name/he/hermitcli/package.nix b/pkgs/by-name/he/hermitcli/package.nix
-index bafde8c09fb0..cead30d849c8 100644
---- a/pkgs/by-name/he/hermitcli/package.nix
-+++ b/pkgs/by-name/he/hermitcli/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "hermit";
--  version = "0.44.8";
-+  version = "0.44.9";
- 
-   src = fetchFromGitHub {
-     rev = "v${version}";
-     owner = "cashapp";
-     repo = "hermit";
--    hash = "sha256-euSuOYHroTJTifUcthHr4oQktTmE62qf2y6p6fBy9fI=";
-+    hash = "sha256-nnDpwVYQvNxCH05DQboRTeyDBIWmdgU9qQD1mD9cSqE=";
-   };
- 
--  vendorHash = "sha256-GnZqM5ZKpg2yKAzUaXLOOKspbpjNnihscftkDT/7P9w=";
-+  vendorHash = "sha256-9WaAyf1DHoQRW+m8sgH9eQoHBSDDvqDsGy40mkmdhFA=";
- 
-   subPackages = [ "cmd/hermit" ];
- 
+`fetchFromGitHub` is preferred

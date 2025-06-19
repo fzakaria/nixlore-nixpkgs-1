@@ -1,42 +1,71 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.mizani: 0.13.5 -> 0.14.2
-Date: Thu, 19 Jun 2025 06:51:50 +0000
-Message-ID: <418083.patch.414c77359a14@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.plotnine: relax mizani dependency and adapt to breaking changes
+Date: Thu, 19 Jun 2025 06:51:51 +0000
+Message-ID: <418083.patch.216f731386c2@nixpkgs.nixlore.dev>
 In-Reply-To: <418083@nixpkgs.nixlore.dev>
 References: <418083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418083/commits/414c77359a1442441ae9572ff3e95d44cd4e2426
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418083/commits/216f731386c23ae6a32ea960257f47b62ba32917
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff:
-https://github.com/has2k1/mizani/compare/refs/tags/v0.13.5...refs/tags/v0.14.2
-Changelog: https://github.com/has2k1/mizani/releases/tag/v0.14.2
 ---
- pkgs/development/python-modules/mizani/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/plotnine/default.nix       | 24 +++++++++++++++----
+ 1 file changed, 20 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mizani/default.nix b/pkgs/development/python-modules/mizani/default.nix
-index a4b47e4b46ba..adad2c3a3c7b 100644
---- a/pkgs/development/python-modules/mizani/default.nix
-+++ b/pkgs/development/python-modules/mizani/default.nix
-@@ -19,14 +19,14 @@
+diff --git a/pkgs/development/python-modules/plotnine/default.nix b/pkgs/development/python-modules/plotnine/default.nix
+index 819f7f87a54c..5bc54a27ef58 100644
+--- a/pkgs/development/python-modules/plotnine/default.nix
++++ b/pkgs/development/python-modules/plotnine/default.nix
+@@ -19,6 +19,7 @@
+   pytestCheckHook,
+   pytest-cov-stub,
+   scikit-misc,
++  writableTmpDirAsHomeHook,
+ }:
  
  buildPythonPackage rec {
-   pname = "mizani";
--  version = "0.13.5";
-+  version = "0.14.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "has2k1";
-     repo = "mizani";
-     tag = "v${version}";
--    hash = "sha256-W88B8WCwIqjMhjoDJaksHBhvg/Sr0RRDwo9stniyzkM=";
-+    hash = "sha256-g7eGajqFLgFWxNKefuYVWF439zVohU8W1j3w91nblEY=";
+@@ -33,8 +34,26 @@ buildPythonPackage rec {
+     hash = "sha256-nTMu0zx13XepqQyrJrAvBCjjHdY02tlXlFk2kITHZfI=";
    };
  
++  # Fixes: TypeError: hue_pal.__init__() got an unexpected keyword argument 'color_space'
++  #
++  # In the mizani 0.14.0 release, hue_pal was changed to use HCL color space from HSL (or HSLuv) space.
++  # The previous functionality is still available with hls_pal.
++  postPatch = ''
++    substituteInPlace plotnine/scales/scale_color.py \
++      --replace-fail \
++        "from mizani.palettes import hue_pal" \
++        "from mizani.palettes import hls_pal" \
++      --replace-fail \
++        "hue_pal(" \
++        "hls_pal("
++  '';
++
    build-system = [ setuptools-scm ];
+ 
++  pythonRelaxDeps = [
++    "mizani"
++  ];
++
+   dependencies = [
+     matplotlib
+     mizani
+@@ -49,12 +68,9 @@ buildPythonPackage rec {
+     pytestCheckHook
+     pytest-cov-stub
+     scikit-misc
++    writableTmpDirAsHomeHook
+   ];
+ 
+-  preCheck = ''
+-    export HOME=$(mktemp -d)
+-  '';
+-
+   pythonImportsCheck = [ "plotnine" ];
+ 
+   disabledTests = [

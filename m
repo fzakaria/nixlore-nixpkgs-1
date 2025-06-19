@@ -1,15 +1,20 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] batman-adv: 2025.1 -> 2025.2
-Date: Thu, 19 Jun 2025 18:40:38 +0000
-Message-ID: <418127.merged.1750358438@nixpkgs.nixlore.dev>
-In-Reply-To: <418127@nixpkgs.nixlore.dev>
-References: <418127@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] batman-adv: 2025.1 -> 2025.2
+Date: Thu, 19 Jun 2025 18:41:21 +0000
+Message-ID: <418229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418127
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418229
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 91d1a9588481cb6ab706d222fad6c23db0e7471b.
+Bot-based backport to `release-25.05`, triggered by a label in #418127.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/418229
+base-commit: b530547768e52213fd7a2c8c6d46c682945f390b

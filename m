@@ -1,31 +1,16 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "xokdvium" <xokdvium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xmake: 2.9.9 -> 3.0.0
-Date: Thu, 19 Jun 2025 18:02:48 +0000
-Message-ID: <418125.rc2157472608@nixpkgs.nixlore.dev>
-In-Reply-To: <418125.rc2156693061@nixpkgs.nixlore.dev>
-References: <418125@nixpkgs.nixlore.dev> <418125.rc2156693061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libdwarf: 0.11.1 -> 2.0.0, cpptrace: 0.8.3 -> 1.0.1
+Date: Thu, 19 Jun 2025 18:02:51 +0000
+Message-ID: <418194.r2943755987@nixpkgs.nixlore.dev>
+In-Reply-To: <418194@nixpkgs.nixlore.dev>
+References: <418194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418125#discussion_r2157472608
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418194#pullrequestreview-2943755987
+X-GitHub-Login: xokdvium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/xm/xmake/package.nix b/pkgs/by-name/xm/xmake/package.nix
-> @@ -1,28 +1,39 @@
-> [...]
-> +  version = "3.0.0";
-> +
-> +  src = fetchgit {
-> +    url = "https://github.com/xmake-io/xmake.git";
-> +    tag = "v${finalAttrs.version}";
-> +    hash = "sha256-JY94DaSZ12pRrcCPxoPaECRA8rMK6/fNNyr/F8Htu8A=";
-> +    fetchSubmodules = true;
->    };
-
-weird
-now it worked
-maybe it was something transient? idk
-when I first tried it, it just didn't download any of the submodules
-and no, it was not because of the hash
+Thanks! I've been meaning to get around to the bump, but seems you beat me to it.
+`cpptrace.passthru.tests` work fine for me on both x86_64-linux and x86_64-darwin. `nixpkgs-review` is still building on darwin.

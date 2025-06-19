@@ -1,8 +1,8 @@
 From: "TerryGarcia" <TerryGarcia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] simplex-chat-desktop: 6.3.5 -> 6.3.6
-Date: Thu, 19 Jun 2025 03:36:39 +0000
-Message-ID: <417995.closed.1750304199@nixpkgs.nixlore.dev>
+Date: Thu, 19 Jun 2025 03:36:42 +0000
+Message-ID: <417995.reopened.1750304202@nixpkgs.nixlore.dev>
 In-Reply-To: <417995@nixpkgs.nixlore.dev>
 References: <417995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

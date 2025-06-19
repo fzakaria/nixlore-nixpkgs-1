@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libupnp: 1.14.18 -> 1.14.25
-Date: Mon, 09 Jun 2025 09:26:52 +0000
-Message-ID: <306123.c2955208596@nixpkgs.nixlore.dev>
+Date: Thu, 19 Jun 2025 12:29:43 +0000
+Message-ID: <306123.c2987929488@nixpkgs.nixlore.dev>
 In-Reply-To: <306123@nixpkgs.nixlore.dev>
 References: <306123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306123#issuecomment-2955208596
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306123#issuecomment-2987929488
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,9 +23,9 @@ meta.homepage for libupnp is: https://pupnp.github.io/pupnp/
 
 ###### To inspect upstream changes
 
-- [Release on GitHub](https://github.com/pupnp/pupnp/releases/tag/release-1.14.23)
+- [Release on GitHub](https://github.com/pupnp/pupnp/releases/tag/release-1.14.24)
 
-- [Compare changes on GitHub](https://github.com/pupnp/pupnp/compare/release-1.14.18...release-1.14.23)
+- [Compare changes on GitHub](https://github.com/pupnp/pupnp/compare/release-1.14.18...release-1.14.24)
 
 ###### Impact
 
@@ -35,15 +35,15 @@ meta.homepage for libupnp is: https://pupnp.github.io/pupnp/
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 1.14.23 in filename of file in /nix/store/aq5p3s5cv24l4in1y9c38sl39nzpzfb5-libupnp-1.14.23
+- found 1.14.24 in filename of file in /nix/store/rxk8hl9nw0291shf1l7ghldlkxf30n4m-libupnp-1.14.24
 
 ---
 
 **Rebuild report** (if merged into master) (click to expand)
 ```
-100 total rebuild path(s)
+99 total rebuild path(s)
 
-100 package rebuild(s)
+99 package rebuild(s)
 
 First fifty rebuilds by attrpath
 
@@ -63,7 +63,6 @@ ctune
 deepin.deepin-music
 durden-wrapped
 eaglemode
-emulationstation
 gemrb
 gerbera
 gmrender-resurrect
@@ -96,13 +95,14 @@ obs-studio-plugins.obs-color-monitor
 obs-studio-plugins.obs-command-source
 obs-studio-plugins.obs-composite-blur
 obs-studio-plugins.obs-dir-watch-media
+obs-studio-plugins.obs-dvd-screensaver
 ```
 **Instructions to test this update** (click to expand)
 ---
 
 Either **download from the cache**:
 ```
-nix-store -r /nix/store/aq5p3s5cv24l4in1y9c38sl39nzpzfb5-libupnp-1.14.23 \
+nix-store -r /nix/store/rxk8hl9nw0291shf1l7ghldlkxf30n4m-libupnp-1.14.24 \
   --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-update-cache.nix-community.org/' \
   --option trusted-public-keys '
   nixpkgs-update-cache.nix-community.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM=
@@ -114,16 +114,16 @@ For the cached download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A libupnp https://github.com/r-ryantm/nixpkgs/archive/de3e39c26b458f1d3e9af0300f3514fc408ede82.tar.gz
+nix-build -A libupnp https://github.com/r-ryantm/nixpkgs/archive/3ce2f223342ee2c3b40d3a590ee907d14b070936.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/de3e39c26b458f1d3e9af0300f3514fc408ede82#libupnp
+nix build github:r-ryantm/nixpkgs/3ce2f223342ee2c3b40d3a590ee907d14b070936#libupnp
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/aq5p3s5cv24l4in1y9c38sl39nzpzfb5-libupnp-1.14.23
-ls -la /nix/store/aq5p3s5cv24l4in1y9c38sl39nzpzfb5-libupnp-1.14.23/bin
+ls -la /nix/store/rxk8hl9nw0291shf1l7ghldlkxf30n4m-libupnp-1.14.24
+ls -la /nix/store/rxk8hl9nw0291shf1l7ghldlkxf30n4m-libupnp-1.14.24/bin
 ```
 ---
 
@@ -149,17 +149,24 @@ Command: `nixpkgs-review`
 
 - obs-studio-plugins.obs-nvfbc
 
-  :x: 4 packages failed to build:
+  :x: 12 packages failed to build:
 
 - amule
 - amule-daemon
 - amule-gui
 - amule-web
+- animeko
+- mpd
+- mpd-small
+- mpd-small.doc
+- mpd.doc
+- mpd.man
+- obs-studio-plugins.obs-aitum-multistream
+- obs-studio-plugins.obs-vertical-canvas
 
-  :white_check_mark: 114 packages built:
+  :white_check_mark: 106 packages built:
 
 - anilibria-winmaclinux
-- animeko
 - arcan
 - arcan-all-wrapped
 - arcan-wrapped
@@ -202,11 +209,6 @@ Command: `nixpkgs-review`
 - libvlcpp
 - megaglest
 - minitube
-- mpd
-- mpd-small
-- mpd-small.doc
-- mpd.doc
-- mpd.man
 - obs-studio
 - obs-studio-plugins.advanced-scene-switcher
 - obs-studio-plugins.droidcam-obs
@@ -214,7 +216,6 @@ Command: `nixpkgs-review`
 - obs-studio-plugins.looking-glass-obs
 - obs-studio-plugins.obs-3d-effect
 - obs-studio-plugins.obs-advanced-masks
-- obs-studio-plugins.obs-aitum-multistream
 - obs-studio-plugins.obs-backgroundremoval
 - obs-studio-plugins.obs-color-monitor
 - obs-studio-plugins.obs-command-source
@@ -251,7 +252,6 @@ Command: `nixpkgs-review`
 - obs-studio-plugins.obs-tuna
 - obs-studio-plugins.obs-urlsource
 - obs-studio-plugins.obs-vaapi
-- obs-studio-plugins.obs-vertical-canvas
 - obs-studio-plugins.obs-vintage-filter
 - obs-studio-plugins.obs-vkcapture
 - obs-studio-plugins.obs-webkitgtk

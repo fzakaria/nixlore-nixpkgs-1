@@ -1,19 +1,17 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] SDL_image: 1.2.12-unstable-2025-04-27 -> 1.2.12-unstable-2025-06-15
-Date: Thu, 19 Jun 2025 19:52:04 +0000
-Message-ID: <418209.r2943921027@nixpkgs.nixlore.dev>
-In-Reply-To: <418209@nixpkgs.nixlore.dev>
-References: <418209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos-rebuild-ng: validate NixOS configuration path
+Date: Thu, 19 Jun 2025 19:52:27 +0000
+Message-ID: <418243.c2989036040@nixpkgs.nixlore.dev>
+In-Reply-To: <418243@nixpkgs.nixlore.dev>
+References: <418243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418209#pullrequestreview-2943921027
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418243#issuecomment-2989036040
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@tejing1 I changed my opinion about validating the NixOS path. It is probably the only idea that will cover all cases (in #417191, you could still corrupt your system if you passed `nixos-rebuild switch --flake path:/etc/nixos` for example).
 
-I saw the commit myself, considered it does absolutely nothing for nix, and decided the bot will get it :)
-
-Reviewed-by: GrimmTheShrimp <GrimmTheShrimp@users.noreply.github.com>
+I will only validate the 2 destructive cases though to not complicate too much the code, that is either the `switch` or `boot`. In the other cases you will probably still get a crypt error message (e.g., `boot-vm`), but at least your system will not be damaged.

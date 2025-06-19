@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librespeed-cli: 1.0.10 -> 1.0.12
-Date: Thu, 19 Jun 2025 18:16:48 +0000
-Message-ID: <418067.merged.1750357008@nixpkgs.nixlore.dev>
-In-Reply-To: <418067@nixpkgs.nixlore.dev>
-References: <418067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.qtile: 0.31.0 -> 0.32.0
+Date: Thu, 19 Jun 2025 18:18:03 +0000
+Message-ID: <418217.closed.1750357083@nixpkgs.nixlore.dev>
+In-Reply-To: <418217@nixpkgs.nixlore.dev>
+References: <418217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418067
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418217
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9c0f60491db3f1d26d44a47e15d61709b9c4d051.
+Closed without merging.

@@ -1,38 +1,40 @@
-From: "Martin Joerg" <martin.joerg@gmail.com>
+From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] mupdf: 1.26.1 -> 1.26.8
-Date: Thu, 19 Jun 2025 09:51:45 +0000
-Message-ID: <418118.patch.1b7e53f8aa0e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.pymupdf: 1.26.3 -> 1.26.4
+Date: Thu, 19 Jun 2025 09:51:46 +0000
+Message-ID: <418118.patch.a8d7cb55ad87@nixpkgs.nixlore.dev>
 In-Reply-To: <418118@nixpkgs.nixlore.dev>
 References: <418118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418118/commits/1b7e53f8aa0e643a93adbefe7027c63e0ebcf17f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418118/commits/a8d7cb55ad87a3128f0bbdd01dae4cc2a13912b0
 X-GitHub-Login: mjoerg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://cgit.ghostscript.com/cgi-bin/cgit.cgi/mupdf.git/plain/CHANGES?h=refs/tags/1.26.8
 ---
- pkgs/by-name/mu/mupdf/package.nix | 4 ++--
+ pkgs/development/python-modules/pymupdf/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/mu/mupdf/package.nix b/pkgs/by-name/mu/mupdf/package.nix
-index abb105b007d8..663afebde3b7 100644
---- a/pkgs/by-name/mu/mupdf/package.nix
-+++ b/pkgs/by-name/mu/mupdf/package.nix
-@@ -62,12 +62,12 @@ let
+diff --git a/pkgs/development/python-modules/pymupdf/default.nix b/pkgs/development/python-modules/pymupdf/default.nix
+index 15a7a69ba947..ed5b711b247b 100644
+--- a/pkgs/development/python-modules/pymupdf/default.nix
++++ b/pkgs/development/python-modules/pymupdf/default.nix
+@@ -45,7 +45,7 @@ let
  in
+ buildPythonPackage rec {
+   pname = "pymupdf";
+-  version = "1.26.3";
++  version = "1.26.4";
+   pyproject = true;
  
- stdenv.mkDerivation rec {
--  version = "1.26.1";
-+  version = "1.26.8";
-   pname = "mupdf";
- 
-   src = fetchurl {
-     url = "https://mupdf.com/downloads/archive/${pname}-${version}-source.tar.gz";
--    hash = "sha256-vc4BfHdnRMKIsCECl37gN4y0NseN+BJ6I/KB8TYEBv0=";
-+    hash = "sha256-6NJIpmbSOG9KIBTWgLbojeXOn9jIR7DidMvswSTzPMc=";
+   disabled = pythonOlder "3.9";
+@@ -54,7 +54,7 @@ buildPythonPackage rec {
+     owner = "pymupdf";
+     repo = "PyMuPDF";
+     tag = version;
+-    hash = "sha256-djTbALLvdX2jOTGgoyUIBhiqJ6KzM+Dkb4M7d2eVoPM=";
++    hash = "sha256-bzyScV7vznuBQNP8nTjHL2exIs/rVmJBH+soyuAwIGI=";
    };
  
-   patches = [
+   # swig is not wrapped as Python package

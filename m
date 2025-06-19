@@ -1,31 +1,19 @@
-From: "christoph-heiss" <christoph-heiss@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ptouch-driver: 1.7 -> 1.7.1
-Date: Thu, 19 Jun 2025 11:54:59 +0000
-Message-ID: <417946.r2942698656@nixpkgs.nixlore.dev>
-In-Reply-To: <417946@nixpkgs.nixlore.dev>
-References: <417946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zed-editor: 0.190.6 -> 0.191.5
+Date: Thu, 19 Jun 2025 11:57:55 +0000
+Message-ID: <417922.r2942707224@nixpkgs.nixlore.dev>
+In-Reply-To: <417922@nixpkgs.nixlore.dev>
+References: <417922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417946#pullrequestreview-2942698656
-X-GitHub-Login: christoph-heiss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417922#pullrequestreview-2942707224
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-## `nixpkgs-review` result
+Thank you
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 417946`
-Commit: `4317273c0ddbd3ac9b3bdf9fc5f26ee0b09d229c`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ptouch-driver
-
-Reviewed-by: christoph-heiss <christoph-heiss@users.noreply.github.com>
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

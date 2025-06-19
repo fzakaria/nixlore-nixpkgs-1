@@ -1,53 +1,39 @@
-From: "llakala" <llakala@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] tree-sitter-grammars: Enable grammar testing
-Date: Thu, 19 Jun 2025 18:47:21 +0000
-Message-ID: <391520.c2988891125@nixpkgs.nixlore.dev>
-In-Reply-To: <391520@nixpkgs.nixlore.dev>
-References: <391520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] lib.modules: init types checkAndMerge to allow adding 'valueMeta'
+Date: Thu, 19 Jun 2025 19:05:00 +0000
+Message-ID: <391544.rc2157532315@nixpkgs.nixlore.dev>
+In-Reply-To: <391544.patch.cd2e5bd46c01@nixpkgs.nixlore.dev>
+References: <391544@nixpkgs.nixlore.dev> <391544.patch.cd2e5bd46c01@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391520#issuecomment-2988891125
-X-GitHub-Login: llakala
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391544#discussion_r2157532315
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't want to block this, just want some clarity - what will be the effects of this PR on consumers?
+> diff --git a/lib/types.nix b/lib/types.nix
+> @@ -104,7 +104,7 @@ let
+>      let
+>        invalidDefs = filter (def: !check def.value) defs;
+>      in
+> -    if invalidDefs != [ ] then "Definition values: ${showDefs invalidDefs}" else null;
+> +    if invalidDefs != [ ] then { message = "Definition values: ${showDefs invalidDefs}"; } else null;
 
-I went through and made a list of the broken grammars after this:
-```
-dart
-eex
-elisp
-elixir 
-elm 
-fish 
-gleam 
-glimmer
-graphql 
-haskell 
-hcl
-just 
-latex 
-lua 
-make 
-nix 
-norg 
-perl 
-r 
-river 
-scss 
-solidity 
-sparql 
-sql 
-tiger 
-tsq 
-typst 
-vim 
-vue 
-wing 
-yaml
-```
-Is the intention to fix some of the more high profile ones in staging, or just push this out quickly to unstable, and hope that upstream issues are resolved? I worry that some of the more high-profile grammars being marked as broken based on failing tests (especially if they seem to be working fine in practice) will leave their consumers to come into this PR to yell at us for merging this.
+This change is causing a test to [fail](https://github.com/NixOS/nixpkgs/actions/runs/15494437016/job/43627607086?pr=391544#step:6:208):
 
-Not against this PR, to be clear! I just want to mention this kind of thing before we get an angry mob mentioning it after-the-fact.
+> ```
+> ----------------------------------------
+> ACTUAL:
+> $ nix-instantiate -E 'import ./default.nix { modules = [ ./freeform-attrsOf.nix ./define-value-list.nix ];}' -A 'config.value' --eval-only --json
+> error: while evaluating anonymous function at /build/lib/attrsets.nix:1529:14, called from /build/lib/attrsets.nix:1358:17:
+> while evaluating anonymous function at /build/lib/types.nix:848:22, called from undefined position:
+> while evaluating the attribute 'optionalValue.value' at /build/lib/modules.nix:1182:41:
+> while evaluating the attribute 'headError.message' at /build/lib/types.nix:1457:23:
+> value is a string while a set was expected, at /build/lib/modules.nix:1138:115
+> EXPECTED: error matching 'A definition for option .* is not of type .*'
+> TEST FAILED at lib/tests/modules.sh:475
+> ----------------------------------------
+> ```
+
+Do we just need to update the test or is this indicating that we've changed a public API?

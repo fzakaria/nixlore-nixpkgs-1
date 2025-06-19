@@ -1,17 +1,15 @@
-From: "ShadowRZ" <ShadowRZ@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] plasma-panel-colorizer: fix presets not being listed
-Date: Fri, 13 Jun 2025 05:52:56 +0000
-Message-ID: <383192.r2923494698@nixpkgs.nixlore.dev>
-In-Reply-To: <383192@nixpkgs.nixlore.dev>
-References: <383192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kmidimon: init at 1.4.1
+Date: Thu, 19 Jun 2025 16:55:05 +0000
+Message-ID: <383204.c2988695168@nixpkgs.nixlore.dev>
+In-Reply-To: <383204@nixpkgs.nixlore.dev>
+References: <383204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383192#pullrequestreview-2923494698
-X-GitHub-Login: ShadowRZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383204#issuecomment-2988695168
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ShadowRZ <ShadowRZ@users.noreply.github.com>
+Please rebase so that the maintainer commit is first

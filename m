@@ -1,26 +1,38 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: add missing GitHub usernames
-Date: Thu, 19 Jun 2025 15:04:45 +0000
-Message-ID: <418181@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: add missing GitHub usernames
+Date: Thu, 19 Jun 2025 15:04:46 +0000
+Message-ID: <418181.patch.4d0d747d4661@nixpkgs.nixlore.dev>
+In-Reply-To: <418181@nixpkgs.nixlore.dev>
+References: <418181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418181
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418181/commits/4d0d747d466129951d70a2f15d8eb7cfea0c3ec7
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [X] Verified that these usernames are correct by visiting https://api.github.com/user/6444703 and https://api.github.com/user/37077738.
-
 ---
+ maintainers/maintainer-list.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/418181
-base-commit: 330102adb9b3f410d51b71d6a20ab8a538714c01
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 5e07ee8279cd..37ca576a981e 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -6722,6 +6722,7 @@
+   drakon64 = {
+     name = "Adam Chance";
+     email = "nixpkgs@drakon.cloud";
++    github = "drakon64";
+     githubId = 6444703;
+   };
+   dramaturg = {
+@@ -23207,6 +23208,7 @@
+     name = "Zhifan";
+     email = "nonno.felice69uwu@gmail.com";
+     matrix = "@c3n21:matrix.org";
++    github = "c3n21";
+     githubId = 37077738;
+   };
+   sinjin2300 = {

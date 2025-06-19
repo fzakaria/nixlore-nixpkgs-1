@@ -1,17 +1,27 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.blink-pairs: init at 0.2.0
-Date: Thu, 19 Jun 2025 04:18:01 +0000
-Message-ID: <391102.c2986543664@nixpkgs.nixlore.dev>
-In-Reply-To: <391102@nixpkgs.nixlore.dev>
-References: <391102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] lib.modules: init types checkAndMerge to allow adding 'valueMeta'
+Date: Thu, 19 Jun 2025 13:37:57 +0000
+Message-ID: <391544.rc2157046235@nixpkgs.nixlore.dev>
+In-Reply-To: <391544.rc2133792163@nixpkgs.nixlore.dev>
+References: <391544@nixpkgs.nixlore.dev> <391544.rc2133792163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391102#issuecomment-2986543664
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391544#discussion_r2157046235
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> how to update this plugin? considering it is `non-generated`
+> diff --git a/lib/modules.nix b/lib/modules.nix
+> @@ -1143,6 +1151,32 @@ let
+> [...]
+> +              defs = defsFinal;
+> +            }
+> +          else
+> +            {
+> +              headError = null;
+> +              value = mergedValue;
+> +              valueMeta = { };
+> +            }
 
-Just run the `passthru.updateScript` https://github.com/NixOS/nixpkgs/pull/418047
+Motivation unclear, `options` already has the merged type :thinking:

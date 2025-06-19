@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs_20: use stable URL for GYP patches
-Date: Thu, 19 Jun 2025 22:03:10 +0000
-Message-ID: <417612.c2989229002@nixpkgs.nixlore.dev>
-In-Reply-To: <417612@nixpkgs.nixlore.dev>
-References: <417612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rPackages.{Rhtslib,h2o,rmarkdown,tesseract}: use --replace-fail; rPackages.proj4: remove substitution; rPackages.sparklyr: improve onLoad logic
+Date: Thu, 19 Jun 2025 22:08:39 +0000
+Message-ID: <417578.r2944109658@nixpkgs.nixlore.dev>
+In-Reply-To: <417578@nixpkgs.nixlore.dev>
+References: <417578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417612#issuecomment-2989229002
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417578#pullrequestreview-2944109658
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-25.05`:
-- #418276
+Approved.
+
+Reviewed-by: jbedo <jbedo@users.noreply.github.com>

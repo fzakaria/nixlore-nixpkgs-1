@@ -1,27 +1,29 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] bash-language-server: 5.4.0 -> 5.6.0, make reproducible
-Date: Thu, 19 Jun 2025 12:48:56 +0000
-Message-ID: <418130.rc2156950957@nixpkgs.nixlore.dev>
-In-Reply-To: <418130.rc2156724838@nixpkgs.nixlore.dev>
-References: <418130@nixpkgs.nixlore.dev> <418130.rc2156724838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] blackmagic-desktop-video: 14.4.1 -> 15.0, add updateScript
+Date: Thu, 19 Jun 2025 12:49:01 +0000
+Message-ID: <418135.rc2156951152@nixpkgs.nixlore.dev>
+In-Reply-To: <418135.patch.fc34ce8f3352@nixpkgs.nixlore.dev>
+References: <418135@nixpkgs.nixlore.dev> <418135.patch.fc34ce8f3352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418130#discussion_r2156950957
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418135#discussion_r2156951152
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ba/bash-language-server/package.nix b/pkgs/by-name/ba/bash-language-server/package.nix
-> @@ -11,29 +11,29 @@
+> diff --git a/pkgs/by-name/bl/blackmagic-desktop-video/package.nix b/pkgs/by-name/bl/blackmagic-desktop-video/package.nix
+> @@ -1,17 +1,23 @@
 > [...]
-> -    hash = "sha256-W25xehcxncBs9QgQBt17F5YHK0b+GDEmt27XzTkyYWg=";
-> +    hash = "sha256-NvyqPv5OKgZi3hW98Da8LhsYatmrzrPX8kLOfLr+BrI=";
->    };
->  
->    nativeBuildInputs = [
->      nodejs
-> -    pnpm_8.configHook
-> +    pnpm_10.configHook
+> +  libcxx,
+> +  runCommandLocal,
+> +  stdenv,
+> +  writeShellApplication,
+>  }:
+> +let
+> +  version = "14.4.1";
+> +in
 
-No, I'm pretty sure it would've been similar with `pnpm_9` too. I'm not entirely sure how the `lockfileVersion` in `pnpm-lock.yaml` works, there are packages that specify eg. `packageManager: pnpm@10.0.0` in `package.json`, but still have `lockfileVersion: 9`
+```suggestion
+```
+You don't need that if you have finalAttrs

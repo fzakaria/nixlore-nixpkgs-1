@@ -1,102 +1,121 @@
 From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] vscode: 1.101.0 -> 1.101.1
-Date: Thu, 19 Jun 2025 22:08:59 +0000
-Message-ID: <418278.patch.3dc604edfe4f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] vscode: update update-vscode.sh
+Date: Thu, 19 Jun 2025 22:09:00 +0000
+Message-ID: <418278.patch.606367f7be1b@nixpkgs.nixlore.dev>
 In-Reply-To: <418278@nixpkgs.nixlore.dev>
 References: <418278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418278/commits/3dc604edfe4f1d1aa7e120fdb9dd776f0457f046
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418278/commits/606367f7be1bf1912a036d86db0738a2fef86297
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/vscode/vscode.nix | 28 ++++++++++-----------
- 1 file changed, 14 insertions(+), 14 deletions(-)
+ .../editors/vscode/update-shell.nix           | 20 ------
+ .../editors/vscode/update-vscode.sh           | 61 ++++++-------------
+ 2 files changed, 17 insertions(+), 64 deletions(-)
+ delete mode 100644 pkgs/applications/editors/vscode/update-shell.nix
 
-diff --git a/pkgs/applications/editors/vscode/vscode.nix b/pkgs/applications/editors/vscode/vscode.nix
-index fe6a730936b2..1a49065fdcfb 100644
---- a/pkgs/applications/editors/vscode/vscode.nix
-+++ b/pkgs/applications/editors/vscode/vscode.nix
-@@ -1,7 +1,7 @@
- {
-+  lib,
-   stdenv,
-   stdenvNoCC,
--  lib,
-   callPackage,
-   fetchurl,
-   nixosTests,
-@@ -34,24 +34,24 @@ let
+diff --git a/pkgs/applications/editors/vscode/update-shell.nix b/pkgs/applications/editors/vscode/update-shell.nix
+deleted file mode 100644
+index 03ad77807222..000000000000
+--- a/pkgs/applications/editors/vscode/update-shell.nix
++++ /dev/null
+@@ -1,20 +0,0 @@
+-{
+-  pkgs ? import ../../../.. { },
+-}:
+-
+-# Ideally, pkgs points to default.nix file of Nixpkgs official tree
+-with pkgs;
+-
+-mkShell {
+-  packages = [
+-    bash
+-    curl
+-    gawk
+-    gnugrep
+-    gnused
+-    jq
+-    nix
+-    nix-prefetch
+-    nix-prefetch-scripts
+-  ];
+-}
+diff --git a/pkgs/applications/editors/vscode/update-vscode.sh b/pkgs/applications/editors/vscode/update-vscode.sh
+index d1df522f4024..e839bc194082 100755
+--- a/pkgs/applications/editors/vscode/update-vscode.sh
++++ b/pkgs/applications/editors/vscode/update-vscode.sh
+@@ -1,53 +1,26 @@
+ #! /usr/bin/env nix-shell
+-#! nix-shell update-shell.nix -i bash
+-
+-# Update script for the vscode versions and hashes.
+-# Usually doesn't need to be called by hand,
+-# but is called by a bot: https://github.com/samuela/nixpkgs-upkeep/actions
+-# Call it by hand if the bot fails to automatically update the versions.
++#!nix-shell -i bash -p bash curl gawk gnugrep gnused jq nix nix-prefetch nix-prefetch-scripts common-updater-scripts
  
-   archive_fmt = if stdenv.hostPlatform.isDarwin then "zip" else "tar.gz";
+ set -eou pipefail
  
--  sha256 =
-+  hash =
-     {
--      x86_64-linux = "1zc64d1n84kzwmwh8m3j897di5955qlm7glnpjvl8g7q70b4rdax";
--      x86_64-darwin = "04ycsad1khxjmiph9fk9449w942m8gmq65amwkf8jxqzn0rybh76";
--      aarch64-linux = "0lhqmp59vccs35fksgvdgvw82b0mr9b2wlyafxlwb8pk2q0l0xga";
--      aarch64-darwin = "1axzsk6xqlzs3j9irjxp5f4fbdxyi4fffhdk89h45q3zkw8m9m4i";
--      armv7l-linux = "1rv3a8xj7iv1d8mfikpj58n398ww5cndbyvgy5328nj7dh6azrsw";
-+      x86_64-linux = "sha256-Rr7JNWloV4VkgGk9zDEnD/WRHSYv5su8UrOSIl3247c=";
-+      x86_64-darwin = "sha256-hHAJVmFKwD0Z8YyqvNlM4SpWnSIniVvdMwR3fhk/mKE=";
-+      aarch64-linux = "sha256-/pYykG/1IJU7aJ9wtO5oo3dUdCGtfxklre0SGMpgnq8=";
-+      aarch64-darwin = "sha256-pWMCQlgxoJ4EGfycuz3H76r9Sc3x006el1ITOM6E4wE=";
-+      armv7l-linux = "sha256-M0fK1n/HMuNQvN85I4g5GV8QAg3n6vQtR6V/B1PFAwQ=";
-     }
-     .${system} or throwSystem;
- in
- callPackage ./generic.nix rec {
-   # Please backport all compatible updates to the stable release.
-   # This is important for the extension ecosystem.
--  version = "1.101.0";
-+  version = "1.101.1";
-   pname = "vscode" + lib.optionalString isInsiders "-insiders";
+-ROOT="$(dirname "$(readlink -f "$0")")"
+-if [ ! -f "$ROOT/vscode.nix" ]; then
+-  echo "ERROR: cannot find vscode.nix in $ROOT"
+-  exit 1
+-fi
+-
+-# VSCode
+-
+-VSCODE_VER=$(curl --fail --silent https://api.github.com/repos/Microsoft/vscode/releases/latest | jq --raw-output .tag_name)
+-sed -i "s/version = \".*\"/version = \"${VSCODE_VER}\"/" "$ROOT/vscode.nix"
+-
+-TEMP_FOLDER=$(mktemp -d)
++latestVersion=$(curl --fail --silent https://api.github.com/repos/Microsoft/vscode/releases/latest | jq --raw-output .tag_name)
++currentVersion=$(nix eval --raw -f . vscode.version)
  
-   # This is used for VS Code - Remote SSH test
--  rev = "dfaf44141ea9deb3b4096f7cd6d24e00c147a4b1";
-+  rev = "18e3a1ec544e6907be1e944a94c496e302073435";
+-VSCODE_X64_LINUX_URL="https://update.code.visualstudio.com/${VSCODE_VER}/linux-x64/stable"
++echo "latest  version: $latestVersion"
++echo "current version: $currentVersion"
  
-   executableName = "code" + lib.optionalString isInsiders "-insiders";
-   longName = "Visual Studio Code" + lib.optionalString isInsiders " - Insiders";
-@@ -61,7 +61,7 @@ callPackage ./generic.nix rec {
-   src = fetchurl {
-     name = "VSCode_${version}_${plat}.${archive_fmt}";
-     url = "https://update.code.visualstudio.com/${version}/${plat}/stable";
--    inherit sha256;
-+    inherit hash;
-   };
+-# Split output by newlines into Bash array
+-readarray -t VSCODE_X64_LINUX <<< $(nix-prefetch-url --print-path ${VSCODE_X64_LINUX_URL})
+-
+-sed -i "s/x86_64-linux = \".\{52\}\"/x86_64-linux = \"${VSCODE_X64_LINUX[0]}\"/" "$ROOT/vscode.nix"
+-
+-tar xf ${VSCODE_X64_LINUX[1]} -C $TEMP_FOLDER
+-VSCODE_COMMIT=$(jq --raw-output .commit $TEMP_FOLDER/VSCode-linux-x64/resources/app/product.json)
+-sed -i "s/rev = \".\{40\}\"/rev = \"${VSCODE_COMMIT}\"/" "$ROOT/vscode.nix"
+-
+-SERVER_X64_LINUX_URL="https://update.code.visualstudio.com/commit:${VSCODE_COMMIT}/server-linux-x64/stable"
+-SERVER_X64_LINUX_SHA256=$(nix-prefetch-url ${SERVER_X64_LINUX_URL})
+-sed -i "s/sha256 = \".\{51,52\}\"/sha256 = \"${SERVER_X64_LINUX_SHA256}\"/" "$ROOT/vscode.nix"
+-
+-VSCODE_X64_DARWIN_URL="https://update.code.visualstudio.com/${VSCODE_VER}/darwin/stable"
+-VSCODE_X64_DARWIN_SHA256=$(nix-prefetch-url ${VSCODE_X64_DARWIN_URL})
+-sed -i "s/x86_64-darwin = \".\{52\}\"/x86_64-darwin = \"${VSCODE_X64_DARWIN_SHA256}\"/" "$ROOT/vscode.nix"
++if [[ "$latestVersion" == "$currentVersion" ]]; then
++  echo "package is up-to-date"
++  exit 0
++fi
  
-   # We don't test vscode on CI, instead we test vscodium
-@@ -75,7 +75,7 @@ callPackage ./generic.nix rec {
-     src = fetchurl {
-       name = "vscode-server-${rev}.tar.gz";
-       url = "https://update.code.visualstudio.com/commit:${rev}/server-linux-x64/stable";
--      sha256 = "0rjd4f54k58k97gxvnivwj52aha5s8prws1izvmg43vphhfvk014";
-+      hash = "sha256-Myq0OUrwv6bq53Q5FDCVtt+wfGlEX2bjz9CMeVLfd+4=";
-     };
-     stdenv = stdenvNoCC;
-   };
-@@ -91,7 +91,7 @@ callPackage ./generic.nix rec {
+-VSCODE_AARCH64_LINUX_URL="https://update.code.visualstudio.com/${VSCODE_VER}/linux-arm64/stable"
+-VSCODE_AARCH64_LINUX_SHA256=$(nix-prefetch-url ${VSCODE_AARCH64_LINUX_URL})
+-sed -i "s/aarch64-linux = \".\{52\}\"/aarch64-linux = \"${VSCODE_AARCH64_LINUX_SHA256}\"/" "$ROOT/vscode.nix"
++update-source-version vscode $latestVersion
  
-   hasVsceSign = true;
+-VSCODE_AARCH64_DARWIN_URL="https://update.code.visualstudio.com/${VSCODE_VER}/darwin-arm64/stable"
+-VSCODE_AARCH64_DARWIN_SHA256=$(nix-prefetch-url ${VSCODE_AARCH64_DARWIN_URL})
+-sed -i "s/aarch64-darwin = \".\{52\}\"/aarch64-darwin = \"${VSCODE_AARCH64_DARWIN_SHA256}\"/" "$ROOT/vscode.nix"
++systems=$(nix eval --json -f . vscode.meta.platforms | jq --raw-output '.[]')
++for system in $systems; do
++  hash=$(nix hash convert --to sri --hash-algo sha256 $(nix-prefetch-url $(nix eval --raw -f . vscode.src.url --system "$system")))
++  update-source-version vscode $latestVersion $hash --system=$system --ignore-same-version --ignore-same-hash
++done
  
--  meta = with lib; {
-+  meta = {
-     description = ''
-       Open source source code editor developed by Microsoft for Windows,
-       Linux and macOS
-@@ -106,8 +106,8 @@ callPackage ./generic.nix rec {
-     '';
-     homepage = "https://code.visualstudio.com/";
-     downloadPage = "https://code.visualstudio.com/Updates";
--    license = licenses.unfree;
--    maintainers = with maintainers; [
-+    license = lib.licenses.unfree;
-+    maintainers = with lib.maintainers; [
-       eadwu
-       synthetica
-       bobby285271
+-VSCODE_ARMV7L_LINUX_URL="https://update.code.visualstudio.com/${VSCODE_VER}/linux-armhf/stable"
+-VSCODE_ARMV7L_LINUX_SHA256=$(nix-prefetch-url ${VSCODE_ARMV7L_LINUX_URL})
+-sed -i "s/armv7l-linux = \".\{52\}\"/armv7l-linux = \"${VSCODE_ARMV7L_LINUX_SHA256}\"/" "$ROOT/vscode.nix"
++rev=$(curl --fail --silent https://api.github.com/repos/Microsoft/vscode/git/ref/tags/$latestVersion | jq --raw-output .object.sha)
++update-source-version vscode $rev --version-key=rev --source-key=vscodeServer.src --ignore-same-version --ignore-same-hash

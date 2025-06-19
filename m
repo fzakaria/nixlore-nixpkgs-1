@@ -1,15 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cairosvg: no executable
-Date: Thu, 19 Jun 2025 00:25:55 +0000
-Message-ID: <410210.c2986123159@nixpkgs.nixlore.dev>
-In-Reply-To: <410210@nixpkgs.nixlore.dev>
-References: <410210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] g-golf: init at 0.8.5
+Date: Thu, 19 Jun 2025 02:10:29 +0000
+Message-ID: <410234.c2986355459@nixpkgs.nixlore.dev>
+In-Reply-To: <410234@nixpkgs.nixlore.dev>
+References: <410234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/410210#issuecomment-2986123159
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410234#issuecomment-2986355459
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ambroisie `cairosvg` 2.8.2 just landed in `master`
+@ofborg build g-golf-gtk-4-examples g-golf-adw-1-examples

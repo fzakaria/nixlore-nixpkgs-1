@@ -1,73 +1,25 @@
-From: "Saterfield990" <traysaterfield@outlook.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xmake: 2.9.9 -> 3.0.0
-Date: Thu, 19 Jun 2025 10:14:17 +0000
-Message-ID: <418125.patch.8d8b56a7c151@nixpkgs.nixlore.dev>
-In-Reply-To: <418125@nixpkgs.nixlore.dev>
-References: <418125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] workflows/labels: fix pull_request event trigger
+Date: Thu, 19 Jun 2025 10:16:45 +0000
+Message-ID: <418119.rc2156655620@nixpkgs.nixlore.dev>
+In-Reply-To: <418119.patch.8ab44fec3709@nixpkgs.nixlore.dev>
+References: <418119@nixpkgs.nixlore.dev> <418119.patch.8ab44fec3709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418125/commits/8d8b56a7c151d76993b607cf2b862ed1c81cfa5d
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418119#discussion_r2156655620
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xm/xmake/package.nix | 32 +++++++++++++++++++++----------
- 1 file changed, 22 insertions(+), 10 deletions(-)
+> diff --git a/.github/workflows/labels.yml b/.github/workflows/labels.yml
+> @@ -212,6 +212,11 @@ jobs:
+>                    if (approvals.size > 0) after.push(`12.approvals: ${approvals.size > 2 ? '3+' : approvals.size}`)
+>                    if (Array.from(maintainers).some(m => approvals.has(m))) after.push('12.approved-by: package-maintainer')
+>  
+> +                  if (context.eventName == 'pull_request') {
+> +                    core.info('Skipping labeling on a pull_request event (no privileges).')
+> +                    return
+> +                  }
 
-diff --git a/pkgs/by-name/xm/xmake/package.nix b/pkgs/by-name/xm/xmake/package.nix
-index f641be01c91f..ba55f2a309f3 100644
---- a/pkgs/by-name/xm/xmake/package.nix
-+++ b/pkgs/by-name/xm/xmake/package.nix
-@@ -1,28 +1,40 @@
- {
-   lib,
-   stdenv,
--  fetchurl,
-+  fetchFromGitHub,
-   nix-update-script,
-+  versionCheckHook,
- }:
--stdenv.mkDerivation rec {
-+
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "xmake";
--  version = "2.9.9";
--  src = fetchurl {
--    url = "https://github.com/xmake-io/xmake/releases/download/v${version}/xmake-v${version}.tar.gz";
--    hash = "sha256-6SUFuDvJd2KG6ucZ1YvOp/8ld6/hLLXMsnnIHn28cC0=";
-+  version = "3.0.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "xmake-io";
-+    repo = "xmake";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-JY94DaSZ12pRrcCPxoPaECRA8rMK6/fNNyr/F8Htu8A=";
-+    fetchSubmodules = true;
-   };
- 
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  versionCheckProgramArg = "--version";
-+
-   passthru = {
-     updateScript = nix-update-script { };
-   };
- 
--  meta = with lib; {
-+  meta = {
-+    changelog = "https://github.com/xmake-io/xmake/releases/tag/v${finalAttrs.version}";
-     description = "Cross-platform build utility based on Lua";
-     homepage = "https://xmake.io";
--    license = licenses.asl20;
--    maintainers = with maintainers; [
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [
-       rewine
-       rennsax
-     ];
-+    mainProgram = "xmake";
-   };
--}
-+})
+Ah I see, so we skip the `actions/labeller` steps on non-`pull_request_target` events, but for this step we run as far as we can before terminating, because we have control.

@@ -1,20 +1,23 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.05] microsoft-edge: 137.0.3296.68 -> 137.0.3296.83
-Date: Thu, 19 Jun 2025 08:11:01 +0000
-Message-ID: <418105@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] microsoft-edge: add permission to update.py
+Date: Thu, 19 Jun 2025 08:11:02 +0000
+Message-ID: <418105.patch.047d1397ebd6@nixpkgs.nixlore.dev>
+In-Reply-To: <418105@nixpkgs.nixlore.dev>
+References: <418105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418105
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418105/commits/047d1397ebd6ae8395a993dba43679f0c2238e88
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #417925.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit baf533bfe60b2f1f39d0d58b09d8ff27c6773a5e)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/418105
-base-commit: 168536f03d3f277bc6ee01eaf952ede7b42d61a3
+ pkgs/by-name/mi/microsoft-edge/update.py | 0
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+ mode change 100644 => 100755 pkgs/by-name/mi/microsoft-edge/update.py
+
+diff --git a/pkgs/by-name/mi/microsoft-edge/update.py b/pkgs/by-name/mi/microsoft-edge/update.py
+old mode 100644
+new mode 100755

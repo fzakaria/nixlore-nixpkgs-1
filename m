@@ -1,24 +1,25 @@
-From: "mirror230469" <mirror230469@users.noreply.github.com>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] prosody: 0.12.4 -> 13.0.2
-Date: Thu, 19 Jun 2025 08:56:30 +0000
-Message-ID: <417221.c2987280085@nixpkgs.nixlore.dev>
-In-Reply-To: <417221@nixpkgs.nixlore.dev>
-References: <417221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] garage_2: init at 2.0.0, move tests to runTest
+Date: Thu, 19 Jun 2025 10:01:54 +0000
+Message-ID: <417549.rc2156628466@nixpkgs.nixlore.dev>
+In-Reply-To: <417549.rc2155194591@nixpkgs.nixlore.dev>
+References: <417549@nixpkgs.nixlore.dev> <417549.rc2155194591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417221#issuecomment-2987280085
-X-GitHub-Login: mirror230469
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417549#discussion_r2156628466
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What happened? I have not touch any format of the file.
+> diff --git a/nixos/tests/garage/basic.nix b/nixos/tests/garage/basic.nix
+> @@ -1,106 +1,40 @@
+> -args@{ mkNode, ver, ... }:
+> -(import ../make-test-python.nix (
+> -  { pkgs, ... }:
+> -  {
+> -    name = "garage-basic";
+> -    meta = {
+> -      maintainers = with pkgs.lib.maintainers; [ raitobezarius ];
 
->Check that files are formatted
->Process completed with exit code 1.
-
-> treefmt
->Process completed with exit code 1.
->failed 3 days ago in 2m 34s
-
-What should I do next?
+Thanks for clarifying. No objection from me at all. Thanks to RaitoBezarius for his work on this module. Much appreciated.

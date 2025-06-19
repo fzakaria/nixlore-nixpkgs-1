@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zsh-powerlevel10k: 1.20.14 -> 1.20.15
-Date: Thu, 19 Jun 2025 20:47:51 +0000
-Message-ID: <413789.c2989123064@nixpkgs.nixlore.dev>
-In-Reply-To: <413789@nixpkgs.nixlore.dev>
-References: <413789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gitify: update metadata
+Date: Thu, 19 Jun 2025 23:04:02 +0000
+Message-ID: <413598.c2989329047@nixpkgs.nixlore.dev>
+In-Reply-To: <413598@nixpkgs.nixlore.dev>
+References: <413598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413789#issuecomment-2989123064
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413598#issuecomment-2989329047
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,33 +16,33 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 413789`
-Commit: `72e66cd4834b1d46e283124db357d5db589e48c3`
+Command: `nixpkgs-review pr 413598`
+Commit: `0d0bbb876be74993d82872f2491553363170d139`
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- zsh-powerlevel10k
+- gitify
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- zsh-powerlevel10k
+- gitify
 
 ---
 ### `x86_64-darwin`
 
   :white_check_mark: 1 package built:
 
-- zsh-powerlevel10k
+- gitify
 
 ---
 ### `aarch64-darwin`
 
   :white_check_mark: 1 package built:
 
-- zsh-powerlevel10k
+- gitify

@@ -1,15 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.stem: 1.8.3-unstable-2024-02-13 -> 1.8.3
-Date: Thu, 19 Jun 2025 16:42:17 +0000
-Message-ID: <417918.merged.1750351337@nixpkgs.nixlore.dev>
-In-Reply-To: <417918@nixpkgs.nixlore.dev>
-References: <417918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] workflows/pr: preparation for required status checks
+Date: Thu, 19 Jun 2025 17:00:23 +0000
+Message-ID: <417957.rc2157406106@nixpkgs.nixlore.dev>
+In-Reply-To: <417957.rc2156701332@nixpkgs.nixlore.dev>
+References: <417957@nixpkgs.nixlore.dev> <417957.rc2156701332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417918
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417957#discussion_r2157406106
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 59f5fbf79a695d32db305a0ad05974f2f2827c57.
+> diff --git a/.github/workflows/lint.yml b/.github/workflows/lint.yml
+> @@ -2,6 +2,13 @@ name: Lint
+> [...]
+>    workflow_call:
+> +    inputs:
+> +      mergedSha:
+> +        required: true
+> +        type: string
+> +      targetSha:
+> +        required: true
+> +        type: string
+
+Yeah, my reasoning was that those terms are described, with description, in `actions/get-merge-commit` and then only passed through.

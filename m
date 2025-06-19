@@ -1,31 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] snowflake-cli: 3.7.2 -> 3.9.1
-Date: Wed, 18 Jun 2025 21:48:39 +0000
-Message-ID: <410305.rc2155562492@nixpkgs.nixlore.dev>
-In-Reply-To: <410305.patch.9435c037d339@nixpkgs.nixlore.dev>
-References: <410305@nixpkgs.nixlore.dev> <410305.patch.9435c037d339@nixpkgs.nixlore.dev>
+Subject: Re: cairosvg: no executable
+Date: Thu, 19 Jun 2025 00:25:55 +0000
+Message-ID: <410210.c2986123159@nixpkgs.nixlore.dev>
+In-Reply-To: <410210@nixpkgs.nixlore.dev>
+References: <410210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410305#discussion_r2155562492
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/410210#issuecomment-2986123159
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/snowflake-core/default.nix b/pkgs/development/python-modules/snowflake-core/default.nix
-> @@ -0,0 +1,57 @@
-> [...]
-> +
-> +  pythonRelaxDeps = [
-> +    "pyopenssl"
-> +  ];
-> +
-> +  preCheck = ''
-> +    export HOME=$(mktemp -d)
-> +  ''; # TODO
-
-```suggestion
-  '';
-```
-
-Are any tests being run? If not please document this with `doCheck = false;` and a comment
+@ambroisie `cairosvg` 2.8.2 just landed in `master`

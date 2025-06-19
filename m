@@ -1,55 +1,107 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kaniko: 1.24.0 -> 1.25.0
-Date: Thu, 19 Jun 2025 17:36:18 +0000
-Message-ID: <418211@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kaniko: 1.24.0 -> 1.25.0
+Date: Thu, 19 Jun 2025 17:36:19 +0000
+Message-ID: <418211.patch.1d00f6a6671e@nixpkgs.nixlore.dev>
+In-Reply-To: <418211@nixpkgs.nixlore.dev>
+References: <418211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418211
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418211/commits/1d00f6a6671ee1a2c12566646e9d5e1c459082d6
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-Org has changed since the upstream was archived. Forking org has history with the project. CC: @qjoly
-
 Diff: https://github.com/chainguard-dev/kaniko/compare/v1.24.0...v1.25.0
 
-Moved to chainguard-dev fork after original GoogleContainerTools project was archived.
+Moved to chainguard-dev fork after original GoogleContainerTools project
+was archived.
 Use finalAttrs pattern instead of rec.
 Replace passthru version test with versionCheckHook.
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [X] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/ka/kaniko/package.nix | 46 +++++++++++++++++-------------
+ 1 file changed, 26 insertions(+), 20 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/418211
-base-commit: 9900d6503564b7e3a4ac159571a40ecb3a8b20aa
+diff --git a/pkgs/by-name/ka/kaniko/package.nix b/pkgs/by-name/ka/kaniko/package.nix
+index a56e73a5f064..26541d4ed24b 100644
+--- a/pkgs/by-name/ka/kaniko/package.nix
++++ b/pkgs/by-name/ka/kaniko/package.nix
+@@ -6,17 +6,18 @@
+   installShellFiles,
+   testers,
+   kaniko,
++  versionCheckHook,
+ }:
+ 
+-buildGoModule rec {
++buildGoModule (finalAttrs: {
+   pname = "kaniko";
+-  version = "1.24.0";
++  version = "1.25.0";
+ 
+   src = fetchFromGitHub {
+-    owner = "GoogleContainerTools";
++    owner = "chainguard-dev";
+     repo = "kaniko";
+-    rev = "v${version}";
+-    hash = "sha256-Y/sdbLcmBxUBU9io1RV/CnbuBN4I334BWUDeBoHFRm8=";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-6WOczDWIbxFH9OLMQ+KirUEwPeiq3vFm3MdQQk9D+po=";
+   };
+ 
+   vendorHash = null;
+@@ -24,29 +25,34 @@ buildGoModule rec {
+   ldflags = [
+     "-s"
+     "-w"
+-    "-X github.com/GoogleContainerTools/kaniko/pkg/version.version=${version}"
++    "-X github.com/chainguard-dev/kaniko/pkg/version.version=${finalAttrs.version}"
+   ];
+ 
++  excludedPackages = [ "hack/release_notes" ];
++
+   nativeBuildInputs = [ installShellFiles ];
+ 
+   doCheck = false; # requires docker, container-diff (unpackaged yet)
+ 
+-  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+-    for shell in bash fish zsh; do
+-      $out/bin/executor completion $shell > executor.$shell
+-      installShellCompletion executor.$shell
+-    done
+-  '';
+-
+-  passthru.tests.version = testers.testVersion {
+-    package = kaniko;
+-    version = version;
+-    command = "${kaniko}/bin/executor version";
+-  };
++  postInstall =
++    let
++      inherit (finalAttrs.meta) mainProgram;
++    in
++    lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
++      for shell in bash fish zsh; do
++        $out/bin/${mainProgram} completion $shell > ${mainProgram}.$shell
++        installShellCompletion ${mainProgram}.$shell
++      done
++    '';
++
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  versionCheckProgram = "${placeholder "out"}/bin/${finalAttrs.meta.mainProgram}";
++  versionCheckProgramArg = "version";
+ 
+   meta = {
+     description = "Tool to build container images from a Dockerfile, inside a container or Kubernetes cluster";
+-    homepage = "https://github.com/GoogleContainerTools/kaniko";
++    homepage = "https://github.com/chainguard-dev/kaniko";
+     license = lib.licenses.asl20;
+     platforms = lib.platforms.linux;
+     maintainers = with lib.maintainers; [
+@@ -55,4 +61,4 @@ buildGoModule rec {
+     ];
+     mainProgram = "executor";
+   };
+-}
++})

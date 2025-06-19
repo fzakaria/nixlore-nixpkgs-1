@@ -1,15 +1,27 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_openssh:_`ssh-keygen`=E2=80=99s_man_page_says_=E2=80=9Cline?= =?utf-8?q?s_Ns_=3D_Ns_number=E2=80=9D_instead_of_=E2=80=9Clines=3Dnumber?= =?utf-8?q?=E2=80=9D?=
-Date: Thu, 19 Jun 2025 15:11:36 +0000
-Message-ID: <418140.c2988451019@nixpkgs.nixlore.dev>
-In-Reply-To: <418140@nixpkgs.nixlore.dev>
-References: <418140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] iwd: 3.8 -> 3.9 and fix error msg in the system log
+Date: Thu, 19 Jun 2025 15:16:57 +0000
+Message-ID: <418124.rc2157257608@nixpkgs.nixlore.dev>
+In-Reply-To: <418124.rc2156884237@nixpkgs.nixlore.dev>
+References: <418124@nixpkgs.nixlore.dev> <418124.rc2156884237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/418140#issuecomment-2988451019
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418124#discussion_r2157257608
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll gladly merge that PR!
+> diff --git a/pkgs/by-name/iw/iwd/package.nix b/pkgs/by-name/iw/iwd/package.nix
+> @@ -13,16 +13,22 @@
+> [...]
+> -  version = "3.8";
+> +  version = "3.9";
+>  
+>    src = fetchgit {
+>      url = "https://git.kernel.org/pub/scm/network/wireless/iwd.git";
+> -    rev = version;
+> -    hash = "sha256-BNGXOiyV+aTHym4EBStVdQ0XekmkFEyx7PqmlG8HcVc=";
+> +    rev = finalAttrs.version;
+
+Done, thanks!

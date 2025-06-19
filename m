@@ -1,51 +1,15 @@
-From: "Jon Seager" <jon@sgrs.uk>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] google-chrome: 137.0.7151.103 -> 137.0.7151.119
-Date: Thu, 19 Jun 2025 09:58:42 +0000
-Message-ID: <418120.patch.eb57774f9c7c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-chrome: 137.0.7151.103 -> 137.0.7151.119
+Date: Thu, 19 Jun 2025 10:04:15 +0000
+Message-ID: <418120.merged.1750327455@nixpkgs.nixlore.dev>
 In-Reply-To: <418120@nixpkgs.nixlore.dev>
 References: <418120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418120/commits/eb57774f9c7ce7502ab1520230d11d7c44266399
-X-GitHub-Login: jnsgruk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418120
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/google-chrome/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/by-name/go/google-chrome/package.nix b/pkgs/by-name/go/google-chrome/package.nix
-index f7d83072c92d..8f67ca1bd1d6 100644
---- a/pkgs/by-name/go/google-chrome/package.nix
-+++ b/pkgs/by-name/go/google-chrome/package.nix
-@@ -171,11 +171,11 @@ let
- 
-   linux = stdenvNoCC.mkDerivation (finalAttrs: {
-     inherit pname meta passthru;
--    version = "137.0.7151.103";
-+    version = "137.0.7151.119";
- 
-     src = fetchurl {
-       url = "https://dl.google.com/linux/chrome/deb/pool/main/g/google-chrome-stable/google-chrome-stable_${finalAttrs.version}-1_amd64.deb";
--      hash = "sha256-fodxvhsZXB5qyQf05Id5DDtoAyh7Y5m+b1p5DgTNfM4=";
-+      hash = "sha256-EcU3pulP1I+8kKvtHJSvNato2/bzF+XaZIAvJm6KGHo=";
-     };
- 
-     # With strictDeps on, some shebangs were not being patched correctly
-@@ -276,11 +276,11 @@ let
- 
-   darwin = stdenvNoCC.mkDerivation (finalAttrs: {
-     inherit pname meta passthru;
--    version = "137.0.7151.104";
-+    version = "137.0.7151.120";
- 
-     src = fetchurl {
--      url = "http://dl.google.com/release2/chrome/din3a4gpe3yt7dv7nagbwgsv5a_137.0.7151.104/GoogleChrome-137.0.7151.104.dmg";
--      hash = "sha256-zS8h03FYAAoj9bHcm/P3d70W2hhRfqw+wsioHgmBKg8=";
-+      url = "http://dl.google.com/release2/chrome/krvhzfpcltd2q6vp72nycv3pqi_137.0.7151.120/GoogleChrome-137.0.7151.120.dmg";
-+      hash = "sha256-8DmeV1zhlNFRb18W/6r+eJugFHFQ4XqYJhxcEZT/8yE=";
-     };
- 
-     dontPatch = true;
+Merged into master as 1ae47c10a5a85bca2d1d26a68534c9226860c93e.

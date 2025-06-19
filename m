@@ -1,42 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lagerstrom" <lagerstrom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] web-ext: 8.7.1 -> 8.8.0
-Date: Thu, 19 Jun 2025 18:48:56 +0000
-Message-ID: <418233.patch.f4157ffe2c5b@nixpkgs.nixlore.dev>
-In-Reply-To: <418233@nixpkgs.nixlore.dev>
-References: <418233@nixpkgs.nixlore.dev>
+Subject: Re: linux-firmware: AMD GPU fails after firmware update
+Date: Thu, 19 Jun 2025 18:49:41 +0000
+Message-ID: <418212.c2988895572@nixpkgs.nixlore.dev>
+In-Reply-To: <418212@nixpkgs.nixlore.dev>
+References: <418212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418233/commits/f4157ffe2c5bca600a969f7b9da221d41bf0283e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/418212#issuecomment-2988895572
+X-GitHub-Login: lagerstrom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/we/web-ext/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+I have the exact same issue and "solved" it by having the same overlay applied. 
 
-diff --git a/pkgs/by-name/we/web-ext/package.nix b/pkgs/by-name/we/web-ext/package.nix
-index 98823048496a..9066140c0940 100644
---- a/pkgs/by-name/we/web-ext/package.nix
-+++ b/pkgs/by-name/we/web-ext/package.nix
-@@ -8,16 +8,16 @@
- 
- buildNpmPackage rec {
-   pname = "web-ext";
--  version = "8.7.1";
-+  version = "8.8.0";
- 
-   src = fetchFromGitHub {
-     owner = "mozilla";
-     repo = "web-ext";
-     rev = version;
--    hash = "sha256-B0wlGOg4ZfFRBVrHdERHMv3BPKfLX28YYtdyDphQTcE=";
-+    hash = "sha256-119LxYhTqzobcwJZ0DSawNUIVMWxWSQp/XtkGEK2L7k=";
-   };
- 
--  npmDepsHash = "sha256-J7uDivhLjdMVQyuejcrCL7m7EsAs/DeeKD7r1Cv81qQ=";
-+  npmDepsHash = "sha256-Na0caulpTMMIvsXC04+x8GUWDCyX6f6vVNmlnN694BE=";
- 
-   npmBuildFlags = [ "--production" ];
- 
+### Additional context
+
+#### Hardware info
+```
+Kernel: Linux 6.12.33
+Display (LS49AG952NNXZA): 3840x1080 @ 60 Hz
+CPU: AMD Ryzen 7 9800X3D
+GPU: Integrated Radeon graphics [Integrated]
+```
+
+#### System metadata
+```
+$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.33, NixOS, 25.05 (Warbler), 25.05.20250617.36ab78d`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.3`
+ - channels(root): `"nixos-25.05"`
+ - nixpkgs: `/nix/store/rzpdp2vaaxaddl6gcg4wfyczvcg0yc7f-source`
+```

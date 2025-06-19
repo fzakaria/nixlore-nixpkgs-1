@@ -1,40 +1,27 @@
-From: "Moraxyc" <i@qaq.li>
+From: "cybardev" <cybardev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] ubootPythonTools.binman: use vboot-utils
-Date: Thu, 19 Jun 2025 03:04:02 +0000
-Message-ID: <418036.patch.765552921323@nixpkgs.nixlore.dev>
-In-Reply-To: <418036@nixpkgs.nixlore.dev>
-References: <418036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyrefly: 0.17.1 -> 0.20.2; refactor
+Date: Thu, 19 Jun 2025 03:04:39 +0000
+Message-ID: <417968.r2941358468@nixpkgs.nixlore.dev>
+In-Reply-To: <417968@nixpkgs.nixlore.dev>
+References: <417968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418036/commits/7655529213230cc1b794c9e2911a305dc2ac11cc
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417968#pullrequestreview-2941358468
+X-GitHub-Login: cybardev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/uboot/python.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/misc/uboot/python.nix b/pkgs/misc/uboot/python.nix
-index 0e1bb72b657f..dc81ec04f37f 100644
---- a/pkgs/misc/uboot/python.nix
-+++ b/pkgs/misc/uboot/python.nix
-@@ -12,7 +12,7 @@
-   lzop,
-   openssl,
-   ubootTools,
--  vboot_reference,
-+  vboot-utils,
-   xilinx-bootgen,
-   xz,
-   zstd,
-@@ -85,7 +85,7 @@ rec {
-         lzop
-         openssl
-         ubootTools
--        vboot_reference
-+        vboot-utils
-         xilinx-bootgen
-         xz
-         zstd
+**required changes**:
+- fix formatting
+- "combine" commits into one, with the message `pyrefly: 0.17.1 -> 0.20.2 refactor` (see https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#commit-conventions)
+- use `env` for environment variable
+- comment to clarify use of `RUSTC_BOOTSTRAP`
+  - it's also a soft reminder that this is a temporary fix until upstream can remove usage of unstable features: https://github.com/facebook/pyrefly/issues/374
+  - maybe add a `TODO: remove after facebook/pyrefly#374 is resolved`
+---
+**minor nitpicks**:
+- use more whitespace to separate parts
+- make `passthru.updateScript` single line

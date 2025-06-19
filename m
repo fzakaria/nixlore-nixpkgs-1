@@ -1,63 +1,94 @@
 From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] systemd: disable pam in transitive dependencies if pam is disabled
-Date: Thu, 19 Jun 2025 20:29:48 +0000
-Message-ID: <418255.patch.0ce91c70d8ac@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] systemd: Don't build nspawn for systemdLibs
+Date: Thu, 19 Jun 2025 20:29:49 +0000
+Message-ID: <418255.patch.0afdb39253be@nixpkgs.nixlore.dev>
 In-Reply-To: <418255@nixpkgs.nixlore.dev>
 References: <418255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418255/commits/0ce91c70d8ac574e1be70d3d31da2607c293bd5f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418255/commits/0afdb39253be8ec0319bffa78b3e03961112b55a
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/systemd/default.nix | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+ pkgs/os-specific/linux/systemd/default.nix | 30 +++++++++++++++++-----
+ 1 file changed, 24 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-index d533b228f883..56fc32b909f9 100644
+index 56fc32b909f9..79ebdb0c4415 100644
 --- a/pkgs/os-specific/linux/systemd/default.nix
 +++ b/pkgs/os-specific/linux/systemd/default.nix
-@@ -203,6 +203,8 @@ let
-   #  $ curl -s https://api.github.com/repos/systemd/systemd/releases/latest | \
-   #     jq '.created_at|strptime("%Y-%m-%dT%H:%M:%SZ")|mktime'
-   releaseTimestamp = "1734643670";
+@@ -138,6 +138,7 @@
+   withLogind ? true,
+   withMachined ? true,
+   withNetworkd ? true,
++  withNspawn ? !buildLibsOnly,
+   withNss ? !stdenv.hostPlatform.isMusl,
+   withOomd ? true,
+   withOpenSSL ? true,
+@@ -255,6 +256,21 @@ stdenv.mkDerivation (finalAttrs: {
+     ./0019-meson-Don-t-link-ssh-dropins.patch
+ 
+     ./0020-install-unit_file_exists_full-follow-symlinks.patch
 +
-+  kbd' = if withPam then kbd else kbd.override { withVlock = false; };
- in
- stdenv.mkDerivation (finalAttrs: {
-   inherit pname version;
-@@ -396,7 +398,7 @@ stdenv.mkDerivation (finalAttrs: {
++    # add nspawn build option flag
++    # required to disable nspawn for systemdLibs to avoid dependency on getent
++    # https://github.com/systemd/systemd/pull/36876, remove for systemd 258
++    (fetchpatch {
++      # required for the actual patch to apply
++      url = "https://github.com/systemd/systemd/commit/b1fb2d971c810e0bdf9ff0ae567a1c6c230e4e5d.patch";
++      hash = "sha256-JBheazg1OFkx8vUl2l8+34BoEPVURBQJHxqntOBYB60=";
++      includes = [ "src/nspawn/meson.build" ];
++    })
++    (fetchpatch {
++      url = "https://github.com/systemd/systemd/commit/d95818f5221d9b9b19648cffa0cb2407f023b27e.patch";
++      hash = "sha256-FTpWGec5ivlkyEEDMCPaLE+BH91e7JI0kH8pS88bBDY=";
++      excludes = [ "test/fuzz/meson.build" ];
++    })
+   ]
+   ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isGnu) [
+     ./0021-timesyncd-disable-NSCD-when-DNSSEC-validation-is-dis.patch
+@@ -366,7 +382,6 @@ stdenv.mkDerivation (finalAttrs: {
+     ninja
+     meson
+     glibcLocales
+-    getent
+     m4
+     autoPatchelfHook
  
-   buildInputs = [
-     libxcrypt
--    libcap
-+    (if withPam then libcap else libcap.override { usePam = false; })
-     libuuid
-     linuxHeaders
-     bashInteractive # for patch shebangs
-@@ -485,8 +487,8 @@ stdenv.mkDerivation (finalAttrs: {
-     (lib.mesonOption "pkgconfigdatadir" "${placeholder "dev"}/share/pkgconfig")
+@@ -585,6 +600,7 @@ stdenv.mkDerivation (finalAttrs: {
+     (lib.mesonEnable "gnutls" false)
+     (lib.mesonEnable "xkbcommon" false)
+     (lib.mesonEnable "man" true)
++    (lib.mesonEnable "nspawn" withNspawn)
  
-     # Keyboard
--    (lib.mesonOption "loadkeys-path" "${kbd}/bin/loadkeys")
--    (lib.mesonOption "setfont-path" "${kbd}/bin/setfont")
-+    (lib.mesonOption "loadkeys-path" "${kbd'}/bin/loadkeys")
-+    (lib.mesonOption "setfont-path" "${kbd'}/bin/setfont")
- 
-     # SBAT
-     (lib.mesonOption "sbat-distro" "nixos")
-@@ -923,9 +925,10 @@ stdenv.mkDerivation (finalAttrs: {
-       withUtmp
-       util-linux
-       kmod
--      kbd
-       ;
- 
-+    kbd = kbd';
-+
-     # Many TPM2-related units are only installed if this trio of features are
-     # enabled. See https://github.com/systemd/systemd/blob/876ee10e0eb4bbb0920bdab7817a9f06cc34910f/units/meson.build#L521
-     withTpm2Units = withTpm2Tss && withBootloader && withOpenSSL;
+     (lib.mesonBool "analyze" withAnalyze)
+     (lib.mesonBool "logind" withLogind)
+@@ -632,11 +648,6 @@ stdenv.mkDerivation (finalAttrs: {
+       # exhaustive. If another (unhandled) case is found in the source code the
+       # build fails with an error message.
+       binaryReplacements = [
+-        {
+-          search = "/usr/bin/getent";
+-          replacement = "${getent}/bin/getent";
+-          where = [ "src/nspawn/nspawn-setuid.c" ];
+-        }
+         {
+           search = "/sbin/mkswap";
+           replacement = "${lib.getBin util-linux}/sbin/mkswap";
+@@ -684,6 +695,13 @@ stdenv.mkDerivation (finalAttrs: {
+           where = [ "man/systemd-fsck@.service.xml" ];
+         }
+       ]
++      ++ lib.optionals withNspawn [
++        {
++          search = "/usr/bin/getent";
++          replacement = "${getent}/bin/getent";
++          where = [ "src/nspawn/nspawn-setuid.c" ];
++        }
++      ]
+       ++ lib.optionals withImportd [
+         {
+           search = "\"gpg\"";

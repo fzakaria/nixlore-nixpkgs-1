@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ladybird: 0-unstable-2025-06-03 -> 0-unstable-2025-06-18
-Date: Thu, 19 Jun 2025 00:31:10 +0000
-Message-ID: <418008.patch.ed6545b234c3@nixpkgs.nixlore.dev>
-In-Reply-To: <418008@nixpkgs.nixlore.dev>
-References: <418008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openvino: 2025.1.0 -> 2025.2.0
+Date: Thu, 19 Jun 2025 00:33:01 +0000
+Message-ID: <417996.merged.1750293181@nixpkgs.nixlore.dev>
+In-Reply-To: <417996@nixpkgs.nixlore.dev>
+References: <417996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418008/commits/ed6545b234c3d1e5b19998a285dc7ccde50dae97
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417996
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/la/ladybird/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/la/ladybird/package.nix b/pkgs/by-name/la/ladybird/package.nix
-index 882377298dd8..72f36afb66d4 100644
---- a/pkgs/by-name/la/ladybird/package.nix
-+++ b/pkgs/by-name/la/ladybird/package.nix
-@@ -39,13 +39,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ladybird";
--  version = "0-unstable-2025-06-03";
-+  version = "0-unstable-2025-06-18";
- 
-   src = fetchFromGitHub {
-     owner = "LadybirdWebBrowser";
-     repo = "ladybird";
--    rev = "4c54a28c45be4e8185158d40a37e083e038a6465";
--    hash = "sha256-YHWkG2RJk6NaouRvis2L+njtYWKB7T569y1Tq+mYdz0=";
-+    rev = "86c8dbbf902d5c84bdc90cd35d19cc167d5848bd";
-+    hash = "sha256-CUVKrbpwPDMHPMHQfNSOQLQmRv7Fy4H/xsglZJaPZlI=";
-   };
- 
-   postPatch = ''
+Merged into master as 31f909a0654bfc6aabfced4cfc3cf60ac8b4f6b9.

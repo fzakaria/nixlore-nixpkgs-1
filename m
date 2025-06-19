@@ -1,29 +1,20 @@
-From: "lonerOrz" <lonerOrz@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kapitano: init at 1.1.2
-Date: Thu, 19 Jun 2025 18:47:07 +0000
-Message-ID: <417133.rc2157514797@nixpkgs.nixlore.dev>
-In-Reply-To: <417133.rc2150225054@nixpkgs.nixlore.dev>
-References: <417133@nixpkgs.nixlore.dev> <417133.rc2150225054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.scfg: init at 0.5
+Date: Thu, 19 Jun 2025 19:14:10 +0000
+Message-ID: <417260.c2988954458@nixpkgs.nixlore.dev>
+In-Reply-To: <417260@nixpkgs.nixlore.dev>
+References: <417260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417133#discussion_r2157514797
-X-GitHub-Login: lonerOrz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417260#issuecomment-2988954458
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ka/kapitano/package.nix b/pkgs/by-name/ka/kapitano/package.nix
-> @@ -0,0 +1,121 @@
-> [...]
-> +    for svg in $out/share/icons/hicolor/*/apps/page.codeberg.zynequ.Kapitano*.svg; do
-> +          if [ -f "$svg" ]; then
-> +            rm "$svg"
-> +            echo "Removed SVG icon: $svg"
-> +          fi
-> +        done
-> +        ${gtk4}/bin/gtk4-update-icon-cache -f -t $out/share/icons/hicolor
-> +  '';
+I don't believe the change for the propogatedBuildInputs is correct. The package fails to build with that suggestion. 
 
->     1. you didn't change hash after you turned on `fetchLFS` of `fetchFromGitea`.
-
-You're right, but it's counter-intuitive, and when I turn on `fetchLFS`, he doesn't report any error at all. `fetchgit` will report an error directly
+As far as I know, this is how things work:
+- `nativeBuildInputs` is for dependencies required at configure/build time
+- `buildInputs` is for dependencies required at compile/run time
+- `propogatedBuildInputs` is dependencies which are included in a packages `buildInputs` dependencies when consumed by another package and is **generally discouraged** from being used in other parts of Nixpkgs. I assume that also applies here too. For example, if package A and B exist and package B relies on package A to build, the `propogatedBuildInputs` of package A are included in package B's `buildInputs`. Using the propogated inputs is typically discouraged because they muddy up the SOBM for derivations and hide things. I have noticed a gross overuse of them throughout the ocaml derivations.

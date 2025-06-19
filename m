@@ -1,46 +1,73 @@
-From: "bubblepipe" <bubblepipe@users.noreply.github.com>
+From: "bubblepipe" <bubblepipe42@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wamr: 2.2.0 -> 2.3.1
-Date: Thu, 19 Jun 2025 17:25:13 +0000
-Message-ID: <418206@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wamr: 2.2.0 -> 2.3.1
+Date: Thu, 19 Jun 2025 17:25:14 +0000
+Message-ID: <418206.patch.3f693b170f5d@nixpkgs.nixlore.dev>
+In-Reply-To: <418206@nixpkgs.nixlore.dev>
+References: <418206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418206
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418206/commits/3f693b170f5d935acdafd2e3d36f26104ff60096
 X-GitHub-Login: bubblepipe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/wa/wamr/package.nix | 28 ++++++++++++++++++++++------
+ 1 file changed, 22 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/418206
-base-commit: 70cdd620bdce088a0f0c2fa582d06bbdafc3d519
+diff --git a/pkgs/by-name/wa/wamr/package.nix b/pkgs/by-name/wa/wamr/package.nix
+index 2375774f1b35..f4eee6d8c54b 100644
+--- a/pkgs/by-name/wa/wamr/package.nix
++++ b/pkgs/by-name/wa/wamr/package.nix
+@@ -7,20 +7,33 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "wamr";
+-  version = "2.2.0";
++  version = "2.3.1";
+ 
+   src = fetchFromGitHub {
+     owner = "bytecodealliance";
+     repo = "wasm-micro-runtime";
+     rev = "WAMR-${finalAttrs.version}";
+-    hash = "sha256-Rhn26TRyjkR30+zyosfooOGjhvG+ztYtJVQlRfzWEFo=";
++    hash = "sha256-jrJ9aO/nc6TEUjehMm0deBtCXpx22YBSKyEB/Dzbc3c=";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
+ 
+-  cmakeFlags = lib.optionals stdenv.hostPlatform.isDarwin [
+-    "-DCMAKE_OSX_DEPLOYMENT_TARGET=${stdenv.hostPlatform.darwinSdkVersion}"
+-  ];
++  postPatch = ''
++        # Remove version.h generation since it already exists and source is read-only
++        substituteInPlace ../../../build-scripts/version.cmake \
++          --replace "configure_file(
++      \''${WAMR_ROOT_DIR}/core/version.h.in
++      \''${WAMR_ROOT_DIR}/core/version.h
++    )" ""
++  '';
++
++  cmakeFlags =
++    [
++      "-DWAMR_BUILD_SIMD=0" # Disable SIMD to avoid fetching simde dependency
++    ]
++    ++ lib.optionals stdenv.hostPlatform.isDarwin [
++      "-DCMAKE_OSX_DEPLOYMENT_TARGET=${stdenv.hostPlatform.darwinSdkVersion}"
++    ];
+ 
+   sourceRoot =
+     let
+@@ -39,7 +52,10 @@ stdenv.mkDerivation (finalAttrs: {
+     homepage = "https://github.com/bytecodealliance/wasm-micro-runtime";
+     license = licenses.asl20;
+     mainProgram = "iwasm";
+-    maintainers = with maintainers; [ ereslibre ];
++    maintainers = with maintainers; [
++      ereslibre
++      bubblepipe
++    ];
+     platforms = platforms.unix;
+   };
+ })

@@ -1,15 +1,28 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] werf: 2.37.1 -> 2.38.0
-Date: Thu, 19 Jun 2025 22:27:35 +0000
-Message-ID: <418169.merged.1750372055@nixpkgs.nixlore.dev>
-In-Reply-To: <418169@nixpkgs.nixlore.dev>
-References: <418169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hatch: fix build, disable failing tests
+Date: Thu, 19 Jun 2025 22:27:49 +0000
+Message-ID: <418282.c2989268283@nixpkgs.nixlore.dev>
+In-Reply-To: <418282@nixpkgs.nixlore.dev>
+References: <418282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418169
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418282#issuecomment-2989268283
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1847e4f9d3753888a15df9a18fe2a5182884d37f.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 418282`
+Commit: `c51e37181fdb72fc68b8b537d5b1e6d455de35d9`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- hatch
+- hatch.dist

@@ -1,50 +1,55 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "Lach" <iam@lach.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [25.05] prusa-slicer: 2.9.0 -> 2.9.2
-Date: Thu, 19 Jun 2025 13:48:30 +0000
-Message-ID: <418163@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] libbgcode: 2023-11-16 -> 0-unstable-2025-02-19
+Date: Thu, 19 Jun 2025 13:48:31 +0000
+Message-ID: <418163.patch.2a41a7288d55@nixpkgs.nixlore.dev>
+In-Reply-To: <418163@nixpkgs.nixlore.dev>
+References: <418163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418163
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418163/commits/2a41a7288d555d3c40dced56b22e75ced63f21f4
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport of https://github.com/NixOS/nixpkgs/pull/417043 and https://github.com/NixOS/nixpkgs/pull/417751, with an extra commit to use the cmake-based z3 which is necessary for the build to work.
-
-Zero rebuild compared to master.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+Co-authored-by: Lach <iam@lach.pw>
+(cherry picked from commit 94084c4140a90c23eab8ab7ef32c1010674c796a)
 ---
+ pkgs/by-name/li/libbgcode/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/418163
-base-commit: 005b89d02b703584f26dd43d4be96c0bb8e61962
+diff --git a/pkgs/by-name/li/libbgcode/package.nix b/pkgs/by-name/li/libbgcode/package.nix
+index ddfd37c773e2..5ad44220d625 100644
+--- a/pkgs/by-name/li/libbgcode/package.nix
++++ b/pkgs/by-name/li/libbgcode/package.nix
+@@ -7,17 +7,17 @@
+   heatshrink,
+   zlib,
+   boost,
+-  catch2,
++  catch2_3,
+ }:
+ stdenv.mkDerivation {
+   pname = "libbgcode";
+-  version = "2023-11-16";
++  version = "0-unstable-2025-02-19";
+ 
+   src = fetchFromGitHub {
+     owner = "prusa3d";
+     repo = "libbgcode";
+-    rev = "bc390aab4427589a6402b4c7f65cf4d0a8f987ec";
+-    hash = "sha256-TZShYeDAh+fNdmTr1Xqctji9f0vEGpNZv1ba/IY5EoY=";
++    rev = "5041c093b33e2748e76d6b326f2251310823f3df";
++    hash = "sha256-EaxVZerH2v8b1Yqk+RW/r3BvnJvrAelkKf8Bd+EHbEc=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -29,7 +29,7 @@ stdenv.mkDerivation {
+     heatshrink
+     zlib
+     boost
+-    catch2
++    catch2_3
+   ];
+ 
+   meta = with lib; {

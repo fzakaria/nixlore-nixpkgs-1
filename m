@@ -1,28 +1,17 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "wrbbz" <wrbbz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zed-editor: 0.190.6 -> 0.191.5
-Date: Thu, 19 Jun 2025 07:23:00 +0000
-Message-ID: <417922.c2987025933@nixpkgs.nixlore.dev>
-In-Reply-To: <417922@nixpkgs.nixlore.dev>
-References: <417922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] telepresence2: 2.22.6 -> 2.23.0
+Date: Thu, 19 Jun 2025 07:24:16 +0000
+Message-ID: <418034.r2941890436@nixpkgs.nixlore.dev>
+In-Reply-To: <418034@nixpkgs.nixlore.dev>
+References: <418034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417922#issuecomment-2987025933
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418034#pullrequestreview-2941890436
+X-GitHub-Login: wrbbz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 417922`
-Commit: `e2afa5b3da3f0c9bb3e5dd478aa6b90586be556e`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- zed-editor
-- zed-editor.remote_server
+Reviewed-by: wrbbz <wrbbz@users.noreply.github.com>

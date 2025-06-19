@@ -1,50 +1,39 @@
-From: "greg-hellings" <greg-hellings@users.noreply.github.com>
+From: "Greg Hellings" <greg.hellings@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] llvmPackages.libunwind: fix Windows paths
-Date: Thu, 19 Jun 2025 04:43:49 +0000
-Message-ID: <418054@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] llvmPackages.libunwind: fix Windows paths
+Date: Thu, 19 Jun 2025 04:43:50 +0000
+Message-ID: <418054.patch.002535ae57e5@nixpkgs.nixlore.dev>
+In-Reply-To: <418054@nixpkgs.nixlore.dev>
+References: <418054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418054
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418054/commits/002535ae57e5353825acc83bfd472a1c1a7282d6
 X-GitHub-Login: greg-hellings
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Symlink the shared libraries for Windows properly to unstick the cross-building of the packages
-
-This bug was introduced in https://github.com/NixOS/nixpkgs/pull/330037.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+Symlink the shared libraries for Windows properly to unstick the
+cross-building of the packages
 ---
+ .../development/compilers/llvm/common/libunwind/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/418054
-base-commit: 2fc28b919264e5a3c950b8d91927e6c439ca9398
+diff --git a/pkgs/development/compilers/llvm/common/libunwind/default.nix b/pkgs/development/compilers/llvm/common/libunwind/default.nix
+index 25520428bacb..bbc61888c82f 100644
+--- a/pkgs/development/compilers/llvm/common/libunwind/default.nix
++++ b/pkgs/development/compilers/llvm/common/libunwind/default.nix
+@@ -107,9 +107,13 @@ stdenv.mkDerivation (
+       + lib.optionalString (enableShared && stdenv.hostPlatform.isWindows) ''
+         ln -s $out/lib/libunwind.dll.a $out/lib/libunwind_shared.dll.a
+       ''
+-      + lib.optionalString (doFakeLibgcc) ''
++      + lib.optionalString (doFakeLibgcc && !stdenv.hostPlatform.isWindows) ''
+         ln -s $out/lib/libunwind.so $out/lib/libgcc_s.so
+         ln -s $out/lib/libunwind.so $out/lib/libgcc_s.so.1
++      ''
++      + lib.optionalString (doFakeLibgcc && stdenv.hostPlatform.isWindows) ''
++        ln -s $out/bin/libunwind.dll $out/bin/libgcc_s.so
++        ln -s $out/bin/libunwind.dll $out/bin/libgcc_s.so.1
+       '';
+ 
+     meta = llvm_meta // {

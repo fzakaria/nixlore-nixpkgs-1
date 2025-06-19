@@ -1,43 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-expand: 1.0.108 -> 1.0.109
-Date: Thu, 19 Jun 2025 10:52:35 +0000
-Message-ID: <418132.patch.65b2373fe67f@nixpkgs.nixlore.dev>
-In-Reply-To: <418132@nixpkgs.nixlore.dev>
-References: <418132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] bash-language-server: 5.4.0 -> 5.6.0, make reproducible
+Date: Thu, 19 Jun 2025 10:57:56 +0000
+Message-ID: <418130.rc2156724838@nixpkgs.nixlore.dev>
+In-Reply-To: <418130.patch.32a1066961d1@nixpkgs.nixlore.dev>
+References: <418130@nixpkgs.nixlore.dev> <418130.patch.32a1066961d1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418132/commits/65b2373fe67ff82e587c7970afcd9e0b7faa1672
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418130#discussion_r2156724838
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/cargo-expand/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/ba/bash-language-server/package.nix b/pkgs/by-name/ba/bash-language-server/package.nix
+> @@ -11,29 +11,29 @@
+> [...]
+> -    hash = "sha256-W25xehcxncBs9QgQBt17F5YHK0b+GDEmt27XzTkyYWg=";
+> +    hash = "sha256-NvyqPv5OKgZi3hW98Da8LhsYatmrzrPX8kLOfLr+BrI=";
+>    };
+>  
+>    nativeBuildInputs = [
+>      nodejs
+> -    pnpm_8.configHook
+> +    pnpm_10.configHook
 
-diff --git a/pkgs/by-name/ca/cargo-expand/package.nix b/pkgs/by-name/ca/cargo-expand/package.nix
-index 5106173be71d..17ceb424c823 100644
---- a/pkgs/by-name/ca/cargo-expand/package.nix
-+++ b/pkgs/by-name/ca/cargo-expand/package.nix
-@@ -6,17 +6,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-expand";
--  version = "1.0.108";
-+  version = "1.0.109";
- 
-   src = fetchFromGitHub {
-     owner = "dtolnay";
-     repo = "cargo-expand";
-     rev = version;
--    hash = "sha256-MJ7v761w8+QePCH5aSi7rTUyMFLwgcmZtHXrfHFRLxU=";
-+    hash = "sha256-LMY9kSyFc9B1yxuJ+maE/ETIyaClRLlGlKixnQ7oirw=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-ax16yGwMGHfaXf/feh+1UcgwCEdgINQtz63J1IqH0pc=";
-+  cargoHash = "sha256-MK3YODig3KK8qJ3EjLYGE1qR9vukHux9gsEA1C2v8EQ=";
- 
-   meta = {
-     description = "Cargo subcommand to show result of macro expansion";
+Was the transition to `pnpm_10` and not `pnpm_9`, like what upstream currently uses in `pnpm-lock.yaml` essential for this fix? I'm down to switching to it, Its just that if the transition to `pnpm_10` is not essential, I'd like the commit messages to reflect that clearly.

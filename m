@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Ramblurr" <Ramblurr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zed-editor: 0.190.6 -> 0.191.5
-Date: Thu, 19 Jun 2025 11:58:01 +0000
-Message-ID: <417922.merged.1750334281@nixpkgs.nixlore.dev>
-In-Reply-To: <417922@nixpkgs.nixlore.dev>
-References: <417922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] claude-code: 1.0.24 -> 1.0.29
+Date: Thu, 19 Jun 2025 12:03:18 +0000
+Message-ID: <417927.r2942721144@nixpkgs.nixlore.dev>
+In-Reply-To: <417927@nixpkgs.nixlore.dev>
+References: <417927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417922
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417927#pullrequestreview-2942721144
+X-GitHub-Login: Ramblurr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9422633af48d6a87feaf3ffcba68752f732239db.
+Approved.
+
+Reviewed-by: Ramblurr <Ramblurr@users.noreply.github.com>

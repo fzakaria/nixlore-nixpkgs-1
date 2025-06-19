@@ -1,15 +1,17 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "silvanshade" <silvanshade@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] poedit: 3.5.2 -> 3.6.1, enable cld2 and cpprest
-Date: Thu, 19 Jun 2025 10:40:45 +0000
-Message-ID: <402497.closed.1750329645@nixpkgs.nixlore.dev>
-In-Reply-To: <402497@nixpkgs.nixlore.dev>
-References: <402497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] tbb_{2022,2021,2020}: 2022.0.0 -> 2022.1.0; 2021.11.0 -> 2021.13.0; 2020.3 -> 2020.3.3; shorten name; move to by-name; disable manifold failing test for openscad-unstable
+Date: Thu, 19 Jun 2025 12:21:22 +0000
+Message-ID: <402480.r2942791676@nixpkgs.nixlore.dev>
+In-Reply-To: <402480@nixpkgs.nixlore.dev>
+References: <402480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402497
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402480#pullrequestreview-2942791676
+X-GitHub-Login: silvanshade
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: silvanshade <silvanshade@users.noreply.github.com>

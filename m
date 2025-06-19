@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.tencentcloud-sdk-python: 3.0.1403 -> 3.0.1404
-Date: Thu, 19 Jun 2025 22:46:07 +0000
-Message-ID: <417814.merged.1750373167@nixpkgs.nixlore.dev>
-In-Reply-To: <417814@nixpkgs.nixlore.dev>
-References: <417814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcp-grafana: 0.4.2 -> 0.5.0
+Date: Thu, 19 Jun 2025 23:00:57 +0000
+Message-ID: <417816.merged.1750374057@nixpkgs.nixlore.dev>
+In-Reply-To: <417816@nixpkgs.nixlore.dev>
+References: <417816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417814
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417816
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7c80f6caa44b529d76d0b0c825d7f056fcf76ad9.
+Merged into master as 3761d40cd438e8e7557f799f6b2c0bbc1742b1ac.

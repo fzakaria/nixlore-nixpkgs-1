@@ -1,27 +1,22 @@
 From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] workflows/pr: preparation for required status checks
-Date: Thu, 19 Jun 2025 10:42:58 +0000
-Message-ID: <417957.rc2156701332@nixpkgs.nixlore.dev>
-In-Reply-To: <417957.patch.09ddb1a8a0f9@nixpkgs.nixlore.dev>
-References: <417957@nixpkgs.nixlore.dev> <417957.patch.09ddb1a8a0f9@nixpkgs.nixlore.dev>
+Date: Thu, 19 Jun 2025 10:45:34 +0000
+Message-ID: <417957.rc2156705401@nixpkgs.nixlore.dev>
+In-Reply-To: <417957.patch.caf4ced10048@nixpkgs.nixlore.dev>
+References: <417957@nixpkgs.nixlore.dev> <417957.patch.caf4ced10048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417957#discussion_r2156701332
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417957#discussion_r2156705401
 X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/lint.yml b/.github/workflows/lint.yml
-> @@ -2,6 +2,13 @@ name: Lint
-> [...]
->    workflow_call:
-> +    inputs:
-> +      mergedSha:
-> +        required: true
-> +        type: string
-> +      targetSha:
-> +        required: true
-> +        type: string
+> diff --git a/.github/workflows/pr.yml b/.github/workflows/pr.yml
+> @@ -27,21 +48,68 @@ jobs:
+>  
+>    lint:
+>      name: Lint
+> +    needs: [prepare]
 
-Although, I can see having the same inputs documented with the same descriptions across multiple files becoming hard to maintain. So I guess that's why you didn't.
+This doesn't _need_ to be an array, but I assume you've done this to be intentionally explicit?

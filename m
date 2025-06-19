@@ -1,40 +1,40 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_05/20]_gnome-text-editor:_48.2_=E2=86=92_48.3?=
-Date: Thu, 19 Jun 2025 05:00:39 +0000
-Message-ID: <418058.patch.87f8d68fbdcb@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_06/20]_gnome-maps:_48.2_=E2=86=92_48.4?=
+Date: Thu, 19 Jun 2025 05:00:40 +0000
+Message-ID: <418058.patch.a8fcf9bf2e7d@nixpkgs.nixlore.dev>
 In-Reply-To: <418058@nixpkgs.nixlore.dev>
 References: <418058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418058/commits/87f8d68fbdcbc5d5075329cebb1adf862c37e8df
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418058/commits/a8fcf9bf2e7d6a7bba14b8c62aca95621d698e97
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-text-editor/-/compare/48.2...48.3
+https://gitlab.gnome.org/GNOME/gnome-maps/-/compare/48.2...48.4
 
 Changelog-Reviewed-By: Jan Tojnar <jtojnar@gmail.com>
-(cherry picked from commit 1ffa8326347e56edf0a757b48070d9531966f915)
+(cherry picked from commit 3f08c3312dbcf8b7e4c3871e616d69bffa2bdaac)
 ---
- pkgs/by-name/gn/gnome-text-editor/package.nix | 4 ++--
+ pkgs/by-name/gn/gnome-maps/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/gn/gnome-text-editor/package.nix b/pkgs/by-name/gn/gnome-text-editor/package.nix
-index 289c59cabc83..753f4b247b07 100644
---- a/pkgs/by-name/gn/gnome-text-editor/package.nix
-+++ b/pkgs/by-name/gn/gnome-text-editor/package.nix
-@@ -24,11 +24,11 @@
+diff --git a/pkgs/by-name/gn/gnome-maps/package.nix b/pkgs/by-name/gn/gnome-maps/package.nix
+index 5e1ad264b1a4..5f4ae7a457be 100644
+--- a/pkgs/by-name/gn/gnome-maps/package.nix
++++ b/pkgs/by-name/gn/gnome-maps/package.nix
+@@ -30,11 +30,11 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "gnome-text-editor";
+   pname = "gnome-maps";
 -  version = "48.2";
-+  version = "48.3";
++  version = "48.4";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gnome-text-editor/${lib.versions.major finalAttrs.version}/gnome-text-editor-${finalAttrs.version}.tar.xz";
--    hash = "sha256-/B9dR1vdJ9TAQ5pbj+ENbkAbQvHbo9BLdWeDkDbuICs=";
-+    hash = "sha256-P56XIjlO200hRcBtaSELPT/KXNK5DWMmQ751CEPVVro=";
+     url = "mirror://gnome/sources/gnome-maps/${lib.versions.major finalAttrs.version}/gnome-maps-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-rW3WEmiF+xaG7kv0mnh6clfHzF93nlQTQVWmgKMKjLk=";
++    hash = "sha256-rocWuLCz/r0+0iwX6QYuuA9tbSXFBQHATUIwuXzuRco=";
    };
  
-   nativeBuildInputs = [
+   doCheck = !stdenv.hostPlatform.isDarwin;

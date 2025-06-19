@@ -1,27 +1,21 @@
-From: "omarjatoi" <omarjatoi@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] claude-code: 1.0.24 -> 1.0.29
-Date: Thu, 19 Jun 2025 12:16:25 +0000
-Message-ID: <417927.c2987881440@nixpkgs.nixlore.dev>
-In-Reply-To: <417927@nixpkgs.nixlore.dev>
-References: <417927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyrefly: 0.17.1 -> 0.20.2; refactor
+Date: Thu, 19 Jun 2025 12:22:25 +0000
+Message-ID: <417968.c2987907785@nixpkgs.nixlore.dev>
+In-Reply-To: <417968@nixpkgs.nixlore.dev>
+References: <417968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417927#issuecomment-2987881440
-X-GitHub-Login: omarjatoi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417968#issuecomment-2987907785
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> @dtomvan To clarify, the package has two separate individuals as maintainers, as specified in the `meta.maintainers` list. Also see this comment on the init PR: [#412863 (comment)](https://github.com/NixOS/nixpkgs/pull/412863#issuecomment-2928051407)
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+@cybardev Sorry I think I forgot about that comment. I was interacting with you the entire time so I assumed you were the initial and only maintainer for the package...
 
-Command: `nixpkgs-review pr 417927`
-Commit: `df0738ad086305fceea6c1b8e8c781ce75fd76b7`
+Also github tells me that QuiNzX is a contributor to nixpkgs, not a member of NixOS... so I assumed CI was wrong for putting that label...
 
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- claude-code
+I agree with your suggestions, but I think a comment about `RUSTC_BOOTSTRAP` would be important because when upstream moves to stable rust this needs to be actioned upon...

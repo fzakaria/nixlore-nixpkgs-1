@@ -1,26 +1,21 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] blackmagic-desktop-video: 14.4.1 -> 15.0, add updateScript
-Date: Thu, 19 Jun 2025 12:50:36 +0000
-Message-ID: <418135.rc2156954853@nixpkgs.nixlore.dev>
-In-Reply-To: <418135.patch.fc34ce8f3352@nixpkgs.nixlore.dev>
-References: <418135@nixpkgs.nixlore.dev> <418135.patch.fc34ce8f3352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: Migrate rev -> tag batch 1
+Date: Thu, 19 Jun 2025 12:50:56 +0000
+Message-ID: <418147.c2988003742@nixpkgs.nixlore.dev>
+In-Reply-To: <418147@nixpkgs.nixlore.dev>
+References: <418147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418135#discussion_r2156954853
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418147#issuecomment-2988003742
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bl/blackmagic-desktop-video/package.nix b/pkgs/by-name/bl/blackmagic-desktop-video/package.nix
-> @@ -58,8 +60,24 @@ stdenv.mkDerivation (finalAttrs: {
->            "platform" = "Linux";
->            "policy" = true;
->          };
-> +
-> +        PRODUCT = "Desktop Video";
-> +        VERSION = version;
+## `nixpkgs-review` result
 
-```suggestion
-        VERSION = finalAttrs.version;
-```
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 418147`
+
+Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/15758223202

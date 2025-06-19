@@ -1,160 +1,172 @@
 From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] nixos-rebuild-ng: simplify `Flake.parse()` code
-Date: Thu, 19 Jun 2025 19:40:16 +0000
-Message-ID: <418243.patch.8481fa781e03@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] nixos-rebuild-ng: add string concatenation linter
+Date: Thu, 19 Jun 2025 19:40:17 +0000
+Message-ID: <418243.patch.e2dbb9de3392@nixpkgs.nixlore.dev>
 In-Reply-To: <418243@nixpkgs.nixlore.dev>
 References: <418243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418243/commits/8481fa781e03ca06d084f353a9ce2ff355a9e95f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418243/commits/e2dbb9de3392c12142c827127f405b84507dfde9
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../src/nixos_rebuild/models.py               | 45 +++++++++----------
- .../nixos-rebuild-ng/src/tests/test_models.py | 25 ++++++++---
- 2 files changed, 41 insertions(+), 29 deletions(-)
+ .../src/nixos_rebuild/__init__.py             | 12 ++++++------
+ .../nixos-rebuild-ng/src/nixos_rebuild/nix.py |  2 +-
+ .../src/nixos_rebuild/process.py              |  6 +++---
+ .../ni/nixos-rebuild-ng/src/pyproject.toml    | 19 ++++++++++---------
+ 4 files changed, 20 insertions(+), 19 deletions(-)
 
-diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/models.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/models.py
-index 0d67bc81aed9..f8439461b6bd 100644
---- a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/models.py
-+++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/models.py
-@@ -4,7 +4,7 @@ import subprocess
- from dataclasses import dataclass
- from enum import Enum
- from pathlib import Path
--from typing import Any, Callable, ClassVar, Self, TypedDict, override
-+from typing import Any, ClassVar, Self, TypedDict, override
- 
- from .process import Remote, run_wrapper
- 
-@@ -100,6 +100,20 @@ def discover_closest_flake(location: Path) -> Path | None:
-     return None
- 
- 
-+def get_hostname(target_host: Remote | None) -> str | None:
-+    if target_host:
-+        try:
-+            return run_wrapper(
-+                ["uname", "-n"],
-+                capture_output=True,
-+                remote=target_host,
-+            ).stdout.strip()
-+        except (AttributeError, subprocess.CalledProcessError):
-+            return None
-+    else:
-+        return platform.node()
-+
-+
- @dataclass(frozen=True)
- class Flake:
-     path: Path | str
-@@ -114,15 +128,13 @@ class Flake:
-         return f"{self.path}#{self.attr}"
- 
-     @classmethod
--    def parse(
--        cls,
--        flake_str: str,
--        hostname_fn: Callable[[], str | None] = lambda: None,
--    ) -> Self:
-+    def parse(cls, flake_str: str, target_host: Remote | None = None) -> Self:
-         m = cls._re.match(flake_str)
-         assert m is not None, f"got no matches for {flake_str}"
-         attr = m.group("attr")
--        nixos_attr = f'nixosConfigurations."{attr or hostname_fn() or "default"}"'
-+        nixos_attr = (
-+            f'nixosConfigurations."{attr or get_hostname(target_host) or "default"}"'
-+        )
-         path_str = m.group("path")
-         if ":" in path_str:
-             return cls(path_str, nixos_attr)
-@@ -143,24 +155,11 @@ class Flake:
- 
-     @classmethod
-     def from_arg(cls, flake_arg: Any, target_host: Remote | None) -> Self | None:
--        def get_hostname() -> str | None:
--            if target_host:
--                try:
--                    return run_wrapper(
--                        ["uname", "-n"],
--                        stdout=subprocess.PIPE,
--                        remote=target_host,
--                    ).stdout.strip()
--                except (AttributeError, subprocess.CalledProcessError):
--                    return None
--            else:
--                return platform.node()
--
-         match flake_arg:
-             case str(s):
--                return cls.parse(s, get_hostname)
-+                return cls.parse(s, target_host)
-             case True:
--                return cls.parse(".", get_hostname)
-+                return cls.parse(".", target_host)
-             case False:
-                 return None
-             case _:
-@@ -169,7 +168,7 @@ class Flake:
-                 if default_path.exists():
-                     # It can be a symlink to the actual flake.
-                     default_path = default_path.resolve()
--                    return cls.parse(str(default_path.parent), get_hostname)
-+                    return cls.parse(str(default_path.parent), target_host)
-                 else:
-                     return None
- 
-diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_models.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_models.py
-index 2cc450e00a36..1922b4682cbf 100644
---- a/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_models.py
-+++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_models.py
-@@ -30,16 +30,23 @@ def test_build_attr_to_attr() -> None:
+diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py
+index fb68b219c1f9..2e3a321fbcd4 100644
+--- a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py
++++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py
+@@ -100,7 +100,7 @@ def get_parser() -> tuple[argparse.ArgumentParser, dict[str, argparse.ArgumentPa
+         "--attr",
+         "-A",
+         help="Enable and build the NixOS system from nix file and use the "
+-        + "specified attribute path from file specified by the --file option",
++        "specified attribute path from file specified by the --file option",
      )
- 
- 
--def test_flake_parse(tmpdir: Path, monkeypatch: MonkeyPatch) -> None:
-+@patch("platform.node", autospec=True, return_value="hostname")
-+def test_flake_parse(mock_node: Mock, tmpdir: Path, monkeypatch: MonkeyPatch) -> None:
-     assert m.Flake.parse("/path/to/flake#attr") == m.Flake(
-         Path("/path/to/flake"), 'nixosConfigurations."attr"'
+     main_parser.add_argument(
+         "--flake",
+@@ -118,7 +118,7 @@ def get_parser() -> tuple[argparse.ArgumentParser, dict[str, argparse.ArgumentPa
+         "--install-bootloader",
+         action="store_true",
+         help="Causes the boot loader to be (re)installed on the device specified "
+-        + "by the relevant configuration options",
++        "by the relevant configuration options",
      )
--    assert m.Flake.parse("/path/ to /flake", lambda: "hostname") == m.Flake(
-+    assert m.Flake.parse("/path/ to /flake") == m.Flake(
-         Path("/path/ to /flake"), 'nixosConfigurations."hostname"'
+     main_parser.add_argument(
+         "--install-grub",
+@@ -143,7 +143,7 @@ def get_parser() -> tuple[argparse.ArgumentParser, dict[str, argparse.ArgumentPa
+         "--upgrade",
+         action="store_true",
+         help="Update the root user's channel named 'nixos' before rebuilding "
+-        + "the system and channels which have a file named '.update-on-nixos-rebuild'",
++        "the system and channels which have a file named '.update-on-nixos-rebuild'",
      )
--    assert m.Flake.parse("/path/to/flake", lambda: "hostname") == m.Flake(
--        Path("/path/to/flake"), 'nixosConfigurations."hostname"'
--    )
-+    with patch(
-+        get_qualified_name(m.run_wrapper, m),
-+        autospec=True,
-+        return_value=subprocess.CompletedProcess([], 0, stdout="remote\n"),
-+    ):
-+        target_host = m.Remote("target@remote", [], None)
-+        assert m.Flake.parse("/path/to/flake", target_host) == m.Flake(
-+            Path("/path/to/flake"), 'nixosConfigurations."remote"'
-+        )
-     # change directory to tmpdir
-     with monkeypatch.context() as patch_context:
-         patch_context.chdir(tmpdir)
-@@ -49,10 +56,16 @@ def test_flake_parse(tmpdir: Path, monkeypatch: MonkeyPatch) -> None:
-         assert m.Flake.parse("#attr") == m.Flake(
-             Path("."), 'nixosConfigurations."attr"'
+     main_parser.add_argument(
+         "--upgrade-all",
+@@ -187,7 +187,7 @@ def get_parser() -> tuple[argparse.ArgumentParser, dict[str, argparse.ArgumentPa
+     main_parser.add_argument(
+         "--image-variant",
+         help="Selects an image variant to build from the "
+-        + "config.system.build.images attribute of the given configuration",
++        "config.system.build.images attribute of the given configuration",
+     )
+     main_parser.add_argument("action", choices=Action.values(), nargs="?")
+ 
+@@ -322,7 +322,7 @@ def reexec(
+                 # - Exec format error (e.g.: another OS/CPU arch)
+                 logger.warning(
+                     "could not re-exec in a newer version of nixos-rebuild, "
+-                    + "using current version",
++                    "using current version",
+                     exc_info=logger.isEnabledFor(logging.DEBUG),
+                 )
+                 # We already run clean-up, let's re-exec in the current version
+@@ -422,7 +422,7 @@ def execute(argv: list[str]) -> None:
+                 if args.image_variant not in variants:
+                     raise NRError(
+                         "please specify one of the following "
+-                        + "supported image variants via --image-variant:\n"
++                        "supported image variants via --image-variant:\n"
+                         + "\n".join(f"- {v}" for v in variants)
+                     )
+ 
+diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py
+index 3be610b5ddbd..a55bfd508e37 100644
+--- a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py
++++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py
+@@ -652,7 +652,7 @@ def switch_to_configuration(
+     if r.returncode:
+         logger.debug(
+             "skipping systemd-run to switch configuration since systemd is "
+-            + "not working in target host"
++            "not working in target host"
          )
--        assert m.Flake.parse(".") == m.Flake(Path("."), 'nixosConfigurations."default"')
-+        assert m.Flake.parse(".") == m.Flake(
-+            Path("."), 'nixosConfigurations."hostname"'
-+        )
-     assert m.Flake.parse("path:/to/flake#attr") == m.Flake(
-         "path:/to/flake", 'nixosConfigurations."attr"'
-     )
-+
-+    # from here on  we should return "default"
-+    mock_node.return_value = None
-+
-     assert m.Flake.parse("github:user/repo/branch") == m.Flake(
-         "github:user/repo/branch", 'nixosConfigurations."default"'
-     )
+         cmd = []
+ 
+diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/process.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/process.py
+index 462c4178e8f7..1f57111a72ef 100644
+--- a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/process.py
++++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/process.py
+@@ -55,12 +55,12 @@ class Remote:
+             if o in ["-t", "-tt", "RequestTTY=yes", "RequestTTY=force"]:
+                 logger.warning(
+                     f"detected option '{o}' in NIX_SSHOPTS. SSH's TTY may "
+-                    + "cause issues, it is recommended to remove this option"
++                    "cause issues, it is recommended to remove this option"
+                 )
+                 if not ask_sudo_password:
+                     logger.warning(
+                         "if you want to prompt for sudo password use "
+-                        + "'--ask-sudo-password' option instead"
++                        "'--ask-sudo-password' option instead"
+                     )
+ 
+ 
+@@ -161,7 +161,7 @@ def run_wrapper(
+         if sudo and remote and remote.sudo_password is None:
+             logger.error(
+                 "while running command with remote sudo, did you forget to use "
+-                + "--ask-sudo-password?"
++                "--ask-sudo-password?"
+             )
+         raise
+ 
+diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/pyproject.toml b/pkgs/by-name/ni/nixos-rebuild-ng/src/pyproject.toml
+index 7874c217468d..3eb78f58e032 100644
+--- a/pkgs/by-name/ni/nixos-rebuild-ng/src/pyproject.toml
++++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/pyproject.toml
+@@ -39,37 +39,38 @@ ignore_missing_imports = true
+ 
+ [tool.ruff.lint]
+ extend-select = [
+-    # Enforce type annotations
++    # enforce type annotations
+     "ANN",
+     # don't shadow built-in names
+     "A",
+-    # Better list/set/dict comprehensions
++    # better list/set/dict comprehensions
+     "C4",
+-    # Check for debugger statements
++    # check for debugger statements
+     "T10",
+     # ensure imports are sorted
+     "I",
+-    # Automatically upgrade syntax for newer versions
++    # automatically upgrade syntax for newer versions
+     "UP",
+     # detect common sources of bugs
+     "B",
+-    # Ruff specific rules
++    # ruff specific rules
+     "RUF",
+     # require `check` argument for `subprocess.run`
+     "PLW1510",
+     # check for needless exception names in raise statements
+     "TRY201",
+-    # Pythonic naming conventions
++    # pythonic naming conventions
+     "N",
++    # string concatenation rules
++    "ISC001",
++    "ISC002",
++    "ISC003",
+ ]
+ ignore = [
+     # allow Any type
+    "ANN401"
+ ]
+ 
+-[tool.ruff.lint.per-file-ignores]
+-"tests/" = ["FA102"]
+-
+ [tool.pytest.ini_options]
+ pythonpath = ["."]
+ addopts = "--import-mode=importlib"

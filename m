@@ -1,22 +1,19 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] workflows/pr: preparation for required status checks
-Date: Thu, 19 Jun 2025 10:45:34 +0000
-Message-ID: <417957.rc2156705401@nixpkgs.nixlore.dev>
-In-Reply-To: <417957.patch.caf4ced10048@nixpkgs.nixlore.dev>
-References: <417957@nixpkgs.nixlore.dev> <417957.patch.caf4ced10048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ladybird: 0-unstable-2025-06-03 -> 0-unstable-2025-06-18
+Date: Thu, 19 Jun 2025 10:51:11 +0000
+Message-ID: <418008.r2942503362@nixpkgs.nixlore.dev>
+In-Reply-To: <418008@nixpkgs.nixlore.dev>
+References: <418008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417957#discussion_r2156705401
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418008#pullrequestreview-2942503362
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/pr.yml b/.github/workflows/pr.yml
-> @@ -27,21 +48,68 @@ jobs:
->  
->    lint:
->      name: Lint
-> +    needs: [prepare]
+Approved.
 
-This doesn't _need_ to be an array, but I assume you've done this to be intentionally explicit?
+The test ran successfully in ofborg
+
+Reviewed-by: fgaz <fgaz@users.noreply.github.com>

@@ -1,29 +1,19 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zed-editor: 0.190.6 -> 0.191.5
-Date: Thu, 19 Jun 2025 07:48:21 +0000
-Message-ID: <417922.c2987089966@nixpkgs.nixlore.dev>
-In-Reply-To: <417922@nixpkgs.nixlore.dev>
-References: <417922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] immich: 1.134.0 -> 1.135.0
+Date: Thu, 19 Jun 2025 07:49:53 +0000
+Message-ID: <417977.r2941966542@nixpkgs.nixlore.dev>
+In-Reply-To: <417977@nixpkgs.nixlore.dev>
+References: <417977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417922#issuecomment-2987089966
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417977#pullrequestreview-2941966542
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+NixOS test passes on x86_64-linux
 
-Command: `nixpkgs-review pr 417922`
-Commit: `e2afa5b3da3f0c9bb3e5dd478aa6b90586be556e`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- zed-editor
-- zed-editor-fhs
-- zed-editor.remote_server
+Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>

@@ -1,58 +1,37 @@
 From: "r-vdp" <ramses@well-founded.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] iwd: use finalAttrs
-Date: Thu, 19 Jun 2025 10:12:44 +0000
-Message-ID: <418124.patch.2544371869fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] iwd: 3.8 -> 3.9
+Date: Thu, 19 Jun 2025 10:12:45 +0000
+Message-ID: <418124.patch.07477ca0e680@nixpkgs.nixlore.dev>
 In-Reply-To: <418124@nixpkgs.nixlore.dev>
 References: <418124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418124/commits/2544371869fa0674f52f6d3fea32cb190d388539
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418124/commits/07477ca0e680f49ae490800fae8aaadb658ce9db
 X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/iw/iwd/package.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ pkgs/by-name/iw/iwd/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/iw/iwd/package.nix b/pkgs/by-name/iw/iwd/package.nix
-index daf2372f6015..d6935a8cd9bd 100644
+index d6935a8cd9bd..a0e3836b0b76 100644
 --- a/pkgs/by-name/iw/iwd/package.nix
 +++ b/pkgs/by-name/iw/iwd/package.nix
-@@ -13,13 +13,13 @@
-   gitUpdater,
- }:
+@@ -15,12 +15,12 @@
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
+ stdenv.mkDerivation (finalAttrs: {
    pname = "iwd";
-   version = "3.8";
+-  version = "3.8";
++  version = "3.9";
  
    src = fetchgit {
      url = "https://git.kernel.org/pub/scm/network/wireless/iwd.git";
--    rev = version;
-+    rev = finalAttrs.version;
-     hash = "sha256-BNGXOiyV+aTHym4EBStVdQ0XekmkFEyx7PqmlG8HcVc=";
+     rev = finalAttrs.version;
+-    hash = "sha256-BNGXOiyV+aTHym4EBStVdQ0XekmkFEyx7PqmlG8HcVc=";
++    hash = "sha256-NY0WB62ehxKH64ssAF4vkF6YroG5HHH+ii+AFG9EaE4=";
    };
  
-@@ -101,14 +101,14 @@ stdenv.mkDerivation rec {
-     url = "https://git.kernel.org/pub/scm/network/wireless/iwd.git";
-   };
- 
--  meta = with lib; {
-+  meta = {
-     homepage = "https://git.kernel.org/pub/scm/network/wireless/iwd.git";
-     description = "Wireless daemon for Linux";
--    license = licenses.lgpl21Plus;
--    platforms = platforms.linux;
--    maintainers = with maintainers; [
-+    license = lib.licenses.lgpl21Plus;
-+    platforms = lib.platforms.linux;
-+    maintainers = with lib.maintainers; [
-       dtzWill
-       fpletz
-     ];
-   };
--}
-+})
+   outputs = [

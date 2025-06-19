@@ -1,17 +1,17 @@
-From: "Frostman" <Frostman@users.noreply.github.com>
+From: "bbenno" <bbenno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernetes-helm: 3.18.2 -> 3.18.3
-Date: Thu, 19 Jun 2025 06:43:54 +0000
-Message-ID: <418023.r2941782367@nixpkgs.nixlore.dev>
-In-Reply-To: <418023@nixpkgs.nixlore.dev>
-References: <418023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qir-runner: 0.8.1 -> 0.8.2
+Date: Thu, 19 Jun 2025 06:45:00 +0000
+Message-ID: <418029.r2941785612@nixpkgs.nixlore.dev>
+In-Reply-To: <418029@nixpkgs.nixlore.dev>
+References: <418029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418023#pullrequestreview-2941782367
-X-GitHub-Login: Frostman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418029#pullrequestreview-2941785612
+X-GitHub-Login: bbenno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: Frostman <Frostman@users.noreply.github.com>
+Reviewed-by: bbenno <bbenno@users.noreply.github.com>

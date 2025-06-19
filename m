@@ -1,49 +1,15 @@
-From: "tetov" <tetov@users.noreply.github.com>
+From: "abhisheksingh0x558" <abhisheksingh0x558@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] abb-libegm: init at 0-unstable-2023-02-22
-Date: Thu, 19 Jun 2025 12:24:26 +0000
-Message-ID: <417824.c2987914372@nixpkgs.nixlore.dev>
-In-Reply-To: <417824@nixpkgs.nixlore.dev>
-References: <417824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust-parallel: remove linux platform restriction, add update script, add version check hook
+Date: Thu, 19 Jun 2025 12:33:36 +0000
+Message-ID: <417839.c2987942396@nixpkgs.nixlore.dev>
+In-Reply-To: <417839@nixpkgs.nixlore.dev>
+References: <417839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417824#issuecomment-2987914372
-X-GitHub-Login: tetov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417839#issuecomment-2987942396
+X-GitHub-Login: abhisheksingh0x558
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 417824`
-
-Logs: https://github.com/tetov/nixpkgs-review-gha/actions/runs/15757546135
-
----
-### `x86_64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- abb_libegm
-
----
-### `aarch64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- abb_libegm
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- abb_libegm
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- abb_libegm
+@sedlund I made the suggested changes. Can you please review again?

@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.reportlab: 4.4.0 -> 4.4.1
-Date: Wed, 18 Jun 2025 21:47:45 +0000
-Message-ID: <410030.closed.1750283265@nixpkgs.nixlore.dev>
-In-Reply-To: <410030@nixpkgs.nixlore.dev>
-References: <410030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] duckdb: 1.2.2 -> 1.3.2
+Date: Thu, 19 Jun 2025 00:23:06 +0000
+Message-ID: <409698.c2986116577@nixpkgs.nixlore.dev>
+In-Reply-To: <409698@nixpkgs.nixlore.dev>
+References: <409698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410030
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409698#issuecomment-2986116577
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@cpcloud the failing `test_query_progress` depends on `pytest-reraise`. Did you decide to drop the latter package?

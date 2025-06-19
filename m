@@ -1,42 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "emmertex" <emmertex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aws-iam-authenticator: 0.7.2 -> 0.7.3
-Date: Thu, 19 Jun 2025 01:03:03 +0000
-Message-ID: <418017.patch.c75d1b19c406@nixpkgs.nixlore.dev>
-In-Reply-To: <418017@nixpkgs.nixlore.dev>
-References: <418017@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: clr-6.3.3 is not allowed to refer to ...
+Date: Thu, 19 Jun 2025 01:06:55 +0000
+Message-ID: <417992.c2986186808@nixpkgs.nixlore.dev>
+In-Reply-To: <417992@nixpkgs.nixlore.dev>
+References: <417992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418017/commits/c75d1b19c40654c3b998e601d93ce2b707c448cb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/417992#issuecomment-2986186808
+X-GitHub-Login: emmertex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/aw/aws-iam-authenticator/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+I'm sorry, I don't know how to fix this, thus I cannot submit a PR.
 
-diff --git a/pkgs/by-name/aw/aws-iam-authenticator/package.nix b/pkgs/by-name/aw/aws-iam-authenticator/package.nix
-index 58f8f3500613..7f98fd51028b 100644
---- a/pkgs/by-name/aw/aws-iam-authenticator/package.nix
-+++ b/pkgs/by-name/aw/aws-iam-authenticator/package.nix
-@@ -6,16 +6,16 @@
+I have temporarily broken purity until someone more knowledgeable can help/fix.
+
+
+```
+diff --git a/pkgs/development/rocm-modules/6/clr/default.nix b/pkgs/development/rocm-modules/6/clr/default.nix
+index dca39f5be407..f443f929da07 100644
+--- a/pkgs/development/rocm-modules/6/clr/default.nix
++++ b/pkgs/development/rocm-modules/6/clr/default.nix
+@@ -209,9 +209,9 @@ stdenv.mkDerivation (finalAttrs: {
+     ln -s ${hipClang} $out/llvm
+   '';
  
- buildGoModule rec {
-   pname = "aws-iam-authenticator";
--  version = "0.7.2";
-+  version = "0.7.3";
+-  disallowedRequisites = [
+-    gcc-unwrapped
+-  ];
++#   disallowedRequisites = [
++#     gcc-unwrapped
++#   ];
  
-   src = fetchFromGitHub {
-     owner = "kubernetes-sigs";
-     repo = "aws-iam-authenticator";
-     tag = "v${version}";
--    hash = "sha256-ZoK6GYAGNIRNzKAn1m5SaytBwEpufqDBWo2oJB4YA8c=";
-+    hash = "sha256-mr13gHMq7ZtoxToQu0WokTec0JC2e8msYUIB05U4zfw=";
-   };
- 
--  vendorHash = "sha256-OEiU9m5oQ7zQDp6OAj2L7wk61ul7zSDXyxIVthfkpQg=";
-+  vendorHash = "sha256-mne3oVfcsfZ5ECYiJujhJU6dxSax972TG5nM2oMGuCE=";
- 
-   ldflags =
-     let
+   passthru =
+     {
+```

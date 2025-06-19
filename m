@@ -1,17 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mastodon: set services.postgresql.package in remote-databases test
-Date: Thu, 19 Jun 2025 07:51:56 +0000
-Message-ID: <417821.r2941966182@nixpkgs.nixlore.dev>
-In-Reply-To: <417821@nixpkgs.nixlore.dev>
-References: <417821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] league-mono: init at 2.300
+Date: Thu, 19 Jun 2025 07:54:02 +0000
+Message-ID: <417865.rc2156382421@nixpkgs.nixlore.dev>
+In-Reply-To: <417865.rc2154863733@nixpkgs.nixlore.dev>
+References: <417865@nixpkgs.nixlore.dev> <417865.rc2154863733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417821#pullrequestreview-2941966182
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417865#discussion_r2156382421
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think there are other NixOS modules that use a similar pattern. The 2nd or 3rd match on my first grep attempt brought up `libeufin/common.nix`, which also seems to rely on the package in the same way. There are probably more, I didn't look further.
+> diff --git a/pkgs/by-name/le/league-mono/package.nix b/pkgs/by-name/le/league-mono/package.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +    url = "https://github.com/theleagueof/league-mono/releases/download/${finalAttrs.version}/LeagueMono-${finalAttrs.version}.tar.xz";
+> +    hash = "sha256-b945/ej5jVzq5enyiCmgdtqB7CcfxBGR7NJFWlydK0c=";
+> +  };
+> +
+> +  outputs = [
+> +    "out"
+> +    "web"
+> +    "variable"
 
-This might very well be out of scope for this PR, if you only intend to fix the mastodon module. But we'll need to do something about it in any case.
+In regards to Hydra then not having a copy, except under the circumstance of all of the source mirrors being down, since this is just a `cp` in `installPhase` this just gives user a way to get the sources without needing to think about or manage the version since the maintainer is already doing that & it’s really no extra work to provide the web font outputs.

@@ -1,13 +1,13 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vobcopy: 1.2.0 -> 1.2.1; change upstream
-Date: Thu, 19 Jun 2025 02:54:51 +0000
-Message-ID: <416156.rc2155946564@nixpkgs.nixlore.dev>
-In-Reply-To: <416156.rc2155903476@nixpkgs.nixlore.dev>
-References: <416156@nixpkgs.nixlore.dev> <416156.rc2155903476@nixpkgs.nixlore.dev>
+Date: Thu, 19 Jun 2025 02:56:50 +0000
+Message-ID: <416156.rc2155948497@nixpkgs.nixlore.dev>
+In-Reply-To: <416156.patch.decbd775ab53@nixpkgs.nixlore.dev>
+References: <416156@nixpkgs.nixlore.dev> <416156.patch.decbd775ab53@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416156#discussion_r2155946564
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416156#discussion_r2155948497
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,15 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/vo/vobcopy/package.nix b/pkgs/by-name/vo/vobcopy/package.nix
 > @@ -1,32 +1,41 @@
 > [...]
-> -  src = fetchurl {
-> -    url = "http://www.vobcopy.org/download/vobcopy-${version}.tar.bz2";
-> -    sha256 = "01l1yihbd73srzghzzx5dgfg3yfb5kml5dix52mq0snhjp8h89c9";
-> +  src = fetchFromGitHub {
-> +    owner = "barak";
-> +    repo = "vobcopy";
-> +    tag = version;
-> +    hash = "sha256-lxaf+cx6sowlbA2/waW4nt/S449/mtGJ2Od9QXWxPQM=";
+> +  fetchFromGitHub,
+> +  autoreconfHook,
+> +  gettext,
+>    libdvdread,
+>    libdvdcss,
+>  }:
+>  
+>  stdenv.mkDerivation rec {
 
-> Maybe use latest commit since it includes some other fixes?
-
-Sure, done.
+```suggestion
+stdenv.mkDerivation {
+```

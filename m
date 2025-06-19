@@ -1,50 +1,175 @@
-From: "Naxdy" <Naxdy@users.noreply.github.com>
+From: "Naxdy" <naxdy@naxdy.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] blackmagic-desktop-video: 14.4.1 -> 15.0, add updateScript
-Date: Thu, 19 Jun 2025 11:13:28 +0000
-Message-ID: <418135@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] blackmagic-desktop-video: add updateScript
+Date: Thu, 19 Jun 2025 11:13:29 +0000
+Message-ID: <418135.patch.c5f6ad787a45@nixpkgs.nixlore.dev>
+In-Reply-To: <418135@nixpkgs.nixlore.dev>
+References: <418135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418135
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418135/commits/c5f6ad787a45557f6ca3b2b5ee4c9e3cd6c7199c
 X-GitHub-Login: Naxdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested by reverting to `14.0.1` and running `nix-shell maintainers/scripts/update.nix --argstr package blackmagic-desktop-video`.
-
-Been a while since Blackmagic released a linux update for Desktop Video, but I don't feel like checking the website every now and then anymore, hence the script :)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ .../bl/blackmagic-desktop-video/package.nix   | 66 ++++++++++++++-----
+ pkgs/os-specific/linux/decklink/default.nix   | 14 ++--
+ 2 files changed, 57 insertions(+), 23 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/418135
-base-commit: dff2cbff03298bed1ba452294ab79cb0fc42d4cc
+diff --git a/pkgs/by-name/bl/blackmagic-desktop-video/package.nix b/pkgs/by-name/bl/blackmagic-desktop-video/package.nix
+index 56c7ef7a63ab..96d463d88ad3 100644
+--- a/pkgs/by-name/bl/blackmagic-desktop-video/package.nix
++++ b/pkgs/by-name/bl/blackmagic-desktop-video/package.nix
+@@ -1,17 +1,20 @@
+ {
+-  stdenv,
++  autoPatchelfHook,
+   cacert,
++  common-updater-scripts,
+   curl,
+-  runCommandLocal,
++  gcc,
++  jq,
+   lib,
+-  autoPatchelfHook,
+-  libcxx,
+   libGL,
+-  gcc,
++  libcxx,
++  runCommandLocal,
++  stdenv,
++  writeShellApplication,
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "blackmagic-desktop-video";
+-  version = "14.4.1a4";
++  version = "14.4.1";
+ 
+   buildInputs = [
+     autoPatchelfHook
+@@ -23,12 +26,6 @@ stdenv.mkDerivation (finalAttrs: {
+   # yes, the below download function is an absolute mess.
+   # blame blackmagicdesign.
+   src =
+-    let
+-      # from the URL the download page where you click the "only download" button is at
+-      REFERID = "5baba0af3eda41ee9cd0ec7349660d74";
+-      # from the URL that the POST happens to, see browser console
+-      DOWNLOADID = "bc31044728f146859c6d9e0ccef868d8";
+-    in
+     runCommandLocal "${finalAttrs.pname}-${lib.versions.majorMinor finalAttrs.version}-src.tar.gz"
+       {
+         outputHashMode = "recursive";
+@@ -37,13 +34,15 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+         impureEnvVars = lib.fetchers.proxyImpureEnvVars;
+ 
+-        nativeBuildInputs = [ curl ];
++        nativeBuildInputs = [
++          curl
++          jq
++        ];
+ 
+         # ENV VARS
+         SSL_CERT_FILE = "${cacert}/etc/ssl/certs/ca-bundle.crt";
+ 
+-        inherit REFERID;
+-        SITEURL = "https://www.blackmagicdesign.com/api/register/us/download/${DOWNLOADID}";
++        DOWNLOADSURL = "https://www.blackmagicdesign.com/api/support/us/downloads.json";
+ 
+         USERAGENT = builtins.concatStringsSep " " [
+           "User-Agent: Mozilla/5.0 (X11; Linux ${stdenv.hostPlatform.linuxArch})"
+@@ -58,8 +57,24 @@ stdenv.mkDerivation (finalAttrs: {
+           "platform" = "Linux";
+           "policy" = true;
+         };
++
++        PRODUCT = "Desktop Video";
++        VERSION = finalAttrs.version;
+       }
+       ''
++        DOWNLOADID=$(
++          curl --silent --compressed "$DOWNLOADSURL" \
++            | jq --raw-output '.downloads[] | .urls.Linux?[]? | select(.downloadTitle | test("^'"$PRODUCT $VERSION"'( Update)?$")) | .downloadId'
++        )
++        REFERID=$(
++          curl --silent --compressed "$DOWNLOADSURL" \
++            | jq --raw-output '.downloads[] | .urls.Linux?[]? | select(.downloadTitle | test("^'"$PRODUCT $VERSION"'( Update)?$")) | .releaseId'
++        )
++        echo "Download ID is $DOWNLOADID"
++        echo "Refer ID is $REFERID"
++        test -n "$REFERID"
++        test -n "$DOWNLOADID"
++        SITEURL="https://www.blackmagicdesign.com/api/register/us/download/$DOWNLOADID";
+         RESOLVEURL=$(curl \
+           -s \
+           -H "$USERAGENT" \
+@@ -75,13 +90,30 @@ stdenv.mkDerivation (finalAttrs: {
+           > $out
+       '';
+ 
++  passthru.updateScript = lib.getExe (writeShellApplication {
++    # mostly stolen from pkgs/by-name/da/davinci-resolve/package.nix :)
++    name = "update-blackmagic-desktop-video";
++    runtimeInputs = [
++      common-updater-scripts
++      curl
++      jq
++    ];
++    text = ''
++      set -o errexit
++      downloadsJSON="$(curl --fail --silent https://www.blackmagicdesign.com/api/support/us/downloads.json)"
++      latestLinuxVersion="$(echo "$downloadsJSON" | jq '[.downloads[] | select(.urls.Linux) | .urls.Linux[] | select(.downloadTitle | test("Desktop Video")) | .downloadTitle]' | grep -oP 'Desktop Video \K\d\d\.\d+(\.\d+)?' | sort | tail -n 1)"
++
++      update-source-version blackmagic-desktop-video "$latestLinuxVersion"
++    '';
++  });
++
+   postUnpack =
+     let
+       arch = stdenv.hostPlatform.uname.processor;
+     in
+     ''
+-      tar xf Blackmagic_Desktop_Video_Linux_${lib.head (lib.splitString "a" finalAttrs.version)}/other/${arch}/desktopvideo-${finalAttrs.version}-${arch}.tar.gz
+-      unpacked=$NIX_BUILD_TOP/desktopvideo-${finalAttrs.version}-${stdenv.hostPlatform.uname.processor}
++      tar xf Blackmagic_Desktop_Video_Linux_${finalAttrs.version}/other/${arch}/desktopvideo-${finalAttrs.version}*-${arch}.tar.gz
++      unpacked=$NIX_BUILD_TOP/desktopvideo-${finalAttrs.version}*-${stdenv.hostPlatform.uname.processor}
+     '';
+ 
+   installPhase = ''
+diff --git a/pkgs/os-specific/linux/decklink/default.nix b/pkgs/os-specific/linux/decklink/default.nix
+index 03f1b5cb61f8..0cc6f0762985 100644
+--- a/pkgs/os-specific/linux/decklink/default.nix
++++ b/pkgs/os-specific/linux/decklink/default.nix
+@@ -37,22 +37,24 @@ stdenv.mkDerivation (finalAttrs: {
+       arch = stdenv.hostPlatform.uname.processor;
+     in
+     ''
+-      tar xf Blackmagic_Desktop_Video_Linux_${lib.head (lib.splitString "a" finalAttrs.version)}/other/${arch}/desktopvideo-${finalAttrs.version}-${arch}.tar.gz
+-      moduleRoot=$NIX_BUILD_TOP/desktopvideo-${finalAttrs.version}-${stdenv.hostPlatform.uname.processor}/usr/src
++      tar xf Blackmagic_Desktop_Video_Linux_${finalAttrs.version}/other/${arch}/desktopvideo-${finalAttrs.version}*-${arch}.tar.gz
++      bmVersion=$(ls -d $NIX_BUILD_TOP/desktopvideo-${finalAttrs.version}*-${arch}/usr/src | sed -e 's/.*desktopvideo-\([[:digit:]\.a-z]\+\).*/\1/')
++
++      moduleRoot=$NIX_BUILD_TOP/desktopvideo-$bmVersion-${arch}/usr/src
+       sourceRoot=$moduleRoot
+     '';
+ 
+   buildPhase = ''
+     runHook preBuild
+-    make -C $moduleRoot/blackmagic-${finalAttrs.version} -j$NIX_BUILD_CORES
+-    make -C $moduleRoot/blackmagic-io-${finalAttrs.version} -j$NIX_BUILD_CORES
++    make -C $moduleRoot/blackmagic-$bmVersion -j$NIX_BUILD_CORES
++    make -C $moduleRoot/blackmagic-io-$bmVersion -j$NIX_BUILD_CORES
+     runHook postBuild
+   '';
+ 
+   installPhase = ''
+     runHook preInstall
+-    make -C $KERNELDIR M=$moduleRoot/blackmagic-${finalAttrs.version} modules_install
+-    make -C $KERNELDIR M=$moduleRoot/blackmagic-io-${finalAttrs.version} modules_install
++    make -C $KERNELDIR M=$moduleRoot/blackmagic-$bmVersion modules_install
++    make -C $KERNELDIR M=$moduleRoot/blackmagic-io-$bmVersion modules_install
+     runHook postInstall
+   '';
+ 

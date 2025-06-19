@@ -1,15 +1,30 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] blst: 0.3.14 -> 0.3.15
-Date: Thu, 19 Jun 2025 03:04:37 +0000
-Message-ID: <417214.merged.1750302277@nixpkgs.nixlore.dev>
-In-Reply-To: <417214@nixpkgs.nixlore.dev>
-References: <417214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.django-mcp-server: init at 0.5.4
+Date: Thu, 19 Jun 2025 03:14:08 +0000
+Message-ID: <417101.rc2155993839@nixpkgs.nixlore.dev>
+In-Reply-To: <417101.patch.a81ebaf39e1b@nixpkgs.nixlore.dev>
+References: <417101@nixpkgs.nixlore.dev> <417101.patch.a81ebaf39e1b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417214
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417101#discussion_r2155993839
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a664d33e2f9738574bcb12bf3f738a934db07d92.
+> diff --git a/pkgs/development/python-modules/django-mcp-server/default.nix b/pkgs/development/python-modules/django-mcp-server/default.nix
+> @@ -0,0 +1,55 @@
+> [...]
+> +  ];
+> +
+> +  postFixup = ''
+> +    export PYTHONPATH="$PWD/examples:$PYTHONPATH"
+> +    export DJANGO_SETTINGS_MODULE=mcpexample.mcpexample.settings
+> +  '';
+> +
+> +  pythonImportsCheck = "mcp_server";
+
+```suggestion
+  pythonImportsCheck = [ "mcp_server" ];
+```
+as I've requested before

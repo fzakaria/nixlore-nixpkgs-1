@@ -1,19 +1,29 @@
-From: "sedlund" <sedlund@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust-parallel: remove linux platform restriction, add update script, add version check hook
-Date: Thu, 19 Jun 2025 02:48:51 +0000
-Message-ID: <417839.c2986414239@nixpkgs.nixlore.dev>
-In-Reply-To: <417839@nixpkgs.nixlore.dev>
-References: <417839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] vectorcode.chromadb: enable check phase
+Date: Thu, 19 Jun 2025 03:48:55 +0000
+Message-ID: <417811.c2986506102@nixpkgs.nixlore.dev>
+In-Reply-To: <417811@nixpkgs.nixlore.dev>
+References: <417811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417839#issuecomment-2986414239
-X-GitHub-Login: sedlund
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417811#issuecomment-2986506102
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-lgtm.
+## `nixpkgs-review` result
 
-I think it should be one commit, but with a commit message under the main message with the relevant changes as described here:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#commit-conventions
+Command: `nixpkgs-review pr 417811`
+Commit: `621dfce25a1346de26679601e7104b3fd50a32ea`
+
+---
+### `x86_64-linux`
+
+  :x: 3 packages failed to build:
+
+- vectorcode
+- vectorcode.dist
+- vimPlugins.vectorcode-nvim

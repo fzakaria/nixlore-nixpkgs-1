@@ -1,29 +1,21 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] iwd: 3.8 -> 3.9 and fix error msg in the system log
-Date: Thu, 19 Jun 2025 12:19:54 +0000
-Message-ID: <418124.rc2156884237@nixpkgs.nixlore.dev>
-In-Reply-To: <418124.patch.b6596b40bb4b@nixpkgs.nixlore.dev>
-References: <418124@nixpkgs.nixlore.dev> <418124.patch.b6596b40bb4b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/sshd: add generateHostKeys setting
+Date: Thu, 19 Jun 2025 12:22:42 +0000
+Message-ID: <418136.c2987908504@nixpkgs.nixlore.dev>
+In-Reply-To: <418136@nixpkgs.nixlore.dev>
+References: <418136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418124#discussion_r2156884237
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418136#issuecomment-2987908504
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/iw/iwd/package.nix b/pkgs/by-name/iw/iwd/package.nix
-> @@ -13,16 +13,22 @@
-> [...]
-> -  version = "3.8";
-> +  version = "3.9";
->  
->    src = fetchgit {
->      url = "https://git.kernel.org/pub/scm/network/wireless/iwd.git";
-> -    rev = version;
-> -    hash = "sha256-BNGXOiyV+aTHym4EBStVdQ0XekmkFEyx7PqmlG8HcVc=";
-> +    rev = finalAttrs.version;
+> > but does want to have SSH host keys configured for some other reason (e.g. they're used for host identification in some other way)
+> 
+> What exactly would be the reason for doing so? I'm reluctant to add another option without a very good justification on why it is needed. If it's a very niche use case this can still be done via some extra systemd service instead.
 
-```suggestion
-    tag = finalAttrs.version;
-```
+Personally, I use these keys when I want to have systemd units that connect over SSH as a client to some other system. I could well believe there are other use cases, too.
+
+There's obviously lots of other ways I could generate these keys, but when there's already code for generating keys automatically, it seemed odd to me to have to duplicate that code elsewhere just because the existing code can only be accessed by enabling the whole SSH daemon.

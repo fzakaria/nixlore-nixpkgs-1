@@ -1,41 +1,17 @@
-From: "Defelo" <mail@defelo.de>
+From: "Coda-Coda" <Coda-Coda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ytdl-sub: 2025.06.12 -> 2025.06.19.post1
-Date: Thu, 19 Jun 2025 10:24:36 +0000
-Message-ID: <418128.patch.a6442d2dd125@nixpkgs.nixlore.dev>
-In-Reply-To: <418128@nixpkgs.nixlore.dev>
-References: <418128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lean4: 4.19.0 -> 4.20.0
+Date: Thu, 19 Jun 2025 10:24:49 +0000
+Message-ID: <418082.r2942428651@nixpkgs.nixlore.dev>
+In-Reply-To: <418082@nixpkgs.nixlore.dev>
+References: <418082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418128/commits/a6442d2dd12526fa30cfdbd36a0aa0fff588ade4
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418082#pullrequestreview-2942428651
+X-GitHub-Login: Coda-Coda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/jmbannon/ytdl-sub/releases/tag/2025.06.19.post1
-Diff: https://github.com/jmbannon/ytdl-sub/compare/2025.06.12...2025.06.19.post1
----
- pkgs/by-name/yt/ytdl-sub/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/yt/ytdl-sub/package.nix b/pkgs/by-name/yt/ytdl-sub/package.nix
-index 960a5a8cea7f..5450cbab134a 100644
---- a/pkgs/by-name/yt/ytdl-sub/package.nix
-+++ b/pkgs/by-name/yt/ytdl-sub/package.nix
-@@ -8,14 +8,14 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "ytdl-sub";
--  version = "2025.06.12";
-+  version = "2025.06.19.post1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "jmbannon";
-     repo = "ytdl-sub";
-     tag = version;
--    hash = "sha256-42fvyUCaVaaGLW7CdoJidJQAUgjG2wmCeHxWA+XUQCk=";
-+    hash = "sha256-aZ7LzpOZgI9KUt0aWMdzVH299O83d3zPxldRKZvwO8I=";
-   };
- 
-   postPatch = ''
+Reviewed-by: Coda-Coda <Coda-Coda@users.noreply.github.com>

@@ -1,40 +1,106 @@
-From: "Austin Horstman" <khaneliman12@gmail.com>
+From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grimblast: 0.1-unstable-2025-05-18 -> 0.1-unstable-2025-06-14
-Date: Thu, 19 Jun 2025 04:29:31 +0000
-Message-ID: <418049.patch.888f523682c1@nixpkgs.nixlore.dev>
-In-Reply-To: <418049@nixpkgs.nixlore.dev>
-References: <418049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mitmproxy: Fix broken build
+Date: Thu, 19 Jun 2025 04:32:12 +0000
+Message-ID: <418038.c2986564198@nixpkgs.nixlore.dev>
+In-Reply-To: <418038@nixpkgs.nixlore.dev>
+References: <418038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418049/commits/888f523682c1e74f13366faad02f48d915d15339
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418038#issuecomment-2986564198
+X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Austin Horstman <khaneliman12@gmail.com>
----
- pkgs/by-name/gr/grimblast/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/gr/grimblast/package.nix b/pkgs/by-name/gr/grimblast/package.nix
-index 51f533ccc4f3..108aa2a2633a 100644
---- a/pkgs/by-name/gr/grimblast/package.nix
-+++ b/pkgs/by-name/gr/grimblast/package.nix
-@@ -18,13 +18,13 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "grimblast";
--  version = "0.1-unstable-2025-05-18";
-+  version = "0.1-unstable-2025-06-14";
- 
-   src = fetchFromGitHub {
-     owner = "hyprwm";
-     repo = "contrib";
--    rev = "910dad4c5755c1735d30da10c96d9086aa2a608d";
--    hash = "sha256-PMQoXbfmWPuXnF8EaWqRmvTvl7+WFUrDVgufFRPgOM4=";
-+    rev = "9d4963e7394485ba4735779519c59275901de6ab";
-+    hash = "sha256-nlmU6lpm8zGe6EnexauHr9Y/4AknE4j+ATcyjIsO1jw=";
-   };
- 
-   strictDeps = true;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 418038`
+
+Logs: https://github.com/MisileLab/nixpkgs-review-gha/actions/runs/15749403956
+
+---
+### `x86_64-linux` (sandbox = true)
+
+  :white_check_mark: 8 packages built:
+
+- mitmproxy (python313Packages.mitmproxy)
+- mitmproxy.dist (python313Packages.mitmproxy.dist)
+- mitmproxy2swagger
+- mitmproxy2swagger.dist
+- python312Packages.mitmproxy
+- python312Packages.mitmproxy.dist
+- wapiti
+- wapiti.dist
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :white_check_mark: 8 packages built:
+
+- mitmproxy (python313Packages.mitmproxy)
+- mitmproxy.dist (python313Packages.mitmproxy.dist)
+- mitmproxy2swagger
+- mitmproxy2swagger.dist
+- python312Packages.mitmproxy
+- python312Packages.mitmproxy.dist
+- wapiti
+- wapiti.dist
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :x: 6 packages failed to build:
+
+- mitmproxy (python313Packages.mitmproxy)
+- mitmproxy.dist (python313Packages.mitmproxy.dist)
+- mitmproxy2swagger
+- mitmproxy2swagger.dist
+- wapiti
+- wapiti.dist
+
+  :white_check_mark: 2 packages built:
+
+- python312Packages.mitmproxy
+- python312Packages.mitmproxy.dist
+
+---
+
+Error logs: `x86_64-darwin`
+
+mitmproxy
+<pre>    await getter
+GeneratorExit
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/private/tmp/nix-build-python3.13-mitmproxy-12.1.1.drv-0/source/mitmproxy/addons/clientplayback.py", line 176, in playback
+    self.inflight = await self.queue.get()
+                    ^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/il3s6rjh49l9ccg1nlqm93w67lcnfmqn-python3-3.13.4/lib/python3.13/asyncio/queues.py", line 188, in get
+    getter.cancel()  # Just in case getter is not done yet.
+    ~~~~~~~~~~~~~^^
+  File "/nix/store/il3s6rjh49l9ccg1nlqm93w67lcnfmqn-python3-3.13.4/lib/python3.13/asyncio/base_events.py", line 833, in call_soon
+    self._check_closed()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "/nix/store/il3s6rjh49l9ccg1nlqm93w67lcnfmqn-python3-3.13.4/lib/python3.13/asyncio/base_events.py", line 556, in _check_closed
+    raise RuntimeError('Event loop is closed')
+RuntimeError: Event loop is closed
+FAILED test/mitmproxy/proxy/test_mode_servers.py::test_tcp_start_stop - PermissionError: [Errno 1] Operation not permitted
+==== 3 failed, 1726 passed, 1 skipped, 87 deselected, 59 warnings in 39.01s ====</pre>
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 8 packages built:
+
+- mitmproxy (python313Packages.mitmproxy)
+- mitmproxy.dist (python313Packages.mitmproxy.dist)
+- mitmproxy2swagger
+- mitmproxy2swagger.dist
+- python312Packages.mitmproxy
+- python312Packages.mitmproxy.dist
+- wapiti
+- wapiti.dist

@@ -1,27 +1,17 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "Blezz-tech" <Blezz-tech@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] foxglove-studio: init at 2.37.0
-Date: Thu, 19 Jun 2025 10:33:11 +0000
-Message-ID: <417985.rc2156685732@nixpkgs.nixlore.dev>
-In-Reply-To: <417985.patch.6f6eb93373d1@nixpkgs.nixlore.dev>
-References: <417985@nixpkgs.nixlore.dev> <417985.patch.6f6eb93373d1@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: clr-6.3.3 is not allowed to refer to ...
+Date: Thu, 19 Jun 2025 10:33:40 +0000
+Message-ID: <417992.c2987590931@nixpkgs.nixlore.dev>
+In-Reply-To: <417992@nixpkgs.nixlore.dev>
+References: <417992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417985#discussion_r2156685732
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/417992#issuecomment-2987590931
+X-GitHub-Login: Blezz-tech
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fo/foxglove-studio/package.nix b/pkgs/by-name/fo/foxglove-studio/package.nix
-> @@ -0,0 +1,130 @@
-> [...]
-> +  version = "2.29.1";
-> +
-> +  src = fetchurl {
-> +    url = "https://get.foxglove.dev/desktop/v${version}/foxglove-studio-${version}-linux-amd64.deb";
-> +    hash = "sha256-WkyHlCTqbXikhMqSl+vkUHDe3KW9ika+SbHbn9KT7tk=";
-> +  };
-> +
-> +  system = "x86_64-linux";
+Hi @lovesegfault
 
-Also what's this attr for? It's not documented anywhere
+Am I correct in understanding that you are the maintainer of the `rocmPackages.clr` package? If so, could you please take a look at a build failure?

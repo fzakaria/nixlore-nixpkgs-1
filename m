@@ -1,21 +1,23 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] teams/ci: init
-Date: Thu, 19 Jun 2025 09:32:37 +0000
-Message-ID: <416459.c2987414119@nixpkgs.nixlore.dev>
-In-Reply-To: <416459@nixpkgs.nixlore.dev>
-References: <416459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] deno: 2.3.5 -> 2.3.6, fix tests
+Date: Thu, 19 Jun 2025 09:53:37 +0000
+Message-ID: <416177.r2942342495@nixpkgs.nixlore.dev>
+In-Reply-To: <416177@nixpkgs.nixlore.dev>
+References: <416177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416459#issuecomment-2987414119
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416177#pullrequestreview-2942342495
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The question about bypassing branch protection rules is important - but imho not the right place here. I created https://github.com/NixOS/org/issues/130 to discuss this, let's move all of that discussion there.
+Approved.
 
-The team creation is independent of how we end up setting up those rules.
+Thanks!
 
-I think the key takeaway from this PR is transparency and visibility. Instead of ~10 review requests, there will now be at most 5 review requests for CI related changes - and it's much clearer from whom to expect feedback now. That's important.
+As `deno` is not building on `x86_64-darwin` on `master`, let's merge this PR and deal with `gleam` afterwards.
 
-And having a CI team in place will hopefully also help to encourage people to show interest and join the effort, I agree with that @MattSturgeon.
+Nit (for next time): Try to keep comments out of Nix strings. It allows changing them without leading to useless rebuilds.
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

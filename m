@@ -1,40 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openblas: 0.3.29 -> 0.3.30
-Date: Thu, 19 Jun 2025 14:27:32 +0000
-Message-ID: <418171.patch.64e3a5d1d28f@nixpkgs.nixlore.dev>
-In-Reply-To: <418171@nixpkgs.nixlore.dev>
-References: <418171@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] forgejo: 11.0.1 -> 11.0.2
+Date: Thu, 19 Jun 2025 14:27:38 +0000
+Message-ID: <418172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418171/commits/64e3a5d1d28f9af35fa4c46fb192f03885b6d00c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418172
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/science/math/openblas/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #417851.
 
-diff --git a/pkgs/development/libraries/science/math/openblas/default.nix b/pkgs/development/libraries/science/math/openblas/default.nix
-index 57d301d9c853..d41104dbf560 100644
---- a/pkgs/development/libraries/science/math/openblas/default.nix
-+++ b/pkgs/development/libraries/science/math/openblas/default.nix
-@@ -173,7 +173,7 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "openblas";
--  version = "0.3.29";
-+  version = "0.3.30";
- 
-   outputs = [
-     "out"
-@@ -184,7 +184,7 @@ stdenv.mkDerivation rec {
-     owner = "OpenMathLib";
-     repo = "OpenBLAS";
-     rev = "v${version}";
--    hash = "sha256-n/3FGmZxnNiOEKYHSIuqX2LJS1BzYPCwLWT9DSwEoPI=";
-+    hash = "sha256-foP2OXUL6ttgYvCxLsxUiVdkPoTvGiHomdNudbSUmSE=";
-   };
- 
-   postPatch = ''
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/418172
+base-commit: 005b89d02b703584f26dd43d4be96c0bb8e61962

@@ -1,29 +1,17 @@
-From: "Cynerd" <Cynerd@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.hawkmoth: init at version 0.21.0
-Date: Thu, 19 Jun 2025 12:02:46 +0000
-Message-ID: <385824.c2987843072@nixpkgs.nixlore.dev>
-In-Reply-To: <385824@nixpkgs.nixlore.dev>
-References: <385824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.guestfs: build and use from pkgs.libguestfs
+Date: Thu, 19 Jun 2025 13:43:57 +0000
+Message-ID: <385635.r2943086017@nixpkgs.nixlore.dev>
+In-Reply-To: <385635@nixpkgs.nixlore.dev>
+References: <385635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385824#issuecomment-2987843072
-X-GitHub-Login: Cynerd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385635#pullrequestreview-2943086017
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.hawkmoth
-- python312Packages.hawkmoth.dist
-- python313Packages.hawkmoth
-- python313Packages.hawkmoth.dist
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>

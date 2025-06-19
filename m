@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "heitorPB" <heitorPB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.pymysensors: 0.24.1 -> 0.25.2
-Date: Thu, 19 Jun 2025 17:53:23 +0000
-Message-ID: <417680.merged.1750355603@nixpkgs.nixlore.dev>
-In-Reply-To: <417680@nixpkgs.nixlore.dev>
-References: <417680@nixpkgs.nixlore.dev>
+Subject: Re: telegram-desktop: package renamed on Linux
+Date: Thu, 19 Jun 2025 18:01:43 +0000
+Message-ID: <417883.c2988821298@nixpkgs.nixlore.dev>
+In-Reply-To: <417883@nixpkgs.nixlore.dev>
+References: <417883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417680
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/417883#issuecomment-2988821298
+X-GitHub-Login: heitorPB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2576cf9ca3c4a174b6ef06d13805868573bca250.
+Thanks for clarifying this. Why was this rename needed?

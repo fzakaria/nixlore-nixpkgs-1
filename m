@@ -1,151 +1,237 @@
 From: "transcaffeine" <transcaffeine@finally.coffee>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nexus3: init at 3.96.3-01
-Date: Thu, 19 Jun 2025 19:55:03 +0000
-Message-ID: <418246.patch.405ab9dd9f60@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/nexus: update for compatibility with nexus > 3.96.x
+Date: Thu, 19 Jun 2025 19:55:04 +0000
+Message-ID: <418246.patch.74c5101cb198@nixpkgs.nixlore.dev>
 In-Reply-To: <418246@nixpkgs.nixlore.dev>
 References: <418246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418246/commits/405ab9dd9f606407837b74c52c62b7886c0bd838
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418246/commits/74c5101cb198b2112ee16164b337430da4c8cca1
 X-GitHub-Login: transcaffeine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes: https://help.sonatype.com/en/sonatype-nexus-repository-3-96-0-release-notes.html
+- Removed deprecated, old or debug java VM flags in default.
+- Set default jdkPackage to jdk 21.
+- Add myself as maintainer
 ---
- pkgs/by-name/ne/nexus_3/nexus-bin.patch     | 27 ++++++++
- pkgs/by-name/ne/nexus_3/nexus-vm-opts.patch | 14 +++++
- pkgs/by-name/ne/nexus_3/package.nix         | 68 +++++++++++++++++++++
- 3 files changed, 109 insertions(+)
- create mode 100644 pkgs/by-name/ne/nexus_3/nexus-bin.patch
- create mode 100644 pkgs/by-name/ne/nexus_3/nexus-vm-opts.patch
- create mode 100644 pkgs/by-name/ne/nexus_3/package.nix
+ .../manual/release-notes/rl-2611.section.md   |   2 +
+ nixos/modules/services/web-apps/nexus.nix     | 125 ++++++++++++------
+ 2 files changed, 85 insertions(+), 42 deletions(-)
 
-diff --git a/pkgs/by-name/ne/nexus_3/nexus-bin.patch b/pkgs/by-name/ne/nexus_3/nexus-bin.patch
-new file mode 100644
-index 000000000000..ae8fb3e8b5b7
---- /dev/null
-+++ b/pkgs/by-name/ne/nexus_3/nexus-bin.patch
-@@ -0,0 +1,27 @@
-+diff --git a/bin/nexus b/bin/nexus
-+index 1a128c50a366..e0d9c7678f08
-+--- a/bin/nexus
-++++ b/bin/nexus
-+@@ -11,8 +11,12 @@
-+ ### END INIT INFO
-+ 
-+ original_dir=`pwd`
-++scriptname=$0
-+ 
-+-actualfile=$(realpath "$0")
-++if [ -z "$ALTERNATIVE_NAME" ]; then
-++  scriptname=`dirname $0`"/"$ALTERNATIVE_NAME
-++fi
-++actualfile=$(realpath "$scriptname")
-+ progname=`basename "$actualfile"`
-+ linkdir=`dirname "$actualfile"`
-+ HOME="$linkdir"
-+@@ -217,7 +221,7 @@ case "$1" in
-+     cd "$original_dir" || exit 1
-+   ;;
-+   *)
-+-    echo "Usage: $0 {start|stop|run|run-redirect|status|restart|force-reload}"
-++    echo "Usage: $scriptname {start|stop|run|run-redirect|status|restart|force-reload}"
-+     exit 1
-+   ;;
-+ esac
-diff --git a/pkgs/by-name/ne/nexus_3/nexus-vm-opts.patch b/pkgs/by-name/ne/nexus_3/nexus-vm-opts.patch
-new file mode 100644
-index 000000000000..10bbb09e7ae2
---- /dev/null
-+++ b/pkgs/by-name/ne/nexus_3/nexus-vm-opts.patch
-@@ -0,0 +1,14 @@
-+diff --git a/bin/nexus b/bin/nexus
-+index 5bd5c88a8fec..bd8080821b5d
-+--- a/bin/nexus
-++++ b/bin/nexus
-+@@ -139,7 +139,8 @@ read_vmoptions() {
+diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
+index c0c9169150de..f9ece6d0867c 100644
+--- a/nixos/doc/manual/release-notes/rl-2611.section.md
++++ b/nixos/doc/manual/release-notes/rl-2611.section.md
+@@ -90,6 +90,8 @@
+ 
+ - [Solaar](https://github.com/pwr-Solaar/Solaar), a program to control logitech devices.
+ 
++- `nexus` deprecated the use of OrientDB and H2 v1.x. Manual steps to upgrade to nexus > 3.70.5 are required to migrate to the supported H2 v2.x database. Consult the upstream documentation at [chttps://help.sonatype.com/en/sonatype-nexus-repository-3-70-0-release-notes.html](https://help.sonatype.com/en/sonatype-nexus-repository-3-70-0-release-notes.html).
 +
-+ cd "$HOME" || exit 1
-+ vmoptions_val=""
-+-read_vmoptions "nexus.vmoptions"
-++VM_OPTS=${VM_OPTS_FILE:-"$linkdir/$ALTERNATIVE_NAME.vmoptions"}
-++read_vmoptions "$VM_OPTS"
-+ INSTALL4J_ADD_VM_PARAMS="$INSTALL4J_ADD_VM_PARAMS $vmoptions_val"
+ - [Kener](https://kener.ing), a modern, open-source status page application built with Node.js. Available as [services.kener](#opt-services.kener.enable).
+ 
+ - [OpenSearch Dashboards](https://opensearch.org/platform/opensearch-dashboards/), a powerful, open-source visualization tool that you can use to explore, analyze, and understand your data in real time. Available as [services.opensearch-dashboards](#opt-services.opensearch-dashboards.enable).
+diff --git a/nixos/modules/services/web-apps/nexus.nix b/nixos/modules/services/web-apps/nexus.nix
+index 8afba754315f..20227f19869f 100644
+--- a/nixos/modules/services/web-apps/nexus.nix
++++ b/nixos/modules/services/web-apps/nexus.nix
+@@ -5,64 +5,99 @@
+   ...
+ }:
+ 
+-with lib;
+-
+ let
+-
+   cfg = config.services.nexus;
+-
++  pkg = cfg.package;
+ in
+ {
+   options = {
+     services.nexus = {
+-      enable = mkEnableOption "Sonatype Nexus3 OSS service";
+-
+-      package = lib.mkPackageOption pkgs "nexus" { };
++      enable = lib.mkEnableOption "Sonatype Nexus3 OSS service";
 +
-+ # deduce the chosen data directory and prepare log and tmp directories  
-diff --git a/pkgs/by-name/ne/nexus_3/package.nix b/pkgs/by-name/ne/nexus_3/package.nix
-new file mode 100644
-index 000000000000..7820e4376ed1
---- /dev/null
-+++ b/pkgs/by-name/ne/nexus_3/package.nix
-@@ -0,0 +1,68 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchurl,
-+  makeWrapper,
-+  jdk21_headless,
-+  nixosTests,
-+}:
++      package = lib.mkOption {
++        type = lib.types.package;
++        default =
++          if lib.versionAtLeast config.system.stateVersion "26.11" then pkgs.nexus_3 else pkgs.nexus;
++        defaultText = lib.literalExpression ''
++          if lib.versionAtLeast config.system.stateVersion "26.11"
++          then pkgs.nexus_3
++          else pkgs.nexus;
++        '';
++        description = ''
++          Nexus package to use. Note that upgrading from the nexus to the nexus3
++          package requires manual intervention before the upgrade.
++        '';
++      };
+ 
+-      jdkPackage = lib.mkPackageOption pkgs "openjdk8" { };
++      jdkPackage = lib.mkOption {
++        type = lib.types.package;
++        default = if lib.versionAtLeast pkg.version "3.71.0" then pkgs.jdk21_headless else pkgs.openjdk8;
++        defaultText = lib.literalExpression ''
++          if lib.versionAtLeast pkg "3.71.0"
++          then pkgs.jdk21_headless
++          else pkgs.openjdk8;
++        '';
++        description = ''
++          JDK Package used to run nexus. Note that newer versions of nexus require JDK 21 or higher.
++        '';
++      };
+ 
+-      user = mkOption {
+-        type = types.str;
++      user = lib.mkOption {
++        type = lib.types.str;
+         default = "nexus";
+         description = "User which runs Nexus3.";
+       };
+ 
+-      group = mkOption {
+-        type = types.str;
++      group = lib.mkOption {
++        type = lib.types.str;
+         default = "nexus";
+         description = "Group which runs Nexus3.";
+       };
+ 
+-      home = mkOption {
+-        type = types.str;
++      home = lib.mkOption {
++        type = lib.types.str;
+         default = "/var/lib/sonatype-work";
+         description = "Home directory of the Nexus3 instance.";
+       };
+ 
+-      listenAddress = mkOption {
+-        type = types.str;
++      listenAddress = lib.mkOption {
++        type = lib.types.str;
+         default = "127.0.0.1";
+         description = "Address to listen on.";
+       };
+ 
+-      listenPort = mkOption {
+-        type = types.port;
++      listenPort = lib.mkOption {
++        type = lib.types.port;
+         default = 8081;
+         description = "Port to listen on.";
+       };
+ 
+-      jvmOpts = mkOption {
+-        type = types.lines;
++      initialJavaHeapSize = lib.mkOption {
++        type = lib.types.str;
++        default = "1024M";
++        description = "Initial JVM heap size in MiB to allocate.";
++      };
 +
-+stdenv.mkDerivation rec {
-+  pname = "nexus";
-+  version = "3.96.3-01";
-+  strictDeps = true;
-+  __structuredAttrs = true;
++      maxJavaHeapMemory = lib.mkOption {
++        type = lib.types.str;
++        default = cfg.initialJavaHeapSize;
++        defaultText = lib.literalExpression "cfg.intialJavaHeapSize";
++        description = "Maxium heap size in MiB the JVM is allowed to allocate.";
++      };
 +
-+  src = fetchurl {
-+    url = "https://download.sonatype.com/nexus/3/nexus-${version}-linux-x86_64.tar.gz";
-+    hash = "sha256-Yo1U0GoA0Lc68Dl3oIu8u1YZOxlbjVlO7P5MMSuI5vE=";
-+  };
++      maxDirectMemorySize = lib.mkOption {
++        type = lib.types.str;
++        default = "2G";
++        description = "Sets the maximum total size (in bytes) of the `java.nio` package, direct-buffer allocations. If not set, the flag is ignored and the JVM chooses the size for NIO direct-buffer allocations automatically.";
++      };
 +
-+  preferLocalBuild = true;
++      jvmOpts = lib.mkOption {
++        type = lib.types.lines;
+         default = ''
+-          -Xms1200M
+-          -Xmx1200M
+-          -XX:MaxDirectMemorySize=2G
+-          -XX:+UnlockDiagnosticVMOptions
+-          -XX:+UnsyncloadClass
+-          -XX:+LogVMOutput
+-          -XX:LogFile=${cfg.home}/nexus3/log/jvm.log
++          -Xms${cfg.initialJavaHeapSize}
++          -Xmx${cfg.maxJavaHeapMemory}
++          -XX:MaxDirectMemorySize=${cfg.maxDirectMemorySize}
+           -XX:-OmitStackTraceInFastThrow
+-          -Djava.net.preferIPv4Stack=true
+           -Dkaraf.home=${cfg.package}
+           -Dkaraf.base=${cfg.package}
+           -Dkaraf.etc=${cfg.package}/etc/karaf
+@@ -70,19 +105,13 @@ in
+           -Dkaraf.data=${cfg.home}/nexus3
+           -Djava.io.tmpdir=${cfg.home}/nexus3/tmp
+           -Dkaraf.startLocalConsole=false
+-          -Djava.endorsed.dirs=${cfg.package}/lib/endorsed
+         '';
+-        defaultText = literalExpression ''
++        defaultText = lib.literalExpression ''
+           '''
+-            -Xms1200M
+-            -Xmx1200M
+-            -XX:MaxDirectMemorySize=2G
+-            -XX:+UnlockDiagnosticVMOptions
+-            -XX:+UnsyncloadClass
+-            -XX:+LogVMOutput
+-            -XX:LogFile=''${home}/nexus3/log/jvm.log
++            -Xms''${initialJavaHeapSize}
++            -Xmx''${maxJavaHeapMemory}
++            -XX:MaxDirectMemorySize=''${maxDirectMemorySize}
+             -XX:-OmitStackTraceInFastThrow
+-            -Djava.net.preferIPv4Stack=true
+             -Dkaraf.home=''${package}
+             -Dkaraf.base=''${package}
+             -Dkaraf.etc=''${package}/etc/karaf
+@@ -90,7 +119,6 @@ in
+             -Dkaraf.data=''${home}/nexus3
+             -Djava.io.tmpdir=''${home}/nexus3/tmp
+             -Dkaraf.startLocalConsole=false
+-            -Djava.endorsed.dirs=''${package}/lib/endorsed
+           '''
+         '';
+ 
+@@ -103,7 +131,17 @@ in
+     };
+   };
+ 
+-  config = mkIf cfg.enable {
++  config = lib.mkIf cfg.enable {
++    warnings = lib.optional (lib.versionOlder pkg.version "3.71.0") ''
++      A legacy Nexus version (from before NixOS 26.11) may be installed.
 +
-+  sourceRoot = "${pname}-${version}";
++      To upgrade to a version higher than ${pkg.version}, the database needs to
++      be updated to a v2.x H2 database. See https://help.sonatype.com/en/upgrading-to-nexus-repository-3-71-0-and-beyond.html
++      for a guide for upgrading from both OrientDB or H2 v1.x databases.
 +
-+  nativeBuildInputs = [ makeWrapper ];
++      After successful database migration, set `services.nexus.package` to `pkgs.nexus_3`.
++    '';
 +
-+  patches = [
-+    ./nexus-bin.patch
-+    ./nexus-vm-opts.patch
+     users.users.${cfg.user} = {
+       isSystemUser = true;
+       inherit (cfg) group home;
+@@ -123,7 +161,7 @@ in
+         NEXUS_USER = cfg.user;
+         NEXUS_HOME = cfg.home;
+ 
+-        INSTALL4J_JAVA_HOME = cfg.jdkPackage;
++        APP_JAVA_HOME = cfg.jdkPackage;
+         VM_OPTS_FILE = pkgs.writeText "nexus.vmoptions" cfg.jvmOpts;
+       };
+ 
+@@ -152,5 +190,8 @@ in
+     };
+   };
+ 
+-  meta.maintainers = with lib.maintainers; [ ironpinguin ];
++  meta.maintainers = with lib.maintainers; [
++    ironpinguin
++    transcaffeine
 +  ];
-+
-+  postPatch = ''
-+    substituteInPlace bin/nexus.vmoptions \
-+      --replace-fail ../sonatype-work /var/lib/sonatype-work \
-+      --replace-fail =. =$out
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out
-+    cp -rfv * $out
-+    # Remove bundled runtime
-+    rm -fvr $out/jdk/
-+    rm -fv $out/bin/nexus.bat
-+
-+    wrapProgram $out/bin/nexus \
-+      --set-default APP_JAVA_HOME ${jdk21_headless} \
-+      --set ALTERNATIVE_NAME "nexus"
-+
-+    runHook postInstall
-+  '';
-+
-+  passthru.tests = {
-+    inherit (nixosTests) nexus;
-+  };
-+
-+  meta = {
-+    description = "Repository manager for binary software components";
-+    homepage = "https://www.sonatype.com/products/sonatype-nexus-oss";
-+    sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
-+    license = lib.licenses.epl10;
-+    platforms = lib.platforms.all;
-+    maintainers = with lib.maintainers; [
-+      transcaffeine
-+    ];
-+  };
-+}
+ }

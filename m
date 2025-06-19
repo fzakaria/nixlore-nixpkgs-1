@@ -1,44 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prowlarr: 1.36.3.5071 -> 1.37.0.5076
-Date: Thu, 19 Jun 2025 16:49:20 +0000
-Message-ID: <418197.patch.4ce04dfe40c0@nixpkgs.nixlore.dev>
-In-Reply-To: <418197@nixpkgs.nixlore.dev>
-References: <418197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libdwarf: 0.11.1 -> 2.0.0, cpptrace: 0.8.3 -> 1.0.1
+Date: Thu, 19 Jun 2025 16:49:53 +0000
+Message-ID: <418194.c2988686126@nixpkgs.nixlore.dev>
+In-Reply-To: <418194@nixpkgs.nixlore.dev>
+References: <418194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418197/commits/4ce04dfe40c057d0f5d0f6109c1affed7b78d6ef
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418194#issuecomment-2988686126
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/prowlarr/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pr/prowlarr/package.nix b/pkgs/by-name/pr/prowlarr/package.nix
-index 1f8fa5a9a97c..0fe5714ff861 100644
---- a/pkgs/by-name/pr/prowlarr/package.nix
-+++ b/pkgs/by-name/pr/prowlarr/package.nix
-@@ -37,16 +37,16 @@ let
- 
-   hash =
-     {
--      aarch64-darwin = "sha256-IkFkQoEPVaV+eVp2DkZECXTkzJyyNYTUBsCBdXCBZC8=";
--      aarch64-linux = "sha256-uwg5Ec9MC6jLwNdauF1tj2gSkhWdyhvWnUTLt8P1OZw=";
--      x86_64-darwin = "sha256-mdDZvKyhKXnHEKvZRH8Di6dZP80AEktnkMOnIZW+Gik=";
--      x86_64-linux = "sha256-N0KDb6MsGAJKSh5GSm7aiamjflHRXb06fL1KM2T1+bg=";
-+      aarch64-darwin = "sha256-5xWHi/QFlqwAhuQHqZjGr7QJrzRW3cKlvaxkSscf1fw=";
-+      aarch64-linux = "sha256-uf4DmzjvqJSqjusVMg3hlaH+NfYRNLDKBPLX75ycojQ=";
-+      x86_64-darwin = "sha256-c01QkwezRJNRYACoEoQ1AUhvhOeFIsIAU10h6SbSl6M=";
-+      x86_64-linux = "sha256-+ejQ9wP8OijUQBZ8oJd1VUJicO+kb49QxaWmo2QbDZg=";
-     }
-     .${stdenv.hostPlatform.system} or unsupported;
- in
- stdenv.mkDerivation rec {
-   inherit pname;
--  version = "1.36.3.5071";
-+  version = "1.37.0.5076";
- 
-   src = fetchurl {
-     url = "https://github.com/Prowlarr/Prowlarr/releases/download/v${version}/Prowlarr.master.${version}.${os}-core-${arch}.tar.gz";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 418194`
+Commit: `82646df4520f198448b1c5f5a2d0647f05d578d5`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 11 packages built:
+
+- apitrace
+- cpptrace
+- ctypes_sh
+- dwarfdump (dwarfdump.bin, dwarfdump.dev, dwarfdump.lib, libdwarf.bin)
+- dwarfs
+- elf-dissector
+- gearlever
+- libdwarf
+- libdwarf.dev
+- libdwarf.lib
+- vengi-tools

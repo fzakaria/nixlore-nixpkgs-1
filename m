@@ -1,15 +1,17 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] unbound: support DNS over QUIC (RFC 9250)
-Date: Thu, 19 Jun 2025 14:59:39 +0000
-Message-ID: <417917.c2988419329@nixpkgs.nixlore.dev>
-In-Reply-To: <417917@nixpkgs.nixlore.dev>
-References: <417917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] btrfs-assistant: 2.1.1 -> 2.2
+Date: Thu, 19 Jun 2025 15:03:37 +0000
+Message-ID: <418050.r2943388291@nixpkgs.nixlore.dev>
+In-Reply-To: <418050@nixpkgs.nixlore.dev>
+References: <418050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417917#issuecomment-2988419329
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418050#pullrequestreview-2943388291
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, fails with ` No QUIC support detected in OpenSSL. Need OpenSSL version with QUIC support to enable DNS over QUIC with libngtcp2` now, which is fair i guess
+Approved.
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

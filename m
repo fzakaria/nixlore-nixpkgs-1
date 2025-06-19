@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] burpsuite: 2025.6 -> 2025.6.1
-Date: Thu, 19 Jun 2025 18:13:15 +0000
-Message-ID: <417822.merged.1750356795@nixpkgs.nixlore.dev>
-In-Reply-To: <417822@nixpkgs.nixlore.dev>
-References: <417822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] various: remove useless callPackage
+Date: Thu, 19 Jun 2025 18:30:34 +0000
+Message-ID: <417818.merged.1750357834@nixpkgs.nixlore.dev>
+In-Reply-To: <417818@nixpkgs.nixlore.dev>
+References: <417818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417822
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417818
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a824879747a9a7b28dd23b93d292f0493451dfa3.
+Merged into master as 118f9addcbef5989efc857081d4f1f5737f3e595.

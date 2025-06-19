@@ -1,42 +1,80 @@
-From: "Sizhe Zhao" <prc.zhao@outlook.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sing-box: 1.11.13 -> 1.11.14
-Date: Thu, 19 Jun 2025 10:25:55 +0000
-Message-ID: <418129.patch.e5e29a010888@nixpkgs.nixlore.dev>
-In-Reply-To: <418129@nixpkgs.nixlore.dev>
-References: <418129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.apache-beam: relax numpy
+Date: Thu, 19 Jun 2025 10:26:33 +0000
+Message-ID: <418106.c2987567463@nixpkgs.nixlore.dev>
+In-Reply-To: <418106@nixpkgs.nixlore.dev>
+References: <418106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418129/commits/e5e29a0108882f38fc81602b4f054147fe155a74
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418106#issuecomment-2987567463
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/si/sing-box/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/si/sing-box/package.nix b/pkgs/by-name/si/sing-box/package.nix
-index 79f8481ad63f..7bf3abce085b 100644
---- a/pkgs/by-name/si/sing-box/package.nix
-+++ b/pkgs/by-name/si/sing-box/package.nix
-@@ -10,16 +10,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "sing-box";
--  version = "1.11.13";
-+  version = "1.11.14";
- 
-   src = fetchFromGitHub {
-     owner = "SagerNet";
-     repo = "sing-box";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Pq5ElVDNJTeT4h6ZrupnKlCydxfJ2wAxk/9eZblT4d4=";
-+    hash = "sha256-GgFsTLMyrNsYT9GUlnXnSzynIa2D2ECtcYvKMfvndkA=";
-   };
- 
--  vendorHash = "sha256-/awpe9v+J1O0DKMvi6CNAgJ0mFJaWoXPHzRAk98nQ+Y=";
-+  vendorHash = "sha256-ULfPmVQ2Ngr1ujeCmUPOOaqxyQmbgqH1w6P9TwvjhSo=";
- 
-   tags = [
-     "with_quic"
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 418106`
+Commit: `74b75681ca33a6d2c9e4d64dfeacffeae08c4453`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- python312Packages.apache-beam
+- python312Packages.apache-beam.dist
+- python312Packages.dm-sonnet
+- python312Packages.dm-sonnet.dist
+- python312Packages.mlcroissant
+- python312Packages.mlcroissant.dist
+- python312Packages.tensorflow-datasets
+- python312Packages.tensorflow-datasets.dist
+- python313Packages.apache-beam
+- python313Packages.apache-beam.dist
+- python313Packages.mlcroissant
+- python313Packages.mlcroissant.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.apache-beam
+- python312Packages.apache-beam.dist
+- python312Packages.mlcroissant
+- python312Packages.mlcroissant.dist
+- python313Packages.apache-beam
+- python313Packages.apache-beam.dist
+- python313Packages.mlcroissant
+- python313Packages.mlcroissant.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.apache-beam
+- python312Packages.apache-beam.dist
+- python312Packages.mlcroissant
+- python312Packages.mlcroissant.dist
+- python313Packages.apache-beam
+- python313Packages.apache-beam.dist
+- python313Packages.mlcroissant
+- python313Packages.mlcroissant.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.apache-beam
+- python312Packages.apache-beam.dist
+- python312Packages.mlcroissant
+- python312Packages.mlcroissant.dist
+- python313Packages.apache-beam
+- python313Packages.apache-beam.dist
+- python313Packages.mlcroissant
+- python313Packages.mlcroissant.dist

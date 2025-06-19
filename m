@@ -1,16 +1,38 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librewolf-bin-unwrapped: 139.0-1 -> 139.0.4-1
-Date: Wed, 18 Jun 2025 20:13:10 +0000
-Message-ID: <413233.c2985564386@nixpkgs.nixlore.dev>
-In-Reply-To: <413233@nixpkgs.nixlore.dev>
-References: <413233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lib/types: init types.setWith
+Date: Thu, 19 Jun 2025 12:38:15 +0000
+Message-ID: <413162.rc2156923827@nixpkgs.nixlore.dev>
+In-Reply-To: <413162.patch.1434636117d0@nixpkgs.nixlore.dev>
+References: <413162@nixpkgs.nixlore.dev> <413162.patch.1434636117d0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413233#issuecomment-2985564386
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413162#discussion_r2156923827
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #417944
+> diff --git a/lib/types.nix b/lib/types.nix
+> @@ -737,6 +737,118 @@ let
+> [...]
+> +        inherit value;
+> +      };
+> +
+> +      /**
+> +        TODO: Docs
+> +      */
+> +      setWith =
+> +        { elemType, toKey }:
+
+```suggestion
+        { elemType, toKey ? null }@attrs:
+        
+        if lhs.toKey == null then
+          rhs.toKey
+        else if rhs.toKey == null then
+          lhs.toKey
+        else
+          throw "Cannot merge"
+```
+
+Similar to how `submoduleWith` merges some fields.

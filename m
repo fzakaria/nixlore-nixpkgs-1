@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "greg-hellings" <greg-hellings@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixpkgs CI is failling with "429 (Too Many Requests)."
-Date: Thu, 12 Jun 2025 19:27:48 +0000
-Message-ID: <329980.c2967922834@nixpkgs.nixlore.dev>
-In-Reply-To: <329980@nixpkgs.nixlore.dev>
-References: <329980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages.libunwind: add fake libgcc
+Date: Thu, 19 Jun 2025 04:44:11 +0000
+Message-ID: <330037.c2986585162@nixpkgs.nixlore.dev>
+In-Reply-To: <330037@nixpkgs.nixlore.dev>
+References: <330037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/329980#issuecomment-2967922834
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330037#issuecomment-2986585162
+X-GitHub-Login: greg-hellings
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There were also some API rate-limiting failures in https://github.com/NixOS/nixpkgs/issues/413832#issue-3116873172.
+So this broke the cross-compile target for `pkgsCross.ucrtAarch64`. Windows keeps its shared libraries under `/bin` with `.dll` extensions so this code creates broken symlinks.
+
+I've opened https://github.com/NixOS/nixpkgs/pull/418054 to try and fix that.

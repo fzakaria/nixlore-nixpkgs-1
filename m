@@ -1,56 +1,46 @@
-From: "Emily" <vcs@emily.moe>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_nixos/installation-device:_don=E2=80=99t_include_`s?= =?utf-8?q?tdenv`?=
-Date: Thu, 19 Jun 2025 20:55:24 +0000
-Message-ID: <418267.patch.f5f4d6e8e37e@nixpkgs.nixlore.dev>
-In-Reply-To: <418267@nixpkgs.nixlore.dev>
-References: <418267@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vscode/extensions/update_installed_exts.sh rewrite in python
+Date: Thu, 19 Jun 2025 20:56:21 +0000
+Message-ID: <418268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418267/commits/f5f4d6e8e37e9866950e186f52bc57399114bbb4
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418268
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A basic NixOS system shouldn’t require `stdenv` to install, and
-it adds something like 45 MiB of build tools to the installer
-closure. This doesn’t really help much at present since
-WebKitGTK(?!) has a dodgy reference to GCC, but it’s a step in the
-right direction.
----
- nixos/modules/profiles/installation-device.nix | 3 +--
- nixos/tests/installer.nix                      | 4 ++++
- 2 files changed, 5 insertions(+), 2 deletions(-)
+## Things done
 
-diff --git a/nixos/modules/profiles/installation-device.nix b/nixos/modules/profiles/installation-device.nix
-index 3a29f7ab8c90..0b25dd5af8e9 100644
---- a/nixos/modules/profiles/installation-device.nix
-+++ b/nixos/modules/profiles/installation-device.nix
-@@ -107,11 +107,10 @@ with lib;
-     boot.kernel.sysctl."vm.overcommit_memory" = "1";
- 
-     # To speed up installation a little bit, include the complete
--    # stdenv in the Nix store on the CD.
-+    # stdenvNoCC in the Nix store on the CD.
-     system.extraDependencies =
-       with pkgs;
-       [
--        stdenv
-         stdenvNoCC # for runCommand
-         busybox
-         # For boot.initrd.systemd
-diff --git a/nixos/tests/installer.nix b/nixos/tests/installer.nix
-index 56f1b4f19bfb..010a3e97aba3 100644
---- a/nixos/tests/installer.nix
-+++ b/nixos/tests/installer.nix
-@@ -709,6 +709,10 @@ let
-               system.extraDependencies =
-                 with pkgs;
-                 [
-+                  # TODO: Remove this when we can install systems
-+                  # without `stdenv`.
-+                  stdenv
-+
-                   bintools
-                   brotli
-                   brotli.dev
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/418268
+base-commit: 4191cb1f675e9f6cf32e03b697d6a0bb0dd656ab

@@ -1,40 +1,32 @@
-From: "Franz Pletz" <fpletz@fnordicwalking.de>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.pymupdf: 1.26.3 -> 1.26.4
-Date: Thu, 19 Jun 2025 09:51:46 +0000
-Message-ID: <418118.patch.a8d7cb55ad87@nixpkgs.nixlore.dev>
-In-Reply-To: <418118@nixpkgs.nixlore.dev>
-References: <418118@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] workflows/labels: fix pull_request event trigger
+Date: Thu, 19 Jun 2025 09:56:26 +0000
+Message-ID: <418119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418118/commits/a8d7cb55ad87a3128f0bbdd01dae4cc2a13912b0
-X-GitHub-Login: mjoerg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418119
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pymupdf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+When the job is run with the pull_request trigger for validation of changes to the workflow itself, we need to run everything that can be run without privileges - but not more.
 
-diff --git a/pkgs/development/python-modules/pymupdf/default.nix b/pkgs/development/python-modules/pymupdf/default.nix
-index 15a7a69ba947..ed5b711b247b 100644
---- a/pkgs/development/python-modules/pymupdf/default.nix
-+++ b/pkgs/development/python-modules/pymupdf/default.nix
-@@ -45,7 +45,7 @@ let
- in
- buildPythonPackage rec {
-   pname = "pymupdf";
--  version = "1.26.3";
-+  version = "1.26.4";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -54,7 +54,7 @@ buildPythonPackage rec {
-     owner = "pymupdf";
-     repo = "PyMuPDF";
-     tag = version;
--    hash = "sha256-djTbALLvdX2jOTGgoyUIBhiqJ6KzM+Dkb4M7d2eVoPM=";
-+    hash = "sha256-bzyScV7vznuBQNP8nTjHL2exIs/rVmJBH+soyuAwIGI=";
-   };
- 
-   # swig is not wrapped as Python package
+We tried to do so for the three actions/labeler steps, but failed to set up the condition correctly. We also need to exit early for our JavaScript based labeler, just before making the mutation requests.
+
+The failure mode can be seen in #417957, where `PR / Labels (pull_request)` should not fail right now.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/418119
+base-commit: 9cd27c52f82d1d8122b11c5c3556cccc12805d86

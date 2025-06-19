@@ -1,108 +1,42 @@
-From: "Naxdy" <naxdy@naxdy.org>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] blackmagic-desktop-video: 14.4.1 -> 15.0
-Date: Thu, 19 Jun 2025 11:13:30 +0000
-Message-ID: <418135.patch.fc34ce8f3352@nixpkgs.nixlore.dev>
-In-Reply-To: <418135@nixpkgs.nixlore.dev>
-References: <418135@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/sshd: add generateHostKeys setting
+Date: Thu, 19 Jun 2025 11:15:49 +0000
+Message-ID: <418136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418135/commits/fc34ce8f3352a61fadd57d2df846d6fdec071529
-X-GitHub-Login: Naxdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418136
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../bl/blackmagic-desktop-video/package.nix   |  4 +--
- .../decklink/02-rename-timer-delete.patch     | 26 -------------------
- pkgs/os-specific/linux/decklink/default.nix   | 15 -----------
- 3 files changed, 2 insertions(+), 43 deletions(-)
- delete mode 100644 pkgs/os-specific/linux/decklink/02-rename-timer-delete.patch
+If a user doesn't want to enable the SSH daemon, but does want to have SSH host keys configured for some other reason (e.g. they're used for host identification in some other way), provide a `generateHostKeys` setting that will generate the keys without otherwise setting up sshd.
 
-diff --git a/pkgs/by-name/bl/blackmagic-desktop-video/package.nix b/pkgs/by-name/bl/blackmagic-desktop-video/package.nix
-index 96d463d88ad3..6efcde582213 100644
---- a/pkgs/by-name/bl/blackmagic-desktop-video/package.nix
-+++ b/pkgs/by-name/bl/blackmagic-desktop-video/package.nix
-@@ -14,7 +14,7 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "blackmagic-desktop-video";
--  version = "14.4.1";
-+  version = "15.0";
- 
-   buildInputs = [
-     autoPatchelfHook
-@@ -30,7 +30,7 @@ stdenv.mkDerivation (finalAttrs: {
-       {
-         outputHashMode = "recursive";
-         outputHashAlgo = "sha256";
--        outputHash = "sha256-qh305s7u1yurv58TZnlONgDmWT4RXG3fXTfun382HAs=";
-+        outputHash = "sha256-+89enkB+Lxuzpkwwfy0y1NajNqx6QQfeVVrak4LgawQ=";
- 
-         impureEnvVars = lib.fetchers.proxyImpureEnvVars;
- 
-diff --git a/pkgs/os-specific/linux/decklink/02-rename-timer-delete.patch b/pkgs/os-specific/linux/decklink/02-rename-timer-delete.patch
-deleted file mode 100644
-index 3535f8b9af09..000000000000
---- a/pkgs/os-specific/linux/decklink/02-rename-timer-delete.patch
-+++ /dev/null
-@@ -1,26 +0,0 @@
--diff --git a/blackmagic-io-14.4.1a4/bm_util.c b/blackmagic-io-14.4.1a4/bm_util.c
--index 66751cb..bf9723c 100644
----- a/blackmagic-io-14.4.1a4/bm_util.c
--+++ b/blackmagic-io-14.4.1a4/bm_util.c
--@@ -471,10 +471,10 @@ void bm_timer_free(bm_timer_t* timer)
-- {
-- #if KERNEL_VERSION_OR_LATER(4, 15, 0)
-- 	struct bm_timer_wrapper* timer_wrapper = container_of(timer, struct bm_timer_wrapper, timer);
---	del_timer(timer);
--+	timer_delete(timer);
-- 	bm_kfree(timer_wrapper);
-- #else
---	del_timer(timer);
--+	timer_delete(timer);
-- 	bm_kfree(timer);
-- #endif
-- }
--@@ -491,7 +491,7 @@ void bm_timer_expire_at(bm_timer_t* timer, uint64_t ns)
-- 
-- void bm_timer_cancel(bm_timer_t* timer)
-- {
---	del_timer_sync(timer);
--+	timer_delete_sync(timer);
-- }
-- 
-- // Event waiting
-diff --git a/pkgs/os-specific/linux/decklink/default.nix b/pkgs/os-specific/linux/decklink/default.nix
-index 0cc6f0762985..5cb0d8ad6991 100644
---- a/pkgs/os-specific/linux/decklink/default.nix
-+++ b/pkgs/os-specific/linux/decklink/default.nix
-@@ -3,7 +3,6 @@
-   lib,
-   blackmagic-desktop-video,
-   kernel,
--  fetchpatch,
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "decklink";
-@@ -13,20 +12,6 @@ stdenv.mkDerivation (finalAttrs: {
-   # See pkgs/by-name/bl/blackmagic-desktop-video/package.nix for more.
-   inherit (blackmagic-desktop-video) src version;
- 
--  patches =
--    (lib.optionals (lib.versionAtLeast kernel.modDirVersion "6.13") [
--      # needed for version 14.4.x to build for kernel 6.13
--      (fetchpatch {
--        name = "01-update-makefiles";
--        url = "https://aur.archlinux.org/cgit/aur.git/plain/01-update-makefiles.patch?h=decklink";
--        hash = "sha256-l3iu0fG/QJMdGI/WSlNn+qjF4nK25JxoiwhPrMGTqE4=";
--      })
--    ])
--    ++ (lib.optionals (lib.versionAtLeast kernel.modDirVersion "6.15") [
--      # needed for version 14.4.x to build for kernel 6.15
--      ./02-rename-timer-delete.patch
--    ]);
--
-   KERNELDIR = "${kernel.dev}/lib/modules/${kernel.modDirVersion}/build";
-   INSTALL_MOD_PATH = placeholder "out";
- 
+No release notes, as I don't think the change is significant enough to warrant them. I will tag for back-application as it's a minor change with no back-compatibility issues.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [x] (Module updates) Added a release notes entry if the change is significant
+  - ~[ ] (Module addition) Added a release notes entry if adding a new NixOS module~ _no new module_
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/418136
+base-commit: 367bce84bd1d46008f81e63e7c2c65767156f95e

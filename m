@@ -1,17 +1,15 @@
-From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/sshd: don't set KDF rounds for host keys
-Date: Thu, 19 Jun 2025 19:01:49 +0000
-Message-ID: <415385.r2943841392@nixpkgs.nixlore.dev>
-In-Reply-To: <415385@nixpkgs.nixlore.dev>
-References: <415385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] lite-xl: 2.1.7 -> 2.1.8
+Date: Thu, 19 Jun 2025 21:43:27 +0000
+Message-ID: <415395.merged.1750369407@nixpkgs.nixlore.dev>
+In-Reply-To: <415395@nixpkgs.nixlore.dev>
+References: <415395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415385#pullrequestreview-2943841392
-X-GitHub-Login: rvolosatovs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415395
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: rvolosatovs <rvolosatovs@users.noreply.github.com>
+Merged into master as fc9d878aacbabbeae05c720cff1f7569ddc729c3.

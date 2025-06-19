@@ -1,27 +1,17 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: replaceVarsWith: Have a way to ignore failed replacements
-Date: Thu, 19 Jun 2025 19:36:46 +0000
-Message-ID: <414865.c2988988983@nixpkgs.nixlore.dev>
-In-Reply-To: <414865@nixpkgs.nixlore.dev>
-References: <414865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gradle_7: 7.6.4 -> 7.6.5
+Date: Thu, 19 Jun 2025 19:40:57 +0000
+Message-ID: <414705.r2943899754@nixpkgs.nixlore.dev>
+In-Reply-To: <414705@nixpkgs.nixlore.dev>
+References: <414705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/414865#issuecomment-2988988983
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414705#pullrequestreview-2943899754
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reminder that you do have access to the same `substitute*` functions in the stdenv, and you can concoct whatever you need to do using those.
+Approved.
 
-```nix
-runCommand "replacements" { files = ./dir; } ''
-for f in $(find $files -type f); do
-  substituteInPlace $f --replace-silent x y
-done
-''
-```
-
-... or something similar.
-
-I'm really loathe to make a general purpose facility, because I don't see a use in nixpkgs for it that isn't better served with a patch file and replacements. A good number of derivations use something like the loop above to do broad replacements, though I wish they didn't, as it makes doing upgrades liable to break in subtle ways.
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>

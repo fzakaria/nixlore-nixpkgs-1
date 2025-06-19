@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] llama-cpp: 5608 -> 5702
-Date: Thu, 19 Jun 2025 10:17:25 +0000
-Message-ID: <418126.patch.598d5c29f8b1@nixpkgs.nixlore.dev>
-In-Reply-To: <418126@nixpkgs.nixlore.dev>
-References: <418126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xmake: 2.9.9 -> 3.0.0
+Date: Thu, 19 Jun 2025 10:17:33 +0000
+Message-ID: <418125.rc2156656903@nixpkgs.nixlore.dev>
+In-Reply-To: <418125.patch.8d8b56a7c151@nixpkgs.nixlore.dev>
+References: <418125@nixpkgs.nixlore.dev> <418125.patch.8d8b56a7c151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418126/commits/598d5c29f8b1bb7d094d9965ab25819c963e50a0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418125#discussion_r2156656903
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ll/llama-cpp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/xm/xmake/package.nix b/pkgs/by-name/xm/xmake/package.nix
+> @@ -1,28 +1,38 @@
+> [...]
+> +  version = "3.0.0";
+> +
+> +  src = fetchgit {
+> +    url = "https://github.com/xmake-io/xmake.git";
+> +    tag = "v${finalAttrs.version}";
+> +    hash = "sha256-JY94DaSZ12pRrcCPxoPaECRA8rMK6/fNNyr/F8Htu8A=";
+> +    fetchSubmodules = true;
+>    };
 
-diff --git a/pkgs/by-name/ll/llama-cpp/package.nix b/pkgs/by-name/ll/llama-cpp/package.nix
-index a8b32d9a2a6c..5841e1aac8b5 100644
---- a/pkgs/by-name/ll/llama-cpp/package.nix
-+++ b/pkgs/by-name/ll/llama-cpp/package.nix
-@@ -72,13 +72,13 @@ let
- in
- effectiveStdenv.mkDerivation (finalAttrs: {
-   pname = "llama-cpp";
--  version = "5608";
-+  version = "5702";
- 
-   src = fetchFromGitHub {
-     owner = "ggml-org";
-     repo = "llama.cpp";
-     tag = "b${finalAttrs.version}";
--    hash = "sha256-q3jw/x9GSI2Yp0DSM53g/jMuTeVakLfY9VsoJxq9who=";
-+    hash = "sha256-EyDuM7eZzmNUvqwVUKYuUNlXbFF+G8x/+4mL/3YsHCc=";
-     leaveDotGit = true;
-     postFetch = ''
-       git -C "$out" rev-parse --short HEAD > $out/COMMIT
+Use fetchFromGitHub instead.

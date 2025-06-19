@@ -1,15 +1,16 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/23] python312Packages.llama-index-core: 0.12.37 -> 0.12.39
-Date: Wed, 18 Jun 2025 15:15:59 +0000
-Message-ID: <412620.r2939682464@nixpkgs.nixlore.dev>
-In-Reply-To: <412620@nixpkgs.nixlore.dev>
-References: <412620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] signal-desktop-bin: 7.55.0 -> 7.58.0
+Date: Thu, 19 Jun 2025 06:40:55 +0000
+Message-ID: <413044.c2986818365@nixpkgs.nixlore.dev>
+In-Reply-To: <413044@nixpkgs.nixlore.dev>
+References: <413044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412620#pullrequestreview-2939682464
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413044#issuecomment-2986818365
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still needs work; `llama-index` still doesn't build.
+- Bumped to `7.58.0`
+- Added `commandLineArgs` to set cmdline flags (taken from https://github.com/NixOS/nixpkgs/pull/404989)

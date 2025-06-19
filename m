@@ -1,50 +1,84 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] quicksynergy: drop
-Date: Thu, 19 Jun 2025 00:08:31 +0000
-Message-ID: <418001@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] quicksynergy: drop
+Date: Thu, 19 Jun 2025 00:08:32 +0000
+Message-ID: <418001.patch.67c9f3c86409@nixpkgs.nixlore.dev>
+In-Reply-To: <418001@nixpkgs.nixlore.dev>
+References: <418001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418001/commits/67c9f3c86409d44070fecc7b5ffa4fcd10f591e4
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Does not build with gcc 14, upstream no longer available.
-
-Tracking: #388196 #356812
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/qu/quicksynergy/package.nix | 45 ------------------------
+ pkgs/top-level/aliases.nix               |  1 +
+ 2 files changed, 1 insertion(+), 45 deletions(-)
+ delete mode 100644 pkgs/by-name/qu/quicksynergy/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/418001
-base-commit: 32f50d147a9808e232e980b86b4f02db3c8beadb
+diff --git a/pkgs/by-name/qu/quicksynergy/package.nix b/pkgs/by-name/qu/quicksynergy/package.nix
+deleted file mode 100644
+index bb69683e6858..000000000000
+--- a/pkgs/by-name/qu/quicksynergy/package.nix
++++ /dev/null
+@@ -1,45 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchurl,
+-  pkg-config,
+-  gtk2,
+-  synergy,
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "quicksynergy";
+-  version = "0.9.0";
+-  src = fetchurl {
+-    url = "mirror://sourceforge/project/quicksynergy/Linux/${version}/quicksynergy-${version}.tar.gz";
+-    sha256 = "1pi8503bg8q1psw50y6d780i33nnvfjqiy9vnr3v52pdcfip8pix";
+-  };
+-
+-  nativeBuildInputs = [ pkg-config ];
+-  buildInputs = [
+-    gtk2
+-    synergy
+-  ];
+-  preBuild = "
+-    sed -i 's@/usr/bin@${synergy.out}/bin@' src/synergy_config.c
+-  ";
+-  meta = {
+-    description = "GUI application to share mouse and keyboard between computers";
+-    longDescription = "
+-      QuickSynergy is a graphical interface (GUI) for easily configuring
+-      Synergy2, an application that allows the user to share his mouse and
+-      keyboard between two or more computers.
+-
+-      Without the need for any external hardware, Synergy2 uses the TCP-IP
+-      protocol to share the resources, even between machines with different
+-      operating systems, such as Mac OS, Linux and Windows.
+-
+-      Remember to open port 24800 (used by synergys program) if you want to
+-      host mouse and keyboard.";
+-    homepage = "https://sourceforge.net/projects/quicksynergy/";
+-    license = lib.licenses.gpl2;
+-    maintainers = [ lib.maintainers.spinus ];
+-    platforms = lib.platforms.linux;
+-    mainProgram = "quicksynergy";
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 12ac5db7703e..92a3d29ac019 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1680,6 +1680,7 @@ mapAliases {
+   quicklispPackagesGCL = throw "Lisp packages have been redesigned. See 'lisp-modules' in the nixpkgs manual."; # Added 2024-05-07
+   quicklispPackagesSBCL = throw "Lisp packages have been redesigned. See 'lisp-modules' in the nixpkgs manual."; # Added 2024-05-07
+   quickserve = throw "'quickserve' has been removed because its upstream is unavailable"; # Added 2025-05-10
++  quicksynergy = throw "'quicksynergy' has been removed due to lack of maintenance upstream. Consider using 'deskflow' instead."; # Added 2025-06-18
+   qv2ray = throw "'qv2ray' has been removed as it was unmaintained"; # Added 2025-06-03
+   qxw = throw "'qxw' has been removed due to lack of maintenance upstream. Consider using 'crosswords' instead"; # Added 2024-10-19
+ 

@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.django-mcp-server: init at 0.5.4
-Date: Thu, 19 Jun 2025 02:31:00 +0000
-Message-ID: <417101.merged.1750300260@nixpkgs.nixlore.dev>
-In-Reply-To: <417101@nixpkgs.nixlore.dev>
-References: <417101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] blst: 0.3.14 -> 0.3.15
+Date: Thu, 19 Jun 2025 02:34:11 +0000
+Message-ID: <417214.r2941313575@nixpkgs.nixlore.dev>
+In-Reply-To: <417214@nixpkgs.nixlore.dev>
+References: <417214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417101
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417214#pullrequestreview-2941313575
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 75d5aeb78159a54754fef61546cfb7681de088fc.
+`meta.changelog` missing

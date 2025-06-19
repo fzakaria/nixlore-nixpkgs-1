@@ -1,15 +1,37 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stylelint: 16.20.0 -> 16.21.0
-Date: Thu, 19 Jun 2025 14:44:07 +0000
-Message-ID: <418167.c2988370996@nixpkgs.nixlore.dev>
-In-Reply-To: <418167@nixpkgs.nixlore.dev>
-References: <418167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: Migrate rev -> tag batch 1
+Date: Thu, 19 Jun 2025 14:44:21 +0000
+Message-ID: <418147.c2988371815@nixpkgs.nixlore.dev>
+In-Reply-To: <418147@nixpkgs.nixlore.dev>
+References: <418147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418167#issuecomment-2988370996
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418147#issuecomment-2988371815
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+> I always prefer rev over tag since a tag can be reassigned to another commit. Are you sure it's okay from security perspective?
+
+Yes, let's say you create a tag that has the same value as a revision. In that case, doing
+
+```nix
+rev = version;
+```
+
+or 
+
+```nix
+tag = version;
+```
+
+Will not be different, and that is clearly an issue. This is why, people started to use:
+
+```nix
+rev = "refs/tags/${version}";
+```
+
+To explicitly use a tag and not a revision.
+
+This is precisely why the `tag` attribute has been created. It's actually a shortcut to `ref = refs/tags/${value};`, e.g.: https://github.com/NixOS/nixpkgs/blob/dfcf351dba2200da66232112e2f0df5776424a89/pkgs/build-support/fetchgithub/default.nix#L110

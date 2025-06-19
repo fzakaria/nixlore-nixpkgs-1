@@ -1,27 +1,17 @@
-From: "rhendric" <rhendric@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fetchtor: init
-Date: Thu, 19 Jun 2025 17:26:25 +0000
-Message-ID: <414912.c2988765332@nixpkgs.nixlore.dev>
-In-Reply-To: <414912@nixpkgs.nixlore.dev>
-References: <414912@nixpkgs.nixlore.dev>
+Subject: Re: replaceVarsWith: Have a way to ignore failed replacements
+Date: Thu, 19 Jun 2025 19:28:51 +0000
+Message-ID: <414865.c2988977721@nixpkgs.nixlore.dev>
+In-Reply-To: <414865@nixpkgs.nixlore.dev>
+References: <414865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414912#issuecomment-2988765332
-X-GitHub-Login: rhendric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/414865#issuecomment-2988977721
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Current solution does seem hacky and does not extend to fetchpatch, etc.
+Yes, it is repetitive and maybe initially a bit time consuming to switch over. I know, because I switched all of Nixpkgs over.
 
-No, it works with `fetchpatch`.
-
-```nix
-fetchtor {
-  fetcher = fetchpatch;
-  url = "http://eweiibe6tdjsdprb4px6rqrzzcsi22m4koia44kc5pcjr7nec2rlxyad.onion/tpo/core/tor/-/commit/b2790caacc105a99439da717de2b78f18f297d78.patch";
-  hash = "sha256-oPDlt1njSk3bCo36c1lzlY0kGRQsB/GUc2S6o3f3ZDU=";
-}
-```
-
-Changing literally every other fetcher seems like it would be more disruptive than adding a single composable wrapper, no? Besides, consider something like `fetchgit` where the main repository is in the clearnet but there is a submodule with an onion link. (Unlikely scenario, I know, but...). Seems like a tall order for `fetchgit` to know to engage the Tor proxy in that case. We could add a `useTor` parameter to every fetcher so that the user can specify, but again, that touches the interface of every fetcher, and how is that better than a composable wrapper?
+The point is, that it will save you time and effort down the road, when suddenly things *don't* work as expected anymore, because some of the files changed. Those error messages are worth gold in that case, because you know exactly what to look for and where. That's why those changes were made - ultimately there are saving much more than they cost.

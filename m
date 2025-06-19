@@ -1,15 +1,15 @@
-From: "kuflierl" <kuflierl@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: telegram-desktop: package renamed on Linux
-Date: Thu, 19 Jun 2025 10:32:17 +0000
-Message-ID: <417883.closed.1750329137@nixpkgs.nixlore.dev>
-In-Reply-To: <417883@nixpkgs.nixlore.dev>
-References: <417883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aliases.nix: Correct "it's" usage
+Date: Thu, 19 Jun 2025 10:35:43 +0000
+Message-ID: <417768.merged.1750329343@nixpkgs.nixlore.dev>
+In-Reply-To: <417768@nixpkgs.nixlore.dev>
+References: <417768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/417883
-X-GitHub-Login: kuflierl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417768
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 0b88eab9e67ac9e5366acacb4d1896db5bcf3caa.

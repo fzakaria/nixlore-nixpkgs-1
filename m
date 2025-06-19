@@ -1,17 +1,16 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Lack of reliable feedback channel for PRs
-Date: Thu, 12 Jun 2025 21:27:41 +0000
-Message-ID: <356607.c2968200876@nixpkgs.nixlore.dev>
-In-Reply-To: <356607@nixpkgs.nixlore.dev>
-References: <356607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nomad_1_9: 1.9.2 -> 1.9.3
+Date: Thu, 19 Jun 2025 02:43:48 +0000
+Message-ID: <356568.c2986408458@nixpkgs.nixlore.dev>
+In-Reply-To: <356568@nixpkgs.nixlore.dev>
+References: <356568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356607#issuecomment-2968200876
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356568#issuecomment-2986408458
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I have no reason to believe otherwise - there is no block involved for CI.
-
-GitHub blocking a review request from a person who would not be able to leave the review does not sound completely implausible. Neither does GitHub not bothering.
+Successfully created backport PR for `release-24.11`:
+- #418031

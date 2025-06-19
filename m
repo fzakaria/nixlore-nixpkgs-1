@@ -1,112 +1,55 @@
-From: "SkrOYC" <80350228+SkrOYC@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] claude-code: 1.0.24 -> 1.0.29, fix update script
-Date: Thu, 19 Jun 2025 04:14:36 +0000
-Message-ID: <418046.patch.0af8299d60ea@nixpkgs.nixlore.dev>
-In-Reply-To: <418046@nixpkgs.nixlore.dev>
-References: <418046@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimPlugins.blink-pairs: 0.2.0 -> 0.3.0
+Date: Thu, 19 Jun 2025 04:17:53 +0000
+Message-ID: <418047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418046/commits/0af8299d60ea22f527c5ff91e72f8ca9aba2dcc5
-X-GitHub-Login: SkrOYC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418047
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Update package from version 1.0.24 to 1.0.29
-- Fix update.sh script issues:
-  * Replace deprecated nodePackages.npm with nodejs in nix-shell
-  * Add proper error handling and progress logging
-  * Fix directory management for nix-update execution
-  * Add nixpkgs root directory detection
-  * Improve robustness with absolute paths and validation
-- Update source hash and npmDepsHash for new version
-- Regenerate package-lock.json with updated dependencies
+Changelog: https://github.com/Saghen/blink.pairs/blob/v0.3.0/CHANGELOG.md
 
-The update script now works reliably and can be used for future updates.
+Current build failure preventing auto update due to stable -> nightly rust change:
+
+>⚠ BREAKING CHANGES
+>
+>    use nightly rust
+>    add highlights, rename to BlinkPair$Color (#10)
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
 ---
- pkgs/by-name/cl/claude-code/package.nix |  6 ++--
- pkgs/by-name/cl/claude-code/update.sh   | 42 ++++++++++++++++++++++---
- 2 files changed, 41 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/by-name/cl/claude-code/package.nix b/pkgs/by-name/cl/claude-code/package.nix
-index 33b3efdb1307..6db4da1d1f76 100644
---- a/pkgs/by-name/cl/claude-code/package.nix
-+++ b/pkgs/by-name/cl/claude-code/package.nix
-@@ -7,16 +7,16 @@
- 
- buildNpmPackage rec {
-   pname = "claude-code";
--  version = "1.0.24";
-+  version = "1.0.29";
- 
-   nodejs = nodejs_20; # required for sandboxed Nix builds on Darwin
- 
-   src = fetchzip {
-     url = "https://registry.npmjs.org/@anthropic-ai/claude-code/-/claude-code-${version}.tgz";
--    hash = "sha256-12nmnVM0/+rhWrkIQXttASKPZgGQMvrzWF/JDwR7If4=";
-+    hash = "sha256-IQnDrtHeK1F7+yKtPXvfhb6iZq6IKQsn8p7WY8s3jgg=";
-   };
- 
--  npmDepsHash = "sha256-0jrARMOuJCU5MEigk0iYspUUHCB6APbCxPpqcp+5ktA=";
-+  npmDepsHash = "sha256-Lhzl/Wgvn42ODu18jd0CIuCXziSX25C9ec7yNxdPi2w=";
- 
-   postPatch = ''
-     cp ${./package-lock.json} package-lock.json
-diff --git a/pkgs/by-name/cl/claude-code/update.sh b/pkgs/by-name/cl/claude-code/update.sh
-index 923307d4df3c..a97e716bf20c 100755
---- a/pkgs/by-name/cl/claude-code/update.sh
-+++ b/pkgs/by-name/cl/claude-code/update.sh
-@@ -1,15 +1,49 @@
- #!/usr/bin/env nix-shell
--#!nix-shell -i bash -p nodePackages.npm nix-update
-+#!nix-shell -i bash -p nodejs nix-update
- 
- set -euo pipefail
- 
-+# Get the package directory (absolute path)
-+PACKAGE_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-+
-+# Get latest version from npm registry
-+echo "Fetching latest version from npm registry..."
- version=$(npm view @anthropic-ai/claude-code version)
- 
-+if [ -z "$version" ]; then
-+    echo "Error: Could not retrieve version from npm registry"
-+    exit 1
-+fi
-+
-+echo "Latest version: $version"
-+
- # Generate updated lock file
--cd "$(dirname "${BASH_SOURCE[0]}")"
-+echo "Generating package-lock.json for version $version..."
-+cd "$PACKAGE_DIR"
-+
-+# Create a temporary package.json for dependency resolution
- npm i --package-lock-only @anthropic-ai/claude-code@"$version"
-+
-+# Clean up the temporary package.json
- rm -f package.json
- 
--# Update version and hashes
--cd -
-+echo "Successfully generated package-lock.json"
-+
-+# Update version and hashes using nix-update
-+echo "Updating package definition with nix-update..."
-+
-+# nix-update needs to be run from nixpkgs root
-+NIXPKGS_ROOT="$PACKAGE_DIR"
-+while [ ! -f "$NIXPKGS_ROOT/default.nix" ] && [ "$NIXPKGS_ROOT" != "/" ]; do
-+    NIXPKGS_ROOT="$(dirname "$NIXPKGS_ROOT")"
-+done
-+
-+if [ ! -f "$NIXPKGS_ROOT/default.nix" ]; then
-+    echo "Error: Could not find nixpkgs root directory"
-+    exit 1
-+fi
-+
-+cd "$NIXPKGS_ROOT"
- nix-update claude-code --version "$version"
-+
-+echo "Update completed successfully!"
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/418047
+base-commit: 899cad19c17503f8b3680c047f612bcc2d9e1f0e

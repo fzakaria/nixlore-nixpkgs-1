@@ -1,17 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "hadilq" <hadilq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] claude-code: 1.0.24 -> 1.0.29
-Date: Thu, 19 Jun 2025 13:09:28 +0000
-Message-ID: <417927.r2942965660@nixpkgs.nixlore.dev>
-In-Reply-To: <417927@nixpkgs.nixlore.dev>
-References: <417927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] androidStudioPackages.canary: 2025.1.2.4 -> 2025.1.2.5
+Date: Thu, 19 Jun 2025 13:11:16 +0000
+Message-ID: <418037.r2942971047@nixpkgs.nixlore.dev>
+In-Reply-To: <418037@nixpkgs.nixlore.dev>
+References: <418037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417927#pullrequestreview-2942965660
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418037#pullrequestreview-2942971047
+X-GitHub-Login: hadilq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Reviewed-by: hadilq <hadilq@users.noreply.github.com>

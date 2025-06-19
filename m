@@ -1,15 +1,17 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] [25.05] z3: build with cmake, 4.15.0 -> 4.15.1
-Date: Thu, 19 Jun 2025 00:33:49 +0000
-Message-ID: <417755.c2986133534@nixpkgs.nixlore.dev>
-In-Reply-To: <417755@nixpkgs.nixlore.dev>
-References: <417755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nero-umu: init at 1.1.1
+Date: Thu, 19 Jun 2025 01:49:06 +0000
+Message-ID: <417756.r2941214418@nixpkgs.nixlore.dev>
+In-Reply-To: <417756@nixpkgs.nixlore.dev>
+References: <417756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417755#issuecomment-2986133534
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417756#pullrequestreview-2941214418
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-BTW, thanks for the work on the original commit and the backport. Long overdue!
+Approved.
+
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>

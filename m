@@ -1,15 +1,27 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_Biome_1.9.4_=E2=86=92_2.0.0?=
-Date: Wed, 18 Jun 2025 10:30:20 +0000
-Message-ID: <392777.closed.1750242620@nixpkgs.nixlore.dev>
-In-Reply-To: <392777@nixpkgs.nixlore.dev>
-References: <392777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] postgresqlPackages.vectorchord: init at 0.4.2
+Date: Thu, 19 Jun 2025 18:38:29 +0000
+Message-ID: <392710.rc2157506244@nixpkgs.nixlore.dev>
+In-Reply-To: <392710.patch.ab82f5a51158@nixpkgs.nixlore.dev>
+References: <392710@nixpkgs.nixlore.dev> <392710.patch.ab82f5a51158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/392777
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392710#discussion_r2157506244
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/servers/sql/postgresql/ext/vectorchord/package.nix b/pkgs/servers/sql/postgresql/ext/vectorchord/package.nix
+> @@ -0,0 +1,144 @@
+> [...]
+> +let
+> +  buildPgrxExtension' = buildPgrxExtension.override {
+> +    # Upstream only works with a fixed version of cargo-pgrx for each release,
+> +    # so we're pinning it here to avoid future incompatibility.
+> +    cargo-pgrx = cargo-pgrx_0_14_1;
+> +  };
+> +
+> +  # Follow upstream and use rust-jemalloc-sys on linux aarch64 and x86_64
+
+This was a problem recently: https://github.com/NixOS/nixpkgs/pull/414234

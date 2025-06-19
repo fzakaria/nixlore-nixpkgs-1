@@ -1,15 +1,17 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] osu-lazer-bin: 2025.607.0 -> 2025.616.0-tachyon
-Date: Thu, 19 Jun 2025 20:42:51 +0000
-Message-ID: <418260.c2989115601@nixpkgs.nixlore.dev>
-In-Reply-To: <418260@nixpkgs.nixlore.dev>
-References: <418260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chawan: 0-unstable-2025-06-14 -> 0.2.0
+Date: Thu, 19 Jun 2025 20:45:30 +0000
+Message-ID: <418221.c2989118729@nixpkgs.nixlore.dev>
+In-Reply-To: <418221@nixpkgs.nixlore.dev>
+References: <418221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418260#issuecomment-2989115601
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418221#issuecomment-2989118729
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do we want to keep track with these pre-releases?
+> Is `unstableGitUpdater` still relevant, though?
+
+thanks, I missed that

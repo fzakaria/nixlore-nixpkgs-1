@@ -1,50 +1,57 @@
-From: "tetov" <tetov@users.noreply.github.com>
+From: "Anton Tetov" <anton@tetov.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/karakeep: expose meilisearch dumpless upgrades
-Date: Thu, 19 Jun 2025 12:34:30 +0000
-Message-ID: <418146@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/karakeep: expose meilisearch dumpless upgrades
+Date: Thu, 19 Jun 2025 12:34:31 +0000
+Message-ID: <418146.patch.d84209398565@nixpkgs.nixlore.dev>
+In-Reply-To: <418146@nixpkgs.nixlore.dev>
+References: <418146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418146
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418146/commits/d84209398565d771b6e1e7bf52ecf0550e78d5be
 X-GitHub-Login: tetov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sets `services.meilisearch.settings.experimental_dumpless_upgrades` to default true through the `services.karakeep.meilisearch` options module in order to make upgrading karakeep (-> 0.25.0 but further as well?) easier.
-
-~Depends on #412414 because I rewrote quite a bit of the module in there..~
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ nixos/modules/services/web-apps/karakeep.nix | 21 ++++++++++++++++++--
+ 1 file changed, 19 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/418146
-base-commit: f6a7685be201a7cce82f267e7f44d631d46441ac
+diff --git a/nixos/modules/services/web-apps/karakeep.nix b/nixos/modules/services/web-apps/karakeep.nix
+index df431d89c3a9..2f288f02a534 100644
+--- a/nixos/modules/services/web-apps/karakeep.nix
++++ b/nixos/modules/services/web-apps/karakeep.nix
+@@ -90,6 +90,22 @@ in
+             required for text search.
+           '';
+         };
++
++        # TODO: remove when this is either handled by karakeep or becomes default
++        #       in services.meilisearch.
++        experimental_dumpless_upgrade = lib.mkOption {
++          default = true;
++          description = ''
++            Whether to enable (experimental) dumpless upgrade of the search index.
++            Allows upgrading Meilisearch without manually dumping and importing
++            the database.
++            {option}`services.meilisearch.settings.experimental_dumpless_upgrade`
++            overrides this option if set explicitly.
++
++            More information at https://www.meilisearch.com/docs/learn/update_and_migration/updating#dumpless-upgrade
++          '';
++          type = lib.types.bool;
++        };
+       };
+     };
+   };
+@@ -103,8 +119,9 @@ in
+       group = "karakeep";
+     };
+ 
+-    services.meilisearch = lib.mkIf cfg.meilisearch.enable {
+-      enable = true;
++    services.meilisearch = {
++      enable = cfg.meilisearch.enable;
++      settings.experimental_dumpless_upgrade = lib.mkDefault cfg.meilisearch.experimental_dumpless_upgrade;
+     };
+ 
+     systemd.services.karakeep-init = {

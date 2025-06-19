@@ -1,50 +1,86 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: =?utf-8?q?Federico_Dami=C3=A1n_Schonborn?= <federicoschonborn@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kdePackages.dynamic-workspaces: init at 3.2
-Date: Thu, 19 Jun 2025 01:57:16 +0000
-Message-ID: <418025@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kdePackages.dynamic-workspaces: init at 3.2
+Date: Thu, 19 Jun 2025 01:57:17 +0000
+Message-ID: <418025.patch.54c77e4dab34@nixpkgs.nixlore.dev>
+In-Reply-To: <418025@nixpkgs.nixlore.dev>
+References: <418025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418025
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418025/commits/54c77e4dab347b53e51ec41530da8f443ad5dfa4
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-3.2 is the version currently available on the KDE Store ([link](https://store.kde.org/p/1312691?__cf_chl_tk=Sze9sj8CgnKYoU2Nw5EICYIMiCaB4RFq.tXGMu2qTWE-1750295635-1.0.1.1-FZPZiHZ4_8Qm9.1c6BG6xm6WZqwZKbCIaJnF0.jkie4)), but it hasn't been tagged.
-
-This is part of #418021, I don't use Plasma 5 so I have no way to test if it works there (the source is also missing the `metadata.desktop` file that is copied during install, yet it still claims to be compatible with Plasma 5...).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+Signed-off-by: Federico Damián Schonborn <federicoschonborn@disroot.org>
 ---
+ pkgs/kde/default.nix                          |  1 +
+ .../dynamic-workspaces/default.nix            | 47 +++++++++++++++++++
+ 2 files changed, 48 insertions(+)
+ create mode 100644 pkgs/kde/third-party/dynamic-workspaces/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/418025
-base-commit: e96499aa87b92d419f82d6238ff05ee91ae14805
+diff --git a/pkgs/kde/default.nix b/pkgs/kde/default.nix
+index fd8953071bc2..d10821d91da3 100644
+--- a/pkgs/kde/default.nix
++++ b/pkgs/kde/default.nix
+@@ -90,6 +90,7 @@ let
+         pulseaudio-qt = self.callPackage ./misc/pulseaudio-qt { };
+ 
+         applet-window-buttons6 = self.callPackage ./third-party/applet-window-buttons6 { };
++        dynamic-workspaces = self.callPackage ./third-party/dynamic-workspaces { };
+         karousel = self.callPackage ./third-party/karousel { };
+         koi = self.callPackage ./third-party/koi { };
+         krohnkite = self.callPackage ./third-party/krohnkite { };
+diff --git a/pkgs/kde/third-party/dynamic-workspaces/default.nix b/pkgs/kde/third-party/dynamic-workspaces/default.nix
+new file mode 100644
+index 000000000000..39837e11d96c
+--- /dev/null
++++ b/pkgs/kde/third-party/dynamic-workspaces/default.nix
+@@ -0,0 +1,47 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  kpackage,
++  kwin,
++}:
++
++stdenv.mkDerivation {
++  pname = "dynamic-workspaces";
++  version = "3.2";
++
++  src = fetchFromGitHub {
++    owner = "d86leader";
++    repo = "dynamic_workspaces";
++    # 3.2 was released on KDE Store but not tagged.
++    rev = "a06e723804398d672be74eba0cd4ccee062e1410";
++    hash = "sha256-fOxWVj6bB5nBiPXvVvjwc3MVjKWaOniqPe7UnsPsusE=";
++  };
++
++  nativeBuildInputs = [
++    kpackage
++  ];
++
++  buildInputs = [
++    kwin
++  ];
++
++  dontBuild = true;
++  dontWrapQtApps = true;
++
++  installPhase = ''
++    runHook preInstall
++
++    kpackagetool6 --type KWin/Script --install $src --packageroot $out/share/kwin/scripts
++
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "KWin script that automatically adds/removes virtual desktops";
++    homepage = "https://github.com/maurges/dynamic_workspaces";
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [ federicoschonborn ];
++    platforms = lib.platforms.all;
++  };
++}

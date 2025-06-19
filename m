@@ -1,15 +1,15 @@
-From: "ofalvai" <ofalvai@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] deno: 2.3.5 -> 2.3.6, fix tests
-Date: Thu, 19 Jun 2025 05:43:55 +0000
-Message-ID: <416177.c2986683769@nixpkgs.nixlore.dev>
-In-Reply-To: <416177@nixpkgs.nixlore.dev>
-References: <416177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] teams/ci: init
+Date: Thu, 19 Jun 2025 05:45:56 +0000
+Message-ID: <416459.c2986687886@nixpkgs.nixlore.dev>
+In-Reply-To: <416459@nixpkgs.nixlore.dev>
+References: <416459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416177#issuecomment-2986683769
-X-GitHub-Login: ofalvai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416459#issuecomment-2986687886
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done. I ran a nixpkgs-review with the 2 Darwin platforms and noticed that x86_64-darwin also crashes at linking (with a similar error). So I'm disabling LTO on x86_64-darwin and run a nixpkgs-review soon
+Okay. My worry above was mainly about who is able to bypass, not the team as such (and not blocking this PR). Since the GitHub ci is just the forefront to hydra, I don't think we need to be overly stingy with this privilege. I also think we shouldn't necessarily bottleneck other groups with unrelated tasks.

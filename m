@@ -1,84 +1,93 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "Zentheon" <Zentheon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] quicksynergy: drop
-Date: Thu, 19 Jun 2025 00:08:32 +0000
-Message-ID: <418001.patch.67c9f3c86409@nixpkgs.nixlore.dev>
-In-Reply-To: <418001@nixpkgs.nixlore.dev>
-References: <418001@nixpkgs.nixlore.dev>
+Subject: UKMM: failed to create directory (permission denied)
+Date: Thu, 19 Jun 2025 00:09:15 +0000
+Message-ID: <418002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418001/commits/67c9f3c86409d44070fecc7b5ffa4fcd10f591e4
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/418002
+X-GitHub-Login: Zentheon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does not build with gcc 14, upstream no longer available.
----
- pkgs/by-name/qu/quicksynergy/package.nix | 45 ------------------------
- pkgs/top-level/aliases.nix               |  1 +
- 2 files changed, 1 insertion(+), 45 deletions(-)
- delete mode 100644 pkgs/by-name/qu/quicksynergy/package.nix
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/qu/quicksynergy/package.nix b/pkgs/by-name/qu/quicksynergy/package.nix
-deleted file mode 100644
-index bb69683e6858..000000000000
---- a/pkgs/by-name/qu/quicksynergy/package.nix
-+++ /dev/null
-@@ -1,45 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchurl,
--  pkg-config,
--  gtk2,
--  synergy,
--}:
--
--stdenv.mkDerivation rec {
--  pname = "quicksynergy";
--  version = "0.9.0";
--  src = fetchurl {
--    url = "mirror://sourceforge/project/quicksynergy/Linux/${version}/quicksynergy-${version}.tar.gz";
--    sha256 = "1pi8503bg8q1psw50y6d780i33nnvfjqiy9vnr3v52pdcfip8pix";
--  };
--
--  nativeBuildInputs = [ pkg-config ];
--  buildInputs = [
--    gtk2
--    synergy
--  ];
--  preBuild = "
--    sed -i 's@/usr/bin@${synergy.out}/bin@' src/synergy_config.c
--  ";
--  meta = {
--    description = "GUI application to share mouse and keyboard between computers";
--    longDescription = "
--      QuickSynergy is a graphical interface (GUI) for easily configuring
--      Synergy2, an application that allows the user to share his mouse and
--      keyboard between two or more computers.
--
--      Without the need for any external hardware, Synergy2 uses the TCP-IP
--      protocol to share the resources, even between machines with different
--      operating systems, such as Mac OS, Linux and Windows.
--
--      Remember to open port 24800 (used by synergys program) if you want to
--      host mouse and keyboard.";
--    homepage = "https://sourceforge.net/projects/quicksynergy/";
--    license = lib.licenses.gpl2;
--    maintainers = [ lib.maintainers.spinus ];
--    platforms = lib.platforms.linux;
--    mainProgram = "quicksynergy";
--  };
--}
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 12ac5db7703e..92a3d29ac019 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -1680,6 +1680,7 @@ mapAliases {
-   quicklispPackagesGCL = throw "Lisp packages have been redesigned. See 'lisp-modules' in the nixpkgs manual."; # Added 2024-05-07
-   quicklispPackagesSBCL = throw "Lisp packages have been redesigned. See 'lisp-modules' in the nixpkgs manual."; # Added 2024-05-07
-   quickserve = throw "'quickserve' has been removed because its upstream is unavailable"; # Added 2025-05-10
-+  quicksynergy = throw "'quicksynergy' has been removed due to lack of maintenance upstream. Consider using 'deskflow' instead."; # Added 2025-06-18
-   qv2ray = throw "'qv2ray' has been removed as it was unmaintained"; # Added 2025-06-03
-   qxw = throw "'qxw' has been removed due to lack of maintenance upstream. Consider using 'crosswords' instead"; # Added 2024-10-19
- 
+- Stable (25.05)
+
+### Describe the bug
+
+When attempting to launch UKMM it returns the error "failed to create directory `/home/zetheon/.local/share/ukmm/wiiu/profiles/Default`"
+
+### Steps to reproduce
+
+1. Install UKMM on NixOS
+2. Attempt to launch (`ukmm` in terminal)
+3. "failed to create directory" error
+
+### Expected behaviour
+
+UKMM is able to write to ~/.local/share
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+> ukmm
+
+thread 'main' panicked at src/gui.rs:274:45:
+called `Result::unwrap()` on an `Err` value: Failed to initialize mod manager at `crates/uk-manager/src/core.rs@21:44`
+
+Caused by:
+    0: failed to create directory `/home/zetheon/.local/share/ukmm/wiiu/profiles/Default`
+    1: Permission denied (os error 13)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+An unrecoverable error occured. Error details: called `Result::unwrap()` on an `Err` value: Failed to initialize mod manager at `crates/uk-manager/src/core.rs@21:44`
+
+Caused by:
+    0: failed to create directory `/home/zetheon/.local/share/ukmm/wiiu/profiles/Default`
+    1: Permission denied (os error 13)
+```
+
+### Additional context
+
+Same result happens when running the generic Linux binary from https://github.com/NiceneNerd/ukmm using `steam-run ukmm`
+
+The program launches fine when running as root, which is obviously sub-optimal
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.15.2, NixOS, 25.05 (Warbler), 25.05.20250615.6c64dab`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.3`
+ - channels(root): `"nixos-25.05"`
+ - nixpkgs: `/nix/store/2dxcfxs68pbrvhr2ygh1clwnwg692k1f-source`
+
+### Notify maintainers
+
+@kira-bruneau 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/418002

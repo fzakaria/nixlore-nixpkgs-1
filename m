@@ -1,13 +1,13 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] workflows/pr: preparation for required status checks
-Date: Thu, 19 Jun 2025 18:25:12 +0000
-Message-ID: <417957.rc2157493848@nixpkgs.nixlore.dev>
+Date: Thu, 19 Jun 2025 18:38:15 +0000
+Message-ID: <417957.rc2157506009@nixpkgs.nixlore.dev>
 In-Reply-To: <417957.rc2156719053@nixpkgs.nixlore.dev>
 References: <417957@nixpkgs.nixlore.dev> <417957.rc2156719053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417957#discussion_r2157493848
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417957#discussion_r2157506009
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,12 @@ Content-Transfer-Encoding: 8bit
 > +    # WARNING: Do NOT change the name of this job, otherwise branch protection rules
 > +    # will not catch it anymore. This will prevent all Pull Requests from merging.
 
-> then a ruleset for "require PR / ok" would be satisfied?
+When I've used the UI in the past, I've noticed a difference in behaviour based on whether matching checks have run in the past.
 
-To be precise, the ruleset would be for "ok" only. Because once you add "PR / ok" it will not match anything, not even "PR / ok".
+E.g. when we setup nixvim's rulesets, I tried adding `buildbot-build` on a test repo, which showed as a "pattern match", but when doing it on the actual nixvim repo it showed as a tick box with the actual status checks logo (etc).
 
-Edit: Well it would match `PR / "PR / ok"` (without the quotes, just indicating where workflow name and job name are)
+A similar example with my personal config, I added a ruleset requiring my `Check / Success` job. Before the job existed in the workflow file, it showed up as typing a pattern. But once I added the job it was a proper tick box, that showed the workflow and job name.
+
+This UX leads me to suspect it is actually the workflow filename and job id that are tracked in the ruleset, but I'm unsure. It could also just be a fancy UI that misrepresents the data?
+
+Is your understanding based on docs? Experience testing? Prior real world usage?

@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glibmm: 2.66.7 -> 2.66.8
-Date: Wed, 18 Jun 2025 21:05:37 +0000
-Message-ID: <393898.closed.1750280737@nixpkgs.nixlore.dev>
-In-Reply-To: <393898@nixpkgs.nixlore.dev>
-References: <393898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] xcp: clean up & enable tests
+Date: Thu, 19 Jun 2025 12:27:13 +0000
+Message-ID: <393743.c2987922531@nixpkgs.nixlore.dev>
+In-Reply-To: <393743@nixpkgs.nixlore.dev>
+References: <393743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393898
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393743#issuecomment-2987922531
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This broke macOS: https://github.com/NixOS/nixpkgs/pull/418144

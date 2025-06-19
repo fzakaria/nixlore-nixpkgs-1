@@ -1,27 +1,19 @@
 From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] lib.modules: init types checkAndMerge to allow adding 'valueMeta'
-Date: Thu, 19 Jun 2025 13:37:57 +0000
-Message-ID: <391544.rc2157046235@nixpkgs.nixlore.dev>
-In-Reply-To: <391544.rc2133792163@nixpkgs.nixlore.dev>
-References: <391544@nixpkgs.nixlore.dev> <391544.rc2133792163@nixpkgs.nixlore.dev>
+Date: Thu, 19 Jun 2025 13:39:19 +0000
+Message-ID: <391544.r2943061729@nixpkgs.nixlore.dev>
+In-Reply-To: <391544@nixpkgs.nixlore.dev>
+References: <391544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391544#discussion_r2157046235
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391544#pullrequestreview-2943061729
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/modules.nix b/lib/modules.nix
-> @@ -1143,6 +1151,32 @@ let
-> [...]
-> +              defs = defsFinal;
-> +            }
-> +          else
-> +            {
-> +              headError = null;
-> +              value = mergedValue;
-> +              valueMeta = { };
-> +            }
+Approved.
 
-Motivation unclear, `options` already has the merged type :thinking:
+I don't see anything blocking, let's give @roberth and @MattSturgeon some more time to review, but from my side this can be merged!
+
+Reviewed-by: infinisil <infinisil@users.noreply.github.com>

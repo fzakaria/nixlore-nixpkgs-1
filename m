@@ -1,56 +1,43 @@
-From: "Zhaofeng Li" <hello@zhaofeng.li>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] libarchive: Add patch to fix macOS metadata handling when reading certain tarballs
-Date: Fri, 20 Jun 2025 07:41:39 +0000
-Message-ID: <418358.patch.826dd3a70b83@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] rav1e: 0.7.1 -> 0.8.0
+Date: Fri, 20 Jun 2025 07:41:40 +0000
+Message-ID: <418358.patch.e7e7d662f194@nixpkgs.nixlore.dev>
 In-Reply-To: <418358@nixpkgs.nixlore.dev>
 References: <418358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418358/commits/826dd3a70b833bcc81540c8a0761110537a4dc8a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418358/commits/e7e7d662f1949b83a61e0ed365fe629ac31e7810
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was merged in <https://github.com/libarchive/libarchive/pull/2636>
-and fixes the root cause of the test_copy failure.
-
-(cherry picked from commit 8fa0b532afdaa4146287b968d2de39ae20f87e5d)
+Changes: https://github.com/xiph/rav1e/releases/tag/v0.8.0
+(cherry picked from commit eb1e3c49b8d7ec05798034b240dc986b2211a56e)
 ---
- pkgs/by-name/li/libarchive/package.nix | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+ pkgs/by-name/ra/rav1e/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/li/libarchive/package.nix b/pkgs/by-name/li/libarchive/package.nix
-index 430f8c192ad1..d8e1d405f985 100644
---- a/pkgs/by-name/li/libarchive/package.nix
-+++ b/pkgs/by-name/li/libarchive/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
-+  fetchpatch,
-   acl,
-   attr,
-   autoreconfHook,
-@@ -41,6 +42,21 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-nL2p2h+U25fhQQjbj16yhxhU8xEEuhNynIx7SNzl6Mo=";
+diff --git a/pkgs/by-name/ra/rav1e/package.nix b/pkgs/by-name/ra/rav1e/package.nix
+index 5abb1bd0b88b..3b0b7c9fc061 100644
+--- a/pkgs/by-name/ra/rav1e/package.nix
++++ b/pkgs/by-name/ra/rav1e/package.nix
+@@ -13,15 +13,15 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "rav1e";
+-  version = "0.7.1";
++  version = "0.8.0";
+ 
+   src = fetchCrate {
+     inherit pname version;
+-    hash = "sha256-Db7qb7HBAy6lniIiN07iEzURmbfNtuhmgJRv7OUagUM=";
++    hash = "sha256-hVeBrfZxqkxzUeuut0XgU4qph1z4gPzV/9mS7X9byto=";
    };
  
-+  patches = [
-+    # Remove in next release
-+    #
-+    # Fixes macOS metadata file handling when reading certain tarballs
-+    # (e.g, bsdtar-produced tar containing a file with xattrs whose name is exactly 99 bytes long)
-+    # <https://github.com/libarchive/libarchive/pull/2636>
-+    #
-+    # This also fixes test_copy in the test suite.
-+    (fetchpatch {
-+      name = "reset-header-state-after-mac-metadata.patch";
-+      url = "https://github.com/libarchive/libarchive/commit/5bb36db5e19aecabccec8f351ec22f8c3a8695f0.patch";
-+      hash = "sha256-eNGSunYZ5b0TrkBUtOO7MYGXc+SEn1Sxm8MYyI+4JsQ=";
-+    })
-+  ];
-+
-   outputs = [
-     "out"
-     "lib"
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-sJO40DN/Zfchg9J/7wTmO/RS88Zb6fIJ7nX4VNGe/eA=";
++  cargoHash = "sha256-EDXzpHrdaHd3FQEuVnkQzqsYAjShsGc4XLhDAfmVXK8=";
+ 
+   nativeBuildInputs = [
+     cargo-c

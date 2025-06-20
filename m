@@ -1,29 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "sascha8a" <sascha8a@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] workflows/pr: preparation for required status checks
-Date: Fri, 20 Jun 2025 07:06:52 +0000
-Message-ID: <417957.rc2158211216@nixpkgs.nixlore.dev>
-In-Reply-To: <417957.rc2156719053@nixpkgs.nixlore.dev>
-References: <417957@nixpkgs.nixlore.dev> <417957.rc2156719053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] foxglove-cli: init at 1.0.23
+Date: Fri, 20 Jun 2025 07:35:07 +0000
+Message-ID: <417959.rc2158253574@nixpkgs.nixlore.dev>
+In-Reply-To: <417959.rc2156670071@nixpkgs.nixlore.dev>
+References: <417959@nixpkgs.nixlore.dev> <417959.rc2156670071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417957#discussion_r2158211216
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417959#discussion_r2158253574
+X-GitHub-Login: sascha8a
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/pr.yml b/.github/workflows/pr.yml
-> @@ -27,21 +48,68 @@ jobs:
+> diff --git a/pkgs/by-name/fo/foxglove-cli/package.nix b/pkgs/by-name/fo/foxglove-cli/package.nix
+> @@ -0,0 +1,56 @@
 > [...]
-> +    # If you need to add or remove jobs from the list of required status checks, modify this list.
-> +    needs:
-> +      - check
-> +      - lint
-> +      - eval
-> +      - build
-> +    # WARNING: Do NOT change the name of this job, otherwise branch protection rules
-> +    # will not catch it anymore. This will prevent all Pull Requests from merging.
+> +
+> +  nativeBuildInputs = [
+> +    installShellFiles
+> +  ];
+> +
+> +  modRoot = "foxglove";
+> +
+> +  doCheck = false;
 
-> I'm still unsure if the `integration_id` is actually used when filtering status checks to see if the rule is satisfied.
-
-I think it will be used to check the status checks as well.
+Thank you for looking into this: I've adapted the suggested changes and pushed them.

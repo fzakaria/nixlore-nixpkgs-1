@@ -1,15 +1,27 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "GiggleSquid" <GiggleSquid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] vintagestory: 1.20.11 -> 1.20.12, improve perf, add dtomvan as maintainer
-Date: Fri, 20 Jun 2025 14:03:09 +0000
-Message-ID: <414847.c2991759824@nixpkgs.nixlore.dev>
+Date: Fri, 20 Jun 2025 14:24:22 +0000
+Message-ID: <414847.c2991826595@nixpkgs.nixlore.dev>
 In-Reply-To: <414847@nixpkgs.nixlore.dev>
 References: <414847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414847#issuecomment-2991759824
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414847#issuecomment-2991826595
+X-GitHub-Login: GiggleSquid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well most of them are best practices/niceties. I can remove them if you want. The most important parts are just the update and the `mesa_glthread=true`, because it really helps with squeezing the most FPS out of OpenTK, which I could really use on my system with a 10 year-old GPU. The game is meant to run well on older hardware, and this is a recommended setting from the wiki in order to do that on Linux.
+For now I'd be happy to approve with:
+- The version update
+- remove redundant string append
+- remove with lib
+- All the `meta` changes
+- `mesa_glthread=true`
+- add dtomvan as maintainer
+
+And tbf, once you're a maintainer you could just approve your own PRs anyway.
+
+And just as a personal preference because I fall out of date with best practice and am still learning; I'd like to see justifications and references for refactors. If I can see why a change is made, I can learn from it etc.
+
+Edit: PS. I'd also love to see the server module go through as well, really good job!

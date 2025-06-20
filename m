@@ -1,17 +1,17 @@
-From: "rc-zb" <rc-zb@users.noreply.github.com>
+From: "vaisriv" <vaisriv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] rime-wanxiang: add data updater
-Date: Fri, 20 Jun 2025 04:34:49 +0000
-Message-ID: <418310.rc2158021941@nixpkgs.nixlore.dev>
-In-Reply-To: <418310@nixpkgs.nixlore.dev>
-References: <418310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.timple: init at 0.1.8
+Date: Fri, 20 Jun 2025 04:37:06 +0000
+Message-ID: <418308.c2989770551@nixpkgs.nixlore.dev>
+In-Reply-To: <418308@nixpkgs.nixlore.dev>
+References: <418308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418310#discussion_r2158021941
-X-GitHub-Login: rc-zb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418308#issuecomment-2989770551
+X-GitHub-Login: vaisriv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ri/rime-wanxiang/dict-updater.nix b/pkgs/by-name/ri/rime-wanxiang/dict-updater.nix
-
-A parameter can be setup to disable the build of the updater, in case that the user refuses the introduction of extra executables.
+- [x] code review changes implemented
+- [x] code formatted with `nix fmt`
+- [x] commits squashed

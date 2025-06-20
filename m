@@ -1,45 +1,66 @@
-From: "Stefano Mazzucco" <stefano@curso.re>
+From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] qrencode: remove SDL2 to fix infinite recursion in tests
-Date: Fri, 20 Jun 2025 07:41:00 +0000
-Message-ID: <418358.patch.208a43164924@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] rustc: pass the linker for the target platform first
+Date: Fri, 20 Jun 2025 07:41:01 +0000
+Message-ID: <418358.patch.ce9b63718ae7@nixpkgs.nixlore.dev>
 In-Reply-To: <418358@nixpkgs.nixlore.dev>
 References: <418358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418358/commits/208a43164924b3136dc67cea1da6e29dbc120b1a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418358/commits/ce9b63718ae7a2a6ea782b46eb0a07ecd100441e
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nix fails with an infinite recursion error When running the qrencode tests with
-SDL2 in nativeCheckInputs.
+Fix `pkgsStatic.buildPackages.rustc` on Darwin.
 
-Removing the dependency fixes the error and the tests still run successfully.
-
-(cherry picked from commit b8246ba626f8c122e615b239985fc340d2eed27c)
+Closes: #405969
+(cherry picked from commit 1cb94639f5594f2f6691e9b077865026e6d4f718)
 ---
- pkgs/by-name/qr/qrencode/package.nix | 3 ---
- 1 file changed, 3 deletions(-)
+ pkgs/development/compilers/rust/rustc.nix | 31 ++++++++++++++++++++++-
+ 1 file changed, 30 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/qr/qrencode/package.nix b/pkgs/by-name/qr/qrencode/package.nix
-index 1194cc014ba7..fca976b41d14 100644
---- a/pkgs/by-name/qr/qrencode/package.nix
-+++ b/pkgs/by-name/qr/qrencode/package.nix
-@@ -3,7 +3,6 @@
-   stdenv,
-   fetchFromGitHub,
-   pkg-config,
--  SDL2,
-   libpng,
-   libiconv,
-   autoreconfHook,
-@@ -37,8 +36,6 @@ stdenv.mkDerivation (finalAttrs: rec {
-     libpng
-   ];
+diff --git a/pkgs/development/compilers/rust/rustc.nix b/pkgs/development/compilers/rust/rustc.nix
+index 0e69639b0514..c9312ea8c63c 100644
+--- a/pkgs/development/compilers/rust/rustc.nix
++++ b/pkgs/development/compilers/rust/rustc.nix
+@@ -186,9 +186,38 @@ stdenv.mkDerivation (finalAttrs: {
+       "${setHost}.cc=${ccForHost}"
+       "${setTarget}.cc=${ccForTarget}"
  
--  nativeCheckInputs = [ SDL2 ];
--
-   doCheck = false;
++      # The Rust compiler build identifies platforms by Rust target
++      # name, and later arguments override previous arguments. This
++      # means that when platforms differ in configuration but overlap
++      # in Rust target name (for instance, `pkgsStatic`), only one
++      # setting will be applied for any given option.
++      #
++      # This is usually mostly harmless, especially as `fastCross`
++      # means that we usually only compile `std` in such cases.
++      # However, the build does still need to link helper tools for the
++      # build platform in that case. This was breaking the Darwin
++      # `pkgsStatic` build, as it was attempting to link build tools
++      # with the target platform’s static linker, and failing to locate
++      # an appropriate static library for `-liconv`.
++      #
++      # Since the static build does not link anything for the target
++      # platform anyway, we put the target linker first so that the
++      # build platform linker overrides it when the Rust target names
++      # overlap, allowing the helper tools to build successfully.
++      #
++      # Note that Rust does not remember these settings in the built
++      # compiler, so this does not compromise any functionality of the
++      # resulting compiler.
++      #
++      # The longer‐term fix would be to get Rust to use a more nuanced
++      # understanding of platforms, such as by explicitly constructing
++      # and passing Rust JSON target definitions that let us
++      # distinguish the platforms in cases like these. That would also
++      # let us supplant various hacks around the wrappers and hooks
++      # that we currently need.
++      "${setTarget}.linker=${ccForTarget}"
+       "${setBuild}.linker=${ccForBuild}"
+       "${setHost}.linker=${ccForHost}"
+-      "${setTarget}.linker=${ccForTarget}"
  
-   checkPhase = ''
+       "${setBuild}.cxx=${cxxForBuild}"
+       "${setHost}.cxx=${cxxForHost}"

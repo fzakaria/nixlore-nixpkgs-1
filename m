@@ -1,15 +1,17 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lib/types: init types.setWith
-Date: Thu, 19 Jun 2025 13:00:48 +0000
-Message-ID: <413162.r2942939783@nixpkgs.nixlore.dev>
-In-Reply-To: <413162@nixpkgs.nixlore.dev>
-References: <413162@nixpkgs.nixlore.dev>
+Subject: Re: x2goserver: Build failure due to broken symlinks
+Date: Fri, 20 Jun 2025 02:32:22 +0000
+Message-ID: <413544.c2989629441@nixpkgs.nixlore.dev>
+In-Reply-To: <413544@nixpkgs.nixlore.dev>
+References: <413544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413162#pullrequestreview-2942939783
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/413544#issuecomment-2989629441
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reviewed together with @hsjobeki in a call, generally looking good, just some minor points!
+I didn't find the reason why the build does that, but here is a PR for a hacky workaround: #418311
+
+@N-Parsons Could you test it?

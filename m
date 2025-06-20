@@ -1,56 +1,136 @@
-From: "ArchercatNEO" <ArchercatNEO@users.noreply.github.com>
+From: "ArchercatNEO" <tururu.pompella@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] {python313Packages.pyliblo,raysession}: drop
-Date: Fri, 20 Jun 2025 18:57:14 +0000
-Message-ID: <418499@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] raysession: drop
+Date: Fri, 20 Jun 2025 18:57:15 +0000
+Message-ID: <418499.patch.c3d9bfff05d6@nixpkgs.nixlore.dev>
+In-Reply-To: <418499@nixpkgs.nixlore.dev>
+References: <418499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418499
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418499/commits/c3d9bfff05d697399ae714dce629f177ddc75373
 X-GitHub-Login: ArchercatNEO
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #389149
-Maybe fixes #320429, #323195 (dropping raysession)
+Maybe fixes #320429, #323195
 
-Drops pyliblo which hasn't had activity in 10 years and fails to build under python 3.13
-Raysession has been removed because of its required dependency on pyliblo.
-Carla only has an optional dependency of pyliblo which has been disabled.
-Please comment if you know this significantly impacts carla's functionality.
+Raysession has a required dependency on the unmaintained pyliblo.
+Pyliblo is being dropped which requires that raysession be dropped too.
 
-An alternative is to package a fork at https://github.com/gesellkammer/pyliblo3. This fork seems reputable enough as it backed by Debian, Ubuntu and is mentioned as an alternative in both of the mentioned apps.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+If there is still demand for raysession an alternative is to package
+https://github.com/gesellkammer/pyliblo3 which raysession itself
+endorses and pinning it to python 3.12.
+Pinning is necessary because the current latest release (14.4) depends
+on `cgitb` which was removed in python 3.13.
+Upstream is aware of the issue and has fixed in master but no release
+contains the fix as of now.
 ---
+ .../applications/audio/raysession/default.nix | 72 -------------------
+ pkgs/top-level/all-packages.nix               |  2 -
+ pkgs/top-level/python-aliases.nix             |  1 +
+ 3 files changed, 1 insertion(+), 74 deletions(-)
+ delete mode 100644 pkgs/applications/audio/raysession/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/418499
-base-commit: 86c02c145a0b6ae0fab47564e0a003a967203f46
+diff --git a/pkgs/applications/audio/raysession/default.nix b/pkgs/applications/audio/raysession/default.nix
+deleted file mode 100644
+index 38c6b78d72d7..000000000000
+--- a/pkgs/applications/audio/raysession/default.nix
++++ /dev/null
+@@ -1,72 +0,0 @@
+-{
+-  lib,
+-  fetchurl,
+-  buildPythonApplication,
+-  libjack2,
+-  pyliblo,
+-  pyqt5,
+-  which,
+-  bash,
+-  qt5,
+-}:
+-
+-buildPythonApplication rec {
+-  pname = "raysession";
+-  version = "0.14.4";
+-
+-  src = fetchurl {
+-    url = "https://github.com/Houston4444/RaySession/releases/download/v${version}/RaySession-${version}-source.tar.gz";
+-    sha256 = "sha256-cr9kqZdqY6Wq+RkzwYxNrb/PLFREKUgWeVNILVUkc7A=";
+-  };
+-
+-  postPatch = ''
+-    # Fix installation path of xdg schemas.
+-    substituteInPlace Makefile --replace '$(DESTDIR)/' '$(DESTDIR)$(PREFIX)/'
+-    # Do not wrap an importable module with a shell script.
+-    chmod -x src/daemon/desktops_memory.py
+-    chmod -x src/clients/jackpatch/main_loop.py
+-  '';
+-
+-  format = "other";
+-
+-  nativeBuildInputs = [
+-    pyqt5 # pyuic5 and pyrcc5 to build resources.
+-    qt5.qttools # lrelease to build translations.
+-    which # which to find lrelease.
+-    qt5.wrapQtAppsHook
+-  ];
+-  buildInputs = [
+-    libjack2
+-    bash
+-  ];
+-  propagatedBuildInputs = [
+-    pyliblo
+-    pyqt5
+-  ];
+-
+-  dontWrapQtApps = true; # The program is a python script.
+-
+-  installFlags = [ "PREFIX=$(out)" ];
+-
+-  makeWrapperArgs = [
+-    "--suffix"
+-    "LD_LIBRARY_PATH"
+-    ":"
+-    (lib.makeLibraryPath [ libjack2 ])
+-  ];
+-
+-  postFixup = ''
+-    wrapPythonProgramsIn "$out/share/raysession/src" "$out $pythonPath"
+-    for file in $out/bin/*; do
+-      wrapQtApp "$file"
+-    done
+-  '';
+-
+-  meta = with lib; {
+-    homepage = "https://github.com/Houston4444/RaySession";
+-    description = "Session manager for Linux musical programs";
+-    license = licenses.gpl2;
+-    maintainers = with maintainers; [ orivej ];
+-    platforms = platforms.linux;
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9130c143f7c6..194d5e627046 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4233,8 +4233,6 @@ with pkgs;
+ 
+   pywal = with python3Packages; toPythonApplication pywal;
+ 
+-  raysession = python3Packages.callPackage ../applications/audio/raysession { };
+-
+   remarshal = with python3Packages; toPythonApplication remarshal;
+ 
+   riseup-vpn = qt6Packages.callPackage ../tools/networking/bitmask-vpn {
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index 0083ce7d6dcc..a9f37b53a083 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -676,6 +676,7 @@ mapAliases ({
+   radio_beam = radio-beam; # added 2023-11-04
+   ratelimiter = throw "ratelimiter has been removed, since it is unmaintained and broken"; # added 2023-10-21
+   rauth = throw "rauth has beed removed, since it is unmaintained upstream"; # added 2024-07-27
++  raysession = throw "raysession has beed removed, since it has an unmaintained dependency"; # added 2025-06-21
+   rdflib-jsonld = throw "rdflib-jsonld is not compatible with rdflib 6"; # added 2021-11-05
+   readme_renderer = readme-renderer; # added 2024-01-07
+   recaptcha_client = throw "recaptcha_client has been removed since it is no longer maintained"; # added 2023-10-20

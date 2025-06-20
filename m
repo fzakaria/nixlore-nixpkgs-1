@@ -1,38 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "transcaffeine" <transcaffeine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.postgresql: 5.1.3 -> 5.2.0
-Date: Fri, 20 Jun 2025 07:54:49 +0000
-Message-ID: <418361.patch.fa3c8472bb51@nixpkgs.nixlore.dev>
-In-Reply-To: <418361@nixpkgs.nixlore.dev>
-References: <418361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitea: 1.24.0 -> 1.24.1
+Date: Fri, 20 Jun 2025 07:55:54 +0000
+Message-ID: <418279.r2944922334@nixpkgs.nixlore.dev>
+In-Reply-To: <418279@nixpkgs.nixlore.dev>
+References: <418279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418361/commits/fa3c8472bb518fcb75c48e91ec8d843b08ad956e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418279#pullrequestreview-2944922334
+X-GitHub-Login: transcaffeine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/postgresql/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/ocaml-modules/postgresql/default.nix b/pkgs/development/ocaml-modules/postgresql/default.nix
-index 49c8a06f04dc..8c71a2321e3d 100644
---- a/pkgs/development/ocaml-modules/postgresql/default.nix
-+++ b/pkgs/development/ocaml-modules/postgresql/default.nix
-@@ -9,13 +9,13 @@
- 
- buildDunePackage rec {
-   pname = "postgresql";
--  version = "5.1.3";
-+  version = "5.2.0";
- 
-   minimalOCamlVersion = "4.12";
- 
-   src = fetchurl {
-     url = "https://github.com/mmottl/postgresql-ocaml/releases/download/${version}/postgresql-${version}.tbz";
--    hash = "sha256-RipVP8mj+tYwO8LrVASvVc36ZAJYjMI4x6Uj5J50Eww=";
-+    hash = "sha256-uU/K7hvQljGnUzClPRdod32tpVAGd/sGqh3NqIygJ4A=";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 418279`
+Commit: `5ba202b27de1af58c7944f0bb6398995963a285f`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- gitea
+- gitea.data
+
+Reviewed-by: transcaffeine <transcaffeine@users.noreply.github.com>

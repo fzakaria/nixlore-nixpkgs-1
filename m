@@ -1,21 +1,16 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.scfg: init at 0.5
-Date: Fri, 20 Jun 2025 14:40:45 +0000
-Message-ID: <417260.c2991878939@nixpkgs.nixlore.dev>
-In-Reply-To: <417260@nixpkgs.nixlore.dev>
-References: <417260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] garage: 1.1.0 -> 1.2.0
+Date: Fri, 20 Jun 2025 15:07:51 +0000
+Message-ID: <417056.c2991968422@nixpkgs.nixlore.dev>
+In-Reply-To: <417056@nixpkgs.nixlore.dev>
+References: <417056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417260#issuecomment-2991878939
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417056#issuecomment-2991968422
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can also look at the META file:
-
-> requires = "bos fmt fpath menhirLib prelude sedlex"
-
-or at the dune-package file:
-
->  (requires bos fmt fpath menhirLib prelude sedlex)
+Successfully created backport PR for `release-25.05`:
+- #418460

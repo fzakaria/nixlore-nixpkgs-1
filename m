@@ -1,22 +1,17 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "HHR2020" <HHR2020@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spire: move to finalAttrs pattern and enable tests
-Date: Fri, 20 Jun 2025 14:14:31 +0000
-Message-ID: <418263.rc2159092021@nixpkgs.nixlore.dev>
-In-Reply-To: <418263.rc2159020247@nixpkgs.nixlore.dev>
-References: <418263@nixpkgs.nixlore.dev> <418263.rc2159020247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clash-verge-rev: 2.2.3 -> 2.3.1
+Date: Fri, 20 Jun 2025 14:14:43 +0000
+Message-ID: <418094.r2946334433@nixpkgs.nixlore.dev>
+In-Reply-To: <418094@nixpkgs.nixlore.dev>
+References: <418094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418263#discussion_r2159092021
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418094#pullrequestreview-2946334433
+X-GitHub-Login: HHR2020
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sp/spire/package.nix b/pkgs/by-name/sp/spire/package.nix
-> @@ -38,11 +70,34 @@ buildGoModule rec {
->      ln -vs $server/bin/spire-server $out/bin/spire-server
->    '';
->  
-> +  doInstallCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
+Approved.
 
-Addressed and rebased
+Reviewed-by: HHR2020 <HHR2020@users.noreply.github.com>

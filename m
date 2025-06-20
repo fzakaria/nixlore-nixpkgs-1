@@ -1,27 +1,17 @@
-From: "eleloi" <eleloi@users.noreply.github.com>
+From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ccusage: init at 15.2.0
-Date: Fri, 20 Jun 2025 16:43:22 +0000
-Message-ID: <418299.rc2159361854@nixpkgs.nixlore.dev>
-In-Reply-To: <418299.rc2158287386@nixpkgs.nixlore.dev>
-References: <418299@nixpkgs.nixlore.dev> <418299.rc2158287386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnu: add g prefix for compatibility of macos homebrew
+Date: Fri, 20 Jun 2025 16:45:34 +0000
+Message-ID: <418166.c2992236393@nixpkgs.nixlore.dev>
+In-Reply-To: <418166@nixpkgs.nixlore.dev>
+References: <418166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418299#discussion_r2159361854
-X-GitHub-Login: eleloi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418166#issuecomment-2992236393
+X-GitHub-Login: xiaoxiangmoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cl/claude-code-usage-monitor/package.nix b/pkgs/by-name/cl/claude-code-usage-monitor/package.nix
-> @@ -0,0 +1,106 @@
-> [...]
-> +  python3,
-> +  makeWrapper,
-> +  bun,
-> +  nodejs,
-> +}:
-> +
-> +let
-> +  # Create ccusage dependencies as a FOD
-
-Done, removed this and other unnecessary comments
+I have a question: should I use just symlink or rebuild with `--program-prefix=g`? 
+* use symlink will reduce disk usage
+* use `--program-prefix=g` will have the bonus that the manpages also get prefixed with 'g'.

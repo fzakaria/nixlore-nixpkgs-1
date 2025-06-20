@@ -1,27 +1,20 @@
-From: "PatrickDaG" <PatrickDaG@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] actual-server: clean up
+Subject: [PATCH 0/5] [Backport release-25.05] flutter332: 3.32.0-0.4.pre -> 3.32.0
 Date: Fri, 20 Jun 2025 17:20:06 +0000
-Message-ID: <418218.rc2159412248@nixpkgs.nixlore.dev>
-In-Reply-To: <418218.patch.014cdc943725@nixpkgs.nixlore.dev>
-References: <418218@nixpkgs.nixlore.dev> <418218.patch.014cdc943725@nixpkgs.nixlore.dev>
+Message-ID: <418484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418218#discussion_r2159412248
-X-GitHub-Login: PatrickDaG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418484
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ac/actual-server/package.nix b/pkgs/by-name/ac/actual-server/package.nix
-> @@ -9,47 +9,43 @@
-> [...]
-> -    repo = "actual";
-> -    tag = "v${version}";
-> -    hash = "sha256-+6rMfFmqm7HLYMgmiG+DE2bH5WkIZxwTiy2L/CdZYEI=";
-> -  };
-> +  nodejs = nodejs_22;
-> +  yarn-berry = yarn-berry_4.override { inherit nodejs; };
->    translations = fetchFromGitHub {
-> -    name = "actualbudget-translations-source";
+Bot-based backport to `release-25.05`, triggered by a label in #409286.
 
-I think without this the name is just `source` and since we passthru this derivation I would say a descriptive name is a good idea.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/418484
+base-commit: fe334a196d403d2a121f6433b0c4d8421ab2360c

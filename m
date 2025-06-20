@@ -1,44 +1,38 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/15] python312Packages.netbox-floorplan-plugin: fix
-Date: Fri, 20 Jun 2025 07:40:10 +0000
-Message-ID: <418357.patch.40030dcc3f51@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/15] python312Packages.netbox-contract: fix
+Date: Fri, 20 Jun 2025 07:40:11 +0000
+Message-ID: <418357.patch.5e498a66eb63@nixpkgs.nixlore.dev>
 In-Reply-To: <418357@nixpkgs.nixlore.dev>
 References: <418357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418357/commits/40030dcc3f51e8438cd4e8e9f9552180c3d553ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418357/commits/5e498a66eb639842b5c7531ccd952439697ccf73
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/netbox-floorplan-plugin/default.nix    | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/netbox-contract/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/netbox-floorplan-plugin/default.nix b/pkgs/development/python-modules/netbox-floorplan-plugin/default.nix
-index 41e9cc5c0d16..a8ede465dbcb 100644
---- a/pkgs/development/python-modules/netbox-floorplan-plugin/default.nix
-+++ b/pkgs/development/python-modules/netbox-floorplan-plugin/default.nix
-@@ -5,6 +5,8 @@
-   setuptools,
+diff --git a/pkgs/development/python-modules/netbox-contract/default.nix b/pkgs/development/python-modules/netbox-contract/default.nix
+index 852ece1fc516..4ce0be97692b 100644
+--- a/pkgs/development/python-modules/netbox-contract/default.nix
++++ b/pkgs/development/python-modules/netbox-contract/default.nix
+@@ -7,6 +7,7 @@
+   python-dateutil,
+   drf-yasg,
    netbox,
-   pythonAtLeast,
-+  django,
 +  netaddr,
  }:
  buildPythonPackage rec {
-   pname = "netbox-floorplan-plugin";
-@@ -22,7 +24,11 @@ buildPythonPackage rec {
- 
-   build-system = [ setuptools ];
- 
--  nativeCheckInputs = [ netbox ];
-+  nativeCheckInputs = [
-+    netbox
-+    django
+   pname = "netbox-contract";
+@@ -32,6 +33,7 @@ buildPythonPackage rec {
+   # running tests requires initialized django project
+   nativeCheckInputs = [
+     netbox
 +    netaddr
-+  ];
+   ];
  
    preFixup = ''
-     export PYTHONPATH=${netbox}/opt/netbox/netbox:$PYTHONPATH

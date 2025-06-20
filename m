@@ -1,15 +1,15 @@
-From: "Brisingr05" <Brisingr05@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xdg-terminal-exec: 0.12.4 -> 0.13.1
-Date: Fri, 20 Jun 2025 12:41:59 +0000
-Message-ID: <416067.c2991441436@nixpkgs.nixlore.dev>
-In-Reply-To: <416067@nixpkgs.nixlore.dev>
-References: <416067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] net-tools: rename from nettools
+Date: Fri, 20 Jun 2025 12:45:52 +0000
+Message-ID: <416056.c2991458510@nixpkgs.nixlore.dev>
+In-Reply-To: <416056@nixpkgs.nixlore.dev>
+References: <416056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416067#issuecomment-2991441436
-X-GitHub-Login: Brisingr05
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416056#issuecomment-2991458510
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-v0.13.1 has been tagged: https://github.com/Vladimir-csp/xdg-terminal-exec/releases/tag/v0.13.1
+I'm not sure why this causes as many darwin rebuilds. They were already there before cabal2nix was bumped, so unrelated to that. I  went through the diff once, and nothing stood out.

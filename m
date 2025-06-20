@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] tauno-monitor: 0.1.27 -> 0.1.28
-Date: Fri, 20 Jun 2025 00:53:46 +0000
-Message-ID: <417034.merged.1750380826@nixpkgs.nixlore.dev>
-In-Reply-To: <417034@nixpkgs.nixlore.dev>
-References: <417034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-25.05] zfs_2_2: 2.2.7 -> 2.2.8
+Date: Fri, 20 Jun 2025 03:38:16 +0000
+Message-ID: <416579.merged.1750390696@nixpkgs.nixlore.dev>
+In-Reply-To: <416579@nixpkgs.nixlore.dev>
+References: <416579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417034
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416579
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 8048067f98ef6c17bc0d219921d3bb02686f6683.
+Merged into release-25.05 as 6d1ec64b8381b62f7aeb754523fda3706e687210.

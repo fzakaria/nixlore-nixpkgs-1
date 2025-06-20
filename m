@@ -1,48 +1,56 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] endgame-singularity: remove unused updater and use tag instead of rev
-Date: Fri, 20 Jun 2025 21:38:34 +0000
-Message-ID: <418552@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] endgame-singularity: remove unused updater and use tag instead of rev
+Date: Fri, 20 Jun 2025 21:38:35 +0000
+Message-ID: <418552.patch.09a538da9447@nixpkgs.nixlore.dev>
+In-Reply-To: <418552@nixpkgs.nixlore.dev>
+References: <418552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418552
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418552/commits/09a538da9447f71a49eb0e6c770d45790d352e45
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #418384
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/en/endgame-singularity/package.nix | 13 ++-----------
+ 1 file changed, 2 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/418552
-base-commit: 0acc2fefb80be812447e77d33def802e4e41073b
+diff --git a/pkgs/by-name/en/endgame-singularity/package.nix b/pkgs/by-name/en/endgame-singularity/package.nix
+index 6bc2829622be..94be17b6d783 100644
+--- a/pkgs/by-name/en/endgame-singularity/package.nix
++++ b/pkgs/by-name/en/endgame-singularity/package.nix
+@@ -5,7 +5,6 @@
+   unzip,
+   python3,
+   enableDefaultMusicPack ? true,
+-  unstableGitUpdater,
+ }:
+ 
+ let
+@@ -15,8 +14,8 @@ let
+   main_src = fetchFromGitHub {
+     owner = "singularity";
+     repo = "singularity";
+-    rev = "8bbc2322ad1a0e83f78f5af731dfa97b6bd63f9c";
+-    hash = "sha256-HiFE746JtGjZJbiKhB3ubfb376tJmz78jUfdu3/RQic=";
++    tag = "v${version}";
++    hash = "sha256-wYXuhlGp7gisgN2iRXKTpe0Om2AA8u0eBwKHHIYuqbk=";
+   };
+ 
+   music_src = fetchurl {
+@@ -45,14 +44,6 @@ python3.pkgs.buildPythonApplication {
+           # ↑ we cannot glob on [...]/music, it doesn't exist yet
+   '';
+ 
+-  passthru = {
+-    # for the updater
+-    src = main_src;
+-    updateScript = unstableGitUpdater {
+-      tagPrefix = "v";
+-    };
+-  };
+-
+   meta = {
+     homepage = "http://www.emhsoft.com/singularity/";
+     description = "Simulation game about strong AI";

@@ -1,41 +1,34 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] workflows/labels: lower API calls reservoir to 500
-Date: Fri, 20 Jun 2025 19:10:35 +0000
-Message-ID: <418504.patch.8e1f8692618c@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] workflows/pr: run in pull_request context on changed labels.yml
+Date: Fri, 20 Jun 2025 19:10:36 +0000
+Message-ID: <418504.patch.155ea15a381b@nixpkgs.nixlore.dev>
 In-Reply-To: <418504@nixpkgs.nixlore.dev>
 References: <418504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418504/commits/8e1f8692618c82a3b5c42d46b41c75b066810e66
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418504/commits/155ea15a381bd7720ad6ac13ab683fdd61f804ae
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-First data shows, that we're unlikely to need more than 250 within an
-hour of regular activity. Once this is empty, we'll need to wait until
-the next hourly refill - thus, we'll rather set this a bit higher to be
-on the safe side.
-
-The hourly limit is at 5000 and we peaked around 3500, so far. We'll
-certainly have to look into reducing API calls, but this should still
-work out for now.
+When labels.yml is changed the new code is not tested in the PR
+directly, yet, because we forgot to add labels.yml to the list of
+pull_request files in pr.yml. This lead to one syntax error merged
+already.
 ---
- .github/workflows/labels.yml | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .github/workflows/pr.yml | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/.github/workflows/labels.yml b/.github/workflows/labels.yml
-index 9e692f83e4c8..f5a07fd1457e 100644
---- a/.github/workflows/labels.yml
-+++ b/.github/workflows/labels.yml
-@@ -72,8 +72,8 @@ jobs:
-               maxConcurrent: 1,
-               // Hourly limit is at 5000, but other jobs need some, too!
-               // https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api
--              reservoir: 1000,
--              reservoirRefreshAmount: 1000,
-+              reservoir: 500,
-+              reservoirRefreshAmount: 500,
-               reservoirRefreshInterval: 60 * 60 * 1000
-             })
-             // Pause between mutative requests
+diff --git a/.github/workflows/pr.yml b/.github/workflows/pr.yml
+index 924a60d3752d..599faeda49cc 100644
+--- a/.github/workflows/pr.yml
++++ b/.github/workflows/pr.yml
+@@ -8,6 +8,7 @@ on:
+       - .github/workflows/eval.yml
+       - .github/workflows/lint.yml
+       - .github/workflows/pr.yml
++      - .github/workflows/labels.yml
+       - .github/workflows/reviewers.yml # needs eval results from the same event type
+   pull_request_target:
+ 

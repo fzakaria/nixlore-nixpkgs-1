@@ -1,48 +1,88 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Saterfield990" <traysaterfield@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vvvvvv: 2.4.2 -> 2.4.3
-Date: Fri, 20 Jun 2025 08:14:04 +0000
-Message-ID: <418367@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vvvvvv: 2.4.2 -> 2.4.3
+Date: Fri, 20 Jun 2025 08:14:05 +0000
+Message-ID: <418367.patch.ac655dc07e92@nixpkgs.nixlore.dev>
+In-Reply-To: <418367@nixpkgs.nixlore.dev>
+References: <418367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418367
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418367/commits/ac655dc07e92cdfc9f5f12f5c6d51eac7174fef6
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolves https://github.com/NixOS/nixpkgs/issues/425425
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/vv/vvvvvv/package.nix | 27 +++++++++++++++------------
+ 1 file changed, 15 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/418367
-base-commit: 0ff2300bd27c3799d2df6622315383c82bb44c40
+diff --git a/pkgs/by-name/vv/vvvvvv/package.nix b/pkgs/by-name/vv/vvvvvv/package.nix
+index e2519a1e5845..a5ada1b62003 100644
+--- a/pkgs/by-name/vv/vvvvvv/package.nix
++++ b/pkgs/by-name/vv/vvvvvv/package.nix
+@@ -12,17 +12,18 @@
+   SDL2,
+   tinyxml-2,
+   makeAndPlay ? false,
++  nix-update-script,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "vvvvvv";
+-  version = "2.4.2";
++  version = "2.4.3";
+ 
+   src = fetchFromGitHub {
+     owner = "TerryCavanagh";
+     repo = "VVVVVV";
+-    rev = version;
+-    hash = "sha256-SYXuA7RJ0x4d1Lyvmk/R2nofEt5k7OJ91X6w3sGQOhg=";
++    tag = finalAttrs.version;
++    hash = "sha256-IEspPNsKGWgukqmnb6nDORRetQp9jvUzJ/mSOTLGdmQ=";
+     fetchSubmodules = true;
+   };
+ 
+@@ -57,7 +58,7 @@ stdenv.mkDerivation rec {
+       type = "Application";
+       name = "VVVVVV";
+       desktopName = "VVVVVV";
+-      comment = meta.description;
++      comment = finalAttrs.meta.description;
+       exec = "vvvvvv";
+       icon = "VVVVVV";
+       terminal = false;
+@@ -74,14 +75,16 @@ stdenv.mkDerivation rec {
+     cp -r "$src/desktop_version/lang/" "$out/share/"
+ 
+     wrapProgram $out/bin/vvvvvv \
+-      --add-flags "-assets ${dataZip}" \
++      --add-flags "-assets ${finalAttrs.dataZip}" \
+       --add-flags "-langdir $out/share/lang" \
+       --add-flags "-fontsdir $out/share/fonts"
+ 
+     runHook postInstall
+   '';
+ 
+-  meta = with lib; {
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
+     description =
+       "A retro-styled platform game"
+       + lib.optionalString makeAndPlay " (redistributable, without original levels)";
+@@ -94,9 +97,9 @@ stdenv.mkDerivation rec {
+         (Redistributable version, doesn't include the original levels.)
+       '';
+     homepage = "https://thelettervsixtim.es";
+-    changelog = "https://github.com/TerryCavanagh/VVVVVV/releases/tag/${src.rev}";
+-    license = licenses.unfree;
+-    maintainers = [ ];
+-    platforms = platforms.unix;
++    changelog = "https://github.com/TerryCavanagh/VVVVVV/releases/tag/${finalAttrs.version}";
++    license = lib.licenses.unfree;
++    mainProgram = "vvvvvv";
++    platforms = lib.platforms.unix;
+   };
+-}
++})

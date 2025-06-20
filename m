@@ -1,19 +1,29 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] actual-server: clean up
-Date: Fri, 20 Jun 2025 17:43:11 +0000
-Message-ID: <418218.c2992371446@nixpkgs.nixlore.dev>
-In-Reply-To: <418218@nixpkgs.nixlore.dev>
-References: <418218@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_gaphor:_3.0.0_=E2=86=92_3.1.0;_overhaul_derivat?= =?utf-8?q?ion_builder?=
+Date: Fri, 20 Jun 2025 17:43:20 +0000
+Message-ID: <418335.rc2159439919@nixpkgs.nixlore.dev>
+In-Reply-To: <418335.rc2158245703@nixpkgs.nixlore.dev>
+References: <418335@nixpkgs.nixlore.dev> <418335.rc2158245703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418218#issuecomment-2992371446
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418335#discussion_r2159439919
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Being honest for quite a few things you've changed I'm not quite sure why we need to change them.
+> diff --git a/pkgs/by-name/ga/gaphor/package.nix b/pkgs/by-name/ga/gaphor/package.nix
+> @@ -0,0 +1,113 @@
+> [...]
+> +
+> +    install -Dm644 data/org.gaphor.Gaphor.service -t $out/share/dbus-1/services/
+> +    substituteInPlace $out/share/dbus-1/services/org.gaphor.Gaphor.service \
+> +                      --replace-fail "Exec=/usr/bin/gaphor" "Exec=$out/bin/gaphor"
+> +
+> +    install -Dm644 data/org.gaphor.Gaphor.xml -t $out/share/mime/packages/
+> +    install -Dm644 data/logos/gaphor-24x24.png -t $out/share/icons/hicolor/24x24/apps/
+> +    install -Dm644 data/logos/gaphor-48x48.png -t $out/share/icons/hicolor/48x48/apps/
 
-I mostly wanted to make the expression look more standard. In particular `pname` and `version` were in a very odd spot.
-I also wanted the use of `finalAttrs` to make a little more sense.
-Actually, I'd prefer to move around even more things so that the order of the attributes makes sense, e.g. `offlineCache` and `postPatch` should be right below `src`.
+Fixed to match what Flathub uses[1].
+
+- [1] https://github.com/flathub/org.gaphor.Gaphor/blob/master/org.gaphor.Gaphor.yaml

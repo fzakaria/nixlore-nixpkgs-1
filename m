@@ -1,31 +1,34 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "DieracDelta" <DieracDelta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] workflows/labels: various fixes
-Date: Fri, 20 Jun 2025 20:07:15 +0000
-Message-ID: <418504.rc2159601992@nixpkgs.nixlore.dev>
-In-Reply-To: <418504.patch.d00d3190d6ae@nixpkgs.nixlore.dev>
-References: <418504@nixpkgs.nixlore.dev> <418504.patch.d00d3190d6ae@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.avante-nvim: 0.0.24-unstable-2025-06-12 -> 0.0.25-unstable-2025-06-20
+Date: Fri, 20 Jun 2025 20:07:31 +0000
+Message-ID: <418488.c2992670397@nixpkgs.nixlore.dev>
+In-Reply-To: <418488@nixpkgs.nixlore.dev>
+References: <418488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418504#discussion_r2159601992
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418488#issuecomment-2992670397
+X-GitHub-Login: DieracDelta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/labels.yml b/.github/workflows/labels.yml
-> @@ -72,8 +72,8 @@ jobs:
->                maxConcurrent: 1,
->                // Hourly limit is at 5000, but other jobs need some, too!
->                // https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api
-> -              reservoir: 1000,
-> -              reservoirRefreshAmount: 1000,
-> +              reservoir: 500,
-> +              reservoirRefreshAmount: 500,
+## `nixpkgs-review` result
 
-Just for my own understanding: this is 500 per run (per hour). Right?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-So if we ran this job 2 times in an hour, between them they could use up to 1000 requests?
+Command: `nixpkgs-review pr 418488`
+Commit: `a30735b455e65c5d3e7f17a0bf0ec0a95b494182`
 
-I.e. I'm asking if each run's `Bottleneck` is instantiated with a fresh state, with a "full" reservoir or if it somehow knows about the "actual" ratelimit remainder and/or other instances of `Bottleneck` from other/prior runs.
+---
+### `x86_64-linux`
 
-TL;DR: magic or no magic 🧙‍♂️
+  :white_check_mark: 1 package built:
+
+- vimPlugins.avante-nvim
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.avante-nvim

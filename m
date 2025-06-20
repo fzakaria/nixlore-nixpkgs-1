@@ -1,44 +1,37 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/{libeufin,roundcube,immich}: fix postgresql.package regression
-Date: Fri, 20 Jun 2025 19:44:09 +0000
-Message-ID: <418514@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/libeufin: fix postgresql.package regression
+Date: Fri, 20 Jun 2025 19:44:10 +0000
+Message-ID: <418514.patch.da3beb2a08b7@nixpkgs.nixlore.dev>
+In-Reply-To: <418514@nixpkgs.nixlore.dev>
+References: <418514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418514
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418514/commits/da3beb2a08b791e5b034aba4a83c16ff7f032c31
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Introduced in #416806. See #417821 for more details about the fix.
-
-I grepped for `config.services.postgresql.package`. The following also enable the postgresql module itself, so should be OK without fix:
-- taler
-- odoo
-- dependency-track
-- froide-govplan
-- keycloak
-
-The following are already fixed:
-- mastodon
-- discourse (either fixed or was already correct from the start)
-
-## Things done
-
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+`config.services.postgresql.package` is now only available when the
+PostgreSQL module is actually enabled. If we're not using the local
+database, we'll need to fallback to the latest postgresql version, since
+we don't know about the remote version.
 ---
+ nixos/modules/services/finance/libeufin/common.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/418514
-base-commit: 01c5408b73f5a6d07fb96022364aaa589785a3a3
+diff --git a/nixos/modules/services/finance/libeufin/common.nix b/nixos/modules/services/finance/libeufin/common.nix
+index 4e0a6bffe02f..20b99ce9c396 100644
+--- a/nixos/modules/services/finance/libeufin/common.nix
++++ b/nixos/modules/services/finance/libeufin/common.nix
+@@ -96,7 +96,9 @@ libeufinComponent:
+             };
+           in
+           {
+-            path = [ config.services.postgresql.package ];
++            path = [
++              (if cfg.createLocalDatabase then config.services.postgresql.package else pkgs.postgresql)
++            ];
+             serviceConfig = {
+               Type = "oneshot";
+               DynamicUser = true;

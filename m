@@ -1,17 +1,27 @@
-From: "sielicki" <sielicki@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.ena: 2.14.1 -> 2.15.0
-Date: Fri, 20 Jun 2025 22:02:47 +0000
-Message-ID: <418322.r2947346949@nixpkgs.nixlore.dev>
-In-Reply-To: <418322@nixpkgs.nixlore.dev>
-References: <418322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plex-desktop: fix build
+Date: Fri, 20 Jun 2025 22:14:13 +0000
+Message-ID: <418546.c2993031577@nixpkgs.nixlore.dev>
+In-Reply-To: <418546@nixpkgs.nixlore.dev>
+References: <418546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418322#pullrequestreview-2947346949
-X-GitHub-Login: sielicki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418546#issuecomment-2993031577
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: sielicki <sielicki@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 418546`
+Commit: `04eb60b51b1c6310d1768f41cb5c4b004911dee8`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- plex-desktop

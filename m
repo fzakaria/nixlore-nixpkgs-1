@@ -1,38 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] re-flex: 5.5.0 -> 6.0.0
-Date: Fri, 20 Jun 2025 02:51:13 +0000
-Message-ID: <418313.patch.f2971ac3ed11@nixpkgs.nixlore.dev>
-In-Reply-To: <418313@nixpkgs.nixlore.dev>
-References: <418313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.timple: init at 0.1.8
+Date: Fri, 20 Jun 2025 02:51:47 +0000
+Message-ID: <418308.rc2157941239@nixpkgs.nixlore.dev>
+In-Reply-To: <418308.patch.5de22fc6efad@nixpkgs.nixlore.dev>
+References: <418308@nixpkgs.nixlore.dev> <418308.patch.5de22fc6efad@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418313/commits/f2971ac3ed11e5f586739d31022b195d097d9f8a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418308#discussion_r2157941239
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/re-flex/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/timple/default.nix b/pkgs/development/python-modules/timple/default.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +  buildPythonPackage,
+> +  fetchFromGitHub,
+> +  pythonOlder,
+> +  nix-update-script,
+> +
+> +  # deps
+> +  matplotlib,
+> +  numpy,
 
-diff --git a/pkgs/by-name/re/re-flex/package.nix b/pkgs/by-name/re/re-flex/package.nix
-index 19f4ce49d5f6..d4518b48a1b9 100644
---- a/pkgs/by-name/re/re-flex/package.nix
-+++ b/pkgs/by-name/re/re-flex/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "re-flex";
--  version = "5.5.0";
-+  version = "6.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "Genivia";
-     repo = "RE-flex";
-     rev = "v${version}";
--    hash = "sha256-BTzKR9C4J9DOszKGtcd+7Tiw+OkohPJuKKjbXZ8wX7k=";
-+    hash = "sha256-p04o2e7Dxx7N6ByCwERz4hKz+vfTIuuZ//AoWSC1qao=";
-   };
- 
-   outputs = [
+```suggestion
+  numpy,
+  
+  pytestCheckHook,
+```

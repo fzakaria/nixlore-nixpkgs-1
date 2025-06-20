@@ -1,66 +1,15 @@
-From: "linuxissuper" <m+nix@linuxistcool.de>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chicago95-gtk-theme: init at 3.0.1
-Date: Fri, 20 Jun 2025 13:17:01 +0000
-Message-ID: <418440.patch.081780a8ebfb@nixpkgs.nixlore.dev>
-In-Reply-To: <418440@nixpkgs.nixlore.dev>
-References: <418440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tlsrpt-reporter: apply patch for fetcher issue when no db exists
+Date: Fri, 20 Jun 2025 13:19:18 +0000
+Message-ID: <418434.merged.1750425558@nixpkgs.nixlore.dev>
+In-Reply-To: <418434@nixpkgs.nixlore.dev>
+References: <418434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418440/commits/081780a8ebfbdc364746c7f22311e675fde1b82e
-X-GitHub-Login: linuxissuper
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418434
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: j-k <dev@j-k.io>
-Co-authored-by: awwpotato <awwpotato@voidq.com>
----
- .../ch/chicago95-gtk-theme/package.nix        | 39 +++++++++++++++++++
- 1 file changed, 39 insertions(+)
- create mode 100644 pkgs/by-name/ch/chicago95-gtk-theme/package.nix
-
-diff --git a/pkgs/by-name/ch/chicago95-gtk-theme/package.nix b/pkgs/by-name/ch/chicago95-gtk-theme/package.nix
-new file mode 100644
-index 000000000000..38d893d978c3
---- /dev/null
-+++ b/pkgs/by-name/ch/chicago95-gtk-theme/package.nix
-@@ -0,0 +1,39 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  fetchFromGitHub,
-+}:
-+
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "chicago95";
-+  version = "3.0.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "grassmunk";
-+    repo = "Chicago95";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-EHcDIct2VeTsjbQWnKB2kwSFNb97dxuydAu+i/VquBA=";
-+  };
-+
-+  installPhase = ''
-+    runHook preInstall
-+    mkdir -p $out/share/themes
-+    cp -a Theme/Chicago95 $out/share/themes
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "Rendition of everyone's favorite 1995 Microsoft operating system for Linux";
-+    homepage = "https://github.com/grassmunk/Chicago95";
-+    changelog = "https://github.com/grassmunk/Chicago95/releases/tag/v${finalAttrs.version}";
-+    license = with lib.licenses; [
-+      gpl3Plus # generally
-+      mit # for the lightdm greeter
-+    ];
-+    maintainers = with lib.maintainers; [
-+      linuxissuper
-+      jk
-+    ];
-+    platforms = lib.platforms.all;
-+  };
-+})
+Merged into master as b18bbc995f59638af70d38ce18f44d92d00d901e.

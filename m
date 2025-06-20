@@ -1,19 +1,31 @@
-From: "kimburgess" <kimburgess@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] tree-sitter-grammars: Enable grammar testing
-Date: Fri, 20 Jun 2025 01:21:15 +0000
-Message-ID: <391520.c2989545566@nixpkgs.nixlore.dev>
-In-Reply-To: <391520@nixpkgs.nixlore.dev>
-References: <391520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] lib.modules: init types checkAndMerge to allow adding 'valueMeta'
+Date: Fri, 20 Jun 2025 06:13:31 +0000
+Message-ID: <391544.rc2158130254@nixpkgs.nixlore.dev>
+In-Reply-To: <391544.rc2157646529@nixpkgs.nixlore.dev>
+References: <391544@nixpkgs.nixlore.dev> <391544.rc2157646529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391520#issuecomment-2989545566
-X-GitHub-Login: kimburgess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391544#discussion_r2158130254
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@PerchunPak completely agree not breaking things, even temporarilly, is important (in general).
+> diff --git a/lib/types.nix b/lib/types.nix
+> @@ -1463,8 +1561,33 @@ let
+>          Fixing is not trivial, we appreciate any help!
+>          :::
+>        */
+> -      addCheck = elemType: check: elemType // { check = x: elemType.check x && check x; };
+> -
+> +      addCheck =
 
-It's worth noting that [`nvim-treesitter` uses it's own set of grammar sources](https://github.com/NixOS/nixpkgs/blob/62f7ae08912bb3eb1cf4ef4f32a04fd6219425c8/pkgs/applications/editors/vim/plugins/nvim-treesitter/generated.nix) though. That appears to be isolated from whats happening here, particularly for users of to that `withAllGrammars` option.
+(Outlook) To fix `addCheck` i would propose to disable or warn on *typeMerging*
+via
+`addCheck = t: t // { typeMerge = _: null; ... };`
+or
+``addCheck = t: t // { typeMerge = lib.warn "addCheck added check was discarded, ....to that and this instead" t.typeMerge ... };``
 
-From what I've seen working on #408414 the current state of grammar sources is not... great. That PR is ready for review ~~/ merge~~ _(edit: needs a rebase onto recent changes that have hit master, but otherwise ready)_ if it provides a clearer view of these source declarations ahead of work to test and fix them. More than happy to help get these changes working on top of that refactor if that's of use.
+I am not sure if we can easily do that because it is a breaking change and belongs into its own PR.
+But that would make it more *safe* to use.

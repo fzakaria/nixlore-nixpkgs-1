@@ -1,56 +1,20 @@
-From: "Pascal Dietrich" <pascal.1.dietrich@hotmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mdns-scanner: init at 0.12.1
-Date: Fri, 20 Jun 2025 20:20:03 +0000
-Message-ID: <418523.patch.f8ea9ce81c25@nixpkgs.nixlore.dev>
-In-Reply-To: <418523@nixpkgs.nixlore.dev>
-References: <418523@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] hut: 0.6.0 -> 0.7.0
+Date: Fri, 20 Jun 2025 20:20:20 +0000
+Message-ID: <418524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418523/commits/f8ea9ce81c256935c3b7047b5d06b45f4dd6a5e0
-X-GitHub-Login: Cameo007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418524
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/md/mdns-scanner/package.nix | 31 ++++++++++++++++++++++++
- 1 file changed, 31 insertions(+)
- create mode 100644 pkgs/by-name/md/mdns-scanner/package.nix
+Bot-based backport to `release-25.05`, triggered by a label in #418301.
 
-diff --git a/pkgs/by-name/md/mdns-scanner/package.nix b/pkgs/by-name/md/mdns-scanner/package.nix
-new file mode 100644
-index 000000000000..17e9f15247b6
---- /dev/null
-+++ b/pkgs/by-name/md/mdns-scanner/package.nix
-@@ -0,0 +1,31 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  rustPlatform,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "mdns-scanner";
-+  version = "0.12.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "CramBL";
-+    repo = "mdns-scanner";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-I0/ms1FFTGgSk101GBascTSMBCLAmzqk2yiNYskedvU=";
-+  };
-+
-+  cargoHash = "sha256-JdeIEaSfiMCQ9n3Y4DpTWhheHaA54zJKUsG/e4Xo9LU=";
-+
-+  meta = {
-+    homepage = "https://github.com/CramBL/mdns-scanner";
-+    description = "Scan a network and create a list of IPs and associated hostnames, including mDNS hostnames and other aliases";
-+    changelog = "https://github.com/CramBL/mdns-scanner/releases/tag/${finalAttrs.src.tag}";
-+    license = with lib.licenses; [
-+      asl20
-+      mit
-+    ];
-+    maintainers = with lib.maintainers; [ Cameo007 ];
-+    mainProgram = "mdns-scanner";
-+  };
-+})
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/418524
+base-commit: 0dd5b4919211514879eca4a8d6331c565ba4f3ed

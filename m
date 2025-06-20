@@ -1,57 +1,138 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] rust-cbindgen: Fix failure when attempting to find Cargo, refactor to finalAttrs, add maintain
-Date: Fri, 20 Jun 2025 15:39:54 +0000
-Message-ID: <418465@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] rust-cbindgen: refactor: add failing test, refactor to finalAttrs, add maintainer
+Date: Fri, 20 Jun 2025 15:39:55 +0000
+Message-ID: <418465.patch.3be66bfeb0df@nixpkgs.nixlore.dev>
+In-Reply-To: <418465@nixpkgs.nixlore.dev>
+References: <418465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418465
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418465/commits/3be66bfeb0df3f9a400c1204c0790f5210bc7b57
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-1. rec -> finalAttrs
-2. Add myself as a maintainer
-3. Add nix-update-script
-4. Add a failing test, as the currently merged version of cbindgen doesn't work when used on crates
-
-Context:
-https://github.com/mozilla/cbindgen/blob/802154245edebe6bd031e473737da4c2fbdea8a3/src/bindgen/cargo/cargo_metadata.rs#L233-L243
-https://github.com/mozilla/cbindgen/blob/802154245edebe6bd031e473737da4c2fbdea8a3/src/bindgen/cargo/cargo_metadata.rs#L192-L198
-
-5. Add a wrapper that allows the test to pass
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ .../ru/rust-cbindgen/bindgen-test/Cargo.lock  |  7 ++++
+ .../ru/rust-cbindgen/bindgen-test/Cargo.toml  |  9 +++++
+ .../ru/rust-cbindgen/bindgen-test/src/lib.rs  |  3 ++
+ pkgs/by-name/ru/rust-cbindgen/package.nix     | 40 +++++++++++++------
+ 4 files changed, 47 insertions(+), 12 deletions(-)
+ create mode 100644 pkgs/by-name/ru/rust-cbindgen/bindgen-test/Cargo.lock
+ create mode 100644 pkgs/by-name/ru/rust-cbindgen/bindgen-test/Cargo.toml
+ create mode 100644 pkgs/by-name/ru/rust-cbindgen/bindgen-test/src/lib.rs
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/418465
-base-commit: 994377b4d7c6a1ec398cbc7baabf7bf402838013
+diff --git a/pkgs/by-name/ru/rust-cbindgen/bindgen-test/Cargo.lock b/pkgs/by-name/ru/rust-cbindgen/bindgen-test/Cargo.lock
+new file mode 100644
+index 000000000000..6a3dfb8498b0
+--- /dev/null
++++ b/pkgs/by-name/ru/rust-cbindgen/bindgen-test/Cargo.lock
+@@ -0,0 +1,7 @@
++# This file is automatically @generated by Cargo.
++# It is not intended for manual editing.
++version = 4
++
++[[package]]
++name = "hello_bindgen"
++version = "0.0.0"
+diff --git a/pkgs/by-name/ru/rust-cbindgen/bindgen-test/Cargo.toml b/pkgs/by-name/ru/rust-cbindgen/bindgen-test/Cargo.toml
+new file mode 100644
+index 000000000000..f8b00d218649
+--- /dev/null
++++ b/pkgs/by-name/ru/rust-cbindgen/bindgen-test/Cargo.toml
+@@ -0,0 +1,9 @@
++[package]
++name = "hello_bindgen"
++version = "0.0.0"
++edition = "2024"
++
++[lib]
++crate-type = ["cdylib"]
++
++[dependencies]
+diff --git a/pkgs/by-name/ru/rust-cbindgen/bindgen-test/src/lib.rs b/pkgs/by-name/ru/rust-cbindgen/bindgen-test/src/lib.rs
+new file mode 100644
+index 000000000000..03de69fbb641
+--- /dev/null
++++ b/pkgs/by-name/ru/rust-cbindgen/bindgen-test/src/lib.rs
+@@ -0,0 +1,3 @@
++#[no_mangle]
++pub extern "C" fn root() {
++}
+diff --git a/pkgs/by-name/ru/rust-cbindgen/package.nix b/pkgs/by-name/ru/rust-cbindgen/package.nix
+index a672d6a2a1ff..2ec1bc30eb2d 100644
+--- a/pkgs/by-name/ru/rust-cbindgen/package.nix
++++ b/pkgs/by-name/ru/rust-cbindgen/package.nix
+@@ -3,8 +3,9 @@
+   stdenv,
+   fetchFromGitHub,
+   rustPlatform,
+-  cmake,
+   python3Packages,
++  nix-update-script,
++  cmake,
+ 
+   # tests
+   firefox-unwrapped,
+@@ -12,14 +13,14 @@
+   mesa,
+ }:
+ 
+-rustPlatform.buildRustPackage rec {
++rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "rust-cbindgen";
+   version = "0.29.0";
+ 
+   src = fetchFromGitHub {
+     owner = "mozilla";
+     repo = "cbindgen";
+-    rev = "v${version}";
++    rev = "v${finalAttrs.version}";
+     hash = "sha256-wCl2GpHqF7wKIE8UFyZRY0M1hxonZek2FN6+5x/jGWI=";
+   };
+ 
+@@ -47,20 +48,35 @@ rustPlatform.buildRustPackage rec {
+       "--skip test_body"
+     ];
+ 
+-  passthru.tests = {
+-    inherit
+-      firefox-unwrapped
+-      firefox-esr-unwrapped
+-      mesa
+-      ;
++  doInstallCheck = true;
++  installCheckPhase = ''
++    runHook preInstallCheck
++
++    $out/bin/cbindgen ${./bindgen-test}
++
++    runHook postInstallCheck
++  '';
++
++  passthru = {
++    updateScript = nix-update-script { };
++    tests = {
++      inherit
++        firefox-unwrapped
++        firefox-esr-unwrapped
++        mesa
++        ;
++    };
+   };
+ 
+   meta = {
+-    changelog = "https://github.com/mozilla/cbindgen/blob/v${version}/CHANGES";
++    changelog = "https://github.com/mozilla/cbindgen/blob/v${finalAttrs.version}/CHANGES";
+     description = "Project for generating C bindings from Rust code";
+     mainProgram = "cbindgen";
+     homepage = "https://github.com/mozilla/cbindgen";
+     license = lib.licenses.mpl20;
+-    maintainers = with lib.maintainers; [ hexa ];
++    maintainers = with lib.maintainers; [
++      hexa
++      RossSmyth
++    ];
+   };
+-}
++})

@@ -1,15 +1,20 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pinact: 3.1.2 -> 3.3.0
-Date: Fri, 20 Jun 2025 11:31:59 +0000
-Message-ID: <418404.c2991118803@nixpkgs.nixlore.dev>
-In-Reply-To: <418404@nixpkgs.nixlore.dev>
-References: <418404@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] libvirt: 11.0.0 -> 11.4.0
+Date: Fri, 20 Jun 2025 11:36:39 +0000
+Message-ID: <418410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418404#issuecomment-2991118803
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418410
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Bot-based backport to `release-25.05`, triggered by a label in #417265.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/418410
+base-commit: a6e95214672510a57cb729cb068746f2c1e1477b

@@ -1,51 +1,25 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] actual-server.webUi: remove non-existent attribute
-Date: Fri, 20 Jun 2025 16:08:26 +0000
-Message-ID: <418472.patch.e507c6c3d3fc@nixpkgs.nixlore.dev>
-In-Reply-To: <418472@nixpkgs.nixlore.dev>
-References: <418472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] blackmagic-desktop-video: 14.4.1 -> 15.0, add updateScript
+Date: Fri, 20 Jun 2025 16:10:47 +0000
+Message-ID: <418135.rc2159317974@nixpkgs.nixlore.dev>
+In-Reply-To: <418135.patch.fc34ce8f3352@nixpkgs.nixlore.dev>
+References: <418135@nixpkgs.nixlore.dev> <418135.patch.fc34ce8f3352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418472/commits/e507c6c3d3fcb964b98851f6335f57bd45adce94
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418135#discussion_r2159317974
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Before ther change `actual-server` exported unevaluatable `webUi`
-attribute:
+> diff --git a/pkgs/os-specific/linux/decklink/default.nix b/pkgs/os-specific/linux/decklink/default.nix
+> @@ -32,22 +32,24 @@ stdenv.mkDerivation (finalAttrs: {
+>        arch = stdenv.hostPlatform.uname.processor;
+>      in
+>      ''
+> -      tar xf Blackmagic_Desktop_Video_Linux_${lib.head (lib.splitString "a" finalAttrs.version)}/other/${arch}/desktopvideo-${finalAttrs.version}-${arch}.tar.gz
+> -      moduleRoot=$NIX_BUILD_TOP/desktopvideo-${finalAttrs.version}-${stdenv.hostPlatform.uname.processor}/usr/src
+> +      tar xf Blackmagic_Desktop_Video_Linux_${finalAttrs.version}/other/${arch}/desktopvideo-${finalAttrs.version}*-${arch}.tar.gz
+> +      bmVersion=$(ls -d $NIX_BUILD_TOP/desktopvideo-${finalAttrs.version}*-${arch}/usr/src | sed -e 's/.*desktopvideo-\([[:digit:]\.a-z]\+\).*/\1/')
 
-    $ nix eval --impure --expr 'with import ./. {}; actual-server.webUi'
-    error:
-       … while evaluating the attribute 'webUi'
-         at pkgs/by-name/ac/actual-server/package.nix:111:39:
-          110|   passthru = {
-          111|     inherit (finalAttrs) offlineCache webUi;
-             |                                       ^
-          112|     tests = nixosTests.actual;
-
-       error: attribute 'webUi' missing
-       at pkgs/by-name/ac/actual-server/package.nix:111:39:
-          110|   passthru = {
-          111|     inherit (finalAttrs) offlineCache webUi;
-             |                                       ^
-          112|     tests = nixosTests.actual;
-
-(cherry picked from commit 74d37cf3481117423817fa0d605f4945a6417030)
----
- pkgs/by-name/ac/actual-server/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/ac/actual-server/package.nix b/pkgs/by-name/ac/actual-server/package.nix
-index 9bd37d184250..98dab0b6b714 100644
---- a/pkgs/by-name/ac/actual-server/package.nix
-+++ b/pkgs/by-name/ac/actual-server/package.nix
-@@ -108,7 +108,7 @@ stdenv.mkDerivation (finalAttrs: {
-   '';
- 
-   passthru = {
--    inherit (finalAttrs) offlineCache webUi;
-+    inherit (finalAttrs) offlineCache;
-     tests = nixosTests.actual;
-   };
- 
+try not to parse `ls` output, prefer to use globs or `find` (https://mywiki.wooledge.org/ParsingLs)

@@ -1,8 +1,8 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lsr: 0.2.0 -> 1.0.0
-Date: Fri, 20 Jun 2025 12:27:48 +0000
-Message-ID: <418418.closed.1750422468@nixpkgs.nixlore.dev>
+Date: Fri, 20 Jun 2025 12:27:51 +0000
+Message-ID: <418418.reopened.1750422471@nixpkgs.nixlore.dev>
 In-Reply-To: <418418@nixpkgs.nixlore.dev>
 References: <418418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

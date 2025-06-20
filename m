@@ -1,31 +1,31 @@
-From: "Yureka" <yureka@cyberchaos.dev>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mailmanPackages: add recurseIntoAttrs
-Date: Fri, 20 Jun 2025 18:47:08 +0000
-Message-ID: <418494.patch.ba1e9021ba1f@nixpkgs.nixlore.dev>
-In-Reply-To: <418494@nixpkgs.nixlore.dev>
-References: <418494@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] workflows/eval: don't fail without artifact from target branch
+Date: Fri, 20 Jun 2025 18:49:11 +0000
+Message-ID: <418495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418494/commits/ba1e9021ba1f8008a8b1dda0eea3b53124888f9d
-X-GitHub-Login: yuyuyureka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418495
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+This can only happen if the target branch's eval run failed and we're trying to fix it. In this case, Eval should not fail, even though it might not be able to do a comparison and add the correct rebuild labels. But if we failed here, we wouldn't be able to merge the fix once we have required status checks.
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 340860d37454..a87081073bf8 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -10400,7 +10400,7 @@ with pkgs;
-     nodejs = nodejs_20;
-   };
- 
--  mailmanPackages = callPackage ../servers/mail/mailman { };
-+  mailmanPackages = recurseIntoAttrs (callPackage ../servers/mail/mailman { });
-   inherit (mailmanPackages) mailman mailman-hyperkitty;
-   mailman-web = mailmanPackages.web;
- 
+This happened to @philiptaron in #418419.
+
+## Things done
+
+- [x] Tested in my fork.
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/418495
+base-commit: 2e38ba02b0a7368aab5cebe866ccf0499029c985

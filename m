@@ -1,8 +1,8 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] chameleon-cli: init at 2.0.0-unstable-2025-08-04
-Date: Fri, 20 Jun 2025 12:29:13 +0000
-Message-ID: <418420.closed.1750422553@nixpkgs.nixlore.dev>
+Date: Fri, 20 Jun 2025 12:29:15 +0000
+Message-ID: <418420.reopened.1750422555@nixpkgs.nixlore.dev>
 In-Reply-To: <418420@nixpkgs.nixlore.dev>
 References: <418420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

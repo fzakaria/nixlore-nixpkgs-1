@@ -1,40 +1,15 @@
-From: "r-vdp" <ramses@well-founded.dev>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.zxcvbn-rs-py: lift Python version restriction, it is now compatible with Python 3.13
-Date: Fri, 20 Jun 2025 11:25:21 +0000
-Message-ID: <418407.patch.06dc55502e86@nixpkgs.nixlore.dev>
-In-Reply-To: <418407@nixpkgs.nixlore.dev>
-References: <418407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] worker-build: 0.5.0 -> 0.6.0
+Date: Fri, 20 Jun 2025 11:26:17 +0000
+Message-ID: <418316.merged.1750418777@nixpkgs.nixlore.dev>
+In-Reply-To: <418316@nixpkgs.nixlore.dev>
+References: <418316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418407/commits/06dc55502e86aa5b186970aafbf2cbf488dd91a7
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418316
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/fief-dev/zxcvbn-rs-py/issues/2
----
- pkgs/development/python-modules/zxcvbn-rs-py/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/zxcvbn-rs-py/default.nix b/pkgs/development/python-modules/zxcvbn-rs-py/default.nix
-index 5531fb6c4ba0..fb932352b120 100644
---- a/pkgs/development/python-modules/zxcvbn-rs-py/default.nix
-+++ b/pkgs/development/python-modules/zxcvbn-rs-py/default.nix
-@@ -2,7 +2,6 @@
-   lib,
-   buildPythonPackage,
-   pythonOlder,
--  pythonAtLeast,
-   fetchPypi,
-   rustPlatform,
- }:
-@@ -13,7 +12,7 @@ buildPythonPackage rec {
- 
-   pyproject = true;
- 
--  disabled = pythonOlder "3.9" || pythonAtLeast "3.13";
-+  disabled = pythonOlder "3.9";
- 
-   src = fetchPypi {
-     pname = "zxcvbn_rs_py";
+Merged into master as 9c0fd844567b3b5b21361e40604209a94c79becf.

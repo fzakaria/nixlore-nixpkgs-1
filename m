@@ -1,25 +1,29 @@
-From: "rc-zb" <rc-zb@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] rime-wanxiang: add data updater
-Date: Fri, 20 Jun 2025 10:37:20 +0000
-Message-ID: <418310.rc2158639720@nixpkgs.nixlore.dev>
-In-Reply-To: <418310.rc2158006271@nixpkgs.nixlore.dev>
-References: <418310@nixpkgs.nixlore.dev> <418310.rc2158006271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librashader: fix building with stable rust
+Date: Fri, 20 Jun 2025 10:43:07 +0000
+Message-ID: <418382.c2990912053@nixpkgs.nixlore.dev>
+In-Reply-To: <418382@nixpkgs.nixlore.dev>
+References: <418382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418310#discussion_r2158639720
-X-GitHub-Login: rc-zb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418382#issuecomment-2990912053
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -16832,4 +16832,6 @@ with pkgs;
->    davis = callPackage ../by-name/da/davis/package.nix {
->      php = php83; # https://github.com/tchapi/davis/issues/195
->    };
-> +
-> +  rime-wanxiang-pro = callPackage ../by-name/ri/rime-wanxiang/package-pro.nix { };
+## `nixpkgs-review` result
 
-> handling the nuance between those two could make the code less readable
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-I see. Alternatively, you can stick to two files but base one of them on the other with `overrideAttrs`.
+Command: `nixpkgs-review pr 418382`
+
+Logs: https://github.com/Prince213/nixpkgs-review-gha/actions/runs/15776681317
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- ares
+- librashader

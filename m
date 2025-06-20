@@ -1,69 +1,60 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.pycodestyle: 2.13.0 -> 2.14.0
-Date: Fri, 20 Jun 2025 23:08:41 +0000
-Message-ID: <418574.patch.5b273f00efdc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.pyflakes: 3.3.2 -> 3.4.0
+Date: Fri, 20 Jun 2025 23:08:42 +0000
+Message-ID: <418574.patch.0cc193c7ff20@nixpkgs.nixlore.dev>
 In-Reply-To: <418574@nixpkgs.nixlore.dev>
 References: <418574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418574/commits/5b273f00efdcd09bf828b4890fd312b9a48f2d3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418574/commits/0cc193c7ff20eac7216a3a1be08a43c95066a675
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/PyCQA/pycodestyle/compare/2.13.0...2.14.0
+Diff: https://github.com/PyCQA/pyflakes/compare/3.3.2...3.4.0
 
-Changelog: https://github.com/PyCQA/pycodestyle/blob/2.14.0/CHANGES.txt
+Changelog: https://github.com/PyCQA/pyflakes/blob/3.4.0/NEWS.rst
 ---
- .../python-modules/pycodestyle/default.nix       | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+ .../python-modules/pyflakes/default.nix            | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pycodestyle/default.nix b/pkgs/development/python-modules/pycodestyle/default.nix
-index 17b39d3dabdb..90eed94b49e2 100644
---- a/pkgs/development/python-modules/pycodestyle/default.nix
-+++ b/pkgs/development/python-modules/pycodestyle/default.nix
-@@ -10,14 +10,14 @@
+diff --git a/pkgs/development/python-modules/pyflakes/default.nix b/pkgs/development/python-modules/pyflakes/default.nix
+index a7a1b1907c61..3620594cfb76 100644
+--- a/pkgs/development/python-modules/pyflakes/default.nix
++++ b/pkgs/development/python-modules/pyflakes/default.nix
+@@ -9,14 +9,14 @@
  
  buildPythonPackage rec {
-   pname = "pycodestyle";
--  version = "2.13.0";
-+  version = "2.14.0";
+   pname = "pyflakes";
+-  version = "3.3.2";
++  version = "3.4.0";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "PyCQA";
-     repo = "pycodestyle";
+     repo = "pyflakes";
 -    rev = version;
--    hash = "sha256-jpF0/sVzRjot8KRdXqvhWpdafzC/Fska6jmG3s2U6Wk=";
+-    hash = "sha256-nNug9EZ0coI095/QJu/eK1Ozlt01INT+mLlYdqrJuzE=";
 +    tag = version;
-+    hash = "sha256-1EEQp/QEulrdU9tTe28NerQ33IWlAiSlicpmNYciW88=";
++    hash = "sha256-4UEJjn9Eey1vHeaG468x/nMlbfGu3ohZX1R7RR2R5ik=";
    };
  
    build-system = [ setuptools ];
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
+@@ -32,12 +32,12 @@ buildPythonPackage rec {
  
-   nativeCheckInputs = [ pytestCheckHook ];
- 
--  # https://github.com/PyCQA/pycodestyle/blob/2.13.0/tox.ini#L16
-+  # https://github.com/PyCQA/pycodestyle/blob/2.14.0/tox.ini#L16
-   postCheck = ''
-     ${python.interpreter} -m pycodestyle --statistics pycodestyle.py
-   '';
-@@ -36,12 +36,12 @@ buildPythonPackage rec {
-     "test_check_nullbytes"
-   ];
+   pythonImportsCheck = [ "pyflakes" ];
  
 -  meta = with lib; {
--    changelog = "https://github.com/PyCQA/pycodestyle/blob/${version}/CHANGES.txt";
 +  meta = {
-+    changelog = "https://github.com/PyCQA/pycodestyle/blob/${src.tag}/CHANGES.txt";
-     description = "Python style guide checker";
-     mainProgram = "pycodestyle";
-     homepage = "https://pycodestyle.pycqa.org/";
+     homepage = "https://github.com/PyCQA/pyflakes";
+-    changelog = "https://github.com/PyCQA/pyflakes/blob/${src.rev}/NEWS.rst";
++    changelog = "https://github.com/PyCQA/pyflakes/blob/${src.tag}/NEWS.rst";
+     description = "Simple program which checks Python source files for errors";
+     mainProgram = "pyflakes";
 -    license = licenses.mit;
--    maintainers = with maintainers; [ kamadorueda ];
+-    maintainers = with maintainers; [ dotlambda ];
 +    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ kamadorueda ];
++    maintainers = with lib.maintainers; [ dotlambda ];
    };
  }

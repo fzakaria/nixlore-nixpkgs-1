@@ -1,15 +1,22 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: VectorChord
-Date: Thu, 19 Jun 2025 20:23:03 +0000
-Message-ID: <392680.c2989087239@nixpkgs.nixlore.dev>
-In-Reply-To: <392680@nixpkgs.nixlore.dev>
-References: <392680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] postgresqlPackages.vectorchord: init at 0.4.2
+Date: Fri, 20 Jun 2025 02:42:17 +0000
+Message-ID: <392710.rc2157934542@nixpkgs.nixlore.dev>
+In-Reply-To: <392710.patch.136519ba0aae@nixpkgs.nixlore.dev>
+References: <392710@nixpkgs.nixlore.dev> <392710.patch.136519ba0aae@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/392680#issuecomment-2989087239
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392710#discussion_r2157934542
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think we won't be able to use VectorChord in the NixOS module unless https://github.com/immich-app/immich/pull/18042#pullrequestreview-2943963356 is resolved, though I haven't tested that.
+> diff --git a/pkgs/development/tools/rust/cargo-pgrx/default.nix b/pkgs/development/tools/rust/cargo-pgrx/default.nix
+> @@ -76,4 +76,9 @@ in
+>      cargoHash = "sha256-pnMxWWfvr1/AEp8DvG4awig8zjdHizJHoZ5RJA8CL08=";
+>    };
+>  
+> +  cargo-pgrx_0_14_1 = generic {
+
+Would you mind using the latest patch release 0.14.3 ?

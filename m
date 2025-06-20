@@ -1,27 +1,19 @@
-From: "Ramblurr" <Ramblurr@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ccusage: init at 15.2.0
-Date: Fri, 20 Jun 2025 07:56:43 +0000
-Message-ID: <418299.rc2158287386@nixpkgs.nixlore.dev>
-In-Reply-To: <418299.r2944924193@nixpkgs.nixlore.dev>
-References: <418299@nixpkgs.nixlore.dev> <418299.r2944924193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fastchess: init at 1.4.0-alpha
+Date: Fri, 20 Jun 2025 07:56:48 +0000
+Message-ID: <418338.r2944924407@nixpkgs.nixlore.dev>
+In-Reply-To: <418338@nixpkgs.nixlore.dev>
+References: <418338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418299#discussion_r2158287386
-X-GitHub-Login: Ramblurr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418338#pullrequestreview-2944924407
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cl/claude-code-usage-monitor/package.nix b/pkgs/by-name/cl/claude-code-usage-monitor/package.nix
-> @@ -0,0 +1,106 @@
-> [...]
-> +  python3,
-> +  makeWrapper,
-> +  bun,
-> +  nodejs,
-> +}:
-> +
-> +let
-> +  # Create ccusage dependencies as a FOD
+Approved.
 
-This comment is not necessary.
+LGTM
+
+Reviewed-by: liberodark <liberodark@users.noreply.github.com>

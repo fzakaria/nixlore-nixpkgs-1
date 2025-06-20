@@ -1,42 +1,25 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.devito: 4.8.18 -> 4.8.19
-Date: Fri, 20 Jun 2025 19:12:33 +0000
-Message-ID: <418505.patch.e450ae566b13@nixpkgs.nixlore.dev>
-In-Reply-To: <418505@nixpkgs.nixlore.dev>
-References: <418505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] workflows/{check,reviewers}: don't run on staging-like PRs
+Date: Fri, 20 Jun 2025 19:18:27 +0000
+Message-ID: <418496.rc2159548105@nixpkgs.nixlore.dev>
+In-Reply-To: <418496.patch.7763be5a8046@nixpkgs.nixlore.dev>
+References: <418496@nixpkgs.nixlore.dev> <418496.patch.7763be5a8046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418505/commits/e450ae566b13d92ce6dd94562cbb6eca40d76300
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418496#discussion_r2159548105
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/devitocodes/devito/compare/refs/tags/v4.8.18...refs/tags/v4.8.19
+> diff --git a/.github/workflows/build.yml b/.github/workflows/build.yml
+> @@ -63,7 +66,7 @@ jobs:
+>        - name: Build NixOS manual
+>          if: |
+>            contains(matrix.builds, 'manual-nixos') && !cancelled() &&
+> -          (github.base_ref == 'master' || startsWith(github.base_ref, 'release-'))
+> +          !contains(inputs.baseType, 'staging')
 
-Changelog: https://github.com/devitocodes/devito/releases/tag/v4.8.19
----
- pkgs/development/python-modules/devito/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+When I initially read this, I thought it was looking for a "staging" substring infixed in the base branch name.
 
-diff --git a/pkgs/development/python-modules/devito/default.nix b/pkgs/development/python-modules/devito/default.nix
-index 3d2cc763a0e8..d4bcd7e0e9e6 100644
---- a/pkgs/development/python-modules/devito/default.nix
-+++ b/pkgs/development/python-modules/devito/default.nix
-@@ -32,14 +32,14 @@
- 
- buildPythonPackage rec {
-   pname = "devito";
--  version = "4.8.18";
-+  version = "4.8.19";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "devitocodes";
-     repo = "devito";
-     tag = "v${version}";
--    hash = "sha256-DJwdtUAmhgiTPifj1UmrE7tnXUiK3FwAry0USp5xJP0=";
-+    hash = "sha256-kE4u5r2GFe4Y+IdSEnNZEOAO9WoSIM00Ify1eLaflWI=";
-   };
- 
-   pythonRemoveDeps = [ "pip" ];
+That's clearly not the case, but I wonder if my initial confusion demonstrates the need to mention the new concept of a "branch type" in the workflows README?

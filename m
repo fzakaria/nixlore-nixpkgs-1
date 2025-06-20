@@ -1,15 +1,22 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/fish: allow disabling completion generation
-Date: Fri, 20 Jun 2025 13:51:50 +0000
-Message-ID: <418328.c2991725955@nixpkgs.nixlore.dev>
-In-Reply-To: <418328@nixpkgs.nixlore.dev>
-References: <418328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spire: move to finalAttrs pattern and enable tests
+Date: Fri, 20 Jun 2025 13:52:47 +0000
+Message-ID: <418263.rc2159054482@nixpkgs.nixlore.dev>
+In-Reply-To: <418263.rc2159020247@nixpkgs.nixlore.dev>
+References: <418263@nixpkgs.nixlore.dev> <418263.rc2159020247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418328#issuecomment-2991725955
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418263#discussion_r2159054482
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+> diff --git a/pkgs/by-name/sp/spire/package.nix b/pkgs/by-name/sp/spire/package.nix
+> @@ -38,11 +70,34 @@ buildGoModule rec {
+>      ln -vs $server/bin/spire-server $out/bin/spire-server
+>    '';
+>  
+> +  doInstallCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
+
+Good to know, ty

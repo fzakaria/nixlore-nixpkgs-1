@@ -1,50 +1,69 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.flake8: 7.2.0 -> 7.3.0
-Date: Fri, 20 Jun 2025 23:08:40 +0000
-Message-ID: <418574@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.pycodestyle: 2.13.0 -> 2.14.0
+Date: Fri, 20 Jun 2025 23:08:41 +0000
+Message-ID: <418574.patch.5b273f00efdc@nixpkgs.nixlore.dev>
+In-Reply-To: <418574@nixpkgs.nixlore.dev>
+References: <418574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418574
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418574/commits/5b273f00efdcd09bf828b4890fd312b9a48f2d3d
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/PyCQA/flake8/compare/refs/tags/7.2.0...refs/tags/7.3.0
+Diff: https://github.com/PyCQA/pycodestyle/compare/2.13.0...2.14.0
 
-Changelog: https://github.com/PyCQA/flake8/blob/7.3.0/docs/source/release-notes/7.3.0.rst
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+Changelog: https://github.com/PyCQA/pycodestyle/blob/2.14.0/CHANGES.txt
 ---
+ .../python-modules/pycodestyle/default.nix       | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/418574
-base-commit: 780c25a31c54caec59fd09cd5475144c29b2af2f
+diff --git a/pkgs/development/python-modules/pycodestyle/default.nix b/pkgs/development/python-modules/pycodestyle/default.nix
+index 17b39d3dabdb..90eed94b49e2 100644
+--- a/pkgs/development/python-modules/pycodestyle/default.nix
++++ b/pkgs/development/python-modules/pycodestyle/default.nix
+@@ -10,14 +10,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "pycodestyle";
+-  version = "2.13.0";
++  version = "2.14.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "PyCQA";
+     repo = "pycodestyle";
+-    rev = version;
+-    hash = "sha256-jpF0/sVzRjot8KRdXqvhWpdafzC/Fska6jmG3s2U6Wk=";
++    tag = version;
++    hash = "sha256-1EEQp/QEulrdU9tTe28NerQ33IWlAiSlicpmNYciW88=";
+   };
+ 
+   build-system = [ setuptools ];
+@@ -26,7 +26,7 @@ buildPythonPackage rec {
+ 
+   nativeCheckInputs = [ pytestCheckHook ];
+ 
+-  # https://github.com/PyCQA/pycodestyle/blob/2.13.0/tox.ini#L16
++  # https://github.com/PyCQA/pycodestyle/blob/2.14.0/tox.ini#L16
+   postCheck = ''
+     ${python.interpreter} -m pycodestyle --statistics pycodestyle.py
+   '';
+@@ -36,12 +36,12 @@ buildPythonPackage rec {
+     "test_check_nullbytes"
+   ];
+ 
+-  meta = with lib; {
+-    changelog = "https://github.com/PyCQA/pycodestyle/blob/${version}/CHANGES.txt";
++  meta = {
++    changelog = "https://github.com/PyCQA/pycodestyle/blob/${src.tag}/CHANGES.txt";
+     description = "Python style guide checker";
+     mainProgram = "pycodestyle";
+     homepage = "https://pycodestyle.pycqa.org/";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ kamadorueda ];
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ kamadorueda ];
+   };
+ }

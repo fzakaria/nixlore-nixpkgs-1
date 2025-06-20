@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] meowlnir: 0.5.0 -> 0.6.0
-Date: Fri, 20 Jun 2025 03:56:48 +0000
-Message-ID: <417316.merged.1750391808@nixpkgs.nixlore.dev>
-In-Reply-To: <417316@nixpkgs.nixlore.dev>
-References: <417316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kapitano: init at 1.1.2
+Date: Fri, 20 Jun 2025 05:01:24 +0000
+Message-ID: <417133.merged.1750395684@nixpkgs.nixlore.dev>
+In-Reply-To: <417133@nixpkgs.nixlore.dev>
+References: <417133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417316
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417133
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 13a6c1a2d08ea41223d24a3f2867802a7e4f556d.
+Merged into master as 8eddc6720f01ca9f31cc3f150f23bc8c19f3d164.

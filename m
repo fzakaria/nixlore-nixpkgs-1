@@ -1,27 +1,27 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kapitano: init at 1.1.2
-Date: Fri, 20 Jun 2025 03:40:47 +0000
-Message-ID: <417133.rc2157981397@nixpkgs.nixlore.dev>
-In-Reply-To: <417133.rc2157962396@nixpkgs.nixlore.dev>
-References: <417133@nixpkgs.nixlore.dev> <417133.rc2157962396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mautrix-gmessages: 0.6.2 -> 0.6.3
+Date: Fri, 20 Jun 2025 03:55:18 +0000
+Message-ID: <417309.c2989723987@nixpkgs.nixlore.dev>
+In-Reply-To: <417309@nixpkgs.nixlore.dev>
+References: <417309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417133#discussion_r2157981397
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417309#issuecomment-2989723987
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ka/kapitano/package.nix b/pkgs/by-name/ka/kapitano/package.nix
-> @@ -0,0 +1,75 @@
-> [...]
-> +  libxml2,
-> +  gobject-introspection,
-> +  wrapGAppsHook4,
-> +  librsvg,
-> +}:
-> +python3Packages.buildPythonApplication rec {
-> +  pname = "kapitano";
-> +  version = "1.1";
+## `nixpkgs-review` result
 
-Yes because `fetchFrom*` fetchers only had `source` as name of FOD. You have to remove the hash first (`hash = ""`) and run build again.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 417309 --extra-nixpkgs-config '{ allowInsecurePredicate = x: true; }'`
+Commit: `59afc7731064b852b73de68cfe289cd13018dc2c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mautrix-gmessages

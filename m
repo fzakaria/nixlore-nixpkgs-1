@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slipshow: init at 0.2.0
-Date: Fri, 20 Jun 2025 19:08:02 +0000
-Message-ID: <417039.merged.1750446482@nixpkgs.nixlore.dev>
-In-Reply-To: <417039@nixpkgs.nixlore.dev>
-References: <417039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/postgresql: fix docs on default package
+Date: Fri, 20 Jun 2025 19:24:17 +0000
+Message-ID: <416806.c2992597060@nixpkgs.nixlore.dev>
+In-Reply-To: <416806@nixpkgs.nixlore.dev>
+References: <416806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417039
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416806#issuecomment-2992597060
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a7e1610e22de0eadf2907f06b341b7b4cc83c15a.
+Also in immich, which uses the postgresql module package in a few places: https://github.com/NixOS/nixpkgs/blob/08f22084e6085d19bcfb4be30d1ca76ecb96fe54/nixos/modules/services/web-apps/immich.nix#L336
+
+This changed the behavior of 25.05 with the backport, so it may be worth fixing or reverting soon.

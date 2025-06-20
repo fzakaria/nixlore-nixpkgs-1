@@ -1,52 +1,104 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "Luna Nova" <git@lunnova.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rocmPackages.llvm.rocmcxx: rm bootstrap compiler references
-Date: Fri, 20 Jun 2025 15:10:10 +0000
-Message-ID: <418461@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rocmPackages.llvm.rocmcxx: rm bootstrap compiler references
+Date: Fri, 20 Jun 2025 15:10:11 +0000
+Message-ID: <418461.patch.f5177f3d1eec@nixpkgs.nixlore.dev>
+In-Reply-To: <418461@nixpkgs.nixlore.dev>
+References: <418461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418461
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418461/commits/f5177f3d1eec2d3608a438fe84a6235ce7be99cc
 X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+Fixes rocmPackages.clr failure due to gcc-unwrapped in
+disallowedRequisites.
 
-Fixes rocmPackages.clr failure due to gcc-unwrapped in disallowedRequisites.
-
-This also adds this as a disallowed requisite to rocmcxx so failure will happen closer to the cause if it regresses.
+This also adds this as a disallowed requisite to rocmcxx so
+failure will happen closer to the cause if it regresses.
 
 Fixes https://github.com/NixOS/nixpkgs/issues/417992
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ .../rocm-modules/6/llvm/default.nix           | 52 ++++++++++++-------
+ 1 file changed, 32 insertions(+), 20 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/418461
-base-commit: 3d6b4a8dd96aeaa93f4ae7302a2b3c239535d3d0
+diff --git a/pkgs/development/rocm-modules/6/llvm/default.nix b/pkgs/development/rocm-modules/6/llvm/default.nix
+index 5131fc979df8..c4174805684c 100644
+--- a/pkgs/development/rocm-modules/6/llvm/default.nix
++++ b/pkgs/development/rocm-modules/6/llvm/default.nix
+@@ -54,6 +54,8 @@ let
+     stdenv.cc.bintools
+     gcc-unwrapped
+     stdenvToBuildRocmLlvm
++    stdenvToBuildRocmLlvm.cc
++    stdenvToBuildRocmLlvm.cc.cc
+   ];
+   gcc-prefix =
+     let
+@@ -126,28 +128,36 @@ let
+     let
+       linked = symlinkJoin { inherit name paths; };
+     in
+-    runCommand name { } ''
+-      set -x
+-      mkdir -p $out/
+-      cp --reflink=auto -rL ${linked}/* $out/
+-      chmod -R +rw $out
+-      mkdir -p $out/usr
+-      ln -s $out/ $out/usr/local
+-      mkdir -p $out/nix-support/
+-      rm -rf $out/lib64 # we don't need mixed 32 bit
+-      echo 'export CC=clang' >> $out/nix-support/setup-hook
+-      echo 'export CXX=clang++' >> $out/nix-support/setup-hook
+-      mkdir -p $out/lib/clang/${llvmMajorVersion}/lib/linux/
+-      ln -s $out/lib/linux/libclang_rt.* $out/lib/clang/${llvmMajorVersion}/lib/linux/
++    runCommand name
++      {
++        # If this is erroring, try why-depends --precise on the symlinkJoin of inputs to look for the problem
++        # nix why-depends --precise .#rocmPackages.llvm.rocmcxx.linked /store/path/its/not/allowed
++        disallowedRequisites = disallowedRefsForToolchain;
++        passthru.linked = linked;
++      }
++      ''
++        set -x
++        mkdir -p $out/
++        cp --reflink=auto -rL ${linked}/* $out/
++        chmod -R +rw $out
++        mkdir -p $out/usr
++        ln -s $out/ $out/usr/local
++        mkdir -p $out/nix-support/
++        # we don't need mixed 32 bit, the presence of lib64 is used by LLVM to decide it's a multilib sysroot
++        rm -rf $out/lib64
++        echo 'export CC=clang' >> $out/nix-support/setup-hook
++        echo 'export CXX=clang++' >> $out/nix-support/setup-hook
++        mkdir -p $out/lib/clang/${llvmMajorVersion}/lib/linux/
++        ln -s $out/lib/linux/libclang_rt.* $out/lib/clang/${llvmMajorVersion}/lib/linux/
+ 
+-      find $out -type f -exec sed -i "s|${cc.out}|$out|g" {} +
+-      find $out -type f -exec sed -i "s|${cc.dev}|$out|g" {} +
++        find $out -type f -exec sed -i "s|${cc.out}|$out|g" {} +
++        find $out -type f -exec sed -i "s|${cc.dev}|$out|g" {} +
+ 
+-      # our /include now has more than clang expects, so this specific dir still needs to point to cc.dev
+-      # FIXME: could copy into a different subdir?
+-      sed -i 's|set(CLANG_INCLUDE_DIRS.*$|set(CLANG_INCLUDE_DIRS "${cc.dev}/include")|g' $out/lib/cmake/clang/ClangConfig.cmake
+-      ${lib.getExe rdfind} -makesymlinks true $out/ # create links *within* the sysroot to save space
+-    '';
++        # our /include now has more than clang expects, so this specific dir still needs to point to cc.dev
++        # FIXME: could copy into a different subdir?
++        sed -i 's|set(CLANG_INCLUDE_DIRS.*$|set(CLANG_INCLUDE_DIRS "${cc.dev}/include")|g' $out/lib/cmake/clang/ClangConfig.cmake
++        ${lib.getExe rdfind} -makesymlinks true $out/ # create links *within* the sysroot to save space
++      '';
+   findClangNostdlibincPatch =
+     x:
+     (
+@@ -371,6 +381,8 @@ rec {
+           postFixup =
+             (old.postFixup or "")
+             + ''
++              find $lib -type f -exec remove-references-to -t ${stdenvToBuildRocmLlvm.cc} {} +
++              find $lib -type f -exec remove-references-to -t ${stdenv.cc} {} +
+               find $lib -type f -exec remove-references-to -t ${stdenv.cc.cc} {} +
+               find $lib -type f -exec remove-references-to -t ${stdenv.cc.bintools} {} +
+             '';

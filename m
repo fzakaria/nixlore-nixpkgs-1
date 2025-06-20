@@ -1,33 +1,30 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/15] hyperkitty: disable check
-Date: Fri, 20 Jun 2025 07:40:15 +0000
-Message-ID: <418357.patch.ccd9a3065832@nixpkgs.nixlore.dev>
-In-Reply-To: <418357@nixpkgs.nixlore.dev>
-References: <418357@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] staging-next-25.05 iteration 1 - 2025-06-20
+Date: Fri, 20 Jun 2025 07:40:22 +0000
+Message-ID: <418358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418357/commits/ccd9a3065832e74fd562867dc1bafded56b5d696
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418358
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/mail/mailman/hyperkitty.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+##### Helpful links
 
-diff --git a/pkgs/servers/mail/mailman/hyperkitty.nix b/pkgs/servers/mail/mailman/hyperkitty.nix
-index be9dbbcf2d1b..d0a07fbb04e5 100644
---- a/pkgs/servers/mail/mailman/hyperkitty.nix
-+++ b/pkgs/servers/mail/mailman/hyperkitty.nix
-@@ -49,6 +49,10 @@ buildPythonPackage rec {
-     robot-detection
-   ];
- 
-+  # FAIL: test_help_output (hyperkitty.tests.commands.test_attachments_to_file.CommandTestCase.test_help_output)
-+  # AssertionError
-+  doCheck = false;
-+
-   # Some of these are optional runtime dependencies that are not
-   # listed as dependencies in pyproject.toml.  To use these, they
-   # should be dependencies of the Django Python environment, but not
+- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
+- important jobs:
+  https://hydra.nixos.org/job/nixpkgs/staging-next-25.05/unstable#tabs-constituents
+  https://hydra.nixos.org/job/nixos/staging-next-25.05-small/tested
+- jobsets:
+  https://hydra.nixos.org/jobset/nixpkgs/staging-next-25.05
+  https://hydra.nixos.org/jobset/nixos/staging-next-25.05-small
+- nix-review reports: https://malob.github.io/nix-review-tools-reports/
+- previous staging-next-25.05: _none_
+##### Important breakages
+
+_nothing notable so far_
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/418358
+base-commit: 14de587b2a48235ddd9598ea8ccba5b7c0c31c19

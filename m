@@ -1,15 +1,15 @@
-From: "rski" <rski@users.noreply.github.com>
+From: "yzx9" <yzx9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gopls: 0.19.0 -> 0.19.1
-Date: Fri, 20 Jun 2025 09:49:35 +0000
-Message-ID: <418386.c2990574513@nixpkgs.nixlore.dev>
-In-Reply-To: <418386@nixpkgs.nixlore.dev>
-References: <418386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] basicswap: 0.14.3 -> 0.14.4
+Date: Fri, 20 Jun 2025 09:52:02 +0000
+Message-ID: <418376.c2990586713@nixpkgs.nixlore.dev>
+In-Reply-To: <418376@nixpkgs.nixlore.dev>
+References: <418376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418386#issuecomment-2990574513
-X-GitHub-Login: rski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418376#issuecomment-2990586713
+X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 we should backport this version instead of 0.19.0, it fixes crashes introduced by .0
+please update the PR/commit title to `basicwap: 0.14.3 -> 0.14.4` to following the [commit conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions)

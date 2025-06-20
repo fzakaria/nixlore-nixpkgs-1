@@ -1,57 +1,52 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/21] libhandy: passthru outputBin as `bin`
-Date: Fri, 20 Jun 2025 13:11:27 +0000
-Message-ID: <418439.patch.c5e3a4f5c301@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/21] liboil: passthru outputBin as `bin`
+Date: Fri, 20 Jun 2025 13:11:28 +0000
+Message-ID: <418439.patch.4644535ce786@nixpkgs.nixlore.dev>
 In-Reply-To: <418439@nixpkgs.nixlore.dev>
 References: <418439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418439/commits/c5e3a4f5c301e06370e2c265a0032c849edc9e0a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418439/commits/4644535ce7862dd31e809924a00209895c0c4bb4
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libhandy/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ pkgs/by-name/li/liboil/package.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/libhandy/default.nix b/pkgs/development/libraries/libhandy/default.nix
-index f6fdf43b56b0..42ed89b79d91 100644
---- a/pkgs/development/libraries/libhandy/default.nix
-+++ b/pkgs/development/libraries/libhandy/default.nix
-@@ -25,7 +25,7 @@
-   runCommand,
+diff --git a/pkgs/by-name/li/liboil/package.nix b/pkgs/by-name/li/liboil/package.nix
+index f9f9cdc5ea93..1e3b7d10c943 100644
+--- a/pkgs/by-name/li/liboil/package.nix
++++ b/pkgs/by-name/li/liboil/package.nix
+@@ -5,12 +5,12 @@
+   pkg-config,
  }:
  
 -stdenv.mkDerivation rec {
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "libhandy";
-   version = "1.8.3";
- 
-@@ -41,7 +41,7 @@ stdenv.mkDerivation rec {
-   outputBin = "dev";
+   pname = "liboil";
+   version = "0.3.17";
  
    src = fetchurl {
--    url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
-+    url = "mirror://gnome/sources/libhandy/${lib.versions.majorMinor finalAttrs.version}/libhandy-${finalAttrs.version}.tar.xz";
-     hash = "sha256-BbSXIpBz/1V/ELMm4HTFBm+HQ6MC1IIKuXvLXNLasIc=";
+-    url = "${meta.homepage}/download/liboil-${version}.tar.gz";
++    url = "${finalAttrs.meta.homepage}/download/liboil-${finalAttrs.version}.tar.gz";
+     sha256 = "0sgwic99hxlb1av8cm0albzh8myb7r3lpcwxfm606l0bkc3h4pqh";
    };
  
-@@ -122,8 +122,9 @@ stdenv.mkDerivation rec {
+@@ -34,6 +34,8 @@ stdenv.mkDerivation rec {
+   # fixes a cast in inline asm: easier than patching
+   buildFlags = lib.optional stdenv.hostPlatform.isDarwin "CFLAGS=-fheinous-gnu-extensions";
  
-   passthru =
-     {
-+      bin = finalAttrs.finalPackage.${finalAttrs.outputBin}; # fix lib.getExe
-       updateScript = gnome.updateScript {
--        packageName = pname;
-+        packageName = "libhandy";
-         versionPolicy = "odd-unstable";
-       };
-     }
-@@ -150,4 +151,4 @@ stdenv.mkDerivation rec {
-     teams = [ teams.gnome ];
-     platforms = platforms.unix;
++  passthru.bin = finalAttrs.finalPackage.${finalAttrs.outputBin}; # fix lib.getExe
++
+   meta = with lib; {
+     description = "Library of simple functions that are optimized for various CPUs";
+     mainProgram = "oil-bugreport";
+@@ -42,4 +44,4 @@ stdenv.mkDerivation rec {
+     maintainers = with maintainers; [ lovek323 ];
+     platforms = platforms.all;
    };
 -}
 +})

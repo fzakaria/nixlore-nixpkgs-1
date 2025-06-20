@@ -1,27 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] actual-server: clean up
-Date: Fri, 20 Jun 2025 17:40:46 +0000
-Message-ID: <418218.rc2159436895@nixpkgs.nixlore.dev>
-In-Reply-To: <418218.rc2159391968@nixpkgs.nixlore.dev>
-References: <418218@nixpkgs.nixlore.dev> <418218.rc2159391968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] immich: 1.134.0 -> 1.135.0
+Date: Fri, 20 Jun 2025 17:42:51 +0000
+Message-ID: <418111.merged.1750441371@nixpkgs.nixlore.dev>
+In-Reply-To: <418111@nixpkgs.nixlore.dev>
+References: <418111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418218#discussion_r2159436895
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418111
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ac/actual-server/package.nix b/pkgs/by-name/ac/actual-server/package.nix
-> @@ -9,47 +9,43 @@
-> [...]
-> -    name = "actualbudget-actual-source";
-> -    owner = "actualbudget";
-> -    repo = "actual";
-> -    tag = "v${version}";
-> -    hash = "sha256-+6rMfFmqm7HLYMgmiG+DE2bH5WkIZxwTiy2L/CdZYEI=";
-> -  };
-> +  nodejs = nodejs_22;
-> +  yarn-berry = yarn-berry_4.override { inherit nodejs; };
-
-I'll revert this change.
+Merged into release-25.05 as a1ae8ef72f64a845ecce5c6dcf65d546bf7deeb4.

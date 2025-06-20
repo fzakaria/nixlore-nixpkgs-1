@@ -1,36 +1,27 @@
-From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
+From: "vaisriv" <vaisriv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] x2goserver: 4.1.0.3 -> 4.1.0.5
-Date: Fri, 20 Jun 2025 02:31:47 +0000
-Message-ID: <418311.patch.7a6cba3a9dd2@nixpkgs.nixlore.dev>
-In-Reply-To: <418311@nixpkgs.nixlore.dev>
-References: <418311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.timple: init at 0.1.8
+Date: Fri, 20 Jun 2025 02:35:49 +0000
+Message-ID: <418308.rc2157928125@nixpkgs.nixlore.dev>
+In-Reply-To: <418308.patch.5de22fc6efad@nixpkgs.nixlore.dev>
+References: <418308@nixpkgs.nixlore.dev> <418308.patch.5de22fc6efad@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418311/commits/7a6cba3a9dd26354d354aacba01b725422ca6641
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418308#discussion_r2157928125
+X-GitHub-Login: vaisriv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/x2/x2goserver/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/timple/default.nix b/pkgs/development/python-modules/timple/default.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +    numpy
+> +  ];
+> +
+> +  pythonImportsCheck = [ "timple" ];
+> +
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  meta = with lib; {
 
-diff --git a/pkgs/by-name/x2/x2goserver/package.nix b/pkgs/by-name/x2/x2goserver/package.nix
-index 37a19b0a063c..70ddc111b241 100644
---- a/pkgs/by-name/x2/x2goserver/package.nix
-+++ b/pkgs/by-name/x2/x2goserver/package.nix
-@@ -29,11 +29,11 @@
- 
- let
-   pname = "x2goserver";
--  version = "4.1.0.3";
-+  version = "4.1.0.5";
- 
-   src = fetchurl {
-     url = "https://code.x2go.org/releases/source/${pname}/${pname}-${version}.tar.gz";
--    sha256 = "Z3aqo1T1pE40nws8F21JiMiKYYwu30bJijeuicBp3NA=";
-+    hash = "sha256-Q1vbB84iQZ2eRWDf+Kyn+utrNgkdVayrwXZCm5Ia65Y=";
-   };
- 
-   x2go-perl = perlPackages.buildPerlPackage {
+Seems like the convention is still in dispute, but I'm not going to die on the hill of `with lib`lol.

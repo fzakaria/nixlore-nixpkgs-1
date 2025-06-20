@@ -1,137 +1,60 @@
-From: "Samuel Ainsworth" <skainsworth@gmail.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] python3Packages.anndata: fix build on aarch64-darwin
-Date: Fri, 20 Jun 2025 22:25:59 +0000
-Message-ID: <418562.patch.755e1298b9ad@nixpkgs.nixlore.dev>
-In-Reply-To: <418562@nixpkgs.nixlore.dev>
-References: <418562@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnome-decoder: overhaul derivation, move to pkgs/by-name
+Date: Fri, 20 Jun 2025 22:27:03 +0000
+Message-ID: <418563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418562/commits/755e1298b9add40a979d651313a0d6655148ae17
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418563
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/anndata/default.nix        | 99 ++++++++++---------
- 1 file changed, 53 insertions(+), 46 deletions(-)
++ Swapped `clangStdenv` for `stdenv` as that comes from the flatpak [manifest](https://gitlab.gnome.org/World/decoder/-/blob/master/build-aux/com.belmoussaoui.Decoder.Devel.json?ref_type=heads "link to manifest file") and the package builds fine with gcc as the linker.
++ Use `finalAttrs` instead of `rec`, `tag` instead of `rev`
++ As per moving into `by-name` and away from `top-level`, use `gst_all_1` attr for gstreamer libs.
++ Add glib and gtk4 into `nativeBuildInputs` as they are referenced in compile schemas and update icon cache respectively.
++ Remove outdated glycin snippet as image exporting and camera still works the same without it (also the link is to a very old version of glycin). I noticed this snippet repeated in other packages like `authenticator` so I'm looking for guidance on this one.
++ Furnished meta attrs (remove `with lib;` reorder attrs)
 
-diff --git a/pkgs/development/python-modules/anndata/default.nix b/pkgs/development/python-modules/anndata/default.nix
-index 8422becb6c41..4e79d8b013d8 100644
---- a/pkgs/development/python-modules/anndata/default.nix
-+++ b/pkgs/development/python-modules/anndata/default.nix
-@@ -25,6 +25,7 @@
-   pythonOlder,
-   scikit-learn,
-   scipy,
-+  stdenv,
-   typing-extensions,
-   zarr,
- }:
-@@ -90,54 +91,60 @@ buildPythonPackage rec {
-     "src/anndata/utils.py"
-   ];
- 
--  disabledTests = [
--    # doctests that require scanpy, creating a circular dependency chain. These
--    # do not work in disabledTestPaths for some reason.
--    "anndata._core.anndata.AnnData.concatenate"
--    "anndata._core.anndata.AnnData.obs_names_make_unique"
--    "anndata._core.anndata.AnnData.var_names_make_unique"
--    "anndata._core.merge.concat"
--    "anndata._core.merge.gen_reindexer"
--    "anndata._core.sparse_dataset.sparse_dataset"
--    "anndata._io.specs.registry.read_elem_as_dask"
--    "anndata._io.utils.report_read_key_on_error"
--    "anndata._io.utils.report_write_key_on_error"
--    "anndata._warnings.ImplicitModificationWarning"
--    "anndata.experimental.merge.concat_on_disk"
--    "anndata.experimental.multi_files._anncollection.AnnCollection"
--    "anndata.utils.make_index_unique"
--    "ci.scripts.min-deps.min_dep"
--    "concatenation.rst"
-+  disabledTests =
-+    [
-+      # doctests that require scanpy, creating a circular dependency chain. These
-+      # do not work in disabledTestPaths for some reason.
-+      "anndata._core.anndata.AnnData.concatenate"
-+      "anndata._core.anndata.AnnData.obs_names_make_unique"
-+      "anndata._core.anndata.AnnData.var_names_make_unique"
-+      "anndata._core.merge.concat"
-+      "anndata._core.merge.gen_reindexer"
-+      "anndata._core.sparse_dataset.sparse_dataset"
-+      "anndata._io.specs.registry.read_elem_as_dask"
-+      "anndata._io.utils.report_read_key_on_error"
-+      "anndata._io.utils.report_write_key_on_error"
-+      "anndata._warnings.ImplicitModificationWarning"
-+      "anndata.experimental.merge.concat_on_disk"
-+      "anndata.experimental.multi_files._anncollection.AnnCollection"
-+      "anndata.utils.make_index_unique"
-+      "ci.scripts.min-deps.min_dep"
-+      "concatenation.rst"
- 
--    # Tests that require cupy and GPU access. Introducing cupy as a dependency
--    # would make this package unfree and GPU access is not possible within the
--    # nix build environment anyhow.
--    "test_adata_raw_gpu"
--    "test_as_cupy_dask"
--    "test_as_dask_functions"
--    "test_concat_different_types_dask"
--    "test_concat_on_var_outer_join"
--    "test_concatenate_layers_misaligned"
--    "test_concatenate_layers_outer"
--    "test_concatenate_layers"
--    "test_concatenate_roundtrip"
--    "test_dask_to_memory_unbacked"
--    "test_ellipsis_index"
--    "test_error_on_mixed_device"
--    "test_gpu"
--    "test_io_spec_cupy"
--    "test_modify_view_component"
--    "test_nan_merge"
--    "test_pairwise_concat"
--    "test_raw_gpu"
--    "test_set_scalar_subset_X"
--    "test_transposed_concat"
--    "test_view_different_type_indices"
--    "test_view_of_view"
-+      # Tests that require cupy and GPU access. Introducing cupy as a dependency
-+      # would make this package unfree and GPU access is not possible within the
-+      # nix build environment anyhow.
-+      "test_adata_raw_gpu"
-+      "test_as_cupy_dask"
-+      "test_as_dask_functions"
-+      "test_concat_different_types_dask"
-+      "test_concat_on_var_outer_join"
-+      "test_concatenate_layers_misaligned"
-+      "test_concatenate_layers_outer"
-+      "test_concatenate_layers"
-+      "test_concatenate_roundtrip"
-+      "test_dask_to_memory_unbacked"
-+      "test_ellipsis_index"
-+      "test_error_on_mixed_device"
-+      "test_gpu"
-+      "test_io_spec_cupy"
-+      "test_modify_view_component"
-+      "test_nan_merge"
-+      "test_pairwise_concat"
-+      "test_raw_gpu"
-+      "test_set_scalar_subset_X"
-+      "test_transposed_concat"
-+      "test_view_different_type_indices"
-+      "test_view_of_view"
- 
--    # Tests that are seemingly broken. See https://github.com/scverse/anndata/issues/2017.
--    "test_concat_dask_sparse_matches_memory"
--  ];
-+      # Tests that are seemingly broken. See https://github.com/scverse/anndata/issues/2017.
-+      "test_concat_dask_sparse_matches_memory"
-+    ]
-+    ++ lib.optionals (stdenv.isAarch64 && stdenv.isDarwin) [
-+      # RuntimeError: Cluster failed to start: [Errno 1] Operation not permitted
-+      "test_dask_distributed_write"
-+      "test_read_lazy_h5_cluster"
-+    ];
- 
-   pythonImportsCheck = [ "anndata" ];
- 
+clangStdenv origin:
+```json
+   "sdk-extensions": [
+        "org.freedesktop.Sdk.Extension.rust-stable",
+        "org.freedesktop.Sdk.Extension.llvm18"
+    ],
+```
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/418563
+base-commit: a2b5af4710f1f9011a1ac5896b396c39debda090

@@ -1,69 +1,15 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fastchess: init at 1.4.0-alpha
+Subject: =?utf-8?q?[PATCH_058/100]_[Backport_staging-25.05]_libheif:_1.19.7_->_1.1?= =?utf-8?q?9.8,_adopt_orphan,_CVE=E2=80=A6?=
 Date: Fri, 20 Jun 2025 07:41:20 +0000
-Message-ID: <418338.r2944888061@nixpkgs.nixlore.dev>
-In-Reply-To: <418338@nixpkgs.nixlore.dev>
-References: <418338@nixpkgs.nixlore.dev>
+Message-ID: <418358.patch.e54d789d644f@nixpkgs.nixlore.dev>
+In-Reply-To: <418358@nixpkgs.nixlore.dev>
+References: <418358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418338#pullrequestreview-2944888061
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418358/commits/e54d789d644f99a6557dea76324498a0333c2d08
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Hi,
-
-I think is better to do this : 
-
-```nix
-{
-  lib,
-  stdenv,
-  fetchFromGitHub,
-  lowdown,
-  nix-update-script,
-}:
-
-stdenv.mkDerivation (finalAttrs: {
-  pname = "fastchess";
-  version = "1.4.0-alpha";
-
-  src = fetchFromGitHub {
-    owner = "Disservin";
-    repo = "fastchess";
-    tag = "v${finalAttrs.version}";
-    hash = "sha256-fzNpanfeXk7eKftzcs5MIaDBvzumaMQIhhQ8IDFjwPQ=";
-  };
-
-  buildInputs = [
-    lowdown
-  ];
-
-  postPatch = ''
-    substituteInPlace app/Makefile \
-      --replace "-march=native" "-march=x86-64"
-  '';
-
-  makeFlags = [
-    "PREFIX=${placeholder "out"}"
-  ];
-
-  passthru = {
-    updateScript = nix-update-script { };
-  };
-
-  meta = {
-    description = "Versatile command-line tool designed for running chess engine tournaments";
-    homepage = "https://github.com/Disservin/fastchess";
-    license = lib.licenses.mit;
-    maintainers = with lib.maintainers; [ ];
-    platforms = lib.platforms.linux;
-    mainProgram = "fastchess";
-  };
-})
-```
-
-Best Regards
+[nixlore: commit e54d789d644f99a6557dea76324498a0333c2d08 is a merge and has no patch of its own.]

@@ -1,25 +1,15 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] blackmagic-desktop-video: 14.4.1 -> 15.0, add updateScript
-Date: Fri, 20 Jun 2025 17:01:30 +0000
-Message-ID: <418135.rc2159384901@nixpkgs.nixlore.dev>
-In-Reply-To: <418135.rc2159317974@nixpkgs.nixlore.dev>
-References: <418135@nixpkgs.nixlore.dev> <418135.rc2159317974@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: mpd
+Date: Fri, 20 Jun 2025 17:03:48 +0000
+Message-ID: <418441.c2992276652@nixpkgs.nixlore.dev>
+In-Reply-To: <418441@nixpkgs.nixlore.dev>
+References: <418441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418135#discussion_r2159384901
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/418441#issuecomment-2992276652
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/decklink/default.nix b/pkgs/os-specific/linux/decklink/default.nix
-> @@ -32,22 +32,24 @@ stdenv.mkDerivation (finalAttrs: {
->        arch = stdenv.hostPlatform.uname.processor;
->      in
->      ''
-> -      tar xf Blackmagic_Desktop_Video_Linux_${lib.head (lib.splitString "a" finalAttrs.version)}/other/${arch}/desktopvideo-${finalAttrs.version}-${arch}.tar.gz
-> -      moduleRoot=$NIX_BUILD_TOP/desktopvideo-${finalAttrs.version}-${stdenv.hostPlatform.uname.processor}/usr/src
-> +      tar xf Blackmagic_Desktop_Video_Linux_${finalAttrs.version}/other/${arch}/desktopvideo-${finalAttrs.version}*-${arch}.tar.gz
-> +      bmVersion=$(ls -d $NIX_BUILD_TOP/desktopvideo-${finalAttrs.version}*-${arch}/usr/src | sed -e 's/.*desktopvideo-\([[:digit:]\.a-z]\+\).*/\1/')
-
-Understood. Good luck then :saluting_face:
+Fixed with https://github.com/NixOS/nixpkgs/pull/418139.

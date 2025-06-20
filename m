@@ -1,15 +1,20 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.homeassistant-stubs: 2025.6.0 -> 2025.6.1
-Date: Fri, 20 Jun 2025 00:15:40 +0000
-Message-ID: <418292.merged.1750378540@nixpkgs.nixlore.dev>
-In-Reply-To: <418292@nixpkgs.nixlore.dev>
-References: <418292@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] recoll: 1.39.1 -> 1.43.2
+Date: Fri, 20 Jun 2025 00:15:43 +0000
+Message-ID: <418294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418292
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418294
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5ca05d46a51c008d472b2762619ae16ed42e71c4.
+Bot-based backport to `release-25.05`, triggered by a label in #414547.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/418294
+base-commit: 70b261395100bcddc0849e7a3f5ab99c5ef49c8d

@@ -1,262 +1,95 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nixos/postfix-tlspol: init
-Date: Fri, 20 Jun 2025 13:05:04 +0000
-Message-ID: <418438.patch.7dbf3f27efbf@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixos/tests/postfix-tlspol: init
+Date: Fri, 20 Jun 2025 13:05:05 +0000
+Message-ID: <418438.patch.937d0f12a861@nixpkgs.nixlore.dev>
 In-Reply-To: <418438@nixpkgs.nixlore.dev>
 References: <418438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418438/commits/7dbf3f27efbf43bce2422d60082f7b0c93056509
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418438/commits/937d0f12a8617b916a390f5a9c1193d82d93585e
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-MTA-STS and DANE/TLSA resolver and TLS policy socketmap server for
-Postfix.
+Simple test if the service comes up and the CLI can interact with it and
+gives reasonable results.
 
-(cherry picked from commit 7c0f92f70bbe9ae6441bd68069970a9e7ace91bd)
+(cherry picked from commit 2288aab12d4b8d1e82dabe501772a30945e0b584)
 ---
- nixos/modules/module-list.nix                 |   1 +
- .../modules/services/mail/postfix-tlspol.nix  | 220 ++++++++++++++++++
- 2 files changed, 221 insertions(+)
- create mode 100644 nixos/modules/services/mail/postfix-tlspol.nix
+ nixos/tests/all-tests.nix                  |  1 +
+ nixos/tests/postfix-tlspol.nix             | 29 ++++++++++++++++++++++
+ pkgs/by-name/po/postfix-tlspol/package.nix |  5 ++++
+ 3 files changed, 35 insertions(+)
+ create mode 100644 nixos/tests/postfix-tlspol.nix
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 778be5d51ac9..625bc8489f2a 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -735,6 +735,7 @@
-   ./services/mail/opendkim.nix
-   ./services/mail/opensmtpd.nix
-   ./services/mail/pfix-srsd.nix
-+  ./services/mail/postfix-tlspol.nix
-   ./services/mail/postfix.nix
-   ./services/mail/postfixadmin.nix
-   ./services/mail/postgrey.nix
-diff --git a/nixos/modules/services/mail/postfix-tlspol.nix b/nixos/modules/services/mail/postfix-tlspol.nix
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index b5ac575ad25c..0a83c2e7c7d8 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -1086,6 +1086,7 @@ in
+     handleTest ./postfix-raise-smtpd-tls-security-level.nix
+       { };
+   postfixadmin = handleTest ./postfixadmin.nix { };
++  postfix-tlspol = runTest ./postfix-tlspol.nix;
+   postgres-websockets = runTest ./postgres-websockets.nix;
+   postgresql = handleTest ./postgresql { };
+   postgrest = runTest ./postgrest.nix;
+diff --git a/nixos/tests/postfix-tlspol.nix b/nixos/tests/postfix-tlspol.nix
 new file mode 100644
-index 000000000000..01373659da4a
+index 000000000000..0c76257f6a5a
 --- /dev/null
-+++ b/nixos/modules/services/mail/postfix-tlspol.nix
-@@ -0,0 +1,220 @@
++++ b/nixos/tests/postfix-tlspol.nix
+@@ -0,0 +1,29 @@
 +{
-+  config,
 +  lib,
-+  pkgs,
 +  ...
 +}:
-+
-+let
-+  inherit (lib)
-+    hasPrefix
-+    mkEnableOption
-+    mkIf
-+    mkOption
-+    mkPackageOption
-+    types
-+    ;
-+
-+  cfg = config.services.postfix-tlspol;
-+
-+  format = pkgs.formats.yaml_1_2 { };
-+in
-+
 +{
-+  options.services.postfix-tlspol = {
-+    enable = mkEnableOption "postfix-tlspol";
++  name = "postfix-tlspol";
 +
-+    package = mkPackageOption pkgs "postfix-tlspol" { };
++  meta.maintainers = with lib.maintainers; [ hexa ];
 +
-+    settings = mkOption {
-+      type = types.submodule {
-+        freeformType = format.type;
-+        options = {
-+          server = {
-+            address = mkOption {
-+              type = types.str;
-+              default = "unix:/run/postfix-tlspol/tlspol.sock";
-+              example = "127.0.0.1:8642";
-+              description = ''
-+                Path or address/port where postfix-tlspol binds its socket to.
-+              '';
-+            };
-+
-+            socket-permissions = mkOption {
-+              type = types.str;
-+              default = "0660";
-+              readOnly = true;
-+              description = ''
-+                Permissions to the UNIX socket, if configured.
-+
-+                ::: {.note}
-+                Due to hardening on the systemd unit the socket can never be created world readable/writable.
-+                :::
-+              '';
-+              apply = value: (builtins.fromTOML "v=0o${value}").v;
-+            };
-+
-+            log-level = mkOption {
-+              type = types.enum [
-+                "debug"
-+                "info"
-+                "warn"
-+                "error"
-+              ];
-+              default = "info";
-+              example = "warn";
-+              description = ''
-+                Log level
-+              '';
-+            };
-+
-+            prefetch = mkOption {
-+              type = types.bool;
-+              default = true;
-+              example = false;
-+              description = ''
-+                Whether to prefetch DNS records when the TTL of a cached record is about to expire.
-+              '';
-+            };
-+
-+            cache-file = mkOption {
-+              type = types.path;
-+              default = "/var/cache/postfix-tlspol/cache.db";
-+              readOnly = true;
-+              description = ''
-+                Path to the cache file.
-+              '';
-+            };
-+          };
-+
-+          dns = {
-+            server = mkOption {
-+              type = types.str;
-+              default = "127.0.0.1:53";
-+              description = ''
-+                IP and port to your DNS resolver
-+
-+                ::: {.note}
-+                The configured DNS resolver must validate DNSSEC signatures.
-+                :::
-+              '';
-+            };
-+          };
-+        };
-+      };
-+
-+      default = { };
-+      description = ''
-+        The postfix-tlspol configuration file as a Nix attribute set.
-+
-+        See the reference documentation for possible options.
-+        <https://github.com/Zuplu/postfix-tlspol/blob/main/configs/config.default.yaml>
-+      '';
-+    };
-+
-+    configurePostfix = mkOption {
-+      type = types.bool;
-+      default = true;
-+      description = ''
-+        Whether to configure the required settings to use postfix-tlspol in the local Postfix instance.
-+      '';
-+    };
++  nodes.machine = {
++    services.postfix-tlspol.enable = true;
 +  };
 +
-+  config = mkIf cfg.enable {
-+    environment.etc."postfix-tlspol/config.yaml".source =
-+      format.generate "postfix-tlspol.yaml" cfg.settings;
++  enableOCR = true;
 +
-+    environment.systemPackages = [ cfg.package ];
++  testScript = ''
++    import json
 +
-+    # https://github.com/Zuplu/postfix-tlspol#postfix-configuration
-+    services.postfix.config = mkIf (config.services.postfix.enable && cfg.configurePostfix) {
-+      smtp_dns_support_level = "dnssec";
-+      smtp_tls_security_level = "dane";
-+      smtp_tls_policy_maps =
-+        let
-+          address =
-+            if (hasPrefix "unix:" cfg.settings.server.address) then
-+              cfg.settings.server.address
-+            else
-+              "inet:${cfg.settings.server.address}";
-+        in
-+        [ "socketmap:${address}:QUERYwithTLSRPT" ];
-+    };
++    machine.wait_for_unit("postfix-tlspol.service")
 +
-+    systemd.services.postfix-tlspol = {
-+      after = [
-+        "nss-lookup.target"
-+        "network-online.target"
-+      ];
-+      wants = [
-+        "nss-lookup.target"
-+        "network-online.target"
-+      ];
-+      wantedBy = [ "multi-user.target" ];
++    with subtest("Interact with the service"):
++      machine.succeed("postfix-tlspol -purge")
 +
-+      description = "Postfix DANE/MTA-STS TLS policy socketmap service";
-+      documentation = [ "https://github.com/Zuplu/postfix-tlspol" ];
++      response = json.loads((machine.succeed("postfix-tlspol -query localhost")))
++      machine.log(json.dumps(response, indent=2))
 +
-+      # https://github.com/Zuplu/postfix-tlspol/blob/main/init/postfix-tlspol.service
-+      serviceConfig = {
-+        ExecStart = toString [
-+          (lib.getExe cfg.package)
-+          "-config"
-+          "/etc/postfix-tlspol/config.yaml"
-+        ];
-+        ExecReload = "${lib.getExe' pkgs.util-linux "kill"} -HUP $MAINPID";
-+        Restart = "always";
-+        RestartSec = 5;
++  '';
 +
-+        DynamicUser = true;
-+
-+        CacheDirectory = "postfix-tlspol";
-+        CapabilityBoundingSet = [ "" ];
-+        LockPersonality = true;
-+        MemoryDenyWriteExecute = true;
-+        NoNewPrivileges = true;
-+        PrivateDevices = true;
-+        PrivateTmp = true;
-+        PrivateUsers = true;
-+        ProcSubset = "pid";
-+        ProtectClock = true;
-+        ProtectControlGroups = true;
-+        ProtectHome = true;
-+        ProtectHostname = true;
-+        ProtectKernelLogs = true;
-+        ProtectKernelModules = true;
-+        ProtectKernelTunables = true;
-+        ProtectProc = "invisible";
-+        ProtectSystem = "strict";
-+        ReadOnlyPaths = [ "/etc/postfix-tlspol/config.yaml" ];
-+        RemoveIPC = true;
-+        RestrictAddressFamilies =
-+          [
-+            "AF_INET"
-+            "AF_INET6"
-+          ]
-+          ++ lib.optionals (lib.hasPrefix "unix:" cfg.settings.server.address) [
-+            "AF_UNIX"
-+          ];
-+        RestrictNamespace = true;
-+        RestrictRealtime = true;
-+        RestrictSUIDSGID = true;
-+        SystemCallArchitectures = "native";
-+        SystemCallFilter = [
-+          "@system-service"
-+          "~@privileged @resources"
-+        ];
-+        SystemCallErrorNumber = "EPERM";
-+        SecureBits = [
-+          "noroot"
-+          "noroot-locked"
-+        ];
-+        RuntimeDirectory = "postfix-tlspol";
-+        RuntimeDirectoryMode = "1750";
-+        WorkingDirectory = "/var/cache/postfix-tlspol";
-+        UMask = "0117";
-+      };
-+    };
-+  };
 +}
+diff --git a/pkgs/by-name/po/postfix-tlspol/package.nix b/pkgs/by-name/po/postfix-tlspol/package.nix
+index 7cb09d015092..6ae2c9e02398 100644
+--- a/pkgs/by-name/po/postfix-tlspol/package.nix
++++ b/pkgs/by-name/po/postfix-tlspol/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   buildGoModule,
+   fetchFromGitHub,
++  nixosTests,
+ }:
+ 
+ buildGoModule rec {
+@@ -22,6 +23,10 @@ buildGoModule rec {
+ 
+   ldflags = [ "-X main.Version=${version}" ];
+ 
++  passthru.tests = {
++    inherit (nixosTests) postfix-tlspol;
++  };
++
+   meta = {
+     description = "Lightweight MTA-STS + DANE/TLSA resolver and TLS policy server for Postfix, prioritizing DANE.";
+     homepage = "https://github.com/Zuplu/postfix-tlspol";

@@ -1,19 +1,24 @@
-From: "brianmcgillion" <brianmcgillion@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/sshd: add generateHostKeys setting
-Date: Fri, 20 Jun 2025 04:50:03 +0000
-Message-ID: <418136.c2989786996@nixpkgs.nixlore.dev>
-In-Reply-To: <418136@nixpkgs.nixlore.dev>
-References: <418136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sing-box: 1.11.13 -> 1.11.14
+Date: Fri, 20 Jun 2025 04:52:45 +0000
+Message-ID: <418129.c2989790398@nixpkgs.nixlore.dev>
+In-Reply-To: <418129@nixpkgs.nixlore.dev>
+References: <418129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418136#issuecomment-2989786996
-X-GitHub-Login: brianmcgillion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418129#issuecomment-2989790398
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just to chime in, similar to @tomfitzhenry, but my use case is sops-nix. From the README 
+Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
 
-> The easiest way to add new machines is by using SSH host keys (this requires OpenSSH to be enabled).
-
-So this would alleviate that need. I do not think that it is a very niche usecase using agenix/sops-nix.
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.05
+git worktree add -d .worktree/backport-418129-to-release-25.05 origin/release-25.05
+cd .worktree/backport-418129-to-release-25.05
+git switch --create backport-418129-to-release-25.05
+git cherry-pick -x e5e29a0108882f38fc81602b4f054147fe155a74
+```

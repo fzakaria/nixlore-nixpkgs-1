@@ -1,8 +1,8 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.smartypants: 2.0.1 -> 2.0.2
-Date: Fri, 20 Jun 2025 18:48:50 +0000
-Message-ID: <417737.closed.1750445330@nixpkgs.nixlore.dev>
+Date: Fri, 20 Jun 2025 18:48:54 +0000
+Message-ID: <417737.reopened.1750445334@nixpkgs.nixlore.dev>
 In-Reply-To: <417737@nixpkgs.nixlore.dev>
 References: <417737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

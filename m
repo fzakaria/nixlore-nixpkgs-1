@@ -1,35 +1,45 @@
-From: "Ramblurr" <Ramblurr@users.noreply.github.com>
+From: "transcaffeine" <transcaffeine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ccusage: init at 15.2.0
-Date: Fri, 20 Jun 2025 08:09:52 +0000
-Message-ID: <418299.r2944924193@nixpkgs.nixlore.dev>
-In-Reply-To: <418299@nixpkgs.nixlore.dev>
-References: <418299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.podman: 5.4.0.1 -> 5.5.0
+Date: Fri, 20 Jun 2025 08:10:05 +0000
+Message-ID: <418281.r2944957853@nixpkgs.nixlore.dev>
+In-Reply-To: <418281@nixpkgs.nixlore.dev>
+References: <418281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418299#pullrequestreview-2944924193
-X-GitHub-Login: Ramblurr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418281#pullrequestreview-2944957853
+X-GitHub-Login: transcaffeine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Hi welcome to nixpkgs, and congrats on your first package contribution!
+## `nixpkgs-review` result
 
-Thanks for adhering to the contribution guidelines with respect to formatting
-and so forth.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-However there are a few issues before this package can be added:
+Command: `nixpkgs-review pr 418281`
+Commit: `bbc61e99c389b0a09dd10bbfa4fd88b834a37671`
 
-1. The package does not build `nix-build -A claude-code-usage-monitor`
+---
+### `x86_64-linux`
 
-[rvjgdvxmdd0m8aqnxpy0azp0p7jf97pm-ccusage-deps-v13.0.1.drv.log](https://github.com/user-attachments/files/20832783/rvjgdvxmdd0m8aqnxpy0azp0p7jf97pm-ccusage-deps-v13.0.1.drv.log)
+  :white_check_mark: 15 packages built:
 
-2. [`ccusage`](https://www.npmjs.com/package/ccusage) should be submitted as a separate package and then consumed by this package. You can add that package as a commit in this PR, but it must be a standalone commit.
+- glances
+- glances.dist
+- nitrokey-fido2-firmware
+- pynitrokey (python313Packages.pynitrokey)
+- pynitrokey.dist (python313Packages.pynitrokey.dist)
+- python312Packages.nethsm
+- python312Packages.nethsm.dist
+- python312Packages.podman
+- python312Packages.podman.dist
+- python312Packages.pynitrokey
+- python312Packages.pynitrokey.dist
+- python313Packages.nethsm
+- python313Packages.nethsm.dist
+- python313Packages.podman
+- python313Packages.podman.dist
 
-3. As @acid-bong states, the PR title should have the same name as the most signififcant commit in the PR
-
-4. Please do not leave comments in from the AI tools like on line 12 of your patch, those are extra noise and not necessary.
-
-
-Let me know if you have any questions.
+Reviewed-by: transcaffeine <transcaffeine@users.noreply.github.com>

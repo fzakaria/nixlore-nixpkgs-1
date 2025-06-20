@@ -1,62 +1,49 @@
-From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 068/100] hwdata: switch to finalAttrs, remove configureFlags, add johnrtitor as maintainer
-Date: Fri, 20 Jun 2025 07:41:30 +0000
-Message-ID: <418358.patch.155a155357dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 069/100] python313Packages.pydantic-core: 2.33.0 -> 2.33.2
+Date: Fri, 20 Jun 2025 07:41:31 +0000
+Message-ID: <418358.patch.494a465ed5e8@nixpkgs.nixlore.dev>
 In-Reply-To: <418358@nixpkgs.nixlore.dev>
 References: <418358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418358/commits/155a155357dcb89eea53c4ba50601cf7684ed95d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418358/commits/494a465ed5e8b25e367104530d5d679ac3a40bce
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/395495#pullrequestreview-2736394121
-
-Signed-off-by: John Titor <50095635+JohnRTitor@users.noreply.github.com>
-(cherry picked from commit bd281eaba1e82ca8c28eee05d4ff9c9655366d92)
+https://github.com/pydantic/pydantic-core/releases/tag/v2.33.1
+https://github.com/pydantic/pydantic-core/releases/tag/v2.33.2
+(cherry picked from commit 13990d0cd59d0ee6539376f9b14c170930f5f964)
 ---
- pkgs/by-name/hw/hwdata/package.nix | 17 +++++++++--------
- 1 file changed, 9 insertions(+), 8 deletions(-)
+ pkgs/development/python-modules/pydantic-core/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/hw/hwdata/package.nix b/pkgs/by-name/hw/hwdata/package.nix
-index 087414ee6531..0f3c75650d40 100644
---- a/pkgs/by-name/hw/hwdata/package.nix
-+++ b/pkgs/by-name/hw/hwdata/package.nix
-@@ -4,26 +4,27 @@
-   fetchFromGitHub,
- }:
+diff --git a/pkgs/development/python-modules/pydantic-core/default.nix b/pkgs/development/python-modules/pydantic-core/default.nix
+index 0463c263c4ad..081b12075ec3 100644
+--- a/pkgs/development/python-modules/pydantic-core/default.nix
++++ b/pkgs/development/python-modules/pydantic-core/default.nix
+@@ -19,20 +19,20 @@
+ let
+   pydantic-core = buildPythonPackage rec {
+     pname = "pydantic-core";
+-    version = "2.33.0";
++    version = "2.33.2";
+     pyproject = true;
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "hwdata";
--  version = "0.395";
-+  version = "0.393";
+     src = fetchFromGitHub {
+       owner = "pydantic";
+       repo = "pydantic-core";
+       tag = "v${version}";
+-      hash = "sha256-F+ie8cJ1xl8i3kQSH6H24Vi5KSkRGjX/bXIfzY+ZayM=";
++      hash = "sha256-2jUkd/Y92Iuq/A31cevqjZK4bCOp+AEC/MAnHSt2HLY=";
+     };
  
-   src = fetchFromGitHub {
-     owner = "vcrhonek";
-     repo = "hwdata";
--    rev = "v${version}";
--    hash = "sha256-wLdJGaJVqClso75iRSpSVlobdx7Rv01YreiPsDzwjok=";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-RDp5NY9VYD0gylvzYpg9BytfRdQ6dim1jJtv32yeF3k=";
-   };
+     cargoDeps = rustPlatform.fetchCargoVendor {
+       inherit src;
+       name = "${pname}-${version}";
+-      hash = "sha256-bGhS36Fc7LUdpTHsIM1zn1vX2T/OX+fPewLxLGSZRrk=";
++      hash = "sha256-MY6Gxoz5Q7nCptR+zvdABh2agfbpqOtfTtor4pmkb9c=";
+     };
  
--  configureFlags = [ "--datadir=${placeholder "out"}/share" ];
--
-   doCheck = false; # this does build machine-specific checks (e.g. enumerates PCI bus)
- 
-   meta = {
-     homepage = "https://github.com/vcrhonek/hwdata";
-     description = "Hardware Database, including Monitors, pci.ids, usb.ids, and video cards";
-     license = lib.licenses.gpl2Plus;
--    maintainers = with lib.maintainers; [ pedrohlc ];
-+    maintainers = with lib.maintainers; [
-+      johnrtitor
-+      pedrohlc
-+    ];
-     platforms = lib.platforms.all;
-   };
--}
-+})
+     nativeBuildInputs = [

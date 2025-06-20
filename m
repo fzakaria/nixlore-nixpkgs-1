@@ -1,38 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clickhouse-backup: 2.6.22 -> 2.6.23
-Date: Fri, 20 Jun 2025 07:28:23 +0000
-Message-ID: <418352.patch.c2aed48ff58e@nixpkgs.nixlore.dev>
-In-Reply-To: <418352@nixpkgs.nixlore.dev>
-References: <418352@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_gaphor:_3.0.0_=E2=86=92_3.1.0;_overhaul_derivat?= =?utf-8?q?ion_builder?=
+Date: Fri, 20 Jun 2025 07:28:59 +0000
+Message-ID: <418335.rc2158244202@nixpkgs.nixlore.dev>
+In-Reply-To: <418335.patch.ee4b8baf8b58@nixpkgs.nixlore.dev>
+References: <418335@nixpkgs.nixlore.dev> <418335.patch.ee4b8baf8b58@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418352/commits/c2aed48ff58e9fdc83112fc7b023d4ce9831330b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418335#discussion_r2158244202
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cl/clickhouse-backup/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ga/gaphor/package.nix b/pkgs/by-name/ga/gaphor/package.nix
+> @@ -0,0 +1,113 @@
+> [...]
+> +  ];
+> +
+> +  postInstall = ''
+> +    install -Dm644 data/org.gaphor.Gaphor.appdata.xml -t $out/share/metainfo/
+> +
+> +    install -Dm644 data/org.gaphor.Gaphor.desktop -t $out/share/applications/
+> +    substituteInPlace $out/share/applications/org.gaphor.Gaphor.desktop \
+> +                      --replace-fail "Exec=gaphor" "Exec=$out/bin/gaphor"
 
-diff --git a/pkgs/by-name/cl/clickhouse-backup/package.nix b/pkgs/by-name/cl/clickhouse-backup/package.nix
-index c9bc615ce10a..daab64da5878 100644
---- a/pkgs/by-name/cl/clickhouse-backup/package.nix
-+++ b/pkgs/by-name/cl/clickhouse-backup/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule rec {
-   pname = "clickhouse-backup";
--  version = "2.6.22";
-+  version = "2.6.23";
- 
-   src = fetchFromGitHub {
-     owner = "Altinity";
-     repo = "clickhouse-backup";
-     rev = "v${version}";
--    hash = "sha256-EAaXRFNaK4BzLfvfdVdMiVPdv9giAxbA1UMGqDggjss=";
-+    hash = "sha256-r2Oc7WQcWw60g+Pcv4UrSEpxhUET46uNeqF67iK9cvU=";
-   };
- 
-   vendorHash = "sha256-tgDNKujpmDk6wcP9jEwfSbRWzJqiPs7aAWkkaD195Ss=";
+Don't.
+
+https://github.com/NixOS/nixpkgs/issues/308324

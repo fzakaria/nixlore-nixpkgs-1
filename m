@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kanidm_1_5: mark EOL, kanidm_1_4: remove
-Date: Fri, 20 Jun 2025 17:39:29 +0000
-Message-ID: <417915.c2992364009@nixpkgs.nixlore.dev>
-In-Reply-To: <417915@nixpkgs.nixlore.dev>
-References: <417915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.meshtastic: unpin packaging
+Date: Fri, 20 Jun 2025 19:24:12 +0000
+Message-ID: <417982.merged.1750447452@nixpkgs.nixlore.dev>
+In-Reply-To: <417982@nixpkgs.nixlore.dev>
+References: <417982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417915#issuecomment-2992364009
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417982
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #418485
+Merged into master as ef0853222d31a38478f38d6910390076eaafd994.

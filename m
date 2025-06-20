@@ -1,27 +1,27 @@
-From: "mhemeryck" <mhemeryck@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] structurizr-cli: init at 2025.05.28
-Date: Fri, 20 Jun 2025 19:52:12 +0000
-Message-ID: <417630.rc2159582895@nixpkgs.nixlore.dev>
-In-Reply-To: <417630.rc2158408407@nixpkgs.nixlore.dev>
-References: <417630@nixpkgs.nixlore.dev> <417630.rc2158408407@nixpkgs.nixlore.dev>
+Date: Fri, 20 Jun 2025 19:52:36 +0000
+Message-ID: <417630.rc2159583227@nixpkgs.nixlore.dev>
+In-Reply-To: <417630.patch.8dd338f83179@nixpkgs.nixlore.dev>
+References: <417630@nixpkgs.nixlore.dev> <417630.patch.8dd338f83179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417630#discussion_r2159582895
-X-GitHub-Login: mhemeryck
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417630#discussion_r2159583227
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/st/structurizr-cli/package.nix b/pkgs/by-name/st/structurizr-cli/package.nix
-> @@ -0,0 +1,91 @@
+> @@ -24,9 +24,11 @@ stdenv.mkDerivation (finalAttrs: {
 > [...]
-> +  gradleBuildTask = "installDist";
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +
-> +    mkdir -p $out/{bin,lib}
-> +
-> +    cp -r build/install/structurizr-cli $out/lib/structurizr-cli
+>    patches = [
+> -    (fetchpatch2 {
+> -      url = "https://patch-diff.githubusercontent.com/raw/structurizr/cli/pull/175.patch";
+> -      hash = "sha256-Ut9Rma54vb9UYtvHiCf8LI9i3trlCa45/60sRyKdPnQ=";
+> +    # Use `gradle-application-plugin` to generate scripts and dist zip instead of in-house launch script
+> +    # PR at https://github.com/structurizr/cli/pull/175
+> +    (fetchpatch {
+> +      url = "https://github.com/structurizr/cli/compare/v2025.05.28...1a11940d089a8d70d6e298660c6f5db638cc8d00.patch";
 
-I wasn't sure at first what you meant; I did replace it now with some loop that would try to find all of the relevant files and install each individually, but maybe that's not what you meant?
+Can we just use one single patch instead of a comparison ?

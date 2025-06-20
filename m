@@ -1,46 +1,67 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "Arnout Engelen" <arnout@bzzt.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/doc: document defining basic systemd services
-Date: Fri, 20 Jun 2025 09:46:05 +0000
-Message-ID: <418385@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/doc: document defining basic systemd services
+Date: Fri, 20 Jun 2025 09:46:06 +0000
+Message-ID: <418385.patch.aba83e0a5de6@nixpkgs.nixlore.dev>
+In-Reply-To: <418385@nixpkgs.nixlore.dev>
+References: <418385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418385
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418385/commits/aba83e0a5de6af2614cac9713c54fe99b6f680f4
 X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ .../administration/service-mgmt.chapter.md    | 23 ++++++++++++++++++-
+ nixos/doc/manual/redirects.json               |  3 +++
+ 2 files changed, 25 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/418385
-base-commit: c42d484a470999f8bcfd322d34168efd3ad5f2f4
+diff --git a/nixos/doc/manual/administration/service-mgmt.chapter.md b/nixos/doc/manual/administration/service-mgmt.chapter.md
+index 49e8d801fb80..8b64e4823c6e 100644
+--- a/nixos/doc/manual/administration/service-mgmt.chapter.md
++++ b/nixos/doc/manual/administration/service-mgmt.chapter.md
+@@ -121,7 +121,28 @@ Hence [garbage collection](#sec-nix-gc) will remove that file and you
+ will wind up with a broken symlink in your systemd configuration, which
+ in turn will not make the service / timer start on login.
+ 
+-## Template units {#sect-nixos-systemd-template-units}
++### Defining custom services {#sect-nixos-systemd-custom-services}
++
++You can define services by adding them to `systemd.services`:
++
++```nix
++systemd.services.myservice = {
++  after = [ "network-online.target" ];
++  requires = [ "network-online.target" ];
++
++  before = [ "multi-user.target" ];
++  wantedBy = [ "multi-user.target" ];
++
++  serviceConfig = {
++    ExecStart = "...";
++  };
++};
++```
++
++If you want to specify a multi-line script for `ExecStart`,
++you may want to use `pkgs.writeShellScript`.
++
++### Template units {#sect-nixos-systemd-template-units}
+ 
+ systemd supports templated units where a base unit can be started multiple
+ times with a different parameter. The syntax to accomplish this is
+diff --git a/nixos/doc/manual/redirects.json b/nixos/doc/manual/redirects.json
+index 625dd1516cd5..c845a318991f 100644
+--- a/nixos/doc/manual/redirects.json
++++ b/nixos/doc/manual/redirects.json
+@@ -1532,6 +1532,9 @@
+   "sect-nixos-systemd-nixos": [
+     "index.html#sect-nixos-systemd-nixos"
+   ],
++  "sect-nixos-systemd-custom-services": [
++    "index.html#sect-nixos-systemd-custom-services"
++  ],
+   "sect-nixos-systemd-template-units": [
+     "index.html#sect-nixos-systemd-template-units"
+   ],

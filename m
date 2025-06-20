@@ -1,25 +1,20 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] blackmagic-desktop-video: 14.4.1 -> 15.0, add updateScript
-Date: Fri, 20 Jun 2025 16:10:47 +0000
-Message-ID: <418135.rc2159317974@nixpkgs.nixlore.dev>
-In-Reply-To: <418135.patch.fc34ce8f3352@nixpkgs.nixlore.dev>
-References: <418135@nixpkgs.nixlore.dev> <418135.patch.fc34ce8f3352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitignore: add .cursor to gitignore
+Date: Fri, 20 Jun 2025 16:13:51 +0000
+Message-ID: <418373.c2992170145@nixpkgs.nixlore.dev>
+In-Reply-To: <418373@nixpkgs.nixlore.dev>
+References: <418373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418135#discussion_r2159317974
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418373#issuecomment-2992170145
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/decklink/default.nix b/pkgs/os-specific/linux/decklink/default.nix
-> @@ -32,22 +32,24 @@ stdenv.mkDerivation (finalAttrs: {
->        arch = stdenv.hostPlatform.uname.processor;
->      in
->      ''
-> -      tar xf Blackmagic_Desktop_Video_Linux_${lib.head (lib.splitString "a" finalAttrs.version)}/other/${arch}/desktopvideo-${finalAttrs.version}-${arch}.tar.gz
-> -      moduleRoot=$NIX_BUILD_TOP/desktopvideo-${finalAttrs.version}-${stdenv.hostPlatform.uname.processor}/usr/src
-> +      tar xf Blackmagic_Desktop_Video_Linux_${finalAttrs.version}/other/${arch}/desktopvideo-${finalAttrs.version}*-${arch}.tar.gz
-> +      bmVersion=$(ls -d $NIX_BUILD_TOP/desktopvideo-${finalAttrs.version}*-${arch}/usr/src | sed -e 's/.*desktopvideo-\([[:digit:]\.a-z]\+\).*/\1/')
+This is a project specific ignore because the .gitignore file belongs to this project. A global ignore would be applied in your personal git config: https://git-scm.com/docs/gitignore#_configuration or in `$GIT_DIR/info/exclude`
 
-try not to parse `ls` output, prefer to use globs or `find` (https://mywiki.wooledge.org/ParsingLs)
+If set globally in your config you can still explicitly `git add .cursor` in projects where you want it committed.
+Or for your personal ignore for just this project:
+
+`echo ".cursor" >> .git/info/exclude`

@@ -1,27 +1,21 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fuse3: avoid infinite recursion, don't build examples
-Date: Fri, 20 Jun 2025 13:01:22 +0000
-Message-ID: <417899.rc2158913413@nixpkgs.nixlore.dev>
-In-Reply-To: <417899.rc2155333112@nixpkgs.nixlore.dev>
-References: <417899@nixpkgs.nixlore.dev> <417899.rc2155333112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaPackages: update on 2025-06-19
+Date: Fri, 20 Jun 2025 13:23:02 +0000
+Message-ID: <418045.c2991632652@nixpkgs.nixlore.dev>
+In-Reply-To: <418045@nixpkgs.nixlore.dev>
+References: <418045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417899#discussion_r2158913413
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418045#issuecomment-2991632652
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/fuse/common.nix b/pkgs/os-specific/linux/fuse/common.nix
-> @@ -76,11 +76,17 @@ stdenv.mkDerivation rec {
-> [...]
-> +      "-Dudevrulesdir=/udev/rules.d"
-> +      "-Duseroot=false"
-> +      "-Dinitscriptdir="
-> +    ]
-> +    # examples fail to build on musl
-> +    # error: ‘RENAME_NOREPLACE’ was not declared in this scope
-> +    # lib.optionals instead of lib.mesonBool to avoid rebuilds
-> +    ++ lib.optionals (stdenv.hostPlatform.isMusl) [ "-Dexamples=false" ]
+https://github.com/NixOS/nixpkgs/pull/417200/files#r2158965904
 
-I think that would make sense.
+Maybe this could fix the `rocks-dev.nvim` checks?
+IIRC, busted/Penlight don't use luafilesystem if you set the lua interpreter.
+
+But the luafilesystem issue should probably be investigated too. It should be a transitive dependency of busted via Penlight (which is throwing the error).
+Penlight throws the error if `require("lfs")` fails - regardless of whether luafilesystem is actually missing or if the `lfs.so` library is broken and failed to load.

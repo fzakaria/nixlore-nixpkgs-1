@@ -1,16 +1,15 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tailscale: 1.84.0 -> 1.84.1
-Date: Thu, 19 Jun 2025 15:51:49 +0000
-Message-ID: <412896.c2988561918@nixpkgs.nixlore.dev>
-In-Reply-To: <412896@nixpkgs.nixlore.dev>
-References: <412896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] anystyle-cli: 1.3.1 -> 1.5.0
+Date: Fri, 20 Jun 2025 00:28:33 +0000
+Message-ID: <412562.merged.1750379313@nixpkgs.nixlore.dev>
+In-Reply-To: <412562@nixpkgs.nixlore.dev>
+References: <412562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412896#issuecomment-2988561918
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412562
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@krad246 Could you open a fresh GH issue with the tailscale version, nixpkgs version, your platform, etc. It'd help a lot to address the issue.
-Thanks
+Merged into master as 4ca9d1c3a0f41e67276c556ed4905ea4fea5f4a4.

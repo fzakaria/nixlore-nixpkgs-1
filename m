@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chameleon-cli: init at 2.0.0-unstable-2025-08-04
-Date: Fri, 20 Jun 2025 12:29:15 +0000
-Message-ID: <418420.reopened.1750422555@nixpkgs.nixlore.dev>
-In-Reply-To: <418420@nixpkgs.nixlore.dev>
-References: <418420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnucash: unbreak
+Date: Fri, 20 Jun 2025 12:29:17 +0000
+Message-ID: <418425.c2991384598@nixpkgs.nixlore.dev>
+In-Reply-To: <418425@nixpkgs.nixlore.dev>
+References: <418425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418420
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418425#issuecomment-2991384598
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closing in favor of #418426.

@@ -1,153 +1,56 @@
-From: "Vai Srivastava" <vaisriv@icloud.com>
+From: "peromage" <peromage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.fastf1: init at 3.6.1
-Date: Fri, 20 Jun 2025 02:26:41 +0000
-Message-ID: <418309.patch.f04dd1871e5d@nixpkgs.nixlore.dev>
-In-Reply-To: <418309@nixpkgs.nixlore.dev>
-References: <418309@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/9] rime-wanxiang: add data updater
+Date: Fri, 20 Jun 2025 02:28:41 +0000
+Message-ID: <418310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418309/commits/f04dd1871e5dfc91fe5becb75b292fe48b31a6ac
-X-GitHub-Login: vaisriv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418310
+X-GitHub-Login: peromage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: emaryn <197520219+emaryn@users.noreply.github.com>
-Co-authored-by: Yohann Boniface <edhyjox@gmail.com>
-Co-authored-by: dotlambda <github@dotlambda.de>
----
- .../python-modules/fastf1/default.nix         | 111 ++++++++++++++++++
- pkgs/top-level/python-packages.nix            |   2 +
- 2 files changed, 113 insertions(+)
- create mode 100644 pkgs/development/python-modules/fastf1/default.nix
+`rime-wanxiang` is known to have non-reproducible releases where data files are updated under the same tags.
 
-diff --git a/pkgs/development/python-modules/fastf1/default.nix b/pkgs/development/python-modules/fastf1/default.nix
-new file mode 100644
-index 000000000000..c8429560c3c6
---- /dev/null
-+++ b/pkgs/development/python-modules/fastf1/default.nix
-@@ -0,0 +1,111 @@
-+{
-+  # lib & utils
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  pytestCheckHook,
-+
-+  # build
-+  hatchling,
-+  hatch-vcs,
-+
-+  # deps
-+  cryptography,
-+  matplotlib,
-+  numpy,
-+  pandas,
-+  platformdirs,
-+  pydantic,
-+  pyjwt,
-+  python-dateutil,
-+  rapidfuzz,
-+  requests,
-+  requests-cache,
-+  scipy,
-+  signalrcore,
-+  timple,
-+  websockets,
-+
-+  # test deps
-+  requests-mock,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "fastf1";
-+  version = "3.8.1";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "theOehrly";
-+    repo = "Fast-F1";
-+    tag = "v${version}";
-+    hash = "sha256-PdkSeRQATXHr1DVu3JzUkquyi4g0uMABxm/1cEfBsC4=";
-+  };
-+
-+  build-system = [
-+    hatchling
-+    hatch-vcs
-+  ];
-+
-+  dependencies = [
-+    cryptography
-+    matplotlib
-+    numpy
-+    pandas
-+    platformdirs
-+    pydantic
-+    pyjwt
-+    python-dateutil
-+    rapidfuzz
-+    requests
-+    requests-cache
-+    scipy
-+    signalrcore
-+    timple
-+    websockets
-+  ];
-+  pythonRelaxDeps = [ "websockets" ];
-+
-+  postPatch = ''
-+    # xdoctest's tests call the F1 API
-+    # pytest-mpl's tests render images differently in the nix sandbox than in the test reference
-+    substituteInPlace pytest.ini \
-+      --replace-fail "addopts =" "" \
-+      --replace-fail "  --doctest-glob=\"*.rst\"" "" \
-+      --replace-fail "  --xdoctest" "" \
-+      --replace-fail "  --mpl-baseline-path=fastf1/tests/mpl-baseline" "" \
-+      --replace-fail "  --mpl-results-path=mpl-results" "" \
-+      --replace-fail "  --mpl" ""
-+  '';
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    requests-mock
-+  ];
-+
-+  disabledTestPaths = [
-+    # nix sandbox renders images differently than the test reference
-+    "fastf1/tests/test_example_plots.py"
-+
-+    # requires network access
-+    "fastf1/tests/test_api.py"
-+    "fastf1/tests/test_core.py"
-+    "fastf1/tests/test_events.py"
-+    "fastf1/tests/test_input_data_handling.py"
-+    "fastf1/tests/test_plotting.py"
-+    "fastf1/tests/test_livetiming.py"
-+    "fastf1/tests/test_mvapi.py"
-+    "fastf1/tests/test_laps.py"
-+    "fastf1/tests/test_telemetry.py"
-+  ];
-+
-+  pythonImportsCheck = [ "fastf1" ];
-+
-+  meta = {
-+    changelog = "https://github.com/theOehrly/Fast-F1/releases/tag/${src.tag}";
-+    description = "Python package for accessing and analyzing Formula 1 results, schedules, timing data and telemetry";
-+    homepage = "https://github.com/theOehrly/Fast-F1";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ vaisriv ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6544b79e9ae9..8aa3a0e08367 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5397,6 +5397,8 @@ self: super: with self; {
- 
-   fastexcel = callPackage ../development/python-modules/fastexcel { };
- 
-+  fastf1 = callPackage ../development/python-modules/fastf1 { };
-+
-   fastgit = callPackage ../development/python-modules/fastgit { };
- 
-   fasthtml = callPackage ../development/python-modules/fasthtml { };
+In this PR, an optional data updater script has been added along with the `rime-wanxiang` package to avoid repeated manual downloading since dictionaries are updated frequently.
+
+The updater script is not enabled by default for less surprise for users.  To enable it, users can override the parameter while evaluating the derivation, e.g.
+```nix
+pkgs.rime-wanxiang.override { useDataUpdater = true; }
+```
+Also, the `rime-wanxiang` has been updated to version `8.1.4` as the author merged both base and pro version into one, and the script intends to support for both versions.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/418310
+base-commit: fba6f87e2635373ac77608841d9a239ea35a410d

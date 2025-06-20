@@ -1,15 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Krutonium" <Krutonium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] matrix-synapse: 1.131.0 -> 1.132.0
-Date: Fri, 20 Jun 2025 21:15:00 +0000
-Message-ID: <417990.c2992949457@nixpkgs.nixlore.dev>
-In-Reply-To: <417990@nixpkgs.nixlore.dev>
-References: <417990@nixpkgs.nixlore.dev>
+Subject: Re: [Request] (optional?) patch to disable grabbing file associations in Wine
+Date: Fri, 20 Jun 2025 21:21:55 +0000
+Message-ID: <417972.c2992971078@nixpkgs.nixlore.dev>
+In-Reply-To: <417972@nixpkgs.nixlore.dev>
+References: <417972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417990#issuecomment-2992949457
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/417972#issuecomment-2992971078
+X-GitHub-Login: Krutonium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backported as https://github.com/NixOS/nixpkgs/pull/418544.
+> Not a wine maintainer, but I don't know if we should enforce our own preferences over upstream's defaults.
+
+I can appreciate that, but at the same time Wine is very naughty about grabbing preferential file associations - Every time I make a new prefix I have to fix every file association on it grabs, even with my xdg preferences configured via Nix.

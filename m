@@ -1,32 +1,41 @@
 From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] libretrack: pin in flutterPackages-source.v3_29
-Date: Fri, 20 Jun 2025 17:20:09 +0000
-Message-ID: <418484.patch.9a91909c8ad2@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] finamp: pin in flutter329
+Date: Fri, 20 Jun 2025 17:20:10 +0000
+Message-ID: <418484.patch.f29c05b0a487@nixpkgs.nixlore.dev>
 In-Reply-To: <418484@nixpkgs.nixlore.dev>
 References: <418484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418484/commits/9a91909c8ad2e4b23868ab4248d213af154e7407
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418484/commits/f29c05b0a48717166e7793749ab7c4db5b1a3fae
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b041c5c2aa081ae256269af9d9d74556f1857860)
+(cherry picked from commit 58d68d16027c3bc541f2bbeda61f83633e4cb431)
 ---
- pkgs/by-name/li/libretrack/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/fi/finamp/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/li/libretrack/package.nix b/pkgs/by-name/li/libretrack/package.nix
-index 0d238702d7ec..a2e37af40362 100644
---- a/pkgs/by-name/li/libretrack/package.nix
-+++ b/pkgs/by-name/li/libretrack/package.nix
-@@ -5,7 +5,7 @@
-   libappindicator,
- }:
- 
--flutterPackages-source.stable.buildFlutterApplication rec {
-+flutterPackages-source.v3_29.buildFlutterApplication rec {
-   pname = "libretrack";
-   version = "1.7.0";
- 
+diff --git a/pkgs/by-name/fi/finamp/package.nix b/pkgs/by-name/fi/finamp/package.nix
+index c0c2c69ddd9a..88faddb00d3a 100644
+--- a/pkgs/by-name/fi/finamp/package.nix
++++ b/pkgs/by-name/fi/finamp/package.nix
+@@ -1,7 +1,7 @@
+ {
+   lib,
+   stdenv,
+-  flutter,
++  flutter329,
+   mpv-unwrapped,
+   patchelf,
+   fetchFromGitHub,
+@@ -11,7 +11,7 @@
+ let
+   version = "0.9.16-beta";
+ in
+-flutter.buildFlutterApplication {
++flutter329.buildFlutterApplication {
+   inherit version;
+   pname = "finamp";
+   src = fetchFromGitHub {

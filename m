@@ -1,31 +1,21 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] workflows/{check,reviewers}: don't run on staging-like PRs
-Date: Fri, 20 Jun 2025 19:39:22 +0000
-Message-ID: <418496.rc2159570174@nixpkgs.nixlore.dev>
-In-Reply-To: <418496.patch.a3ce5970e073@nixpkgs.nixlore.dev>
-References: <418496@nixpkgs.nixlore.dev> <418496.patch.a3ce5970e073@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_openssh:_`ssh-keygen`=E2=80=99s_man_page_says_=E2=80=9Cline?= =?utf-8?q?s_Ns_=3D_Ns_number=E2=80=9D_instead_of_=E2=80=9Clines=3Dnumber?= =?utf-8?q?=E2=80=9D?=
+Date: Fri, 20 Jun 2025 19:39:34 +0000
+Message-ID: <418140.c2992621301@nixpkgs.nixlore.dev>
+In-Reply-To: <418140@nixpkgs.nixlore.dev>
+References: <418140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418496#discussion_r2159570174
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/418140#issuecomment-2992621301
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/pr.yml b/.github/workflows/pr.yml
-> @@ -39,12 +41,36 @@ jobs:
-> [...]
-> +            core.info('base types: ' + base)
-> +
-> +            const head = Object.entries({
-> +              development: context.payload.pull_request.head.repo.full_name == 'NixOS/nixpkgs' &&
-> +                /^staging-next|^haskell-updates$|^python-updates$/.test(context.payload.pull_request.head.ref)
-> +            }).filter(([k,v]) => v).map(([k,v]) => k).join(',')
-> +            core.setOutput('head', head)
-> +            core.info('head types: ' + head)
+If I understand correctly, there are 2 formats for manpages: 'mandoc' (https://man.openbsd.org/mdoc.7) and 'plain man'. Modern `man` supports both, but I suspect on other platforms there's `man` implementations (or other tools) that only support the 'plain man' format, not the 'mandoc' one.
 
-I'm think long-term this will be easier to maintain if extracted into a separate "branch names map" data file (yaml, toml, etc).
+The manpages for openssh are written in mandoc. Depending on the value of `mantype`, the openssh build process either just copies the mandoc manpage, or uses the `mdoc2man.awk` script to convert to 'plain man' format.
 
-That way, the branch type map can be maintained separately from the actual workflow logic. Similar principal to the `labeler.yml` files.
+However, it seems `mdoc2man.awk` has a limitation that it doesn't yet support the `Ns` macro (which puts 2 inputs together without adding a space between it) when it appears inside an `Ic` block (for 'command names').
 
-We already do a sparse checkout in this job, so it shouldn't be a problem to also grab an extra mapping file?
+While specifying `mantype=doc` might be fine for nixos (as our tools probably can process mandoc format just fine), of course it's also nice to fix the limitation in `mdoc2man.awk` upstream: https://github.com/openssh/openssh-portable/pull/578

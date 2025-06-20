@@ -1,17 +1,15 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: x2goserver: Build failure due to broken symlinks
-Date: Fri, 20 Jun 2025 02:32:22 +0000
-Message-ID: <413544.c2989629441@nixpkgs.nixlore.dev>
-In-Reply-To: <413544@nixpkgs.nixlore.dev>
-References: <413544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.05] perlPackages.IOTty: Fix RiscV cross-compilation
+Date: Fri, 20 Jun 2025 07:22:42 +0000
+Message-ID: <413166.merged.1750404162@nixpkgs.nixlore.dev>
+In-Reply-To: <413166@nixpkgs.nixlore.dev>
+References: <413166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/413544#issuecomment-2989629441
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413166
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I didn't find the reason why the build does that, but here is a PR for a hacky workaround: #418311
-
-@N-Parsons Could you test it?
+Merged into staging-25.05 as 32a2c26cae8510c4308058ccc274c142c72fc6b2.

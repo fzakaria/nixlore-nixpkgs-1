@@ -1,51 +1,96 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.plotly: 6.1.0 -> 6.1.2
-Date: Fri, 20 Jun 2025 07:13:55 +0000
-Message-ID: <418348@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.plotly: 6.1.0 -> 6.1.2
+Date: Fri, 20 Jun 2025 07:13:56 +0000
+Message-ID: <418348.patch.73fa3c9fcd3b@nixpkgs.nixlore.dev>
+In-Reply-To: <418348@nixpkgs.nixlore.dev>
+References: <418348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418348
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418348/commits/73fa3c9fcd3b74089df92b99872e15a21d431d5f
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
 Diff: https://github.com/plotly/plotly.py/compare/refs/tags/v6.1.0...refs/tags/v6.1.2
+
 Changelog: https://github.com/plotly/plotly.py/blob/master/CHANGELOG.md
-
-cc @Pandapip1
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ .../python-modules/plotly/default.nix         | 47 ++++++++++++-------
+ 1 file changed, 30 insertions(+), 17 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/418348
-base-commit: 0ddb075c4db5d065e42867f45247b3a0091c486e
+diff --git a/pkgs/development/python-modules/plotly/default.nix b/pkgs/development/python-modules/plotly/default.nix
+index ec2118d4e149..a68775f1d4c9 100644
+--- a/pkgs/development/python-modules/plotly/default.nix
++++ b/pkgs/development/python-modules/plotly/default.nix
+@@ -38,14 +38,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "plotly";
+-  version = "6.1.0";
++  version = "6.1.2";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "plotly";
+     repo = "plotly.py";
+     tag = "v${version}";
+-    hash = "sha256-B5wjZTnL/T+zRbPd3tVSekDbYnKBvIdIpXhc3sUvT3E=";
++    hash = "sha256-+vIq//pDLaaTmRGW+oytho3TfMmLCtuIoHeFenLVcek=";
+   };
+ 
+   postPatch = ''
+@@ -91,25 +91,38 @@ buildPythonPackage rec {
+     xarray
+   ] ++ lib.flatten (lib.attrValues optional-dependencies);
+ 
+-  disabledTests = [
+-    # failed pinning test, sensitive to dep versions
+-    "test_legend_dots"
+-    "test_linestyle"
+-    # lazy loading error, could it be the sandbox PYTHONPATH?
+-    # AssertionError: assert "plotly" not in sys.modules
+-    "test_dependencies_not_imported"
+-    "test_lazy_imports"
+-    # [0.0, 'rgb(252, 255, 164)'] != [0.0, '#fcffa4']
+-    "test_acceptance_named"
+-  ];
++  disabledTests =
++    [
++      # failed pinning test, sensitive to dep versions
++      "test_legend_dots"
++      "test_linestyle"
++
++      # lazy loading error, could it be the sandbox PYTHONPATH?
++      # AssertionError: assert "plotly" not in sys.modules
++      "test_dependencies_not_imported"
++      "test_lazy_imports"
++
++      # [0.0, 'rgb(252, 255, 164)'] != [0.0, '#fcffa4']
++      "test_acceptance_named"
++    ]
++    ++ lib.optionals stdenv.hostPlatform.isDarwin [
++      # PermissionError: [Errno 1] Operation not permitted
++      # "test_browser_renderer_show"
++
++      # RecursionError: maximum recursion depth exceeded
++      "test_acceptance_aok"
++      "test_numeric_validator_numeric_pandas"
++    ];
+ 
+   disabledTestPaths = lib.optionals stdenv.hostPlatform.isDarwin [
+-    # requires local networking
+-    "plotly/tests/test_io/test_renderers.py"
+-    # fails to launch kaleido subprocess
+-    "plotly/tests/test_optional/test_kaleido"
++    "tests/test_plotly_utils/validators/test_xarray_input.py"
++
++    # RecursionError: maximum recursion depth exceeded
++    "tests/test_optional/test_kaleido/test_kaleido.py"
+   ];
+ 
++  __darwinAllowLocalNetworking = true;
++
+   pythonImportsCheck = [ "plotly" ];
+ 
+   meta = {

@@ -1,13 +1,13 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] net-tools: rename from nettools
-Date: Fri, 20 Jun 2025 12:39:57 +0000
-Message-ID: <416056.rc2158869666@nixpkgs.nixlore.dev>
+Date: Fri, 20 Jun 2025 12:40:51 +0000
+Message-ID: <416056.rc2158871217@nixpkgs.nixlore.dev>
 In-Reply-To: <416056.rc2146684145@nixpkgs.nixlore.dev>
 References: <416056@nixpkgs.nixlore.dev> <416056.rc2146684145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416056#discussion_r2158869666
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416056#discussion_r2158871217
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >        which
 > -      nettools
 
-Thanks for working through this :)
+Done

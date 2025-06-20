@@ -1,17 +1,25 @@
-From: "l4b4r4b4b4" <l4b4r4b4b4@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: k3s: failed to prepare subPath
-Date: Tue, 17 Jun 2025 20:55:09 +0000
-Message-ID: <408044.c2981806719@nixpkgs.nixlore.dev>
-In-Reply-To: <408044@nixpkgs.nixlore.dev>
-References: <408044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lunasvg: 3.2.1 -> 3.3.0
+Date: Fri, 20 Jun 2025 00:24:28 +0000
+Message-ID: <408020.rc2157816417@nixpkgs.nixlore.dev>
+In-Reply-To: <408020.patch.62ccedfe0c6a@nixpkgs.nixlore.dev>
+References: <408020@nixpkgs.nixlore.dev> <408020.patch.62ccedfe0c6a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/408044#issuecomment-2981806719
-X-GitHub-Login: l4b4r4b4b4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408020#discussion_r2157816417
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@johanot interesting, might have had to inject the util-linux.withPatches to kubelet as well. I only added rke-server and agent and thought it would inherit... 
+> diff --git a/pkgs/by-name/lu/lunasvg/package.nix b/pkgs/by-name/lu/lunasvg/package.nix
+> @@ -24,14 +24,14 @@ stdenv.mkDerivation (finalAttrs: {
+>      plutovg
+>    ];
+>  
+> -  patches = [
+> -    # https://github.com/sammycage/lunasvg/pull/219
+> -    # can be removed when the PR 219 and a new release is created
+> -    ./use_system_plutovg.patch
 
-Will just run with my approach until the patch makes it through the staging processes and the revisit.
+please remove the file as well

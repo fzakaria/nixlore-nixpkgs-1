@@ -1,27 +1,36 @@
-From: "Zirconium419122" <Zirconium419122@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fastchess: init at 1.4.0-alpha
-Date: Fri, 20 Jun 2025 08:34:35 +0000
-Message-ID: <418338.rc2158358055@nixpkgs.nixlore.dev>
-In-Reply-To: <418338.rc2158353297@nixpkgs.nixlore.dev>
-References: <418338@nixpkgs.nixlore.dev> <418338.rc2158353297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ccusage: init at 15.2.0
+Date: Fri, 20 Jun 2025 08:38:06 +0000
+Message-ID: <418299.rc2158364148@nixpkgs.nixlore.dev>
+In-Reply-To: <418299.r2945046460@nixpkgs.nixlore.dev>
+References: <418299@nixpkgs.nixlore.dev> <418299.r2945046460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418338#discussion_r2158358055
-X-GitHub-Login: Zirconium419122
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418299#discussion_r2158364148
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fa/fastchess/package.nix b/pkgs/by-name/fa/fastchess/package.nix
-> @@ -0,0 +1,45 @@
+> diff --git a/pkgs/by-name/cl/claude-code-usage-monitor/package.nix b/pkgs/by-name/cl/claude-code-usage-monitor/package.nix
+> @@ -0,0 +1,106 @@
 > [...]
-> +  };
 > +
-> +  meta = {
-> +    description = "Versatile command-line tool designed for running chess engine tournaments";
-> +    homepage = "https://github.com/Disservin/fastchess";
-> +    license = lib.licenses.mit;
-> +    maintainers = with lib.maintainers; [ Zirconium419122 ];
-> +    platforms = lib.platforms.linux;
+> +  meta = with lib; {
+> +    description = "Real-time Claude Code usage monitor with predictions and warnings";
+> +    mainProgram = "claude-code-usage-monitor";
+> +    homepage = "https://github.com/Maciek-roboblog/Claude-Code-Usage-Monitor";
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [ eleloi ];
+> +  };
 
-Will do.
+```suggestion
+  meta = {
+    description = "Real-time Claude Code usage monitor with predictions and warnings";
+    mainProgram = "claude-code-usage-monitor";
+    homepage = "https://github.com/Maciek-roboblog/Claude-Code-Usage-Monitor";
+    license = lib.licenses.mit;
+    maintainers = with lib.maintainers; [ eleloi ];
+  };
+```
+Avoid `with lib`, it's a large scope and it slows down eval

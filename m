@@ -1,27 +1,15 @@
-From: "PatrickDaG" <PatrickDaG@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] actual-server: clean up
-Date: Fri, 20 Jun 2025 18:01:59 +0000
-Message-ID: <418218.rc2159462785@nixpkgs.nixlore.dev>
-In-Reply-To: <418218.rc2159406309@nixpkgs.nixlore.dev>
-References: <418218@nixpkgs.nixlore.dev> <418218.rc2159406309@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: kdepim-runtime-25.04.2
+Date: Fri, 20 Jun 2025 18:07:57 +0000
+Message-ID: <418486.c2992421790@nixpkgs.nixlore.dev>
+In-Reply-To: <418486@nixpkgs.nixlore.dev>
+References: <418486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418218#discussion_r2159462785
-X-GitHub-Login: PatrickDaG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/418486#issuecomment-2992421790
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ac/actual-server/package.nix b/pkgs/by-name/ac/actual-server/package.nix
-> @@ -9,47 +9,43 @@
-> [...]
->  
->    nativeBuildInputs = [
->      yarn-berry
-> -    nodejs_22
-> +    nodejs
->      yarn-berry.yarnBerryConfigHook
-> -    (python3.withPackages (ps: [ ps.setuptools ])) # Used by node-gyp
-> +    (python3.withPackages (ps: [ ps.distutils ])) # Used by node-gyp
-
-Are you sure? https://github.com/nodejs/node-gyp/blob/7d883b5cf4c26e76065201f85b0be36d5ebdcc0e/gyp/pyproject.toml#L2 Isn't this their dependency?
+Can't reproduce here.

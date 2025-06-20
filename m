@@ -1,15 +1,17 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "Cryolitia" <Cryolitia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixos/installation-device:_don=E2=80=99t_includ?= =?utf-8?q?e_`stdenv`?=
-Date: Fri, 20 Jun 2025 09:00:44 +0000
-Message-ID: <418267.c2990357109@nixpkgs.nixlore.dev>
-In-Reply-To: <418267@nixpkgs.nixlore.dev>
-References: <418267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ryzen-smu: 0.1.5-unstable-2024-01-03 -> 0.1.5-unstable-2025-06-04
+Date: Fri, 20 Jun 2025 09:01:40 +0000
+Message-ID: <418359.r2945122100@nixpkgs.nixlore.dev>
+In-Reply-To: <418359@nixpkgs.nixlore.dev>
+References: <418359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418267#issuecomment-2990357109
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418359#pullrequestreview-2945122100
+X-GitHub-Login: Cryolitia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It’s probably the WebKitGTK pulling in GCC thing. That should be fixed and then this should be something like a ~45 MiB uncompressed win I think.
+Approved.
+
+Reviewed-by: Cryolitia <Cryolitia@users.noreply.github.com>

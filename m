@@ -1,48 +1,189 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "Samuel Ainsworth" <skainsworth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] python3Packages.anndata: init at 0.11.4
-Date: Fri, 20 Jun 2025 22:25:52 +0000
-Message-ID: <418562@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] python3Packages.anndata: init at 0.11.4
+Date: Fri, 20 Jun 2025 22:25:53 +0000
+Message-ID: <418562.patch.bfb926c700c0@nixpkgs.nixlore.dev>
+In-Reply-To: <418562@nixpkgs.nixlore.dev>
+References: <418562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418562
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418562/commits/bfb926c700c0442b8104100bd9795453179781f1
 X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In pursuit of https://github.com/NixOS/nixpkgs/issues/313389
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ .../python-modules/anndata/default.nix        | 150 ++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |   2 +
+ 2 files changed, 152 insertions(+)
+ create mode 100644 pkgs/development/python-modules/anndata/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/418562
-base-commit: 30d29123c6cae95ee2740231e138f8a7d715eccf
+diff --git a/pkgs/development/python-modules/anndata/default.nix b/pkgs/development/python-modules/anndata/default.nix
+new file mode 100644
+index 000000000000..32b8ec7d72c6
+--- /dev/null
++++ b/pkgs/development/python-modules/anndata/default.nix
+@@ -0,0 +1,150 @@
++{
++  array-api-compat,
++  awkward,
++  boltons,
++  buildPythonPackage,
++  dask,
++  distributed,
++  fetchFromGitHub,
++  filelock,
++  h5py,
++  hatch-vcs,
++  hatchling,
++  joblib,
++  lib,
++  natsort,
++  numba,
++  numpy,
++  openpyxl,
++  packaging,
++  pandas,
++  pyarrow,
++  pytest-mock,
++  pytest-xdist,
++  pytestCheckHook,
++  pythonOlder,
++  scikit-learn,
++  scipy,
++  typing-extensions,
++  zarr,
++}:
++
++buildPythonPackage rec {
++  pname = "anndata";
++  version = "0.11.4";
++  format = "pyproject";
++
++  src = fetchFromGitHub {
++    owner = "scverse";
++    repo = "anndata";
++    tag = version;
++    hash = "sha256-9RDR0veZ8n2sq0kUbAkS2nP57u47cQxmubzuWWYBKBY=";
++  };
++
++  nativeBuildInputs = [
++    hatch-vcs
++    hatchling
++  ];
++
++  dependencies = [
++    array-api-compat
++    h5py
++    natsort
++    numpy
++    pandas
++    scipy
++  ];
++
++  checkInputs = [
++    awkward
++    boltons
++    dask
++    distributed
++    filelock
++    joblib
++    numba
++    openpyxl
++    pyarrow
++    pytest-mock
++    pytest-xdist
++    pytestCheckHook
++    scikit-learn
++    zarr
++  ];
++
++  # Optionally disable pytest-xdist to make it easier to debug the test suite.
++  # Test suite takes ~5 minutes without pytest-xdist. Note that some tests will
++  # fail when running without pytest-xdist ("worker_id not found").
++  # pytestFlagsArray = [ "-o" "addopts=" ];
++
++  disabledTestPaths = [
++    # Tests that require scanpy, creating a circular dependency chain
++    "src/anndata/_core/anndata.py"
++    "src/anndata/_core/merge.py"
++    "src/anndata/_core/sparse_dataset.py"
++    "src/anndata/_io/specs/registry.py"
++    "src/anndata/_io/utils.py"
++    "src/anndata/_warnings.py"
++    "src/anndata/experimental/merge.py"
++    "src/anndata/experimental/multi_files/_anncollection.py"
++    "src/anndata/utils.py"
++  ];
++
++  disabledTests = [
++    # doctests that require scanpy, creating a circular dependency chain. These
++    # do not work in disabledTestPaths for some reason.
++    "anndata._core.anndata.AnnData.concatenate"
++    "anndata._core.anndata.AnnData.obs_names_make_unique"
++    "anndata._core.anndata.AnnData.var_names_make_unique"
++    "anndata._core.merge.concat"
++    "anndata._core.merge.gen_reindexer"
++    "anndata._core.sparse_dataset.sparse_dataset"
++    "anndata._io.specs.registry.read_elem_as_dask"
++    "anndata._io.utils.report_read_key_on_error"
++    "anndata._io.utils.report_write_key_on_error"
++    "anndata._warnings.ImplicitModificationWarning"
++    "anndata.experimental.merge.concat_on_disk"
++    "anndata.experimental.multi_files._anncollection.AnnCollection"
++    "anndata.utils.make_index_unique"
++    "ci.scripts.min-deps.min_dep"
++    "concatenation.rst"
++
++    # Tests that require cupy and GPU access. Introducing cupy as a dependency
++    # would make this package unfree and GPU access is not possible within the
++    # nix build environment anyhow.
++    "test_adata_raw_gpu"
++    "test_as_cupy_dask"
++    "test_as_dask_functions"
++    "test_concat_different_types_dask"
++    "test_concat_on_var_outer_join"
++    "test_concatenate_layers_misaligned"
++    "test_concatenate_layers_outer"
++    "test_concatenate_layers"
++    "test_concatenate_roundtrip"
++    "test_dask_to_memory_unbacked"
++    "test_ellipsis_index"
++    "test_error_on_mixed_device"
++    "test_gpu"
++    "test_io_spec_cupy"
++    "test_modify_view_component"
++    "test_nan_merge"
++    "test_pairwise_concat"
++    "test_raw_gpu"
++    "test_set_scalar_subset_X"
++    "test_transposed_concat"
++    "test_view_different_type_indices"
++    "test_view_of_view"
++
++    # Tests that are seemingly broken. See https://github.com/scverse/anndata/issues/2017.
++    "test_concat_dask_sparse_matches_memory"
++  ];
++
++  pythonImportsCheck = [ "anndata" ];
++
++  meta = {
++    description = "Annotated data";
++    homepage = "https://anndata.readthedocs.io/";
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [ samuela ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 35539f3ee485..4295300d0ae6 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -681,6 +681,8 @@ self: super: with self; {
+ 
+   anitopy = callPackage ../development/python-modules/anitopy { };
+ 
++  anndata = callPackage ../development/python-modules/anndata { };
++
+   annexremote = callPackage ../development/python-modules/annexremote { };
+ 
+   annotated-types = callPackage ../development/python-modules/annotated-types { };

@@ -1,17 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mastodon: set services.postgresql.package in remote-databases test
-Date: Fri, 20 Jun 2025 11:11:14 +0000
-Message-ID: <417821.r2945669467@nixpkgs.nixlore.dev>
-In-Reply-To: <417821@nixpkgs.nixlore.dev>
-References: <417821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.posthog: 4.2.0 -> 5.0.0
+Date: Fri, 20 Jun 2025 11:28:56 +0000
+Message-ID: <417790.merged.1750418936@nixpkgs.nixlore.dev>
+In-Reply-To: <417790@nixpkgs.nixlore.dev>
+References: <417790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417821#pullrequestreview-2945669467
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417790
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>
+Merged into master as e3437ff63ce5b6292b416fdb1d250279b7485bd9.

@@ -1,40 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rclone: 1.70.0 -> 1.70.1
-Date: Fri, 20 Jun 2025 17:48:36 +0000
-Message-ID: <418466.c2992381259@nixpkgs.nixlore.dev>
-In-Reply-To: <418466@nixpkgs.nixlore.dev>
-References: <418466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.langchain-mongodb: 0.2.0 -> 0.2.0.dev1
+Date: Fri, 20 Jun 2025 17:48:41 +0000
+Message-ID: <418383.r2946927536@nixpkgs.nixlore.dev>
+In-Reply-To: <418383@nixpkgs.nixlore.dev>
+References: <418383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418466#issuecomment-2992381259
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418383#pullrequestreview-2946927536
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Built and tested on aarch64-Darwin.
 
-Command: `nixpkgs-review pr 418466`
-Commit: `88f129f5d168b0d00cdac112f1d5fe08db501881`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 14 packages built:
-
-- backrest
-- celeste
-- git-annex-remote-rclone
-- librclone
-- prometheus-restic-exporter
-- python312Packages.rclone-python
-- python312Packages.rclone-python.dist
-- python313Packages.rclone-python
-- python313Packages.rclone-python.dist
-- rclone
-- rclone.man
-- restic
-- resticprofile
-- restique
+Reviewed-by: sarahec <sarahec@users.noreply.github.com>

@@ -1,34 +1,15 @@
-From: "OPNA2608" <opna2608@protonmail.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] gst_all_1.gst-plugins-bad: Disable lcevcdecoder plugin
-Date: Fri, 20 Jun 2025 07:40:24 +0000
-Message-ID: <418358.patch.6ef0561dff11@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] Merge branch 'release-25.05' into staging-25.05
+Date: Fri, 20 Jun 2025 07:40:25 +0000
+Message-ID: <418358.patch.fc474a423461@nixpkgs.nixlore.dev>
 In-Reply-To: <418358@nixpkgs.nixlore.dev>
 References: <418358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418358/commits/6ef0561dff1185808927ebaa9c1cfc2897848109
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418358/commits/fc474a423461ec4aca7848a020d1b319cd241974
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 70e2c348ce5e3ffbf50d4d39035eb1ea57d558f8)
----
- pkgs/development/libraries/gstreamer/bad/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/libraries/gstreamer/bad/default.nix b/pkgs/development/libraries/gstreamer/bad/default.nix
-index 6ec90928417d..efb261a613e6 100644
---- a/pkgs/development/libraries/gstreamer/bad/default.nix
-+++ b/pkgs/development/libraries/gstreamer/bad/default.nix
-@@ -20,7 +20,9 @@
-   opencvSupport ? false,
-   opencv4,
-   faad2,
--  lcevcdecSupport ? lib.meta.availableOn stdenv.hostPlatform lcevcdec,
-+  # Enabling lcevcdecoder currently causes issues when attempting to decode regular h264 data
-+  # warning: No decoder available for type 'video/x-h264, stream-format=(string)avc, [...], lcevc=(boolean)false, [...]
-+  lcevcdecSupport ? false,
-   lcevcdec,
-   ldacbt,
-   liblc3,
+[nixlore: commit fc474a423461ec4aca7848a020d1b319cd241974 is a merge and has no patch of its own.]

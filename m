@@ -1,93 +1,59 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos-rebuild-ng: skip broken test for Nix < 2.18
-Date: Fri, 20 Jun 2025 23:07:56 +0000
-Message-ID: <418572.patch.c20ef42f01ae@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos-rebuild-ng: add passthru.tests for lix
+Date: Fri, 20 Jun 2025 23:07:57 +0000
+Message-ID: <418572.patch.c09622bb8d12@nixpkgs.nixlore.dev>
 In-Reply-To: <418572@nixpkgs.nixlore.dev>
 References: <418572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418572/commits/c20ef42f01aeb6a40e111cb810a031e5c7cd9ccf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418572/commits/c09622bb8d12c8a5380dc81591da827a0d280174
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The mock test for building with remote, but distinct target and build
-host checks a bunch of internals (how many shell commands are executed,
-which ones exactly) that are special cased on WITH_NIX_2_18, so the test
-breaks when that is false. I've opted to simply skip the test for now
-since the expected call list is very annoying to keep maintained and
-updated for multiple versions.
-
-This should fix NixOS configurations with config nix.package.version < 2.18.
-To keep it that way, I've added nixos-rebuild-ng with some nixVersions
-to passthru.tests that aren't likely to be removed in the short term.
+Note that the code currently assumes that checking >= 2.18 on the
+version of an opaque package is enough which works for many things as it
+is the fork point of Lix. However, future changes may need to reevaluate
+whether it is enough for every check (should more conditional code be
+added).
 ---
- pkgs/by-name/ni/nixos-rebuild-ng/package.nix     | 16 +++++++++++++++-
- .../ni/nixos-rebuild-ng/src/tests/test_main.py   |  5 +++++
- 2 files changed, 20 insertions(+), 1 deletion(-)
+ pkgs/by-name/ni/nixos-rebuild-ng/package.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
 diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/package.nix b/pkgs/by-name/ni/nixos-rebuild-ng/package.nix
-index 8590cc90549a..f02be7888d09 100644
+index f02be7888d09..e29b7d924149 100644
 --- a/pkgs/by-name/ni/nixos-rebuild-ng/package.nix
 +++ b/pkgs/by-name/ni/nixos-rebuild-ng/package.nix
-@@ -5,7 +5,6 @@
-   installShellFiles,
-   mkShell,
-   nix,
--  nixosTests,
-   python3,
-   python3Packages,
-   runCommand,
-@@ -16,6 +15,10 @@
-   # Very long tmp dirs lead to "too long for Unix domain socket"
-   # SSH ControlPath errors. Especially macOS sets long TMPDIR paths.
-   withTmpdir ? if stdenv.hostPlatform.isDarwin then "/tmp" else null,
-+  # passthru.tests
-+  nixosTests,
-+  nixVersions,
-+  nixos-rebuild-ng,
+@@ -18,6 +18,7 @@
+   # passthru.tests
+   nixosTests,
+   nixVersions,
++  lixPackageSets,
+   nixos-rebuild-ng,
  }:
  let
-   executable = if withNgSuffix then "nixos-rebuild-ng" else "nixos-rebuild";
-@@ -105,6 +108,17 @@ python3Packages.buildPythonApplication rec {
-       };
- 
-       tests = {
-+        with_nix_latest = nixos-rebuild-ng.override {
-+          nix = nixVersions.latest;
-+        };
-+        with_nix_stable = nixos-rebuild-ng.override {
-+          nix = nixVersions.stable;
-+        };
-+        with_nix_2_3 = nixos-rebuild-ng.override {
+@@ -26,6 +27,8 @@ let
+   # implemented in newer versions of Nix, but not necessary 2.18.
+   # However, Lix is a fork of Nix 2.18, so this looks like a good version
+   # to cut specific functionality.
++  # ATTN: This currently doesn't disambiguate between Nix and Lix, so using this
++  # in a conditional needs careful checking against both Nix implementations.
+   withNix218 = lib.versionAtLeast nix.version "2.18";
+ in
+ python3Packages.buildPythonApplication rec {
+@@ -118,6 +121,14 @@ python3Packages.buildPythonApplication rec {
+           # oldest / minimum supported version in nixpkgs
+           nix = nixVersions.nix_2_3;
+         };
++        with_lix_latest = nixos-rebuild-ng.override {
 +          # oldest / minimum supported version in nixpkgs
-+          nix = nixVersions.nix_2_3;
++          nix = lixPackageSets.latest.lix;
 +        };
-+
++        with_lix_stable = nixos-rebuild-ng.override {
++          # oldest / minimum supported version in nixpkgs
++          nix = lixPackageSets.stable.lix;
++        };
+ 
          inherit (nixosTests)
            nixos-rebuild-install-bootloader-ng
-           nixos-rebuild-specialisations-ng
-diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_main.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_main.py
-index 22b7054000a8..f65975b3e22c 100644
---- a/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_main.py
-+++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_main.py
-@@ -11,6 +11,7 @@ import pytest
- from pytest import MonkeyPatch
- 
- import nixos_rebuild as nr
-+from nixos_rebuild.constants import WITH_NIX_2_18
- 
- from .helpers import get_qualified_name
- 
-@@ -514,6 +515,10 @@ def test_execute_nix_switch_flake(mock_run: Mock, tmp_path: Path) -> None:
- @patch("subprocess.run", autospec=True)
- @patch("uuid.uuid4", autospec=True)
- @patch(get_qualified_name(nr.cleanup_ssh), autospec=True)
-+@pytest.mark.skipif(
-+    not WITH_NIX_2_18,
-+    reason="Tests internal logic based on the assumption that Nix >= 2.18",
-+)
- def test_execute_nix_switch_build_target_host(
-     mock_cleanup_ssh: Mock,
-     mock_uuid4: Mock,

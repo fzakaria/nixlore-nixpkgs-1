@@ -1,80 +1,89 @@
 From: "quartz" <weirdrock@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python3Packages.gevent-eventemitter: init at 2.1
-Date: Fri, 20 Jun 2025 19:24:26 +0000
-Message-ID: <418507.patch.1de95f9df30b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.steam: init at 1.4.4
+Date: Fri, 20 Jun 2025 19:24:27 +0000
+Message-ID: <418507.patch.009e813a4811@nixpkgs.nixlore.dev>
 In-Reply-To: <418507@nixpkgs.nixlore.dev>
 References: <418507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418507/commits/1de95f9df30b967c47a534417d0c9136bdf9459f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418507/commits/009e813a4811b16e534eb9c8a652f53343bab052
 X-GitHub-Login: weirdrock
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../gevent-eventemitter/default.nix           | 41 +++++++++++++++++++
+ .../python-modules/steam/default.nix          | 50 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/development/python-modules/gevent-eventemitter/default.nix
+ 2 files changed, 52 insertions(+)
+ create mode 100644 pkgs/development/python-modules/steam/default.nix
 
-diff --git a/pkgs/development/python-modules/gevent-eventemitter/default.nix b/pkgs/development/python-modules/gevent-eventemitter/default.nix
+diff --git a/pkgs/development/python-modules/steam/default.nix b/pkgs/development/python-modules/steam/default.nix
 new file mode 100644
-index 000000000000..d6ec63359584
+index 000000000000..0a19c24d0382
 --- /dev/null
-+++ b/pkgs/development/python-modules/gevent-eventemitter/default.nix
-@@ -0,0 +1,41 @@
++++ b/pkgs/development/python-modules/steam/default.nix
+@@ -0,0 +1,50 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
 +
++  six,
++  pycryptodomex,
++  requests,
++  urllib3,
++  vdf,
 +  gevent,
-+
-+  pytestCheckHook,
-+
++  protobuf,
++  gevent-eventemitter,
++  cachetools,
 +  setuptools,
 +}:
 +buildPythonPackage rec {
-+  pname = "gevent-eventemitter";
-+  version = "2.1";
++  pname = "steam";
++  version = "1.4.4";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "rossengeorgiev";
-+    repo = "gevent-eventemitter";
-+    tag = "v${version}";
-+    hash = "sha256-aW4OsQi3N5yAMdbTd8rxbb2qYMfFJBR4WQFIXvxpiMw=";
++    owner = "ValvePython";
++    repo = "steam";
++    rev = "v${version}";
++    hash = "sha256-OY04GsX3KMPvpsQl8sUurzFyJu+JKpES8B0iD6Z5uyw=";
 +  };
 +
 +  build-system = [ setuptools ];
 +
 +  dependencies = [
++    six
++    pycryptodomex
++    requests
++    urllib3
++    vdf
 +    gevent
-+  ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
++    protobuf
++    gevent-eventemitter
++    cachetools
 +  ];
 +
 +  meta = {
-+    description = "EventEmitter using gevent";
-+    homepage = "https://github.com/rossengeorgiev/gevent-eventemitter";
++    description = "Python package for interacting with Steam";
++    homepage = "https://github.com/ValvePython/steam";
 +    license = lib.licenses.mit;
 +    platforms = lib.platforms.linux;
 +    maintainers = with lib.maintainers; [ weirdrock ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ad4c7649a292..d37ca44566b9 100644
+index d37ca44566b9..a279ea8c0bda 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5737,6 +5737,8 @@ self: super: with self; {
+@@ -17182,6 +17182,8 @@ self: super: with self; {
  
-   gevent = callPackage ../development/python-modules/gevent { };
+   stdlibs = callPackage ../development/python-modules/stdlibs { };
  
-+  gevent-eventemitter = callPackage ../development/python-modules/gevent-eventemitter { };
++  steam = callPackage ../development/python-modules/steam { };
 +
-   gevent-socketio = callPackage ../development/python-modules/gevent-socketio { };
+   steamodd = callPackage ../development/python-modules/steamodd { };
  
-   gevent-websocket = callPackage ../development/python-modules/gevent-websocket { };
+   steamship = callPackage ../development/python-modules/steamship { };

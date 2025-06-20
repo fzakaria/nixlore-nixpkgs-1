@@ -1,12 +1,12 @@
 From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] vectorcode.chromadb: enable check phase
-Date: Fri, 20 Jun 2025 15:25:21 +0000
-Message-ID: <417811.rc2159237024@nixpkgs.nixlore.dev>
+Date: Fri, 20 Jun 2025 15:38:10 +0000
+Message-ID: <417811.rc2159270611@nixpkgs.nixlore.dev>
 In-Reply-To: <417811.rc2158609849@nixpkgs.nixlore.dev>
 References: <417811@nixpkgs.nixlore.dev> <417811.rc2158609849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417811#discussion_r2159237024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417811#discussion_r2159270611
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          # ValueError: An instance of Chroma already exists for ephemeral with different settings
 > +          "chromadb/test/test_chroma.py"
 
-We've never seen the concurrency issue on the base package. It has to do with the way the tests were set up (and was fixed between 0.6.3 and now).
+~~P.S. Technically, these last two tests could be excluded on Darwin only.~~ Just saw your note about the broken test on x86 linux also. How annoying.

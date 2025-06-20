@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libgpg-error: fix eval
-Date: Fri, 20 Jun 2025 12:13:59 +0000
-Message-ID: <418422.c2991318131@nixpkgs.nixlore.dev>
-In-Reply-To: <418422@nixpkgs.nixlore.dev>
-References: <418422@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] treewide: passthru outputBin as `bin`
+Date: Fri, 20 Jun 2025 12:14:12 +0000
+Message-ID: <418424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418422#issuecomment-2991318131
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418424
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, I already merged the other PR, because Eval is technically unable to finish right now, so we can't even see whether this fix is correct. Please reapply the revert + this fix!
+Reverts NixOS/nixpkgs#418419 and re-applies https://github.com/NixOS/nixpkgs/pull/410952. Now with fixed eval.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/418424
+base-commit: 9a1adfe7684c64c796d3f317516ebc25eaca495c

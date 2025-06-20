@@ -1,8 +1,8 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] kbd: split man & scripts outputs
-Date: Fri, 20 Jun 2025 18:59:03 +0000
-Message-ID: <417804.closed.1750445943@nixpkgs.nixlore.dev>
+Date: Fri, 20 Jun 2025 18:59:06 +0000
+Message-ID: <417804.reopened.1750445946@nixpkgs.nixlore.dev>
 In-Reply-To: <417804@nixpkgs.nixlore.dev>
 References: <417804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

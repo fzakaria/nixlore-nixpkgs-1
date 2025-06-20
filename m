@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.vl-convert-python: init at 1.7.0
-Date: Sun, 15 Jun 2025 22:31:15 +0000
-Message-ID: <397233.merged.1750026675@nixpkgs.nixlore.dev>
-In-Reply-To: <397233@nixpkgs.nixlore.dev>
-References: <397233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cups: 2.4.11 -> 2.4.12
+Date: Fri, 20 Jun 2025 21:58:32 +0000
+Message-ID: <397114.merged.1750456712@nixpkgs.nixlore.dev>
+In-Reply-To: <397114@nixpkgs.nixlore.dev>
+References: <397114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397233
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397114
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c17abc4200095d21ffca6dd8e6935667870e8d24.
+Merged into staging as 2626730a6b9554845a89cbd3f1efcce8a4d77d0d.

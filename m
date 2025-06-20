@@ -1,12 +1,12 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] calico-typha: 3.30.0 -> 3.30.2
+Subject: [PATCH 1/1] calico-cni-plugin: 3.30.0 -> 3.30.2
 Date: Fri, 20 Jun 2025 06:58:48 +0000
-Message-ID: <418342.patch.bd605cdd8991@nixpkgs.nixlore.dev>
-In-Reply-To: <418342@nixpkgs.nixlore.dev>
-References: <418342@nixpkgs.nixlore.dev>
+Message-ID: <418343.patch.1b60617789cb@nixpkgs.nixlore.dev>
+In-Reply-To: <418343@nixpkgs.nixlore.dev>
+References: <418343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418342/commits/bd605cdd899142f8527975197c20a74337861b3e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418343/commits/1b60617789cb990fce7c232b0c465bf602aa2a15
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

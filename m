@@ -1,39 +1,15 @@
-From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] linux/hardened/patches/6.6: v6.6.92-hardened1 -> v6.6.94-hardened1
-Date: Fri, 20 Jun 2025 17:06:28 +0000
-Message-ID: <418483.patch.e2406c53f0ae@nixpkgs.nixlore.dev>
-In-Reply-To: <418483@nixpkgs.nixlore.dev>
-References: <418483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eza: 0.21.4 -> 0.21.5
+Date: Fri, 20 Jun 2025 17:06:40 +0000
+Message-ID: <418389.merged.1750439200@nixpkgs.nixlore.dev>
+In-Reply-To: <418389@nixpkgs.nixlore.dev>
+References: <418389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418483/commits/e2406c53f0ae3b40df3c0255b9b826535a0ccfc0
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418389
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/hardened/patches.json | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/kernel/hardened/patches.json b/pkgs/os-specific/linux/kernel/hardened/patches.json
-index 5158b37e22ae..a2c9452954c0 100644
---- a/pkgs/os-specific/linux/kernel/hardened/patches.json
-+++ b/pkgs/os-specific/linux/kernel/hardened/patches.json
-@@ -72,11 +72,11 @@
-     "6.6": {
-         "patch": {
-             "extra": "-hardened1",
--            "name": "linux-hardened-v6.6.92-hardened1.patch",
--            "sha256": "1wm1wm76mlw0vyp6d28rf4qz8wqx0ri7zaajycwymh1zh4600pn7",
--            "url": "https://github.com/anthraxx/linux-hardened/releases/download/v6.6.92-hardened1/linux-hardened-v6.6.92-hardened1.patch"
-+            "name": "linux-hardened-v6.6.94-hardened1.patch",
-+            "sha256": "0i1dshmsr8v230qmbawda916420m6njwwmillcbr42hsagdjhd0i",
-+            "url": "https://github.com/anthraxx/linux-hardened/releases/download/v6.6.94-hardened1/linux-hardened-v6.6.94-hardened1.patch"
-         },
--        "sha256": "1v1pq9yzxrlaxx4y4cj5q3wska0jbv2inc7phqfw70fj88kai0hx",
--        "version": "6.6.92"
-+        "sha256": "0mncdsqbqrxii0hirnymi1kmg50jn9v0p26flimlf2xj4vm82fbi",
-+        "version": "6.6.94"
-     }
- }
+Merged into master as 47b0857783ca7d33db83c2308bbb619c85739339.

@@ -1,19 +1,15 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dtee: init at 1.1.3
-Date: Fri, 20 Jun 2025 03:59:38 +0000
-Message-ID: <417973.r2944484686@nixpkgs.nixlore.dev>
-In-Reply-To: <417973@nixpkgs.nixlore.dev>
-References: <417973@nixpkgs.nixlore.dev>
+Subject: Re: [Request] (optional?) patch to disable grabbing file associations in Wine
+Date: Fri, 20 Jun 2025 05:35:13 +0000
+Message-ID: <417972.c2989849671@nixpkgs.nixlore.dev>
+In-Reply-To: <417972@nixpkgs.nixlore.dev>
+References: <417972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417973#pullrequestreview-2944484686
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/417972#issuecomment-2989849671
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Welcome to the ~~cult~~ family and good luck nixxing :metal:
-
-Reviewed-by: acid-bong <acid-bong@users.noreply.github.com>
+Not a wine maintainer, but I don't know if we should enforce our own preferences over upstream's defaults.

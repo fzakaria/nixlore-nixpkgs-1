@@ -1,15 +1,15 @@
-From: "arminius-smh" <arminius-smh@users.noreply.github.com>
+From: "gjorquera" <gjorquera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprswitch: 3.3.2 -> 4.0.0
-Date: Fri, 20 Jun 2025 16:42:45 +0000
-Message-ID: <412674.closed.1750437765@nixpkgs.nixlore.dev>
-In-Reply-To: <412674@nixpkgs.nixlore.dev>
-References: <412674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] signal-desktop-bin: 7.55.0 -> 7.58.0
+Date: Fri, 20 Jun 2025 18:51:29 +0000
+Message-ID: <413044.c2992534298@nixpkgs.nixlore.dev>
+In-Reply-To: <413044@nixpkgs.nixlore.dev>
+References: <413044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412674
-X-GitHub-Login: arminius-smh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413044#issuecomment-2992534298
+X-GitHub-Login: gjorquera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+It worked for me in `aarch64-darwin`. I was able to open the app, I don't see the "update" message, and I can communicate with people.

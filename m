@@ -1,22 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "Brisingr05" <Brisingr05@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] net-tools: rename from nettools
-Date: Fri, 20 Jun 2025 12:40:51 +0000
-Message-ID: <416056.rc2158871217@nixpkgs.nixlore.dev>
-In-Reply-To: <416056.rc2146684145@nixpkgs.nixlore.dev>
-References: <416056@nixpkgs.nixlore.dev> <416056.rc2146684145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xdg-terminal-exec: 0.12.4 -> 0.13.1
+Date: Fri, 20 Jun 2025 12:41:59 +0000
+Message-ID: <416067.c2991441436@nixpkgs.nixlore.dev>
+In-Reply-To: <416067@nixpkgs.nixlore.dev>
+References: <416067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416056#discussion_r2158871217
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416067#issuecomment-2991441436
+X-GitHub-Login: Brisingr05
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gnutls/default.nix b/pkgs/development/libraries/gnutls/default.nix
-> @@ -163,7 +163,7 @@ stdenv.mkDerivation rec {
->      ]
->      ++ lib.optionals doCheck [
->        which
-> -      nettools
-
-Done
+v0.13.1 has been tagged: https://github.com/Vladimir-csp/xdg-terminal-exec/releases/tag/v0.13.1

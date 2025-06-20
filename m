@@ -1,59 +1,44 @@
 From: "Fang Deng" <fang@elfang.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/9] rime-wanxiang: make data updater optional
-Date: Fri, 20 Jun 2025 02:28:47 +0000
-Message-ID: <418310.patch.9c6303976f65@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/9] rime-wanxiang: update meta info
+Date: Fri, 20 Jun 2025 02:28:48 +0000
+Message-ID: <418310.patch.048df1e3c60e@nixpkgs.nixlore.dev>
 In-Reply-To: <418310@nixpkgs.nixlore.dev>
 References: <418310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418310/commits/9c6303976f65dc0c2d6806586ab8a4ebe5820a3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418310/commits/048df1e3c60e153875d12d3c98bca987411050a9
 X-GitHub-Login: peromage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ri/rime-wanxiang/package.nix | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+ pkgs/by-name/ri/rime-wanxiang/package.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/ri/rime-wanxiang/package.nix b/pkgs/by-name/ri/rime-wanxiang/package.nix
-index 9746666b66fa..0d4b464f9e64 100644
+index 0d4b464f9e64..d007046e3e86 100644
 --- a/pkgs/by-name/ri/rime-wanxiang/package.nix
 +++ b/pkgs/by-name/ri/rime-wanxiang/package.nix
-@@ -5,8 +5,14 @@
-   librime,
-   rime-data,
-   nix-update-script,
-+  callPackage,
-+  useDataUpdater ? false,
- }:
+@@ -98,14 +98,18 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+       package. Same goes for dictionary releases.
  
-+let
-+  dataUpdater = callPackage ./data-updater.nix {};
+       To make it easier updating grammar model and dictionaries, users can
+-      run the helper script `update-rime-wanxiang-data` shipped with this
+-      package.
++      run the helper script `rime-wanxiang-data-updater` shipped with this
++      package.  It is disabled by default.  Use override to enable it.
 +
-+in
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "rime-wanxiang";
-   version = "8.1.4";
-@@ -23,6 +29,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     rime-data
-   ];
- 
-+  buildInputs = lib.optional useDataUpdater dataUpdater;
-+
-   dontConfigure = true;
- 
-   postPatch = ''
-@@ -54,6 +62,12 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     runHook postInstall
-   '';
- 
-+  postInstall = lib.optionalString useDataUpdater ''
-+    bin=$out/bin
-+    mkdir -p $bin
-+    ln -s ${dataUpdater}/bin/* $bin
-+  '';
-+
-   passthru.updateScript = nix-update-script { };
- 
-   meta = {
++      ```nix
++      pkgs.rime-wanxiang.override { useDataUpdater = true; }
++      ```
+     '';
+     homepage = "https://github.com/amzxyz/rime_wanxiang";
+     downloadPage = "https://github.com/amzxyz/rime_wanxiang/releases";
+     changelog = "https://github.com/amzxyz/rime_wanxiang/releases/tag/v${finalAttrs.version}";
+     license = lib.licenses.cc-by-40;
+-    maintainers = with lib.maintainers; [ rc-zb ];
++    maintainers = with lib.maintainers; [ rc-zb peromage];
+     platforms = lib.platforms.all;
+   };
+ })

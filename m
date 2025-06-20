@@ -1,60 +1,242 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Jasi" <normalc@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnome-decoder: overhaul derivation, move to pkgs/by-name
-Date: Fri, 20 Jun 2025 22:27:03 +0000
-Message-ID: <418563@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnome-decoder: overhaul derivation, move to pkgs/by-name
+Date: Fri, 20 Jun 2025 22:27:04 +0000
+Message-ID: <418563.patch.106ba85d7120@nixpkgs.nixlore.dev>
+In-Reply-To: <418563@nixpkgs.nixlore.dev>
+References: <418563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418563
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418563/commits/106ba85d7120eb4049b7764088e71fe38e5945d6
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-+ Swapped `clangStdenv` for `stdenv` as that comes from the flatpak [manifest](https://gitlab.gnome.org/World/decoder/-/blob/master/build-aux/com.belmoussaoui.Decoder.Devel.json?ref_type=heads "link to manifest file") and the package builds fine with gcc as the linker.
-+ Use `finalAttrs` instead of `rec`, `tag` instead of `rev`
-+ As per moving into `by-name` and away from `top-level`, use `gst_all_1` attr for gstreamer libs.
-+ Add glib and gtk4 into `nativeBuildInputs` as they are referenced in compile schemas and update icon cache respectively.
-+ Remove outdated glycin snippet as image exporting and camera still works the same without it (also the link is to a very old version of glycin). I noticed this snippet repeated in other packages like `authenticator` so I'm looking for guidance on this one.
-+ Furnished meta attrs (remove `with lib;` reorder attrs)
-
-clangStdenv origin:
-```json
-   "sdk-extensions": [
-        "org.freedesktop.Sdk.Extension.rust-stable",
-        "org.freedesktop.Sdk.Extension.llvm18"
-    ],
-```
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ .../graphics/gnome-decoder/default.nix        | 97 -------------------
+ pkgs/by-name/gn/gnome-decoder/package.nix     | 90 +++++++++++++++++
+ pkgs/top-level/all-packages.nix               | 10 --
+ 3 files changed, 90 insertions(+), 107 deletions(-)
+ delete mode 100644 pkgs/applications/graphics/gnome-decoder/default.nix
+ create mode 100644 pkgs/by-name/gn/gnome-decoder/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/418563
-base-commit: a2b5af4710f1f9011a1ac5896b396c39debda090
+diff --git a/pkgs/applications/graphics/gnome-decoder/default.nix b/pkgs/applications/graphics/gnome-decoder/default.nix
+deleted file mode 100644
+index 39e309b70e5f..000000000000
+--- a/pkgs/applications/graphics/gnome-decoder/default.nix
++++ /dev/null
+@@ -1,97 +0,0 @@
+-{
+-  lib,
+-  clangStdenv,
+-  fetchFromGitLab,
+-  rustPlatform,
+-  cargo,
+-  meson,
+-  ninja,
+-  pkg-config,
+-  rustc,
+-  glib,
+-  gtk4,
+-  libadwaita,
+-  zbar,
+-  sqlite,
+-  openssl,
+-  pipewire,
+-  gstreamer,
+-  gst-plugins-base,
+-  gst-plugins-bad,
+-  gst-plugins-good,
+-  gst-plugins-rs,
+-  wrapGAppsHook4,
+-  appstream-glib,
+-  desktop-file-utils,
+-  glycin-loaders,
+-  nix-update-script,
+-}:
+-
+-clangStdenv.mkDerivation rec {
+-  pname = "gnome-decoder";
+-  version = "0.7.1";
+-
+-  src = fetchFromGitLab {
+-    domain = "gitlab.gnome.org";
+-    owner = "World";
+-    repo = "decoder";
+-    rev = version;
+-    hash = "sha256-lLZ8tll/R9cwk3t/MULmrR1KWZ1e+zneXL93035epPE=";
+-  };
+-
+-  cargoDeps = rustPlatform.fetchCargoVendor {
+-    inherit pname version src;
+-    hash = "sha256-USfC7HSL1TtjP1SmBRTKkPyKE4DkSn6xeH4mzfIBQWg=";
+-  };
+-
+-  preFixup = ''
+-    gappsWrapperArgs+=(
+-      # vp8enc preset
+-      --prefix GST_PRESET_PATH : "${gst-plugins-good}/share/gstreamer-1.0/presets"
+-      # See https://gitlab.gnome.org/sophie-h/glycin/-/blob/0.1.beta.2/glycin/src/config.rs#L44
+-      --prefix XDG_DATA_DIRS : "${glycin-loaders}/share"
+-    )
+-  '';
+-
+-  nativeBuildInputs = [
+-    meson
+-    ninja
+-    pkg-config
+-    wrapGAppsHook4
+-    appstream-glib
+-    desktop-file-utils
+-    cargo
+-    rustc
+-    rustPlatform.bindgenHook
+-    rustPlatform.cargoSetupHook
+-  ];
+-
+-  buildInputs = [
+-    glib
+-    gtk4
+-    libadwaita
+-    zbar
+-    sqlite
+-    openssl
+-    pipewire
+-    gstreamer
+-    gst-plugins-base
+-    gst-plugins-bad
+-    gst-plugins-good
+-    gst-plugins-rs # for gtk4paintablesink
+-  ];
+-
+-  passthru = {
+-    updateScript = nix-update-script { };
+-  };
+-
+-  meta = with lib; {
+-    description = "Scan and Generate QR Codes";
+-    homepage = "https://gitlab.gnome.org/World/decoder";
+-    license = licenses.gpl3Plus;
+-    platforms = platforms.linux;
+-    mainProgram = "decoder";
+-    maintainers = with maintainers; [ zendo ];
+-    teams = [ teams.gnome-circle ];
+-  };
+-}
+diff --git a/pkgs/by-name/gn/gnome-decoder/package.nix b/pkgs/by-name/gn/gnome-decoder/package.nix
+new file mode 100644
+index 000000000000..3cbe50607d59
+--- /dev/null
++++ b/pkgs/by-name/gn/gnome-decoder/package.nix
+@@ -0,0 +1,90 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitLab,
++  rustPlatform,
++  cargo,
++  meson,
++  ninja,
++  pkg-config,
++  rustc,
++  glib,
++  gtk4,
++  libadwaita,
++  sqlite,
++  openssl,
++  pipewire,
++  gst_all_1,
++  wrapGAppsHook4,
++  appstream-glib,
++  desktop-file-utils,
++  nix-update-script,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "gnome-decoder";
++  version = "0.7.1";
++
++  src = fetchFromGitLab {
++    domain = "gitlab.gnome.org";
++    owner = "World";
++    repo = "decoder";
++    tag = finalAttrs.version;
++    hash = "sha256-lLZ8tll/R9cwk3t/MULmrR1KWZ1e+zneXL93035epPE=";
++  };
++
++  cargoDeps = rustPlatform.fetchCargoVendor {
++    inherit (finalAttrs) pname version src;
++    hash = "sha256-USfC7HSL1TtjP1SmBRTKkPyKE4DkSn6xeH4mzfIBQWg=";
++  };
++
++  nativeBuildInputs = [
++    meson
++    ninja
++    pkg-config
++    glib
++    gtk4
++    wrapGAppsHook4
++    appstream-glib
++    desktop-file-utils
++    cargo
++    rustc
++    rustPlatform.bindgenHook
++    rustPlatform.cargoSetupHook
++  ];
++
++  buildInputs = [
++    glib
++    gtk4
++    libadwaita
++    sqlite
++    openssl
++    pipewire
++    gst_all_1.gstreamer
++    gst_all_1.gst-plugins-base
++    gst_all_1.gst-plugins-bad
++    gst_all_1.gst-plugins-good
++    gst_all_1.gst-plugins-rs # for gtk4paintablesink
++  ];
++
++  # Adds vp8enc preset for camera enablement
++  preFixup = ''
++    gappsWrapperArgs+=(
++      --prefix GST_PRESET_PATH : "${gst_all_1.gst-plugins-good}/share/gstreamer-1.0/presets"
++    )
++  '';
++
++  passthru = {
++    updateScript = nix-update-script { };
++  };
++
++  meta = {
++    description = "Scan and generate QR codes";
++    homepage = "https://gitlab.gnome.org/World/decoder";
++    license = lib.licenses.gpl3Plus;
++    maintainers = with lib.maintainers; [ zendo ];
++    mainProgram = "decoder";
++    platforms = lib.platforms.linux;
++    teams = [ lib.teams.gnome-circle ];
++  };
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a75e8be6dc84..031eb64d5498 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3082,16 +3082,6 @@ with pkgs;
+       ;
+   };
+ 
+-  gnome-decoder = callPackage ../applications/graphics/gnome-decoder {
+-    inherit (gst_all_1)
+-      gstreamer
+-      gst-plugins-base
+-      gst-plugins-good
+-      gst-plugins-rs
+-      ;
+-    gst-plugins-bad = gst_all_1.gst-plugins-bad.override { enableZbar = true; };
+-  };
+-
+   gnome-panel-with-modules = callPackage ../by-name/gn/gnome-panel/wrapper.nix { };
+ 
+   dapl = callPackage ../development/interpreters/dzaima-apl {

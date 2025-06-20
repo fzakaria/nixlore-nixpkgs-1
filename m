@@ -1,30 +1,57 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/21] expat: passthru outputBin as `bin`
-Date: Fri, 20 Jun 2025 13:11:17 +0000
-Message-ID: <418439.patch.5e83ceb007ac@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/21] gspell: passthru outputBin as `bin`
+Date: Fri, 20 Jun 2025 13:11:18 +0000
+Message-ID: <418439.patch.6813c592c323@nixpkgs.nixlore.dev>
 In-Reply-To: <418439@nixpkgs.nixlore.dev>
 References: <418439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418439/commits/5e83ceb007acb3c31c148e04df0b55d9173b9545
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418439/commits/6813c592c323c5826854b5aa489667e920e39970
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ex/expat/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/by-name/gs/gspell/package.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/ex/expat/package.nix b/pkgs/by-name/ex/expat/package.nix
-index e8ead2467c64..12a752cb2b23 100644
---- a/pkgs/by-name/ex/expat/package.nix
-+++ b/pkgs/by-name/ex/expat/package.nix
-@@ -60,6 +60,7 @@ stdenv.mkDerivation (finalAttrs: {
-       --replace "$"'{_IMPORT_PREFIX}' $out
-   '';
+diff --git a/pkgs/by-name/gs/gspell/package.nix b/pkgs/by-name/gs/gspell/package.nix
+index eb9d6f29c99c..0623d053ad99 100644
+--- a/pkgs/by-name/gs/gspell/package.nix
++++ b/pkgs/by-name/gs/gspell/package.nix
+@@ -17,7 +17,7 @@
+   gnome,
+ }:
  
-+  passthru.bin = finalAttrs.finalPackage.${finalAttrs.outputBin}; # fix lib.getExe
-   passthru.tests = {
-     inherit python3;
-     inherit (python3.pkgs) xmltodict;
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "gspell";
+   version = "1.14.0";
+ 
+@@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
+   outputBin = "dev";
+ 
+   src = fetchurl {
+-    url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
++    url = "mirror://gnome/sources/gspell/${lib.versions.majorMinor finalAttrs.version}/gspell-${finalAttrs.version}.tar.xz";
+     sha256 = "ZOodjp7cHCW0WpIOgNr2dVnRhm/81/hDL+z+ptD+iJc=";
+   };
+ 
+@@ -60,8 +60,9 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   passthru = {
++    bin = finalAttrs.finalPackage.${finalAttrs.outputBin}; # fix lib.getExe
+     updateScript = gnome.updateScript {
+-      packageName = pname;
++      packageName = "gspell";
+       versionPolicy = "none";
+     };
+   };
+@@ -74,4 +75,4 @@ stdenv.mkDerivation rec {
+     teams = [ teams.gnome ];
+     platforms = platforms.unix;
+   };
+-}
++})

@@ -1,49 +1,67 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "isabel" <isabel@isabelroses.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vlang: 0.4.8 -> 0.4.11
-Date: Fri, 20 Jun 2025 08:50:08 +0000
-Message-ID: <418372@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vlang: 0.4.8 -> 0.4.11
+Date: Fri, 20 Jun 2025 08:50:09 +0000
+Message-ID: <418372.patch.431d3c55a19a@nixpkgs.nixlore.dev>
+In-Reply-To: <418372@nixpkgs.nixlore.dev>
+References: <418372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418372
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418372/commits/431d3c55a19a9764173bedff2fded37d3ff9a3f2
 X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-diff: https://github.com/vlang/v/compare/0.4.8...0.4.11
-release notes: https://github.com/vlang/v/releases/tag/0.4.11
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/vl/vlang/package.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/418372
-base-commit: 7bd5e4d1a94dd5983b0499ba7c61f041820a6316
+diff --git a/pkgs/by-name/vl/vlang/package.nix b/pkgs/by-name/vl/vlang/package.nix
+index 8f5ca40616ce..465fe327a9d5 100644
+--- a/pkgs/by-name/vl/vlang/package.nix
++++ b/pkgs/by-name/vl/vlang/package.nix
+@@ -13,7 +13,7 @@
+ }:
+ 
+ let
+-  version = "0.4.8";
++  version = "0.4.11";
+   ptraceSubstitution = ''
+     #include <sys/types.h>
+     #include <sys/ptrace.h>
+@@ -22,12 +22,12 @@ let
+   # So we fix its rev to correspond to the V version.
+   vc = stdenv.mkDerivation {
+     pname = "v.c";
+-    version = "0.4.8";
++    version = "0.4.11";
+     src = fetchFromGitHub {
+       owner = "vlang";
+       repo = "vc";
+-      rev = "54beb1f416b404a06b894e6883a0e2368d80bc3e";
+-      hash = "sha256-hofganRnWPRCjjsItwF2BKam4dCqzMCrjgWSjZLSrlo=";
++      rev = "a17f1105aa18b604ed8dac8fa5ca9424362c6e15";
++      hash = "sha256-DAsVr1wtRfGbKO74Vfq7ejci+zQabSWeir8njbHYV3o=";
+     };
+ 
+     # patch the ptrace reference for darwin
+@@ -45,8 +45,8 @@ let
+   markdown = fetchFromGitHub {
+     owner = "vlang";
+     repo = "markdown";
+-    rev = "0c280130cb7ec410b7d21810d1247956c15b72fc";
+-    hash = "sha256-Fmhkrg9DBiWxInostNp+WfA3V5GgEIs5+KIYrqZosqY=";
++    rev = "5a1c9d82669e765493abe19488eaef0252c97dac";
++    hash = "sha256-d/HGVYbbMv7cmF3I4LzD6N0gXSd8CJlPp0la3nPe1dw=";
+   };
+   boehmgcStatic = boehmgc.override {
+     enableStatic = true;
+@@ -60,7 +60,7 @@ stdenv.mkDerivation {
+     owner = "vlang";
+     repo = "v";
+     rev = version;
+-    hash = "sha256-V4f14TcuKW8unzlo6i/tE6MzSb3HAll478OU2LxiTPQ=";
++    hash = "sha256-K5B/fjdCYLE14LPg3ccS+sGC8CS7jZiuuxYkHvljGFA=";
+   };
+ 
+   propagatedBuildInputs = [

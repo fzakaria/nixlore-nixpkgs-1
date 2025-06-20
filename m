@@ -1,13 +1,13 @@
-From: "antonmosich" <antonmosich@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] liburing: 2.10 -> 2.11
-Date: Fri, 20 Jun 2025 00:09:03 +0000
-Message-ID: <418139.c2989446866@nixpkgs.nixlore.dev>
-In-Reply-To: <418139@nixpkgs.nixlore.dev>
-References: <418139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] linux_latest-libre: 19812 -> 19835
+Date: Fri, 20 Jun 2025 00:11:56 +0000
+Message-ID: <418293.c2989449982@nixpkgs.nixlore.dev>
+In-Reply-To: <418293@nixpkgs.nixlore.dev>
+References: <418293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418139#issuecomment-2989446866
-X-GitHub-Login: antonmosich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418293#issuecomment-2989449982
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,602 +16,291 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 418139`
-Commit: `d1e870e1fa2d1c5b289948c0dfc349d3cf1812bf`
+Command: `nixpkgs-review pr 418293`
+Commit: `f4a9a3d6bdaa271209c92abee82ed1991802e8fb`
 
 ---
 ### `x86_64-linux`
 
-  :fast_forward: 2 packages marked as broken and skipped:
+  :x: 48 packages failed to build:
 
-- conduwuit
-- trojita
+- linuxPackages_latest-libre.ajantv2 (linuxKernel.packages.linux_latest_libre.ajantv2)
+- linuxPackages_latest-libre.ax99100 (linuxKernel.packages.linux_latest_libre.ax99100)
+- linuxPackages_latest-libre.broadcom_sta (linuxKernel.packages.linux_latest_libre.broadcom_sta)
+- linuxPackages_latest-libre.ch9344 (linuxKernel.packages.linux_latest_libre.ch9344)
+- linuxPackages_latest-libre.chipsec (linuxKernel.packages.linux_latest_libre.chipsec)
+- linuxPackages_latest-libre.chipsec.dist (linuxKernel.packages.linux_latest_libre.chipsec.dist)
+- linuxPackages_latest-libre.decklink (linuxKernel.packages.linux_latest_libre.decklink)
+- linuxPackages_latest-libre.deepin-anything-module (linuxKernel.packages.linux_latest_libre.deepin-anything-module)
+- linuxPackages_latest-libre.digimend (linuxKernel.packages.linux_latest_libre.digimend)
+- linuxPackages_latest-libre.drbd (linuxKernel.packages.linux_latest_libre.drbd)
+- linuxPackages_latest-libre.fwts-efi-runtime (linuxKernel.packages.linux_latest_libre.fwts-efi-runtime)
+- linuxPackages_latest-libre.gasket (linuxKernel.packages.linux_latest_libre.gasket)
+- linuxPackages_latest-libre.hid-ite8291r3 (linuxKernel.packages.linux_latest_libre.hid-ite8291r3)
+- linuxPackages_latest-libre.linux-gpib (linuxKernel.packages.linux_latest_libre.linux-gpib)
+- linuxPackages_latest-libre.lkrg (linuxKernel.packages.linux_latest_libre.lkrg)
+- linuxPackages_latest-libre.lttng-modules (linuxKernel.packages.linux_latest_libre.lttng-modules)
+- linuxPackages_latest-libre.mba6x_bl (linuxKernel.packages.linux_latest_libre.mba6x_bl)
+- linuxPackages_latest-libre.mbp2018-bridge-drv (linuxKernel.packages.linux_latest_libre.mbp2018-bridge-drv)
+- linuxPackages_latest-libre.netatop (linuxKernel.packages.linux_latest_libre.netatop)
+- linuxPackages_latest-libre.new-lg4ff (linuxKernel.packages.linux_latest_libre.new-lg4ff)
+- linuxPackages_latest-libre.nvidia_x11_legacy535 (linuxKernel.packages.linux_latest_libre.nvidia_x11_legacy535)
+- linuxPackages_latest-libre.nvidia_x11_legacy535.bin (linuxKernel.packages.linux_latest_libre.nvidia_x11_legacy535.bin)
+- linuxPackages_latest-libre.nvidia_x11_legacy535.firmware (linuxKernel.packages.linux_latest_libre.nvidia_x11_legacy535.firmware)
+- linuxPackages_latest-libre.nvidia_x11_legacy535.lib32 (linuxKernel.packages.linux_latest_libre.nvidia_x11_legacy535.lib32)
+- linuxPackages_latest-libre.prl-tools (linuxKernel.packages.linux_latest_libre.prl-tools)
+- linuxPackages_latest-libre.rtl8188eus-aircrack (linuxKernel.packages.linux_latest_libre.rtl8188eus-aircrack)
+- linuxPackages_latest-libre.rtl8723ds (linuxKernel.packages.linux_latest_libre.rtl8723ds)
+- linuxPackages_latest-libre.rtl8812au (linuxKernel.packages.linux_latest_libre.rtl8812au)
+- linuxPackages_latest-libre.rtl8814au (linuxKernel.packages.linux_latest_libre.rtl8814au)
+- linuxPackages_latest-libre.rtl8821au (linuxKernel.packages.linux_latest_libre.rtl8821au)
+- linuxPackages_latest-libre.rtl8821cu (linuxKernel.packages.linux_latest_libre.rtl8821cu)
+- linuxPackages_latest-libre.rtl8852au (linuxKernel.packages.linux_latest_libre.rtl8852au)
+- linuxPackages_latest-libre.rtl88x2bu (linuxKernel.packages.linux_latest_libre.rtl88x2bu)
+- linuxPackages_latest-libre.rtl88xxau-aircrack (linuxKernel.packages.linux_latest_libre.rtl88xxau-aircrack)
+- linuxPackages_latest-libre.rtw88 (linuxKernel.packages.linux_latest_libre.rtw88)
+- linuxPackages_latest-libre.rust-out-of-tree-module (linuxKernel.packages.linux_latest_libre.rust-out-of-tree-module)
+- linuxPackages_latest-libre.shufflecake (linuxKernel.packages.linux_latest_libre.shufflecake)
+- linuxPackages_latest-libre.shufflecake.bin (linuxKernel.packages.linux_latest_libre.shufflecake.bin)
+- linuxPackages_latest-libre.veikk-linux-driver (linuxKernel.packages.linux_latest_libre.veikk-linux-driver)
+- linuxPackages_latest-libre.vmware (linuxKernel.packages.linux_latest_libre.vmware)
+- linuxPackages-libre.ax99100 (linuxKernel.packages.linux_libre.ax99100)
+- linuxPackages-libre.fwts-efi-runtime (linuxKernel.packages.linux_libre.fwts-efi-runtime)
+- linuxPackages-libre.linux-gpib (linuxKernel.packages.linux_libre.linux-gpib)
+- linuxPackages-libre.lttng-modules (linuxKernel.packages.linux_libre.lttng-modules)
+- linuxPackages-libre.mba6x_bl (linuxKernel.packages.linux_libre.mba6x_bl)
+- linuxPackages-libre.mbp2018-bridge-drv (linuxKernel.packages.linux_libre.mbp2018-bridge-drv)
+- linuxPackages-libre.rust-out-of-tree-module (linuxKernel.packages.linux_libre.rust-out-of-tree-module)
+- linuxPackages-libre.veikk-linux-driver (linuxKernel.packages.linux_libre.veikk-linux-driver)
 
-  :x: 2 packages failed to build:
+  :white_check_mark: 226 packages built:
 
-- dragonflydb
-- osmo-hnbgw
-
-  :white_check_mark: 533 packages built:
-
-- OVMFFull
-- OVMFFull.fd
-- adapta-gtk-theme
-- alpine-make-vm-image
-- amarok (amarok-kf5)
-- amarok.doc (amarok-kf5.doc)
-- automysqlbackup
-- autotier
-- barbicanclient (python312Packages.python-barbicanclient)
-- barbicanclient.dist (python312Packages.python-barbicanclient.dist)
-- bfs
-- blockbook
-- blockstream-electrs
-- budgie-analogue-clock-applet
-- budgie-control-center
-- budgie-control-center.debug
-- budgie-desktop
-- budgie-desktop-with-plugins
-- budgie-desktop.dev
-- budgie-desktop.man
-- budgie-gsettings-overrides
-- budgie-systemmonitor-applet
-- budgie-user-indicator-redux
-- ceph (ceph-dev)
-- ceph-client
-- ceph-csi
-- ceph.dev (ceph-dev.dev)
-- ceph.doc (ceph-dev.doc)
-- libceph (ceph.lib, libceph.dev, libceph.doc, libceph.lib, libceph.man)
-- ceph.man (ceph-dev.man)
-- chickenPackages_5.chickenEggs.rocksdb
-- cloud-init
-- cloud-init.dist
-- cloud-utils
-- cloud-utils.guest
-- colima
-- cot (python313Packages.cot)
-- cot.dist (python313Packages.cot.dist)
-- cqrlog
-- debos
-- dnsdist
-- ecapture
-- electrs
-- emilua (emiluaPlugins.emilua)
-- emiluaPlugins.beast
-- emiluaPlugins.bech32
-- emiluaPlugins.botan
-- emiluaPlugins.qt5
-- emiluaPlugins.qt6
-- emiluaPlugins.secp256k1
-- emiluaPlugins.tdlib
-- emiluaPlugins.this-thread
-- fulcrum
-- glanceclient (python312Packages.python-glanceclient)
-- glanceclient.dist (python312Packages.python-glanceclient.dist)
-- glusterfs
-- gnome-boxes
-- gnome-browser-connector
-- gnome-builder
-- gnome-builder.devdoc
-- gnome-control-center
-- gnome-control-center.debug
-- gnome-session
-- gnome-session.debug
-- gnome-session.sessions
-- gnome-shell
-- gnome-shell.debug
-- gnome-shell.devdoc
-- gnome-tweaks
-- gnome.nixos-gsettings-overrides
-- gnomeExtensions.easyScreenCast
-- gnomeExtensions.gsconnect
-- gnomeExtensions.gsconnect.installedTests
-- goldboot
-- h2o
-- h2o.dev
-- h2o.lib
-- h2o.man
-- haskellPackages.haskoin-node
-- haskellPackages.haskoin-node.doc
-- haskellPackages.haskoin-store
-- haskellPackages.haskoin-store.doc
-- haskellPackages.rocksdb-haskell
-- haskellPackages.rocksdb-haskell-jprupp
-- haskellPackages.rocksdb-haskell-jprupp.doc
-- haskellPackages.rocksdb-haskell.doc
-- haskellPackages.rocksdb-query
-- haskellPackages.rocksdb-query.doc
-- heatclient (python312Packages.python-heatclient)
-- heatclient.dist (python312Packages.python-heatclient.dist)
-- hot-resize
-- ironicclient (python312Packages.python-ironicclient)
-- ironicclient.dist (python312Packages.python-ironicclient.dist)
-- kata-runtime
-- kdePackages.akonadi
-- kdePackages.akonadi-calendar
-- kdePackages.akonadi-calendar-tools
-- kdePackages.akonadi-calendar-tools.debug
-- kdePackages.akonadi-calendar-tools.dev
-- kdePackages.akonadi-calendar-tools.devtools
-- kdePackages.akonadi-calendar.debug
-- kdePackages.akonadi-calendar.dev
-- kdePackages.akonadi-calendar.devtools
-- kdePackages.akonadi-contacts
-- kdePackages.akonadi-contacts.debug
-- kdePackages.akonadi-contacts.dev
-- kdePackages.akonadi-contacts.devtools
-- kdePackages.akonadi-import-wizard
-- kdePackages.akonadi-import-wizard.debug
-- kdePackages.akonadi-import-wizard.dev
-- kdePackages.akonadi-import-wizard.devtools
-- kdePackages.akonadi-mime
-- kdePackages.akonadi-mime.debug
-- kdePackages.akonadi-mime.dev
-- kdePackages.akonadi-mime.devtools
-- kdePackages.akonadi-search
-- kdePackages.akonadi-search.debug
-- kdePackages.akonadi-search.dev
-- kdePackages.akonadi-search.devtools
-- kdePackages.akonadi.debug
-- kdePackages.akonadi.dev
-- kdePackages.akonadi.devtools
-- kdePackages.akonadiconsole
-- kdePackages.akonadiconsole.debug
-- kdePackages.akonadiconsole.dev
-- kdePackages.akonadiconsole.devtools
-- kdePackages.akregator
-- kdePackages.akregator.debug
-- kdePackages.akregator.dev
-- kdePackages.akregator.devtools
-- kdePackages.calendarsupport
-- kdePackages.calendarsupport.debug
-- kdePackages.calendarsupport.dev
-- kdePackages.calendarsupport.devtools
-- kdePackages.eventviews
-- kdePackages.eventviews.debug
-- kdePackages.eventviews.dev
-- kdePackages.eventviews.devtools
-- kdePackages.grantlee-editor
-- kdePackages.grantlee-editor.debug
-- kdePackages.grantlee-editor.dev
-- kdePackages.grantlee-editor.devtools
-- kdePackages.incidenceeditor
-- kdePackages.incidenceeditor.debug
-- kdePackages.incidenceeditor.dev
-- kdePackages.incidenceeditor.devtools
-- kdePackages.kaddressbook
-- kdePackages.kaddressbook.debug
-- kdePackages.kaddressbook.dev
-- kdePackages.kaddressbook.devtools
-- kdePackages.kalarm
-- kdePackages.kalarm.debug
-- kdePackages.kalarm.dev
-- kdePackages.kalarm.devtools
-- kdePackages.kdepim-addons
-- kdePackages.kdepim-addons.debug
-- kdePackages.kdepim-addons.dev
-- kdePackages.kdepim-addons.devtools
-- kdePackages.kdepim-runtime
-- kdePackages.kdepim-runtime.debug
-- kdePackages.kdepim-runtime.dev
-- kdePackages.kdepim-runtime.devtools
-- kdePackages.kgpg
-- kdePackages.kgpg.debug
-- kdePackages.kgpg.dev
-- kdePackages.kgpg.devtools
-- kdePackages.kleopatra
-- kdePackages.kleopatra.debug
-- kdePackages.kleopatra.dev
-- kdePackages.kleopatra.devtools
-- kdePackages.kmail
-- kdePackages.kmail-account-wizard
-- kdePackages.kmail-account-wizard.debug
-- kdePackages.kmail-account-wizard.dev
-- kdePackages.kmail-account-wizard.devtools
-- kdePackages.kmail.debug
-- kdePackages.kmail.dev
-- kdePackages.kmail.devtools
-- kdePackages.kontact
-- kdePackages.kontact.debug
-- kdePackages.kontact.dev
-- kdePackages.kontact.devtools
-- kdePackages.korganizer
-- kdePackages.korganizer.debug
-- kdePackages.korganizer.dev
-- kdePackages.korganizer.devtools
-- kdePackages.libgravatar
-- kdePackages.libgravatar.debug
-- kdePackages.libgravatar.dev
-- kdePackages.libgravatar.devtools
-- kdePackages.libksieve
-- kdePackages.libksieve.debug
-- kdePackages.libksieve.dev
-- kdePackages.libksieve.devtools
-- kdePackages.mailcommon
-- kdePackages.mailcommon.debug
-- kdePackages.mailcommon.dev
-- kdePackages.mailcommon.devtools
-- kdePackages.mailimporter
-- kdePackages.mailimporter.debug
-- kdePackages.mailimporter.dev
-- kdePackages.mailimporter.devtools
-- kdePackages.mbox-importer
-- kdePackages.mbox-importer.debug
-- kdePackages.mbox-importer.dev
-- kdePackages.mbox-importer.devtools
-- kdePackages.merkuro
-- kdePackages.merkuro.debug
-- kdePackages.merkuro.dev
-- kdePackages.merkuro.devtools
-- kdePackages.messagelib
-- kdePackages.messagelib.debug
-- kdePackages.messagelib.dev
-- kdePackages.messagelib.devtools
-- kdePackages.pim-data-exporter
-- kdePackages.pim-data-exporter.debug
-- kdePackages.pim-data-exporter.dev
-- kdePackages.pim-data-exporter.devtools
-- kdePackages.pim-sieve-editor
-- kdePackages.pim-sieve-editor.debug
-- kdePackages.pim-sieve-editor.dev
-- kdePackages.pim-sieve-editor.devtools
-- kdePackages.pimcommon
-- kdePackages.pimcommon.debug
-- kdePackages.pimcommon.dev
-- kdePackages.pimcommon.devtools
-- kdePackages.zanshin
-- kdePackages.zanshin.debug
-- kdePackages.zanshin.dev
-- kdePackages.zanshin.devtools
-- kmymoney
-- libdex
-- libdex.dev
-- libdex.devdoc
-- libguestfs
-- libguestfs.guestfsd
-- libosmo-netif
-- libosmo-sigtran
-- libosmoabis
-- libosmocore
-- libsForQt5.akonadi (plasma5Packages.akonadi)
-- libsForQt5.akonadi-calendar (plasma5Packages.akonadi-calendar)
-- libsForQt5.akonadi-calendar-tools (plasma5Packages.akonadi-calendar-tools)
-- libsForQt5.akonadi-calendar-tools.dev (plasma5Packages.akonadi-calendar-tools.dev)
-- libsForQt5.akonadi-calendar.dev (plasma5Packages.akonadi-calendar.dev)
-- libsForQt5.akonadi-contacts (plasma5Packages.akonadi-contacts)
-- libsForQt5.akonadi-contacts.dev (plasma5Packages.akonadi-contacts.dev)
-- libsForQt5.akonadi-import-wizard (plasma5Packages.akonadi-import-wizard)
-- libsForQt5.akonadi-import-wizard.dev (plasma5Packages.akonadi-import-wizard.dev)
-- libsForQt5.akonadi-mime (plasma5Packages.akonadi-mime)
-- libsForQt5.akonadi-mime.dev (plasma5Packages.akonadi-mime.dev)
-- libsForQt5.akonadi-notes (plasma5Packages.akonadi-notes)
-- libsForQt5.akonadi-notes.dev (plasma5Packages.akonadi-notes.dev)
-- libsForQt5.akonadi-search (plasma5Packages.akonadi-search)
-- libsForQt5.akonadi-search.dev (plasma5Packages.akonadi-search.dev)
-- libsForQt5.akonadi.dev (plasma5Packages.akonadi.dev)
-- libsForQt5.akonadiconsole (plasma5Packages.akonadiconsole)
-- libsForQt5.akregator (plasma5Packages.akregator)
-- libsForQt5.akregator.dev (plasma5Packages.akregator.dev)
-- libsForQt5.calendarsupport (plasma5Packages.calendarsupport)
-- libsForQt5.calendarsupport.dev (plasma5Packages.calendarsupport.dev)
-- libsForQt5.eventviews (plasma5Packages.eventviews)
-- libsForQt5.eventviews.dev (plasma5Packages.eventviews.dev)
-- libsForQt5.incidenceeditor (plasma5Packages.incidenceeditor)
-- libsForQt5.incidenceeditor.dev (plasma5Packages.incidenceeditor.dev)
-- libsForQt5.kaddressbook (plasma5Packages.kaddressbook)
-- libsForQt5.kalarm (plasma5Packages.kalarm)
-- libsForQt5.kdepim-runtime (plasma5Packages.kdepim-runtime)
-- libsForQt5.kgpg (plasma5Packages.kgpg)
-- libsForQt5.kmail-account-wizard (plasma5Packages.kmail-account-wizard)
-- libsForQt5.kmailtransport (plasma5Packages.kmailtransport)
-- libsForQt5.kmailtransport.dev (plasma5Packages.kmailtransport.dev)
-- libsForQt5.knotes (plasma5Packages.knotes)
-- libsForQt5.korganizer (plasma5Packages.korganizer)
-- libsForQt5.libgravatar (plasma5Packages.libgravatar)
-- libsForQt5.libgravatar.dev (plasma5Packages.libgravatar.dev)
-- libsForQt5.libkdepim (plasma5Packages.libkdepim)
-- libsForQt5.libksieve (plasma5Packages.libksieve)
-- libsForQt5.libksieve.dev (plasma5Packages.libksieve.dev)
-- libsForQt5.mailcommon (plasma5Packages.mailcommon)
-- libsForQt5.mailcommon.dev (plasma5Packages.mailcommon.dev)
-- libsForQt5.mailimporter (plasma5Packages.mailimporter)
-- libsForQt5.mauikit-calendar (plasma5Packages.mauikit-calendar)
-- libsForQt5.mbox-importer (plasma5Packages.mbox-importer)
-- libsForQt5.merkuro (plasma5Packages.merkuro)
-- libsForQt5.messagelib (plasma5Packages.messagelib)
-- libsForQt5.messagelib.dev (plasma5Packages.messagelib.dev)
-- libsForQt5.pim-data-exporter (plasma5Packages.pim-data-exporter)
-- libsForQt5.pim-sieve-editor (plasma5Packages.pim-sieve-editor)
-- libsForQt5.pimcommon (plasma5Packages.pimcommon)
-- libsForQt5.pimcommon.dev (plasma5Packages.pimcommon.dev)
-- libsForQt5.tokodon (plasma5Packages.tokodon)
-- libsForQt5.zanshin (plasma5Packages.zanshin)
-- liburing
-- liburing.bin
-- liburing.debug
-- liburing.dev
-- liburing.man
-- lima
-- lua51Packages.luadbi-mysql
-- luaPackages.luadbi-mysql (lua52Packages.luadbi-mysql)
-- lua53Packages.luadbi-mysql
-- lua54Packages.luadbi-mysql
-- luajitPackages.luadbi-mysql
-- lxd-lts
-- magnumclient (python312Packages.python-magnumclient)
-- magnumclient.dist (python312Packages.python-magnumclient.dist)
-- magpie
-- magpie.debug
-- magpie.dev
-- magpie.devdoc
-- manilaclient (python312Packages.python-manilaclient)
-- manilaclient.dist (python312Packages.python-manilaclient.dist)
-- marble-shell-theme
-- mariadb (mariadb_1011)
-- mariadb-embedded
-- mariadb-embedded.man
-- mariadb.man (mariadb_1011.man)
-- mariadb_106
-- mariadb_106.man
-- mariadb_114
-- mariadb_114.man
-- matrix-conduit
-- matrix-continuwuity
-- matrix-gtk-theme
-- mistralclient (python312Packages.python-mistralclient)
-- mistralclient.dist (python312Packages.python-mistralclient.dist)
-- mojave-gtk-theme
-- monitor
-- mpd
-- mpd-small
-- mpd-small.doc
-- mpd.doc
-- mpd.man
-- multipass
-- mutter
-- mutter.debug
-- mutter.dev
-- mutter.devdoc
-- mutter.man
-- mutter46 (pantheon.mutter)
-- mutter46.debug (pantheon.mutter.debug)
-- mutter46.dev (pantheon.mutter.dev)
-- mutter46.devdoc (pantheon.mutter.devdoc)
-- mutter46.man (pantheon.mutter.man)
-- nanomq
-- nemu
-- ocsp-server
-- open-watcom-bin
-- open-watcom-bin-unwrapped
-- openstackclient (python312Packages.python-openstackclient)
-- openstackclient-full
-- openstackclient-full.dist
-- openstackclient.dist (python312Packages.python-openstackclient.dist)
-- osmo-bsc
-- osmo-bts
-- osmo-ggsn
-- osmo-hlr
-- osmo-hnodeb
-- osmo-iuh
-- osmo-mgw
-- osmo-msc
-- osmo-pcu
-- osmo-sgsn
-- osmo-sip-connector
-- out-of-tree
-- pam_mysql
-- pantheon-tweaks
-- pantheon.elementary-greeter
-- pantheon.elementary-gsettings-schemas
-- pantheon.elementary-session-settings
-- pantheon.elementary-shortcut-overlay
-- pantheon.gala
-- pantheon.switchboard-plug-bluetooth
-- pantheon.switchboard-plug-mouse-touchpad
-- pantheon.switchboard-plug-pantheon-shell
-- pantheon.switchboard-plug-power
-- pantheon.switchboard-plug-security-privacy
-- pantheon.switchboard-with-plugs
-- pantheon.wingpanel
-- pantheon.wingpanel-applications-menu
-- pantheon.wingpanel-indicator-a11y
-- pantheon.wingpanel-indicator-bluetooth
-- pantheon.wingpanel-indicator-datetime
-- pantheon.wingpanel-indicator-keyboard
-- pantheon.wingpanel-indicator-network
-- pantheon.wingpanel-indicator-nightlight
-- pantheon.wingpanel-indicator-notifications
-- pantheon.wingpanel-indicator-power
-- pantheon.wingpanel-indicator-sound
-- pantheon.wingpanel-quick-settings
-- pantheon.wingpanel-with-indicators
-- perl538Packages.MySQLDiff
-- perl538Packages.MySQLDiff.devdoc
-- perl540Packages.MySQLDiff
-- perl540Packages.MySQLDiff.devdoc
-- phoc
-- phosh
-- phosh-mobile-settings
-- plocate
-- polkadot
-- python312Packages.cot
-- python312Packages.cot.dist
-- python312Packages.guestfs
-- python312Packages.guestfs.guestfsd
-- python312Packages.keystoneauth1
-- python312Packages.keystoneauth1.dist
-- python312Packages.openstacksdk
-- python312Packages.openstacksdk.dist
-- python312Packages.openstacksdk.man
-- python312Packages.os-client-config
-- python312Packages.os-client-config.dist
-- python312Packages.osc-lib
-- python312Packages.osc-lib.dist
-- python312Packages.osc-placement
-- python312Packages.osc-placement.dist
-- python312Packages.oslo-concurrency
-- python312Packages.oslo-concurrency.dist
-- python312Packages.oslo-db
-- python312Packages.oslo-db.dist
-- python312Packages.oslo-log
-- python312Packages.oslo-log.dist
-- python312Packages.oslo-metrics
-- python312Packages.oslo-metrics.dist
-- python312Packages.oslo-serialization
-- python312Packages.oslo-serialization.dist
-- python312Packages.oslo-utils
-- python312Packages.oslo-utils.dist
-- python312Packages.osprofiler
-- python312Packages.osprofiler.dist
-- python312Packages.python-aodhclient
-- python312Packages.python-aodhclient.dist
-- python312Packages.python-cinderclient
-- python312Packages.python-cinderclient.dist
-- python312Packages.python-designateclient
-- python312Packages.python-designateclient.dist
-- python312Packages.python-keystoneclient
-- python312Packages.python-keystoneclient.dist
-- python312Packages.python-neutronclient
-- python312Packages.python-neutronclient.dist
-- python312Packages.python-novaclient
-- python312Packages.python-novaclient.dist
-- python312Packages.python-octaviaclient
-- python312Packages.python-octaviaclient.dist
-- swiftclient (python312Packages.python-swiftclient)
-- swiftclient.dist (python312Packages.python-swiftclient.dist)
-- troveclient (python312Packages.python-troveclient)
-- troveclient.dist (python312Packages.python-troveclient.dist)
-- watcherclient (python312Packages.python-watcherclient)
-- watcherclient.dist (python312Packages.python-watcherclient.dist)
-- python312Packages.python-zaqarclient
-- python312Packages.python-zaqarclient.dist
-- zunclient (python312Packages.python-zunclient)
-- zunclient.dist (python312Packages.python-zunclient.dist)
-- python312Packages.tempest
-- python312Packages.tempest.dist
-- qemu
-- qemu-utils
-- qemu-utils.debug
-- qemu-utils.doc
-- qemu.debug
-- qemu.doc
-- qemu.ga
-- qemu_full
-- qemu_full.debug
-- qemu_full.doc
-- qemu_full.ga
-- qemu_kvm
-- qemu_kvm.debug
-- qemu_kvm.doc
-- qemu_kvm.ga
-- qemu_test
-- qemu_test.debug
-- qemu_test.doc
-- qemu_test.ga
-- qemu_xen
-- qemu_xen.debug
-- qemu_xen.doc
-- qemu_xen.ga
-- qtemu
-- quickemu
-- quickgui
-- quickgui.debug
-- quickgui.pubcache
-- rocksdb
-- rocksdb.tools
-- rocksdb_6_23
-- rocksdb_6_23.tools
-- rocksdb_7_10
-- rocksdb_7_10.tools
-- rocksdb_8_11
-- rocksdb_8_11.tools
-- rocksdb_8_3
-- rocksdb_8_3.tools
-- rocksdb_9_10
-- rocksdb_9_10.tools
-- sambaFull (samba4Full)
-- sambaFull.dev (samba4Full.dev)
-- sambaFull.man (samba4Full.man)
-- sbclPackages.cl-mysql
-- sbclPackages.dbd-mysql
-- shmig
-- snipe-it
-- sogo
-- solana-cli
-- solo5
-- solo5.debug
-- sope
-- sortmerna
-- stalwart-mail
-- stalwart-mail-enterprise
-- surrealdb
-- sysprof
-- sysprof.dev
-- sysprof.lib
-- tests.devShellTools.nixos
-- tests.testers.lycheeLinkCheck.network
-- tests.testers.nixosTest-example
-- tests.testers.runNixOSTest-example
-- tests.trivial-builders.references
-- themechanger
-- tokyonight-gtk-theme
-- vagrant
-- vala-language-server
-- vimix-gtk-themes
-- virt-v2v
-- vmctl
-- wingpanel-indicator-ayatana
-- wingpanel-indicator-namarupa
-- zenoh-backend-filesystem
-- zenoh-backend-rocksdb
-- zoneminder
-- zpool-auto-expand-partitions
+- linux-libre (linuxKernel.kernels.linux_libre, linuxKernel.packages.linux_libre.kernel, linuxPackages-libre.kernel)
+- linux-libre.dev (linuxKernel.kernels.linux_libre.dev, linuxKernel.packages.linux_libre.kernel.dev, linuxPackages-libre.kernel.dev)
+- linux_latest-libre (linuxPackages_latest-libre.kernel)
+- linux_latest-libre.dev (linuxPackages_latest-libre.kernel.dev)
+- linuxPackages_latest-libre.acpi_call (linuxKernel.packages.linux_latest_libre.acpi_call)
+- linuxPackages_latest-libre.akvcam (linuxKernel.packages.linux_latest_libre.akvcam)
+- linuxPackages_latest-libre.amneziawg (linuxKernel.packages.linux_latest_libre.amneziawg)
+- linuxPackages_latest-libre.apfs (linuxKernel.packages.linux_latest_libre.apfs)
+- linuxPackages_latest-libre.asus-ec-sensors (linuxKernel.packages.linux_latest_libre.asus-ec-sensors)
+- linuxPackages_latest-libre.batman_adv (linuxKernel.packages.linux_latest_libre.batman_adv)
+- linuxPackages_latest-libre.bbswitch (linuxKernel.packages.linux_latest_libre.bbswitch)
+- linuxPackages_latest-libre.corefreq (linuxKernel.packages.linux_latest_libre.corefreq)
+- linuxPackages_latest-libre.cpupower (linuxKernel.packages.linux_latest_libre.cpupower)
+- linuxPackages_latest-libre.cryptodev (linuxKernel.packages.linux_latest_libre.cryptodev)
+- linuxPackages_latest-libre.ddcci-driver (linuxKernel.packages.linux_latest_libre.ddcci-driver)
+- linuxPackages_latest-libre.dpdk-kmods (linuxKernel.packages.linux_latest_libre.dpdk-kmods)
+- linuxPackages_latest-libre.ena (linuxKernel.packages.linux_latest_libre.ena)
+- linuxPackages_latest-libre.evdi (linuxKernel.packages.linux_latest_libre.evdi)
+- linuxPackages_latest-libre.facetimehd (linuxKernel.packages.linux_latest_libre.facetimehd)
+- linuxPackages_latest-libre.fanout (linuxKernel.packages.linux_latest_libre.fanout)
+- linuxPackages_latest-libre.framework-laptop-kmod (linuxKernel.packages.linux_latest_libre.framework-laptop-kmod)
+- linuxPackages_latest-libre.gcadapter-oc-kmod (linuxKernel.packages.linux_latest_libre.gcadapter-oc-kmod)
+- linuxPackages_latest-libre.hid-t150 (linuxKernel.packages.linux_latest_libre.hid-t150)
+- linuxPackages_latest-libre.hid-tmff2 (linuxKernel.packages.linux_latest_libre.hid-tmff2)
+- linuxPackages_latest-libre.hpuefi-mod (linuxKernel.packages.linux_latest_libre.hpuefi-mod)
+- linuxPackages_latest-libre.hyperv-daemons (linuxKernel.packages.linux_latest_libre.hyperv-daemons)
+- linuxPackages_latest-libre.hyperv-daemons.bin (linuxKernel.packages.linux_latest_libre.hyperv-daemons.bin)
+- linuxPackages_latest-libre.hyperv-daemons.lib (linuxKernel.packages.linux_latest_libre.hyperv-daemons.lib)
+- linuxPackages_latest-libre.iio-utils (linuxKernel.packages.linux_latest_libre.iio-utils)
+- linuxPackages_latest-libre.ipu6-drivers (linuxKernel.packages.linux_latest_libre.ipu6-drivers)
+- linuxPackages_latest-libre.it87 (linuxKernel.packages.linux_latest_libre.it87)
+- linuxPackages_latest-libre.jool (linuxKernel.packages.linux_latest_libre.jool)
+- linuxPackages_latest-libre.kvmfr (linuxKernel.packages.linux_latest_libre.kvmfr)
+- linuxPackages_latest-libre.lenovo-legion-module (linuxKernel.packages.linux_latest_libre.lenovo-legion-module)
+- linuxPackages_latest-libre.liquidtux (linuxKernel.packages.linux_latest_libre.liquidtux)
+- linuxPackages_latest-libre.msi-ec (linuxKernel.packages.linux_latest_libre.msi-ec)
+- linuxPackages_latest-libre.mstflint_access (linuxKernel.packages.linux_latest_libre.mstflint_access)
+- linuxPackages_latest-libre.nct6687d (linuxKernel.packages.linux_latest_libre.nct6687d)
+- linuxPackages_latest-libre.nullfs (linuxKernel.packages.linux_latest_libre.nullfs)
+- linuxPackages_latest-libre.nvidia_x11 (linuxKernel.packages.linux_latest_libre.nvidia_x11, linuxPackages_latest-libre.nvidia_x11_production)
+- linuxPackages_latest-libre.nvidia_x11.bin (linuxKernel.packages.linux_latest_libre.nvidia_x11.bin, linuxPackages_latest-libre.nvidia_x11_production.bin)
+- linuxPackages_latest-libre.nvidia_x11.firmware (linuxKernel.packages.linux_latest_libre.nvidia_x11.firmware, linuxPackages_latest-libre.nvidia_x11_production.firmware)
+- linuxPackages_latest-libre.nvidia_x11.lib32 (linuxKernel.packages.linux_latest_libre.nvidia_x11.lib32, linuxPackages_latest-libre.nvidia_x11_production.lib32)
+- linuxPackages_latest-libre.nvidia_x11_beta (linuxKernel.packages.linux_latest_libre.nvidia_x11_beta, linuxPackages_latest-libre.nvidia_x11_latest)
+- linuxPackages_latest-libre.nvidia_x11_beta.bin (linuxKernel.packages.linux_latest_libre.nvidia_x11_beta.bin, linuxPackages_latest-libre.nvidia_x11_latest.bin)
+- linuxPackages_latest-libre.nvidia_x11_beta.firmware (linuxKernel.packages.linux_latest_libre.nvidia_x11_beta.firmware, linuxPackages_latest-libre.nvidia_x11_latest.firmware)
+- linuxPackages_latest-libre.nvidia_x11_beta.lib32 (linuxKernel.packages.linux_latest_libre.nvidia_x11_beta.lib32, linuxPackages_latest-libre.nvidia_x11_latest.lib32)
+- linuxPackages_latest-libre.nvidia_x11_beta_open (linuxKernel.packages.linux_latest_libre.nvidia_x11_beta_open, linuxPackages_latest-libre.nvidia_x11_latest_open)
+- linuxPackages_latest-libre.nvidia_x11_stable_open (linuxPackages_latest-libre.nvidia_x11_production_open)
+- linuxPackages_latest-libre.nxp-pn5xx (linuxKernel.packages.linux_latest_libre.nxp-pn5xx)
+- linuxPackages_latest-libre.openafs (linuxKernel.packages.linux_latest_libre.openafs, linuxPackages_latest-libre.openafs_1_8)
+- linuxPackages_latest-libre.openrazer (linuxKernel.packages.linux_latest_libre.openrazer)
+- linuxPackages_latest-libre.opensnitch-ebpf (linuxKernel.packages.linux_latest_libre.opensnitch-ebpf)
+- linuxPackages_latest-libre.perf (linuxKernel.packages.linux_latest_libre.perf)
+- linuxPackages_latest-libre.perf.debug (linuxKernel.packages.linux_latest_libre.perf.debug)
+- linuxPackages_latest-libre.ply (linuxKernel.packages.linux_latest_libre.ply)
+- linuxPackages_latest-libre.qc71_laptop (linuxKernel.packages.linux_latest_libre.qc71_laptop)
+- linuxPackages_latest-libre.r8125 (linuxKernel.packages.linux_latest_libre.r8125)
+- linuxPackages_latest-libre.rr-zen_workaround (linuxKernel.packages.linux_latest_libre.rr-zen_workaround)
+- linuxPackages_latest-libre.rtl8189es (linuxKernel.packages.linux_latest_libre.rtl8189es)
+- linuxPackages_latest-libre.rtl8189fs (linuxKernel.packages.linux_latest_libre.rtl8189fs)
+- linuxPackages_latest-libre.rtl8192eu (linuxKernel.packages.linux_latest_libre.rtl8192eu)
+- linuxPackages_latest-libre.rtl8821ce (linuxKernel.packages.linux_latest_libre.rtl8821ce)
+- linuxPackages_latest-libre.rtl8852bu (linuxKernel.packages.linux_latest_libre.rtl8852bu)
+- linuxPackages_latest-libre.ryzen-smu (linuxKernel.packages.linux_latest_libre.ryzen-smu)
+- linuxPackages_latest-libre.sysdig (linuxKernel.packages.linux_latest_libre.sysdig)
+- linuxPackages_latest-libre.system76 (linuxKernel.packages.linux_latest_libre.system76)
+- linuxPackages_latest-libre.system76-acpi (linuxKernel.packages.linux_latest_libre.system76-acpi)
+- linuxPackages_latest-libre.system76-io (linuxKernel.packages.linux_latest_libre.system76-io)
+- linuxPackages_latest-libre.systemtap (linuxKernel.packages.linux_latest_libre.systemtap)
+- linuxPackages_latest-libre.tmon (linuxKernel.packages.linux_latest_libre.tmon)
+- linuxPackages_latest-libre.tp_smapi (linuxKernel.packages.linux_latest_libre.tp_smapi)
+- linuxPackages_latest-libre.trelay (linuxKernel.packages.linux_latest_libre.trelay)
+- linuxPackages_latest-libre.tsme-test (linuxKernel.packages.linux_latest_libre.tsme-test)
+- linuxPackages_latest-libre.turbostat (linuxKernel.packages.linux_latest_libre.turbostat)
+- linuxPackages_latest-libre.tuxedo-drivers (linuxKernel.packages.linux_latest_libre.tuxedo-drivers)
+- linuxPackages_latest-libre.universal-pidff (linuxKernel.packages.linux_latest_libre.universal-pidff)
+- linuxPackages_latest-libre.usbip (linuxKernel.packages.linux_latest_libre.usbip)
+- linuxPackages_latest-libre.v4l2loopback (linuxKernel.packages.linux_latest_libre.v4l2loopback)
+- linuxPackages_latest-libre.v4l2loopback.bin (linuxKernel.packages.linux_latest_libre.v4l2loopback.bin)
+- linuxPackages_latest-libre.v86d (linuxKernel.packages.linux_latest_libre.v86d)
+- linuxPackages_latest-libre.vendor-reset (linuxKernel.packages.linux_latest_libre.vendor-reset)
+- linuxPackages_latest-libre.vhba (linuxKernel.packages.linux_latest_libre.vhba)
+- linuxPackages_latest-libre.virtio_vmmci (linuxKernel.packages.linux_latest_libre.virtio_vmmci)
+- linuxPackages_latest-libre.virtualbox (linuxKernel.packages.linux_latest_libre.virtualbox)
+- linuxPackages_latest-libre.virtualboxGuestAdditions (linuxKernel.packages.linux_latest_libre.virtualboxGuestAdditions)
+- linuxPackages_latest-libre.vmm_clock (linuxKernel.packages.linux_latest_libre.vmm_clock)
+- linuxPackages_latest-libre.x86_energy_perf_policy (linuxKernel.packages.linux_latest_libre.x86_energy_perf_policy)
+- linuxPackages_latest-libre.xone (linuxKernel.packages.linux_latest_libre.xone)
+- linuxPackages_latest-libre.xpad-noone (linuxKernel.packages.linux_latest_libre.xpad-noone)
+- linuxPackages_latest-libre.xpadneo (linuxKernel.packages.linux_latest_libre.xpadneo)
+- linuxPackages_latest-libre.yt6801 (linuxKernel.packages.linux_latest_libre.yt6801)
+- linuxPackages_latest-libre.zenergy (linuxKernel.packages.linux_latest_libre.zenergy)
+- linuxPackages_latest-libre.zenpower (linuxKernel.packages.linux_latest_libre.zenpower)
+- linuxPackages_latest-libre.zfs_2_2 (linuxKernel.packages.linux_latest_libre.zfs_2_2)
+- linuxPackages-libre.acpi_call (linuxKernel.packages.linux_libre.acpi_call)
+- linuxPackages-libre.ajantv2 (linuxKernel.packages.linux_libre.ajantv2)
+- linuxPackages-libre.akvcam (linuxKernel.packages.linux_libre.akvcam)
+- linuxPackages-libre.amneziawg (linuxKernel.packages.linux_libre.amneziawg)
+- linuxPackages-libre.apfs (linuxKernel.packages.linux_libre.apfs)
+- linuxPackages-libre.asus-ec-sensors (linuxKernel.packages.linux_libre.asus-ec-sensors)
+- linuxPackages-libre.batman_adv (linuxKernel.packages.linux_libre.batman_adv)
+- linuxPackages-libre.bbswitch (linuxKernel.packages.linux_libre.bbswitch)
+- linuxPackages-libre.broadcom_sta (linuxKernel.packages.linux_libre.broadcom_sta)
+- linuxPackages-libre.ch9344 (linuxKernel.packages.linux_libre.ch9344)
+- linuxPackages-libre.chipsec (linuxKernel.packages.linux_libre.chipsec)
+- linuxPackages-libre.chipsec.dist (linuxKernel.packages.linux_libre.chipsec.dist)
+- linuxPackages-libre.corefreq (linuxKernel.packages.linux_libre.corefreq)
+- linuxPackages-libre.cpupower (linuxKernel.packages.linux_libre.cpupower)
+- linuxPackages-libre.cryptodev (linuxKernel.packages.linux_libre.cryptodev)
+- linuxPackages-libre.ddcci-driver (linuxKernel.packages.linux_libre.ddcci-driver)
+- linuxPackages-libre.decklink (linuxKernel.packages.linux_libre.decklink)
+- linuxPackages-libre.deepin-anything-module (linuxKernel.packages.linux_libre.deepin-anything-module)
+- linuxPackages-libre.digimend (linuxKernel.packages.linux_libre.digimend)
+- linuxPackages-libre.dpdk-kmods (linuxKernel.packages.linux_libre.dpdk-kmods)
+- linuxPackages-libre.drbd (linuxKernel.packages.linux_libre.drbd)
+- linuxPackages-libre.ena (linuxKernel.packages.linux_libre.ena)
+- linuxPackages-libre.evdi (linuxKernel.packages.linux_libre.evdi)
+- linuxPackages-libre.facetimehd (linuxKernel.packages.linux_libre.facetimehd)
+- linuxPackages-libre.fanout (linuxKernel.packages.linux_libre.fanout)
+- linuxPackages-libre.framework-laptop-kmod (linuxKernel.packages.linux_libre.framework-laptop-kmod)
+- linuxPackages-libre.gasket (linuxKernel.packages.linux_libre.gasket)
+- linuxPackages-libre.gcadapter-oc-kmod (linuxKernel.packages.linux_libre.gcadapter-oc-kmod)
+- linuxPackages-libre.hid-ite8291r3 (linuxKernel.packages.linux_libre.hid-ite8291r3)
+- linuxPackages-libre.hid-t150 (linuxKernel.packages.linux_libre.hid-t150)
+- linuxPackages-libre.hid-tmff2 (linuxKernel.packages.linux_libre.hid-tmff2)
+- linuxPackages-libre.hpuefi-mod (linuxKernel.packages.linux_libre.hpuefi-mod)
+- linuxPackages-libre.hyperv-daemons (linuxKernel.packages.linux_libre.hyperv-daemons)
+- linuxPackages-libre.hyperv-daemons.bin (linuxKernel.packages.linux_libre.hyperv-daemons.bin)
+- linuxPackages-libre.hyperv-daemons.lib (linuxKernel.packages.linux_libre.hyperv-daemons.lib)
+- linuxPackages-libre.iio-utils (linuxKernel.packages.linux_libre.iio-utils)
+- linuxPackages-libre.ipu6-drivers (linuxKernel.packages.linux_libre.ipu6-drivers)
+- linuxPackages-libre.it87 (linuxKernel.packages.linux_libre.it87)
+- linuxPackages-libre.jool (linuxKernel.packages.linux_libre.jool)
+- linuxPackages-libre.kvmfr (linuxKernel.packages.linux_libre.kvmfr)
+- linuxPackages-libre.lenovo-legion-module (linuxKernel.packages.linux_libre.lenovo-legion-module)
+- linuxPackages-libre.liquidtux (linuxKernel.packages.linux_libre.liquidtux)
+- linuxPackages-libre.lkrg (linuxKernel.packages.linux_libre.lkrg)
+- linuxPackages-libre.msi-ec (linuxKernel.packages.linux_libre.msi-ec)
+- linuxPackages-libre.mstflint_access (linuxKernel.packages.linux_libre.mstflint_access)
+- linuxPackages-libre.mwprocapture (linuxKernel.packages.linux_libre.mwprocapture)
+- linuxPackages-libre.nct6687d (linuxKernel.packages.linux_libre.nct6687d)
+- linuxPackages-libre.netatop (linuxKernel.packages.linux_libre.netatop)
+- linuxPackages-libre.new-lg4ff (linuxKernel.packages.linux_libre.new-lg4ff)
+- linuxPackages-libre.nullfs (linuxKernel.packages.linux_libre.nullfs)
+- linuxPackages-libre.nvidia_x11 (linuxKernel.packages.linux_libre.nvidia_x11, linuxPackages-libre.nvidia_x11_production)
+- linuxPackages-libre.nvidia_x11.bin (linuxKernel.packages.linux_libre.nvidia_x11.bin, linuxPackages-libre.nvidia_x11_production.bin)
+- linuxPackages-libre.nvidia_x11.firmware (linuxKernel.packages.linux_libre.nvidia_x11.firmware, linuxPackages-libre.nvidia_x11_production.firmware)
+- linuxPackages-libre.nvidia_x11.lib32 (linuxKernel.packages.linux_libre.nvidia_x11.lib32, linuxPackages-libre.nvidia_x11_production.lib32)
+- linuxPackages-libre.nvidia_x11_beta (linuxKernel.packages.linux_libre.nvidia_x11_beta, linuxPackages-libre.nvidia_x11_latest)
+- linuxPackages-libre.nvidia_x11_beta.bin (linuxKernel.packages.linux_libre.nvidia_x11_beta.bin, linuxPackages-libre.nvidia_x11_latest.bin)
+- linuxPackages-libre.nvidia_x11_beta.firmware (linuxKernel.packages.linux_libre.nvidia_x11_beta.firmware, linuxPackages-libre.nvidia_x11_latest.firmware)
+- linuxPackages-libre.nvidia_x11_beta.lib32 (linuxKernel.packages.linux_libre.nvidia_x11_beta.lib32, linuxPackages-libre.nvidia_x11_latest.lib32)
+- linuxPackages-libre.nvidia_x11_beta_open (linuxKernel.packages.linux_libre.nvidia_x11_beta_open, linuxPackages-libre.nvidia_x11_latest_open)
+- linuxPackages-libre.nvidia_x11_legacy535 (linuxKernel.packages.linux_libre.nvidia_x11_legacy535)
+- linuxPackages-libre.nvidia_x11_legacy535.bin (linuxKernel.packages.linux_libre.nvidia_x11_legacy535.bin)
+- linuxPackages-libre.nvidia_x11_legacy535.firmware (linuxKernel.packages.linux_libre.nvidia_x11_legacy535.firmware)
+- linuxPackages-libre.nvidia_x11_legacy535.lib32 (linuxKernel.packages.linux_libre.nvidia_x11_legacy535.lib32)
+- linuxPackages-libre.nvidia_x11_stable_open (linuxPackages-libre.nvidia_x11_production_open)
+- linuxPackages-libre.nvidia_x11_vulkan_beta (linuxKernel.packages.linux_libre.nvidia_x11_vulkan_beta)
+- linuxPackages-libre.nvidia_x11_vulkan_beta.bin (linuxKernel.packages.linux_libre.nvidia_x11_vulkan_beta.bin)
+- linuxPackages-libre.nvidia_x11_vulkan_beta.firmware (linuxKernel.packages.linux_libre.nvidia_x11_vulkan_beta.firmware)
+- linuxPackages-libre.nvidia_x11_vulkan_beta.lib32 (linuxKernel.packages.linux_libre.nvidia_x11_vulkan_beta.lib32)
+- linuxPackages-libre.nvidia_x11_vulkan_beta_open (linuxKernel.packages.linux_libre.nvidia_x11_vulkan_beta_open)
+- linuxPackages-libre.nxp-pn5xx (linuxKernel.packages.linux_libre.nxp-pn5xx)
+- linuxPackages-libre.openafs (linuxKernel.packages.linux_libre.openafs, linuxPackages-libre.openafs_1_8)
+- linuxPackages-libre.openrazer (linuxKernel.packages.linux_libre.openrazer)
+- linuxPackages-libre.opensnitch-ebpf (linuxKernel.packages.linux_libre.opensnitch-ebpf)
+- linuxPackages-libre.perf (linuxKernel.packages.linux_libre.perf)
+- linuxPackages-libre.perf.debug (linuxKernel.packages.linux_libre.perf.debug)
+- linuxPackages-libre.ply (linuxKernel.packages.linux_libre.ply)
+- linuxPackages-libre.prl-tools (linuxKernel.packages.linux_libre.prl-tools)
+- linuxPackages-libre.qc71_laptop (linuxKernel.packages.linux_libre.qc71_laptop)
+- linuxPackages-libre.r8125 (linuxKernel.packages.linux_libre.r8125)
+- linuxPackages-libre.rr-zen_workaround (linuxKernel.packages.linux_libre.rr-zen_workaround)
+- linuxPackages-libre.rtl8188eus-aircrack (linuxKernel.packages.linux_libre.rtl8188eus-aircrack)
+- linuxPackages-libre.rtl8189es (linuxKernel.packages.linux_libre.rtl8189es)
+- linuxPackages-libre.rtl8189fs (linuxKernel.packages.linux_libre.rtl8189fs)
+- linuxPackages-libre.rtl8192eu (linuxKernel.packages.linux_libre.rtl8192eu)
+- linuxPackages-libre.rtl8723ds (linuxKernel.packages.linux_libre.rtl8723ds)
+- linuxPackages-libre.rtl8812au (linuxKernel.packages.linux_libre.rtl8812au)
+- linuxPackages-libre.rtl8814au (linuxKernel.packages.linux_libre.rtl8814au)
+- linuxPackages-libre.rtl8821au (linuxKernel.packages.linux_libre.rtl8821au)
+- linuxPackages-libre.rtl8821ce (linuxKernel.packages.linux_libre.rtl8821ce)
+- linuxPackages-libre.rtl8821cu (linuxKernel.packages.linux_libre.rtl8821cu)
+- linuxPackages-libre.rtl8852au (linuxKernel.packages.linux_libre.rtl8852au)
+- linuxPackages-libre.rtl8852bu (linuxKernel.packages.linux_libre.rtl8852bu)
+- linuxPackages-libre.rtl88x2bu (linuxKernel.packages.linux_libre.rtl88x2bu)
+- linuxPackages-libre.rtl88xxau-aircrack (linuxKernel.packages.linux_libre.rtl88xxau-aircrack)
+- linuxPackages-libre.rtw88 (linuxKernel.packages.linux_libre.rtw88)
+- linuxPackages-libre.ryzen-smu (linuxKernel.packages.linux_libre.ryzen-smu)
+- linuxPackages-libre.shufflecake (linuxKernel.packages.linux_libre.shufflecake)
+- linuxPackages-libre.shufflecake.bin (linuxKernel.packages.linux_libre.shufflecake.bin)
+- linuxPackages-libre.sysdig (linuxKernel.packages.linux_libre.sysdig)
+- linuxPackages-libre.system76 (linuxKernel.packages.linux_libre.system76)
+- linuxPackages-libre.system76-acpi (linuxKernel.packages.linux_libre.system76-acpi)
+- linuxPackages-libre.system76-io (linuxKernel.packages.linux_libre.system76-io)
+- linuxPackages-libre.systemtap (linuxKernel.packages.linux_libre.systemtap)
+- linuxPackages-libre.tbs (linuxKernel.packages.linux_libre.tbs)
+- linuxPackages-libre.tmon (linuxKernel.packages.linux_libre.tmon)
+- linuxPackages-libre.tp_smapi (linuxKernel.packages.linux_libre.tp_smapi)
+- linuxPackages-libre.trelay (linuxKernel.packages.linux_libre.trelay)
+- linuxPackages-libre.tsme-test (linuxKernel.packages.linux_libre.tsme-test)
+- linuxPackages-libre.turbostat (linuxKernel.packages.linux_libre.turbostat)
+- linuxPackages-libre.tuxedo-drivers (linuxKernel.packages.linux_libre.tuxedo-drivers)
+- linuxPackages-libre.universal-pidff (linuxKernel.packages.linux_libre.universal-pidff)
+- linuxPackages-libre.usbip (linuxKernel.packages.linux_libre.usbip)
+- linuxPackages-libre.v4l2loopback (linuxKernel.packages.linux_libre.v4l2loopback)
+- linuxPackages-libre.v4l2loopback.bin (linuxKernel.packages.linux_libre.v4l2loopback.bin)
+- linuxPackages-libre.v86d (linuxKernel.packages.linux_libre.v86d)
+- linuxPackages-libre.vendor-reset (linuxKernel.packages.linux_libre.vendor-reset)
+- linuxPackages-libre.vhba (linuxKernel.packages.linux_libre.vhba)
+- linuxPackages-libre.virtio_vmmci (linuxKernel.packages.linux_libre.virtio_vmmci)
+- linuxPackages-libre.virtualbox (linuxKernel.packages.linux_libre.virtualbox)
+- linuxPackages-libre.virtualboxGuestAdditions (linuxKernel.packages.linux_libre.virtualboxGuestAdditions)
+- linuxPackages-libre.vmm_clock (linuxKernel.packages.linux_libre.vmm_clock)
+- linuxPackages-libre.vmware (linuxKernel.packages.linux_libre.vmware)
+- linuxPackages-libre.x86_energy_perf_policy (linuxKernel.packages.linux_libre.x86_energy_perf_policy)
+- linuxPackages-libre.xone (linuxKernel.packages.linux_libre.xone)
+- linuxPackages-libre.xpad-noone (linuxKernel.packages.linux_libre.xpad-noone)
+- linuxPackages-libre.xpadneo (linuxKernel.packages.linux_libre.xpadneo)
+- linuxPackages-libre.yt6801 (linuxKernel.packages.linux_libre.yt6801)
+- linuxPackages-libre.zenergy (linuxKernel.packages.linux_libre.zenergy)
+- linuxPackages-libre.zenpower (linuxKernel.packages.linux_libre.zenpower)
+- linuxPackages-libre.zfs_2_2 (linuxKernel.packages.linux_libre.zfs_2_2)
+- linuxPackages-libre.zfs_2_3 (linuxKernel.packages.linux_libre.zfs_2_3, linuxPackages-libre.zfs_unstable)
 
 ---
-
-Error logs: `x86_64-linux`
-
-dragonflydb
-<pre>Hunk #21 succeeded at 1767 (offset 18 lines).
-Hunk #22 succeeded at 1829 (offset 18 lines).
-Hunk #23 succeeded at 1858 (offset 18 lines).
-Hunk #24 FAILED at 1894.
-Hunk #25 FAILED at 2241.
-Hunk #26 FAILED at 2341.
-Hunk #27 FAILED at 2657.
-Hunk #28 FAILED at 2676.
-20 out of 28 hunks FAILED -- saving rejects to file src/logging.cc.rej
-patching file src/raw_logging.cc
-Hunk #1 succeeded at 146 (offset 23 lines).
-patching file src/utilities.cc
-Hunk #1 FAILED at 141.
-1 out of 1 hunk FAILED -- saving rejects to file src/utilities.cc.rej
-patching file src/vlog_is_on.cc
-Hunk #1 FAILED at 43.
-Hunk #2 FAILED at 60.
-Hunk #3 succeeded at 116 with fuzz 2 (offset -16 lines).
-Hunk #4 succeeded at 149 (offset -16 lines).
-2 out of 4 hunks FAILED -- saving rejects to file src/vlog_is_on.cc.rej</pre>
-
-osmo-hnbgw
-<pre>      |                      ^~~~~~~~~~
-mgw_fsm.c: In function 'mgw_fsm_crcx_msc_onenter':
-mgw_fsm.c:376:9: warning: 'codecs' is deprecated: use ptmap[i].codec instead [8;;https://gcc.gnu.org/onlinedocs/gcc-14.3.0/gcc/Warning-Options.html#index-Wdeprecated-declarations-Wdeprecated-declarations8;;]
-  376 |         mgw_info.codecs[0] = CODEC_IUFP;
-      |         ^~~~~~~~
-/nix/store/ql86s8ypz5j04g3fjssf2f1npis3v15z-osmo-mgw-1.14.0/include/osmocom/mgcp_client/mgcp_client_fsm.h:33:26: note: declared here
-   33 |         enum mgcp_codecs codecs[MGCP_MAX_CODECS]
-      |                          ^~~~~~
-mgw_fsm.c:377:9: warning: 'codecs_len' is deprecated: use ptmap[] and ptmap_len instead [8;;https://gcc.gnu.org/onlinedocs/gcc-14.3.0/gcc/Warning-Options.html#index-Wdeprecated-declarations-Wdeprecated-declarations8;;]
-  377 |         mgw_info.codecs_len = 1;
-      |         ^~~~~~~~
-/nix/store/ql86s8ypz5j04g3fjssf2f1npis3v15z-osmo-mgw-1.14.0/include/osmocom/mgcp_client/mgcp_client_fsm.h:35:22: note: declared here
-   35 |         unsigned int codecs_len
-      |                      ^~~~~~~~~~
-make[3]: Leaving directory '/build/source/src/osmo-hnbgw'
-make[2]: *** [Makefile:391: all-recursive] Error 1
-make[2]: Leaving directory '/build/source/src'
-make[1]: *** [Makefile:461: all-recursive] Error 1
-make[1]: Leaving directory '/build/source'
-make: *** [Makefile:393: all] Error 2</pre>
+WARNING: Some logs were not included in this report: there were too many.

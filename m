@@ -1,30 +1,27 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crc64fast-nvme: init at 1.2.0
-Date: Thu, 19 Jun 2025 01:51:35 +0000
-Message-ID: <411239.rc2155861752@nixpkgs.nixlore.dev>
-In-Reply-To: <411239.patch.b097a16254b3@nixpkgs.nixlore.dev>
-References: <411239@nixpkgs.nixlore.dev> <411239.patch.b097a16254b3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] completely: 0.6.3 -> 0.7.1
+Date: Fri, 20 Jun 2025 00:25:52 +0000
+Message-ID: <411134.rc2157817097@nixpkgs.nixlore.dev>
+In-Reply-To: <411134@nixpkgs.nixlore.dev>
+References: <411134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411239#discussion_r2155861752
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411134#discussion_r2157817097
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cr/crc64fast-nvme/package.nix b/pkgs/by-name/cr/crc64fast-nvme/package.nix
-> @@ -0,0 +1,41 @@
+> diff --git a/pkgs/by-name/co/completely/package.nix b/pkgs/by-name/co/completely/package.nix
+> @@ -4,20 +4,20 @@
 > [...]
-> +  cargoLock = {
-> +    lockFile = ./Cargo.lock;
-> +  };
-> +
-> +  postInstall = ''
-> +      mv $out/bin/build_table $out/bin/pclmulqdq_build_table
-> +    mkdir $out/include
-> +    cp crc64fast_nvme.h $out/include/
+> +bundlerApp rec {
+>    pname = "completely";
+>  
+>    gemdir = ./.;
+>    exes = [ "completely" ];
+>  
+> -  passthru.updateScript = bundlerUpdateScript "completely";
+> +  passthru.updateScript = bundlerUpdateScript pname;
 
-```suggestion
-    mv $out/bin/build_table $out/bin/pclmulqdq_build_table
-    install -Dm644 crc64fast_nvme.h -t $out/include/
-```
+please revert this change

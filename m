@@ -1,15 +1,15 @@
-From: "lschuermann" <lschuermann@users.noreply.github.com>
+From: "elsirion" <elsirion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/stunnel: No way to specify SNI configurations for servers
-Date: Thu, 19 Jun 2025 18:53:42 +0000
-Message-ID: <397835.closed.1750359222@nixpkgs.nixlore.dev>
-In-Reply-To: <397835@nixpkgs.nixlore.dev>
-References: <397835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fedimint: 0.5.1 -> 0.7.1
+Date: Fri, 20 Jun 2025 12:51:26 +0000
+Message-ID: <397967.c2991482907@nixpkgs.nixlore.dev>
+In-Reply-To: <397967@nixpkgs.nixlore.dev>
+References: <397967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/397835
-X-GitHub-Login: lschuermann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397967#issuecomment-2991482907
+X-GitHub-Login: elsirion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+@prusnak pinging you as discussed in person :blush:

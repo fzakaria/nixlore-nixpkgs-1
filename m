@@ -1,25 +1,27 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "timschumi" <timschumi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] blackmagic-desktop-video: 14.4.1 -> 15.0, add updateScript
-Date: Fri, 20 Jun 2025 16:36:28 +0000
-Message-ID: <418135.rc2159352953@nixpkgs.nixlore.dev>
-In-Reply-To: <418135.rc2159317974@nixpkgs.nixlore.dev>
-References: <418135@nixpkgs.nixlore.dev> <418135.rc2159317974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] delsum: init at 1.0.0
+Date: Fri, 20 Jun 2025 16:37:51 +0000
+Message-ID: <418463.rc2159354862@nixpkgs.nixlore.dev>
+In-Reply-To: <418463.rc2159333995@nixpkgs.nixlore.dev>
+References: <418463@nixpkgs.nixlore.dev> <418463.rc2159333995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418135#discussion_r2159352953
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418463#discussion_r2159354862
+X-GitHub-Login: timschumi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/decklink/default.nix b/pkgs/os-specific/linux/decklink/default.nix
-> @@ -32,22 +32,24 @@ stdenv.mkDerivation (finalAttrs: {
->        arch = stdenv.hostPlatform.uname.processor;
->      in
->      ''
-> -      tar xf Blackmagic_Desktop_Video_Linux_${lib.head (lib.splitString "a" finalAttrs.version)}/other/${arch}/desktopvideo-${finalAttrs.version}-${arch}.tar.gz
-> -      moduleRoot=$NIX_BUILD_TOP/desktopvideo-${finalAttrs.version}-${stdenv.hostPlatform.uname.processor}/usr/src
-> +      tar xf Blackmagic_Desktop_Video_Linux_${finalAttrs.version}/other/${arch}/desktopvideo-${finalAttrs.version}*-${arch}.tar.gz
-> +      bmVersion=$(ls -d $NIX_BUILD_TOP/desktopvideo-${finalAttrs.version}*-${arch}/usr/src | sed -e 's/.*desktopvideo-\([[:digit:]\.a-z]\+\).*/\1/')
+> diff --git a/pkgs/by-name/de/delsum/package.nix b/pkgs/by-name/de/delsum/package.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "8051Enthusiast";
+> +    repo = "delsum";
+> +    rev = "v${version}";
+> +    hash = "sha256-trCH2LIC3hjm3MMEoVGO2AY33eYTfn4N2mm2rOfUwt4=";
+> +  };
+> +
+> +  useFetchCargoVendor = true;
 
-Ah, i must've misunderstood your intent. Are you trying to extract version from a single filename? If so, my bad
+Turns out it is considered obsolete since at least #402152, maybe it should be purged tree-wide at some point?

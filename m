@@ -1,27 +1,20 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] actual-server: clean up
-Date: Fri, 20 Jun 2025 17:39:11 +0000
-Message-ID: <418218.rc2159434926@nixpkgs.nixlore.dev>
-In-Reply-To: <418218.rc2159406309@nixpkgs.nixlore.dev>
-References: <418218@nixpkgs.nixlore.dev> <418218.rc2159406309@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.05] kanidm_1_5: mark EOL, kanidm_1_4: remove
+Date: Fri, 20 Jun 2025 17:39:28 +0000
+Message-ID: <418485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418218#discussion_r2159434926
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418485
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ac/actual-server/package.nix b/pkgs/by-name/ac/actual-server/package.nix
-> @@ -9,47 +9,43 @@
-> [...]
->  
->    nativeBuildInputs = [
->      yarn-berry
-> -    nodejs_22
-> +    nodejs
->      yarn-berry.yarnBerryConfigHook
-> -    (python3.withPackages (ps: [ ps.setuptools ])) # Used by node-gyp
-> +    (python3.withPackages (ps: [ ps.distutils ])) # Used by node-gyp
+Bot-based backport to `release-25.05`, triggered by a label in #417915.
 
-distutils is what node-gyp actually uses and setuptools just happens to include it
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/418485
+base-commit: fe334a196d403d2a121f6433b0c4d8421ab2360c

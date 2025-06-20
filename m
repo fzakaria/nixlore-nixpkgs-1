@@ -1,35 +1,58 @@
 From: "Max Guppy" <theonly@mrcat.au>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add theonlymrcat
-Date: Fri, 20 Jun 2025 02:46:44 +0000
-Message-ID: <418312.patch.93b9cc2e2d0b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] annotation-mono: init at 0.2
+Date: Fri, 20 Jun 2025 02:46:45 +0000
+Message-ID: <418312.patch.f723d1207ede@nixpkgs.nixlore.dev>
 In-Reply-To: <418312@nixpkgs.nixlore.dev>
 References: <418312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418312/commits/93b9cc2e2d0baf65c0f3065f39eaae1448235654
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418312/commits/f723d1207ede4fb94b70cec496bf1be39e5f62eb
 X-GitHub-Login: TheOnlyMrCat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/an/annotation-mono/package.nix | 33 +++++++++++++++++++++
+ 1 file changed, 33 insertions(+)
+ create mode 100644 pkgs/by-name/an/annotation-mono/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 6588d522f3b6..c445e16ab9b8 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -24005,6 +24005,12 @@
-     githubId = 71843723;
-     keys = [ { fingerprint = "EEFB CC3A C529 CFD1 943D  A75C BDD5 7BE9 9D55 5965"; } ];
-   };
-+  theonlymrcat = {
-+    name = "Max Guppy";
-+    email = "theonly@mrcat.au";
-+    github = "TheOnlyMrCat";
-+    githubId = 23222857;
+diff --git a/pkgs/by-name/an/annotation-mono/package.nix b/pkgs/by-name/an/annotation-mono/package.nix
+new file mode 100644
+index 000000000000..23cb7cd7211c
+--- /dev/null
++++ b/pkgs/by-name/an/annotation-mono/package.nix
+@@ -0,0 +1,33 @@
++{
++  lib,
++  stdenvNoCC,
++  fetchzip,
++}:
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "annotation-mono";
++  version = "0.2";
++
++  src = fetchzip {
++    url = "https://github.com/qwerasd205/AnnotationMono/releases/download/v${finalAttrs.version}/AnnotationMono_v${finalAttrs.version}.zip";
++    hash = "sha256-81BcPYE4C9kuetiCzgGPl59WO4QkBML7dwAkD1DCCZo=";
++    stripRoot = false;
 +  };
-   theoparis = {
-     email = "theo@tinted.dev";
-     github = "theoparis";
++
++  installPhase = ''
++    runHook preInstall
++
++    install -D -m444 -t $out/share/fonts/truetype $src/dist/ttf/*.ttf
++    install -D -m444 -t $out/share/fonts/truetype $src/dist/variable/AnnotationMono-VF.ttf
++    install -D -m444 -t $out/share/fonts/opentype $src/dist/otf/*.otf
++
++    runHook postInstall
++  '';
++
++  meta = {
++    homepage = "https://github.com/qwerasd205/AnnotationMono";
++    description = "Lovingly crafted handwriting-style monospace font";
++    license = lib.licenses.ofl;
++    platforms = lib.platforms.all;
++    maintainers = [ lib.maintainers.theonlymrcat ];
++  };
++})

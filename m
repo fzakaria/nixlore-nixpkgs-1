@@ -1,38 +1,35 @@
 From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] perlPackages.IOTty: Put version variable into URL
-Date: Fri, 20 Jun 2025 07:23:24 +0000
-Message-ID: <418351.patch.2503b78a516a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] perlPackages.IOTty: Fix RiscV cross-compilation
+Date: Fri, 20 Jun 2025 07:23:25 +0000
+Message-ID: <418351.patch.48242328560a@nixpkgs.nixlore.dev>
 In-Reply-To: <418351@nixpkgs.nixlore.dev>
 References: <418351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418351/commits/2503b78a516af0f38392492a56c74f1f6caa031e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418351/commits/48242328560ab4f734faa4f23d7eb7ad997ee9e6
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit bd69f7fe9807754c696ade4a0b66bd42cec0eef5)
-(cherry picked from commit e6dc0f70fd965388be682d5a2a28388ee0313cec)
+(cherry picked from commit a6c6250c61b984bcdade56ed2a63c60d8ca232e5)
+(cherry picked from commit b7f9f854d6ca980be5fc2821966b8418c972b593)
 ---
- pkgs/top-level/perl-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/perl-packages.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 36da89ac0647..4536fb35e940 100644
+index 4536fb35e940..d0f94adbe4c9 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -17745,11 +17745,11 @@ with self;
-     };
-   };
- 
--  IOTty = buildPerlPackage {
-+  IOTty = buildPerlPackage rec {
-     pname = "IO-Tty";
-     version = "1.17";
-     src = fetchurl {
--      url = "mirror://cpan/authors/id/T/TO/TODDR/IO-Tty-1.17.tar.gz";
-+      url = "mirror://cpan/authors/id/T/TO/TODDR/IO-Tty-${version}.tar.gz";
+@@ -17753,6 +17753,10 @@ with self;
        hash = "sha256-pfGoMCC8W13WwbVw9Ix1RuCo9/rBCgaHQLA5Ja2eFOg=";
      };
      patches = [ ../development/perl-modules/IO-Tty-fix-makefile.patch ];
++    # Fix dynamic loading not available when cross compiling
++    postPatch = lib.optionalString (stdenv.hostPlatform != stdenv.buildPlatform) ''
++      sed -i '/use IO::File/d' Makefile.PL
++    '';
+     doCheck = !stdenv.hostPlatform.isDarwin; # openpty fails in the sandbox
+     meta = {
+       description = "Low-level allocate a pseudo-Tty, import constants";

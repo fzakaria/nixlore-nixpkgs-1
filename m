@@ -1,24 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.flask-security: fix python 3.13 compat
-Date: Fri, 20 Jun 2025 15:33:48 +0000
-Message-ID: <418456.rc2159262341@nixpkgs.nixlore.dev>
-In-Reply-To: <418456.patch.51e4bf74fe96@nixpkgs.nixlore.dev>
-References: <418456@nixpkgs.nixlore.dev> <418456.patch.51e4bf74fe96@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spire: move to finalAttrs pattern and enable tests
+Date: Fri, 20 Jun 2025 15:36:25 +0000
+Message-ID: <418263.rc2159268061@nixpkgs.nixlore.dev>
+In-Reply-To: <418263.rc2159166615@nixpkgs.nixlore.dev>
+References: <418263@nixpkgs.nixlore.dev> <418263.rc2159166615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418456#discussion_r2159262341
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418263#discussion_r2159268061
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/flask-sqlalchemy-lite/default.nix b/pkgs/development/python-modules/flask-sqlalchemy-lite/default.nix
-> @@ -21,6 +22,14 @@ buildPythonPackage rec {
->      hash = "sha256-LpdPp5Gp74DSJqD1DJqwNeaMKdN5pEAUkxnKGYZcVis=";
->    };
->  
-> +  patches = [
-> +    # fix python3.13 compat
-> +    (fetchpatch2 {
+> diff --git a/pkgs/by-name/sp/spire/package.nix b/pkgs/by-name/sp/spire/package.nix
+> @@ -17,17 +17,48 @@ buildGoModule rec {
+> [...]
+> +    # remove test files which reference github.com/google/go-tpm-tools/simulator
+> +    # since it requires cgo and some missing header files
+> +    rm -rf test/tpmsimulator pkg/server/plugin/nodeattestor/tpmdevid/devid_test.go
+> +
+> +    # unset to run all tests
+> +    unset subPackages
+> +  '';
+> +
 
-What's the reason for using fetchpatch2? I think it should be avoided if fetchpatch works fine.
+Good spot, thanks

@@ -1,15 +1,15 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: clr-6.3.3 is not allowed to refer to ...
-Date: Fri, 20 Jun 2025 17:25:45 +0000
-Message-ID: <417992.closed.1750440345@nixpkgs.nixlore.dev>
-In-Reply-To: <417992@nixpkgs.nixlore.dev>
-References: <417992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kanidm_1_5: mark EOL, kanidm_1_4: remove
+Date: Fri, 20 Jun 2025 17:38:51 +0000
+Message-ID: <417915.merged.1750441131@nixpkgs.nixlore.dev>
+In-Reply-To: <417915@nixpkgs.nixlore.dev>
+References: <417915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/417992
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417915
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as cb0acd6f1e7c72b24eb1e4a8a6f3f1dd62dd268e.

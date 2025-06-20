@@ -1,21 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] vectorcode.chromadb: enable check phase
-Date: Fri, 20 Jun 2025 17:35:02 +0000
-Message-ID: <417811.c2992354541@nixpkgs.nixlore.dev>
-In-Reply-To: <417811@nixpkgs.nixlore.dev>
-References: <417811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.05] fluffychat: 1.26.1 -> 1.27.0
+Date: Fri, 20 Jun 2025 17:53:35 +0000
+Message-ID: <417793.c2992391821@nixpkgs.nixlore.dev>
+In-Reply-To: <417793@nixpkgs.nixlore.dev>
+References: <417793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417811#issuecomment-2992354541
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417793#issuecomment-2992391821
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > [`nixpkgs-review`](https://github.com/NixOS/nixpkgs/pull/412528#issuecomment-2953163606) built the 33 packages that import chromadb on aarch64-linux (sandbox==true).
-> 
-> Interesting. So those packages must each either not invoke whichever part of chromadb imports onnxruntime during their tests, or disable any tests that do on aarch64-linux.
-
-As far as I can tell, this is happening only when 1) `onnxruntime` is called to detect the environment 2) and when sandboxed. By the time a package imports `chromadb`, stage 1 has passed -- it's getting the binary from the build cache (or, if rebuilding from source, disabling the imports check handles this case).
-
-It was tempting to simply mark this as broken on aarch64-linux, but then I try to put myself in the user's shoes and go the extra mile to make it work (just as you did with tests ;) ).
+Thank you for reporting the failure. Yes I didn't notice this when backporting it, and after some investigation, I found this is because flutter 3.32 on 25.05 is a pre-release version. I'm backporting the release version in https://github.com/NixOS/nixpkgs/pull/418484

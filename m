@@ -1,37 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.opencontainers: 0.0.14 -> 0.0.15
-Date: Fri, 20 Jun 2025 05:28:26 +0000
-Message-ID: <418329.patch.391ae41a84c0@nixpkgs.nixlore.dev>
-In-Reply-To: <418329@nixpkgs.nixlore.dev>
-References: <418329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/fish: allow disabling completion generation
+Date: Fri, 20 Jun 2025 05:28:46 +0000
+Message-ID: <418328.rc2158081047@nixpkgs.nixlore.dev>
+In-Reply-To: <418328.patch.3045cecacf56@nixpkgs.nixlore.dev>
+References: <418328@nixpkgs.nixlore.dev> <418328.patch.3045cecacf56@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418329/commits/391ae41a84c0b5689860f4120bde8c41ccd89fdd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418328#discussion_r2158081047
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/opencontainers/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/programs/fish.nix b/nixos/modules/programs/fish.nix
+> @@ -72,6 +72,14 @@ in
+> [...]
+>  
+> +      completions.enable = lib.mkOption {
+> +        type = lib.types.bool;
+> +        default = true;
+> +        description = ''
+> +          Whether fish should use completion files generated from man pages.
+> +        '';
+> +      };
 
-diff --git a/pkgs/development/python-modules/opencontainers/default.nix b/pkgs/development/python-modules/opencontainers/default.nix
-index c3dbd0e1bfde..1790209b8323 100644
---- a/pkgs/development/python-modules/opencontainers/default.nix
-+++ b/pkgs/development/python-modules/opencontainers/default.nix
-@@ -8,12 +8,12 @@
- 
- buildPythonPackage rec {
-   pname = "opencontainers";
--  version = "0.0.14";
-+  version = "0.0.15";
-   format = "setuptools";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-/eO4CZtWtclWQV34kz4iJ+GRToBaJ3uETy+eUjQXOPI=";
-+    hash = "sha256-o6QBJMxo7aVse0xauSTxi1UEW4RYrKlhH1v6g/fvrv4=";
-   };
- 
-   postPatch = ''
+Use mkEnableOption instead, and update the `default`.

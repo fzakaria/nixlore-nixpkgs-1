@@ -1,29 +1,36 @@
 From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] vectorcode.chromadb: enable check phase
-Date: Fri, 20 Jun 2025 16:01:56 +0000
-Message-ID: <417811.rc2159304631@nixpkgs.nixlore.dev>
-In-Reply-To: <417811.rc2158609849@nixpkgs.nixlore.dev>
-References: <417811@nixpkgs.nixlore.dev> <417811.rc2158609849@nixpkgs.nixlore.dev>
+Date: Fri, 20 Jun 2025 16:08:12 +0000
+Message-ID: <417811.rc2159314535@nixpkgs.nixlore.dev>
+In-Reply-To: <417811.rc2159272461@nixpkgs.nixlore.dev>
+References: <417811@nixpkgs.nixlore.dev> <417811.rc2159272461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417811#discussion_r2159304631
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417811#discussion_r2159314535
 X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ve/vectorcode/package.nix b/pkgs/by-name/ve/vectorcode/package.nix
-> @@ -45,7 +45,46 @@ let
+> diff --git a/pkgs/development/python-modules/chromadb/default.nix b/pkgs/development/python-modules/chromadb/default.nix
+> @@ -171,10 +171,10 @@ buildPythonPackage rec {
 > [...]
-> +
-> +          # Hypothesis FailedHealthCheck due to nested @given tests
-> +          "chromadb/test/cache/test_cache.py"
-> +
-> +          # Tests fail when running in parallel.
-> +          # E.g. when building the building python 3.12 and 3.13 versions simultaneously.
-> +          # ValueError: An instance of Chroma already exists for ephemeral with different settings
-> +          "chromadb/test/test_chroma.py"
+>    # Disable on aarch64-linux due to broken onnxruntime
+>    # https://github.com/microsoft/onnxruntime/issues/10038
+> -  pythonImportsCheck = lib.optionals (stdenv.hostPlatform.system != "aarch64-linux") [ "chromadb" ];
+> +  pythonImportsCheck = lib.optionals doCheck [ "chromadb" ];
+>  
+>    # Test collection breaks on aarch64-linux
+> -  doCheck = stdenv.hostPlatform.system != "aarch64-linux";
+> +  doCheck = with stdenv.buildPlatform; !(isAarch && isLinux);
 
-> P.S. Technically, these last two tests could be excluded on Darwin only. 
+That's incorrect.
 
-I reproduced the issue on x86_64-linux here: https://github.com/NixOS/nixpkgs/pull/417811#issuecomment-2987864344
+`buildPlatform` is the platform that we're building on; i.e. where the build script is running. `hostPlatform` is the platform that we're building for; i.e. where users will install/run the package.
+
+You're right, you _can_ detect cross-comp by checking if they are equal (using `lib.systems.equals buildPlatform hostPlatform` [^1] [^2]), but that's not its only use.
+
+You should always think about whether you actually care about the build platform of the host platform.
+
+[^1]: Most of the time you actually want to check `buildPlatform.canExecute hostPlatform` instead of checking equality 
+[^2]: A lot of legacy code uses `==` and `!=` to compare platforms, but this is a bad idea, and will likely get deprecated.

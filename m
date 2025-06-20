@@ -1,136 +1,116 @@
 From: "ArchercatNEO" <tururu.pompella@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] raysession: drop
-Date: Fri, 20 Jun 2025 18:57:15 +0000
-Message-ID: <418499.patch.c3d9bfff05d6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.pyliblo: drop
+Date: Fri, 20 Jun 2025 18:57:16 +0000
+Message-ID: <418499.patch.8b076d007c06@nixpkgs.nixlore.dev>
 In-Reply-To: <418499@nixpkgs.nixlore.dev>
 References: <418499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418499/commits/c3d9bfff05d697399ae714dce629f177ddc75373
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418499/commits/8b076d007c061c1236079767f07a69947a1367a3
 X-GitHub-Login: ArchercatNEO
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe fixes #320429, #323195
+Fixes #389149
 
-Raysession has a required dependency on the unmaintained pyliblo.
-Pyliblo is being dropped which requires that raysession be dropped too.
+Drops pyliblo which hasn't had activity in 10 years and fails to build under python 3.13
+Raysession has been removed because of its required dependency on pyliblo.
+Carla only has an optional dependency of pyliblo which has been disabled.
+Please comment if you know this significantly impacts carla's functionality.
 
-If there is still demand for raysession an alternative is to package
-https://github.com/gesellkammer/pyliblo3 which raysession itself
-endorses and pinning it to python 3.12.
-Pinning is necessary because the current latest release (14.4) depends
-on `cgitb` which was removed in python 3.13.
-Upstream is aware of the issue and has fixed in master but no release
-contains the fix as of now.
+An alternative is to package a fork at https://github.com/gesellkammer/pyliblo3.
+This fork seems reputable enough as it backed by Debian, Ubuntu and is mentioned as an alternative in both of the mentioned apps.
 ---
- .../applications/audio/raysession/default.nix | 72 -------------------
- pkgs/top-level/all-packages.nix               |  2 -
+ pkgs/applications/audio/carla/default.nix     |  1 -
+ .../python-modules/pyliblo/default.nix        | 42 -------------------
  pkgs/top-level/python-aliases.nix             |  1 +
- 3 files changed, 1 insertion(+), 74 deletions(-)
- delete mode 100644 pkgs/applications/audio/raysession/default.nix
+ pkgs/top-level/python-packages.nix            |  2 -
+ 4 files changed, 1 insertion(+), 45 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/pyliblo/default.nix
 
-diff --git a/pkgs/applications/audio/raysession/default.nix b/pkgs/applications/audio/raysession/default.nix
+diff --git a/pkgs/applications/audio/carla/default.nix b/pkgs/applications/audio/carla/default.nix
+index 7748d68206e7..487277e26b04 100644
+--- a/pkgs/applications/audio/carla/default.nix
++++ b/pkgs/applications/audio/carla/default.nix
+@@ -47,7 +47,6 @@ stdenv.mkDerivation (finalAttrs: {
+     with python3Packages;
+     [
+       rdflib
+-      pyliblo
+     ]
+     ++ lib.optional withFrontend pyqt5;
+ 
+diff --git a/pkgs/development/python-modules/pyliblo/default.nix b/pkgs/development/python-modules/pyliblo/default.nix
 deleted file mode 100644
-index 38c6b78d72d7..000000000000
---- a/pkgs/applications/audio/raysession/default.nix
+index d5756f745b27..000000000000
+--- a/pkgs/development/python-modules/pyliblo/default.nix
 +++ /dev/null
-@@ -1,72 +0,0 @@
+@@ -1,42 +0,0 @@
 -{
 -  lib,
+-  buildPythonPackage,
 -  fetchurl,
--  buildPythonApplication,
--  libjack2,
--  pyliblo,
--  pyqt5,
--  which,
--  bash,
--  qt5,
+-  isPyPy,
+-  liblo,
+-  cython_0,
 -}:
 -
--buildPythonApplication rec {
--  pname = "raysession";
--  version = "0.14.4";
+-buildPythonPackage rec {
+-  pname = "pyliblo";
+-  version = "0.10.0";
+-  format = "setuptools";
+-  disabled = isPyPy;
 -
 -  src = fetchurl {
--    url = "https://github.com/Houston4444/RaySession/releases/download/v${version}/RaySession-${version}-source.tar.gz";
--    sha256 = "sha256-cr9kqZdqY6Wq+RkzwYxNrb/PLFREKUgWeVNILVUkc7A=";
+-    url = "http://das.nasophon.de/download/${pname}-${version}.tar.gz";
+-    sha256 = "13vry6xhxm7adnbyj28w1kpwrh0kf7nw83cz1yq74wl21faz2rzw";
 -  };
 -
--  postPatch = ''
--    # Fix installation path of xdg schemas.
--    substituteInPlace Makefile --replace '$(DESTDIR)/' '$(DESTDIR)$(PREFIX)/'
--    # Do not wrap an importable module with a shell script.
--    chmod -x src/daemon/desktops_memory.py
--    chmod -x src/clients/jackpatch/main_loop.py
--  '';
--
--  format = "other";
--
--  nativeBuildInputs = [
--    pyqt5 # pyuic5 and pyrcc5 to build resources.
--    qt5.qttools # lrelease to build translations.
--    which # which to find lrelease.
--    qt5.wrapQtAppsHook
--  ];
--  buildInputs = [
--    libjack2
--    bash
--  ];
--  propagatedBuildInputs = [
--    pyliblo
--    pyqt5
+-  patches = [
+-    (fetchurl {
+-      url = "https://git.alpinelinux.org/aports/plain/community/py3-pyliblo/py3.11.patch?id=a7e1eca5533657ddd7e37c43e67e8126e3447258";
+-      hash = "sha256-4yCWNQaE/9FHGTVuvNEimBNuViWZ9aSJMcpTOP0fnM0=";
+-    })
+-    # Fix compile error due to  incompatible pointer type 'lo_blob_dataptr'
+-    (fetchurl {
+-      url = "https://github.com/dsacre/pyliblo/commit/ebbb255d6a73384ec2560047eab236660d4589db.patch?full_index=1";
+-      hash = "sha256-ZBAmBxSUT2xgoDVqSjq8TxW2jz3xR/pdCf2O3wMKvls=";
+-    })
 -  ];
 -
--  dontWrapQtApps = true; # The program is a python script.
+-  build-system = [ cython_0 ];
 -
--  installFlags = [ "PREFIX=$(out)" ];
--
--  makeWrapperArgs = [
--    "--suffix"
--    "LD_LIBRARY_PATH"
--    ":"
--    (lib.makeLibraryPath [ libjack2 ])
--  ];
--
--  postFixup = ''
--    wrapPythonProgramsIn "$out/share/raysession/src" "$out $pythonPath"
--    for file in $out/bin/*; do
--      wrapQtApp "$file"
--    done
--  '';
+-  buildInputs = [ liblo ];
 -
 -  meta = with lib; {
--    homepage = "https://github.com/Houston4444/RaySession";
--    description = "Session manager for Linux musical programs";
--    license = licenses.gpl2;
--    maintainers = with maintainers; [ orivej ];
--    platforms = platforms.linux;
+-    homepage = "https://das.nasophon.de/pyliblo/";
+-    description = "Python wrapper for the liblo OSC library";
+-    license = licenses.lgpl21Only;
 -  };
 -}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9130c143f7c6..194d5e627046 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4233,8 +4233,6 @@ with pkgs;
- 
-   pywal = with python3Packages; toPythonApplication pywal;
- 
--  raysession = python3Packages.callPackage ../applications/audio/raysession { };
--
-   remarshal = with python3Packages; toPythonApplication remarshal;
- 
-   riseup-vpn = qt6Packages.callPackage ../tools/networking/bitmask-vpn {
 diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index 0083ce7d6dcc..a9f37b53a083 100644
+index a9f37b53a083..b5b53263e9d3 100644
 --- a/pkgs/top-level/python-aliases.nix
 +++ b/pkgs/top-level/python-aliases.nix
-@@ -676,6 +676,7 @@ mapAliases ({
-   radio_beam = radio-beam; # added 2023-11-04
-   ratelimiter = throw "ratelimiter has been removed, since it is unmaintained and broken"; # added 2023-10-21
-   rauth = throw "rauth has beed removed, since it is unmaintained upstream"; # added 2024-07-27
-+  raysession = throw "raysession has beed removed, since it has an unmaintained dependency"; # added 2025-06-21
-   rdflib-jsonld = throw "rdflib-jsonld is not compatible with rdflib 6"; # added 2021-11-05
-   readme_renderer = readme-renderer; # added 2024-01-07
-   recaptcha_client = throw "recaptcha_client has been removed since it is no longer maintained"; # added 2023-10-20
+@@ -558,6 +558,7 @@ mapAliases ({
+   pyhiveapi = pyhive-integration; # Added 2025-02-22
+   pyhs100 = throw "pyhs100 has been removed in favor of python-kasa."; # added 2024-01-05
+   pylibgen = throw "pylibgen is unmaintained upstreamed, and removed from nixpkgs"; # added 2020-06-20
++  pyliblo = throw "pyliblo is unmaintained upstreamed, and removed from nixpkgs"; # added 2025-06-21
+   PyLD = pyld; # added 2022-06-22
+   pylti = throw "pylti has been removed because it is unmaintained since 2019"; # added 2024-05-21
+   pymaging = throw "pymaging has been removed because it has not been maintained for 10 years and has been archived."; # added 2023-11-04
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 1b091dda03be..632466835e45 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -12915,8 +12915,6 @@ self: super: with self; {
+ 
+   pylibjpeg-openjpeg = callPackage ../development/python-modules/pylibjpeg-openjpeg { };
+ 
+-  pyliblo = callPackage ../development/python-modules/pyliblo { };
+-
+   pylibmc = callPackage ../development/python-modules/pylibmc { };
+ 
+   pylibrespot-java = callPackage ../development/python-modules/pylibrespot-java { };

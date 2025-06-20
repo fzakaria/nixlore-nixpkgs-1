@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libxml2: 2.14.3 -> 2.14.4-unstable-06-20
-Date: Fri, 20 Jun 2025 11:00:45 +0000
-Message-ID: <418280.closed.1750417245@nixpkgs.nixlore.dev>
+Date: Fri, 20 Jun 2025 11:00:46 +0000
+Message-ID: <418280.reopened.1750417246@nixpkgs.nixlore.dev>
 In-Reply-To: <418280@nixpkgs.nixlore.dev>
 References: <418280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

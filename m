@@ -1,15 +1,27 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bash-language-server: 5.4.0 -> 5.6.0
-Date: Thu, 19 Jun 2025 19:14:56 +0000
-Message-ID: <374405.closed.1750360496@nixpkgs.nixlore.dev>
-In-Reply-To: <374405@nixpkgs.nixlore.dev>
-References: <374405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vala-panel-appmenu: init at 25.04
+Date: Fri, 20 Jun 2025 11:50:31 +0000
+Message-ID: <374302.rc2158778250@nixpkgs.nixlore.dev>
+In-Reply-To: <374302.rc2091867594@nixpkgs.nixlore.dev>
+References: <374302@nixpkgs.nixlore.dev> <374302.rc2091867594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374405
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374302#discussion_r2158778250
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/va/vala-panel-appmenu/package.nix b/pkgs/by-name/va/vala-panel-appmenu/package.nix
+> @@ -0,0 +1,137 @@
+> [...]
+> +    ++ lib.optional enableMate mate.mate-panel-with-applets
+> +    ++ lib.optionals enableJayatana [
+> +      jdk
+> +      stripJavaArchivesHook
+> +    ];
+> +
+> +  buildInputs =
+> +    [
+
+So what should I do?

@@ -1,17 +1,17 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "ironhak" <ironhak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] endgame-singularity: 1.1 -> 1.1-unstable-2025-06-04
-Date: Fri, 20 Jun 2025 10:15:52 +0000
-Message-ID: <418384.r2945436487@nixpkgs.nixlore.dev>
-In-Reply-To: <418384@nixpkgs.nixlore.dev>
-References: <418384@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Update default.nix
+Date: Fri, 20 Jun 2025 10:16:34 +0000
+Message-ID: <418392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418384#pullrequestreview-2945436487
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418392
+X-GitHub-Login: ironhak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+New backtesting library version @appleboblin
 
-Looks like I forgot to disable the unstable updater when updating to 1.1 :-/
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/418392
+base-commit: 9ba04bda9249d5d5e5238303c9755de5a49a79c5

@@ -1,16 +1,20 @@
-From: "omarjatoi" <omarjatoi@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] claude-code: 1.0.29 -> 1.0.30
-Date: Fri, 20 Jun 2025 15:05:54 +0000
-Message-ID: <418396.c2991964013@nixpkgs.nixlore.dev>
-In-Reply-To: <418396@nixpkgs.nixlore.dev>
-References: <418396@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] garage: 1.1.0 -> 1.2.0
+Date: Fri, 20 Jun 2025 15:07:50 +0000
+Message-ID: <418460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418396#issuecomment-2991964013
-X-GitHub-Login: omarjatoi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418460
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey @zimbatm, are you seeing that error when you just try running `claude`? Which platform are you on (I'm on `aarch64-darwin`).
-![CleanShot 2025-06-20 at 11 04 39@2x](https://github.com/user-attachments/assets/28a82398-0e76-4a0f-98aa-48f6a50508c9)
+Bot-based backport to `release-25.05`, triggered by a label in #417056.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/418460
+base-commit: bc07d2f1450c78e9e1daa3adefacd8f6129d8e32

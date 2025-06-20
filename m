@@ -1,27 +1,31 @@
 From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] vectorcode.chromadb: enable check phase
-Date: Fri, 20 Jun 2025 15:38:10 +0000
-Message-ID: <417811.rc2159270611@nixpkgs.nixlore.dev>
-In-Reply-To: <417811.rc2158609849@nixpkgs.nixlore.dev>
-References: <417811@nixpkgs.nixlore.dev> <417811.rc2158609849@nixpkgs.nixlore.dev>
+Date: Fri, 20 Jun 2025 15:39:22 +0000
+Message-ID: <417811.rc2159272461@nixpkgs.nixlore.dev>
+In-Reply-To: <417811.patch.2414fefb794f@nixpkgs.nixlore.dev>
+References: <417811@nixpkgs.nixlore.dev> <417811.patch.2414fefb794f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417811#discussion_r2159270611
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417811#discussion_r2159272461
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ve/vectorcode/package.nix b/pkgs/by-name/ve/vectorcode/package.nix
-> @@ -45,7 +45,46 @@ let
+> diff --git a/pkgs/development/python-modules/chromadb/default.nix b/pkgs/development/python-modules/chromadb/default.nix
+> @@ -171,10 +171,10 @@ buildPythonPackage rec {
 > [...]
-> +
-> +          # Hypothesis FailedHealthCheck due to nested @given tests
-> +          "chromadb/test/cache/test_cache.py"
-> +
-> +          # Tests fail when running in parallel.
-> +          # E.g. when building the building python 3.12 and 3.13 versions simultaneously.
-> +          # ValueError: An instance of Chroma already exists for ephemeral with different settings
-> +          "chromadb/test/test_chroma.py"
+>    # Disable on aarch64-linux due to broken onnxruntime
+>    # https://github.com/microsoft/onnxruntime/issues/10038
+> -  pythonImportsCheck = lib.optionals (stdenv.hostPlatform.system != "aarch64-linux") [ "chromadb" ];
+> +  pythonImportsCheck = lib.optionals doCheck [ "chromadb" ];
+>  
+>    # Test collection breaks on aarch64-linux
+> -  doCheck = stdenv.hostPlatform.system != "aarch64-linux";
+> +  doCheck = with stdenv.buildPlatform; !(isAarch && isLinux);
 
-~~P.S. Technically, these last two tests could be excluded on Darwin only.~~ Just saw your note about the broken test on x86 linux also. How annoying.
+```suggestion
+  doCheck = with stdenv.hostPlatform; !(isAarch && isLinux);
+```
+
+`buildPlatform` is only used to detect if we're cross-compiling.

@@ -1,24 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "mobid" <mobid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cfn-changeset-viewer: init at 0.1.0
-Date: Fri, 20 Jun 2025 05:41:19 +0000
-Message-ID: <410231.rc2158093459@nixpkgs.nixlore.dev>
-In-Reply-To: <410231.patch.d226c3fe88ac@nixpkgs.nixlore.dev>
-References: <410231@nixpkgs.nixlore.dev> <410231.patch.d226c3fe88ac@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] g-golf: init at 0.8.5
+Date: Fri, 20 Jun 2025 15:28:52 +0000
+Message-ID: <410234.c2992046576@nixpkgs.nixlore.dev>
+In-Reply-To: <410234@nixpkgs.nixlore.dev>
+References: <410234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410231#discussion_r2158093459
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410234#issuecomment-2992046576
+X-GitHub-Login: mobid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cf/cfn-changeset-viewer/package.nix b/pkgs/by-name/cf/cfn-changeset-viewer/package.nix
-> @@ -0,0 +1,39 @@
-> +{
-> +  buildNpmPackage,
-> +  fetchFromGitHub,
-> +  gitUpdater,
-> +  lib,
-> +  versionCheckHook,
+> ### g-golf-gtk-4-peg-solitaire
+> 
+> Can't interact with? I don't know how to use it tbf
 
-Nit: Prefer sorting inputs in the order of their apparition in the derivation (except `lib`, `stdenv`... which should remain at the very top).
+It's a drag and drop example.

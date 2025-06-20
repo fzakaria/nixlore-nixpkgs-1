@@ -1,13 +1,13 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "mhemeryck" <mhemeryck@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] structurizr-cli: init at 2025.05.28
-Date: Fri, 20 Jun 2025 19:52:36 +0000
-Message-ID: <417630.rc2159583227@nixpkgs.nixlore.dev>
-In-Reply-To: <417630.patch.8dd338f83179@nixpkgs.nixlore.dev>
-References: <417630@nixpkgs.nixlore.dev> <417630.patch.8dd338f83179@nixpkgs.nixlore.dev>
+Date: Fri, 20 Jun 2025 19:56:34 +0000
+Message-ID: <417630.rc2159587391@nixpkgs.nixlore.dev>
+In-Reply-To: <417630.rc2159583227@nixpkgs.nixlore.dev>
+References: <417630@nixpkgs.nixlore.dev> <417630.rc2159583227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417630#discussion_r2159583227
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417630#discussion_r2159587391
+X-GitHub-Login: mhemeryck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    (fetchpatch {
 > +      url = "https://github.com/structurizr/cli/compare/v2025.05.28...1a11940d089a8d70d6e298660c6f5db638cc8d00.patch";
 
-Can we just use one single patch instead of a comparison ?
+What's the best way of doing that? Squash the commits and use that commit? Put the patch on a separate gist? Just add the patch as a file as part of this folder?

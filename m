@@ -1,12 +1,12 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mihomo-party: 1.7.5 -> 1.7.6
-Date: Fri, 20 Jun 2025 05:35:09 +0000
-Message-ID: <417686.c2989849551@nixpkgs.nixlore.dev>
+Date: Fri, 20 Jun 2025 05:35:20 +0000
+Message-ID: <417686.c2989849860@nixpkgs.nixlore.dev>
 In-Reply-To: <417686@nixpkgs.nixlore.dev>
 References: <417686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417686#issuecomment-2989849551
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417686#issuecomment-2989849860
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

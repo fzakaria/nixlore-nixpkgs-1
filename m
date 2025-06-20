@@ -1,17 +1,15 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.avante-nvim: 0.0.24-unstable-2025-06-12 -> 0.0.25-unstable-2025-06-20
-Date: Fri, 20 Jun 2025 19:46:05 +0000
-Message-ID: <418488.r2947142129@nixpkgs.nixlore.dev>
-In-Reply-To: <418488@nixpkgs.nixlore.dev>
-References: <418488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] nixos/mastodon: set services.postgresql.package in remote-databases test
+Date: Fri, 20 Jun 2025 19:46:53 +0000
+Message-ID: <418510.merged.1750448813@nixpkgs.nixlore.dev>
+In-Reply-To: <418510@nixpkgs.nixlore.dev>
+References: <418510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418488#pullrequestreview-2947142129
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418510
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: PerchunPak <PerchunPak@users.noreply.github.com>
+Merged into release-25.05 as 0dd5b4919211514879eca4a8d6331c565ba4f3ed.

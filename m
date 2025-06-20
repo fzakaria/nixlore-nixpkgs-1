@@ -1,15 +1,15 @@
-From: "vietNGit" <vietNGit@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: wpsoffice
-Date: Fri, 20 Jun 2025 16:20:08 +0000
-Message-ID: <418474.c2992183169@nixpkgs.nixlore.dev>
-In-Reply-To: <418474@nixpkgs.nixlore.dev>
-References: <418474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtklock-powerbar-module: Fix systemctl command paths
+Date: Fri, 20 Jun 2025 16:20:20 +0000
+Message-ID: <418468.r2946734615@nixpkgs.nixlore.dev>
+In-Reply-To: <418468@nixpkgs.nixlore.dev>
+References: <418468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/418474#issuecomment-2992183169
-X-GitHub-Login: vietNGit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418468#pullrequestreview-2946734615
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, this is my first time reporting a bug. If there's any problem with how I'm reporting, please let me know 😄
+As systemctl version is expected to keep in sync with systemd version, I'm not very in favor of this change. But these simple commands should work fine.

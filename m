@@ -1,22 +1,21 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] prosody: 0.12.4 -> 13.0.2
-Date: Fri, 20 Jun 2025 08:55:17 +0000
-Message-ID: <417221.rc2158395721@nixpkgs.nixlore.dev>
-In-Reply-To: <417221.patch.724823fe237d@nixpkgs.nixlore.dev>
-References: <417221@nixpkgs.nixlore.dev> <417221.patch.724823fe237d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osu-lazer-bin: set OSU_EXTERNAL_UPDATE_PROVIDER on darwin
+Date: Fri, 20 Jun 2025 09:55:02 +0000
+Message-ID: <417402.r2945361462@nixpkgs.nixlore.dev>
+In-Reply-To: <417402@nixpkgs.nixlore.dev>
+References: <417402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417221#discussion_r2158395721
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417402#pullrequestreview-2945361462
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/xmpp/prosody/default.nix b/pkgs/servers/xmpp/prosody/default.nix
-> @@ -109,6 +109,6 @@ stdenv.mkDerivation rec {
->      license = licenses.mit;
->      homepage = "https://prosody.im";
->      platforms = platforms.linux;
-> -    maintainers = with maintainers; [ toastal ];
+Approved.
 
-It should be this line that needs to break into multiples since that’s just what `nixfmt` makes you do
+Tested on aarch64-darwin
+
+Surprised it didn't cause the code signature prompt, thanks!
+
+Reviewed-by: stepbrobd <stepbrobd@users.noreply.github.com>

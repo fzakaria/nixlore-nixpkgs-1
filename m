@@ -1,38 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] karmor: 1.4.2 -> 1.4.3
-Date: Fri, 20 Jun 2025 20:58:48 +0000
-Message-ID: <418540.patch.9f5971b6e696@nixpkgs.nixlore.dev>
-In-Reply-To: <418540@nixpkgs.nixlore.dev>
-References: <418540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] workflows/{check,reviewers}: don't run on staging-like PRs
+Date: Fri, 20 Jun 2025 20:59:46 +0000
+Message-ID: <418496.rc2159659495@nixpkgs.nixlore.dev>
+In-Reply-To: <418496.rc2159551945@nixpkgs.nixlore.dev>
+References: <418496@nixpkgs.nixlore.dev> <418496.rc2159551945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418540/commits/9f5971b6e696c715d1aa34cec6b338f9abae550f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418496#discussion_r2159659495
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ka/karmor/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/.github/workflows/build.yml b/.github/workflows/build.yml
+> @@ -81,7 +84,7 @@ jobs:
+>        - name: Upload NixOS manual
+>          if: |
+>            contains(matrix.builds, 'manual-nixos') && !cancelled() &&
+> -          (github.base_ref == 'master' || startsWith(github.base_ref, 'release-'))
+> +          !contains(inputs.baseType, 'staging')
 
-diff --git a/pkgs/by-name/ka/karmor/package.nix b/pkgs/by-name/ka/karmor/package.nix
-index 55504af7d0c2..99ab6663e949 100644
---- a/pkgs/by-name/ka/karmor/package.nix
-+++ b/pkgs/by-name/ka/karmor/package.nix
-@@ -9,13 +9,13 @@
- 
- buildGoModule rec {
-   pname = "karmor";
--  version = "1.4.2";
-+  version = "1.4.3";
- 
-   src = fetchFromGitHub {
-     owner = "kubearmor";
-     repo = "kubearmor-client";
-     rev = "v${version}";
--    hash = "sha256-+Zk1tPZAk3rQ1ZfdNAPEvtjm0mdsWRELbRctlulvFnE=";
-+    hash = "sha256-g60T9npfU1uwQvs95ntRrwwfxXeC67C0iF867ki3WAI=";
-   };
- 
-   vendorHash = "sha256-4F/q6vYOGtLef+rrJXKhLwjM71NMNI4es4dKe1pohZU=";
+This condition would go away once we're able to do #416241. Thus, I think it's better to keep it simple and repeated right now.

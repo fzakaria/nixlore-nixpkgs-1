@@ -1,12 +1,12 @@
 From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] {_cuda.extensions,pkgsCuda,pkgsForCudaArch}: init
-Date: Fri, 20 Jun 2025 16:19:56 +0000
-Message-ID: <406568.rc2159331131@nixpkgs.nixlore.dev>
-In-Reply-To: <406568.rc2152496703@nixpkgs.nixlore.dev>
-References: <406568@nixpkgs.nixlore.dev> <406568.rc2152496703@nixpkgs.nixlore.dev>
+Date: Fri, 20 Jun 2025 16:19:59 +0000
+Message-ID: <406568.rc2159331189@nixpkgs.nixlore.dev>
+In-Reply-To: <406568.rc2152499108@nixpkgs.nixlore.dev>
+References: <406568@nixpkgs.nixlore.dev> <406568.rc2152499108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406568#discussion_r2159331131
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406568#discussion_r2159331189
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/doc/languages-frameworks/cuda.section.md b/doc/languages-frameworks/cuda.section.md
 > @@ -1,69 +1,195 @@
 > [...]
-> +The `cudaForwardCompat` boolean configuration option determines whether PTX support for future hardware is enabled.
+> +As indicated by the underscore prefix, `_cuda` is an implementation detail and no guarantees are provided with respect to its stability or API. The `_cuda` attribute set is exposed only to ease creation or modification of CUDA package sets by expert, out-of-tree users.
+> +:::
 > +
-> +## Configuring CUDA package sets {#cuda-configuring-cuda-package-sets}
+> +:::{.note}
+> +The `_cuda` attribute set fixed-point should be modified through its `extend` attribute.
+> +:::
 > +
-> +CUDA package sets are created by `callPackage`-ing `pkgs/top-level/cuda-packages.nix` with an explicit argument for `cudaMajorMinorVersion`, a string of the form `"<major>.<minor>"` (e.g., `"12.2"`), which informs the CUDA package set tooling which version of CUDA to use. The majority of the CUDA package set tooling is available through the top-level attribute set `_cuda`, a fixed-point which exists apart from any instance of the CUDA package set.
-> +
-> +::: {.important}
-> +The `cudaMajorMinorVersion` and `_cuda` attributes are not part of the CUDA package set fixed-point, but are instead provided by `callPackage` from the top-level in the construction of the package set. As such, they must be modified via the package set's `override` attribute.
+> +The `_cuda.fixups` attribute set is a mapping from package name to a `callPackage`-able expression which will be provided to `overrideAttrs` on the result of our generic builder.
 
-Agreed on the first one, changed that.
-
-On the second one, I like it as currently phrased so I left is as is.
+Added clarification in latest

@@ -1,46 +1,154 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mpdcron: Update all gems to latest versions to test if mac builds
-Date: Fri, 20 Jun 2025 14:37:34 +0000
-Message-ID: <418457@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mpdcron: Update all gems to latest versions to test if mac builds
+Date: Fri, 20 Jun 2025 14:37:35 +0000
+Message-ID: <418457.patch.d46efba75e82@nixpkgs.nixlore.dev>
+In-Reply-To: <418457@nixpkgs.nixlore.dev>
+References: <418457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418457
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418457/commits/d46efba75e826e42ac4092bf213a806f212c216a
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/mp/mpdcron/Gemfile.lock | 30 +++-------------------------
+ pkgs/by-name/mp/mpdcron/gemset.nix   |  8 ++++----
+ pkgs/by-name/mp/mpdcron/package.nix  | 21 +++++++++----------
+ 3 files changed, 16 insertions(+), 43 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/418457
-base-commit: 64edfe9a849a90ce907d2f7c944f9d5265ec636b
+diff --git a/pkgs/by-name/mp/mpdcron/Gemfile.lock b/pkgs/by-name/mp/mpdcron/Gemfile.lock
+index 81db47feff53..2b450246fec8 100644
+--- a/pkgs/by-name/mp/mpdcron/Gemfile.lock
++++ b/pkgs/by-name/mp/mpdcron/Gemfile.lock
+@@ -1,41 +1,17 @@
+ GEM
+   remote: https://rubygems.org/
+   specs:
+-    mini_portile2 (2.8.8)
+-    nokogiri (1.18.3)
++    mini_portile2 (2.8.9)
++    nokogiri (1.18.8)
+       mini_portile2 (~> 2.8.2)
+       racc (~> 1.4)
+-    nokogiri (1.18.3-aarch64-linux-gnu)
+-      racc (~> 1.4)
+-    nokogiri (1.18.3-aarch64-linux-musl)
+-      racc (~> 1.4)
+-    nokogiri (1.18.3-arm-linux-gnu)
+-      racc (~> 1.4)
+-    nokogiri (1.18.3-arm-linux-musl)
+-      racc (~> 1.4)
+-    nokogiri (1.18.3-arm64-darwin)
+-      racc (~> 1.4)
+-    nokogiri (1.18.3-x86_64-darwin)
+-      racc (~> 1.4)
+-    nokogiri (1.18.3-x86_64-linux-gnu)
+-      racc (~> 1.4)
+-    nokogiri (1.18.3-x86_64-linux-musl)
+-      racc (~> 1.4)
+     racc (1.8.1)
+ 
+ PLATFORMS
+-  aarch64-linux-gnu
+-  aarch64-linux-musl
+-  arm-linux-gnu
+-  arm-linux-musl
+-  arm64-darwin
+   ruby
+-  x86_64-darwin
+-  x86_64-linux-gnu
+-  x86_64-linux-musl
+ 
+ DEPENDENCIES
+   nokogiri
+ 
+ BUNDLED WITH
+-   2.6.2
++   2.6.9
+diff --git a/pkgs/by-name/mp/mpdcron/gemset.nix b/pkgs/by-name/mp/mpdcron/gemset.nix
+index b5949dd22930..137e87c1a529 100644
+--- a/pkgs/by-name/mp/mpdcron/gemset.nix
++++ b/pkgs/by-name/mp/mpdcron/gemset.nix
+@@ -4,10 +4,10 @@
+     platforms = [ ];
+     source = {
+       remotes = [ "https://rubygems.org" ];
+-      sha256 = "0x8asxl83msn815lwmb2d7q5p29p7drhjv5va0byhk60v9n16iwf";
++      sha256 = "12f2830x7pq3kj0v8nz0zjvaw02sv01bqs1zwdrc04704kwcgmqc";
+       type = "gem";
+     };
+-    version = "2.8.8";
++    version = "2.8.9";
+   };
+   nokogiri = {
+     dependencies = [
+@@ -18,10 +18,10 @@
+     platforms = [ ];
+     source = {
+       remotes = [ "https://rubygems.org" ];
+-      sha256 = "0npx535cs8qc33n0lpbbwl0p9fi3a5bczn6ayqhxvknh9yqw77vb";
++      sha256 = "0rb306hbky6cxfyc8vrwpvl40fdapjvhsk62h08gg9wwbn3n8x4c";
+       type = "gem";
+     };
+-    version = "1.18.3";
++    version = "1.18.8";
+   };
+   racc = {
+     groups = [ "default" ];
+diff --git a/pkgs/by-name/mp/mpdcron/package.nix b/pkgs/by-name/mp/mpdcron/package.nix
+index b3c22a7b80ee..91a535aec1f1 100644
+--- a/pkgs/by-name/mp/mpdcron/package.nix
++++ b/pkgs/by-name/mp/mpdcron/package.nix
+@@ -14,6 +14,8 @@
+   bundlerEnv,
+   libnotify,
+   pandoc,
++  autoreconfHook,
++  bundlerUpdateScript,
+ }:
+ 
+ let
+@@ -34,8 +36,7 @@ stdenv.mkDerivation {
+   };
+ 
+   nativeBuildInputs = [
+-    autoconf
+-    automake
++    autoreconfHook
+     pkg-config
+   ];
+   buildInputs = [
+@@ -50,25 +51,21 @@ stdenv.mkDerivation {
+     libnotify
+   ];
+ 
+-  preConfigure = ''
+-    ./autogen.sh
+-  '';
+-
+   configureFlags = [
+     "--enable-gmodule"
+     "--with-standard-modules=all"
+   ];
+ 
+-  meta = with lib; {
++  passthru.updateScript = bundlerUpdateScript "mpdcron";
++
++  meta = {
+     description = "Cron like daemon for mpd";
+     homepage = "http://alip.github.io/mpdcron/";
+-    license = licenses.gpl2Plus;
+-    platforms = platforms.unix;
+-    maintainers = with maintainers; [
++    license = lib.licenses.gpl2Plus;
++    platforms = lib.platforms.unix;
++    maintainers = with lib.maintainers; [
+       lovek323
+       manveru
+     ];
+-    broken = stdenv.hostPlatform.isDarwin; # fails due to old nokogiri https://github.com/sparklemotion/nokogiri/discussions/3152#discussioncomment-8806607
+   };
+ }
+-# TODO: autoreconfHook this

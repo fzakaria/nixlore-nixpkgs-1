@@ -1,8 +1,8 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] terraform-providers.gitea: 0.6.0 -> 0.7.0
-Date: Fri, 20 Jun 2025 12:28:02 +0000
-Message-ID: <418416.closed.1750422482@nixpkgs.nixlore.dev>
+Date: Fri, 20 Jun 2025 12:28:05 +0000
+Message-ID: <418416.reopened.1750422485@nixpkgs.nixlore.dev>
 In-Reply-To: <418416@nixpkgs.nixlore.dev>
 References: <418416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

@@ -1,51 +1,30 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/21] aprutil: passthru outputBin as `bin`
-Date: Fri, 20 Jun 2025 13:11:14 +0000
-Message-ID: <418439.patch.6c5931cb493e@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/21] cairo: passthru outputBin as `bin`
+Date: Fri, 20 Jun 2025 13:11:15 +0000
+Message-ID: <418439.patch.5f57ad414cc9@nixpkgs.nixlore.dev>
 In-Reply-To: <418439@nixpkgs.nixlore.dev>
 References: <418439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418439/commits/6c5931cb493e3f508d218484b4493f229dd7e88b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418439/commits/5f57ad414cc95cf146c2b26a48835bfededb5095
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ap/aprutil/package.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/by-name/ca/cairo/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/by-name/ap/aprutil/package.nix b/pkgs/by-name/ap/aprutil/package.nix
-index 1f23af533b76..65e06fd3a6bd 100644
---- a/pkgs/by-name/ap/aprutil/package.nix
-+++ b/pkgs/by-name/ap/aprutil/package.nix
-@@ -22,12 +22,12 @@ assert sslSupport -> openssl != null;
- assert bdbSupport -> db != null;
- assert ldapSupport -> openldap != null;
+diff --git a/pkgs/by-name/ca/cairo/package.nix b/pkgs/by-name/ca/cairo/package.nix
+index 1d96951ac59c..db6bddc74eeb 100644
+--- a/pkgs/by-name/ca/cairo/package.nix
++++ b/pkgs/by-name/ca/cairo/package.nix
+@@ -132,6 +132,7 @@ stdenv.mkDerivation (
+           -es'|^Cflags:\(.*\)$|Cflags: \1 -I${freetype.dev}/include/freetype2 -I${freetype.dev}/include|g'
+     '';
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "apr-util";
-   version = "1.6.3";
++    passthru.bin = finalAttrs.finalPackage.${finalAttrs.outputBin}; # fix lib.getExe
+     passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
  
-   src = fetchurl {
--    url = "mirror://apache/apr/${pname}-${version}.tar.bz2";
-+    url = "mirror://apache/apr/apr-util-${finalAttrs.version}.tar.bz2";
-     sha256 = "sha256-pBB243EHRjJsOUUEKZStmk/KwM4Cd92P6gdv7DyXcrU=";
-   };
- 
-@@ -111,6 +111,7 @@ stdenv.mkDerivation rec {
- 
-   passthru = {
-     inherit sslSupport bdbSupport ldapSupport;
-+    bin = finalAttrs.finalPackage.${finalAttrs.outputBin}; # fix lib.getExe
-   };
- 
-   meta = with lib; {
-@@ -121,4 +122,4 @@ stdenv.mkDerivation rec {
-     platforms = platforms.unix;
-     license = licenses.asl20;
-   };
--}
-+})
+     meta = with lib; {

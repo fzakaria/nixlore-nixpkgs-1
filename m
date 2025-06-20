@@ -1,27 +1,15 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spire: move to finalAttrs pattern and enable tests
-Date: Fri, 20 Jun 2025 15:36:25 +0000
-Message-ID: <418263.rc2159268061@nixpkgs.nixlore.dev>
-In-Reply-To: <418263.rc2159166615@nixpkgs.nixlore.dev>
-References: <418263@nixpkgs.nixlore.dev> <418263.rc2159166615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xfce.xfburn: 0.7.2 -> 0.8.0
+Date: Fri, 20 Jun 2025 15:36:59 +0000
+Message-ID: <418185.merged.1750433819@nixpkgs.nixlore.dev>
+In-Reply-To: <418185@nixpkgs.nixlore.dev>
+References: <418185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418263#discussion_r2159268061
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418185
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sp/spire/package.nix b/pkgs/by-name/sp/spire/package.nix
-> @@ -17,17 +17,48 @@ buildGoModule rec {
-> [...]
-> +    # remove test files which reference github.com/google/go-tpm-tools/simulator
-> +    # since it requires cgo and some missing header files
-> +    rm -rf test/tpmsimulator pkg/server/plugin/nodeattestor/tpmdevid/devid_test.go
-> +
-> +    # unset to run all tests
-> +    unset subPackages
-> +  '';
-> +
-
-Good spot, thanks
+Merged into master as 994377b4d7c6a1ec398cbc7baabf7bf402838013.

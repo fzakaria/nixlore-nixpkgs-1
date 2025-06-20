@@ -1,19 +1,20 @@
-From: "Delta456" <Delta456@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vlang: 0.4.8 -> 0.4.11
-Date: Fri, 20 Jun 2025 09:23:15 +0000
-Message-ID: <418372.r2945213613@nixpkgs.nixlore.dev>
-In-Reply-To: <418372@nixpkgs.nixlore.dev>
-References: <418372@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] grafanaPlugins.victoriametrics-metrics-datasource: 0.14.0 -> 0.16.0
+Date: Fri, 20 Jun 2025 09:23:16 +0000
+Message-ID: <418379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418372#pullrequestreview-2945213613
-X-GitHub-Login: Delta456
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418379
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-25.05`, triggered by a label in #411526.
 
-Thanks :)
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Reviewed-by: Delta456 <Delta456@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/418379
+base-commit: b2485d56967598da068b5a6946dadda8bfcbcd37

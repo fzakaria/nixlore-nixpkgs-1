@@ -1,12 +1,12 @@
 From: "Paul Meyer" <katexochen0@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] librepo: use finalAttrs, cleanup
-Date: Fri, 20 Jun 2025 09:26:21 +0000
-Message-ID: <418381.patch.26cad0975a13@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] dnf5: 5.2.13.1 -> 5.2.14.0
+Date: Fri, 20 Jun 2025 09:26:22 +0000
+Message-ID: <418381.patch.186e9d523327@nixpkgs.nixlore.dev>
 In-Reply-To: <418381@nixpkgs.nixlore.dev>
 References: <418381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418381/commits/26cad0975a13f7ad56ece753ed336e9257a67233
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418381/commits/186e9d523327c5e5877791b16f071f836db1d28f
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,45 +14,36 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Paul Meyer <katexochen0@gmail.com>
 ---
- pkgs/tools/package-management/librepo/default.nix | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+ pkgs/by-name/dn/dnf5/package.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/package-management/librepo/default.nix b/pkgs/tools/package-management/librepo/default.nix
-index 181eda1a8130..399f8b31168c 100644
---- a/pkgs/tools/package-management/librepo/default.nix
-+++ b/pkgs/tools/package-management/librepo/default.nix
-@@ -17,7 +17,7 @@
-   doxygen,
- }:
+diff --git a/pkgs/by-name/dn/dnf5/package.nix b/pkgs/by-name/dn/dnf5/package.nix
+index 8cdc78b5fd87..373191c04721 100644
+--- a/pkgs/by-name/dn/dnf5/package.nix
++++ b/pkgs/by-name/dn/dnf5/package.nix
+@@ -2,7 +2,6 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
+-  fetchpatch,
+   appstream,
+   cmake,
+   createrepo_c,
+@@ -34,7 +33,7 @@
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   version = "1.20.0";
-   pname = "librepo";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "dnf5";
+-  version = "5.2.13.1";
++  version = "5.2.14.0";
  
-@@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
-   src = fetchFromGitHub {
+   outputs = [
+     "out"
+@@ -45,7 +44,7 @@ stdenv.mkDerivation (finalAttrs: {
      owner = "rpm-software-management";
-     repo = "librepo";
--    tag = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-KYBHImdGQgf/IZ5FMhzrbBTeZF76AIP3RjVPT3w0oT8=";
+     repo = "dnf5";
+     tag = finalAttrs.version;
+-    hash = "sha256-Qt3G4jsJNk7iMOWliGjyR2dOGpWANVtZFeYwlsYbFrw=";
++    hash = "sha256-dCeTOJrOjnGvRhY8u8mMOgm/mbUoTbYqzjiAkbIlSo0=";
    };
  
-@@ -67,11 +67,12 @@ stdenv.mkDerivation rec {
- 
-   passthru.updateScript = nix-update-script { };
- 
--  meta = with lib; {
-+  meta = {
-     description = "Library providing C and Python (libcURL like) API for downloading linux repository metadata and packages";
-     homepage = "https://rpm-software-management.github.io/librepo/";
--    license = licenses.lgpl2Plus;
--    platforms = platforms.linux;
-+    changelog = "https://github.com/rpm-software-management/dnf5/releases/tag/${finalAttrs.version}";
-+    license = lib.licenses.lgpl2Plus;
-+    platforms = lib.platforms.linux;
-     maintainers = [ ];
-   };
--}
-+})
+   nativeBuildInputs =

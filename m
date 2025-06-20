@@ -1,26 +1,20 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.flask-security: fix python 3.13 compat
-Date: Fri, 20 Jun 2025 20:24:56 +0000
-Message-ID: <418456.rc2159620168@nixpkgs.nixlore.dev>
-In-Reply-To: <418456.rc2159508258@nixpkgs.nixlore.dev>
-References: <418456@nixpkgs.nixlore.dev> <418456.rc2159508258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/21] treewide: passthru outputBin as `bin`
+Date: Fri, 20 Jun 2025 20:25:49 +0000
+Message-ID: <418439.c2992699965@nixpkgs.nixlore.dev>
+In-Reply-To: <418439@nixpkgs.nixlore.dev>
+References: <418439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418456#discussion_r2159620168
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418439#issuecomment-2992699965
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/flask-sqlalchemy-lite/default.nix b/pkgs/development/python-modules/flask-sqlalchemy-lite/default.nix
-> @@ -21,6 +22,14 @@ buildPythonPackage rec {
->      hash = "sha256-LpdPp5Gp74DSJqD1DJqwNeaMKdN5pEAUkxnKGYZcVis=";
->    };
->  
-> +  patches = [
-> +    # fix python3.13 compat
-> +    (fetchpatch2 {
-> +      url = "https://github.com/pallets-eco/flask-sqlalchemy-lite/commit/b4117beaa6caa0a5945d6e3451db8b80dc4cc8cf.patch?full_index=1";
-> +      hash = "sha256-S0LGRJCoo0rHNk8K/XPcYl0C0QTruZhN02lC2KlKG+I=";
+Frankly the whole concept of having executables in `dev` seems rather bad to me, having thought about it some more. Maybe we should take a step back?
 
-Good question. No idea. Maybe someone force-pushed the branch...
+- Build-time config utilities should be split into data + tool; same architecture as `pkg-config`. Otherwise cross is needlessly complicated, due to the build platform being baked into the derivation outputs (instead of just the host platform, as is natural)
+- Examples and utilities have no business being part of a library `dev` output. They can be dropped or, if they're useful, packaged separately or in a proper `bin` output.
+
+What did I miss here?

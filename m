@@ -1,52 +1,51 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/21] apr: passthru outputBin as `bin`
-Date: Fri, 20 Jun 2025 13:11:13 +0000
-Message-ID: <418439.patch.8fabfe079aa8@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/21] aprutil: passthru outputBin as `bin`
+Date: Fri, 20 Jun 2025 13:11:14 +0000
+Message-ID: <418439.patch.6c5931cb493e@nixpkgs.nixlore.dev>
 In-Reply-To: <418439@nixpkgs.nixlore.dev>
 References: <418439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418439/commits/8fabfe079aa8f03b4a163d3aba7dd9cd48a10e2d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418439/commits/6c5931cb493e3f508d218484b4493f229dd7e88b
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/apr/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ pkgs/by-name/ap/aprutil/package.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/apr/default.nix b/pkgs/development/libraries/apr/default.nix
-index 8ded7258aca7..fd4c105a78a9 100644
---- a/pkgs/development/libraries/apr/default.nix
-+++ b/pkgs/development/libraries/apr/default.nix
-@@ -6,12 +6,12 @@
-   autoreconfHook,
- }:
+diff --git a/pkgs/by-name/ap/aprutil/package.nix b/pkgs/by-name/ap/aprutil/package.nix
+index 1f23af533b76..65e06fd3a6bd 100644
+--- a/pkgs/by-name/ap/aprutil/package.nix
++++ b/pkgs/by-name/ap/aprutil/package.nix
+@@ -22,12 +22,12 @@ assert sslSupport -> openssl != null;
+ assert bdbSupport -> db != null;
+ assert ldapSupport -> openldap != null;
  
 -stdenv.mkDerivation rec {
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "apr";
-   version = "1.7.6";
+   pname = "apr-util";
+   version = "1.6.3";
  
    src = fetchurl {
 -    url = "mirror://apache/apr/${pname}-${version}.tar.bz2";
-+    url = "mirror://apache/apr/apr-${finalAttrs.version}.tar.bz2";
-     hash = "sha256-SQMNktJXXac1eRtJbcMi885c/5SUd5uozCjH9Gxd6zI=";
++    url = "mirror://apache/apr/apr-util-${finalAttrs.version}.tar.bz2";
+     sha256 = "sha256-pBB243EHRjJsOUUEKZStmk/KwM4Cd92P6gdv7DyXcrU=";
    };
  
-@@ -74,6 +74,8 @@ stdenv.mkDerivation rec {
+@@ -111,6 +111,7 @@ stdenv.mkDerivation rec {
  
-   enableParallelBuilding = true;
+   passthru = {
+     inherit sslSupport bdbSupport ldapSupport;
++    bin = finalAttrs.finalPackage.${finalAttrs.outputBin}; # fix lib.getExe
+   };
  
-+  passthru.bin = finalAttrs.finalPackage.${finalAttrs.outputBin}; # fix lib.getExe
-+
    meta = with lib; {
-     homepage = "https://apr.apache.org/";
-     description = "Apache Portable Runtime library";
-@@ -82,4 +84,4 @@ stdenv.mkDerivation rec {
+@@ -121,4 +122,4 @@ stdenv.mkDerivation rec {
+     platforms = platforms.unix;
      license = licenses.asl20;
-     maintainers = [ ];
    };
 -}
 +})

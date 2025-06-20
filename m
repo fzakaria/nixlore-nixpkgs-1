@@ -1,27 +1,27 @@
-From: "MikeHorn-git" <MikeHorn-git@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] analyzeMFT: init at 3.0.7.1
-Date: Wed, 18 Jun 2025 10:44:00 +0000
-Message-ID: <401893.c2983683895@nixpkgs.nixlore.dev>
-In-Reply-To: <401893@nixpkgs.nixlore.dev>
-References: <401893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openvpn3: add `passthru.updateScript`
+Date: Fri, 20 Jun 2025 00:09:36 +0000
+Message-ID: <402044.rc2157804989@nixpkgs.nixlore.dev>
+In-Reply-To: <402044.patch.83f86863280f@nixpkgs.nixlore.dev>
+References: <402044@nixpkgs.nixlore.dev> <402044.patch.83f86863280f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401893#issuecomment-2983683895
-X-GitHub-Login: MikeHorn-git
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402044#discussion_r2157804989
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/op/openvpn3/package.nix b/pkgs/by-name/op/openvpn3/package.nix
+> @@ -22,12 +22,12 @@
+> [...]
+>    git,
+> +  nix-update-script,
+>    enableSystemdResolved ? true,
+>  }:
+>  
+>  stdenv.mkDerivation rec {
+>    pname = "openvpn3";
+> -  # also update openvpn3-core
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 401893`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- analyzeMFT
-- analyzeMFT.dist
+has openvpn3-core been removed?

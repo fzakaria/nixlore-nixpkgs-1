@@ -1,31 +1,44 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/15] python313Packages.html-sanitizer: disable failed check
-Date: Fri, 20 Jun 2025 07:40:07 +0000
-Message-ID: <418357.patch.a392b80ebadb@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/15] python312Packages.netbox-topology-views: fix
+Date: Fri, 20 Jun 2025 07:40:08 +0000
+Message-ID: <418357.patch.266d25acb790@nixpkgs.nixlore.dev>
 In-Reply-To: <418357@nixpkgs.nixlore.dev>
 References: <418357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418357/commits/a392b80ebadbfc35630b3a08e32648c2a807c560
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418357/commits/266d25acb790f4f18c3be9b968afb6999e0cf710
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/html-sanitizer/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ .../python-modules/netbox-topology-views/default.nix      | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/html-sanitizer/default.nix b/pkgs/development/python-modules/html-sanitizer/default.nix
-index aec0c2039155..785465da8c8d 100644
---- a/pkgs/development/python-modules/html-sanitizer/default.nix
-+++ b/pkgs/development/python-modules/html-sanitizer/default.nix
-@@ -40,6 +40,8 @@ buildPythonPackage rec {
-     # Tests are sensitive to output
-     "test_billion_laughs"
-     "test_10_broken_html"
-+    # AssertionError
-+    "test_keep_typographic_whitespace"
-   ];
+diff --git a/pkgs/development/python-modules/netbox-topology-views/default.nix b/pkgs/development/python-modules/netbox-topology-views/default.nix
+index d1a08a5735ee..8617b16d559c 100644
+--- a/pkgs/development/python-modules/netbox-topology-views/default.nix
++++ b/pkgs/development/python-modules/netbox-topology-views/default.nix
+@@ -5,6 +5,8 @@
+   setuptools,
+   netbox,
+   pythonAtLeast,
++  django,
++  netaddr,
+ }:
+ buildPythonPackage rec {
+   pname = "netbox-topology-views";
+@@ -22,7 +24,11 @@ buildPythonPackage rec {
  
-   pythonImportsCheck = [ "html_sanitizer" ];
+   build-system = [ setuptools ];
+ 
+-  nativeCheckInputs = [ netbox ];
++  nativeCheckInputs = [
++    netbox
++    django
++    netaddr
++  ];
+ 
+   preFixup = ''
+     export PYTHONPATH=${netbox}/opt/netbox/netbox:$PYTHONPATH

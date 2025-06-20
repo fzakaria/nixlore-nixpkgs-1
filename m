@@ -1,37 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "isitreallyalive" <isitreallyalive@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.coiled: 1.101.1 -> 1.103.1
-Date: Fri, 20 Jun 2025 22:09:09 +0000
-Message-ID: <418557.patch.da029dddebf7@nixpkgs.nixlore.dev>
-In-Reply-To: <418557@nixpkgs.nixlore.dev>
-References: <418557@nixpkgs.nixlore.dev>
+Subject: Module Request: nixos/sozu
+Date: Fri, 20 Jun 2025 22:10:21 +0000
+Message-ID: <418558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418557/commits/da029dddebf7f03a1b6de34d60451c16e0fa86ec
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/418558
+X-GitHub-Login: isitreallyalive
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/coiled/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/development/python-modules/coiled/default.nix b/pkgs/development/python-modules/coiled/default.nix
-index 1cb9cd7e94df..f6f18b9ccd93 100644
---- a/pkgs/development/python-modules/coiled/default.nix
-+++ b/pkgs/development/python-modules/coiled/default.nix
-@@ -39,12 +39,12 @@
- 
- buildPythonPackage rec {
-   pname = "coiled";
--  version = "1.101.1";
-+  version = "1.103.1";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-7+uRvyK+PbQ8jHFQhi0+jkwSvUzAMOVAeCZMIUaujeM=";
-+    hash = "sha256-EtshOvxaGbciOf0bc0EaNVkOEKI6Z2PbR6ZtgPCuzkc=";
-   };
- 
-   build-system = [
+- Unstable (25.11)
+
+### Describe the proposed module
+
+A module that allows the user to configure [`sozu`](https://www.sozu.io/) using nix.
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@Br1ght0ne @gaelreyrol 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this module does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+module+%28new%29%22) or in [NixOS Unstable](https://search.nixos.org/options?channel=unstable).
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+module+%28new%29%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/418558

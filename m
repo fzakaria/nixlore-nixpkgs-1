@@ -1,20 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Kerstin Humm" <kerstin@erictapen.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] nixos/mastodon: set services.postgresql.package in remote-databases test
-Date: Fri, 20 Jun 2025 19:29:37 +0000
-Message-ID: <418510@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/mastodon: make robust for cases where postgresql isn't enabled on the host
+Date: Fri, 20 Jun 2025 19:29:38 +0000
+Message-ID: <418510.patch.2f8de667c1a9@nixpkgs.nixlore.dev>
+In-Reply-To: <418510@nixpkgs.nixlore.dev>
+References: <418510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418510
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418510/commits/2f8de667c1a9bc1b275064e5fca71fc0f4fec9c7
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #417821.
+E.g. when a remote PostgreSQL database is used
 
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+Apparently you can't access the services.postgresql.package value
+anymore if postgresql isn't enabled?
 
+(cherry picked from commit ed0af3bf25cc138e6a2942c8483e87b5e5fd0762)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/418510
-base-commit: a1ae8ef72f64a845ecce5c6dcf65d546bf7deeb4
+ nixos/modules/services/web-apps/mastodon.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/web-apps/mastodon.nix b/nixos/modules/services/web-apps/mastodon.nix
+index da6a09a00101..a415e8d7f771 100644
+--- a/nixos/modules/services/web-apps/mastodon.nix
++++ b/nixos/modules/services/web-apps/mastodon.nix
+@@ -973,7 +973,7 @@ in
+             '';
+           path = [
+             cfg.package
+-            config.services.postgresql.package
++            (if databaseActuallyCreateLocally then config.services.postgresql.package else pkgs.postgresql)
+           ];
+           environment =
+             env

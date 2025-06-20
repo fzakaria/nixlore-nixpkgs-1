@@ -1,31 +1,32 @@
 From: "Vai Srivastava" <vaisriv@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.signalrcore: init at 1.0.2
-Date: Fri, 20 Jun 2025 02:26:40 +0000
-Message-ID: <418309.patch.e797de124025@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.fastf1: init at 3.6.1
+Date: Fri, 20 Jun 2025 02:26:41 +0000
+Message-ID: <418309.patch.f04dd1871e5d@nixpkgs.nixlore.dev>
 In-Reply-To: <418309@nixpkgs.nixlore.dev>
 References: <418309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418309/commits/e797de1240251fca71d4cae2988bf5145d9baa24
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418309/commits/f04dd1871e5dfc91fe5becb75b292fe48b31a6ac
 X-GitHub-Login: vaisriv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Sandro Jäckel <sandro.jaeckel@gmail.com>
+Co-authored-by: emaryn <197520219+emaryn@users.noreply.github.com>
+Co-authored-by: Yohann Boniface <edhyjox@gmail.com>
 Co-authored-by: dotlambda <github@dotlambda.de>
 ---
- .../python-modules/signalrcore/default.nix    | 72 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 74 insertions(+)
- create mode 100644 pkgs/development/python-modules/signalrcore/default.nix
+ .../python-modules/fastf1/default.nix         | 111 ++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |   2 +
+ 2 files changed, 113 insertions(+)
+ create mode 100644 pkgs/development/python-modules/fastf1/default.nix
 
-diff --git a/pkgs/development/python-modules/signalrcore/default.nix b/pkgs/development/python-modules/signalrcore/default.nix
+diff --git a/pkgs/development/python-modules/fastf1/default.nix b/pkgs/development/python-modules/fastf1/default.nix
 new file mode 100644
-index 000000000000..a9671c51c09e
+index 000000000000..c8429560c3c6
 --- /dev/null
-+++ b/pkgs/development/python-modules/signalrcore/default.nix
-@@ -0,0 +1,72 @@
++++ b/pkgs/development/python-modules/fastf1/default.nix
+@@ -0,0 +1,111 @@
 +{
 +  # lib & utils
 +  lib,
@@ -34,80 +35,119 @@ index 000000000000..a9671c51c09e
 +  pytestCheckHook,
 +
 +  # build
-+  setuptools,
++  hatchling,
++  hatch-vcs,
 +
 +  # deps
-+  msgpack,
++  cryptography,
++  matplotlib,
++  numpy,
++  pandas,
++  platformdirs,
++  pydantic,
++  pyjwt,
++  python-dateutil,
++  rapidfuzz,
++  requests,
++  requests-cache,
++  scipy,
++  signalrcore,
++  timple,
++  websockets,
 +
 +  # test deps
-+  requests,
++  requests-mock,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "signalrcore";
-+  version = "1.0.2";
++  pname = "fastf1";
++  version = "3.8.1";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "mandrewcito";
-+    repo = "signalrcore";
-+    tag = version;
-+    hash = "sha256-BLbD6IYo4YN1bvB33MIfHUVPEIm1DND5oh/k07e4odI=";
++    owner = "theOehrly";
++    repo = "Fast-F1";
++    tag = "v${version}";
++    hash = "sha256-PdkSeRQATXHr1DVu3JzUkquyi4g0uMABxm/1cEfBsC4=";
 +  };
 +
-+  build-system = [ setuptools ];
++  build-system = [
++    hatchling
++    hatch-vcs
++  ];
 +
-+  dependencies = [ msgpack ];
++  dependencies = [
++    cryptography
++    matplotlib
++    numpy
++    pandas
++    platformdirs
++    pydantic
++    pyjwt
++    python-dateutil
++    rapidfuzz
++    requests
++    requests-cache
++    scipy
++    signalrcore
++    timple
++    websockets
++  ];
++  pythonRelaxDeps = [ "websockets" ];
++
++  postPatch = ''
++    # xdoctest's tests call the F1 API
++    # pytest-mpl's tests render images differently in the nix sandbox than in the test reference
++    substituteInPlace pytest.ini \
++      --replace-fail "addopts =" "" \
++      --replace-fail "  --doctest-glob=\"*.rst\"" "" \
++      --replace-fail "  --xdoctest" "" \
++      --replace-fail "  --mpl-baseline-path=fastf1/tests/mpl-baseline" "" \
++      --replace-fail "  --mpl-results-path=mpl-results" "" \
++      --replace-fail "  --mpl" ""
++  '';
 +
 +  nativeCheckInputs = [
 +    pytestCheckHook
-+    requests
-+  ];
-+
-+  disabledTests = [
-+    # requires network access
-+    "test_check_azure_url"
-+    "test_send"
-+    "test_build"
-+    "test_skip_negotiation"
-+    "test_unsubscribe"
-+    "test_enable_trace"
-+    "test_enable_trace_messagepack"
++    requests-mock
 +  ];
 +
 +  disabledTestPaths = [
++    # nix sandbox renders images differently than the test reference
++    "fastf1/tests/test_example_plots.py"
++
 +    # requires network access
-+    "test/integration/builder/certificates_test.py"
-+    "test/integration/connection_state_test.py"
-+    "test/integration/open_close_test.py"
-+    "test/integration/reconnection/*"
-+    "test/integration/send/*"
-+    "test/integration/streamming/*"
-+    "test/integration/trace_test.py"
-+    "test/integration/transport_test.py"
++    "fastf1/tests/test_api.py"
++    "fastf1/tests/test_core.py"
++    "fastf1/tests/test_events.py"
++    "fastf1/tests/test_input_data_handling.py"
++    "fastf1/tests/test_plotting.py"
++    "fastf1/tests/test_livetiming.py"
++    "fastf1/tests/test_mvapi.py"
++    "fastf1/tests/test_laps.py"
++    "fastf1/tests/test_telemetry.py"
 +  ];
 +
-+  pythonImportsCheck = [ "signalrcore" ];
++  pythonImportsCheck = [ "fastf1" ];
 +
 +  meta = {
-+    mainProgram = "signalrcore";
-+    description = "Complete Python client for ASP.NET Core SignalR — supporting all transports, encodings, authentication, and reconnection strategies";
-+    homepage = "https://mandrewcito.github.io/signalrcore";
-+    changelog = "https://github.com/mandrewcito/signalrcore/releases/tag/${version}";
++    changelog = "https://github.com/theOehrly/Fast-F1/releases/tag/${src.tag}";
++    description = "Python package for accessing and analyzing Formula 1 results, schedules, timing data and telemetry";
++    homepage = "https://github.com/theOehrly/Fast-F1";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ vaisriv ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 71574797509c..6544b79e9ae9 100644
+index 6544b79e9ae9..8aa3a0e08367 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -17636,6 +17636,8 @@ self: super: with self; {
+@@ -5397,6 +5397,8 @@ self: super: with self; {
  
-   sievelib = callPackage ../development/python-modules/sievelib { };
+   fastexcel = callPackage ../development/python-modules/fastexcel { };
  
-+  signalrcore = callPackage ../development/python-modules/signalrcore { };
++  fastf1 = callPackage ../development/python-modules/fastf1 { };
 +
-   signalslot = callPackage ../development/python-modules/signalslot { };
+   fastgit = callPackage ../development/python-modules/fastgit { };
  
-   signedjson = callPackage ../development/python-modules/signedjson { };
+   fasthtml = callPackage ../development/python-modules/fasthtml { };

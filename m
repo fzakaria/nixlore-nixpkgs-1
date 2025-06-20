@@ -1,48 +1,135 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "Marcin Serwin" <marcin@serwin.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] xemu: 0.7.135 -> 0.8.96; adopt
-Date: Fri, 20 Jun 2025 20:41:13 +0000
-Message-ID: <418536@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] xemu: 0.7.135 -> 0.8.96
+Date: Fri, 20 Jun 2025 20:41:14 +0000
+Message-ID: <418536.patch.456219ad361e@nixpkgs.nixlore.dev>
+In-Reply-To: <418536@nixpkgs.nixlore.dev>
+References: <418536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418536
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418536/commits/456219ad361e6a3e7364ab5ef78eb4b1eb34e8ca
 X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Depends on https://github.com/NixOS/nixpkgs/pull/410816
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+Signed-off-by: Marcin Serwin <marcin@serwin.dev>
 ---
+ pkgs/by-name/xe/xemu/package.nix | 38 +++++++++++++++++++++++---------
+ 1 file changed, 27 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/418536
-base-commit: 753c351b9ab8005ed06a54f1881a03249efb9641
+diff --git a/pkgs/by-name/xe/xemu/package.nix b/pkgs/by-name/xe/xemu/package.nix
+index bb8bd99aac2d..38487f8b0f83 100644
+--- a/pkgs/by-name/xe/xemu/package.nix
++++ b/pkgs/by-name/xe/xemu/package.nix
+@@ -6,13 +6,16 @@
+   gettext,
+   glib,
+   gtk3,
+-  libGLU,
++  cmake,
++  curl,
+   libdrm,
+   libepoxy,
+   libpcap,
+   libsamplerate,
+   libslirp,
+   libgbm,
++  vulkan-headers,
++  vulkan-loader,
+   meson,
+   ninja,
+   openssl,
+@@ -23,23 +26,36 @@
+   vte,
+   which,
+   wrapGAppsHook3,
++  cacert,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "xemu";
+-  version = "0.7.135";
++  version = "0.8.96";
+ 
+   src = fetchFromGitHub {
+     owner = "xemu-project";
+     repo = "xemu";
+     tag = "v${finalAttrs.version}";
++    hash = "sha256-42DnlnaSWVazmct9AL1/QaVqNgYe5NCMVHRJY6axo98=";
+     fetchSubmodules = true;
+-    hash = "sha256-lTZ5j5ULh4GFW4zlQy4l7e4zr8TEIvenGNC59O6G0Wg=";
++
++    # also fetch required git submodules
++    postFetch = ''
++      cd "$out"
++      export NIX_SSL_CERT_FILE=${cacert}/etc/ssl/certs/ca-bundle.crt
++
++      ${lib.getExe meson} subprojects download \
++        SPIRV-Reflect VulkanMemoryAllocator berkeley-softfloat-3 berkeley-testfloat-3 genconfig glslang imgui \
++        implot json keycodemapdb nv2a_vsh_cpu tomlplusplus volk xxhash || true
++      find subprojects -type d -name .git -prune -execdir rm -r {} +
++    '';
+   };
+ 
+   nativeBuildInputs = [
+     SDL2
+     meson
++    cmake
+     ninja
+     perl
+     pkg-config
+@@ -57,7 +73,7 @@ stdenv.mkDerivation (finalAttrs: {
+     gettext
+     glib
+     gtk3
+-    libGLU
++    curl
+     libdrm
+     libepoxy
+     libpcap
+@@ -66,11 +82,12 @@ stdenv.mkDerivation (finalAttrs: {
+     libgbm
+     openssl
+     vte
++    vulkan-headers
++    vulkan-loader
+   ];
+ 
+   configureFlags = [
+     "--disable-strip"
+-    "--meson=meson"
+     "--target-list=i386-softmmu"
+     "--disable-werror"
+   ];
+@@ -80,6 +97,7 @@ stdenv.mkDerivation (finalAttrs: {
+   separateDebugInfo = true;
+ 
+   dontUseMesonConfigure = true;
++  dontUseCmakeConfigure = true;
+ 
+   setOutputFlags = false;
+ 
+@@ -87,19 +105,17 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   postPatch = ''
+     patchShebangs .
++
+     substituteInPlace ./scripts/xemu-version.sh \
+-      --replace 'date -u' "date -d @$SOURCE_DATE_EPOCH '+%Y-%m-%d %H:%M:%S'"
++      --replace-fail 'date -u' "date -d @$SOURCE_DATE_EPOCH '+%Y-%m-%d %H:%M:%S'"
+   '';
+ 
+   preConfigure = ''
+     configureFlagsArray+=("--extra-cflags=-DXBOX=1 -Wno-error=redundant-decls")
+-  ''
+-  +
+     # When the data below can't be obtained through git, the build process tries
+     # to run `XEMU_COMMIT=$(cat XEMU_COMMIT)` (and similar)
+-    ''
+-      echo '${finalAttrs.version}' > XEMU_VERSION
+-    '';
++    echo '${finalAttrs.version}' > XEMU_VERSION
++  '';
+ 
+   preBuild = ''
+     cd build

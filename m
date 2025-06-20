@@ -1,41 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] istioctl: 1.26.1 -> 1.26.2
-Date: Fri, 20 Jun 2025 19:47:27 +0000
-Message-ID: <418517.patch.a2cb2b967757@nixpkgs.nixlore.dev>
-In-Reply-To: <418517@nixpkgs.nixlore.dev>
-References: <418517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qrencode: adopt, cleanup
+Date: Fri, 20 Jun 2025 19:47:32 +0000
+Message-ID: <418487.c2992633419@nixpkgs.nixlore.dev>
+In-Reply-To: <418487@nixpkgs.nixlore.dev>
+References: <418487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418517/commits/a2cb2b967757d4fc6af919254f86576d3fd27e33
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418487#issuecomment-2992633419
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/is/istioctl/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+No clue why this triggered a NixOS test to rebuild. But the build succeeded!
 
-diff --git a/pkgs/by-name/is/istioctl/package.nix b/pkgs/by-name/is/istioctl/package.nix
-index 6f711670e219..7686bd575943 100644
---- a/pkgs/by-name/is/istioctl/package.nix
-+++ b/pkgs/by-name/is/istioctl/package.nix
-@@ -7,15 +7,15 @@
- 
- buildGoModule rec {
-   pname = "istioctl";
--  version = "1.26.1";
-+  version = "1.26.2";
- 
-   src = fetchFromGitHub {
-     owner = "istio";
-     repo = "istio";
-     rev = version;
--    hash = "sha256-+sLObdWGl4wTLzqA4EImRDB6R6Ted9hEJKs0CPYkFxA=";
-+    hash = "sha256-6wKcDVlLRyr5EuVUFtPPC2Z3+J/6tgXp+ER14wq4eec=";
-   };
--  vendorHash = "sha256-K3fUJexe/mTViRX5UEhJM5sPQ/J5fWjMIJUovpaUV+w=";
-+  vendorHash = "sha256-BOqlu5OLtcOcT82TmZvo5hCcVdcI6ZRvcKn5ULQXOc4=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+## `nixpkgs-review` result for [#418487](https://github.com/NixOS/nixpkgs/pull/418487)
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 418487 `
+
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/15786561192
+
+---
+### `x86_64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- tests.testers.runCommand.bork
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- tests.testers.runCommand.bork

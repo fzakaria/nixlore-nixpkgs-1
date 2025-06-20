@@ -1,86 +1,119 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: dvdauthor
-Date: Fri, 20 Jun 2025 21:27:18 +0000
-Message-ID: <418548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocmPackages.llvm.rocmcxx: rm bootstrap compiler references
+Date: Fri, 20 Jun 2025 21:28:48 +0000
+Message-ID: <418461.c2992979516@nixpkgs.nixlore.dev>
+In-Reply-To: <418461@nixpkgs.nixlore.dev>
+References: <418461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/418548
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418461#issuecomment-2992979516
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Unstable (25.11)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-### Steps to reproduce
-
-- `git checkout master` (5718122f9711a384ba6b0482f7e765e92bb1a852)
-- `nix-build -A dvdauthor`
-
-
-### Can Hydra reproduce this build failure?
-
-Yes, Hydra can reproduce this build failure.
-
-### Link to Hydra build job
-
-https://hydra.nixos.org/job/nixpkgs/trunk/dvdauthor.x86_64-linux
-
-### Relevant log output
-
-```console
-error: builder for '/nix/store/lkqr8ljfvrwxpjgh393fkpwl6vdwd86a-dvdauthor-0.7.2.drv' failed with exit code 1;
-last 14 log lines:
-> Running phase: unpackPhase
-> unpacking source archive /nix/store/y0mwysn7mzcg4nrrsajxlr1byw8b09ws-dvdauthor-0.7.2.tar.gz
-> source root is dvdauthor
-> setting SOURCE_DATE_EPOCH to timestamp 1483140372 of file "dvdauthor/doc/video_format.7"
-> Running phase: patchPhase
-> Running phase: autoreconfPhase
-> autoreconf: export WARNINGS=
-> autoreconf: Entering directory '.'
-> autoreconf: configure.ac: not using Gettext
-> autoreconf: running: aclocal --force
-> You must have libxml2 (>= 2.6.0) installed
-> autom4te: error: /nix/store/iv9c9j00j8ffg7j1ph8h72r1clzhlpzr-gnum4-1.4.19/bin/m4 failed with exit status: 1
-> aclocal: error: /nix/store/xk2imnmfvs9i6nngdy7vasd4i543bjw6-autoconf-2.72/bin/autom4te failed with exit status: 1
-> autoreconf: error: aclocal failed with exit status: 1
-For full logs, run:
-  nix log /nix/store/lkqr8ljfvrwxpjgh393fkpwl6vdwd86a-dvdauthor-0.7.2.drv
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
-nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.15.2, NixOS, 25.11 (Xantusia), 25.11pre-git`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.28.3`
- - nixpkgs: `/home/colin/dev/nixpkgs`
-
-### Notify maintainers
-
-dvdauthor has no `meta.maintainers`.
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+Command: `nixpkgs-review pr 418461 --checkout commit --skip-package-regex python313Packages.*`
+Commit: `f5177f3d1eec2d3608a438fe84a6235ce7be99cc`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/418548
+### `x86_64-linux`
+
+  :white_check_mark: 93 packages built:
+
+- adaptivecpp
+- adaptivecppWithCuda
+- adaptivecppWithRocm
+- blender-hip
+- frigate
+- magma (magma-hip)
+- magma.test (magma-hip.test)
+- ollama-rocm
+- rocmPackages.aotriton (rocmPackages_6.aotriton)
+- rocmPackages.ck4inductor (rocmPackages_6.ck4inductor)
+- rocmPackages.ck4inductor.dist (rocmPackages_6.ck4inductor.dist)
+- rocmPackages.clang (rocmPackages.llvm.clang, rocmPackages.llvm.rocmcxx, rocmPackages_6.clang, rocmPackages_6.llvm.clang, rocmPackages_6.llvm.rocmcxx)
+- rocmPackages.clr (rocmPackages_6.clr)
+- rocmPackages.clr.icd (rocmPackages_6.clr.icd)
+- rocmPackages.composable_kernel (rocmPackages_6.composable_kernel)
+- rocmPackages.half (rocmPackages_6.half)
+- rocmPackages.hip-common (rocmPackages_6.hip-common)
+- rocmPackages.hipblas (rocmPackages_6.hipblas)
+- rocmPackages.hipblas-common (rocmPackages_6.hipblas-common)
+- rocmPackages.hipblaslt (rocmPackages_6.hipblaslt)
+- rocmPackages.hipcc (rocmPackages_6.hipcc)
+- rocmPackages.hipcub (rocmPackages_6.hipcub)
+- rocmPackages.hipfft (rocmPackages_6.hipfft)
+- rocmPackages.hipfort (rocmPackages_6.hipfort)
+- rocmPackages.hipify (rocmPackages_6.hipify)
+- rocmPackages.hiprand (rocmPackages_6.hiprand)
+- rocmPackages.hipsolver (rocmPackages_6.hipsolver)
+- rocmPackages.hipsparse (rocmPackages_6.hipsparse)
+- rocmPackages.hsa-amd-aqlprofile-bin (rocmPackages_6.hsa-amd-aqlprofile-bin)
+- rocmPackages.hsakmt (rocmPackages.rocm-runtime, rocmPackages_6.hsakmt, rocmPackages_6.rocm-runtime)
+- rocmPackages.llvm.bintools (rocmPackages_6.llvm.bintools)
+- rocmPackages.llvm.clang-tools (rocmPackages_6.llvm.clang-tools)
+- rocmPackages.llvm.clang-unwrapped (rocmPackages_6.llvm.clang-unwrapped)
+- rocmPackages.llvm.clang-unwrapped.debug (rocmPackages_6.llvm.clang-unwrapped.debug)
+- rocmPackages.llvm.clang-unwrapped.dev (rocmPackages_6.llvm.clang-unwrapped.dev)
+- rocmPackages.llvm.clang-unwrapped.lib (rocmPackages_6.llvm.clang-unwrapped.lib)
+- rocmPackages.llvm.clang-unwrapped.python (rocmPackages_6.llvm.clang-unwrapped.python)
+- rocmPackages.llvm.lld (rocmPackages_6.llvm.lld)
+- rocmPackages.llvm.lld.dev (rocmPackages_6.llvm.lld.dev)
+- rocmPackages.llvm.lld.lib (rocmPackages_6.llvm.lld.lib)
+- rocmPackages.llvm.llvm (rocmPackages_6.llvm.llvm)
+- rocmPackages.llvm.llvm.dev (rocmPackages_6.llvm.llvm.dev)
+- rocmPackages.llvm.llvm.lib (rocmPackages_6.llvm.llvm.lib)
+- rocmPackages.llvm.llvm.python (rocmPackages_6.llvm.llvm.python)
+- rocmPackages.openmp (rocmPackages.llvm.openmp, rocmPackages_6.llvm.openmp, rocmPackages_6.openmp)
+- rocmPackages.openmp.dev (rocmPackages.llvm.openmp.dev, rocmPackages_6.llvm.openmp.dev, rocmPackages_6.openmp.dev)
+- rocmPackages.rocm-merged-llvm (rocmPackages.llvm.rocm-merged-llvm, rocmPackages_6.llvm.rocm-merged-llvm, rocmPackages_6.rocm-merged-llvm)
+- rocmPackages.stdenv (rocmPackages.llvm.rocmClangStdenv, rocmPackages_6.llvm.rocmClangStdenv, rocmPackages_6.stdenv)
+- rocmPackages.migraphx (rocmPackages_6.migraphx)
+- rocmPackages.miopen (rocmPackages.miopen-hip, rocmPackages_6.miopen, rocmPackages_6.miopen-hip)
+- rocmPackages.mivisionx (rocmPackages.mivisionx-hip, rocmPackages_6.mivisionx, rocmPackages_6.mivisionx-hip)
+- rocmPackages.mivisionx-cpu (rocmPackages_6.mivisionx-cpu)
+- rocmPackages.mpi (rocmPackages.openmpi, rocmPackages_6.mpi, rocmPackages_6.openmpi)
+- rocmPackages.mpi.dev (rocmPackages.openmpi.dev, rocmPackages_6.mpi.dev, rocmPackages_6.openmpi.dev)
+- rocmPackages.mpi.man (rocmPackages.openmpi.man, rocmPackages_6.mpi.man, rocmPackages_6.openmpi.man)
+- rocmPackages.mscclpp (rocmPackages_6.mscclpp)
+- rocmPackages.rccl (rocmPackages_6.rccl)
+- rocmPackages.rccl-tests (rocmPackages_6.rccl-tests)
+- rocmPackages.rccl-tests.test (rocmPackages_6.rccl-tests.test)
+- rocmPackages.rdc (rocmPackages_6.rdc)
+- rocmPackages.rdc.doc (rocmPackages_6.rdc.doc)
+- rocmPackages.rocalution (rocmPackages_6.rocalution)
+- rocmPackages.rocblas (rocmPackages_6.rocblas)
+- rocmPackages.rocdbgapi (rocmPackages_6.rocdbgapi)
+- rocmPackages.rocdbgapi.doc (rocmPackages_6.rocdbgapi.doc)
+- rocmPackages.rocfft (rocmPackages_6.rocfft)
+- rocmPackages.rocgdb (rocmPackages_6.rocgdb)
+- rocmPackages.rocm-bandwidth-test (rocmPackages_6.rocm-bandwidth-test)
+- rocmPackages.rocm-cmake (rocmPackages_6.rocm-cmake)
+- rocmPackages.rocm-comgr (rocmPackages_6.rocm-comgr)
+- rocmPackages.rocm-core (rocmPackages_6.rocm-core)
+- rocmPackages.rocm-device-libs (rocmPackages_6.rocm-device-libs)
+- rocmPackages.rocm-tests (rocmPackages_6.rocm-tests)
+- rocmPackages.rocmPath (rocmPackages_6.rocmPath)
+- rocmPackages.rocminfo (rocmPackages_6.rocminfo)
+- rocmPackages.rocmlir (rocmPackages.rocmlir-rock, rocmPackages_6.rocmlir, rocmPackages_6.rocmlir-rock)
+- rocmPackages.rocprim (rocmPackages_6.rocprim)
+- rocmPackages.rocprofiler (rocmPackages_6.rocprofiler)
+- rocmPackages.rocprofiler-register (rocmPackages_6.rocprofiler-register)
+- rocmPackages.rocr-debug-agent (rocmPackages_6.rocr-debug-agent)
+- rocmPackages.rocrand (rocmPackages_6.rocrand)
+- rocmPackages.rocsolver (rocmPackages_6.rocsolver)
+- rocmPackages.rocsparse (rocmPackages_6.rocsparse)
+- rocmPackages.rocthrust (rocmPackages_6.rocthrust)
+- rocmPackages.roctracer (rocmPackages_6.roctracer)
+- rocmPackages.rocwmma (rocmPackages_6.rocwmma)
+- rocmPackages.rpp (rocmPackages.rpp-hip, rocmPackages_6.rpp, rocmPackages_6.rpp-hip)
+- rocmPackages.rpp-cpu (rocmPackages_6.rpp-cpu)
+- rocmPackages.tensile (rocmPackages_6.tensile)
+- rocmPackages.tensile.dist (rocmPackages_6.tensile.dist)
+- rocmPackages.triton (rocmPackages_6.triton)
+- rocmPackages.triton.dist (rocmPackages_6.triton.dist)
+- zluda

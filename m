@@ -1,50 +1,45 @@
-From: "rski" <rski@users.noreply.github.com>
+From: "Romanos Skiadas" <rom.skiad@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] gopls: 0.18.1 -> 0.19.1
-Date: Fri, 20 Jun 2025 21:01:07 +0000
-Message-ID: <418541@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gopls: 0.19.0 -> 0.19.1
+Date: Fri, 20 Jun 2025 21:01:08 +0000
+Message-ID: <418541.patch.03574d68a86d@nixpkgs.nixlore.dev>
+In-Reply-To: <418541@nixpkgs.nixlore.dev>
+References: <418541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418541
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418541/commits/03574d68a86d07ddaba3263c17974830d32aa427
 X-GitHub-Login: rski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/golang/tools/releases/tag/gopls/v0.19.1 (cherry picked from commit 1f723dc7f66e59b9761c307d59438776c0b727d1)
-
-Closes https://github.com/NixOS/nixpkgs/issues/417838
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+Changelog: https://github.com/golang/tools/releases/tag/gopls/v0.19.1
+(cherry picked from commit 1f723dc7f66e59b9761c307d59438776c0b727d1)
 ---
+ pkgs/by-name/go/gopls/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/418541
-base-commit: 7728b21c065aa6f2811223b1eb9b2b66f286c269
+diff --git a/pkgs/by-name/go/gopls/package.nix b/pkgs/by-name/go/gopls/package.nix
+index c0200f76c20b..3cf88993f87d 100644
+--- a/pkgs/by-name/go/gopls/package.nix
++++ b/pkgs/by-name/go/gopls/package.nix
+@@ -8,17 +8,17 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "gopls";
+-  version = "0.18.1";
++  version = "0.19.1";
+ 
+   src = fetchFromGitHub {
+     owner = "golang";
+     repo = "tools";
+     tag = "gopls/v${finalAttrs.version}";
+-    hash = "sha256-5w6R3kaYwrZyhIYjwLqfflboXT/z3HVpZiowxeUyaWg=";
++    hash = "sha256-QJnLJNgFtc/MmJ5WWooKcavnPPTYuM4XhUHcbwlvMLY=";
+   };
+ 
+   modRoot = "gopls";
+-  vendorHash = "sha256-/tca93Df90/8K1dqhOfUsWSuFoNfg9wdWy3csOtFs6Y=";
++  vendorHash = "sha256-P5wUGXmVvaRUpzmv/SPX8OpCXOCOg6nBI544puNOWCE=";
+ 
+   # https://github.com/golang/tools/blob/9ed98faa/gopls/main.go#L27-L30
+   ldflags = [ "-X main.version=v${finalAttrs.version}" ];

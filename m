@@ -1,22 +1,27 @@
 From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgsite: 0-unstable-2025-06-08 -> 0-unstable-2025-06-11
-Date: Fri, 20 Jun 2025 02:25:16 +0000
-Message-ID: <417993.c2989621438@nixpkgs.nixlore.dev>
-In-Reply-To: <417993@nixpkgs.nixlore.dev>
-References: <417993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] museeks: 0.20.9 -> 0.21.1
+Date: Fri, 20 Jun 2025 02:41:14 +0000
+Message-ID: <417987.c2989639703@nixpkgs.nixlore.dev>
+In-Reply-To: <417987@nixpkgs.nixlore.dev>
+References: <417987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417993#issuecomment-2989621438
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417987#issuecomment-2989639703
 X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I did not installed go so I get this error
+## `nixpkgs-review` result
 
-```console
-[nix-shell:~/.cache/nixpkgs-review/pr-417993-1]$ ./results/pkgsite-x86_64-linux/bin/pkgsite -open .
-searching modules: listing modules in .: running go with ["list" "-m" "-json"]: exec: "go": executable file not found in $PATH:
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-After installing go package I could run. Although normally you would not run into this problem, I would suggest add `go` as buildInputs to avoid the error.
+Command: `nixpkgs-review pr 417987`
+Commit: `4470ba7621be01dc5b679a69022b4ae8fd008032`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- museeks

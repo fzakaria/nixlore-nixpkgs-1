@@ -1,22 +1,50 @@
-From: "PatrickDaG" <PatrickDaG@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] actual-server: clean up
-Date: Fri, 20 Jun 2025 17:17:36 +0000
-Message-ID: <418218.rc2159409334@nixpkgs.nixlore.dev>
-In-Reply-To: <418218.patch.014cdc943725@nixpkgs.nixlore.dev>
-References: <418218@nixpkgs.nixlore.dev> <418218.patch.014cdc943725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ccusage: init at 15.2.0
+Date: Fri, 20 Jun 2025 17:17:41 +0000
+Message-ID: <418299.rc2159409476@nixpkgs.nixlore.dev>
+In-Reply-To: <418299.patch.b13cf42a6b7c@nixpkgs.nixlore.dev>
+References: <418299@nixpkgs.nixlore.dev> <418299.patch.b13cf42a6b7c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418218#discussion_r2159409334
-X-GitHub-Login: PatrickDaG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418299#discussion_r2159409476
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ac/actual-server/package.nix b/pkgs/by-name/ac/actual-server/package.nix
-> @@ -65,8 +61,6 @@ stdenv.mkDerivation (finalAttrs: {
->    buildPhase = ''
->      runHook preBuild
->  
-> -    export HOME=$(mktemp -d)
+> diff --git a/pkgs/by-name/cc/ccusage/package.nix b/pkgs/by-name/cc/ccusage/package.nix
+> @@ -0,0 +1,63 @@
+> [...]
+> +          cp -r . $out/share/ccusage/
+> +          cat > $out/bin/ccusage << EOF
+> +    #!/bin/bash
+> +    cd $out/share/ccusage
+> +    exec ${bun}/bin/bun run ./src/index.ts "\$@"
+> +    EOF
+> +          chmod +x $out/bin/ccusage
+> +  '';
 
-Doesn't yarn put some files into `$HOME` that we don't want to have end up in the output and this makes sure of that? This might quite possibly be outdated information, if so feel free to ignore.
+```suggestion
+  buildPhase = ''
+    runHook preBuild
+
+    ln -s ${ccusage-deps}/node_modules ./node_modules
+
+    runHook postBuild
+  '';
+  installPhase = ''
+    runHook preInstall
+
+    mkdir -p $out/bin $out/share/ccusage
+    cp -r . $out/share/ccusage/
+    cat > $out/bin/ccusage << EOF
+    #!/bin/bash
+    cd $out/share/ccusage
+    exec ${bun}/bin/bun run ./src/index.ts "\$@"
+    EOF
+    chmod +x $out/bin/ccusage
+
+    runHook postInstall
+  '';
+```
+Don't revoke user's ability to extend phases without overwriting them.

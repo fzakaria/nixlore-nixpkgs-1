@@ -1,15 +1,15 @@
-From: "provokateurin" <provokateurin@users.noreply.github.com>
+From: "arminius-smh" <arminius-smh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/nextcloud: nextcloud-occ no longer works with envvars
-Date: Fri, 20 Jun 2025 09:12:17 +0000
-Message-ID: <412675.c2990404075@nixpkgs.nixlore.dev>
-In-Reply-To: <412675@nixpkgs.nixlore.dev>
-References: <412675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprswitch: 3.3.2 -> 4.0.0
+Date: Fri, 20 Jun 2025 16:42:45 +0000
+Message-ID: <412674.closed.1750437765@nixpkgs.nixlore.dev>
+In-Reply-To: <412674@nixpkgs.nixlore.dev>
+References: <412674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/412675#issuecomment-2990404075
-X-GitHub-Login: provokateurin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412674
+X-GitHub-Login: arminius-smh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/NixOS/nixpkgs/pull/418378 for the use-case
+Closed without merging.

@@ -1,15 +1,27 @@
-From: "NudistBeaaach" <NudistBeaaach@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: buildGoModule: support building shared libraries
-Date: Tue, 17 Jun 2025 07:44:20 +0000
-Message-ID: <379710.c2979294439@nixpkgs.nixlore.dev>
-In-Reply-To: <379710@nixpkgs.nixlore.dev>
-References: <379710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprpanel: init at 0-unstable-2025-06-20
+Date: Fri, 20 Jun 2025 10:27:38 +0000
+Message-ID: <379994.rc2158617068@nixpkgs.nixlore.dev>
+In-Reply-To: <379994.rc2138637812@nixpkgs.nixlore.dev>
+References: <379994@nixpkgs.nixlore.dev> <379994.rc2138637812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/379710#issuecomment-2979294439
-X-GitHub-Login: NudistBeaaach
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379994#discussion_r2158617068
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any news on this ? I have encountered the same issue while trying to build Go plugin. a `buildMode` option would be nice.
+> diff --git a/pkgs/by-name/hy/hyprpanel/package.nix b/pkgs/by-name/hy/hyprpanel/package.nix
+> @@ -0,0 +1,132 @@
+> [...]
+> +    libsoup_3
+> +    matugen
+> +    networkmanager
+> +    pywal
+> +    swww
+> +    upower
+> +    wireplumber
+> +    wl-clipboard
+
+This basically means overriding `dependencies` attribute to an empty list, which can be easily achieved in an overlay. It is also very tricky to determine which dependencies are required for the core functionality and which are not.

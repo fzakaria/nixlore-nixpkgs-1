@@ -1,15 +1,20 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terragrunt: 0.81.7 -> 0.81.8
-Date: Fri, 20 Jun 2025 10:03:40 +0000
-Message-ID: <418380.c2990662027@nixpkgs.nixlore.dev>
-In-Reply-To: <418380@nixpkgs.nixlore.dev>
-References: <418380@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] tic-80: update to git HEAD and fix build
+Date: Fri, 20 Jun 2025 10:05:14 +0000
+Message-ID: <418387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418380#issuecomment-2990662027
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418387
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot
+Bot-based backport to `release-25.05`, triggered by a label in #414270.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/418387
+base-commit: 006d0a902f8bd3cf4d0a00ca4a29164381d8e2e0

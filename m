@@ -1,48 +1,37 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "r-vdp" <ramses@well-founded.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/systemd-oomd: use the correct name for the top-level user slice
-Date: Fri, 20 Jun 2025 16:42:30 +0000
-Message-ID: <418480@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/systemd-oomd: use the correct name for the top-level user slice
+Date: Fri, 20 Jun 2025 16:42:31 +0000
+Message-ID: <418480.patch.c28b3143da40@nixpkgs.nixlore.dev>
+In-Reply-To: <418480@nixpkgs.nixlore.dev>
+References: <418480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418480
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418480/commits/c28b3143da407c0208a8b57b60b0d236c3196790
 X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-`user-.slice` does not seem to exist, and the config we generate for it is rejected by systemd (see `systemctl status user-.slice`).
-I suppose that what was really intended here, was to configure `user.slice`, which is the one that is documented in `man systemd.special`.
+`user-.slice` does not seem to exist, and the config we generate for it is
+rejected by systemd (see `systemctl status user-.slice`).
+I suppose that what was really intended here, was to configure
+`user.slice`, which is the one that is documented in `man systemd.special`.
 
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+Reported-by: Ian Sollars <Ian.Sollars@brussels.msf.org>
 ---
+ nixos/modules/system/boot/systemd/oomd.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/418480
-base-commit: abc8eb2b78869076f8acd4842ad176a502f7aa76
+diff --git a/nixos/modules/system/boot/systemd/oomd.nix b/nixos/modules/system/boot/systemd/oomd.nix
+index bf162288c142..d7df8903367b 100644
+--- a/nixos/modules/system/boot/systemd/oomd.nix
++++ b/nixos/modules/system/boot/systemd/oomd.nix
+@@ -68,7 +68,7 @@ in
+       ManagedOOMMemoryPressure = "kill";
+       ManagedOOMMemoryPressureLimit = lib.mkDefault "80%";
+     };
+-    systemd.slices."user-".sliceConfig = lib.mkIf cfg.enableUserSlices {
++    systemd.slices."user".sliceConfig = lib.mkIf cfg.enableUserSlices {
+       ManagedOOMMemoryPressure = "kill";
+       ManagedOOMMemoryPressureLimit = lib.mkDefault "80%";
+     };

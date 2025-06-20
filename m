@@ -1,51 +1,75 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.gbinder-python: 1.1.1 -> 1.1.2
-Date: Fri, 20 Jun 2025 19:50:25 +0000
-Message-ID: <418518@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.gbinder-python: 1.1.1 -> 1.1.2
+Date: Fri, 20 Jun 2025 19:50:26 +0000
+Message-ID: <418518.patch.22ef1186a9bc@nixpkgs.nixlore.dev>
+In-Reply-To: <418518@nixpkgs.nixlore.dev>
+References: <418518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418518
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418518/commits/22ef1186a9bccfc11423d982fc734f5f444c6f5a
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/erfanoabdi/gbinder-python/compare/1.1.1...1.1.2
-
-fixes https://github.com/NixOS/nixpkgs/issues/418453
-cc @stereomato
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ .../python-modules/gbinder-python/default.nix | 23 +++++++++++--------
+ 1 file changed, 14 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/418518
-base-commit: 4fab5e9fe91c7c26c31eb4d936e24737def51508
+diff --git a/pkgs/development/python-modules/gbinder-python/default.nix b/pkgs/development/python-modules/gbinder-python/default.nix
+index e2226c211af3..35a811c9398e 100644
+--- a/pkgs/development/python-modules/gbinder-python/default.nix
++++ b/pkgs/development/python-modules/gbinder-python/default.nix
+@@ -2,37 +2,42 @@
+   lib,
+   fetchFromGitHub,
+   buildPythonPackage,
+-  cython_0,
++  cython,
+   pkg-config,
+   libgbinder,
++  setuptools,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "gbinder-python";
+-  version = "1.1.1";
+-  format = "setuptools";
++  version = "1.1.2";
++  pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "erfanoabdi";
+     repo = "gbinder-python";
+-    rev = version;
+-    sha256 = "1X9gAux9w/mCEVmE3Yqvvq3kU7hu4iAFaZWNZZZxt3E=";
++    tag = version;
++    hash = "sha256-up1EDuR05a7TlCErd2BXkp01oqi6hEskt7xVxsJqquM=";
+   };
+ 
++  build-system = [
++    cython
++    setuptools
++  ];
++
+   buildInputs = [ libgbinder ];
+ 
+   nativeBuildInputs = [
+-    cython_0
+     pkg-config
+   ];
+ 
+   postPatch = ''
+     # Fix pkg-config name for cross-compilation
+-    substituteInPlace setup.py --replace "pkg-config" "$PKG_CONFIG"
++    substituteInPlace setup.py \
++      --replace-fail "pkg-config" "$PKG_CONFIG" \
++      --replace-fail "USE_CYTHON = False" "USE_CYTHON = True"
+   '';
+ 
+-  setupPyGlobalFlags = [ "--cython" ];
+-
+   meta = {
+     description = "Python bindings for libgbinder";
+     homepage = "https://github.com/erfanoabdi/gbinder-python";

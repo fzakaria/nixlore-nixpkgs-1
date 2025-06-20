@@ -1,28 +1,33 @@
 From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.timple: init at 0.1.8
-Date: Fri, 20 Jun 2025 02:56:31 +0000
-Message-ID: <418308.rc2157944550@nixpkgs.nixlore.dev>
-In-Reply-To: <418308.patch.5de22fc6efad@nixpkgs.nixlore.dev>
-References: <418308@nixpkgs.nixlore.dev> <418308.patch.5de22fc6efad@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] opencl-caps-viewer: init at 1.20
+Date: Fri, 20 Jun 2025 03:03:04 +0000
+Message-ID: <418314.r2944426083@nixpkgs.nixlore.dev>
+In-Reply-To: <418314@nixpkgs.nixlore.dev>
+References: <418314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418308#discussion_r2157944550
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418314#pullrequestreview-2944426083
 X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/timple/default.nix b/pkgs/development/python-modules/timple/default.nix
-> @@ -0,0 +1,45 @@
-> +{
-> +  # lib & utils
-> +  lib,
-> +  buildPythonPackage,
-> +  fetchFromGitHub,
-> +  pythonOlder,
-> +  nix-update-script,
+Approved.
 
-```suggestion
-  nix-update-script,
-  setuptools,
-```
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 418314`
+Commit: `89ff18c64472d3a032faa625853985ca39fbf326`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- opencl-caps-viewer
+
+Builds and runs. I think that this should be in pkgs/by-name however.
+
+Reviewed-by: ryand56 <ryand56@users.noreply.github.com>

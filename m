@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] biliup-rs: 0.2.2 -> 0.2.3
-Date: Fri, 20 Jun 2025 20:52:40 +0000
-Message-ID: <418345.merged.1750452760@nixpkgs.nixlore.dev>
-In-Reply-To: <418345@nixpkgs.nixlore.dev>
-References: <418345@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: matrix-synapse-unwrapped
+Date: Fri, 20 Jun 2025 20:53:56 +0000
+Message-ID: <418528.c2992825140@nixpkgs.nixlore.dev>
+In-Reply-To: <418528@nixpkgs.nixlore.dev>
+References: <418528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418345
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/418528#issuecomment-2992825140
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1943109a1610ab7f264a724a1d8a60d8e53ef053.
+Fixed in https://github.com/NixOS/nixpkgs/pull/417990/files.

@@ -1,19 +1,24 @@
-From: "mohshami" <mohshami@users.noreply.github.com>
+From: "PatrickDaG" <PatrickDaG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: linux-firmware: AMD GPU fails after firmware update
-Date: Fri, 20 Jun 2025 17:18:20 +0000
-Message-ID: <418212.c2992321386@nixpkgs.nixlore.dev>
-In-Reply-To: <418212@nixpkgs.nixlore.dev>
-References: <418212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] actual-server: clean up
+Date: Fri, 20 Jun 2025 17:18:33 +0000
+Message-ID: <418218.rc2159410437@nixpkgs.nixlore.dev>
+In-Reply-To: <418218.patch.014cdc943725@nixpkgs.nixlore.dev>
+References: <418218@nixpkgs.nixlore.dev> <418218.patch.014cdc943725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/418212#issuecomment-2992321386
-X-GitHub-Login: mohshami
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418218#discussion_r2159410437
+X-GitHub-Login: PatrickDaG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@LunNova Thank you so much
+> diff --git a/pkgs/by-name/ac/actual-server/package.nix b/pkgs/by-name/ac/actual-server/package.nix
+> @@ -91,16 +82,11 @@ stdenv.mkDerivation (finalAttrs: {
+>      cp ./packages/desktop-client/package.json $out/lib/actual/packages/desktop-client
+>      cp -r packages/desktop-client/build $out/lib/actual/packages/desktop-client/build
+>  
+> -    # Re-create node_modules/ to contain just production packages required for
+> -    # sync-server itself, using existing offline cache. This will also now build
+> -    # binaries.
 
-@nipsy, in my setup I see the errors but my main display works, my secondary display does not. I could not get the second display to work till I reverted linux-firmware
-
-Hopefully this gets fixed soon, but great that we have a workaround :)
+This comment might be slightly misplaced but I think it mainly regards the `yarn` invocation below. So still relevant, I think.

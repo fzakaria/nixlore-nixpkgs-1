@@ -1,15 +1,15 @@
-From: "yzx9" <yzx9@users.noreply.github.com>
+From: "Cryolitia" <Cryolitia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] basicswap: 0.14.3 -> 0.14.4
-Date: Fri, 20 Jun 2025 09:52:02 +0000
-Message-ID: <418376.c2990586713@nixpkgs.nixlore.dev>
-In-Reply-To: <418376@nixpkgs.nixlore.dev>
-References: <418376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ryzen-smu: 0.1.5-unstable-2024-01-03 -> 0.1.5-unstable-2025-06-04
+Date: Fri, 20 Jun 2025 09:53:40 +0000
+Message-ID: <418359.c2990594212@nixpkgs.nixlore.dev>
+In-Reply-To: <418359@nixpkgs.nixlore.dev>
+References: <418359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418376#issuecomment-2990586713
-X-GitHub-Login: yzx9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418359#issuecomment-2990594212
+X-GitHub-Login: Cryolitia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-please update the PR/commit title to `basicwap: 0.14.3 -> 0.14.4` to following the [commit conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions)
+Would you like to co-maintain the package? I have no new AMD devices these days for testing the changes.

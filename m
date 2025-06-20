@@ -1,72 +1,48 @@
-From: "Marie Ramlow" <me@nycode.dev>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zfs_{2_3,unstable}: 2.3.2 -> 2.3.3
-Date: Fri, 20 Jun 2025 03:38:27 +0000
-Message-ID: <418317.patch.4b8840541baa@nixpkgs.nixlore.dev>
-In-Reply-To: <418317@nixpkgs.nixlore.dev>
-References: <418317@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lixPackageSets.stable.nixpkgs-review: init
+Date: Fri, 20 Jun 2025 03:39:25 +0000
+Message-ID: <418318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418317/commits/4b8840541baa9f83cac4448f96858768e165e0c8
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418318
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 53aac1d02ac39de3ef099afb0f7f649b1e1e46ef)
----
- pkgs/os-specific/linux/zfs/2_3.nix      | 6 +++---
- pkgs/os-specific/linux/zfs/unstable.nix | 6 +++---
- 2 files changed, 6 insertions(+), 6 deletions(-)
+Way faster `--eval local`
 
-diff --git a/pkgs/os-specific/linux/zfs/2_3.nix b/pkgs/os-specific/linux/zfs/2_3.nix
-index 992cba2a68b0..fdef3e0cb6a3 100644
---- a/pkgs/os-specific/linux/zfs/2_3.nix
-+++ b/pkgs/os-specific/linux/zfs/2_3.nix
-@@ -15,10 +15,10 @@ callPackage ./generic.nix args {
-   # this attribute is the correct one for this package.
-   kernelModuleAttribute = "zfs_2_3";
-   # check the release notes for compatible kernels
--  kernelCompatible = kernel: kernel.kernelOlder "6.15";
-+  kernelCompatible = kernel: kernel.kernelOlder "6.16";
- 
-   # this package should point to the latest release.
--  version = "2.3.2";
-+  version = "2.3.3";
- 
-   tests = {
-     inherit (nixosTests.zfs) installer series_2_3;
-@@ -29,5 +29,5 @@ callPackage ./generic.nix args {
-     amarshall
-   ];
- 
--  hash = "sha256-+DqpIgHCVi0fDOqvKwaGXIiiXw8xEnlv2tgRwgLX9G8=";
-+  hash = "sha256-NXAbyGBfpzWfm4NaP1/otTx8fOnoRV17343qUMdQp5U=";
- }
-diff --git a/pkgs/os-specific/linux/zfs/unstable.nix b/pkgs/os-specific/linux/zfs/unstable.nix
-index b2ebfccc1410..d1e1d80a1e73 100644
---- a/pkgs/os-specific/linux/zfs/unstable.nix
-+++ b/pkgs/os-specific/linux/zfs/unstable.nix
-@@ -14,20 +14,20 @@ callPackage ./generic.nix args {
-   # this attribute is the correct one for this package.
-   kernelModuleAttribute = "zfs_unstable";
-   # check the release notes for compatible kernels
--  kernelCompatible = kernel: kernel.kernelOlder "6.15";
-+  kernelCompatible = kernel: kernel.kernelOlder "6.16";
- 
-   # this package should point to a version / git revision compatible with the latest kernel release
-   # IMPORTANT: Always use a tagged release candidate or commits from the
-   # zfs-<version>-staging branch, because this is tested by the OpenZFS
-   # maintainers.
--  version = "2.3.2";
-+  version = "2.3.3";
-   # rev = "";
- 
-   tests = {
-     inherit (nixosTests.zfs) unstable;
-   };
- 
--  hash = "sha256-+DqpIgHCVi0fDOqvKwaGXIiiXw8xEnlv2tgRwgLX9G8=";
-+  hash = "sha256-NXAbyGBfpzWfm4NaP1/otTx8fOnoRV17343qUMdQp5U=";
- 
-   extraLongDescription = ''
-     This is "unstable" ZFS, and will usually be a pre-release version of ZFS.
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/418318
+base-commit: 0d757bb2cdd11cc018eb54bbadbb6c2a4d39b9e0

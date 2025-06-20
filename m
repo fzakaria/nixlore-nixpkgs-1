@@ -1,28 +1,22 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fastchess: init at 1.4.0-alpha
-Date: Fri, 20 Jun 2025 07:53:06 +0000
-Message-ID: <418338.c2990172202@nixpkgs.nixlore.dev>
-In-Reply-To: <418338@nixpkgs.nixlore.dev>
-References: <418338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/fish: allow disabling completion generation
+Date: Fri, 20 Jun 2025 07:53:39 +0000
+Message-ID: <418328.rc2158282450@nixpkgs.nixlore.dev>
+In-Reply-To: <418328.patch.3045cecacf56@nixpkgs.nixlore.dev>
+References: <418328@nixpkgs.nixlore.dev> <418328.patch.3045cecacf56@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418338#issuecomment-2990172202
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418328#discussion_r2158282450
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi,
+> diff --git a/nixos/modules/programs/fish.nix b/nixos/modules/programs/fish.nix
+> @@ -72,6 +72,11 @@ in
+>          '';
+>        };
+>  
+> +      generateCompletions = lib.mkEnableOption "generating completion files from man pages" // {
 
-Nop i think better to do : 
-
-```
-postPatch = ''
-    substituteInPlace app/Makefile \
-      --replace "-march=native" ""
-  '';
-  
-  ```
-  
-  Thank @Aleksanaa is good advice.
-  Best Regards
+Should we put this in `vendor`?

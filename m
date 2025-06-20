@@ -1,50 +1,19 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "mohshami" <mohshami@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ccusage: init at 15.2.0
-Date: Fri, 20 Jun 2025 17:17:41 +0000
-Message-ID: <418299.rc2159409476@nixpkgs.nixlore.dev>
-In-Reply-To: <418299.patch.b13cf42a6b7c@nixpkgs.nixlore.dev>
-References: <418299@nixpkgs.nixlore.dev> <418299.patch.b13cf42a6b7c@nixpkgs.nixlore.dev>
+Subject: Re: linux-firmware: AMD GPU fails after firmware update
+Date: Fri, 20 Jun 2025 17:18:20 +0000
+Message-ID: <418212.c2992321386@nixpkgs.nixlore.dev>
+In-Reply-To: <418212@nixpkgs.nixlore.dev>
+References: <418212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418299#discussion_r2159409476
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/418212#issuecomment-2992321386
+X-GitHub-Login: mohshami
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cc/ccusage/package.nix b/pkgs/by-name/cc/ccusage/package.nix
-> @@ -0,0 +1,63 @@
-> [...]
-> +          cp -r . $out/share/ccusage/
-> +          cat > $out/bin/ccusage << EOF
-> +    #!/bin/bash
-> +    cd $out/share/ccusage
-> +    exec ${bun}/bin/bun run ./src/index.ts "\$@"
-> +    EOF
-> +          chmod +x $out/bin/ccusage
-> +  '';
+@LunNova Thank you so much
 
-```suggestion
-  buildPhase = ''
-    runHook preBuild
+@nipsy, in my setup I see the errors but my main display works, my secondary display does not. I could not get the second display to work till I reverted linux-firmware
 
-    ln -s ${ccusage-deps}/node_modules ./node_modules
-
-    runHook postBuild
-  '';
-  installPhase = ''
-    runHook preInstall
-
-    mkdir -p $out/bin $out/share/ccusage
-    cp -r . $out/share/ccusage/
-    cat > $out/bin/ccusage << EOF
-    #!/bin/bash
-    cd $out/share/ccusage
-    exec ${bun}/bin/bun run ./src/index.ts "\$@"
-    EOF
-    chmod +x $out/bin/ccusage
-
-    runHook postInstall
-  '';
-```
-Don't revoke user's ability to extend phases without overwriting them.
+Hopefully this gets fixed soon, but great that we have a workaround :)

@@ -1,28 +1,29 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] structurizr-cli: init at 2025.05.28
-Date: Fri, 20 Jun 2025 20:04:20 +0000
-Message-ID: <417630.rc2159597695@nixpkgs.nixlore.dev>
-In-Reply-To: <417630.rc2158408407@nixpkgs.nixlore.dev>
-References: <417630@nixpkgs.nixlore.dev> <417630.rc2158408407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] vectorcode.chromadb: enable check phase
+Date: Fri, 20 Jun 2025 20:23:20 +0000
+Message-ID: <417811.rc2159618561@nixpkgs.nixlore.dev>
+In-Reply-To: <417811.rc2159272461@nixpkgs.nixlore.dev>
+References: <417811@nixpkgs.nixlore.dev> <417811.rc2159272461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417630#discussion_r2159597695
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417811#discussion_r2159618561
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/st/structurizr-cli/package.nix b/pkgs/by-name/st/structurizr-cli/package.nix
-> @@ -0,0 +1,91 @@
+> diff --git a/pkgs/development/python-modules/chromadb/default.nix b/pkgs/development/python-modules/chromadb/default.nix
+> @@ -171,10 +171,10 @@ buildPythonPackage rec {
 > [...]
-> +  gradleBuildTask = "installDist";
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +
-> +    mkdir -p $out/{bin,lib}
-> +
-> +    cp -r build/install/structurizr-cli $out/lib/structurizr-cli
+>    # Disable on aarch64-linux due to broken onnxruntime
+>    # https://github.com/microsoft/onnxruntime/issues/10038
+> -  pythonImportsCheck = lib.optionals (stdenv.hostPlatform.system != "aarch64-linux") [ "chromadb" ];
+> +  pythonImportsCheck = lib.optionals doCheck [ "chromadb" ];
+>  
+>    # Test collection breaks on aarch64-linux
+> -  doCheck = stdenv.hostPlatform.system != "aarch64-linux";
+> +  doCheck = with stdenv.buildPlatform; !(isAarch && isLinux);
 
-I found the loop a bit complicated to understand as it is, I would use something simpler.
-The idea here is not to reduce the repetition of commands, but merely trying to find a good compromise between readability, maintainability and comprehension.
+_Specifically_ for `doCheck`, the distinction shouldn't matter; IIRC the check phase only runs when `buildPlatform.canExecute hostPlatform`. That's because it wouldn't make sense to test host exes on the build platform, if it can't execute them.
+
+Although I could be misremembering, and it still feels like good practice to use the "correct" platform for the intention regardless.

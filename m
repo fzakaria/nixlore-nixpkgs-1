@@ -1,30 +1,27 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kbd: split man & scripts outputs
-Date: Fri, 20 Jun 2025 15:09:39 +0000
-Message-ID: <417804.c2991975285@nixpkgs.nixlore.dev>
-In-Reply-To: <417804@nixpkgs.nixlore.dev>
-References: <417804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] vectorcode.chromadb: enable check phase
+Date: Fri, 20 Jun 2025 15:25:21 +0000
+Message-ID: <417811.rc2159237024@nixpkgs.nixlore.dev>
+In-Reply-To: <417811.rc2158609849@nixpkgs.nixlore.dev>
+References: <417811@nixpkgs.nixlore.dev> <417811.rc2158609849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417804#issuecomment-2991975285
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417811#discussion_r2159237024
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for commenting @nikstur. Indeed there are at least 9 usages of `kbd` binaries in Nixpkgs that are relevant:
+> diff --git a/pkgs/by-name/ve/vectorcode/package.nix b/pkgs/by-name/ve/vectorcode/package.nix
+> @@ -45,7 +45,46 @@ let
+> [...]
+> +
+> +          # Hypothesis FailedHealthCheck due to nested @given tests
+> +          "chromadb/test/cache/test_cache.py"
+> +
+> +          # Tests fail when running in parallel.
+> +          # E.g. when building the building python 3.12 and 3.13 versions simultaneously.
+> +          # ValueError: An instance of Chroma already exists for ephemeral with different settings
+> +          "chromadb/test/test_chroma.py"
 
-```
-$ git grep -w 'kbd}'/bin
-nixos/modules/config/console.nix:              "${config.boot.initrd.systemd.package.kbd}/bin/setfont"
-nixos/modules/config/console.nix:              "${config.boot.initrd.systemd.package.kbd}/bin/loadkeys"
-nixos/tests/kbd-setfont-decompress.nix:    assert machine.succeed("PATH= ${pkgs.kbd}/bin/setfont font.psf.gz  2>&1") == ""
-nixos/tests/kbd-setfont-decompress.nix:    assert machine.succeed("PATH= ${pkgs.kbd}/bin/setfont font.psf.bz2 2>&1") == ""
-nixos/tests/kbd-setfont-decompress.nix:    assert machine.succeed("PATH= ${pkgs.kbd}/bin/setfont font.psf.xz  2>&1") == ""
-nixos/tests/kbd-setfont-decompress.nix:    assert machine.succeed("PATH= ${pkgs.kbd}/bin/setfont font.psf.zst 2>&1") == ""
-nixos/tests/kbd-update-search-paths-patch.nix:    command = "${pkgs.kbd}/bin/setfont ter-112n 2>&1"
-pkgs/os-specific/linux/systemd/default.nix:      (lib.mesonOption "loadkeys-path" "${kbd}/bin/loadkeys")
-pkgs/os-specific/linux/systemd/default.nix:      (lib.mesonOption "setfont-path" "${kbd}/bin/setfont")
-```
-
-And 3 of these binaries - `setfont`, `loadkeys` & `kbd_mode` are required in `console.nix` and `systemd` which are pulled in every system. Meaning a dedicated output just for `unicode` scripts is a better idea - achieving the main goal of this PR, and it is now implemented.
+We've never seen the concurrency issue on the base package. It has to do with the way the tests were set up (and was fixed between 0.6.3 and now).

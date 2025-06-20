@@ -1,65 +1,83 @@
-From: "Erik Arvstedt" <erik.arvstedt@gmail.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] btcpayserver: 2.1.4 -> 2.1.5
-Date: Fri, 20 Jun 2025 20:40:06 +0000
-Message-ID: <418534.patch.e45a97c0c5d7@nixpkgs.nixlore.dev>
-In-Reply-To: <418534@nixpkgs.nixlore.dev>
-References: <418534@nixpkgs.nixlore.dev>
+Subject: protonup-ng: un-maintained, switch back to protonup?
+Date: Fri, 20 Jun 2025 20:40:15 +0000
+Message-ID: <418535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418534/commits/e45a97c0c5d7ee07d12fc873073c7659911c30e1
-X-GitHub-Login: erikarvstedt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/418535
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bt/btcpayserver/deps.json   | 8 ++++----
- pkgs/by-name/bt/btcpayserver/package.nix | 4 ++--
- 2 files changed, 6 insertions(+), 6 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/bt/btcpayserver/deps.json b/pkgs/by-name/bt/btcpayserver/deps.json
-index 1ac63dcc9ff8..1ec7f297a28b 100644
---- a/pkgs/by-name/bt/btcpayserver/deps.json
-+++ b/pkgs/by-name/bt/btcpayserver/deps.json
-@@ -51,8 +51,8 @@
-   },
-   {
-     "pname": "BTCPayServer.Lightning.All",
--    "version": "1.6.10",
--    "hash": "sha256-v2D43E9aEFKN/oMP4W98BST+WBMRDLDBD6AKJZey7PA="
-+    "version": "1.6.11",
-+    "hash": "sha256-HId8axtrx8i205y1uytHp/04/DyKsXzJwSEMzpr7Mzk="
-   },
-   {
-     "pname": "BTCPayServer.Lightning.Charge",
-@@ -96,8 +96,8 @@
-   },
-   {
-     "pname": "BTCPayServer.Lightning.Phoenixd",
--    "version": "1.5.7",
--    "hash": "sha256-kDl8tDEzrwNwyFRp77NSFw0WkHwudeS5pefJNSvq/IM="
-+    "version": "1.5.8",
-+    "hash": "sha256-pISNuSZW/B0MZ5VkW8nHAENTOUoFI+YfvrubD/vh74w="
-   },
-   {
-     "pname": "BTCPayServer.NETCore.Plugins",
-diff --git a/pkgs/by-name/bt/btcpayserver/package.nix b/pkgs/by-name/bt/btcpayserver/package.nix
-index 26f9d4cf7059..990a8124cd32 100644
---- a/pkgs/by-name/bt/btcpayserver/package.nix
-+++ b/pkgs/by-name/bt/btcpayserver/package.nix
-@@ -8,13 +8,13 @@
- 
- buildDotnetModule rec {
-   pname = "btcpayserver";
--  version = "2.1.4";
-+  version = "2.1.5";
- 
-   src = fetchFromGitHub {
-     owner = "btcpayserver";
-     repo = "btcpayserver";
-     tag = "v${version}";
--    hash = "sha256-GY6s/em5jlok1IFe474bD1L34Zlr6gYtG+Wn6eZxMIc=";
-+    hash = "sha256-qm/MdgM5sPQu7fI1S8qf/dvkMZbmP4rLA1RdSQHSawE=";
-   };
- 
-   projectFile = "BTCPayServer/BTCPayServer.csproj";
+- Unstable (25.11)
+
+### Describe the bug
+
+I noticed that `protonup` is not actually doing anything useful. IDK where it's installing to, but it's not anywhere Steam can see.
+
+I noticed that this issue is open on `protonup-ng`: https://github.com/protonup-ng/protonup-ng/issues/4
+
+Quite a long time ago!
+
+We should probably deprecate `protonup-ng`, add `protonup`, and recommend it.
+
+### Steps to reproduce
+
+n/a
+
+### Expected behaviour
+
+it works, and is a maintained package
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.14.11, NixOS, 25.11 (Xantusia), 25.11.20250617.45919bf`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Determinate Nix 3.6.6) 2.29.0`
+ - nixpkgs: `/nix/store/6z7mk61bs63xbc5rlhpznyy0kgcdbx1q-source`
+
+
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/418535

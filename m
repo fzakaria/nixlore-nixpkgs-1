@@ -1,50 +1,62 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tlsrpt-reporter: apply patch for fetcher issue when no db exists
-Date: Fri, 20 Jun 2025 12:57:21 +0000
-Message-ID: <418434@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tlsrpt-reporter: apply patch for fetcher issue when no db exists
+Date: Fri, 20 Jun 2025 12:57:22 +0000
+Message-ID: <418434.patch.35e471ad45b7@nixpkgs.nixlore.dev>
+In-Reply-To: <418434@nixpkgs.nixlore.dev>
+References: <418434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418434
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418434/commits/35e471ad45b7fdf1c1f5a7e624a15671994888ae
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The fetcher would then error out and not return the proper protocol version to the reportd instance, causing an error message.
+The fetcher would then error out and not return the proper protocol
+version to the reportd instance, causing an error message.
 
 This is annoying, because I want to match success in the test.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ nixos/tests/tlsrpt.nix                      | 1 +
+ pkgs/by-name/tl/tlsrpt-reporter/package.nix | 9 +++++++++
+ 2 files changed, 10 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/418434
-base-commit: 188e3c30ec6a22443d24213240030bd95aad132b
+diff --git a/nixos/tests/tlsrpt.nix b/nixos/tests/tlsrpt.nix
+index ccbb5c25e0fc..d93ac78b5240 100644
+--- a/nixos/tests/tlsrpt.nix
++++ b/nixos/tests/tlsrpt.nix
+@@ -31,6 +31,7 @@
+     machine.wait_for_file("/run/tlsrpt/collectd.sock")
+     machine.wait_until_succeeds("journalctl -o cat -u tlsrpt-collectd | grep -Pq 'Database .* setup finished'")
+     machine.wait_until_succeeds("journalctl -o cat -u tlsrpt-reportd | grep -Pq 'Database .* setup finished'")
++    machine.wait_until_succeeds("journalctl -o cat -u tlsrpt-reportd | grep -Pq 'Fetcher .* finished'")
+ 
+     # Enabling postfix should put sendmail as the sendmail setting
+     machine.succeed("grep -q sendmail_script=sendmail /etc/tlsrpt/reportd.cfg")
+diff --git a/pkgs/by-name/tl/tlsrpt-reporter/package.nix b/pkgs/by-name/tl/tlsrpt-reporter/package.nix
+index 713870ae063e..bbd2a6e94c4a 100644
+--- a/pkgs/by-name/tl/tlsrpt-reporter/package.nix
++++ b/pkgs/by-name/tl/tlsrpt-reporter/package.nix
+@@ -5,6 +5,7 @@
+   installShellFiles,
+   python3,
+   fetchFromGitHub,
++  fetchpatch,
+   nixosTests,
+ }:
+ 
+@@ -25,6 +26,14 @@ python3.pkgs.buildPythonApplication rec {
+     hash = "sha256-IH8hJX9l+YonqOuszcMome4mjdIaedgGNIptxTyH1ng=";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      # https://github.com/sys4/tlsrpt-reporter/issues/43
++      url = "https://github.com/sys4/tlsrpt-reporter/commit/32d00c13508dd7f9695b77e253e88c88dc838fbd.patch";
++      hash = "sha256-RUNF86RkTu6DLv6/7eaY//fFB8kGzmZxQ70kdNpLxj8=";
++    })
++  ];
++
+   nativeBuildInputs = [
+     asciidoctor
+     automake

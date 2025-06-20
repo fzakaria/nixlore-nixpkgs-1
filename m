@@ -1,18 +1,30 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "Aliaksandr" <grubian2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gitignore: add .cursor to gitignore
-Date: Fri, 20 Jun 2025 08:53:00 +0000
-Message-ID: <418373@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gitignore: add .cursor to gitignore
+Date: Fri, 20 Jun 2025 08:53:01 +0000
+Message-ID: <418373.patch.e706ec863d50@nixpkgs.nixlore.dev>
+In-Reply-To: <418373@nixpkgs.nixlore.dev>
+References: <418373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418373
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418373/commits/e706ec863d503ea27cf2bf670a2368a24ce9d60e
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have specific cursor rules for nixpkgs, there is no way to place them anywhere else.
-Ignore until we decide to support them
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/418373
-base-commit: 7bd5e4d1a94dd5983b0499ba7c61f041820a6316
+ .gitignore | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/.gitignore b/.gitignore
+index 4327aeb119e5..049dbe70097f 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -40,3 +40,6 @@ update-git-commits.txt
+ 
+ # Usually used for manual backports
+ .worktree/
++
++# Cursor IDE
++.cursor/
+\ No newline at end of file

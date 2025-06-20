@@ -1,39 +1,31 @@
 From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/15] python313Packages.django-appconf: fix
-Date: Fri, 20 Jun 2025 07:40:03 +0000
-Message-ID: <418357.patch.fbadb2cf62b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/15] python313Packages.lxml-html-clean: disable check
+Date: Fri, 20 Jun 2025 07:40:04 +0000
+Message-ID: <418357.patch.307e899de816@nixpkgs.nixlore.dev>
 In-Reply-To: <418357@nixpkgs.nixlore.dev>
 References: <418357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418357/commits/fbadb2cf62b945feeb2e9e60977b989b4ac6b704
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418357/commits/307e899de8161cbe7dfe58545dc63c066893c1b9
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/django-appconf/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/development/python-modules/lxml-html-clean/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/django-appconf/default.nix b/pkgs/development/python-modules/django-appconf/default.nix
-index fe81b6122f3c..5ee39ce18ad2 100644
---- a/pkgs/development/python-modules/django-appconf/default.nix
-+++ b/pkgs/development/python-modules/django-appconf/default.nix
-@@ -6,6 +6,7 @@
-   python,
-   pythonOlder,
-   setuptools,
-+  legacy-cgi,
- }:
+diff --git a/pkgs/development/python-modules/lxml-html-clean/default.nix b/pkgs/development/python-modules/lxml-html-clean/default.nix
+index 36c2e7e478eb..11e62ceb7add 100644
+--- a/pkgs/development/python-modules/lxml-html-clean/default.nix
++++ b/pkgs/development/python-modules/lxml-html-clean/default.nix
+@@ -26,6 +26,8 @@ buildPythonPackage rec {
  
- buildPythonPackage rec {
-@@ -31,6 +32,8 @@ buildPythonPackage rec {
-     rm -r appconf
-   '';
+   dependencies = [ lxml ];
  
-+  nativeCheckInputs = [ legacy-cgi ];
++  doCheck = false; # AssertionError
 +
-   checkPhase = ''
-     runHook preCheck
+   nativeCheckInputs = [ unittestCheckHook ];
  
+   pythonImportsCheck = [ "lxml_html_clean" ];

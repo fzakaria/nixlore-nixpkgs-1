@@ -1,60 +1,253 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Jasi" <normalc@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/3]_gaphor:_3.0.0_=E2=86=92_3.1.0;_overhaul_derivation_?= =?utf-8?q?builder?=
-Date: Fri, 20 Jun 2025 06:19:09 +0000
-Message-ID: <418335@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] gaphor: move to pkgs/by-name
+Date: Fri, 20 Jun 2025 06:19:10 +0000
+Message-ID: <418335.patch.90b3f4931d1b@nixpkgs.nixlore.dev>
+In-Reply-To: <418335@nixpkgs.nixlore.dev>
+References: <418335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418335
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418335/commits/90b3f4931d1b279185ede78b1fca81a707267b86
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Paging issue #291281 and PR #378026 as well as PR #387263, this updates gaphor to the latest release and moves it into `pkgs/by-name`
-
-Notable changes include replacing the Pypi source with the GitHub one instead for additional files as well as overhauling much of the builder code and meta attrs.
-
-This PR is still not finished as gaphor does not integrate with gsettings at all and complains at startup about missing gsettings files. It's just nearly at the finish line.
-
-Section in question, I'm pretty sure this might also need a guard for cross-comp as well, I mostly took this from https://github.com/flathub/org.gaphor.Gaphor flatpak builder.
-```bash
-   $out/bin/gaphor install-schemas \
-                    --schemas-dir $out/share/glib-2.0/schemas \
-                    --glib-compile-schemas ${glib.dev}/bin/glib-compile-schemas
-```
-I also would like to open an issue upstream about using meson as their build system and I'll find the time to do so. Otherwise, huge `postInstall` block.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)***
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/ga/gaphor/package.nix |  94 ++++++++++++++++++++++++
+ pkgs/tools/misc/gaphor/default.nix | 112 -----------------------------
+ pkgs/top-level/all-packages.nix    |   2 -
+ 3 files changed, 94 insertions(+), 114 deletions(-)
+ create mode 100644 pkgs/by-name/ga/gaphor/package.nix
+ delete mode 100644 pkgs/tools/misc/gaphor/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/418335
-base-commit: b5b8d1f94bd353640131a6a38d2b01d0bfc13012
+diff --git a/pkgs/by-name/ga/gaphor/package.nix b/pkgs/by-name/ga/gaphor/package.nix
+new file mode 100644
+index 000000000000..cc09eb63fa2f
+--- /dev/null
++++ b/pkgs/by-name/ga/gaphor/package.nix
+@@ -0,0 +1,94 @@
++{
++  lib,
++  fetchPypi,
++  copyDesktopItems,
++  gobject-introspection,
++  wrapGAppsHook4,
++  gtksourceview5,
++  libadwaita,
++  pango,
++  gtk4,
++  librsvg,
++  makeDesktopItem,
++  python3Packages,
++  nix-update-script,
++}:
++python3Packages.buildPythonApplication rec {
++  pname = "gaphor";
++  version = "3.0.0";
++  pyproject = true;
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-I5n0XeZLQw4qje6gwh2aMu5Zo5tuXgESHhkR0xegaYM=";
++  };
++
++  pythonRelaxDeps = [
++    "defusedxml"
++    "gaphas"
++    "pydot"
++  ];
++
++  nativeBuildInputs = [
++    copyDesktopItems
++    gobject-introspection
++    wrapGAppsHook4
++  ];
++
++  buildInputs = [
++    gtksourceview5
++    pango
++    libadwaita
++  ];
++
++  build-system = [ python3Packages.poetry-core ];
++
++  dependencies = with python3Packages; [
++    babel
++    better-exceptions
++    defusedxml
++    dulwich
++    gaphas
++    generic
++    jedi
++    pillow
++    pycairo
++    pydot
++    pygobject3
++    tinycss2
++  ];
++
++  desktopItems = [
++    (makeDesktopItem {
++      name = pname;
++      exec = "gaphor";
++      icon = "gaphor";
++      comment = meta.description;
++      desktopName = "Gaphor";
++    })
++  ];
++
++  # Disable automatic wrapGAppsHook4 to prevent double wrapping
++  dontWrapGApps = true;
++
++  preFixup = ''
++    makeWrapperArgs+=(
++      "''${gappsWrapperArgs[@]}" \
++      --prefix XDG_DATA_DIRS : "${gtk4}/share/gsettings-schemas/${gtk4.name}/" \
++      --set GDK_PIXBUF_MODULE_FILE "${librsvg.out}/lib/gdk-pixbuf-2.0/2.10.0/loaders.cache"
++    )
++  '';
++
++  passthru = {
++    updateScript = nix-update-script { };
++  };
++
++  meta = {
++    description = "Simple modeling tool written in Python";
++    homepage = "https://github.com/gaphor/gaphor";
++    changelog = "https://github.com/gaphor/gaphor/releases/tag/${version}";
++    license = lib.licenses.asl20;
++    teams = [ lib.teams.gnome-circle ];
++    platforms = lib.platforms.linux;
++  };
++}
+diff --git a/pkgs/tools/misc/gaphor/default.nix b/pkgs/tools/misc/gaphor/default.nix
+deleted file mode 100644
+index 725fa2a1305b..000000000000
+--- a/pkgs/tools/misc/gaphor/default.nix
++++ /dev/null
+@@ -1,112 +0,0 @@
+-{
+-  lib,
+-  buildPythonApplication,
+-  fetchPypi,
+-  copyDesktopItems,
+-  gobject-introspection,
+-  poetry-core,
+-  wrapGAppsHook4,
+-  gtksourceview5,
+-  libadwaita,
+-  pango,
+-  gaphas,
+-  generic,
+-  jedi,
+-  pycairo,
+-  pillow,
+-  dulwich,
+-  pydot,
+-  defusedxml,
+-  better-exceptions,
+-  babel,
+-  pygobject3,
+-  tinycss2,
+-  gtk4,
+-  librsvg,
+-  makeDesktopItem,
+-  python,
+-  nix-update-script,
+-}:
+-
+-buildPythonApplication rec {
+-  pname = "gaphor";
+-  version = "3.0.0";
+-  pyproject = true;
+-
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-I5n0XeZLQw4qje6gwh2aMu5Zo5tuXgESHhkR0xegaYM=";
+-  };
+-
+-  pythonRelaxDeps = [
+-    "defusedxml"
+-    "gaphas"
+-  ];
+-
+-  nativeBuildInputs = [
+-    copyDesktopItems
+-    gobject-introspection
+-    wrapGAppsHook4
+-  ];
+-
+-  buildInputs = [
+-    gtksourceview5
+-    pango
+-    libadwaita
+-  ];
+-
+-  build-system = [ poetry-core ];
+-
+-  dependencies = [
+-    babel
+-    better-exceptions
+-    defusedxml
+-    dulwich
+-    gaphas
+-    generic
+-    jedi
+-    pillow
+-    pycairo
+-    pydot
+-    pygobject3
+-    tinycss2
+-  ];
+-
+-  desktopItems = [
+-    (makeDesktopItem {
+-      name = pname;
+-      exec = "gaphor";
+-      icon = "gaphor";
+-      comment = meta.description;
+-      desktopName = "Gaphor";
+-    })
+-  ];
+-
+-  # Disable automatic wrapGAppsHook4 to prevent double wrapping
+-  dontWrapGApps = true;
+-
+-  postInstall = ''
+-    install -Dm644 $out/${python.sitePackages}/gaphor/ui/icons/hicolor/scalable/apps/org.gaphor.Gaphor.svg $out/share/pixmaps/gaphor.svg
+-  '';
+-
+-  preFixup = ''
+-    makeWrapperArgs+=(
+-      "''${gappsWrapperArgs[@]}" \
+-      --prefix XDG_DATA_DIRS : "${gtk4}/share/gsettings-schemas/${gtk4.name}/" \
+-      --set GDK_PIXBUF_MODULE_FILE "${librsvg.out}/lib/gdk-pixbuf-2.0/2.10.0/loaders.cache"
+-    )
+-  '';
+-
+-  passthru = {
+-    updateScript = nix-update-script { };
+-  };
+-
+-  meta = {
+-    description = "Simple modeling tool written in Python";
+-    homepage = "https://github.com/gaphor/gaphor";
+-    changelog = "https://github.com/gaphor/gaphor/releases/tag/${version}";
+-    license = lib.licenses.asl20;
+-    teams = [ lib.teams.gnome-circle ];
+-    platforms = lib.platforms.linux;
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 0a14cfeeff4d..3f041b849625 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3021,8 +3021,6 @@ with pkgs;
+ 
+   gandi-cli = python3Packages.callPackage ../tools/networking/gandi-cli { };
+ 
+-  gaphor = python3Packages.callPackage ../tools/misc/gaphor { };
+-
+   inherit (callPackages ../tools/filesystems/garage { })
+     garage
+     garage_0_8

@@ -1,34 +1,56 @@
-From: "misuzu" <bakalolka@gmail.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] libadwaita: increase tests timeout to 300 seconds
-Date: Fri, 20 Jun 2025 07:41:36 +0000
-Message-ID: <418358.patch.c51600518c16@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] giflib: patch CVE-2025-31344
+Date: Fri, 20 Jun 2025 07:41:37 +0000
+Message-ID: <418358.patch.4fb382bf7110@nixpkgs.nixlore.dev>
 In-Reply-To: <418358@nixpkgs.nixlore.dev>
 References: <418358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418358/commits/c51600518c1635803d0c38b307a8807019af3d6e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418358/commits/4fb382bf711039313312f7545a08379600d5156d
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `libadwaita:doc / Validate docs` test fails on VF2 because of 30 seconds timeout.
+Pulled from https://github.com/OpenMandrivaAssociation/giflib/blob/master/giflib-5.2.2-cve-2025-31344.patch
 
-(cherry picked from commit 84794e6b39982ce300d91419753414cbcefa78fd)
+(cherry picked from commit ca159cd3b80fd87e7a5d49c8f981b6b776ce8d57)
 ---
- pkgs/by-name/li/libadwaita/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/gi/giflib/CVE-2025-31344.patch | 15 +++++++++++++++
+ pkgs/by-name/gi/giflib/package.nix          |  1 +
+ 2 files changed, 16 insertions(+)
+ create mode 100644 pkgs/by-name/gi/giflib/CVE-2025-31344.patch
 
-diff --git a/pkgs/by-name/li/libadwaita/package.nix b/pkgs/by-name/li/libadwaita/package.nix
-index 3a224ecaa0e1..f1d24e5db256 100644
---- a/pkgs/by-name/li/libadwaita/package.nix
-+++ b/pkgs/by-name/li/libadwaita/package.nix
-@@ -105,7 +105,7 @@ stdenv.mkDerivation (finalAttrs: {
-       "HOME=$TMPDIR"
-     )
-     env "''${testEnvironment[@]}" ${lib.optionalString (!stdenv.hostPlatform.isDarwin) "xvfb-run"} \
--      meson test --print-errorlogs
-+      meson test --timeout-multiplier 10 --print-errorlogs
- 
-     runHook postCheck
-   '';
+diff --git a/pkgs/by-name/gi/giflib/CVE-2025-31344.patch b/pkgs/by-name/gi/giflib/CVE-2025-31344.patch
+new file mode 100644
+index 000000000000..04ef6c3ba755
+--- /dev/null
++++ b/pkgs/by-name/gi/giflib/CVE-2025-31344.patch
+@@ -0,0 +1,15 @@
++diff -up giflib-5.2.2/gif2rgb.c.omv~ giflib-5.2.2/gif2rgb.c
++--- giflib-5.2.2/gif2rgb.c.omv~	2025-04-07 21:44:54.956355983 +0200
+++++ giflib-5.2.2/gif2rgb.c	2025-04-07 21:45:29.630769589 +0200
++@@ -329,6 +329,11 @@ static void DumpScreen2RGB(char *FileNam
++ 			GifRow = ScreenBuffer[i];
++ 			GifQprintf("\b\b\b\b%-4d", ScreenHeight - i);
++ 			for (j = 0; j < ScreenWidth; j++) {
+++				/* Check if color is within color palete */
+++				if (GifRow[j] >= ColorMap->ColorCount) {
+++					GIF_EXIT(GifErrorString(
+++					    D_GIF_ERR_IMAGE_DEFECT));
+++				}
++ 				ColorMapEntry = &ColorMap->Colors[GifRow[j]];
++ 				Buffers[0][j] = ColorMapEntry->Red;
++ 				Buffers[1][j] = ColorMapEntry->Green;
+diff --git a/pkgs/by-name/gi/giflib/package.nix b/pkgs/by-name/gi/giflib/package.nix
+index 534ff1a7ca81..b1c4a62a2ee4 100644
+--- a/pkgs/by-name/gi/giflib/package.nix
++++ b/pkgs/by-name/gi/giflib/package.nix
+@@ -18,6 +18,7 @@ stdenv.mkDerivation rec {
+   patches =
+     [
+       ./CVE-2021-40633.patch
++      ./CVE-2025-31344.patch
+     ]
+     ++ lib.optionals stdenv.hostPlatform.isMinGW [
+       # Build dll libraries.

@@ -1,15 +1,29 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixos/installation-device:_don=E2=80=99t_includ?= =?utf-8?q?e_`stdenv`?=
-Date: Fri, 20 Jun 2025 09:24:03 +0000
-Message-ID: <418267.c2990451823@nixpkgs.nixlore.dev>
-In-Reply-To: <418267@nixpkgs.nixlore.dev>
-References: <418267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fastchess: init at 1.4.0-alpha
+Date: Fri, 20 Jun 2025 09:24:17 +0000
+Message-ID: <418338.rc2158464479@nixpkgs.nixlore.dev>
+In-Reply-To: <418338.patch.883f69c01aca@nixpkgs.nixlore.dev>
+References: <418338@nixpkgs.nixlore.dev> <418338.patch.883f69c01aca@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418267#issuecomment-2990451823
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418338#discussion_r2158464479
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, it does pull it.  And maybe other things.  I also saw really lots of -dev packages on the ISO yesterday.
+> diff --git a/pkgs/by-name/fa/fastchess/package.nix b/pkgs/by-name/fa/fastchess/package.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "Disservin";
+> +    repo = "fastchess";
+> +    tag = "v${finalAttrs.version}";
+> +    hash = "sha256-fzNpanfeXk7eKftzcs5MIaDBvzumaMQIhhQ8IDFjwPQ=";
+> +  };
+> +
+> +  buildInputs = [
+
+```suggestion
+  nativeBuildInputs = [
+```

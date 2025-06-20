@@ -1,15 +1,26 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signalbackup-tools: 20250606 -> 20250617
-Date: Fri, 20 Jun 2025 20:23:48 +0000
-Message-ID: <418062.merged.1750451028@nixpkgs.nixlore.dev>
-In-Reply-To: <418062@nixpkgs.nixlore.dev>
-References: <418062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.flask-security: fix python 3.13 compat
+Date: Fri, 20 Jun 2025 20:24:56 +0000
+Message-ID: <418456.rc2159620168@nixpkgs.nixlore.dev>
+In-Reply-To: <418456.rc2159508258@nixpkgs.nixlore.dev>
+References: <418456@nixpkgs.nixlore.dev> <418456.rc2159508258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418062
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418456#discussion_r2159620168
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f289096ee7014784c52e457e2ba839e880b6c0d8.
+> diff --git a/pkgs/development/python-modules/flask-sqlalchemy-lite/default.nix b/pkgs/development/python-modules/flask-sqlalchemy-lite/default.nix
+> @@ -21,6 +22,14 @@ buildPythonPackage rec {
+>      hash = "sha256-LpdPp5Gp74DSJqD1DJqwNeaMKdN5pEAUkxnKGYZcVis=";
+>    };
+>  
+> +  patches = [
+> +    # fix python3.13 compat
+> +    (fetchpatch2 {
+> +      url = "https://github.com/pallets-eco/flask-sqlalchemy-lite/commit/b4117beaa6caa0a5945d6e3451db8b80dc4cc8cf.patch?full_index=1";
+> +      hash = "sha256-S0LGRJCoo0rHNk8K/XPcYl0C0QTruZhN02lC2KlKG+I=";
+
+Good question. No idea. Maybe someone force-pushed the branch...

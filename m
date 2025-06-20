@@ -1,54 +1,39 @@
 From: "Zexin Yuan" <git@yzx9.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.plotly: unbreak on darwin
-Date: Fri, 20 Jun 2025 04:05:34 +0000
-Message-ID: <418321.patch.485395eaba3f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.plotly: 6.1.0 -> 6.1.2
+Date: Fri, 20 Jun 2025 04:05:35 +0000
+Message-ID: <418321.patch.51a0ea5fb7c3@nixpkgs.nixlore.dev>
 In-Reply-To: <418321@nixpkgs.nixlore.dev>
 References: <418321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418321/commits/485395eaba3fbcc3b465d2bd37cdbc23830d0755
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418321/commits/51a0ea5fb7c3c8eb81e08740870426049cfcf382
 X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/plotly/default.nix         | 23 ++++++++++++++++---
- 1 file changed, 20 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/plotly/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/plotly/default.nix b/pkgs/development/python-modules/plotly/default.nix
-index ec2118d4e149..5d60e2779c49 100644
+index 5d60e2779c49..a8726a155b68 100644
 --- a/pkgs/development/python-modules/plotly/default.nix
 +++ b/pkgs/development/python-modules/plotly/default.nix
-@@ -103,11 +103,28 @@ buildPythonPackage rec {
-     "test_acceptance_named"
-   ];
+@@ -38,14 +38,14 @@
  
-+  __darwinAllowLocalNetworking = true;
-+
-   disabledTestPaths = lib.optionals stdenv.hostPlatform.isDarwin [
--    # requires local networking
--    "plotly/tests/test_io/test_renderers.py"
-     # fails to launch kaleido subprocess
--    "plotly/tests/test_optional/test_kaleido"
-+    "tests/test_optional/test_kaleido"
-+    # numpy2 related error, RecursionError
-+    # See: https://github.com/plotly/plotly.py/issues/4852
-+    "tests/test_plotly_utils/validators/test_angle_validator.py"
-+    "tests/test_plotly_utils/validators/test_any_validator.py"
-+    "tests/test_plotly_utils/validators/test_color_validator.py"
-+    "tests/test_plotly_utils/validators/test_colorlist_validator.py"
-+    "tests/test_plotly_utils/validators/test_colorscale_validator.py"
-+    "tests/test_plotly_utils/validators/test_dataarray_validator.py"
-+    "tests/test_plotly_utils/validators/test_enumerated_validator.py"
-+    "tests/test_plotly_utils/validators/test_fig_deepcopy.py"
-+    "tests/test_plotly_utils/validators/test_flaglist_validator.py"
-+    "tests/test_plotly_utils/validators/test_infoarray_validator.py"
-+    "tests/test_plotly_utils/validators/test_integer_validator.py"
-+    "tests/test_plotly_utils/validators/test_number_validator.py"
-+    "tests/test_plotly_utils/validators/test_pandas_series_input.py"
-+    "tests/test_plotly_utils/validators/test_string_validator.py"
-+    "tests/test_plotly_utils/validators/test_xarray_input.py"
-   ];
+ buildPythonPackage rec {
+   pname = "plotly";
+-  version = "6.1.0";
++  version = "6.1.2";
+   pyproject = true;
  
-   pythonImportsCheck = [ "plotly" ];
+   src = fetchFromGitHub {
+     owner = "plotly";
+     repo = "plotly.py";
+     tag = "v${version}";
+-    hash = "sha256-B5wjZTnL/T+zRbPd3tVSekDbYnKBvIdIpXhc3sUvT3E=";
++    hash = "sha256-+vIq//pDLaaTmRGW+oytho3TfMmLCtuIoHeFenLVcek=";
+   };
+ 
+   postPatch = ''

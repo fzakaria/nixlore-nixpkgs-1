@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "asininemonkey" <asininemonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xk6: 0.20.1 -> 1.0.0
-Date: Fri, 20 Jun 2025 20:37:29 +0000
-Message-ID: <418251.merged.1750451849@nixpkgs.nixlore.dev>
-In-Reply-To: <418251@nixpkgs.nixlore.dev>
-References: <418251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terramate: 0.13.2 -> 0.13.3
+Date: Fri, 20 Jun 2025 20:37:35 +0000
+Message-ID: <418501.r2947233015@nixpkgs.nixlore.dev>
+In-Reply-To: <418501@nixpkgs.nixlore.dev>
+References: <418501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418251
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418501#pullrequestreview-2947233015
+X-GitHub-Login: asininemonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e7018fdc046a337e2d5c0b83fa6a24f61ffcf678.
+Approved.
+
+Reviewed-by: asininemonkey <asininemonkey@users.noreply.github.com>

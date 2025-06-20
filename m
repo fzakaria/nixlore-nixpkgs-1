@@ -1,72 +1,31 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] workflows/eval: don't fail without artifact from target branch
-Date: Fri, 20 Jun 2025 18:49:12 +0000
-Message-ID: <418495.patch.83ce9e7b44f1@nixpkgs.nixlore.dev>
-In-Reply-To: <418495@nixpkgs.nixlore.dev>
-References: <418495@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] workflows/{check,reviewers}: don't run on staging-like PRs
+Date: Fri, 20 Jun 2025 18:52:12 +0000
+Message-ID: <418496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418495/commits/83ce9e7b44f12426545c82c893300c71b72d712f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418496
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This can only happen if the target branch's eval run failed and we're
-trying to fix it. In this case, Eval should not fail, even though it
-might not be able to do a comparison and add the correct rebuild labels.
-But if we failed here, we wouldn't be able to merge the fix once we have
-required status checks.
----
- .github/workflows/eval.yml | 15 ++++++++++-----
- 1 file changed, 10 insertions(+), 5 deletions(-)
+It makes no sense to check cherry picks or request reviewers on PRs from staging-next to master, the same on backbranches or for haskell-updates into staging.
 
-diff --git a/.github/workflows/eval.yml b/.github/workflows/eval.yml
-index bbc50810f5d1..7a4f590887c9 100644
---- a/.github/workflows/eval.yml
-+++ b/.github/workflows/eval.yml
-@@ -29,6 +29,8 @@ jobs:
-       matrix:
-         system: ${{ fromJSON(inputs.systems) }}
-     name: ${{ matrix.system }}
-+    outputs:
-+      targetRunId: ${{ steps.targetRunId.outputs.targetRunId }}
-     steps:
-       - name: Enable swap
-         run: |
-@@ -88,8 +90,6 @@ jobs:
-               throw new Error(`Could not find a push.yml workflow run for ${targetSha}.`)
-             }
- 
--            core.setOutput('targetRunId', run_id)
--
-             // Waiting 120 * 5 sec = 10 min. max.
-             // Eval takes max 5-6 minutes, normally.
-             for (let i = 0; i < 120; i++) {
-@@ -98,10 +98,15 @@ jobs:
-                 run_id,
-                 name: `merged-${system}`
-               })
--              if (result.data.total_count > 0) return
-+              if (result.data.total_count > 0) {
-+                core.setOutput('targetRunId', run_id)
-+                return
-+              }
-               await new Promise(resolve => setTimeout(resolve, 5000))
-             }
--            throw new Error(`No merged-${system} artifact found.`)
-+            // No artifact found at this stage. This usually means that Eval failed on the target branch.
-+            // This should only happen when Eval is broken on the target branch and this PR fixes it.
-+            // Continue without targetRunId to skip the remaining steps, but pass the job.
- 
-       - uses: actions/download-artifact@v4
-         if: steps.targetRunId.outputs.targetRunId
-@@ -133,7 +138,7 @@ jobs:
-   compare:
-     runs-on: ubuntu-24.04-arm
-     needs: [eval]
--    if: inputs.targetSha
-+    if: needs.eval.outputs.targetRunId
-     permissions:
-       statuses: write
-     steps:
+Reported by @vcunat for https://github.com/NixOS/nixpkgs/pull/418358#pullrequestreview-2944905048, where `check-cherry-picks` went crazy on stable staging-next.
+
+## Things done
+
+- [x] Tested in my fork.
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/418496
+base-commit: 01c5408b73f5a6d07fb96022364aaa589785a3a3

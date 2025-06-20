@@ -1,15 +1,31 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tlsrpt-reporter: apply patch for fetcher issue when no db exists
-Date: Fri, 20 Jun 2025 13:19:18 +0000
-Message-ID: <418434.merged.1750425558@nixpkgs.nixlore.dev>
-In-Reply-To: <418434@nixpkgs.nixlore.dev>
-References: <418434@nixpkgs.nixlore.dev>
+Subject: Re: temurin-bin: cant load library from java.library.path
+Date: Fri, 20 Jun 2025 13:20:12 +0000
+Message-ID: <418203.c2991623375@nixpkgs.nixlore.dev>
+In-Reply-To: <418203@nixpkgs.nixlore.dev>
+References: <418203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418434
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/418203#issuecomment-2991623375
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b18bbc995f59638af70d38ce18f44d92d00d901e.
+`apriltag/build/install/apriltagDev/linuxx86-64/lib/libopencv_java4100d.so` does not exists. Is it an intented state?
+After making symlinks from `libopencv_java4100d.so` to `libopencv_java4100.so` and from `libopencv_java4100d.so.debug` to `libopencv_java4100d.so.debug`, I got a different message. So it actually tried to load `libopencv_java4100d.so`.
+
+```
+AprilTagDetectorTest > initializationError FAILED
+    org.opentest4j.AssertionFailedError
+        at app//edu.wpi.first.apriltag.AprilTagDetectorTest.beforeAll(AprilTagDetectorTest.java:41)
+
+        Caused by:
+        java.io.IOException: opencv_java4100d could not be loaded from path.
+                attempted to load for platform /linux/x86-64/
+        Last Load Error: 
+        /src/apriltag/build/install/apriltagDev/linuxx86-64/lib/libopencv_java4100.so: libstdc++.so.6: cannot open shared object file: No such file or directory
+        JVM Location: /nix/store/hga8nvd2vwzxk27wsivr0zy4hmwm1iqv-temurin-bin-17.0.14/bin/.java-wrapped
+            at edu.wpi.first.util.RuntimeLoader.loadLibrary(RuntimeLoader.java:47)
+            at edu.wpi.first.apriltag.AprilTagDetectorTest.beforeAll(AprilTagDetectorTest.java:39)
+```

@@ -1,48 +1,50 @@
-From: "m04f" <m04f@users.noreply.github.com>
+From: "Mostafa Khaled" <m.khaled.dev@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gtklock-powerbar-module: Fix systemctl command paths
-Date: Fri, 20 Jun 2025 15:58:35 +0000
-Message-ID: <418468@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gtklock-powerbar-module: Fix systemctl command paths
+Date: Fri, 20 Jun 2025 15:58:36 +0000
+Message-ID: <418468.patch.493b704080cf@nixpkgs.nixlore.dev>
+In-Reply-To: <418468@nixpkgs.nixlore.dev>
+References: <418468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418468/commits/493b704080cf302bce6567ed1ece90884dda0f10
 X-GitHub-Login: m04f
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Replace hardcoded "systemctl" commands with full store paths to ensure the module works correctly in NixOS environments.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+Replace hardcoded "systemctl" commands with full store paths to ensure
+the module works correctly in NixOS environments.
 ---
+ pkgs/by-name/gt/gtklock-powerbar-module/package.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/418468
-base-commit: 6990f4ce664f97b0ded551dbc9d4cccc7940d08d
+diff --git a/pkgs/by-name/gt/gtklock-powerbar-module/package.nix b/pkgs/by-name/gt/gtklock-powerbar-module/package.nix
+index 9be823146038..db251f1a0293 100644
+--- a/pkgs/by-name/gt/gtklock-powerbar-module/package.nix
++++ b/pkgs/by-name/gt/gtklock-powerbar-module/package.nix
+@@ -7,6 +7,7 @@
+   pkg-config,
+   gtk3,
+   gtklock,
++  systemd,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -28,6 +29,17 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   buildInputs = [ gtk3 ];
+ 
++  postPatch =
++    let
++      systemctl = lib.getExe' systemd "systemctl";
++    in
++    ''
++      substituteInPlace source.c \
++        --replace-fail '"systemctl reboot"' '"${systemctl} reboot"' \
++        --replace-fail '"systemctl -i poweroff"' '"${systemctl} -i poweroff"' \
++        --replace-fail '"systemctl suspend"' '"${systemctl} suspend"'
++    '';
++
+   passthru.tests.testModule = gtklock.testModule finalAttrs.finalPackage;
+ 
+   meta = {

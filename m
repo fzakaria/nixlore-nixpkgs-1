@@ -1,40 +1,15 @@
-From: =?utf-8?b?TWFyY28gIkNhcHlwYXJhIiBLw7ZwY2tl?= <hello@capypara.de>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] pythonPackages.tornado: 6.5.0 -> 6.5.1
-Date: Fri, 20 Jun 2025 07:41:53 +0000
-Message-ID: <418358.patch.eb1413f2d86c@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] [Backport staging-25.05] perl: apply patch for CVE-2025-40909 (#412296)
+Date: Fri, 20 Jun 2025 07:41:54 +0000
+Message-ID: <418358.patch.6c8735743e11@nixpkgs.nixlore.dev>
 In-Reply-To: <418358@nixpkgs.nixlore.dev>
 References: <418358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418358/commits/eb1413f2d86c07aeb95df7e9e33623971b3efc38
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418358/commits/6c8735743e11f0f3f18fd5320581a3b191e84121
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 85ad579bdf749e9e70e5093d544717f33dd4d0ba)
----
- pkgs/development/python-modules/tornado/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/tornado/default.nix b/pkgs/development/python-modules/tornado/default.nix
-index b4ee1b4b8947..0d0787591b4c 100644
---- a/pkgs/development/python-modules/tornado/default.nix
-+++ b/pkgs/development/python-modules/tornado/default.nix
-@@ -20,14 +20,14 @@
- 
- buildPythonPackage rec {
-   pname = "tornado";
--  version = "6.5.0";
-+  version = "6.5.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "tornadoweb";
-     repo = "tornado";
-     tag = "v${version}";
--    hash = "sha256-VHH0pjticsiCKr2J/YvaJca+Cwk7SYDNpcrO/cVTST0=";
-+    hash = "sha256-CtmIjPKxKC0T8PGQW1wIAJm/+XxMzZXVZyZxV56sZME=";
-   };
- 
-   build-system = [ setuptools ];
+[nixlore: commit 6c8735743e11f0f3f18fd5320581a3b191e84121 is a merge and has no patch of its own.]

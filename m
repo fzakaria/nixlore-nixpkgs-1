@@ -1,24 +1,22 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] vectorcode.chromadb: enable check phase
-Date: Fri, 20 Jun 2025 02:39:22 +0000
-Message-ID: <417811.c2989637766@nixpkgs.nixlore.dev>
-In-Reply-To: <417811@nixpkgs.nixlore.dev>
-References: <417811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cosmic: add orca (screen reader) support
+Date: Fri, 20 Jun 2025 03:51:01 +0000
+Message-ID: <417847.rc2157987626@nixpkgs.nixlore.dev>
+In-Reply-To: <417847.rc2157265167@nixpkgs.nixlore.dev>
+References: <417847@nixpkgs.nixlore.dev> <417847.rc2157265167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417811#issuecomment-2989637766
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417847#discussion_r2157987626
+X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same failure with `--numprocesses=1`:
-```sh
-       > =========================== short test summary info ============================
-       > FAILED chromadb/test/test_chroma.py::GetAPITest::test_local - ValueError: An instance of Chroma already exists for ephemeral with different settings
-       > !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
-       > !!!!!!!!!!!! xdist.dsession.Interrupted: stopping after 1 failures !!!!!!!!!!!!!
-       > = 1 failed, 231 passed, 12 skipped, 1 xfailed, 154463 warnings in 107.50s (0:01:47) =
-```
+> diff --git a/nixos/modules/services/desktop-managers/cosmic.nix b/nixos/modules/services/desktop-managers/cosmic.nix
+> @@ -13,6 +13,7 @@
+>  
+>  let
+>    cfg = config.services.desktopManager.cosmic;
+> +  notExcluded = pkg: (utils.disablePackageByName pkg config.environment.cosmic.excludePackages);
 
-The problem is that a fast enough machine winds up building python 3.12 and python 3.13 versions simultaneously.
+Addressed in the most recent force push.

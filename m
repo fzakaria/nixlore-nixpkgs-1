@@ -1,36 +1,25 @@
-From: "eleloi" <eleloi@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ccusage: init at 15.2.0
-Date: Fri, 20 Jun 2025 17:00:39 +0000
-Message-ID: <418299.c2992269132@nixpkgs.nixlore.dev>
-In-Reply-To: <418299@nixpkgs.nixlore.dev>
-References: <418299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] blackmagic-desktop-video: 14.4.1 -> 15.0, add updateScript
+Date: Fri, 20 Jun 2025 17:01:30 +0000
+Message-ID: <418135.rc2159384901@nixpkgs.nixlore.dev>
+In-Reply-To: <418135.rc2159317974@nixpkgs.nixlore.dev>
+References: <418135@nixpkgs.nixlore.dev> <418135.rc2159317974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418299#issuecomment-2992269132
-X-GitHub-Login: eleloi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418135#discussion_r2159384901
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hi welcome to nixpkgs, and congrats on your first package contribution!
-> 
-> Thanks for adhering to the contribution guidelines with respect to formatting and so forth.
-> 
-> However there are a few issues before this package can be added:
-> 
->     1. The package does not build `nix-build -A claude-code-usage-monitor`
-> 
-> 
-> [rvjgdvxmdd0m8aqnxpy0azp0p7jf97pm-ccusage-deps-v13.0.1.drv.log](https://github.com/user-attachments/files/20832783/rvjgdvxmdd0m8aqnxpy0azp0p7jf97pm-ccusage-deps-v13.0.1.drv.log)
-> 
->     2. [`ccusage`](https://www.npmjs.com/package/ccusage) should be submitted as a separate package and then consumed by this package. You can add that package as a commit in this PR, but it must be a standalone commit.
-> 
->     3. As @acid-bong states, the PR title should have the same name as the most signififcant commit in the PR
-> 
->     4. Please do not leave comments in from the AI tools like on line 12 of your patch, those are extra noise and not necessary.
-> 
-> 
-> Let me know if you have any questions.
+> diff --git a/pkgs/os-specific/linux/decklink/default.nix b/pkgs/os-specific/linux/decklink/default.nix
+> @@ -32,22 +32,24 @@ stdenv.mkDerivation (finalAttrs: {
+>        arch = stdenv.hostPlatform.uname.processor;
+>      in
+>      ''
+> -      tar xf Blackmagic_Desktop_Video_Linux_${lib.head (lib.splitString "a" finalAttrs.version)}/other/${arch}/desktopvideo-${finalAttrs.version}-${arch}.tar.gz
+> -      moduleRoot=$NIX_BUILD_TOP/desktopvideo-${finalAttrs.version}-${stdenv.hostPlatform.uname.processor}/usr/src
+> +      tar xf Blackmagic_Desktop_Video_Linux_${finalAttrs.version}/other/${arch}/desktopvideo-${finalAttrs.version}*-${arch}.tar.gz
+> +      bmVersion=$(ls -d $NIX_BUILD_TOP/desktopvideo-${finalAttrs.version}*-${arch}/usr/src | sed -e 's/.*desktopvideo-\([[:digit:]\.a-z]\+\).*/\1/')
 
-I think everything’s done now — thanks a lot for your work and your help. 
-Let me know if there’s anything else to fix or improve.
+Understood. Good luck then :saluting_face:

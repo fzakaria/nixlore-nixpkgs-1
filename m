@@ -1,40 +1,25 @@
-From: "Jost Alemann" <alemann@posteo.com>
+From: "rc-zb" <rc-zb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] readest: 0.9.58 -> 0.9.59
-Date: Fri, 20 Jun 2025 10:36:24 +0000
-Message-ID: <418394.patch.37ea6cdb07f2@nixpkgs.nixlore.dev>
-In-Reply-To: <418394@nixpkgs.nixlore.dev>
-References: <418394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] rime-wanxiang: add data updater
+Date: Fri, 20 Jun 2025 10:37:20 +0000
+Message-ID: <418310.rc2158639720@nixpkgs.nixlore.dev>
+In-Reply-To: <418310.rc2158006271@nixpkgs.nixlore.dev>
+References: <418310@nixpkgs.nixlore.dev> <418310.rc2158006271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418394/commits/37ea6cdb07f2602340f63892b34849c8663fc8b1
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418310#discussion_r2158639720
+X-GitHub-Login: rc-zb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/readest/readest/releases/tag/v0.9.59
-Diff: https://github.com/readest/readest/compare/v0.9.58...v0.9.59
----
- pkgs/by-name/re/readest/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -16832,4 +16832,6 @@ with pkgs;
+>    davis = callPackage ../by-name/da/davis/package.nix {
+>      php = php83; # https://github.com/tchapi/davis/issues/195
+>    };
+> +
+> +  rime-wanxiang-pro = callPackage ../by-name/ri/rime-wanxiang/package-pro.nix { };
 
-diff --git a/pkgs/by-name/re/readest/package.nix b/pkgs/by-name/re/readest/package.nix
-index 6fb23209872a..6c5a7f7fe674 100644
---- a/pkgs/by-name/re/readest/package.nix
-+++ b/pkgs/by-name/re/readest/package.nix
-@@ -20,13 +20,13 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "readest";
--  version = "0.9.58";
-+  version = "0.9.59";
- 
-   src = fetchFromGitHub {
-     owner = "readest";
-     repo = "readest";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-OXKYPcAugMW55TTID2iHeBPIdRiRzLJQ5pG4/kTIn/4=";
-+    hash = "sha256-dGtu1BaKfsMOFp4b6S7nNdUrZLZ47c2TQQJ9V6rcjnE=";
-     fetchSubmodules = true;
-   };
- 
+> handling the nuance between those two could make the code less readable
+
+I see. Alternatively, you can stick to two files but base one of them on the other with `overrideAttrs`.

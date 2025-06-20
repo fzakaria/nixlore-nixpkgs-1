@@ -1,30 +1,20 @@
-From: "Aliaksandr" <grubian2@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitignore: add .cursor to gitignore
-Date: Fri, 20 Jun 2025 08:53:01 +0000
-Message-ID: <418373.patch.e706ec863d50@nixpkgs.nixlore.dev>
-In-Reply-To: <418373@nixpkgs.nixlore.dev>
-References: <418373@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] nextcloud*.packages.apps.nextpod: init at 0.7.7
+Date: Fri, 20 Jun 2025 08:56:07 +0000
+Message-ID: <418374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418373/commits/e706ec863d503ea27cf2bf670a2368a24ce9d60e
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418374
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .gitignore | 3 +++
- 1 file changed, 3 insertions(+)
+Bot-based backport to `release-25.05`, triggered by a label in #393102.
 
-diff --git a/.gitignore b/.gitignore
-index 4327aeb119e5..049dbe70097f 100644
---- a/.gitignore
-+++ b/.gitignore
-@@ -40,3 +40,6 @@ update-git-commits.txt
- 
- # Usually used for manual backports
- .worktree/
-+
-+# Cursor IDE
-+.cursor/
-\ No newline at end of file
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/418374
+base-commit: b2485d56967598da068b5a6946dadda8bfcbcd37

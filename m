@@ -1,43 +1,22 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zerocool_font: init at 1.0
-Date: Fri, 20 Jun 2025 10:58:10 +0000
-Message-ID: <416336.rc2158685395@nixpkgs.nixlore.dev>
-In-Reply-To: <416336@nixpkgs.nixlore.dev>
-References: <416336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] net-tools: rename from nettools
+Date: Fri, 20 Jun 2025 11:23:40 +0000
+Message-ID: <416056.rc2158730874@nixpkgs.nixlore.dev>
+In-Reply-To: <416056.rc2146684145@nixpkgs.nixlore.dev>
+References: <416056@nixpkgs.nixlore.dev> <416056.rc2146684145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416336#discussion_r2158685395
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416056#discussion_r2158730874
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ze/zerocool_ttf/package.nix b/pkgs/by-name/ze/zerocool_ttf/package.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +    name = "zero_cool.zip";
-> +  };
-> +
-> +  nativeBuildInputs = [ unzip ];
-> +
-> +  unpackPhase = ''
-> +    unzip "$src"
-> +  '';
+> diff --git a/pkgs/development/libraries/gnutls/default.nix b/pkgs/development/libraries/gnutls/default.nix
+> @@ -163,7 +163,7 @@ stdenv.mkDerivation rec {
+>      ]
+>      ++ lib.optionals doCheck [
+>        which
+> -      nettools
 
-How about using `fetchzip`?
-
-```suggestion
-  fetchzip,
-}:
-
-stdenvNoCC.mkDerivation {
-  pname = "zerocool_ttf";
-  version = "1.0";
-
-  src = fetchzip {
-    url = "https://web.archive.org/web/20250619041906/https://dl.dafont.com/dl/?f=zero_cool";
-    hash = "sha256-w9RNgO+kxhoO3HxK+ESrSA6FGljDwJfxo8TIUZzlzpA=";
-    extension = "zip";
-    stripRoot = false;
-  };
-```
+Done. Can we consider this point as "solved"?

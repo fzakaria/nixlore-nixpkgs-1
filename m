@@ -1,39 +1,35 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] workflows/labels: various fixes
-Date: Fri, 20 Jun 2025 19:10:32 +0000
-Message-ID: <418504@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] ci/eval/compare: fix rebuild-stdenv labels
+Date: Fri, 20 Jun 2025 19:10:33 +0000
+Message-ID: <418504.patch.19ce5d94bc2b@nixpkgs.nixlore.dev>
+In-Reply-To: <418504@nixpkgs.nixlore.dev>
+References: <418504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418504
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418504/commits/19ce5d94bc2b2b4f7230595a425c612ad98c992f
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A collection of fixes for the labels workflow. I took the first 3 commits out of #417916, because that PR is likely open for a bit longer with the bigger refactor and the change about first-time contributor labels.
-
-- Fixed the `rebuild-xxx-stdenv` labels, which were not set since December, aka since the OfBorg migration.
-- Fixed a theoretical race condition after we introduced the bottleneck throttling.
-- Lowered the API call reservoir to 500. I did not go to 250 as mentioned in https://github.com/NixOS/nixpkgs/pull/417512#issuecomment-2981033239, because after looking at the data since yesterday, I think we peaked at around 200 API requests for labeling over an hour. Given that the job would become heavily throttled once it hits empties the tank, I'd rather have a bit more room. We can still test with confidence, because not every hour hits the total peak of 3.5k - some are only at 1.5k at the end. So we can estimate from the ~2nd to last Labels run how "busy" this run was, and then manually trigger a *big* run, which should hit the 500 to test. Without any risk to hit the 5k limit.
-
-Two more commits on top:
-- Run the full PR workflow in `pull_request` when labels.yml is changed as well. This was an oversight when we moved labels into the PR workflow. This will prevent basic syntax errors like we had one recently making it through to master.
-- Fix labeling on older PRs, before the Eval->PR change. An example can be seen in #416459, where we had 4 approvals in a row... but the approvals label not being picked up until the force push 2 days later. The labels workflow needs to look for both `pr.yml` and `eval.yml`.
-
-The last fix also means we'll need to run the labeling backwards for a few days - which would be a great test for the throttling. So once we merge that, I would try this carefully.
-
-## Things done
-
-- [x] Tested in my fork (except for the last commit, because I don't have old eval runs...)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+Those have not been working since before the migration from OfBorg.
+Those `rebuildsByKernel` are an attrset of lists coming from
+`groupByKernel` (also see lengthy comment at the top of the file) - thus
+we need `lib.elem` instead.
 ---
+ ci/eval/compare/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/418504
-base-commit: 26c8e991fd24e8a3347f2b96d275228534a35f1b
+diff --git a/ci/eval/compare/default.nix b/ci/eval/compare/default.nix
+index 8b609cc8f2c4..302a2df90611 100644
+--- a/ci/eval/compare/default.nix
++++ b/ci/eval/compare/default.nix
+@@ -100,7 +100,7 @@ let
+           (getLabels rebuildCountByKernel)
+           # Adds "10.rebuild-*-stdenv" label if the "stdenv" attribute was changed
+           ++ lib.mapAttrsToList (kernel: _: "10.rebuild-${kernel}-stdenv") (
+-            lib.filterAttrs (_: kernelRebuilds: kernelRebuilds ? "stdenv") rebuildsByKernel
++            lib.filterAttrs (_: lib.elem "stdenv") rebuildsByKernel
+           )
+           # Adds the "11.by: package-maintainer" label if all of the packages directly
+           # changed are maintained by the PR's author. (https://github.com/NixOS/ofborg/blob/df400f44502d4a4a80fa283d33f2e55a4e43ee90/ofborg/src/tagger.rs#L83-L88)

@@ -1,25 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vllm: use python 3.12 temporarily
-Date: Sat, 21 Jun 2025 12:54:25 +0000
-Message-ID: <418533.rc2160030700@nixpkgs.nixlore.dev>
-In-Reply-To: <418533.patch.dc86320b389b@nixpkgs.nixlore.dev>
-References: <418533@nixpkgs.nixlore.dev> <418533.patch.dc86320b389b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] workflows/{check,reviewers}: don't run on staging-like PRs
+Date: Sat, 21 Jun 2025 12:56:26 +0000
+Message-ID: <418496.c2993567044@nixpkgs.nixlore.dev>
+In-Reply-To: <418496@nixpkgs.nixlore.dev>
+References: <418496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418533#discussion_r2160030700
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418496#issuecomment-2993567044
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -9724,7 +9724,9 @@ with pkgs;
->      hdf5 = hdf5.override { usev110Api = true; };
->    };
->  
-> -  vllm = with python3Packages; toPythonApplication vllm;
-> +  # Temporarily use pytyhon 3.12
+> It makes no sense to check cherry picks or request reviewers on PRs from staging-next to master, the same on backbranches or for haskell-updates into staging.
 
-```suggestion
-  # Temporarily use python 3.12
-```
+FWIW it makes perfect sense for PRs that target e.g. `staging-25.05` or `staging-next-25.05`. Maybe a better condition would be to skip when the head branch is `staging-next*`.

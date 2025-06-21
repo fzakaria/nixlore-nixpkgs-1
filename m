@@ -1,34 +1,31 @@
 From: "Tim T." <ttschnz@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] maintainers: add ttschnz
-Date: Sat, 21 Jun 2025 10:25:20 +0000
-Message-ID: <418694.patch.2653338310d7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] vscode-extensions.smcpeak.default-keys-windows: add ttschnz to maintainers
+Date: Sat, 21 Jun 2025 10:25:21 +0000
+Message-ID: <418694.patch.326618e71067@nixpkgs.nixlore.dev>
 In-Reply-To: <418694@nixpkgs.nixlore.dev>
 References: <418694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418694/commits/2653338310d74677000cfd7ff37d16a8c6a9aff5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418694/commits/326618e71067c3e7e4a5061a622433ae07fbbf31
 X-GitHub-Login: ttschnz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/applications/editors/vscode/extensions/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 55fda4abe90f..6d3d6e447a03 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -25754,6 +25754,11 @@
-     githubId = 27609929;
-     name = "Reinis Taukulis";
-   };
-+  ttschnz = {
-+    github = "ttschnz";
-+    githubId = 77488956;
-+    name = "Timothy Tschnitzel";
-+  };
-   ttuegel = {
-     email = "ttuegel@mailbox.org";
-     github = "ttuegel";
+diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+index 963b48977134..f24e02ca845b 100644
+--- a/pkgs/applications/editors/vscode/extensions/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/default.nix
+@@ -4485,7 +4485,7 @@ let
+           downloadPage = "https://marketplace.visualstudio.com/items?itemName=smcpeak.default-keys-windows";
+           homepage = "https://github.com/smcpeak/vscode-default-keys-windows";
+           license = lib.licenses.mit;
+-          maintainers = [ ];
++          maintainers = [ lib.maintainers.ttschnz ];
+         };
+       };
+ 

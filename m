@@ -1,15 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "griffi-gh" <griffi-gh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] migrate-to-uv: 0.7.2 -> 0.7.3
-Date: Sat, 21 Jun 2025 21:21:43 +0000
-Message-ID: <418635.merged.1750540903@nixpkgs.nixlore.dev>
-In-Reply-To: <418635@nixpkgs.nixlore.dev>
-References: <418635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stremio-service: init at 0.1.13
+Date: Sat, 21 Jun 2025 21:24:41 +0000
+Message-ID: <418703.c2993777801@nixpkgs.nixlore.dev>
+In-Reply-To: <418703@nixpkgs.nixlore.dev>
+References: <418703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418635
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418703#issuecomment-2993777801
+X-GitHub-Login: griffi-gh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 07ce605b04b6a828655fcb4d4a42204dfdbe8fc7.
+@aicynide

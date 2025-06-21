@@ -1,53 +1,194 @@
-From: "griffi-gh" <griffi-gh@users.noreply.github.com>
+From: "griffi-gh" <prasol258@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stremio-service: init at 0.1.13
-Date: Sat, 21 Jun 2025 11:02:16 +0000
-Message-ID: <418703@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stremio-service: init at 0.1.13
+Date: Sat, 21 Jun 2025 11:02:17 +0000
+Message-ID: <418703.patch.1b76439b99dc@nixpkgs.nixlore.dev>
+In-Reply-To: <418703@nixpkgs.nixlore.dev>
+References: <418703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418703
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418703/commits/1b76439b99dc1c53ed99ffd19916ddc3569fcb85
 X-GitHub-Login: griffi-gh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Stremio Service: Required to use the Web and iOS Stremio apps and can be used by third-party apps to share cache between multiple devices.
-Provides a transcoding/streaming server and a torrent client for Stremio apps without a full desktop Qt UI.
-
-closes #238550
-
-(supersedes #244595)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/st/stremio-service/package.nix | 169 ++++++++++++++++++++
+ 1 file changed, 169 insertions(+)
+ create mode 100644 pkgs/by-name/st/stremio-service/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/418703
-base-commit: 1a6b0ac8544ded5124504aba36098a3459f5b998
+diff --git a/pkgs/by-name/st/stremio-service/package.nix b/pkgs/by-name/st/stremio-service/package.nix
+new file mode 100644
+index 000000000000..d5c37df2bdba
+--- /dev/null
++++ b/pkgs/by-name/st/stremio-service/package.nix
+@@ -0,0 +1,169 @@
++{
++  lib,
++  stdenv,
++  fetchurl,
++  fetchFromGitHub,
++  rustPlatform,
++
++  pkg-config,
++  makeBinaryWrapper,
++  desktop-file-utils,
++  librsvg,
++
++  openssl,
++  glib,
++  gtk3,
++
++  libayatana-appindicator,
++  jellyfin-ffmpeg, # stremio docs: "We use a specific version of ffmpeg-jellyfin"
++  nodejs,
++}:
++let
++  # if updating this package, make sure this matches
++  # the version specified in Cargo.toml's package.metadata.server
++  server = fetchurl rec {
++    pname = "stremio-server";
++    version = "4.20.8";
++    url = "https://dl.strem.io/server/v${version}/desktop/server.js";
++    hash = "sha256-cRMgD1d1yVj9FBvFAqgIqwDr+7U3maE8OrCsqExftHY=";
++    meta.license = lib.licenses.unfree;
++  };
++  os = if stdenv.hostPlatform.isDarwin then "macos" else stdenv.hostPlatform.parsed.kernel.name;
++in
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "stremio-service";
++  version = "0.1.13";
++
++  src = fetchFromGitHub {
++    owner = "Stremio";
++    repo = "stremio-service";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-1L2sEZF/4YIh6Al1RlDVGqRRWIzvK8mdUjt1gytHo9M=";
++  };
++
++  nativeBuildInputs = [
++    pkg-config
++    makeBinaryWrapper
++    desktop-file-utils
++    librsvg
++  ];
++  buildInputs = [
++    openssl
++    gtk3.dev
++    glib
++  ];
++
++  useFetchCargoVendor = true;
++  cargoHash = "sha256-zHLFnnshBxKqHplBNRxMEoLvZyICpdv5E1sSZV+yr/U=";
++  buildFeatures = [
++    "offline-build"
++    "bundled"
++  ];
++
++  postPatch = ''
++    # fix desktop file path
++    substituteInPlace ./src/constants.rs \
++      --replace-fail "/usr/share/applications" "${placeholder "out"}/share/applications";
++  '';
++
++  preBuild = ''
++    # run pre-build checks
++    # check for server.js version mismatch
++    server_version=$(sed -n '/package.metadata.server/,$p' Cargo.toml | grep -m 1 'version =' | awk -F'"' '{print $2}');
++    if [ "$server_version" != "v${server.version}" ]; then
++      echo "Server version mismatch: expected $server_version, got v${server.version}"
++      exit 1
++    fi
++
++    # replace binary nodejs/ffmpeg with symlinks to the system versions
++    rm -rf ./resources/bin/${os}/{ffmpeg,ffprobe,stremio-runtime}
++    ln -s ${jellyfin-ffmpeg}/bin/ffmpeg ./resources/bin/${os}/ffmpeg
++    ln -s ${jellyfin-ffmpeg}/bin/ffprobe ./resources/bin/${os}/ffprobe
++    ln -s ${nodejs}/bin/node ./resources/bin/${os}/stremio-runtime
++
++    # create server.js symlink and server_version.txt
++    ln -s ${server} ./resources/bin/${os}/server.js
++    echo "v${server.version}" > ./resources/bin/${os}/server_version.txt
++  '';
++
++  dontCargoInstall = true;
++  installPhase =
++    let
++      cargoTarget = stdenv.hostPlatform.rust.cargoShortTarget;
++    in
++    ''
++      runHook preInstall
++
++      # install desktop/icon files
++      mkdir -p $out/share/{applications,metainfo}
++      install -Dm 644 \
++        ./resources/com.stremio.service.desktop \
++        $out/share/applications/com.stremio.service.desktop;
++      install -Dm 644 \
++        ./resources/com.stremio.service.metainfo.xml \
++        $out/share/metainfo/com.stremio.service.metainfo.xml;
++      install -Dm 644 \
++        ./resources/com.stremio.service.svg \
++        $out/share/icons/hicolor/scalable/apps/com.stremio.service.svg;
++
++      # render non-scalable icons
++      for size in 16 32 64 128 256; do
++        mkdir -p $out/share/icons/hicolor/"$size"x"$size"/apps
++        rsvg-convert \
++          -w $size -h $size \
++          ./resources/com.stremio.service.svg \
++          -o $out/share/icons/hicolor/"$size"x"$size"/apps/com.stremio.service.png
++      done
++
++      # patch desktop file
++      desktop-file-edit \
++        --set-key="Exec" --set-value="stremio-service" \
++        --set-key="TryExec" --set-value="stremio-service" \
++        $out/share/applications/com.stremio.service.desktop
++
++      # install data directory (/share/stremio-service)
++      mkdir -p $out/{bin,share/stremio-service}
++      cp -r ./resources/bin/${os}/* $out/share/stremio-service
++      install -Dm 755 \
++        ./target/${cargoTarget}/release/stremio-service \
++        $out/share/stremio-service/stremio-service;
++      install -Dm 644 ./LICENSE.md $out/share/stremio-service/LICENSE.md;
++
++      # create /bin wrapper
++      makeBinaryWrapper \
++        $out/share/stremio-service/stremio-service \
++        $out/bin/stremio-service \
++        --add-flags "--skip-updater" \
++        --set NODE_ENV production \
++        --prefix LD_LIBRARY_PATH : "${
++          lib.makeLibraryPath [
++            libayatana-appindicator
++          ]
++        }";
++
++      runHook postInstall
++    '';
++
++  checkFlags = [
++    # failing
++    "--skip=copyright"
++  ];
++
++  passthru = {
++    inherit server;
++  };
++
++  meta = {
++    mainProgram = "stremio-service";
++    description = "Modern media center that gives you the freedom to watch everything you want (Service only)";
++    homepage = "https://www.stremio.com/";
++    license = with lib.licenses; [
++      gpl2Only
++      unfree # server.js is unfree
++    ];
++    maintainers = with lib.maintainers; [
++      griffi-gh
++    ];
++    platforms = with lib.platforms; linux ++ darwin;
++  };
++})

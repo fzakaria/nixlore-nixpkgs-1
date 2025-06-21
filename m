@@ -1,27 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Yarny0" <Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] xtensor: 0.25.0 -> 0.26.0
-Date: Sat, 21 Jun 2025 09:53:32 +0000
-Message-ID: <414307.rc2159993875@nixpkgs.nixlore.dev>
-In-Reply-To: <414307.patch.01ef7f25bd9d@nixpkgs.nixlore.dev>
-References: <414307@nixpkgs.nixlore.dev> <414307.patch.01ef7f25bd9d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zoom-us: 6.4.10.2027 -> 6.4.13.2309
+Date: Sat, 21 Jun 2025 11:10:20 +0000
+Message-ID: <414415.c2993525297@nixpkgs.nixlore.dev>
+In-Reply-To: <414415@nixpkgs.nixlore.dev>
+References: <414415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414307#discussion_r2159993875
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414415#issuecomment-2993525297
+X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/xt/xtensor/package.nix b/pkgs/by-name/xt/xtensor/package.nix
-> @@ -13,21 +13,17 @@
-> [...]
->  
-> -  # See https://github.com/xtensor-stack/xtensor/pull/2821
-> -  patches = lib.optionals stdenv.cc.isClang [ ./0001-Fix-clang-build-errors-on-darwin.patch ];
-> +  nativeBuildInputs = [ cmake ];
->  
-> -  nativeBuildInputs = [
-> -    cmake
-> -  ];
+> @Yarny0, you want to join as well?
 
-Not a blocker, but such changes are more noise than anything else.
+I feel a bit uneasy since I'm still using plama5/X11 and most discussions seem to surround Wayland-related stuff.   However, since I authored the FHSEnv build, this is just consequential.  So count me in, @philiptaron !  Will you create a PR for that?  We should probably also consider the NixOS module and the vm test; I can assume co-maintainership there as well.

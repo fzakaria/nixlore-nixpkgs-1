@@ -1,24 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fend: clean-up
-Date: Sat, 21 Jun 2025 04:43:50 +0000
-Message-ID: <410116.c2993323322@nixpkgs.nixlore.dev>
-In-Reply-To: <410116@nixpkgs.nixlore.dev>
-References: <410116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gimp3: 3.0.2 -> 3.0.4
+Date: Sat, 21 Jun 2025 14:11:32 +0000
+Message-ID: <410243.c2993602669@nixpkgs.nixlore.dev>
+In-Reply-To: <410243@nixpkgs.nixlore.dev>
+References: <410243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410116#issuecomment-2993323322
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410243#issuecomment-2993602669
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
+Appears to fix CVE-2025-6035.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.05
-git worktree add -d .worktree/backport-410116-to-release-25.05 origin/release-25.05
-cd .worktree/backport-410116-to-release-25.05
-git switch --create backport-410116-to-release-25.05
-git cherry-pick -x a0d86ee26f57d6555a3990800c82fba3e13b5b60
-```
+https://gitlab.gnome.org/GNOME/gimp/-/issues/13518

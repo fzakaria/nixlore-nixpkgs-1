@@ -1,13 +1,13 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] structurizr-cli: init at 2025.05.28
-Date: Sat, 21 Jun 2025 18:27:48 +0000
-Message-ID: <417630.rc2160110998@nixpkgs.nixlore.dev>
+Date: Sat, 21 Jun 2025 18:58:02 +0000
+Message-ID: <417630.rc2160118583@nixpkgs.nixlore.dev>
 In-Reply-To: <417630.rc2159583227@nixpkgs.nixlore.dev>
 References: <417630@nixpkgs.nixlore.dev> <417630.rc2159583227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417630#discussion_r2160110998
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417630#discussion_r2160118583
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    (fetchpatch {
 > +      url = "https://github.com/structurizr/cli/compare/v2025.05.28...1a11940d089a8d70d6e298660c6f5db638cc8d00.patch";
 
-How about fetching each patch ?
+If it makes it easier I could squash said PR into one but it would probably not aid review clarity for upstream.

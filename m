@@ -1,13 +1,13 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "zincentimeter" <zincentimeter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] perl: apply patch for CVE-2025-40909
-Date: Sat, 21 Jun 2025 12:23:23 +0000
-Message-ID: <412233.rc2160022825@nixpkgs.nixlore.dev>
+Date: Sat, 21 Jun 2025 15:53:16 +0000
+Message-ID: <412233.rc2160070719@nixpkgs.nixlore.dev>
 In-Reply-To: <412233.rc2159996387@nixpkgs.nixlore.dev>
 References: <412233@nixpkgs.nixlore.dev> <412233.rc2159996387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412233#discussion_r2160022825
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412233#discussion_r2160070719
+X-GitHub-Login: zincentimeter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > + d_fdim='undef'
 > ++d_fdopendir=undef
 
-i.e. such discussion should happen upstream, so that *all* distros can benefit.
+It is fixed here: https://github.com/Perl/perl5/commit/d19a96bcde20e2c6d237c843120d4a2dda0bda6e

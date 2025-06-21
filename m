@@ -1,273 +1,49 @@
-From: "aleksana" <me@aleksana.moe>
+From: "chopper2000uk" <chopper2000uk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vaults: 0.9.0 -> 0.10.0
-Date: Sat, 21 Jun 2025 15:04:29 +0000
-Message-ID: <418775.patch.e847a969ce43@nixpkgs.nixlore.dev>
-In-Reply-To: <418775@nixpkgs.nixlore.dev>
-References: <418775@nixpkgs.nixlore.dev>
+Subject: Module Request: nixos/opensnitch: add FwOptions.ConfigPath option
+Date: Sat, 21 Jun 2025 15:05:04 +0000
+Message-ID: <418776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418775/commits/e847a969ce43aa609e6fdc1b33287e68e8bf78cb
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/418776
+X-GitHub-Login: chopper2000uk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../va/vaults/not-found-flatpak-info.patch    |  11 --
- pkgs/by-name/va/vaults/package.nix            |  43 +++---
- .../va/vaults/remove_flatpak_dependency.patch | 139 ++++++++++++++++++
- 3 files changed, 158 insertions(+), 35 deletions(-)
- delete mode 100644 pkgs/by-name/va/vaults/not-found-flatpak-info.patch
- create mode 100644 pkgs/by-name/va/vaults/remove_flatpak_dependency.patch
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/va/vaults/not-found-flatpak-info.patch b/pkgs/by-name/va/vaults/not-found-flatpak-info.patch
-deleted file mode 100644
-index d1a9e0dd0079..000000000000
---- a/pkgs/by-name/va/vaults/not-found-flatpak-info.patch
-+++ /dev/null
-@@ -1,11 +0,0 @@
----- a/src/global_config_manager.rs
--+++ b/src/global_config_manager.rs
--@@ -100,7 +100,7 @@
--         let object: Self = glib::Object::new();
-- 
--         *object.imp().flatpak_info.borrow_mut() =
---            Ini::load_from_file("/.flatpak-info").expect("Could not load .flatpak-info");
--+            Ini::load_from_file("/.flatpak-info").unwrap_or_else(|_| Ini::new());
-- 
--         match user_config_dir().as_os_str().to_str() {
--             Some(user_config_directory) => {
-diff --git a/pkgs/by-name/va/vaults/package.nix b/pkgs/by-name/va/vaults/package.nix
-index ea854d043f7f..8a55f45bf772 100644
---- a/pkgs/by-name/va/vaults/package.nix
-+++ b/pkgs/by-name/va/vaults/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
-+  replaceVars,
-   appstream-glib,
-   desktop-file-utils,
-   meson,
-@@ -18,45 +19,39 @@
-   wayland,
-   gocryptfs,
-   cryfs,
-+  fuse,
-+  util-linux,
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "vaults";
--  version = "0.9.0";
-+  version = "0.10.0";
- 
-   src = fetchFromGitHub {
-     owner = "mpobaschnig";
-     repo = "vaults";
--    tag = version;
--    hash = "sha256-PczDj6G05H6XbkMQBr4e1qgW5s8GswEA9f3BRxsAWv0=";
-+    tag = finalAttrs.version;
-+    hash = "sha256-B4CNEghMfP+r0poyhE102zC1Yd2U5ocV1MCMEVEMjEY=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
--    inherit pname version src;
--    hash = "sha256-j0A6HlApV0l7LuB7ISHp+k/bSH5Icdv+aNQ9juCCO9I=";
-+    inherit (finalAttrs) pname version src;
-+    hash = "sha256-my4CxFIEN19juo/ya2vlkejQTaZsyoYLtFTR7iCT9s0=";
-   };
- 
--  patches = [ ./not-found-flatpak-info.patch ];
-+  patches = [
-+    (replaceVars ./remove_flatpak_dependency.patch {
-+      cryfs = lib.getExe' cryfs "cryfs";
-+      gocryptfs = lib.getExe' gocryptfs "gocryptfs";
-+      fusermount = lib.getExe' fuse "fusermount";
-+      umount = lib.getExe' util-linux "umount";
-+    })
-+  ];
- 
-   postPatch = ''
-     patchShebangs build-aux
-   '';
- 
--  makeFlags = [
--    "PREFIX=${placeholder "out"}"
--  ];
--
--  preFixup = ''
--    gappsWrapperArgs+=(
--      --prefix PATH : "${
--        lib.makeBinPath [
--          gocryptfs
--          cryfs
--        ]
--      }"
--    )
--  '';
--
-   nativeBuildInputs = [
-     desktop-file-utils
-     meson
-@@ -82,7 +77,7 @@ stdenv.mkDerivation rec {
-   meta = {
-     description = "GTK frontend for encrypted vaults supporting gocryptfs and CryFS for encryption";
-     homepage = "https://mpobaschnig.github.io/vaults/";
--    changelog = "https://github.com/mpobaschnig/vaults/releases/tag/${version}";
-+    changelog = "https://github.com/mpobaschnig/vaults/releases/tag/${finalAttrs.version}";
-     license = lib.licenses.gpl3Plus;
-     maintainers = with lib.maintainers; [
-       benneti
-@@ -91,4 +86,4 @@ stdenv.mkDerivation rec {
-     mainProgram = "vaults";
-     platforms = lib.platforms.linux;
-   };
--}
-+})
-diff --git a/pkgs/by-name/va/vaults/remove_flatpak_dependency.patch b/pkgs/by-name/va/vaults/remove_flatpak_dependency.patch
-new file mode 100644
-index 000000000000..7f7e863494de
---- /dev/null
-+++ b/pkgs/by-name/va/vaults/remove_flatpak_dependency.patch
-@@ -0,0 +1,139 @@
-+diff --git a/src/backend/cryfs.rs b/src/backend/cryfs.rs
-+index 089bf03..157c72a 100644
-+--- a/src/backend/cryfs.rs
-++++ b/src/backend/cryfs.rs
-+@@ -35,13 +35,7 @@ fn get_binary_path(vault_config: &VaultConfig) -> String {
-+         }
-+     }
-+ 
-+-    let global_config = GlobalConfigManager::instance().get_flatpak_info();
-+-    let instance_path = global_config
-+-        .section(Some("Instance"))
-+-        .unwrap()
-+-        .get("app-path")
-+-        .unwrap();
-+-    let cryfs_instance_path = instance_path.to_owned() + "/bin/cryfs";
-++    let cryfs_instance_path = "@cryfs@".to_string();
-+     log::info!("CryFS binary path: {}", cryfs_instance_path);
-+     cryfs_instance_path
-+ }
-+@@ -49,9 +43,7 @@ fn get_binary_path(vault_config: &VaultConfig) -> String {
-+ pub fn is_available(vault_config: &VaultConfig) -> Result<bool, BackendError> {
-+     log::trace!("is_available({:?})", vault_config);
-+ 
-+-    let output = Command::new("flatpak-spawn")
-+-        .arg("--host")
-+-        .arg(get_binary_path(vault_config))
-++    let output = Command::new(get_binary_path(vault_config))
-+         .arg("--version")
-+         .output()?;
-+     log::debug!("CryFS output: {:?}", output);
-+@@ -64,9 +56,7 @@ pub fn is_available(vault_config: &VaultConfig) -> Result<bool, BackendError> {
-+ pub fn init(vault_config: &VaultConfig, password: String) -> Result<(), BackendError> {
-+     log::trace!("init({:?}, password: <redacted>)", vault_config);
-+ 
-+-    let mut child = Command::new("flatpak-spawn")
-+-        .arg("--host")
-+-        .arg(get_binary_path(vault_config))
-++    let mut child = Command::new(get_binary_path(vault_config))
-+         .env("CRYFS_FRONTEND", "noninteractive")
-+         .stdin(Stdio::piped())
-+         .stdout(Stdio::piped())
-+@@ -106,9 +96,7 @@ pub fn init(vault_config: &VaultConfig, password: String) -> Result<(), BackendE
-+ pub fn open(vault_config: &VaultConfig, password: String) -> Result<(), BackendError> {
-+     log::trace!("open({:?}, password: <redacted>)", vault_config);
-+ 
-+-    let mut child = Command::new("flatpak-spawn")
-+-        .arg("--host")
-+-        .arg(get_binary_path(vault_config))
-++    let mut child = Command::new(get_binary_path(vault_config))
-+         .env("CRYFS_FRONTEND", "noninteractive")
-+         .stdin(Stdio::piped())
-+         .stdout(Stdio::piped())
-+@@ -143,9 +131,7 @@ pub fn open(vault_config: &VaultConfig, password: String) -> Result<(), BackendE
-+ pub fn close(vault_config: &VaultConfig) -> Result<(), BackendError> {
-+     log::trace!("close({:?})", vault_config);
-+ 
-+-    let child = Command::new("flatpak-spawn")
-+-        .arg("--host")
-+-        .arg("fusermount")
-++    let child = Command::new("@fusermount@")
-+         .arg("-u")
-+         .stdout(Stdio::piped())
-+         .arg(&vault_config.mount_directory)
-+diff --git a/src/backend/gocryptfs.rs b/src/backend/gocryptfs.rs
-+index 9638f3a..ffa8f44 100644
-+--- a/src/backend/gocryptfs.rs
-++++ b/src/backend/gocryptfs.rs
-+@@ -35,13 +35,7 @@ fn get_binary_path(vault_config: &VaultConfig) -> String {
-+         }
-+     }
-+ 
-+-    let global_config = GlobalConfigManager::instance().get_flatpak_info();
-+-    let instance_path = global_config
-+-        .section(Some("Instance"))
-+-        .unwrap()
-+-        .get("app-path")
-+-        .unwrap();
-+-    let gocryptfs_instance_path = instance_path.to_owned() + "/bin/gocryptfs";
-++    let gocryptfs_instance_path = "@gocryptfs@".to_string();
-+     log::info!("gocryptfs binary path: {}", gocryptfs_instance_path);
-+     gocryptfs_instance_path
-+ }
-+@@ -49,9 +43,7 @@ fn get_binary_path(vault_config: &VaultConfig) -> String {
-+ pub fn is_available(vault_config: &VaultConfig) -> Result<bool, BackendError> {
-+     log::trace!("is_available({:?})", vault_config);
-+ 
-+-    let output = Command::new("flatpak-spawn")
-+-        .arg("--host")
-+-        .arg(get_binary_path(vault_config))
-++    let output = Command::new(get_binary_path(vault_config))
-+         .arg("--version")
-+         .output()?;
-+     log::debug!("gocryptfs output: {:?}", output);
-+@@ -64,9 +56,7 @@ pub fn is_available(vault_config: &VaultConfig) -> Result<bool, BackendError> {
-+ pub fn init(vault_config: &VaultConfig, password: String) -> Result<(), BackendError> {
-+     log::trace!("init({:?}, password: <redacted>)", vault_config);
-+ 
-+-    let mut child = Command::new("flatpak-spawn")
-+-        .arg("--host")
-+-        .arg(get_binary_path(vault_config))
-++    let mut child = Command::new(get_binary_path(vault_config))
-+         .stdin(Stdio::piped())
-+         .stdout(Stdio::piped())
-+         .arg("--init")
-+@@ -104,9 +94,7 @@ pub fn init(vault_config: &VaultConfig, password: String) -> Result<(), BackendE
-+ pub fn open(vault_config: &VaultConfig, password: String) -> Result<(), BackendError> {
-+     log::trace!("open({:?}, password: <redacted>)", vault_config);
-+ 
-+-    let mut child = Command::new("flatpak-spawn")
-+-        .arg("--host")
-+-        .arg(get_binary_path(vault_config))
-++    let mut child = Command::new(get_binary_path(vault_config))
-+         .stdin(Stdio::piped())
-+         .stdout(Stdio::piped())
-+         .arg("-q")
-+@@ -142,9 +130,7 @@ pub fn open(vault_config: &VaultConfig, password: String) -> Result<(), BackendE
-+ pub fn close(vault_config: &VaultConfig) -> Result<(), BackendError> {
-+     log::trace!("close({:?}, password: <redacted>)", vault_config);
-+ 
-+-    let child = Command::new("flatpak-spawn")
-+-        .arg("--host")
-+-        .arg("umount")
-++    let child = Command::new("@umount@")
-+         .stdout(Stdio::piped())
-+         .arg(&vault_config.mount_directory)
-+         .spawn()?;
-+diff --git a/src/global_config_manager.rs b/src/global_config_manager.rs
-+index 619bb18..cea9ac3 100644
-+--- a/src/global_config_manager.rs
-++++ b/src/global_config_manager.rs
-+@@ -102,7 +102,7 @@ impl GlobalConfigManager {
-+         let object: Self = glib::Object::new();
-+ 
-+         *object.imp().flatpak_info.borrow_mut() =
-+-            Ini::load_from_file("/.flatpak-info").expect("Could not load .flatpak-info");
-++            Ini::load_from_file("/.flatpak-info").unwrap_or_else(|_| Ini::new());
-+ 
-+         match user_config_dir().as_os_str().to_str() {
-+             Some(user_config_directory) => {
+- Unstable (25.11)
+
+### Describe the proposed module
+
+In version 1.7.0 the configuration option `FwOptions.ConfigPath` has been added. 
+Expose this new option defaulting it to `${pkgs.opensnitch}/etc/opensnitchd/system-fw.json`, remove the `tmpfiles.rules` symlink to `/etc/opensnitchd/system-fw.json` and use this new options value in the generated config file.
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@onny
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this module does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+module+%28new%29%22) or in [NixOS Unstable](https://search.nixos.org/options?channel=unstable).
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+module+%28new%29%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/418776

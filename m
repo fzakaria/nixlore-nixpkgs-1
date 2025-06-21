@@ -1,27 +1,15 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kraken2: init at 2.1.5
-Date: Fri, 20 Jun 2025 22:32:46 +0000
-Message-ID: <402555.rc2159730760@nixpkgs.nixlore.dev>
-In-Reply-To: <402555.rc2089523604@nixpkgs.nixlore.dev>
-References: <402555@nixpkgs.nixlore.dev> <402555.rc2089523604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] tbb_{2022,2021,2020}: 2022.0.0 -> 2022.1.0; 2021.11.0 -> 2021.13.0; 2020.3 -> 2020.3.3; shorten name; move to by-name; disable manifold failing test for openscad-unstable
+Date: Sat, 21 Jun 2025 11:40:38 +0000
+Message-ID: <402480.c2993537197@nixpkgs.nixlore.dev>
+In-Reply-To: <402480@nixpkgs.nixlore.dev>
+References: <402480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402555#discussion_r2159730760
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402480#issuecomment-2993537197
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/kr/kraken2/package.nix b/pkgs/by-name/kr/kraken2/package.nix
-> @@ -0,0 +1,61 @@
-> [...]
-> +              rsync
-> +              python3
-> +            ]
-> +          }
-> +        fi
-> +      done
-> +  '';
-> +
-
-The version is patched in with the install script, so I've changed the expression to use the script. The perl code to resolve absolute paths is failing so I patched that: lmk if there is a better fix. The update script tests fine.
+This has introduced a regression that caused https://github.com/NixOS/nixpkgs/issues/418695.

@@ -1,15 +1,19 @@
-From: "griffi-gh" <griffi-gh@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zeus-cli: init at 1.6.7
-Date: Fri, 13 Jun 2025 11:36:49 +0000
-Message-ID: <383699.c2970121629@nixpkgs.nixlore.dev>
-In-Reply-To: <383699@nixpkgs.nixlore.dev>
-References: <383699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pen: init at 0.34.1
+Date: Sat, 21 Jun 2025 11:39:57 +0000
+Message-ID: <383640.c2993536957@nixpkgs.nixlore.dev>
+In-Reply-To: <383640@nixpkgs.nixlore.dev>
+References: <383640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383699#issuecomment-2970121629
-X-GitHub-Login: griffi-gh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383640#issuecomment-2993536957
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-out of date; 1.7.0 has been released
+C programs may not be that bad. But this project doesn't seem to be in a good maintenance status.
+
+> Is the software actively maintained upstream? Especially packages that are security-critical, rely on fast-moving dependencies, or affect data integrity should see regular maintenance.
+
+https://github.com/NixOS/nixpkgs/tree/master/pkgs#quick-start-to-adding-a-package

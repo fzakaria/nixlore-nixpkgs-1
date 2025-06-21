@@ -1,15 +1,19 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnss-sdr: 0.0.19.1 -> 0.0.20; add osmosdr support
-Date: Sat, 21 Jun 2025 07:53:56 +0000
-Message-ID: <418364.merged.1750492436@nixpkgs.nixlore.dev>
-In-Reply-To: <418364@nixpkgs.nixlore.dev>
-References: <418364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mailmanPackages.hyperkitty: fix build with python 3.13
+Date: Sat, 21 Jun 2025 08:06:22 +0000
+Message-ID: <418494.r2947699313@nixpkgs.nixlore.dev>
+In-Reply-To: <418494@nixpkgs.nixlore.dev>
+References: <418494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418364
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418494#pullrequestreview-2947699313
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 281f3227f55aab2edf064a6d0c766f66a7eb1cf3.
+Approved.
+
+Tests are failing — looks like we have more work to do — but we can still get the Hyperkitty fix in and then take a look.
+
+Reviewed-by: alyssais <alyssais@users.noreply.github.com>

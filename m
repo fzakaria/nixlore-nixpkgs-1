@@ -1,24 +1,42 @@
-From: "NilaTheDragon" <nilathedragon@pm.me>
+From: "Honnip" <me@honnip.page>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] gnomeExtensions: auto-update
-Date: Sat, 21 Jun 2025 12:53:25 +0000
-Message-ID: <418734.patch.bd5833da9fb9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] gnomeExtensions.{password-calculator,teatimer}: fix build
+Date: Sat, 21 Jun 2025 12:53:26 +0000
+Message-ID: <418734.patch.54643e4c38a0@nixpkgs.nixlore.dev>
 In-Reply-To: <418734@nixpkgs.nixlore.dev>
 References: <418734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418734/commits/bd5833da9fb9bfa23540d9b0e0ef3094590d303d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418734/commits/54643e4c38a03b7b8770cafb18fe3c731fbf1755
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 66f1e430c189d89bf8b04a96813b069833533f9e)
+(cherry picked from commit 3a19d4ef08264a940cbd5e376d6db924e0aeef80)
 ---
- .../desktops/gnome/extensions/extensions.json | 777 +++++++++++-------
- 1 file changed, 462 insertions(+), 315 deletions(-)
+ .../gnome/extensions/extensionOverrides.nix        | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
-[nixlore: this patch is 982070 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/desktops/gnome/extensions/extensions.json b/pkgs/desktops/gnome/extensions/extensions.json
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/bd5833da9fb9bfa23540d9b0e0ef3094590d303d.patch
+diff --git a/pkgs/desktops/gnome/extensions/extensionOverrides.nix b/pkgs/desktops/gnome/extensions/extensionOverrides.nix
+index 6dda124d7033..1045d8f7f266 100644
+--- a/pkgs/desktops/gnome/extensions/extensionOverrides.nix
++++ b/pkgs/desktops/gnome/extensions/extensionOverrides.nix
+@@ -216,4 +216,18 @@ lib.trivial.pipe super [
+         --replace "GLib.build_filenamev([GLib.DIR_SEPARATOR_S, 'usr', 'share', 'touchegg', 'touchegg.conf'])" "'${touchegg}/share/touchegg/touchegg.conf'"
+     '';
+   }))
++
++  (patchExtension "pwcalc@thilomaurer.de" {
++    postPatch = ''
++      # remove unused dangling symlink
++      rm settings-importexport.ui
++    '';
++  })
++
++  (patchExtension "TeaTimer@zener.sbg.at" {
++    postPatch = ''
++      # remove unused dangling symlink
++      rm utilities-teatime.svg
++    '';
++  })
+ ]

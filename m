@@ -1,15 +1,28 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libgcrypt: fix pkgsStatic build on darwin
-Date: Sat, 21 Jun 2025 19:12:54 +0000
-Message-ID: <418816.reopened.1750533174@nixpkgs.nixlore.dev>
-In-Reply-To: <418816@nixpkgs.nixlore.dev>
-References: <418816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fittrackee: 0.10.2 -> 0.10.3
+Date: Sat, 21 Jun 2025 19:14:12 +0000
+Message-ID: <418811.c2993729940@nixpkgs.nixlore.dev>
+In-Reply-To: <418811@nixpkgs.nixlore.dev>
+References: <418811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418816
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418811#issuecomment-2993729940
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 418811`
+Commit: `a2cea4504ed8c8b004acfda3c17f04591f595143`
+
+---
+### `x86_64-darwin`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- fittrackee
+- fittrackee.dist

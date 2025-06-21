@@ -1,48 +1,59 @@
-From: "timschumi" <timschumi@users.noreply.github.com>
+From: "Tim Schumacher" <timschumi@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] udp-over-tcp: init at 0.4.0 (+ nixos/udp-over-tcp)
-Date: Sat, 21 Jun 2025 19:43:11 +0000
-Message-ID: <418826@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] udp-over-tcp: init at 0.4.0
+Date: Sat, 21 Jun 2025 19:43:12 +0000
+Message-ID: <418826.patch.20557ba94ba5@nixpkgs.nixlore.dev>
+In-Reply-To: <418826@nixpkgs.nixlore.dev>
+References: <418826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418826
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418826/commits/20557ba94ba5dfcd178e4f8e7f8c56a031b08f5a
 X-GitHub-Login: timschumi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[udp-over-tcp](https://github.com/mullvad/udp-over-tcp) is a tunneling application that proxies UDP traffic over a TCP stream. This PR adds the base application, as well as a module to automatically set up systemd services to serve different listening ports.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/ud/udp-over-tcp/package.nix | 34 ++++++++++++++++++++++++
+ 1 file changed, 34 insertions(+)
+ create mode 100644 pkgs/by-name/ud/udp-over-tcp/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/418826
-base-commit: 1b69d2e9c62710acf1640e4daaa34e344e79ecb0
+diff --git a/pkgs/by-name/ud/udp-over-tcp/package.nix b/pkgs/by-name/ud/udp-over-tcp/package.nix
+new file mode 100644
+index 000000000000..ce713befb818
+--- /dev/null
++++ b/pkgs/by-name/ud/udp-over-tcp/package.nix
+@@ -0,0 +1,34 @@
++{
++  fetchFromGitHub,
++  lib,
++  rustPlatform,
++}:
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "udp-over-tcp";
++  version = "0.4.0";
++
++  src = fetchFromGitHub {
++    owner = "mullvad";
++    repo = "udp-over-tcp";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-nlLo5/CpieBuRpQyd0eybfkltZyt4qeiupkbtfL/qWE=";
++  };
++
++  cargoHash = "sha256-s72C+7q56dSwrmkUBy871rF1MvPkhg8780S+dN/ETh0=";
++  cargoBuildFlags = [
++    "--bins"
++    "--features"
++    "clap"
++  ];
++
++  meta = {
++    homepage = "https://github.com/mullvad/udp-over-tcp";
++    description = "Proxy UDP traffic over a TCP stream";
++    license = with lib.licenses; [
++      asl20
++      mit
++    ];
++    maintainers = with lib.maintainers; [ timschumi ];
++    # No single mainProgram is listed here because tcp2udp and udp2tcp are equally important.
++  };
++})

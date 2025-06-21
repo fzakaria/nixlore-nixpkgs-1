@@ -1,22 +1,15 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "auroraanna" <auroraanna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib.evalModules: add graph attribute
-Date: Thu, 19 Jun 2025 14:22:43 +0000
-Message-ID: <403839.rc2157150160@nixpkgs.nixlore.dev>
-In-Reply-To: <403839.rc2157146177@nixpkgs.nixlore.dev>
-References: <403839@nixpkgs.nixlore.dev> <403839.rc2157146177@nixpkgs.nixlore.dev>
+Subject: Re: darktable: Incomplete photo export in darktable-cli without OpenCL
+Date: Sat, 21 Jun 2025 14:12:46 +0000
+Message-ID: <403954.c2993603151@nixpkgs.nixlore.dev>
+In-Reply-To: <403954@nixpkgs.nixlore.dev>
+References: <403954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403839#discussion_r2157150160
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/403954#issuecomment-2993603151
+X-GitHub-Login: auroraanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/tests/modules.sh b/lib/tests/modules.sh
-> @@ -55,7 +59,7 @@ evalConfig() {
->      local attr=$1
->      shift
->      local script="import ./default.nix { modules = [ $* ];}"
-> -    nix-instantiate --timeout 1 -E "$script" -A "$attr" --eval-only --show-trace --read-write-mode --json
-
-Fiy: Will need a bit more time to review the hard part of the changes :smile:
+not sure why you closed this issue, i am still getting black bars on cli exports on nixpkgs' darktable v5.0.1.

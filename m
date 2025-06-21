@@ -1,27 +1,19 @@
-From: "zspher" <zspher@users.noreply.github.com>
+From: "Kupac" <Kupac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calibre: add native dialog
-Date: Sat, 21 Jun 2025 19:07:27 +0000
-Message-ID: <416597.rc2160123033@nixpkgs.nixlore.dev>
-In-Reply-To: <416597.rc2160115794@nixpkgs.nixlore.dev>
-References: <416597@nixpkgs.nixlore.dev> <416597.rc2160115794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] R updates
+Date: Sat, 21 Jun 2025 21:23:13 +0000
+Message-ID: <416842.r2947992286@nixpkgs.nixlore.dev>
+In-Reply-To: <416842@nixpkgs.nixlore.dev>
+References: <416842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416597#discussion_r2160123033
-X-GitHub-Login: zspher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416842#pullrequestreview-2947992286
+X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ca/calibre/fix_native_dialog.patch b/pkgs/by-name/ca/calibre/fix_native_dialog.patch
-> @@ -0,0 +1,13 @@
-> [...]
-> +index 8b78c6f8cc..19118dd0ce 100644
-> +--- a/src/calibre/gui2/__init__.py
-> ++++ b/src/calibre/gui2/__init__.py
-> +@@ -969,7 +969,7 @@ def file_icon_provider():
-> +     from calibre.gui2.win_file_dialogs import is_ok as has_windows_file_dialog_helper
-> +     has_windows_file_dialog_helper = has_windows_file_dialog_helper()
-> + has_linux_file_dialog_helper = False
-> +-if not iswindows and not ismacos and 'CALIBRE_NO_NATIVE_FILEDIALOGS' not in os.environ and getattr(sys, 'frozen', False):
+Approved.
 
-I'll try to upstream the patch. will see what happens
+I have tested TDbasedUFE, a package with many dependencies, and it seems to install fine. Also, examples I tried work well.
+
+Reviewed-by: Kupac <Kupac@users.noreply.github.com>

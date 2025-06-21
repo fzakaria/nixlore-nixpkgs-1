@@ -1,17 +1,26 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ng-log: init 0.8.2
-Date: Sat, 21 Jun 2025 09:16:14 +0000
-Message-ID: <418565.c2993479229@nixpkgs.nixlore.dev>
-In-Reply-To: <418565@nixpkgs.nixlore.dev>
-References: <418565@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: ciscoPacketTracer8
+Date: Sat, 21 Jun 2025 09:19:40 +0000
+Message-ID: <418660.c2993480751@nixpkgs.nixlore.dev>
+In-Reply-To: <418660@nixpkgs.nixlore.dev>
+References: <418660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418565#issuecomment-2993479229
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/418660#issuecomment-2993480751
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Don't worry. I don't list myself as maintainer anymore for [reasons](https://github.com/NixOS/nixpkgs/pull/403649). But I [usually maintain packages](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+author%3Asuperherointj+is%3Amerged).
+The new libxml2 version doesn't have symbols. Running with a workaround gives this output:
+```console
+/nix/store/7g1xfzbvi2i93lcrc11sacghg6qlkyw9-ciscoPacketTracer8-unwrapped/opt/pt/bin/PacketTracer: /nix/store/7g1xfzbvi2i93lcrc11sacghg6qlkyw9-ciscoPacketTracer8-unwrapped/lib/libxml2.so.2: no version information available (required by /nix/store/7g1xfzbvi2i93lcrc11sacghg6qlkyw9-ciscoPacketTracer8-unwrapped/opt/pt/bin/libQt5WebEngineCore.so.5)
+/nix/store/7g1xfzbvi2i93lcrc11sacghg6qlkyw9-ciscoPacketTracer8-unwrapped/opt/pt/bin/PacketTracer: /nix/store/7g1xfzbvi2i93lcrc11sacghg6qlkyw9-ciscoPacketTracer8-unwrapped/lib/libxml2.so.2: no version information available (required by /nix/store/7g1xfzbvi2i93lcrc11sacghg6qlkyw9-ciscoPacketTracer8-unwrapped/opt/pt/bin/libQt5WebEngineCore.so.5)
+/nix/store/7g1xfzbvi2i93lcrc11sacghg6qlkyw9-ciscoPacketTracer8-unwrapped/opt/pt/bin/PacketTracer: /nix/store/7g1xfzbvi2i93lcrc11sacghg6qlkyw9-ciscoPacketTracer8-unwrapped/lib/libxml2.so.2: no version information available (required by /nix/store/7g1xfzbvi2i93lcrc11sacghg6qlkyw9-ciscoPacketTracer8-unwrapped/opt/pt/bin/libQt5WebEngineCore.so.5)
+/nix/store/7g1xfzbvi2i93lcrc11sacghg6qlkyw9-ciscoPacketTracer8-unwrapped/opt/pt/bin/PacketTracer: /nix/store/7g1xfzbvi2i93lcrc11sacghg6qlkyw9-ciscoPacketTracer8-unwrapped/lib/libxml2.so.2: no version information available (required by /nix/store/7g1xfzbvi2i93lcrc11sacghg6qlkyw9-ciscoPacketTracer8-unwrapped/opt/pt/bin/libQt5WebEngineCore.so.5)
+/nix/store/7g1xfzbvi2i93lcrc11sacghg6qlkyw9-ciscoPacketTracer8-unwrapped/opt/pt/bin/PacketTracer: /nix/store/7g1xfzbvi2i93lcrc11sacghg6qlkyw9-ciscoPacketTracer8-unwrapped/lib/libxml2.so.2: no version information available (required by /nix/store/7g1xfzbvi2i93lcrc11sacghg6qlkyw9-ciscoPacketTracer8-unwrapped/opt/pt/bin/libQt5WebEngineCore.so.5)
+/nix/store/7g1xfzbvi2i93lcrc11sacghg6qlkyw9-ciscoPacketTracer8-unwrapped/opt/pt/bin/PacketTracer: symbol lookup error: /nix/store/7g1xfzbvi2i93lcrc11sacghg6qlkyw9-ciscoPacketTracer8-unwrapped/opt/pt/bin/libQt5WebEngineCore.so.5: undefined symbol: valuePush, version LIBXML2_2.4.30
+```
 
-It's obvious that they didn't make a correct judgment. But please add yourself to the maintainers list first, otherwise you will never be notified
+So probably need to build with an older libxml2 that has symbols.
+Edit: Likely commit is https://gitlab.gnome.org/GNOME/libxml2/-/commit/d9ea76505dff800d89b430b5231f508bf4128c72

@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] net-tools: rename from nettools
-Date: Sat, 21 Jun 2025 17:57:22 +0000
-Message-ID: <416056.closed.1750528642@nixpkgs.nixlore.dev>
+Date: Sat, 21 Jun 2025 17:57:23 +0000
+Message-ID: <416056.reopened.1750528643@nixpkgs.nixlore.dev>
 In-Reply-To: <416056@nixpkgs.nixlore.dev>
 References: <416056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

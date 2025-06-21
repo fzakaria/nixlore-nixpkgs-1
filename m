@@ -1,17 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thunderbird: 138.0.1 -> 139.0.2
-Date: Sat, 21 Jun 2025 07:24:44 +0000
-Message-ID: <418362.c2993404238@nixpkgs.nixlore.dev>
-In-Reply-To: <418362@nixpkgs.nixlore.dev>
-References: <418362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libxml2: 2.14.3 -> 2.14.4-unstable-06-20
+Date: Sat, 21 Jun 2025 07:30:19 +0000
+Message-ID: <418280.c2993413170@nixpkgs.nixlore.dev>
+In-Reply-To: <418280@nixpkgs.nixlore.dev>
+References: <418280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418362#issuecomment-2993404238
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418280#issuecomment-2993413170
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Though `thunderbird-esr` was broken for *-darwin for a couple days already:
-https://hydra.nixos.org/build/300528448
-maybe because of PR #409082
+Maybe, but you have to check if the removal of http support breaks `mysql-workbench`. I'd remove the `enableHttp` flag and always build with the ABI stub.

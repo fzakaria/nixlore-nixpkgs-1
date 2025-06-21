@@ -1,31 +1,60 @@
 From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] workflows/labels: manage first-time contribution labels
-Date: Sat, 21 Jun 2025 22:30:10 +0000
-Message-ID: <417916.rc2160170730@nixpkgs.nixlore.dev>
-In-Reply-To: <417916.patch.5b5b18c875ca@nixpkgs.nixlore.dev>
-References: <417916@nixpkgs.nixlore.dev> <417916.patch.5b5b18c875ca@nixpkgs.nixlore.dev>
+Date: Sat, 21 Jun 2025 22:50:42 +0000
+Message-ID: <417916.rc2160173391@nixpkgs.nixlore.dev>
+In-Reply-To: <417916.rc2155189684@nixpkgs.nixlore.dev>
+References: <417916@nixpkgs.nixlore.dev> <417916.rc2155189684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417916#discussion_r2160170730
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417916#discussion_r2160173391
 X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/ci/eval/compare/default.nix b/ci/eval/compare/default.nix
-> @@ -99,17 +99,18 @@ let
->          labels =
->            (getLabels rebuildCountByKernel)
->            # Adds "10.rebuild-*-stdenv" label if the "stdenv" attribute was changed
+> diff --git a/.github/workflows/labels.yml b/.github/workflows/labels.yml
+> @@ -222,6 +222,7 @@ jobs:
+>                        '12.approvals: 2': approvals.size == 2,
+>                        '12.approvals: 3+': approvals.size >= 3,
+>                        '12.approved-by: package-maintainer': Array.from(maintainers).some(m => approvals.has(m)),
+> +                      '12. first-time contribution': pull_request.author_association == 'FIRST_TIME_CONTRIBUTOR',
 
-The "Adds" wording feels off, now that the labels will _always_ be present in the attrset.
+This seems to be the best documentation of the enum: https://docs.github.com/en/graphql/reference/enums#commentauthorassociation
 
-Instead we are setting the label's _value_ to true or false, so should we rephrase the comment to reflect that.
+That's elaborated on in this blog: https://michaelheap.com/github-actions-check-permission/
 
-Would something like this make more sense:
+Also, here's the REST API response schema:
 
-> Sets "10.rebuild-{linux,darwin}-stdenv" labels to whether the stdenv attribute was changed
+JSON Schema
+```json
+"author_association": {
+  "title": "author_association",
+  "type": "string",
+  "description": "How the author is associated with the repository.",
+  "enum": [
+    "COLLABORATOR",
+    "CONTRIBUTOR",
+    "FIRST_TIMER",
+    "FIRST_TIME_CONTRIBUTOR",
+    "MANNEQUIN",
+    "MEMBER",
+    "NONE",
+    "OWNER"
+  ],
+  "examples": [
+    "OWNER"
+  ]
+}
+```
+I found an [old discussion](https://github.com/orgs/community/discussions/78038#discussioncomment-7831863), not sure if it's still relevant. It has reports that first-time contributions sometimes show up as `NONE`, despite that seemingly being better represented as `FIRST_TIME_CONTRIBUTOR`.
 
-Same for further down:
+---
 
-> Set the "11.by: package-maintainer" label to whether all packages directly changed are maintained by the PR's author.
+Hopefully, we can do something like this:
+```js
+[ 'NONE', 'FIRST_TIMER', 'FIRST_TIME_CONTRIBUTOR' ].includes(pull_request.author_association)
+```
+Or else:
+```js
+!([ 'OWNER', 'MEMBER', 'COLLABORATOR', 'CONTRIBUTOR' ].includes(pull_request.author_association))
+```

@@ -1,72 +1,125 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] lib.filesystem.resolveDefaultNix: init
-Date: Sat, 21 Jun 2025 19:36:22 +0000
-Message-ID: <418824@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lib.filesystem.resolveDefaultNix: init
+Date: Sat, 21 Jun 2025 19:36:23 +0000
+Message-ID: <418824.patch.ecc039f32735@nixpkgs.nixlore.dev>
+In-Reply-To: <418824@nixpkgs.nixlore.dev>
+References: <418824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418824
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418824/commits/ecc039f32735636d06ba322392266948e5455ce1
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This came up in #413892 and it can DRY with an existing ad hoc definition.
-
-The existing call site was less advanced, lacking the `"/foo/"` case, but that won't be a problem, because it's arguably correct, and it only occurs in a diagnostic message anyway, and I've tested the message (see commit).
-(Also `toString` and `+ "/default.nix"` commute.)
-
-Tested with:
-1. Replace the callPackageWith call by `null`, to simulate an ancient Nix
-2. Run the following commands in a terminal in nixpkgs:
-    ```
-    $ mkdir test/
-
-    $ echo '{ asdfasdfasdf }: null' >test/default.nix
-
-    $ nix repl -f .
-
-    nix-repl> callPackage ./test { }
-    error:
-          … while calling the 'abort' builtin
-            at /home/user/src/nixpkgs/lib/customisation.nix:312:7:
-              311|     else
-              312|       abort "lib.customisation.callPackageWith: ${error}";
-                |       ^
-              313|
-
-          error: evaluation aborted with the following error message: 'lib.customisation.callPackageWith: Function called without required argument "asdfasdfasdf" at /home/user/src/nixpkgs/test/default.nix'
-    ```
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ lib/filesystem.nix | 42 ++++++++++++++++++++++++++++++++++++++++++
+ lib/tests/misc.nix | 46 ++++++++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 88 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/418824
-base-commit: e924c7319bc87545c45ad4f8f29430e0e93dd9b7
+diff --git a/lib/filesystem.nix b/lib/filesystem.nix
+index 49e4f8363513..1014c274041f 100644
+--- a/lib/filesystem.nix
++++ b/lib/filesystem.nix
+@@ -454,4 +454,46 @@ in
+       )
+     else
+       processDir args;
++
++  /**
++    Append `/default.nix` if the passed path is a directory.
++
++    # Type
++
++    ```
++    resolveDefaultNix :: (Path | String) -> (Path | String)
++    ```
++
++    # Inputs
++
++    A single argument which can be a [path](https://nix.dev/manual/nix/stable/language/types#type-path) value or a string containing an absolute path.
++
++    # Output
++
++    If the input refers to a directory that exists, the output is that same path with `/default.nix` appended.
++    Furthermore, if the input is a string that ends with `/`, `default.nix` is appended to it.
++    Otherwise, the input is returned unchanged.
++
++    # Examples
++    :::{.example}
++    ## `lib.filesystem.resolveDefaultNix` usage example
++
++    This expression checks whether `a` and `b` refer to the same locally available Nix file path.
++
++    ```nix
++    resolveDefaultNix a == resolveDefaultNix b
++    ```
++
++    For instance, if `a` is `/some/dir` and `b` is `/some/dir/default.nix`, and `/some/dir/` exists, the expression evaluates to `true`, despite `a` and `b` being different references to the same Nix file.
++  */
++  resolveDefaultNix =
++    v:
++    if pathIsDirectory v then
++      v + "/default.nix"
++    else if lib.isString v && hasSuffix "/" v then
++      # A path ending in `/` can only refer to a directory, so we take the hint, even if we can't verify the validity of the path's `/` assertion.
++      # A `/` is already present, so we don't add another one.
++      v + "default.nix"
++    else
++      v;
+ }
+diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
+index 437714a2822e..a723d198cb88 100644
+--- a/lib/tests/misc.nix
++++ b/lib/tests/misc.nix
+@@ -4255,4 +4255,50 @@ runTests {
+         };
+       };
+     };
++
++  testFilesystemResolveDefaultNixFile1 = {
++    expr = lib.filesystem.resolveDefaultNix ./foo.nix;
++    expected = ./foo.nix;
++  };
++
++  testFilesystemResolveDefaultNixFile2 = {
++    expr = lib.filesystem.resolveDefaultNix ./default.nix;
++    expected = ./default.nix;
++  };
++
++  testFilesystemResolveDefaultNixDir1 = {
++    expr = lib.filesystem.resolveDefaultNix ./.;
++    expected = ./default.nix;
++  };
++
++  testFilesystemResolveDefaultNixFile1_toString = {
++    expr = lib.filesystem.resolveDefaultNix (toString ./foo.nix);
++    expected = toString ./foo.nix;
++  };
++
++  testFilesystemResolveDefaultNixFile2_toString = {
++    expr = lib.filesystem.resolveDefaultNix (toString ./default.nix);
++    expected = toString ./default.nix;
++  };
++
++  testFilesystemResolveDefaultNixDir1_toString = {
++    expr = lib.filesystem.resolveDefaultNix (toString ./.);
++    expected = toString ./default.nix;
++  };
++
++  testFilesystemResolveDefaultNixDir1_toString2 = {
++    expr = lib.filesystem.resolveDefaultNix (toString ./.);
++    expected = toString ./. + "/default.nix";
++  };
++
++  testFilesystemResolveDefaultNixNonExistent = {
++    expr = lib.filesystem.resolveDefaultNix "/non-existent/this/does/not/exist/for/real/please-dont-mess-with-your-local-fs";
++    expected = "/non-existent/this/does/not/exist/for/real/please-dont-mess-with-your-local-fs";
++  };
++
++  testFilesystemResolveDefaultNixNonExistentDir = {
++    expr = lib.filesystem.resolveDefaultNix "/non-existent/this/does/not/exist/for/real/please-dont-mess-with-your-local-fs/";
++    expected = "/non-existent/this/does/not/exist/for/real/please-dont-mess-with-your-local-fs/default.nix";
++  };
++
+ }

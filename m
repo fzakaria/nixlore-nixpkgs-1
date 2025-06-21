@@ -1,27 +1,15 @@
-From: "fooker" <fooker@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pullomatic: init at 0.2.1
-Date: Sat, 21 Jun 2025 11:19:01 +0000
-Message-ID: <418408.rc2160009424@nixpkgs.nixlore.dev>
-In-Reply-To: <418408.rc2159981187@nixpkgs.nixlore.dev>
-References: <418408@nixpkgs.nixlore.dev> <418408.rc2159981187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] workflows/labels: various fixes
+Date: Sat, 21 Jun 2025 11:19:28 +0000
+Message-ID: <418504.c2993529053@nixpkgs.nixlore.dev>
+In-Reply-To: <418504@nixpkgs.nixlore.dev>
+References: <418504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418408#discussion_r2160009424
-X-GitHub-Login: fooker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418504#issuecomment-2993529053
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pu/pullomatic/package.nix b/pkgs/by-name/pu/pullomatic/package.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +
-> +  passthru.updateScript = nix-update-script { };
-> +
-> +  meta = {
-> +    description = "Automated git pulls";
-> +    homepage = "https://github.com/fooker/pullomatic";
-> +    license = lib.licenses.mit;
-> +    platforms = lib.platforms.all;
-
-Good to know. removed.
+Fixed the trivial issues, but didn't do anything magic about the reservoir. Next up after merge would be the controlled test of bottleneck, whether it will actually work at all ;)

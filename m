@@ -1,19 +1,23 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "blargg" <blargg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] clamav: 1.4.2 -> 1.4.3
-Date: Sat, 21 Jun 2025 16:47:55 +0000
-Message-ID: <418086.r2947814448@nixpkgs.nixlore.dev>
-In-Reply-To: <418086@nixpkgs.nixlore.dev>
-References: <418086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vllm: use python 3.12 temporarily
+Date: Sat, 21 Jun 2025 16:48:30 +0000
+Message-ID: <418533.rc2160081873@nixpkgs.nixlore.dev>
+In-Reply-To: <418533.rc2160030700@nixpkgs.nixlore.dev>
+References: <418533@nixpkgs.nixlore.dev> <418533.rc2160030700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418086#pullrequestreview-2947814448
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418533#discussion_r2160081873
+X-GitHub-Login: blargg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -9724,7 +9724,9 @@ with pkgs;
+>      hdf5 = hdf5.override { usev110Api = true; };
+>    };
+>  
+> -  vllm = with python3Packages; toPythonApplication vllm;
+> +  # Temporarily use pytyhon 3.12
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
+Thanks! I updated it.

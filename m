@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fosrl-pangolin: init at 1.2.0
-Date: Sat, 21 Jun 2025 11:37:13 +0000
-Message-ID: <414976.rc2160013262@nixpkgs.nixlore.dev>
-In-Reply-To: <414976.patch.cc39a38afb43@nixpkgs.nixlore.dev>
-References: <414976@nixpkgs.nixlore.dev> <414976.patch.cc39a38afb43@nixpkgs.nixlore.dev>
+Date: Sat, 21 Jun 2025 12:42:07 +0000
+Message-ID: <414976.rc2160028033@nixpkgs.nixlore.dev>
+In-Reply-To: <414976.rc2160013262@nixpkgs.nixlore.dev>
+References: <414976@nixpkgs.nixlore.dev> <414976.rc2160013262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414976#discussion_r2160013262
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414976#discussion_r2160028033
+X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    cp -r public $out/public
 > +    cp -r node_modules $out/
 
-Isn't it recommended to use `install -Dm ...` instead of `cp` for such instructions?
+wym? the permissions get normalized anyway right?

@@ -1,35 +1,36 @@
 From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ciscoPakcetTracer8: fix build
-Date: Sat, 21 Jun 2025 09:34:55 +0000
-Message-ID: <418679.patch.8dde35316ad1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ciscoPacketTracer7: fix build
+Date: Sat, 21 Jun 2025 09:34:56 +0000
+Message-ID: <418679.patch.982c8d0bc787@nixpkgs.nixlore.dev>
 In-Reply-To: <418679@nixpkgs.nixlore.dev>
 References: <418679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418679/commits/8dde35316ad11d74c9743a21ab051e7cb43ed490
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418679/commits/982c8d0bc787b6e96303954ffc79e0a75ce1751c
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ci/ciscoPacketTracer8/package.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+ pkgs/by-name/ci/ciscoPacketTracer7/package.nix | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ci/ciscoPacketTracer8/package.nix b/pkgs/by-name/ci/ciscoPacketTracer8/package.nix
-index 45d2f3fab038..10472dc0f356 100644
---- a/pkgs/by-name/ci/ciscoPacketTracer8/package.nix
-+++ b/pkgs/by-name/ci/ciscoPacketTracer8/package.nix
-@@ -7,6 +7,7 @@
-   alsa-lib,
-   dbus,
-   expat,
+diff --git a/pkgs/by-name/ci/ciscoPacketTracer7/package.nix b/pkgs/by-name/ci/ciscoPacketTracer7/package.nix
+index f91e6612a004..01a9e7d6ee09 100644
+--- a/pkgs/by-name/ci/ciscoPacketTracer7/package.nix
++++ b/pkgs/by-name/ci/ciscoPacketTracer7/package.nix
+@@ -4,6 +4,8 @@
+   buildFHSEnv,
+   copyDesktopItems,
+   dpkg,
 +  fetchurl,
-   fontconfig,
-   glib,
-   libdrm,
-@@ -40,6 +41,14 @@ let
-     "8.2.2" = "CiscoPacketTracer822_amd64_signed.deb";
++  libxml2,
+   lndir,
+   makeDesktopItem,
+   makeWrapper,
+@@ -48,6 +50,14 @@ let
+     ];
    };
  
 +  libxml2' = libxml2.overrideAttrs rec {
@@ -40,10 +41,10 @@ index 45d2f3fab038..10472dc0f356 100644
 +    };
 +  };
 +
-   unwrapped = stdenvNoCC.mkDerivation {
-     name = "ciscoPacketTracer8-unwrapped";
+   fhs = buildFHSEnv {
+     pname = "packettracer7";
      inherit version;
-@@ -68,7 +77,7 @@ let
+@@ -64,7 +74,7 @@ let
          libpulseaudio
          libudev0-shim
          libxkbcommon

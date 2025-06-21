@@ -1,51 +1,166 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bruijn: init at 0-unstable-2025-06-23
-Date: Sat, 21 Jun 2025 19:09:26 +0000
-Message-ID: <418817@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bruijn: init at 0-unstable-2025-06-23
+Date: Sat, 21 Jun 2025 19:09:27 +0000
+Message-ID: <418817.patch.248f4b8deb76@nixpkgs.nixlore.dev>
+In-Reply-To: <418817@nixpkgs.nixlore.dev>
+References: <418817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418817
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418817/commits/248f4b8deb76ab68a8351868465ac31fc2898d6b
 X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> A purely functional programming language based on lambda calculus and de Bruijn indices written in Haskell.
-
-https://bruijn.marvinborner.de/
-https://github.com/marvinborner/bruijn
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/br/bruijn/generated.nix | 75 ++++++++++++++++++++++++++++
+ pkgs/by-name/br/bruijn/package.nix   | 25 ++++++++++
+ pkgs/by-name/br/bruijn/update.sh     | 16 ++++++
+ pkgs/by-name/br/bruijn/version.txt   |  1 +
+ 4 files changed, 117 insertions(+)
+ create mode 100644 pkgs/by-name/br/bruijn/generated.nix
+ create mode 100644 pkgs/by-name/br/bruijn/package.nix
+ create mode 100755 pkgs/by-name/br/bruijn/update.sh
+ create mode 100644 pkgs/by-name/br/bruijn/version.txt
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/418817
-base-commit: a8d832a56361df7fdeaa9774bceae8745d6403cd
+diff --git a/pkgs/by-name/br/bruijn/generated.nix b/pkgs/by-name/br/bruijn/generated.nix
+new file mode 100644
+index 000000000000..cd95e0dca2a7
+--- /dev/null
++++ b/pkgs/by-name/br/bruijn/generated.nix
+@@ -0,0 +1,75 @@
++{
++  mkDerivation,
++  array,
++  base,
++  binary,
++  bitstring,
++  bytestring,
++  clock,
++  containers,
++  deepseq,
++  directory,
++  fetchzip,
++  filepath,
++  haskeline,
++  lib,
++  megaparsec,
++  mtl,
++  optparse-applicative,
++  process,
++  random,
++  time,
++}:
++mkDerivation {
++  pname = "bruijn";
++  version = "0.1.0.0";
++  src = fetchzip {
++    url = "https://github.com/marvinborner/bruijn/archive/d60ad52f135370635db3a2db3363005670af14b8.tar.gz";
++    sha256 = "182v56vc71467q8x7bp83ch6wp3kv5wgxrm53l2vvnvfqyqswpi2";
++  };
++  isLibrary = true;
++  isExecutable = true;
++  enableSeparateDataOutput = true;
++  libraryHaskellDepends = [
++    array
++    base
++    binary
++    bitstring
++    bytestring
++    clock
++    containers
++    deepseq
++    directory
++    filepath
++    haskeline
++    megaparsec
++    mtl
++    optparse-applicative
++    process
++    random
++    time
++  ];
++  executableHaskellDepends = [
++    array
++    base
++    binary
++    bitstring
++    bytestring
++    clock
++    containers
++    deepseq
++    directory
++    filepath
++    haskeline
++    megaparsec
++    mtl
++    optparse-applicative
++    process
++    random
++    time
++  ];
++  homepage = "https://github.com/githubuser/bruijn#readme";
++  license = lib.licenses.mit;
++  mainProgram = "bruijn";
++  maintainers = [ lib.maintainers.defelo ];
++}
+diff --git a/pkgs/by-name/br/bruijn/package.nix b/pkgs/by-name/br/bruijn/package.nix
+new file mode 100644
+index 000000000000..981b57465a8e
+--- /dev/null
++++ b/pkgs/by-name/br/bruijn/package.nix
+@@ -0,0 +1,25 @@
++{
++  haskell,
++  haskellPackages,
++  lib,
++}:
++
++let
++  inherit (haskell.lib.compose) justStaticExecutables overrideCabal;
++
++  generated = haskellPackages.callPackage ./generated.nix { };
++
++  overrides = {
++    version = lib.fileContents ./version.txt;
++
++    passthru.updateScript = ./update.sh;
++
++    description = "Purely functional programming language based on lambda calculus and de Bruijn indices";
++    homepage = "https://bruijn.marvinborner.de/";
++  };
++in
++
++lib.pipe generated [
++  (overrideCabal overrides)
++  justStaticExecutables
++]
+diff --git a/pkgs/by-name/br/bruijn/update.sh b/pkgs/by-name/br/bruijn/update.sh
+new file mode 100755
+index 000000000000..40454a4d226c
+--- /dev/null
++++ b/pkgs/by-name/br/bruijn/update.sh
+@@ -0,0 +1,16 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i bash -p coreutils cabal2nix curl jq nixfmt-rfc-style
++
++set -euo pipefail
++
++cd "$(dirname "${BASH_SOURCE[0]}")"
++
++{ read -r rev; read -r committer_date; } \
++  < <(curl ${GITHUB_TOKEN:+-u ":$GITHUB_TOKEN"} -sfL https://api.github.com/repos/marvinborner/bruijn/branches/main \
++    | jq -r '.commit | .sha, .commit.committer.date')
++
++cabal2nix --maintainer defelo "https://github.com/marvinborner/bruijn/archive/${rev}.tar.gz" \
++  | nixfmt \
++  > generated.nix
++
++echo "0-unstable-$(date -I --date="$committer_date")" > version.txt
+diff --git a/pkgs/by-name/br/bruijn/version.txt b/pkgs/by-name/br/bruijn/version.txt
+new file mode 100644
+index 000000000000..8bac9139bd76
+--- /dev/null
++++ b/pkgs/by-name/br/bruijn/version.txt
+@@ -0,0 +1 @@
++0-unstable-2025-06-23

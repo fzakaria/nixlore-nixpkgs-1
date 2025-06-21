@@ -1,50 +1,37 @@
-From: "ophestra" <ophestra@users.noreply.github.com>
+From: "Ophestra" <contrib@gensokyo.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] via: fix license metadata
-Date: Sat, 21 Jun 2025 10:08:20 +0000
-Message-ID: <418690@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] via: fix license metadata
+Date: Sat, 21 Jun 2025 10:08:21 +0000
+Message-ID: <418690.patch.ee4263b6ad5a@nixpkgs.nixlore.dev>
+In-Reply-To: <418690@nixpkgs.nixlore.dev>
+References: <418690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418690
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418690/commits/ee4263b6ad5a04ff67265e8d9644aff552272192
 X-GitHub-Login: ophestra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The via electron wrapper claims to be gpl, however source code is not available and never became available despite frequent requests over a substantial time period.
+The via electron wrapper claims to be gpl, however source code is not
+available and never became available despite frequent requests over a
+substantial time period.
 
 This change fixes its metadata in nixpkgs to avoid misleading users.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/vi/via/package.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/418690
-base-commit: c81b46292dde5d5d7cb30e6d1a01f39aef7b57a4
+diff --git a/pkgs/by-name/vi/via/package.nix b/pkgs/by-name/vi/via/package.nix
+index 32497ea01073..04e624a6395b 100644
+--- a/pkgs/by-name/vi/via/package.nix
++++ b/pkgs/by-name/vi/via/package.nix
+@@ -36,7 +36,8 @@ appimageTools.wrapType2 {
+   meta = with lib; {
+     description = "Yet another keyboard configurator";
+     homepage = "https://caniusevia.com/";
+-    license = licenses.gpl3;
++    # Upstream claims to be GPL-3 but doesn't release source code
++    license = licenses.unfreeRedistributable;
+     maintainers = with maintainers; [ emilytrau ];
+     platforms = [ "x86_64-linux" ];
+     mainProgram = "via";

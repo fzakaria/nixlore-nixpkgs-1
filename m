@@ -1,15 +1,61 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: telegram-desktop: package renamed on Linux
-Date: Sat, 21 Jun 2025 15:18:45 +0000
-Message-ID: <417883.closed.1750519125@nixpkgs.nixlore.dev>
-In-Reply-To: <417883@nixpkgs.nixlore.dev>
-References: <417883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] python3Packages.signxml: 4.0.3 -> 4.0.5
+Date: Sat, 21 Jun 2025 16:11:07 +0000
+Message-ID: <417875.c2993653972@nixpkgs.nixlore.dev>
+In-Reply-To: <417875@nixpkgs.nixlore.dev>
+References: <417875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/417883
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417875#issuecomment-2993653972
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 417875 `
+
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/15797390906
+
+---
+### `x86_64-linux` (sandbox = true)
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.signxml
+- python312Packages.signxml.dist
+- python313Packages.signxml
+- python313Packages.signxml.dist
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.signxml
+- python312Packages.signxml.dist
+- python313Packages.signxml
+- python313Packages.signxml.dist
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.signxml
+- python312Packages.signxml.dist
+- python313Packages.signxml
+- python313Packages.signxml.dist
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.signxml
+- python312Packages.signxml.dist
+- python313Packages.signxml
+- python313Packages.signxml.dist

@@ -1,19 +1,17 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] caddy: added support for plugin alias handling
-Date: Sat, 21 Jun 2025 17:24:47 +0000
-Message-ID: <417247.r2947820840@nixpkgs.nixlore.dev>
-In-Reply-To: <417247@nixpkgs.nixlore.dev>
-References: <417247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] dput-ng: Add missing dependency python3Packages.distro-info, install required configuration files
+Date: Sat, 21 Jun 2025 17:55:01 +0000
+Message-ID: <417346.c2993697927@nixpkgs.nixlore.dev>
+In-Reply-To: <417346@nixpkgs.nixlore.dev>
+References: <417346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417247#pullrequestreview-2947820840
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417346#issuecomment-2993697927
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Let's add the alias check, there probably won't be any more advanced usage than this!
-
-Overall the diff looks good to me. Other than the few nits, I think it'd be better to inform users that they can skip the check with the risk of plugins not being properly installed.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5595

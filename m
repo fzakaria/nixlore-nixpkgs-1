@@ -1,30 +1,34 @@
-From: "Mathieu Rene" <mathieu.rene@gmail.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode: expose vscodeVersion as a passthru attribute
-Date: Sat, 21 Jun 2025 15:51:24 +0000
-Message-ID: <418785.patch.c6fffdd76791@nixpkgs.nixlore.dev>
-In-Reply-To: <418785@nixpkgs.nixlore.dev>
-References: <418785@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_python312Packages.stravalib:_2.3_=E2=86=92_2.4?=
+Date: Sat, 21 Jun 2025 15:57:53 +0000
+Message-ID: <418781.c2993648403@nixpkgs.nixlore.dev>
+In-Reply-To: <418781@nixpkgs.nixlore.dev>
+References: <418781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418785/commits/c6fffdd767913c04070dc794848a4ec0ea605d22
-X-GitHub-Login: mrene
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418781#issuecomment-2993648403
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/generic.nix | 1 +
- 1 file changed, 1 insertion(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/editors/vscode/generic.nix b/pkgs/applications/editors/vscode/generic.nix
-index be51acc0b3ac..c13d92c70251 100644
---- a/pkgs/applications/editors/vscode/generic.nix
-+++ b/pkgs/applications/editors/vscode/generic.nix
-@@ -144,6 +144,7 @@ stdenv.mkDerivation (
-           longName
-           tests
-           updateScript
-+          vscodeVersion
-           ;
-         fhs = fhs { };
-         fhsWithPackages = f: fhs { additionalPkgs = f; };
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 418781`
+Commit: `279518711d1891a2124bdfd9e96576d72da52b76`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.stravalib
+- python312Packages.stravalib.dist
+- python312Packages.stravaweblib
+- python312Packages.stravaweblib.dist
+- python313Packages.stravalib
+- python313Packages.stravalib.dist
+- python313Packages.stravaweblib
+- python313Packages.stravaweblib.dist

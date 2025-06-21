@@ -1,19 +1,17 @@
-From: "ArchercatNEO" <ArchercatNEO@users.noreply.github.com>
+From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {python313Packages.pyliblo,raysession}: drop
-Date: Sat, 21 Jun 2025 14:27:08 +0000
-Message-ID: <418499.c2993609201@nixpkgs.nixlore.dev>
-In-Reply-To: <418499@nixpkgs.nixlore.dev>
-References: <418499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnu: add g prefix for compatibility of macos homebrew
+Date: Sat, 21 Jun 2025 14:35:08 +0000
+Message-ID: <418166.c2993612526@nixpkgs.nixlore.dev>
+In-Reply-To: <418166@nixpkgs.nixlore.dev>
+References: <418166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418499#issuecomment-2993609201
-X-GitHub-Login: ArchercatNEO
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418166#issuecomment-2993612526
+X-GitHub-Login: xiaoxiangmoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> https://github.com/Houston4444/RaySession/blob/4615d1a9de5573acaca10f31fed54495499a9c7a/INSTALL.md?plain=1#L72
+I have no preference, symlink or program-prefix, both are fine. 
 
-What do you intend by this? The fork mentioned is the one I mentioned in option 2. We do not currently package the fork and option 2 is precisely to replace pyliblo with its fork. It would have to be "messing with the pyliblo expression" since the src needs to change. I have tested it and fixes the build problem on python 3.13 but obviously won't fix the missing `cgitb` module (which would be its own PR).
-
-If you support moving to the fork I can make a different PR to do just that and we can close this one without merge.
+@Samasaur1 What do you think @alyssais 's comment?

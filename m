@@ -1,48 +1,80 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "Heitor Augusto" <44377258+HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cosmic-ext-applet-caffeine: init at 2025-09-29
-Date: Sat, 21 Jun 2025 21:33:36 +0000
-Message-ID: <418845@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cosmic-ext-applet-caffeine: init at 2025-09-29
+Date: Sat, 21 Jun 2025 21:33:37 +0000
+Message-ID: <418845.patch.73fb7196bad6@nixpkgs.nixlore.dev>
+In-Reply-To: <418845@nixpkgs.nixlore.dev>
+References: <418845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418845
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418845/commits/73fb7196bad64aa9ac9f5879f0626fba271af7ae
 X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds [`cosmic-ext-applet-caffeine`](https://github.com/tropicbliss/cosmic-ext-applet-caffeine), a lightweight system tray application that prevents your screen from going to sleep.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ .../co/cosmic-ext-applet-caffeine/package.nix | 55 +++++++++++++++++++
+ 1 file changed, 55 insertions(+)
+ create mode 100644 pkgs/by-name/co/cosmic-ext-applet-caffeine/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/418845
-base-commit: 5d286bae6c3d942a048c54d1844152e35e64b936
+diff --git a/pkgs/by-name/co/cosmic-ext-applet-caffeine/package.nix b/pkgs/by-name/co/cosmic-ext-applet-caffeine/package.nix
+new file mode 100644
+index 000000000000..c219968bdb6f
+--- /dev/null
++++ b/pkgs/by-name/co/cosmic-ext-applet-caffeine/package.nix
+@@ -0,0 +1,55 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  rustPlatform,
++  libcosmicAppHook,
++  just,
++  nix-update-script,
++}:
++rustPlatform.buildRustPackage {
++  pname = "cosmic-ext-applet-caffeine";
++  version = "2025-09-29";
++
++  src = fetchFromGitHub {
++    owner = "tropicbliss";
++    repo = "cosmic-ext-applet-caffeine";
++    rev = "a43db670e03894ff402fa19eec3d60f7c7bf663c";
++    hash = "sha256-0hIc62FdjIGU028z8/WCx2q317e+PCA25CSibBVi/p0=";
++  };
++
++  cargoHash = "sha256-nl/giMIQ5xNSOgjv67OMWkfuAVtdIcqZDbXC1mYwXBM=";
++
++  nativeBuildInputs = [
++    libcosmicAppHook
++    just
++  ];
++
++  dontUseJustBuild = true;
++  dontUseJustCheck = true;
++
++  justFlags = [
++    "--set"
++    "prefix"
++    (placeholder "out")
++    "--set"
++    "bin-src"
++    "target/${stdenv.hostPlatform.rust.cargoShortTarget}/release/cosmic-ext-applet-caffeine"
++  ];
++
++  passthru.updateScript = nix-update-script {
++    extraArgs = [
++      "--version"
++      "branch=HEAD"
++    ];
++  };
++
++  meta = {
++    description = "Caffeine Applet for the COSMIC desktop";
++    homepage = "https://github.com/tropicbliss/cosmic-ext-applet-caffeine";
++    license = lib.licenses.mit;
++    mainProgram = "cosmic-ext-applet-caffeine";
++    maintainers = [ lib.maintainers.HeitorAugustoLN ];
++    platforms = lib.platforms.linux;
++  };
++}

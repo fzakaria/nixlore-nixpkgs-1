@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libgcrypt: fix pkgsStatic build on darwin
-Date: Sat, 21 Jun 2025 19:12:53 +0000
-Message-ID: <418816.closed.1750533173@nixpkgs.nixlore.dev>
+Date: Sat, 21 Jun 2025 19:12:54 +0000
+Message-ID: <418816.reopened.1750533174@nixpkgs.nixlore.dev>
 In-Reply-To: <418816@nixpkgs.nixlore.dev>
 References: <418816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

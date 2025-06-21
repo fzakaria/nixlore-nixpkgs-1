@@ -1,37 +1,54 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] ci/eval/compare: fix rebuild-stdenv labels
-Date: Sat, 21 Jun 2025 11:39:33 +0000
-Message-ID: <418713.patch.42fdf6c64dee@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] workflows/labels: fix race condition with throttling
+Date: Sat, 21 Jun 2025 11:39:34 +0000
+Message-ID: <418713.patch.21584659f5c1@nixpkgs.nixlore.dev>
 In-Reply-To: <418713@nixpkgs.nixlore.dev>
 References: <418713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418713/commits/42fdf6c64dee993f000a9bca63a07aca96b3e767
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418713/commits/21584659f5c1f90009047c0b7ca60d57a98406e6
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Those have not been working since before the migration from OfBorg.
-Those `rebuildsByKernel` are an attrset of lists coming from
-`groupByKernel` (also see lengthy comment at the top of the file) - thus
-we need `lib.elem` instead.
+When we switched to a scheduled workflow, we also changed these lines to
+take the labels directly from the pull request list we iterate over. At
+the time it saved us an API request. Meanwhile, we have introduced
+throttling to the workflow and this causes a potential race condition:
 
-(cherry picked from commit 19ce5d94bc2b2b4f7230595a425c612ad98c992f)
+When the scheduled or manually triggered workflow is kicked off and
+empties its reservoir of API requests it might be blocked to wait up
+to.. an hour! If this happens, the labels taken from the pull request
+list might already be outdated at the time the workflow continues. This
+would cause some labels to be reset to their original state, which could
+be wrong if, for example, another push has happened in the meantime.
+
+This will have a much bigger impact after the next commit, where *all*
+labels are set every time, thus the `before` part must be accurate.
+
+Fetching the current labels right before managing them reduces this risk
+significantly.
+
+(cherry picked from commit 9581b0c55bfab9a42fd12dc1cadfb4cdb5289308)
 ---
- ci/eval/compare/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .github/workflows/labels.yml | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/ci/eval/compare/default.nix b/ci/eval/compare/default.nix
-index 8b609cc8f2c4..302a2df90611 100644
---- a/ci/eval/compare/default.nix
-+++ b/ci/eval/compare/default.nix
-@@ -100,7 +100,7 @@ let
-           (getLabels rebuildCountByKernel)
-           # Adds "10.rebuild-*-stdenv" label if the "stdenv" attribute was changed
-           ++ lib.mapAttrsToList (kernel: _: "10.rebuild-${kernel}-stdenv") (
--            lib.filterAttrs (_: kernelRebuilds: kernelRebuilds ? "stdenv") rebuildsByKernel
-+            lib.filterAttrs (_: lib.elem "stdenv") rebuildsByKernel
-           )
-           # Adds the "11.by: package-maintainer" label if all of the packages directly
-           # changed are maintained by the PR's author. (https://github.com/NixOS/ofborg/blob/df400f44502d4a4a80fa283d33f2e55a4e43ee90/ofborg/src/tagger.rs#L83-L88)
+diff --git a/.github/workflows/labels.yml b/.github/workflows/labels.yml
+index 0ca429421891..13dc4d0d7c18 100644
+--- a/.github/workflows/labels.yml
++++ b/.github/workflows/labels.yml
+@@ -186,7 +186,11 @@ jobs:
+ 
+                   // Get all currently set labels that we manage
+                   const before =
+-                    pull_request.labels.map(({ name }) => name)
++                    (await github.paginate(github.rest.issues.listLabelsOnIssue, {
++                      ...context.repo,
++                      issue_number: pull_request.number
++                    }))
++                    .map(({ name }) => name)
+                     .filter(name =>
+                       name.startsWith('10.rebuild') ||
+                       name == '11.by: package-maintainer' ||

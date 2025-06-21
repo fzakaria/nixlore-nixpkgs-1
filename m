@@ -1,15 +1,20 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos-rebuild-ng: skip broken test for Nix < 2.18
-Date: Sat, 21 Jun 2025 10:09:43 +0000
-Message-ID: <418572.c2993501209@nixpkgs.nixlore.dev>
-In-Reply-To: <418572@nixpkgs.nixlore.dev>
-References: <418572@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] presenterm: fix `sixel` feature support
+Date: Sat, 21 Jun 2025 10:18:30 +0000
+Message-ID: <418691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418572#issuecomment-2993501209
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418691
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done
+Bot-based backport to `release-25.05`, triggered by a label in #409823.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/418691
+base-commit: d2672b8b5486152c645fc1b0797a54250f6e8b3e

@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "wentasah" <wentasah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thunderbird: 138.0.1 -> 139.0.2
-Date: Sat, 21 Jun 2025 07:20:20 +0000
-Message-ID: <418362.c2993397338@nixpkgs.nixlore.dev>
-In-Reply-To: <418362@nixpkgs.nixlore.dev>
-References: <418362@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: handbrake
+Date: Sat, 21 Jun 2025 07:21:43 +0000
+Message-ID: <418398.c2993399305@nixpkgs.nixlore.dev>
+In-Reply-To: <418398@nixpkgs.nixlore.dev>
+References: <418398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418362#issuecomment-2993397338
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/418398#issuecomment-2993399305
+X-GitHub-Login: wentasah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, I didn't mean to rebuild `thunderbird-esr` 🤔
+Fixed by #418610.

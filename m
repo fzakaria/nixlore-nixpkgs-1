@@ -1,22 +1,34 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wyrd: 1.7.1 -> 1.7.4
-Date: Sat, 21 Jun 2025 19:22:32 +0000
-Message-ID: <414667.rc2160126885@nixpkgs.nixlore.dev>
-In-Reply-To: <414667.patch.a15a1cd29244@nixpkgs.nixlore.dev>
-References: <414667@nixpkgs.nixlore.dev> <414667.patch.a15a1cd29244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wsjtz: 2.7.0-rc7-1.43 -> 2.7.0-rc7-1.48
+Date: Sat, 21 Jun 2025 19:26:11 +0000
+Message-ID: <414690.c2993734513@nixpkgs.nixlore.dev>
+In-Reply-To: <414690@nixpkgs.nixlore.dev>
+References: <414690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414667#discussion_r2160126885
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414690#issuecomment-2993734513
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/wyrd/default.nix b/pkgs/tools/misc/wyrd/default.nix
-> @@ -30,6 +30,7 @@ stdenv.mkDerivation rec {
->    buildInputs = [
->      ocamlPackages.curses
->      ocamlPackages.yojson
-> +    ocamlPackages.camlp-streams
+## `nixpkgs-review` result
 
-If you don't mind, can you keep this list sorted?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 414690`
+Commit: `b93f025e8dbe5c991f14451816fc3692dab331d5`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- wsjtz
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- wsjtz

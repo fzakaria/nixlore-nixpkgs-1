@@ -1,17 +1,15 @@
-From: "Lokito23" <Lokito23@users.noreply.github.com>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Update Request: Steam; Add XDG Background Portal
-Date: Sat, 21 Jun 2025 19:45:52 +0000
-Message-ID: <412212.c2993741967@nixpkgs.nixlore.dev>
-In-Reply-To: <412212@nixpkgs.nixlore.dev>
-References: <412212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coturn: 4.6.3 -> 4.7.0
+Date: Sat, 21 Jun 2025 22:19:48 +0000
+Message-ID: <412534.c2993796068@nixpkgs.nixlore.dev>
+In-Reply-To: <412534@nixpkgs.nixlore.dev>
+References: <412534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/412212#issuecomment-2993741967
-X-GitHub-Login: Lokito23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412534#issuecomment-2993796068
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Found the issue, seems to be related to ValveSoftware/steam-for-linux#10442, it happens with the current Unstable version.
-
-Seems like it's more of a GNOME issue than a Steam issue, though I am unsure about that...
+@devusb have you tested the function or just the successful build?

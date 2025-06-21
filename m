@@ -1,19 +1,15 @@
-From: "abathur" <abathur@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: resholve: When an overlay replaces `resholve`, `resholve.writeScriptBin` is unaffected
-Date: Sat, 21 Jun 2025 19:08:09 +0000
-Message-ID: <418458.c2993727701@nixpkgs.nixlore.dev>
-In-Reply-To: <418458@nixpkgs.nixlore.dev>
-References: <418458@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixos/installation-device:_don=E2=80=99t_includ?= =?utf-8?q?e_`stdenv`?=
+Date: Sat, 21 Jun 2025 19:22:22 +0000
+Message-ID: <418267.c2993733142@nixpkgs.nixlore.dev>
+In-Reply-To: <418267@nixpkgs.nixlore.dev>
+References: <418267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/418458#issuecomment-2993727701
-X-GitHub-Login: abathur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418267#issuecomment-2993733142
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure if this is collateral damage from the weird override dance we have to do to narrowly-enable python2, or if it predated that. 
-
-It might be instructive to see if this approach worked on a nixpkgs rev predating whenever knownVulnerabilities was set on python2 (I think this was early 2023)?
-
-(This is worth sorting out if it isn't an intrinsic byproduct of the vuln stuff, but if I can find time my first focus will be to get the release cut for you and PRed. I'll comment on that in abathur/resholve#103.)
+https://github.com/NixOS/nixpkgs/pull/418819 should make this a bigger win. Apparently it’s some ~80 MiB compressed  savings to drop `stdenv` from the minimal ISO even without it. `stdenv` is currently required for NixOS installations, though (but it’s easy to move those cases to `stdenvNoCC` and offline installs aren’t currently possible yet anyway, so I don’t think it needs to block this).

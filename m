@@ -1,17 +1,21 @@
-From: "codyhahn" <codyhahn@users.noreply.github.com>
+From: "abathur" <abathur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: floorp: floorp sometimes crashes when navigating youtube
-Date: Sat, 21 Jun 2025 17:59:29 +0000
-Message-ID: <418473.c2993699626@nixpkgs.nixlore.dev>
-In-Reply-To: <418473@nixpkgs.nixlore.dev>
-References: <418473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] podget: init at 1.0.0
+Date: Sat, 21 Jun 2025 18:04:25 +0000
+Message-ID: <418219.c2993701831@nixpkgs.nixlore.dev>
+In-Reply-To: <418219@nixpkgs.nixlore.dev>
+References: <418219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/418473#issuecomment-2993699626
-X-GitHub-Login: codyhahn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418219#issuecomment-2993701831
+X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Perhaps unrelated, but I am also experiencing constant crashes using Floorp on nixos-unstable within Hyprland. I don't currently have access to my computer, but I can post my detailed system information later. I am using an AMD 7800XT on x86_64-linux. (NixOS)
+No problem.
 
-For me, the crash is happening on seemingly any website. It started directly after I switched my Hyprland config to be UWSM managed with `programs.hyprland.withUWSM = true`. When I switch back, the crashes no longer occur. I have also tested vanilla Firefox, and does not have the same issue for me, nor does any other application. Whether Floorp is UWSM managed with `uwsm app` command also has no effect.
+makeWrapper is the best option sometimes. (I'm not familiar enough with podget to say which way I'd go myself, here.)
+
+Since it looks like podget is a single file, the main place makeWrapper may bite you is if podget has any undocumented dependencies or adds/changes dependencies in future releases. Since makeWrapper won't block the build, a human will have to notice (whether by reviewing changelog or diffs, or by hitting runtime errors). It looks like they document their dependencies more clearly than most shell projects, so hopefully the "undocumented" part won't be a problem.
+
+If you run into trouble with it later, working through resholve's nags can help surface things to fix/patch in the makeWrapper approach.

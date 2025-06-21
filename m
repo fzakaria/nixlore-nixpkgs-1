@@ -1,16 +1,21 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "matt1432" <matt1432@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tio: fix Bash completion
-Date: Sat, 21 Jun 2025 04:45:47 +0000
-Message-ID: <418512.c2993324228@nixpkgs.nixlore.dev>
-In-Reply-To: <418512@nixpkgs.nixlore.dev>
-References: <418512@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: waydroid
+Date: Sat, 21 Jun 2025 05:06:20 +0000
+Message-ID: <418453.c2993333320@nixpkgs.nixlore.dev>
+In-Reply-To: <418453@nixpkgs.nixlore.dev>
+References: <418453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418512#issuecomment-2993324228
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/418453#issuecomment-2993333320
+X-GitHub-Login: matt1432
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #418623
+You can simply override the python version to 3.12
+
+```nix
+pkgs.waydroid.override {
+  python3Packages = pkgs.python312Packages;
+}
+```

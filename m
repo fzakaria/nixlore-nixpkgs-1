@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsystemtap: 5.2 -> 5.3
-Date: Fri, 20 Jun 2025 21:15:03 +0000
-Message-ID: <405569.merged.1750454103@nixpkgs.nixlore.dev>
-In-Reply-To: <405569@nixpkgs.nixlore.dev>
-References: <405569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] passt: 2025_05_03.587980c -> 2025_06_11.0293c6f
+Date: Sat, 21 Jun 2025 11:15:35 +0000
+Message-ID: <405790.c2993527412@nixpkgs.nixlore.dev>
+In-Reply-To: <405790@nixpkgs.nixlore.dev>
+References: <405790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405569
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405790#issuecomment-2993527412
+X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 83c0a744fa25921dd2330a54056cf21f0327c91f.
+cc @alyssais because you are the latest commit's author.

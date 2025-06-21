@@ -1,15 +1,27 @@
-From: "Andy3153" <Andy3153@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] beammp-launcher: init at 2.4.0
-Date: Fri, 20 Jun 2025 22:24:18 +0000
-Message-ID: <413940.c2993042217@nixpkgs.nixlore.dev>
-In-Reply-To: <413940@nixpkgs.nixlore.dev>
-References: <413940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gradia: init at 1.4.3
+Date: Sat, 21 Jun 2025 11:21:39 +0000
+Message-ID: <414010.c2993529918@nixpkgs.nixlore.dev>
+In-Reply-To: <414010@nixpkgs.nixlore.dev>
+References: <414010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413940#issuecomment-2993042217
-X-GitHub-Login: Andy3153
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414010#issuecomment-2993529918
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Was working on the [same exact thing in a personal repo](https://github.com/Andy3153/my-nixpkgs/blob/1243bc018538b67056b951d52adda6993375b7ce/pkgs/beammp-launcher.nix), and I wanted to clean it up and upstream it after their root CA certificate problem was resolved, but you beat me to it. I was thinking, would it be wrong to create a .desktop file ourselves, with the `Terminal=True` property set?
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 414010`
+Commit: `ffbd6bdb409c07d222426ad3d756de2941e4acbd`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gradia

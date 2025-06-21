@@ -1,39 +1,27 @@
 From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] workflows/{check,reviewers}: don't run on staging-like PRs
-Date: Sat, 21 Jun 2025 20:43:24 +0000
-Message-ID: <418496.rc2160148294@nixpkgs.nixlore.dev>
+Date: Sat, 21 Jun 2025 20:48:20 +0000
+Message-ID: <418496.rc2160149001@nixpkgs.nixlore.dev>
 In-Reply-To: <418496.patch.7763be5a8046@nixpkgs.nixlore.dev>
 References: <418496@nixpkgs.nixlore.dev> <418496.patch.7763be5a8046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418496#discussion_r2160148294
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418496#discussion_r2160149001
 X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/ci/supportedBranches.js b/ci/supportedBranches.js
-> @@ -0,0 +1,62 @@
+> diff --git a/ci/README.md b/ci/README.md
+> @@ -20,3 +20,31 @@ Arguments:
 > [...]
-> +    stable: (version ?? 'unstable') !== 'unstable',
-> +    type: typeConfig[prefix] ?? [ 'wip' ]
-> +  }
-> +}
+> +  - Deprecated: All other branches, not matched by channel/development.
+> +  - Pull Requests are optional.
+> +  - Short-lived, force push allowed, deleted after merge.
 > +
-> +module.exports = { classify }
+> +Some branches also have a version component, which is either `unstable` or `YY.MM`.
 > +
-> +// Called directly via CLI, not imported.
+> +`ci/supportedBranches.js` is a script used by CI to classify the base and head branches of a Pull Request.
+> +This classification will then be used to skip certain jobs.
 
-The current wording sounds like an instruction not to import.
-
-
-```suggestion
-// If called directly via CLI, i.e. was not imported.
-```
-
-Or
-
-```suggestion
-// If called directly via CLI, run the following tests:
-// (Skipped when imported by another module)
-```
+Should this paragraph mention that the script includes basic test cases, that are printed when run locally?

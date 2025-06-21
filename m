@@ -1,19 +1,24 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] nixos: Add meta.tests
-Date: Sat, 21 Jun 2025 12:30:13 +0000
-Message-ID: <413892.c2993556867@nixpkgs.nixlore.dev>
+Date: Sat, 21 Jun 2025 12:32:05 +0000
+Message-ID: <413892.c2993557608@nixpkgs.nixlore.dev>
 In-Reply-To: <413892@nixpkgs.nixlore.dev>
 References: <413892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413892#issuecomment-2993556867
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413892#issuecomment-2993557608
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `runTest` equally knows about the location of the test file.
+> Got it. You want it to work for test files too, and for that we need #403839. So we'd have the following relations:
+>
+> module file <-> test (this PR)
+> test <-> test files (#403839)
 
-https://github.com/NixOS/nixpkgs/pull/403839 knows it even better; it knows the whole imports closure, not just the top, and it can see through anonymous modules.
+OK, cool. If that works, I'm happy.
 
-Sgtm, but also no problem to pivot to something else, e.g. directory based, if at some point that seems to be better.
+> Alternatively, you could sidestep the module system and make everything directory-based with CODEOWNERS.
+
+Yeah - I have different ideas for codeowners. I ideally want less of them, not more. `meta.maintainers` is nice, because it's defined *in* the package/module. And NixOS modules and their tests are nicely isolated in principle, so maintainers should work well there.

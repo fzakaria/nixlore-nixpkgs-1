@@ -1,13 +1,13 @@
-From: "zincentimeter" <zincentimeter@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] perl: apply patch for CVE-2025-40909
-Date: Sat, 21 Jun 2025 10:08:28 +0000
-Message-ID: <412233.rc2159996387@nixpkgs.nixlore.dev>
-In-Reply-To: <412233.patch.88c1caa7d016@nixpkgs.nixlore.dev>
-References: <412233@nixpkgs.nixlore.dev> <412233.patch.88c1caa7d016@nixpkgs.nixlore.dev>
+Date: Sat, 21 Jun 2025 12:22:25 +0000
+Message-ID: <412233.rc2160022598@nixpkgs.nixlore.dev>
+In-Reply-To: <412233.rc2159996387@nixpkgs.nixlore.dev>
+References: <412233@nixpkgs.nixlore.dev> <412233.rc2159996387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412233#discussion_r2159996387
-X-GitHub-Login: zincentimeter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412233#discussion_r2160022598
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > + d_fdim='undef'
 > ++d_fdopendir=undef
 
-The same problem mentioned before: https://github.com/NixOS/nixpkgs/pull/412233/files/88c1caa7d016c401082a44979bfde7e5e276048f#r2159996151
+But this isn't nixpkgs work.  We just got the patch from upstream:
+https://github.com/Perl/perl5/commit/918bfff86ca8d6d4e4ec5b30994451e0bd74aba9

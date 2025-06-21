@@ -1,15 +1,27 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.root: add Python package for root
-Date: Sat, 21 Jun 2025 18:31:41 +0000
-Message-ID: <418688.c2993713099@nixpkgs.nixlore.dev>
-In-Reply-To: <418688@nixpkgs.nixlore.dev>
-References: <418688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oha: 1.8.0 -> 1.9.0
+Date: Sat, 21 Jun 2025 18:33:09 +0000
+Message-ID: <418730.c2993713625@nixpkgs.nixlore.dev>
+In-Reply-To: <418730@nixpkgs.nixlore.dev>
+References: <418730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418688#issuecomment-2993713099
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418730#issuecomment-2993713625
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I caught COVID-19. Will review when getting better.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 418730`
+Commit: `585e4a8b6a0a7efee23e3a07137819612b5931ff`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- oha

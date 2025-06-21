@@ -1,50 +1,95 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "Colin" <colin@uninsane.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sdl3: fix cross compilation
-Date: Sat, 21 Jun 2025 07:03:46 +0000
-Message-ID: <418646@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sdl3: fix cross compilation
+Date: Sat, 21 Jun 2025 07:03:47 +0000
+Message-ID: <418646.patch.3a21e9629f4c@nixpkgs.nixlore.dev>
+In-Reply-To: <418646@nixpkgs.nixlore.dev>
+References: <418646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418646
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418646/commits/3a21e9629f4cb3af8bdbef76f999387f2441c464
 X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- fixes `nix-build -A pkgsCross.aarch64-multiplatform.sdl3`
-
-may require cherry-picking this [ibusMinimal buildfix](https://github.com/NixOS/nixpkgs/pull/418644) as sdl3 has ibusMinimal as a build input, but these PRs can be merged in any order.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/sd/sdl3/package.nix | 29 ++++++++++++-----------------
+ 1 file changed, 12 insertions(+), 17 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/418646
-base-commit: d9f7cbb224c3343b0e9cfa99ef5400b76a648e5c
+diff --git a/pkgs/by-name/sd/sdl3/package.nix b/pkgs/by-name/sd/sdl3/package.nix
+index 236e0c69af41..a1dc97d94c68 100644
+--- a/pkgs/by-name/sd/sdl3/package.nix
++++ b/pkgs/by-name/sd/sdl3/package.nix
+@@ -50,7 +50,6 @@
+     config.pulseaudio or stdenv.hostPlatform.isLinux && !stdenv.hostPlatform.isAndroid,
+   libudevSupport ? stdenv.hostPlatform.isLinux && !stdenv.hostPlatform.isAndroid,
+   sndioSupport ? false,
+-  testSupport ? true,
+   traySupport ? true,
+   waylandSupport ? stdenv.hostPlatform.isLinux && !stdenv.hostPlatform.isAndroid,
+   x11Support ? !stdenv.hostPlatform.isAndroid && !stdenv.hostPlatform.isWindows,
+@@ -65,15 +64,12 @@ stdenv.mkDerivation (finalAttrs: {
+   pname = "sdl3";
+   version = "3.2.16";
+ 
+-  outputs =
+-    [
+-      "lib"
+-      "dev"
+-      "out"
+-    ]
+-    ++ lib.optionals testSupport [
+-      "installedTests"
+-    ];
++  outputs = [
++    "lib"
++    "dev"
++    "out"
++    "installedTests"
++  ];
+ 
+   src = fetchFromGitHub {
+     owner = "libsdl-org";
+@@ -85,7 +81,7 @@ stdenv.mkDerivation (finalAttrs: {
+   postPatch =
+     # Tests timeout on Darwin
+     # `testtray` loads assets from a relative path, which we are patching to be absolute
+-    lib.optionalString testSupport ''
++    lib.optionalString (finalAttrs.finalPackage.doCheck) ''
+       substituteInPlace test/CMakeLists.txt \
+         --replace-fail 'set(noninteractive_timeout 10)' 'set(noninteractive_timeout 30)'
+ 
+@@ -175,17 +171,17 @@ stdenv.mkDerivation (finalAttrs: {
+     (lib.cmakeBool "SDL_PIPEWIRE" pipewireSupport)
+     (lib.cmakeBool "SDL_PULSEAUDIO" pulseaudioSupport)
+     (lib.cmakeBool "SDL_SNDIO" sndioSupport)
+-    (lib.cmakeBool "SDL_TEST_LIBRARY" testSupport)
++    (lib.cmakeBool "SDL_TEST_LIBRARY" true)
+     (lib.cmakeBool "SDL_TRAY_DUMMY" (!traySupport))
+     (lib.cmakeBool "SDL_WAYLAND" waylandSupport)
+     (lib.cmakeBool "SDL_WAYLAND_LIBDECOR" libdecorSupport)
+     (lib.cmakeBool "SDL_X11" x11Support)
+ 
+-    (lib.cmakeBool "SDL_TESTS" finalAttrs.finalPackage.doCheck)
+-    (lib.cmakeBool "SDL_INSTALL_TESTS" testSupport)
++    (lib.cmakeBool "SDL_TESTS" true)
++    (lib.cmakeBool "SDL_INSTALL_TESTS" true)
+   ];
+ 
+-  doCheck = testSupport && stdenv.buildPlatform.canExecute stdenv.hostPlatform;
++  doCheck = true;
+ 
+   # See comment below. We actually *do* need these RPATH entries
+   dontPatchELF = true;
+@@ -198,10 +194,9 @@ stdenv.mkDerivation (finalAttrs: {
+     ) "-rpath ${lib.makeLibraryPath (finalAttrs.dlopenBuildInputs)}";
+   };
+ 
+-  postInstall = lib.optionalString testSupport ''
++  postInstall = ''
+     moveToOutput "share/installed-tests" "$installedTests"
+     moveToOutput "libexec/installed-tests" "$installedTests"
+-    install -Dm 444 -t $installedTests/share/assets test/*.bmp
+   '';
+ 
+   passthru = {

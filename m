@@ -1,48 +1,67 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] linux-firmware 20250613 -> 20250621
-Date: Sat, 21 Jun 2025 14:06:32 +0000
-Message-ID: <418764@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] linux-firmware: switch to fetching from gitlab, drop custom update script
+Date: Sat, 21 Jun 2025 14:06:33 +0000
+Message-ID: <418764.patch.9538821df972@nixpkgs.nixlore.dev>
+In-Reply-To: <418764@nixpkgs.nixlore.dev>
+References: <418764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418764
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418764/commits/9538821df97280e3956b709acd0b91f5551ac608
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updating to latest commit to pick up AMDGPU fixes.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/li/linux-firmware/package.nix |  9 +++++----
+ pkgs/by-name/li/linux-firmware/update.sh   | 10 ----------
+ 2 files changed, 5 insertions(+), 14 deletions(-)
+ delete mode 100755 pkgs/by-name/li/linux-firmware/update.sh
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/418764
-base-commit: d8e2a591c7062b21e22e08e9df44bee7146ccbb9
+diff --git a/pkgs/by-name/li/linux-firmware/package.nix b/pkgs/by-name/li/linux-firmware/package.nix
+index e1a6f4e9fade..c099eac43352 100644
+--- a/pkgs/by-name/li/linux-firmware/package.nix
++++ b/pkgs/by-name/li/linux-firmware/package.nix
+@@ -1,6 +1,6 @@
+ {
+   stdenvNoCC,
+-  fetchzip,
++  fetchFromGitLab,
+   lib,
+   python3,
+   rdfind,
+@@ -24,8 +24,10 @@ stdenvNoCC.mkDerivation rec {
+   pname = "linux-firmware";
+   version = "20250613";
+ 
+-  src = fetchzip {
+-    url = "https://cdn.kernel.org/pub/linux/kernel/firmware/linux-firmware-${version}.tar.xz";
++  src = fetchFromGitLab {
++    owner = "kernel-firmware";
++    repo = "linux-firmware";
++    rev = version;
+     hash = "sha256-qygwQNl99oeHiCksaPqxxeH+H7hqRjbqN++Hf9X+gzs=";
+   };
+ 
+@@ -57,5 +59,4 @@ stdenvNoCC.mkDerivation rec {
+     maintainers = with maintainers; [ fpletz ];
+     priority = 6; # give precedence to kernel firmware
+   };
+-  passthru.updateScript = ./update.sh;
+ }
+diff --git a/pkgs/by-name/li/linux-firmware/update.sh b/pkgs/by-name/li/linux-firmware/update.sh
+deleted file mode 100755
+index 7886e93571ab..000000000000
+--- a/pkgs/by-name/li/linux-firmware/update.sh
++++ /dev/null
+@@ -1,10 +0,0 @@
+-#!/usr/bin/env nix-shell
+-#!nix-shell -i bash -p git -p common-updater-scripts
+-
+-set -eu -o pipefail
+-
+-repo="https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git"
+-
+-revision="$(git ls-remote --refs --tags --sort refname "$repo" | tail -n1 | cut -f2 | cut -d '/' -f3)"
+-
+-update-source-version linux-firmware "$revision"

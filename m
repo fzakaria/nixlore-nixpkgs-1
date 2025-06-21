@@ -1,59 +1,61 @@
 From: "Martin Joerg" <martin.joerg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.python-keycloak: modernize
-Date: Sat, 21 Jun 2025 10:02:37 +0000
-Message-ID: <418687.patch.4a485c426586@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.python-keycloak: enable checks
+Date: Sat, 21 Jun 2025 10:02:38 +0000
+Message-ID: <418687.patch.1c44a8ef547f@nixpkgs.nixlore.dev>
 In-Reply-To: <418687@nixpkgs.nixlore.dev>
 References: <418687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418687/commits/4a485c4265865ca5e8ab1ad3e25f0a1a76f04908
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418687/commits/1c44a8ef547f821da4f4e8d4f7df1cd99105fe1f
 X-GitHub-Login: mjoerg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/python-keycloak/default.nix         | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ .../python-keycloak/default.nix               | 25 +++++++++++++++++--
+ 1 file changed, 23 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/python-keycloak/default.nix b/pkgs/development/python-modules/python-keycloak/default.nix
-index 0ac6c2b31550..7ce0c93f129e 100644
+index 7ce0c93f129e..c41d940ea046 100644
 --- a/pkgs/development/python-modules/python-keycloak/default.nix
 +++ b/pkgs/development/python-modules/python-keycloak/default.nix
-@@ -11,7 +11,7 @@
+@@ -9,6 +9,9 @@
+   poetry-core,
+   requests,
    requests-toolbelt,
++  freezegun,
++  pytest-asyncio,
++  pytestCheckHook,
  }:
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "python-keycloak";
-   version = "7.0.2";
-   pyproject = true;
-@@ -19,14 +19,14 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "marcospereirampj";
-     repo = "python-keycloak";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-3JHmVfGd5X5aEZt8O7Aj/UfYpLtDsI6MPwWxLo7SGBs=";
-   };
+ buildPythonPackage (finalAttrs: {
+@@ -40,8 +43,26 @@ buildPythonPackage (finalAttrs: {
+     requests-toolbelt
+   ];
  
-   postPatch = ''
-     # Upstream doesn't set version
-     substituteInPlace pyproject.toml \
--      --replace-fail 'version = "0.0.0"' 'version = "${version}"'
-+      --replace-fail 'version = "0.0.0"' 'version = "${finalAttrs.version}"'
-   '';
+-  # Test fixtures require a running keycloak instance
+-  doCheck = false;
++  nativeCheckInputs = [
++    freezegun
++    pytest-asyncio
++    pytestCheckHook
++  ];
++
++  # conftest.py requires these variables to be set,
++  # even if the respective tests are disabled
++  preCheck = ''
++    export KEYCLOAK_{HOST,PORT,ADMIN{,_PASSWORD}}=
++  '';
++
++  disabledTestPaths = [
++    # these tests require a running keycloak instance
++    "tests/test_keycloak_openid.py"
++    "tests/test_keycloak_admin.py"
++    "tests/test_keycloak_uma.py"
++    # requires docker
++    "tests/test_pkce_flow.py"
++  ];
  
-   build-system = [ poetry-core ];
-@@ -48,8 +48,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Provides access to the Keycloak API";
-     homepage = "https://github.com/marcospereirampj/python-keycloak";
--    changelog = "https://github.com/marcospereirampj/python-keycloak/blob/${src.tag}/CHANGELOG.md";
-+    changelog = "https://github.com/marcospereirampj/python-keycloak/blob/${finalAttrs.src.rev}/CHANGELOG.md";
-     license = lib.licenses.mit;
-     maintainers = [ ];
-   };
--}
-+})
+   pythonImportsCheck = [ "keycloak" ];
+ 

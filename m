@@ -1,27 +1,15 @@
-From: "m04f" <m04f@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.djoser: init at 2.3.1
-Date: Sat, 21 Jun 2025 09:04:51 +0000
-Message-ID: <418489.rc2159984079@nixpkgs.nixlore.dev>
-In-Reply-To: <418489.rc2159862452@nixpkgs.nixlore.dev>
-References: <418489@nixpkgs.nixlore.dev> <418489.rc2159862452@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: wpsoffice
+Date: Sat, 21 Jun 2025 09:07:07 +0000
+Message-ID: <418474.closed.1750496827@nixpkgs.nixlore.dev>
+In-Reply-To: <418474@nixpkgs.nixlore.dev>
+References: <418474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418489#discussion_r2159984079
-X-GitHub-Login: m04f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/418474
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/djoser/default.nix b/pkgs/development/python-modules/djoser/default.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +  ];
-> +
-> +  pyproject = true;
-> +
-> +  build-system = [
-> +    poetry-core
-> +  ];
-> +
-
-ok
+Closed.

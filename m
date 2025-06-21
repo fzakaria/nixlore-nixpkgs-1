@@ -1,48 +1,93 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stacs: 0.2.0 -> 0.5.1
-Date: Sat, 21 Jun 2025 05:10:52 +0000
-Message-ID: <418629@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stacs: 0.2.0 -> 0.5.1
+Date: Sat, 21 Jun 2025 05:10:53 +0000
+Message-ID: <418629.patch.9c070c95dd37@nixpkgs.nixlore.dev>
+In-Reply-To: <418629@nixpkgs.nixlore.dev>
+References: <418629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418629
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418629/commits/9c070c95dd373be7ed339f637f7b08dedc8e08ce
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/stacscan/stacs/compare/0.2.0...0.5.1
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/st/stacs/package.nix | 36 ++++++++++++++++++++++---------
+ 1 file changed, 26 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/418629
-base-commit: 5abe434c7d59ea2efd729690ffce705299a0ed73
+diff --git a/pkgs/by-name/st/stacs/package.nix b/pkgs/by-name/st/stacs/package.nix
+index 4d96c29f1730..75f2dafe7e9f 100644
+--- a/pkgs/by-name/st/stacs/package.nix
++++ b/pkgs/by-name/st/stacs/package.nix
+@@ -2,31 +2,47 @@
+   lib,
+   fetchFromGitHub,
+   python3,
++  libarchive,
+ }:
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "stacs";
+-  version = "0.2.0";
++  version = "0.5.1";
++  pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "stacscan";
+     repo = "stacs";
+-    rev = version;
+-    sha256 = "00ZYdpJktqUXdzPcouHyZcOQyFm7jdFNVuDqsufOviE=";
++    tag = version;
++    hash = "sha256-u0yFzId5RAOnJfTDPRUc8E624zIWyCDe3/WlrJ5iuxA=";
+   };
+ 
+-  nativeBuildInputs = with python3.pkgs; [
+-    setupmeta
++  # remove upstream workaround for darwin
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace-fail 'if platform.system() == "Darwin":' "if False:"
++  '';
++
++  buildInputs = [ libarchive ];
++
++  build-system = with python3.pkgs; [
++    pybind11
++    setuptools
++    setuptools-scm
+   ];
+ 
+-  propagatedBuildInputs = with python3.pkgs; [
++  dependencies = with python3.pkgs; [
+     click
++    colorama
+     pydantic_1
+-    typing-extensions
+     yara-python
++    zstandard
+   ];
+ 
++  pythonRelaxDeps = [ "yara-python" ];
++
+   nativeCheckInputs = with python3.pkgs; [
++    pytest-cov-stub
+     pytestCheckHook
+   ];
+ 
+@@ -34,11 +50,11 @@ python3.pkgs.buildPythonApplication rec {
+     "stacs"
+   ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Static token and credential scanner";
+     mainProgram = "stacs";
+     homepage = "https://github.com/stacscan/stacs";
+-    license = with licenses; [ bsd3 ];
+-    maintainers = with maintainers; [ fab ];
++    license = with lib.licenses; [ bsd3 ];
++    maintainers = with lib.maintainers; [ fab ];
+   };
+ }

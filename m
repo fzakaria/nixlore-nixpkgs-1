@@ -1,15 +1,15 @@
-From: "matt1432" <matt1432@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: waydroid
-Date: Sat, 21 Jun 2025 06:47:28 +0000
-Message-ID: <418453.c2993375043@nixpkgs.nixlore.dev>
-In-Reply-To: <418453@nixpkgs.nixlore.dev>
-References: <418453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thunderbird: 138.0.1 -> 139.0.2
+Date: Sat, 21 Jun 2025 07:07:38 +0000
+Message-ID: <418362.merged.1750489658@nixpkgs.nixlore.dev>
+In-Reply-To: <418362@nixpkgs.nixlore.dev>
+References: <418362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/418453#issuecomment-2993375043
-X-GitHub-Login: matt1432
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418362
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR looks like it should fix this issue: https://github.com/NixOS/nixpkgs/pull/418518
+Merged into master as 003b782cf025d93a088bac63bd2a847d02f7a502.

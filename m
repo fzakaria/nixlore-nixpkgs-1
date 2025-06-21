@@ -1,24 +1,27 @@
 From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] calibre: add native dialog
-Date: Sat, 21 Jun 2025 18:37:54 +0000
-Message-ID: <416597.rc2160114465@nixpkgs.nixlore.dev>
+Date: Sat, 21 Jun 2025 18:43:10 +0000
+Message-ID: <416597.rc2160115794@nixpkgs.nixlore.dev>
 In-Reply-To: <416597.patch.7ca64ba3dd68@nixpkgs.nixlore.dev>
 References: <416597@nixpkgs.nixlore.dev> <416597.patch.7ca64ba3dd68@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416597#discussion_r2160114465
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416597#discussion_r2160115794
 X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ca/calibre/package.nix b/pkgs/by-name/ca/calibre/package.nix
-> @@ -200,6 +202,7 @@ stdenv.mkDerivation (finalAttrs: {
->                libjpeg
->                libwebp
->                optipng
-> +              zenity
+> diff --git a/pkgs/by-name/ca/calibre/fix_native_dialog.patch b/pkgs/by-name/ca/calibre/fix_native_dialog.patch
+> @@ -0,0 +1,13 @@
+> [...]
+> +index 8b78c6f8cc..19118dd0ce 100644
+> +--- a/src/calibre/gui2/__init__.py
+> ++++ b/src/calibre/gui2/__init__.py
+> +@@ -969,7 +969,7 @@ def file_icon_provider():
+> +     from calibre.gui2.win_file_dialogs import is_ok as has_windows_file_dialog_helper
+> +     has_windows_file_dialog_helper = has_windows_file_dialog_helper()
+> + has_linux_file_dialog_helper = False
+> +-if not iswindows and not ismacos and 'CALIBRE_NO_NATIVE_FILEDIALOGS' not in os.environ and getattr(sys, 'frozen', False):
 
-`calibre` supports both zenity and kdialog and chooses whichever is available and based on environment. I don't think zenity should be preferred by the derivation, just let the app logic check user's PATH.
-```suggestion
-```
+Do you know the reason why it is disabled for frozen installs? It seems like either this patch should be upstreamed or our derivation is somehow wrong to install it frozen.

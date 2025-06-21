@@ -1,17 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] haskellPackages: stackage LTS 23.21 -> LTS 23.24
-Date: Sat, 21 Jun 2025 11:35:39 +0000
-Message-ID: <413046.c2993535384@nixpkgs.nixlore.dev>
+Date: Sat, 21 Jun 2025 11:50:42 +0000
+Message-ID: <413046.c2993540849@nixpkgs.nixlore.dev>
 In-Reply-To: <413046@nixpkgs.nixlore.dev>
 References: <413046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413046#issuecomment-2993535384
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413046#issuecomment-2993540849
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Assuming the GHC 9.6.4 failure is not transient (which it likely is, I think - I'll build it right now)
-
-I built `haskell.packages.ghc964.haskell-language-server` successfully, so that one is good.
+https://github.com/NixOS/nixpkgs/pull/418716

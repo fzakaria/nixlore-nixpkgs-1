@@ -1,64 +1,19 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "ArchercatNEO" <ArchercatNEO@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-25.05] libvncserver: 0.9.14 -> 0.9.15
-Date: Sat, 21 Jun 2025 14:25:24 +0000
-Message-ID: <418511.c2993608407@nixpkgs.nixlore.dev>
-In-Reply-To: <418511@nixpkgs.nixlore.dev>
-References: <418511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {python313Packages.pyliblo,raysession}: drop
+Date: Sat, 21 Jun 2025 14:27:08 +0000
+Message-ID: <418499.c2993609201@nixpkgs.nixlore.dev>
+In-Reply-To: <418499@nixpkgs.nixlore.dev>
+References: <418499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418511#issuecomment-2993608407
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418499#issuecomment-2993609201
+X-GitHub-Login: ArchercatNEO
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> https://github.com/Houston4444/RaySession/blob/4615d1a9de5573acaca10f31fed54495499a9c7a/INSTALL.md?plain=1#L72
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+What do you intend by this? The fork mentioned is the one I mentioned in option 2. We do not currently package the fork and option 2 is precisely to replace pyliblo with its fork. It would have to be "messing with the pyliblo expression" since the src needs to change. I have tested it and fixes the build problem on python 3.13 but obviously won't fix the missing `cgitb` module (which would be its own PR).
 
-Command: `nixpkgs-review pr 418511`
-Commit: `83b88caccd283f3c7b85a51c7d97b3df4155df0d`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 29 packages built:
-
-- arcan
-- arcan-all-wrapped
-- arcan-wrapped
-- arcan.dev
-- arcan.lib
-- arcan.man
-- cat9-wrapped
-- durden-wrapped
-- kdePackages.krdc
-- kdePackages.krdc.debug
-- kdePackages.krdc.dev
-- kdePackages.krdc.devtools
-- kdePackages.krfb
-- kdePackages.krfb.debug
-- kdePackages.krfb.dev
-- kdePackages.krfb.devtools
-- kmsvnc
-- libsForQt5.krdc (plasma5Packages.krdc)
-- libsForQt5.krfb (plasma5Packages.krfb)
-- libvncserver
-- libvncserver.dev
-- multivnc
-- pipeworld-wrapped
-- prio-wrapped
-- remmina
-- shoreline
-- virt-manager-qt
-- x11vnc
-- xarcan
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 3 packages built:
-
-- libvncserver
-- libvncserver.dev
-- remmina
+If you support moving to the fork I can make a different PR to do just that and we can close this one without merge.

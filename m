@@ -1,65 +1,70 @@
-From: "wrmilling" <wrmilling@users.noreply.github.com>
+From: "Winston R. Milling" <Winston@Milli.ng>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] msedit: init at v1.2.0
-Date: Sat, 21 Jun 2025 16:39:32 +0000
-Message-ID: <418791@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] msedit: init at v1.2.0
+Date: Sat, 21 Jun 2025 16:39:33 +0000
+Message-ID: <418791.patch.95a99f991798@nixpkgs.nixlore.dev>
+In-Reply-To: <418791@nixpkgs.nixlore.dev>
+References: <418791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418791
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418791/commits/95a99f9917985d528a87214587d9a2e11fa72bb4
 X-GitHub-Login: wrmilling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-init the `msedit` package at v1.2.0.
-
 https://github.com/microsoft/edit/releases/tag/v1.2.0
-
-Have not done much rust packaging, please let me know if there is a better way of doing anything.
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review`
-
 ---
-### `x86_64-linux`
+ pkgs/by-name/ms/msedit/package.nix | 44 ++++++++++++++++++++++++++++++
+ 1 file changed, 44 insertions(+)
+ create mode 100644 pkgs/by-name/ms/msedit/package.nix
 
-  :white_check_mark: 1 package built:
-
-- msedit
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
----
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/418791
-base-commit: 2147c833c8c27e89510971fe9c1ec1f921810015
+diff --git a/pkgs/by-name/ms/msedit/package.nix b/pkgs/by-name/ms/msedit/package.nix
+new file mode 100644
+index 000000000000..dabe47f38500
+--- /dev/null
++++ b/pkgs/by-name/ms/msedit/package.nix
+@@ -0,0 +1,44 @@
++{
++  lib,
++  fetchFromGitHub,
++  rustPlatform,
++  icu,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  # msedit is preferred alternate naming according to upstream:
++  # https://github.com/microsoft/edit?tab=readme-ov-file#package-naming
++  pname = "msedit";
++  version = "v1.2.0";
++
++  # Upstream recommends nightly
++  # https://github.com/microsoft/edit?tab=readme-ov-file#build-instructions
++  RUSTC_BOOTSTRAP = true;
++
++  src = fetchFromGitHub {
++    owner = "microsoft";
++    repo = "edit";
++    tag = finalAttrs.version;
++    hash = "sha256-G5U5ervW1NAQY/fnwOWv1FNuKcP+HYcAW5w87XHqgA8=";
++  };
++
++  cargoHash = "sha256-ceAaaR+N03Dq2MHYel4sHDbbYUOr/ZrtwqJwhaUbC2o=";
++
++  # Optional Dependency for find/replace support:
++  # https://github.com/microsoft/edit?tab=readme-ov-file#icu-library-name-soname
++  buildInputs = [
++    icu
++  ];
++
++  postFixup = ''
++    patchelf --add-rpath ${ icu }/lib $out/bin/*
++  '';
++
++  meta = {
++    description = "A simple editor which pays homage to the classic MS-DOS Editor";
++    homepage = "https://github.com/microsoft/edit";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ wrmilling ];
++    mainProgram = "edit";
++  };
++})

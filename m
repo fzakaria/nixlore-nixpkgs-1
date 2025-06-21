@@ -1,63 +1,86 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.orderedmultidict: modernize
-Date: Sat, 21 Jun 2025 00:50:26 +0000
-Message-ID: <418591.patch.27e00a874342@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.furl: modernize
+Date: Sat, 21 Jun 2025 00:50:27 +0000
+Message-ID: <418591.patch.bbca52fd9960@nixpkgs.nixlore.dev>
 In-Reply-To: <418591@nixpkgs.nixlore.dev>
 References: <418591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418591/commits/27e00a8743425190a0ece70d7a975c55ec1ff166
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418591/commits/bbca52fd9960a8f776ed664720f7a92977cf029e
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../orderedmultidict/default.nix              | 22 +++++++++++--------
- 1 file changed, 13 insertions(+), 9 deletions(-)
+ .../python-modules/furl/default.nix           | 29 ++++++++++---------
+ 1 file changed, 16 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/development/python-modules/orderedmultidict/default.nix b/pkgs/development/python-modules/orderedmultidict/default.nix
-index 1d625b114f23..361ecc236318 100644
---- a/pkgs/development/python-modules/orderedmultidict/default.nix
-+++ b/pkgs/development/python-modules/orderedmultidict/default.nix
-@@ -3,29 +3,33 @@
+diff --git a/pkgs/development/python-modules/furl/default.nix b/pkgs/development/python-modules/furl/default.nix
+index b61b51976e1a..9d136aa97c10 100644
+--- a/pkgs/development/python-modules/furl/default.nix
++++ b/pkgs/development/python-modules/furl/default.nix
+@@ -1,38 +1,40 @@
+ {
+   lib,
    buildPythonPackage,
-   fetchPypi,
-   flake8,
-+  pytestCheckHook,
+-  fetchPypi,
+-  pythonAtLeast,
+-  flake8,
++  fetchFromGitHub,
+   orderedmultidict,
+   pytestCheckHook,
 +  setuptools,
    six,
--  pythonOlder,
--  importlib-metadata,
  }:
  
  buildPythonPackage rec {
-   pname = "orderedmultidict";
-   version = "1.0.1";
+   pname = "furl";
+   version = "2.1.4";
 -  format = "setuptools";
 +  pyproject = true;
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "1bc2v0yflsxjyyjx4q9wqx0j3bvzcw9z87d5pz4iqac7bsxhn1q4";
-+    hash = "sha256-BAcLu16HKRzJv6Ud9BNnf68hQcc8YdKl97Jr6jzYgq0=";
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "sha256-h3ZXUBJmySkmlzn7X1mAU0pBq9a7q8s2fBNtHTsqYBU=";
++  src = fetchFromGitHub {
++    owner = "gruns";
++    repo = "furl";
++    tag = "v${version}";
++    hash = "sha256-NRkOJlluZjscM4ZhxHoXIzV2A0+mrkaw7rcxfklGCHs=";
    };
  
--  nativeCheckInputs = [ flake8 ];
-+  build-system = [ setuptools ];
+   # With python 3.11.4, invalid IPv6 address does throw ValueError
+   # https://github.com/gruns/furl/issues/164#issuecomment-1595637359
+   postPatch = ''
+     substituteInPlace tests/test_furl.py \
+-      --replace '[0:0:0:0:0:0:0:1:1:1:1:1:1:1:1:9999999999999]' '[2001:db8::9999]'
++      --replace-fail '[0:0:0:0:0:0:0:1:1:1:1:1:1:1:1:9999999999999]' '[2001:db8::9999]'
+   '';
  
--  propagatedBuildInputs = [ six ] ++ lib.optionals (pythonOlder "3.8") [ importlib-metadata ];
-+  dependencies = [ six ];
+-  propagatedBuildInputs = [
++  build-system = [ setuptools ];
++
++  dependencies = [
+     orderedmultidict
+     six
+   ];
+ 
+   nativeCheckInputs = [
+-    flake8
+     pytestCheckHook
+   ];
+ 
+@@ -44,10 +46,11 @@ buildPythonPackage rec {
+ 
+   pythonImportsCheck = [ "furl" ];
  
 -  meta = with lib; {
-+  pythonImportsCheck = [ "orderedmultidict" ];
-+
-+  nativeCheckInputs = [ pytestCheckHook ];
-+
 +  meta = {
-     description = "Ordered Multivalue Dictionary";
-     homepage = "https://github.com/gruns/orderedmultidict";
--    license = licenses.publicDomain;
++    changelog = "https://github.com/gruns/furl/releases/tag/${src.tag}";
+     description = "Python library that makes parsing and manipulating URLs easy";
+     homepage = "https://github.com/gruns/furl";
+-    license = licenses.unlicense;
 -    maintainers = with maintainers; [ vanzef ];
 +    license = lib.licenses.unlicense;
 +    maintainers = with lib.maintainers; [ vanzef ];

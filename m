@@ -1,15 +1,16 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "wulpine" <wulpine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dbus-broker: 36 -> 37
-Date: Sat, 21 Jun 2025 08:46:11 +0000
-Message-ID: <417365.c2993467305@nixpkgs.nixlore.dev>
-In-Reply-To: <417365@nixpkgs.nixlore.dev>
-References: <417365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.control: init at 0.10.1
+Date: Sat, 21 Jun 2025 09:36:56 +0000
+Message-ID: <417209.c2993488223@nixpkgs.nixlore.dev>
+In-Reply-To: <417209@nixpkgs.nixlore.dev>
+References: <417209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417365#issuecomment-2993467305
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417209#issuecomment-2993488223
+X-GitHub-Login: wulpine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK so there's at least one problem: when upgrading from 36, the reload operation times out, because it's trying to do the new thing when it should be trying to do the old thing. I wonder if there's something we can do about this...
+I wonder if the package should be renamed to `control` to match PyPI per the [guidelines](https://nixos.org/manual/nixpkgs/unstable/#contributing-guidelines):
+> Attribute names in `python-packages.nix` as well as `pname`s should match the library’s name on PyPI, but be normalized according to PEP 0503.

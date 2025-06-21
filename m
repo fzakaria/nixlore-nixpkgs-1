@@ -1,19 +1,15 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sdl3: fix cross compilation
-Date: Sat, 21 Jun 2025 18:09:27 +0000
-Message-ID: <418646.c2993703960@nixpkgs.nixlore.dev>
-In-Reply-To: <418646@nixpkgs.nixlore.dev>
-References: <418646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unstructured-api: 0.0.86 -> 0.0.87
+Date: Sat, 21 Jun 2025 18:11:52 +0000
+Message-ID: <418796.merged.1750529512@nixpkgs.nixlore.dev>
+In-Reply-To: <418796@nixpkgs.nixlore.dev>
+References: <418796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418646#issuecomment-2993703960
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418796
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-feedback addressed:
-- no more `testSupport` callarg. branch on `finalAttrs.finalPackage.doCheck` instead (this is distinct from the toplevel `doCheck`, in that it's forced `false` whenever `stdenv.buildPlatform.canExecute stdenv.hostPlatform` is false).
-- deleted the `test/*.bmp` postInstall line.
-
-confirmed that tests are still installed, and the package builds for native x86_64-linux & `pkgsCross.aarch64-multiplatform.sdl3`
+Merged into master as 5b0f6e42b5a3f58f4e488f89c57c12cff17f0395.

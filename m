@@ -1,27 +1,52 @@
-From: "TigerGorilla2" <TigerGorilla2@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] amd-debug-tools: init at 0.2.3 & pythonPackges.cysystemd: init at 2.0.1
-Date: Sat, 21 Jun 2025 11:46:22 +0000
-Message-ID: <418446.rc2160015563@nixpkgs.nixlore.dev>
-In-Reply-To: <418446.patch.47ae7de7b23a@nixpkgs.nixlore.dev>
-References: <418446@nixpkgs.nixlore.dev> <418446.patch.47ae7de7b23a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] workflows/labels: various fixes
+Date: Sat, 21 Jun 2025 11:48:19 +0000
+Message-ID: <418504.c2993539953@nixpkgs.nixlore.dev>
+In-Reply-To: <418504@nixpkgs.nixlore.dev>
+References: <418504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418446#discussion_r2160015563
-X-GitHub-Login: TigerGorilla2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418504#issuecomment-2993539953
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/am/amd-debug-tools/package.nix b/pkgs/by-name/am/amd-debug-tools/package.nix
-> @@ -0,0 +1,75 @@
-> [...]
-> +    acpica-tools
-> +    ethtool
-> +    fwupd
-> +    libdisplay-info
-> +    util-linux
-> +  ];
-> +
-> +  meta = {
+First bottleneck test. Starting with this:
 
-I'd say there isn't a main program of the three (`amd-s2idle`, `amd-pstate`, and `amd-bios`) and then mainProgram should not be set, right? At best I'd guess that `amd-s2idle` is  the most used of the three.
+```
+     "core": {
+      "limit": 5000,
+      "used": 837,
+      "remaining": 4163,
+      "reset": 1750507929
+    },
+```
+
+30 minutes into the hourly reset and we only have 837 API calls used. A great time to test.
+
+Triggered the job manually going back 4 hours, hoping to endup at somewhere around 700-800 API calls.
+
+After 1m 45s:
+
+```
+update
+Processed 112 PRs, made 561 API requests and downloaded 105 artifacts.
+```
+
+Hmm... the artifact download requests don't count against the internal reservoir, so the actual API requests made by bottleneck were 456. Dang, missed the limit.
+
+Edit:
+
+The next scheduled run a few minutes later shows this:
+
+```
+    "core": {
+      "limit": 5000,
+      "used": 1534,
+      "remaining": 3466,
+      "reset": 1750507929
+    },
+```
+
+I guess we must take the artifacts into account when planning the reservoir limit. They won't count against it, but a run maxing out the reservoir will produce *more* than those requests.

@@ -1,22 +1,25 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] nixos: Add meta.tests
-Date: Sat, 21 Jun 2025 17:28:24 +0000
-Message-ID: <413892.rc2160095595@nixpkgs.nixlore.dev>
-In-Reply-To: <413892.rc2133796019@nixpkgs.nixlore.dev>
-References: <413892@nixpkgs.nixlore.dev> <413892.rc2133796019@nixpkgs.nixlore.dev>
+Date: Sat, 21 Jun 2025 17:34:52 +0000
+Message-ID: <413892.r2947824798@nixpkgs.nixlore.dev>
+In-Reply-To: <413892@nixpkgs.nixlore.dev>
+References: <413892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413892#discussion_r2160095595
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413892#pullrequestreview-2947824798
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/nixos-tests-for-files.nix b/maintainers/nixos-tests-for-files.nix
+I'm not a module-magician, so can't comment much on those parts. The concept is great, my concerns about the interface resolved.
 
-> It's just a convenience wrapper really, and I would expect it to be called by CI and maintainers.
-> `maintainers/scripts/` seems like the right place for that. I just forgot to add `/scripts`.
+The obvious way to use this is for OfBorg to build NixOS tests. But we should also think about how to integrate this with nixpkgs-review and/or GitHub Actions CI.
 
-I think the script is placed correctly in `maintainers/scripts` right now, but I don't think this should be the entry-point for OfBorg. Everything in `maintainers/scripts` should be free to change their interfaces easily, to make the scripts more useful for regular use.
+Since nixpkgs-review already pulls eval results from GHA, it could also pull a list of `nixosTests` attributes to build. Alternatively, if not expensive to evaluate, nixpkgs-review could do that itself as well, ofc.
 
-This doesn't need to be figured out in this PR, though. But, we should think about this with https://github.com/NixOS/nixpkgs/issues/272591 in mind, before taking steps on the OfBorg side.
+In CI, we could make use of the data, to maybe add labels. I don't think "rebuilds tests" labels with numbers make sense, because we don't really know how many tests/modules would be affected on top of those linked. But maybe something like "has required tests" or something, which gives a quick indication of "Are there any tests associated to the module, that I should watch out for?".
+
+Maintainer pings have already been discussed.
+
+Anything else this could be used for?

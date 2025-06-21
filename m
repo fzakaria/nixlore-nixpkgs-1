@@ -1,61 +1,19 @@
 From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [Backport release-25.05] python3Packages.signxml: 4.0.3 -> 4.0.5
-Date: Sat, 21 Jun 2025 16:11:07 +0000
-Message-ID: <417875.c2993653972@nixpkgs.nixlore.dev>
+Date: Sat, 21 Jun 2025 16:11:08 +0000
+Message-ID: <417875.r2947806496@nixpkgs.nixlore.dev>
 In-Reply-To: <417875@nixpkgs.nixlore.dev>
 References: <417875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417875#issuecomment-2993653972
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417875#pullrequestreview-2947806496
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Approved automatically following the successful run of `nixpkgs-review`.
 
-Command: `nixpkgs-review pr 417875 `
-
-Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/15797390906
-
----
-### `x86_64-linux` (sandbox = true)
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.signxml
-- python312Packages.signxml.dist
-- python313Packages.signxml
-- python313Packages.signxml.dist
-
----
-### `aarch64-linux` (sandbox = true)
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.signxml
-- python312Packages.signxml.dist
-- python313Packages.signxml
-- python313Packages.signxml.dist
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.signxml
-- python312Packages.signxml.dist
-- python313Packages.signxml
-- python313Packages.signxml.dist
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.signxml
-- python312Packages.signxml.dist
-- python313Packages.signxml
-- python313Packages.signxml.dist
+Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>

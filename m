@@ -1,21 +1,17 @@
-From: "matt1432" <matt1432@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: waydroid
-Date: Sat, 21 Jun 2025 05:06:20 +0000
-Message-ID: <418453.c2993333320@nixpkgs.nixlore.dev>
-In-Reply-To: <418453@nixpkgs.nixlore.dev>
-References: <418453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/sillytavern: add it
+Date: Sat, 21 Jun 2025 05:41:17 +0000
+Message-ID: <418452.c2993347721@nixpkgs.nixlore.dev>
+In-Reply-To: <418452@nixpkgs.nixlore.dev>
+References: <418452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/418453#issuecomment-2993333320
-X-GitHub-Login: matt1432
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418452#issuecomment-2993347721
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can simply override the python version to 3.12
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-```nix
-pkgs.waydroid.override {
-  python3Packages = pkgs.python312Packages;
-}
-```
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5592

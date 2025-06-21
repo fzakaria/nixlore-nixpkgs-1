@@ -1,74 +1,72 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] workflows/eval: don't fail without artifact from target branch
-Date: Sat, 21 Jun 2025 19:34:49 +0000
-Message-ID: <418823.patch.2c845463a4fa@nixpkgs.nixlore.dev>
-In-Reply-To: <418823@nixpkgs.nixlore.dev>
-References: <418823@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] lib.filesystem.resolveDefaultNix: init
+Date: Sat, 21 Jun 2025 19:36:22 +0000
+Message-ID: <418824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418823/commits/2c845463a4fa300996c103819abbd04e3e75601c
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418824
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This can only happen if the target branch's eval run failed and we're
-trying to fix it. In this case, Eval should not fail, even though it
-might not be able to do a comparison and add the correct rebuild labels.
-But if we failed here, we wouldn't be able to merge the fix once we have
-required status checks.
+This came up in #413892 and it can DRY with an existing ad hoc definition.
 
-(cherry picked from commit 83ce9e7b44f12426545c82c893300c71b72d712f)
+The existing call site was less advanced, lacking the `"/foo/"` case, but that won't be a problem, because it's arguably correct, and it only occurs in a diagnostic message anyway, and I've tested the message (see commit).
+(Also `toString` and `+ "/default.nix"` commute.)
+
+Tested with:
+1. Replace the callPackageWith call by `null`, to simulate an ancient Nix
+2. Run the following commands in a terminal in nixpkgs:
+    ```
+    $ mkdir test/
+
+    $ echo '{ asdfasdfasdf }: null' >test/default.nix
+
+    $ nix repl -f .
+
+    nix-repl> callPackage ./test { }
+    error:
+          … while calling the 'abort' builtin
+            at /home/user/src/nixpkgs/lib/customisation.nix:312:7:
+              311|     else
+              312|       abort "lib.customisation.callPackageWith: ${error}";
+                |       ^
+              313|
+
+          error: evaluation aborted with the following error message: 'lib.customisation.callPackageWith: Function called without required argument "asdfasdfasdf" at /home/user/src/nixpkgs/test/default.nix'
+    ```
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
 ---
- .github/workflows/eval.yml | 15 ++++++++++-----
- 1 file changed, 10 insertions(+), 5 deletions(-)
 
-diff --git a/.github/workflows/eval.yml b/.github/workflows/eval.yml
-index bbc50810f5d1..7a4f590887c9 100644
---- a/.github/workflows/eval.yml
-+++ b/.github/workflows/eval.yml
-@@ -29,6 +29,8 @@ jobs:
-       matrix:
-         system: ${{ fromJSON(inputs.systems) }}
-     name: ${{ matrix.system }}
-+    outputs:
-+      targetRunId: ${{ steps.targetRunId.outputs.targetRunId }}
-     steps:
-       - name: Enable swap
-         run: |
-@@ -88,8 +90,6 @@ jobs:
-               throw new Error(`Could not find a push.yml workflow run for ${targetSha}.`)
-             }
- 
--            core.setOutput('targetRunId', run_id)
--
-             // Waiting 120 * 5 sec = 10 min. max.
-             // Eval takes max 5-6 minutes, normally.
-             for (let i = 0; i < 120; i++) {
-@@ -98,10 +98,15 @@ jobs:
-                 run_id,
-                 name: `merged-${system}`
-               })
--              if (result.data.total_count > 0) return
-+              if (result.data.total_count > 0) {
-+                core.setOutput('targetRunId', run_id)
-+                return
-+              }
-               await new Promise(resolve => setTimeout(resolve, 5000))
-             }
--            throw new Error(`No merged-${system} artifact found.`)
-+            // No artifact found at this stage. This usually means that Eval failed on the target branch.
-+            // This should only happen when Eval is broken on the target branch and this PR fixes it.
-+            // Continue without targetRunId to skip the remaining steps, but pass the job.
- 
-       - uses: actions/download-artifact@v4
-         if: steps.targetRunId.outputs.targetRunId
-@@ -133,7 +138,7 @@ jobs:
-   compare:
-     runs-on: ubuntu-24.04-arm
-     needs: [eval]
--    if: inputs.targetSha
-+    if: needs.eval.outputs.targetRunId
-     permissions:
-       statuses: write
-     steps:
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/418824
+base-commit: e924c7319bc87545c45ad4f8f29430e0e93dd9b7

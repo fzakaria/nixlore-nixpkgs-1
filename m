@@ -1,15 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] nixos/cosmic-greeter: initialize COSMIC session properly with autologin
-Date: Sat, 21 Jun 2025 10:17:35 +0000
-Message-ID: <417550.merged.1750501055@nixpkgs.nixlore.dev>
-In-Reply-To: <417550@nixpkgs.nixlore.dev>
-References: <417550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] prosody: 0.12.4 -> 13.0.2
+Date: Sat, 21 Jun 2025 11:05:08 +0000
+Message-ID: <417221.r2947736566@nixpkgs.nixlore.dev>
+In-Reply-To: <417221@nixpkgs.nixlore.dev>
+References: <417221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417550
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417221#pullrequestreview-2947736566
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as d2672b8b5486152c645fc1b0797a54250f6e8b3e.
+Approved.
+
+Reviewed-by: toastal <toastal@users.noreply.github.com>

@@ -1,17 +1,15 @@
-From: "provokateurin" <provokateurin@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nextcloud: add php-systemd extension if log_type is "systemd"
-Date: Sat, 21 Jun 2025 07:06:42 +0000
-Message-ID: <416735.r2947603451@nixpkgs.nixlore.dev>
-In-Reply-To: <416735@nixpkgs.nixlore.dev>
-References: <416735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libcap: 2.75 -> 2.76
+Date: Sat, 21 Jun 2025 08:28:43 +0000
+Message-ID: <416920.closed.1750494523@nixpkgs.nixlore.dev>
+In-Reply-To: <416920@nixpkgs.nixlore.dev>
+References: <416920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416735#pullrequestreview-2947603451
-X-GitHub-Login: provokateurin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416920
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: provokateurin <provokateurin@users.noreply.github.com>
+Closed without merging.

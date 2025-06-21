@@ -1,27 +1,38 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "scvalex" <scvalex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flutter: do not log /etc/os-release read error
-Date: Sat, 21 Jun 2025 15:09:52 +0000
-Message-ID: <415392.rc2160061311@nixpkgs.nixlore.dev>
-In-Reply-To: <415392.rc2159866881@nixpkgs.nixlore.dev>
-References: <415392@nixpkgs.nixlore.dev> <415392.rc2159866881@nixpkgs.nixlore.dev>
+Subject: Re: tuwunel: : add package
+Date: Sat, 21 Jun 2025 18:04:17 +0000
+Message-ID: <415469.c2993701767@nixpkgs.nixlore.dev>
+In-Reply-To: <415469@nixpkgs.nixlore.dev>
+References: <415469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415392#discussion_r2160061311
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/415469#issuecomment-2993701767
+X-GitHub-Login: scvalex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/flutter/patches/do-not-read-os-release.patch b/pkgs/development/compilers/flutter/patches/do-not-read-os-release.patch
-> @@ -0,0 +1,19 @@
-> [...]
-> +-      try {
-> +-        final String osRelease = _fileSystem.file(osReleasePath).readAsStringSync();
-> +-        prettyName = _getOsReleaseValueForKey(osRelease, prettyNameKey);
-> +-      } on Exception catch (e) {
-> +-        _logger.printTrace('Failed obtaining PRETTY_NAME for Linux: $e');
-> +-        prettyName = '';
-> +-      }
-> ++      prettyName = 'Nix';
+I've started running this from the flake and it seems to work fine as an upgrade to `conduwuit-0.4.6`
 
-And the pretty name would be `""`. Why is that better?
+```
+    tuwunel = {
+      url = "github:matrix-construct/tuwunel/v1.1.0";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+...
+
+  services.matrix-conduit = {
+    enable = true;
+    # package = pkgs.conduwuit;
+    package = tuwunel.packages."${config.nixpkgs.system}".default;
+    settings.global = {
+...
+    };
+  };
+  systemd.services.conduit.serviceConfig.ExecStart = lib.mkForce "${
+    tuwunel.packages."${config.nixpkgs.system}".default
+  }/bin/tuwunel";
+```
+
+I wasn't able to get it to compile in nixpkgs due to a `rocksdb-rust` compilation error.  I'll have another go next week unless somebody beats me to it.

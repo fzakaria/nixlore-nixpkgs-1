@@ -1,51 +1,51 @@
-From: "Robert Hensing" <robert@roberthensing.nl>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] lib.callPackageWith: Use resolveDefaultNix
-Date: Sat, 21 Jun 2025 19:36:24 +0000
-Message-ID: <418824.patch.66016feb83de@nixpkgs.nixlore.dev>
-In-Reply-To: <418824@nixpkgs.nixlore.dev>
-References: <418824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libgcrypt: fix pkgsStatic build on darwin
+Date: Sat, 21 Jun 2025 19:39:07 +0000
+Message-ID: <418816.c2993739409@nixpkgs.nixlore.dev>
+In-Reply-To: <418816@nixpkgs.nixlore.dev>
+References: <418816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418824/commits/66016feb83de9c0dba793ee7dd1408c7cb50222b
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418816#issuecomment-2993739409
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested with:
-1. Replace the callPackageWith call by `null`, to simulate an ancient Nix
-2. Run the following commands in a terminal in nixpkgs:
+## `nixpkgs-review` result
 
-    $ mkdir test/
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-    $ echo '{ asdfasdfasdf }: null' >test/default.nix
+Command: `nixpkgs-review pr 418816 --package libgcrypt --package pkgsStatic.libgcrypt`
 
-    $ nix repl -f .
-
-    nix-repl> callPackage ./test { }
-    error:
-          … while calling the 'abort' builtin
-            at /home/user/src/nixpkgs/lib/customisation.nix:312:7:
-              311|     else
-              312|       abort "lib.customisation.callPackageWith: ${error}";
-                |       ^
-              313|
-
-          error: evaluation aborted with the following error message: 'lib.customisation.callPackageWith: Function called without required argument "asdfasdfasdf" at /home/user/src/nixpkgs/test/default.nix'
 ---
- lib/customisation.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+### `x86_64-darwin`
 
-diff --git a/lib/customisation.nix b/lib/customisation.nix
-index 9c50e6a26c3d..c73f2f2911bb 100644
---- a/lib/customisation.nix
-+++ b/lib/customisation.nix
-@@ -291,7 +291,7 @@ rec {
-             if loc != null then
-               loc.file + ":" + toString loc.line
-             else if !isFunction fn then
--              toString fn + optionalString (pathIsDirectory fn) "/default.nix"
-+              toString (lib.filesystem.resolveDefaultNix fn)
-             else
-               "<unknown location>";
-         in
+  :white_check_mark: 10 packages built:
+
+- libgcrypt
+- libgcrypt.bin (libgcrypt.bin.bin, libgcrypt.bin.dev, libgcrypt.bin.info, libgcrypt.bin.lib)
+- libgcrypt.dev (libgcrypt.dev.bin, libgcrypt.dev.dev, libgcrypt.dev.info, libgcrypt.dev.lib)
+- libgcrypt.info (libgcrypt.info.bin, libgcrypt.info.dev, libgcrypt.info.info, libgcrypt.info.lib)
+- libgcrypt.lib (libgcrypt.lib.bin, libgcrypt.lib.dev, libgcrypt.lib.info, libgcrypt.lib.lib)
+- pkgsStatic.libgcrypt
+- pkgsStatic.libgcrypt.bin (pkgsStatic.libgcrypt.bin.bin, pkgsStatic.libgcrypt.bin.dev, pkgsStatic.libgcrypt.bin.info, pkgsStatic.libgcrypt.bin.lib)
+- pkgsStatic.libgcrypt.dev (pkgsStatic.libgcrypt.dev.bin, pkgsStatic.libgcrypt.dev.dev, pkgsStatic.libgcrypt.dev.info, pkgsStatic.libgcrypt.dev.lib)
+- pkgsStatic.libgcrypt.info (pkgsStatic.libgcrypt.info.bin, pkgsStatic.libgcrypt.info.dev, pkgsStatic.libgcrypt.info.info, pkgsStatic.libgcrypt.info.lib)
+- pkgsStatic.libgcrypt.lib (pkgsStatic.libgcrypt.lib.bin, pkgsStatic.libgcrypt.lib.dev, pkgsStatic.libgcrypt.lib.info, pkgsStatic.libgcrypt.lib.lib)
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 10 packages built:
+
+- libgcrypt
+- libgcrypt.bin (libgcrypt.bin.bin, libgcrypt.bin.dev, libgcrypt.bin.info, libgcrypt.bin.lib)
+- libgcrypt.dev (libgcrypt.dev.bin, libgcrypt.dev.dev, libgcrypt.dev.info, libgcrypt.dev.lib)
+- libgcrypt.info (libgcrypt.info.bin, libgcrypt.info.dev, libgcrypt.info.info, libgcrypt.info.lib)
+- libgcrypt.lib (libgcrypt.lib.bin, libgcrypt.lib.dev, libgcrypt.lib.info, libgcrypt.lib.lib)
+- pkgsStatic.libgcrypt
+- pkgsStatic.libgcrypt.bin (pkgsStatic.libgcrypt.bin.bin, pkgsStatic.libgcrypt.bin.dev, pkgsStatic.libgcrypt.bin.info, pkgsStatic.libgcrypt.bin.lib)
+- pkgsStatic.libgcrypt.dev (pkgsStatic.libgcrypt.dev.bin, pkgsStatic.libgcrypt.dev.dev, pkgsStatic.libgcrypt.dev.info, pkgsStatic.libgcrypt.dev.lib)
+- pkgsStatic.libgcrypt.info (pkgsStatic.libgcrypt.info.bin, pkgsStatic.libgcrypt.info.dev, pkgsStatic.libgcrypt.info.info, pkgsStatic.libgcrypt.info.lib)
+- pkgsStatic.libgcrypt.lib (pkgsStatic.libgcrypt.lib.bin, pkgsStatic.libgcrypt.lib.dev, pkgsStatic.libgcrypt.lib.info, pkgsStatic.libgcrypt.lib.lib)

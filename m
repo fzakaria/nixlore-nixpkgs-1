@@ -1,19 +1,17 @@
-From: "lf-" <lf-@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] otel-desktop-viewer: 0.1.4 -> 0.2.2
-Date: Sat, 21 Jun 2025 00:58:18 +0000
-Message-ID: <418195.r2947468056@nixpkgs.nixlore.dev>
-In-Reply-To: <418195@nixpkgs.nixlore.dev>
-References: <418195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.gbinder-python: 1.1.1 -> 1.1.2
+Date: Sat, 21 Jun 2025 01:08:21 +0000
+Message-ID: <418518.c2993218469@nixpkgs.nixlore.dev>
+In-Reply-To: <418518@nixpkgs.nixlore.dev>
+References: <418518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418195#pullrequestreview-2947468056
-X-GitHub-Login: lf-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418518#issuecomment-2993218469
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> This seems to affect other packages, too. For example `qutip`. Will this fix all of them?
 
-some non blocking comments, I can restamp a new revision if you need
-
-Reviewed-by: lf- <lf-@users.noreply.github.com>
+No, only possibly those that depend on gbinder-python.

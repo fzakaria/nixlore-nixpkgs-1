@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "proux01" <proux01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] workflows/eval: don't fail without artifact from target branch
-Date: Sat, 21 Jun 2025 19:34:49 +0000
-Message-ID: <418495.c2993737825@nixpkgs.nixlore.dev>
-In-Reply-To: <418495@nixpkgs.nixlore.dev>
-References: <418495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coqPackages.*: fix formatting
+Date: Sat, 21 Jun 2025 19:58:25 +0000
+Message-ID: <418179.c2993746412@nixpkgs.nixlore.dev>
+In-Reply-To: <418179@nixpkgs.nixlore.dev>
+References: <418179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418495#issuecomment-2993737825
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418179#issuecomment-2993746412
+X-GitHub-Login: proux01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #418823
+Thanks

@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "ipoupaille" <ipoupaille@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyhomee: 1.2.9 -> 1.2.10
-Date: Sat, 21 Jun 2025 07:45:15 +0000
-Message-ID: <418642.merged.1750491915@nixpkgs.nixlore.dev>
-In-Reply-To: <418642@nixpkgs.nixlore.dev>
-References: <418642@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] cnijfilter_2_80: remove gcc13 usage
+Date: Sat, 21 Jun 2025 07:45:42 +0000
+Message-ID: <418658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418642
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418658
+X-GitHub-Login: ipoupaille
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 753bbae075021dd57b6dc678f2a5286d77e9162e.
+See https://github.com/NixOS/nixpkgs/issues/414958
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/418658
+base-commit: cc39562d61c237e2b4421275074194e1fb5f75c5

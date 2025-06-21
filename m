@@ -1,49 +1,78 @@
-From: "Guillaume Girol" <symphorien+git@xlumurb.eu>
+From: "CrabbyDisk" <CrabbyDisk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] monitoring-plugins: use /run/wrappers/bin/mailq for mailq
-Date: Sat, 21 Jun 2025 18:02:24 +0000
-Message-ID: <418808.patch.3dec0315a212@nixpkgs.nixlore.dev>
-In-Reply-To: <418808@nixpkgs.nixlore.dev>
-References: <418808@nixpkgs.nixlore.dev>
+Subject: monaspace: fails to install properly on nixos
+Date: Sat, 21 Jun 2025 18:06:19 +0000
+Message-ID: <418809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418808/commits/3dec0315a212f23a3fbfe8ee0a830fa33f8325e1
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/418809
+X-GitHub-Login: CrabbyDisk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-instead of /run/wrappers/sendmail
+### Nixpkgs version
 
-Since 25.05 sendmail has started just hanging on my postfix instance
-(simple nixos mailserver)
+- Unstable (25.11)
 
-(cherry picked from commit fc2cd2ba6f62163b12ffe26c706a759734c3ca9d)
+### Describe the bug
+
+When the package is installed, the font isn't actually available for use and isn't listed in fc-list.
+
+### Steps to reproduce
+
+- Add `pkgs.monaspace` to `fonts.packages`
+- Run `fc-list`
+- The font isn't shown in the list
+
+### Expected behaviour
+
+The font should be shown in the list of available fonts.
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+Since the package broke without an update in nixpkgs and that this is a font, I assume that this is caused by a change in upstream packaging.
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.33, NixOS, 25.11 (Xantusia), 25.11.20250613.ee930f9`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.3`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/store/xnr2xjs0clkhlhqfc3vqcmhnnwdk3c5p-source`
+
+### Notify maintainers
+
+
+
 ---
- pkgs/by-name/mo/monitoring-plugins/package.nix | 7 +------
- 1 file changed, 1 insertion(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/mo/monitoring-plugins/package.nix b/pkgs/by-name/mo/monitoring-plugins/package.nix
-index 95abd51614f7..4454909310d4 100644
---- a/pkgs/by-name/mo/monitoring-plugins/package.nix
-+++ b/pkgs/by-name/mo/monitoring-plugins/package.nix
-@@ -35,11 +35,6 @@ let
-     net-snmp
-     procps
-   ];
--
--  mailq = runCommand "mailq-wrapper" { preferLocalBuild = true; } ''
--    mkdir -p $out/bin
--    ln -s /run/wrappers/bin/sendmail $out/bin/mailq
--  '';
- in
- stdenv.mkDerivation rec {
-   pname = "monitoring-plugins";
-@@ -72,7 +67,7 @@ stdenv.mkDerivation rec {
- 
-   configureFlags = [
-     "--libexecdir=${placeholder "out"}/bin"
--    "--with-mailq-command=${mailq}/bin/mailq"
-+    "--with-mailq-command=/run/wrappers/bin/mailq"
-     "--with-sudo-command=/run/wrappers/bin/sudo"
-   ];
- 
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/418809

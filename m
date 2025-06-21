@@ -1,17 +1,15 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "breakds" <breakds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] etc-overlay: restore default permissions for the metadata mount
-Date: Fri, 20 Jun 2025 22:42:19 +0000
-Message-ID: <411060.c2993059179@nixpkgs.nixlore.dev>
-In-Reply-To: <411060@nixpkgs.nixlore.dev>
-References: <411060@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] temporal-ui-server: init at 2.43.2
+Date: Sat, 21 Jun 2025 17:23:47 +0000
+Message-ID: <411164.c2993684934@nixpkgs.nixlore.dev>
+In-Reply-To: <411164@nixpkgs.nixlore.dev>
+References: <411164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411060#issuecomment-2993059179
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411164#issuecomment-2993684934
+X-GitHub-Login: breakds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ElvishJerricco I know you are probably very busy with other stuff, but I don't really know who else to ask for a review here, and you were the one who originally flagged this as unneeded on matrix, so it's probably not hard to convince you that this should be removed.
-
-I've been running all my systems with this patch for the last month and haven't noticed any issues, so I'd like to just ship this and get it off my stack of open PRs to track.
+Ping again, can someone let me know how to proceed at this moment?

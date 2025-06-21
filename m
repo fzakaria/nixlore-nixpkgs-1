@@ -1,25 +1,28 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lunasvg: 3.2.1 -> 3.3.0
-Date: Fri, 20 Jun 2025 00:24:28 +0000
-Message-ID: <408020.rc2157816417@nixpkgs.nixlore.dev>
-In-Reply-To: <408020.patch.62ccedfe0c6a@nixpkgs.nixlore.dev>
-References: <408020@nixpkgs.nixlore.dev> <408020.patch.62ccedfe0c6a@nixpkgs.nixlore.dev>
+Date: Sat, 21 Jun 2025 08:26:57 +0000
+Message-ID: <408020.c2993459458@nixpkgs.nixlore.dev>
+In-Reply-To: <408020@nixpkgs.nixlore.dev>
+References: <408020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408020#discussion_r2157816417
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408020#issuecomment-2993459458
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/lu/lunasvg/package.nix b/pkgs/by-name/lu/lunasvg/package.nix
-> @@ -24,14 +24,14 @@ stdenv.mkDerivation (finalAttrs: {
->      plutovg
->    ];
->  
-> -  patches = [
-> -    # https://github.com/sammycage/lunasvg/pull/219
-> -    # can be removed when the PR 219 and a new release is created
-> -    ./use_system_plutovg.patch
+## `nixpkgs-review` result
 
-please remove the file as well
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 408020`
+Commit: `62ccedfe0c6a7093fa9f21ab76e8a1a84245ec86`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- hyperhdr
+- lunasvg

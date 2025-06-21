@@ -1,27 +1,27 @@
-From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ioq3-shareware: init
-Date: Sat, 21 Jun 2025 18:22:18 +0000
-Message-ID: <417792.rc2160109710@nixpkgs.nixlore.dev>
-In-Reply-To: <417792.rc2156878866@nixpkgs.nixlore.dev>
-References: <417792@nixpkgs.nixlore.dev> <417792.rc2156878866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] structurizr-cli: init at 2025.05.28
+Date: Sat, 21 Jun 2025 18:27:48 +0000
+Message-ID: <417630.rc2160110998@nixpkgs.nixlore.dev>
+In-Reply-To: <417630.rc2159583227@nixpkgs.nixlore.dev>
+References: <417630@nixpkgs.nixlore.dev> <417630.rc2159583227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417792#discussion_r2160109710
-X-GitHub-Login: MatthewCroughan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417630#discussion_r2160110998
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/licenses.nix b/lib/licenses.nix
-> @@ -833,6 +833,12 @@ lib.mapAttrs mkLicense (
+> diff --git a/pkgs/by-name/st/structurizr-cli/package.nix b/pkgs/by-name/st/structurizr-cli/package.nix
+> @@ -24,9 +24,11 @@ stdenv.mkDerivation (finalAttrs: {
 > [...]
->      };
->  
-> +    quake3-point-release-eula = {
-> +      fullName = "QUAKE III: ARENA Point Release EULA";
-> +      url = "https://lvlworld.com/text/txt/point-release-EULA/essential";
-> +      free = false;
-> +    };
-> +
+>    patches = [
+> -    (fetchpatch2 {
+> -      url = "https://patch-diff.githubusercontent.com/raw/structurizr/cli/pull/175.patch";
+> -      hash = "sha256-Ut9Rma54vb9UYtvHiCf8LI9i3trlCa45/60sRyKdPnQ=";
+> +    # Use `gradle-application-plugin` to generate scripts and dist zip instead of in-house launch script
+> +    # PR at https://github.com/structurizr/cli/pull/175
+> +    (fetchpatch {
+> +      url = "https://github.com/structurizr/cli/compare/v2025.05.28...1a11940d089a8d70d6e298660c6f5db638cc8d00.patch";
 
-@alyssais Does the contents of the license file really need to reside in the nix store? Is the reference in meta.licenses not enough? Either way, does my PR look good now that I've inlined it?
+How about fetching each patch ?

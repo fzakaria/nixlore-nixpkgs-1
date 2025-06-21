@@ -1,15 +1,17 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: yabridge failing to build during initial mesonConfigurePhase
-Date: Sat, 21 Jun 2025 11:30:29 +0000
-Message-ID: <417905.closed.1750505429@nixpkgs.nixlore.dev>
-In-Reply-To: <417905@nixpkgs.nixlore.dev>
-References: <417905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rubyPackages.rack: CVE-2025-46727
+Date: Sat, 21 Jun 2025 13:57:00 +0000
+Message-ID: <417898.r2947775228@nixpkgs.nixlore.dev>
+In-Reply-To: <417898@nixpkgs.nixlore.dev>
+References: <417898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/417905
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417898#pullrequestreview-2947775228
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>

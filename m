@@ -1,21 +1,31 @@
 From: "eleloi" <eleloi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ccusage: init at 15.2.0
-Date: Sat, 21 Jun 2025 20:04:25 +0000
-Message-ID: <418299.c2993748834@nixpkgs.nixlore.dev>
-In-Reply-To: <418299@nixpkgs.nixlore.dev>
-References: <418299@nixpkgs.nixlore.dev>
+Date: Sat, 21 Jun 2025 20:05:01 +0000
+Message-ID: <418299.rc2160137838@nixpkgs.nixlore.dev>
+In-Reply-To: <418299.patch.b13cf42a6b7c@nixpkgs.nixlore.dev>
+References: <418299@nixpkgs.nixlore.dev> <418299.patch.b13cf42a6b7c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418299#issuecomment-2993748834
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418299#discussion_r2160137838
 X-GitHub-Login: eleloi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Regarding updateScript
+> diff --git a/pkgs/by-name/cc/ccusage/package.nix b/pkgs/by-name/cc/ccusage/package.nix
+> @@ -0,0 +1,79 @@
+> [...]
+> +  '';
+> +  installPhase = ''
+> +    runHook preInstall
+> +
+> +    mkdir -p $out/bin $out/share/ccusage
+> +    cp -r . $out/share/ccusage/
+> +    cat > $out/bin/ccusage << EOF
+> +    #!/bin/bash
 
-I try to add the `passthru.updateScript = nix-update-script { };` in the `claude-code-usage-monitor` and `ccusage`, as ccusage just updated, but I failed because `ccusage` builds it's dependencies through the mkDerivation and needs (I think) to specify the `outputHash`. And the update script does not update this particular one. Is there some method to obtain that particular build hash on update stage?
+`#!/usr/bin/env bash` shoud work?
 
-I looked for some examples, but I only found one package using `bun` as builder. Maybe I need to reconsider bun and use node? Is bun not compatible with updateScript?
+I see how `makeWrapper` can help to set the path to scripts, but in this case I just transform the `bun run <ts>` to a single executable file, because `claude-code-monitor-usage` needs this specific `ccusage` executable available.
 
-I tested both packages and `claude-code-usage-monitor` works, but I don't know if I'm doing it correctly.
+Can we achieve it with a wrapper?

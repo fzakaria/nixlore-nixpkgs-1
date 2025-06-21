@@ -1,27 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "noiioiu" <noiioiu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] python3Packages.snappy: init at 3.2
-Date: Sat, 21 Jun 2025 00:38:22 +0000
-Message-ID: <415184.rc2159790236@nixpkgs.nixlore.dev>
-In-Reply-To: <415184.patch.89530810e6de@nixpkgs.nixlore.dev>
-References: <415184@nixpkgs.nixlore.dev> <415184.patch.89530810e6de@nixpkgs.nixlore.dev>
+Date: Sat, 21 Jun 2025 01:32:26 +0000
+Message-ID: <415184.rc2159810043@nixpkgs.nixlore.dev>
+In-Reply-To: <415184.rc2159789823@nixpkgs.nixlore.dev>
+References: <415184@nixpkgs.nixlore.dev> <415184.rc2159789823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415184#discussion_r2159790236
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415184#discussion_r2159810043
+X-GitHub-Login: noiioiu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/tkinter-gl/default.nix b/pkgs/development/python-modules/tkinter-gl/default.nix
-> @@ -20,7 +23,18 @@ buildPythonPackage rec {
+> diff --git a/pkgs/development/python-modules/snappy/default.nix b/pkgs/development/python-modules/snappy/default.nix
+> @@ -0,0 +1,113 @@
 > [...]
-> +  dependencies = [
-> +    tkinter
-> +    pyopengl
 > +  ];
 > +
-> +  postInstall = ''
-> +    cp -r src/tkinter_gl/tk $out/${python.sitePackages}/tkinter_gl/
-> +    patchelf --set-rpath ${lib.makeLibraryPath [ libGL ]} \
+> +  buildInputs = [
+> +    libGL
+> +    libX11
+> +  ];
+> +
+> +  patches = [
 
-This should really be fixed upstream.
+Ok.

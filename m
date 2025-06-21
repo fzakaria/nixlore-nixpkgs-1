@@ -1,15 +1,17 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trezor-suite: 25.5.2 -> 25.6.2
-Date: Sat, 21 Jun 2025 06:07:45 +0000
-Message-ID: <418573.merged.1750486065@nixpkgs.nixlore.dev>
-In-Reply-To: <418573@nixpkgs.nixlore.dev>
-References: <418573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gauge-unwrapped: 1.6.17 -> 1.6.18
+Date: Sat, 21 Jun 2025 06:07:47 +0000
+Message-ID: <418622.r2947592403@nixpkgs.nixlore.dev>
+In-Reply-To: <418622@nixpkgs.nixlore.dev>
+References: <418622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418573
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418622#pullrequestreview-2947592403
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 66aa62224c0fbf71fe794d37131bbe8a4db77748.
+Approved.
+
+Reviewed-by: NyCodeGHG <NyCodeGHG@users.noreply.github.com>

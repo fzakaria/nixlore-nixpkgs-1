@@ -1,15 +1,19 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_00/11]_darwin.libcxx:_(=E2=95=AF=C2=B0=E2=96=A1?= =?utf-8?q?=C2=B0=EF=BC=89=E2=95=AF=EF=B8=B5_=E2=94=BB=E2=94=81=E2=94=BB?=
-Date: Sat, 21 Jun 2025 10:28:33 +0000
-Message-ID: <398727.r2947729880@nixpkgs.nixlore.dev>
-In-Reply-To: <398727@nixpkgs.nixlore.dev>
-References: <398727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libaom: 3.11.0 -> 3.12.1
+Date: Sat, 21 Jun 2025 17:33:53 +0000
+Message-ID: <398766.r2947876868@nixpkgs.nixlore.dev>
+In-Reply-To: <398766@nixpkgs.nixlore.dev>
+References: <398766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398727#pullrequestreview-2947729880
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398766#pullrequestreview-2947876868
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ack.
+Approved.
+
+Builds on all four platforms, `libaom.passthru.tests` passes on my x86_64-linux machine.
+
+Reviewed-by: wegank <wegank@users.noreply.github.com>

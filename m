@@ -1,13 +1,13 @@
-From: "pinage404" <pinage404@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] task-master-ai: add missing dependency
-Date: Sat, 21 Jun 2025 16:09:17 +0000
-Message-ID: <418542.rc2160073921@nixpkgs.nixlore.dev>
+Date: Sat, 21 Jun 2025 16:11:54 +0000
+Message-ID: <418542.rc2160074512@nixpkgs.nixlore.dev>
 In-Reply-To: <418542.rc2160069178@nixpkgs.nixlore.dev>
 References: <418542@nixpkgs.nixlore.dev> <418542.rc2160069178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418542#discussion_r2160073921
-X-GitHub-Login: pinage404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418542#discussion_r2160074512
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    wrapProgram $out/bin/task-master \
 > +      --prefix PATH : "${lib.makeBinPath [ nodejs ]}"
 
-I didn't know this :open_mouth:
-
-Is it new ?
-
-Should i change all packages that i maintain ?
+This is because task-master is wrapped two times. You can check `ls -a ./result/bin` to see if there are two wrappers of the same executable.

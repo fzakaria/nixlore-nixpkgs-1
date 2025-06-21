@@ -1,17 +1,105 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ccusage: init at 15.2.0
-Date: Sat, 21 Jun 2025 16:15:08 +0000
-Message-ID: <418299.r2947807189@nixpkgs.nixlore.dev>
-In-Reply-To: <418299@nixpkgs.nixlore.dev>
-References: <418299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] clamav: 1.4.2 -> 1.4.3
+Date: Sat, 21 Jun 2025 16:15:54 +0000
+Message-ID: <418086.c2993655855@nixpkgs.nixlore.dev>
+In-Reply-To: <418086@nixpkgs.nixlore.dev>
+References: <418086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418299#pullrequestreview-2947807189
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418086#issuecomment-2993655855
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Perhaps `__darwinAllowLocalNetworking = true;` could be helpful with the sandbox?
 
-Squash the last two edits into their respective `init` commits. New files are supposed to be created in one step
+## `nixpkgs-review` result for [#418086](https://github.com/NixOS/nixpkgs/pull/418086)
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 418086 `
+
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/15797199089
+
+---
+### `x86_64-linux` (sandbox = true)
+
+  :white_check_mark: 3 packages built:
+
+- clamav
+- clamtk
+- clamtk.man
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :white_check_mark: 3 packages built:
+
+- clamav
+- clamtk
+- clamtk.man
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- clamav
+
+---
+
+Error logs: `x86_64-darwin`
+
+clamav
+<pre>FAILED clamd_test.py::TC::test_clamd_10_allmatch_not_sticky - AssertionError:...
+FAILED clamd_test.py::TC::test_clamd_11_alertexceedsmax_maxfilesize - Asserti...
+FAILED clamd_test.py::TC::test_clamd_12_onenote_disabled - AssertionError: as...
+=================== 12 failed, 1 passed in 70.53s (0:01:10) ====================
+
+80% tests passed, 1 tests failed out of 5
+
+Total Test time (real) =  72.41 sec
+
+The following tests FAILED:
+	  4 - clamd (Failed)
+Errors while running CTest
+make[3]: *** [CMakeFiles/check.dir/build.make:70: CMakeFiles/check] Error 8
+make[3]: Leaving directory '/private/tmp/nix-build-clamav-1.4.3.drv-0/clamav-1.4.3/build'
+make[2]: *** [CMakeFiles/Makefile2:1641: CMakeFiles/check.dir/all] Error 2
+make[2]: Leaving directory '/private/tmp/nix-build-clamav-1.4.3.drv-0/clamav-1.4.3/build'
+make[1]: *** [CMakeFiles/Makefile2:1648: CMakeFiles/check.dir/rule] Error 2
+make[1]: Leaving directory '/private/tmp/nix-build-clamav-1.4.3.drv-0/clamav-1.4.3/build'
+make: *** [Makefile:563: check] Error 2</pre>
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- clamav
+
+---
+
+Error logs: `aarch64-darwin`
+
+clamav
+<pre>FAILED clamd_test.py::TC::test_clamd_10_allmatch_not_sticky - AssertionError:...
+FAILED clamd_test.py::TC::test_clamd_11_alertexceedsmax_maxfilesize - Asserti...
+FAILED clamd_test.py::TC::test_clamd_12_onenote_disabled - AssertionError: as...
+=================== 12 failed, 1 passed in 69.28s (0:01:09) ====================
+
+80% tests passed, 1 tests failed out of 5
+
+Total Test time (real) =  77.14 sec
+
+The following tests FAILED:
+	  4 - clamd (Failed)
+Errors while running CTest
+make[3]: *** [CMakeFiles/check.dir/build.make:70: CMakeFiles/check] Error 8
+make[3]: Leaving directory '/private/tmp/nix-build-clamav-1.4.3.drv-0/clamav-1.4.3/build'
+make[2]: *** [CMakeFiles/Makefile2:1641: CMakeFiles/check.dir/all] Error 2
+make[2]: Leaving directory '/private/tmp/nix-build-clamav-1.4.3.drv-0/clamav-1.4.3/build'
+make[1]: *** [CMakeFiles/Makefile2:1648: CMakeFiles/check.dir/rule] Error 2
+make[1]: Leaving directory '/private/tmp/nix-build-clamav-1.4.3.drv-0/clamav-1.4.3/build'
+make: *** [Makefile:563: check] Error 2</pre>

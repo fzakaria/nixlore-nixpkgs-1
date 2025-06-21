@@ -1,15 +1,20 @@
-From: "i-love-lean" <i-love-lean@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Remove obsolete Python future dependency for duplicity
-Date: Sat, 21 Jun 2025 14:12:07 +0000
-Message-ID: <418556.closed.1750515127@nixpkgs.nixlore.dev>
-In-Reply-To: <418556@nixpkgs.nixlore.dev>
-References: <418556@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] gimp3: 3.0.2 -> 3.0.4
+Date: Sat, 21 Jun 2025 14:12:30 +0000
+Message-ID: <418768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418556
-X-GitHub-Login: i-love-lean
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418768
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Bot-based backport to `release-25.05`, triggered by a label in #410243.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/418768
+base-commit: 198293772a1fbc28bfb60b6b859d7c4fcc7ab123

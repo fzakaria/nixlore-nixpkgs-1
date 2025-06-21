@@ -1,97 +1,31 @@
 From: "Marie Ramlow" <me@nycode.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] victorialogs: init at 1.24.0
-Date: Sat, 21 Jun 2025 17:38:57 +0000
-Message-ID: <418806.patch.f2e8fd782141@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] nixos/victorialogs: use pkgs.victorialogs by default
+Date: Sat, 21 Jun 2025 17:38:58 +0000
+Message-ID: <418806.patch.b9a699fe22f9@nixpkgs.nixlore.dev>
 In-Reply-To: <418806@nixpkgs.nixlore.dev>
 References: <418806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418806/commits/f2e8fd782141e0ebd2d2ec30947b254e1ad30313
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418806/commits/b9a699fe22f9ac5f54edaa0bf4af0eb31fc9fcf2
 X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/vi/victorialogs/package.nix | 72 ++++++++++++++++++++++++
- 1 file changed, 72 insertions(+)
- create mode 100644 pkgs/by-name/vi/victorialogs/package.nix
+ nixos/modules/services/databases/victorialogs.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/vi/victorialogs/package.nix b/pkgs/by-name/vi/victorialogs/package.nix
-new file mode 100644
-index 000000000000..a6b2105685cb
---- /dev/null
-+++ b/pkgs/by-name/vi/victorialogs/package.nix
-@@ -0,0 +1,72 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  nix-update-script,
-+  nixosTests,
-+}:
-+
-+buildGoModule (finalAttrs: {
-+  pname = "VictoriaLogs";
-+  version = "1.24.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "VictoriaMetrics";
-+    repo = "VictoriaMetrics";
-+    tag = "v${finalAttrs.version}-victorialogs";
-+    hash = "sha256-E52hvxazzbz9FcPFZFcRHs2vVg6fJJQ8HsieQovQSi4=";
-+  };
-+
-+  vendorHash = null;
-+
-+  subPackages = [
-+    "app/victoria-logs"
-+    "app/vlinsert"
-+    "app/vlselect"
-+    "app/vlstorage"
-+    "app/vlogsgenerator"
-+    "app/vlogscli"
-+  ];
-+
-+  postPatch = ''
-+    # main module (github.com/VictoriaMetrics/VictoriaMetrics) does not contain package
-+    # github.com/VictoriaMetrics/VictoriaMetrics/app/vmui/packages/vmui/web
-+    #
-+    # This appears to be some kind of test server for development purposes only.
-+    # rm -f app/vmui/packages/vmui/web/{go.mod,main.go}
-+
-+    # Increase timeouts in tests to prevent failure on heavily loaded builders
-+    substituteInPlace lib/storage/storage_test.go \
-+      --replace-fail "time.After(10 " "time.After(120 " \
-+      --replace-fail "time.NewTimer(30 " "time.NewTimer(120 " \
-+      --replace-fail "time.NewTimer(time.Second * 10)" "time.NewTimer(time.Second * 120)" \
-+  '';
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X github.com/VictoriaMetrics/VictoriaMetrics/lib/buildinfo.Version=${finalAttrs.version}"
-+  ];
-+
-+  preCheck = ''
-+    # `lib/querytracer/tracer_test.go` expects `buildinfo.Version` to be unset
-+    export ldflags=''${ldflags//=${finalAttrs.version}/=}
-+  '';
-+
-+  __darwinAllowLocalNetworking = true;
-+
-+  passthru = {
-+    updateScript = nix-update-script {
-+      extraArgs = [ "--version-regex=(.*)-victorialogs" ];
-+    };
-+  };
-+
-+  meta = {
-+    homepage = "https://docs.victoriametrics.com/victorialogs/";
-+    description = "User friendly log database from VictoriaMetrics";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ marie ];
-+    changelog = "https://github.com/VictoriaMetrics/VictoriaMetrics/releases/tag/${finalAttrs.src.tag}";
-+    mainProgram = "victoria-logs";
-+  };
-+})
+diff --git a/nixos/modules/services/databases/victorialogs.nix b/nixos/modules/services/databases/victorialogs.nix
+index 9d1324b2821e..8a246ad666e3 100644
+--- a/nixos/modules/services/databases/victorialogs.nix
++++ b/nixos/modules/services/databases/victorialogs.nix
+@@ -28,7 +28,7 @@ in
+ {
+   options.services.victorialogs = {
+     enable = mkEnableOption "VictoriaLogs is an open source user-friendly database for logs from VictoriaMetrics";
+-    package = mkPackageOption pkgs "victoriametrics" { };
++    package = mkPackageOption pkgs "victorialogs" { };
+     listenAddress = mkOption {
+       default = ":9428";
+       type = types.str;

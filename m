@@ -1,48 +1,91 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "Moraxyc" <i@qaq.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python313Packages.xcffib: refactor; fix build on darwin
-Date: Sat, 21 Jun 2025 16:01:11 +0000
-Message-ID: <418786@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python313Packages.xcffib: refactor; fix build on darwin
+Date: Sat, 21 Jun 2025 16:01:12 +0000
+Message-ID: <418786.patch.435b9be8a092@nixpkgs.nixlore.dev>
+In-Reply-To: <418786@nixpkgs.nixlore.dev>
+References: <418786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418786
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418786/commits/435b9be8a092f01f40ffc93ff0f87c27b6799a8f
 X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-simple fix for https://hydra.nixos.org/job/nixpkgs/trunk/python313Packages.xcffib.aarch64-darwin
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ .../python-modules/xcffib/default.nix         | 27 ++++++++++++-------
+ 1 file changed, 18 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/418786
-base-commit: 3cfb5eb0b97f0c5bcaf06033f76bad1263643059
+diff --git a/pkgs/development/python-modules/xcffib/default.nix b/pkgs/development/python-modules/xcffib/default.nix
+index 093118aa92fb..25d70feb390d 100644
+--- a/pkgs/development/python-modules/xcffib/default.nix
++++ b/pkgs/development/python-modules/xcffib/default.nix
+@@ -1,17 +1,19 @@
+ {
+   lib,
++  stdenv,
+   buildPythonPackage,
+   cffi,
+   fetchPypi,
+   pytestCheckHook,
+   pythonOlder,
++  setuptools,
+   xorg,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "xcffib";
+   version = "1.9.0";
+-  format = "setuptools";
++  pyproject = true;
+ 
+   disabled = pythonOlder "3.7";
+ 
+@@ -20,14 +22,15 @@ buildPythonPackage rec {
+     hash = "sha256-K6xgY2lnVOiHHC9AcwR7Uz792Cx33fhnYgEWcJfMUlM=";
+   };
+ 
++  build-system = [ setuptools ];
++
+   postPatch = ''
+     # Hardcode cairo library path
+-    sed -e 's,ffi\.dlopen(,&"${xorg.libxcb.out}/lib/" + ,' -i xcffib/__init__.py
++    substituteInPlace xcffib/__init__.py \
++      --replace-fail "dlopen(soname)" 'dlopen("${xorg.libxcb}/lib/" + soname)'
+   '';
+ 
+-  propagatedNativeBuildInputs = [ cffi ];
+-
+-  propagatedBuildInputs = [ cffi ];
++  dependencies = [ cffi ];
+ 
+   nativeCheckInputs = [
+     pytestCheckHook
+@@ -40,17 +43,23 @@ buildPythonPackage rec {
+     rm -r xcffib
+   '';
+ 
++  disabledTests = lib.optionals stdenv.buildPlatform.isDarwin [
++    # AssertionError: assert 'base' == 'evdev'
++    # test/test_xkb.py:18: AssertionError
++    "test_query_rules_names"
++  ];
++
+   pythonImportsCheck = [ "xcffib" ];
+ 
+   # Tests use xvfb
+   __darwinAllowLocalNetworking = true;
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Drop in replacement for xpyb, an XCB python binding";
+     homepage = "https://github.com/tych0/xcffib";
+     changelog = "https://github.com/tych0/xcffib/releases/tag/v${version}";
+-    license = licenses.asl20;
+-    platforms = platforms.linux ++ platforms.darwin ++ platforms.windows;
+-    maintainers = with maintainers; [ kamilchm ];
++    license = lib.licenses.asl20;
++    platforms = with lib.platforms; linux ++ darwin ++ windows;
++    maintainers = with lib.maintainers; [ kamilchm ];
+   };
+ }

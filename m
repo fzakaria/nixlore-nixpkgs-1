@@ -1,40 +1,19 @@
-From: "Jakob Kukla" <jakob.kukla@gmail.com>
+From: "malikwirin" <malikwirin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/atticd: fix user and group documentation mixup
-Date: Sat, 21 Jun 2025 18:21:44 +0000
-Message-ID: <418810.patch.db7efc141229@nixpkgs.nixlore.dev>
-In-Reply-To: <418810@nixpkgs.nixlore.dev>
-References: <418810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] migrate-to-uv: 0.7.2 -> 0.7.3
+Date: Sat, 21 Jun 2025 18:21:50 +0000
+Message-ID: <418635.r2947924070@nixpkgs.nixlore.dev>
+In-Reply-To: <418635@nixpkgs.nixlore.dev>
+References: <418635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418810/commits/db7efc141229fecd2ab14b2d3dbdcdea3526f67c
-X-GitHub-Login: jakobkukla
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418635#pullrequestreview-2947924070
+X-GitHub-Login: malikwirin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/atticd.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/nixos/modules/services/networking/atticd.nix b/nixos/modules/services/networking/atticd.nix
-index 43d66ef06238..39aef744bd7f 100644
---- a/nixos/modules/services/networking/atticd.nix
-+++ b/nixos/modules/services/networking/atticd.nix
-@@ -86,7 +86,7 @@ in
- 
-       user = lib.mkOption {
-         description = ''
--          The group under which attic runs.
-+          The user under which attic runs.
-         '';
-         type = types.str;
-         default = "atticd";
-@@ -94,7 +94,7 @@ in
- 
-       group = lib.mkOption {
-         description = ''
--          The user under which attic runs.
-+          The group under which attic runs.
-         '';
-         type = types.str;
-         default = "atticd";
+LGTM
+
+Reviewed-by: malikwirin <malikwirin@users.noreply.github.com>

@@ -1,43 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "orangci" <orangci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ruffle: 0-nightly-2025-06-11 -> 0-nightly-2025-06-21
-Date: Sat, 21 Jun 2025 07:14:02 +0000
-Message-ID: <418649.patch.30efbcdcf899@nixpkgs.nixlore.dev>
-In-Reply-To: <418649@nixpkgs.nixlore.dev>
-References: <418649@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_kcc_7.4.1_=E2=86=92_7.5.1?=
+Date: Sat, 21 Jun 2025 07:14:03 +0000
+Message-ID: <418650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418649/commits/30efbcdcf899134abb471ac8ebd67d88558a990d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/418650
+X-GitHub-Login: orangci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ru/ruffle/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/ru/ruffle/package.nix b/pkgs/by-name/ru/ruffle/package.nix
-index 192109a9c876..e68824f1b2c1 100644
---- a/pkgs/by-name/ru/ruffle/package.nix
-+++ b/pkgs/by-name/ru/ruffle/package.nix
-@@ -21,17 +21,17 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "ruffle";
--  version = "0-nightly-2025-06-11";
-+  version = "0-nightly-2025-06-21";
- 
-   src = fetchFromGitHub {
-     owner = "ruffle-rs";
-     repo = "ruffle";
-     tag = lib.strings.removePrefix "0-" finalAttrs.version;
--    hash = "sha256-7r81iw5Mt+3EOwf28fn/26DjK7g1VazCvDEjngBYq9o=";
-+    hash = "sha256-rlNDqdN+hPKndxABTCm4kv6QH5k4dMJ86ADQSxONawQ=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-cCZrI0KyTH/HBmjVXmL5cR6c839gXGLPTBi3HHTEI24=";
-+  cargoHash = "sha256-k3nDnLbB/9xx6uT8mNw7L5fMtDNZBrIPFBRsVCdVIc8=";
-   cargoBuildFlags = lib.optional withRuffleTools "--workspace";
- 
-   env =
+- Unstable (25.11)
+
+### Package name
+
+kcc
+
+### Upstream version
+
+7.5.1
+
+### Nixpkgs version
+
+7.4.1
+
+### Changelog
+
+https://github.com/ciromattia/kcc/releases/tag/v7.5.1
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+
+
+---
+@dawidsowa @adfaure
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/418650

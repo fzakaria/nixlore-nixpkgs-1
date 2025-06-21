@@ -1,15 +1,28 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dbus-broker: 36 -> 37
-Date: Sat, 21 Jun 2025 14:09:33 +0000
-Message-ID: <417365.c2993601890@nixpkgs.nixlore.dev>
-In-Reply-To: <417365@nixpkgs.nixlore.dev>
-References: <417365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] speki: init at 0.1.0
+Date: Sat, 21 Jun 2025 16:06:24 +0000
+Message-ID: <417442.rc2160073365@nixpkgs.nixlore.dev>
+In-Reply-To: <417442.patch.f95deb11280e@nixpkgs.nixlore.dev>
+References: <417442@nixpkgs.nixlore.dev> <417442.patch.f95deb11280e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417365#issuecomment-2993601890
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417442#discussion_r2160073365
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's not restarting, it's reloading, and the new ExecReload invocation doesn't work for the old dbus-broker, so it times out.
+> diff --git a/pkgs/by-name/sp/speki/package.nix b/pkgs/by-name/sp/speki/package.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +    xdotool
+> +  ];
+> +
+> +  meta = {
+> +    description = "Ontological flashcard app";
+> +    license = lib.licenses.gpl3;
+> +    maintainers = with lib.maintainers; [ tbs1996 ];
+> +    platforms = lib.platforms.all;
+
+```suggestion
+```

@@ -1,15 +1,31 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] net-tools: rename from nettools
-Date: Sat, 21 Jun 2025 18:29:34 +0000
-Message-ID: <416056.merged.1750530574@nixpkgs.nixlore.dev>
-In-Reply-To: <416056@nixpkgs.nixlore.dev>
-References: <416056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/pangolin: init
+Date: Sat, 21 Jun 2025 19:34:31 +0000
+Message-ID: <416148.rc2160131048@nixpkgs.nixlore.dev>
+In-Reply-To: <416148.patch.35a25c4bd2a3@nixpkgs.nixlore.dev>
+References: <416148@nixpkgs.nixlore.dev> <416148.patch.35a25c4bd2a3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416056
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416148#discussion_r2160131048
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as e80ca91f80dc2ddd3dea5752cbafa8bc7fd66c78.
+> diff --git a/nixos/modules/services/networking/pangolin.nix b/nixos/modules/services/networking/pangolin.nix
+> @@ -0,0 +1,567 @@
+> [...]
+> +        default = config.security.acme.defaults.email;
+> +        defaultText = lib.literalExpression "config.security.acme.defaults.email";
+> +        description = ''
+> +          An email address for SSL certificate registration with Lets Encrypt. This should be an email you have access to.
+> +        '';
+> +      };
+> +      # provide path to file to keep secrets out of the nix store
+> +      pangolinEnvironmentFile = lib.mkOption {
+
+Why prepending `pangolin` ?
+
+```suggestion
+      environmentFile = lib.mkOption {
+```

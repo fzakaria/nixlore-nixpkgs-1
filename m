@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] folly: 2025.04.21.00 -> 2025.06.16.00
-Date: Sun, 11 May 2025 22:01:15 +0000
-Message-ID: <302140.c2870224007@nixpkgs.nixlore.dev>
+Date: Sat, 21 Jun 2025 17:04:28 +0000
+Message-ID: <302140.c2993676271@nixpkgs.nixlore.dev>
 In-Reply-To: <302140@nixpkgs.nixlore.dev>
 References: <302140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302140#issuecomment-2870224007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302140#issuecomment-2993676271
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -30,18 +30,16 @@ meta.homepage for folly is: https://github.com/facebook/folly
 ---
 
 - built on NixOS
-
-> [!CAUTION]
-> A test defined in `passthru.tests` did not pass.
-- found 2025.05.05.00 in filename of file in /nix/store/lwv8kphppd616xp6845fx7lbalnyvgq5-folly-2025.05.05.00
+- The tests defined in `passthru.tests`, if any, passed
+- found 2025.06.16.00 in filename of file in /nix/store/da3ha1368kg8a0xbahj6ndrpb2r6kkmp-folly-2025.06.16.00
 
 ---
 
 **Rebuild report** (if merged into master) (click to expand)
 ```
-3212 total rebuild path(s)
+3266 total rebuild path(s)
 
-3212 package rebuild(s)
+3266 package rebuild(s)
 
 First fifty rebuilds by attrpath
 
@@ -55,7 +53,6 @@ anki
 ansible-doctor
 apkleaks
 asn1editor
-authentik
 azure-cli-extensions.rdbms-connect
 backgroundremover
 beancount_2
@@ -76,7 +73,6 @@ buildbotPackages.buildbot-ui
 cabal2nix
 calcurse
 calibre-web
-canaille
 cantor
 certbot-full
 cewler
@@ -92,15 +88,17 @@ datalad-gooey
 datatrove
 deeptools
 deface
-deja-dup
 devpi-client
+dnstwist
+docling
+docling-serve
 ```
 **Instructions to test this update** (click to expand)
 ---
 
 Either **download from the cache**:
 ```
-nix-store -r /nix/store/lwv8kphppd616xp6845fx7lbalnyvgq5-folly-2025.05.05.00 \
+nix-store -r /nix/store/da3ha1368kg8a0xbahj6ndrpb2r6kkmp-folly-2025.06.16.00 \
   --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-update-cache.nix-community.org/' \
   --option trusted-public-keys '
   nixpkgs-update-cache.nix-community.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM=
@@ -112,16 +110,16 @@ For the cached download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A folly https://github.com/r-ryantm/nixpkgs/archive/1b4ba3770b8158da553931a4ad3f937f76e211b2.tar.gz
+nix-build -A folly https://github.com/r-ryantm/nixpkgs/archive/0063ddf8394a64e8883e05d204e142f2224d4f07.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/1b4ba3770b8158da553931a4ad3f937f76e211b2#folly
+nix build github:r-ryantm/nixpkgs/0063ddf8394a64e8883e05d204e142f2224d4f07#folly
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/lwv8kphppd616xp6845fx7lbalnyvgq5-folly-2025.05.05.00
-ls -la /nix/store/lwv8kphppd616xp6845fx7lbalnyvgq5-folly-2025.05.05.00/bin
+ls -la /nix/store/da3ha1368kg8a0xbahj6ndrpb2r6kkmp-folly-2025.06.16.00
+ls -la /nix/store/da3ha1368kg8a0xbahj6ndrpb2r6kkmp-folly-2025.06.16.00/bin
 ```
 ---
 

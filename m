@@ -1,17 +1,27 @@
-From: "h0nIg" <h0nIg@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] stdenv: Add CPE fields to meta
-Date: Sat, 21 Jun 2025 14:56:49 +0000
-Message-ID: <409797.r2947788929@nixpkgs.nixlore.dev>
-In-Reply-To: <409797@nixpkgs.nixlore.dev>
-References: <409797@nixpkgs.nixlore.dev>
+Date: Sat, 21 Jun 2025 15:11:15 +0000
+Message-ID: <409797.rc2160061579@nixpkgs.nixlore.dev>
+In-Reply-To: <409797.patch.b0ce3dc09f51@nixpkgs.nixlore.dev>
+References: <409797@nixpkgs.nixlore.dev> <409797.patch.b0ce3dc09f51@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409797#pullrequestreview-2947788929
-X-GitHub-Login: h0nIg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409797#discussion_r2160061579
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/doc/stdenv/meta.chapter.md b/doc/stdenv/meta.chapter.md
+> @@ -252,3 +252,47 @@ Code to be executed on a peripheral device or embedded controller, built by a th
+> [...]
+> +
+> +For example, for glibc 2.40.1 CPE would be `cpe:2.3:a:gnu:glibc:2.40:1::::::`.
+> +
+> +#### `meta.identifiers.cpeParts` {#var-meta-identifiers-cpeParts}
+> +
+> +This attribute contains an attribute set of all parts of the CPE for this package. Most of the parts default to an empty string, with some exceptions:
+> +
+> +* `vendor` cannot be deduced from other sources, so it must be specified by the package author
 
-multiple CPEs required, there is no one fits all solution (sorry)
+How would package author specify it if the upstream doesn't provide a name?

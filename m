@@ -1,53 +1,15 @@
-From: "qubitnano" <146656568+qubitnano@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/bcachefs: include poly1305 and chacha20 kernel modules for kernel < 6.15
-Date: Sat, 21 Jun 2025 19:57:12 +0000
-Message-ID: <418829.patch.b9bccbaaa4cc@nixpkgs.nixlore.dev>
-In-Reply-To: <418829@nixpkgs.nixlore.dev>
-References: <418829@nixpkgs.nixlore.dev>
+Subject: Re: rocmPackages.rocprofiler: Default rocprofiler always fails; hsa-amd-aqlprofile-bin should be incorporated
+Date: Sat, 21 Jun 2025 19:59:00 +0000
+Message-ID: <418825.c2993746687@nixpkgs.nixlore.dev>
+In-Reply-To: <418825@nixpkgs.nixlore.dev>
+References: <418825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418829/commits/b9bccbaaa4ccf02f52ab36971d15aa564d61b9b9
-X-GitHub-Login: qubitnano
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/418825#issuecomment-2993746687
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Kernel 6.16-rc1 removed the poly1305 algorithm in
-ceef731b0e22df80a13d67773ae9afd55a971f9e
-
-bcachefs switched to the kernel libraries for poly1305 and chacha20 in
-6.15 in 4bf4b5046de0ef7f9dc50f3a9ef8a6dcda178a6d
----
- nixos/modules/tasks/filesystems/bcachefs.nix | 19 ++++++++++++-------
- 1 file changed, 12 insertions(+), 7 deletions(-)
-
-diff --git a/nixos/modules/tasks/filesystems/bcachefs.nix b/nixos/modules/tasks/filesystems/bcachefs.nix
-index a3d0e9463832..1570cf1a6860 100644
---- a/nixos/modules/tasks/filesystems/bcachefs.nix
-+++ b/nixos/modules/tasks/filesystems/bcachefs.nix
-@@ -179,13 +179,18 @@ in
- 
-       (lib.mkIf ((config.boot.initrd.supportedFilesystems.bcachefs or false) || (bootFs != { })) {
-         inherit assertions;
--        # chacha20 and poly1305 are required only for decryption attempts
--        boot.initrd.availableKernelModules = [
--          "bcachefs"
--          "sha256"
--          "chacha20"
--          "poly1305"
--        ];
-+        boot.initrd.availableKernelModules =
-+          [
-+            "bcachefs"
-+            "sha256"
-+          ]
-+          ++ lib.optionals (config.boot.kernelPackages.kernel.kernelOlder "6.15") [
-+            # chacha20 and poly1305 are required only for decryption attempts
-+            # kernel 6.15 uses kernel api libraries for poly1305/chacha20: 4bf4b5046de0ef7f9dc50f3a9ef8a6dcda178a6d
-+            # kernel 6.16 removes poly1305: ceef731b0e22df80a13d67773ae9afd55a971f9e
-+            "poly1305"
-+            "chacha20"
-+          ];
-         boot.initrd.systemd.extraBin = {
-           # do we need this? boot/systemd.nix:566 & boot/systemd/initrd.nix:357
-           "bcachefs" = "${pkgs.bcachefs-tools}/bin/bcachefs";
+Going to try to fix this as part of the 6.4 bump as AMD finally made hsa-amd-aqlprofile open source, so we can depend on it by default without unfree issues.

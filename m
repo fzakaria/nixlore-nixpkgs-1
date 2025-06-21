@@ -1,17 +1,15 @@
-From: "mksafavi" <mksafavi@users.noreply.github.com>
+From: "Tenshou170" <Tenshou170@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] linuxKernel.packages.new-lg4ff: 0-unstable-2024-11-25 -> 0.5.0
-Date: Sat, 21 Jun 2025 06:12:34 +0000
-Message-ID: <411809.r2947593264@nixpkgs.nixlore.dev>
-In-Reply-To: <411809@nixpkgs.nixlore.dev>
-References: <411809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] waydroid-helper: fix dependencies and `WrapperArgs` issues
+Date: Sat, 21 Jun 2025 06:20:33 +0000
+Message-ID: <412027.c2993364026@nixpkgs.nixlore.dev>
+In-Reply-To: <412027@nixpkgs.nixlore.dev>
+References: <412027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411809#pullrequestreview-2947593264
-X-GitHub-Login: mksafavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412027#issuecomment-2993364026
+X-GitHub-Login: Tenshou170
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: mksafavi <mksafavi@users.noreply.github.com>
+Lemme convert this to draft rq to avoid any confusion

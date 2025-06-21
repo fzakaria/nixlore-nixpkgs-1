@@ -1,26 +1,15 @@
-From: "6543" <6543@users.noreply.github.com>
+From: "ulahello" <ulahello@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nextcloud: remove with lib usage
-Date: Sat, 21 Jun 2025 03:32:59 +0000
-Message-ID: <413393.rc2159848952@nixpkgs.nixlore.dev>
-In-Reply-To: <413393.patch.b6088b0d8e13@nixpkgs.nixlore.dev>
-References: <413393@nixpkgs.nixlore.dev> <413393.patch.b6088b0d8e13@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: gnat
+Date: Sat, 21 Jun 2025 05:04:59 +0000
+Message-ID: <413309.c2993332630@nixpkgs.nixlore.dev>
+In-Reply-To: <413309@nixpkgs.nixlore.dev>
+References: <413309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413393#discussion_r2159848952
-X-GitHub-Login: 6543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/413309#issuecomment-2993332630
+X-GitHub-Login: ulahello
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
-> @@ -4,10 +4,12 @@
->    pkgs,
->    ...
->  }:
-> -
-> -with lib;
-> -
->  let
-> +  inherit (lib)
-
-I did use inherit ... because if i change mkIf and mkMerge with lib. prefix a lot of lines are touched by the nixfmt tool ...
+As a note, this transitively affects the Alire package, which depends on gnat 13: https://hydra.nixos.org/build/298620469. Not sure if this worth opening a separate issue?

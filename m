@@ -1,27 +1,30 @@
-From: "m04f" <m04f@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.djoser: init at 2.3.1
-Date: Sat, 21 Jun 2025 08:47:18 +0000
-Message-ID: <418489.rc2159980751@nixpkgs.nixlore.dev>
-In-Reply-To: <418489.rc2159862452@nixpkgs.nixlore.dev>
-References: <418489@nixpkgs.nixlore.dev> <418489.rc2159862452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pullomatic: init at 0.2.1
+Date: Sat, 21 Jun 2025 08:50:08 +0000
+Message-ID: <418408.rc2159981187@nixpkgs.nixlore.dev>
+In-Reply-To: <418408.patch.ce2b5cc39f6a@nixpkgs.nixlore.dev>
+References: <418408@nixpkgs.nixlore.dev> <418408.patch.ce2b5cc39f6a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418489#discussion_r2159980751
-X-GitHub-Login: m04f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418408#discussion_r2159981187
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/djoser/default.nix b/pkgs/development/python-modules/djoser/default.nix
-> @@ -0,0 +1,43 @@
+> diff --git a/pkgs/by-name/pu/pullomatic/package.nix b/pkgs/by-name/pu/pullomatic/package.nix
+> @@ -0,0 +1,44 @@
 > [...]
-> +  ];
 > +
-> +  pyproject = true;
+> +  passthru.updateScript = nix-update-script { };
 > +
-> +  build-system = [
-> +    poetry-core
-> +  ];
-> +
+> +  meta = {
+> +    description = "Automated git pulls";
+> +    homepage = "https://github.com/fooker/pullomatic";
+> +    license = lib.licenses.mit;
+> +    platforms = lib.platforms.all;
 
-djet
+```suggestion
+```
+
+`buildRustPackage` sets available platforms

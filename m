@@ -1,23 +1,51 @@
-From: "guitargeek" <guitargeek@users.noreply.github.com>
+From: "jennydaman" <jennydaman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.root: add Python package for root
-Date: Sat, 21 Jun 2025 22:47:42 +0000
-Message-ID: <418688.c2993804559@nixpkgs.nixlore.dev>
-In-Reply-To: <418688@nixpkgs.nixlore.dev>
-References: <418688@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] httplz: 1.13.2 -> 2.5.0
+Date: Sat, 21 Jun 2025 22:48:43 +0000
+Message-ID: <418861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418688#issuecomment-2993804559
-X-GitHub-Login: guitargeek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418861
+X-GitHub-Login: jennydaman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @ShamrockLee, thanks for your messages and get well soon!
+Fixes https://github.com/NixOS/nixpkgs/issues/418860, but if the maintainers decide to drop httplz, then close this PR.
 
-> How about converting the dependent Python packages to use python3Packages.root?
+- Source changed to `fetchFromGitHub` instead of `fetchCrate` because upstream is no longer publishing the code to crates.io
+- A `Cargo.lock` is added using a patch because the file is missing from the source code
 
-You have maybe a more concrete suggestion? I didn't find any Python packages, i.e. packages created with `buildPythonPackage` or `buildPythonApplication`, that depend on ROOT. What I find were hybrid C++/Python packages like ROOT itself, for example `hepmc3`. But given their hybrid nature, I didn't see any meaningful way to use this new ROOT Python package there. Or in other words: I didn't find any package that uses the ROOT Python bindings but also uses standard Python package management via `pkgs.python3.withPackages`, which is what this PR supports.
+## Things done
 
-> Adding package tests for C++ source/so loading would also be great.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
 
-This is already part of this PR, as explained in the inline comments. Part of the checks is to include ROOT submodules like `ROOT.Experimental` or `ROOT.Math`, which are dynamically created submodules *only* if a corresponding namespace exists in C++. And one can only get a handle on C++ namespaces with PyROOT if the C++ headers (or precompiled modules) and libraries are loaded correctly. If that would not be the case, importing namespaces like `ROOT.Experimental` would fail with a "module not found error".
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/418861
+base-commit: 07f665ea0fe5129e494776b9aa60b2a0d5a18f67

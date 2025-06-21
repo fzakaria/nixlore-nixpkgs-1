@@ -1,29 +1,30 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] nixos: Add meta.tests
-Date: Sat, 21 Jun 2025 12:13:14 +0000
-Message-ID: <413892.c2993550153@nixpkgs.nixlore.dev>
+Date: Sat, 21 Jun 2025 12:15:42 +0000
+Message-ID: <413892.c2993551126@nixpkgs.nixlore.dev>
 In-Reply-To: <413892@nixpkgs.nixlore.dev>
 References: <413892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413892#issuecomment-2993550153
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413892#issuecomment-2993551126
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> evaluation overhead when importing the module.
+> I don't think the files are what you want, especially if you can have the actual tests, which have `meta.maintainers` on them.
+> I guess the reason to use files would be use of CODEOWNERS?
 
-Non-zero but cheap. We're not actually instantiating the tests, and the test framework's use of `lazyDerivation` makes sure of that.
+The files are what I want, because I can match them with the changed files in a PR.
 
+Yes, `meta.maintainers` for a test is a good thing, too - but it would require **all** tests to explicitly have maintainers added. Whereas, if I could match the test files with the module files, I would *only* need to keep the maintainers list in the module up2date. All tests would "automatically belong" to the module.
 
+That should make for much better maintainer pings.
 
-> Apart from that, I'm wondering how exactly it would look like if we used this to test the minimal modules list.
+(Not really relevant for codeowners, because codeowners define the file<->owner relationship directly)
 
-Currently, you'd might add a `_minimal` test to `all-tests.nix` and refer to that.
+> It's an attrset argument, so that it can evolve as needed. My intent is for it to be called through reflection, similar to what `callPackage` does, but something that suits the transition we wish.
+>
+> So yes, changes are possible. My goal here is to establish something that works, and I believe it already works quite well this way.
 
-This also reminds me that the "plain set of test files" approach does not handle which test entrypoint is to be used. It's also not obvious to me how you'd construct a test matrix except adding a bunch of boilerplate files.
-
-> Essentially we would want to test if each module individually evaluates successfully against the minimal list of modules. I guess, we probably don't want to modify each individual file to add this generic test to `meta`.
-
-Making this explicit is a good thing. It shows which modules are tested and maintained in a modular way, and which ones are still part of the module soup.
+Yeah, I don't see the problem with extensibility, but with the fact that the indirect way through `nixosTests` *is available at all*. If we were forced to use the other way proposed, aka via direct paths mentioned, everybody would have to do it in a way that works well for the maintainer pings as mentioned above.

@@ -1,35 +1,42 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] workflows/{check,reviewers}: don't run on staging-like PRs
-Date: Sat, 21 Jun 2025 12:02:50 +0000
-Message-ID: <418496.rc2160018844@nixpkgs.nixlore.dev>
-In-Reply-To: <418496.rc2159622002@nixpkgs.nixlore.dev>
-References: <418496@nixpkgs.nixlore.dev> <418496.rc2159622002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] workflows/labels: various fixes
+Date: Sat, 21 Jun 2025 12:09:30 +0000
+Message-ID: <418504.c2993548576@nixpkgs.nixlore.dev>
+In-Reply-To: <418504@nixpkgs.nixlore.dev>
+References: <418504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418496#discussion_r2160018844
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418504#issuecomment-2993548576
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/pr.yml b/.github/workflows/pr.yml
-> @@ -39,12 +41,36 @@ jobs:
-> [...]
-> +        id: types
-> +        uses: actions/github-script@60a0d83039c74a4aee543508d2ffcb1c3799cdea # v7.0.1
-> +        with:
-> +          script: |
-> +            const base = Object.entries({
-> +              channel: /^(nixos-|nixpkgs-)/.test(context.payload.pull_request.base.ref),
-> +              stable: /^(release-|staging-(next-)?)\d+.\d+$/.test(context.payload.pull_request.base.ref),
-> +              staging: !/^master$|^release-/.test(context.payload.pull_request.base.ref)
+Second bottleneck test, this time for 8 hours:
 
-I guess I was focusing on ensuring the type names are well suited to their matched branches, because it would be confusing if we reuse these branch-types elsewhere in the workflows, perhaps for a different reason.
+We start with:
 
-I agree it doesn't matter too much for the current usage, but could lead to confusion down the line.
+```json
+     "core": {
+      "limit": 5000,
+      "used": 1776,
+      "remaining": 3224,
+      "reset": 1750507929
+    },
+```
 
-Same argument for the channels type being mutually exclusive with the other types. Not important now, but could be confusing later.
+With ~14 minutes to go and more than 3k requests free, I figured I could run another time here.
 
-Would "staging-like" be a fair compromise? That way the implementation can stay for now and the intent can be reflected in the name, along with implying that it also matches others.
+The run is now waiting to get more requests: https://github.com/NixOS/nixpkgs/actions/runs/15795459920/job/44526901487
 
-Your call.
+This means, it will now need... an hour before it completes :)
+
+Seems to work.
+
+With d00d3190d6ae913d32bbb2d8133da5558a5cbe07, we would want to go back until the merge of the PR workflow to fix those PRs. That's ~73 hours right now. If we need the same number of API requests as right now, that would come out at... 16-17 hours including the waiting time. That will be too much for the 6 hours the GitHub has.
+
+To sensibly work with manual triggers, we probably need one of:
+- The ability to specify a time range on which to operate. From/to.
+- Run the PR list "from the end", i.e. from older to newer. Then one run could do as much work as it can - and we know the cutoff point at the end, where we start the next job.
+
+Of course, there's one thing that could speed the whole labeling up big time: Running this with a separate token. If that was a token only used for this use-case, then we could get up to 5k requests / hour.

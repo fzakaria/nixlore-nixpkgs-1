@@ -1,16 +1,17 @@
-From: "wulpine" <wulpine@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.control: init at 0.10.1
-Date: Sat, 21 Jun 2025 09:36:56 +0000
-Message-ID: <417209.c2993488223@nixpkgs.nixlore.dev>
-In-Reply-To: <417209@nixpkgs.nixlore.dev>
-References: <417209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dbus-broker: 36 -> 37
+Date: Sat, 21 Jun 2025 10:14:55 +0000
+Message-ID: <417365.c2993504182@nixpkgs.nixlore.dev>
+In-Reply-To: <417365@nixpkgs.nixlore.dev>
+References: <417365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417209#issuecomment-2993488223
-X-GitHub-Login: wulpine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417365#issuecomment-2993504182
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wonder if the package should be renamed to `control` to match PyPI per the [guidelines](https://nixos.org/manual/nixpkgs/unstable/#contributing-guidelines):
-> Attribute names in `python-packages.nix` as well as `pname`s should match the library’s name on PyPI, but be normalized according to PEP 0503.
+Yeah I noticed that. I have a PR cooking to disallow (by default) to switch generations if certain derivations changed, like dbus, since we can't restart them. Of course with a way to force the switch if you really want to. 
+
+I'm not sure we can do much here with the current way we switch systems, besides maybe simply not reloading dbus-broker at all if the version changed, but I suspect that we need to make changes to s-t-g to be able to do that.

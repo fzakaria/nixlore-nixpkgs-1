@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] orchard: 0.33.3 -> 0.34.0
-Date: Sat, 21 Jun 2025 00:38:23 +0000
-Message-ID: <418525.c2993198253@nixpkgs.nixlore.dev>
-In-Reply-To: <418525@nixpkgs.nixlore.dev>
-References: <418525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tpm2-pytss: fix build failure
+Date: Sat, 21 Jun 2025 00:40:01 +0000
+Message-ID: <418530.r2947456682@nixpkgs.nixlore.dev>
+In-Reply-To: <418530@nixpkgs.nixlore.dev>
+References: <418530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418525#issuecomment-2993198253
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418530#pullrequestreview-2947456682
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Please correct the commit message as I did with the PR title.

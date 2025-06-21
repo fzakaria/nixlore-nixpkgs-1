@@ -1,46 +1,46 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/11] folly: use `sanitiseHeaderPathsHook`
-Date: Sat, 21 Jun 2025 19:16:30 +0000
-Message-ID: <418819.patch.363f75d24566@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/11] fizz: use `sanitiseHeaderPathsHook`
+Date: Sat, 21 Jun 2025 19:16:31 +0000
+Message-ID: <418819.patch.277d5ce6618c@nixpkgs.nixlore.dev>
 In-Reply-To: <418819@nixpkgs.nixlore.dev>
 References: <418819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418819/commits/363f75d245666466be8ef172e6d03e872757f4d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418819/commits/277d5ce6618c502c5d28631f1e8854f055e43fa5
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fo/folly/package.nix | 16 ++--------------
+ pkgs/by-name/fi/fizz/package.nix | 16 ++--------------
  1 file changed, 2 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/by-name/fo/folly/package.nix b/pkgs/by-name/fo/folly/package.nix
-index 22ba13014094..33f945777718 100644
---- a/pkgs/by-name/fo/folly/package.nix
-+++ b/pkgs/by-name/fo/folly/package.nix
-@@ -8,7 +8,7 @@
+diff --git a/pkgs/by-name/fi/fizz/package.nix b/pkgs/by-name/fi/fizz/package.nix
+index e451ee6fd812..62b784232421 100644
+--- a/pkgs/by-name/fi/fizz/package.nix
++++ b/pkgs/by-name/fi/fizz/package.nix
+@@ -6,7 +6,7 @@
+ 
    cmake,
    ninja,
-   pkg-config,
 -  removeReferencesTo,
 +  sanitiseHeaderPathsHook,
  
-   double-conversion,
-   fast-float,
-@@ -59,7 +59,7 @@ stdenv.mkDerivation (finalAttrs: {
+   openssl,
+   glog,
+@@ -48,7 +48,7 @@ stdenv.mkDerivation (finalAttrs: {
+   nativeBuildInputs = [
      cmake
      ninja
-     pkg-config
 -    removeReferencesTo
 +    sanitiseHeaderPathsHook
    ];
  
-   # See CMake/folly-deps.cmake in the Folly source tree.
-@@ -192,18 +192,6 @@ stdenv.mkDerivation (finalAttrs: {
-     runHook postCheck
-   '';
+   buildInputs = [
+@@ -101,18 +101,6 @@ stdenv.mkDerivation (finalAttrs: {
+       export GTEST_FILTER="-${lib.concatStringsSep ":" disabledTests}"
+     '';
  
 -  postFixup = ''
 -    # Sanitize header paths to avoid runtime dependencies leaking in
@@ -54,6 +54,6 @@ index 22ba13014094..33f945777718 100644
 -    )
 -  '';
 -
-   passthru = {
-     inherit boost;
-     fmt = fmt_11;
+   passthru.updateScript = nix-update-script { };
+ 
+   meta = {

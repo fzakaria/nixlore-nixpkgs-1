@@ -1,23 +1,53 @@
-From: "blargg" <blargg@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vllm: use python 3.12 temporarily
-Date: Sat, 21 Jun 2025 16:48:30 +0000
-Message-ID: <418533.rc2160081873@nixpkgs.nixlore.dev>
-In-Reply-To: <418533.rc2160030700@nixpkgs.nixlore.dev>
-References: <418533@nixpkgs.nixlore.dev> <418533.rc2160030700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] clamav: 1.4.2 -> 1.4.3
+Date: Sat, 21 Jun 2025 16:48:55 +0000
+Message-ID: <418087.c2993669550@nixpkgs.nixlore.dev>
+In-Reply-To: <418087@nixpkgs.nixlore.dev>
+References: <418087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418533#discussion_r2160081873
-X-GitHub-Login: blargg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418087#issuecomment-2993669550
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -9724,7 +9724,9 @@ with pkgs;
->      hdf5 = hdf5.override { usev110Api = true; };
->    };
->  
-> -  vllm = with python3Packages; toPythonApplication vllm;
-> +  # Temporarily use pytyhon 3.12
+## `nixpkgs-review` result
 
-Thanks! I updated it.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 418087 `
+
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/15797639407
+
+---
+### `x86_64-linux` (sandbox = true)
+
+  :white_check_mark: 3 packages built:
+
+- clamav
+- clamtk
+- clamtk.man
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :white_check_mark: 3 packages built:
+
+- clamav
+- clamtk
+- clamtk.man
+
+---
+### `x86_64-darwin` (sandbox = false)
+
+  :white_check_mark: 1 package built:
+
+- clamav
+
+---
+### `aarch64-darwin` (sandbox = false)
+
+  :white_check_mark: 1 package built:
+
+- clamav

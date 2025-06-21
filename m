@@ -1,17 +1,15 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib.filesystem.resolveDefaultNix: init
-Date: Sat, 21 Jun 2025 19:50:00 +0000
-Message-ID: <418824.r2947954389@nixpkgs.nixlore.dev>
-In-Reply-To: <418824@nixpkgs.nixlore.dev>
-References: <418824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] workflows/eval: don't fail without artifact from target branch
+Date: Sat, 21 Jun 2025 19:50:43 +0000
+Message-ID: <418822.merged.1750535443@nixpkgs.nixlore.dev>
+In-Reply-To: <418822@nixpkgs.nixlore.dev>
+References: <418822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418824#pullrequestreview-2947954389
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418822
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>
+Merged into release-24.11 as 14d53cee08b70ba3c5e207687ccab9f47635cc3f.

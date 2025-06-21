@@ -1,21 +1,17 @@
-From: "ISibboI" <ISibboI@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] immich: 1.135.0 -> 1.135.3
-Date: Sat, 21 Jun 2025 03:20:16 +0000
-Message-ID: <418220.c2993285450@nixpkgs.nixlore.dev>
-In-Reply-To: <418220@nixpkgs.nixlore.dev>
-References: <418220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.gbinder-python: 1.1.1 -> 1.1.2
+Date: Sat, 21 Jun 2025 03:22:27 +0000
+Message-ID: <418518.r2947539133@nixpkgs.nixlore.dev>
+In-Reply-To: <418518@nixpkgs.nixlore.dev>
+References: <418518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418220#issuecomment-2993285450
-X-GitHub-Login: ISibboI
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418518#pullrequestreview-2947539133
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Until [immich-app/immich#19271 (review)](https://github.com/immich-app/immich/pull/19271#pullrequestreview-2943794598) is fixed the systemd service will fail with
-> 
-> > microservices worker error: PostgresError: permission denied to set parameter "vchordrq.prewarm_dim", stack: PostgresError: permission denied to set parameter "vchordrq.prewarm_dim"
-> 
-> cc @diogotcorreia
+Approved.
 
-You merged this, but from the linked conversation I cannot understand if this was resolved now or not. If I apply this PR to my system now, will my immich installation still start, or will it fail with the mention error?
+Reviewed-by: ghost <ghost@users.noreply.github.com>

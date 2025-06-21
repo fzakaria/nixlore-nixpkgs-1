@@ -1,27 +1,15 @@
-From: "LovingMelody" <LovingMelody@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Request] (optional?) patch to disable grabbing file associations in Wine
-Date: Sat, 21 Jun 2025 01:17:50 +0000
-Message-ID: <417972.c2993223546@nixpkgs.nixlore.dev>
-In-Reply-To: <417972@nixpkgs.nixlore.dev>
-References: <417972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] readest: 0.9.57 -> 0.9.58
+Date: Sat, 21 Jun 2025 08:22:14 +0000
+Message-ID: <417929.c2993457548@nixpkgs.nixlore.dev>
+In-Reply-To: <417929@nixpkgs.nixlore.dev>
+References: <417929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/417972#issuecomment-2993223546
-X-GitHub-Login: LovingMelody
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417929#issuecomment-2993457548
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While I do think this would be a nice option to have, there are already a few options to do this
-Patching Wine:
-```nix
-wine.overrideAttrs (o: {
-      prePatch = ''
-        ${o.prepatch or ""}
-        echo "Disabling wine menubuilder"
-        substituteInPlace "loader/wine.inf.in" --replace-warn \
-          'HKLM,%CurrentVersion%\RunServices,"winemenubuilder",2,"%11%\winemenubuilder.exe -a -r"' \
-          'HKLM,%CurrentVersion%\RunServices,"winemenubuilder",2,"%11%\winemenubuilder.exe -r"'
-      '';
-```
-There's also an environment variable you can set to disable it `WINEDLLOVERRIDES=winemenubuilder.exe=d`
+One problem may then be that the build infers the system from the host it is running on, which in your case is capable of executing both x86 and arm. Not all builds succeed with binfmt emulation...

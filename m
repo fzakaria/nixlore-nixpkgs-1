@@ -1,15 +1,15 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] qq: 3.2.17-2025.5.21 -> 3.2.18-2025.6.16 and init darwin at 6.9.75-2025.6.16
-Date: Sat, 21 Jun 2025 13:07:06 +0000
-Message-ID: <417506.c2993572173@nixpkgs.nixlore.dev>
+Date: Sat, 21 Jun 2025 13:07:08 +0000
+Message-ID: <417506.c2993572195@nixpkgs.nixlore.dev>
 In-Reply-To: <417506@nixpkgs.nixlore.dev>
 References: <417506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417506#issuecomment-2993572173
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417506#issuecomment-2993572195
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+Let the garbage in.

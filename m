@@ -1,23 +1,17 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] workflows/{check,reviewers}: don't run on staging-like PRs
-Date: Sat, 21 Jun 2025 21:47:25 +0000
-Message-ID: <418496.rc2160163980@nixpkgs.nixlore.dev>
-In-Reply-To: <418496.rc2159548105@nixpkgs.nixlore.dev>
-References: <418496@nixpkgs.nixlore.dev> <418496.rc2159548105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloud-client: 3.16.5 -> 3.16.6
+Date: Sat, 21 Jun 2025 21:53:24 +0000
+Message-ID: <418249.r2947997629@nixpkgs.nixlore.dev>
+In-Reply-To: <418249@nixpkgs.nixlore.dev>
+References: <418249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418496#discussion_r2160163980
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418249#pullrequestreview-2947997629
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/build.yml b/.github/workflows/build.yml
-> @@ -63,7 +66,7 @@ jobs:
->        - name: Build NixOS manual
->          if: |
->            contains(matrix.builds, 'manual-nixos') && !cancelled() &&
-> -          (github.base_ref == 'master' || startsWith(github.base_ref, 'release-'))
-> +          !contains(inputs.baseType, 'staging')
+Approved.
 
-Looks great!
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

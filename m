@@ -1,15 +1,15 @@
-From: "griffi-gh" <griffi-gh@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: vscode-extensions.ms-dotnettools.csdevkit
-Date: Sat, 21 Jun 2025 07:44:59 +0000
-Message-ID: <418657.c2993438727@nixpkgs.nixlore.dev>
-In-Reply-To: <418657@nixpkgs.nixlore.dev>
-References: <418657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyhomee: 1.2.9 -> 1.2.10
+Date: Sat, 21 Jun 2025 07:45:15 +0000
+Message-ID: <418642.merged.1750491915@nixpkgs.nixlore.dev>
+In-Reply-To: <418642@nixpkgs.nixlore.dev>
+References: <418642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/418657#issuecomment-2993438727
-X-GitHub-Login: griffi-gh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418642
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-duplicate of #418521
+Merged into master as 753bbae075021dd57b6dc678f2a5286d77e9162e.

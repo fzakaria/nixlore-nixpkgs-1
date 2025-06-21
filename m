@@ -1,27 +1,103 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] task-master-ai: add missing dependency
-Date: Sat, 21 Jun 2025 16:25:48 +0000
-Message-ID: <418542.rc2160077621@nixpkgs.nixlore.dev>
-In-Reply-To: <418542.rc2160069178@nixpkgs.nixlore.dev>
-References: <418542@nixpkgs.nixlore.dev> <418542.rc2160069178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] clamav: 1.4.2 -> 1.4.3
+Date: Sat, 21 Jun 2025 16:26:18 +0000
+Message-ID: <418086.c2993660247@nixpkgs.nixlore.dev>
+In-Reply-To: <418086@nixpkgs.nixlore.dev>
+References: <418086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418542#discussion_r2160077621
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418086#issuecomment-2993660247
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ta/task-master-ai/package.nix b/pkgs/by-name/ta/task-master-ai/package.nix
-> @@ -19,6 +21,15 @@ buildNpmPackage (finalAttrs: {
-> [...]
->  
-> +  nativeBuildInputs = [
-> +    makeWrapper
-> +  ];
-> +
-> +  postFixup = ''
-> +    wrapProgram $out/bin/task-master \
-> +      --prefix PATH : "${lib.makeBinPath [ nodejs ]}"
+## `nixpkgs-review` result
 
-Use this instead
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 418086 `
+
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/15797471796
+
+---
+### `x86_64-linux` (sandbox = true)
+
+  :white_check_mark: 3 packages built:
+
+- clamav
+- clamtk
+- clamtk.man
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :white_check_mark: 3 packages built:
+
+- clamav
+- clamtk
+- clamtk.man
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- clamav
+
+---
+
+Error logs: `x86_64-darwin`
+
+clamav
+<pre>FAILED clamd_test.py::TC::test_clamd_10_allmatch_not_sticky - AssertionError:...
+FAILED clamd_test.py::TC::test_clamd_11_alertexceedsmax_maxfilesize - Asserti...
+FAILED clamd_test.py::TC::test_clamd_12_onenote_disabled - AssertionError: as...
+=================== 12 failed, 1 passed in 70.33s (0:01:10) ====================
+
+80% tests passed, 1 tests failed out of 5
+
+Total Test time (real) =  71.48 sec
+
+The following tests FAILED:
+	  4 - clamd (Failed)
+Errors while running CTest
+make[3]: *** [CMakeFiles/check.dir/build.make:70: CMakeFiles/check] Error 8
+make[3]: Leaving directory '/private/tmp/nix-build-clamav-1.4.3.drv-0/clamav-1.4.3/build'
+make[2]: *** [CMakeFiles/Makefile2:1641: CMakeFiles/check.dir/all] Error 2
+make[2]: Leaving directory '/private/tmp/nix-build-clamav-1.4.3.drv-0/clamav-1.4.3/build'
+make[1]: *** [CMakeFiles/Makefile2:1648: CMakeFiles/check.dir/rule] Error 2
+make[1]: Leaving directory '/private/tmp/nix-build-clamav-1.4.3.drv-0/clamav-1.4.3/build'
+make: *** [Makefile:563: check] Error 2</pre>
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- clamav
+
+---
+
+Error logs: `aarch64-darwin`
+
+clamav
+<pre>FAILED clamd_test.py::TC::test_clamd_10_allmatch_not_sticky - AssertionError:...
+FAILED clamd_test.py::TC::test_clamd_11_alertexceedsmax_maxfilesize - Asserti...
+FAILED clamd_test.py::TC::test_clamd_12_onenote_disabled - AssertionError: as...
+=================== 12 failed, 1 passed in 69.70s (0:01:09) ====================
+
+80% tests passed, 1 tests failed out of 5
+
+Total Test time (real) =  76.58 sec
+
+The following tests FAILED:
+	  4 - clamd (Failed)
+Errors while running CTest
+make[3]: *** [CMakeFiles/check.dir/build.make:70: CMakeFiles/check] Error 8
+make[3]: Leaving directory '/private/tmp/nix-build-clamav-1.4.3.drv-0/clamav-1.4.3/build'
+make[2]: *** [CMakeFiles/Makefile2:1641: CMakeFiles/check.dir/all] Error 2
+make[2]: Leaving directory '/private/tmp/nix-build-clamav-1.4.3.drv-0/clamav-1.4.3/build'
+make[1]: *** [CMakeFiles/Makefile2:1648: CMakeFiles/check.dir/rule] Error 2
+make[1]: Leaving directory '/private/tmp/nix-build-clamav-1.4.3.drv-0/clamav-1.4.3/build'
+make: *** [Makefile:563: check] Error 2</pre>

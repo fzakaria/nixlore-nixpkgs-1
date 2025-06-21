@@ -1,37 +1,24 @@
-From: "Ophestra" <contrib@gensokyo.uk>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] via: fix license metadata
-Date: Sat, 21 Jun 2025 10:08:21 +0000
-Message-ID: <418690.patch.ee4263b6ad5a@nixpkgs.nixlore.dev>
-In-Reply-To: <418690@nixpkgs.nixlore.dev>
-References: <418690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] presenterm: fix linking to libsixel on darwin & refactor
+Date: Sat, 21 Jun 2025 10:08:41 +0000
+Message-ID: <418671.c2993500817@nixpkgs.nixlore.dev>
+In-Reply-To: <418671@nixpkgs.nixlore.dev>
+References: <418671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418690/commits/ee4263b6ad5a04ff67265e8d9644aff552272192
-X-GitHub-Login: ophestra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418671#issuecomment-2993500817
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The via electron wrapper claims to be gpl, however source code is not
-available and never became available despite frequent requests over a
-substantial time period.
+Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
 
-This change fixes its metadata in nixpkgs to avoid misleading users.
----
- pkgs/by-name/vi/via/package.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/vi/via/package.nix b/pkgs/by-name/vi/via/package.nix
-index 32497ea01073..04e624a6395b 100644
---- a/pkgs/by-name/vi/via/package.nix
-+++ b/pkgs/by-name/vi/via/package.nix
-@@ -36,7 +36,8 @@ appimageTools.wrapType2 {
-   meta = with lib; {
-     description = "Yet another keyboard configurator";
-     homepage = "https://caniusevia.com/";
--    license = licenses.gpl3;
-+    # Upstream claims to be GPL-3 but doesn't release source code
-+    license = licenses.unfreeRedistributable;
-     maintainers = with maintainers; [ emilytrau ];
-     platforms = [ "x86_64-linux" ];
-     mainProgram = "via";
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.05
+git worktree add -d .worktree/backport-418671-to-release-25.05 origin/release-25.05
+cd .worktree/backport-418671-to-release-25.05
+git switch --create backport-418671-to-release-25.05
+git cherry-pick -x 481fe0b915f5bf922eeda4613e1711c578bb86c9 ee9ecc47d8240bd88dd4cd15de36266460e71ce5
+```

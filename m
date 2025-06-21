@@ -1,39 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "returntoreality" <returntoreality@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] exploitdb: 2025-06-14 -> 2025-06-21
-Date: Sat, 21 Jun 2025 13:50:58 +0000
-Message-ID: <418758.patch.4ad1d5e5ac29@nixpkgs.nixlore.dev>
-In-Reply-To: <418758@nixpkgs.nixlore.dev>
-References: <418758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kstars: 3.7.6 -> 3.7.7
+Date: Sat, 21 Jun 2025 13:51:32 +0000
+Message-ID: <418753.c2993594349@nixpkgs.nixlore.dev>
+In-Reply-To: <418753@nixpkgs.nixlore.dev>
+References: <418753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418758/commits/4ad1d5e5ac29e8ff2a47709e94bd55e58d774538
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418753#issuecomment-2993594349
+X-GitHub-Login: returntoreality
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://gitlab.com/exploit-database/exploitdb/-/compare/refs/tags/2025-06-14...2025-06-21
----
- pkgs/by-name/ex/exploitdb/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ex/exploitdb/package.nix b/pkgs/by-name/ex/exploitdb/package.nix
-index c32e0b4b7d1d..3490a80f9cac 100644
---- a/pkgs/by-name/ex/exploitdb/package.nix
-+++ b/pkgs/by-name/ex/exploitdb/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "exploitdb";
--  version = "2025-06-14";
-+  version = "2025-06-21";
- 
-   src = fetchFromGitLab {
-     owner = "exploit-database";
-     repo = "exploitdb";
-     rev = "refs/tags/${version}";
--    hash = "sha256-znJZK7EhLFg2ImxWqEfvt7Em+M8lAly+oPzrmaGznRU=";
-+    hash = "sha256-6mXku+SW6xmSYxd40Ilis8H/2Ozm6eUecLQHy1xeKtM=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review`
+Commit: `864a8cdbbecc3465f482f48c75c83c358673a9f5`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- kstars

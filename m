@@ -1,13 +1,13 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "ophestra" <ophestra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] via: fix license metadata
-Date: Sat, 21 Jun 2025 12:58:35 +0000
-Message-ID: <418690.rc2160031609@nixpkgs.nixlore.dev>
+Date: Sat, 21 Jun 2025 13:00:30 +0000
+Message-ID: <418690.rc2160032124@nixpkgs.nixlore.dev>
 In-Reply-To: <418690.rc2160008760@nixpkgs.nixlore.dev>
 References: <418690@nixpkgs.nixlore.dev> <418690.rc2160008760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418690#discussion_r2160031609
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418690#discussion_r2160032124
+X-GitHub-Login: ophestra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,7 +20,6 @@ Content-Transfer-Encoding: 8bit
 > -    license = licenses.gpl3;
 > +    license = licenses.unfreeRedistributable;
 
-```suggestion
-    # Upstream claims to be GPL-3 but doesn't release source code
-    license = licenses.unfreeRedistributable;
-```
+> `# Upstream claims to be GPL-3 but doesn't release source code`
+
+Done.

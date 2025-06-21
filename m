@@ -1,12 +1,12 @@
 From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fosrl-pangolin: init at 1.2.0
-Date: Sat, 21 Jun 2025 13:58:20 +0000
-Message-ID: <414976.rc2160045514@nixpkgs.nixlore.dev>
+Date: Sat, 21 Jun 2025 14:00:19 +0000
+Message-ID: <414976.rc2160045856@nixpkgs.nixlore.dev>
 In-Reply-To: <414976.rc2160044930@nixpkgs.nixlore.dev>
 References: <414976@nixpkgs.nixlore.dev> <414976.rc2160044930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414976#discussion_r2160045514
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414976#discussion_r2160045856
 X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,5 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  # fix the dependency on google fonts
 > +  patches = [ ./dep.patch ];
 
-the patch removes the single call to :`import { Figtree, Inter } from "next/font/google";`
-which for some reason is downloaded from google itself during the build
+as far as I can tell the font isn't actually used anywhere, so yea, will definitely add to my list of questions for upstream!

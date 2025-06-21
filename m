@@ -1,17 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dbus-broker: 36 -> 37
-Date: Sat, 21 Jun 2025 11:58:59 +0000
-Message-ID: <417365.c2993543768@nixpkgs.nixlore.dev>
-In-Reply-To: <417365@nixpkgs.nixlore.dev>
-References: <417365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] qq: 3.2.17-2025.5.21 -> 3.2.18-2025.6.16 and init darwin at 6.9.75-2025.6.16
+Date: Sat, 21 Jun 2025 13:01:00 +0000
+Message-ID: <417506.c2993568846@nixpkgs.nixlore.dev>
+In-Reply-To: <417506@nixpkgs.nixlore.dev>
+References: <417506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417365#issuecomment-2993543768
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417506#issuecomment-2993568846
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I have a PR cooking to disallow (by default) to switch generations if certain derivations changed, like dbus, since we can't restart them.
-
-I remember we already disallow restarting dbus in switch? Or something else
+Stupid QQ update itself and all thing are broken.

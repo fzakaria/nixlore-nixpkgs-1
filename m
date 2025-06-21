@@ -1,19 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "lf-" <lf-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mailmanPackages.hyperkitty: fix build with python 3.13
-Date: Sat, 21 Jun 2025 08:06:22 +0000
-Message-ID: <418494.r2947699313@nixpkgs.nixlore.dev>
-In-Reply-To: <418494@nixpkgs.nixlore.dev>
-References: <418494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tcld: 0.40.0 -> 0.41.0
+Date: Sat, 21 Jun 2025 08:06:33 +0000
+Message-ID: <418245.r2947699333@nixpkgs.nixlore.dev>
+In-Reply-To: <418245@nixpkgs.nixlore.dev>
+References: <418245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418494#pullrequestreview-2947699313
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418245#pullrequestreview-2947699333
+X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Tests are failing — looks like we have more work to do — but we can still get the Hyperkitty fix in and then take a look.
-
-Reviewed-by: alyssais <alyssais@users.noreply.github.com>
+Reviewed-by: lf- <lf-@users.noreply.github.com>

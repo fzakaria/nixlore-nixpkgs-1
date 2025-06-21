@@ -1,54 +1,43 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] workflows/labels: fix race condition with throttling
-Date: Sat, 21 Jun 2025 11:39:34 +0000
-Message-ID: <418713.patch.21584659f5c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] workflows/labels: lower API calls reservoir to 500
+Date: Sat, 21 Jun 2025 11:39:35 +0000
+Message-ID: <418713.patch.78399a24b470@nixpkgs.nixlore.dev>
 In-Reply-To: <418713@nixpkgs.nixlore.dev>
 References: <418713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418713/commits/21584659f5c1f90009047c0b7ca60d57a98406e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418713/commits/78399a24b4703511d4a231d01cbffcdef1553618
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When we switched to a scheduled workflow, we also changed these lines to
-take the labels directly from the pull request list we iterate over. At
-the time it saved us an API request. Meanwhile, we have introduced
-throttling to the workflow and this causes a potential race condition:
+First data shows, that we're unlikely to need more than 250 within an
+hour of regular activity. Once this is empty, we'll need to wait until
+the next hourly refill - thus, we'll rather set this a bit higher to be
+on the safe side.
 
-When the scheduled or manually triggered workflow is kicked off and
-empties its reservoir of API requests it might be blocked to wait up
-to.. an hour! If this happens, the labels taken from the pull request
-list might already be outdated at the time the workflow continues. This
-would cause some labels to be reset to their original state, which could
-be wrong if, for example, another push has happened in the meantime.
+The hourly limit is at 5000 and we peaked around 3500, so far. We'll
+certainly have to look into reducing API calls, but this should still
+work out for now.
 
-This will have a much bigger impact after the next commit, where *all*
-labels are set every time, thus the `before` part must be accurate.
-
-Fetching the current labels right before managing them reduces this risk
-significantly.
-
-(cherry picked from commit 9581b0c55bfab9a42fd12dc1cadfb4cdb5289308)
+(cherry picked from commit 8e1f8692618c82a3b5c42d46b41c75b066810e66)
 ---
- .github/workflows/labels.yml | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ .github/workflows/labels.yml | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/.github/workflows/labels.yml b/.github/workflows/labels.yml
-index 0ca429421891..13dc4d0d7c18 100644
+index 13dc4d0d7c18..1be1a91cf981 100644
 --- a/.github/workflows/labels.yml
 +++ b/.github/workflows/labels.yml
-@@ -186,7 +186,11 @@ jobs:
- 
-                   // Get all currently set labels that we manage
-                   const before =
--                    pull_request.labels.map(({ name }) => name)
-+                    (await github.paginate(github.rest.issues.listLabelsOnIssue, {
-+                      ...context.repo,
-+                      issue_number: pull_request.number
-+                    }))
-+                    .map(({ name }) => name)
-                     .filter(name =>
-                       name.startsWith('10.rebuild') ||
-                       name == '11.by: package-maintainer' ||
+@@ -72,8 +72,8 @@ jobs:
+               maxConcurrent: 1,
+               // Hourly limit is at 5000, but other jobs need some, too!
+               // https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api
+-              reservoir: 1000,
+-              reservoirRefreshAmount: 1000,
++              reservoir: 500,
++              reservoirRefreshAmount: 500,
+               reservoirRefreshInterval: 60 * 60 * 1000
+             })
+             // Pause between mutative requests

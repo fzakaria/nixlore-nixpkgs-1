@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doxygen: 1.13.2 -> 1.14.0
-Date: Sat, 21 Jun 2025 17:59:53 +0000
-Message-ID: <410678.merged.1750528793@nixpkgs.nixlore.dev>
-In-Reply-To: <410678@nixpkgs.nixlore.dev>
-References: <410678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] monitoring-plugins: use /run/wrappers/bin/mailq for mailq
+Date: Sat, 21 Jun 2025 18:01:49 +0000
+Message-ID: <410854.merged.1750528909@nixpkgs.nixlore.dev>
+In-Reply-To: <410854@nixpkgs.nixlore.dev>
+References: <410854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410678
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410854
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 928b5ba078dec26a5afc13a7c4b7fa9cb64d2452.
+Merged into master as f848539d0d12c2f2265531a6f3ba758883bf7f50.

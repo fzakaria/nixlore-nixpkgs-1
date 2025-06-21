@@ -1,48 +1,168 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] clamav: fix tests on sandboxed Darwin
-Date: Sat, 21 Jun 2025 16:54:17 +0000
-Message-ID: <418797@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] clamav: fix tests on sandboxed Darwin
+Date: Sat, 21 Jun 2025 16:54:18 +0000
+Message-ID: <418797.patch.5e3aab16040a@nixpkgs.nixlore.dev>
+In-Reply-To: <418797@nixpkgs.nixlore.dev>
+References: <418797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418797
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418797/commits/5e3aab16040afe6fed8d31aa9d08441992126889
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See #418086 and #418087 for examples. Unfortunately I was unable to fix this on x86_64-darwin, so I disabled the checks.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [X] aarch64-linux
-  - [X] x86_64-darwin
-  - [X] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [X] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/cl/clamav/package.nix            |  9 +++---
+ .../cl/clamav/remove-freshclam-test.patch     | 20 -------------
+ ...e-cofiguration-file-install-location.patch | 29 -------------------
+ ...-configuration-file-install-location.patch | 29 +++++++++++++++++++
+ ...xistent-file-with-proper-permissions.patch | 13 +++++++++
+ 5 files changed, 47 insertions(+), 53 deletions(-)
+ delete mode 100644 pkgs/by-name/cl/clamav/remove-freshclam-test.patch
+ delete mode 100644 pkgs/by-name/cl/clamav/sample-cofiguration-file-install-location.patch
+ create mode 100644 pkgs/by-name/cl/clamav/sample-configuration-file-install-location.patch
+ create mode 100644 pkgs/by-name/cl/clamav/use-non-existent-file-with-proper-permissions.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/418797
-base-commit: 39c0822892e326446896b6e40116c6e33cb48939
+diff --git a/pkgs/by-name/cl/clamav/package.nix b/pkgs/by-name/cl/clamav/package.nix
+index 50d7e8d87a60..e1c0fb47a873 100644
+--- a/pkgs/by-name/cl/clamav/package.nix
++++ b/pkgs/by-name/cl/clamav/package.nix
+@@ -34,9 +34,8 @@ stdenv.mkDerivation rec {
+   };
+ 
+   patches = [
+-    # Flaky test, remove this when https://github.com/Cisco-Talos/clamav/issues/343 is fixed
+-    ./remove-freshclam-test.patch
+-    ./sample-cofiguration-file-install-location.patch
++    ./sample-configuration-file-install-location.patch
++    ./use-non-existent-file-with-proper-permissions.patch
+   ];
+ 
+   enableParallelBuilding = true;
+@@ -69,7 +68,9 @@ stdenv.mkDerivation rec {
+     "-DAPP_CONFIG_DIRECTORY=/etc/clamav"
+   ];
+ 
+-  doCheck = true;
++  # Seems to only fail on x86_64-darwin with sandboxing
++  doCheck = !(stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64);
++  __darwinAllowLocalNetworking = true;
+ 
+   checkInputs = [
+     python3.pkgs.pytest
+diff --git a/pkgs/by-name/cl/clamav/remove-freshclam-test.patch b/pkgs/by-name/cl/clamav/remove-freshclam-test.patch
+deleted file mode 100644
+index 93078b52aaad..000000000000
+--- a/pkgs/by-name/cl/clamav/remove-freshclam-test.patch
++++ /dev/null
+@@ -1,20 +0,0 @@
+-diff --git a/unit_tests/CMakeLists.txt b/unit_tests/CMakeLists.txt
+-index 1460357ba..1194abc9d 100644
+---- a/unit_tests/CMakeLists.txt
+-+++ b/unit_tests/CMakeLists.txt
+-@@ -371,15 +371,6 @@ if(ENABLE_APP)
+-         set_property(TEST clamd_valgrind PROPERTY ENVIRONMENT ${ENVIRONMENT} VALGRIND=${Valgrind_EXECUTABLE})
+-     endif()
+- 
+--    add_test(NAME freshclam COMMAND ${PythonTest_COMMAND};freshclam_test.py
+--        WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR})
+--    set_property(TEST freshclam PROPERTY ENVIRONMENT ${ENVIRONMENT})
+--    if(Valgrind_FOUND)
+--        add_test(NAME freshclam_valgrind COMMAND ${PythonTest_COMMAND};freshclam_test.py
+--            WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR})
+--        set_property(TEST freshclam_valgrind PROPERTY ENVIRONMENT ${ENVIRONMENT} VALGRIND=${Valgrind_EXECUTABLE})
+--    endif()
+--
+-     add_test(NAME sigtool COMMAND ${PythonTest_COMMAND};sigtool_test.py
+-         WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR})
+-     set_property(TEST sigtool PROPERTY ENVIRONMENT ${ENVIRONMENT})
+diff --git a/pkgs/by-name/cl/clamav/sample-cofiguration-file-install-location.patch b/pkgs/by-name/cl/clamav/sample-cofiguration-file-install-location.patch
+deleted file mode 100644
+index 46444627dd38..000000000000
+--- a/pkgs/by-name/cl/clamav/sample-cofiguration-file-install-location.patch
++++ /dev/null
+@@ -1,29 +0,0 @@
+-diff --git a/etc/CMakeLists.txt b/etc/CMakeLists.txt
+-index 826fff1..3cefc34 100644
+---- a/etc/CMakeLists.txt
+-+++ b/etc/CMakeLists.txt
+-@@ -6,14 +6,14 @@ install(
+-     FILES
+-         ${CMAKE_CURRENT_SOURCE_DIR}/clamd.conf.sample
+-     DESTINATION
+--        ${APP_CONFIG_DIRECTORY}
+-+        ${CMAKE_INSTALL_PREFIX}/${APP_CONFIG_DIRECTORY}
+-     COMPONENT programs)
+- 
+- install(
+-     FILES
+-         ${CMAKE_CURRENT_SOURCE_DIR}/freshclam.conf.sample
+-     DESTINATION
+--        ${APP_CONFIG_DIRECTORY}
+-+        ${CMAKE_INSTALL_PREFIX}/${APP_CONFIG_DIRECTORY}
+-     COMPONENT programs)
+- 
+- if(ENABLE_MILTER)
+-@@ -21,6 +21,6 @@ if(ENABLE_MILTER)
+-         FILES
+-             ${CMAKE_CURRENT_SOURCE_DIR}/clamav-milter.conf.sample
+-         DESTINATION
+--            ${APP_CONFIG_DIRECTORY}
+-+            ${CMAKE_INSTALL_PREFIX}/${APP_CONFIG_DIRECTORY}
+-         COMPONENT programs)
+- endif()
+diff --git a/pkgs/by-name/cl/clamav/sample-configuration-file-install-location.patch b/pkgs/by-name/cl/clamav/sample-configuration-file-install-location.patch
+new file mode 100644
+index 000000000000..46444627dd38
+--- /dev/null
++++ b/pkgs/by-name/cl/clamav/sample-configuration-file-install-location.patch
+@@ -0,0 +1,29 @@
++diff --git a/etc/CMakeLists.txt b/etc/CMakeLists.txt
++index 826fff1..3cefc34 100644
++--- a/etc/CMakeLists.txt
+++++ b/etc/CMakeLists.txt
++@@ -6,14 +6,14 @@ install(
++     FILES
++         ${CMAKE_CURRENT_SOURCE_DIR}/clamd.conf.sample
++     DESTINATION
++-        ${APP_CONFIG_DIRECTORY}
+++        ${CMAKE_INSTALL_PREFIX}/${APP_CONFIG_DIRECTORY}
++     COMPONENT programs)
++ 
++ install(
++     FILES
++         ${CMAKE_CURRENT_SOURCE_DIR}/freshclam.conf.sample
++     DESTINATION
++-        ${APP_CONFIG_DIRECTORY}
+++        ${CMAKE_INSTALL_PREFIX}/${APP_CONFIG_DIRECTORY}
++     COMPONENT programs)
++ 
++ if(ENABLE_MILTER)
++@@ -21,6 +21,6 @@ if(ENABLE_MILTER)
++         FILES
++             ${CMAKE_CURRENT_SOURCE_DIR}/clamav-milter.conf.sample
++         DESTINATION
++-            ${APP_CONFIG_DIRECTORY}
+++            ${CMAKE_INSTALL_PREFIX}/${APP_CONFIG_DIRECTORY}
++         COMPONENT programs)
++ endif()
+diff --git a/pkgs/by-name/cl/clamav/use-non-existent-file-with-proper-permissions.patch b/pkgs/by-name/cl/clamav/use-non-existent-file-with-proper-permissions.patch
+new file mode 100644
+index 000000000000..0cbc3cb6583d
+--- /dev/null
++++ b/pkgs/by-name/cl/clamav/use-non-existent-file-with-proper-permissions.patch
+@@ -0,0 +1,13 @@
++diff --git a/unit_tests/check_clamd.c b/unit_tests/check_clamd.c
++index 2f526709a..df67c36ed 100644
++--- a/unit_tests/check_clamd.c
+++++ b/unit_tests/check_clamd.c
++@@ -144,7 +144,7 @@ static void conn_teardown(void)
++ #define CLEANREPLY CLEANFILE ": OK"
++ #define UNKNOWN_REPLY "UNKNOWN COMMAND"
++ 
++-#define NONEXISTENT PATHSEP "nonexistentfilename"
+++#define NONEXISTENT PATHSEP "tmp" PATHSEP "nonexistentfilename"
++ 
++ #define NONEXISTENT_REPLY NONEXISTENT ": File path check failure: No such file or directory. ERROR"
++ 

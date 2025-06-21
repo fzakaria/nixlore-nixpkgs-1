@@ -1,15 +1,17 @@
-From: "pokon548" <pokon548@users.noreply.github.com>
+From: "DanNixon" <DanNixon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: wpsoffice
-Date: Sat, 21 Jun 2025 04:19:15 +0000
-Message-ID: <418474.c2993312193@nixpkgs.nixlore.dev>
-In-Reply-To: <418474@nixpkgs.nixlore.dev>
-References: <418474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] release-plz: 0.3.135 -> 0.3.136
+Date: Sat, 21 Jun 2025 04:22:42 +0000
+Message-ID: <418161.r2947553559@nixpkgs.nixlore.dev>
+In-Reply-To: <418161@nixpkgs.nixlore.dev>
+References: <418161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/418474#issuecomment-2993312193
-X-GitHub-Login: pokon548
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418161#pullrequestreview-2947553559
+X-GitHub-Login: DanNixon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should be fixed in https://github.com/NixOS/nixpkgs/pull/418619. Feel free to give me feedback if it is not working for you.
+Approved.
+
+Reviewed-by: DanNixon <DanNixon@users.noreply.github.com>

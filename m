@@ -1,43 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] slumber: 3.1.3 -> 3.2.0
-Date: Sat, 21 Jun 2025 01:46:43 +0000
-Message-ID: <418603.patch.307da6d32518@nixpkgs.nixlore.dev>
-In-Reply-To: <418603@nixpkgs.nixlore.dev>
-References: <418603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] limine: 9.3.3 -> 9.3.4
+Date: Sat, 21 Jun 2025 01:53:51 +0000
+Message-ID: <418602.r2947496066@nixpkgs.nixlore.dev>
+In-Reply-To: <418602@nixpkgs.nixlore.dev>
+References: <418602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418603/commits/307da6d3251860f3599f7e31da8688ee8adf7a1b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418602#pullrequestreview-2947496066
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sl/slumber/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/sl/slumber/package.nix b/pkgs/by-name/sl/slumber/package.nix
-index 98776cbff851..670e418a6a8e 100644
---- a/pkgs/by-name/sl/slumber/package.nix
-+++ b/pkgs/by-name/sl/slumber/package.nix
-@@ -6,17 +6,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "slumber";
--  version = "3.1.3";
-+  version = "3.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "LucasPickering";
-     repo = "slumber";
-     tag = "v${version}";
--    hash = "sha256-HSC0G0Ll8geBwd4eBhk5demL2likhMZqlkYGcbzNOck=";
-+    hash = "sha256-FR+XHgL/DfVFeEbAT1h1nwBnJkG7jnHfd+JRLVTY0LE=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-5i4lfW21QJzVReUGdgeymI1tBX367qBu8yveVFtgORI=";
-+  cargoHash = "sha256-qRqdNCeVb7dD91q6gEK1c5rQ8LhcwJ5hwn1TfSPseO4=";
- 
-   meta = {
-     description = "Terminal-based HTTP/REST client";
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 418602`
+Commit: `70779441ca16b0bca4555e8e344024d1fe8c142a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- limine
+- limine.dev
+- limine.doc
+- limine.man
+
+Can merge this PR or #418599.
+
+Reviewed-by: ryand56 <ryand56@users.noreply.github.com>

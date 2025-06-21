@@ -1,56 +1,81 @@
 From: "Marie Ramlow" <me@nycode.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] victoriametrics: remove withVictoriaLogs option
-Date: Sat, 21 Jun 2025 17:38:59 +0000
-Message-ID: <418806.patch.ebfbc036efb4@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] nixos/tests/victorialogs: init
+Date: Sat, 21 Jun 2025 17:39:00 +0000
+Message-ID: <418806.patch.3f9e587d444f@nixpkgs.nixlore.dev>
 In-Reply-To: <418806@nixpkgs.nixlore.dev>
 References: <418806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418806/commits/ebfbc036efb47330c335442b69399a6c6726ed5f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418806/commits/3f9e587d444f7fbab1d10bacaff787051a4f31e9
 X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/vi/victoriametrics/package.nix | 7 -------
- pkgs/by-name/vm/vmagent/package.nix         | 1 -
- 2 files changed, 8 deletions(-)
+ nixos/tests/all-tests.nix                |  1 +
+ nixos/tests/victorialogs.nix             | 26 ++++++++++++++++++++++++
+ pkgs/by-name/vi/victorialogs/package.nix |  5 +++++
+ 3 files changed, 32 insertions(+)
+ create mode 100644 nixos/tests/victorialogs.nix
 
-diff --git a/pkgs/by-name/vi/victoriametrics/package.nix b/pkgs/by-name/vi/victoriametrics/package.nix
-index 5d9cd54783a6..b4a72734f194 100644
---- a/pkgs/by-name/vi/victoriametrics/package.nix
-+++ b/pkgs/by-name/vi/victoriametrics/package.nix
-@@ -9,7 +9,6 @@
-   withVmAuth ? true, # HTTP proxy for authentication
-   withBackupTools ? true, # vmbackup, vmrestore
-   withVmctl ? true, # vmctl is used to migrate time series
--  withVictoriaLogs ? true, # logs server
- }:
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 60d118cba38f..785db51e255a 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -1469,6 +1469,7 @@ in
+   vector = import ./vector { inherit runTest; };
+   velocity = runTest ./velocity.nix;
+   vengi-tools = runTest ./vengi-tools.nix;
++  victorialogs = runTest ./victorialogs.nix;
+   victoriametrics = handleTest ./victoriametrics { };
+   vikunja = runTest ./vikunja.nix;
+   virtualbox = handleTestOn [ "x86_64-linux" ] ./virtualbox.nix { };
+diff --git a/nixos/tests/victorialogs.nix b/nixos/tests/victorialogs.nix
+new file mode 100644
+index 000000000000..9545b61c402f
+--- /dev/null
++++ b/nixos/tests/victorialogs.nix
+@@ -0,0 +1,26 @@
++{ lib, ... }:
++{
++  name = "victorialogs";
++  meta.maintainers = with lib.maintainers; [ marie ];
++
++  nodes.machine =
++    { pkgs, ... }:
++    {
++      services.victorialogs.enable = true;
++
++      services.journald.upload = {
++        enable = true;
++        settings = {
++          Upload.URL = "http://localhost:9428/insert/journald";
++        };
++      };
++      environment.systemPackages = [ pkgs.curl ];
++    };
++
++  testScript = ''
++    machine.wait_for_unit("victorialogs.service")
++
++    machine.succeed("echo 'meow' | systemd-cat -p info")
++    machine.wait_until_succeeds("curl --fail http://localhost:9428/select/logsql/query -d 'query=\"meow\"' | grep meow")
++  '';
++}
+diff --git a/pkgs/by-name/vi/victorialogs/package.nix b/pkgs/by-name/vi/victorialogs/package.nix
+index a6b2105685cb..a84434bc9520 100644
+--- a/pkgs/by-name/vi/victorialogs/package.nix
++++ b/pkgs/by-name/vi/victorialogs/package.nix
+@@ -56,6 +56,11 @@ buildGoModule (finalAttrs: {
+   __darwinAllowLocalNetworking = true;
  
- buildGoModule (finalAttrs: {
-@@ -43,12 +42,6 @@ buildGoModule (finalAttrs: {
-     ++ lib.optionals withBackupTools [
-       "app/vmbackup"
-       "app/vmrestore"
--    ]
--    ++ lib.optionals withVictoriaLogs [
--      "app/victoria-logs"
--      "app/vlinsert"
--      "app/vlselect"
--      "app/vlstorage"
-     ];
- 
-   postPatch = ''
-diff --git a/pkgs/by-name/vm/vmagent/package.nix b/pkgs/by-name/vm/vmagent/package.nix
-index 650ad38f0a40..b1c8f33bcb50 100644
---- a/pkgs/by-name/vm/vmagent/package.nix
-+++ b/pkgs/by-name/vm/vmagent/package.nix
-@@ -6,7 +6,6 @@
- lib.addMetaAttrs { mainProgram = "vmagent"; } (
-   victoriametrics.override {
-     withServer = false;
--    withVictoriaLogs = false;
-     withVmAlert = false;
-     withVmAuth = false;
-     withBackupTools = false;
+   passthru = {
++    tests = {
++      inherit (nixosTests)
++        victorialogs
++        ;
++    };
+     updateScript = nix-update-script {
+       extraArgs = [ "--version-regex=(.*)-victorialogs" ];
+     };

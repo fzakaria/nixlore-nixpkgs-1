@@ -1,19 +1,15 @@
-From: "qubitnano" <qubitnano@users.noreply.github.com>
+From: "Xaver106" <Xaver106@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: pkgs.linuxPackages_testing
-Date: Sat, 21 Jun 2025 20:44:55 +0000
-Message-ID: <415981.c2993763692@nixpkgs.nixlore.dev>
-In-Reply-To: <415981@nixpkgs.nixlore.dev>
-References: <415981@nixpkgs.nixlore.dev>
+Subject: Re: prusa-slicer: Blank plater view with OpenGL error 1286
+Date: Sat, 21 Jun 2025 21:35:26 +0000
+Message-ID: <415703.c2993781514@nixpkgs.nixlore.dev>
+In-Reply-To: <415703@nixpkgs.nixlore.dev>
+References: <415703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/415981#issuecomment-2993763692
-X-GitHub-Login: qubitnano
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/415703#issuecomment-2993781514
+X-GitHub-Login: Xaver106
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> [@qubitnano](https://github.com/qubitnano) do you mind sharing how you root caused what removed the modules, and why bcachefs required it? Was there any tool you used, or just in-depth kernel build knowledge?
-
-Just git and grep 😄 
-
-This broke in linuxPackages_testing, so a quick search between 6.15..6.16-rc1 lead to ceef731b0e22df80a13d67773ae9afd55a971f9e, which states there are no more in-kernel users. So grepping commits in fs/bcachefs lead to 4bf4b5046de0ef7f9dc50f3a9ef8a6dcda178a6d.
+#417751 was merged and fixed the issue for me. Thanks again to everyone!

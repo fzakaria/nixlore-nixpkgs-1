@@ -1,36 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haproxy: 3.2.0 -> 3.2.1
-Date: Sat, 21 Jun 2025 09:11:28 +0000
-Message-ID: <418672.patch.f46c59960376@nixpkgs.nixlore.dev>
-In-Reply-To: <418672@nixpkgs.nixlore.dev>
-References: <418672@nixpkgs.nixlore.dev>
+Subject: victorametrics: split victorialogs from metrics
+Date: Sat, 21 Jun 2025 09:11:48 +0000
+Message-ID: <418673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418672/commits/f46c5996037647a075807b23b9f62418830bdbbd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/418673
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ha/haproxy/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+victorialogs seems to have it's own release schedule: https://github.com/VictoriaMetrics/VictoriaMetrics/releases/tag/v1.24.0-victorialogs
 
-diff --git a/pkgs/by-name/ha/haproxy/package.nix b/pkgs/by-name/ha/haproxy/package.nix
-index 6f6064061d31..389c0fb29ecc 100644
---- a/pkgs/by-name/ha/haproxy/package.nix
-+++ b/pkgs/by-name/ha/haproxy/package.nix
-@@ -42,11 +42,11 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "haproxy";
--  version = "3.2.0";
-+  version = "3.2.1";
- 
-   src = fetchurl {
-     url = "https://www.haproxy.org/download/${lib.versions.majorMinor finalAttrs.version}/src/haproxy-${finalAttrs.version}.tar.gz";
--    hash = "sha256-92KuMbyhtR/rieQ5Xjbhf4Z8JTcqEIU8cNKSw90Xt7A=";
-+    hash = "sha256-uz+Wenl8iFHQhoPsQ9+v5K179a2G+msHIcrQM+qeWuU=";
-   };
- 
-   buildInputs =
+It would be nice to split it into its own package, so we don't have random development revisions for it, but release versions.
+
+@yorickvP @ivan @leona-ya @Shawn8901 @ryan4yin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/418673

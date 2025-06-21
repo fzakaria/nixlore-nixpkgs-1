@@ -1,48 +1,97 @@
-From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
+From: "Marie Ramlow" <me@nycode.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] victorialogs: init at 1.24.0
-Date: Sat, 21 Jun 2025 17:38:56 +0000
-Message-ID: <418806@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] victorialogs: init at 1.24.0
+Date: Sat, 21 Jun 2025 17:38:57 +0000
+Message-ID: <418806.patch.f2e8fd782141@nixpkgs.nixlore.dev>
+In-Reply-To: <418806@nixpkgs.nixlore.dev>
+References: <418806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418806
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418806/commits/f2e8fd782141e0ebd2d2ec30947b254e1ad30313
 X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #418673
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/vi/victorialogs/package.nix | 72 ++++++++++++++++++++++++
+ 1 file changed, 72 insertions(+)
+ create mode 100644 pkgs/by-name/vi/victorialogs/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/418806
-base-commit: 9341a8b6a284cf1bac7181d9cd8b41400d7e19ac
+diff --git a/pkgs/by-name/vi/victorialogs/package.nix b/pkgs/by-name/vi/victorialogs/package.nix
+new file mode 100644
+index 000000000000..a6b2105685cb
+--- /dev/null
++++ b/pkgs/by-name/vi/victorialogs/package.nix
+@@ -0,0 +1,72 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++  nix-update-script,
++  nixosTests,
++}:
++
++buildGoModule (finalAttrs: {
++  pname = "VictoriaLogs";
++  version = "1.24.0";
++
++  src = fetchFromGitHub {
++    owner = "VictoriaMetrics";
++    repo = "VictoriaMetrics";
++    tag = "v${finalAttrs.version}-victorialogs";
++    hash = "sha256-E52hvxazzbz9FcPFZFcRHs2vVg6fJJQ8HsieQovQSi4=";
++  };
++
++  vendorHash = null;
++
++  subPackages = [
++    "app/victoria-logs"
++    "app/vlinsert"
++    "app/vlselect"
++    "app/vlstorage"
++    "app/vlogsgenerator"
++    "app/vlogscli"
++  ];
++
++  postPatch = ''
++    # main module (github.com/VictoriaMetrics/VictoriaMetrics) does not contain package
++    # github.com/VictoriaMetrics/VictoriaMetrics/app/vmui/packages/vmui/web
++    #
++    # This appears to be some kind of test server for development purposes only.
++    # rm -f app/vmui/packages/vmui/web/{go.mod,main.go}
++
++    # Increase timeouts in tests to prevent failure on heavily loaded builders
++    substituteInPlace lib/storage/storage_test.go \
++      --replace-fail "time.After(10 " "time.After(120 " \
++      --replace-fail "time.NewTimer(30 " "time.NewTimer(120 " \
++      --replace-fail "time.NewTimer(time.Second * 10)" "time.NewTimer(time.Second * 120)" \
++  '';
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X github.com/VictoriaMetrics/VictoriaMetrics/lib/buildinfo.Version=${finalAttrs.version}"
++  ];
++
++  preCheck = ''
++    # `lib/querytracer/tracer_test.go` expects `buildinfo.Version` to be unset
++    export ldflags=''${ldflags//=${finalAttrs.version}/=}
++  '';
++
++  __darwinAllowLocalNetworking = true;
++
++  passthru = {
++    updateScript = nix-update-script {
++      extraArgs = [ "--version-regex=(.*)-victorialogs" ];
++    };
++  };
++
++  meta = {
++    homepage = "https://docs.victoriametrics.com/victorialogs/";
++    description = "User friendly log database from VictoriaMetrics";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ marie ];
++    changelog = "https://github.com/VictoriaMetrics/VictoriaMetrics/releases/tag/${finalAttrs.src.tag}";
++    mainProgram = "victoria-logs";
++  };
++})

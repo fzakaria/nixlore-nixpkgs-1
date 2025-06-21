@@ -1,32 +1,42 @@
 From: "Amadej Kastelic" <amadejkastelic7@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] quodlibet: fix python3.13 build
-Date: Sat, 21 Jun 2025 07:21:28 +0000
-Message-ID: <418653.patch.b2fb85da5411@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] quodlibet: remove usage of with lib
+Date: Sat, 21 Jun 2025 07:21:29 +0000
+Message-ID: <418653.patch.06d80984c41e@nixpkgs.nixlore.dev>
 In-Reply-To: <418653@nixpkgs.nixlore.dev>
 References: <418653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418653/commits/b2fb85da5411e518221ca04bc993a93f821daf88
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418653/commits/06d80984c41e868df755322e0e484be0234c300d
 X-GitHub-Login: amadejkastelic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/quodlibet/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/applications/audio/quodlibet/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/audio/quodlibet/default.nix b/pkgs/applications/audio/quodlibet/default.nix
-index ee2b4f8a842b..4d524b255fa4 100644
+index 4d524b255fa4..a70360d0d324 100644
 --- a/pkgs/applications/audio/quodlibet/default.nix
 +++ b/pkgs/applications/audio/quodlibet/default.nix
-@@ -118,7 +118,8 @@ python3.pkgs.buildPythonApplication {
-     ++ lib.optionals withMusicBrainzNgs [ musicbrainzngs ]
-     ++ lib.optionals withPahoMqtt [ paho-mqtt ]
-     ++ lib.optionals withPypresence [ pypresence ]
--    ++ lib.optionals withSoco [ soco ];
-+    ++ lib.optionals withSoco [ soco ]
-+    ++ lib.optionals (pythonAtLeast "3.13") [ standard-telnetlib ];
+@@ -171,7 +171,7 @@ python3.pkgs.buildPythonApplication {
+     gappsWrapperArgs+=(--prefix PATH : ${kakasi}/bin)
+   '';
  
-   nativeCheckInputs =
-     [
+-  meta = with lib; {
++  meta = {
+     description = "GTK-based audio player written in Python, using the Mutagen tagging library";
+     longDescription = ''
+       Quod Libet is a GTK-based audio player written in Python, using
+@@ -187,8 +187,8 @@ python3.pkgs.buildPythonApplication {
+       & internet radio, and all major audio formats.
+     '';
+     homepage = "https://quodlibet.readthedocs.io/en/latest";
+-    license = licenses.gpl2Plus;
+-    maintainers = with maintainers; [
++    license = lib.licenses.gpl2Plus;
++    maintainers = with lib.maintainers; [
+       coroa
+       pbogdan
+     ];

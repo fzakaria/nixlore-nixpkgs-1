@@ -1,15 +1,27 @@
-From: "Tenshou170" <Tenshou170@users.noreply.github.com>
+From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] waydroid-helper: fix dependencies and `WrapperArgs` issues
-Date: Sat, 21 Jun 2025 06:20:33 +0000
-Message-ID: <412027.c2993364026@nixpkgs.nixlore.dev>
-In-Reply-To: <412027@nixpkgs.nixlore.dev>
-References: <412027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] linuxKernel.packages.new-lg4ff: 0-unstable-2024-11-25 -> 0.5.0
+Date: Sat, 21 Jun 2025 07:08:46 +0000
+Message-ID: <411809.rc2159894563@nixpkgs.nixlore.dev>
+In-Reply-To: <411809.rc2159884130@nixpkgs.nixlore.dev>
+References: <411809@nixpkgs.nixlore.dev> <411809.rc2159884130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412027#issuecomment-2993364026
-X-GitHub-Login: Tenshou170
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411809#discussion_r2159894563
+X-GitHub-Login: amadejkastelic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Lemme convert this to draft rq to avoid any confusion
+> diff --git a/pkgs/os-specific/linux/new-lg4ff/default.nix b/pkgs/os-specific/linux/new-lg4ff/default.nix
+> @@ -25,17 +25,23 @@ stdenv.mkDerivation {
+> [...]
+> -  ];
+> +  preConfigure = ''
+> +    makeFlagsArray+=(
+> +      KVERSION="${kernel.modDirVersion}"
+> +      KDIR="${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
+> +      KCFLAGS="-DCONFIG_LOGIWHEELS_FF -DCONFIG_LEDS_CLASS"
+> +    )
+> +  '';
+
+I couldn't get `makeFlags` to work with multiple flags in `KCFLAGS`.

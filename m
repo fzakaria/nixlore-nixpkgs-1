@@ -1,15 +1,18 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] libe57format: Disable LTO to fix linker error in downstream builds that use `.a` file
-Date: Wed, 18 Jun 2025 13:29:21 +0000
-Message-ID: <415624.merged.1750253361@nixpkgs.nixlore.dev>
-In-Reply-To: <415624@nixpkgs.nixlore.dev>
-References: <415624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/bcachefs: init module for autoScrub
+Date: Sat, 21 Jun 2025 21:26:02 +0000
+Message-ID: <415614.c2993778268@nixpkgs.nixlore.dev>
+In-Reply-To: <415614@nixpkgs.nixlore.dev>
+References: <415614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415624
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415614#issuecomment-2993778268
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 2d4f745144d566c67504b61fbd92495e99940443.
+![image](https://github.com/user-attachments/assets/b48928cb-be63-4e95-948d-cebb73a85b2e)
+![image](https://github.com/user-attachments/assets/1edc5904-7415-432b-8b13-04663d742735)
+
+Built NixOS manual.

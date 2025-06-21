@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "vinnymeller" <vinnymeller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] workflows/eval: don't fail without artifact from target branch
-Date: Sat, 21 Jun 2025 19:50:48 +0000
-Message-ID: <418823.merged.1750535448@nixpkgs.nixlore.dev>
-In-Reply-To: <418823@nixpkgs.nixlore.dev>
-References: <418823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jikken: 0.8.2 -> 0.8.3-develop
+Date: Sat, 21 Jun 2025 19:53:01 +0000
+Message-ID: <418726.closed.1750535581@nixpkgs.nixlore.dev>
+In-Reply-To: <418726@nixpkgs.nixlore.dev>
+References: <418726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418823
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418726
+X-GitHub-Login: vinnymeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 6a605b50d1e782651976f13f7bd1b56a3324ff43.
+Closed without merging.

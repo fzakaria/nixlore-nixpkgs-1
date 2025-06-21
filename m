@@ -1,34 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tomcat9: 9.0.105 -> 9.0.106
-Date: Sat, 21 Jun 2025 13:17:40 +0000
-Message-ID: <418745.patch.2f2bd5afe2a3@nixpkgs.nixlore.dev>
-In-Reply-To: <418745@nixpkgs.nixlore.dev>
-References: <418745@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] waydroid-helper: fix dependencies and `WrapperArgs` issues
+Date: Sat, 21 Jun 2025 13:19:21 +0000
+Message-ID: <418746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418745/commits/2f2bd5afe2a3ae6097ae44eeb723843f17ff6403
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418746
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b21c1375488d1147a19b58b69a4ab52eb7b7a1d2)
----
- pkgs/servers/http/tomcat/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #412027.
 
-diff --git a/pkgs/servers/http/tomcat/default.nix b/pkgs/servers/http/tomcat/default.nix
-index 372301f863bd..842ef1e8d282 100644
---- a/pkgs/servers/http/tomcat/default.nix
-+++ b/pkgs/servers/http/tomcat/default.nix
-@@ -60,8 +60,8 @@ let
- in
- {
-   tomcat9 = common {
--    version = "9.0.105";
--    hash = "sha256-7obuF5ST5hA1iyOg95unC552recRV6ramsfNzc2+NfU=";
-+    version = "9.0.106";
-+    hash = "sha256-EBMxGWDLyIvm2H75RsaF4WBSoNnRp24109GsQZG44n0=";
-   };
- 
-   tomcat10 = common {
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/418746
+base-commit: 772b6f012db481482697b742626cc43e1242f9c3

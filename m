@@ -1,15 +1,15 @@
 From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mysql-workbench: fix build with python 3.13
-Date: Sat, 21 Jun 2025 20:55:18 +0000
-Message-ID: <418814.merged.1750539318@nixpkgs.nixlore.dev>
-In-Reply-To: <418814@nixpkgs.nixlore.dev>
-References: <418814@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: mysql-workbench
+Date: Sat, 21 Jun 2025 20:55:19 +0000
+Message-ID: <418803.closed.1750539319@nixpkgs.nixlore.dev>
+In-Reply-To: <418803@nixpkgs.nixlore.dev>
+References: <418803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418814
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/418803
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3492ddb8bd52b8f56eda4b5020af2b17ea82fc4e.
+Closed.

@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] cargo-psp: init at 0.2.8
-Date: Sat, 21 Jun 2025 15:37:39 +0000
-Message-ID: <418710.merged.1750520259@nixpkgs.nixlore.dev>
-In-Reply-To: <418710@nixpkgs.nixlore.dev>
-References: <418710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.litellm: 1.72.2 -> 1.72.6
+Date: Sat, 21 Jun 2025 15:37:50 +0000
+Message-ID: <418686.c2993640117@nixpkgs.nixlore.dev>
+In-Reply-To: <418686@nixpkgs.nixlore.dev>
+References: <418686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418710
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418686#issuecomment-2993640117
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 1ddb0447c92efdba0a479a5b6a0d94b98b465280.
+@yzx9 the breakage of aider is already on master so planning to merge this tomorrow.

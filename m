@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.types-requests: 2.32.0.20250328 -> 2.32.4.20250611
-Date: Fri, 20 Jun 2025 23:39:41 +0000
-Message-ID: <416631.merged.1750462781@nixpkgs.nixlore.dev>
-In-Reply-To: <416631@nixpkgs.nixlore.dev>
-References: <416631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] jupyter updates 2025-06-15
+Date: Sat, 21 Jun 2025 03:04:45 +0000
+Message-ID: <416876.closed.1750475085@nixpkgs.nixlore.dev>
+In-Reply-To: <416876@nixpkgs.nixlore.dev>
+References: <416876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416631
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416876
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fba7123a2030b1321ca0a58ca3589e96cc5f8da1.
+Closed without merging.

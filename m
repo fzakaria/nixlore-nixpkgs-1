@@ -1,17 +1,15 @@
-From: "ArchercatNEO" <ArchercatNEO@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {python313Packages.pyliblo,raysession}: drop
-Date: Sat, 21 Jun 2025 07:30:42 +0000
-Message-ID: <418499.c2993413807@nixpkgs.nixlore.dev>
-In-Reply-To: <418499@nixpkgs.nixlore.dev>
-References: <418499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fuse3: don't build examples
+Date: Sat, 21 Jun 2025 07:35:16 +0000
+Message-ID: <418444.merged.1750491316@nixpkgs.nixlore.dev>
+In-Reply-To: <418444@nixpkgs.nixlore.dev>
+References: <418444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418499#issuecomment-2993413807
-X-GitHub-Login: ArchercatNEO
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418444
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Split the commit in 2, hopefully it's alright now?
-
-This is still the drop pyliblo and raysession PR but if demand for pyliblo/raysession is still active the alternatives are documented in the commit messages and could be a viable way forward.
+Merged into staging as e09363f2943c4179eecf9ebb94e1dfa35f69c371.

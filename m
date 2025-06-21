@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xterm: 399 -> 400
+Subject: Re: [PATCH 0/1] mtools: 4.0.48 -> 4.0.49
 Date: Sat, 21 Jun 2025 11:19:31 +0000
-Message-ID: <417142.c2993529081@nixpkgs.nixlore.dev>
-In-Reply-To: <417142@nixpkgs.nixlore.dev>
-References: <417142@nixpkgs.nixlore.dev>
+Message-ID: <417436.c2993529088@nixpkgs.nixlore.dev>
+In-Reply-To: <417436@nixpkgs.nixlore.dev>
+References: <417436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417142#issuecomment-2993529081
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417436#issuecomment-2993529088
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

@@ -1,37 +1,99 @@
 From: "Louis Dalibard" <louis.dalibard@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] maintainers: add ontake to maintainers
-Date: Sat, 21 Jun 2025 07:18:31 +0000
-Message-ID: <418652.patch.43d7e1a44718@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] packet: init at 0.3.4
+Date: Sat, 21 Jun 2025 07:18:32 +0000
+Message-ID: <418652.patch.d981babbbab4@nixpkgs.nixlore.dev>
 In-Reply-To: <418652@nixpkgs.nixlore.dev>
 References: <418652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418652/commits/43d7e1a447182f26a11957873f5f851a0c4aad2b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418652/commits/d981babbbab4779b9c8b3033769e582658b5d80a
 X-GitHub-Login: avdv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Aleksana <alexander.huang.y@gmail.com>
 ---
- maintainers/maintainer-list.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/by-name/pa/packet/package.nix | 73 ++++++++++++++++++++++++++++++
+ 1 file changed, 73 insertions(+)
+ create mode 100644 pkgs/by-name/pa/packet/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 3951c245165c..7ae9a272aa28 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -18433,6 +18433,14 @@
-     githubId = 107261;
-     name = "Andrey Kuznetsov";
-   };
-+  ontake = {
-+    name = "Louis Dalibard";
-+    email = "ontake@ontake.dev";
-+    github = "make-42";
-+    githubId = 17462236;
-+    matrix = "@ontake:matrix.ontake.dev";
-+    keys = [ { fingerprint = "36BC 916D DD4E B1EE EE82 4BBF DC95 900F 6DA7 9992"; } ];
+diff --git a/pkgs/by-name/pa/packet/package.nix b/pkgs/by-name/pa/packet/package.nix
+new file mode 100644
+index 000000000000..b25c00c8670e
+--- /dev/null
++++ b/pkgs/by-name/pa/packet/package.nix
+@@ -0,0 +1,73 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  cargo,
++  meson,
++  ninja,
++  pkg-config,
++  protobuf,
++  rustPlatform,
++  rustc,
++  wrapGAppsHook4,
++  cairo,
++  dbus,
++  gdk-pixbuf,
++  glib,
++  gtk4,
++  libadwaita,
++  pango,
++  blueprint-compiler,
++  desktop-file-utils,
++  appstream,
++}:
++stdenv.mkDerivation (finalAttrs: {
++  pname = "packet";
++  version = "0.3.4";
++
++  src = fetchFromGitHub {
++    owner = "nozwock";
++    repo = "packet";
++    tag = finalAttrs.version;
++    hash = "sha256-s3R/RDfQAQR6Jdehco5TD+2GpG4y9sEl0moWMxv3PZE=";
 +  };
-   onthestairs = {
-     email = "austinplatt@gmail.com";
-     github = "onthestairs";
++
++  cargoDeps = rustPlatform.fetchCargoVendor {
++    inherit (finalAttrs) pname version src;
++    hash = "sha256-0Cbw5bSOK1bTq8ozZlRpZOelfak6N2vZOQPU4vsnepk=";
++  };
++
++  nativeBuildInputs = [
++    cargo
++    meson
++    ninja
++    pkg-config
++    protobuf
++    rustPlatform.cargoSetupHook
++    rustc
++    wrapGAppsHook4
++    blueprint-compiler
++    desktop-file-utils
++    glib
++    gtk4
++    appstream
++  ];
++
++  buildInputs = [
++    cairo
++    dbus
++    gdk-pixbuf
++    libadwaita
++    pango
++  ];
++
++  meta = {
++    description = "Quick Share client for Linux";
++    homepage = "https://github.com/nozwock/packet";
++    changelog = "https://github.com/nozwock/packet/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.gpl3Plus;
++    maintainers = with lib.maintainers; [ ontake ];
++    mainProgram = "packet";
++    platforms = lib.platforms.linux;
++  };
++})

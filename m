@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "bcye" <bcye@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gargoyle: 2019.1.1 -> latest
-Date: Thu, 24 Apr 2025 22:18:54 +0000
-Message-ID: <291614.closed.1745533134@nixpkgs.nixlore.dev>
-In-Reply-To: <291614@nixpkgs.nixlore.dev>
-References: <291614@nixpkgs.nixlore.dev>
+Subject: Re: woeusbgui fails to start (package "woeusb-ng")
+Date: Sat, 21 Jun 2025 19:14:41 +0000
+Message-ID: <291932.c2993730105@nixpkgs.nixlore.dev>
+In-Reply-To: <291932@nixpkgs.nixlore.dev>
+References: <291932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291614
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/291932#issuecomment-2993730105
+X-GitHub-Login: bcye
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+It must be started with sudo directly. If started without sudo it will prompt for a password, but fail regardless. Running `sudo woeusbgui` fixed the issue for me.

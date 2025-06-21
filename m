@@ -1,50 +1,120 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/dovecot: improve and harden systemd unit
-Date: Sat, 21 Jun 2025 12:00:24 +0000
-Message-ID: <418722@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/dovecot: improve and harden systemd unit
+Date: Sat, 21 Jun 2025 12:00:25 +0000
+Message-ID: <418722.patch.1f92c7c42a49@nixpkgs.nixlore.dev>
+In-Reply-To: <418722@nixpkgs.nixlore.dev>
+References: <418722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418722
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418722/commits/1f92c7c42a497771ab4be5937657595d632b2542
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Renames the systemd unit and adds an alias for the versioned name. Also adds documentation references.
+Remove the major version from the unit name and add an alias for the old
+dovecot2 name.
 
-Then restricts what the dovecot service can do, which is very interesting given that the unit runs as root and spawns less-privileged processes from there.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+Then restricts what the dovecot service can do, which is very interesting
+given that the unit runs as root and spawns less-privileged processes
+from there.
 ---
+ nixos/modules/services/mail/dovecot.nix | 52 +++++++++++++++++++++++--
+ nixos/tests/dovecot.nix                 |  4 +-
+ 2 files changed, 51 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/418722
-base-commit: c1f0dfec3981bee3e752143d604375bc49b77e21
+diff --git a/nixos/modules/services/mail/dovecot.nix b/nixos/modules/services/mail/dovecot.nix
+index 01b9c278c630..6ebf5cf95742 100644
+--- a/nixos/modules/services/mail/dovecot.nix
++++ b/nixos/modules/services/mail/dovecot.nix
+@@ -692,23 +692,67 @@ in
+ 
+     environment.etc."dovecot/dovecot.conf".source = cfg.configFile;
+ 
+-    systemd.services.dovecot2 = {
++    systemd.services.dovecot = {
++      aliases = [ "dovecot2.service" ];
+       description = "Dovecot IMAP/POP3 server";
++      documentation = [
++        "man:dovecot(1)"
++        "https://doc.dovecot.org"
++      ];
+ 
+       after = [ "network.target" ];
+       wantedBy = [ "multi-user.target" ];
+-      restartTriggers = [
+-        cfg.configFile
+-      ];
++      restartTriggers = [ cfg.configFile ];
+ 
+       startLimitIntervalSec = 60; # 1 min
+       serviceConfig = {
+         Type = "notify";
+         ExecStart = "${dovecotPkg}/sbin/dovecot -F";
+         ExecReload = "${dovecotPkg}/sbin/doveadm reload";
++
++        CapabilityBoundingSet = [
++          "CAP_CHOWN"
++          "CAP_DAC_OVERRIDE"
++          "CAP_FOWNER"
++          "CAP_NET_BIND_SERVICE"
++          "CAP_SETGID"
++          "CAP_SETUID"
++          "CAP_SYS_CHROOT"
++          "CAP_SYS_RESOURCE"
++        ];
++        LockPersonality = true;
++        MemoryDenyWriteExecute = true;
++        NoNewPrivileges = true;
++        OOMPolicy = "continue";
++        PrivateTmp = true;
++        ProcSubset = "pid";
++        ProtectClock = true;
++        ProtectControlGroups = true;
++        ProtectHome = lib.mkDefault false;
++        ProtectHostname = true;
++        ProtectKernelLogs = true;
++        ProtectKernelModules = true;
++        ProtectKernelTunables = true;
++        ProtectProc = "invisible";
++        ProtectSystem = "full";
++        PrivateDevices = true;
+         Restart = "on-failure";
+         RestartSec = "1s";
++        RestrictAddressFamilies = [
++          "AF_INET"
++          "AF_INET6"
++          "AF_UNIX"
++        ];
++        RestrictNamespaces = true;
++        RestrictRealtime = true;
++        RestrictSUIDSGID = false; # sets sgid on maildirs
+         RuntimeDirectory = [ "dovecot2" ];
++        SystemCallArchitectures = "native";
++        SystemCallFilter = [
++          "@system-service @resources"
++          "~@privileged"
++          "@chown @setuid capset chroot"
++        ];
+       };
+ 
+       # When copying sieve scripts preserve the original time stamp
+diff --git a/nixos/tests/dovecot.nix b/nixos/tests/dovecot.nix
+index 66b62cba1117..702e8cf9ef78 100644
+--- a/nixos/tests/dovecot.nix
++++ b/nixos/tests/dovecot.nix
+@@ -84,11 +84,13 @@ import ./make-test-python.nix {
+ 
+   testScript = ''
+     machine.wait_for_unit("postfix.service")
+-    machine.wait_for_unit("dovecot2.service")
++    machine.wait_for_unit("dovecot.service")
+     machine.succeed("send-testmail")
+     machine.succeed("send-lda")
+     machine.wait_until_fails('[ "$(postqueue -p)" != "Mail queue is empty" ]')
+     machine.succeed("test-imap")
+     machine.succeed("test-pop")
++
++    machine.log(machine.succeed("systemd-analyze security dovecot.service | grep -v ✓"))
+   '';
+ }

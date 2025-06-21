@@ -1,40 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.asdf-astropy: 0.7.1 -> 0.8.0
-Date: Sat, 21 Jun 2025 05:03:43 +0000
-Message-ID: <418628.patch.c047f3287a64@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.asdf-astropy: remove disabled
+Date: Sat, 21 Jun 2025 05:03:44 +0000
+Message-ID: <418628.patch.32f88377f451@nixpkgs.nixlore.dev>
 In-Reply-To: <418628@nixpkgs.nixlore.dev>
 References: <418628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418628/commits/c047f3287a64449f12399c424a7c671314909baa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418628/commits/32f88377f4513db7c50097b5cb360cc03752a65c
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/asdf-astropy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/asdf-astropy/default.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/asdf-astropy/default.nix b/pkgs/development/python-modules/asdf-astropy/default.nix
-index ff7d3b23719c..630ff8e349d4 100644
+index 630ff8e349d4..3254755ae01d 100644
 --- a/pkgs/development/python-modules/asdf-astropy/default.nix
 +++ b/pkgs/development/python-modules/asdf-astropy/default.nix
-@@ -19,7 +19,7 @@
- 
- buildPythonPackage rec {
-   pname = "asdf-astropy";
--  version = "0.7.1";
-+  version = "0.8.0";
+@@ -11,7 +11,6 @@
+   packaging,
+   pytest-astropy,
+   pytestCheckHook,
+-  pythonOlder,
+   scipy,
+   setuptools-scm,
+   setuptools,
+@@ -22,8 +21,6 @@ buildPythonPackage rec {
+   version = "0.8.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.10";
-@@ -28,7 +28,7 @@ buildPythonPackage rec {
+-  disabled = pythonOlder "3.10";
+-
+   src = fetchFromGitHub {
      owner = "astropy";
      repo = "asdf-astropy";
-     tag = version;
--    hash = "sha256-hP77qhNTE89cuz9Z8vWlWYo2En0SV4uoHaBnxQDNEvI=";
-+    hash = "sha256-CCLoG3zV34kmdGYN6RLi5u2v0RDvEqVN6VcdrX7L4uY=";
-   };
- 
-   build-system = [

@@ -1,20 +1,41 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] tio: fix Bash completion
-Date: Sat, 21 Jun 2025 14:29:13 +0000
-Message-ID: <418769@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tio: fix Bash completion
+Date: Sat, 21 Jun 2025 14:29:14 +0000
+Message-ID: <418769.patch.17a44de02511@nixpkgs.nixlore.dev>
+In-Reply-To: <418769@nixpkgs.nixlore.dev>
+References: <418769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418769
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418769/commits/17a44de0251157ef4682e5bd00f6d020ae83de15
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport of #418512 to `release-24.11`.
+`bash-completion` is a runtime dependency, so it needs to be in buildInputs,
+not nativeBuildInputs.
 
-- [X] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-    * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 7afd638334b1a8dd9e16d9404abf63e30fe32a8b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/418769
-base-commit: f6936cdf9bef4b55b0e9078ef8eb0f10790d4659
+ pkgs/by-name/ti/tio/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/ti/tio/package.nix b/pkgs/by-name/ti/tio/package.nix
+index b0c19c703665..f37ffdfb3248 100644
+--- a/pkgs/by-name/ti/tio/package.nix
++++ b/pkgs/by-name/ti/tio/package.nix
+@@ -29,13 +29,13 @@ stdenv.mkDerivation (finalAttrs: {
+     inih
+     lua
+     glib
++    bash-completion
+   ] ++ lib.optionals (stdenv.hostPlatform.isDarwin) [ darwin.apple_sdk.frameworks.IOKit ];
+ 
+   nativeBuildInputs = [
+     meson
+     ninja
+     pkg-config
+-    bash-completion
+   ];
+ 
+   meta = with lib; {

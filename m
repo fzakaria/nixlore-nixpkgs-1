@@ -1,36 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "diogomdp" <diogomdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flix: 0.59.0 -> 0.60.0
-Date: Sun, 22 Jun 2025 14:00:42 +0000
-Message-ID: <418996.patch.3124ca2d541d@nixpkgs.nixlore.dev>
-In-Reply-To: <418996@nixpkgs.nixlore.dev>
-References: <418996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.discloud.discloud: 2.22.50 -> 2.23.9
+Date: Sun, 22 Jun 2025 14:01:07 +0000
+Message-ID: <418994.r2948202577@nixpkgs.nixlore.dev>
+In-Reply-To: <418994@nixpkgs.nixlore.dev>
+References: <418994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418996/commits/3124ca2d541d4ae16182b14cf5ff443e392e1c3c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418994#pullrequestreview-2948202577
+X-GitHub-Login: diogomdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fl/flix/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/fl/flix/package.nix b/pkgs/by-name/fl/flix/package.nix
-index 9ed61907d595..22db5a4ab256 100644
---- a/pkgs/by-name/fl/flix/package.nix
-+++ b/pkgs/by-name/fl/flix/package.nix
-@@ -8,11 +8,11 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "flix";
--  version = "0.59.0";
-+  version = "0.60.0";
- 
-   src = fetchurl {
-     url = "https://github.com/flix/flix/releases/download/v${version}/flix.jar";
--    sha256 = "sha256-Rh1i0wL6+Td0j+eJ4qCYYSz8dmG1Op7Z0cGBBjjJ68Q=";
-+    sha256 = "sha256-mSCxB8m060K/F8b1VhQbTMjtv//feS3pobxShFBc08U=";
-   };
- 
-   dontUnpack = true;
+Reviewed-by: diogomdp <diogomdp@users.noreply.github.com>

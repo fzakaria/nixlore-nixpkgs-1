@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pigment: init at 0.5.0
-Date: Sun, 22 Jun 2025 16:24:01 +0000
-Message-ID: <418893.c2994302459@nixpkgs.nixlore.dev>
-In-Reply-To: <418893@nixpkgs.nixlore.dev>
-References: <418893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openlist: init at 4.0.1
+Date: Sun, 22 Jun 2025 16:24:13 +0000
+Message-ID: <418683.merged.1750609453@nixpkgs.nixlore.dev>
+In-Reply-To: <418683@nixpkgs.nixlore.dev>
+References: <418683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418893#issuecomment-2994302459
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418683
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #419032
+Merged into master as 854fe295b62d0efd79ab79ab5ef394f5c0e5cd26.

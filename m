@@ -1,15 +1,24 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/41] maintainers: add ryan4yin
-Date: Sun, 22 Jun 2025 08:23:45 +0000
-Message-ID: <418916.merged.1750580625@nixpkgs.nixlore.dev>
+Date: Sun, 22 Jun 2025 08:24:27 +0000
+Message-ID: <418916.c2994037735@nixpkgs.nixlore.dev>
 In-Reply-To: <418916@nixpkgs.nixlore.dev>
 References: <418916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418916
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418916#issuecomment-2994037735
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b9791754b0c73798371521a8c48636e639c14983.
+Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.05
+git worktree add -d .worktree/backport-418916-to-release-25.05 origin/release-25.05
+cd .worktree/backport-418916-to-release-25.05
+git switch --create backport-418916-to-release-25.05
+git cherry-pick -x 77e9e764be9194c0c2081c4df204971cbb3d9f5d aa9343b00efa37cf84952531c18beefa0623bfba 7c18f6b91ad15accbf8748c0ce2ba54b1d1ee4e5 2493f96246de31f0a62c76c02fd26e666148f8d0 83755184e903f856c872072d600015a65e3235bf 67f5e6dff28faf58fb5941d0672b638825b861dc a7f28e6f2f4ae8a8b588e8f056f54a1d61730780 ec9f940c86dc8b47c3cf2a28d073431e3894b1a5 71452432b3c9d18feff2c1beec32e68536387cc4 c53977c97fd8b57a8a71e11c5a9902014e34e4fe df6fa0fb69b2ec5795a12a8d8b69e8c8146a02f4 2db333d9e0cebe7fd7c811fa0d6941f61b6b3725 d716b30066423f3804921688c03efe0269335e3a 829476d7f4713a6ca89d96ae9a5c2f1e37efc9a4 87d4264730f6a2995e5054b3542ef24ad2b7133a 83eac324de643a21b51e82c424e8d3037de28dad b09623c62106530a06752445980bd52b1e734950 d216d23c9609166ab19438de1a54b7cfe70cd4ba c4d6639a63247ee6b06b9b68a4233c8160e3fc4a 4242df02ed9f238e9e4ea611f2b3637a85a1f50d 516091143570af4c8c87b768dafd627aef1ffc75 2d54a4e9af814ed208c06260c6d19cdeccded59f 8ed73a1fdd81ea80ad1970d62478557356f16cfb d197b438f3421d2a74d9d87d0fe59d2b5cfa1550 30263b51750711359ae976c4bd7a0e56a36bc970 f24dd50d069a0911a19fccaa113a78a8f400d0da 05b716fb4872c2fb3082416964fb139e416293f2 48dba1190df758e180d99314cd6a54826bc3c376 5e1c2b0876e1783003fa6a201136b96d3a4a750d 78a9d9c698c0c0b84e66b835980264c77cdb1192 7155875ed403be8269d85532b4056d0cac3c6144 820b64b4f35173599c4aef5831e329f18181d659 58bbf009d6ba491ae01c484fb893003faa7dc6ae cefa4685d4d892f31e348615a242886206f76021 745b2deeb737a3a0022d9635fc97b37665be8ffb 2bede112dc7fe7e84d0898ac41c5e966a48226dc 62d606d08ffbcf49309775de81b25822735b5e48 ee19f0a079baa7ac8243c612eacc6e80faa9658f df4d48734c18fd2ae1a2c2ae0409dadef7d7f7ed fba58b82be35a5a4c5175221b251e6eddf4f853d 9b3dc31a6e68e1ab834c36a14e77571e60b9e485
+```

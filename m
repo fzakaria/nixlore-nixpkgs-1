@@ -1,15 +1,17 @@
-From: "NoRePercussions" <NoRePercussions@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nginx: listen to all ipv6 when enabled
-Date: Sun, 22 Jun 2025 14:42:48 +0000
-Message-ID: <418904.c2994254242@nixpkgs.nixlore.dev>
-In-Reply-To: <418904@nixpkgs.nixlore.dev>
-References: <418904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.tencentcloud-sdk-python: 3.0.1404 -> 3.0.1405
+Date: Sun, 22 Jun 2025 14:42:59 +0000
+Message-ID: <418757.r2948216331@nixpkgs.nixlore.dev>
+In-Reply-To: <418757@nixpkgs.nixlore.dev>
+References: <418757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418904#issuecomment-2994254242
-X-GitHub-Login: NoRePercussions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418757#pullrequestreview-2948216331
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, before I made the change all my requests went to the default server. After I made the change (and no other changes) I was correctly routed. I understand that theoretically they are the same but I cannot see what else would have changed this.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

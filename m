@@ -1,27 +1,36 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "jennydaman" <jennydaman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] koboldcpp: 1.92 -> 1.94
-Date: Sun, 22 Jun 2025 18:57:17 +0000
-Message-ID: <418815.c2994376796@nixpkgs.nixlore.dev>
-In-Reply-To: <418815@nixpkgs.nixlore.dev>
-References: <418815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] httplz: 1.13.2 -> 2.5.0
+Date: Sun, 22 Jun 2025 19:06:02 +0000
+Message-ID: <418861.rc2160433695@nixpkgs.nixlore.dev>
+In-Reply-To: <418861.rc2160263297@nixpkgs.nixlore.dev>
+References: <418861@nixpkgs.nixlore.dev> <418861.rc2160263297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418815#issuecomment-2994376796
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418861#discussion_r2160433695
+X-GitHub-Login: jennydaman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ht/httplz/package.nix b/pkgs/by-name/ht/httplz/package.nix
+> @@ -11,16 +11,17 @@
+> [...]
+> +    repo = "http";
+> +    rev = "v${version}";
+> +    hash = "sha256-qinhdpm9eaTdpUk4ZZLaH1D/CZ22k4RisHu8clZCEGo=";
+>    };
+>  
+> -  useFetchCargoVendor = true;
+> -  cargoHash = "sha256-DXSHaiiIRdyrlX4UYPFD3aTAv65k3x/PU2VW047odH0=";
+> +  cargoPatches = [ ./cargo-lock.patch ];
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Could you elaborate?
 
-Command: `nixpkgs-review pr 418815`
-Commit: `058653fcf2b11c9554424ce2562feaba233e6425`
+If I try setting `cargoLock.lockFile = ./Cargo.lock;`, I get an error and suggestion:
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- koboldcpp
+```
+> Validating consistency between /build/source/Cargo.lock and /build/cargo-vendor-dir/Cargo.lock
+> /nix/store/ibx4jfwlhjg4g0s6rrxrpaxa3ka8ns4m-diffutils-3.12/bin/diff: /build/source/Cargo.lock: No such file or directory
+> ERROR: Missing Cargo.lock from src. Expected to find it at: /build/source/Cargo.lock
+> Hint: You can use the cargoPatches attribute to add a Cargo.lock manually to the build.
+```

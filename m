@@ -1,20 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport release-25.05] nixos/{libeufin,roundcube,immich}: fix postgresql.package regression
-Date: Sun, 22 Jun 2025 14:43:56 +0000
-Message-ID: <419008@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/libeufin: fix postgresql.package regression
+Date: Sun, 22 Jun 2025 14:43:57 +0000
+Message-ID: <419008.patch.ea6f7c1587cb@nixpkgs.nixlore.dev>
+In-Reply-To: <419008@nixpkgs.nixlore.dev>
+References: <419008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419008
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419008/commits/ea6f7c1587cb4a4d358da274d87071dc0a7576c1
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #418514.
+`config.services.postgresql.package` is now only available when the
+PostgreSQL module is actually enabled. If we're not using the local
+database, we'll need to fallback to the latest postgresql version, since
+we don't know about the remote version.
 
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit da3beb2a08b791e5b034aba4a83c16ff7f032c31)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/419008
-base-commit: 452e13e893090311c71208cc76662d2dfa0a5914
+ nixos/modules/services/finance/libeufin/common.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/finance/libeufin/common.nix b/nixos/modules/services/finance/libeufin/common.nix
+index 4e0a6bffe02f..20b99ce9c396 100644
+--- a/nixos/modules/services/finance/libeufin/common.nix
++++ b/nixos/modules/services/finance/libeufin/common.nix
+@@ -96,7 +96,9 @@ libeufinComponent:
+             };
+           in
+           {
+-            path = [ config.services.postgresql.package ];
++            path = [
++              (if cfg.createLocalDatabase then config.services.postgresql.package else pkgs.postgresql)
++            ];
+             serviceConfig = {
+               Type = "oneshot";
+               DynamicUser = true;

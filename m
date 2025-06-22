@@ -1,23 +1,25 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "fehnomenal" <fehnomenal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ouch: disable unrar by default
-Date: Sun, 22 Jun 2025 12:07:24 +0000
-Message-ID: <415776.rc2160318020@nixpkgs.nixlore.dev>
-In-Reply-To: <415776.rc2139820499@nixpkgs.nixlore.dev>
-References: <415776@nixpkgs.nixlore.dev> <415776.rc2139820499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oxlint: 0.16.9 -> 1.3.0
+Date: Sun, 22 Jun 2025 16:27:29 +0000
+Message-ID: <415723.rc2160397157@nixpkgs.nixlore.dev>
+In-Reply-To: <415723.patch.9e1241970b79@nixpkgs.nixlore.dev>
+References: <415723@nixpkgs.nixlore.dev> <415723.patch.9e1241970b79@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415776#discussion_r2160318020
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415723#discussion_r2160397157
+X-GitHub-Login: fehnomenal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ou/ouch/package.nix b/pkgs/by-name/ou/ouch/package.nix
-> @@ -57,7 +71,7 @@ rustPlatform.buildRustPackage rec {
->      description = "Command-line utility for easily compressing and decompressing files and directories";
->      homepage = "https://github.com/ouch-org/ouch";
->      changelog = "https://github.com/ouch-org/ouch/blob/${version}/CHANGELOG.md";
-> -    license = lib.licenses.mit;
-> +    license = with lib.licenses; [ mit ] ++ lib.optionals enableUnfree [ unfree ];
+> diff --git a/pkgs/by-name/ox/oxlint/package.nix b/pkgs/by-name/ox/oxlint/package.nix
+> @@ -7,17 +7,17 @@
+>  
+>  rustPlatform.buildRustPackage rec {
+>    pname = "oxlint";
+> -  version = "0.18.0";
+> +  version = "1.1.0";
 
-Hmmm, maybe @06kellyjac has left nixpkgs? I'll change the license to unfreeRedistributable then.
+```suggestion
+  version = "1.2.0";
+```

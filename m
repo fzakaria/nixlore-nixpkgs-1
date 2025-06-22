@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.ghome-foyer-api: 1.2.2 -> 1.2.3
-Date: Sun, 22 Jun 2025 18:22:56 +0000
-Message-ID: <418828.closed.1750616576@nixpkgs.nixlore.dev>
+Date: Sun, 22 Jun 2025 18:22:57 +0000
+Message-ID: <418828.reopened.1750616577@nixpkgs.nixlore.dev>
 In-Reply-To: <418828@nixpkgs.nixlore.dev>
 References: <418828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

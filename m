@@ -1,33 +1,30 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] martian-grotesk: init at 1.0.0
-Date: Sun, 22 Jun 2025 02:05:37 +0000
-Message-ID: <418853.rc2160200596@nixpkgs.nixlore.dev>
-In-Reply-To: <418853.patch.ada3b47b1641@nixpkgs.nixlore.dev>
-References: <418853@nixpkgs.nixlore.dev> <418853.patch.ada3b47b1641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] github-distributed-owners: init at 0.1.11
+Date: Sun, 22 Jun 2025 02:10:23 +0000
+Message-ID: <418605.rc2160201111@nixpkgs.nixlore.dev>
+In-Reply-To: <418605.patch.fe178c802f63@nixpkgs.nixlore.dev>
+References: <418605@nixpkgs.nixlore.dev> <418605.patch.fe178c802f63@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418853#discussion_r2160200596
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418605#discussion_r2160201111
+X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ma/martian-grotesk/package.nix b/pkgs/by-name/ma/martian-grotesk/package.nix
-> @@ -0,0 +1,39 @@
+> diff --git a/pkgs/by-name/gi/github-distributed-owners/package.nix b/pkgs/by-name/gi/github-distributed-owners/package.nix
+> @@ -0,0 +1,27 @@
 > [...]
-> +  installPhase = ''
-> +    runHook preInstall
+> +    hash = "sha256-oLRcH1lgRxlYIlyk3bPWO5YmCIq462YUjBjMSPOF7Ic=";
+> +  };
 > +
-> +    install -Dm644 -t $out/share/fonts/opentype/ ./otf/*.otf
+> +  cargoHash = "sha256-pt/GoXF/uSU78pZqG8PgFe+tlbwZH2qpGQD7jgC52NM=";
 > +
-> +    runHook postInstall
-> +  '';
-> +
-
-One more suggestion, this one would automatically create a pull request when there is an update. (You'd also need to add nix-update-script at the top.)
+> +  meta = {
+> +    description = "Generate GitHub CODEOWNERS files from OWNERS files distributed through the file tree";
+> +    homepage = "https://github.com/andrewring/github-distributed-owners";
 
 ```suggestion
-
-passthru.updateScript = nix-update-script { };
-
+    homepage = "https://github.com/andrewring/github-distributed-owners";
+    changelog = "https://github.com/andrewring/github-distributed-owners/releases/tag/v${finalAttrs.version}";
 ```

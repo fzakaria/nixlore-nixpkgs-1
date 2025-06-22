@@ -1,19 +1,27 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "shymega" <shymega@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_00/11]_darwin.libcxx:_(=E2=95=AF=C2=B0=E2=96=A1?= =?utf-8?q?=C2=B0=EF=BC=89=E2=95=AF=EF=B8=B5_=E2=94=BB=E2=94=81=E2=94=BB?=
-Date: Sun, 22 Jun 2025 05:38:57 +0000
-Message-ID: <398727.c2993951306@nixpkgs.nixlore.dev>
-In-Reply-To: <398727@nixpkgs.nixlore.dev>
-References: <398727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.buildstream-plugins: init at 2.4.0
+Date: Sun, 22 Jun 2025 20:58:26 +0000
+Message-ID: <398620.rc2160489091@nixpkgs.nixlore.dev>
+In-Reply-To: <398620.rc2103722806@nixpkgs.nixlore.dev>
+References: <398620@nixpkgs.nixlore.dev> <398620.rc2103722806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398727#issuecomment-2993951306
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398620#discussion_r2160489091
+X-GitHub-Login: shymega
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This seems good and minimal now.
+> diff --git a/pkgs/development/python-modules/buildstream-plugins/default.nix b/pkgs/development/python-modules/buildstream-plugins/default.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +    setuptools
+> +  ];
+> +
+> +  # Do not run pyTest, causes infinite recursion as `buildstream-plugins`
+> +  # depends on `Buildstream`, and vice-versa for tests.
+> +  # May be fixable by skipping certain tests? TODO.
+> +
+> +  pythonImportsCheck = [ "buildstream_plugins" ];
 
-Now that I have made top-level `libc` be good, I think it's fair to say we can make a top-level `libcxx` that works in much the same way.
-
-In particular, a `libcxx = string` in stdenv hostPlatform will get us towards @RossComputerGuy's PR (the tool changes part of that is harder, but the library parts are good)
+Hi @drupol, I've edited the comment in that diff, and I hope it's a bit more clear. The Buildstream package generally requires this in its `PYTHONPATH`.

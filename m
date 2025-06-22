@@ -1,17 +1,19 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnum4: unconditionally disable format hardening
-Date: Sun, 22 Jun 2025 08:58:23 +0000
-Message-ID: <418934.r2948108006@nixpkgs.nixlore.dev>
-In-Reply-To: <418934@nixpkgs.nixlore.dev>
-References: <418934@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [25.05] Revert "linux-firmware: 20250509 -> 20250613"
+Date: Sun, 22 Jun 2025 09:00:44 +0000
+Message-ID: <418937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418934#pullrequestreview-2948108006
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418937
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This reverts commit 44a84770ea103cacd7ee8c3b468ae628f3ec63c7.
 
-Reviewed-by: trofi <trofi@users.noreply.github.com>
+See #418212 & #418764.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/418937
+base-commit: f92498f38b602e52ee313aad4fdae9ecd216e125

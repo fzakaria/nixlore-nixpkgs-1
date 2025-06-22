@@ -1,86 +1,88 @@
-From: "DADA30000" <DADA30000@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: NixOS ISO: attribute python missing
-Date: Sun, 22 Jun 2025 00:16:57 +0000
-Message-ID: <418878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ytdl-sub: enable tests
+Date: Sun, 22 Jun 2025 00:17:34 +0000
+Message-ID: <418873.c2993834650@nixpkgs.nixlore.dev>
+In-Reply-To: <418873@nixpkgs.nixlore.dev>
+References: <418873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/418878
-X-GitHub-Login: DADA30000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418873#issuecomment-2993834650
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Unstable (25.11)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-### Describe the bug
+Command: `nixpkgs-review pr 418873`
 
-Sorry if it shouldn't be reported here, I'm confused as to where to report this
-After updating my flake.lock today, without updating it for a week, my ISO fails to build for some reason with this error
+Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/15800866016
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-418873-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/rxvdh6j8yw37z27x12swcxvnwcrdx0sd-ytdl-sub-2025.06.12 \
+  /nix/store/5bz178qh985fqyn3mq245b2y9y7crnms-ytdl-sub-2025.06.12-dist
 ```
-       error: attribute 'python' missing
-       at /nix/store/k948lhivp5zpgswwnikm14hh6hqbjwcg-source/pkgs/os-specific/linux/systemd/default.nix:368:8:
-          367|       bash
-          368|       (buildPackages.python3Packages.python.withPackages (
-             |        ^
-          369|         ps:
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-418873-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/6nbvzaab5aj6mw89m00sa7zrbm02ayi1-ytdl-sub-2025.06.12 \
+  /nix/store/lvs1nzhbpyrdxil2r4pimljkdkpdxfbc-ytdl-sub-2025.06.12-dist
 ```
-If I only change flake.lock to previous one, it builds succesfully
-And this only happens with ISO, which imports my main config, but my main config builds fine, so maybe there's some issue in iso module? Or with some of my slight changes to it (you can check it on my dotfiles repo, in machines/iso/configuration.nix, all modifications are here)
-
-### Steps to reproduce
-
-.
-
-### Expected behaviour
-
-it should build
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-
+- `aarch64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-418873-aarch64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/64fsifzkldk2npklyb9cn9rivzfqlgg3-ytdl-sub-2025.06.12 \
+  /nix/store/1ahxdd8z9rm0mjchwk9547dlk81h3m0g-ytdl-sub-2025.06.12-dist
 ```
+---
+### `x86_64-linux` (sandbox = true)
 
-### Additional context
+  :white_check_mark: 2 packages built:
 
-_No response_
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.15.2-zen1, NixOS, 25.11 (Xantusia), 25.11.20250619.08f2208`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.28.3`
- - nixpkgs: `/nix/store/k948lhivp5zpgswwnikm14hh6hqbjwcg-source`
-
-### Notify maintainers
-
-
+- ytdl-sub
+- ytdl-sub.dist
 
 ---
+### `aarch64-linux` (sandbox = true)
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+  :white_check_mark: 2 packages built:
 
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+- ytdl-sub
+- ytdl-sub.dist
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/418878
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- ytdl-sub
+- ytdl-sub.dist
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- ytdl-sub
+- ytdl-sub.dist

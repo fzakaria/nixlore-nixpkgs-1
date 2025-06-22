@@ -1,31 +1,31 @@
 From: "Ryan Yin" <xiaoyin_c@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/41] istioctl: add ryan4yin as a maintainer
-Date: Sun, 22 Jun 2025 15:15:37 +0000
-Message-ID: <419017.patch.c7a505518c40@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/41] just: add ryan4yin as a maintainer
+Date: Sun, 22 Jun 2025 15:15:38 +0000
+Message-ID: <419017.patch.ef0619e13288@nixpkgs.nixlore.dev>
 In-Reply-To: <419017@nixpkgs.nixlore.dev>
 References: <419017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419017/commits/c7a505518c40d5fb58de48f85bc65b20b843bd76
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419017/commits/ef0619e13288d9be747e6e0874f6c5667b956575
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b09623c62106530a06752445980bd52b1e734950)
+(cherry picked from commit d216d23c9609166ab19438de1a54b7cfe70cd4ba)
 ---
- pkgs/by-name/is/istioctl/package.nix | 1 +
+ pkgs/by-name/ju/just/package.nix | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/by-name/is/istioctl/package.nix b/pkgs/by-name/is/istioctl/package.nix
-index 39e1fb0cab2d..e01da3a9b4e5 100644
---- a/pkgs/by-name/is/istioctl/package.nix
-+++ b/pkgs/by-name/is/istioctl/package.nix
-@@ -57,6 +57,7 @@ buildGoModule rec {
+diff --git a/pkgs/by-name/ju/just/package.nix b/pkgs/by-name/ju/just/package.nix
+index a75945415d7a..5dc6b20ede02 100644
+--- a/pkgs/by-name/ju/just/package.nix
++++ b/pkgs/by-name/ju/just/package.nix
+@@ -116,6 +116,7 @@ rustPlatform.buildRustPackage rec {
      maintainers = with maintainers; [
-       bryanasdev000
-       veehaitch
+       xrelkd
+       jk
 +      ryan4yin
      ];
+     mainProgram = "just";
    };
- }

@@ -1,49 +1,26 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] baidupcs-go: fix building on darwin
-Date: Sun, 22 Jun 2025 03:40:58 +0000
-Message-ID: <418737.c2993913135@nixpkgs.nixlore.dev>
-In-Reply-To: <418737@nixpkgs.nixlore.dev>
-References: <418737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] martian-grotesk: init at 1.0.0
+Date: Sun, 22 Jun 2025 03:41:43 +0000
+Message-ID: <418853.rc2160212652@nixpkgs.nixlore.dev>
+In-Reply-To: <418853.patch.ada3b47b1641@nixpkgs.nixlore.dev>
+References: <418853@nixpkgs.nixlore.dev> <418853.patch.ada3b47b1641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418737#issuecomment-2993913135
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418853#discussion_r2160212652
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ma/martian-grotesk/package.nix b/pkgs/by-name/ma/martian-grotesk/package.nix
+> @@ -0,0 +1,35 @@
+> +{
+> +  lib,
+> +  stdenvNoCC,
+> +  fetchFromGitHub,
+> +}:
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 418737`
-
-Logs: https://github.com/Prince213/nixpkgs-review-gha/actions/runs/15802405470
-
----
-### `x86_64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- baidupcs-go
-
----
-### `aarch64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- baidupcs-go
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- baidupcs-go
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- baidupcs-go
+```suggestion
+  nix-update-script,
+}:
+```

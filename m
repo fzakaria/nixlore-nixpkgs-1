@@ -1,15 +1,15 @@
-From: "deng232" <deng232@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/29] Proxy-ns package and services.networking.proxy-ns
-Date: Sun, 22 Jun 2025 18:08:15 +0000
-Message-ID: <416571.c2994354804@nixpkgs.nixlore.dev>
-In-Reply-To: <416571@nixpkgs.nixlore.dev>
-References: <416571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cambia: init at 0-unstable-2025-03-07
+Date: Sun, 22 Jun 2025 19:47:43 +0000
+Message-ID: <416776.merged.1750621663@nixpkgs.nixlore.dev>
+In-Reply-To: <416776@nixpkgs.nixlore.dev>
+References: <416776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416571#issuecomment-2994354804
-X-GitHub-Login: deng232
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416776
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-result binary unable to capset (operation not supported)  somehow. Make compiled binary in local folder work but the derivation one don't.
+Merged into master as 9ab2f16900d5c90a3ac5bf148022a05125cb6a17.

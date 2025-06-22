@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] das: relax plotly depenency, cleanup
-Date: Sun, 22 Jun 2025 18:52:38 +0000
-Message-ID: <418830.c2994374883@nixpkgs.nixlore.dev>
-In-Reply-To: <418830@nixpkgs.nixlore.dev>
-References: <418830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] koboldcpp: 1.92 -> 1.94
+Date: Sun, 22 Jun 2025 18:57:17 +0000
+Message-ID: <418815.c2994376796@nixpkgs.nixlore.dev>
+In-Reply-To: <418815@nixpkgs.nixlore.dev>
+References: <418815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418830#issuecomment-2994374883
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418815#issuecomment-2994376796
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,21 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 418830`
-Commit: `eb7082e1070e59b1766d5195f375085fdf607614`
+Command: `nixpkgs-review pr 418815`
+Commit: `058653fcf2b11c9554424ce2562feaba233e6425`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 1 package built:
 
-- das
-- das.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- das
-- das.dist
+- koboldcpp

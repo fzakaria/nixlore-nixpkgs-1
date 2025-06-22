@@ -1,26 +1,20 @@
-From: "ArchercatNEO" <ArchercatNEO@users.noreply.github.com>
+From: "Beriholic" <Beriholic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python313Packages.pyliblo: switch to pyliblo3 fork
-Date: Sun, 22 Jun 2025 08:50:29 +0000
-Message-ID: <418925.rc2160268676@nixpkgs.nixlore.dev>
-In-Reply-To: <418925.rc2160264287@nixpkgs.nixlore.dev>
-References: <418925@nixpkgs.nixlore.dev> <418925.rc2160264287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] efile: init at 0.3.1
+Date: Sun, 22 Jun 2025 08:51:25 +0000
+Message-ID: <418921.c2994054164@nixpkgs.nixlore.dev>
+In-Reply-To: <418921@nixpkgs.nixlore.dev>
+References: <418921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418925#discussion_r2160268676
-X-GitHub-Login: ArchercatNEO
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418921#issuecomment-2994054164
+X-GitHub-Login: Beriholic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/carla/default.nix b/pkgs/applications/audio/carla/default.nix
-> @@ -36,6 +37,15 @@ stdenv.mkDerivation (finalAttrs: {
->      hash = "sha256-FM/6TtNhDml1V9C5VisjLcZ3CzXsuwCZrsoz4yP3kI8=";
->    };
->  
-> +  patches = [
-> +    # Enable using the forked pyliblo3 over the unmaintained pyliblo
-> +    (fetchpatch2 {
-> +      name = "prefer-pyliblo3-over-pyliblo.patch";
-> +      url = "https://github.com/falkTX/Carla/pull/1933.patch";
+Thank you for the review and for explaining the project's inclusion criteria.
+I understand the concern about maintainability for very niche packages. You are right, this package is indeed quite new and has a small user base at the moment, as I am the primary user.
 
-I looked for usage of fetchpatch2 and got that for unmerged PRs this url style seems to work `https://github.com/falkTX/Carla/commit/a81a2a545d2529233a6e0faa776fbd2d851442fb.patch` (I got this from libretro same_cdi)
+Given this, I will close this Pull Request for now. 
+
+Thanks again for your time and feedback!

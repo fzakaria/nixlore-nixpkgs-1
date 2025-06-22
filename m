@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [24.11] matrix-synapse: 1.131.0 -> 1.132.0
-Date: Sun, 22 Jun 2025 11:32:57 +0000
-Message-ID: <418549.merged.1750591977@nixpkgs.nixlore.dev>
-In-Reply-To: <418549@nixpkgs.nixlore.dev>
-References: <418549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] strictdoc: 0.0.58 -> 0.9.1
+Date: Sun, 22 Jun 2025 11:39:55 +0000
+Message-ID: <418354.r2948149210@nixpkgs.nixlore.dev>
+In-Reply-To: <418354@nixpkgs.nixlore.dev>
+References: <418354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418549
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418354#pullrequestreview-2948149210
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 718ac1037932c90975f9525caef54e2d8cf95267.
+`html2pdf4doc` has unresolved licensing questions (see [Matrix discussion](https://matrix.to/#/!CTCrFzsBPYmDLmrja4:0upti.me/$73RFfQ46ABA5SP_U56M3xeZGJFnNcfhWBuP-nwmI59U?via=nixos.org&via=matrix.org&via=envs.net)).

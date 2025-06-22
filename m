@@ -1,21 +1,17 @@
-From: "nikableh" <nikableh@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: libreoffice (cross-compilation)
-Date: Sun, 22 Jun 2025 21:25:04 +0000
-Message-ID: <419090.c2994459644@nixpkgs.nixlore.dev>
-In-Reply-To: <419090@nixpkgs.nixlore.dev>
-References: <419090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.genesis-plus-gx: 0-unstable-2025-06-13 -> 0-unstable-2025-06-22
+Date: Sun, 22 Jun 2025 21:29:09 +0000
+Message-ID: <419088.r2948344384@nixpkgs.nixlore.dev>
+In-Reply-To: <419088@nixpkgs.nixlore.dev>
+References: <419088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/419090#issuecomment-2994459644
-X-GitHub-Login: nikableh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419088#pullrequestreview-2948344384
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Btw the same error happens on `channel:nixos-24.11` (and `channel:nixos-25.05`). 
+Approved.
 
-```
-builder for '/nix/store/ffxhwspcz8qxi67dxcy3c3qh7fvdpw78-lp_solve-aarch64-unknown-linux-gnu-5.5.2.11.drv' failed with exit code 127;
-...
-ccc: line 12: cc: command not found
-```
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>

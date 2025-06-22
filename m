@@ -1,39 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nanoemoji: 0.15.7 -> 0.15.8
-Date: Sun, 22 Jun 2025 13:21:36 +0000
-Message-ID: <418990.patch.4282cb646b2b@nixpkgs.nixlore.dev>
-In-Reply-To: <418990@nixpkgs.nixlore.dev>
-References: <418990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] ytdl-sub: 2025.06.12 -> 2025.06.19.post1
+Date: Sun, 22 Jun 2025 13:22:43 +0000
+Message-ID: <418988.c2994213151@nixpkgs.nixlore.dev>
+In-Reply-To: <418988@nixpkgs.nixlore.dev>
+References: <418988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418990/commits/4282cb646b2bb318f4c21704ed2f6e0ef0168d7d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418988#issuecomment-2994213151
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/nanoemoji/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/nanoemoji/default.nix b/pkgs/development/python-modules/nanoemoji/default.nix
-index c282157e95c2..30515eef53d5 100644
---- a/pkgs/development/python-modules/nanoemoji/default.nix
-+++ b/pkgs/development/python-modules/nanoemoji/default.nix
-@@ -23,14 +23,14 @@
- 
- buildPythonPackage rec {
-   pname = "nanoemoji";
--  version = "0.15.7";
-+  version = "0.15.8";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "googlefonts";
-     repo = "nanoemoji";
-     tag = "v${version}";
--    hash = "sha256-QdovfpCICDWzNAotXBypk2pvylGrLC4s45OFLalnBSo=";
-+    hash = "sha256-QufiPTVb4bjWgb76DOOt0u4WGiZkbYC7oKkwxv3S8us=";
-   };
- 
-   patches = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 418988`
+
+Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/15807016138
+
+---
+### `x86_64-linux` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- ytdl-sub
+- ytdl-sub.dist
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- ytdl-sub
+- ytdl-sub.dist
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- ytdl-sub
+- ytdl-sub.dist
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- ytdl-sub
+- ytdl-sub.dist

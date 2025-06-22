@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] less: 668 -> 679
-Date: Sun, 22 Jun 2025 12:12:21 +0000
-Message-ID: <418431.merged.1750594341@nixpkgs.nixlore.dev>
-In-Reply-To: <418431@nixpkgs.nixlore.dev>
-References: <418431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gramps: 6.0.2 -> 6.0.3
+Date: Sun, 22 Jun 2025 12:19:08 +0000
+Message-ID: <418102.merged.1750594748@nixpkgs.nixlore.dev>
+In-Reply-To: <418102@nixpkgs.nixlore.dev>
+References: <418102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418431
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418102
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as c6311868b3d0c70a6228adc4043702078d10ed8e.
+Merged into master as 774011c6a59b1c979d88dcb2f0e2860ff4fae634.

@@ -1,34 +1,47 @@
-From: "znaniye" <zn4niye@proton.me>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] renode: add znaniye as maintainer
-Date: Sun, 22 Jun 2025 23:04:10 +0000
-Message-ID: <419116.patch.5bb23b5abbd6@nixpkgs.nixlore.dev>
-In-Reply-To: <419116@nixpkgs.nixlore.dev>
-References: <419116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.kmapper: add missing test dependency
+Date: Sun, 22 Jun 2025 23:04:13 +0000
+Message-ID: <419111.c2994509228@nixpkgs.nixlore.dev>
+In-Reply-To: <419111@nixpkgs.nixlore.dev>
+References: <419111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419116/commits/5bb23b5abbd6e8a9da7d98e2b7f40012c21e9b5d
-X-GitHub-Login: znaniye
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419111#issuecomment-2994509228
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/renode/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/re/renode/package.nix b/pkgs/by-name/re/renode/package.nix
-index a2784bbef48b..85f4a4dd846d 100644
---- a/pkgs/by-name/re/renode/package.nix
-+++ b/pkgs/by-name/re/renode/package.nix
-@@ -193,7 +193,10 @@ buildDotnetModule rec {
-     downloadPage = "https://github.com/renode/renode";
-     homepage = "https://renode.io";
-     license = lib.licenses.bsd3;
--    maintainers = with lib.maintainers; [ otavio ];
-+    maintainers = with lib.maintainers; [
-+      otavio
-+      znaniye
-+    ];
-     platforms = [ "x86_64-linux" ];
-   };
- }
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 419111`
+Commit: `c2c115b35820566b87cabb15ab4cbbbb06a04848`
+
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- python313Packages.scikit-tda
+- python313Packages.scikit-tda.dist
+
+  :white_check_mark: 6 packages built:
+
+- python312Packages.kmapper
+- python312Packages.kmapper.dist
+- python312Packages.scikit-tda
+- python312Packages.scikit-tda.dist
+- python313Packages.kmapper
+- python313Packages.kmapper.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.kmapper
+- python312Packages.kmapper.dist
+- python313Packages.kmapper
+- python313Packages.kmapper.dist

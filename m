@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gotenberg: 8.16.0 -> 8.20.1
-Date: Sun, 22 Jun 2025 13:16:27 +0000
-Message-ID: <401746.merged.1750598187@nixpkgs.nixlore.dev>
-In-Reply-To: <401746@nixpkgs.nixlore.dev>
-References: <401746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dvr-scan: init at 1.8.2
+Date: Sun, 22 Jun 2025 17:42:31 +0000
+Message-ID: <401564.c2994342755@nixpkgs.nixlore.dev>
+In-Reply-To: <401564@nixpkgs.nixlore.dev>
+References: <401564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401746
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401564#issuecomment-2994342755
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eeef298f00f9afa4992f27798e06630ddeb89e41.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5598

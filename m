@@ -1,13 +1,13 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/immich: assert postgresql is below v17
-Date: Sun, 22 Jun 2025 15:20:45 +0000
-Message-ID: <418962.rc2160379341@nixpkgs.nixlore.dev>
+Date: Sun, 22 Jun 2025 15:21:45 +0000
+Message-ID: <418962.rc2160379648@nixpkgs.nixlore.dev>
 In-Reply-To: <418962.patch.cb30307559c6@nixpkgs.nixlore.dev>
 References: <418962@nixpkgs.nixlore.dev> <418962.patch.cb30307559c6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418962#discussion_r2160379341
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418962#discussion_r2160379648
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,6 @@ Content-Transfer-Encoding: 8bit
 > +          "nixos/immich: the services.postgresql.packge override may not be needed anymore."
 > +          pkgs.postgresql_16;
 
-This isn't a good idea because people might set a postgres version themselves. Maybe something between this priority and mkDefault?
+I think this *could* break existing setups that don't already pin Postgres to some version.
+
+Instead, I would propose an assertion that checks if `config.services.postgresql.package` is compatible.

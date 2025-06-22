@@ -1,21 +1,20 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/immich: assert postgresql is below v17
-Date: Sun, 22 Jun 2025 15:42:52 +0000
-Message-ID: <418962.c2994283531@nixpkgs.nixlore.dev>
-In-Reply-To: <418962@nixpkgs.nixlore.dev>
-References: <418962@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.05] octoprint: 1.11.0 -> 1.11.2
+Date: Sun, 22 Jun 2025 15:43:17 +0000
+Message-ID: <419024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418962#issuecomment-2994283531
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419024
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The source for that is that the test broke? Or do we have an upstream issue?
+Backport of #408118 and #415891 to `release-25.05`. Fixes 2 CVEs.
 
-It's `postgresqlPackages.pgvecto-rs` that does not support PG 17, yet:
+- [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+    * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-https://github.com/NixOS/nixpkgs/blob/1867c65f04391836b1b5e00ac2d82b164b445fd7/pkgs/servers/sql/postgresql/ext/pgvecto-rs/package.nix#L120-L125
-
-IIRC, there is a newer version for pgvecto-rs, but that's not supported by Immich, yet. I think there was an upstream issue for this, too, but the way forward will be: https://github.com/NixOS/nixpkgs/pull/392710
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/419024
+base-commit: 5cc6e389324b1c79b62051b8156d9ce26407a358

@@ -1,15 +1,19 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lixPackageSets.git: 2.94.0-pre-20250516_a7634f87aac5 -> 2.94.0-pre-20250530_3815dd5e64fc
-Date: Sun, 22 Jun 2025 10:12:51 +0000
-Message-ID: <412637.merged.1750587171@nixpkgs.nixlore.dev>
-In-Reply-To: <412637@nixpkgs.nixlore.dev>
-References: <412637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] haskellPackages: stackage LTS 23.21 -> LTS 23.24
+Date: Sun, 22 Jun 2025 20:14:46 +0000
+Message-ID: <413046.r2948322796@nixpkgs.nixlore.dev>
+In-Reply-To: <413046@nixpkgs.nixlore.dev>
+References: <413046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412637
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413046#pullrequestreview-2948322796
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 263298d5e888453d5af9e2649f7d4d63e8b3efd8.
+Approved.
+
+I think we fixed the HLS issues that were still open, so we should be good to go for now.
+
+Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>

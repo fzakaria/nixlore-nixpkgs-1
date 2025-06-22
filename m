@@ -1,15 +1,27 @@
-From: "alinarielle" <alinarielle@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] unbound: support DNS over QUIC (RFC 9250)
-Date: Sun, 22 Jun 2025 11:43:12 +0000
-Message-ID: <417917.c2994142966@nixpkgs.nixlore.dev>
-In-Reply-To: <417917@nixpkgs.nixlore.dev>
-References: <417917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] workflows/labels: manage first-time contribution labels
+Date: Sun, 22 Jun 2025 11:52:05 +0000
+Message-ID: <417916.rc2160313680@nixpkgs.nixlore.dev>
+In-Reply-To: <417916.rc2160166765@nixpkgs.nixlore.dev>
+References: <417916@nixpkgs.nixlore.dev> <417916.rc2160166765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417917#issuecomment-2994142966
-X-GitHub-Login: alinarielle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417916#discussion_r2160313680
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-gonna open another issue at unbound
+> diff --git a/.github/workflows/labels.yml b/.github/workflows/labels.yml
+> @@ -221,35 +217,38 @@ jobs:
+> [...]
+> -                    }))
+> +                  // Manage the labels
+> +                  const after = Object.assign(
+> +                    {},
+> +                    before,
+> +                    // Older eval runs produce an array of labels to set, which doesn't work with
+> +                    // the new object-based approach. That's not a problem, because they have been
+> +                    // set after that eval run already.
+
+Yes, much better wording!

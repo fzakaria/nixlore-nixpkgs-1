@@ -1,44 +1,15 @@
-From: "Florian Brandes" <florian.brandes@posteo.de>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] octoprint: 1.11.1 -> 1.11.2
-Date: Sun, 22 Jun 2025 16:04:11 +0000
-Message-ID: <419030.patch.493100981d2f@nixpkgs.nixlore.dev>
-In-Reply-To: <419030@nixpkgs.nixlore.dev>
-References: <419030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.11] octoprint: update plugins OctoPod, PrintTimeGenius
+Date: Sun, 22 Jun 2025 16:06:01 +0000
+Message-ID: <419023.c2994294691@nixpkgs.nixlore.dev>
+In-Reply-To: <419023@nixpkgs.nixlore.dev>
+References: <419023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419030/commits/493100981d2f4b8905d10ce8bebcdc1bdfad278e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419023#issuecomment-2994294691
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes CVE-2025-48067 and CVE-2025-48879
-
-See https://github.com/OctoPrint/OctoPrint/releases/tag/1.11.2
-
-Signed-off-by: Florian Brandes <florian.brandes@posteo.de>
-(cherry picked from commit a118ef8018c109c351f44e22f7188c8ab451fe06)
----
- pkgs/by-name/oc/octoprint/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/oc/octoprint/package.nix b/pkgs/by-name/oc/octoprint/package.nix
-index 0bca3ddf5105..880637cbc6cc 100644
---- a/pkgs/by-name/oc/octoprint/package.nix
-+++ b/pkgs/by-name/oc/octoprint/package.nix
-@@ -73,13 +73,13 @@ let
-       (self: super: {
-         octoprint = self.buildPythonPackage rec {
-           pname = "OctoPrint";
--          version = "1.11.1";
-+          version = "1.11.2";
- 
-           src = fetchFromGitHub {
-             owner = "OctoPrint";
-             repo = "OctoPrint";
-             rev = version;
--            hash = "sha256-eH5AWeER2spiWgtRM5zMp40OakpM5TMXO07WjdY7gNU=";
-+            hash = "sha256-D6lIEa7ee44DWavMLaXIo7RsKwaMneYqOBQk626pI20=";
-           };
- 
-           propagatedBuildInputs =
+This PR blocks #419023, which fixes security issues.

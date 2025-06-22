@@ -1,47 +1,67 @@
-From: "TheRobot2105" <TheRobot2105@users.noreply.github.com>
+From: "Felix Kimmel" <felix.kimmel@web.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vscode-extensions.mkhl.shfmt: init at 1.3.1
-Date: Sun, 22 Jun 2025 09:57:27 +0000
-Message-ID: <418951@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vscode-extensions.mkhl.shfmt: init at 1.3.1
+Date: Sun, 22 Jun 2025 09:57:28 +0000
+Message-ID: <418951.patch.de113bb486de@nixpkgs.nixlore.dev>
+In-Reply-To: <418951@nixpkgs.nixlore.dev>
+References: <418951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418951
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418951/commits/de113bb486de05a6790b351b01b326f449d75a76
 X-GitHub-Login: TheRobot2105
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-https://marketplace.visualstudio.com/items?itemName=mkhl.shfmt
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ .../editors/vscode/extensions/default.nix     |  2 ++
+ .../vscode/extensions/mkhl.shfmt/default.nix  | 28 +++++++++++++++++++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/applications/editors/vscode/extensions/mkhl.shfmt/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/418951
-base-commit: dcc4da22e1bf5ed04220e7c5ddaa80abc0dee646
+diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+index 963b48977134..384139672b87 100644
+--- a/pkgs/applications/editors/vscode/extensions/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/default.nix
+@@ -3241,6 +3241,8 @@ let
+         };
+       };
+ 
++      mkhl.shfmt = callPackage ./mkhl.shfmt { };
++
+       mongodb.mongodb-vscode = callPackage ./mongodb.mongodb-vscode { };
+ 
+       moshfeu.compare-folders = buildVscodeMarketplaceExtension {
+diff --git a/pkgs/applications/editors/vscode/extensions/mkhl.shfmt/default.nix b/pkgs/applications/editors/vscode/extensions/mkhl.shfmt/default.nix
+new file mode 100644
+index 000000000000..84c2bd9a93a0
+--- /dev/null
++++ b/pkgs/applications/editors/vscode/extensions/mkhl.shfmt/default.nix
+@@ -0,0 +1,28 @@
++{
++  lib,
++  vscode-utils,
++  jq,
++  shfmt,
++  moreutils,
++}:
++vscode-utils.buildVscodeMarketplaceExtension {
++  mktplcRef = {
++    name = "shfmt";
++    publisher = "mkhl";
++    version = "1.3.1";
++    hash = "sha256-V7pXPwabmUJLC/T0X4dsc52IZa7SaN70zd4mCjqk4X4=";
++  };
++
++  postInstall = ''
++    cd "$out/$installPrefix"
++    ${lib.getExe jq} '.contributes.configuration.properties."shfmt.executablePath".default = "${lib.getExe shfmt}"' package.json | ${lib.getExe' moreutils "sponge"} package.json
++  '';
++
++  meta = {
++    description = "Extension uses shfmt to provide a formatter for shell script documents";
++    downloadPage = "https://marketplace.visualstudio.com/items?itemName=mkhl.shfmt";
++    homepage = "https://codeberg.org/mkhl/vscode-shfmt";
++    license = lib.licenses.bsd0;
++    maintainers = [ lib.maintainers.therobot2105 ];
++  };
++}

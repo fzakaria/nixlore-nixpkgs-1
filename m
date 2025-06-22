@@ -1,15 +1,27 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] netbox_4_3: init at 4.3.2
-Date: Sat, 21 Jun 2025 19:56:22 +0000
-Message-ID: <414367.r2947955560@nixpkgs.nixlore.dev>
-In-Reply-To: <414367@nixpkgs.nixlore.dev>
-References: <414367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/newt: init
+Date: Sun, 22 Jun 2025 15:17:08 +0000
+Message-ID: <414337.rc2160378371@nixpkgs.nixlore.dev>
+In-Reply-To: <414337.rc2153169125@nixpkgs.nixlore.dev>
+References: <414337@nixpkgs.nixlore.dev> <414337.rc2153169125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414367#pullrequestreview-2947955560
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414337#discussion_r2160378371
+X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/nixos/modules/services/networking/newt.nix b/nixos/modules/services/networking/newt.nix
+> @@ -0,0 +1,147 @@
+> [...]
+> +      '';
+> +
+> +      serviceConfig = {
+> +        DynamicUser = true;
+> +        User = "newt";
+> +        Group = "newt";
+> +        StateDirectory = "newt";
+> +        WorkingDirectory = "%S/newt";
+
+Fixed through StateDirectory :)

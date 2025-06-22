@@ -1,50 +1,63 @@
-From: "ners" <ners@users.noreply.github.com>
+From: "ners" <ners@gmx.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/ollama: add option to download models at build time
-Date: Sun, 22 Jun 2025 11:26:38 +0000
-Message-ID: <418967@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] omdd: init at 2.1.1
+Date: Sun, 22 Jun 2025 11:26:39 +0000
+Message-ID: <418967.patch.00eef9d214c4@nixpkgs.nixlore.dev>
+In-Reply-To: <418967@nixpkgs.nixlore.dev>
+References: <418967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418967
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418967/commits/00eef9d214c4b8808cd52e7420b088fa8408ffe0
 X-GitHub-Login: ners
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With this, users may specify models with hashes which will be downloaded into the Nix store at build time. These models are then linked into ollama's model directory at service start time.
-
-This does not touch ollama's logic at all, but is a step towards reproducible provisioning.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/om/omdd/package.nix | 38 ++++++++++++++++++++++++++++++++
+ 1 file changed, 38 insertions(+)
+ create mode 100644 pkgs/by-name/om/omdd/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/418967
-base-commit: d61b5c2c357226d07bb72ff2abad478a9a168d43
+diff --git a/pkgs/by-name/om/omdd/package.nix b/pkgs/by-name/om/omdd/package.nix
+new file mode 100644
+index 000000000000..b8cd4086c379
+--- /dev/null
++++ b/pkgs/by-name/om/omdd/package.nix
+@@ -0,0 +1,38 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++  nix-update-script,
++}:
++
++buildGoModule (finalAttrs: {
++  pname = "omdd";
++  version = "2.1.1";
++
++  src = fetchFromGitHub {
++    owner = "amirrezaDev1378";
++    repo = "ollama-model-direct-download";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-kEDI22af9+xSpwWouuR+KA/vofbOj5E0BDubjzRbwh0=";
++  };
++
++  vendorHash = null;
++
++  doCheck = false;
++
++  postInstall = ''
++    mv $out/bin/cmd $out/bin/omdd
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    changelog = "https://github.com/amirrezaDev1378/ollama-model-direct-download/releases/tag/v${finalAttrs.version}";
++    description = " Ollama model direct link generator and installer";
++    homepage = "https://github.com/amirrezaDev1378/ollama-model-direct-download";
++    license = with lib.licenses; [ mit ];
++    platforms = lib.platforms.all;
++    maintainers = with lib.maintainers; [ ners ];
++    mainProgram = "omdd";
++  };
++})

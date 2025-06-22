@@ -1,17 +1,26 @@
 From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python313Packages.pyliblo: switch to pyliblo3 fork
-Date: Sun, 22 Jun 2025 07:53:18 +0000
-Message-ID: <418925.r2948091353@nixpkgs.nixlore.dev>
-In-Reply-To: <418925@nixpkgs.nixlore.dev>
-References: <418925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] efile: init at 0.3.1
+Date: Sun, 22 Jun 2025 07:55:57 +0000
+Message-ID: <418921.rc2160255784@nixpkgs.nixlore.dev>
+In-Reply-To: <418921.patch.7963fa5b1068@nixpkgs.nixlore.dev>
+References: <418921@nixpkgs.nixlore.dev> <418921.patch.7963fa5b1068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418925#pullrequestreview-2948091353
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418921#discussion_r2160255784
 X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/ef/efile/package.nix b/pkgs/by-name/ef/efile/package.nix
+> @@ -0,0 +1,26 @@
+> +{
+> +  lib,
+> +  buildGoModule,
+> +  fetchFromGitHub,
+> +}:
+> +buildGoModule rec {
 
-Please add a update script and add yourself to maintainers.
+```suggestion
+buildGoModule (finalAttrs: {
+```

@@ -1,39 +1,31 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] qdirstat: patch missed lsblk
-Date: Sun, 22 Jun 2025 13:46:46 +0000
-Message-ID: <418993.patch.829140bcbba4@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] qdirstat: wrap cache writer later to prevent double wrapping
+Date: Sun, 22 Jun 2025 13:46:47 +0000
+Message-ID: <418993.patch.3d24bc063ceb@nixpkgs.nixlore.dev>
 In-Reply-To: <418993@nixpkgs.nixlore.dev>
 References: <418993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418993/commits/829140bcbba4d8fb6bb67e290099712f45cbb863
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418993/commits/3d24bc063ceb57150207916117778b9d1f2e0bd8
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/qd/qdirstat/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/by-name/qd/qdirstat/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/qd/qdirstat/package.nix b/pkgs/by-name/qd/qdirstat/package.nix
-index e5c6366a6be3..931e54afd03e 100644
+index 931e54afd03e..2cdcb19f6c6d 100644
 --- a/pkgs/by-name/qd/qdirstat/package.nix
 +++ b/pkgs/by-name/qd/qdirstat/package.nix
-@@ -8,6 +8,7 @@
-   bash,
-   makeWrapper,
-   perlPackages,
-+  util-linux,
- }:
+@@ -47,7 +47,7 @@ stdenv.mkDerivation rec {
  
- stdenv.mkDerivation rec {
-@@ -38,6 +39,8 @@ stdenv.mkDerivation rec {
-     substituteInPlace src/Cleanup.cpp src/cleanup-config-page.ui \
-       --replace-fail /bin/bash ${bash}/bin/bash \
-       --replace-fail /bin/sh ${bash}/bin/sh
-+    substituteInPlace src/MountPoints.cpp \
-+      --replace-fail /bin/lsblk ${util-linux}/bin/lsblk
-     substituteInPlace src/StdCleanup.cpp \
-       --replace-fail /bin/bash ${bash}/bin/bash
+   qmakeFlags = [ "INSTALL_PREFIX=${placeholder "out"}" ];
+ 
+-  postInstall = ''
++  postFixup = ''
+     wrapProgram $out/bin/qdirstat-cache-writer \
+       --set PERL5LIB "${perlPackages.makePerlPath [ perlPackages.URI ]}"
    '';

@@ -1,15 +1,15 @@
-From: "Minion3665" <Minion3665@users.noreply.github.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/onlyoffice: add wopi setting
-Date: Sun, 22 Jun 2025 15:12:47 +0000
-Message-ID: <417590.c2994269488@nixpkgs.nixlore.dev>
-In-Reply-To: <417590@nixpkgs.nixlore.dev>
-References: <417590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pan-bindings: unstable-2024-03-03 -> unstable-2025-06-15
+Date: Sun, 22 Jun 2025 15:15:55 +0000
+Message-ID: <417882.merged.1750605355@nixpkgs.nixlore.dev>
+In-Reply-To: <417882@nixpkgs.nixlore.dev>
+References: <417882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417590#issuecomment-2994269488
-X-GitHub-Login: Minion3665
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417882
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(dropping myself from reviewers - I'm upstream for `collabora-online` not `onlyoffice`)
+Merged into master as 3078b9a9e75f1790e6d6ef9955fdc6a2d1740cc6.

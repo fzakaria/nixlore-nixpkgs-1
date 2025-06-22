@@ -1,26 +1,17 @@
-From: "ArchercatNEO" <ArchercatNEO@users.noreply.github.com>
+From: "das-g" <das-g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python313Packages.pyliblo: switch to pyliblo3 fork
-Date: Sun, 22 Jun 2025 08:43:40 +0000
-Message-ID: <418925.rc2160267218@nixpkgs.nixlore.dev>
-In-Reply-To: <418925.rc2160264287@nixpkgs.nixlore.dev>
-References: <418925@nixpkgs.nixlore.dev> <418925.rc2160264287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mdbook-plantuml: 0.8.0 -> 0.8.0-unstable-2022-12-28; fix build
+Date: Sun, 22 Jun 2025 08:44:05 +0000
+Message-ID: <418926.c2994050020@nixpkgs.nixlore.dev>
+In-Reply-To: <418926@nixpkgs.nixlore.dev>
+References: <418926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418925#discussion_r2160267218
-X-GitHub-Login: ArchercatNEO
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418926#issuecomment-2994050020
+X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/carla/default.nix b/pkgs/applications/audio/carla/default.nix
-> @@ -36,6 +37,15 @@ stdenv.mkDerivation (finalAttrs: {
->      hash = "sha256-FM/6TtNhDml1V9C5VisjLcZ3CzXsuwCZrsoz4yP3kI8=";
->    };
->  
-> +  patches = [
-> +    # Enable using the forked pyliblo3 over the unmaintained pyliblo
-> +    (fetchpatch2 {
-> +      name = "prefer-pyliblo3-over-pyliblo.patch";
-> +      url = "https://github.com/falkTX/Carla/pull/1933.patch";
+unreleased upstream changes we'd get with this bump: https://github.com/sytsereitsma/mdbook-plantuml/compare/v0.8.0...c156b53aad6d7bce8479e5406a4a3465c12714ef
 
-Ah yes, PR urls are unstable and liable to be garbage collected, would this url be better `https://github.com/falkTX/Carla/pull/1933/commits/a81a2a545d2529233a6e0faa776fbd2d851442fb`? Or is there a different url which is stable?
+Do we need all of those or can/should we cherry pick the fix?

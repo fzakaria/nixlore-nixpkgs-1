@@ -1,27 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "starius" <starius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.pennylane: init at 0.43.2
-Date: Sun, 22 Jun 2025 12:40:50 +0000
-Message-ID: <415364.rc2160334112@nixpkgs.nixlore.dev>
-In-Reply-To: <415364.rc2147804664@nixpkgs.nixlore.dev>
-References: <415364@nixpkgs.nixlore.dev> <415364.rc2147804664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flutter: do not log /etc/os-release read error
+Date: Sun, 22 Jun 2025 14:01:11 +0000
+Message-ID: <415392.rc2160358471@nixpkgs.nixlore.dev>
+In-Reply-To: <415392@nixpkgs.nixlore.dev>
+References: <415392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415364#discussion_r2160334112
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415392#discussion_r2160358471
+X-GitHub-Login: starius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pennylane-lightning/default.nix b/pkgs/development/python-modules/pennylane-lightning/default.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +
-> +  build-system = [
-> +    cmake
-> +    pybind11
-> +    ninja
-> +    setuptools
-> +  ];
-> +
+> diff --git a/pkgs/development/compilers/flutter/patches/do-not-read-os-release.patch b/pkgs/development/compilers/flutter/patches/do-not-read-os-release.patch
 
-If you have to add it but it's not ready, please mark PR as draft.
+Renamed

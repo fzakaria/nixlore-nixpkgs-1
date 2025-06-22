@@ -1,29 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] martian-grotesk: init at 1.0.0
-Date: Sun, 22 Jun 2025 03:41:54 +0000
-Message-ID: <418853.rc2160212688@nixpkgs.nixlore.dev>
-In-Reply-To: <418853.patch.ada3b47b1641@nixpkgs.nixlore.dev>
-References: <418853@nixpkgs.nixlore.dev> <418853.patch.ada3b47b1641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] baidupcs-go: fix building on darwin
+Date: Sun, 22 Jun 2025 03:43:19 +0000
+Message-ID: <418737.merged.1750563799@nixpkgs.nixlore.dev>
+In-Reply-To: <418737@nixpkgs.nixlore.dev>
+References: <418737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418853#discussion_r2160212688
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418737
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ma/martian-grotesk/package.nix b/pkgs/by-name/ma/martian-grotesk/package.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +    runHook preInstall
-> +
-> +    install -Dm644 -t $out/share/fonts/opentype/ ./fonts/otf/*.otf
-> +
-> +    runHook postInstall
-> +  '';
-> +
-> +passthru.updateScript = nix-update-script { };
-
-```suggestion
-  passthru.updateScript = nix-update-script { };
-```
+Merged into master as b5b8d1f94bd353640131a6a38d2b01d0bfc13012.

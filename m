@@ -1,17 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ytdl-sub: fix build on aarch64
-Date: Sun, 22 Jun 2025 14:29:41 +0000
-Message-ID: <418997.c2994247431@nixpkgs.nixlore.dev>
-In-Reply-To: <418997@nixpkgs.nixlore.dev>
-References: <418997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] qdirstat: patch missed lsblk, wrap cache writer later to prevent double wrapping
+Date: Sun, 22 Jun 2025 14:31:22 +0000
+Message-ID: <418993.r2948213165@nixpkgs.nixlore.dev>
+In-Reply-To: <418993@nixpkgs.nixlore.dev>
+References: <418993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418997#issuecomment-2994247431
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418993#pullrequestreview-2948213165
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Looks like #418128 introduced some tests that only fail on `aarch64`
+Approved.
 
-Maybe it's just flakey?
+Reviewed-by: donovanglover <donovanglover@users.noreply.github.com>

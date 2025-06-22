@@ -1,15 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "qvalentin" <qvalentin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.nanoneigenpy: init at 0.3.0
-Date: Sat, 21 Jun 2025 12:37:56 +0000
-Message-ID: <395016.merged.1750509476@nixpkgs.nixlore.dev>
-In-Reply-To: <395016@nixpkgs.nixlore.dev>
-References: <395016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] spliit: init at 1.19.1
+Date: Sun, 22 Jun 2025 15:46:38 +0000
+Message-ID: <394621.c2994285239@nixpkgs.nixlore.dev>
+In-Reply-To: <394621@nixpkgs.nixlore.dev>
+References: <394621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395016
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394621#issuecomment-2994285239
+X-GitHub-Login: qvalentin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 25ff5f37d9f0a8bdf566bef496c047efe46c5140.
+Has anyone an idea why the npm run build suddenly started failing with a newer version of nixpkgs?
+
+It seems like adding typescript,ignoreBuildErrors to nextConfig in next.config.mjs seem to give a different error message, but still fails.
+
+I also can not bisect since this rebuilds nodejs first.

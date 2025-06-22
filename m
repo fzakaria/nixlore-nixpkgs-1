@@ -1,27 +1,31 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] modules.nixosTest.setPackage: init
-Date: Sun, 22 Jun 2025 20:45:02 +0000
-Message-ID: <299542.rc2160485221@nixpkgs.nixlore.dev>
-In-Reply-To: <299542.patch.ef1589dc8350@nixpkgs.nixlore.dev>
-References: <299542@nixpkgs.nixlore.dev> <299542.patch.ef1589dc8350@nixpkgs.nixlore.dev>
+Date: Sun, 22 Jun 2025 20:56:24 +0000
+Message-ID: <299542.rc2160488448@nixpkgs.nixlore.dev>
+In-Reply-To: <299542@nixpkgs.nixlore.dev>
+References: <299542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299542#discussion_r2160485221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299542#discussion_r2160488448
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gh/ghostunnel/package.nix b/pkgs/by-name/gh/ghostunnel/package.nix
-> @@ -35,18 +35,16 @@ buildGoModule (finalAttrs: {
+> diff --git a/pkgs/servers/nosql/cassandra/generic.nix b/pkgs/servers/nosql/cassandra/generic.nix
+> @@ -116,21 +116,7 @@ stdenv.mkDerivation (finalAttrs: {
 > [...]
-> +      services.ghostunnel.package = finalAttrs.finalPackage;
->      };
-> +  in
-> +  {
-> +    nixos = nixosTests.ghostunnel.extendNixOS { inherit module; };
-> +    /** does not support overriding yet! */
-> +    podman = nixosTests.podman-tls-ghostunnel;
-> +  };
+> -              lib.warn
+> -                "To run the NixOS tests on a non-Linux host, use the `nixosTests` attribute in your native package set instead. Ignoring package overrides if any."
+> -                pkgs."cassandra_${generation}"
+> -          );
+> -        }
+> -      ];
+> -    };
+> +    tests = nixosTests."cassandra_${generation}".setPackage finalAttrs.finalPackage;
 
-Some back & forth between commits with formatting of `ghostunnel` here. Looking at the commit messages, I assume you don't want to squash this, so this should be cleaned up.
+`setPackage` is odd to me. I would expect it to be called `overridePackage`, that's what it does, right? Aka, without `setPackage` I still get *a* test with the default package?
+
+Although the whole thing... looks a lot like there is a test function which needs a `package` argument, which has a default value. On the nixpkgs-side, that's just `.override { package = finalAttrs.finalPackage; }`. I see similarity to what `.callPackage` does, here. But `callPackage` does it for many packages, more generalized.
+
+Can this be generalized, too?

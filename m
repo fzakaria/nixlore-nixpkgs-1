@@ -1,13 +1,13 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/sshd: add generateHostKeys setting
-Date: Sun, 22 Jun 2025 09:46:31 +0000
-Message-ID: <418136.rc2160282385@nixpkgs.nixlore.dev>
-In-Reply-To: <418136.patch.375fc85aea9a@nixpkgs.nixlore.dev>
-References: <418136@nixpkgs.nixlore.dev> <418136.patch.375fc85aea9a@nixpkgs.nixlore.dev>
+Date: Sun, 22 Jun 2025 09:48:27 +0000
+Message-ID: <418136.rc2160282785@nixpkgs.nixlore.dev>
+In-Reply-To: <418136.rc2160282385@nixpkgs.nixlore.dev>
+References: <418136@nixpkgs.nixlore.dev> <418136.rc2160282385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418136#discussion_r2160282385
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418136#discussion_r2160282785
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,5 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    (lib.mkIf cfg.generateHostKeys {
 > +
 
-```suggestion
-```
+Good shout. I'll squash that into my commit rather than creating a separate commit.

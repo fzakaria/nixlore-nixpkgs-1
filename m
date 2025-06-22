@@ -1,19 +1,26 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "ArchercatNEO" <ArchercatNEO@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] efile: init at 0.3.1
-Date: Sun, 22 Jun 2025 08:47:10 +0000
-Message-ID: <418921.c2994051952@nixpkgs.nixlore.dev>
-In-Reply-To: <418921@nixpkgs.nixlore.dev>
-References: <418921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python313Packages.pyliblo: switch to pyliblo3 fork
+Date: Sun, 22 Jun 2025 08:50:29 +0000
+Message-ID: <418925.rc2160268676@nixpkgs.nixlore.dev>
+In-Reply-To: <418925.rc2160264287@nixpkgs.nixlore.dev>
+References: <418925@nixpkgs.nixlore.dev> <418925.rc2160264287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418921#issuecomment-2994051952
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418925#discussion_r2160268676
+X-GitHub-Login: ArchercatNEO
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's another package that people wrote themselves that almost has no signs of more than 5 people using it. I'm sorry.
+> diff --git a/pkgs/applications/audio/carla/default.nix b/pkgs/applications/audio/carla/default.nix
+> @@ -36,6 +37,15 @@ stdenv.mkDerivation (finalAttrs: {
+>      hash = "sha256-FM/6TtNhDml1V9C5VisjLcZ3CzXsuwCZrsoz4yP3kI8=";
+>    };
+>  
+> +  patches = [
+> +    # Enable using the forked pyliblo3 over the unmaintained pyliblo
+> +    (fetchpatch2 {
+> +      name = "prefer-pyliblo3-over-pyliblo.patch";
+> +      url = "https://github.com/falkTX/Carla/pull/1933.patch";
 
-> How realistic is it that it will be used by other people? It's good that nixpkgs caters to various niches, but if it's a niche of 5 people it's probably too small. A good estimate is checking upstream issues and pull requests, or other software repositories. Library packages should have at least one dependent.
-
-https://github.com/NixOS/nixpkgs/tree/master/pkgs#quick-start-to-adding-a-package
+I looked for usage of fetchpatch2 and got that for unmerged PRs this url style seems to work `https://github.com/falkTX/Carla/commit/a81a2a545d2529233a6e0faa776fbd2d851442fb.patch` (I got this from libretro same_cdi)

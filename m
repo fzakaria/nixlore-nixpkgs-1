@@ -1,19 +1,17 @@
-From: "Rishik-Y" <Rishik-Y@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wluma: 4.9.0 -> 4.10.0
-Date: Sun, 22 Jun 2025 14:32:37 +0000
-Message-ID: <418915.r2948213533@nixpkgs.nixlore.dev>
-In-Reply-To: <418915@nixpkgs.nixlore.dev>
-References: <418915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trufflehog: 3.89.1 -> 3.89.2
+Date: Sun, 22 Jun 2025 14:33:43 +0000
+Message-ID: <418607.r2948213850@nixpkgs.nixlore.dev>
+In-Reply-To: <418607@nixpkgs.nixlore.dev>
+References: <418607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418915#pullrequestreview-2948213533
-X-GitHub-Login: Rishik-Y
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418607#pullrequestreview-2948213850
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM! :+1:
-
-Reviewed-by: Rishik-Y <Rishik-Y@users.noreply.github.com>
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

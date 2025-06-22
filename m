@@ -1,15 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Rishik-Y" <Rishik-Y@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nb: 7.20.0 -> 7.20.1
-Date: Sun, 22 Jun 2025 14:32:30 +0000
-Message-ID: <418637.merged.1750602750@nixpkgs.nixlore.dev>
-In-Reply-To: <418637@nixpkgs.nixlore.dev>
-References: <418637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wluma: 4.9.0 -> 4.10.0
+Date: Sun, 22 Jun 2025 14:32:37 +0000
+Message-ID: <418915.r2948213533@nixpkgs.nixlore.dev>
+In-Reply-To: <418915@nixpkgs.nixlore.dev>
+References: <418915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418637
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418915#pullrequestreview-2948213533
+X-GitHub-Login: Rishik-Y
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3f500a06b1f81260bdb6f72a1dd18f475231550b.
+Approved.
+
+LGTM! :+1:
+
+Reviewed-by: Rishik-Y <Rishik-Y@users.noreply.github.com>

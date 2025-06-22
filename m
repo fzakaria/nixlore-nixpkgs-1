@@ -1,65 +1,20 @@
-From: "Sizhe Zhao" <prc.zhao@outlook.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] barman: 3.13.3 -> 3.14.1
-Date: Sun, 22 Jun 2025 06:30:35 +0000
-Message-ID: <418923.patch.d00bf419a282@nixpkgs.nixlore.dev>
-In-Reply-To: <418923@nixpkgs.nixlore.dev>
-References: <418923@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] libvncserver: enable tests for shared builds
+Date: Sun, 22 Jun 2025 06:31:50 +0000
+Message-ID: <418924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418923/commits/d00bf419a2822f8d9c23af5d76086d48978c74a4
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418924
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ba/barman/package.nix | 16 +++++++++-------
- 1 file changed, 9 insertions(+), 7 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #418818.
 
-diff --git a/pkgs/by-name/ba/barman/package.nix b/pkgs/by-name/ba/barman/package.nix
-index 5303f302fa88..22a7882acb61 100644
---- a/pkgs/by-name/ba/barman/package.nix
-+++ b/pkgs/by-name/ba/barman/package.nix
-@@ -4,20 +4,21 @@
-   fetchFromGitHub,
-   fetchpatch2,
-   python3Packages,
-+  rsync,
-   versionCheckHook,
-   nix-update-script,
- }:
- 
- python3Packages.buildPythonApplication rec {
-   pname = "barman";
--  version = "3.13.3";
-+  version = "3.14.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "EnterpriseDB";
-     repo = "barman";
-     tag = "release/${version}";
--    hash = "sha256-ffedLH7b/Z1y+yL5EkFJIGdksQZEKc3uu3KOyNc2plw=";
-+    hash = "sha256-Z3+PgUJcyG/M05hMmIhRr3HttzHUDx7BGIs44LA/qE4=";
-   };
- 
-   patches = [
-@@ -49,12 +50,13 @@ python3Packages.buildPythonApplication rec {
-     python-snappy
-   ];
- 
--  nativeCheckInputs = with python3Packages; [
--    mock
--    pytestCheckHook
-+  nativeCheckInputs = [
-+    python3Packages.lz4
-+    python3Packages.mock
-+    python3Packages.pytestCheckHook
-+    python3Packages.zstandard
-+    rsync
-     versionCheckHook
--    zstandard
--    lz4
-   ];
- 
-   disabledTests =
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/418924
+base-commit: f92498f38b602e52ee313aad4fdae9ecd216e125

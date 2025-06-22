@@ -1,24 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "linuxissuper" <linuxissuper@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/{libeufin,roundcube,immich}: fix postgresql.package regression
-Date: Sun, 22 Jun 2025 10:46:56 +0000
-Message-ID: <418514.rc2160297000@nixpkgs.nixlore.dev>
-In-Reply-To: <418514.rc2160278925@nixpkgs.nixlore.dev>
-References: <418514@nixpkgs.nixlore.dev> <418514.rc2160278925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chicago95-gtk-theme: init at 3.0.1
+Date: Sun, 22 Jun 2025 10:59:45 +0000
+Message-ID: <418440.rc2160300335@nixpkgs.nixlore.dev>
+In-Reply-To: <418440.rc2160203305@nixpkgs.nixlore.dev>
+References: <418440@nixpkgs.nixlore.dev> <418440.rc2160203305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418514#discussion_r2160297000
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418440#discussion_r2160300335
+X-GitHub-Login: linuxissuper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/immich.nix b/nixos/modules/services/web-apps/immich.nix
-> @@ -46,6 +46,9 @@ let
->      mkOption
->      mkEnableOption
->      ;
+> diff --git a/pkgs/by-name/ch/chicago95-gtk-theme/package.nix b/pkgs/by-name/ch/chicago95-gtk-theme/package.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +    runHook preInstall
+> +    mkdir -p $out/share/themes
+> +    cp -a Theme/Chicago95 $out/share/themes
+> +    runHook postInstall
+> +  '';
 > +
-> +  postgresqlPackage =
-> +    if cfg.database.enable then config.services.postgresql.package else pkgs.postgresql;
+> +  meta = {
+> +    description = "A rendition of everyone's favorite 1995 Microsoft operating system for Linux";
 
-#418962 to fix immich
+I don't really care but that is the about text from the repository, why change?

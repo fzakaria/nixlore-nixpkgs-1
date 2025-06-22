@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Guanran928" <Guanran928@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.devpi-ldap: init at 2.1.1-unstable 2023-11-28
-Date: Fri, 06 Jun 2025 22:42:48 +0000
-Message-ID: <379434.merged.1749249768@nixpkgs.nixlore.dev>
-In-Reply-To: <379434@nixpkgs.nixlore.dev>
-References: <379434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/sing-box: harden systemd service
+Date: Sun, 22 Jun 2025 12:31:43 +0000
+Message-ID: <379316.c2994185281@nixpkgs.nixlore.dev>
+In-Reply-To: <379316@nixpkgs.nixlore.dev>
+References: <379316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379434
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379316#issuecomment-2994185281
+X-GitHub-Login: Guanran928
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d308aa977281307f7bd45d2ae6939d082bdc7367.
+@ofborg build nixosTests.sing-box

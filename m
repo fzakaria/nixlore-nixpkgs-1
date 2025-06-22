@@ -1,27 +1,31 @@
-From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
+From: "mhemeryck" <mhemeryck@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ioq3-shareware: init
-Date: Sun, 22 Jun 2025 11:19:00 +0000
-Message-ID: <417792.rc2160305146@nixpkgs.nixlore.dev>
-In-Reply-To: <417792.rc2160243977@nixpkgs.nixlore.dev>
-References: <417792@nixpkgs.nixlore.dev> <417792.rc2160243977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] structurizr-cli: init at 2025.05.28
+Date: Sun, 22 Jun 2025 12:22:47 +0000
+Message-ID: <417630.rc2160322440@nixpkgs.nixlore.dev>
+In-Reply-To: <417630.rc2158408407@nixpkgs.nixlore.dev>
+References: <417630@nixpkgs.nixlore.dev> <417630.rc2158408407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417792#discussion_r2160305146
-X-GitHub-Login: MatthewCroughan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417630#discussion_r2160322440
+X-GitHub-Login: mhemeryck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/io/ioq3-shareware/package.nix b/pkgs/by-name/io/ioq3-shareware/package.nix
-> @@ -0,0 +1,39 @@
+> diff --git a/pkgs/by-name/st/structurizr-cli/package.nix b/pkgs/by-name/st/structurizr-cli/package.nix
+> @@ -0,0 +1,91 @@
 > [...]
-> +  assets = runCommand "ioq3-assets" { } ''
-> +    mkdir -p $out/share/ioquake3
-> +    tail +356 ${apoint} | tar -zx baseq3
-> +    tail +165 ${demo} | tar -zx -C baseq3 --strip-components=1 demoq3/pak0.pk3
-> +    mv baseq3 $out/share/ioquake3/baseq3
-> +  '';
-> +in
-> +ioquake3.overrideAttrs (old: {
+> +  gradleBuildTask = "installDist";
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +
+> +    mkdir -p $out/{bin,lib}
+> +
+> +    cp -r build/install/structurizr-cli $out/lib/structurizr-cli
 
-@alyssais Yeah I can see the argument for that in-tree, makes sense. I'll maybe look at this at some point then. ioq3 doesn't change very much though. Do you think it would be possible to merge this now, and I can make a PR to refactor it later, or do you want to block its merge until I refactor?
+Changed it back to copying the full folder.
+
+Generally, I can the value of explicitly listing the files though. At some point I did try to get a list of all the `.jar` files and only `install` those, but that also didn't work (I couldn't get it to work at least).
+
+Is this solution better then again?

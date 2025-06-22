@@ -1,20 +1,16 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] mdns-scanner: 0.12.1 -> 0.13.0
-Date: Sun, 22 Jun 2025 20:09:51 +0000
-Message-ID: <419082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mdns-scanner: 0.12.1 -> 0.13.0
+Date: Sun, 22 Jun 2025 20:09:52 +0000
+Message-ID: <419079.c2994423862@nixpkgs.nixlore.dev>
+In-Reply-To: <419079@nixpkgs.nixlore.dev>
+References: <419079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419082
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419079#issuecomment-2994423862
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #419079.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/419082
-base-commit: c7ab75210cb8cb16ddd8f290755d9558edde7ee1
+Successfully created backport PR for `release-25.05`:
+- #419082

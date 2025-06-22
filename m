@@ -1,43 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mpd-discord-rpc: 1.8.0 -> 1.8.1
+Subject: [PATCH 0/1] [Backport release-25.05] ci/eval: fix comparing to null in getLabels
 Date: Sun, 22 Jun 2025 19:41:58 +0000
-Message-ID: <419077.patch.39539129842f@nixpkgs.nixlore.dev>
-In-Reply-To: <419077@nixpkgs.nixlore.dev>
-References: <419077@nixpkgs.nixlore.dev>
+Message-ID: <419078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419077/commits/39539129842fda2118cd00c9c797a28198330569
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419078
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mp/mpd-discord-rpc/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #419074.
 
-diff --git a/pkgs/by-name/mp/mpd-discord-rpc/package.nix b/pkgs/by-name/mp/mpd-discord-rpc/package.nix
-index 51578dd19063..007789134e8b 100644
---- a/pkgs/by-name/mp/mpd-discord-rpc/package.nix
-+++ b/pkgs/by-name/mp/mpd-discord-rpc/package.nix
-@@ -8,17 +8,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "mpd-discord-rpc";
--  version = "1.8.0";
-+  version = "1.8.1";
- 
-   src = fetchFromGitHub {
-     owner = "JakeStanger";
-     repo = "mpd-discord-rpc";
-     rev = "v${version}";
--    hash = "sha256-RuXH0RaR0VVN7tja0pcc8QH826/JzH4tyVVCbrK7ldI=";
-+    hash = "sha256-6PSwfvmGdcxQvmnbloTBWEiz5vbN/RxK4Afq1PgUX94=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-ewmg5t0JljnvxjrGDJzokRwndv7UNw9NMQ7Cx6oDWjg=";
-+  cargoHash = "sha256-ecGhzcaqvTDAvbeWkr/3uXu5GD3NqlgHAiywzHfmsaA=";
- 
-   nativeBuildInputs = [
-     pkg-config
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/419078
+base-commit: a8242ea4fedaf9c498f267c96b58f76a94cd57fe

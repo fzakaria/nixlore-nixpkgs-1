@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pixelflasher: 8.0.1.0 -> 8.0.3.1
-Date: Sun, 22 Jun 2025 20:38:29 +0000
-Message-ID: <419089@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pixelflasher: 8.0.1.0 -> 8.0.3.1
+Date: Sun, 22 Jun 2025 20:38:30 +0000
+Message-ID: <419089.patch.91f1233f54d5@nixpkgs.nixlore.dev>
+In-Reply-To: <419089@nixpkgs.nixlore.dev>
+References: <419089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419089
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419089/commits/91f1233f54d5ea480bfa7d8e32c92729ec2e4448
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,41 +17,37 @@ Diff: https://github.com/badabing2005/PixelFlasher/compare/refs/tags/v8.0.1.0...
 Changelog: https://github.com/badabing2005/PixelFlasher/releases/tag/v8.0.2.0
            https://github.com/badabing2005/PixelFlasher/releases/tag/v8.0.2.1
            https://github.com/badabing2005/PixelFlasher/releases/tag/v8.0.3.1
-
-related: https://github.com/NixOS/nixpkgs/issues/418899
-cc @Forge36
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/pi/pixelflasher/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/419089
-base-commit: b5acd6e5453e54ebd1885fbf0244ce640d97f528
+diff --git a/pkgs/by-name/pi/pixelflasher/package.nix b/pkgs/by-name/pi/pixelflasher/package.nix
+index 71d9e9c4dc6b..c99ce371623b 100644
+--- a/pkgs/by-name/pi/pixelflasher/package.nix
++++ b/pkgs/by-name/pi/pixelflasher/package.nix
+@@ -10,14 +10,14 @@
+ }:
+ python3Packages.buildPythonApplication rec {
+   pname = "pixelflasher";
+-  version = "8.0.1.0";
++  version = "8.0.3.1";
+   format = "other";
+ 
+   src = fetchFromGitHub {
+     owner = "badabing2005";
+     repo = "PixelFlasher";
+     tag = "v${version}";
+-    hash = "sha256-3cIrQ5MbYfWpxFZBJTg0h/Q8PHsWP4KYZvGUnhMEjK4=";
++    hash = "sha256-5Cvwbt5+t0N09gEXvNb79sNIb6oFO+956Dfd5S0R2RU=";
+   };
+ 
+   desktopItems = [
+@@ -44,7 +44,7 @@ python3Packages.buildPythonApplication rec {
+     markdown
+     platformdirs
+     polib
+-    protobuf4
++    protobuf
+     psutil
+     pyperclip
+     requests

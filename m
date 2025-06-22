@@ -1,42 +1,20 @@
-From: "Defelo" <mail@defelo.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ytdl-sub: 2025.06.12 -> 2025.06.19.post1
-Date: Sun, 22 Jun 2025 13:15:23 +0000
-Message-ID: <418988.patch.d7e6b4f2a017@nixpkgs.nixlore.dev>
-In-Reply-To: <418988@nixpkgs.nixlore.dev>
-References: <418988@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] ytdl-sub: enable tests
+Date: Sun, 22 Jun 2025 13:17:17 +0000
+Message-ID: <418989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418988/commits/d7e6b4f2a01726128b5b905755271d6f59295941
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418989
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/jmbannon/ytdl-sub/releases/tag/2025.06.19.post1
-Diff: https://github.com/jmbannon/ytdl-sub/compare/2025.06.12...2025.06.19.post1
-(cherry picked from commit a6442d2dd12526fa30cfdbd36a0aa0fff588ade4)
----
- pkgs/by-name/yt/ytdl-sub/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #418873.
 
-diff --git a/pkgs/by-name/yt/ytdl-sub/package.nix b/pkgs/by-name/yt/ytdl-sub/package.nix
-index 960a5a8cea7f..5450cbab134a 100644
---- a/pkgs/by-name/yt/ytdl-sub/package.nix
-+++ b/pkgs/by-name/yt/ytdl-sub/package.nix
-@@ -8,14 +8,14 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "ytdl-sub";
--  version = "2025.06.12";
-+  version = "2025.06.19.post1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "jmbannon";
-     repo = "ytdl-sub";
-     tag = version;
--    hash = "sha256-42fvyUCaVaaGLW7CdoJidJQAUgjG2wmCeHxWA+XUQCk=";
-+    hash = "sha256-aZ7LzpOZgI9KUt0aWMdzVH299O83d3zPxldRKZvwO8I=";
-   };
- 
-   postPatch = ''
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/418989
+base-commit: 225cf45952a9ea1243167b114f47d592206fc23c

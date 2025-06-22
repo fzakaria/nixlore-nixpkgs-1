@@ -1,13 +1,13 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "HHR2020" <HHR2020@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [release-25.05] gopls: 0.18.1 -> 0.19.1
-Date: Sun, 22 Jun 2025 03:56:52 +0000
-Message-ID: <418836.c2993918271@nixpkgs.nixlore.dev>
-In-Reply-To: <418836@nixpkgs.nixlore.dev>
-References: <418836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kinfocenter: hardcode path for sensors
+Date: Sun, 22 Jun 2025 03:59:17 +0000
+Message-ID: <418903.c2993918908@nixpkgs.nixlore.dev>
+In-Reply-To: <418903@nixpkgs.nixlore.dev>
+References: <418903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418836#issuecomment-2993918271
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418903#issuecomment-2993918908
+X-GitHub-Login: HHR2020
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,42 +16,26 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 418836 `
+Command: `nixpkgs-review pr 418903`
 
-Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/15802627066
+Logs: https://github.com/HHR2020/nixpkgs-review-gha/actions/runs/15802670393
 
 ---
 ### `x86_64-linux` (sandbox = true)
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 4 packages built:
 
-- gopls
-- vimPlugins.YouCompleteMe
-- ycmd
+- kdePackages.kinfocenter
+- kdePackages.kinfocenter.debug
+- kdePackages.kinfocenter.dev
+- kdePackages.kinfocenter.devtools
 
 ---
 ### `aarch64-linux` (sandbox = true)
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 4 packages built:
 
-- gopls
-- vimPlugins.YouCompleteMe
-- ycmd
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 3 packages built:
-
-- gopls
-- vimPlugins.YouCompleteMe
-- ycmd
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 3 packages built:
-
-- gopls
-- vimPlugins.YouCompleteMe
-- ycmd
+- kdePackages.kinfocenter
+- kdePackages.kinfocenter.debug
+- kdePackages.kinfocenter.dev
+- kdePackages.kinfocenter.devtools

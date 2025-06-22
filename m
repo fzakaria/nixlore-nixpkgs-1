@@ -1,18 +1,39 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: signal-desktop
-Date: Sun, 22 Jun 2025 17:19:42 +0000
-Message-ID: <418971.c2994332558@nixpkgs.nixlore.dev>
-In-Reply-To: <418971@nixpkgs.nixlore.dev>
-References: <418971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] readest: 0.9.59 -> 0.9.60
+Date: Sun, 22 Jun 2025 17:28:01 +0000
+Message-ID: <418980.r2948256852@nixpkgs.nixlore.dev>
+In-Reply-To: <418980@nixpkgs.nixlore.dev>
+References: <418980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/418971#issuecomment-2994332558
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418980#pullrequestreview-2948256852
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@marcin-serwin I would be hesitant to backport #403859 as is right now.
+Approved.
 
-How about we could introduce that version as ~~`gn_2168`~~ (edit: `gn_2233`) as a stop-gap solution (see https://github.com/NixOS/nixpkgs/pull/403859#issuecomment-2949428544)?
-That would also allow this to not go through `staging` for this.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 418980`
+
+Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/15808912838
+
+---
+### `x86_64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- readest
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- readest
+
+Reviewed-by: eljamm <eljamm@users.noreply.github.com>

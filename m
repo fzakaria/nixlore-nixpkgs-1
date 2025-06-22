@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.uart-devices: 0.1.0 -> 0.1.1
-Date: Fri, 20 Jun 2025 23:53:28 +0000
-Message-ID: <408764.r2947430117@nixpkgs.nixlore.dev>
-In-Reply-To: <408764@nixpkgs.nixlore.dev>
-References: <408764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] v4l-utils: 1.24.1 -> 1.30.0
+Date: Sun, 22 Jun 2025 17:13:11 +0000
+Message-ID: <408927.c2994329352@nixpkgs.nixlore.dev>
+In-Reply-To: <408927@nixpkgs.nixlore.dev>
+References: <408927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408764#pullrequestreview-2947430117
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408927#issuecomment-2994329352
+X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use `${src.tag}` in changelog to fix the 404.
+https://github.com/NixOS/nixpkgs/pull/419046

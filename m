@@ -1,15 +1,16 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] libx{dmcp,au,cb,11,ext}: refactor and move to pkgs/by-name from xorg namespace
-Date: Sat, 21 Jun 2025 19:08:00 +0000
-Message-ID: <402103.c2993727656@nixpkgs.nixlore.dev>
-In-Reply-To: <402103@nixpkgs.nixlore.dev>
-References: <402103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] octoprint: update plugins OctoPod, PrintTimeGenius
+Date: Sun, 22 Jun 2025 15:39:15 +0000
+Message-ID: <402125.c2994281825@nixpkgs.nixlore.dev>
+In-Reply-To: <402125@nixpkgs.nixlore.dev>
+References: <402125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402103#issuecomment-2993727656
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402125#issuecomment-2994281825
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i need to re-add libpthread-stubs, but i don't have the time rn so to prevent merge i marked it as draft
+Successfully created backport PR for `release-24.11`:
+- #419023

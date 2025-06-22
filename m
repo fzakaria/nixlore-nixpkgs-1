@@ -1,13 +1,13 @@
-From: "x-zvf" <x-zvf@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] zerotier: add zerotier-systemd-manager AND corresponding service option
-Date: Sun, 22 Jun 2025 16:26:04 +0000
-Message-ID: <417102.rc2160396725@nixpkgs.nixlore.dev>
+Date: Sun, 22 Jun 2025 16:27:42 +0000
+Message-ID: <417102.rc2160397241@nixpkgs.nixlore.dev>
 In-Reply-To: <417102.rc2160273712@nixpkgs.nixlore.dev>
 References: <417102@nixpkgs.nixlore.dev> <417102.rc2160273712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417102#discussion_r2160396725
-X-GitHub-Login: x-zvf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417102#discussion_r2160397241
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  meta = with lib; {
 
-Is required for `lib.maintainers` and `lib.licenses` `lib.platforms`
+You should just use these names as per the tracking issue.

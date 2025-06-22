@@ -1,13 +1,13 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/immich: assert postgresql is below v17
-Date: Sun, 22 Jun 2025 15:19:17 +0000
-Message-ID: <418962.rc2160378847@nixpkgs.nixlore.dev>
+Date: Sun, 22 Jun 2025 15:19:23 +0000
+Message-ID: <418962.rc2160378873@nixpkgs.nixlore.dev>
 In-Reply-To: <418962.rc2160363428@nixpkgs.nixlore.dev>
 References: <418962@nixpkgs.nixlore.dev> <418962.rc2160363428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418962#discussion_r2160378847
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418962#discussion_r2160378873
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +        lib.warnIf (lib.versionOlder "1.135.3" pkgs.immich.version)
 > +          "nixos/immich: the services.postgresql.packge override may not be needed anymore."
 
-Maybe we can handle this in the test? We always make sure the NixOS test passes before merging, so that should catch this.
+Let's not add this. I'll remember to check.

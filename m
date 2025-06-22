@@ -1,13 +1,13 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "shymega" <shymega@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] buildstream: Add `buildbox` to `dependencies`
-Date: Sun, 22 Jun 2025 22:18:03 +0000
-Message-ID: <413743.rc2160508526@nixpkgs.nixlore.dev>
-In-Reply-To: <413743.patch.b850eb81e214@nixpkgs.nixlore.dev>
-References: <413743@nixpkgs.nixlore.dev> <413743.patch.b850eb81e214@nixpkgs.nixlore.dev>
+Date: Sun, 22 Jun 2025 22:22:31 +0000
+Message-ID: <413743.rc2160509554@nixpkgs.nixlore.dev>
+In-Reply-To: <413743.rc2160508526@nixpkgs.nixlore.dev>
+References: <413743@nixpkgs.nixlore.dev> <413743.rc2160508526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413743#discussion_r2160508526
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413743#discussion_r2160509554
+X-GitHub-Login: shymega
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,17 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      pkgs.buildbox
 > +      pluginbase
 
-```suggestion
-  dependencies =
-    [ buildbox ]
-    ++ (with python3Packages; [
-      click
-      dulwich
-      grpcio
-      jinja2
-      markupsafe
-      packaging
-      pluginbase
-```
-
-`pkgs.buildbox` is now redundant
+Oh, oops. Thought I removed that! I'll edit.

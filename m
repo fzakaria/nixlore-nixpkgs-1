@@ -1,15 +1,27 @@
-From: "Dlurak" <Dlurak@users.noreply.github.com>
+From: "nullcubee" <nullcubee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] habitctl: init at 0.3.2
-Date: Sat, 21 Jun 2025 18:19:50 +0000
-Message-ID: <396848.c2993708382@nixpkgs.nixlore.dev>
-In-Reply-To: <396848@nixpkgs.nixlore.dev>
-References: <396848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pixieditor: init at 2.0.0.98-dev
+Date: Sun, 22 Jun 2025 08:26:14 +0000
+Message-ID: <396644.rc2160263030@nixpkgs.nixlore.dev>
+In-Reply-To: <396644.rc2076242679@nixpkgs.nixlore.dev>
+References: <396644@nixpkgs.nixlore.dev> <396644.rc2076242679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396848#issuecomment-2993708382
-X-GitHub-Login: Dlurak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396644#discussion_r2160263030
+X-GitHub-Login: nullcubee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't use this anymore
+> diff --git a/pkgs/by-name/pi/pixieditor/package.nix b/pkgs/by-name/pi/pixieditor/package.nix
+> @@ -0,0 +1,107 @@
+> [...]
+> +  meta = {
+> +    description = "Universal editor for all your 2D needs";
+> +    longDescription = ''
+> +      PixiEditor is a universal 2D platform that aims to provide you with tools and features for all your 2D needs.
+> +      Create beautiful sprites for your games, animations, edit images, create logos. All packed in an eye-friendly dark theme
+> +    '';
+> +    homepage = "https://pixieditor.net/";
+> +    # "https://github.com/PixiEditor/PixiEditor-development-channel/releases/tag/${finalAttrs.version}";
+
+Would still like an answer for this

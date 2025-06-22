@@ -1,100 +1,48 @@
-From: "ArchercatNEO" <tururu.pompella@gmail.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] python3Packages.pyliblo: drop
-Date: Sun, 22 Jun 2025 06:40:05 +0000
-Message-ID: <418925.patch.4276e92b4f45@nixpkgs.nixlore.dev>
-In-Reply-To: <418925@nixpkgs.nixlore.dev>
-References: <418925@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mdbook-plantuml: 0.8.0 -> 0.8.0-unstable-2022-12-28; fix build
+Date: Sun, 22 Jun 2025 06:48:34 +0000
+Message-ID: <418926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418925/commits/4276e92b4f450ebfc99eeb45e171e3f3e4fe0592
-X-GitHub-Login: ArchercatNEO
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418926
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #389149
-Supersedes #418499
+Resolve #418867
 
-pyliblo has been unmaintained for 10 years and its required cpython version is incompatible with python 3.13.
-Rather than keeping and patching a package with build issues we are
-moving to a fork which builds under modern tooling.
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
 ---
- .../python-modules/pyliblo/default.nix        | 42 -------------------
- pkgs/top-level/python-aliases.nix             |  1 +
- pkgs/top-level/python-packages.nix            |  2 -
- 3 files changed, 1 insertion(+), 44 deletions(-)
- delete mode 100644 pkgs/development/python-modules/pyliblo/default.nix
 
-diff --git a/pkgs/development/python-modules/pyliblo/default.nix b/pkgs/development/python-modules/pyliblo/default.nix
-deleted file mode 100644
-index d5756f745b27..000000000000
---- a/pkgs/development/python-modules/pyliblo/default.nix
-+++ /dev/null
-@@ -1,42 +0,0 @@
--{
--  lib,
--  buildPythonPackage,
--  fetchurl,
--  isPyPy,
--  liblo,
--  cython_0,
--}:
--
--buildPythonPackage rec {
--  pname = "pyliblo";
--  version = "0.10.0";
--  format = "setuptools";
--  disabled = isPyPy;
--
--  src = fetchurl {
--    url = "http://das.nasophon.de/download/${pname}-${version}.tar.gz";
--    sha256 = "13vry6xhxm7adnbyj28w1kpwrh0kf7nw83cz1yq74wl21faz2rzw";
--  };
--
--  patches = [
--    (fetchurl {
--      url = "https://git.alpinelinux.org/aports/plain/community/py3-pyliblo/py3.11.patch?id=a7e1eca5533657ddd7e37c43e67e8126e3447258";
--      hash = "sha256-4yCWNQaE/9FHGTVuvNEimBNuViWZ9aSJMcpTOP0fnM0=";
--    })
--    # Fix compile error due to  incompatible pointer type 'lo_blob_dataptr'
--    (fetchurl {
--      url = "https://github.com/dsacre/pyliblo/commit/ebbb255d6a73384ec2560047eab236660d4589db.patch?full_index=1";
--      hash = "sha256-ZBAmBxSUT2xgoDVqSjq8TxW2jz3xR/pdCf2O3wMKvls=";
--    })
--  ];
--
--  build-system = [ cython_0 ];
--
--  buildInputs = [ liblo ];
--
--  meta = with lib; {
--    homepage = "https://das.nasophon.de/pyliblo/";
--    description = "Python wrapper for the liblo OSC library";
--    license = licenses.lgpl21Only;
--  };
--}
-diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index 0083ce7d6dcc..a1ea5f3187f7 100644
---- a/pkgs/top-level/python-aliases.nix
-+++ b/pkgs/top-level/python-aliases.nix
-@@ -558,6 +558,7 @@ mapAliases ({
-   pyhiveapi = pyhive-integration; # Added 2025-02-22
-   pyhs100 = throw "pyhs100 has been removed in favor of python-kasa."; # added 2024-01-05
-   pylibgen = throw "pylibgen is unmaintained upstreamed, and removed from nixpkgs"; # added 2020-06-20
-+  pyliblo = throw "pyliblo is unmaintained upstream and was removed from nixpkgs. Please use pyliblo3 instead"; # added 2025-06-23
-   PyLD = pyld; # added 2022-06-22
-   pylti = throw "pylti has been removed because it is unmaintained since 2019"; # added 2024-05-21
-   pymaging = throw "pymaging has been removed because it has not been maintained for 10 years and has been archived."; # added 2023-11-04
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a2328e0112d9..1ecd2aece86a 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -12915,8 +12915,6 @@ self: super: with self; {
- 
-   pylibjpeg-openjpeg = callPackage ../development/python-modules/pylibjpeg-openjpeg { };
- 
--  pyliblo = callPackage ../development/python-modules/pyliblo { };
--
-   pyliblo3 = callPackage ../development/python-modules/pyliblo3 { };
- 
-   pylibmc = callPackage ../development/python-modules/pylibmc { };
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/418926
+base-commit: 52e7ff65538583205e4c3050376c6ecab867d90f

@@ -1,27 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "alinarielle" <alinarielle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] workflows/labels: manage first-time contribution labels
-Date: Sun, 22 Jun 2025 11:58:17 +0000
-Message-ID: <417916.rc2160315374@nixpkgs.nixlore.dev>
-In-Reply-To: <417916.rc2160165320@nixpkgs.nixlore.dev>
-References: <417916@nixpkgs.nixlore.dev> <417916.rc2160165320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] unbound: support DNS over QUIC (RFC 9250)
+Date: Sun, 22 Jun 2025 11:59:13 +0000
+Message-ID: <417917.c2994150445@nixpkgs.nixlore.dev>
+In-Reply-To: <417917@nixpkgs.nixlore.dev>
+References: <417917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417916#discussion_r2160315374
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417917#issuecomment-2994150445
+X-GitHub-Login: alinarielle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/labels.yml b/.github/workflows/labels.yml
-> @@ -221,35 +217,38 @@ jobs:
-> [...]
-> -                      ...context.repo,
-> -                      issue_number: pull_request.number,
-> -                      labels: added
-> -                    })
-> -                  }
-> +                  // No need for an API request, if all labels are the same.
-> +                  if (Object.keys(after).every(name => (before[name] ?? false) == after[name]))
-> +                    return;
+nvm this is apparently intended (although imo bad) practice by autoconf
 
-Yeah, I'll `log('has changes', ...)` here which also gets a "(skipped)".
+https://www.gnu.org/software/autoconf/manual/autoconf-2.67/html_node/Generic-Functions.html

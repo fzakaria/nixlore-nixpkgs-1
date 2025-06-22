@@ -1,13 +1,13 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ecapture: support non-core btf mode
-Date: Sun, 22 Jun 2025 02:32:13 +0000
-Message-ID: <418733.rc2160203723@nixpkgs.nixlore.dev>
+Date: Sun, 22 Jun 2025 02:35:45 +0000
+Message-ID: <418733.rc2160204112@nixpkgs.nixlore.dev>
 In-Reply-To: <418733.rc2160202912@nixpkgs.nixlore.dev>
 References: <418733@nixpkgs.nixlore.dev> <418733.rc2160202912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418733#discussion_r2160203723
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418733#discussion_r2160204112
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      KERN_BUILD_PATH=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build KERN_SRC_PATH=${kernel.dev}/lib/modules/${kernel.modDirVersion}/source make ebpf_noncore
 > +    ''
 
-Well it is combined by go-bindata before compiling. It is difficult to move it into another package.
+Why don't just inherit `pname` `version` `src` `vendorHash` and add `go-bindata` there?

@@ -1,33 +1,20 @@
-From: "eljamm" <fedi.jamoussi@protonmail.ch>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] linuxPackages.shufflecake: fix build with gcc 14
-Date: Sun, 22 Jun 2025 09:57:58 +0000
-Message-ID: <418952.patch.840901ecb07b@nixpkgs.nixlore.dev>
-In-Reply-To: <418952@nixpkgs.nixlore.dev>
-References: <418952@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.05] linuxPackages.shufflecake: 0.5.1 -> 0.5.2; fix build with gcc 14
+Date: Sun, 22 Jun 2025 09:58:09 +0000
+Message-ID: <418953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418952/commits/840901ecb07bfbe88f5e412230ce3389750d662a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418953
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3a9486b017ce85c5e2f12a3c60b62baac685d709)
----
- pkgs/os-specific/linux/shufflecake/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+Bot-based backport to `release-25.05`, triggered by a label in #410642.
 
-diff --git a/pkgs/os-specific/linux/shufflecake/default.nix b/pkgs/os-specific/linux/shufflecake/default.nix
-index 6a62f901f677..6871364183b5 100644
---- a/pkgs/os-specific/linux/shufflecake/default.nix
-+++ b/pkgs/os-specific/linux/shufflecake/default.nix
-@@ -27,6 +27,9 @@ stdenv.mkDerivation (finalAttrs: {
-     "KERNEL_DIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
-   ];
- 
-+  # GCC 14 makes this an error by default, remove when fixed upstream
-+  env.NIX_CFLAGS_COMPILE = "-Wno-error=incompatible-pointer-types";
-+
-   outputs = [
-     "out"
-     "bin"
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/418953
+base-commit: c18124aad98051bbcdd655c0837a2a95295dd3b7

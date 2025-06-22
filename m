@@ -1,16 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] kmidimon: init at 1.4.1
-Date: Fri, 20 Jun 2025 08:48:28 +0000
-Message-ID: <383204.c2990318124@nixpkgs.nixlore.dev>
+Date: Sun, 22 Jun 2025 14:10:18 +0000
+Message-ID: <383204.c2994236272@nixpkgs.nixlore.dev>
 In-Reply-To: <383204@nixpkgs.nixlore.dev>
 References: <383204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383204#issuecomment-2990318124
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383204#issuecomment-2994236272
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@qweered merge not permitted (#305350): 
-maintainers/maintainer-list.nix is not in pkgs/by-name/
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5597

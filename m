@@ -1,15 +1,17 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "999eagle" <999eagle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkvtoolnix: 92.0 -> 93.0
-Date: Sun, 22 Jun 2025 19:36:47 +0000
-Message-ID: <418272.merged.1750621007@nixpkgs.nixlore.dev>
-In-Reply-To: <418272@nixpkgs.nixlore.dev>
-References: <418272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] searxng: 0-unstable-2025-06-10 -> 0-unstable-2025-06-14
+Date: Sun, 22 Jun 2025 19:38:31 +0000
+Message-ID: <418286.r2948290760@nixpkgs.nixlore.dev>
+In-Reply-To: <418286@nixpkgs.nixlore.dev>
+References: <418286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418272
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418286#pullrequestreview-2948290760
+X-GitHub-Login: 999eagle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0bbec7115f46aeace481ebdb593a626221199e8f.
+Approved.
+
+Reviewed-by: 999eagle <999eagle@users.noreply.github.com>

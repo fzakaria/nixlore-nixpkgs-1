@@ -1,29 +1,15 @@
-From: "zspher" <zspher@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calibre: add native dialog
-Date: Sun, 22 Jun 2025 23:08:20 +0000
-Message-ID: <416597.rc2160520566@nixpkgs.nixlore.dev>
-In-Reply-To: <416597.rc2160115794@nixpkgs.nixlore.dev>
-References: <416597@nixpkgs.nixlore.dev> <416597.rc2160115794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixos/postfix: modernize, cleanup
+Date: Sun, 22 Jun 2025 23:16:51 +0000
+Message-ID: <416840.c2994515816@nixpkgs.nixlore.dev>
+In-Reply-To: <416840@nixpkgs.nixlore.dev>
+References: <416840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416597#discussion_r2160520566
-X-GitHub-Login: zspher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416840#issuecomment-2994515816
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ca/calibre/fix_native_dialog.patch b/pkgs/by-name/ca/calibre/fix_native_dialog.patch
-> @@ -0,0 +1,13 @@
-> [...]
-> +index 8b78c6f8cc..19118dd0ce 100644
-> +--- a/src/calibre/gui2/__init__.py
-> ++++ b/src/calibre/gui2/__init__.py
-> +@@ -969,7 +969,7 @@ def file_icon_provider():
-> +     from calibre.gui2.win_file_dialogs import is_ok as has_windows_file_dialog_helper
-> +     has_windows_file_dialog_helper = has_windows_file_dialog_helper()
-> + has_linux_file_dialog_helper = False
-> +-if not iswindows and not ismacos and 'CALIBRE_NO_NATIVE_FILEDIALOGS' not in os.environ and getattr(sys, 'frozen', False):
-
-thx, for the heads up. I've figured out that the problem is not with calibre but with how I set `QT_QPA_PLATFORMTHEME` (was set to qt5ct which handles the dialog that qt uses). 
-
-sorry for taking your time.
+I'm still fixing up consumers.

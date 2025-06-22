@@ -1,17 +1,27 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openlist: init at 4.0.1
-Date: Sun, 22 Jun 2025 16:21:59 +0000
-Message-ID: <418683.r2948241999@nixpkgs.nixlore.dev>
-In-Reply-To: <418683@nixpkgs.nixlore.dev>
-References: <418683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pigment: init at 0.5.0
+Date: Sun, 22 Jun 2025 16:22:14 +0000
+Message-ID: <418893.rc2160395631@nixpkgs.nixlore.dev>
+In-Reply-To: <418893.rc2160261367@nixpkgs.nixlore.dev>
+References: <418893@nixpkgs.nixlore.dev> <418893.rc2160261367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418683#pullrequestreview-2948241999
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418893#discussion_r2160395631
+X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/pi/pigment/package.nix b/pkgs/by-name/pi/pigment/package.nix
+> @@ -0,0 +1,69 @@
+> [...]
+> +  gobject-introspection,
+> +  gtk4,
+> +  libadwaita,
+> +  nix-update-script,
+> +}:
+> +let
+> +  version = "0.5.0";
+> +in
 
-Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>
+rec brings everything into scope, I personally prefer let in when finalAttrs is unavailable

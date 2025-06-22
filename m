@@ -1,48 +1,143 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] engelsystem: unvendor composer and yarn dependencies
-Date: Sun, 22 Jun 2025 21:58:51 +0000
-Message-ID: <419107@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] engelsystem: unvendor composer and yarn dependencies
+Date: Sun, 22 Jun 2025 21:58:52 +0000
+Message-ID: <419107.patch.8dfb4412a7c5@nixpkgs.nixlore.dev>
+In-Reply-To: <419107@nixpkgs.nixlore.dev>
+References: <419107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419107
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419107/commits/8dfb4412a7c5710546759c8b610762cd68c07c4c
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reduces the scope of vendored dependencies and simplifies patching against the upstream repository.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ .../modules/services/web-apps/engelsystem.nix |  4 +-
+ pkgs/by-name/en/engelsystem/package.nix       | 68 ++++++++++++-------
+ 2 files changed, 46 insertions(+), 26 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/419107
-base-commit: a386ecc118389196ebffd47c094f7edfca7ce544
+diff --git a/nixos/modules/services/web-apps/engelsystem.nix b/nixos/modules/services/web-apps/engelsystem.nix
+index 6528d17469b2..792bf1c29f82 100644
+--- a/nixos/modules/services/web-apps/engelsystem.nix
++++ b/nixos/modules/services/web-apps/engelsystem.nix
+@@ -134,7 +134,7 @@ in
+       enable = true;
+       virtualHosts."${cfg.domain}".locations = {
+         "/" = {
+-          root = "${cfg.package}/share/engelsystem/public";
++          root = "${cfg.package}/share/php/engelsystem/public";
+           extraConfig = ''
+             index index.php;
+             try_files $uri $uri/ /index.php?$args;
+@@ -142,7 +142,7 @@ in
+           '';
+         };
+         "~ \\.php$" = {
+-          root = "${cfg.package}/share/engelsystem/public";
++          root = "${cfg.package}/share/php/engelsystem/public";
+           extraConfig = ''
+             fastcgi_pass unix:${config.services.phpfpm.pools.engelsystem.socket};
+             fastcgi_index index.php;
+diff --git a/pkgs/by-name/en/engelsystem/package.nix b/pkgs/by-name/en/engelsystem/package.nix
+index 65e241e8133d..320638ed0d6e 100644
+--- a/pkgs/by-name/en/engelsystem/package.nix
++++ b/pkgs/by-name/en/engelsystem/package.nix
+@@ -1,48 +1,68 @@
+ {
+   lib,
+-  fetchzip,
++  fetchFromGitHub,
++  fetchYarnDeps,
++  nodejs,
++  yarn,
++  yarnBuildHook,
++  yarnConfigHook,
+   nixosTests,
+   php,
+-  stdenv,
+-  writeText,
+ }:
+ 
+-stdenv.mkDerivation rec {
++php.buildComposerProject2 (finalAttrs: {
+   pname = "engelsystem";
+   version = "3.6.0";
+ 
+-  src = fetchzip {
+-    url = "https://github.com/engelsystem/engelsystem/releases/download/v${version}/engelsystem-v${version}.zip";
+-    hash = "sha256-AZVW04bcSlESSRmtfvP2oz15xvZLlGEz/X9rX7PuRGg=";
++  src = fetchFromGitHub {
++    owner = "engelsystem";
++    repo = "engelsystem";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-Pi+nowImUvENx2c4gsku1KkFb3pLM84oT8WevI6ImQg=";
+   };
+ 
+-  buildInputs = [ php ];
++  inherit php;
+ 
+-  installPhase = ''
+-    runHook preInstall
++  vendorHash = "sha256-0Mv48mB/pTQtYd2do6wTdhD/c2zwbU1gTYsdU7rELPY=";
++  composoerNoDev = true;
++  composerStrictValidation = false;
+ 
+-    # prepare
+-    rm -r ./storage/
++  yarnOfflineCache = fetchYarnDeps {
++    pname = "${finalAttrs.pname}-yarn-deps";
++    yarnLock = "${finalAttrs.src}/yarn.lock";
++    hash = "sha256-nyCLM9OF2qwlW+VK38kiRMo6jMlupNFG+91N3Fb/WLY=";
++  };
+ 
+-    ln -sf /etc/engelsystem/config.php ./config/config.php
+-    ln -sf /var/lib/engelsystem/storage/ ./storage
++  strictDeps = true;
+ 
+-    mkdir -p $out/share/engelsystem
+-    mkdir -p $out/bin
+-    cp -r . $out/share/engelsystem
++  nativeBuildInputs = [
++    nodejs
++    yarn
++    yarnConfigHook
++  ];
++
++  preBuild = ''
++    yarn build
++  '';
+ 
+-    echo $(command -v php)
+-    # The patchShebangAuto function always used the php without extensions, so path the shebang manually
+-    sed -i -e "1 s|.*|#\!${lib.getExe php}|" "$out/share/engelsystem/bin/migrate"
+-    ln -s "$out/share/engelsystem/bin/migrate" "$out/bin/migrate"
++  preInstall = ''
++    rm -rf node_modules
++
++    # link config and storage into FHS locations
++    ln -sf /etc/engelsystem/config.php ./config/config.php
++    rm -rf storage
++    ln -snf /var/lib/engelsystem/storage/ ./storage
++  '';
+ 
+-    runHook postInstall
++  postInstall = ''
++    mkdir $out/bin
++    ln -s $out/share/php/engelsystem/bin/migrate $out/bin/migrate
+   '';
+ 
+   passthru.tests = nixosTests.engelsystem;
+ 
+   meta = {
+-    changelog = "https://github.com/engelsystem/engelsystem/releases/tag/v${version}";
++    changelog = "https://github.com/engelsystem/engelsystem/releases/tag/v${finalAttrs.version}";
+     description = "Coordinate your volunteers in teams, assign them to work shifts or let them decide for themselves when and where they want to help with what";
+     homepage = "https://engelsystem.de";
+     license = lib.licenses.gpl2Only;
+@@ -50,4 +70,4 @@ stdenv.mkDerivation rec {
+     maintainers = with lib.maintainers; [ ];
+     platforms = lib.platforms.all;
+   };
+-}
++})

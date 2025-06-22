@@ -1,13 +1,13 @@
-From: "eli-schwartz" <eli-schwartz@users.noreply.github.com>
+From: "zspher" <zspher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] calibre: add native dialog
-Date: Sun, 22 Jun 2025 22:51:12 +0000
-Message-ID: <416597.rc2160516622@nixpkgs.nixlore.dev>
+Date: Sun, 22 Jun 2025 23:08:20 +0000
+Message-ID: <416597.rc2160520566@nixpkgs.nixlore.dev>
 In-Reply-To: <416597.rc2160115794@nixpkgs.nixlore.dev>
 References: <416597@nixpkgs.nixlore.dev> <416597.rc2160115794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416597#discussion_r2160516622
-X-GitHub-Login: eli-schwartz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416597#discussion_r2160520566
+X-GitHub-Login: zspher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,6 @@ Content-Transfer-Encoding: 8bit
 > + has_linux_file_dialog_helper = False
 > +-if not iswindows and not ismacos and 'CALIBRE_NO_NATIVE_FILEDIALOGS' not in os.environ and getattr(sys, 'frozen', False):
 
-I don't use portals (or NixOS).
+thx, for the heads up. I've figured out that the problem is not with calibre but with how I set `QT_QPA_PLATFORMTHEME` (was set to qt5ct which handles the dialog that qt uses). 
 
-But upstream suggested yesterday, to use `QT_QPA_PLATFORMTHEME=xdgdesktopportal` as a general mechanism to get "Qt-using linux projects" to support XDG portals.
+sorry for taking your time.

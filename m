@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vulkan-docs: init at 1.4.319
-Date: Sun, 22 Jun 2025 11:54:06 +0000
-Message-ID: <417895.c2994147944@nixpkgs.nixlore.dev>
-In-Reply-To: <417895@nixpkgs.nixlore.dev>
-References: <417895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] workflows/labels: manage first-time contribution labels
+Date: Sun, 22 Jun 2025 11:58:17 +0000
+Message-ID: <417916.rc2160315374@nixpkgs.nixlore.dev>
+In-Reply-To: <417916.rc2160165320@nixpkgs.nixlore.dev>
+References: <417916@nixpkgs.nixlore.dev> <417916.rc2160165320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417895#issuecomment-2994147944
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417916#discussion_r2160315374
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/.github/workflows/labels.yml b/.github/workflows/labels.yml
+> @@ -221,35 +217,38 @@ jobs:
+> [...]
+> -                      ...context.repo,
+> -                      issue_number: pull_request.number,
+> -                      labels: added
+> -                    })
+> -                  }
+> +                  // No need for an API request, if all labels are the same.
+> +                  if (Object.keys(after).every(name => (before[name] ?? false) == after[name]))
+> +                    return;
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5596
+Yeah, I'll `log('has changes', ...)` here which also gets a "(skipped)".

@@ -1,35 +1,66 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/immich: assert postgresql is below v17
-Date: Sun, 22 Jun 2025 10:46:29 +0000
-Message-ID: <418962@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/immich: assert postgresql is below v17
+Date: Sun, 22 Jun 2025 10:46:30 +0000
+Message-ID: <418962.patch.cb30307559c6@nixpkgs.nixlore.dev>
+In-Reply-To: <418962@nixpkgs.nixlore.dev>
+References: <418962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418962
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418962/commits/cb30307559c68ded893654a622205a3d7d60d8a8
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We recently bumped the default PostgreSQL version to v17 in the NixOS module. This breaks immich, which still needs PostgreSQL 16.
-
-I'm not exactly sure whether we should pin v16 in the module or in the test, though.
-
-## Things done
-
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+We recently bumped the default PostgreSQL version to v17 in the NixOS
+module. This breaks immich, which still needs PostgreSQL 16.
 ---
+ nixos/modules/services/web-apps/immich.nix   | 5 +++++
+ nixos/tests/web-apps/immich-public-proxy.nix | 3 +++
+ nixos/tests/web-apps/immich.nix              | 3 +++
+ 3 files changed, 11 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/418962
-base-commit: 843f80eb2a162221a0da48b9b2a0e238382e7e6b
+diff --git a/nixos/modules/services/web-apps/immich.nix b/nixos/modules/services/web-apps/immich.nix
+index a647b552678f..064122e06c53 100644
+--- a/nixos/modules/services/web-apps/immich.nix
++++ b/nixos/modules/services/web-apps/immich.nix
+@@ -228,6 +228,11 @@ in
+         assertion = !isPostgresUnixSocket -> cfg.secretsFile != null;
+         message = "A secrets file containing at least the database password must be provided when unix sockets are not used.";
+       }
++      {
++        # When removing this assertion, please adjust the nixosTests accordingly.
++        assertion = cfg.database.enable -> lib.versionOlder config.services.postgresql.package.version "17";
++        message = "Immich doesn't support PostgreSQL 17+, yet.";
++      }
+     ];
+ 
+     services.postgresql = mkIf cfg.database.enable {
+diff --git a/nixos/tests/web-apps/immich-public-proxy.nix b/nixos/tests/web-apps/immich-public-proxy.nix
+index f711e56abb48..1516156223ce 100644
+--- a/nixos/tests/web-apps/immich-public-proxy.nix
++++ b/nixos/tests/web-apps/immich-public-proxy.nix
+@@ -30,6 +30,9 @@
+         port = 8002;
+         settings.ipp.responseHeaders."X-NixOS" = "Rules";
+       };
++
++      # TODO: Remove when PostgreSQL 17 is supported.
++      services.postgresql.package = pkgs.postgresql_16;
+     };
+ 
+   testScript = ''
+diff --git a/nixos/tests/web-apps/immich.nix b/nixos/tests/web-apps/immich.nix
+index 550a1630bda8..d716e50b8906 100644
+--- a/nixos/tests/web-apps/immich.nix
++++ b/nixos/tests/web-apps/immich.nix
+@@ -18,6 +18,9 @@
+         enable = true;
+         environment.IMMICH_LOG_LEVEL = "verbose";
+       };
++
++      # TODO: Remove when PostgreSQL 17 is supported.
++      services.postgresql.package = pkgs.postgresql_16;
+     };
+ 
+   testScript = ''

@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xtl: 0.7.7 -> 0.8.0
-Date: Sat, 21 Jun 2025 17:51:59 +0000
-Message-ID: <393871.closed.1750528319@nixpkgs.nixlore.dev>
-In-Reply-To: <393871@nixpkgs.nixlore.dev>
-References: <393871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freerdp: build against sdl3
+Date: Sun, 22 Jun 2025 14:01:20 +0000
+Message-ID: <393673.c2994231672@nixpkgs.nixlore.dev>
+In-Reply-To: <393673@nixpkgs.nixlore.dev>
+References: <393673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393871
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393673#issuecomment-2994231672
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I am currently updating to https://github.com/FreeRDP/FreeRDP/releases/tag/3.16.0 which has lots of SDL3 fixes. Maybe this works after that update better?

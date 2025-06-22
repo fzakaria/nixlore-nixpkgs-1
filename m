@@ -1,51 +1,103 @@
-From: "ein-shved" <ein-shved@users.noreply.github.com>
+From: "Yury Shvedov" <mestofel13@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pyroveil: init at 0-unstable-2025-05-28
-Date: Sun, 22 Jun 2025 17:58:20 +0000
-Message-ID: <419051@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pyroveil: init at 0-unstable-2025-05-28
+Date: Sun, 22 Jun 2025 17:58:21 +0000
+Message-ID: <419051.patch.53e30139537e@nixpkgs.nixlore.dev>
+In-Reply-To: <419051@nixpkgs.nixlore.dev>
+References: <419051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419051
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419051/commits/53e30139537e100d76a5b1a14b3e2275947eedfc
 X-GitHub-Login: ein-shved
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Vulkan layer to replace shaders or roundtrip them to workaround driver bugs. This compiles package and produce an init script.
+Vulkan layer to replace shaders or roundtrip them to workaround driver
+bugs. This compiles package and produce an init script.
 
-The init script puts the layer's json to right place and reference to hacks file to local/share path. So launch option may looks like `PYROVEIL=1
+The init script puts the layer's json to right place and reference to
+hacks file to local/share path. So launch option may looks like
+`PYROVEIL=1
 PYROVEIL_CONFIG=$HOME/.local/share/pyroveil/hacks/monster-hunter-wilds-nv/pyroveil.json`
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+Change-Id: I2b8d042b74e9bf0ff559ec0400a1665b7fe8807b
 ---
+ pkgs/by-name/py/pyroveil/init.sh     | 14 +++++++++
+ pkgs/by-name/py/pyroveil/package.nix | 47 ++++++++++++++++++++++++++++
+ 2 files changed, 61 insertions(+)
+ create mode 100644 pkgs/by-name/py/pyroveil/init.sh
+ create mode 100644 pkgs/by-name/py/pyroveil/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/419051
-base-commit: dac4fe7c59f900d1f9a108372d53bcb2296e140c
+diff --git a/pkgs/by-name/py/pyroveil/init.sh b/pkgs/by-name/py/pyroveil/init.sh
+new file mode 100644
+index 000000000000..e3c56def60dc
+--- /dev/null
++++ b/pkgs/by-name/py/pyroveil/init.sh
+@@ -0,0 +1,14 @@
++#!/bin/sh
++
++if [ -z "${pyroveil_package_path:-}" ]; then
++  echo "No pyroveil_package_path variable set" >&2
++  exit
++fi
++
++mkdir -p "$HOME/.local/share/"
++cp -r --no-preserve=mode,ownership \
++  "$pyroveil_package_path/share/vulkan/implicit_layer.d/VkLayer_pyroveil_64.json" \
++  "$HOME/.local/share/vulkan/implicit_layer.d/"
++
++rm -f "$HOME/.local/share/pyroveil"
++ln -sf "$pyroveil_package_path/share/pyroveil" "$HOME/.local/share/"
+diff --git a/pkgs/by-name/py/pyroveil/package.nix b/pkgs/by-name/py/pyroveil/package.nix
+new file mode 100644
+index 000000000000..8d42d821ad5d
+--- /dev/null
++++ b/pkgs/by-name/py/pyroveil/package.nix
+@@ -0,0 +1,47 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  cmake,
++  ninja,
++  python3,
++  makeWrapper,
++}:
++stdenv.mkDerivation (final: {
++  pname = "pyroveil";
++  version = "0-unstable-2025-06-24";
++
++  src = fetchFromGitHub {
++    owner = "HansKristian-Work";
++    repo = "pyroveil";
++    rev = "6b8adb0b0ed2cbdbd8c69e848280890a041bc7dc";
++    fetchSubmodules = true;
++    hash = "sha256-G5scUXWrDcLXouWOrHfl4vUIl6baQIOHNFQRgXL7UVg=";
++  };
++
++  nativeBuildInputs = [
++    cmake
++    ninja
++    python3
++    makeWrapper
++  ];
++
++  postInstall = ''
++    mkdir -p "$out/share/pyroveil"
++    cp -r ../hacks "$out/share/pyroveil"
++    install -D '${./init.sh}' "$out/bin/pyroveil-init"
++
++    wrapProgram "$out/bin/pyroveil-init" \
++      --inherit-argv0 \
++      --set-default pyroveil_package_path "$out"
++  '';
++
++  meta = {
++    description = "Vulkan layer to replace shaders or roundtrip them to workaround driver bugs";
++    homepage = "https://github.com/HansKristian-Work/pyroveil";
++    license = lib.licenses.mit;
++    platforms = lib.platforms.linux;
++    maintainers = with lib.maintainers; [ shved ];
++    mainProgram = "pyroveil-init";
++  };
++})

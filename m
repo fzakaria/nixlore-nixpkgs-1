@@ -1,58 +1,43 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] freerdp: 3.15.0-unstable-2025-05-16 -> 3.16.0
-Date: Sun, 22 Jun 2025 14:05:10 +0000
-Message-ID: <418999.patch.004ba2b82737@nixpkgs.nixlore.dev>
-In-Reply-To: <418999@nixpkgs.nixlore.dev>
-References: <418999@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cinnamon-session: Remove unused dbus-glib
+Date: Sun, 22 Jun 2025 14:11:08 +0000
+Message-ID: <419000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418999/commits/004ba2b82737d6755855ff9097656927d0423cc1
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419000
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/FreeRDP/FreeRDP/releases/tag/3.16.0
----
- pkgs/by-name/fr/freerdp/package.nix | 14 ++------------
- 1 file changed, 2 insertions(+), 12 deletions(-)
+* dbus-glib gone in https://github.com/linuxmint/cinnamon-session/commit/2d49e8ea97a00b1d8c4501376de07ce2bb2239f8.
+* elogind is already optional: there is "elogind = dependency('', required: false)" when it is not available.
+* glib is listed twice in buildInputs.
 
-diff --git a/pkgs/by-name/fr/freerdp/package.nix b/pkgs/by-name/fr/freerdp/package.nix
-index 340e0e1704eb..f8a72d6f8010 100644
---- a/pkgs/by-name/fr/freerdp/package.nix
-+++ b/pkgs/by-name/fr/freerdp/package.nix
-@@ -2,7 +2,6 @@
-   stdenv,
-   lib,
-   fetchFromGitHub,
--  fetchpatch2,
-   cmake,
-   writableTmpDirAsHomeHook,
-   docbook-xsl-nons,
-@@ -64,24 +63,15 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "freerdp";
--  version = "3.15.0-unstable-2025-05-16";
-+  version = "3.16.0";
- 
-   src = fetchFromGitHub {
-     owner = "FreeRDP";
-     repo = "FreeRDP";
-     rev = finalAttrs.version;
--    hash = "sha256-xz1vP58hElXe/jLVrJOSpXcbqShBV7LHRpzqPLa2fDU=";
-+    hash = "sha256-HF4Is3ak2nYD2Fq6HGHwyM5OTBVqYqbB22otOprzfiQ=";
-   };
- 
--  patches = [
--    # Patch from https://github.com/FreeRDP/FreeRDP/pull/11439
--    # To be removed at the next release
--    (fetchpatch2 {
--      url = "https://github.com/FreeRDP/FreeRDP/commit/67fabc34dce7aa3543e152f78cb4ea88ac9d1244.patch";
--      hash = "sha256-kYCEjH1kXZJbg2sN6YNhh+y19HTTCaC7neof8DTKZ/8=";
--    })
--  ];
--
-   postPatch =
-     ''
-       # skip NIB file generation on darwin
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/419000
+base-commit: 3c4ee1b86fa6e553b4323bcf3e53a9174b37fd5d

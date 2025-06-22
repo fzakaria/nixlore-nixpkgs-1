@@ -1,32 +1,26 @@
-From: =?utf-8?q?L=C3=A9ana_=E6=B1=9F?= <leana.jiang+git@icloud.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] doc: fix example consistency on `mapAttrsRecursiveCond`
-Date: Sun, 22 Jun 2025 13:29:06 +0000
-Message-ID: <418991.patch.a2f1023f57b9@nixpkgs.nixlore.dev>
-In-Reply-To: <418991@nixpkgs.nixlore.dev>
-References: <418991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pkgs/README.md: add notice for authors packaging their own projects
+Date: Sun, 22 Jun 2025 13:38:36 +0000
+Message-ID: <418943.rc2160351929@nixpkgs.nixlore.dev>
+In-Reply-To: <418943.patch.4e582f846611@nixpkgs.nixlore.dev>
+References: <418943@nixpkgs.nixlore.dev> <418943.patch.4e582f846611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418991/commits/a2f1023f57b9ce21b195fbcdcf48fe9d9cda7795
-X-GitHub-Login: leana8959
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418943#discussion_r2160351929
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The example should take a two argument function `f`.
----
- lib/attrsets.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/README.md b/pkgs/README.md
+> @@ -31,6 +31,7 @@ Before adding a new package, please consider the following questions:
+>  * Is the package ready for general use? We don't want to include projects that are too immature or are going to be abandoned immediately. In case of doubt, check with upstream.
+>  * Does the project have a clear license statement? Remember that software is unfree by default (all rights reserved), and merely providing access to the source code does not imply its redistribution. In case of doubt, ask upstream.
+>  * How realistic is it that it will be used by other people? It's good that nixpkgs caters to various niches, but if it's a niche of 5 people it's probably too small. A good estimate is checking upstream issues and pull requests, or other software repositories. Library packages should have at least one dependent.
+> +  * We warmly welcome upstream authors to package their own projects. However, please note that submitted projects should still have a noticeable number of users. Submitting newly created projects right after they are written is also generally discouraged.
 
-diff --git a/lib/attrsets.nix b/lib/attrsets.nix
-index 84ae52454968..8fac72e741c7 100644
---- a/lib/attrsets.nix
-+++ b/lib/attrsets.nix
-@@ -1163,7 +1163,7 @@ rec {
-     ```nix
-     mapAttrsRecursiveCond
-       (as: !(as ? "type" && as.type == "derivation"))
--      (x: x.name)
-+      (path: x: x.name)
-       attrs
-     ```
-     :::
+It's more convincing if we include _why_ it could be discouraged
+
+```suggestion
+  * We warmly welcome upstream authors to package and maintain their own projects. However, please note that submitted projects should still have a noticeable number of users. Nixpkgs is not an advertising platform for newly launched projects.
+```

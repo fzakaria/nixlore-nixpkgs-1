@@ -1,17 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] less: 668 -> 679
-Date: Sun, 22 Jun 2025 08:10:25 +0000
-Message-ID: <418431.r2948096126@nixpkgs.nixlore.dev>
-In-Reply-To: <418431@nixpkgs.nixlore.dev>
-References: <418431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] {python3Packages.yargy,rhino,linuxPackages.rtl8821cu}: fix meta.homepage
+Date: Sun, 22 Jun 2025 08:27:40 +0000
+Message-ID: <418088.merged.1750580860@nixpkgs.nixlore.dev>
+In-Reply-To: <418088@nixpkgs.nixlore.dev>
+References: <418088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418431#pullrequestreview-2948096126
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418088
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>
+Merged into master as 97c0865ef681429bbbe395f153ad758c003b91d5.

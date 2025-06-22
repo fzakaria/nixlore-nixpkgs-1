@@ -1,27 +1,30 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] zerotier: add zerotier-systemd-manager AND corresponding service option
-Date: Sun, 22 Jun 2025 16:27:42 +0000
-Message-ID: <417102.rc2160397241@nixpkgs.nixlore.dev>
-In-Reply-To: <417102.rc2160273712@nixpkgs.nixlore.dev>
-References: <417102@nixpkgs.nixlore.dev> <417102.rc2160273712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] trytond: 7.4.10 -> 7.6.2
+Date: Sun, 22 Jun 2025 17:14:55 +0000
+Message-ID: <417426.rc2160408887@nixpkgs.nixlore.dev>
+In-Reply-To: <417426.patch.2f23cfb7145a@nixpkgs.nixlore.dev>
+References: <417426@nixpkgs.nixlore.dev> <417426.patch.2f23cfb7145a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417102#discussion_r2160397241
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417426#discussion_r2160408887
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ze/zerotier-systemd-manager/package.nix b/pkgs/by-name/ze/zerotier-systemd-manager/package.nix
-> @@ -0,0 +1,28 @@
+> diff --git a/pkgs/development/python-modules/pwdlib/default.nix b/pkgs/development/python-modules/pwdlib/default.nix
+> @@ -0,0 +1,48 @@
 > [...]
-> +    repo = "zerotier-systemd-manager";
-> +    rev = "v${version}";
-> +    sha256 = "sha256-vq6AqrA9ryzLcLEsPD2KbBZhF5YjF48ErIWb8e3b9JI=";
-> +  };
+> +  nativeCheckInputs = [
+> +    pytestCheckHook
+> +    pytest-cov
+> +  ];
 > +
-> +  vendorHash = "sha256-40e/FFzHbWo0+bZoHQWzM7D60VUEr+ipxc5Tl0X9E2A=";
-> +
-> +  meta = with lib; {
+> +  meta = {
+> +    description = "Modern password hashing for Python";
+> +    homepage = "https://github.com/frankie567/pwdlib";
 
-You should just use these names as per the tracking issue.
+```suggestion
+    homepage = "https://github.com/frankie567/pwdlib";
+    changelog = "https://github.com/frankie567/pwdlib/releases/tag/v${version}";
+```

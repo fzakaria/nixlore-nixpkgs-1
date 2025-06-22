@@ -1,17 +1,24 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] gopls: 0.18.1 -> 0.19.1
-Date: Sun, 22 Jun 2025 03:38:29 +0000
-Message-ID: <418541.c2993912306@nixpkgs.nixlore.dev>
-In-Reply-To: <418541@nixpkgs.nixlore.dev>
-References: <418541@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_gaphor:_3.0.0_=E2=86=92_3.1.0;_overhaul_derivat?= =?utf-8?q?ion_builder?=
+Date: Sun, 22 Jun 2025 03:55:27 +0000
+Message-ID: <418335.c2993917884@nixpkgs.nixlore.dev>
+In-Reply-To: <418335@nixpkgs.nixlore.dev>
+References: <418335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418541#issuecomment-2993912306
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418335#issuecomment-2993917884
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oops: completely separately from this PR, I was going through PRs with failed backports, and found #418386. So I created my own, which I now realize is a duplicate: #418836.
+- Rebased on current master
+- Replaced `gaphor install-schemas` with manual installation:
 
-Good news it that it builds, so it may be a bit easier to merge mine than fix this one? But rski, if you want to cherry-pick/rebase, you have seniority :).
+```bash
+install -Dm644 gaphor/ui/installschemas/org.gaphor.Gaphor.gschema.xml -t $out/share/glib-2.0/schemas/
+glib-compile-schemas $out/share/glib-2.0/schemas/
+```
+- Changed styling of the install commands to be flat and rearranged order implicitly. 
+
+I don't know if the lines should be split or not since it is very wide, so open to guidance on that.

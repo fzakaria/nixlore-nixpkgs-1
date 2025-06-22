@@ -1,25 +1,17 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] workflows: log rate limits consistently
-Date: Sun, 22 Jun 2025 21:01:51 +0000
-Message-ID: <419080.rc2160490197@nixpkgs.nixlore.dev>
-In-Reply-To: <419080.rc2160475506@nixpkgs.nixlore.dev>
-References: <419080@nixpkgs.nixlore.dev> <419080.rc2160475506@nixpkgs.nixlore.dev>
+Date: Sun, 22 Jun 2025 21:02:17 +0000
+Message-ID: <419080.c2994448919@nixpkgs.nixlore.dev>
+In-Reply-To: <419080@nixpkgs.nixlore.dev>
+References: <419080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419080#discussion_r2160490197
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419080#issuecomment-2994448919
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/backport.yml b/.github/workflows/backport.yml
-> @@ -43,6 +43,11 @@ jobs:
->            ref: ${{ github.event.pull_request.head.sha }}
->            token: ${{ steps.app-token.outputs.token }}
->  
-> +      - name: Log current API rate limits
-> +        env:
-> +          GH_TOKEN: ${{ steps.app-token.outputs.token }}
-> +        run: gh api /rate_limit | jq
+> This should be useful data. Ironically, at the cost of two requests per fun 😂
 
-I'm pretty sure I started without `| jq` when I added it the first time in the labels job and got a one-lined, non-pretty output.
+I forgot to say, but the GitHub docs state that requests to *this* endpoint do **not** count against the limit :)

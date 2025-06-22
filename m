@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ipxe: 1.21.1-unstable-2025-06-02 -> 1.21.1-unstable-2025-06-17
-Date: Sun, 22 Jun 2025 02:59:22 +0000
-Message-ID: <417930.merged.1750561162@nixpkgs.nixlore.dev>
-In-Reply-To: <417930@nixpkgs.nixlore.dev>
-References: <417930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] foxglove-cli: init at 1.0.23
+Date: Sun, 22 Jun 2025 03:14:50 +0000
+Message-ID: <417959.merged.1750562090@nixpkgs.nixlore.dev>
+In-Reply-To: <417959@nixpkgs.nixlore.dev>
+References: <417959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417930
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417959
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a4f2d0110b1c5b17c78a61796d9c4e53564e15a2.
+Merged into master as 955e5333e40872182827d545c03ac1706258c062.

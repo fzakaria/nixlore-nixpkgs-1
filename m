@@ -1,26 +1,105 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pkgs/README.md: add notice for authors packaging their own projects
-Date: Sun, 22 Jun 2025 13:38:36 +0000
-Message-ID: <418943.rc2160351929@nixpkgs.nixlore.dev>
-In-Reply-To: <418943.patch.4e582f846611@nixpkgs.nixlore.dev>
-References: <418943@nixpkgs.nixlore.dev> <418943.patch.4e582f846611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] ytdl-sub: enable tests
+Date: Sun, 22 Jun 2025 13:39:08 +0000
+Message-ID: <418989.c2994221207@nixpkgs.nixlore.dev>
+In-Reply-To: <418989@nixpkgs.nixlore.dev>
+References: <418989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418943#discussion_r2160351929
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418989#issuecomment-2994221207
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/README.md b/pkgs/README.md
-> @@ -31,6 +31,7 @@ Before adding a new package, please consider the following questions:
->  * Is the package ready for general use? We don't want to include projects that are too immature or are going to be abandoned immediately. In case of doubt, check with upstream.
->  * Does the project have a clear license statement? Remember that software is unfree by default (all rights reserved), and merely providing access to the source code does not imply its redistribution. In case of doubt, ask upstream.
->  * How realistic is it that it will be used by other people? It's good that nixpkgs caters to various niches, but if it's a niche of 5 people it's probably too small. A good estimate is checking upstream issues and pull requests, or other software repositories. Library packages should have at least one dependent.
-> +  * We warmly welcome upstream authors to package their own projects. However, please note that submitted projects should still have a noticeable number of users. Submitting newly created projects right after they are written is also generally discouraged.
+## `nixpkgs-review` result
 
-It's more convincing if we include _why_ it could be discouraged
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-```suggestion
-  * We warmly welcome upstream authors to package and maintain their own projects. However, please note that submitted projects should still have a noticeable number of users. Nixpkgs is not an advertising platform for newly launched projects.
-```
+Command: `nixpkgs-review pr 418989`
+
+Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/15807069876
+
+---
+### `x86_64-linux` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- ytdl-sub
+- ytdl-sub.dist
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :x: 2 packages failed to build:
+
+- ytdl-sub
+- ytdl-sub.dist
+
+---
+
+Error logs: `aarch64-linux`
+
+ytdl-sub
+<pre>tests/integration/plugins/test_file_convert.py: 16 warnings
+tests/integration/plugins/test_filter.py: 16 warnings
+tests/integration/plugins/test_music_tags.py: 2 warnings
+tests/integration/plugins/test_nfo_tags.py: 16 warnings
+tests/integration/plugins/test_output_options.py: 34 warnings
+tests/integration/plugins/test_throttle_protection.py: 56 warnings
+tests/integration/plugins/test_thumbnail_plugins.py: 32 warnings
+tests/integration/prebuilt_presets/test_filter_keywords.py: 96 warnings
+tests/integration/prebuilt_presets/test_tv_show_by_date.py: 236 warnings
+tests/integration/prebuilt_presets/test_tv_show_collection.py: 482 warnings
+tests/unit/entries/test_entry.py: 10 warnings
+tests/unit/script/functions/test_date_functions.py: 2 warnings
+  /nix/store/6a0jnl42gxnvbcsg218p5dg808w9959v-ytdl-sub-2025.06.19.post1/lib/python3.12/site-packages/ytdl_sub/script/functions/date_functions.py:14: DeprecationWarning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).
+    return String(datetime.utcfromtimestamp(posix_timestamp.value).strftime(date_format.value))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/integration/plugins/test_thumbnail_plugins.py::TestThumbnailPlugins::test_thumbnail[True-False] - AssertionError: MD5 hash for JMC/Mock Entry 20-1.jpg does not match: e242a8...
+FAILED tests/integration/plugins/test_thumbnail_plugins.py::TestThumbnailPlugins::test_thumbnail[False-False] - AssertionError: MD5 hash for JMC/Mock Entry 20-1.jpg does not match: e242a8...
+=== 2 failed, 932 passed, 19 deselected, 1048 warnings in 291.46s (0:04:51) ====</pre>
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- ytdl-sub
+- ytdl-sub.dist
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :x: 2 packages failed to build:
+
+- ytdl-sub
+- ytdl-sub.dist
+
+---
+
+Error logs: `aarch64-darwin`
+
+ytdl-sub
+<pre>tests/integration/plugins/test_file_convert.py: 16 warnings
+tests/integration/plugins/test_filter.py: 16 warnings
+tests/integration/plugins/test_music_tags.py: 2 warnings
+tests/integration/plugins/test_nfo_tags.py: 16 warnings
+tests/integration/plugins/test_output_options.py: 34 warnings
+tests/integration/plugins/test_throttle_protection.py: 56 warnings
+tests/integration/plugins/test_thumbnail_plugins.py: 32 warnings
+tests/integration/prebuilt_presets/test_filter_keywords.py: 96 warnings
+tests/integration/prebuilt_presets/test_tv_show_by_date.py: 236 warnings
+tests/integration/prebuilt_presets/test_tv_show_collection.py: 482 warnings
+tests/unit/entries/test_entry.py: 10 warnings
+tests/unit/script/functions/test_date_functions.py: 2 warnings
+  /nix/store/9xbzh1lcrn2s5g4pc89407arli6darq3-ytdl-sub-2025.06.19.post1/lib/python3.12/site-packages/ytdl_sub/script/functions/date_functions.py:14: DeprecationWarning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).
+    return String(datetime.utcfromtimestamp(posix_timestamp.value).strftime(date_format.value))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/integration/plugins/test_thumbnail_plugins.py::TestThumbnailPlugins::test_thumbnail[True-False] - AssertionError: MD5 hash for JMC/Mock Entry 20-1.jpg does not match: e242a8...
+FAILED tests/integration/plugins/test_thumbnail_plugins.py::TestThumbnailPlugins::test_thumbnail[False-False] - AssertionError: MD5 hash for JMC/Mock Entry 20-1.jpg does not match: e242a8...
+=== 2 failed, 932 passed, 19 deselected, 1048 warnings in 309.08s (0:05:09) ====</pre>

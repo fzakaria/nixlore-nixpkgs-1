@@ -1,53 +1,57 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "nikableh" <nikableh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pixelflasher: 8.0.1.0 -> 8.0.3.1
-Date: Sun, 22 Jun 2025 20:38:30 +0000
-Message-ID: <419089.patch.91f1233f54d5@nixpkgs.nixlore.dev>
-In-Reply-To: <419089@nixpkgs.nixlore.dev>
-References: <419089@nixpkgs.nixlore.dev>
+Subject: Build failure: libreoffice (cross-compilation)
+Date: Sun, 22 Jun 2025 20:50:50 +0000
+Message-ID: <419090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419089/commits/91f1233f54d5ea480bfa7d8e32c92729ec2e4448
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/419090
+X-GitHub-Login: nikableh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/badabing2005/PixelFlasher/compare/refs/tags/v8.0.1.0...refs/tags/v8.0.3.1
+### Nixpkgs version
 
-Changelog: https://github.com/badabing2005/PixelFlasher/releases/tag/v8.0.2.0
-           https://github.com/badabing2005/PixelFlasher/releases/tag/v8.0.2.1
-           https://github.com/badabing2005/PixelFlasher/releases/tag/v8.0.3.1
+- Unstable (25.11)
+
+### Steps to reproduce
+```
+nix-build '<nixpkgs>' -I nixpkgs=channel:nixos-unstable \
+--arg crossSystem '{ config = "aarch64-unknown-linux-gnu"; }' \
+-A libreoffice
+```
+### Failing dependencies
+
+- #419102
+- #419345
+- #419355
+- #419359
+- #419409
+
+### Optional failing dependencies
+
+- #419917 — LibreOffice requires `libcmis` which in turn requires `docbook2x`. And `docbook2x` explicitly states that it does not support cross-compilation. It looks like `libcmis` is an optional feature which can be avoided.
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.15.1, NixOS, 25.05 (Warbler), 25.05.803579.70c74b02eac4`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.3`
+ - channels(root): `"nixos-25.05, nixos-hardware"`
+ - nixpkgs: `/nix/store/gdz4yp5sjq3b1q0g9ad9hicqsx1alvif-nixos-25.05/nixos`
+
+### LibreOffice maintainer
+
+@7c6f434c
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
 ---
- pkgs/by-name/pi/pixelflasher/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/pi/pixelflasher/package.nix b/pkgs/by-name/pi/pixelflasher/package.nix
-index 71d9e9c4dc6b..c99ce371623b 100644
---- a/pkgs/by-name/pi/pixelflasher/package.nix
-+++ b/pkgs/by-name/pi/pixelflasher/package.nix
-@@ -10,14 +10,14 @@
- }:
- python3Packages.buildPythonApplication rec {
-   pname = "pixelflasher";
--  version = "8.0.1.0";
-+  version = "8.0.3.1";
-   format = "other";
- 
-   src = fetchFromGitHub {
-     owner = "badabing2005";
-     repo = "PixelFlasher";
-     tag = "v${version}";
--    hash = "sha256-3cIrQ5MbYfWpxFZBJTg0h/Q8PHsWP4KYZvGUnhMEjK4=";
-+    hash = "sha256-5Cvwbt5+t0N09gEXvNb79sNIb6oFO+956Dfd5S0R2RU=";
-   };
- 
-   desktopItems = [
-@@ -44,7 +44,7 @@ python3Packages.buildPythonApplication rec {
-     markdown
-     platformdirs
-     polib
--    protobuf4
-+    protobuf
-     psutil
-     pyperclip
-     requests
+GitHub: https://github.com/NixOS/nixpkgs/issues/419090

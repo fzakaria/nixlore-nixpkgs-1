@@ -1,27 +1,16 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.djoser: init at 2.3.1
-Date: Sun, 22 Jun 2025 18:09:50 +0000
-Message-ID: <418489.rc2160420845@nixpkgs.nixlore.dev>
-In-Reply-To: <418489.patch.3accd8f7ecd7@nixpkgs.nixlore.dev>
-References: <418489@nixpkgs.nixlore.dev> <418489.patch.3accd8f7ecd7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos-rebuild-ng: validate NixOS configuration path
+Date: Sun, 22 Jun 2025 18:44:58 +0000
+Message-ID: <418243.c2994371533@nixpkgs.nixlore.dev>
+In-Reply-To: <418243@nixpkgs.nixlore.dev>
+References: <418243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418489#discussion_r2160420845
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418243#issuecomment-2994371533
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/djoser/default.nix b/pkgs/development/python-modules/djoser/default.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +    django
-> +    djangorestframework-simplejwt
-> +    social-auth-app-django
-> +  ];
-> +
-> +  pyproject = true;
-> +
-> +  build-system = [
-
-Put this below `src`.
+Successfully created backport PR for `release-25.05`:
+- #419059

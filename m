@@ -1,15 +1,28 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_ryzen-smu_0.1.5-unstable-2024-01-03_?= =?utf-8?q?=E2=86=92_amkillam/ryzen=5Fsmu_master?=
-Date: Sun, 22 Jun 2025 09:42:36 +0000
-Message-ID: <418178.closed.1750585356@nixpkgs.nixlore.dev>
-In-Reply-To: <418178@nixpkgs.nixlore.dev>
-References: <418178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/sshd: add generateHostKeys setting
+Date: Sun, 22 Jun 2025 09:46:31 +0000
+Message-ID: <418136.rc2160282385@nixpkgs.nixlore.dev>
+In-Reply-To: <418136.patch.375fc85aea9a@nixpkgs.nixlore.dev>
+References: <418136@nixpkgs.nixlore.dev> <418136.patch.375fc85aea9a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/418178
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418136#discussion_r2160282385
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/nixos/modules/services/networking/ssh/sshd.nix b/nixos/modules/services/networking/ssh/sshd.nix
+> @@ -673,114 +686,242 @@ in
+> [...]
+> +            assertion = addr != null;
+> +            message = "addr must be specified in each listenAddresses entry";
+> +          }
+> +        );
+> +    })
+> +
+> +    (lib.mkIf cfg.generateHostKeys {
+> +
+
+```suggestion
+```

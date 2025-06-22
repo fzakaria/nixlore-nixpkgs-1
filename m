@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sdl3: fix cross compilation
-Date: Sun, 22 Jun 2025 01:32:49 +0000
-Message-ID: <418646.closed.1750555969@nixpkgs.nixlore.dev>
+Date: Sun, 22 Jun 2025 01:32:50 +0000
+Message-ID: <418646.reopened.1750555970@nixpkgs.nixlore.dev>
 In-Reply-To: <418646@nixpkgs.nixlore.dev>
 References: <418646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

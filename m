@@ -1,10 +1,12 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cinnamon-session: Remove unused dbus-glib
-Date: Sun, 22 Jun 2025 14:11:08 +0000
-Message-ID: <419000@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cinnamon-session: Remove unused dbus-glib
+Date: Sun, 22 Jun 2025 14:11:09 +0000
+Message-ID: <419000.patch.76329597f0b4@nixpkgs.nixlore.dev>
+In-Reply-To: <419000@nixpkgs.nixlore.dev>
+References: <419000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419000/commits/76329597f0b4dd2d2a06e45ca2b08d3d1756b0e9
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,31 +15,85 @@ Content-Transfer-Encoding: 8bit
 * dbus-glib gone in https://github.com/linuxmint/cinnamon-session/commit/2d49e8ea97a00b1d8c4501376de07ce2bb2239f8.
 * elogind is already optional: there is "elogind = dependency('', required: false)" when it is not available.
 * glib is listed twice in buildInputs.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/419000
-base-commit: 3c4ee1b86fa6e553b4323bcf3e53a9174b37fd5d
+ ...001-Use-dbus_glib-instead-of-elogind.patch | 38 -------------------
+ pkgs/by-name/ci/cinnamon-session/package.nix  |  7 ----
+ 2 files changed, 45 deletions(-)
+ delete mode 100644 pkgs/by-name/ci/cinnamon-session/0001-Use-dbus_glib-instead-of-elogind.patch
+
+diff --git a/pkgs/by-name/ci/cinnamon-session/0001-Use-dbus_glib-instead-of-elogind.patch b/pkgs/by-name/ci/cinnamon-session/0001-Use-dbus_glib-instead-of-elogind.patch
+deleted file mode 100644
+index 368e49bb84aa..000000000000
+--- a/pkgs/by-name/ci/cinnamon-session/0001-Use-dbus_glib-instead-of-elogind.patch
++++ /dev/null
+@@ -1,38 +0,0 @@
+-From eb4a1eae754f222b1be902c2f050704fb0511cf7 Mon Sep 17 00:00:00 2001
+-From: =?UTF-8?q?Maciej=20Kr=C3=BCger?= <mkg20001@gmail.com>
+-Date: Sat, 5 Sep 2020 23:19:23 +0200
+-Subject: [PATCH] Use dbus_glib instead of elogind
+-
+----
+- cinnamon-session/meson.build | 4 ++--
+- 1 file changed, 2 insertions(+), 2 deletions(-)
+-
+-diff --git a/cinnamon-session/meson.build b/cinnamon-session/meson.build
+-index d8428dc..1f15115 100644
+---- a/cinnamon-session/meson.build
+-+++ b/cinnamon-session/meson.build
+-@@ -56,6 +56,7 @@ cinnamon_session_sources = [
+-   gdbus_sources,
+- ]
+- 
+-+dbus_glib = dependency('dbus-glib-1')
+- executable('cinnamon-session-binary',
+-   cinnamon_session_sources,
+-   dependencies: [
+-@@ -74,7 +75,7 @@ executable('cinnamon-session-binary',
+-     xext,
+-     xrender,
+-     xtest,
+--    elogind,
+-+    dbus_glib,
+-   ],
+-   link_with: [
+-     libegg,
+-@@ -98,4 +99,3 @@ foreach unit: units
+-     dependencies: unit[2]
+-   )
+- endforeach
+--
+--- 
+-2.28.0
+-
+diff --git a/pkgs/by-name/ci/cinnamon-session/package.nix b/pkgs/by-name/ci/cinnamon-session/package.nix
+index d332997cfcf1..b9b27f88c3c4 100644
+--- a/pkgs/by-name/ci/cinnamon-session/package.nix
++++ b/pkgs/by-name/ci/cinnamon-session/package.nix
+@@ -3,7 +3,6 @@
+   cinnamon-desktop,
+   cinnamon-settings-daemon,
+   cinnamon-translations,
+-  dbus-glib,
+   glib,
+   gsettings-desktop-schemas,
+   gtk3,
+@@ -43,10 +42,6 @@ stdenv.mkDerivation rec {
+     hash = "sha256-4uTKcmwfEytoAy4CFiOedYJqmPtBFBHk0P1gEGgm6pU=";
+   };
+ 
+-  patches = [
+-    ./0001-Use-dbus_glib-instead-of-elogind.patch
+-  ];
+-
+   buildInputs = [
+     # meson.build
+     cinnamon-desktop
+@@ -68,8 +63,6 @@ stdenv.mkDerivation rec {
+ 
+     # other (not meson.build)
+     cinnamon-settings-daemon
+-    dbus-glib
+-    glib
+     gsettings-desktop-schemas
+     pythonEnv # for cinnamon-session-quit
+   ];

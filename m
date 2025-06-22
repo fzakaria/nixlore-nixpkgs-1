@@ -1,87 +1,55 @@
 From: "ArchercatNEO" <tururu.pompella@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] python3Packages.pyliblo3: init at 0.16.3
-Date: Sun, 22 Jun 2025 06:40:02 +0000
-Message-ID: <418925.patch.2f7be1c414cb@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] carla: use pyliblo3
+Date: Sun, 22 Jun 2025 06:40:03 +0000
+Message-ID: <418925.patch.0702aae21760@nixpkgs.nixlore.dev>
 In-Reply-To: <418925@nixpkgs.nixlore.dev>
 References: <418925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418925/commits/2f7be1c414cbef3aaa24d4f826c2fbeccbc52524
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418925/commits/0702aae2176088e419752fe618553bf5332474e7
 X-GitHub-Login: ArchercatNEO
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a fork of pyliblo which has been unmaintained for 1 years.
-It is reputable as Debian packages it and has support from at least
-raysession.
 ---
- .../python-modules/pyliblo3/default.nix       | 45 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 47 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyliblo3/default.nix
+ pkgs/applications/audio/carla/default.nix | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/pyliblo3/default.nix b/pkgs/development/python-modules/pyliblo3/default.nix
-new file mode 100644
-index 000000000000..0051339f6361
---- /dev/null
-+++ b/pkgs/development/python-modules/pyliblo3/default.nix
-@@ -0,0 +1,45 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  setuptools,
-+  python,
-+  liblo,
-+  cython,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "pyliblo3";
-+  version = "0.16.3";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "gesellkammer";
-+    repo = "pyliblo3";
-+    tag = "v${version}";
-+    hash = "sha256-QfwZXkUT4U2Gfbv3rk0F/bze9hwJGn7H8t0X1SWqIuc=";
-+  };
-+
-+  build-system = [
-+    setuptools
-+    cython
+diff --git a/pkgs/applications/audio/carla/default.nix b/pkgs/applications/audio/carla/default.nix
+index 7748d68206e7..eec155591d35 100644
+--- a/pkgs/applications/audio/carla/default.nix
++++ b/pkgs/applications/audio/carla/default.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
++  fetchpatch2,
+   alsa-lib,
+   file,
+   fluidsynth,
+@@ -36,6 +37,15 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-FM/6TtNhDml1V9C5VisjLcZ3CzXsuwCZrsoz4yP3kI8=";
+   };
+ 
++  patches = [
++    (fetchpatch2 {
++      # https://github.com/falkTX/Carla/pull/1933
++      name = "prefer-pyliblo3-over-pyliblo.patch";
++      url = "https://github.com/falkTX/Carla/commit/a81a2a545d2529233a6e0faa776fbd2d851442fb.patch?full_index=1";
++      hash = "sha256-CHK3Aq/W9PdfMGsJunLN/WAxOmWJHc0jr/3TdEaIcMM=";
++    })
 +  ];
 +
-+  buildInputs = [ liblo ];
-+
-+  pythonImportsCheck = [ "pyliblo3" ];
-+
-+  checkPhase = ''
-+    runHook preCheck
-+    ${python.interpreter} ./test/unit.py
-+    runHook postCheck
-+  '';
-+
-+  meta = {
-+    homepage = "https://github.com/gesellkammer/pyliblo3/";
-+    description = "Python wrapper for the liblo OSC library";
-+    changelog = "https://github.com/gesellkammer/pyliblo3/blob/${src.tag}/NEWS";
-+    license = lib.licenses.lgpl21Plus;
-+    maintainers = [ lib.maintainers.archercatneo ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1b091dda03be..a2328e0112d9 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -12917,6 +12917,8 @@ self: super: with self; {
+   nativeBuildInputs = [
+     python3Packages.wrapPython
+     pkg-config
+@@ -47,7 +57,7 @@ stdenv.mkDerivation (finalAttrs: {
+     with python3Packages;
+     [
+       rdflib
+-      pyliblo
++      pyliblo3
+     ]
+     ++ lib.optional withFrontend pyqt5;
  
-   pyliblo = callPackage ../development/python-modules/pyliblo { };
- 
-+  pyliblo3 = callPackage ../development/python-modules/pyliblo3 { };
-+
-   pylibmc = callPackage ../development/python-modules/pylibmc { };
- 
-   pylibrespot-java = callPackage ../development/python-modules/pylibrespot-java { };

@@ -1,15 +1,15 @@
 From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "[Backport release-25.05] signal-desktop: 7.56.1 -> 7.58.0"
-Date: Sun, 22 Jun 2025 21:19:55 +0000
-Message-ID: <419018.closed.1750627195@nixpkgs.nixlore.dev>
-In-Reply-To: <419018@nixpkgs.nixlore.dev>
-References: <419018@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: signal-desktop
+Date: Sun, 22 Jun 2025 21:23:40 +0000
+Message-ID: <418971.c2994459014@nixpkgs.nixlore.dev>
+In-Reply-To: <418971@nixpkgs.nixlore.dev>
+References: <418971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419018
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/418971#issuecomment-2994459014
 X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closing now that #419048 has been merged.

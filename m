@@ -1,21 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "DaVinci42" <DaVinci42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ci/OWNERS: add kernel team to linux-kernels.nix
-Date: Sun, 22 Jun 2025 11:05:12 +0000
-Message-ID: <418960.r2948140527@nixpkgs.nixlore.dev>
-In-Reply-To: <418960@nixpkgs.nixlore.dev>
-References: <418960@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: autosubsync
+Date: Sun, 22 Jun 2025 11:06:58 +0000
+Message-ID: <418949.c2994125802@nixpkgs.nixlore.dev>
+In-Reply-To: <418949@nixpkgs.nixlore.dev>
+References: <418949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418960#pullrequestreview-2948140527
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/418949#issuecomment-2994125802
+X-GitHub-Login: DaVinci42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thank you!
-
-Side-note: I noticed that I didn't get pings for the past few kernel updates. Do any of you know why this broke? I'm wondering if we should work around this by adding `os-specific/linux/kernel` here as well? (non-blocking, obviously).
-
-Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
+FYI, ffsubsync removed the `future` dependency in upstream commit [95d526b5](https://github.com/smacke/ffsubsync/commit/95d526b5e62a3825152397f4c958b34e89e2b08c). We should update our dependencies accordingly.

@@ -1,33 +1,39 @@
-From: "Florian Brandes" <florian.brandes@posteo.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] octoprint: fix hash missmatch
-Date: Sun, 22 Jun 2025 16:04:09 +0000
-Message-ID: <419030.patch.b04383887ffb@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] octoprint: 1.11.0 -> 1.11.1
+Date: Sun, 22 Jun 2025 16:04:10 +0000
+Message-ID: <419030.patch.54ea609d45af@nixpkgs.nixlore.dev>
 In-Reply-To: <419030@nixpkgs.nixlore.dev>
 References: <419030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419030/commits/b04383887ffb2a53fa5a067a8ce98c43928e6449
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419030/commits/54ea609d45af6c5dbd11c19bb4045bf30c4ec827
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Florian Brandes <florian.brandes@posteo.de>
-(cherry picked from commit c4f02acf659b21a7d633a67c18a8544e445fc5fe)
+(cherry picked from commit e1d7ee20aba5f2ec91fb956f6ba26725a67eb708)
 ---
- pkgs/by-name/oc/octoprint/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/oc/octoprint/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/oc/octoprint/package.nix b/pkgs/by-name/oc/octoprint/package.nix
-index 4f0001be2fb2..56946a298b77 100644
+index 56946a298b77..0bca3ddf5105 100644
 --- a/pkgs/by-name/oc/octoprint/package.nix
 +++ b/pkgs/by-name/oc/octoprint/package.nix
-@@ -79,7 +79,7 @@ let
+@@ -73,13 +73,13 @@ let
+       (self: super: {
+         octoprint = self.buildPythonPackage rec {
+           pname = "OctoPrint";
+-          version = "1.11.0";
++          version = "1.11.1";
+ 
+           src = fetchFromGitHub {
              owner = "OctoPrint";
              repo = "OctoPrint";
              rev = version;
--            hash = "sha256-HvIMssPpRhzG//eyf0SfM5ddTUMr82F4ZS7c9tp88qw=";
-+            hash = "sha256-Zc9t2mZQVvwJsyd0VaS8tMdGm9Ix3/QNl5ogeOTohVU=";
+-            hash = "sha256-Zc9t2mZQVvwJsyd0VaS8tMdGm9Ix3/QNl5ogeOTohVU=";
++            hash = "sha256-eH5AWeER2spiWgtRM5zMp40OakpM5TMXO07WjdY7gNU=";
            };
  
            propagatedBuildInputs =

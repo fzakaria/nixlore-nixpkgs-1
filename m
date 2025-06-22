@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lintspec: 0.5.0 -> 0.6.0
-Date: Sun, 22 Jun 2025 23:06:38 +0000
-Message-ID: <418986.merged.1750633598@nixpkgs.nixlore.dev>
-In-Reply-To: <418986@nixpkgs.nixlore.dev>
-References: <418986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/prefect: add user to service
+Date: Sun, 22 Jun 2025 23:19:53 +0000
+Message-ID: <418961.c2994517442@nixpkgs.nixlore.dev>
+In-Reply-To: <418961@nixpkgs.nixlore.dev>
+References: <418961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418986
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418961#issuecomment-2994517442
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 054ed056033dccf372a8b3c7aa41760f9f12437d.
+> im just going for the easy solution here.
+
+I don't think we should do so unless we know that this isn't a problem specific to your setup.

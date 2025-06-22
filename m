@@ -1,12 +1,12 @@
 From: "eli-schwartz" <eli-schwartz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] calibre: add native dialog
-Date: Sun, 22 Jun 2025 07:06:06 +0000
-Message-ID: <416597.rc2160244061@nixpkgs.nixlore.dev>
+Date: Sun, 22 Jun 2025 07:09:37 +0000
+Message-ID: <416597.rc2160244764@nixpkgs.nixlore.dev>
 In-Reply-To: <416597.rc2160115794@nixpkgs.nixlore.dev>
 References: <416597@nixpkgs.nixlore.dev> <416597.rc2160115794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416597#discussion_r2160244061
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416597#discussion_r2160244764
 X-GitHub-Login: eli-schwartz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,16 +24,6 @@ Content-Transfer-Encoding: 8bit
 > + has_linux_file_dialog_helper = False
 > +-if not iswindows and not ismacos and 'CALIBRE_NO_NATIVE_FILEDIALOGS' not in os.environ and getattr(sys, 'frozen', False):
 
-No.
+Reminder that upstream specifically said in the upstream PR, that this check exists specifically to avoid running the code in "non frozen builds. Which use the system QT".
 
-> It is only enabled for frozen installs, because it circumvents builtin Qt policy.
-
-That is the definition of getattr.
-
-It is a FATAL programming logic error to attempt to access `sys.frozen`, which doesn't exist to be used. It raises AttributeError and aborts with an exception.
-
-getattr is an exception-catching technology. It says "if this would raise an exception, catch the exception and just return a fallback value, in this case the fallback value is false".
-
-That is why "False" is literally there in the "fallback value" argument position.
-
-Is there a reason you are asking questions about "Python 101: writing your first hello world program"? Can't we just assume calibre, which is half a million lines of python code, is written by someone who knows how to write semantically correct python? If the goal was to have that evaluate as true for frozen installs and false for non-frozen installs, there is almost surely not a logic error that makes it evaluate as true for both cases.
+And also said that this code is *not* going to change upstream. So, you really need a much higher bar to demonstrate that it should be a downstream patch which upstream rejected as being a bad idea.

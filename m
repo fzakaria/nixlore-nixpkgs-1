@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: open-webui: License is incorrect (now unfree)
-Date: Sun, 22 Jun 2025 16:46:06 +0000
-Message-ID: <419041.c2994312658@nixpkgs.nixlore.dev>
-In-Reply-To: <419041@nixpkgs.nixlore.dev>
-References: <419041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ci/OWNERS: add kernel team to linux-kernels.nix
+Date: Sun, 22 Jun 2025 16:46:20 +0000
+Message-ID: <418960.c2994312790@nixpkgs.nixlore.dev>
+In-Reply-To: <418960@nixpkgs.nixlore.dev>
+References: <418960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/419041#issuecomment-2994312658
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418960#issuecomment-2994312790
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What's the issue actually? the package IS marked as unfree... https://github.com/NixOS/nixpkgs/blob/edae05edc3b4af9d4feed2ee1ce303a4f0c29376/pkgs/by-name/op/open-webui/package.nix#L226
+[org owner role]: Added nixpkgs triage perms to the team, that should fix it.

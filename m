@@ -1,109 +1,50 @@
-From: "NoRePercussions" <NoRePercussions@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos/nginx: doesn't match all ipv6 by default
-Date: Sun, 22 Jun 2025 03:44:30 +0000
-Message-ID: <418900@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] teams/loongarch64: init
+Date: Sun, 22 Jun 2025 03:44:40 +0000
+Message-ID: <418901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/418900
-X-GitHub-Login: NoRePercussions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418901
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Currently it is just for the convenience of contacting us, but we will also add some packages and workarounds unique to LoongArch64, so add this first.
 
-- Unstable (25.11)
+~~@darkyzhou isn't in the maintainers list yet, omitting~~
 
-### Describe the bug
+## Things done
 
-I noticed the following in the generated nginx config:
-
-```
-   31      server {
-   30          listen 0.0.0.0:443 ssl ;
-   29          listen [::0]:443 ssl ;
-```
-
-It seems to me that this should be
-
-```
-   31      server {
-   30          listen 0.0.0.0:443 ssl ;
-   29          listen [::]:443 ssl ;
-```
-
-where we listen on all ipv6 addresses (`[::]`) instead of just ones where the last block is zero `([::0]`).
-
-I am running nginx on a server and connecting over tailscale. My tailscale ipv6 address does not end with all zeroes. I observe the following:
-
-1. A request comes in from a non-matching ipv6 address,
-2. it doesn't match any `listen` blocks, so
-3. it defaults to the first (and wrong) server.
-
-I then confirmed that this is the issue by setting `listenAddresses = ["0.0.0.0" "[::]"];` on all virtualHosts, at which point things worked properly.
-
-This is not expected behavior. When I configure a virtualHost I expect it to match the `Host` header regardless of the IP address the request originates from.
-
-The suspect lines are from `services.nginx.defaultListenAddresses`:
-
-https://github.com/NixOS/nixpkgs/blob/b2485d56967598da068b5a6946dadda8bfcbcd37/nixos/modules/services/web-servers/nginx/default.nix#L728-L731
-
-### Steps to reproduce
-
-1. Configure any two nginx servers
-2. Make requests to both from an ipv6 address not ending in 0
-3. Only one will ever be returned, despite theoretically matching the `server_name` of the other
-
-### Expected behaviour
-
-`server_name` matching should be independent of source IP address.
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
-```
- - system: `"aarch64-linux"`
- - host os: `Linux 6.12.30-hardened1, NixOS, 25.11 (Xantusia), 25.11.20250619.08f2208`
- - multi-user?: `no`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.28.3`
- - nixpkgs: `/nix/store/k948lhivp5zpgswwnikm14hh6hqbjwcg-source`
-```
-
-### Notify maintainers
-
-@Ma27 @SuperSandro2000 
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/418900
+GitHub: https://github.com/NixOS/nixpkgs/pull/418901
+base-commit: 36808d426dfe05e00cc05b6070a9610b4ee8c2bb

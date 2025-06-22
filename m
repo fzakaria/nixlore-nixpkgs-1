@@ -1,15 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "kescherCode" <kescherCode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rospo: 0.14.0 -> 0.15.0
-Date: Sun, 22 Jun 2025 20:39:31 +0000
-Message-ID: <418987.merged.1750624771@nixpkgs.nixlore.dev>
-In-Reply-To: <418987@nixpkgs.nixlore.dev>
-References: <418987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd: Drop kbrequest.target symlink
+Date: Sun, 22 Jun 2025 20:45:08 +0000
+Message-ID: <419015.c2994440894@nixpkgs.nixlore.dev>
+In-Reply-To: <419015@nixpkgs.nixlore.dev>
+References: <419015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418987
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419015#issuecomment-2994440894
+X-GitHub-Login: kescherCode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4dd11501e12c92edb9474533d6873d668706a6ad.
+In case the default change requires a changelog entry, do tell.

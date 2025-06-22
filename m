@@ -1,15 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snyk: 1.1297.1 -> 1.1297.2
-Date: Sun, 22 Jun 2025 13:13:57 +0000
-Message-ID: <418969.merged.1750598037@nixpkgs.nixlore.dev>
-In-Reply-To: <418969@nixpkgs.nixlore.dev>
-References: <418969@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] ytdl-sub: 2025.06.12 -> 2025.06.19.post1
+Date: Sun, 22 Jun 2025 13:15:22 +0000
+Message-ID: <418988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418969
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418988
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2f9f74d792a2d6c5870980e3c42a5156c21ce347.
+Bot-based backport to `release-25.05`, triggered by a label in #418128.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/418988
+base-commit: 225cf45952a9ea1243167b114f47d592206fc23c

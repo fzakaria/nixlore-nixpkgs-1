@@ -1,24 +1,25 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_gaphor:_3.0.0_=E2=86=92_3.1.0;_overhaul_derivat?= =?utf-8?q?ion_builder?=
-Date: Sun, 22 Jun 2025 03:55:27 +0000
-Message-ID: <418335.c2993917884@nixpkgs.nixlore.dev>
-In-Reply-To: <418335@nixpkgs.nixlore.dev>
-References: <418335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qrencode: adopt, cleanup
+Date: Sun, 22 Jun 2025 04:00:04 +0000
+Message-ID: <418487.rc2160215059@nixpkgs.nixlore.dev>
+In-Reply-To: <418487.rc2160202386@nixpkgs.nixlore.dev>
+References: <418487@nixpkgs.nixlore.dev> <418487.rc2160202386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418335#issuecomment-2993917884
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418487#discussion_r2160215059
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Rebased on current master
-- Replaced `gaphor install-schemas` with manual installation:
+> diff --git a/pkgs/by-name/li/libajantv2/package.nix b/pkgs/by-name/li/libajantv2/package.nix
+> @@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
+>    src = fetchFromGitHub {
+>      owner = "aja-video";
+>      repo = "libajantv2";
+> -    rev = "ntv2_${builtins.replaceStrings [ "." ] [ "_" ] version}";
+> +    tag = "ntv2_${builtins.replaceStrings [ "." ] [ "_" ] version}";
 
-```bash
-install -Dm644 gaphor/ui/installschemas/org.gaphor.Gaphor.gschema.xml -t $out/share/glib-2.0/schemas/
-glib-compile-schemas $out/share/glib-2.0/schemas/
-```
-- Changed styling of the install commands to be flat and rearranged order implicitly. 
+Not sure what you mean by this: this PR is for (1) adding me as maintainer and (2) general cleanup.
 
-I don't know if the lines should be split or not since it is very wide, so open to guidance on that.
+I consider this part of general cleanup: it removes the ambiguity as to whether this is a branch name or a tag. See also https://github.com/NixOS/nixpkgs/pull/416156#discussion_r2142929031, where this was suggested to me.

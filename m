@@ -1,49 +1,68 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tinymist: 0.13.12 -> 0.13.14
-Date: Sun, 22 Jun 2025 16:32:01 +0000
-Message-ID: <419036@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tinymist: 0.13.12 -> 0.13.14
+Date: Sun, 22 Jun 2025 16:32:02 +0000
+Message-ID: <419036.patch.c87e1c664b41@nixpkgs.nixlore.dev>
+In-Reply-To: <419036@nixpkgs.nixlore.dev>
+References: <419036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419036
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419036/commits/c87e1c664b415a9eb073c34afa3ea1e94c93b037
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
 Diff: https://github.com/Myriad-Dreamin/tinymist/compare/refs/tags/v0.13.12...refs/tags/v0.13.14
+
 Changelog: https://github.com/Myriad-Dreamin/tinymist/blob/v0.13.14/editors/vscode/CHANGELOG.md
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ .../vscode/extensions/myriad-dreamin.tinymist/default.nix  | 2 +-
+ pkgs/by-name/ti/tinymist/package.nix                       | 7 ++++---
+ 2 files changed, 5 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/419036
-base-commit: 19cf79228f908ab40290ada45112326fc33a013a
+diff --git a/pkgs/applications/editors/vscode/extensions/myriad-dreamin.tinymist/default.nix b/pkgs/applications/editors/vscode/extensions/myriad-dreamin.tinymist/default.nix
+index 15f7912ff725..da533b10b780 100644
+--- a/pkgs/applications/editors/vscode/extensions/myriad-dreamin.tinymist/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/myriad-dreamin.tinymist/default.nix
+@@ -11,7 +11,7 @@ vscode-utils.buildVscodeMarketplaceExtension {
+     name = "tinymist";
+     publisher = "myriad-dreamin";
+     inherit (tinymist) version;
+-    hash = "sha256-1mBzimFM/ntjL/d0YkoCds5MtXKwB52jzcHEWpx3Ggo=";
++    hash = "sha256-QhME94U4iVUSXGLlGqM+X8WbnnxGIVeKKJYEWWAMztg=";
+   };
+ 
+   nativeBuildInputs = [
+diff --git a/pkgs/by-name/ti/tinymist/package.nix b/pkgs/by-name/ti/tinymist/package.nix
+index ebcae270462e..31fdd4b8bc5c 100644
+--- a/pkgs/by-name/ti/tinymist/package.nix
++++ b/pkgs/by-name/ti/tinymist/package.nix
+@@ -15,17 +15,17 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "tinymist";
+   # Please update the corresponding vscode extension when updating
+   # this derivation.
+-  version = "0.13.12";
++  version = "0.13.14";
+ 
+   src = fetchFromGitHub {
+     owner = "Myriad-Dreamin";
+     repo = "tinymist";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-5uokMl+ZgDKVoxnQ/her/Aq6c69Gv0ngZuTDH0jcyoE=";
++    hash = "sha256-CTZhMbXLL13ybKFC34LArE/OXGfrAnXKXM79DP8ct60=";
+   };
+ 
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-GJJXTVm7hLmMaRJnpmslrpKNHnyhgo/6ZWXU//xl1Vc=";
++  cargoHash = "sha256-aD50+awwVds9zwW5hM0Hgxv8NGV7J63BOSpU9907O+k=";
+ 
+   nativeBuildInputs = [
+     installShellFiles
+@@ -37,6 +37,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+     # Require internet access
+     "--skip=docs::package::tests::cetz"
++    "--skip=docs::package::tests::fletcher"
+     "--skip=docs::package::tests::tidy"
+     "--skip=docs::package::tests::touying"
+ 

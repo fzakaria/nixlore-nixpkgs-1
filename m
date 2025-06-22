@@ -1,40 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Jayman2000" <Jayman2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.craft-providers: 2.3.0 -> 2.3.1
-Date: Sun, 22 Jun 2025 00:15:28 +0000
-Message-ID: <418876.patch.3d6e1a27463d@nixpkgs.nixlore.dev>
-In-Reply-To: <418876@nixpkgs.nixlore.dev>
-References: <418876@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_trenchbroom_2025.2_=E2=86=92_2025.3?=
+Date: Sun, 22 Jun 2025 00:15:37 +0000
+Message-ID: <418877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418876/commits/3d6e1a27463df0e6444248a3d0a1cc1a8930e53f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/418877
+X-GitHub-Login: Jayman2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/craft-providers/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/development/python-modules/craft-providers/default.nix b/pkgs/development/python-modules/craft-providers/default.nix
-index ab10ed1717b4..8cabe09de715 100644
---- a/pkgs/development/python-modules/craft-providers/default.nix
-+++ b/pkgs/development/python-modules/craft-providers/default.nix
-@@ -21,7 +21,7 @@
- 
- buildPythonPackage rec {
-   pname = "craft-providers";
--  version = "2.3.0";
-+  version = "2.3.1";
- 
-   pyproject = true;
- 
-@@ -29,7 +29,7 @@ buildPythonPackage rec {
-     owner = "canonical";
-     repo = "craft-providers";
-     tag = version;
--    hash = "sha256-EJoFuESgjEKoI1BKO02jd4iI/DFBphLujR/vGST/JGk=";
-+    hash = "sha256-MeQOqw0F4OwaooHHrUh3qITTOFNXG1Qg1oJcYxRQTz0=";
-   };
- 
-   patches = [
+- Unstable (25.11)
+
+### Package name
+
+trenchbroom
+
+### Upstream version
+
+2025.3
+
+### Nixpkgs version
+
+2025.2
+
+### Changelog
+
+https://github.com/TrenchBroom/TrenchBroom/releases/tag/v2025.3
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@astro
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/418877

@@ -1,23 +1,17 @@
-From: "DaVinci42" <DaVinci42@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: autosubsync
-Date: Sun, 22 Jun 2025 13:02:49 +0000
-Message-ID: <418949.c2994203910@nixpkgs.nixlore.dev>
-In-Reply-To: <418949@nixpkgs.nixlore.dev>
-References: <418949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shattered-pixel-dungeon: 3.1.0 -> 3.1.1
+Date: Sun, 22 Jun 2025 13:02:58 +0000
+Message-ID: <418958.r2948183560@nixpkgs.nixlore.dev>
+In-Reply-To: <418958@nixpkgs.nixlore.dev>
+References: <418958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/418949#issuecomment-2994203910
-X-GitHub-Login: DaVinci42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418958#pullrequestreview-2948183560
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The above PR is under review. To use ffsubsync from the unstable channel in the meantime, apply this workaround:
+Approved.
 
-```nix
-environment.systemPackages = with pkgs; [
-  (ffsubsync.overridePythonAttrs (oldAttrs: {
-    dependencies = builtins.filter (dep: dep.pname or "" != "future") oldAttrs.dependencies;
-  }))
-];
-```
+Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>

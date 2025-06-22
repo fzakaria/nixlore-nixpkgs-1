@@ -1,27 +1,15 @@
-From: "breakds" <breakds@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] temporal-ui-server: init at 2.43.2
-Date: Sun, 22 Jun 2025 03:44:54 +0000
-Message-ID: <411164.rc2160213088@nixpkgs.nixlore.dev>
-In-Reply-To: <411164.rc2160208888@nixpkgs.nixlore.dev>
-References: <411164@nixpkgs.nixlore.dev> <411164.rc2160208888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] completely: 0.6.3 -> 0.7.1
+Date: Sun, 22 Jun 2025 23:31:18 +0000
+Message-ID: <411134.merged.1750635078@nixpkgs.nixlore.dev>
+In-Reply-To: <411134@nixpkgs.nixlore.dev>
+References: <411134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411164#discussion_r2160213088
-X-GitHub-Login: breakds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411134
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/te/temporal-ui-server/package.nix b/pkgs/by-name/te/temporal-ui-server/package.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +    description = "Golang Server for Temporal Web UI";
-> +    longDescription = ''
-> +      The Temporal Web UI provides users with Workflow Execution state and metadata
-> +      for debugging purposes. This golang server provides a binary that you can run
-> +      to serve the compiled temporal ui (https://github.com/temporalio/ui).
-> +    '';
-> +    license = lib.licenses.mit;
-> +    maintainers = with lib.maintainers; [ breakds ];
-
-Added. Thanks!
+Merged into master as 5c37613206d8685395c99455ecf587bc3dd82927.

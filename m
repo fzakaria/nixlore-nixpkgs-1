@@ -1,43 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "josh" <josh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spytrap-adb: 0.3.4 -> 0.3.5
-Date: Sun, 22 Jun 2025 00:40:50 +0000
-Message-ID: <418881.patch.140f6f1fa500@nixpkgs.nixlore.dev>
-In-Reply-To: <418881@nixpkgs.nixlore.dev>
-References: <418881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.llm-gemini: 0.22 -> 0.23
+Date: Sun, 22 Jun 2025 00:42:17 +0000
+Message-ID: <418880.c2993844487@nixpkgs.nixlore.dev>
+In-Reply-To: <418880@nixpkgs.nixlore.dev>
+References: <418880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418881/commits/140f6f1fa50037070c0f747b35242101d8f5d879
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418880#issuecomment-2993844487
+X-GitHub-Login: josh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sp/spytrap-adb/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sp/spytrap-adb/package.nix b/pkgs/by-name/sp/spytrap-adb/package.nix
-index c830c0a1abf0..93b14647dd98 100644
---- a/pkgs/by-name/sp/spytrap-adb/package.nix
-+++ b/pkgs/by-name/sp/spytrap-adb/package.nix
-@@ -7,17 +7,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "spytrap-adb";
--  version = "0.3.4";
-+  version = "0.3.5";
- 
-   src = fetchFromGitHub {
-     owner = "spytrap-org";
-     repo = "spytrap-adb";
-     tag = "v${version}";
--    hash = "sha256-Yqa+JmqYCmy9ehxmRebPNlU5U2RPHtnHDHiqSg8EvAo=";
-+    hash = "sha256-t5MNgsuH5FVEjUP9FFxbjXs5BVim0ZyfNKUTQOjKpqg=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-hXDxo0b2nJbPyo99Qc39LM0P41SDbyfadHLIRrbQdj0=";
-+  cargoHash = "sha256-VoUzAHTxJLeyi60ftuOkI6PAuLUsSsQSUjk9rcGz86A=";
- 
-   env.SPYTRAP_ADB_BINARY = lib.getExe' android-tools "adb";
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 418880`
+Commit: `dd30602a6c1c91669c6f621231b3ce7a5360c6a9`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.llm-gemini
+- python312Packages.llm-gemini.dist
+- python313Packages.llm-gemini
+- python313Packages.llm-gemini.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.llm-gemini
+- python312Packages.llm-gemini.dist
+- python313Packages.llm-gemini
+- python313Packages.llm-gemini.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.llm-gemini
+- python312Packages.llm-gemini.dist
+- python313Packages.llm-gemini
+- python313Packages.llm-gemini.dist

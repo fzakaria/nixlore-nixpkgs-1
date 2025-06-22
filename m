@@ -1,61 +1,26 @@
-From: "wrvsrx" <wrvsrx@outlook.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.junitparser: 2.8.0 -> 3.2.0
-Date: Sun, 22 Jun 2025 08:30:57 +0000
-Message-ID: <418929.patch.fea1cb70a87c@nixpkgs.nixlore.dev>
-In-Reply-To: <418929@nixpkgs.nixlore.dev>
-References: <418929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python313Packages.pyliblo: switch to pyliblo3 fork
+Date: Sun, 22 Jun 2025 08:30:58 +0000
+Message-ID: <418925.rc2160264287@nixpkgs.nixlore.dev>
+In-Reply-To: <418925.patch.0702aae21760@nixpkgs.nixlore.dev>
+References: <418925@nixpkgs.nixlore.dev> <418925.patch.0702aae21760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418929/commits/fea1cb70a87c1e2b4e5240406f2cba222647d53e
-X-GitHub-Login: wrvsrx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418925#discussion_r2160264287
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/junitparser/default.nix          | 13 ++++---------
- 1 file changed, 4 insertions(+), 9 deletions(-)
+> diff --git a/pkgs/applications/audio/carla/default.nix b/pkgs/applications/audio/carla/default.nix
+> @@ -36,6 +37,15 @@ stdenv.mkDerivation (finalAttrs: {
+>      hash = "sha256-FM/6TtNhDml1V9C5VisjLcZ3CzXsuwCZrsoz4yP3kI8=";
+>    };
+>  
+> +  patches = [
+> +    # Enable using the forked pyliblo3 over the unmaintained pyliblo
+> +    (fetchpatch2 {
+> +      name = "prefer-pyliblo3-over-pyliblo.patch";
+> +      url = "https://github.com/falkTX/Carla/pull/1933.patch";
 
-diff --git a/pkgs/development/python-modules/junitparser/default.nix b/pkgs/development/python-modules/junitparser/default.nix
-index 8833775b8074..efb5b0bae7a3 100644
---- a/pkgs/development/python-modules/junitparser/default.nix
-+++ b/pkgs/development/python-modules/junitparser/default.nix
-@@ -2,34 +2,29 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
--  future,
-   glibcLocales,
-   lxml,
--  unittestCheckHook,
-+  pytestCheckHook,
- }:
- 
- buildPythonPackage rec {
-   pname = "junitparser";
--  version = "2.8.0";
-+  version = "3.2.0";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = "weiwei";
-     repo = "junitparser";
-     rev = version;
--    hash = "sha256-rhDP05GSWT4K6Z2ip8C9+e3WbvBJOwP0vctvANBs7cw=";
-+    hash = "sha256-efP9t5eto6bcjk33wpJmunLlPH7wUwAa6/OjjYG/fgM=";
-   };
- 
--  propagatedBuildInputs = [ future ];
--
-   nativeCheckInputs = [
--    unittestCheckHook
-+    pytestCheckHook
-     lxml
-     glibcLocales
-   ];
- 
--  unittestFlagsArray = [ "-v" ];
--
-   meta = with lib; {
-     description = "Manipulates JUnit/xUnit Result XML files";
-     mainProgram = "junitparser";
+Please read https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#fetching-patches.

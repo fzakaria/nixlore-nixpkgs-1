@@ -1,19 +1,27 @@
-From: "ryan4yin" <ryan4yin@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] victorialogs: init at 1.24.0
-Date: Sun, 22 Jun 2025 03:26:23 +0000
-Message-ID: <418806.r2948047129@nixpkgs.nixlore.dev>
-In-Reply-To: <418806@nixpkgs.nixlore.dev>
-References: <418806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exploitdb: 2025-06-14 -> 2025-06-21
+Date: Sun, 22 Jun 2025 03:28:10 +0000
+Message-ID: <418758.c2993908668@nixpkgs.nixlore.dev>
+In-Reply-To: <418758@nixpkgs.nixlore.dev>
+References: <418758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418806#pullrequestreview-2948047129
-X-GitHub-Login: ryan4yin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418758#issuecomment-2993908668
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-LGTM
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: ryan4yin <ryan4yin@users.noreply.github.com>
+Command: `nixpkgs-review pr 418758`
+Commit: `4ad1d5e5ac29e8ff2a47709e94bd55e58d774538`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- exploitdb

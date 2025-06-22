@@ -1,45 +1,36 @@
-From: "debling" <debling@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package Request: river-ultitile
-Date: Sun, 22 Jun 2025 19:17:25 +0000
-Message-ID: <419071@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ci/eval/compare: fix unbounded rebuild labels
+Date: Sun, 22 Jun 2025 19:25:49 +0000
+Message-ID: <419072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/419071
-X-GitHub-Login: debling
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419072
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+With enough rebuilds, this will currently lead to:
 
-Layout generator for the river window manager that provides a different layout for ultra-wide screens, while defaulting to DWM's master/stack more squarish displays.
+```
+error: cannot compare null with an integer
+```
 
-Quoting from the project's description:
+Fixes https://github.com/NixOS/nixpkgs/pull/417916#issuecomment-2994385409
 
-> A layout generator for **river**. Features include:
-> - **configurable** layouts employing nested tiles (no juggling with coordinates),
-> - **widescreen** support by default,
-> - default layouts, switchable at run time with a command or key binding:
->     - dwm-like main/stack layout,
->         - main on the left on normal screens,
->         - **main in the center and stacks on both sides** on widescreens,
->     - a vertical stack,
->     - a horizontal stack, and
->     - a monocle layout,
-> - optional per-tag-per-output state.
+## Things done
 
-This project is a layout generator listed on the [River Window Manager Wiki](https://codeberg.org/river/wiki/src/commit/5ba64f38d4a16d11149851caf00a93d8ad116d9a/pages/Community-Layouts.md).
+- [ ] Test in this PR with temporary stdenv change.
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
 
-
-**Metadata**
-
- - homepage URL: https://git.sr.ht/~midgard/river-ultitile
- - source URL: https://git.sr.ht/~midgard/river-ultitile
- - license: [GPLv3](https://git.sr.ht/~midgard/river-ultitile/tree/v1.3.0/item/COPYING)
- - platforms: Linux
-
-
-Add a 👍 [reaction](https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/) to [issues you find important](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/419071
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/419072
+base-commit: 459f07632933eef424cb06cf35617aeebc6e637b

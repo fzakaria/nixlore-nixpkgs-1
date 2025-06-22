@@ -1,40 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] doctl: 1.130.0 -> 1.131.0
-Date: Sun, 22 Jun 2025 15:59:13 +0000
-Message-ID: <419029.patch.886a573a1c48@nixpkgs.nixlore.dev>
-In-Reply-To: <419029@nixpkgs.nixlore.dev>
-References: <419029@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [Backport release-24.11] octoprint: 1.10.3 -> 1.11.2
+Date: Sun, 22 Jun 2025 16:04:07 +0000
+Message-ID: <419030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419029/commits/886a573a1c481828eab92ece271366abe14a08a1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419030
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/do/doctl/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Backport of #400841 #403398 #408118 #415891 to `release-24.11`. Fixes 3 security issues.
 
-diff --git a/pkgs/by-name/do/doctl/package.nix b/pkgs/by-name/do/doctl/package.nix
-index eb77dd8c8788..d5faf83681b1 100644
---- a/pkgs/by-name/do/doctl/package.nix
-+++ b/pkgs/by-name/do/doctl/package.nix
-@@ -9,7 +9,7 @@
- 
- buildGoModule rec {
-   pname = "doctl";
--  version = "1.130.0";
-+  version = "1.131.0";
- 
-   vendorHash = null;
- 
-@@ -42,7 +42,7 @@ buildGoModule rec {
-     owner = "digitalocean";
-     repo = "doctl";
-     tag = "v${version}";
--    hash = "sha256-jFgcrJVUCs7RwrXczaKpvt/NjFIk0q26/n8SN8olSYE=";
-+    hash = "sha256-bZpYojpNm9TPJOulxBgXJ0l/JAVxNakA6JifGOhX3BU=";
-   };
- 
-   meta = {
+- [x] #419023 should be merged before this; I'll rebase and undraft after it's merged.
+- [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+    * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/419030
+base-commit: c5e6083144adfcb2ebeb307c8d1f41bf7e4fa3f1

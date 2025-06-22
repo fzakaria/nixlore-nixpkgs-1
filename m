@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.tencentcloud-sdk-python: 3.0.1404 -> 3.0.1405
-Date: Sun, 22 Jun 2025 14:43:03 +0000
-Message-ID: <418757.merged.1750603383@nixpkgs.nixlore.dev>
-In-Reply-To: <418757@nixpkgs.nixlore.dev>
-References: <418757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.illixion.vscode-vibrancy-continued: 1.1.53 -> 1.1.54
+Date: Sun, 22 Jun 2025 14:43:33 +0000
+Message-ID: <418739.merged.1750603413@nixpkgs.nixlore.dev>
+In-Reply-To: <418739@nixpkgs.nixlore.dev>
+References: <418739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418739
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 426f56ad3a424fe499408d25b02edc535a45ccb3.
+Merged into master as 9fd13bcdf9e8e8e4f71ff314bb010d2236c7f5c8.

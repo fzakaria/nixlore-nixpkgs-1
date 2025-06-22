@@ -1,21 +1,21 @@
-From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] linuxPackages_ham: init
-Date: Sun, 22 Jun 2025 11:35:45 +0000
-Message-ID: <389291.c2994139628@nixpkgs.nixlore.dev>
+Date: Sun, 22 Jun 2025 11:47:09 +0000
+Message-ID: <389291.c2994144832@nixpkgs.nixlore.dev>
 In-Reply-To: <389291@nixpkgs.nixlore.dev>
 References: <389291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389291#issuecomment-2994139628
-X-GitHub-Login: MatthewCroughan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389291#issuecomment-2994144832
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR was done around a table of 4-5 Nixpkgs contributors and maintainers, and nobody mentioned anything. I would really prefer an assumption of good intention here.
+> I would really prefer an assumption of good intention here.
 
-> Committers need to consider the impacts of the changes they merge on existing maintenance processes.
+I'm sorry if this didn't come across in my previous message sufficiently clear, but I don't assume that any of that was malicious, but focused on how to clean this up now (i.e. I'm fine with a removal of the attribute-set on all active branches).
 
-Well I thought it would have zero impact, since I am not aware of the details of the existing maintenance processes. I did fish around for some review, and I thought I was not impacting it since I was introducing a new attribute.
+> This PR was done around a table of 4-5 Nixpkgs contributors and maintainers, and nobody mentioned anything
 
-It is not as if you can read a big document to learn about the impacts of commits like these, and proceed perfectly. I've learned something, and you don't need to keep going.
+The thing is, we're kinda mainstream now with probably a few thousand contributors and several hundred committers and we all have different levels of knowledge abotu other subsystems. I won't go further into the onboarding-issue nixpkgs IMHO has, but I think this confirms that it's crucial to at least CC the maintainers of touched subsystems.

@@ -1,150 +1,52 @@
-From: "ners" <ners@gmx.ch>
+From: "DaVinci42" <DaVinci42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/ollama: add option to download models at build time
-Date: Sun, 22 Jun 2025 11:26:40 +0000
-Message-ID: <418967.patch.f19fe1e1218a@nixpkgs.nixlore.dev>
-In-Reply-To: <418967@nixpkgs.nixlore.dev>
-References: <418967@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ffsubsync: remove future dependency
+Date: Sun, 22 Jun 2025 11:30:25 +0000
+Message-ID: <418968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418967/commits/f19fe1e1218a5e486cd6b9458cc7a1d9a0e51621
-X-GitHub-Login: ners
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418968
+X-GitHub-Login: DaVinci42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/misc/ollama.nix | 72 ++++++++++++++++++++++++++
- nixos/tests/ollama.nix                 | 14 ++++-
- 2 files changed, 84 insertions(+), 2 deletions(-)
+The ffsubsync package in nixpkgs currently depends on the future Python library, which causes build failures here: https://github.com/NixOS/nixpkgs/issues/418949.
 
-diff --git a/nixos/modules/services/misc/ollama.nix b/nixos/modules/services/misc/ollama.nix
-index d6de23fe4c40..257db746d63a 100644
---- a/nixos/modules/services/misc/ollama.nix
-+++ b/nixos/modules/services/misc/ollama.nix
-@@ -161,6 +161,38 @@ in
-           Search for models of your choice from: <https://ollama.com/library>
-         '';
-       };
-+      preloadModels = lib.mkOption {
-+        type = lib.types.listOf (
-+          lib.types.submodule {
-+            options = {
-+              model = lib.mkOption {
-+                type = types.str;
-+                description = ''
-+                  The name of the model to download.
-+                  It may include the size, otherwise Ollama's default will be usedi.
-+                '';
-+              };
-+              hash = lib.mkOption {
-+                type = types.str;
-+                description = ''
-+                  The hash of the downloaded model.
-+                  This hash is computed by Nix, not by Ollama.
-+                '';
-+              };
-+            };
-+          }
-+        );
-+        default = [ ];
-+        example = [
-+          {
-+            model = "qwen3:0.6b";
-+            hash = "sha256-jSZRsRY6nghyWUf2ishb7cYawD79+jcLu+f1CejjOk0=";
-+          }
-+        ];
-+        description = ''
-+          Download these models into the Nix store at build time.
-+        '';
-+      };
-       openFirewall = lib.mkOption {
-         type = types.bool;
-         default = false;
-@@ -309,6 +341,46 @@ in
-       '';
-     };
- 
-+    systemd.services.ollama-model-preloader = lib.mkIf (cfg.preloadModels != [ ]) {
-+      wantedBy = [
-+        "multi-user.target"
-+        "ollama.service"
-+      ];
-+      before = [ "ollama.service" ];
-+      serviceConfig = {
-+        Type = "exec";
-+      };
-+      script =
-+        let
-+          fetchModel =
-+            { model, hash }:
-+            pkgs.runCommand model
-+              {
-+                outputHashAlgo = "sha256";
-+                outputHashMode = "recursive";
-+                outputHash = hash;
-+              }
-+              ''
-+                mkdir -p $out
-+                ${lib.getExe pkgs.omdd} get ${model} \
-+                  | grep -o 'https://.*' \
-+                  | sed 's|https://\(.*\)/v[0-9]\+/\(.*\)/manifests/\(.*\)$|&\n out=manifests/\1/\2/\3|; s|https://.*/blobs/\([^/]*\)$|&\n out=blobs/\1|' \
-+                  | ${lib.getExe pkgs.aria2} -x16 -s16 -d$out -i-
-+              '';
-+        in
-+        ''
-+          for model in ${lib.concatMapStringsSep " " fetchModel cfg.preloadModels}; do
-+            cd $model
-+            find . -type f | while read f; do
-+              if ! [ -e "${cfg.models}/$f" ]; then
-+                mkdir -p "${cfg.models}/$(dirname $f)"
-+                ln -s "$PWD/$f" "${cfg.models}/$f"
-+              fi
-+            done
-+          done
-+        '';
-+    };
-+
-     networking.firewall = lib.mkIf cfg.openFirewall { allowedTCPPorts = [ cfg.port ]; };
- 
-     environment.systemPackages = [ ollamaPackage ];
-diff --git a/nixos/tests/ollama.nix b/nixos/tests/ollama.nix
-index 34347716af72..875a20d940a3 100644
---- a/nixos/tests/ollama.nix
-+++ b/nixos/tests/ollama.nix
-@@ -9,17 +9,26 @@ in
- 
-   nodes = {
-     cpu =
--      { ... }:
-       {
-         services.ollama.enable = true;
-       };
- 
-     altAddress =
--      { ... }:
-       {
-         services.ollama.enable = true;
-         services.ollama.port = altPort;
-       };
-+
-+    preload =
-+      {
-+        services.ollama.enable = true;
-+        services.ollama.preloadModels = [
-+          {
-+            model = "tinydolphin";
-+            hash = "sha256-Y4TJJ76Y3P0T00aoha2ldtXs2I6QHvMxNOUwp8KJmtY=";
-+          }
-+        ];
-+      };
-   };
- 
-   testScript = ''
-@@ -42,6 +51,7 @@ in
-     vms = [
-       (cpu, ${toString mainPort}),
-       (altAddress, ${toString altPort}),
-+      (preload, ${toString mainPort}),
-     ]
- 
-     start_all()
+The future library is not intended for Python 3 support, please check this issue: https://github.com/PythonCharmers/python-future/issues/640#issuecomment-2550964549.
+
+This PR removes the future dependency from the ffsubsync package definition, aligning with the upstream project which has already removed this dependency, as in this commit: https://github.com/smacke/ffsubsync/commit/95d526b5e62a3825152397f4c958b34e89e2b08c
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/418968
+base-commit: 3f06b13e19d554571cb54b99927ef25bf9bd0d9e

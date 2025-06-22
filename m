@@ -1,27 +1,36 @@
-From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
+From: "scvalex" <scvalex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fosrl-pangolin: init at 1.2.0
-Date: Sun, 22 Jun 2025 08:37:20 +0000
-Message-ID: <414976.rc2160265747@nixpkgs.nixlore.dev>
-In-Reply-To: <414976.rc2160264357@nixpkgs.nixlore.dev>
-References: <414976@nixpkgs.nixlore.dev> <414976.rc2160264357@nixpkgs.nixlore.dev>
+Subject: Re: kubelet: unable to initialize unpacker: no unpack platforms defined: invalid argument
+Date: Sun, 22 Jun 2025 09:14:11 +0000
+Message-ID: <414683.c2994064609@nixpkgs.nixlore.dev>
+In-Reply-To: <414683@nixpkgs.nixlore.dev>
+References: <414683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414976#discussion_r2160265747
-X-GitHub-Login: jackrosenberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/414683#issuecomment-2994064609
+X-GitHub-Login: scvalex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fo/fosrl-pangolin/package.nix b/pkgs/by-name/fo/fosrl-pangolin/package.nix
-> @@ -0,0 +1,64 @@
-> [...]
-> +  preBuild = ''
-> +    substituteInPlace src/app/layout.tsx --replace-fail \
-> +      "{ Figtree, Inter } from \"next/font/google\"" \
-> +      "localFont from \"next/font/local\""
-> +
-> +    substituteInPlace src/app/layout.tsx --replace-fail \
-> +      "Inter({ subsets: [\"latin\"] })" \
-> +      "localFont({ src: './Inter.ttf' })"
+I got this working with the following combination of things:
+- latest 25.05,
+- backported containerd-2.1.3,
+- the following bit of configuration:
 
-fixed :)
+```nix
+      virtualisation.containerd.settings.plugins = {
+        "io.containerd.grpc.v1.cri" = {
+          containerd.snapshotter = "zfs";
+          sandbox_image = "registry.k8s.io/pause:3.10";
+        };
+        # Above is what I had before.  Below is what I had to add in addition to containerd-2.1.3 to get kubelet working.
+        "io.containerd.transfer.v1.local".unpack_config = [
+          {
+            platform = "linux/amd64";
+            snapshotter = "zfs";
+          }
+        ];
+      };
+```
+
+My current plan is to babysit #418940 until it gets to into 25.05 and call it a day.

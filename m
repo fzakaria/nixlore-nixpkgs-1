@@ -1,36 +1,45 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ci/eval/compare: fix unbounded rebuild labels
-Date: Sun, 22 Jun 2025 19:25:50 +0000
-Message-ID: <419072.patch.3b0992e0d3bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] test
+Date: Sun, 22 Jun 2025 19:25:51 +0000
+Message-ID: <419072.patch.b528a99b7715@nixpkgs.nixlore.dev>
 In-Reply-To: <419072@nixpkgs.nixlore.dev>
 References: <419072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419072/commits/3b0992e0d3bf779d0e8b16dd83cd2c841196dd2c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419072/commits/b528a99b7715a44b471762c32fe016973dc41ed3
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With enough rebuilds, this will currently lead to:
-
-```
-error: cannot compare null with an integer
-```
 ---
- ci/eval/compare/utils.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .github/workflows/labels.yml | 2 ++
+ pkgs/stdenv/generic/setup.sh | 2 ++
+ 2 files changed, 4 insertions(+)
 
-diff --git a/ci/eval/compare/utils.nix b/ci/eval/compare/utils.nix
-index d34299ca4654..5dcb97e97535 100644
---- a/ci/eval/compare/utils.nix
-+++ b/ci/eval/compare/utils.nix
-@@ -176,7 +176,7 @@ rec {
-       lib.mapAttrsToList (
-         kernel: rebuildCount:
-         let
--          range = from: to: from <= rebuildCount && (rebuildCount <= to || to == null);
-+          range = from: to: from <= rebuildCount && (to == null || rebuildCount <= to);
-         in
-         lib.mapAttrs' (number: lib.nameValuePair "10.rebuild-${kernel}: ${number}") {
-           "0" = range 0 0;
+diff --git a/.github/workflows/labels.yml b/.github/workflows/labels.yml
+index 177021ff1497..434b87538f86 100644
+--- a/.github/workflows/labels.yml
++++ b/.github/workflows/labels.yml
+@@ -5,6 +5,8 @@
+ 
+ name: Labels
+ 
++# TEST
++
+ on:
+   schedule:
+     - cron: '07,17,27,37,47,57 * * * *'
+diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
+index 4be15d11356d..09a0d1dae8b5 100644
+--- a/pkgs/stdenv/generic/setup.sh
++++ b/pkgs/stdenv/generic/setup.sh
+@@ -4,6 +4,8 @@ __nixpkgs_setup_set_original=$-
+ set -eu
+ set -o pipefail
+ 
++# TEST
++
+ if [[ -n "${BASH_VERSINFO-}" && "${BASH_VERSINFO-}" -lt 5 ]]; then
+     echo "Detected Bash version that isn't supported by Nixpkgs (${BASH_VERSION})"
+     echo "Please install Bash 5 or greater to continue."

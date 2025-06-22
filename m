@@ -1,18 +1,27 @@
-From: "andi242" <andi242@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: duplicity: fails to install with python3.13
-Date: Sun, 22 Jun 2025 14:09:00 +0000
-Message-ID: <418711.c2994235636@nixpkgs.nixlore.dev>
-In-Reply-To: <418711@nixpkgs.nixlore.dev>
-References: <418711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.root: add Python package for root
+Date: Sun, 22 Jun 2025 14:10:26 +0000
+Message-ID: <418688.rc2160360742@nixpkgs.nixlore.dev>
+In-Reply-To: <418688.patch.6d046b620a18@nixpkgs.nixlore.dev>
+References: <418688@nixpkgs.nixlore.dev> <418688.patch.6d046b620a18@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/418711#issuecomment-2994235636
-X-GitHub-Login: andi242
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418688#discussion_r2160360742
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this seems to be affecting deja-dup (Gnome package Deja Dup Backups 48.2) as well. 
-This should self-fix once the new duplicity package is released (currently 3.0.4.1).
+> diff --git a/pkgs/development/python-modules/root/default.nix b/pkgs/development/python-modules/root/default.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +  pkgs,
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  # ROOT builds the C++ libraries and CPython extensions in one package. We
+> +  # therefore need to override the root package to build against the requested
+> +  # Python version.
+> +  unwrapped = pkgs.root.override { python3 = python; };
 
-just commenting if someone might search for this.
+This should be put into a let in and be exposed in passthru.

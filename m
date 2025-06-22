@@ -1,15 +1,17 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.psd-tools: 1.10.7 -> 1.10.8
-Date: Sun, 22 Jun 2025 12:12:26 +0000
-Message-ID: <416227.c2994157452@nixpkgs.nixlore.dev>
-In-Reply-To: <416227@nixpkgs.nixlore.dev>
-References: <416227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/README.md: require to specify the purpose of the patch
+Date: Sun, 22 Jun 2025 13:53:28 +0000
+Message-ID: <416157.r2948200452@nixpkgs.nixlore.dev>
+In-Reply-To: <416157@nixpkgs.nixlore.dev>
+References: <416157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416227#issuecomment-2994157452
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416157#pullrequestreview-2948200452
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hydrus build already failing in master
+Approved.
+
+Reviewed-by: pbsds <pbsds@users.noreply.github.com>

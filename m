@@ -1,67 +1,48 @@
-From: "James Ward" <james@jamesward.com>
+From: "shymega" <shymega@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] amazon-q-cli: 1.10.1 -> 1.12.1
-Date: Sun, 22 Jun 2025 21:05:30 +0000
-Message-ID: <419095.patch.71d484bf76ba@nixpkgs.nixlore.dev>
-In-Reply-To: <419095@nixpkgs.nixlore.dev>
-References: <419095@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] buildstream: Disable troublesome 'hardlinks' test
+Date: Sun, 22 Jun 2025 21:05:54 +0000
+Message-ID: <419096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419095/commits/71d484bf76ba0e57fb3b4aa7847b48f690d3f1c7
-X-GitHub-Login: jamesward
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419096
+X-GitHub-Login: shymega
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The upstream repository moved to: https://github.com/aws/amazon-q-developer-cli-autocomplete
-protoc is no longer required in the build. For reference: https://github.com/NixOS/nixpkgs/pull/390746#issuecomment-2994146454
-Removed unneeded extra bins: chat_cli & test_mcp_server
----
- pkgs/by-name/am/amazon-q-cli/package.nix | 14 +++++---------
- 1 file changed, 5 insertions(+), 9 deletions(-)
+This fixes a recent breakage where Buildstream refuses to pass the test phase. Unsure if related to Nix or Buildstream, but it seems isolated to hard links.
 
-diff --git a/pkgs/by-name/am/amazon-q-cli/package.nix b/pkgs/by-name/am/amazon-q-cli/package.nix
-index 340238e6140a..17ee8e671f3a 100644
---- a/pkgs/by-name/am/amazon-q-cli/package.nix
-+++ b/pkgs/by-name/am/amazon-q-cli/package.nix
-@@ -2,36 +2,32 @@
-   lib,
-   fetchFromGitHub,
-   rustPlatform,
--  protobuf_26,
-   versionCheckHook,
- }:
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "amazon-q-cli";
--  version = "1.10.1";
-+  version = "1.12.1";
- 
-   src = fetchFromGitHub {
-     owner = "aws";
--    repo = "amazon-q-developer-cli";
-+    repo = "amazon-q-developer-cli-autocomplete";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-HgbF5jistZhzebZmnTmMBlHuL6/fy1kcQplAFldzAV8=";
-+    hash = "sha256-oY2hDOsws2WVQPKEFhGNPHITo26p/UZ5XzvRX7DoMyc=";
-   };
- 
-   useFetchCargoVendor = true;
- 
--  cargoHash = "sha256-yhSVnz8gzJy/E9T1U4GsT3b7wmYzSCYXEb8y2HOIQms=";
-+  cargoHash = "sha256-xriK88OY6W1cOZVgiUPBIuItVHwEyFNq5Ywh367K6CU=";
- 
-   cargoBuildFlags = [
-     "-p"
-     "chat_cli"
-   ];
- 
--  nativeBuildInputs = [
--    protobuf_26
--  ];
--
-   postInstall = ''
-     install -m 0755 $out/bin/chat_cli $out/bin/amazon-q
-+    rm -f $out/bin/chat_cli $out/bin/test_mcp_server
-   '';
- 
-   cargoTestFlags = [
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/419096
+base-commit: 98723188d4c19e2ab07f06ff24c1f6c890e874f0

@@ -1,35 +1,31 @@
 From: "Ryan Yin" <xiaoyin_c@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/41] sftpgo: add ryan4yin as a maintainer
-Date: Sun, 22 Jun 2025 15:15:45 +0000
-Message-ID: <419017.patch.348e6925e1bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/41] skopeo: add ryan4yin as a maintainer
+Date: Sun, 22 Jun 2025 15:15:46 +0000
+Message-ID: <419017.patch.72bca305a180@nixpkgs.nixlore.dev>
 In-Reply-To: <419017@nixpkgs.nixlore.dev>
 References: <419017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419017/commits/348e6925e1bdbc3e8dfe0beadb9f8edbff7fdc74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419017/commits/72bca305a180af691ff6bf4a5639a8a4dcef21a5
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 30263b51750711359ae976c4bd7a0e56a36bc970)
+(cherry picked from commit f24dd50d069a0911a19fccaa113a78a8f400d0da)
 ---
- pkgs/by-name/sf/sftpgo/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/by-name/sk/skopeo/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/by-name/sf/sftpgo/package.nix b/pkgs/by-name/sf/sftpgo/package.nix
-index 1ff2b8126e28..91121fb65eef 100644
---- a/pkgs/by-name/sf/sftpgo/package.nix
-+++ b/pkgs/by-name/sf/sftpgo/package.nix
-@@ -63,7 +63,10 @@ buildGoModule rec {
-       agpl3Only
-       unfreeRedistributable
-     ]; # Software is AGPLv3, web UI is unfree
--    maintainers = with maintainers; [ thenonameguy ];
-+    maintainers = with maintainers; [
-+      thenonameguy
+diff --git a/pkgs/by-name/sk/skopeo/package.nix b/pkgs/by-name/sk/skopeo/package.nix
+index abdc1c4ebd31..02828a7c159c 100644
+--- a/pkgs/by-name/sk/skopeo/package.nix
++++ b/pkgs/by-name/sk/skopeo/package.nix
+@@ -92,6 +92,7 @@ buildGoModule rec {
+     maintainers = with maintainers; [
+       lewo
+       developer-guy
 +      ryan4yin
-+    ];
-     mainProgram = "sftpgo";
-   };
- }
+     ];
+     teams = [ teams.podman ];
+     license = licenses.asl20;

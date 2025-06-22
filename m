@@ -1,15 +1,17 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt6gtk2: 0.4-unstable-2025-05-11 -> 0.5
-Date: Sun, 22 Jun 2025 10:37:45 +0000
-Message-ID: <417023.merged.1750588665@nixpkgs.nixlore.dev>
-In-Reply-To: <417023@nixpkgs.nixlore.dev>
-References: <417023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] R updates
+Date: Sun, 22 Jun 2025 11:07:10 +0000
+Message-ID: <416842.c2994125896@nixpkgs.nixlore.dev>
+In-Reply-To: <416842@nixpkgs.nixlore.dev>
+References: <416842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417023
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416842#issuecomment-2994125896
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2902bf8a017756b7cd872eb8ce9bd9de6cf359d8.
+I successfully built jasp-desktop locally, not sure why it failed for you.
+
+If it keeps failing for you, please send some logs.

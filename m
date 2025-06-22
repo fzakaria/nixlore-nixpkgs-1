@@ -1,46 +1,65 @@
 From: "Sizhe Zhao" <prc.zhao@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] barman: fix building with python 3.13
-Date: Sun, 22 Jun 2025 06:30:34 +0000
-Message-ID: <418923.patch.8816ae8e9c49@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] barman: 3.13.3 -> 3.14.1
+Date: Sun, 22 Jun 2025 06:30:35 +0000
+Message-ID: <418923.patch.d00bf419a282@nixpkgs.nixlore.dev>
 In-Reply-To: <418923@nixpkgs.nixlore.dev>
 References: <418923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418923/commits/8816ae8e9c492a2c5a205d7f1c4edfbba4fa6e70
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418923/commits/d00bf419a2822f8d9c23af5d76086d48978c74a4
 X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ba/barman/package.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ pkgs/by-name/ba/barman/package.nix | 16 +++++++++-------
+ 1 file changed, 9 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/by-name/ba/barman/package.nix b/pkgs/by-name/ba/barman/package.nix
-index b2d1aab44320..5303f302fa88 100644
+index 5303f302fa88..22a7882acb61 100644
 --- a/pkgs/by-name/ba/barman/package.nix
 +++ b/pkgs/by-name/ba/barman/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
+@@ -4,20 +4,21 @@
    fetchFromGitHub,
-+  fetchpatch2,
+   fetchpatch2,
    python3Packages,
++  rsync,
    versionCheckHook,
    nix-update-script,
-@@ -19,7 +20,14 @@ python3Packages.buildPythonApplication rec {
-     hash = "sha256-ffedLH7b/Z1y+yL5EkFJIGdksQZEKc3uu3KOyNc2plw=";
+ }:
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "barman";
+-  version = "3.13.3";
++  version = "3.14.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "EnterpriseDB";
+     repo = "barman";
+     tag = "release/${version}";
+-    hash = "sha256-ffedLH7b/Z1y+yL5EkFJIGdksQZEKc3uu3KOyNc2plw=";
++    hash = "sha256-Z3+PgUJcyG/M05hMmIhRr3HttzHUDx7BGIs44LA/qE4=";
    };
  
--  patches = [ ./unwrap-subprocess.patch ];
-+  patches = [
-+    ./unwrap-subprocess.patch
-+    # fix building with Python 3.13
-+    (fetchpatch2 {
-+      url = "https://github.com/EnterpriseDB/barman/commit/931f997f1d73bbe360abbca737bea9ae93172989.patch?full_index=1";
-+      hash = "sha256-0aqyjsEabxLf4dpC4DeepmypAl7QfCedh7vy98iVifU=";
-+    })
-+  ];
+   patches = [
+@@ -49,12 +50,13 @@ python3Packages.buildPythonApplication rec {
+     python-snappy
+   ];
  
-   build-system = with python3Packages; [
-     distutils
+-  nativeCheckInputs = with python3Packages; [
+-    mock
+-    pytestCheckHook
++  nativeCheckInputs = [
++    python3Packages.lz4
++    python3Packages.mock
++    python3Packages.pytestCheckHook
++    python3Packages.zstandard
++    rsync
+     versionCheckHook
+-    zstandard
+-    lz4
+   ];
+ 
+   disabledTests =

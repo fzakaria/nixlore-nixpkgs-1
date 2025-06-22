@@ -1,21 +1,27 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: floorp: floorp sometimes crashes when navigating youtube
-Date: Sun, 22 Jun 2025 18:02:30 +0000
-Message-ID: <418473.c2994351916@nixpkgs.nixlore.dev>
-In-Reply-To: <418473@nixpkgs.nixlore.dev>
-References: <418473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.djoser: init at 2.3.1
+Date: Sun, 22 Jun 2025 18:09:39 +0000
+Message-ID: <418489.rc2160420815@nixpkgs.nixlore.dev>
+In-Reply-To: <418489.patch.3accd8f7ecd7@nixpkgs.nixlore.dev>
+References: <418489@nixpkgs.nixlore.dev> <418489.patch.3accd8f7ecd7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/418473#issuecomment-2994351916
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418489#discussion_r2160420815
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also experiencing it on hyprland with rtx 3050 ti, started to happen only after #412425. The crashes are totally random and happen at any time on any website
+> diff --git a/pkgs/development/python-modules/djoser/default.nix b/pkgs/development/python-modules/djoser/default.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +
+> +  buildInputs = [
+> +    django
+> +    djangorestframework-simplejwt
+> +    social-auth-app-django
+> +  ];
+> +
+> +  pyproject = true;
 
- - system: `"x86_64-linux"`
- - host os: `Linux 6.15.2-zen1, NixOS, 25.11 (Xantusia), 25.11.20250619.08f2208`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Lix, like Nix) 2.94.0-dev-pre20250620-35c3bfd
+Put this below `version`.

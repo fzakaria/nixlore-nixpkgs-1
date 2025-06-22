@@ -1,21 +1,27 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "x-zvf" <x-zvf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] speki: init at 0.1.0
-Date: Sun, 22 Jun 2025 15:49:55 +0000
-Message-ID: <417442.r2948234304@nixpkgs.nixlore.dev>
-In-Reply-To: <417442@nixpkgs.nixlore.dev>
-References: <417442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] zerotier: add zerotier-systemd-manager AND corresponding service option
+Date: Sun, 22 Jun 2025 16:26:04 +0000
+Message-ID: <417102.rc2160396725@nixpkgs.nixlore.dev>
+In-Reply-To: <417102.rc2160273712@nixpkgs.nixlore.dev>
+References: <417102@nixpkgs.nixlore.dev> <417102.rc2160273712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417442#pullrequestreview-2948234304
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417102#discussion_r2160396725
+X-GitHub-Login: x-zvf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/ze/zerotier-systemd-manager/package.nix b/pkgs/by-name/ze/zerotier-systemd-manager/package.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +    repo = "zerotier-systemd-manager";
+> +    rev = "v${version}";
+> +    sha256 = "sha256-vq6AqrA9ryzLcLEsPD2KbBZhF5YjF48ErIWb8e3b9JI=";
+> +  };
+> +
+> +  vendorHash = "sha256-40e/FFzHbWo0+bZoHQWzM7D60VUEr+ipxc5Tl0X9E2A=";
+> +
+> +  meta = with lib; {
 
-Open the app, click "review"
-
-> ❌if you can read this, i messed up
-
-I changed my mind. maybe still wait for some adoption and polishing from feedback.
+Is required for `lib.maintainers` and `lib.licenses` `lib.platforms`

@@ -1,15 +1,15 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_podofo_0.10.4_=E2=86=92_1.0.0?=
-Date: Sun, 22 Jun 2025 02:37:53 +0000
-Message-ID: <412651.closed.1750559873@nixpkgs.nixlore.dev>
-In-Reply-To: <412651@nixpkgs.nixlore.dev>
-References: <412651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] todds: init at 0.4.1
+Date: Sun, 22 Jun 2025 03:05:59 +0000
+Message-ID: <413001.merged.1750561559@nixpkgs.nixlore.dev>
+In-Reply-To: <413001@nixpkgs.nixlore.dev>
+References: <413001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/412651
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413001
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 6a8b97bb1b3400a9fe770c31ba3bc542b596ddc3.

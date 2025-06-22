@@ -1,27 +1,27 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "debling" <debling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] workflows: log rate limits consistently
-Date: Sun, 22 Jun 2025 20:15:54 +0000
-Message-ID: <419080.rc2160475506@nixpkgs.nixlore.dev>
-In-Reply-To: <419080.patch.356bf98a323f@nixpkgs.nixlore.dev>
-References: <419080@nixpkgs.nixlore.dev> <419080.patch.356bf98a323f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] river-ultitile: init at 1.3.0
+Date: Sun, 22 Jun 2025 20:16:20 +0000
+Message-ID: <419073.rc2160475601@nixpkgs.nixlore.dev>
+In-Reply-To: <419073.rc2160453889@nixpkgs.nixlore.dev>
+References: <419073@nixpkgs.nixlore.dev> <419073.rc2160453889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419080#discussion_r2160475506
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419073#discussion_r2160475601
+X-GitHub-Login: debling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/backport.yml b/.github/workflows/backport.yml
-> @@ -43,6 +43,11 @@ jobs:
->            ref: ${{ github.event.pull_request.head.sha }}
->            token: ${{ steps.app-token.outputs.token }}
->  
-> +      - name: Log current API rate limits
-> +        env:
-> +          GH_TOKEN: ${{ steps.app-token.outputs.token }}
-> +        run: gh api /rate_limit | jq
+> diff --git a/pkgs/by-name/ri/river-ultitile/package.nix b/pkgs/by-name/ri/river-ultitile/package.nix
+> @@ -0,0 +1,74 @@
+> [...]
+> +  version = gitRev;
+> +
+> +  src = fetchFromSourcehut {
+> +    owner = "~midgard";
+> +    repo = programName;
+> +    rev = "v${gitRev}";
+> +    hash = "sha256-whzJZLgd51kXOVq9YVqcADTOyGmHmwJZWzbrZGZx3Ak=";
+> +  };
 
-Testing locally, it doesn't seem necessary to pipe to `jq`. You get a "pretty" output either way.
-
-In an interactive shell, it _does_ display the output in `less` when not piping to `jq`, but I assume GH Actions has `PAGER` set appropriately to avoid this.
+refactored to use `mkDerivation (finalAttrs: {` and changed pname, repo and mainProgram to not share a variable.

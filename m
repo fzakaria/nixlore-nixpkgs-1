@@ -1,13 +1,13 @@
-From: "zspher" <zspher@users.noreply.github.com>
+From: "eli-schwartz" <eli-schwartz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] calibre: add native dialog
-Date: Sun, 22 Jun 2025 04:00:57 +0000
-Message-ID: <416597.rc2160215176@nixpkgs.nixlore.dev>
+Date: Sun, 22 Jun 2025 04:03:19 +0000
+Message-ID: <416597.rc2160215417@nixpkgs.nixlore.dev>
 In-Reply-To: <416597.rc2160115794@nixpkgs.nixlore.dev>
 References: <416597@nixpkgs.nixlore.dev> <416597.rc2160115794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416597#discussion_r2160215176
-X-GitHub-Login: zspher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416597#discussion_r2160215417
+X-GitHub-Login: eli-schwartz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,8 @@ Content-Transfer-Encoding: 8bit
 > + has_linux_file_dialog_helper = False
 > +-if not iswindows and not ismacos and 'CALIBRE_NO_NATIVE_FILEDIALOGS' not in os.environ and getattr(sys, 'frozen', False):
 
-seems that I won't be able to upstream this
+> Do you know the reason why it is disabled for frozen installs? It seems like either this patch should be upstreamed or our derivation is somehow wrong to install it frozen.
+
+It is only enabled for frozen installs, because it circumvents builtin Qt policy.
+
+I rather doubt this derivation is installing it frozen? Frozen means "bundles all deps with an embedded private python runtime and launcher programs that directly call libpython.so rather than using a python interpreter.

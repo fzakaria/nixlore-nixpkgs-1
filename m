@@ -1,20 +1,39 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.05] octoprint: 1.11.0 -> 1.11.2
-Date: Sun, 22 Jun 2025 15:43:17 +0000
-Message-ID: <419024@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] octoprint: 1.11.0 -> 1.11.1
+Date: Sun, 22 Jun 2025 15:43:18 +0000
+Message-ID: <419024.patch.daeb35a6d0d9@nixpkgs.nixlore.dev>
+In-Reply-To: <419024@nixpkgs.nixlore.dev>
+References: <419024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419024/commits/daeb35a6d0d9049a658eaf1fe79ebd3f0581b9e5
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport of #408118 and #415891 to `release-25.05`. Fixes 2 CVEs.
-
-- [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-    * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit e1d7ee20aba5f2ec91fb956f6ba26725a67eb708)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/419024
-base-commit: 5cc6e389324b1c79b62051b8156d9ce26407a358
+ pkgs/by-name/oc/octoprint/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/oc/octoprint/package.nix b/pkgs/by-name/oc/octoprint/package.nix
+index 9debb63258ef..182f7382702f 100644
+--- a/pkgs/by-name/oc/octoprint/package.nix
++++ b/pkgs/by-name/oc/octoprint/package.nix
+@@ -73,13 +73,13 @@ let
+       (self: super: {
+         octoprint = self.buildPythonPackage rec {
+           pname = "OctoPrint";
+-          version = "1.11.0";
++          version = "1.11.1";
+ 
+           src = fetchFromGitHub {
+             owner = "OctoPrint";
+             repo = "OctoPrint";
+             rev = version;
+-            hash = "sha256-Zc9t2mZQVvwJsyd0VaS8tMdGm9Ix3/QNl5ogeOTohVU=";
++            hash = "sha256-eH5AWeER2spiWgtRM5zMp40OakpM5TMXO07WjdY7gNU=";
+           };
+ 
+           propagatedBuildInputs =

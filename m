@@ -1,15 +1,27 @@
-From: "Samasaur1" <Samasaur1@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnu: add g prefix for compatibility of macos homebrew
-Date: Sun, 22 Jun 2025 01:08:30 +0000
-Message-ID: <418166.c2993853249@nixpkgs.nixlore.dev>
-In-Reply-To: <418166@nixpkgs.nixlore.dev>
-References: <418166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.smtml: init at 0.7.0
+Date: Sun, 22 Jun 2025 01:25:57 +0000
+Message-ID: <418547.rc2160195501@nixpkgs.nixlore.dev>
+In-Reply-To: <418547.patch.56248dcf3b66@nixpkgs.nixlore.dev>
+References: <418547@nixpkgs.nixlore.dev> <418547.patch.56248dcf3b66@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418166#issuecomment-2993853249
-X-GitHub-Login: Samasaur1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418547#discussion_r2160195501
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I vaguely recall that there was something that didn't behave super nicely when symlinking, but the only thing I can think of is the title of the manpages, which isn't affected by `--program-prefix` anyway. I attempted some investigation here and only managed to confuse myself further, so I'm happy withdrawing my argument and going with symlinks
+> diff --git a/pkgs/development/ocaml-modules/smtml/default.nix b/pkgs/development/ocaml-modules/smtml/default.nix
+> @@ -0,0 +1,78 @@
+> [...]
+> +  ];
+> +
+> +  nativeCheckInputs = [
+> +    mdx.bin
+> +  ];
+> +
+> +  # Error: Library "mdx.top" not found.
+> +  doCheck = false;
+
+@vbgl any thoughts on how to troubleshoot this mdx error?

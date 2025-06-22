@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "abhisheksingh0x558" <abhisheksingh0x558@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xmrig-mo: 6.22.3-mo1 -> 6.23.0-mo1
-Date: Sun, 22 Jun 2025 14:19:43 +0000
-Message-ID: <418564.merged.1750601983@nixpkgs.nixlore.dev>
-In-Reply-To: <418564@nixpkgs.nixlore.dev>
-References: <418564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zrok: support darwin platforms
+Date: Sun, 22 Jun 2025 14:23:53 +0000
+Message-ID: <418700.c2994244411@nixpkgs.nixlore.dev>
+In-Reply-To: <418700@nixpkgs.nixlore.dev>
+References: <418700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418564
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418700#issuecomment-2994244411
+X-GitHub-Login: abhisheksingh0x558
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 23b1f5b006d7a6742ae4e06fb391b8f39c669a76.
+@bennyandresen when testing this locally on my intel based mac i am facing an issue while this is run `patchelf --set-interpreter "${interpreter}" "$out/bin/zrok"`. is there a way to handle this gracefully across platforms?

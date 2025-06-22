@@ -1,89 +1,38 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.kmapper: cleanup
-Date: Sun, 22 Jun 2025 22:44:19 +0000
-Message-ID: <419111.patch.c7758245ad23@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.kmapper: add missing test dependency
+Date: Sun, 22 Jun 2025 22:44:20 +0000
+Message-ID: <419111.patch.c2c115b35820@nixpkgs.nixlore.dev>
 In-Reply-To: <419111@nixpkgs.nixlore.dev>
 References: <419111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419111/commits/c7758245ad23ee95b70e16331f7b37248cffaf7d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419111/commits/c2c115b35820566b87cabb15ab4cbbbb06a04848
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/kmapper/default.nix        | 35 +++++++++++--------
- 1 file changed, 21 insertions(+), 14 deletions(-)
+ pkgs/development/python-modules/kmapper/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/development/python-modules/kmapper/default.nix b/pkgs/development/python-modules/kmapper/default.nix
-index d0a1d730bbce..f71c6c60a69f 100644
+index f71c6c60a69f..895e94b1db51 100644
 --- a/pkgs/development/python-modules/kmapper/default.nix
 +++ b/pkgs/development/python-modules/kmapper/default.nix
-@@ -2,17 +2,23 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
-+
-+  # build-system
-   setuptools,
--  scikit-learn,
-+
-+  # dependencies
-+  jinja2,
-   numpy,
-+  scikit-learn,
+@@ -13,6 +13,7 @@
    scipy,
--  jinja2,
--  pytestCheckHook,
--  networkx,
--  matplotlib,
-+
-+  # tests
+ 
+   # tests
++  anywidget,
    igraph,
--  plotly,
    ipywidgets,
-+  matplotlib,
-+  networkx,
-+  plotly,
-+  pytestCheckHook,
- }:
- 
- buildPythonPackage rec {
-@@ -30,27 +36,28 @@ buildPythonPackage rec {
-   build-system = [ setuptools ];
- 
-   dependencies = [
--    scikit-learn
-+    jinja2
-     numpy
-+    scikit-learn
-     scipy
--    jinja2
-   ];
- 
+   matplotlib,
+@@ -45,6 +46,7 @@ buildPythonPackage rec {
    pythonImportsCheck = [ "kmapper" ];
  
    nativeCheckInputs = [
--    pytestCheckHook
--    networkx
--    matplotlib
++    anywidget
      igraph
--    plotly
      ipywidgets
-+    matplotlib
-+    networkx
-+    plotly
-+    pytestCheckHook
-   ];
- 
--  meta = with lib; {
-+  meta = {
-     description = "Python implementation of Mapper algorithm for Topological Data Analysis";
-     homepage = "https://kepler-mapper.scikit-tda.org/";
--    license = licenses.mit;
-+    changelog = "https://github.com/scikit-tda/kepler-mapper/releases/tag/v${version}";
-+    license = lib.licenses.mit;
-     maintainers = [ ];
-   };
- }
+     matplotlib

@@ -1,15 +1,21 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.plotly: 6.1.0 -> 6.1.2
-Date: Sun, 22 Jun 2025 17:53:49 +0000
-Message-ID: <418348.c2994347713@nixpkgs.nixlore.dev>
-In-Reply-To: <418348@nixpkgs.nixlore.dev>
-References: <418348@nixpkgs.nixlore.dev>
+Subject: Re: floorp: floorp sometimes crashes when navigating youtube
+Date: Sun, 22 Jun 2025 18:02:30 +0000
+Message-ID: <418473.c2994351916@nixpkgs.nixlore.dev>
+In-Reply-To: <418473@nixpkgs.nixlore.dev>
+References: <418473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418348#issuecomment-2994347713
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/418473#issuecomment-2994351916
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually, let's do https://github.com/NixOS/nixpkgs/pull/418321 instead. It seems to make more changes and is older (I just wasn't pinged for some reason?)
+Also experiencing it on hyprland with rtx 3050 ti, started to happen only after #412425. The crashes are totally random and happen at any time on any website
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.15.2-zen1, NixOS, 25.11 (Xantusia), 25.11.20250619.08f2208`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Lix, like Nix) 2.94.0-dev-pre20250620-35c3bfd

@@ -1,36 +1,49 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "different-name" <different-name@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] workflows: log rate limits consistently
-Date: Sun, 22 Jun 2025 20:30:21 +0000
-Message-ID: <419080.r2948323014@nixpkgs.nixlore.dev>
-In-Reply-To: <419080@nixpkgs.nixlore.dev>
-References: <419080@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.useful-types: init at 0.2.1
+Date: Sun, 22 Jun 2025 20:30:47 +0000
+Message-ID: <419086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419080#pullrequestreview-2948323014
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419086
+X-GitHub-Login: different-name
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+`useful-types` is a Python library for composing runtime type checks.
+https://github.com/hauntsaninja/useful_types
 
-This should be useful data. Ironically, at the cost of two requests per fun :joy: 
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
 
 ---
 
-> This will give us a better idea about:
-> 
-> * Which jobs use the most API calls and can possibly be made more efficient.
-> * Which rate limits apply exactly to which tokens.
+Add a :+1: [reaction] to [pull requests you find important].
 
-Note that while this _will_ give us a better idea, it still won't be perfect...
-
-We will never know confidently how much of the ratelimit used up while the job was running was used _by_ this run, because other runs workflows would be running concurrently, using up the same ratelimit.
-
-E.g. workflow A might make 5 requests, but if something else is running at the same time, also making requests, then the ratelimit might go down by (say) 15 during the span of its run, even though only 5 were made by workflow A.
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-
-Regardless of the above caveats, this is still more info than we have currently and it will help with investigating https://github.com/NixOS/nixpkgs/pull/418504#issuecomment-2994388463.
-
-Reviewed-by: MattSturgeon <MattSturgeon@users.noreply.github.com>
+GitHub: https://github.com/NixOS/nixpkgs/pull/419086
+base-commit: 6b5500da4b1918ab6fa3e9e0dce8102510f203f7

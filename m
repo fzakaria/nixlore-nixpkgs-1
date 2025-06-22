@@ -1,15 +1,22 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "sleepy-nols" <sleepy-nols@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ansible-compat: 25.5.0 -> 25.6.0
-Date: Sun, 22 Jun 2025 14:44:18 +0000
-Message-ID: <418724.merged.1750603458@nixpkgs.nixlore.dev>
-In-Reply-To: <418724@nixpkgs.nixlore.dev>
-References: <418724@nixpkgs.nixlore.dev>
+Subject: Re: nixos/immich-machine-learning: huggingface-hub permissions error
+Date: Sun, 22 Jun 2025 14:45:50 +0000
+Message-ID: <418799.c2994255683@nixpkgs.nixlore.dev>
+In-Reply-To: <418799@nixpkgs.nixlore.dev>
+References: <418799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418724
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/418799#issuecomment-2994255683
+X-GitHub-Login: sleepy-nols
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 69ed42805511514a1375e512e6aa0248ec398fd5.
+I've done a bit of testing. On 1.132.3 things seem to work fine. I will do a bisect later when I find some time.
+
+```
+  nixpkgsTest = import (fetchTarball {
+   url = "https://github.com/NixOS/nixpkgs/archive/46224bfbaeaeea01782d54e3dda5bfb4af94309d.tar.gz"; 
+    sha256 = "0ki0xln1i5j83fqzx9wbin1m0jwfjyaqzyvjdvmz5kj0s62c9lgl"; 
+  }) { };
+```

@@ -1,38 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] catppuccin-sddm: 1.0.0 -> 1.1.0
-Date: Sun, 22 Jun 2025 07:41:23 +0000
-Message-ID: <418928.patch.85e7a555e06e@nixpkgs.nixlore.dev>
-In-Reply-To: <418928@nixpkgs.nixlore.dev>
-References: <418928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python313Packages.pyliblo: switch to pyliblo3 fork
+Date: Sun, 22 Jun 2025 07:50:33 +0000
+Message-ID: <418925.rc2160254491@nixpkgs.nixlore.dev>
+In-Reply-To: <418925.patch.0702aae21760@nixpkgs.nixlore.dev>
+References: <418925@nixpkgs.nixlore.dev> <418925.patch.0702aae21760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418928/commits/85e7a555e06e634682cd55bb3767aa05e21eac84
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418925#discussion_r2160254491
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/catppuccin-sddm/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/audio/carla/default.nix b/pkgs/applications/audio/carla/default.nix
+> @@ -36,6 +37,14 @@ stdenv.mkDerivation (finalAttrs: {
+>      hash = "sha256-FM/6TtNhDml1V9C5VisjLcZ3CzXsuwCZrsoz4yP3kI8=";
+>    };
+>  
+> +  patches = [
+> +    # Enable using the forked pyliblo3 over the unmaintained pyliblo
+> +    (fetchpatch {
 
-diff --git a/pkgs/by-name/ca/catppuccin-sddm/package.nix b/pkgs/by-name/ca/catppuccin-sddm/package.nix
-index 1de2521a5f42..4a26920b6aa2 100644
---- a/pkgs/by-name/ca/catppuccin-sddm/package.nix
-+++ b/pkgs/by-name/ca/catppuccin-sddm/package.nix
-@@ -12,13 +12,13 @@
- }:
- stdenvNoCC.mkDerivation rec {
-   pname = "catppuccin-sddm";
--  version = "1.0.0";
-+  version = "1.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "catppuccin";
-     repo = "sddm";
-     rev = "v${version}";
--    hash = "sha256-SdpkuonPLgCgajW99AzJaR8uvdCPi4MdIxS5eB+Q9WQ=";
-+    hash = "sha256-mDOiIGcpIvl4d3Dtsb2AX/1OggFEJ+hAjCd2LH7lqv0=";
-   };
- 
-   dontWrapQtApps = true;
+```suggestion
+    (fetchpatch2 {
+```
+
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#fetching-patches

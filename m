@@ -1,27 +1,28 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "pinpox" <pinpox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/{libeufin,roundcube,immich}: fix postgresql.package regression
-Date: Sun, 22 Jun 2025 11:10:06 +0000
-Message-ID: <418514.rc2160302793@nixpkgs.nixlore.dev>
-In-Reply-To: <418514.rc2160295566@nixpkgs.nixlore.dev>
-References: <418514@nixpkgs.nixlore.dev> <418514.rc2160295566@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gramps: 6.0.2 -> 6.0.3
+Date: Sun, 22 Jun 2025 11:18:55 +0000
+Message-ID: <418102.c2994131627@nixpkgs.nixlore.dev>
+In-Reply-To: <418102@nixpkgs.nixlore.dev>
+References: <418102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418514#discussion_r2160302793
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418102#issuecomment-2994131627
+X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/mail/roundcube.nix b/nixos/modules/services/mail/roundcube.nix
-> @@ -281,7 +281,9 @@ in
->          after = [ "network-online.target" ];
->          wantedBy = [ "multi-user.target" ];
->  
-> -        path = [ config.services.postgresql.package ];
-> +        path = [
-> +          (if cfg.database.host == "localhost" then config.services.postgresql.package else pkgs.postgresql)
-> +        ];
+## `nixpkgs-review` result
 
-I just used the same condition that is used a bit further up for `requires` and `after`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Edit: But ofc, you are right - `services.postgresql` is enabled based on `localDB`, so we should use that.
+Command: `nixpkgs-review pr 418102`
+Commit: `c71493459b3b776c738d4777c35d87d9ff9a8b6d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- gramps
+- gramps.dist

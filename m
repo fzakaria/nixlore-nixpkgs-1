@@ -1,61 +1,196 @@
-From: "ners" <ners@users.noreply.github.com>
+From: "ners" <ners@gmx.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] jetbrains: 2025.1.1 -> 2025.1.5
-Date: Sun, 22 Jun 2025 15:48:12 +0000
-Message-ID: <419026@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] jetbrains: patch libxml2 dependency
+Date: Sun, 22 Jun 2025 15:48:13 +0000
+Message-ID: <419026.patch.2f1f373630a5@nixpkgs.nixlore.dev>
+In-Reply-To: <419026@nixpkgs.nixlore.dev>
+References: <419026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419026
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419026/commits/2f1f373630a56e7e708cd69d4ec4ac4277cb75b1
 X-GitHub-Login: ners
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Fixes https://github.com/NixOS/nixpkgs/issues/425328
-```
-jetbrains.clion: 2025.1.2 -> 2025.1.4
-jetbrains.dataspell: 2025.1.1 -> 2025.1.2.1
-jetbrains.goland: 2025.1.2 -> 2025.1.4
-jetbrains.idea-community: 2025.1.2 -> 2025.1.4.1
-jetbrains.idea-ultimate: 2025.1.2 -> 2025.1.4.1
-jetbrains.phpstorm: 2025.1.2 -> 2025.1.4.1
-jetbrains.pycharm-community: 2025.1.2 -> 2025.1.3.1
-jetbrains.pycharm-professional: 2025.1.2 -> 2025.1.3.1
-jetbrains.rider: 2025.1.2 -> 2025.1.4
-jetbrains.ruby-mine: 2025.1.2 -> 2025.1.4.1
-jetbrains.rust-rover: 2025.1.3 -> 2025.1.5
-jetbrains.webstorm: 2025.1.2 -> 2025.1.4.1
-```
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ .../editors/jetbrains/default.nix             | 104 +++++++-----------
+ 1 file changed, 38 insertions(+), 66 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/419026
-base-commit: 974b7c9047733353fd661f467d511f0bdac1c670
+diff --git a/pkgs/applications/editors/jetbrains/default.nix b/pkgs/applications/editors/jetbrains/default.nix
+index d6e149521159..ae843364d84f 100644
+--- a/pkgs/applications/editors/jetbrains/default.nix
++++ b/pkgs/applications/editors/jetbrains/default.nix
+@@ -91,7 +91,7 @@ let
+         ++ lib.optionals (stdenv.hostPlatform.isLinux && forceWayland) [
+           ''--add-flags "\''${WAYLAND_DISPLAY:+-Dawt.toolkit.name=WLToolkit}"''
+         ];
+-      extraLdPath = extraLdPath ++ lib.optionals (stdenv.hostPlatform.isLinux) [ libGL ];
++      extraLdPath = extraLdPath ++ lib.optionals stdenv.hostPlatform.isLinux [ libGL ];
+       src =
+         if fromSource then
+           communitySources."${pname}"
+@@ -160,6 +160,18 @@ let
+       }
+     );
+ 
++  patchSharedLibs = lib.optionalString stdenv.hostPlatform.isLinux ''
++    ls -d \
++      $out/*/bin/*/linux/*/lib/liblldb.so \
++      $out/*/bin/*/linux/*/lib/python3.8/lib-dynload/* \
++      $out/*/plugins/*/bin/*/linux/*/lib/liblldb.so \
++      $out/*/plugins/*/bin/*/linux/*/lib/python3.8/lib-dynload/* |
++    xargs patchelf \
++      --replace-needed libssl.so.10 libssl.so \
++      --replace-needed libcrypto.so.10 libcrypto.so \
++      --replace-needed libcrypt.so.1 libcrypt.so \
++      ${lib.optionalString stdenv.hostPlatform.isAarch "--replace-needed libxml2.so.2 libxml2.so"}
++  '';
+ in
+ rec {
+   # Sorted alphabetically
+@@ -176,7 +188,7 @@ rec {
+     (mkJetBrainsProduct {
+       pname = "clion";
+       extraBuildInputs =
+-        lib.optionals (stdenv.hostPlatform.isLinux) [
++        lib.optionals stdenv.hostPlatform.isLinux [
+           fontconfig
+           python3
+           stdenv.cc.cc
+@@ -185,7 +197,7 @@ rec {
+           lttng-ust_2_12
+           musl
+         ]
+-        ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) [
++        ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch) [
+           expat
+           libxml2
+           xz
+@@ -194,35 +206,17 @@ rec {
+       (attrs: {
+         postInstall =
+           (attrs.postInstall or "")
+-          + lib.optionalString (stdenv.hostPlatform.isLinux) ''
+-            (
+-              cd $out/clion
+-
+-              for dir in plugins/clion-radler/DotFiles/linux-*; do
+-                rm -rf $dir/dotnet
+-                ln -s ${dotnet-sdk}/share/dotnet $dir/dotnet
+-              done
+-            )
++          + lib.optionalString stdenv.hostPlatform.isLinux ''
++            for dir in $out/clion/plugins/clion-radler/DotFiles/linux-*; do
++              rm -rf $dir/dotnet
++              ln -s ${dotnet-sdk}/share/dotnet $dir/dotnet
++            done
+           '';
+ 
+-        postFixup =
+-          (attrs.postFixup or "")
+-          + lib.optionalString (stdenv.hostPlatform.isLinux) ''
+-            (
+-              cd $out/clion
+-
+-              # I think the included gdb has a couple of patches, so we patch it instead of replacing
+-              ls -d $PWD/bin/gdb/linux/*/lib/python3.8/lib-dynload/* |
+-              xargs patchelf \
+-                --replace-needed libssl.so.10 libssl.so \
+-                --replace-needed libcrypto.so.10 libcrypto.so
+-
+-              ls -d $PWD/bin/lldb/linux/*/lib/python3.8/lib-dynload/* |
+-              xargs patchelf \
+-                --replace-needed libssl.so.10 libssl.so \
+-                --replace-needed libcrypto.so.10 libcrypto.so
+-            )
+-          '';
++        postFixup = ''
++          ${attrs.postFixup or ""}
++          ${patchSharedLibs}
++        '';
+       });
+ 
+   datagrip = mkJetBrainsProduct {
+@@ -335,7 +329,7 @@ rec {
+         lttng-ust_2_12
+         musl
+       ]
+-      ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) [
++      ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch) [
+         expat
+         libxml2
+         xz
+@@ -350,21 +344,13 @@ rec {
+       (attrs: {
+         postInstall =
+           (attrs.postInstall or "")
+-          + lib.optionalString (stdenv.hostPlatform.isLinux) ''
+-            (
+-              cd $out/rider
+-
+-              ls -d $PWD/plugins/cidr-debugger-plugin/bin/lldb/linux/*/lib/python3.8/lib-dynload/* |
+-              xargs patchelf \
+-                --replace-needed libssl.so.10 libssl.so \
+-                --replace-needed libcrypto.so.10 libcrypto.so \
+-                --replace-needed libcrypt.so.1 libcrypt.so
+-
+-              for dir in lib/ReSharperHost/linux-*; do
+-                rm -rf $dir/dotnet
+-                ln -s ${dotnet-sdk}/share/dotnet $dir/dotnet
+-              done
+-            )
++          + lib.optionalString stdenv.hostPlatform.isLinux ''
++            ${patchSharedLibs}
++
++            for dir in $out/rider/lib/ReSharperHost/linux-*; do
++              rm -rf $dir/dotnet
++              ln -s ${dotnet-sdk}/share/dotnet $dir/dotnet
++            done
+           '';
+       });
+ 
+@@ -380,38 +366,24 @@ rec {
+     (mkJetBrainsProduct {
+       pname = "rust-rover";
+       extraBuildInputs =
+-        lib.optionals (stdenv.hostPlatform.isLinux) [
++        lib.optionals stdenv.hostPlatform.isLinux [
+           python3
+           openssl
+           libxcrypt-legacy
+           fontconfig
+           xorg.libX11
+         ]
+-        ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) [
++        ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch) [
+           expat
+           libxml2
+           xz
+         ];
+     }).overrideAttrs
+       (attrs: {
+-        postFixup =
+-          (attrs.postFixup or "")
+-          + lib.optionalString (stdenv.hostPlatform.isLinux) ''
+-            (
+-              cd $out/rust-rover
+-
+-              # Copied over from clion (gdb seems to have a couple of patches)
+-              ls -d $PWD/bin/gdb/linux/*/lib/python3.8/lib-dynload/* |
+-              xargs patchelf \
+-                --replace-needed libssl.so.10 libssl.so \
+-                --replace-needed libcrypto.so.10 libcrypto.so
+-
+-              ls -d $PWD/bin/lldb/linux/*/lib/python3.8/lib-dynload/* |
+-              xargs patchelf \
+-                --replace-needed libssl.so.10 libssl.so \
+-                --replace-needed libcrypto.so.10 libcrypto.so
+-            )
+-          '';
++        postFixup = ''
++          ${attrs.postFixup or ""}
++          ${patchSharedLibs}
++        '';
+       });
+ 
+   webstorm = mkJetBrainsProduct {

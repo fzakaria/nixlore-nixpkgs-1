@@ -1,13 +1,13 @@
-From: "zspher" <zspher@users.noreply.github.com>
+From: "eli-schwartz" <eli-schwartz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] calibre: add native dialog
-Date: Sun, 22 Jun 2025 04:58:48 +0000
-Message-ID: <416597.rc2160222716@nixpkgs.nixlore.dev>
+Date: Sun, 22 Jun 2025 05:51:05 +0000
+Message-ID: <416597.rc2160230239@nixpkgs.nixlore.dev>
 In-Reply-To: <416597.rc2160115794@nixpkgs.nixlore.dev>
 References: <416597@nixpkgs.nixlore.dev> <416597.rc2160115794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416597#discussion_r2160222716
-X-GitHub-Login: zspher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416597#discussion_r2160230239
+X-GitHub-Login: eli-schwartz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,5 +24,6 @@ Content-Transfer-Encoding: 8bit
 > + has_linux_file_dialog_helper = False
 > +-if not iswindows and not ismacos and 'CALIBRE_NO_NATIVE_FILEDIALOGS' not in os.environ and getattr(sys, 'frozen', False):
 
-@eli-schwartz this could be a distribution issue. On ubuntu, zenity is used
-though, this issue also happens in EndeavorOS with zenity installed (with calibre 8.5 and installed with pacman)
+It cannot possibly be a distribution issue.
+
+It is a "you are wanting to do a bad thing that shouldn't be done" issue.

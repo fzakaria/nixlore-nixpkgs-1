@@ -1,15 +1,18 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libajantv2: 17.1.3 -> 17.5.0
+Subject: Packaging request: yavta
 Date: Sun, 22 Jun 2025 19:03:43 +0000
-Message-ID: <419060.closed.1750619023@nixpkgs.nixlore.dev>
-In-Reply-To: <419060@nixpkgs.nixlore.dev>
-References: <419060@nixpkgs.nixlore.dev>
+Message-ID: <419068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419060
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/419068
+X-GitHub-Login: deliciouslytyped
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+https://git.ideasonboard.org/yavta.git
+Yet Another V4L2 Test Application
+License: GPL v2
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/419068

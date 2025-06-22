@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uwsm: 0.21.8 -> 0.22.0
-Date: Sun, 22 Jun 2025 05:38:54 +0000
-Message-ID: <418851.merged.1750570734@nixpkgs.nixlore.dev>
-In-Reply-To: <418851@nixpkgs.nixlore.dev>
-References: <418851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] erofs-utils: 1.8.6 -> 1.8.7
+Date: Sun, 22 Jun 2025 05:46:17 +0000
+Message-ID: <418884.c2993953910@nixpkgs.nixlore.dev>
+In-Reply-To: <418884@nixpkgs.nixlore.dev>
+References: <418884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418851
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418884#issuecomment-2993953910
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a003dc975416ade78a03694fab3bf524c96177d1.
+@NixOS/nixpkgs-merge-bot merge

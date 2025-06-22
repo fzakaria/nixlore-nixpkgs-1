@@ -1,15 +1,25 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.google: 6.39.0 -> 6.40.0
-Date: Sun, 22 Jun 2025 14:48:49 +0000
-Message-ID: <418783.merged.1750603729@nixpkgs.nixlore.dev>
-In-Reply-To: <418783@nixpkgs.nixlore.dev>
-References: <418783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nginx: listen to all ipv6 when enabled
+Date: Sun, 22 Jun 2025 14:49:26 +0000
+Message-ID: <418904.c2994257487@nixpkgs.nixlore.dev>
+In-Reply-To: <418904@nixpkgs.nixlore.dev>
+References: <418904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418783
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418904#issuecomment-2994257487
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3e1f07c0b2fd75c4f42f263bfb6cf89cf08a6e64.
+> it doesn't match any listen blocks, so
+
+Regarding that observation. The docs state
+
+> The default_server parameter, if present, will cause the server to become the default server for the specified address:port pair
+
+which means that nothing should be matched (and probably there shouldn't be anything listening in the first place), right?
+
+Can you give me a minimal reproducer of that, please?
+
+I'd really like to understand what's going on first before fixing a bug that potentially doesn't even exist.

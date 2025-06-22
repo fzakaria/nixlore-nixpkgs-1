@@ -1,30 +1,30 @@
 From: "Ryan Yin" <xiaoyin_c@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 37/41] grafana: add ryan4yin as a maintainer
-Date: Sun, 22 Jun 2025 05:00:18 +0000
-Message-ID: <418916.patch.62d606d08ffb@nixpkgs.nixlore.dev>
+Subject: [PATCH 38/41] nushell: add ryan4yin as a maintainer
+Date: Sun, 22 Jun 2025 05:00:19 +0000
+Message-ID: <418916.patch.ee19f0a079ba@nixpkgs.nixlore.dev>
 In-Reply-To: <418916@nixpkgs.nixlore.dev>
 References: <418916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418916/commits/62d606d08ffbcf49309775de81b25822735b5e48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418916/commits/ee19f0a079baa7ac8243c612eacc6e80faa9658f
 X-GitHub-Login: ryan4yin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/monitoring/grafana/default.nix | 1 +
+ pkgs/shells/nushell/default.nix | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/servers/monitoring/grafana/default.nix b/pkgs/servers/monitoring/grafana/default.nix
-index 2e212a062c8d..604163ff9fae 100644
---- a/pkgs/servers/monitoring/grafana/default.nix
-+++ b/pkgs/servers/monitoring/grafana/default.nix
-@@ -161,6 +161,7 @@ buildGoModule rec {
-       globin
-       ma27
-       Frostman
+diff --git a/pkgs/shells/nushell/default.nix b/pkgs/shells/nushell/default.nix
+index 8c3d3ef2b748..903cced2a9cd 100644
+--- a/pkgs/shells/nushell/default.nix
++++ b/pkgs/shells/nushell/default.nix
+@@ -95,6 +95,7 @@ rustPlatform.buildRustPackage {
+       Br1ght0ne
+       johntitor
+       joaquintrinanes
 +      ryan4yin
      ];
-     platforms = [
-       "x86_64-linux"
+     mainProgram = "nu";
+   };

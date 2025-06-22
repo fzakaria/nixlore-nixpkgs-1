@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "NoRePercussions" <NoRePercussions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] venera: 1.4.4 -> 1.4.5
-Date: Sun, 22 Jun 2025 14:46:59 +0000
-Message-ID: <418807.merged.1750603619@nixpkgs.nixlore.dev>
-In-Reply-To: <418807@nixpkgs.nixlore.dev>
-References: <418807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nginx: listen to all ipv6 when enabled
+Date: Sun, 22 Jun 2025 14:47:00 +0000
+Message-ID: <418904.c2994256314@nixpkgs.nixlore.dev>
+In-Reply-To: <418904@nixpkgs.nixlore.dev>
+References: <418904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418807
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418904#issuecomment-2994256314
+X-GitHub-Login: NoRePercussions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as def6734cb2c951cbd3558ce45486620b4750f241.
+Thinking some more, the OS must be handling it fine because I can see that it is bound to `::` and because the request reaches nginx at all.
+
+Therefore the problem must be in nginx's routing. Looking around on the internet I see predominantly `::` including nginx's docs: https://nginx.org/en/docs/http/ngx_http_core_module.html#listen. nginx also states that it does its own matching on the `listen` block. Regardless the default should behave as expected.

@@ -1,15 +1,15 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/sshd: add generateHostKeys setting
-Date: Sun, 22 Jun 2025 10:00:47 +0000
-Message-ID: <418136.c2994093068@nixpkgs.nixlore.dev>
-In-Reply-To: <418136@nixpkgs.nixlore.dev>
-References: <418136@nixpkgs.nixlore.dev>
+Subject: Re: nixos/mailman: crash loop
+Date: Sun, 22 Jun 2025 10:09:29 +0000
+Message-ID: <418498.closed.1750586969@nixpkgs.nixlore.dev>
+In-Reply-To: <418498@nixpkgs.nixlore.dev>
+References: <418498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418136#issuecomment-2994093068
-X-GitHub-Login: me-and
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/418498
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've also just updated the tests to show the `pgrep` test actually confirms sshd isn't running, as I've seen far too many tests over the years that pass because they're not testing the thing they're meant to!
+Closed.

@@ -1,27 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "sleepy-nols" <sleepy-nols@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ecapture: support non-core btf mode
-Date: Sun, 22 Jun 2025 02:35:45 +0000
-Message-ID: <418733.rc2160204112@nixpkgs.nixlore.dev>
-In-Reply-To: <418733.rc2160202912@nixpkgs.nixlore.dev>
-References: <418733@nixpkgs.nixlore.dev> <418733.rc2160202912@nixpkgs.nixlore.dev>
+Subject: Re: nixos/immich-machine-learning: huggingface-hub permissions error
+Date: Sun, 22 Jun 2025 02:37:21 +0000
+Message-ID: <418799.c2993891913@nixpkgs.nixlore.dev>
+In-Reply-To: <418799@nixpkgs.nixlore.dev>
+References: <418799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418733#discussion_r2160204112
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/418799#issuecomment-2993891913
+X-GitHub-Login: sleepy-nols
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ec/ecapture/package.nix b/pkgs/by-name/ec/ecapture/package.nix
-> @@ -94,16 +97,23 @@ buildGoModule rec {
-> [...]
-> +      substituteInPlace Makefile \
-> +        --replace-fail '/bin/bash' '${lib.getExe bash}'
-> +    ''
-> +    + lib.optionalString withNonBTF ''
-> +      substituteInPlace variables.mk \
-> +        --replace-fail "-emit-llvm" "-emit-llvm -I${kernel.dev}/lib/modules/${kernel.modDirVersion}/build/include -Wno-error=implicit-function-declaration"
-> +      KERN_BUILD_PATH=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build KERN_SRC_PATH=${kernel.dev}/lib/modules/${kernel.modDirVersion}/source make ebpf_noncore
-> +    ''
-
-Why don't just inherit `pname` `version` `src` `vendorHash` and add `go-bindata` there?
+I came across the same issue on 25.11pre818804.08f22084e608 (Xantusia), I initially was on 1.135.0 tried updating to 1.135.3 but that did not help.

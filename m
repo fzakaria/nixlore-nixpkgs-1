@@ -1,17 +1,37 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sdl3: fix cross compilation
-Date: Sun, 22 Jun 2025 10:52:09 +0000
-Message-ID: <418646.c2994119022@nixpkgs.nixlore.dev>
-In-Reply-To: <418646@nixpkgs.nixlore.dev>
-References: <418646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.hexstring: unbreak
+Date: Sun, 22 Jun 2025 11:01:34 +0000
+Message-ID: <418719.rc2160300886@nixpkgs.nixlore.dev>
+In-Reply-To: <418719.rc2160285234@nixpkgs.nixlore.dev>
+References: <418719@nixpkgs.nixlore.dev> <418719.rc2160285234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418646#issuecomment-2994119022
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418719#discussion_r2160300886
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This causes the testtray binary to complain about missing assets.
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -2528,6 +2528,24 @@ with haskellLib;
+> [...]
+> +        ${pkgs.buildPackages.dos2unix}/bin/dos2unix src/Data/HexString.hs
+> +      '';
+> +    patches = old.patches or [ ] ++ [
+> +      (pkgs.fetchpatch {
+> +        name = "fix-base16-bytestring-compat";
+> +        url = "https://github.com/solatis/haskell-hexstring/pull/4/commits/4f0a27c64ecb4a767eeea2efebebfd7edba18de0.patch";
+> +        hash = "sha256-DHT566Ov1D++1VNjUor9xSeOsuSi2LPiIAGT55gqr8s=";
+> +      })
 
-This is an issue with the testtray test upstream, I've opened https://github.com/libsdl-org/SDL/pull/13252 to address this.
+This alternative is a little more resistant to force pushes.
+
+```suggestion
+      (pkgs.fetchpatch {
+        name = "fix-base16-bytestring-compat";
+        url = "https://github.com/solatis/haskell-hexstring/commit/4f0a27c64ecb4a767eeea2efebebfd7edba18de0.patch";
+        hash = "sha256-DHT566Ov1D++1VNjUor9xSeOsuSi2LPiIAGT55gqr8s=";
+      })
+```
+
+W.r.t. policy. We should not discuss it on this PR, but separately. For what it's worth, it has been the clear policy to prefer fetching patches over vendoring them in the context of `haskellPackages` for more than half a decade, so the current state of the PR is alright.

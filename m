@@ -1,30 +1,30 @@
 From: "Ryan Yin" <xiaoyin_c@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/41] just: add ryan4yin as a maintainer
-Date: Sun, 22 Jun 2025 04:59:59 +0000
-Message-ID: <418916.patch.d216d23c9609@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/41] k9s: add ryan4yin as a maintainer
+Date: Sun, 22 Jun 2025 05:00:00 +0000
+Message-ID: <418916.patch.c4d6639a6324@nixpkgs.nixlore.dev>
 In-Reply-To: <418916@nixpkgs.nixlore.dev>
 References: <418916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418916/commits/d216d23c9609166ab19438de1a54b7cfe70cd4ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418916/commits/c4d6639a63247ee6b06b9b68a4233c8160e3fc4a
 X-GitHub-Login: ryan4yin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ju/just/package.nix | 1 +
+ pkgs/by-name/k9/k9s/package.nix | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/by-name/ju/just/package.nix b/pkgs/by-name/ju/just/package.nix
-index 29d2b6246674..2ce78f85a987 100644
---- a/pkgs/by-name/ju/just/package.nix
-+++ b/pkgs/by-name/ju/just/package.nix
-@@ -116,6 +116,7 @@ rustPlatform.buildRustPackage rec {
-     maintainers = with lib.maintainers; [
-       xrelkd
-       jk
+diff --git a/pkgs/by-name/k9/k9s/package.nix b/pkgs/by-name/k9/k9s/package.nix
+index 6160f1db8478..e0f3491d2726 100644
+--- a/pkgs/by-name/k9/k9s/package.nix
++++ b/pkgs/by-name/k9/k9s/package.nix
+@@ -76,6 +76,7 @@ buildGoModule rec {
+       bryanasdev000
+       qjoly
+       devusb
 +      ryan4yin
      ];
-     mainProgram = "just";
    };
+ }

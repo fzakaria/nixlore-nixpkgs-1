@@ -1,40 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.adafruit-platformdetect: 3.79.0 -> 3.80.0
-Date: Sun, 22 Jun 2025 18:09:16 +0000
-Message-ID: <419052.patch.430d1cc4b1a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.adafruit-platformdetect: refactor
+Date: Sun, 22 Jun 2025 18:09:17 +0000
+Message-ID: <419052.patch.89a43bad9f21@nixpkgs.nixlore.dev>
 In-Reply-To: <419052@nixpkgs.nixlore.dev>
 References: <419052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419052/commits/430d1cc4b1a2e9a82c89082d9394bd3e8d3e5a9f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419052/commits/89a43bad9f217cf559bc04b0e063a7d8d2f8c7c9
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/adafruit-platformdetect/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/adafruit-platformdetect/default.nix       | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/adafruit-platformdetect/default.nix b/pkgs/development/python-modules/adafruit-platformdetect/default.nix
-index 76f5cae46860..fa4010950cec 100644
+index fa4010950cec..52122e3bb470 100644
 --- a/pkgs/development/python-modules/adafruit-platformdetect/default.nix
 +++ b/pkgs/development/python-modules/adafruit-platformdetect/default.nix
-@@ -8,7 +8,7 @@
+@@ -3,7 +3,6 @@
+   buildPythonPackage,
+   fetchPypi,
+   setuptools-scm,
+-  pythonOlder,
+ }:
  
  buildPythonPackage rec {
-   pname = "adafruit-platformdetect";
--  version = "3.79.0";
-+  version = "3.80.0";
+@@ -11,8 +10,6 @@ buildPythonPackage rec {
+   version = "3.80.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.7";
-@@ -16,7 +16,7 @@ buildPythonPackage rec {
+-  disabled = pythonOlder "3.7";
+-
    src = fetchPypi {
      pname = "adafruit_platformdetect";
      inherit version;
--    hash = "sha256-E/UixKuSRBYAw/R/15WxYQpkYDSSLs0svB4gfGTDz38=";
-+    hash = "sha256-b/qdAm0WhWdMp0GcF0qrn8R1yPiYA192gpL/kHD/qQs=";
+@@ -30,7 +27,7 @@ buildPythonPackage rec {
+     description = "Platform detection for use by Adafruit libraries";
+     homepage = "https://github.com/adafruit/Adafruit_Python_PlatformDetect";
+     changelog = "https://github.com/adafruit/Adafruit_Python_PlatformDetect/releases/tag/${version}";
+-    license = with licenses; [ mit ];
++    license = licenses.mit;
+     maintainers = with maintainers; [ fab ];
    };
- 
-   build-system = [ setuptools-scm ];
+ }

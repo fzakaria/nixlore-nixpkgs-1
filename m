@@ -1,19 +1,60 @@
-From: "clebs" <clebs@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wideriver: 1.2.0 -> 1.2.1
-Date: Sun, 22 Jun 2025 22:21:00 +0000
-Message-ID: <418151.r2948355673@nixpkgs.nixlore.dev>
-In-Reply-To: <418151@nixpkgs.nixlore.dev>
-References: <418151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.plotly: 6.1.0 -> 6.1.2, unbreak on darwin
+Date: Sun, 22 Jun 2025 22:47:11 +0000
+Message-ID: <418321.c2994499888@nixpkgs.nixlore.dev>
+In-Reply-To: <418321@nixpkgs.nixlore.dev>
+References: <418321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418151#pullrequestreview-2948355673
-X-GitHub-Login: clebs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418321#issuecomment-2994499888
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-LGTM
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: clebs <clebs@users.noreply.github.com>
+Command: `nixpkgs-review pr 418321 --package python312Packages.plotly --package python313Packages.plotly`
+Commit: `51a0ea5fb7c3c8eb81e08740870426049cfcf382`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.plotly
+- python312Packages.plotly.dist (python312Packages.plotly.dist.dist)
+- python313Packages.plotly
+- python313Packages.plotly.dist (python313Packages.plotly.dist.dist)
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.plotly
+- python312Packages.plotly.dist (python312Packages.plotly.dist.dist)
+- python313Packages.plotly
+- python313Packages.plotly.dist (python313Packages.plotly.dist.dist)
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.plotly
+- python312Packages.plotly.dist (python312Packages.plotly.dist.dist)
+- python313Packages.plotly
+- python313Packages.plotly.dist (python313Packages.plotly.dist.dist)
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.plotly
+- python312Packages.plotly.dist (python312Packages.plotly.dist.dist)
+- python313Packages.plotly
+- python313Packages.plotly.dist (python313Packages.plotly.dist.dist)

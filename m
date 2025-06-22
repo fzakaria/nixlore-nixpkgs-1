@@ -1,15 +1,15 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] regionset: include README in package
-Date: Sun, 22 Jun 2025 09:28:06 +0000
-Message-ID: <418805.c2994072401@nixpkgs.nixlore.dev>
-In-Reply-To: <418805@nixpkgs.nixlore.dev>
-References: <418805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exploitdb: 2025-06-14 -> 2025-06-21
+Date: Sun, 22 Jun 2025 09:40:16 +0000
+Message-ID: <418758.merged.1750585216@nixpkgs.nixlore.dev>
+In-Reply-To: <418758@nixpkgs.nixlore.dev>
+References: <418758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418805#issuecomment-2994072401
-X-GitHub-Login: me-and
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418758
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Aleksanaa I did consider adding myself when I saw there was no current maintainer, but I used the package exactly once to do the thing I needed it to do, and spotted some things that could be improved while I was doing so, but I don't anticipate ever using it again...
+Merged into master as b591c3bdddce2fed515de901c10807ac1ca007fe.

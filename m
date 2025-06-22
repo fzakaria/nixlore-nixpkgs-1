@@ -1,15 +1,17 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.crispy-bootstrap4: 2024.10 -> 2025.6
-Date: Sun, 22 Jun 2025 16:25:03 +0000
-Message-ID: <417697.c2994302900@nixpkgs.nixlore.dev>
-In-Reply-To: <417697@nixpkgs.nixlore.dev>
-References: <417697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] waybar: update to recent master due to upstream regressions
+Date: Sun, 22 Jun 2025 16:48:29 +0000
+Message-ID: <417650.r2948248185@nixpkgs.nixlore.dev>
+In-Reply-To: <417650@nixpkgs.nixlore.dev>
+References: <417650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417697#issuecomment-2994302900
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417650#pullrequestreview-2948248185
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-tandoor-recipes fails to build because dependency lxml-html-clean is broken
+Approved.
+
+Reviewed-by: MattSturgeon <MattSturgeon@users.noreply.github.com>

@@ -1,91 +1,27 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openlist: init at 4.0.1
-Date: Sun, 22 Jun 2025 16:20:29 +0000
-Message-ID: <418683.c2994300958@nixpkgs.nixlore.dev>
-In-Reply-To: <418683@nixpkgs.nixlore.dev>
-References: <418683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pigment: init at 0.5.0
+Date: Sun, 22 Jun 2025 16:21:24 +0000
+Message-ID: <418893.rc2160395443@nixpkgs.nixlore.dev>
+In-Reply-To: <418893.rc2160261230@nixpkgs.nixlore.dev>
+References: <418893@nixpkgs.nixlore.dev> <418893.rc2160261230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418683#issuecomment-2994300958
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418893#discussion_r2160395443
+X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/pi/pigment/package.nix b/pkgs/by-name/pi/pigment/package.nix
+> @@ -0,0 +1,69 @@
+> [...]
+> +
+> +  buildInputs = [
+> +    gtk4
+> +    libadwaita
+> +  ];
+> +
+> +  dontWrapGApps = true;
+> +  makeWrapperArgs = [ "\${gappsWrapperArgs[@]}" ];
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 418683`
-
-Logs: https://github.com/Moraxyc/nixpkgs-review-gha/actions/runs/15808418808
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-418683-x86_64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://moraxyc.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  moraxyc.cachix.org-1:p00BlzhjSZq23aXYuzeUF2uXdE8ikh6tq9aV1seenhQ=
-  ' \
-  /nix/store/g10mzlw12jr4ypgxfzfjcmyz22zi2dlb-openlist-4.0.1
-```
-- `aarch64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-418683-aarch64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://moraxyc.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  moraxyc.cachix.org-1:p00BlzhjSZq23aXYuzeUF2uXdE8ikh6tq9aV1seenhQ=
-  ' \
-  /nix/store/prlhq9sk9ncdzmgbzswgfpda1rrsbnqg-openlist-4.0.1
-```
-- `x86_64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-418683-x86_64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://moraxyc.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  moraxyc.cachix.org-1:p00BlzhjSZq23aXYuzeUF2uXdE8ikh6tq9aV1seenhQ=
-  ' \
-  /nix/store/n0pl73p77y9nyr1zp330j6j9ihaxbb1a-openlist-4.0.1
-```
-- `aarch64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-418683-aarch64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://moraxyc.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  moraxyc.cachix.org-1:p00BlzhjSZq23aXYuzeUF2uXdE8ikh6tq9aV1seenhQ=
-  ' \
-  /nix/store/f2admiqfa4l9drsd7r5dy2jnj9fb3kn1-openlist-4.0.1
-```
----
-### `x86_64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- openlist
-
----
-### `aarch64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- openlist
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- openlist
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- openlist
+yes, otherwise it will get double wrapped

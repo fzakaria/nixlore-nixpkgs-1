@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] signal-desktop-bin: 7.55.0 -> 7.58.0
-Date: Sun, 22 Jun 2025 09:38:07 +0000
-Message-ID: <413044.c2994078303@nixpkgs.nixlore.dev>
-In-Reply-To: <413044@nixpkgs.nixlore.dev>
-References: <413044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lixPackageSets.git: 2.94.0-pre-20250516_a7634f87aac5 -> 2.94.0-pre-20250530_3815dd5e64fc
+Date: Sun, 22 Jun 2025 10:12:51 +0000
+Message-ID: <412637.merged.1750587171@nixpkgs.nixlore.dev>
+In-Reply-To: <412637@nixpkgs.nixlore.dev>
+References: <412637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413044#issuecomment-2994078303
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412637
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #418947
+Merged into master as 263298d5e888453d5af9e2649f7d4d63e8b3efd8.

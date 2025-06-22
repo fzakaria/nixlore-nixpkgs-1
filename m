@@ -1,49 +1,20 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mdbook-plantuml: 0.8.0 -> 0.8.0-unstable-2022-12-28; fix build
-Date: Sun, 22 Jun 2025 06:59:06 +0000
-Message-ID: <418926.c2993984223@nixpkgs.nixlore.dev>
-In-Reply-To: <418926@nixpkgs.nixlore.dev>
-References: <418926@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] qpwgraph: 0.9.3 -> 0.9.4
+Date: Sun, 22 Jun 2025 07:05:57 +0000
+Message-ID: <418927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418926#issuecomment-2993984223
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418927
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.05`, triggered by a label in #418886.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 418926`
-
-Logs: https://github.com/Moraxyc/nixpkgs-review-gha/actions/runs/15803960933
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
 ---
-### `x86_64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- mdbook-plantuml
-
----
-### `aarch64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- mdbook-plantuml
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- mdbook-plantuml
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- mdbook-plantuml
+GitHub: https://github.com/NixOS/nixpkgs/pull/418927
+base-commit: f92498f38b602e52ee313aad4fdae9ecd216e125

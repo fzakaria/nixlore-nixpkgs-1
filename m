@@ -1,19 +1,23 @@
-From: "Nebucatnetzer" <Nebucatnetzer@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/librenms: add phpOptions
-Date: Mon, 23 Jun 2025 12:59:38 +0000
-Message-ID: <415935.r2950013424@nixpkgs.nixlore.dev>
-In-Reply-To: <415935@nixpkgs.nixlore.dev>
-References: <415935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ouch: disable unrar by default
+Date: Mon, 23 Jun 2025 13:57:59 +0000
+Message-ID: <415776.rc2161706648@nixpkgs.nixlore.dev>
+In-Reply-To: <415776.rc2139820499@nixpkgs.nixlore.dev>
+References: <415776@nixpkgs.nixlore.dev> <415776.rc2139820499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415935#pullrequestreview-2950013424
-X-GitHub-Login: Nebucatnetzer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415776#discussion_r2161706648
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ou/ouch/package.nix b/pkgs/by-name/ou/ouch/package.nix
+> @@ -57,7 +71,7 @@ rustPlatform.buildRustPackage rec {
+>      description = "Command-line utility for easily compressing and decompressing files and directories";
+>      homepage = "https://github.com/ouch-org/ouch";
+>      changelog = "https://github.com/ouch-org/ouch/blob/${version}/CHANGELOG.md";
+> -    license = lib.licenses.mit;
+> +    license = with lib.licenses; [ mit ] ++ lib.optionals enableUnfree [ unfree ];
 
-I only tested the actual PHP settings not the whole module code.
-
-Reviewed-by: Nebucatnetzer <Nebucatnetzer@users.noreply.github.com>
+https://github.com/NixOS/nixpkgs/issues/419272

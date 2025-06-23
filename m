@@ -1,51 +1,47 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/11] python3Packages.bthome-ble: 3.13.0 -> 3.13.1 (#416937)
-Date: Mon, 23 Jun 2025 21:15:54 +0000
-Message-ID: <419384.patch.9ffbe82e18e6@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/11] python3Packages.deebot-client: 13.3.0 -> 13.4.0
+Date: Mon, 23 Jun 2025 21:15:55 +0000
+Message-ID: <419384.patch.b3ea12521f36@nixpkgs.nixlore.dev>
 In-Reply-To: <419384@nixpkgs.nixlore.dev>
 References: <419384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419384/commits/9ffbe82e18e641abe85c7e5570f42c71dbf1f1b3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419384/commits/b3ea12521f362a9201da2c4b506225ed743ad593
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/bluetooth-devices/bthome-ble/blob/v3.13.1/CHANGELOG.md
-
-Co-Authored-By: Fabian Affolter <mail@fabian-affolter.ch>
+https://github.com/DeebotUniverse/client.py/releases/tag/13.4.0
 ---
- pkgs/development/python-modules/bthome-ble/default.nix | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/deebot-client/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/bthome-ble/default.nix b/pkgs/development/python-modules/bthome-ble/default.nix
-index 15a164235268..5d9294e1b658 100644
---- a/pkgs/development/python-modules/bthome-ble/default.nix
-+++ b/pkgs/development/python-modules/bthome-ble/default.nix
-@@ -8,23 +8,20 @@
-   poetry-core,
-   pytest-cov-stub,
-   pytestCheckHook,
--  pythonOlder,
-   pytz,
-   sensor-state-data,
- }:
+diff --git a/pkgs/development/python-modules/deebot-client/default.nix b/pkgs/development/python-modules/deebot-client/default.nix
+index 4b7d0bc16279..18ae5e569c1f 100644
+--- a/pkgs/development/python-modules/deebot-client/default.nix
++++ b/pkgs/development/python-modules/deebot-client/default.nix
+@@ -20,7 +20,7 @@
  
  buildPythonPackage rec {
-   pname = "bthome-ble";
--  version = "3.13.0";
-+  version = "3.13.1";
+   pname = "deebot-client";
+-  version = "13.3.0";
++  version = "13.4.0";
    pyproject = true;
  
--  disabled = pythonOlder "3.9";
--
-   src = fetchFromGitHub {
-     owner = "Bluetooth-Devices";
-     repo = "bthome-ble";
-     tag = "v${version}";
--    hash = "sha256-e6R3Qjj82z0E+gIxqDVM08Op3KlK9ZG1iNmkqqIEjWY=";
-+    hash = "sha256-oGFjWe9e386EPAJGKL8Qk55iXoyW3rXuyG7ElyQYurg=";
+   disabled = pythonOlder "3.13";
+@@ -29,12 +29,12 @@ buildPythonPackage rec {
+     owner = "DeebotUniverse";
+     repo = "client.py";
+     tag = version;
+-    hash = "sha256-dnh+3/viaaxlx3H0ceDH1N72kC1HBC7Szz+Gb6ryUJM=";
++    hash = "sha256-CEE6RDcYQLJ9a8QFYpCURYV8hvs0mLK8R+p68OfHKWQ=";
    };
  
-   build-system = [ poetry-core ];
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit pname version src;
+-    hash = "sha256-v8FtW1gPoPfOpcxUrM7g0LKR8k0VPR13hsHCPT8uLzs=";
++    hash = "sha256-0WdRkF5UAaPQS3A9DiAe9BuqF0aAaU0c2C0BU3Ue4n0=";
+   };
+ 
+   pythonRelaxDeps = [

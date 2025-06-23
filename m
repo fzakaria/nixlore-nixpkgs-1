@@ -1,17 +1,28 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] sdl{2-compat,3}: clean up dependencies
-Date: Mon, 23 Jun 2025 14:32:17 +0000
-Message-ID: <414472.c2996736307@nixpkgs.nixlore.dev>
-In-Reply-To: <414472@nixpkgs.nixlore.dev>
-References: <414472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/refind: init module
+Date: Mon, 23 Jun 2025 14:47:56 +0000
+Message-ID: <414394.rc2161816541@nixpkgs.nixlore.dev>
+In-Reply-To: <414394.rc2161068848@nixpkgs.nixlore.dev>
+References: <414394@nixpkgs.nixlore.dev> <414394.rc2161068848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414472#issuecomment-2996736307
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414394#discussion_r2161816541
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> As for the `libdecor`, after skimming the source I think we could build the gtk plugin in a separate derivation and then point `LIBDECOR_PLUGIN_DIR` to it in the `wrapGAppsHook`. That way gtk apps and sessions could still rely on it. The downside is that the plugin will be added as a dependency even to apps that don't use `libdecor` but I think it's preferable compared to every `libdecor` dependent having `gtk3` in its closure.
+> diff --git a/nixos/modules/system/boot/loader/refind/refind.nix b/nixos/modules/system/boot/loader/refind/refind.nix
+> @@ -0,0 +1,118 @@
+> [...]
+> +{
+> +  meta = {
+> +    inherit (pkgs.refind.meta) maintainers;
+> +  };
+> +
+> +  options = {
+> +    boot.loader.refind = {
+> +      enable = mkEnableOption "the rEFInd boot loader";
 
-To follow up on this because I got distracted: this approach is unfortunately not viable because sdl3 apps built without using `wrapGAppsHook` would still need the access to plugins dir to display decorations in compositors without server side decorations. Ideally `LIBDECOR_PLUGIN_DIR` would be set by the user session and perhaps we could even add it somewhere for NixOS but that doesn't help with FHS distros.
+Already done
+https://github.com/NixOS/nixpkgs/blob/9e5ce395e1ea268eeebbfec8399c50dedeb93237/nixos/modules/system/boot/loader/refind/refind.nix#L84-L87

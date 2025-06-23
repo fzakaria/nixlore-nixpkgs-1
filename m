@@ -1,57 +1,42 @@
 From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] gettextAutoreconfCompatHook: init
-Date: Mon, 23 Jun 2025 16:23:31 +0000
-Message-ID: <419316.patch.906eaf2b1b7c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] html2text: fix build with gettext 0.25
+Date: Mon, 23 Jun 2025 16:23:32 +0000
+Message-ID: <419316.patch.b0d218f1ffdb@nixpkgs.nixlore.dev>
 In-Reply-To: <419316@nixpkgs.nixlore.dev>
 References: <419316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419316/commits/906eaf2b1b7c3404a30455b26e4b272aee277c53
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419316/commits/b0d218f1ffdba88acaff88fcd3715e7fbefa2d61
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../gettextAutoreconfCompatHook/package.nix   | 32 +++++++++++++++++++
- 1 file changed, 32 insertions(+)
- create mode 100644 pkgs/by-name/ge/gettextAutoreconfCompatHook/package.nix
+ pkgs/by-name/ht/html2text/package.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ge/gettextAutoreconfCompatHook/package.nix b/pkgs/by-name/ge/gettextAutoreconfCompatHook/package.nix
-new file mode 100644
-index 000000000000..68c7c775721d
---- /dev/null
-+++ b/pkgs/by-name/ge/gettextAutoreconfCompatHook/package.nix
-@@ -0,0 +1,32 @@
-+{
-+  makeSetupHook,
-+  writeText,
-+  gettext,
-+}:
-+
-+# Since gettext 0.24.1, m4 macros are installed in ${gettext}/share/gettext/m4
-+# instead of ${gettext}/share/aclocal.
-+# As a result, packages depending on gettext m4 macros but without
-+# AM_GNU_GETTEXT_VERSION in configure.ac will fail to build during autoreconf,
-+# with errors like:
-+#   AC_LIB_PREPARE_PREFIX: command not found
-+#   error: possibly undefined macro: AC_LIB_PREPARE_PREFIX
-+#   error: possibly undefined macro: AM_ICONV
-+#
-+# For the intention of this breaking change, see:
-+#   https://savannah.gnu.org/bugs/index.php?67090
-+#
-+# This hook restores the old behavior by adding ${gettext}/share/gettext/m4
-+# to ACLOCAL_PATH.
-+# It should only be used for packages that use autoreconf and without
-+# upstream fixes for gettext 0.24.1+.
-+
-+makeSetupHook { name = "gettext-autoreconf-compat-hook"; } (
-+  writeText "setup-hook.sh" ''
-+    addGettextAclocalHook() {
-+        addToSearchPath "ACLOCAL_PATH" "${gettext}/share/gettext/m4"
-+    }
-+
-+    prependToVar preConfigurePhases addGettextAclocalHook
-+  ''
-+)
+diff --git a/pkgs/by-name/ht/html2text/package.nix b/pkgs/by-name/ht/html2text/package.nix
+index 7e6e46d6033f..f57cd6a6d9b8 100644
+--- a/pkgs/by-name/ht/html2text/package.nix
++++ b/pkgs/by-name/ht/html2text/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitLab,
++  gettextAutoreconfCompatHook,
+   autoreconfHook,
+   libiconv,
+ }:
+@@ -17,7 +18,10 @@ stdenv.mkDerivation rec {
+     hash = "sha256-7Ch51nJ5BeRqs4PEIPnjCGk+Nm2ydgJQCtkcpihXun8=";
+   };
+ 
+-  nativeBuildInputs = [ autoreconfHook ];
++  nativeBuildInputs = [
++    autoreconfHook
++    gettextAutoreconfCompatHook
++  ];
+ 
+   buildInputs = lib.optional stdenv.hostPlatform.isDarwin libiconv;
+ 

@@ -1,49 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] [release-25.05] exploitdb: 2025-05-10 -> 2025-06-21
-Date: Mon, 23 Jun 2025 00:54:11 +0000
-Message-ID: <419021.c2994598759@nixpkgs.nixlore.dev>
-In-Reply-To: <419021@nixpkgs.nixlore.dev>
-References: <419021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/prefect: add user to service
+Date: Mon, 23 Jun 2025 01:08:23 +0000
+Message-ID: <418961.c2994612844@nixpkgs.nixlore.dev>
+In-Reply-To: <418961@nixpkgs.nixlore.dev>
+References: <418961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419021#issuecomment-2994598759
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418961#issuecomment-2994612844
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 419021 `
-
-Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/15812653958
-
----
-### `x86_64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- exploitdb
-
----
-### `aarch64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- exploitdb
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- exploitdb
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- exploitdb
+Sure happy to, let me update the system and post the logs.

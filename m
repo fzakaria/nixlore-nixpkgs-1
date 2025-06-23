@@ -1,27 +1,19 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] renode: use buildDotnetModule
-Date: Mon, 23 Jun 2025 12:13:43 +0000
-Message-ID: <419116.rc2161477686@nixpkgs.nixlore.dev>
-In-Reply-To: <419116.patch.5bb23b5abbd6@nixpkgs.nixlore.dev>
-References: <419116@nixpkgs.nixlore.dev> <419116.patch.5bb23b5abbd6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnat-bootstrap: remove ld binaries
+Date: Mon, 23 Jun 2025 12:13:52 +0000
+Message-ID: <419162.r2949864350@nixpkgs.nixlore.dev>
+In-Reply-To: <419162@nixpkgs.nixlore.dev>
+References: <419162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419116#discussion_r2161477686
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419162#pullrequestreview-2949864350
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/re/renode/package.nix b/pkgs/by-name/re/renode/package.nix
-> @@ -1,99 +1,106 @@
-> [...]
->    meta = {
-> +    changelog = "https://github.com/renode/renode/blob/${version}/CHANGELOG.rst";
->      description = "Virtual development framework for complex embedded systems";
-> +    downloadPage = "https://github.com/renode/renode";
->      homepage = "https://renode.io";
->      license = lib.licenses.bsd3;
->      maintainers = with lib.maintainers; [ otavio ];
->      platforms = [ "x86_64-linux" ];
+Approved.
 
-Any chance this works on aarch64-linux, if not darwin as well?
+Makes sense to me.
+
+Reviewed-by: alyssais <alyssais@users.noreply.github.com>

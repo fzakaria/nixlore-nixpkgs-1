@@ -1,15 +1,22 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wluma: 4.9.0 -> 4.10.0
-Date: Mon, 23 Jun 2025 20:29:07 +0000
-Message-ID: <418915.merged.1750710547@nixpkgs.nixlore.dev>
-In-Reply-To: <418915@nixpkgs.nixlore.dev>
-References: <418915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.root: add Python package for root
+Date: Mon, 23 Jun 2025 20:39:27 +0000
+Message-ID: <418688.rc2162491970@nixpkgs.nixlore.dev>
+In-Reply-To: <418688.rc2162242196@nixpkgs.nixlore.dev>
+References: <418688@nixpkgs.nixlore.dev> <418688.rc2162242196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418915
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418688#discussion_r2162491970
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1b8e8db5e16cf0fe5d47f8a3c7ad6a256214ba32.
+> diff --git a/pkgs/development/python-modules/root/default.nix b/pkgs/development/python-modules/root/default.nix
+> @@ -0,0 +1,42 @@
+> +{
+> +  buildPythonPackage,
+> +  python,
+> +  pkgs,
+
+~~This will be a recursive reference.~~ *nevermind*, callPackage update can do the trick.

@@ -1,27 +1,15 @@
-From: "znaniye" <znaniye@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] renode: use buildDotnetModule
-Date: Mon, 23 Jun 2025 14:14:49 +0000
-Message-ID: <419116.rc2161744435@nixpkgs.nixlore.dev>
-In-Reply-To: <419116.rc2161477686@nixpkgs.nixlore.dev>
-References: <419116@nixpkgs.nixlore.dev> <419116.rc2161477686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vopono: 0.10.12 -> 0.10.13
+Date: Mon, 23 Jun 2025 14:15:38 +0000
+Message-ID: <419061.merged.1750688138@nixpkgs.nixlore.dev>
+In-Reply-To: <419061@nixpkgs.nixlore.dev>
+References: <419061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419116#discussion_r2161744435
-X-GitHub-Login: znaniye
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419061
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/re/renode/package.nix b/pkgs/by-name/re/renode/package.nix
-> @@ -1,99 +1,106 @@
-> [...]
->    meta = {
-> +    changelog = "https://github.com/renode/renode/blob/${version}/CHANGELOG.rst";
->      description = "Virtual development framework for complex embedded systems";
-> +    downloadPage = "https://github.com/renode/renode";
->      homepage = "https://renode.io";
->      license = lib.licenses.bsd3;
->      maintainers = with lib.maintainers; [ otavio ];
->      platforms = [ "x86_64-linux" ];
-
-This should certainly work on `aarch64-linux`. As for `darwin`, I have no idea. I just kept the platforms value that was originally set by @otavio.
+Merged into master as d2194a745d3788b5ad90134ecd0046a8ca8de321.

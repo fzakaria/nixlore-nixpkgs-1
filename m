@@ -1,35 +1,16 @@
-From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
+From: "Bricklou" <Bricklou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] magento-cloud: use versionCheckHook
-Date: Mon, 23 Jun 2025 21:43:35 +0000
-Message-ID: <419385.c2998030115@nixpkgs.nixlore.dev>
-In-Reply-To: <419385@nixpkgs.nixlore.dev>
-References: <419385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] microsoft-edge: 137.0.3296.83 -> 137.0.3296.93
+Date: Mon, 23 Jun 2025 21:44:41 +0000
+Message-ID: <419351.c2998032430@nixpkgs.nixlore.dev>
+In-Reply-To: <419351@nixpkgs.nixlore.dev>
+References: <419351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419385#issuecomment-2998030115
-X-GitHub-Login: piotrkwiecinski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419351#issuecomment-2998032430
+X-GitHub-Login: Bricklou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result for [#419385](https://github.com/NixOS/nixpkgs/pull/419385)
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 419385`
-
-Logs: https://github.com/piotrkwiecinski/nixpkgs-review-gha/actions/runs/15835706432
-
----
-### `x86_64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- magento-cloud
-
----
-### `aarch64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- magento-cloud
+Sorry! I'm very new to this, I tried my best. 😅
+I'll remember for the next time.

@@ -1,35 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mandelbulber: 2.32 -> 2.33, cleanup/add tests
-Date: Sun, 22 Jun 2025 20:44:31 +0000
-Message-ID: <417971.c2994440530@nixpkgs.nixlore.dev>
-In-Reply-To: <417971@nixpkgs.nixlore.dev>
-References: <417971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.linode: 2.41.0 -> 3.0.0
+Date: Mon, 23 Jun 2025 03:55:53 +0000
+Message-ID: <417933.merged.1750650953@nixpkgs.nixlore.dev>
+In-Reply-To: <417933@nixpkgs.nixlore.dev>
+References: <417933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417971#issuecomment-2994440530
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417933
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 417971 `
-
-Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/15810590506
-
----
-### `x86_64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- mandelbulber
-
----
-### `aarch64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- mandelbulber
+Merged into master as f88c04fe338e3e9732878c633c323b636decd77a.

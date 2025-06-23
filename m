@@ -1,40 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sundials: 7.3.0 -> 7.4.0
-Date: Mon, 23 Jun 2025 19:25:19 +0000
-Message-ID: <419350.patch.dcc19204a1f2@nixpkgs.nixlore.dev>
-In-Reply-To: <419350@nixpkgs.nixlore.dev>
-References: <419350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] quodlibet: 4.6.0-unstable-2024-08-08 -> 4.7.1
+Date: Mon, 23 Jun 2025 19:26:52 +0000
+Message-ID: <419217.c2997701666@nixpkgs.nixlore.dev>
+In-Reply-To: <419217@nixpkgs.nixlore.dev>
+References: <419217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419350/commits/dcc19204a1f2b88ddb7f63521181f5b67c96e250
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419217#issuecomment-2997701666
+X-GitHub-Login: amadejkastelic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/su/sundials/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/su/sundials/package.nix b/pkgs/by-name/su/sundials/package.nix
-index 82fceb3ccad5..b9d4d7d9dc8e 100644
---- a/pkgs/by-name/su/sundials/package.nix
-+++ b/pkgs/by-name/su/sundials/package.nix
-@@ -14,7 +14,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "sundials";
--  version = "7.3.0";
-+  version = "7.4.0";
- 
-   outputs = [
-     "out"
-@@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "https://github.com/LLNL/sundials/releases/download/v${version}/sundials-${version}.tar.gz";
--    hash = "sha256-/ZcKkCP46je4HFBlwGe/Fyb2VrOfWQe0gWmm+Y0wa6c=";
-+    hash = "sha256-Z53azdd2EBEOYTFk6Cl9bQzTW66OnDr8jo/2+ZocKns=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 419217`
+Commit: `0480b545101520d4d37ccbb64683968d9332f500`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 15 packages built:
+
+- quodlibet
+- quodlibet-full
+- quodlibet-full.dist
+- quodlibet-full.doc
+- quodlibet-without-gst-plugins
+- quodlibet-without-gst-plugins.dist
+- quodlibet-without-gst-plugins.doc
+- quodlibet-xine
+- quodlibet-xine-full
+- quodlibet-xine-full.dist
+- quodlibet-xine-full.doc
+- quodlibet-xine.dist
+- quodlibet-xine.doc
+- quodlibet.dist
+- quodlibet.doc

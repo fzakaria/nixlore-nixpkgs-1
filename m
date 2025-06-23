@@ -1,27 +1,41 @@
-From: "pbek" <pbek@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qownnotes: 25.6.2 -> 25.6.4
-Date: Mon, 23 Jun 2025 09:04:55 +0000
-Message-ID: <419083.rc2161098380@nixpkgs.nixlore.dev>
-In-Reply-To: <419083.rc2161071766@nixpkgs.nixlore.dev>
-References: <419083@nixpkgs.nixlore.dev> <419083.rc2161071766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] csharp-ls: 0.17.0 -> 0.18.0
+Date: Mon, 23 Jun 2025 09:08:43 +0000
+Message-ID: <419184.c2995601944@nixpkgs.nixlore.dev>
+In-Reply-To: <419184@nixpkgs.nixlore.dev>
+References: <419184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419083#discussion_r2161098380
-X-GitHub-Login: pbek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419184#issuecomment-2995601944
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/qo/qownnotes/package.nix b/pkgs/by-name/qo/qownnotes/package.nix
-> @@ -41,11 +42,13 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
->      botan3
-> +    libgit2
->    ] ++ lib.optionals stdenv.hostPlatform.isLinux [ qt6Packages.qtwayland ];
->  
->    cmakeFlags = [
->      "-DQON_QT6_BUILD=ON"
->      "-DBUILD_WITH_SYSTEM_BOTAN=ON"
-> +    "-DBUILD_WITH_LIBGIT2=ON"
+## `nixpkgs-review` result
 
-Nah, it's working fine. I just called it "experimental", because I didn't want to bake this into every build system I maintain (so that not all people are expecting that to work for them now), and I also want to add more stuff for it in the future.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 419184`
+Commit: `1be40ea394f5efba7774638a4df6f1ace50b251a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- csharp-ls
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- csharp-ls
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- csharp-ls

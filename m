@@ -1,24 +1,22 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "turboMaCk" <turboMaCk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lp_solve: fix cross-compilation
-Date: Mon, 23 Jun 2025 16:47:03 +0000
-Message-ID: <419322.rc2162048850@nixpkgs.nixlore.dev>
-In-Reply-To: <419322.patch.c598b213019b@nixpkgs.nixlore.dev>
-References: <419322@nixpkgs.nixlore.dev> <419322.patch.c598b213019b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] elmPackages.elm-format: 0.8.7 -> 0.8.8
+Date: Mon, 23 Jun 2025 16:48:14 +0000
+Message-ID: <419302.rc2162050837@nixpkgs.nixlore.dev>
+In-Reply-To: <419302.rc2162028175@nixpkgs.nixlore.dev>
+References: <419302@nixpkgs.nixlore.dev> <419302.rc2162028175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419322#discussion_r2162048850
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419302#discussion_r2162050837
+X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/math/lp_solve/default.nix b/pkgs/applications/science/math/lp_solve/default.nix
-> @@ -23,6 +25,9 @@ stdenv.mkDerivation rec {
->      ]
->      ++ lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64) [
->        autoSignDarwinBinariesHook
-> +    ]
-> +    ++ [
-> +      binutils
+> diff --git a/pkgs/development/compilers/elm/packages/ghc9_8/elm-format/elm-format-test-lib.nix b/pkgs/development/compilers/elm/packages/ghc9_8/elm-format/elm-format-test-lib.nix
+> @@ -56,6 +56,7 @@ mkDerivation {
+>      text
+>    ];
+>    testToolDepends = [ tasty-discover ];
+> +  doHaddock = false;
 
-optional: How about moving this just after `nativeBuildInputs = ` instead?
+hmm ok. It seems this ship already sailed. Can you then remove it from update.sh? We can just maitain this manually going forward. I just don't want to confuse people.

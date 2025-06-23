@@ -1,46 +1,57 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "Damien Cassou" <damien@cassou.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] emacsPackages.ws-butler: 20250310 -> 20250613
-Date: Mon, 23 Jun 2025 05:12:48 +0000
-Message-ID: <419163@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] emacsPackages.ws-butler: 20250310 -> 20250613
+Date: Mon, 23 Jun 2025 05:12:49 +0000
+Message-ID: <419163.patch.e148723aa7ad@nixpkgs.nixlore.dev>
+In-Reply-To: <419163@nixpkgs.nixlore.dev>
+References: <419163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419163
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419163/commits/e148723aa7adfd238be88fca15c7ee741966ad89
 X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+The previous version wasn't building:
 
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+```
+   > exporting https://git.savannah.gnu.org/git/emacs/nongnu.git (rev 9ee5a7657a22e836618813c2e2b64a548d27d2ff) into /nix/store/4cmfwrxnib7bpil5maqm6yk5hr6f6iqg-nongnu-9ee5a76
+       > Initialized empty Git repository in /nix/store/4cmfwrxnib7bpil5maqm6yk5hr6f6iqg-nongnu-9ee5a76/.git/
+       > error: Server does not allow request for unadvertised object 9ee5a7657a22e836618813c2e2b64a548d27d2ff
+       > remote: Counting objects: 547554, done.
+       > remote: Compressing objects: 100% (184964/184964), done.
+       > remote: Total 547554 (delta 357515), reused 544360 (delta 355128)
+       > Receiving objects: 100% (547554/547554), 403.21 MiB | 3.76 MiB/s, done.
+       > Resolving deltas: 100% (357515/357515), done.
+       > error: Could not read 2a59ce05bd0a86db1911f07adb942f10b8540614
+       > fatal: Failed to traverse parents of commit b1c16e50e93c662a12c49ac8f18b607656238361
+       > error: https://git.savannah.gnu.org/git/emacs/nongnu.git did not send all necessary objects
+       > Unable to checkout 9ee5a7657a22e836618813c2e2b64a548d27d2ff from https://git.savannah.gnu.org/git/emacs/nongnu.git.
+       For full logs, run:
+         nix log /nix/store/4qzv3px4g34i56dn6p359gc84fjgm4r7-nongnu-9ee5a76.drv
+error: 1 dependencies of derivation '/nix/store/gm6rrfc1v3bqsixxp4g65dfrwr2sa2br-emacs-ws-butler-20250310.205.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/4pfyh2ikp8f76wg8f793fhjqvfz3dr29-emacs-unstable-with-packages-30.1.90.drv' failed to build
+```
 ---
+ .../editors/emacs/elisp-packages/recipes-archive-melpa.json | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/419163
-base-commit: f3db9947211259c68606b49684eb042e8461b8ce
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/recipes-archive-melpa.json b/pkgs/applications/editors/emacs/elisp-packages/recipes-archive-melpa.json
+index cdeb47ca8681..60a9a86cb91b 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/recipes-archive-melpa.json
++++ b/pkgs/applications/editors/emacs/elisp-packages/recipes-archive-melpa.json
+@@ -133262,11 +133262,11 @@
+   "url": "https://git.savannah.gnu.org/git/emacs/nongnu.git",
+   "unstable": {
+    "version": [
+-    20250310,
++    20250613,
+     205
+    ],
+-   "commit": "9ee5a7657a22e836618813c2e2b64a548d27d2ff",
+-   "sha256": "0ivpgib2bxv7x6cp04mj8crc1a60d7c77jcc59sj14scq4jqbmjb"
++   "commit": "67c49cfdf5a5a9f28792c500c8eb0017cfe74a3a",
++   "sha256": "sha256-maOhnDkG3GibrbI1EuPRY+Ej4AZJgbFheu6lC72vZ4w="
+   },
+   "stable": {
+    "version": [

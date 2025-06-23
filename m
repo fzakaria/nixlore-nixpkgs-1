@@ -1,25 +1,29 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pkgs/README.md: add notice for authors packaging their own projects
-Date: Mon, 23 Jun 2025 10:12:13 +0000
-Message-ID: <418943.rc2161234287@nixpkgs.nixlore.dev>
-In-Reply-To: <418943.rc2160810353@nixpkgs.nixlore.dev>
-References: <418943@nixpkgs.nixlore.dev> <418943.rc2160810353@nixpkgs.nixlore.dev>
+Date: Mon, 23 Jun 2025 10:13:37 +0000
+Message-ID: <418943.rc2161236746@nixpkgs.nixlore.dev>
+In-Reply-To: <418943.rc2160813896@nixpkgs.nixlore.dev>
+References: <418943@nixpkgs.nixlore.dev> <418943.rc2160813896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418943#discussion_r2161234287
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418943#discussion_r2161236746
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/README.md b/pkgs/README.md
-> @@ -58,7 +59,7 @@ Special care has to be taken with security-critical software components. Because
->  
->  This section describes a general framework of understanding and exceptions might apply.
->  
-> -Luckily it's pretty easy to maintain your own package set with Nix, which can then be added to the [Nix User Repository](https://github.com/nix-community/nur) project.
-> +If the package you'd like to submit doesn't meet the criteria above, you can still maintain and distribute it to Nix users in other ways, such as by including a `flake.nix` (or `default.nix` if you prefer not to use flakes) in the project's repository, or by submitting your package to the [Nix User Repository](https://github.com/nix-community/nur).
+> @@ -31,6 +31,7 @@ Before adding a new package, please consider the following questions:
+>  * Is the package ready for general use? We don't want to include projects that are too immature or are going to be abandoned immediately. In case of doubt, check with upstream.
+>  * Does the project have a clear license statement? Remember that software is unfree by default (all rights reserved), and merely providing access to the source code does not imply its redistribution. In case of doubt, ask upstream.
+>  * How realistic is it that it will be used by other people? It's good that nixpkgs caters to various niches, but if it's a niche of 5 people it's probably too small. A good estimate is checking upstream issues and pull requests, or other software repositories. Library packages should have at least one dependent.
+> +  * We warmly welcome upstream authors to package and maintain their own projects. However, please note that submitted projects should still have a noticeable number of users. Submitting newly created projects right after they are written is also generally discouraged. Nixpkgs is not an advertising platform for newly launched projects.
 
-Just "nix expression" instead of flake.nix / default.nix: Cool.
+In that case, maybe:
 
-I still think *only* that change keeps the sentence very long and harder to read. So I'd still favor shorter sentences, for example with the bullet list - but also any other way to just split the sentences would be cool for me.
+```
+* How realistic is it that it will be used by other people?
+  * Library packages should have at least one dependent.
+  * It's good that nixpkgs caters to various niches, but if it's a niche of 5 people it's probably too small. A good estimate is checking upstream issues and pull requests, or other software repositories.
+  * We warmly welcome upstream authors to package and maintain their own projects. [...]
+```

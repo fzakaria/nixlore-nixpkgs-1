@@ -1,24 +1,29 @@
-From: "TeofilC" <TeofilC@users.noreply.github.com>
+From: "different-name" <different-name@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: lib.strings.hasPrefix: performance of isPath check
-Date: Mon, 23 Jun 2025 10:30:09 +0000
-Message-ID: <419216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.useful-types: init at 0.2.1
+Date: Mon, 23 Jun 2025 10:30:43 +0000
+Message-ID: <419086.rc2161267028@nixpkgs.nixlore.dev>
+In-Reply-To: <419086.rc2160981926@nixpkgs.nixlore.dev>
+References: <419086@nixpkgs.nixlore.dev> <419086.rc2160981926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/419216
-X-GitHub-Login: TeofilC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419086#discussion_r2161267028
+X-GitHub-Login: different-name
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was profiling the evaluation of a project, and I found that 2% of the time was spent in the `isPath` primop, which was being called from `lib.strings.hasPrefix`. In my profile, this was the most expensive function.
+> diff --git a/pkgs/development/python-modules/useful-types/default.nix b/pkgs/development/python-modules/useful-types/default.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +  pname = "useful-types";
+> +  version = "0.2.1";
+> +  format = "pyproject";
+> +
+> +  src = fetchPypi {
+> +    inherit version;
+> +    pname = "useful_types";
+> +    sha256 = "870a0bcc8fcb7d0b2f14055438c1cab7e248fded942b0943a4d7019e7fbbdacd";
 
-Currently there is a warning if the first argument to `lib.strings.hasPrefix` is a path, so we need to call the `isPath` primop to check this.
+Okay! I will make the change then, thank you for the explanation ❤️
 
-This seems like a sensible warning, but the performance cost is unfortunate.
-
-Maybe we could expose a version of this function without the check when we know that the prefix we already know that it won't be a path?
-
-Alternatively maybe we could somehow conditionally disable this check?
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/419216
+My bad! I saw the button on the maintainer list and wasn't actually sure what it did

@@ -1,12 +1,12 @@
 From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package Request: romm
-Date: Mon, 23 Jun 2025 16:11:16 +0000
-Message-ID: <419238.c2997079787@nixpkgs.nixlore.dev>
-In-Reply-To: <419238@nixpkgs.nixlore.dev>
-References: <419238@nixpkgs.nixlore.dev>
+Subject: Re: Packaging request: yavta
+Date: Mon, 23 Jun 2025 16:12:00 +0000
+Message-ID: <419068.c2997081845@nixpkgs.nixlore.dev>
+In-Reply-To: <419068@nixpkgs.nixlore.dev>
+References: <419068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/419238#issuecomment-2997079787
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/419068#issuecomment-2997081845
 X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

@@ -1,17 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] csharp-ls: 0.17.0 -> 0.18.0
-Date: Mon, 23 Jun 2025 09:44:55 +0000
-Message-ID: <419184.r2949403883@nixpkgs.nixlore.dev>
-In-Reply-To: <419184@nixpkgs.nixlore.dev>
-References: <419184@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: hurl
+Date: Mon, 23 Jun 2025 09:51:49 +0000
+Message-ID: <419171.c2995740329@nixpkgs.nixlore.dev>
+In-Reply-To: <419171@nixpkgs.nixlore.dev>
+References: <419171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419184#pullrequestreview-2949403883
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/419171#issuecomment-2995740329
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Should be fixed on master via https://github.com/NixOS/nixpkgs/pull/418842 ?

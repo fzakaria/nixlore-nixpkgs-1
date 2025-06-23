@@ -1,15 +1,26 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kimai: 2.35.1 -> 2.36.1
-Date: Mon, 23 Jun 2025 16:41:59 +0000
-Message-ID: <417497.c2997166940@nixpkgs.nixlore.dev>
-In-Reply-To: <417497@nixpkgs.nixlore.dev>
-References: <417497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] zerotier: add zerotier-systemd-manager AND corresponding service option
+Date: Mon, 23 Jun 2025 16:42:12 +0000
+Message-ID: <417102.rc2162040317@nixpkgs.nixlore.dev>
+In-Reply-To: <417102.rc2160274412@nixpkgs.nixlore.dev>
+References: <417102@nixpkgs.nixlore.dev> <417102.rc2160274412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417497#issuecomment-2997166940
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417102#discussion_r2162040317
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+> diff --git a/nixos/modules/services/networking/zerotierone.nix b/nixos/modules/services/networking/zerotierone.nix
+> @@ -83,6 +96,14 @@ in
+>            ln -s ${localConfFile} ${localConfFilePath}
+>          '';
+>  
+> +      postStart =
+> +        lib.optionalString (cfg.generateSystemdNetworkdConfig && cfg.systemdManagerPackage != null)
+> +          ''
+> +            # let zerotier connect before attempting to configure dns
+> +            sleep 5
+
+Yeah, it should be okay for now.

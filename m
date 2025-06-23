@@ -1,21 +1,17 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "flexiondotorg" <flexiondotorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] avrdude: 8.0 -> 8.1
-Date: Mon, 23 Jun 2025 17:22:52 +0000
-Message-ID: <419295.r2950863264@nixpkgs.nixlore.dev>
-In-Reply-To: <419295@nixpkgs.nixlore.dev>
-References: <419295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.05] wavebox: 10.135.21-2 -> 10.137.9-2
+Date: Mon, 23 Jun 2025 17:24:55 +0000
+Message-ID: <419297.r2950867958@nixpkgs.nixlore.dev>
+In-Reply-To: <419297@nixpkgs.nixlore.dev>
+References: <419297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419295#pullrequestreview-2950863264
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419297#pullrequestreview-2950867958
+X-GitHub-Login: flexiondotorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM.
-
-Changelog: https://github.com/avrdudes/avrdude/blob/main/NEWS
-
-Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
+Reviewed-by: flexiondotorg <flexiondotorg@users.noreply.github.com>

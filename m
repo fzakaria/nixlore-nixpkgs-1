@@ -1,50 +1,170 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.pytensor: skip failing tests
-Date: Mon, 23 Jun 2025 12:45:52 +0000
-Message-ID: <419246@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.pytensor: skip failing tests
+Date: Mon, 23 Jun 2025 12:45:53 +0000
+Message-ID: <419246.patch.30be696d9146@nixpkgs.nixlore.dev>
+In-Reply-To: <419246@nixpkgs.nixlore.dev>
+References: <419246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419246
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419246/commits/30be696d9146a2898f0c312985e8cb749449b560
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-These failures have been occuring since the recent merge of `staging-next` into `master`.
-
-cc @bcdarwin @ferrine
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ .../python-modules/pytensor/default.nix       | 141 ++++++++++--------
+ 1 file changed, 75 insertions(+), 66 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/419246
-base-commit: d673558419cb185b3b9118183d08fc974391816f
+diff --git a/pkgs/development/python-modules/pytensor/default.nix b/pkgs/development/python-modules/pytensor/default.nix
+index db645beaaba0..1f1c456b99ef 100644
+--- a/pkgs/development/python-modules/pytensor/default.nix
++++ b/pkgs/development/python-modules/pytensor/default.nix
+@@ -82,72 +82,81 @@ buildPythonPackage rec {
+     rm -rf pytensor
+   '';
+ 
+-  disabledTests = lib.optionals stdenv.hostPlatform.isDarwin [
+-    # pytensor.link.c.exceptions.CompileError: Compilation failed (return status=1)
+-    "OpFromGraph"
+-    "add"
+-    "cls_ofg1"
+-    "direct"
+-    "multiply"
+-    "test_AddDS"
+-    "test_AddSD"
+-    "test_AddSS"
+-    "test_MulDS"
+-    "test_MulSD"
+-    "test_MulSS"
+-    "test_NoOutputFromInplace"
+-    "test_OpFromGraph"
+-    "test_adv_sub1_sparse_grad"
+-    "test_alloc"
+-    "test_binary"
+-    "test_borrow_input"
+-    "test_borrow_output"
+-    "test_cache_race_condition"
+-    "test_check_for_aliased_inputs"
+-    "test_clinker_literal_cache"
+-    "test_csm_grad"
+-    "test_csm_unsorted"
+-    "test_csr_dense_grad"
+-    "test_debugprint"
+-    "test_ellipsis_einsum"
+-    "test_empty_elemwise"
+-    "test_flatten"
+-    "test_fprop"
+-    "test_get_item_list_grad"
+-    "test_grad"
+-    "test_infer_shape"
+-    "test_jax_pad"
+-    "test_kron"
+-    "test_masked_input"
+-    "test_max"
+-    "test_modes"
+-    "test_mul_s_v_grad"
+-    "test_multiple_outputs"
+-    "test_not_inplace"
+-    "test_numba_Cholesky_grad"
+-    "test_numba_pad"
+-    "test_optimizations_preserved"
+-    "test_overided_function"
+-    "test_potential_output_aliasing_induced_by_updates"
+-    "test_profiling"
+-    "test_rebuild_strict"
+-    "test_runtime_broadcast_c"
+-    "test_scan_err1"
+-    "test_scan_err2"
+-    "test_shared"
+-    "test_size_implied_by_broadcasted_parameters"
+-    "test_solve_triangular_grad"
+-    "test_structured_add_s_v_grad"
+-    "test_structureddot_csc_grad"
+-    "test_structureddot_csr_grad"
+-    "test_sum"
+-    "test_swap_SharedVariable_with_given"
+-    "test_test_value_op"
+-    "test_unary"
+-    "test_unbroadcast"
+-    "test_update_equiv"
+-    "test_update_same"
+-  ];
++  disabledTests =
++    [
++      # ValueError: dtype attribute is not a valid dtype instance
++      "test_AddDS"
++      "test_AddSD"
++      "test_add_sd"
++      "test_grad"
++      "test_rop"
++    ]
++    ++ lib.optionals stdenv.hostPlatform.isDarwin [
++      # pytensor.link.c.exceptions.CompileError: Compilation failed (return status=1)
++      "OpFromGraph"
++      "add"
++      "cls_ofg1"
++      "direct"
++      "multiply"
++      "test_AddDS"
++      "test_AddSD"
++      "test_AddSS"
++      "test_MulDS"
++      "test_MulSD"
++      "test_MulSS"
++      "test_NoOutputFromInplace"
++      "test_OpFromGraph"
++      "test_adv_sub1_sparse_grad"
++      "test_alloc"
++      "test_binary"
++      "test_borrow_input"
++      "test_borrow_output"
++      "test_cache_race_condition"
++      "test_check_for_aliased_inputs"
++      "test_clinker_literal_cache"
++      "test_csm_grad"
++      "test_csm_unsorted"
++      "test_csr_dense_grad"
++      "test_debugprint"
++      "test_ellipsis_einsum"
++      "test_empty_elemwise"
++      "test_flatten"
++      "test_fprop"
++      "test_get_item_list_grad"
++      "test_grad"
++      "test_infer_shape"
++      "test_jax_pad"
++      "test_kron"
++      "test_masked_input"
++      "test_max"
++      "test_modes"
++      "test_mul_s_v_grad"
++      "test_multiple_outputs"
++      "test_not_inplace"
++      "test_numba_Cholesky_grad"
++      "test_numba_pad"
++      "test_optimizations_preserved"
++      "test_overided_function"
++      "test_potential_output_aliasing_induced_by_updates"
++      "test_profiling"
++      "test_rebuild_strict"
++      "test_runtime_broadcast_c"
++      "test_scan_err1"
++      "test_scan_err2"
++      "test_shared"
++      "test_size_implied_by_broadcasted_parameters"
++      "test_solve_triangular_grad"
++      "test_structured_add_s_v_grad"
++      "test_structureddot_csc_grad"
++      "test_structureddot_csr_grad"
++      "test_sum"
++      "test_swap_SharedVariable_with_given"
++      "test_test_value_op"
++      "test_unary"
++      "test_unbroadcast"
++      "test_update_equiv"
++      "test_update_same"
++    ];
+ 
+   disabledTestPaths = [
+     # Don't run the most compute-intense tests

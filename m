@@ -1,39 +1,44 @@
-From: "Ryan Hendrickson" <ryan.hendrickson@alum.mit.edu>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] firefox-devedition: fix remoting name
-Date: Mon, 23 Jun 2025 16:22:52 +0000
-Message-ID: <419315.patch.eef4788444cc@nixpkgs.nixlore.dev>
-In-Reply-To: <419315@nixpkgs.nixlore.dev>
-References: <419315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] workflows/labels: run with app token & much higher rate limit
+Date: Mon, 23 Jun 2025 16:23:19 +0000
+Message-ID: <419188.rc2162009405@nixpkgs.nixlore.dev>
+In-Reply-To: <419188.rc2161963836@nixpkgs.nixlore.dev>
+References: <419188@nixpkgs.nixlore.dev> <419188.rc2161963836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419315/commits/eef4788444ccac653bc1027b244f20a3553681c7
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419188#discussion_r2162009405
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4d18fb7736283b6ddc99431c1f054a82e07b6fce)
----
- .../browsers/firefox/packages/firefox-devedition.nix     | 9 +++++++++
- 1 file changed, 9 insertions(+)
+> diff --git a/.github/workflows/labels.yml b/.github/workflows/labels.yml
+> @@ -74,22 +89,32 @@ jobs:
+> [...]
+> +              // They normally use below 100, so 1000 is *plenty* of room to work with.
+> +              const reservoir = (await github.rest.rateLimit.get()).data.resources.core.remaining - 1000
+> +              core.info(`Updating reservoir to: ${reservoir}`)
+> +              allLimits.updateSettings({ reservoir })
+> +            }
+> +            await updateReservoir()
+> +            // Update remaining requests every minute to account for other jobs running in parallel.
+> +            const reservoirUpdater = setInterval(updateReservoir, 60 * 1000)
 
-diff --git a/pkgs/applications/networking/browsers/firefox/packages/firefox-devedition.nix b/pkgs/applications/networking/browsers/firefox/packages/firefox-devedition.nix
-index 45ad9b2a0d2f..f9f991475be4 100644
---- a/pkgs/applications/networking/browsers/firefox/packages/firefox-devedition.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages/firefox-devedition.nix
-@@ -19,6 +19,15 @@ buildMozillaMach rec {
-     sha512 = "c653824a5be5e376f53bd73589760af6bb74d7ee66f6557ec9fda4e3d795a851f49d73c063abac69aa6663f7f8b3c76b9487d0c067e33bd1c2be7733b9356325";
-   };
- 
-+  # buildMozillaMach sets MOZ_APP_REMOTINGNAME during configuration, but
-+  # unfortunately if the branding file also defines MOZ_APP_REMOTINGNAME, the
-+  # branding file takes precedence. ("aurora" is the only branding to do this,
-+  # so far.) We remove it so that the name set in buildMozillaMach takes
-+  # effect.
-+  extraPostPatch = ''
-+    sed -i '/^MOZ_APP_REMOTINGNAME=/d' browser/branding/aurora/configure.sh
-+  '';
-+
-   meta = {
-     changelog = "https://www.mozilla.org/en-US/firefox/${lib.versions.majorMinor version}beta/releasenotes/";
-     description = "Web browser built from Firefox Developer Edition source tree";
+I don't think it's dumb. When I tested it, initially I had two issues coming up:
+- At first the reservoir is empty and I didn't have the "`/rate_limit` doesn't count against the rate limit" logic. At this stage.. no requests would actually be scheduled, because the reservoir stayed empty and was never updated. The job immediately quit without action.
+- Next, I didn't clean up the timer via `clearInterval` - and at the end of the job, the job would just keep running and happily request the limit every minute, but do nothing else anymore. It would never stop.
+
+So I do wonder whether we might hit some odd edge-case where we end up in an infinite loop here.
+
+My thought-process is like this:
+- We already have pending promises / requests.
+- The reservoir depletes.
+- The update request to `/rate_limit` fails.
+- The `await Promise.allSettled` never finished.
+- Thus the timer is never stopped.
+
+If the update request keeps failing, then that would just wait until the 6 hour time limit. If the rejected promise inside the interval causes the script to terminate, this wouldn't happen.
+
+Now, this doesn't really say which behavior I would favor, but I can't even tell, yet, what would happen ;).
+
+It might actually be favorable to say we *want* this to keep requesting and awaiting and not exit early. Because chances that `/rate_limit` is down for 6 hours, while GitHub Actions is still functional enough that the *runner itself is still alive* are pretty slim, I guess. So once the api endpoint responds again, it would "heal" itself.

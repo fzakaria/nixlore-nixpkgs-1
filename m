@@ -1,15 +1,27 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/refind: init module
-Date: Mon, 23 Jun 2025 08:51:00 +0000
-Message-ID: <414394.r2949224848@nixpkgs.nixlore.dev>
-In-Reply-To: <414394@nixpkgs.nixlore.dev>
-References: <414394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] netbox_4_3: init at 4.3.2
+Date: Mon, 23 Jun 2025 09:36:24 +0000
+Message-ID: <414367.rc2161161897@nixpkgs.nixlore.dev>
+In-Reply-To: <414367.rc2130830149@nixpkgs.nixlore.dev>
+References: <414367@nixpkgs.nixlore.dev> <414367.rc2130830149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414394#pullrequestreview-2949224848
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414367#discussion_r2161161897
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-New changes LGTM, but would love a review for https://github.com/NixOS/nixpkgs/pull/416188 so we can merge it for good.
+> diff --git a/pkgs/development/python-modules/strawberry-django/default.nix b/pkgs/development/python-modules/strawberry-django/default.nix
+> @@ -33,14 +34,14 @@
+> [...]
+>      owner = "strawberry-graphql";
+>      repo = "strawberry-django";
+>      tag = "v${version}";
+> -    hash = "sha256-nwqb9AVNQNIRdjYcutTaI3YfwuMDLP4mUirSXFq+WnI=";
+> +    hash = "sha256-mMI/tPdt9XK6Lz7VmI3uDxcCjIuidUeGHjG+6AQLoeQ=";
+>    };
+>  
+>    build-system = [
+
+I'll look into it.

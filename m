@@ -1,13 +1,13 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "guitargeek" <guitargeek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.root: add Python package for root
-Date: Mon, 23 Jun 2025 10:43:58 +0000
-Message-ID: <418688.rc2161292391@nixpkgs.nixlore.dev>
+Date: Mon, 23 Jun 2025 10:55:56 +0000
+Message-ID: <418688.rc2161321386@nixpkgs.nixlore.dev>
 In-Reply-To: <418688.rc2160361935@nixpkgs.nixlore.dev>
 References: <418688@nixpkgs.nixlore.dev> <418688.rc2160361935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418688#discussion_r2161292391
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418688#discussion_r2161321386
+X-GitHub-Login: guitargeek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    echo "Trying out: $cmd2"
 > +    ${python.interpreter} -c 'import ROOT; '"$cmd2"
 
-Maybe we could load a third-party library in `passthru.tests` instead. It's also okay not to work on it until we managed to package `roottest`.
+Yes, we can do it in a later PR where we work on some test integration.
+
+By the way, `roottest` was merged into the main `root` repository as a subdirectory after the 6.36.00 release. Makes thinks much simpler for us developers :slightly_smiling_face:

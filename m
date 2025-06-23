@@ -1,50 +1,44 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.tree-diff: disable flaky test / failing on edge case
-Date: Mon, 23 Jun 2025 09:55:30 +0000
-Message-ID: <419207@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.tree-diff: disable flaky test / failing on edge case
+Date: Mon, 23 Jun 2025 09:55:31 +0000
+Message-ID: <419207.patch.50b753253052@nixpkgs.nixlore.dev>
+In-Reply-To: <419207@nixpkgs.nixlore.dev>
+References: <419207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419207
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419207/commits/50b75325305279d26777f6c7790cf9b64c2993d9
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There hasn't been movement on this in many years since the package seems to be in maintenance mode only, but it is a prominently used dependency, so we'll have to ignore this, pretty much.
+There hasn't been movement on this in many years since the package seems
+to be in maintenance mode only, but it is a prominently used dependency,
+so we'll have to ignore this, pretty much.
 
-Reference https://github.com/haskellari/tree-diff/issues/79. Reference https://github.com/NixOS/nixpkgs/pull/384127#issuecomment-2995073608.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+Reference https://github.com/haskellari/tree-diff/issues/79.
+Reference https://github.com/NixOS/nixpkgs/pull/384127#issuecomment-2995073608.
 ---
+ .../development/haskell-modules/configuration-common.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/419207
-base-commit: 4f7f72523bc519eef1af16c3209804e3c11cfae5
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 32d2d15f437a..142999b5bb12 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -2831,6 +2831,15 @@ self: super:
+   # The hackage source is somehow missing a file present in the repo (tests/ListStat.hs).
+   sym = dontCheck super.sym;
+ 
++  # 2024-01-24: https://github.com/haskellari/tree-diff/issues/79
++  # exprParser fails to parse pretty printed structure correctly when the randomizer uses newlines (?)
++  tree-diff = overrideCabal (drv: {
++    testFlags = drv.testFlags or [ ] ++ [
++      "-p"
++      "!/parsec-ansi-wl-pprint/"
++    ];
++  }) super.tree-diff;
++
+   # base <4.19
+   # https://github.com/well-typed/large-records/issues/168
+   large-generics = doJailbreak super.large-generics;

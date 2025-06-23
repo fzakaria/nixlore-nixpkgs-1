@@ -1,15 +1,22 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "soyouzpanda" <soyouzpanda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] insulator2: clean up dependencies and fix structure of $out
-Date: Sat, 21 Jun 2025 11:28:10 +0000
-Message-ID: <407804.merged.1750505290@nixpkgs.nixlore.dev>
-In-Reply-To: <407804@nixpkgs.nixlore.dev>
-References: <407804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/lasuite-meet: init
+Date: Mon, 23 Jun 2025 12:34:19 +0000
+Message-ID: <407742.c2996326766@nixpkgs.nixlore.dev>
+In-Reply-To: <407742@nixpkgs.nixlore.dev>
+References: <407742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407804
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407742#issuecomment-2996326766
+X-GitHub-Login: soyouzpanda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b4fe3a21ea95b3bc21554c5f5d0ab33b31132130.
+> > My config is here: https://gitlab.com/K900/nix/-/blob/master/machines/miyuki/meet.nix?ref_type=heads
+> > For not redirecting to OIDC, you want `FRONTEND_IS_SILENT_LOGING_ENABLED = "0";` (sic!, typo should be fixed in the next release). No issues with Livekit that I can see.
+> 
+> OK thanks! I'll investigate more on this livekit issue. (but maybe an issue with my configuration?)
+
+After a lot of investigation, I found the issue, which was an issue with my networking configuration (ipv4/ipv6 NAT or something like that) and not using STUN servers (you have to explicitly say to livekit to use the STUN servers!)
+
+So it was not a problem with this module :)

@@ -1,27 +1,29 @@
-From: "noiioiu" <noiioiu@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] python3Packages.snappy: init at 3.2
-Date: Mon, 23 Jun 2025 00:36:04 +0000
-Message-ID: <415184.rc2160549331@nixpkgs.nixlore.dev>
-In-Reply-To: <415184.rc2160543588@nixpkgs.nixlore.dev>
-References: <415184@nixpkgs.nixlore.dev> <415184.rc2160543588@nixpkgs.nixlore.dev>
+Date: Mon, 23 Jun 2025 00:53:00 +0000
+Message-ID: <415184.rc2160556736@nixpkgs.nixlore.dev>
+In-Reply-To: <415184.patch.0fa084b39071@nixpkgs.nixlore.dev>
+References: <415184@nixpkgs.nixlore.dev> <415184.patch.0fa084b39071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415184#discussion_r2160549331
-X-GitHub-Login: noiioiu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415184#discussion_r2160556736
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/tk/tkgl/package.nix b/pkgs/by-name/tk/tkgl/package.nix
-> @@ -0,0 +1,52 @@
+> @@ -0,0 +1,50 @@
 > [...]
+> +    repo = "TkGL";
+> +    rev = "45bf16e6c28a070c70fc9a0eb8c47a0b6ff8a2e3";
+> +    hash = "sha256-AA5LZGhMTWmTZqI/wtycUYLsUe9BwO3voGMS7vGlCM0=";
+> +  };
 > +
 > +  postPatch = ''
 > +    substituteInPlace Makefile.in \
 > +      --replace "install: all install-binaries install-libraries install-doc" \
-> +                 "install: all install-binaries"
-> +  '';
-> +
-> +  preConfigure = "autoconf";
 
-Ok.
+```suggestion
+      --replace-fail "install: all install-binaries install-libraries install-doc" \
+```

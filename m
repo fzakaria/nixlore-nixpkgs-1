@@ -1,15 +1,30 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.ms-dotnettools.csdevkit: fix libxml2 soname breakage
-Date: Mon, 23 Jun 2025 08:24:57 +0000
-Message-ID: <419069.merged.1750667097@nixpkgs.nixlore.dev>
-In-Reply-To: <419069@nixpkgs.nixlore.dev>
-References: <419069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] workflows/labels: run with app token & much higher rate limit
+Date: Mon, 23 Jun 2025 08:28:23 +0000
+Message-ID: <419188.rc2161022485@nixpkgs.nixlore.dev>
+In-Reply-To: <419188.patch.24e7e47c91af@nixpkgs.nixlore.dev>
+References: <419188@nixpkgs.nixlore.dev> <419188.patch.24e7e47c91af@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419069
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419188#discussion_r2161022485
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b1f82ebd5c6e65ed04570ed8dc394ca228119738.
+> diff --git a/.github/workflows/labels.yml b/.github/workflows/labels.yml
+> @@ -40,16 +45,26 @@ jobs:
+> [...]
+> +      # Use a GitHub App, because it has much higher rate limits: 12,500 instead of 5,000 req / hour.
+> +      - uses: actions/create-github-app-token@df432ceedc7162793a195dd1713ff69aefc7379e # v2.0.6
+> +        if: vars.NIXPKGS_CI_APP_ID
+> +        id: app-token
+> +        with:
+> +          app-id: ${{ vars.NIXPKGS_CI_APP_ID }}
+> +          private-key: ${{ secrets.NIXPKGS_CI_APP_PRIVATE_KEY }}
+> +          permission-pull-requests: write
+
+```suggestion
+          permission-issues: write # needed to create *new* labels
+          permission-pull-requests: write
+```

@@ -1,50 +1,124 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] quodlibet: 4.6.0-unstable-2024-08-08 -> 4.7.1
-Date: Mon, 23 Jun 2025 10:38:15 +0000
-Message-ID: <419217@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] quodlibet: 4.6.0-unstable-2024-08-08 -> 4.7.1
+Date: Mon, 23 Jun 2025 10:38:16 +0000
+Message-ID: <419217.patch.c9bd45f6dc65@nixpkgs.nixlore.dev>
+In-Reply-To: <419217@nixpkgs.nixlore.dev>
+References: <419217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419217
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419217/commits/c9bd45f6dc65f0005f9632d3bc367b82e9ce3f41
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://quodlibet.readthedocs.io/en/latest/changelog.html#release-4-7-1
-
-Requires https://github.com/NixOS/nixpkgs/pull/418653 .
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/applications/audio/quodlibet/default.nix | 18 ++++++++++-----
+ .../fix-gdist-python-3.12-and-newer.patch     | 23 +++++++++++++++++++
+ .../quodlibet/fix-gdist-python-3.12.patch     | 23 -------------------
+ 3 files changed, 35 insertions(+), 29 deletions(-)
+ create mode 100644 pkgs/applications/audio/quodlibet/fix-gdist-python-3.12-and-newer.patch
+ delete mode 100644 pkgs/applications/audio/quodlibet/fix-gdist-python-3.12.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
+diff --git a/pkgs/applications/audio/quodlibet/default.nix b/pkgs/applications/audio/quodlibet/default.nix
+index ee2b4f8a842b..bca4a6e28452 100644
+--- a/pkgs/applications/audio/quodlibet/default.nix
++++ b/pkgs/applications/audio/quodlibet/default.nix
+@@ -43,10 +43,9 @@
+   python3,
+   xvfb-run,
+ }:
+-
+-python3.pkgs.buildPythonApplication {
++python3.pkgs.buildPythonApplication rec {
+   pname = "quodlibet${tag}";
+-  version = "4.6.0-unstable-2024-08-08";
++  version = "4.7.1";
+   pyproject = true;
+ 
+   outputs = [
+@@ -57,14 +56,21 @@ python3.pkgs.buildPythonApplication {
+   src = fetchFromGitHub {
+     owner = "quodlibet";
+     repo = "quodlibet";
+-    rev = "3dcf31dfc8db9806d1f73a47fdabc950d35ded1d";
+-    hash = "sha256-8qWuxTvMF6ksDkbZ6wRLPCJK1cSqgGMPac/ht6qVpnA=";
++    tag = "release-${version}";
++    hash = "sha256-xr3c1e4tjw2YHuKbvNeUPBIFdHEcpztqXjHVDSSxYlo=";
+   };
+ 
+-  patches = [ ./fix-gdist-python-3.12.patch ];
++  # Fix "E   ModuleNotFoundError: No module named 'distutils'" in Python 3.12 or newer
++  patches = [ ./fix-gdist-python-3.12-and-newer.patch ];
+ 
+   build-system = [ python3.pkgs.setuptools ];
+ 
++  postPatch = ''
++    # Fix "FileExistsError: File already exists: /nix/store/<...>-quodlibet-4.7.1/bin/quodlibet"
++    substituteInPlace pyproject.toml \
++      --replace-fail 'quodlibet = "quodlibet.main:main"' ""
++  '';
++
+   nativeBuildInputs =
+     [
+       gettext
+diff --git a/pkgs/applications/audio/quodlibet/fix-gdist-python-3.12-and-newer.patch b/pkgs/applications/audio/quodlibet/fix-gdist-python-3.12-and-newer.patch
+new file mode 100644
+index 000000000000..a9dc7b7f6699
+--- /dev/null
++++ b/pkgs/applications/audio/quodlibet/fix-gdist-python-3.12-and-newer.patch
+@@ -0,0 +1,23 @@
++From b3980cf4c8766815e4c13ee1695cebfbf473a2e6 Mon Sep 17 00:00:00 2001
++From: Pavel Sobolev <contact@paveloom.dev>
++Date: Sun, 14 Jul 2024 11:30:11 +0300
++Subject: [PATCH] Import `setuptools` before importing `distutils`.
++
++---
++ gdist/__init__.py | 1 +
++ 1 file changed, 1 insertion(+)
++
++diff --git a/gdist/__init__.py b/gdist/__init__.py
++index 71814af49..a54aac653 100644
++--- a/gdist/__init__.py
+++++ b/gdist/__init__.py
++@@ -31,6 +31,7 @@ Also supports setuptools but needs to be imported after setuptools
++ (which does some monkey patching)
++ """
++
+++import setuptools
++ import sys
++
++ from distutils.core import setup
++--
++2.45.2
+\ No newline at end of file
+diff --git a/pkgs/applications/audio/quodlibet/fix-gdist-python-3.12.patch b/pkgs/applications/audio/quodlibet/fix-gdist-python-3.12.patch
+deleted file mode 100644
+index a9dc7b7f6699..000000000000
+--- a/pkgs/applications/audio/quodlibet/fix-gdist-python-3.12.patch
++++ /dev/null
+@@ -1,23 +0,0 @@
+-From b3980cf4c8766815e4c13ee1695cebfbf473a2e6 Mon Sep 17 00:00:00 2001
+-From: Pavel Sobolev <contact@paveloom.dev>
+-Date: Sun, 14 Jul 2024 11:30:11 +0300
+-Subject: [PATCH] Import `setuptools` before importing `distutils`.
+-
+----
+- gdist/__init__.py | 1 +
+- 1 file changed, 1 insertion(+)
+-
+-diff --git a/gdist/__init__.py b/gdist/__init__.py
+-index 71814af49..a54aac653 100644
+---- a/gdist/__init__.py
+-+++ b/gdist/__init__.py
+-@@ -31,6 +31,7 @@ Also supports setuptools but needs to be imported after setuptools
+- (which does some monkey patching)
+- """
+-
+-+import setuptools
+- import sys
+-
+- from distutils.core import setup
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/419217
-base-commit: 00bb1822898aa941f14222d04ad8c751ab486aa8
+-2.45.2
+\ No newline at end of file

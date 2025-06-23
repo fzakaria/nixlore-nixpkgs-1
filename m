@@ -1,29 +1,29 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.obsarray: init at 1.1
-Date: Mon, 23 Jun 2025 14:21:50 +0000
-Message-ID: <419282.patch.93def17bf275@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.punpy: init at 1.1.0
+Date: Mon, 23 Jun 2025 14:21:51 +0000
+Message-ID: <419282.patch.4af79367d775@nixpkgs.nixlore.dev>
 In-Reply-To: <419282@nixpkgs.nixlore.dev>
 References: <419282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419282/commits/93def17bf275aaa9a925ab2fb8197e6c4f145abd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419282/commits/4af79367d775f0cf64a6c101e11b41a287a03e84
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/obsarray/default.nix       | 54 +++++++++++++++++++
+ .../python-modules/punpy/default.nix          | 58 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 56 insertions(+)
- create mode 100644 pkgs/development/python-modules/obsarray/default.nix
+ 2 files changed, 60 insertions(+)
+ create mode 100644 pkgs/development/python-modules/punpy/default.nix
 
-diff --git a/pkgs/development/python-modules/obsarray/default.nix b/pkgs/development/python-modules/obsarray/default.nix
+diff --git a/pkgs/development/python-modules/punpy/default.nix b/pkgs/development/python-modules/punpy/default.nix
 new file mode 100644
-index 000000000000..589884f12459
+index 000000000000..c22e3b87f5a2
 --- /dev/null
-+++ b/pkgs/development/python-modules/obsarray/default.nix
-@@ -0,0 +1,54 @@
++++ b/pkgs/development/python-modules/punpy/default.nix
+@@ -0,0 +1,58 @@
 +{
 +  lib,
 +  buildPythonPackage,
@@ -31,63 +31,67 @@ index 000000000000..589884f12459
 +
 +  # build-system
 +  setuptools,
-+  setuptools-scm,
 +
 +  # dependencies
 +  comet-maths,
-+  netcdf4,
-+  xarray,
++  obsarray,
 +
 +  # tests
 +  pytestCheckHook,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "obsarray";
-+  version = "1.1";
++  pname = "punpy";
++  version = "1.1.0";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "comet-toolkit";
-+    repo = "obsarray";
++    repo = "punpy";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-6cSd7avX6rJRgaUNvoAey73U7z4blNhkEN6gnQz1+WI=";
++    hash = "sha256-696Q34hwBhOP7hHQ5bDizmLSRBTHsVdqb65K7+6Y7PE=";
 +  };
 +
 +  build-system = [
 +    setuptools
-+    setuptools-scm
 +  ];
++
++  # https://github.com/comet-toolkit/obsarray/issues/37#issuecomment-6465469822
++  preBuild = ''
++    substituteInPlace punpy/_version.py \
++      --replace-fail "1.0.8" "1.1.0"
++  '';
 +
 +  dependencies = [
 +    comet-maths
-+    netcdf4
-+    xarray
++    obsarray
 +  ];
++
 +  pythonImportsCheck = [
-+    "obsarray"
++    "punpy"
 +  ];
++
 +  nativeCheckInputs = [
 +    pytestCheckHook
 +  ];
 +
 +  meta = {
-+    description = "Measurement data handling in Python";
-+    homepage = "https://obsarray.readthedocs.io/en/latest/";
++    description = "Propagating UNcertainties in PYthon";
++    homepage = "https://punpy.readthedocs.io/";
 +    license = lib.licenses.lgpl3Plus;
 +    maintainers = with lib.maintainers; [ doronbehar ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2a176bbc4687..cee725f8cf34 100644
+index cee725f8cf34..5b5bb9f97bff 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -12485,6 +12485,8 @@ self: super: with self; {
+@@ -14338,6 +14338,8 @@ self: super: with self; {
  
-   objsize = callPackage ../development/python-modules/objsize { };
+   pulumiverse-talos = pkgs.pulumiPackages.pulumiverse-talos.sdks.python;
  
-+  obsarray = callPackage ../development/python-modules/obsarray { };
++  punpy = callPackage ../development/python-modules/punpy { };
 +
-   obsidian-callouts = callPackage ../development/python-modules/obsidian-callouts { };
+   pure-cdb = callPackage ../development/python-modules/pure-cdb { };
  
-   obsidian-media = callPackage ../development/python-modules/obsidian-media { };
+   pure-eval = callPackage ../development/python-modules/pure-eval { };

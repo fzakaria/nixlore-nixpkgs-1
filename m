@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "JuneStepp" <JuneStepp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] planify: 4.12.0 -> 4.12.2
-Date: Mon, 23 Jun 2025 14:18:29 +0000
-Message-ID: <419013.c2996685763@nixpkgs.nixlore.dev>
-In-Reply-To: <419013@nixpkgs.nixlore.dev>
-References: <419013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ankiAddons.review-heatmap: init at 1.0.1
+Date: Mon, 23 Jun 2025 14:26:13 +0000
+Message-ID: <419034.r2950344186@nixpkgs.nixlore.dev>
+In-Reply-To: <419034@nixpkgs.nixlore.dev>
+References: <419034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419013#issuecomment-2996685763
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419034#pullrequestreview-2950344186
+X-GitHub-Login: JuneStepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #419281
+Approved.
+
+Reviewed-by: JuneStepp <JuneStepp@users.noreply.github.com>

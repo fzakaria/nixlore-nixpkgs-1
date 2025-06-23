@@ -1,30 +1,19 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "w-lfchen" <w-lfchen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protoc-gen-go-ttrpc: init at 1.2.7
-Date: Mon, 23 Jun 2025 11:57:56 +0000
-Message-ID: <419234.rc2161443627@nixpkgs.nixlore.dev>
-In-Reply-To: <419234.patch.dbe30c8bc117@nixpkgs.nixlore.dev>
-References: <419234@nixpkgs.nixlore.dev> <419234.patch.dbe30c8bc117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eww: 0.6.0-unstable-2025-05-18 -> 0.6.0-unstable-2025-06-17
+Date: Mon, 23 Jun 2025 12:00:23 +0000
+Message-ID: <419209.r2949812113@nixpkgs.nixlore.dev>
+In-Reply-To: <419209@nixpkgs.nixlore.dev>
+References: <419209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419234#discussion_r2161443627
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419209#pullrequestreview-2949812113
+X-GitHub-Login: w-lfchen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pr/protoc-gen-go-ttrpc/package.nix b/pkgs/by-name/pr/protoc-gen-go-ttrpc/package.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +  ldflags = [
-> +    "-s"
-> +    "-w"
-> +  ];
-> +
-> +  meta = {
-> +    description = "GRPC for low-memory environments";
-> +    homepage = "https://github.com/containerd/ttrpc";
+Approved.
 
-```suggestion
-    homepage = "https://github.com/containerd/ttrpc";
-    changelog = "https://github.com/containerd/ttrpc/releases/tag/v${finaltAttrs.version}"
-```
+lgtm
+
+Reviewed-by: w-lfchen <w-lfchen@users.noreply.github.com>

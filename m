@@ -1,24 +1,27 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hut: embed version string, modernize
-Date: Mon, 23 Jun 2025 11:20:48 +0000
-Message-ID: <418532.rc2161362769@nixpkgs.nixlore.dev>
-In-Reply-To: <418532.rc2161223289@nixpkgs.nixlore.dev>
-References: <418532@nixpkgs.nixlore.dev> <418532.rc2161223289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.smtml: init at 0.7.0
+Date: Mon, 23 Jun 2025 12:01:11 +0000
+Message-ID: <418547.rc2161449476@nixpkgs.nixlore.dev>
+In-Reply-To: <418547.rc2160195501@nixpkgs.nixlore.dev>
+References: <418547@nixpkgs.nixlore.dev> <418547.rc2160195501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418532#discussion_r2161362769
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418547#discussion_r2161449476
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/hu/hut/package.nix b/pkgs/by-name/hu/hut/package.nix
-> @@ -24,6 +24,11 @@ buildGoModule rec {
->  
->    makeFlags = [ "PREFIX=$(out)" ];
->  
-> +  ldflags = [
-> +    # Recommended in 0.7.0 release notes https://git.sr.ht/~xenrox/hut/refs/v0.7.0
-> +    "-X main.version=v${finalAttrs.version}"
+> diff --git a/pkgs/development/ocaml-modules/smtml/default.nix b/pkgs/development/ocaml-modules/smtml/default.nix
+> @@ -0,0 +1,78 @@
+> [...]
+> +  ];
+> +
+> +  nativeCheckInputs = [
+> +    mdx.bin
+> +  ];
+> +
+> +  # Error: Library "mdx.top" not found.
+> +  doCheck = false;
 
-Unfortunately I can't find a command or flag to print the version, so we'd have to either spin up a http server to intercept the user agent, or just find the string in the executable
+Great, thank you. That worked.

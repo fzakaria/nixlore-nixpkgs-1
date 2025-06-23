@@ -1,18 +1,18 @@
-From: "JocimSus" <JocimSus@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] filebrowser-quantum: init at 0.7.10-beta
-Date: Mon, 23 Jun 2025 09:54:46 +0000
-Message-ID: <419206@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellPackages.tree-diff: disable flaky test / failing on edge case
+Date: Mon, 23 Jun 2025 09:55:30 +0000
+Message-ID: <419207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419206
-X-GitHub-Login: JocimSus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419207
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolves #419143 Package Request
-FileBrowser Quantum provides an easy way to access and manage your files from the web.
-https://github.com/gtsteffaniak/filebrowser
+There hasn't been movement on this in many years since the package seems to be in maintenance mode only, but it is a prominently used dependency, so we'll have to ignore this, pretty much.
+
+Reference https://github.com/haskellari/tree-diff/issues/79. Reference https://github.com/NixOS/nixpkgs/pull/384127#issuecomment-2995073608.
 
 ## Things done
 
@@ -30,7 +30,7 @@ https://github.com/gtsteffaniak/filebrowser
   - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
   - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
 - [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
 - [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
   - [ ] (Package updates) Added a release notes entry if the change is major or breaking
 - [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
@@ -46,5 +46,5 @@ Add a :+1: [reaction] to [pull requests you find important].
 [pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/419206
-base-commit: 7ab4800f1b503cb79844ca18274c841db592d6a4
+GitHub: https://github.com/NixOS/nixpkgs/pull/419207
+base-commit: 4f7f72523bc519eef1af16c3209804e3c11cfae5

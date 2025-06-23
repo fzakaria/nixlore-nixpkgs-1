@@ -1,27 +1,15 @@
-From: "xokdvium" <xokdvium@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xtensor-blas: init at 0.21.0
-Date: Mon, 23 Jun 2025 12:16:47 +0000
-Message-ID: <417857.rc2161483151@nixpkgs.nixlore.dev>
-In-Reply-To: <417857.patch.bed3f503627c@nixpkgs.nixlore.dev>
-References: <417857@nixpkgs.nixlore.dev> <417857.patch.bed3f503627c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] go-mockery: 2.53.3 -> 3.4.0
+Date: Mon, 23 Jun 2025 12:34:16 +0000
+Message-ID: <417877.c2996326606@nixpkgs.nixlore.dev>
+In-Reply-To: <417877@nixpkgs.nixlore.dev>
+References: <417877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417857#discussion_r2161483151
-X-GitHub-Login: xokdvium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417877#issuecomment-2996326606
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/xt/xtensor-blas/package.nix b/pkgs/by-name/xt/xtensor-blas/package.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +    repo = "xtensor-blas";
-> +    tag = finalAttrs.version;
-> +    hash = "sha256-1ZBM1pMXsZNLf1ywUjXrGArnpoeoL5XsnD1IN528U7M=";
-> +  };
-> +
-> +  nativeBuildInputs = [ cmake ];
-> +  buildInputs = [
-> +    gtest
-
-Shouldn't this go into `checkInputs` instead? GTest should be necessary only when building tests.
+Looking at hydra I don't think it used to panic on darwin before. I've put go-mockery_2 on the current version in nixpkgs. It'll be interesting to see if that fixes it.

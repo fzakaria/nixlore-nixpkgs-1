@@ -1,17 +1,43 @@
-From: "joneshf" <joneshf@users.noreply.github.com>
+From: "yurrriq" <yurrriq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Missing completion for crane package
-Date: Fri, 20 Jun 2025 22:21:15 +0000
-Message-ID: <310606.c2993039158@nixpkgs.nixlore.dev>
+Date: Mon, 23 Jun 2025 17:45:02 +0000
+Message-ID: <310606.c2997341502@nixpkgs.nixlore.dev>
 In-Reply-To: <310606@nixpkgs.nixlore.dev>
 References: <310606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/310606#issuecomment-2993039158
-X-GitHub-Login: joneshf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/310606#issuecomment-2997341502
+X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I spent a decent amount of time trying to figure out why I didn't have completions, so to hopefully save others from running into a similar issue…Turns out, the [`crane` package](https://search.nixos.org/packages?channel=unstable&show=crane) is only the [`crane` output](https://github.com/NixOS/nixpkgs/blob/08f22084e6085d19bcfb4be30d1ca76ecb96fe54/pkgs/by-name/go/go-containerregistry/package.nix#L34) of the derivation, which doesn't include the other stuff like the completions. The [`go-containerregistry` package](https://search.nixos.org/packages?channel=unstable&show=go-containerregistry) is the package with the `out` output that includes both the `crane` binary and the other stuff, like the completions.
+Hmm, should we change `outputs` somehow? When I `nix build github:nixos/nixpkgs#go-containerregistry` I get the following.
 
-**tl;dr;** use `go-containerregistry` if you want `crane` and its completions.
+```
+result
+├── bin
+│   ├── crane -> /nix/store/gap8lddzsinipk0lfjg4sxgahkp3wxsr-go-containerregistry-0.20.6-crane/bin/crane
+│   └── gcrane -> /nix/store/fbgv94yh8mxnzp47vi52dzwvr7b3j5g3-go-containerregistry-0.20.6-gcrane/bin/gcrane
+└── share
+    ├── bash-completion
+    │   └── completions
+    │       ├── crane.bash
+    │       └── gcrane.bash
+    ├── fish
+    │   └── vendor_completions.d
+    │       ├── crane.fish
+    │       └── gcrane.fish
+    └── zsh
+        └── site-functions
+            ├── _crane
+            └── _gcrane
+```
+
+and indeed for `crane` I get:
+
+```
+result-crane/
+└── bin
+    └── crane
+```

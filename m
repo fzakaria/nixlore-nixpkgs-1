@@ -1,17 +1,27 @@
-From: "lzcunt" <lzcunt@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] limine-install: cleanup, improve type hinting
-Date: Mon, 23 Jun 2025 10:29:01 +0000
-Message-ID: <416188.r2949537337@nixpkgs.nixlore.dev>
-In-Reply-To: <416188@nixpkgs.nixlore.dev>
-References: <416188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell.lib.combineInputs: init
+Date: Mon, 23 Jun 2025 10:45:59 +0000
+Message-ID: <416246.rc2161297462@nixpkgs.nixlore.dev>
+In-Reply-To: <416246.patch.223c85919f4c@nixpkgs.nixlore.dev>
+References: <416246@nixpkgs.nixlore.dev> <416246.patch.223c85919f4c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416188#pullrequestreview-2949537337
-X-GitHub-Login: lzcunt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416246#discussion_r2161297462
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM, I'll test it in a few hours probs after I'm done updating my system. If it works I'll approve.
+> diff --git a/pkgs/development/haskell-modules/lib/compose.nix b/pkgs/development/haskell-modules/lib/compose.nix
+> @@ -730,4 +730,148 @@ rec {
+> [...]
+> +      #        { testHaskellDepends = [ tasty hspec ... ];
+> +      #          libraryHaskellDepends = [ lens aeson ];
+> +      #          benchmarkHaskellDepends = [ criterion ... ];
+> +      #          ...
+> +      #        }
+> +      #        ...
+> +      #      ]
+> +      cabalDepsForSelected = builtins.map (p: p.getCabalDeps) (builtins.filter (p: p != null) packages);
 
-I just finished with my university entrance exam :tada: so I'm back to contributing to nixpkgs! Feels great to be back
+Theoretically could use lib.pipe, not sure if better.

@@ -1,27 +1,15 @@
-From: "Videl" <Videl@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] oklch-color-picker: init at 2.2.1
-Date: Mon, 23 Jun 2025 09:15:47 +0000
-Message-ID: <419020.rc2161120409@nixpkgs.nixlore.dev>
-In-Reply-To: <419020.rc2161029702@nixpkgs.nixlore.dev>
-References: <419020@nixpkgs.nixlore.dev> <419020.rc2161029702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] libvncserver: enable tests for shared builds
+Date: Mon, 23 Jun 2025 09:20:35 +0000
+Message-ID: <418924.merged.1750670435@nixpkgs.nixlore.dev>
+In-Reply-To: <418924@nixpkgs.nixlore.dev>
+References: <418924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419020#discussion_r2161120409
-X-GitHub-Login: Videl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418924
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ok/oklch-color-picker/package.nix b/pkgs/by-name/ok/oklch-color-picker/package.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +      --add-rpath ${
-> +        lib.makeLibraryPath [
-> +          pkgs.wayland
-> +          pkgs.libxkbcommon
-> +          pkgs.libGL
-> +        ]
-> +      }
-> +  '';
-
-Thanks, I changed it with your change :+1:
+Merged into release-25.05 as 45707d8688ea7882fb91555e622471be24d78aa4.

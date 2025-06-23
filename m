@@ -1,38 +1,44 @@
 From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] python312Packages.netbox-contract: fix
-Date: Mon, 23 Jun 2025 21:15:01 +0000
-Message-ID: <419382.patch.a0cf5b7d10e8@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] python312Packages.netbox-attachments: fix
+Date: Mon, 23 Jun 2025 21:15:02 +0000
+Message-ID: <419382.patch.fcc7e04c6970@nixpkgs.nixlore.dev>
 In-Reply-To: <419382@nixpkgs.nixlore.dev>
 References: <419382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419382/commits/a0cf5b7d10e8d3eb4f1ac5d108b69949a3f00e10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419382/commits/fcc7e04c6970b79b654b0ac23acd866936381720
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/netbox-contract/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ .../python-modules/netbox-attachments/default.nix         | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/netbox-contract/default.nix b/pkgs/development/python-modules/netbox-contract/default.nix
-index 852ece1fc516..4ce0be97692b 100644
---- a/pkgs/development/python-modules/netbox-contract/default.nix
-+++ b/pkgs/development/python-modules/netbox-contract/default.nix
-@@ -7,6 +7,7 @@
-   python-dateutil,
-   drf-yasg,
+diff --git a/pkgs/development/python-modules/netbox-attachments/default.nix b/pkgs/development/python-modules/netbox-attachments/default.nix
+index c998030161e4..88fbf9a619ba 100644
+--- a/pkgs/development/python-modules/netbox-attachments/default.nix
++++ b/pkgs/development/python-modules/netbox-attachments/default.nix
+@@ -5,6 +5,8 @@
+   fetchFromGitHub,
+   setuptools,
    netbox,
++  django,
 +  netaddr,
  }:
  buildPythonPackage rec {
-   pname = "netbox-contract";
-@@ -32,6 +33,7 @@ buildPythonPackage rec {
-   # running tests requires initialized django project
-   nativeCheckInputs = [
-     netbox
+   pname = "netbox-attachments";
+@@ -22,7 +24,11 @@ buildPythonPackage rec {
+ 
+   build-system = [ setuptools ];
+ 
+-  nativeCheckInputs = [ netbox ];
++  nativeCheckInputs = [
++    netbox
++    django
 +    netaddr
-   ];
++  ];
  
    preFixup = ''
+     export PYTHONPATH=${netbox}/opt/netbox/netbox:$PYTHONPATH

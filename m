@@ -1,36 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] komga: 1.21.3 -> 1.22.0
-Date: Mon, 23 Jun 2025 07:43:32 +0000
-Message-ID: <419187.patch.3e57d8f2b8ac@nixpkgs.nixlore.dev>
-In-Reply-To: <419187@nixpkgs.nixlore.dev>
-References: <419187@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] workflows/labels: run with app token & much higher rate limit
+Date: Mon, 23 Jun 2025 07:44:06 +0000
+Message-ID: <419188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419187/commits/3e57d8f2b8ac326d279bf25e6a7a69dda223608d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419188
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ko/komga/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+With the data from https://github.com/NixOS/nixpkgs/pull/419080#issuecomment-2995188881, we can allow many more requests for manually triggered workflows. This will allow us to back fill multiple days of labeling, if needed.
 
-diff --git a/pkgs/by-name/ko/komga/package.nix b/pkgs/by-name/ko/komga/package.nix
-index a51548102929..933da21637e8 100644
---- a/pkgs/by-name/ko/komga/package.nix
-+++ b/pkgs/by-name/ko/komga/package.nix
-@@ -9,11 +9,11 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "komga";
--  version = "1.21.3";
-+  version = "1.22.0";
- 
-   src = fetchurl {
-     url = "https://github.com/gotson/${pname}/releases/download/${version}/${pname}-${version}.jar";
--    sha256 = "sha256-NFj/C1oNRh9PzAi5TUv+4vVea1Nsn/frxf4aZjuYfvA=";
-+    sha256 = "sha256-buc79CIADeZjQycEymTmskRD2+aY6nQecf0QqVDEgV8=";
-   };
- 
-   nativeBuildInputs = [
+## Things done
+
+- [x] Tested in my fork.
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/419188
+base-commit: bdcd50506b69b058890e7361027aee9fd690e627

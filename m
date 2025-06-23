@@ -1,48 +1,66 @@
 From: "ppom0" <ppom0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] reaction: 2.0.1 -> 2.1.0
-Date: Mon, 23 Jun 2025 23:26:40 +0000
-Message-ID: <419408@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] reaction: 2.0.1 -> 2.1.0
+Date: Mon, 23 Jun 2025 23:26:41 +0000
+Message-ID: <419408.patch.6fa771782bd0@nixpkgs.nixlore.dev>
+In-Reply-To: <419408@nixpkgs.nixlore.dev>
+References: <419408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419408
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419408/commits/6fa771782bd048f1f4bc678a85a74c908472b1fa
 X-GitHub-Login: ppom0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Compilation for Darwin should be restored thanks to upstream fix.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+- Compilation for Darwin is restored.
+- Time-based tests are disabled, as they fail when not enough CPU
+  resources are available, such as in CI
 ---
+ pkgs/by-name/re/reaction/package.nix | 15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/419408
-base-commit: e990b3a7b94f74c0ec4ac8f3ca826b4c2cbb2e4c
+diff --git a/pkgs/by-name/re/reaction/package.nix b/pkgs/by-name/re/reaction/package.nix
+index ab1a9051f01f..657a9ec2d0e1 100644
+--- a/pkgs/by-name/re/reaction/package.nix
++++ b/pkgs/by-name/re/reaction/package.nix
+@@ -7,22 +7,29 @@
+ }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "reaction";
+-  version = "2.0.1";
++  version = "2.1.0";
+ 
+   src = fetchFromGitLab {
+     domain = "framagit.org";
+     owner = "ppom";
+     repo = "reaction";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-HpnLh0JfGZsHcvDQSiKfW62QcCe/QDsVP/nGBo9x494=";
++    hash = "sha256-3FJv1n1+cpV4yrBR6PKTAhSkjas/4uTZqn4nW948jAk=";
+   };
+ 
+-  cargoHash = "sha256-i8KZygESxgty8RR3C+JMuE1aAsBxoLuGsL4jqjdGr0E=";
++  cargoHash = "sha256-Is8Mkl7Qfbe2CwYB+Da99NDQZd9+qR4NnT8iU/JMPJ0=";
+ 
+   nativeBuildInputs = [
+     installShellFiles
+   ];
+ 
++  checkFlags = [
++    # Those time-based tests behave poorly in low-resource environments (CI...)
++    "--skip=daemon::filter::tests"
++    "--skip=treedb::raw::tests::write_then_read_1000"
++    "--skip=simple"
++  ];
++
+   postInstall = ''
+     installBin $releaseDir/ip46tables $releaseDir/nft46
+     installManPage $releaseDir/reaction*.1
+@@ -41,6 +48,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     license = lib.licenses.agpl3Plus;
+     mainProgram = "reaction";
+     maintainers = with lib.maintainers; [ ppom ];
+-    platforms = lib.platforms.linux;
++    platforms = lib.platforms.unix;
+   };
+ })

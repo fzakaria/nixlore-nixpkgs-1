@@ -1,27 +1,15 @@
-From: "pbek" <pbek@users.noreply.github.com>
+From: "Frontear" <Frontear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qownnotes: 25.6.2 -> 25.6.4
-Date: Mon, 23 Jun 2025 09:20:23 +0000
-Message-ID: <419083.rc2161129582@nixpkgs.nixlore.dev>
-In-Reply-To: <419083.rc2161071766@nixpkgs.nixlore.dev>
-References: <419083@nixpkgs.nixlore.dev> <419083.rc2161071766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stevenblack-blocklist: 3.15.45 -> 3.15.48
+Date: Mon, 23 Jun 2025 09:21:39 +0000
+Message-ID: <419106.c2995640698@nixpkgs.nixlore.dev>
+In-Reply-To: <419106@nixpkgs.nixlore.dev>
+References: <419106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419083#discussion_r2161129582
-X-GitHub-Login: pbek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419106#issuecomment-2995640698
+X-GitHub-Login: Frontear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/qo/qownnotes/package.nix b/pkgs/by-name/qo/qownnotes/package.nix
-> @@ -41,11 +42,13 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
->      botan3
-> +    libgit2
->    ] ++ lib.optionals stdenv.hostPlatform.isLinux [ qt6Packages.qtwayland ];
->  
->    cmakeFlags = [
->      "-DQON_QT6_BUILD=ON"
->      "-DBUILD_WITH_SYSTEM_BOTAN=ON"
-> +    "-DBUILD_WITH_LIBGIT2=ON"
-
-I'll change the changelog.
+@NixOS/nixpkgs-merge-bot merge

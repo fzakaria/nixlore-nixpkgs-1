@@ -1,82 +1,96 @@
 From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] garage_0_9: mark eol
-Date: Mon, 23 Jun 2025 21:50:21 +0000
-Message-ID: <419392.patch.45c0608ace23@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] garage_1_x: rename to garage_1
+Date: Mon, 23 Jun 2025 21:50:22 +0000
+Message-ID: <419392.patch.2b90c413dfb6@nixpkgs.nixlore.dev>
 In-Reply-To: <419392@nixpkgs.nixlore.dev>
 References: <419392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419392/commits/45c0608ace23b6b11d84dedbc403e12e3fdbed68
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419392/commits/2b90c413dfb68283e7be8bf00fe3b04cad524d3e
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/web-servers/garage.md | 14 ++++----------
- pkgs/tools/filesystems/garage/default.nix    |  1 +
- pkgs/top-level/all-packages.nix              |  1 -
- 3 files changed, 5 insertions(+), 11 deletions(-)
+ nixos/modules/services/web-servers/garage.md | 9 +++------
+ pkgs/tools/filesystems/garage/default.nix    | 5 ++---
+ pkgs/top-level/aliases.nix                   | 1 +
+ pkgs/top-level/all-packages.nix              | 1 -
+ 4 files changed, 6 insertions(+), 10 deletions(-)
 
 diff --git a/nixos/modules/services/web-servers/garage.md b/nixos/modules/services/web-servers/garage.md
-index fbefd1914d87..5fdd9e82a52c 100644
+index 5fdd9e82a52c..c51e4b060147 100644
 --- a/nixos/modules/services/web-servers/garage.md
 +++ b/nixos/modules/services/web-servers/garage.md
-@@ -21,20 +21,14 @@ Garage has two types of upgrades: patch-level upgrades and minor/major version u
- In all cases, you should read the changelog and ideally test the upgrade on a staging cluster.
+@@ -7,9 +7,6 @@ The server setup can be automated using
+  client configured to your local Garage instance is available in
+  the global environment as `garage-manage`.
  
- Checking the health of your cluster can be achieved using `garage-manage repair`.
--:::
+-The current default by NixOS is `garage_0_8` which is also the latest
+-major version available.
 -
--::: {.warning}
--Until 1.0 is released, patch-level upgrades are considered as minor version upgrades.
--Minor version upgrades are considered as major version upgrades.
--i.e. 0.6 to 0.7 is a major version upgrade.
- :::
+ ## General considerations on upgrades {#module-services-garage-upgrade-scenarios}
  
-   - **Straightforward upgrades (patch-level upgrades).**
-     Upgrades must be performed one by one, i.e. for each node, stop it, upgrade it : change [stateVersion](#opt-system.stateVersion) or [services.garage.package](#opt-services.garage.package), restart it if it was not already by switching.
-   - **Multiple version upgrades.**
-     Garage do not provide any guarantee on moving more than one major-version forward.
--    E.g., if you're on `0.7`, you cannot upgrade to `0.9`.
--    You need to upgrade to `0.8` first.
-+    E.g., if you're on `0.9`, you cannot upgrade to `2.0`.
-+    You need to upgrade to `1.2` first.
-     As long as [stateVersion](#opt-system.stateVersion) is declared properly,
-     this is enforced automatically. The module will issue a warning to remind the user to upgrade to latest
-     Garage *after* that deploy.
-@@ -67,8 +61,8 @@ This is inspired from how Nextcloud does it.
- 
- While patch-level updates are no problem and can be done directly in the
- package-expression (and should be backported to supported stable branches after that),
--major-releases should be added in a new attribute (e.g. Garage `v0.8.0`
--should be available in `nixpkgs` as `pkgs.garage_0_8_0`).
-+major-releases should be added in a new attribute (e.g. Garage `v3.0.0`
-+should be available in `nixpkgs` as `pkgs.garage_3`).
- To provide simple upgrade paths it's generally useful to backport those as well to stable
- branches. As long as the package-default isn't altered, this won't break existing setups.
- After that, the versioning-warning in the `garage`-module should be
+ Garage provides a cookbook documentation on how to upgrade:
+@@ -45,7 +42,7 @@ Here are some baseline instructions to handle advanced upgrades in Garage, when
+   - Run `systemctl stop garage` to stop the actual Garage version.
+   - Backup the metadata folder of ALL your nodes, e.g. for a metadata directory (the default one) in `/var/lib/garage/meta`,
+     you can run `pushd /var/lib/garage; tar -acf meta-v0.7.tar.zst meta/; popd`.
+-  - Run the offline migration: `nix-shell -p garage_0_8 --run "garage offline-repair --yes"`, this can take some time depending on how many objects are stored in your cluster.
++  - Run the offline migration: `nix-shell -p garage_1 --run "garage offline-repair --yes"`, this can take some time depending on how many objects are stored in your cluster.
+   - Bump Garage version in your NixOS configuration, either by changing [stateVersion](#opt-system.stateVersion) or bumping [services.garage.package](#opt-services.garage.package), this should restart Garage automatically.
+   - Perform `garage-manage repair --all-nodes --yes tables` and `garage-manage repair --all-nodes --yes blocks`.
+   - Wait for a full table sync to run.
+@@ -77,8 +74,8 @@ packages, but mark them as insecure in an expression like this (in
+ ```nix
+ /* ... */
+ {
+-  garage_0_7_3 = generic {
+-    version = "0.7.3";
++  garage_1_2_0 = generic {
++    version = "1.2.0";
+     sha256 = "0000000000000000000000000000000000000000000000000000";
+     eol = true;
+   };
 diff --git a/pkgs/tools/filesystems/garage/default.nix b/pkgs/tools/filesystems/garage/default.nix
-index 730c0616f07c..04e2a15999e3 100644
+index 04e2a15999e3..b325748cc6fa 100644
 --- a/pkgs/tools/filesystems/garage/default.nix
 +++ b/pkgs/tools/filesystems/garage/default.nix
-@@ -116,6 +116,7 @@ rec {
-     hash = "sha256-2ZaxenwaVGYYUjUJaGgnGpZNQprQV9+Jns2sXM6cowk=";
-     cargoHash = "sha256-ittesFz1GUGipQecsmMA+GEaVoUY+C9DtEvsO0HFNCc=";
-     cargoPatches = [ ./update-time.patch ];
-+    eol = true;
-   };
+@@ -133,10 +133,9 @@ rec {
  
-   garage_1_2_0 = generic {
+   garage_0_9 = garage_0_9_4;
+ 
+-  garage_1_x = garage_1_2_0;
+-  garage_1 = garage_1_x;
++  garage_1 = garage_1_2_0;
+ 
+   garage_2 = garage_2_0_0;
+ 
+-  garage = garage_1_x;
++  garage = garage_1;
+ }
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 952ff0a9f558..c2c103d78c2a 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -731,6 +731,7 @@ mapAliases {
+   gamin = throw "'gamin' has been removed as it is unmaintained upstream"; # Added 2024-04-19
+   garage_0_8 = throw "'garage_0_8' has been removed as it is unmaintained upstream"; # Added 2025-06-23
+   garage_0_8_7 = throw "'garage_0_8_7' has been removed as it is unmaintained upstream"; # Added 2025-06-23
++  garage_1_x = lib.warnOnInstantiate "'garage_1_x' has been renamed to 'garage_1'" garage_1; # Added 2025-06-23
+   gbl = throw "'gbl' has been removed because the upstream repository no longer exists"; # Added 2025-01-26
+   gcc48 = throw "gcc48 has been removed from Nixpkgs, as it is unmaintained and obsolete"; # Added 2024-09-10
+   gcc49 = throw "gcc49 has been removed from Nixpkgs, as it is unmaintained and obsolete"; # Added 2024-09-11
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 12bac42ec4a4..1f9e4560b9b4 100644
+index 1f9e4560b9b4..f7c18a08b1f3 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -3026,7 +3026,6 @@ with pkgs;
-   inherit (callPackages ../tools/filesystems/garage { })
-     garage
-     garage_0_9
--    garage_0_8_7
+@@ -3029,7 +3029,6 @@ with pkgs;
      garage_0_9_4
  
      garage_1_2_0
+-    garage_1_x
+     garage_1
+ 
+     garage_2_0_0

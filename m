@@ -1,15 +1,19 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] parallel: 20250522 -> 20250622
-Date: Mon, 23 Jun 2025 14:46:07 +0000
-Message-ID: <419251.merged.1750689967@nixpkgs.nixlore.dev>
-In-Reply-To: <419251@nixpkgs.nixlore.dev>
-References: <419251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] renode: use buildDotnetModule
+Date: Mon, 23 Jun 2025 14:46:13 +0000
+Message-ID: <419116.r2950416041@nixpkgs.nixlore.dev>
+In-Reply-To: <419116@nixpkgs.nixlore.dev>
+References: <419116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419251
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419116#pullrequestreview-2950416041
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 723bfde15e3dd44c881cc104e0ba808bf77a4509.
+Approved.
+
+Nice one.  Looks good.  It would be cool if we could add more platforms, but that can always wait until someone wants to test them.
+
+Reviewed-by: corngood <corngood@users.noreply.github.com>

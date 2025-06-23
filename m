@@ -1,42 +1,57 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "nikableh" <nikableh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cacert: 3.111 -> 3.113
-Date: Mon, 23 Jun 2025 19:37:41 +0000
-Message-ID: <419358.patch.7d3e872eda0e@nixpkgs.nixlore.dev>
-In-Reply-To: <419358@nixpkgs.nixlore.dev>
-References: <419358@nixpkgs.nixlore.dev>
+Subject: Build failure: libetonyek (cross-compilation)
+Date: Mon, 23 Jun 2025 19:41:00 +0000
+Message-ID: <419359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419358/commits/7d3e872eda0e5e06a8ccdb2f6933424c890d44c1
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/419359
+X-GitHub-Login: nikableh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/nss-dev/nss/blob/master/doc/rst/releases/nss_3_113.rst
-(cherry picked from commit ec049d732fb00865ee3dff919be685c5f4b33998)
----
- pkgs/by-name/ca/cacert/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+- **Package:** [pkgs/by-name/li/libetonyek/package.nix](https://github.com/NixOS/nixpkgs/blob/nixpkgs-unstable/pkgs/by-name/li/libetonyek/package.nix)
+- **Problematic file and line:** [src/lib/IWORKToken.cpp#L48-L49](https://github.com/LibreOffice/libetonyek/blob/06467aeb7b4a7082d524d3433c166e12278a3104/src/lib/IWORKToken.cpp#L48-L49)
+- **Upstream issue about this failure:** https://bugs.documentfoundation.org/show_bug.cgi?id=167179
 
-diff --git a/pkgs/by-name/ca/cacert/package.nix b/pkgs/by-name/ca/cacert/package.nix
-index 866d548412f7..0dfd5d65286c 100644
---- a/pkgs/by-name/ca/cacert/package.nix
-+++ b/pkgs/by-name/ca/cacert/package.nix
-@@ -23,7 +23,7 @@ let
-     lib.concatStringsSep "\n\n" extraCertificateStrings
-   );
- 
--  srcVersion = "3.111";
-+  srcVersion = "3.113";
-   version = if nssOverride != null then nssOverride.version else srcVersion;
-   meta = with lib; {
-     homepage = "https://curl.haxx.se/docs/caextract.html";
-@@ -47,7 +47,7 @@ let
-           owner = "nss-dev";
-           repo = "nss";
-           rev = "NSS_${lib.replaceStrings [ "." ] [ "_" ] version}_RTM";
--          hash = "sha256-GFtoSvLF5nAwBIiMa9CeEl5geAOK60gG2tjuQFubgYs=";
-+          hash = "sha256-gjkJaNNTqtaMxO6PuRLZ8ATMP88L4LXCtpT84fahcmU=";
-         };
- 
-     dontBuild = true;
+### Nixpkgs version
+
+- Unstable (25.11)
+
+### Steps to reproduce
+```
+nix-build '<nixpkgs>' -I nixpkgs=channel:nixos-unstable --arg crossSystem '{ config = "aarch64-unknown-linux-gnu"; }' -A libetonyek
+```
+### Relevant log output
+```console
+IWORKToken.cpp: In member function 'virtual int libetonyek::{anonymous}::Tokenizer::queryId(const char*) const':
+IWORKToken.cpp:48:9: error: 'Token' does not name a type
+   48 |   const Token *const token = Perfect_Hash::in_word_set(name, (unsigned) length);
+      |         ^~~~~
+IWORKToken.cpp:49:10: error: 'token' was not declared in this scope
+   49 |   return token ? token->id : 0;
+      |          ^~~~~
+IWORKToken.cpp:45:16: warning: unused variable 'length' [-Wunused-variable]
+   45 |   const size_t length = strlen(name);
+      |                ^~~~~~
+make[4]: *** [Makefile:1729: libetonyek_internal_la-IWORKToken.lo] Error 1
+```
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.15.1, NixOS, 25.05 (Warbler), 25.05.803579.70c74b02eac4`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.3`
+ - channels(root): `"nixos-25.05, nixos-hardware"`
+ - nixpkgs: `/nix/store/gdz4yp5sjq3b1q0g9ad9hicqsx1alvif-nixos-25.05/nixos`
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/419359

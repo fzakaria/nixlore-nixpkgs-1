@@ -1,57 +1,78 @@
-From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: BabelStone Pseudographica
-Date: Mon, 23 Jun 2025 21:00:49 +0000
-Message-ID: <419378@nixpkgs.nixlore.dev>
+Subject: Build failure: rocmPackages.clr
+Date: Mon, 23 Jun 2025 21:00:51 +0000
+Message-ID: <419379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/419378
-X-GitHub-Login: ilya-fedin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/419379
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the package
+### Nixpkgs version
 
-BabelStone Pseudographica (previously called BabelStone Shapes) is a font covering various geometric shapes, box drawing shapes, arrows, geometric symbols, and symbol-like punctuation marks defined in the [Unicode Standard](http://www.unicode.org/charts/#symbols). The font covers 2,706 characters, including a number of recent Unicode additions such as power symbols, [Go](https://en.wikipedia.org/wiki/Go_(game)) marker symbols, half star rating symbols, Creative Commons symbols, and symbols for legacy computing. It also supports all 33 combining marks for symbols, and 30 coloured squares, circles and hearts. The current version of the font supports all symbols for legacy computing added in Unicode versions [13.0](https://www.unicode.org/versions/Unicode13.0.0/) and [16.0](https://www.unicode.org/versions/Unicode16.0.0/), and is suitable for creating Unicode text art. A version of the font called BabelStone Pseudographica Colour provides colour glyphs for coloured square, circle, and heart symbol, as well as for some game pieces (currently domino tiles and xiangqi pieces).
+- Unstable (25.11)
 
-### Upstream homepage
+### Steps to reproduce
 
-https://babelstone.co.uk/Fonts/Pseudographica.html
+Add `rocmPackages.clr` to your hardware.graphics.extraPackages.
 
-### Source URL
+### Can Hydra reproduce this build failure?
 
--- | -- | --
--- | -- | --
-BabelStone Pseudographica | v. 16.0.0 (2024-05-30) | [TTF file](https://babelstone.co.uk/Fonts/Download/BabelStonePseudographica.ttf)
-[WOFF file](https://babelstone.co.uk/Fonts/WOFF/BabelStonePseudographica.woff)
-[WOFF2 file](https://babelstone.co.uk/Fonts/WOFF/BabelStonePseudographica.woff2)
-BabelStone Pseudographica Colour | v. 16.0.0 (2024-05-30) | [TTF file](https://babelstone.co.uk/Fonts/Download/BabelStonePseudographicaColour.ttf)
-[WOFF file](https://babelstone.co.uk/Fonts/WOFF/BabelStonePseudographicaColour.woff)
-[WOFF2 file](https://babelstone.co.uk/Fonts/WOFF/BabelStonePseudographicaColour.woff2)
+Yes, Hydra can reproduce this build failure.
 
-### License
+### Link to Hydra build job
 
-[SIL Open Font License](http://scripts.sil.org/OFL) 1.1
+_No response_
 
-### Platforms
+### Relevant log output
 
-all
+```console
+clr> stripping (with command strip and flags -S -p) in  /nix/store/736k37bv12j1w9zwlsgv11z75v32x2hr-clr-6.3.3/lib /nix/store/736k37bv12j1w9zwlsgv11z75v32x2hr-clr-6.3.3/bin
+clr> shrinking RPATHs of ELF executables and libraries in /nix/store/a4as8jqxmdr9ay76n88lgplbs2mw40ij-clr-6.3.3-icd
+clr> checking for references to /build/ in /nix/store/a4as8jqxmdr9ay76n88lgplbs2mw40ij-clr-6.3.3-icd...
+clr> patching script interpreter paths in /nix/store/a4as8jqxmdr9ay76n88lgplbs2mw40ij-clr-6.3.3-icd
+error: output '/nix/store/a4as8jqxmdr9ay76n88lgplbs2mw40ij-clr-6.3.3-icd' is not allowed to refer to the following paths:
+         /nix/store/sa7j7cddyblhcb3ch3ds10w7nw75yjj1-gcc-14.3.0
+error: 1 dependencies of derivation '/nix/store/mi3ls9pbslw0d4brgnlj19y4zrzcg1dq-graphics-drivers.drv' failed to build
+```
 
 ### Additional context
 
-Personally I need it as a Symbola replacement which seem to be abandoned upstream.
+_No response_
+
+### System metadata
+
+❯  nix-info -m
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.15.2-cachyos, NixOS, 25.11 (Xantusia), 25.11.20250615.6d34a17`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.3`
+ - nixpkgs: `/nix/store/90nmi98p647blfd8li50mmh47swavk15-source`
+
+### Notify maintainers
+
+CC @LunNova @rhendric @GZGavinZhao @lovesegfault 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
 
 ### I assert that this issue is relevant for Nixpkgs
 
-* [x]  I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-* [x]  I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
-* [x]  I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
 
-### For this package's maintainers:
+### Is this issue important to you?
 
-Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+Add a :+1: [reaction] to [issues you find important].
 
-Add a 👍 [reaction](https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/) to [issues you find important](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc).
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/419378
+GitHub: https://github.com/NixOS/nixpkgs/issues/419379

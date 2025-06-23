@@ -1,16 +1,27 @@
-From: "MCSeekeri" <MCSeekeri@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: geph5: GUI login fails with "missing field 'obfs_key'" error
-Date: Mon, 23 Jun 2025 16:00:08 +0000
-Message-ID: <419271.c2997036266@nixpkgs.nixlore.dev>
-In-Reply-To: <419271@nixpkgs.nixlore.dev>
-References: <419271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] workflows/labels: run with app token & much higher rate limit
+Date: Mon, 23 Jun 2025 16:00:51 +0000
+Message-ID: <419188.rc2161970501@nixpkgs.nixlore.dev>
+In-Reply-To: <419188.patch.24e7e47c91af@nixpkgs.nixlore.dev>
+References: <419188@nixpkgs.nixlore.dev> <419188.patch.24e7e47c91af@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/419271#issuecomment-2997036266
-X-GitHub-Login: MCSeekeri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419188#discussion_r2161970501
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I updated to v0.2.68 and the issue still exists, so the problem should be in package.nix and I'll take the time to check it out afterwards.
-Thanks for your feedback!
+> diff --git a/.github/workflows/labels.yml b/.github/workflows/labels.yml
+> @@ -74,22 +89,32 @@ jobs:
+> [...]
+>                else
+>                  return allLimits.schedule(request.bind(null, options))
+>              })
+>  
+> +            async function updateReservoir() {
+> +              // Always keep 1000 spare requests for other jobs to do their regular duty.
+> +              // They normally use below 100, so 1000 is *plenty* of room to work with.
+> +              const reservoir = (await github.rest.rateLimit.get()).data.resources.core.remaining - 1000
+
+Does Bottleneck handle a negative reservoir gracefully, or should we use `Math.max(0, remaining - 1000)`?

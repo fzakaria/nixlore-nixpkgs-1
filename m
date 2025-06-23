@@ -1,35 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] shellhub-agent: 0.19.0 -> 0.19.1
-Date: Mon, 23 Jun 2025 00:50:18 +0000
-Message-ID: <418840.c2994595217@nixpkgs.nixlore.dev>
-In-Reply-To: <418840@nixpkgs.nixlore.dev>
-References: <418840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.djoser: correct dependencies
+Date: Mon, 23 Jun 2025 01:38:06 +0000
+Message-ID: <418910.closed.1750642686@nixpkgs.nixlore.dev>
+In-Reply-To: <418910@nixpkgs.nixlore.dev>
+References: <418910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418840#issuecomment-2994595217
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418910
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 418840 `
-
-Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/15812644988
-
----
-### `x86_64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- shellhub-agent
-
----
-### `aarch64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- shellhub-agent
+Closed without merging.

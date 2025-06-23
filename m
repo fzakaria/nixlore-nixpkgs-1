@@ -1,22 +1,31 @@
-From: "sandydoo" <sandydoo@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] elmPackages.elm-format: 0.8.7 -> 0.8.8
-Date: Mon, 23 Jun 2025 16:14:06 +0000
-Message-ID: <419302.c2997088090@nixpkgs.nixlore.dev>
-In-Reply-To: <419302@nixpkgs.nixlore.dev>
-References: <419302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] workflows/labels: run with app token & much higher rate limit
+Date: Mon, 23 Jun 2025 16:14:19 +0000
+Message-ID: <419188.rc2161994121@nixpkgs.nixlore.dev>
+In-Reply-To: <419188.rc2161963836@nixpkgs.nixlore.dev>
+References: <419188@nixpkgs.nixlore.dev> <419188.rc2161963836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419302#issuecomment-2997088090
-X-GitHub-Login: sandydoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419188#discussion_r2161994121
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> There is also a little bit of irony that I plan to remove elm-instrument anyway. 
+> diff --git a/.github/workflows/labels.yml b/.github/workflows/labels.yml
+> @@ -74,22 +89,32 @@ jobs:
+> [...]
+> +              // They normally use below 100, so 1000 is *plenty* of room to work with.
+> +              const reservoir = (await github.rest.rateLimit.get()).data.resources.core.remaining - 1000
+> +              core.info(`Updating reservoir to: ${reservoir}`)
+> +              allLimits.updateSettings({ reservoir })
+> +            }
+> +            await updateReservoir()
+> +            // Update remaining requests every minute to account for other jobs running in parallel.
+> +            const reservoirUpdater = setInterval(updateReservoir, 60 * 1000)
 
-Oh, elm-instrument and elm-coverage were both dropped here: https://github.com/NixOS/nixpkgs/pull/415911
-So the only 9.4 package in haskell-updates is elm-format.
+I'm not sure I know what I mean either.
 
-> we can target haskell-updates and thus be at mercy of merge of that branch
+I just remember that `setInterval` predates JavaScript's async/await and Promise support, so I wasn't sure if passing an async function to a function that expects a normal function would be problematic.
 
-This is the easiest option given that there are a bunch of elm-related changes already staged there.
+If this is a dumb question, just ignore and I'll educate myself later 😅

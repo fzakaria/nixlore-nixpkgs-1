@@ -1,42 +1,56 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] python312Packages.pybind11: always build tests
-Date: Mon, 23 Jun 2025 10:45:04 +0000
-Message-ID: <419220.patch.78fbf5e3de56@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] python312Packages.pybind11: build interpreter tests using Catch2
+Date: Mon, 23 Jun 2025 10:45:05 +0000
+Message-ID: <419220.patch.6a5e8bf7c98a@nixpkgs.nixlore.dev>
 In-Reply-To: <419220@nixpkgs.nixlore.dev>
 References: <419220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419220/commits/78fbf5e3de56b88ba6699b3b83fde64365bc3578
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419220/commits/6a5e8bf7c98a27e1d61ff3038ee76316d3a8e309
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pybind11/default.nix | 10 +++-------
- 1 file changed, 3 insertions(+), 7 deletions(-)
+ .../development/python-modules/pybind11/default.nix | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/pybind11/default.nix b/pkgs/development/python-modules/pybind11/default.nix
-index f499551d590a..5c8d9cfde2be 100644
+index 5c8d9cfde2be..fc79b7730721 100644
 --- a/pkgs/development/python-modules/pybind11/default.nix
 +++ b/pkgs/development/python-modules/pybind11/default.nix
-@@ -50,16 +50,12 @@ buildPythonPackage rec {
+@@ -10,7 +10,7 @@
+   boost,
+   eigen,
+   python,
+-  catch,
++  catch2,
+   numpy,
+   pytestCheckHook,
+   libxcrypt,
+@@ -45,7 +45,15 @@ buildPythonPackage rec {
+     setuptools
+   ];
+ 
+-  buildInputs = lib.optionals (pythonOlder "3.9") [ libxcrypt ];
++  buildInputs =
++    [
++      # Used only for building tests - something we do even when cross
++      # compiling.
++      catch2
++    ]
++    ++ lib.optionals (pythonOlder "3.9") [
++      libxcrypt
++    ];
+   propagatedNativeBuildInputs = [ setupHook ];
  
    dontUseCmakeBuildDir = true;
+@@ -71,7 +79,6 @@ buildPythonPackage rec {
+   '';
  
--  # Don't build tests if not needed, read the doInstallCheck value at runtime
--  preConfigure = ''
--    if [ -n "$doInstallCheck" ]; then
--      cmakeFlagsArray+=("-DBUILD_TESTING=ON")
--    fi
--  '';
--
-   cmakeFlags = [
-     "-DBoost_INCLUDE_DIR=${lib.getDev boost}/include"
-     "-DEIGEN3_INCLUDE_DIR=${lib.getDev eigen}/include/eigen3"
-+    # Always build tests, because even when cross compiling building the tests
-+    # is another confirmation that everything is OK.
-+    "-DBUILD_TESTING=ON"
-   ] ++ lib.optionals (python.isPy3k && !stdenv.cc.isClang) [ "-DPYBIND11_CXX_STANDARD=-std=c++17" ];
- 
-   postBuild = ''
+   nativeCheckInputs = [
+-    catch
+     numpy
+     pytestCheckHook
+   ];

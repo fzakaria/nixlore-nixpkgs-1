@@ -1,19 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "DoctorDalek1963" <DoctorDalek1963@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.langchain: 0.3.25 -> 0.3.26
-Date: Mon, 23 Jun 2025 18:38:51 +0000
-Message-ID: <418834.r2951179722@nixpkgs.nixlore.dev>
-In-Reply-To: <418834@nixpkgs.nixlore.dev>
-References: <418834@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python313Packages.plyer
+Date: Mon, 23 Jun 2025 19:08:13 +0000
+Message-ID: <418869.c2997653856@nixpkgs.nixlore.dev>
+In-Reply-To: <418869@nixpkgs.nixlore.dev>
+References: <418869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418834#pullrequestreview-2951179722
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/418869#issuecomment-2997653856
+X-GitHub-Login: DoctorDalek1963
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Builds and tests correctly on Darwin. LGTM.
-
-Reviewed-by: sarahec <sarahec@users.noreply.github.com>
+I'm also just using it as a dependency of something else and currently just using Python 3.12 for that derivation fixes this problem. Marking this package as broken is probably the best course of action.

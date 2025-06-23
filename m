@@ -1,15 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] presage: drop
-Date: Mon, 23 Jun 2025 15:18:26 +0000
-Message-ID: <418258.c2996896909@nixpkgs.nixlore.dev>
-In-Reply-To: <418258@nixpkgs.nixlore.dev>
-References: <418258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.smtml: init at 0.7.0
+Date: Mon, 23 Jun 2025 15:42:22 +0000
+Message-ID: <418547.c2996982594@nixpkgs.nixlore.dev>
+In-Reply-To: <418547@nixpkgs.nixlore.dev>
+References: <418547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418258#issuecomment-2996896909
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418547#issuecomment-2996982594
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The [upstream Maliit issue](https://github.com/maliit/keyboard/pull/146) suggests that Presage is worse than useless from a UX perspective.
+GHA builds aren't actually builds, they're only evals

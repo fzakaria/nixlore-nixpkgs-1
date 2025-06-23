@@ -1,27 +1,124 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nixos/postfix: modernize, cleanup
-Date: Mon, 23 Jun 2025 19:51:45 +0000
-Message-ID: <416840.rc2162420064@nixpkgs.nixlore.dev>
-In-Reply-To: <416840.rc2160670335@nixpkgs.nixlore.dev>
-References: <416840@nixpkgs.nixlore.dev> <416840.rc2160670335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python312Packages.fireworks-ai: 0.15.13 -> 0.17.16
+Date: Mon, 23 Jun 2025 19:57:57 +0000
+Message-ID: <416762.c2997774681@nixpkgs.nixlore.dev>
+In-Reply-To: <416762@nixpkgs.nixlore.dev>
+References: <416762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416840#discussion_r2162420064
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416762#issuecomment-2997774681
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/mail/postfix.nix b/nixos/modules/services/mail/postfix.nix
-> @@ -584,6 +514,163 @@ in
-> [...]
-> +
-> +                <https://www.postfix.org/postconf.5.html#relayhost>
-> +              '';
-> +            };
-> +
-> +            relay_domains = mkOption {
-> +              type = with types; nullOr (listOf str);
-> +              default = null;
+## `nixpkgs-review` result
 
-Yes, but why duplicate that default in Nixpkgs rather than having a single source of truth (Postfix) for it?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 416762`
+Commit: `c476ecc1d790ccfc45ab361b37b669c618c7d1a1`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 20 packages built:
+
+- python312Packages.asyncstdlib-fw
+- python312Packages.asyncstdlib-fw.dist
+- python312Packages.betterproto-fw
+- python312Packages.betterproto-fw.dist
+- python312Packages.betterproto-rust-codec
+- python312Packages.betterproto-rust-codec.dist
+- python312Packages.fireworks-ai
+- python312Packages.fireworks-ai.dist
+- python312Packages.langchain-fireworks
+- python312Packages.langchain-fireworks.dist
+- python313Packages.asyncstdlib-fw
+- python313Packages.asyncstdlib-fw.dist
+- python313Packages.betterproto-fw
+- python313Packages.betterproto-fw.dist
+- python313Packages.betterproto-rust-codec
+- python313Packages.betterproto-rust-codec.dist
+- python313Packages.fireworks-ai
+- python313Packages.fireworks-ai.dist
+- python313Packages.langchain-fireworks
+- python313Packages.langchain-fireworks.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 20 packages built:
+
+- python312Packages.asyncstdlib-fw
+- python312Packages.asyncstdlib-fw.dist
+- python312Packages.betterproto-fw
+- python312Packages.betterproto-fw.dist
+- python312Packages.betterproto-rust-codec
+- python312Packages.betterproto-rust-codec.dist
+- python312Packages.fireworks-ai
+- python312Packages.fireworks-ai.dist
+- python312Packages.langchain-fireworks
+- python312Packages.langchain-fireworks.dist
+- python313Packages.asyncstdlib-fw
+- python313Packages.asyncstdlib-fw.dist
+- python313Packages.betterproto-fw
+- python313Packages.betterproto-fw.dist
+- python313Packages.betterproto-rust-codec
+- python313Packages.betterproto-rust-codec.dist
+- python313Packages.fireworks-ai
+- python313Packages.fireworks-ai.dist
+- python313Packages.langchain-fireworks
+- python313Packages.langchain-fireworks.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 20 packages built:
+
+- python312Packages.asyncstdlib-fw
+- python312Packages.asyncstdlib-fw.dist
+- python312Packages.betterproto-fw
+- python312Packages.betterproto-fw.dist
+- python312Packages.betterproto-rust-codec
+- python312Packages.betterproto-rust-codec.dist
+- python312Packages.fireworks-ai
+- python312Packages.fireworks-ai.dist
+- python312Packages.langchain-fireworks
+- python312Packages.langchain-fireworks.dist
+- python313Packages.asyncstdlib-fw
+- python313Packages.asyncstdlib-fw.dist
+- python313Packages.betterproto-fw
+- python313Packages.betterproto-fw.dist
+- python313Packages.betterproto-rust-codec
+- python313Packages.betterproto-rust-codec.dist
+- python313Packages.fireworks-ai
+- python313Packages.fireworks-ai.dist
+- python313Packages.langchain-fireworks
+- python313Packages.langchain-fireworks.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 20 packages built:
+
+- python312Packages.asyncstdlib-fw
+- python312Packages.asyncstdlib-fw.dist
+- python312Packages.betterproto-fw
+- python312Packages.betterproto-fw.dist
+- python312Packages.betterproto-rust-codec
+- python312Packages.betterproto-rust-codec.dist
+- python312Packages.fireworks-ai
+- python312Packages.fireworks-ai.dist
+- python312Packages.langchain-fireworks
+- python312Packages.langchain-fireworks.dist
+- python313Packages.asyncstdlib-fw
+- python313Packages.asyncstdlib-fw.dist
+- python313Packages.betterproto-fw
+- python313Packages.betterproto-fw.dist
+- python313Packages.betterproto-rust-codec
+- python313Packages.betterproto-rust-codec.dist
+- python313Packages.fireworks-ai
+- python313Packages.fireworks-ai.dist
+- python313Packages.langchain-fireworks
+- python313Packages.langchain-fireworks.dist

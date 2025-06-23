@@ -1,56 +1,53 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.python-snappy: pass pkgs.snappy as snappy-cpp
-Date: Mon, 23 Jun 2025 03:21:48 +0000
-Message-ID: <419151.patch.c12384329f3c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.tensorflow-build: pass pkgs.snappy as snappy-cpp
+Date: Mon, 23 Jun 2025 03:21:49 +0000
+Message-ID: <419151.patch.d0fc6ee5119d@nixpkgs.nixlore.dev>
 In-Reply-To: <419151@nixpkgs.nixlore.dev>
 References: <419151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419151/commits/c12384329f3c3e206b546d2625653da875be5b4a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419151/commits/d0fc6ee5119d1a6409a20a3cdb44dc77801abeca
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/python-snappy/default.nix | 4 ++--
- pkgs/top-level/python-packages.nix                        | 4 +++-
- 2 files changed, 5 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/tensorflow/default.nix | 4 ++--
+ pkgs/top-level/python-packages.nix                     | 1 +
+ 2 files changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-snappy/default.nix b/pkgs/development/python-modules/python-snappy/default.nix
-index eb6e12df362c..3b0dadc2ac28 100644
---- a/pkgs/development/python-modules/python-snappy/default.nix
-+++ b/pkgs/development/python-modules/python-snappy/default.nix
-@@ -4,7 +4,7 @@
-   fetchPypi,
-   cramjam,
-   setuptools,
+diff --git a/pkgs/development/python-modules/tensorflow/default.nix b/pkgs/development/python-modules/tensorflow/default.nix
+index c9d3eb0ac79e..2af0d63b9d5b 100644
+--- a/pkgs/development/python-modules/tensorflow/default.nix
++++ b/pkgs/development/python-modules/tensorflow/default.nix
+@@ -55,7 +55,7 @@
+   jsoncpp,
+   nsync,
+   curl,
 -  snappy,
 +  snappy-cpp,
-   unittestCheckHook,
- }:
- 
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-     setuptools
-   ];
- 
--  buildInputs = [ snappy ];
-+  buildInputs = [ snappy-cpp ];
- 
-   dependencies = [ cramjam ];
- 
+   flatbuffers-core,
+   icu,
+   double-conversion,
+@@ -328,7 +328,7 @@ let
+         (pybind11.overridePythonAttrs (_: {
+           inherit stdenv;
+         }))
+-        snappy
++        snappy-cpp
+         sqlite
+       ]
+       ++ lib.optionals cudaSupport [
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index cf9b1ac4dce5..44808a834e01 100644
+index 44808a834e01..30c061627bee 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -14562,7 +14562,9 @@ self: super: with self; {
+@@ -17486,6 +17486,7 @@ self: super: with self; {
+       grpcio = compat.grpcioTF;
+       tensorboard = compat.tensorboardTF;
+       abseil-cpp = pkgs.abseil-cpp_202301;
++      snappy-cpp = pkgs.snappy;
  
-   python-snap7 = callPackage ../development/python-modules/python-snap7 { inherit (pkgs) snap7; };
- 
--  python-snappy = callPackage ../development/python-modules/python-snappy { inherit (pkgs) snappy; };
-+  python-snappy = callPackage ../development/python-modules/python-snappy {
-+    snappy-cpp = pkgs.snappy;
-+  };
- 
-   python-snoo = callPackage ../development/python-modules/python-snoo { };
- 
+       # Tensorflow 2.13 doesn't support gcc13:
+       # https://github.com/tensorflow/tensorflow/issues/61289

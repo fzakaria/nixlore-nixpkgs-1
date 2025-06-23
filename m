@@ -1,127 +1,105 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] workflows/labels: run with app token
-Date: Mon, 23 Jun 2025 07:44:07 +0000
-Message-ID: <419188.patch.acc1c0ae5910@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] workflows/labels: dynamically adjust reservoir to remaining rate limit
+Date: Mon, 23 Jun 2025 07:44:08 +0000
+Message-ID: <419188.patch.24e7e47c91af@nixpkgs.nixlore.dev>
 In-Reply-To: <419188@nixpkgs.nixlore.dev>
 References: <419188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419188/commits/acc1c0ae59106180ec63f11503d0f4bd090436c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419188/commits/24e7e47c91afc7e1c264c14c723a7f57e5241dee
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This gives us a much higher rate limit of 12.5k requests per hour. If
-the app is not available, we fallback to the regular `github.token`.
-This can happen when testing in forks without setting up an app.
+Instead of approximating how many requests we can still make and hoping
+the best that concurrent jobs won't break the bank, we can just work
+with the actual limits. By updating regularly, we make sure that
+concurrent jobs are taken into account. We always keep a reserve of 1000
+requests to make sure *any* non-labeling jobs using this app will always
+succeed.
+
+This will allow us to easily backfill labels across multiple days,
+especially taking the increased rate limit for the app into account.
+With this, we should get up to 11.5k requests per hour in.
 ---
- .github/workflows/labels.yml | 27 +++++++++++++++++++++------
- .github/workflows/pr.yml     |  2 ++
- 2 files changed, 23 insertions(+), 6 deletions(-)
+ .github/workflows/labels.yml | 34 +++++++++++++++++++++++++++++-----
+ 1 file changed, 29 insertions(+), 5 deletions(-)
 
 diff --git a/.github/workflows/labels.yml b/.github/workflows/labels.yml
-index 262a050797b8..7578af452f76 100644
+index 7578af452f76..83cf0511fc5e 100644
 --- a/.github/workflows/labels.yml
 +++ b/.github/workflows/labels.yml
-@@ -13,6 +13,9 @@ on:
-       headBranch:
-         required: true
-         type: string
-+    secrets:
-+      NIXPKGS_CI_APP_PRIVATE_KEY:
-+        required: true
-   workflow_dispatch:
-     inputs:
-       updatedWithin:
-@@ -28,6 +31,8 @@ concurrency:
-   # PR- and manually-triggered runs will be cancelled, but scheduled runs will be queued.
-   cancel-in-progress: ${{ github.event_name != 'schedule' }}
+@@ -33,6 +33,8 @@ concurrency:
  
-+# This is used as fallback without app only.
-+# This happens when testing in forks without setting up that app.
+ # This is used as fallback without app only.
+ # This happens when testing in forks without setting up that app.
++# Labels will most likely not exist in forks, yet. For this case,
++# we add the issues permission only here.
  permissions:
    issues: write # needed to create *new* labels
    pull-requests: write
-@@ -44,9 +49,18 @@ jobs:
-       - name: Install dependencies
-         run: npm install @actions/artifact bottleneck
+@@ -56,6 +58,8 @@ jobs:
+         with:
+           app-id: ${{ vars.NIXPKGS_CI_APP_ID }}
+           private-key: ${{ secrets.NIXPKGS_CI_APP_PRIVATE_KEY }}
++          # No issues: write permission here, because labels in Nixpkgs should
++          # be created explicitly via the UI with color and description.
+           permission-pull-requests: write
  
-+      # Use a GitHub App, because it has much higher rate limits: 12,500 instead of 5,000 req / hour.
-+      - uses: actions/create-github-app-token@df432ceedc7162793a195dd1713ff69aefc7379e # v2.0.6
-+        if: vars.NIXPKGS_CI_APP_ID
-+        id: app-token
-+        with:
-+          app-id: ${{ vars.NIXPKGS_CI_APP_ID }}
-+          private-key: ${{ secrets.NIXPKGS_CI_APP_PRIVATE_KEY }}
-+          permission-pull-requests: write
+       - name: Log current API rate limits
+@@ -89,15 +93,14 @@ jobs:
+             const allLimits = new Bottleneck({
+               // Avoid concurrent requests
+               maxConcurrent: 1,
+-              // Hourly limit is at 5000, but other jobs need some, too!
+-              // https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api
+-              reservoir: 500,
+-              reservoirRefreshAmount: 500,
+-              reservoirRefreshInterval: 60 * 60 * 1000
++              // Will be updated with first `updateReservoir()` call below.
++              reservoir: 0
+             })
+             // Pause between mutative requests
+             const writeLimits = new Bottleneck({ minTime: 1000 }).chain(allLimits)
+             github.hook.wrap('request', async (request, options) => {
++              // Requests to the /rate_limit endpoint do not count against the rate limit.
++              if (options.url == '/rate_limit') return request(options)
+               stats.requests++
+               if (['POST', 'PUT', 'PATCH', 'DELETE'].includes(options.method))
+                 return writeLimits.schedule(request.bind(null, options))
+@@ -105,6 +108,26 @@ jobs:
+                 return allLimits.schedule(request.bind(null, options))
+             })
+ 
++            async function updateReservoir() {
++              let response
++              try {
++                response = await github.rest.rateLimit.get()
++              } catch (err) {
++                core.error(`Failed updating reservoir:\n${err}`)
++                // Keep retrying on failed rate limit requests instead of exiting the script early.
++                return
++              }
++              // Always keep 1000 spare requests for other jobs to do their regular duty.
++              // They normally use below 100, so 1000 is *plenty* of room to work with.
++              const reservoir = Math.max(0, response.data.resources.core.remaining - 1000)
++              core.info(`Updating reservoir to: ${reservoir}`)
++              allLimits.updateSettings({ reservoir })
++            }
++            await updateReservoir()
++            // Update remaining requests every minute to account for other jobs running in parallel.
++            const reservoirUpdater = setInterval(updateReservoir, 60 * 1000)
++            process.on('uncaughtException', () => clearInterval(reservoirUpdater))
 +
-       - name: Log current API rate limits
-         env:
--          GH_TOKEN: ${{ github.token }}
-+          GH_TOKEN: ${{ steps.app-token.outputs.token || github.token }}
-         run: gh api /rate_limit | jq
+             if (process.env.UPDATED_WITHIN && !/^\d+$/.test(process.env.UPDATED_WITHIN))
+               throw new Error('Please enter "updated within" as integer in hours.')
  
-       - name: Labels from API data and Eval results
-@@ -54,6 +68,7 @@ jobs:
-         env:
-           UPDATED_WITHIN: ${{ inputs.updatedWithin }}
-         with:
-+          github-token: ${{ steps.app-token.outputs.token || github.token }}
-           script: |
-             const Bottleneck = require('bottleneck')
-             const path = require('node:path')
-@@ -272,7 +287,7 @@ jobs:
+@@ -284,6 +307,7 @@ jobs:
+               .map(({ reason }) => core.setFailed(`${reason.message}\n${reason.cause.stack}`))
+ 
+             core.notice(`Processed ${stats.prs} PRs, made ${stats.requests + stats.artifacts} API requests and downloaded ${stats.artifacts} artifacts.`)
++            clearInterval(reservoirUpdater)
  
        - name: Log current API rate limits
          env:
--          GH_TOKEN: ${{ github.token }}
-+          GH_TOKEN: ${{ steps.app-token.outputs.token || github.token }}
-         run: gh api /rate_limit | jq
- 
-       - uses: actions/labeler@8558fd74291d67161a8a78ce36a881fa63b766a9 # v5.0.0
-@@ -281,7 +296,7 @@ jobs:
-           github.event_name == 'pull_request_target' &&
-           !contains(fromJSON(inputs.headBranch).type, 'development')
-         with:
--          repo-token: ${{ secrets.GITHUB_TOKEN }}
-+          repo-token: ${{ steps.app-token.outputs.token }}
-           configuration-path: .github/labeler.yml # default
-           sync-labels: true
- 
-@@ -291,7 +306,7 @@ jobs:
-           github.event_name == 'pull_request_target' &&
-           !contains(fromJSON(inputs.headBranch).type, 'development')
-         with:
--          repo-token: ${{ secrets.GITHUB_TOKEN }}
-+          repo-token: ${{ steps.app-token.outputs.token }}
-           configuration-path: .github/labeler-no-sync.yml
-           sync-labels: false
- 
-@@ -304,11 +319,11 @@ jobs:
-           github.event_name == 'pull_request_target' &&
-           contains(fromJSON(inputs.headBranch).type, 'development')
-         with:
--          repo-token: ${{ secrets.GITHUB_TOKEN }}
-+          repo-token: ${{ steps.app-token.outputs.token }}
-           configuration-path: .github/labeler-development-branches.yml
-           sync-labels: true
- 
-       - name: Log current API rate limits
-         env:
--          GH_TOKEN: ${{ github.token }}
-+          GH_TOKEN: ${{ steps.app-token.outputs.token || github.token }}
-         run: gh api /rate_limit | jq
-diff --git a/.github/workflows/pr.yml b/.github/workflows/pr.yml
-index 4837ae5f1fc5..d3a6d2a56a82 100644
---- a/.github/workflows/pr.yml
-+++ b/.github/workflows/pr.yml
-@@ -103,6 +103,8 @@ jobs:
-     permissions:
-       issues: write
-       pull-requests: write
-+    secrets:
-+      NIXPKGS_CI_APP_PRIVATE_KEY: ${{ secrets.NIXPKGS_CI_APP_PRIVATE_KEY }}
-     with:
-       headBranch: ${{ needs.prepare.outputs.headBranch }}
- 

@@ -1,54 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pcc" <pcc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.visualjj.visualjj: 0.15.1 -> 0.15.4
-Date: Mon, 23 Jun 2025 05:01:42 +0000
-Message-ID: <419161.patch.9b7c6dd29cbf@nixpkgs.nixlore.dev>
-In-Reply-To: <419161@nixpkgs.nixlore.dev>
-References: <419161@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnat-bootstrap: remove ld binaries
+Date: Mon, 23 Jun 2025 05:06:37 +0000
+Message-ID: <419162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419161/commits/9b7c6dd29cbf552b2228ab5544045cba0d4e15aa
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419162
+X-GitHub-Login: pcc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../vscode/extensions/visualjj.visualjj/default.nix    | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+After #400734 the path to the binutils wrapper is no longer passed via -B and is instead passed via $PATH. This had the following consequences for gnat-bootstrap:
 
-diff --git a/pkgs/applications/editors/vscode/extensions/visualjj.visualjj/default.nix b/pkgs/applications/editors/vscode/extensions/visualjj.visualjj/default.nix
-index 33a1ea90272f..0c096a93a107 100644
---- a/pkgs/applications/editors/vscode/extensions/visualjj.visualjj/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/visualjj.visualjj/default.nix
-@@ -11,26 +11,26 @@ vscode-utils.buildVscodeMarketplaceExtension {
-       sources = {
-         "x86_64-linux" = {
-           arch = "linux-x64";
--          hash = "sha256-3JEqkFY1vuI11HdM+X1rZkbVOrFpykAy7CdYxtyfu+0=";
-+          hash = "sha256-/6V4hjwp3Vy4WEwTtcYvJk6Rt3AIeKqXWJ09Zsp9CZg=";
-         };
-         "x86_64-darwin" = {
-           arch = "darwin-x64";
--          hash = "sha256-yqb0PdhSpCecUxEO2ZUpFzn1wZcaDcfvFPXJW0gYgh4=";
-+          hash = "sha256-bMwiMIhsvF6Q12vCgt9Os109acqW8Ovpt3o9Y8Sf+gk=";
-         };
-         "aarch64-linux" = {
-           arch = "linux-arm64";
--          hash = "sha256-CUpfezfvhVSROFBV8ZI9W+DpwxyH6QLvhOOO8O5PYag=";
-+          hash = "sha256-SwBHNKqif3mGqNSF6Y100HCDaLmARe0jApPol7AzsOQ=";
-         };
-         "aarch64-darwin" = {
-           arch = "darwin-arm64";
--          hash = "sha256-AGc6wI15C7tZJAJ8yfx1xlQ8wQj/f8S3xHKwp+C/5x4=";
-+          hash = "sha256-SGTQdjvrXkEaCuHv9dfJfCBUgkfOtf+kLPiHYAqJ7+8=";
-         };
-       };
-     in
-     {
-       name = "visualjj";
-       publisher = "visualjj";
--      version = "0.15.1";
-+      version = "0.15.4";
-     }
-     // sources.${stdenvNoCC.hostPlatform.system}
-       or (throw "Unsupported system ${stdenvNoCC.hostPlatform.system}");
+- GCC appends $prefix/$triple/bin to collect2's $COMPILER_PATH, which is where gnat-bootstrap's bundled linker binary is installed. For normal gcc packages, this has no impact on linker selection because binutils and gcc are installed to separate prefixes.
+- -B paths are also added to $COMPILER_PATH but they appear before $prefix/$triple/bin. This meant that gnat-bootstrap's collect2 would find the binutils wrapper before #400734.
+- collect2 searches for the linker on $PATH but only after failing to find it on $COMPILER_PATH. Because #400734 caused the binutils wrapper path to be removed from $COMPILER_PATH while the bundled linker on $prefix/$triple/bin was still present, gnat-bootstrap started finding the bundled linker on $COMPILER_PATH after #400734.
+
+The bundled ld binaries should not be used by builds utilizing gnat-bootstrap because we need our binutils wrappers to be used so that RPATH is set correctly. The ld binaries are unused as far as I'm aware, so remove them from the package so that collect2 finds the binutils wrapper on $PATH.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [X] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/419162
+base-commit: f3db9947211259c68606b49684eb042e8461b8ce

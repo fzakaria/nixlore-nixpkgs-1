@@ -1,29 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] workflows/labels: run with app token & much higher rate limit
-Date: Mon, 23 Jun 2025 16:08:02 +0000
-Message-ID: <419188.rc2161983009@nixpkgs.nixlore.dev>
-In-Reply-To: <419188.rc2161963836@nixpkgs.nixlore.dev>
-References: <419188@nixpkgs.nixlore.dev> <419188.rc2161963836@nixpkgs.nixlore.dev>
+Subject: Re: Package Request: romm
+Date: Mon, 23 Jun 2025 16:11:16 +0000
+Message-ID: <419238.c2997079787@nixpkgs.nixlore.dev>
+In-Reply-To: <419238@nixpkgs.nixlore.dev>
+References: <419238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419188#discussion_r2161983009
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/419238#issuecomment-2997079787
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/labels.yml b/.github/workflows/labels.yml
-> @@ -74,22 +89,32 @@ jobs:
-> [...]
-> +              // They normally use below 100, so 1000 is *plenty* of room to work with.
-> +              const reservoir = (await github.rest.rateLimit.get()).data.resources.core.remaining - 1000
-> +              core.info(`Updating reservoir to: ${reservoir}`)
-> +              allLimits.updateSettings({ reservoir })
-> +            }
-> +            await updateReservoir()
-> +            // Update remaining requests every minute to account for other jobs running in parallel.
-> +            const reservoirUpdater = setInterval(updateReservoir, 60 * 1000)
-
-Not sure what you mean, how it should handle it. Since the interval is in itself async (to the main script), it doesn't really matter whether the interval scheduler internally awaits the promise or not.
-
-I'm not sure what happens if the request in `updateReservoir` fails and the promise thus rejects, if that's what you mean?
+Hi! Thanks for opening this issue. Have you considered contributing this application with a pull request [by packaging it yourself](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md)? If you plan on using this application on the long term, it will certainly be beneficial to have you as its maintainer. Should you need help with packaging, feel free to reach out on [Matrix](https://matrix.to/#/#dev:nixos.org) or [Discourse](https://discourse.nixos.org/c/dev/14).

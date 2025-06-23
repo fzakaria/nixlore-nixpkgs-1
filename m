@@ -1,18 +1,24 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] postgresqlPackages.vectorchord: init at 0.4.2
-Date: Mon, 23 Jun 2025 11:56:47 +0000
-Message-ID: <392710.c2996193456@nixpkgs.nixlore.dev>
-In-Reply-To: <392710@nixpkgs.nixlore.dev>
-References: <392710@nixpkgs.nixlore.dev>
+Date: Mon, 23 Jun 2025 23:57:45 +0000
+Message-ID: <392710.rc2162707944@nixpkgs.nixlore.dev>
+In-Reply-To: <392710.rc2157934542@nixpkgs.nixlore.dev>
+References: <392710@nixpkgs.nixlore.dev> <392710.rc2157934542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392710#issuecomment-2996193456
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392710#discussion_r2162707944
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not planning on updating this PR to support vectorchord 0.4.3 since that would again require some patching to work with rustc 1.87 (they updated their rust unstable version). Most of the changes are rust toolchain upgrades anyway.
-Also seems like upstream is planning to move to rust stable when 1.89 comes out (7th Aug): https://github.com/tensorchord/VectorChord/commit/e068d51fd6f178a627db5ed951c844521555884f
+> diff --git a/pkgs/development/tools/rust/cargo-pgrx/default.nix b/pkgs/development/tools/rust/cargo-pgrx/default.nix
+> @@ -76,4 +76,9 @@ in
+>      cargoHash = "sha256-pnMxWWfvr1/AEp8DvG4awig8zjdHizJHoZ5RJA8CL08=";
+>    };
+>  
+> +  cargo-pgrx_0_14_1 = generic {
 
-Regarding the allocator changes, I've continued that conversion here: https://github.com/NixOS/nixpkgs/pull/392710#discussion_r2161435680
+I had a conversation with one of the maintainers. I tried finding the thread today, but i really dont remember where it is.
+
+The conversation was about when stability will come and the tldr was not in the near future.

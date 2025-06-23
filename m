@@ -1,35 +1,74 @@
-From: "ninelore" <ninelore@users.noreply.github.com>
+From: "ironhak" <ironhak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.jwt: 1.3.1 -> 1.4.0; refactor; fix build
-Date: Mon, 23 Jun 2025 14:05:21 +0000
-Message-ID: <419270.c2996638156@nixpkgs.nixlore.dev>
-In-Reply-To: <419270@nixpkgs.nixlore.dev>
-References: <419270@nixpkgs.nixlore.dev>
+Subject: Build failure: PLANIFY
+Date: Mon, 23 Jun 2025 14:05:29 +0000
+Message-ID: <419276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419270#issuecomment-2996638156
-X-GitHub-Login: ninelore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/419276
+X-GitHub-Login: ironhak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- Stable (25.05)
 
-Command: `nixpkgs-review pr 419270`
-Commit: `aa4026ae93eaaa0212316afdbf7a2a0e7a2d5629`
+### Steps to reproduce
+
+- Run: `nix-shell -p planify`
+- It'll fail to build on last stable channel 25.05.
+
+### Can Hydra reproduce this build failure?
+
+Hydra doesn’t try to build the package.
+
+### Link to Hydra build job
+
+_No response_
+
+### Relevant log output
+
+```console
+It would be easier to just run the command `nix-shell -p planify` ... It's a long wall of text.
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.15.3, NixOS, 25.05 (Warbler), 25.05.804391.b2485d569675`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.3`
+ - channels(root): `"nixos-25.05"`
+ - nixpkgs: `/nix/store/isn4amvqb1q05bmqv3cafximysqgjr4a-nixos-25.05/nixos`
+
+
+### Notify maintainers
+
+@SigmaSquadron 
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 9 packages built:
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-- devtoolbox
-- python312Packages.django-rest-registration
-- python312Packages.django-rest-registration.dist
-- python312Packages.jwt
-- python312Packages.jwt.dist
-- python313Packages.django-rest-registration
-- python313Packages.django-rest-registration.dist
-- python313Packages.jwt
-- python313Packages.jwt.dist
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/419276

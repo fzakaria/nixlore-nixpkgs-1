@@ -1,55 +1,32 @@
-From: "avnik" <avnik@users.noreply.github.com>
+From: "Alexander V. Nikolaev" <avn@avnik.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libcosmicAppHook: Fix cross-compilation
-Date: Mon, 23 Jun 2025 15:27:00 +0000
-Message-ID: <419298@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libcosmicAppHook: Fix cross-compilation
+Date: Mon, 23 Jun 2025 15:27:01 +0000
+Message-ID: <419298.patch.f31b7313b87e@nixpkgs.nixlore.dev>
+In-Reply-To: <419298@nixpkgs.nixlore.dev>
+References: <419298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419298
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419298/commits/f31b7313b87edfc41052635334525d1a65411460
 X-GitHub-Login: avnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix issue when cross compiled cosmic-comp unable to load libEGL.so.1
-
-Inspecting with `lib.debug.traceVal` show that `stdenv.hostPlatform.rust.cargoEnvVarTarget`
-is always X86_64_UNKNOWN_LINUX_GNU, even if we cross compile.
-Using `targetPackages.stdenv.hostPlatform.rust.cargoEnvVarTarget` looks like dirty hack, but fix the issue.
-(probably it because libcosmicAppHook resolves via nativeBuildInputs, and always have builder's stdenv)
-
-Native build is not affected by this change.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+Signed-off-by: Alexander V. Nikolaev <avn@avnik.info>
 ---
+ pkgs/by-name/li/libcosmicAppHook/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/419298
-base-commit: 00bb1822898aa941f14222d04ad8c751ab486aa8
+diff --git a/pkgs/by-name/li/libcosmicAppHook/package.nix b/pkgs/by-name/li/libcosmicAppHook/package.nix
+index 549c628c870d..f4bc7bd4f34f 100644
+--- a/pkgs/by-name/li/libcosmicAppHook/package.nix
++++ b/pkgs/by-name/li/libcosmicAppHook/package.nix
+@@ -46,7 +46,7 @@ makeSetupHook {
+   substitutions = {
+     fallbackXdgDirs = "${lib.optionalString includeSettings "${targetPackages.cosmic-settings}/share:"}${targetPackages.cosmic-icons}/share";
+ 
+-    cargoLinkerVar = stdenv.hostPlatform.rust.cargoEnvVarTarget;
++    cargoLinkerVar = targetPackages.stdenv.hostPlatform.rust.cargoEnvVarTarget;
+     # force linking for all libraries that may be dlopen'd by libcosmic/iced apps
+     cargoLinkLibs = lib.escapeShellArgs (
+       [

@@ -1,15 +1,35 @@
-From: "techknowlogick" <techknowlogick@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] sanitiseHeaderPathsHook: init
-Date: Mon, 23 Jun 2025 00:14:14 +0000
-Message-ID: <418819.c2994557998@nixpkgs.nixlore.dev>
-In-Reply-To: <418819@nixpkgs.nixlore.dev>
-References: <418819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] shellhub-agent: 0.19.0 -> 0.19.1
+Date: Mon, 23 Jun 2025 00:50:18 +0000
+Message-ID: <418840.c2994595217@nixpkgs.nixlore.dev>
+In-Reply-To: <418840@nixpkgs.nixlore.dev>
+References: <418840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418819#issuecomment-2994557998
-X-GitHub-Login: techknowlogick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418840#issuecomment-2994595217
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-lgtm, its great that the duplicated sanitize hook in the meta libs can be centralized. I dont have access to a machine to build these changes atm so I wont add the official GH review, but I wouldn't be opposed to having it be merged sooner
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 418840 `
+
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/15812644988
+
+---
+### `x86_64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- shellhub-agent
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- shellhub-agent

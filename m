@@ -1,29 +1,127 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] workflows/labels: run with app token & much higher rate limit
-Date: Mon, 23 Jun 2025 07:44:06 +0000
-Message-ID: <419188@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] workflows/labels: run with app token
+Date: Mon, 23 Jun 2025 07:44:07 +0000
+Message-ID: <419188.patch.acc1c0ae5910@nixpkgs.nixlore.dev>
+In-Reply-To: <419188@nixpkgs.nixlore.dev>
+References: <419188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419188
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419188/commits/acc1c0ae59106180ec63f11503d0f4bd090436c4
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With the data from https://github.com/NixOS/nixpkgs/pull/419080#issuecomment-2995188881, we can allow many more requests for manually triggered workflows. This will allow us to back fill multiple days of labeling, if needed.
-
-## Things done
-
-- [x] Tested in my fork.
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+This gives us a much higher rate limit of 12.5k requests per hour. If
+the app is not available, we fallback to the regular `github.token`.
+This can happen when testing in forks without setting up an app.
 ---
+ .github/workflows/labels.yml | 27 +++++++++++++++++++++------
+ .github/workflows/pr.yml     |  2 ++
+ 2 files changed, 23 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/419188
-base-commit: bdcd50506b69b058890e7361027aee9fd690e627
+diff --git a/.github/workflows/labels.yml b/.github/workflows/labels.yml
+index 262a050797b8..7578af452f76 100644
+--- a/.github/workflows/labels.yml
++++ b/.github/workflows/labels.yml
+@@ -13,6 +13,9 @@ on:
+       headBranch:
+         required: true
+         type: string
++    secrets:
++      NIXPKGS_CI_APP_PRIVATE_KEY:
++        required: true
+   workflow_dispatch:
+     inputs:
+       updatedWithin:
+@@ -28,6 +31,8 @@ concurrency:
+   # PR- and manually-triggered runs will be cancelled, but scheduled runs will be queued.
+   cancel-in-progress: ${{ github.event_name != 'schedule' }}
+ 
++# This is used as fallback without app only.
++# This happens when testing in forks without setting up that app.
+ permissions:
+   issues: write # needed to create *new* labels
+   pull-requests: write
+@@ -44,9 +49,18 @@ jobs:
+       - name: Install dependencies
+         run: npm install @actions/artifact bottleneck
+ 
++      # Use a GitHub App, because it has much higher rate limits: 12,500 instead of 5,000 req / hour.
++      - uses: actions/create-github-app-token@df432ceedc7162793a195dd1713ff69aefc7379e # v2.0.6
++        if: vars.NIXPKGS_CI_APP_ID
++        id: app-token
++        with:
++          app-id: ${{ vars.NIXPKGS_CI_APP_ID }}
++          private-key: ${{ secrets.NIXPKGS_CI_APP_PRIVATE_KEY }}
++          permission-pull-requests: write
++
+       - name: Log current API rate limits
+         env:
+-          GH_TOKEN: ${{ github.token }}
++          GH_TOKEN: ${{ steps.app-token.outputs.token || github.token }}
+         run: gh api /rate_limit | jq
+ 
+       - name: Labels from API data and Eval results
+@@ -54,6 +68,7 @@ jobs:
+         env:
+           UPDATED_WITHIN: ${{ inputs.updatedWithin }}
+         with:
++          github-token: ${{ steps.app-token.outputs.token || github.token }}
+           script: |
+             const Bottleneck = require('bottleneck')
+             const path = require('node:path')
+@@ -272,7 +287,7 @@ jobs:
+ 
+       - name: Log current API rate limits
+         env:
+-          GH_TOKEN: ${{ github.token }}
++          GH_TOKEN: ${{ steps.app-token.outputs.token || github.token }}
+         run: gh api /rate_limit | jq
+ 
+       - uses: actions/labeler@8558fd74291d67161a8a78ce36a881fa63b766a9 # v5.0.0
+@@ -281,7 +296,7 @@ jobs:
+           github.event_name == 'pull_request_target' &&
+           !contains(fromJSON(inputs.headBranch).type, 'development')
+         with:
+-          repo-token: ${{ secrets.GITHUB_TOKEN }}
++          repo-token: ${{ steps.app-token.outputs.token }}
+           configuration-path: .github/labeler.yml # default
+           sync-labels: true
+ 
+@@ -291,7 +306,7 @@ jobs:
+           github.event_name == 'pull_request_target' &&
+           !contains(fromJSON(inputs.headBranch).type, 'development')
+         with:
+-          repo-token: ${{ secrets.GITHUB_TOKEN }}
++          repo-token: ${{ steps.app-token.outputs.token }}
+           configuration-path: .github/labeler-no-sync.yml
+           sync-labels: false
+ 
+@@ -304,11 +319,11 @@ jobs:
+           github.event_name == 'pull_request_target' &&
+           contains(fromJSON(inputs.headBranch).type, 'development')
+         with:
+-          repo-token: ${{ secrets.GITHUB_TOKEN }}
++          repo-token: ${{ steps.app-token.outputs.token }}
+           configuration-path: .github/labeler-development-branches.yml
+           sync-labels: true
+ 
+       - name: Log current API rate limits
+         env:
+-          GH_TOKEN: ${{ github.token }}
++          GH_TOKEN: ${{ steps.app-token.outputs.token || github.token }}
+         run: gh api /rate_limit | jq
+diff --git a/.github/workflows/pr.yml b/.github/workflows/pr.yml
+index 4837ae5f1fc5..d3a6d2a56a82 100644
+--- a/.github/workflows/pr.yml
++++ b/.github/workflows/pr.yml
+@@ -103,6 +103,8 @@ jobs:
+     permissions:
+       issues: write
+       pull-requests: write
++    secrets:
++      NIXPKGS_CI_APP_PRIVATE_KEY: ${{ secrets.NIXPKGS_CI_APP_PRIVATE_KEY }}
+     with:
+       headBranch: ${{ needs.prepare.outputs.headBranch }}
+ 

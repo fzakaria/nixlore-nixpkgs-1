@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] parallel-disk-usage: 0.11.0 -> 0.11.1
-Date: Mon, 23 Jun 2025 11:07:57 +0000
-Message-ID: <418508.c2995990365@nixpkgs.nixlore.dev>
-In-Reply-To: <418508@nixpkgs.nixlore.dev>
-References: <418508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] presage: drop
+Date: Mon, 23 Jun 2025 11:08:48 +0000
+Message-ID: <418258.c2995992765@nixpkgs.nixlore.dev>
+In-Reply-To: <418258@nixpkgs.nixlore.dev>
+References: <418258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418508#issuecomment-2995990365
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418258#issuecomment-2995992765
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Can we rip out those bits from lomiri-keyboard instead?

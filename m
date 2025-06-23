@@ -1,33 +1,28 @@
-From: "panicrune" <panicrune@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/netbox: don't force use of sudo in netbox-manage
-Date: Mon, 23 Jun 2025 11:56:36 +0000
-Message-ID: <419237.c2996192579@nixpkgs.nixlore.dev>
-In-Reply-To: <419237@nixpkgs.nixlore.dev>
-References: <419237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protoc-gen-go-ttrpc: init at 1.2.7
+Date: Mon, 23 Jun 2025 11:57:30 +0000
+Message-ID: <419234.rc2161442758@nixpkgs.nixlore.dev>
+In-Reply-To: <419234.patch.dbe30c8bc117@nixpkgs.nixlore.dev>
+References: <419234@nixpkgs.nixlore.dev> <419234.patch.dbe30c8bc117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419237#issuecomment-2996192579
-X-GitHub-Login: panicrune
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419234#discussion_r2161442758
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-is this even necessary for module changes that don't touch pkgs?
-anyway:
+> diff --git a/pkgs/by-name/pr/protoc-gen-go-ttrpc/package.nix b/pkgs/by-name/pr/protoc-gen-go-ttrpc/package.nix
+> @@ -0,0 +1,37 @@
+> +{
+> +  buildGoModule,
+> +  fetchFromGitHub,
+> +  lib,
+> +}:
+> +
+> +buildGoModule rec {
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 1 package blacklisted:
-
-- nixos-install-tools
-
-  :white_check_mark: 1 package built:
-
-- nixpkgs-manual
+```suggestion
+buildGoModule (finalAttrs: {
+```
+use finalAttrs to make this overridable.

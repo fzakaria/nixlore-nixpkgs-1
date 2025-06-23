@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.asf-search: 9.0.1 -> 9.0.2
-Date: Mon, 23 Jun 2025 20:47:24 +0000
-Message-ID: <419194.merged.1750711644@nixpkgs.nixlore.dev>
-In-Reply-To: <419194@nixpkgs.nixlore.dev>
-References: <419194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] btrfs-progs: 6.14 -> 6.15
+Date: Mon, 23 Jun 2025 20:49:39 +0000
+Message-ID: <419375.closed.1750711779@nixpkgs.nixlore.dev>
+In-Reply-To: <419375@nixpkgs.nixlore.dev>
+References: <419375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419194
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419375
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 003b111b3c697afe763d108e1730fe22d70c6ecc.
+Closed without merging.

@@ -1,12 +1,12 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pkgs/README.md: add notice for authors packaging their own projects
-Date: Mon, 23 Jun 2025 09:55:07 +0000
-Message-ID: <418943.rc2161201587@nixpkgs.nixlore.dev>
-In-Reply-To: <418943.rc2160800764@nixpkgs.nixlore.dev>
-References: <418943@nixpkgs.nixlore.dev> <418943.rc2160800764@nixpkgs.nixlore.dev>
+Date: Mon, 23 Jun 2025 09:57:53 +0000
+Message-ID: <418943.rc2161206814@nixpkgs.nixlore.dev>
+In-Reply-To: <418943.rc2160805620@nixpkgs.nixlore.dev>
+References: <418943@nixpkgs.nixlore.dev> <418943.rc2160805620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418943#discussion_r2161201587
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418943#discussion_r2161206814
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  * How realistic is it that it will be used by other people? It's good that nixpkgs caters to various niches, but if it's a niche of 5 people it's probably too small. A good estimate is checking upstream issues and pull requests, or other software repositories. Library packages should have at least one dependent.
 > +  * We warmly welcome upstream authors to package and maintain their own projects. However, please note that submitted projects should still have a noticeable number of users. Submitting newly created projects right after they are written is also generally discouraged. Nixpkgs is not an advertising platform for newly launched projects.
 
-It depends on the markdown dialect how that renders. Pandoc will make it a paragraph but github is prone to preserve newlines.
+In general i believe we should avoid any "don't do x because it is discouraged". It's an appeal to authority not reason. A reader might be prone to think "says who?"

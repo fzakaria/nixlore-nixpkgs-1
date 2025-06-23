@@ -1,38 +1,27 @@
-From: "Sizhe Zhao" <prc.zhao@outlook.com>
+From: "znaniye" <znaniye@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wechat: 4.0.5.24 -> 4.0.5.27-29258 for darwin
-Date: Mon, 23 Jun 2025 14:14:28 +0000
-Message-ID: <419280.patch.0eb3352e6789@nixpkgs.nixlore.dev>
-In-Reply-To: <419280@nixpkgs.nixlore.dev>
-References: <419280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] renode: use buildDotnetModule
+Date: Mon, 23 Jun 2025 14:14:49 +0000
+Message-ID: <419116.rc2161744435@nixpkgs.nixlore.dev>
+In-Reply-To: <419116.rc2161477686@nixpkgs.nixlore.dev>
+References: <419116@nixpkgs.nixlore.dev> <419116.rc2161477686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419280/commits/0eb3352e678932daf59cab3998a0192c36560588
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419116#discussion_r2161744435
+X-GitHub-Login: znaniye
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/we/wechat/package.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/re/renode/package.nix b/pkgs/by-name/re/renode/package.nix
+> @@ -1,99 +1,106 @@
+> [...]
+>    meta = {
+> +    changelog = "https://github.com/renode/renode/blob/${version}/CHANGELOG.rst";
+>      description = "Virtual development framework for complex embedded systems";
+> +    downloadPage = "https://github.com/renode/renode";
+>      homepage = "https://renode.io";
+>      license = lib.licenses.bsd3;
+>      maintainers = with lib.maintainers; [ otavio ];
+>      platforms = [ "x86_64-linux" ];
 
-diff --git a/pkgs/by-name/we/wechat/package.nix b/pkgs/by-name/we/wechat/package.nix
-index f3e052d56fa8..c0f53906e2b4 100644
---- a/pkgs/by-name/we/wechat/package.nix
-+++ b/pkgs/by-name/we/wechat/package.nix
-@@ -27,11 +27,12 @@ let
- 
-   sources =
-     let
-+      # https://dldir1.qq.com/weixin/mac/mac-release.xml
-       any-darwin = {
--        version = "4.0.5.24";
-+        version = "4.0.5.27-29258";
-         src = fetchurl {
--          url = "https://web.archive.org/web/20250608064358if_/https://dldir1v6.qq.com/weixin/Universal/Mac/WeChatMac.dmg";
--          hash = "sha256-ieixBgYhZ5jU3TWCV7BXKFBidJ1bbabXBHTkrpNcGDI=";
-+          url = "https://dldir1v6.qq.com/weixin/Universal/Mac/xWeChatMac_universal_4.0.5.27_29258.dmg";
-+          hash = "sha256-Gje1F9rdykxTqYIJ4Pfq3zpUH3t3GKIK/QL5kt1qCVc=";
-         };
-       };
-     in
+This should certainly work on `aarch64-linux`. As for `darwin`, I have no idea. I just kept the platforms value that was originally set by @otavio.

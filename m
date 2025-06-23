@@ -1,44 +1,42 @@
 From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] python312Packages.netbox-topology-views: fix
-Date: Mon, 23 Jun 2025 21:14:58 +0000
-Message-ID: <419382.patch.86d9cfd59885@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] python312Packages.netbox-napalm-plugin: fix
+Date: Mon, 23 Jun 2025 21:14:59 +0000
+Message-ID: <419382.patch.3b51de60e993@nixpkgs.nixlore.dev>
 In-Reply-To: <419382@nixpkgs.nixlore.dev>
 References: <419382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419382/commits/86d9cfd59885ee9aef42296b9fdad1e0a1a410de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419382/commits/3b51de60e99300e67722f21b15f9917d3bf8f9c3
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/netbox-topology-views/default.nix      | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ .../python-modules/netbox-napalm-plugin/default.nix         | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/netbox-topology-views/default.nix b/pkgs/development/python-modules/netbox-topology-views/default.nix
-index d1a08a5735ee..8617b16d559c 100644
---- a/pkgs/development/python-modules/netbox-topology-views/default.nix
-+++ b/pkgs/development/python-modules/netbox-topology-views/default.nix
-@@ -5,6 +5,8 @@
-   setuptools,
+diff --git a/pkgs/development/python-modules/netbox-napalm-plugin/default.nix b/pkgs/development/python-modules/netbox-napalm-plugin/default.nix
+index d3b03558148e..3b06f9abc9a0 100644
+--- a/pkgs/development/python-modules/netbox-napalm-plugin/default.nix
++++ b/pkgs/development/python-modules/netbox-napalm-plugin/default.nix
+@@ -6,6 +6,7 @@
    netbox,
    pythonAtLeast,
+   napalm,
 +  django,
-+  netaddr,
  }:
  buildPythonPackage rec {
-   pname = "netbox-topology-views";
-@@ -22,7 +24,11 @@ buildPythonPackage rec {
+   pname = "netbox-napalm-plugin";
+@@ -25,7 +26,10 @@ buildPythonPackage rec {
  
-   build-system = [ setuptools ];
+   dependencies = [ napalm ];
  
 -  nativeCheckInputs = [ netbox ];
 +  nativeCheckInputs = [
 +    netbox
 +    django
-+    netaddr
 +  ];
  
-   preFixup = ''
-     export PYTHONPATH=${netbox}/opt/netbox/netbox:$PYTHONPATH
+   postPatch = ''
+     substituteInPlace pyproject.toml \

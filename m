@@ -1,56 +1,40 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] python312Packages.pybind11: build interpreter tests using Catch2
-Date: Mon, 23 Jun 2025 10:45:05 +0000
-Message-ID: <419220.patch.6a5e8bf7c98a@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] python312Packages.pybind11: detect boost & eigen automatically
+Date: Mon, 23 Jun 2025 10:45:06 +0000
+Message-ID: <419220.patch.82870bf53942@nixpkgs.nixlore.dev>
 In-Reply-To: <419220@nixpkgs.nixlore.dev>
 References: <419220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419220/commits/6a5e8bf7c98a27e1d61ff3038ee76316d3a8e309
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419220/commits/82870bf53942eb6144f56b2240c1d8bdcd1a2c35
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/pybind11/default.nix | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/pybind11/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/pybind11/default.nix b/pkgs/development/python-modules/pybind11/default.nix
-index 5c8d9cfde2be..fc79b7730721 100644
+index fc79b7730721..ea80df1ac938 100644
 --- a/pkgs/development/python-modules/pybind11/default.nix
 +++ b/pkgs/development/python-modules/pybind11/default.nix
-@@ -10,7 +10,7 @@
-   boost,
-   eigen,
-   python,
--  catch,
-+  catch2,
-   numpy,
-   pytestCheckHook,
-   libxcrypt,
-@@ -45,7 +45,15 @@ buildPythonPackage rec {
-     setuptools
-   ];
- 
--  buildInputs = lib.optionals (pythonOlder "3.9") [ libxcrypt ];
-+  buildInputs =
-+    [
-+      # Used only for building tests - something we do even when cross
-+      # compiling.
-+      catch2
-+    ]
-+    ++ lib.optionals (pythonOlder "3.9") [
-+      libxcrypt
-+    ];
-   propagatedNativeBuildInputs = [ setupHook ];
- 
+@@ -50,6 +50,8 @@ buildPythonPackage rec {
+       # Used only for building tests - something we do even when cross
+       # compiling.
+       catch2
++      boost
++      eigen
+     ]
+     ++ lib.optionals (pythonOlder "3.9") [
+       libxcrypt
+@@ -59,8 +61,6 @@ buildPythonPackage rec {
    dontUseCmakeBuildDir = true;
-@@ -71,7 +79,6 @@ buildPythonPackage rec {
-   '';
  
-   nativeCheckInputs = [
--    catch
-     numpy
-     pytestCheckHook
-   ];
+   cmakeFlags = [
+-    "-DBoost_INCLUDE_DIR=${lib.getDev boost}/include"
+-    "-DEIGEN3_INCLUDE_DIR=${lib.getDev eigen}/include/eigen3"
+     # Always build tests, because even when cross compiling building the tests
+     # is another confirmation that everything is OK.
+     "-DBUILD_TESTING=ON"

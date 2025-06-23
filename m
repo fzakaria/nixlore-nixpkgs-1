@@ -1,83 +1,56 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libressl_3_{6,7,8}: drop
-Date: Mon, 23 Jun 2025 21:15:04 +0000
-Message-ID: <419383.patch.45bbfd7c4961@nixpkgs.nixlore.dev>
-In-Reply-To: <419383@nixpkgs.nixlore.dev>
-References: <419383@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/11] home-assistant: 2025.6.1 -> 2025.6.2
+Date: Mon, 23 Jun 2025 21:15:51 +0000
+Message-ID: <419384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419383/commits/45bbfd7c49617fa7d100b08d9e76b8000857f4b1
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419384
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-see https://www.libressl.org/releases.html#:~:text=w64%20and%20Cygwin-,Support%20Schedule,-LibreSSL%20transitions%20to
----
- .../libraries/libressl/default.nix            | 38 -------------------
- pkgs/top-level/all-packages.nix               |  3 --
- 2 files changed, 41 deletions(-)
+    https://github.com/home-assistant/core/releases/tag/2025.6.2
+    https://github.com/zigpy/zha/releases/tag/0.0.60
+    https://github.com/zigpy/zigpy-znp/releases/tag/v0.14.1
+    https://github.com/zigpy/zigpy-zigate/releases/tag/0.13.3
+    https://github.com/hahn-th/homematicip-rest-api/releases/tag/2.0.6
+    https://github.com/DeebotUniverse/client.py/releases/tag/13.4.0
+    https://github.com/bluetooth-devices/bthome-ble/blob/v3.13.1/CHANGELOG.md
+    https://github.com/esphome/aioesphomeapi/releases/tag/v33.1.1
+    https://github.com/chemelli74/aioamazondevices/blob/v3.1.14/CHANGELOG.md
 
-diff --git a/pkgs/development/libraries/libressl/default.nix b/pkgs/development/libraries/libressl/default.nix
-index 07e2c094f1e1..06554b6f749e 100644
---- a/pkgs/development/libraries/libressl/default.nix
-+++ b/pkgs/development/libraries/libressl/default.nix
-@@ -115,44 +115,6 @@ let
-     };
- in
- {
--  libressl_3_6 = generic {
--    version = "3.6.3";
--    hash = "sha256-h7G7426e7I0K5fBMg9NrLFsOWBeEx+sIFwJe0p6t6jc=";
--    patches = [
--      (fetchpatch {
--        url = "https://github.com/libressl/portable/commit/86e4965d7f20c3a6afc41d95590c9f6abb4fe788.patch";
--        includes = [ "tests/tlstest.sh" ];
--        hash = "sha256-XmmKTvP6+QaWxyGFCX6/gDfME9GqBWSx4X8RH8QbDXA=";
--      })
--    ];
--  };
--
--  libressl_3_7 = generic {
--    version = "3.7.3";
--    hash = "sha256-eUjIVqkMglvXJotvhWdKjc0lS65C4iF4GyTj+NwzXbM=";
--    patches = [
--      (fetchpatch {
--        url = "https://github.com/libressl/portable/commit/86e4965d7f20c3a6afc41d95590c9f6abb4fe788.patch";
--        includes = [ "tests/tlstest.sh" ];
--        hash = "sha256-XmmKTvP6+QaWxyGFCX6/gDfME9GqBWSx4X8RH8QbDXA=";
--      })
--    ];
--  };
--
--  libressl_3_8 = generic {
--    version = "3.8.4";
--    hash = "sha256-wM75z+F0rDZs5IL1Qv3bB3Ief6DK+s40tJqHIPo3/n0=";
--
--    patches = [
--      # Fixes build on ppc64
--      # https://github.com/libressl/portable/pull/1073
--      (fetchpatch {
--        url = "https://github.com/libressl/portable/commit/e6c7de3f03c51fbdcf5ad88bf12fe9e128521f0d.patch";
--        hash = "sha256-LJy3fjbnc9h5DG3/+8bLECwJeBpPxy3hU8sPuhovmcw=";
--      })
--    ];
--  };
--
-   libressl_3_9 = generic {
-     version = "3.9.2";
-     hash = "sha256-ewMdrGSlnrbuMwT3/7ddrTOrjJ0nnIR/ksifuEYGj5c=";
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 254403a5c8f0..4f673f2105c1 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9226,9 +9226,6 @@ with pkgs;
-   openvdb = callPackage ../development/libraries/openvdb { };
- 
-   inherit (callPackages ../development/libraries/libressl { })
--    libressl_3_6
--    libressl_3_7
--    libressl_3_8
-     libressl_3_9
-     libressl_4_0
-     ;
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/419384
+base-commit: bfefc8d2f32a4f9d60da1cec33f67d2957a42f6d

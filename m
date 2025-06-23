@@ -1,15 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] harfbuzz: 10.2.0 -> 11.2.1
-Date: Sat, 21 Jun 2025 20:45:27 +0000
-Message-ID: <399662.merged.1750538727@nixpkgs.nixlore.dev>
-In-Reply-To: <399662@nixpkgs.nixlore.dev>
-References: <399662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages.linol: 0.6 -> 0.10
+Date: Mon, 23 Jun 2025 04:33:29 +0000
+Message-ID: <399596.rc2160696494@nixpkgs.nixlore.dev>
+In-Reply-To: <399596.patch.cf237709aec6@nixpkgs.nixlore.dev>
+References: <399596@nixpkgs.nixlore.dev> <399596.patch.cf237709aec6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399662
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399596#discussion_r2160696494
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 2c81df19ea12479dcca304e0593b015d5ea36696.
+> diff --git a/pkgs/development/ocaml-modules/linol/default.nix b/pkgs/development/ocaml-modules/linol/default.nix
+> @@ -1,37 +1,43 @@
+> [...]
+> -  src = fetchurl {
+> -    url = "https://github.com/c-cube/linol/releases/download/v${version}/linol-${version}.tbz";
+> -    hash = "sha256-MwEisPJdzZN1VRnssotvExNMYOQdffS+Y2B8ZSUDVfo=";
+> +  src = fetchFromGitHub {
+> +    owner = "c-cube";
+> +    repo = "linol";
+> +    tag = "v${version}";
+> +    hash = "sha256-G/5nTJd+MxPgNObKW2Hmmwn4HejQ81c3f4oVXjpNSZg=";
+
+Why this change?

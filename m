@@ -1,44 +1,48 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] workflows/labels: run with app token & much higher rate limit
-Date: Mon, 23 Jun 2025 16:23:19 +0000
-Message-ID: <419188.rc2162009405@nixpkgs.nixlore.dev>
-In-Reply-To: <419188.rc2161963836@nixpkgs.nixlore.dev>
-References: <419188@nixpkgs.nixlore.dev> <419188.rc2161963836@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] html2text, wavpack, pinentry_mac, dosfstools: fix build with gettext 0.24.1+
+Date: Mon, 23 Jun 2025 16:23:30 +0000
+Message-ID: <419316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419188#discussion_r2162009405
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419316
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/labels.yml b/.github/workflows/labels.yml
-> @@ -74,22 +89,32 @@ jobs:
-> [...]
-> +              // They normally use below 100, so 1000 is *plenty* of room to work with.
-> +              const reservoir = (await github.rest.rateLimit.get()).data.resources.core.remaining - 1000
-> +              core.info(`Updating reservoir to: ${reservoir}`)
-> +              allLimits.updateSettings({ reservoir })
-> +            }
-> +            await updateReservoir()
-> +            // Update remaining requests every minute to account for other jobs running in parallel.
-> +            const reservoirUpdater = setInterval(updateReservoir, 60 * 1000)
+https://github.com/NixOS/nixpkgs/pull/405793#issuecomment-2996266430
 
-I don't think it's dumb. When I tested it, initially I had two issues coming up:
-- At first the reservoir is empty and I didn't have the "`/rate_limit` doesn't count against the rate limit" logic. At this stage.. no requests would actually be scheduled, because the reservoir stayed empty and was never updated. The job immediately quit without action.
-- Next, I didn't clean up the timer via `clearInterval` - and at the end of the job, the job would just keep running and happily request the limit every minute, but do nothing else anymore. It would never stop.
+## Things done
 
-So I do wonder whether we might hit some odd edge-case where we end up in an infinite loop here.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
 
-My thought-process is like this:
-- We already have pending promises / requests.
-- The reservoir depletes.
-- The update request to `/rate_limit` fails.
-- The `await Promise.allSettled` never finished.
-- Thus the timer is never stopped.
+---
 
-If the update request keeps failing, then that would just wait until the 6 hour time limit. If the rejected promise inside the interval causes the script to terminate, this wouldn't happen.
+Add a :+1: [reaction] to [pull requests you find important].
 
-Now, this doesn't really say which behavior I would favor, but I can't even tell, yet, what would happen ;).
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-It might actually be favorable to say we *want* this to keep requesting and awaiting and not exit early. Because chances that `/rate_limit` is down for 6 hours, while GitHub Actions is still functional enough that the *runner itself is still alive* are pretty slim, I guess. So once the api endpoint responds again, it would "heal" itself.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/419316
+base-commit: e7cc09723884fb219d7a0c5f2a3a67ff32648e93

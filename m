@@ -1,96 +1,93 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.comet-maths: init at 1.0.7
-Date: Mon, 23 Jun 2025 14:21:49 +0000
-Message-ID: <419282.patch.44ee8d966586@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.obsarray: init at 1.1
+Date: Mon, 23 Jun 2025 14:21:50 +0000
+Message-ID: <419282.patch.93def17bf275@nixpkgs.nixlore.dev>
 In-Reply-To: <419282@nixpkgs.nixlore.dev>
 References: <419282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419282/commits/44ee8d96658657a45e5fe6cded773d744b2fc198
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419282/commits/93def17bf275aaa9a925ab2fb8197e6c4f145abd
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/comet-maths/default.nix    | 57 +++++++++++++++++++
+ .../python-modules/obsarray/default.nix       | 54 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 59 insertions(+)
- create mode 100644 pkgs/development/python-modules/comet-maths/default.nix
+ 2 files changed, 56 insertions(+)
+ create mode 100644 pkgs/development/python-modules/obsarray/default.nix
 
-diff --git a/pkgs/development/python-modules/comet-maths/default.nix b/pkgs/development/python-modules/comet-maths/default.nix
+diff --git a/pkgs/development/python-modules/obsarray/default.nix b/pkgs/development/python-modules/obsarray/default.nix
 new file mode 100644
-index 000000000000..b6d429e7831e
+index 000000000000..589884f12459
 --- /dev/null
-+++ b/pkgs/development/python-modules/comet-maths/default.nix
-@@ -0,0 +1,57 @@
++++ b/pkgs/development/python-modules/obsarray/default.nix
+@@ -0,0 +1,54 @@
 +{
 +  lib,
 +  buildPythonPackage,
-+  fetchPypi,
++  fetchFromGitHub,
 +
 +  # build-system
 +  setuptools,
++  setuptools-scm,
 +
 +  # dependencies
-+  matplotlib,
-+  numdifftools,
-+  numpy,
-+  scikit-learn,
-+  scipy,
++  comet-maths,
++  netcdf4,
++  xarray,
 +
 +  # tests
 +  pytestCheckHook,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "comet-maths";
-+  version = "1.0.7";
++  pname = "obsarray";
++  version = "1.1";
 +  pyproject = true;
 +
-+  src = fetchPypi {
-+    pname = "comet_maths";
-+    inherit (finalAttrs) version;
-+    hash = "sha256-emmkDEtmeLXayMnwFN3lg5cbtV7FrwLXm6Mn3GpbuPc=";
++  src = fetchFromGitHub {
++    owner = "comet-toolkit";
++    repo = "obsarray";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-6cSd7avX6rJRgaUNvoAey73U7z4blNhkEN6gnQz1+WI=";
 +  };
 +
 +  build-system = [
 +    setuptools
++    setuptools-scm
 +  ];
 +
 +  dependencies = [
-+    matplotlib
-+    numdifftools
-+    numpy
-+    scikit-learn
-+    scipy
++    comet-maths
++    netcdf4
++    xarray
++  ];
++  pythonImportsCheck = [
++    "obsarray"
 +  ];
 +  nativeCheckInputs = [
 +    pytestCheckHook
 +  ];
-+  disabledTestPaths = [
-+    # Requires punpy, which depends on comet_maths. We _have_ to disable this
-+    # test to avoid a circular dependency chain.
-+    "comet_maths/interpolation/tests/test_interpolation.py"
-+  ];
 +
 +  meta = {
-+    description = "Mathematical algorithms and tools to use within CoMet toolkit";
-+    homepage = "https://comet-maths.readthedocs.io/en/latest/";
++    description = "Measurement data handling in Python";
++    homepage = "https://obsarray.readthedocs.io/en/latest/";
 +    license = lib.licenses.lgpl3Plus;
 +    maintainers = with lib.maintainers; [ doronbehar ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index dccbfc02f446..2a176bbc4687 100644
+index 2a176bbc4687..cee725f8cf34 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3527,6 +3527,8 @@ self: super: with self; {
+@@ -12485,6 +12485,8 @@ self: super: with self; {
  
-   columnize = callPackage ../development/python-modules/columnize { };
+   objsize = callPackage ../development/python-modules/objsize { };
  
-+  comet-maths = callPackage ../development/python-modules/comet-maths { };
++  obsarray = callPackage ../development/python-modules/obsarray { };
 +
-   comet-ml = callPackage ../development/python-modules/comet-ml { };
+   obsidian-callouts = callPackage ../development/python-modules/obsidian-callouts { };
  
-   cometblue-lite = callPackage ../development/python-modules/cometblue-lite { };
+   obsidian-media = callPackage ../development/python-modules/obsidian-media { };

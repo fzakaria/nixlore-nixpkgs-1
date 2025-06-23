@@ -1,27 +1,27 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] python312Packages.fireworks-ai: 0.15.13 -> 0.17.16
-Date: Mon, 23 Jun 2025 21:34:51 +0000
-Message-ID: <416762.rc2162570106@nixpkgs.nixlore.dev>
-In-Reply-To: <416762.rc2162449084@nixpkgs.nixlore.dev>
-References: <416762@nixpkgs.nixlore.dev> <416762.rc2162449084@nixpkgs.nixlore.dev>
+Date: Mon, 23 Jun 2025 21:37:03 +0000
+Message-ID: <416762.rc2162572283@nixpkgs.nixlore.dev>
+In-Reply-To: <416762.rc2162446316@nixpkgs.nixlore.dev>
+References: <416762@nixpkgs.nixlore.dev> <416762.rc2162446316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416762#discussion_r2162570106
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416762#discussion_r2162572283
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/betterproto-fw/default.nix b/pkgs/development/python-modules/betterproto-fw/default.nix
-> @@ -0,0 +1,63 @@
+> diff --git a/pkgs/development/python-modules/asyncstdlib-fw/default.nix b/pkgs/development/python-modules/asyncstdlib-fw/default.nix
+> @@ -0,0 +1,37 @@
 > [...]
+> +  version = "3.13.2";
+> +  pyproject = true;
 > +
-> +  pythonImportsCheck = [
-> +    "betterproto"
-> +  ];
-> +
-> +  meta = {
-> +    description = "Fork of betterproto used in fireworks-ai";
-> +    homepage = "https://pypi.org/project/betterproto-fw/";
+> +  src = fetchPypi {
+> +    pname = "asyncstdlib_fw";
+> +    inherit version;
+> +    hash = "sha256-Ua0JTCBMWTbDBA84wy/W1UmzkcmA8h8foJW2X7aAah8=";
+> +  };
 
-No repo for this, alas.
+It doesn't seem to be showing.

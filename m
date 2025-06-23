@@ -1,19 +1,19 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_less_678=E2=86=92_679?=
-Date: Mon, 23 Jun 2025 09:10:50 +0000
-Message-ID: <418365.c2995608677@nixpkgs.nixlore.dev>
-In-Reply-To: <418365@nixpkgs.nixlore.dev>
-References: <418365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uncover: 1.0.10 -> 1.1.0
+Date: Mon, 23 Jun 2025 09:26:46 +0000
+Message-ID: <418497.r2949343838@nixpkgs.nixlore.dev>
+In-Reply-To: <418497@nixpkgs.nixlore.dev>
+References: <418497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/418365#issuecomment-2995608677
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418497#pullrequestreview-2949343838
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, 
+Approved.
 
-I think we can close this issue.
+Change looks good to me.
 
-Best Regards
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

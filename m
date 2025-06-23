@@ -1,15 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oku: init at 0.1.1
-Date: Mon, 23 Jun 2025 00:15:22 +0000
-Message-ID: <416833.c2994558924@nixpkgs.nixlore.dev>
-In-Reply-To: <416833@nixpkgs.nixlore.dev>
-References: <416833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] R updates
+Date: Mon, 23 Jun 2025 00:49:14 +0000
+Message-ID: <416842.c2994594169@nixpkgs.nixlore.dev>
+In-Reply-To: <416842@nixpkgs.nixlore.dev>
+References: <416842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416833#issuecomment-2994558924
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416842#issuecomment-2994594169
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-May be relevant: https://github.com/OkuBrowser/oku/blob/master/BUILDING.md#missing-icon
+I also have no issues with jasp or sage, I think we're good to merge.

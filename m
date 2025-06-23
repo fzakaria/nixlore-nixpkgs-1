@@ -1,89 +1,38 @@
 From: "Marcin Serwin" <marcin@serwin.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/15] chromium: adapt updater to the new gn package
-Date: Mon, 23 Jun 2025 18:19:13 +0000
-Message-ID: <419337.patch.9b4cbadf484f@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/15] gn: 0-unstable-2025-04-28 -> 0-unstable-2025-06-19
+Date: Mon, 23 Jun 2025 18:19:14 +0000
+Message-ID: <419337.patch.b59bfde89d11@nixpkgs.nixlore.dev>
 In-Reply-To: <419337@nixpkgs.nixlore.dev>
 References: <419337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419337/commits/9b4cbadf484fbc1af19349ff48cacfee6ff46fb6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419337/commits/b59bfde89d116c180cc20962fdecbf40d92f8ce7
 X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: emilylange <git@emilylange.de>
 Signed-off-by: Marcin Serwin <marcin@serwin.dev>
 ---
- .../networking/browsers/chromium/update.mjs   | 39 +++++++++++++------
- 1 file changed, 28 insertions(+), 11 deletions(-)
+ pkgs/by-name/gn/gn/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/chromium/update.mjs b/pkgs/applications/networking/browsers/chromium/update.mjs
-index 42483eb06b40..838c07ae6814 100755
---- a/pkgs/applications/networking/browsers/chromium/update.mjs
-+++ b/pkgs/applications/networking/browsers/chromium/update.mjs
-@@ -62,7 +62,7 @@ for (const attr_path of Object.keys(lockfile)) {
-       chromedriver: !ungoogled ? await fetch_chromedriver_binaries(await get_latest_chromium_release('mac')) : undefined,
-       deps: {
-         depot_tools: {},
--        gn: {},
-+        gn: await fetch_gn(chromium_rev, lockfile_initial[attr_path].deps.gn),
-         'ungoogled-patches': !ungoogled ? undefined : {
-           rev: ungoogled_patches.rev,
-           hash: ungoogled_patches.hash,
-@@ -78,12 +78,6 @@ for (const attr_path of Object.keys(lockfile)) {
-       hash: depot_tools.hash,
-     }
+diff --git a/pkgs/by-name/gn/gn/package.nix b/pkgs/by-name/gn/gn/package.nix
+index 752ada43ae1b..4c244f53e1b3 100644
+--- a/pkgs/by-name/gn/gn/package.nix
++++ b/pkgs/by-name/gn/gn/package.nix
+@@ -11,11 +11,11 @@
+   version ?
+     # This is a workaround for update-source-version to be able to update this
+     let
+-      _version = "0-unstable-2025-04-28";
++      _version = "0-unstable-2025-06-19";
+     in
+     _version,
+-  rev ? "85cc21e94af590a267c1c7a47020d9b420f8a033",
+-  hash ? "sha256-SYpWYvGGNLMZPR1LdKKgubbv+4QcxRw8EYp7cNI5wQQ=",
++  rev ? "97b68a0bb62b7528bc3491c7949d6804223c2b82",
++  hash ? "sha256-gwptzuirIdPAV9XCaAT09aM/fY7d6xgBU7oSu9C4tmE=",
+ }:
  
--    const gn = await fetch_gn(chromium_rev, lockfile_initial[attr_path].deps.gn)
--    lockfile[attr_path].deps.gn = {
--      rev: gn.rev,
--      hash: gn.hash,
--    }
--
-     // DEPS update loop
-     lockfile[attr_path].DEPS = await resolve_DEPS(depot_tools.out, chromium_rev)
-     for (const [path, value] of Object.entries(lockfile[attr_path].DEPS)) {
-@@ -133,10 +127,34 @@ for (const attr_path of Object.keys(lockfile)) {
- 
- async function fetch_gn(chromium_rev, gn_previous) {
-   const DEPS_file = await get_gitiles_file('https://chromium.googlesource.com/chromium/src', chromium_rev, 'DEPS')
--  const gn_rev = /^\s+'gn_version': 'git_revision:(?<rev>.+)',$/m.exec(DEPS_file).groups.rev
--  const hash = gn_rev === gn_previous.rev ? gn_previous.hash : ''
-+  const { rev } = /^\s+'gn_version': 'git_revision:(?<rev>.+)',$/m.exec(DEPS_file).groups
-+
-+  const cache_hit = rev === gn_previous.rev;
-+  if (cache_hit) {
-+    return gn_previous
-+  }
-+
-+  const commit_date = await get_gitiles_commit_date('https://gn.googlesource.com/gn', rev)
-+  const version = `0-unstable-${commit_date}`
- 
--  return await prefetch_gitiles('https://gn.googlesource.com/gn', gn_rev, hash)
-+  const expr = [`(import ./. {}).gn.override { version = "${version}"; rev = "${rev}"; hash = ""; }`]
-+  const derivation = await $nixpkgs`nix-instantiate --expr ${expr}`
-+
-+  return {
-+    version,
-+    rev,
-+    hash: await prefetch_FOD(derivation),
-+  }
-+}
-+
-+
-+async function get_gitiles_commit_date(base_url, rev) {
-+  const url = `${base_url}/+/${rev}?format=json`
-+  const response = await (await fetch(url)).text()
-+  const json = JSON.parse(response.replace(`)]}'\n`, ''))
-+
-+  const date = new Date(json.commiter.time)
-+  return date.toISOString().split("T")[0]
- }
- 
- 
-@@ -259,4 +277,3 @@ async function prefetch_FOD(...args) {
- 
-   return hash
- }
--
+ stdenv.mkDerivation {

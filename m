@@ -1,42 +1,42 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] python313Packages.pybind11: no with lib; in meta
-Date: Mon, 23 Jun 2025 10:45:03 +0000
-Message-ID: <419220.patch.1bed0591bd21@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] python312Packages.pybind11: always build tests
+Date: Mon, 23 Jun 2025 10:45:04 +0000
+Message-ID: <419220.patch.78fbf5e3de56@nixpkgs.nixlore.dev>
 In-Reply-To: <419220@nixpkgs.nixlore.dev>
 References: <419220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419220/commits/1bed0591bd215eb3c8eddf9d2feeb7d9505891f9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419220/commits/78fbf5e3de56b88ba6699b3b83fde64365bc3578
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pybind11/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/pybind11/default.nix | 10 +++-------
+ 1 file changed, 3 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/development/python-modules/pybind11/default.nix b/pkgs/development/python-modules/pybind11/default.nix
-index 1c1933537a00..f499551d590a 100644
+index f499551d590a..5c8d9cfde2be 100644
 --- a/pkgs/development/python-modules/pybind11/default.nix
 +++ b/pkgs/development/python-modules/pybind11/default.nix
-@@ -100,7 +100,7 @@ buildPythonPackage rec {
+@@ -50,16 +50,12 @@ buildPythonPackage rec {
  
-   hardeningDisable = lib.optional stdenv.hostPlatform.isMusl "fortify";
+   dontUseCmakeBuildDir = true;
  
--  meta = with lib; {
-+  meta = {
-     homepage = "https://github.com/pybind/pybind11";
-     changelog = "https://github.com/pybind/pybind11/blob/${src.rev}/docs/changelog.rst";
-     description = "Seamless operability between C++11 and Python";
-@@ -110,8 +110,8 @@ buildPythonPackage rec {
-       C++ types in Python and vice versa, mainly to create Python
-       bindings of existing C++ code.
-     '';
--    license = licenses.bsd3;
--    maintainers = with maintainers; [
-+    license = lib.licenses.bsd3;
-+    maintainers = with lib.maintainers; [
-       yuriaisaka
-       dotlambda
-     ];
+-  # Don't build tests if not needed, read the doInstallCheck value at runtime
+-  preConfigure = ''
+-    if [ -n "$doInstallCheck" ]; then
+-      cmakeFlagsArray+=("-DBUILD_TESTING=ON")
+-    fi
+-  '';
+-
+   cmakeFlags = [
+     "-DBoost_INCLUDE_DIR=${lib.getDev boost}/include"
+     "-DEIGEN3_INCLUDE_DIR=${lib.getDev eigen}/include/eigen3"
++    # Always build tests, because even when cross compiling building the tests
++    # is another confirmation that everything is OK.
++    "-DBUILD_TESTING=ON"
+   ] ++ lib.optionals (python.isPy3k && !stdenv.cc.isClang) [ "-DPYBIND11_CXX_STANDARD=-std=c++17" ];
+ 
+   postBuild = ''

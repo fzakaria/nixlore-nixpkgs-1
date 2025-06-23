@@ -1,17 +1,15 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/sshd: don't set KDF rounds for host keys
-Date: Mon, 23 Jun 2025 04:43:17 +0000
-Message-ID: <415385.r2948642383@nixpkgs.nixlore.dev>
-In-Reply-To: <415385@nixpkgs.nixlore.dev>
-References: <415385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lomiri.lomiri: 0.4.1 -> 0.5.0
+Date: Mon, 23 Jun 2025 17:02:51 +0000
+Message-ID: <415445.c2997221725@nixpkgs.nixlore.dev>
+In-Reply-To: <415445@nixpkgs.nixlore.dev>
+References: <415445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415385#pullrequestreview-2948642383
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415445#issuecomment-2997221725
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: numinit <numinit@users.noreply.github.com>
+`maliit-server` (launched from a script called `lomiri-keyboard` that should set up the environment for it to find & load the keyboard plugin) will start, but very quickly get stuck in a crash loop… So something's still borked somewhere.

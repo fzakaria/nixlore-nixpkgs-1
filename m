@@ -1,52 +1,15 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "ErrorTeaPot" <ErrorTeaPot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lima: prefer versionCheckHook
-Date: Mon, 23 Jun 2025 18:51:53 +0000
-Message-ID: <419340.c2997613363@nixpkgs.nixlore.dev>
-In-Reply-To: <419340@nixpkgs.nixlore.dev>
-References: <419340@nixpkgs.nixlore.dev>
+Subject: Re: ghidra: Exec parameter in .desktop entry
+Date: Mon, 23 Jun 2025 18:52:26 +0000
+Message-ID: <419265.c2997614576@nixpkgs.nixlore.dev>
+In-Reply-To: <419265@nixpkgs.nixlore.dev>
+References: <419265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419340#issuecomment-2997613363
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/419265#issuecomment-2997614576
+X-GitHub-Login: ErrorTeaPot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 419340`
-Commit: `ac8cc9101171dfb12823352e7408d2e82ef77c3e`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- colima
-- lima
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- colima
-- lima
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- colima
-- lima
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- colima
-- lima
+I must admit that I do not have enough knowledge for that

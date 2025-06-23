@@ -1,42 +1,26 @@
-From: "wulpine" <wulpine@users.noreply.github.com>
+From: "x-zvf" <x-zvf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.control: init at 0.10.1
-Date: Mon, 23 Jun 2025 09:20:25 +0000
-Message-ID: <417209.rc2161129631@nixpkgs.nixlore.dev>
-In-Reply-To: <417209.patch.337a911d3ba4@nixpkgs.nixlore.dev>
-References: <417209@nixpkgs.nixlore.dev> <417209.patch.337a911d3ba4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] zerotier: add zerotier-systemd-manager AND corresponding service option
+Date: Mon, 23 Jun 2025 09:26:53 +0000
+Message-ID: <417102.rc2161143460@nixpkgs.nixlore.dev>
+In-Reply-To: <417102.rc2160274412@nixpkgs.nixlore.dev>
+References: <417102@nixpkgs.nixlore.dev> <417102.rc2160274412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417209#discussion_r2161129631
-X-GitHub-Login: wulpine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417102#discussion_r2161143460
+X-GitHub-Login: x-zvf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/control/default.nix b/pkgs/development/python-modules/control/default.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +  ];
-> +
-> +  dependencies = [
-> +    numpy
-> +    scipy
-> +    matplotlib
-> +  ];
-> +
+> diff --git a/nixos/modules/services/networking/zerotierone.nix b/nixos/modules/services/networking/zerotierone.nix
+> @@ -83,6 +96,14 @@ in
+>            ln -s ${localConfFile} ${localConfFilePath}
+>          '';
+>  
+> +      postStart =
+> +        lib.optionalString (cfg.generateSystemdNetworkdConfig && cfg.systemdManagerPackage != null)
+> +          ''
+> +            # let zerotier connect before attempting to configure dns
+> +            sleep 5
 
-```suggestion
-
-optional-dependencies = {
-  # slycot is not in nixpkgs
-  # slycot = [ slycot ];
-  cvxopt = [ cvxopt ];
-};
-
-```
-based on pyproject.toml:
-```toml
-[project.optional-dependencies]
-test = ["pytest", "pytest-timeout", "ruff"]
-slycot = [ "slycot>=0.4.0" ]
-cvxopt = [ "cvxopt>=1.2.0" ]
-```
+That said, waiting 5 seconds is absolute overkill on my machine, this is on the order of hundreds of miliseconds

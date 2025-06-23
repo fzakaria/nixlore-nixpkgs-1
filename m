@@ -1,97 +1,63 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "bstanderline" <bstanderline@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.punpy: init at 1.1.0
-Date: Mon, 23 Jun 2025 14:21:51 +0000
-Message-ID: <419282.patch.4af79367d775@nixpkgs.nixlore.dev>
-In-Reply-To: <419282@nixpkgs.nixlore.dev>
-References: <419282@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zabbix72: 7.2.5 -> 7.2.10
+Date: Mon, 23 Jun 2025 14:23:26 +0000
+Message-ID: <419283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419282/commits/4af79367d775f0cf64a6c101e11b41a287a03e84
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419283
+X-GitHub-Login: bstanderline
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/punpy/default.nix          | 58 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 60 insertions(+)
- create mode 100644 pkgs/development/python-modules/punpy/default.nix
+Minor version bump
+Changelogs:
+https://www.zabbix.com/documentation/current/en/manual/introduction/whatsnew726
+https://www.zabbix.com/documentation/current/en/manual/introduction/whatsnew727
+https://www.zabbix.com/documentation/current/en/manual/introduction/whatsnew728
+Changes for 7.2.10
 
-diff --git a/pkgs/development/python-modules/punpy/default.nix b/pkgs/development/python-modules/punpy/default.nix
-new file mode 100644
-index 000000000000..c22e3b87f5a2
---- /dev/null
-+++ b/pkgs/development/python-modules/punpy/default.nix
-@@ -0,0 +1,58 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+
-+  # build-system
-+  setuptools,
-+
-+  # dependencies
-+  comet-maths,
-+  obsarray,
-+
-+  # tests
-+  pytestCheckHook,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "punpy";
-+  version = "1.1.0";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "comet-toolkit";
-+    repo = "punpy";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-696Q34hwBhOP7hHQ5bDizmLSRBTHsVdqb65K7+6Y7PE=";
-+  };
-+
-+  build-system = [
-+    setuptools
-+  ];
-+
-+  # https://github.com/comet-toolkit/obsarray/issues/37#issuecomment-6465469822
-+  preBuild = ''
-+    substituteInPlace punpy/_version.py \
-+      --replace-fail "1.0.8" "1.1.0"
-+  '';
-+
-+  dependencies = [
-+    comet-maths
-+    obsarray
-+  ];
-+
-+  pythonImportsCheck = [
-+    "punpy"
-+  ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  meta = {
-+    description = "Propagating UNcertainties in PYthon";
-+    homepage = "https://punpy.readthedocs.io/";
-+    license = lib.licenses.lgpl3Plus;
-+    maintainers = with lib.maintainers; [ doronbehar ];
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index cee725f8cf34..5b5bb9f97bff 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -14338,6 +14338,8 @@ self: super: with self; {
- 
-   pulumiverse-talos = pkgs.pulumiPackages.pulumiverse-talos.sdks.python;
- 
-+  punpy = callPackage ../development/python-modules/punpy { };
-+
-   pure-cdb = callPackage ../development/python-modules/pure-cdb { };
- 
-   pure-eval = callPackage ../development/python-modules/pure-eval { };
+Bug fixes:
+.......PS. [ZBX-26589] fixed DNS queries being performed for IP addresses when using older c-ares library (vso)
+.......PS. [ZBX-26610] fixed some tasks being stuck in preprocessing queue (wiper)
+
+--------------------------------------------------------------------------------
+Changes for 7.2.9
+
+Bug fixes:
+.......PS. [ZBX-26588] fixed finished tasks queue size tracking which caused high cpu utilization by preprocessing manager (wiper)
+
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [X] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [X] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/419283
+base-commit: c4b9e31ffae27873a18baa9a0573640af81095f9

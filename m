@@ -1,27 +1,20 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protoc-gen-go-ttrpc: init at 1.2.7
-Date: Mon, 23 Jun 2025 11:49:39 +0000
-Message-ID: <419234.rc2161428673@nixpkgs.nixlore.dev>
-In-Reply-To: <419234.patch.dbe30c8bc117@nixpkgs.nixlore.dev>
-References: <419234@nixpkgs.nixlore.dev> <419234.patch.dbe30c8bc117@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] vivaldi: 7.4.3684.50 -> 7.4.3684.55
+Date: Mon, 23 Jun 2025 11:49:40 +0000
+Message-ID: <419236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419234#discussion_r2161428673
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419236
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pr/protoc-gen-go-ttrpc/package.nix b/pkgs/by-name/pr/protoc-gen-go-ttrpc/package.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +    repo = "ttrpc";
-> +    rev = "v${version}";
-> +    hash = "sha256-oQamR59cQrcuw9tervKrf+2vYnweRRNgST8GObFNjTk=";
-> +  };
-> +
-> +  vendorHash = "sha256-9puMHoXUFq5qS9KEU+1ob9fo0wnCeFAWyS5nFVBXOF0=";
-> +
-> +  modRoot = ".";
+Bot-based backport to `release-25.05`, triggered by a label in #419192.
 
-not needed
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/419236
+base-commit: 8f400d1f9da445136b963d49880382163a870f46

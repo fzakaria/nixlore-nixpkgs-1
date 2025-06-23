@@ -1,15 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.tensorflow-datasets: adjust dependencies
-Date: Mon, 23 Jun 2025 14:43:25 +0000
-Message-ID: <419210.merged.1750689805@nixpkgs.nixlore.dev>
-In-Reply-To: <419210@nixpkgs.nixlore.dev>
-References: <419210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] renode: use buildDotnetModule
+Date: Mon, 23 Jun 2025 14:43:26 +0000
+Message-ID: <419116.rc2161806513@nixpkgs.nixlore.dev>
+In-Reply-To: <419116.rc2161479205@nixpkgs.nixlore.dev>
+References: <419116@nixpkgs.nixlore.dev> <419116.rc2161479205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419210
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419116#discussion_r2161806513
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ba4405a58dcfc6598e0cc20fb588ee882fd631d7.
+> diff --git a/pkgs/by-name/re/renode-unstable/package.nix b/pkgs/by-name/re/renode-unstable/package.nix
+> @@ -1,38 +1,136 @@
+> [...]
+> +  dotnetFlags = [ "-p:TargetFrameworks=net8.0" ];
+> +
+> +  enableParallelBuilding = false;
+> +
+> +  nativeBuildInputs = [
+> +    git
+> +    cmake
+> +    gcc
+
+Sorry, you're right

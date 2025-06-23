@@ -1,34 +1,26 @@
-From: "Jasi" <normalc@posteo.net>
+From: "JocimSus" <JocimSus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] pop-wallpapers: add normalcea as maintainer
-Date: Mon, 23 Jun 2025 01:45:50 +0000
-Message-ID: <419142.patch.74a55427badc@nixpkgs.nixlore.dev>
-In-Reply-To: <419142@nixpkgs.nixlore.dev>
-References: <419142@nixpkgs.nixlore.dev>
+Subject: Package Request: Filebrowser Quantum
+Date: Mon, 23 Jun 2025 01:49:15 +0000
+Message-ID: <419143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419142/commits/74a55427badc7e0c8162b0d5a6df5bf190fd59da
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/419143
+X-GitHub-Login: JocimSus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/po/pop-wallpapers/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+**Description**
+FileBrowser Quantum provides an easy way to access and manage your files from the web. It has has a web page interface that allows you to create secure shared links, users with their own specific permissions and settings, and offers a great viewing experience for many file types.
 
-diff --git a/pkgs/by-name/po/pop-wallpapers/package.nix b/pkgs/by-name/po/pop-wallpapers/package.nix
-index fc64a66c6ca6..350d569f99dc 100644
---- a/pkgs/by-name/po/pop-wallpapers/package.nix
-+++ b/pkgs/by-name/po/pop-wallpapers/package.nix
-@@ -84,7 +84,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-       # tony-webster-97532.jpg
-       publicDomain
-     ];
--    maintainers = with lib.maintainers; [ pandapip1 ];
-+    maintainers = with lib.maintainers; [
-+      normalcea
-+      pandapip1
-+    ];
-     platforms = lib.platforms.all;
-   };
- })
+**Source URL**
+https://github.com/gtsteffaniak/filebrowser
+
+**License**
+Apache License, Version 2.0
+
+**Platforms**
+x86_64-linux, aarch64-linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/419143

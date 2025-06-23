@@ -1,27 +1,17 @@
-From: "Corristo" <Corristo@users.noreply.github.com>
+From: "dwt" <dwt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] opentelemetry-cpp: version update and extra configurability
-Date: Mon, 23 Jun 2025 07:11:47 +0000
-Message-ID: <390485.rc2160880302@nixpkgs.nixlore.dev>
-In-Reply-To: <390485.patch.58f9fdb6925d@nixpkgs.nixlore.dev>
-References: <390485@nixpkgs.nixlore.dev> <390485.patch.58f9fdb6925d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] poco: add checkPhase
+Date: Mon, 23 Jun 2025 18:31:56 +0000
+Message-ID: <390150.c2997536856@nixpkgs.nixlore.dev>
+In-Reply-To: <390150@nixpkgs.nixlore.dev>
+References: <390150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390485#discussion_r2160880302
-X-GitHub-Login: Corristo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390150#issuecomment-2997536856
+X-GitHub-Login: dwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/opentelemetry-cpp/package.nix b/pkgs/by-name/op/opentelemetry-cpp/package.nix
-> @@ -39,12 +44,18 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
->      nlohmann_json
-> -    prometheus-cpp
-> -    protobuf
->    ];
->  
-> +  propagatedBuildInputs =
-> +    lib.optionals enableGrpc [
-> +      protobuf
+> The last commit should be squashed in the first one.
 
-protobuf is not only required by the grpc exporter, but also by the http exporter. The condition for `lib.optionals` therefore should be `(enableGrpc || enableHttp)`.
+@GaetanLepage  While I'm not against that, the two commits do not seem to be for the same topic? Adding the check-phase disjunct from fixing a warning that was already exiting? Am I missing something?

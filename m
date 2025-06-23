@@ -1,17 +1,19 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "balsoft" <balsoft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linuxKernel.packages.vmware: fix build for 6.15
-Date: Mon, 23 Jun 2025 16:56:11 +0000
-Message-ID: <411885.c2997203919@nixpkgs.nixlore.dev>
-In-Reply-To: <411885@nixpkgs.nixlore.dev>
-References: <411885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] epson_201310w: init at 1.0.1
+Date: Mon, 23 Jun 2025 19:45:21 +0000
+Message-ID: <411842.r2951346693@nixpkgs.nixlore.dev>
+In-Reply-To: <411842@nixpkgs.nixlore.dev>
+References: <411842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411885#issuecomment-2997203919
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411842#pullrequestreview-2951346693
+X-GitHub-Login: balsoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How does this differ from the new changes in https://github.com/philipl/vmware-host-modules/commits/workstation-17.6.3/?
+Approved.
 
-cc @deinferno (maintainer)
+In the future, you should use a non-master branch of your repository to make PRs into Nixpkgs. Otherwise LGTM
+
+Reviewed-by: balsoft <balsoft@users.noreply.github.com>

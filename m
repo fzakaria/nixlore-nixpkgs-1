@@ -1,20 +1,16 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] nss_latest: 3.112 -> 3.113
-Date: Mon, 23 Jun 2025 14:48:25 +0000
-Message-ID: <419288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nss_latest: 3.112 -> 3.113
+Date: Mon, 23 Jun 2025 14:48:26 +0000
+Message-ID: <419154.c2996793569@nixpkgs.nixlore.dev>
+In-Reply-To: <419154@nixpkgs.nixlore.dev>
+References: <419154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419288
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419154#issuecomment-2996793569
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #419154.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/419288
-base-commit: b1aebbf4e1d34a549e73c43e9e85c71979e69c19
+Successfully created backport PR for `release-24.11`:
+- #419288

@@ -1,68 +1,56 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.jaxlib-build: pass pkgs.snappy as snappy-cpp
-Date: Mon, 23 Jun 2025 03:21:47 +0000
-Message-ID: <419151.patch.28379deacfad@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.python-snappy: pass pkgs.snappy as snappy-cpp
+Date: Mon, 23 Jun 2025 03:21:48 +0000
+Message-ID: <419151.patch.c12384329f3c@nixpkgs.nixlore.dev>
 In-Reply-To: <419151@nixpkgs.nixlore.dev>
 References: <419151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419151/commits/28379deacfadc35b7854f821a769fb5d7f64df7b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419151/commits/c12384329f3c3e206b546d2625653da875be5b4a
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/jaxlib/default.nix | 9 ++++++---
- pkgs/top-level/python-packages.nix                 | 4 +++-
- 2 files changed, 9 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/python-snappy/default.nix | 4 ++--
+ pkgs/top-level/python-packages.nix                        | 4 +++-
+ 2 files changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/jaxlib/default.nix b/pkgs/development/python-modules/jaxlib/default.nix
-index 37030e69f531..6f869268aa52 100644
---- a/pkgs/development/python-modules/jaxlib/default.nix
-+++ b/pkgs/development/python-modules/jaxlib/default.nix
-@@ -38,7 +38,7 @@
-   giflib,
-   libjpeg_turbo,
-   python,
+diff --git a/pkgs/development/python-modules/python-snappy/default.nix b/pkgs/development/python-modules/python-snappy/default.nix
+index eb6e12df362c..3b0dadc2ac28 100644
+--- a/pkgs/development/python-modules/python-snappy/default.nix
++++ b/pkgs/development/python-modules/python-snappy/default.nix
+@@ -4,7 +4,7 @@
+   fetchPypi,
+   cramjam,
+   setuptools,
 -  snappy,
 +  snappy-cpp,
-   zlib,
+   unittestCheckHook,
+ }:
  
-   config,
-@@ -254,7 +254,7 @@ let
-       pybind11
-       scipy
-       six
--      snappy
-+      snappy-cpp
-       zlib
-     ] ++ lib.optionals (!effectiveStdenv.hostPlatform.isDarwin) [ nsync ];
- 
-@@ -470,7 +470,10 @@ buildPythonPackage {
-     numpy
-     scipy
-     six
--    snappy
-+  ];
-+
-+  buildInputs = [
-+    snappy-cpp
+@@ -24,7 +24,7 @@ buildPythonPackage rec {
+     setuptools
    ];
  
-   pythonImportsCheck = [
+-  buildInputs = [ snappy ];
++  buildInputs = [ snappy-cpp ];
+ 
+   dependencies = [ cramjam ];
+ 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 954c54da7583..cf9b1ac4dce5 100644
+index cf9b1ac4dce5..44808a834e01 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -7182,7 +7182,9 @@ self: super: with self; {
+@@ -14562,7 +14562,9 @@ self: super: with self; {
  
-   jaxlib-bin = callPackage ../development/python-modules/jaxlib/bin.nix { };
+   python-snap7 = callPackage ../development/python-modules/python-snap7 { inherit (pkgs) snap7; };
  
--  jaxlib-build = callPackage ../development/python-modules/jaxlib { };
-+  jaxlib-build = callPackage ../development/python-modules/jaxlib {
+-  python-snappy = callPackage ../development/python-modules/python-snappy { inherit (pkgs) snappy; };
++  python-snappy = callPackage ../development/python-modules/python-snappy {
 +    snappy-cpp = pkgs.snappy;
 +  };
  
-   jaxopt = callPackage ../development/python-modules/jaxopt { };
+   python-snoo = callPackage ../development/python-modules/python-snoo { };
  

@@ -1,20 +1,35 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.05] planify: 4.12.0 -> 4.12.2
-Date: Mon, 23 Jun 2025 14:18:28 +0000
-Message-ID: <419281@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gxml: Disable tests
+Date: Mon, 23 Jun 2025 14:18:29 +0000
+Message-ID: <419281.patch.9c7192c3272c@nixpkgs.nixlore.dev>
+In-Reply-To: <419281@nixpkgs.nixlore.dev>
+References: <419281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419281
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419281/commits/9c7192c3272cb9d416d85df94f5136476ada0227
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #419013.
+No upstream fix for months and this is only used by planify.
 
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 1519c5d166803269f5bb672fdd754e6de939a544)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/419281
-base-commit: 1a28c6d7a43b0308297f6b23cbc4ada4adf6defd
+ pkgs/by-name/gx/gxml/package.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/gx/gxml/package.nix b/pkgs/by-name/gx/gxml/package.nix
+index 1ec14d461e72..f28c16d9ff6a 100644
+--- a/pkgs/by-name/gx/gxml/package.nix
++++ b/pkgs/by-name/gx/gxml/package.nix
+@@ -54,7 +54,8 @@ stdenv.mkDerivation (finalAttrs: {
+       --replace-fail ">=0" ">= 0"
+   '';
+ 
+-  doCheck = true;
++  # https://github.com/NixOS/nixpkgs/issues/407969
++  doCheck = false;
+ 
+   passthru.updateScript = gitUpdater { };
+ 

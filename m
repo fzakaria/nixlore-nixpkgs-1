@@ -1,15 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sabnzbd: Process failes with INVALIDARGUMENT error
-Date: Mon, 23 Jun 2025 14:26:58 +0000
-Message-ID: <419012.c2996716369@nixpkgs.nixlore.dev>
-In-Reply-To: <419012@nixpkgs.nixlore.dev>
-References: <419012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cinnamon-session: Remove unused dbus-glib
+Date: Mon, 23 Jun 2025 14:45:41 +0000
+Message-ID: <419000.merged.1750689941@nixpkgs.nixlore.dev>
+In-Reply-To: <419000@nixpkgs.nixlore.dev>
+References: <419000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/419012#issuecomment-2996716369
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419000
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't actually use any of the options besides `enable`. Seems like we should remove `openFirewall` if we're not going to manage the config itself. It's making an assumption that the [port is 8080](https://github.com/NixOS/nixpkgs/blob/4206c4cb56751df534751b058295ea61357bbbaa/nixos/modules/services/networking/sabnzbd.nix#L85)
+Merged into master as e2d332027c60665a892c038b9a8b2947d6f56c86.

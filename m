@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snx-rs: 4.4.3 -> 4.4.4
-Date: Mon, 23 Jun 2025 10:20:22 +0000
-Message-ID: <419189.c2995837803@nixpkgs.nixlore.dev>
-In-Reply-To: <419189@nixpkgs.nixlore.dev>
-References: <419189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.tree-diff: disable flaky test / failing on edge case
+Date: Mon, 23 Jun 2025 10:21:20 +0000
+Message-ID: <419207.c2995841024@nixpkgs.nixlore.dev>
+In-Reply-To: <419207@nixpkgs.nixlore.dev>
+References: <419207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419189#issuecomment-2995837803
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419207#issuecomment-2995841024
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+It is possible that `staging-24.11` won't reach `release-24.11` anymore, though I'm not sure yet.

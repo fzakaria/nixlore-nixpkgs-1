@@ -1,41 +1,30 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] python313Packages.openstackdocstheme: drop disabled
-Date: Mon, 23 Jun 2025 13:30:24 +0000
-Message-ID: <419263.patch.2032774c5194@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] python313Packages.python-cinderclient: disable very sensitive test which failed due to a dependency update
+Date: Mon, 23 Jun 2025 13:30:25 +0000
+Message-ID: <419263.patch.d449c9cae1dd@nixpkgs.nixlore.dev>
 In-Reply-To: <419263@nixpkgs.nixlore.dev>
 References: <419263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419263/commits/2032774c51941c658f7ba13d4909a8358138dc77
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419263/commits/d449c9cae1dd42d95431dd7a204b98da831c2668
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It works just fine on 3.13 and upstream is just slow updating the
-metadata.
 ---
- pkgs/development/python-modules/openstackdocstheme/default.nix | 3 ---
- 1 file changed, 3 deletions(-)
+ pkgs/development/python-modules/python-cinderclient/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/python-modules/openstackdocstheme/default.nix b/pkgs/development/python-modules/openstackdocstheme/default.nix
-index 3674840098b6..b2bf0e31080f 100644
---- a/pkgs/development/python-modules/openstackdocstheme/default.nix
-+++ b/pkgs/development/python-modules/openstackdocstheme/default.nix
-@@ -5,7 +5,6 @@
-   dulwich,
-   pbr,
-   sphinx,
--  pythonAtLeast,
-   setuptools,
- }:
+diff --git a/pkgs/development/python-modules/python-cinderclient/default.nix b/pkgs/development/python-modules/python-cinderclient/default.nix
+index ca6110b77e87..57f7915e6316 100644
+--- a/pkgs/development/python-modules/python-cinderclient/default.nix
++++ b/pkgs/development/python-modules/python-cinderclient/default.nix
+@@ -76,6 +76,7 @@ buildPythonPackage rec {
+       cinderclient.tests.unit.test_client.ClientTest.test_sessionclient_request_method_raises_badrequest
+       cinderclient.tests.unit.test_client.ClientTest.test_sessionclient_request_method_raises_overlimit
+       cinderclient.tests.unit.test_shell.ShellTest.test_password_prompted
++      cinderclient.tests.unit.test_shell.TestLoadVersionedActions.test_load_versioned_actions_with_help
+     ")
  
-@@ -14,8 +13,6 @@ buildPythonPackage rec {
-   version = "3.5.0";
-   pyproject = true;
- 
--  disabled = pythonAtLeast "3.13";
--
-   src = fetchPypi {
-     inherit pname version;
-     hash = "sha256-3h1dXtIMk1/CgbUP30ppUo+Q8qdb7PQtGIRD9eGWwJ8=";
+     runHook postCheck

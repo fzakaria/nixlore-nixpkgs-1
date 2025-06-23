@@ -1,15 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "das-g" <das-g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sgt-puzzles: 20250523.7fa0305 -> 20250615.b589c5e
-Date: Mon, 23 Jun 2025 09:21:03 +0000
-Message-ID: <418948.merged.1750670463@nixpkgs.nixlore.dev>
-In-Reply-To: <418948@nixpkgs.nixlore.dev>
-References: <418948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mdbook-plantuml: 0.8.0 -> 0.8.0-unstable-2022-12-28; fix build
+Date: Mon, 23 Jun 2025 09:28:08 +0000
+Message-ID: <418926.c2995659737@nixpkgs.nixlore.dev>
+In-Reply-To: <418926@nixpkgs.nixlore.dev>
+References: <418926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418948
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418926#issuecomment-2995659737
+X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 692baba6101174a9903e8482ca079d4107d64aaa.
+Should we ask [upstream](https://github.com/sytsereitsma/mdbook-plantuml) to produce a new release?
+
+If so, do we know what change(s) in NixPkgs made the latest released version 0.8.0 not build anymore? (It'd be probably good to mention this in an upstream issue requesting a new release.)

@@ -1,96 +1,55 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "nikableh" <nikableh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dprint: prefer versionCheckHook
-Date: Mon, 23 Jun 2025 19:08:05 +0000
-Message-ID: <419341.c2997653514@nixpkgs.nixlore.dev>
-In-Reply-To: <419341@nixpkgs.nixlore.dev>
-References: <419341@nixpkgs.nixlore.dev>
+Subject: Build failure: perl (cross-compilation)
+Date: Mon, 23 Jun 2025 19:11:37 +0000
+Message-ID: <419345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419341#issuecomment-2997653514
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/419345
+X-GitHub-Login: nikableh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Looks like it has already been fixed by #418939, but did not yet make it into the unstable branch.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+### Nixpkgs version
 
-Command: `nixpkgs-review pr 419341`
-Commit: `bee861240dd68621cdb4b48321d45595854fd0dd`
+- Unstable (25.11)
 
----
-### `x86_64-linux`
+### Steps to reproduce
+```
+nix-build '<nixpkgs>' -I nixpkgs=channel:nixos-unstable --arg crossSystem '{ config = "aarch64-unknown-linux-gnu"; }' -A perl
+```
+### Relevant log output
+```console
+Checking type fd_set ... found
+Checking whether fd_set has fds_bits ... no
+Checking whether siginfo_t has si_fd ... yes
+Checking for dirfd ... found
+Checking for fdclose ... missing
+...
+In file included from perl.h:49,
+                 from miniperlmain.c:57:
+xconfig.h:114:3: error: invalid preprocessing directive #HAS_FDOPENDIR
+  114 | # HAS_FDOPENDIR         /**/
+      |   ^~~~~~~~~~~~~
+```
+### System metadata
 
-  :white_check_mark: 13 packages built:
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.15.1, NixOS, 25.05 (Warbler), 25.05.803579.70c74b02eac4`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.3`
+ - channels(root): `"nixos-25.05, nixos-hardware"`
+ - nixpkgs: `/nix/store/gdz4yp5sjq3b1q0g9ad9hicqsx1alvif-nixos-25.05/nixos`
 
-- dprint
-- dprint-plugins.dprint-plugin-biome
-- dprint-plugins.dprint-plugin-dockerfile
-- dprint-plugins.dprint-plugin-json
-- dprint-plugins.dprint-plugin-jupyter
-- dprint-plugins.dprint-plugin-markdown
-- dprint-plugins.dprint-plugin-ruff
-- dprint-plugins.dprint-plugin-toml
-- dprint-plugins.dprint-plugin-typescript
-- dprint-plugins.g-plane-malva
-- dprint-plugins.g-plane-markup_fmt
-- dprint-plugins.g-plane-pretty_graphql
-- dprint-plugins.g-plane-pretty_yaml
+### Is this issue important to you?
 
----
-### `aarch64-linux`
+Add a :+1: [reaction] to [issues you find important].
 
-  :white_check_mark: 13 packages built:
-
-- dprint
-- dprint-plugins.dprint-plugin-biome
-- dprint-plugins.dprint-plugin-dockerfile
-- dprint-plugins.dprint-plugin-json
-- dprint-plugins.dprint-plugin-jupyter
-- dprint-plugins.dprint-plugin-markdown
-- dprint-plugins.dprint-plugin-ruff
-- dprint-plugins.dprint-plugin-toml
-- dprint-plugins.dprint-plugin-typescript
-- dprint-plugins.g-plane-malva
-- dprint-plugins.g-plane-markup_fmt
-- dprint-plugins.g-plane-pretty_graphql
-- dprint-plugins.g-plane-pretty_yaml
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `x86_64-darwin`
-
-  :white_check_mark: 13 packages built:
-
-- dprint
-- dprint-plugins.dprint-plugin-biome
-- dprint-plugins.dprint-plugin-dockerfile
-- dprint-plugins.dprint-plugin-json
-- dprint-plugins.dprint-plugin-jupyter
-- dprint-plugins.dprint-plugin-markdown
-- dprint-plugins.dprint-plugin-ruff
-- dprint-plugins.dprint-plugin-toml
-- dprint-plugins.dprint-plugin-typescript
-- dprint-plugins.g-plane-malva
-- dprint-plugins.g-plane-markup_fmt
-- dprint-plugins.g-plane-pretty_graphql
-- dprint-plugins.g-plane-pretty_yaml
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 13 packages built:
-
-- dprint
-- dprint-plugins.dprint-plugin-biome
-- dprint-plugins.dprint-plugin-dockerfile
-- dprint-plugins.dprint-plugin-json
-- dprint-plugins.dprint-plugin-jupyter
-- dprint-plugins.dprint-plugin-markdown
-- dprint-plugins.dprint-plugin-ruff
-- dprint-plugins.dprint-plugin-toml
-- dprint-plugins.dprint-plugin-typescript
-- dprint-plugins.g-plane-malva
-- dprint-plugins.g-plane-markup_fmt
-- dprint-plugins.g-plane-pretty_graphql
-- dprint-plugins.g-plane-pretty_yaml
+GitHub: https://github.com/NixOS/nixpkgs/issues/419345

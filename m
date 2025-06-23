@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.diagrams: 0.24.2 -> 0.24.4
-Date: Wed, 18 Jun 2025 21:04:37 +0000
-Message-ID: <392370.closed.1750280677@nixpkgs.nixlore.dev>
-In-Reply-To: <392370@nixpkgs.nixlore.dev>
-References: <392370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sshd: fewer empty lines in generated config
+Date: Mon, 23 Jun 2025 15:33:49 +0000
+Message-ID: <392527.c2996950594@nixpkgs.nixlore.dev>
+In-Reply-To: <392527@nixpkgs.nixlore.dev>
+References: <392527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392370
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392527#issuecomment-2996950594
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I am reluctant to merge anything related to ssh (and it would be a shameful self-merge on top-of that). I believe it looks ok ?

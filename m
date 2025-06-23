@@ -1,15 +1,27 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/29] Proxy-ns package and services.networking.proxy-ns
-Date: Mon, 23 Jun 2025 02:59:54 +0000
-Message-ID: <416571.c2994755692@nixpkgs.nixlore.dev>
-In-Reply-To: <416571@nixpkgs.nixlore.dev>
-References: <416571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixos/postfix: modernize, cleanup
+Date: Mon, 23 Jun 2025 03:00:50 +0000
+Message-ID: <416840.rc2160633584@nixpkgs.nixlore.dev>
+In-Reply-To: <416840.patch.7f52135a59b6@nixpkgs.nixlore.dev>
+References: <416840@nixpkgs.nixlore.dev> <416840.patch.7f52135a59b6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416571#issuecomment-2994755692
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416840#discussion_r2160633584
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Honestly I'd recommend you to use https://github.com/black-desk/cgtproxy or obsolete https://github.com/springzfx/cgproxy. Don't think this approach is a clean one, given the capabilities required.
+> diff --git a/nixos/modules/services/mail/postfix.nix b/nixos/modules/services/mail/postfix.nix
+> @@ -584,6 +516,163 @@ in
+> [...]
+> +            myhostname = mkOption {
+> +              type = with types; nullOr types.str;
+> +              default = null;
+> +              example = "mail.example.com";
+> +              description = ''
+> +                The fully-qualified domain name of the system.
+> +
+> +                Leave unset for Postfix to populate this value with the local hostname.
+
+That's not quite correct.

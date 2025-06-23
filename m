@@ -1,20 +1,27 @@
-From: "turboMaCk" <turboMaCk@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] elmPackages.elm-format: 0.8.7 -> 0.8.8
-Date: Mon, 23 Jun 2025 16:04:14 +0000
-Message-ID: <419302.c2997049877@nixpkgs.nixlore.dev>
-In-Reply-To: <419302@nixpkgs.nixlore.dev>
-References: <419302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] workflows/labels: run with app token & much higher rate limit
+Date: Mon, 23 Jun 2025 16:05:45 +0000
+Message-ID: <419188.rc2161979153@nixpkgs.nixlore.dev>
+In-Reply-To: <419188.rc2161961772@nixpkgs.nixlore.dev>
+References: <419188@nixpkgs.nixlore.dev> <419188.rc2161961772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419302#issuecomment-2997049877
-X-GitHub-Login: turboMaCk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419188#discussion_r2161979153
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-damn. I see now. OK I think we have 2 options:
+> diff --git a/.github/workflows/labels.yml b/.github/workflows/labels.yml
+> @@ -74,22 +89,32 @@ jobs:
+> [...]
+>              })
+>  
+> +            async function updateReservoir() {
+> +              // Always keep 1000 spare requests for other jobs to do their regular duty.
+> +              // They normally use below 100, so 1000 is *plenty* of room to work with.
+> +              const reservoir = (await github.rest.rateLimit.get()).data.resources.core.remaining - 1000
+> +              core.info(`Updating reservoir to: ${reservoir}`)
+> +              allLimits.updateSettings({ reservoir })
 
-- we can target haskell-updates and thus be at mercy of merge of that branch
-- we can try to suggest to haskell-maintainers that we would like to merge the elm-instrument to master separately from haskell-updates to unblock ourselves.
-
-There is also a little bit of irony that I plan to remove elm-instrument anyway. Its only purpose is as a dependecy of elm-coverage which also depends on elmi-to-json. But elm-coverage is unmaitained and a bit problematic. I belive even broken in master. So actually once dust setteles I will just probably ditch it.
+Yeah, Bottleneck won't update/refresh the reservoir on its own anymore. That's all on us now.

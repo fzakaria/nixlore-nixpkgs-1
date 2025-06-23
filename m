@@ -1,15 +1,15 @@
-From: "kuflierl" <kuflierl@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quickemu: correctly handle version 10.0.0 of QEMU
-Date: Mon, 23 Jun 2025 01:35:23 +0000
-Message-ID: <419119.c2994643464@nixpkgs.nixlore.dev>
-In-Reply-To: <419119@nixpkgs.nixlore.dev>
-References: <419119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.djoser: fix attribute ordering
+Date: Mon, 23 Jun 2025 01:37:39 +0000
+Message-ID: <419087.merged.1750642659@nixpkgs.nixlore.dev>
+In-Reply-To: <419087@nixpkgs.nixlore.dev>
+References: <419087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419119#issuecomment-2994643464
-X-GitHub-Login: kuflierl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419087
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes the same issue as #419139
+Merged into master as 6cb2a96f0384b56c429be7596b556ad5586135eb.

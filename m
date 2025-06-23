@@ -1,53 +1,17 @@
-From: "cything" <cything@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pixelflasher: 8.0.1.0 -> 8.0.3.1
-Date: Mon, 23 Jun 2025 20:44:33 +0000
-Message-ID: <419089.c2997889842@nixpkgs.nixlore.dev>
-In-Reply-To: <419089@nixpkgs.nixlore.dev>
-References: <419089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spider: 2.37.104 -> 2.37.120
+Date: Mon, 23 Jun 2025 20:44:42 +0000
+Message-ID: <419208.r2951491391@nixpkgs.nixlore.dev>
+In-Reply-To: <419208@nixpkgs.nixlore.dev>
+References: <419208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419089#issuecomment-2997889842
-X-GitHub-Login: cything
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419208#pullrequestreview-2951491391
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Builds fine but crashes on launch:
-```
-Traceback (most recent call last):
-  File "PixelFlasher.py", line 36, in <module>
-  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
-  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
-  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
-  File "PyInstaller/loader/pyimod02_importers.py", line 457, in exec_module
-  File "Main.py", line 67, in <module>
-  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
-  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
-  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
-  File "PyInstaller/loader/pyimod02_importers.py", line 457, in exec_module
-  File "custom_controls.py", line 9, in <module>
-  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
-  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
-  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
-  File "PyInstaller/loader/pyimod02_importers.py", line 457, in exec_module
-  File "runtime.py", line 83, in <module>
-  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
-  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
-  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
-  File "PyInstaller/loader/pyimod02_importers.py", line 457, in exec_module
-  File "payload_dumper.py", line 17, in <module>
-  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
-  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
-  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
-  File "PyInstaller/loader/pyimod02_importers.py", line 457, in exec_module
-  File "update_metadata_pb2.py", line 33, in <module>
-  File "google/protobuf/descriptor.py", line 933, in __new__
-TypeError: Descriptors cannot be created directly.
-If this call came from a _pb2.py file, your generated code is out of date and must be regenerated with protoc >= 3.19.0.
-If you cannot immediately regenerate your protos, some other possible workarounds are:
- 1. Downgrade the protobuf package to 3.20.x or lower.
- 2. Set PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION=python (but this will use pure-Python parsing and will be much slower).
+Approved.
 
-More information: https://developers.google.com/protocol-buffers/docs/news/2022-05-06#python-updates
-[PYI-247652:ERROR] Failed to execute script 'PixelFlasher' due to unhandled exception!
-```
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

@@ -1,15 +1,27 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "Videl" <Videl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.translation-finder: 2.19 -> 2.22
-Date: Mon, 23 Jun 2025 09:11:09 +0000
-Message-ID: <419022.merged.1750669869@nixpkgs.nixlore.dev>
-In-Reply-To: <419022@nixpkgs.nixlore.dev>
-References: <419022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] oklch-color-picker: init at 2.2.1
+Date: Mon, 23 Jun 2025 09:15:47 +0000
+Message-ID: <419020.rc2161120409@nixpkgs.nixlore.dev>
+In-Reply-To: <419020.rc2161029702@nixpkgs.nixlore.dev>
+References: <419020@nixpkgs.nixlore.dev> <419020.rc2161029702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419022
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419020#discussion_r2161120409
+X-GitHub-Login: Videl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3ac98e61ea2781153a7448e2daad4fee61ec6689.
+> diff --git a/pkgs/by-name/ok/oklch-color-picker/package.nix b/pkgs/by-name/ok/oklch-color-picker/package.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +      --add-rpath ${
+> +        lib.makeLibraryPath [
+> +          pkgs.wayland
+> +          pkgs.libxkbcommon
+> +          pkgs.libGL
+> +        ]
+> +      }
+> +  '';
+
+Thanks, I changed it with your change :+1:

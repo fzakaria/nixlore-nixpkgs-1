@@ -1,129 +1,120 @@
-From: "EliteAMDGamer" <EliteAMDGamer@users.noreply.github.com>
+From: "Tarinaky" <Tarinaky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: python3.13-slack-sdk-3.35.0: Causes build failure.
-Date: Mon, 23 Jun 2025 00:42:31 +0000
-Message-ID: <419130@nixpkgs.nixlore.dev>
+Subject: vmware-modules-workstation: Doesn't build on Zen kernel
+Date: Mon, 23 Jun 2025 00:42:52 +0000
+Message-ID: <419131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/419130
-X-GitHub-Login: EliteAMDGamer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/419131
+X-GitHub-Login: Tarinaky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ### Nixpkgs version
 
-- Unstable (25.11)
+- Stable (25.05)
 
 ### Describe the bug
 
-_Edit: looks like it was ntfy causing the issue._
-I did check an there were no other completed or open requests on python3.13-slack-sdk-3.35.0. To be honest I don't have it in my config and I'm not sure what is calling for it. But is is causing `sudo nixos-rebuild switch` to fail. 
+vmware-modules-workstation does not build on zen kernels. This is due to the Zen kernel being 6.15 which has a breaking change vmware does not yet support.
 
-I think this might be the last python issue since things got changed around. 
-
-For reference here are the python pkgs I have in no order:
-
-```
-    python312Packages.python-lsp-server
-    python312Packages.opentype-feature-freezer
-    python312Packages.fonttools
-    kdePackages.kdev-python
-    python312Packages.websockets
-    python314
-    python312Packages.ws4py
-    python312Packages.wsproto
-    python313Packages.pywal
-    python313Packages.python-lsp-ruff
-    python312Packages.docopt
-    python312Packages.numpy
-    python312Packages.pyaudio
-```
-
+There is no Zen kernel for 6.14 to allow using Zen and VMware which is a problem for me as it basically blocks me from updating my flake.
 
 ### Steps to reproduce
+test.nix
+let
+    pkgs = import (fetchTarball "https://github.com/NixOS/nixpkgs/archive/nixos-25.05.tar.gz") {};
+in
+(import <nixpkgs/nixos> {
+  configuration = {
+      nixpkgs.config.allowUnfree = true;
+    system.stateVersion = "25.05";
+    virtualisation.vmware.host.enable = true;
+    boot.kernelPackages = pkgs.linuxPackages_zen;
 
-Run sudo nixos-rebuild switch
+    # Minimal boilerplate to make the config valid
+    fileSystems."/" = {
+      device = "fake";
+      fsType = "ext4";
+    };
+    boot.loader.grub.devices = [ "nodev" ];
+  };
+}).config.system.build.toplevel
+
+nix-build test.nix
 
 ### Expected behaviour
 
-Build succsessfully 
+System should build
 
 ### Screenshots
 
 _No response_
 
 ### Relevant log output
-
 ```console
-building the system configuration...
-error: builder for '/nix/store/wxlmqx982b61xypq8wq26m65id72zw3w-python3.13-slack-sdk-3.35.0.drv' failed with exitcode 1;
-last 25 log lines:
-> tests/slack_sdk_async/socket_mode/test_interactions_aiohttp.py::TestInteractionsAiohttp::test_interactions
-> tests/slack_sdk_async/socket_mode/test_interactions_aiohttp.py::TestInteractionsAiohttp::test_interactions_with_disconnection
-> tests/slack_sdk_async/socket_mode/test_interactions_aiohttp.py::TestInteractionsAiohttp::test_interactions_with_disconnection
->   /build/source/slack_sdk/socket_mode/aiohttp/__init__.py:377: DeprecationWarning: ssl=None is deprecated, please use ssl=True
->     self.current_session = await self.aiohttp_client_session.ws_connect(
->
-> tests/slack_sdk_async/web/test_web_client_coverage.py::TestWebClientCoverage::test_coverage
-> tests/slack_sdk_async/web/test_web_client_coverage.py::TestWebClientCoverage::test_legacy_coverage
->   /build/source/slack_sdk/web/internal_utils.py:293: UserWarning: The top-level `text` argument is missing in the request payload for a chat.postEphemeral call - It's a best practice to always provide a `text` argument when posting a message. The `text` argument is used in places where content cannot be rendered such as: system push notifications, assistive technology such as screen readers, etc.
->     warnings.warn(missing_text_message, UserWarning)
->
-> tests/slack_sdk_async/web/test_web_client_coverage.py::TestWebClientCoverage::test_coverage
-> tests/slack_sdk_async/web/test_web_client_coverage.py::TestWebClientCoverage::test_legacy_coverage
->   /build/source/slack_sdk/web/internal_utils.py:293: UserWarning: The top-level `text` argument is missing in the request payload for a chat.postMessage call - It's a best practice to always provide a `text` argument when posting a message. The `text` argument is used in places where content cannot be rendered such as: system push notifications, assistive technology such as screen readers, etc.
->     warnings.warn(missing_text_message, UserWarning)
->
-> tests/slack_sdk_async/web/test_web_client_coverage.py::TestWebClientCoverage::test_coverage
-> tests/slack_sdk_async/web/test_web_client_coverage.py::TestWebClientCoverage::test_legacy_coverage
->   /build/source/slack_sdk/web/internal_utils.py:293: UserWarning: The top-level `text` argument is missing in the request payload for a chat.update call - It's a best practice to always provide a `text` argument when posting a message. The `text` argument is used in places where content cannot be rendered such as: system push notifications, assistive technology such as screen readers, etc.
->     warnings.warn(missing_text_message, UserWarning)
->
-> -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-> =========================== short test summary info ============================
-> FAILED tests/slack_sdk_async/socket_mode/test_aiohttp.py::TestAiohttp::test_init_with_loop - RuntimeError: Session and connector has to use same event loop
-> = 1 failed, 849 passed, 5 skipped, 7 deselected, 307 warnings in 237.30s (0:03:57) =
-For full logs, run:
-nix log /nix/store/wxlmqx982b61xypq8wq26m65id72zw3w-python3.13-slack-sdk-3.35.0.drv
-error: 1 dependencies of derivation '/nix/store/z1r7ix4rn8h761ppdp8lyqv8pvky7vqf-ntfy-2.7.0.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/cni1pcahyq95hk46hxg473gp7q9s5xx7-man-paths.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/pq0bqfvn8hab78ahvlh3l0jfgkixjnpz-ntfy-2.7.0_fish-completions.drv'failed to build
-error: 1 dependencies of derivation '/nix/store/qmi26r427jk3wng33wjj5qajlqmrj0wl-system-path.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/xcs0mjnwag43v8c3fl51dp9z98ndicgg-nixos-system-nixos-25.11.20250621.4206c4c.drv' failed to build
-Command '['nix', '--extra-experimental-features', 'nix-command flakes', 'build', '--print-out-paths', '/etc/nixos#nixosConfigurations."nixos".config.system.build.toplevel', '--no-link']' returned non-zero exit status 1.
+error: builder for '/nix/store/hgav5kj0a8zcwv9brgh7f9xcdldzjsxz-vmware-modules-workstation-17.6.3-6.15.2.drv' failed with exit code 2;
+       last 25 log lines:
+       > make: *** [Makefile:21: vmmon-only] Error 2
+       > make: *** Waiting for unfinished jobs....
+       >   CC [M]  driver.o
+       >   CC [M]  hub.o
+       >   CC [M]  userif.o
+       >   CC [M]  netif.o
+       >   CC [M]  bridge.o
+       >   CC [M]  procfs.o
+       >   CC [M]  smac_compat.o
+       >   CC [M]  smac.o
+       >   CC [M]  vnetEvent.o
+       >   CC [M]  vnetUserListener.o
+       >   LD [M]  vmnet.o
+       > vmnet.o: warning: objtool: VNetCsumAndCopyToUser+0x4d: call to csum_partial_copy_nocheck() with UACCESS enabled
+       > vmnet.o: error: objtool: init_module(): Magic init_module() function name is deprecated, use module_init(fn) instead
+       > make[5]: *** [/nix/store/xicmayjf4b1slgl2633385s95a6x36m2-linux-zen-6.15.2-dev/lib/modules/6.15.2-zen1/source/scripts/Makefile.build:408: vmnet.o] Error 255
+       > make[5]: *** Deleting file 'vmnet.o'
+       > make[4]: *** [/nix/store/xicmayjf4b1slgl2633385s95a6x36m2-linux-zen-6.15.2-dev/lib/modules/6.15.2-zen1/source/Makefile:2001: .] Error 2
+       > make[3]: *** [/nix/store/xicmayjf4b1slgl2633385s95a6x36m2-linux-zen-6.15.2-dev/lib/modules/6.15.2-zen1/source/Makefile:248: __sub-make] Error 2
+       > make[3]: Leaving directory '/build/source/vmnet-only'
+       > make[2]: *** [/nix/store/xicmayjf4b1slgl2633385s95a6x36m2-linux-zen-6.15.2-dev/lib/modules/6.15.2-zen1/source/Makefile:248: __sub-make] Error 2
+       > make[2]: Leaving directory '/nix/store/xicmayjf4b1slgl2633385s95a6x36m2-linux-zen-6.15.2-dev/lib/modules/6.15.2-zen1/build'
+       > make[1]: *** [Makefile:117: vmnet.ko] Error 2
+       > make[1]: Leaving directory '/build/source/vmnet-only'
+       > make: *** [Makefile:21: vmnet-only] Error 2
+       For full logs, run 'nix log /nix/store/hgav5kj0a8zcwv9brgh7f9xcdldzjsxz-vmware-modules-workstation-17.6.3-6.15.2.drv'.
 ```
-
 ### Additional context
 
-As I said I checked before posing this bug report. If its being handled and I missed it I apologize.  And I'm sorry if its not much to go on.
-
-Here is the full log from `nix log /nix/store/wxlmqx982b61xypq8wq26m65id72zw3w-python3.13-slack-sdk-3.35.0.drv` It was to long to fit in the box above.
-
-https://bin.garudalinux.org/?22667bde5d813c97#HYxJGKpGyMBkexuBtk21ngK3gKp8xsG82RNS7GBTFzS4
+_No response_
 
 ### System metadata
 
-- system: `"x86_64-linux"`
-- host os: `Linux 6.16.0-rc1-cachyos, NixOS, 25.11 (Xantusia), 25.11.20250613.ee930f9`
-- multi-user?: `yes`
-- sandbox: `yes`
-- version: `nix-env (Nix) 2.28.3`
-- channels(root): `""`
-- nixpkgs: `/nix/store/xnr2xjs0clkhlhqfc3vqcmhnnwdk3c5p-source`
+fetching path input 'path:/nix/store/4526ywn6bdcp8fi4b5fzq6311sgh0y0q-source'
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.14.9-zen1, NixOS, 25.05 (Warbler), 25.05.20250613.5f4f306`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Lix, like Nix) 2.91.1
+System type: x86_64-linux
+Additional system types: i686-linux, i686-windows, x86_64-windows
+Features: gc, signed-caches
+System configuration file: /etc/nix/nix.conf
+User configuration files: /home/tarinaky/.config/nix/nix.conf:/etc/xdg/nix/nix.conf:/home/tarinaky/.local/share/flatpak/exports/etc/xdg/nix/nix.conf:/var/lib/flatpak/exports/etc/xdg/nix/nix.conf:/home/tarinaky/.nix-profile/etc/xdg/nix/nix.conf:/nix/profile/etc/xdg/nix/nix.conf:/home/tarinaky/.local/state/nix/profile/etc/xdg/nix/nix.conf:/etc/profiles/per-user/tarinaky/etc/xdg/nix/nix.conf:/nix/var/nix/profiles/default/etc/xdg/nix/nix.conf:/run/current-system/sw/etc/xdg/nix/nix.conf
+Store directory: /nix/store
+State directory: /nix/var/nix
+Data directory: /nix/store/wb91j9c6gm6fqn30jxc4jf2nfs4mb4s8-lix-2.91.1/share`
+ - channels(root): `"nixos-24.11"`
+ - nixpkgs: `/nix/store/4526ywn6bdcp8fi4b5fzq6311sgh0y0q-source`
 
 ### Notify maintainers
-
-@fabaff
 
 ---
 
 **Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-
 ### I assert that this issue is relevant for Nixpkgs
 
 - [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
 - [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
 
 ### Is this issue important to you?
@@ -134,4 +125,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/419130
+GitHub: https://github.com/NixOS/nixpkgs/issues/419131

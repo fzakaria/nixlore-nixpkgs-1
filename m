@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] atmos: 1.178.0 -> 1.180.0
-Date: Mon, 23 Jun 2025 21:04:55 +0000
-Message-ID: <419381.patch.9d7a13589ef8@nixpkgs.nixlore.dev>
-In-Reply-To: <419381@nixpkgs.nixlore.dev>
-References: <419381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.qdrant-client: 1.14.2 -> 1.14.3
+Date: Mon, 23 Jun 2025 21:04:56 +0000
+Message-ID: <419349.merged.1750712696@nixpkgs.nixlore.dev>
+In-Reply-To: <419349@nixpkgs.nixlore.dev>
+References: <419349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419381/commits/9d7a13589ef8d38e057ce72317c24d389a562f62
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419349
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/at/atmos/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/at/atmos/package.nix b/pkgs/by-name/at/atmos/package.nix
-index 6d0c4361ab78..1b029ce7ae8f 100644
---- a/pkgs/by-name/at/atmos/package.nix
-+++ b/pkgs/by-name/at/atmos/package.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "atmos";
--  version = "1.178.0";
-+  version = "1.180.0";
- 
-   src = fetchFromGitHub {
-     owner = "cloudposse";
-     repo = "atmos";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-5rChYMwRtJt6jvgzJoU7OkgheJML2vgY/NhJsSE/KCI=";
-+    hash = "sha256-/yCgC73J4PVTqmJBW0eLCMVWtsyMGLeF0Rmvx+N/oP8=";
-   };
- 
--  vendorHash = "sha256-0vHX4P33o6HMQ9k4Awd9+sDoLhbq/8YzrW7dkUeoR7Y=";
-+  vendorHash = "sha256-k1zC3tUF2uDAo86J6dZmYOGZcYFBNdSH15cyX2tiZEg=";
- 
-   ldflags = [
-     "-s"
+Merged into master as f508b77c8f493b5f231d7c3e253e8abad19642b4.

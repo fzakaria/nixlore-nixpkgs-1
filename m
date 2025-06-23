@@ -1,135 +1,28 @@
-From: "Greizgh" <greizgh@ephax.org>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] seafile: remove myself from maintainers
-Date: Mon, 23 Jun 2025 12:58:15 +0000
-Message-ID: <419249.patch.fd3d596a1c55@nixpkgs.nixlore.dev>
-In-Reply-To: <419249@nixpkgs.nixlore.dev>
-References: <419249@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] .editorconfig: two spaces for .js files
+Date: Mon, 23 Jun 2025 12:59:13 +0000
+Message-ID: <419250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419249/commits/fd3d596a1c55593529681dd3037f25c2a726c3b8
-X-GitHub-Login: greizgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419250
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I do not use seafile anymore and won't spend energy working on it.
----
- nixos/modules/services/networking/seafile.nix                 | 1 -
- pkgs/applications/networking/seafile-client/default.nix       | 1 -
- pkgs/by-name/li/libsearpc/package.nix                         | 2 +-
- pkgs/by-name/se/seafile-server/libevhtp.nix                   | 1 -
- pkgs/by-name/se/seafile-server/package.nix                    | 1 -
- pkgs/by-name/se/seafile-shared/package.nix                    | 1 -
- pkgs/by-name/se/seahub/package.nix                            | 1 -
- pkgs/development/python-modules/django-formtools/default.nix  | 1 -
- pkgs/development/python-modules/django-statici18n/default.nix | 1 -
- 9 files changed, 1 insertion(+), 9 deletions(-)
+In #418496, I introduced a `ci/.editorconfig` file temporarily with the intent to move this definition to the top-level. This causes a few rebuilds, which I deemed unnecessary to go directly to master.
 
-diff --git a/nixos/modules/services/networking/seafile.nix b/nixos/modules/services/networking/seafile.nix
-index 8ae361b4d8be..2129af18ed76 100644
---- a/nixos/modules/services/networking/seafile.nix
-+++ b/nixos/modules/services/networking/seafile.nix
-@@ -542,7 +542,6 @@ in
-   };
- 
-   meta.maintainers = with lib.maintainers; [
--    greizgh
-     schmittlauch
-   ];
- }
-diff --git a/pkgs/applications/networking/seafile-client/default.nix b/pkgs/applications/networking/seafile-client/default.nix
-index 94495361d60c..7b3ae093fcc1 100644
---- a/pkgs/applications/networking/seafile-client/default.nix
-+++ b/pkgs/applications/networking/seafile-client/default.nix
-@@ -52,7 +52,6 @@ stdenv.mkDerivation rec {
-     platforms = platforms.linux;
-     maintainers = with maintainers; [
-       schmittlauch
--      greizgh
-     ];
-     mainProgram = "seafile-applet";
-   };
-diff --git a/pkgs/by-name/li/libsearpc/package.nix b/pkgs/by-name/li/libsearpc/package.nix
-index 219c5221ca02..726aa9ac467b 100644
---- a/pkgs/by-name/li/libsearpc/package.nix
-+++ b/pkgs/by-name/li/libsearpc/package.nix
-@@ -38,6 +38,6 @@ stdenv.mkDerivation rec {
-     mainProgram = "searpc-codegen.py";
-     license = lib.licenses.lgpl3;
-     platforms = lib.platforms.linux;
--    maintainers = with lib.maintainers; [ greizgh ];
-+    maintainers = [ ];
-   };
- }
-diff --git a/pkgs/by-name/se/seafile-server/libevhtp.nix b/pkgs/by-name/se/seafile-server/libevhtp.nix
-index 9428ceac86ed..07f0df1cd8f6 100644
---- a/pkgs/by-name/se/seafile-server/libevhtp.nix
-+++ b/pkgs/by-name/se/seafile-server/libevhtp.nix
-@@ -31,7 +31,6 @@ stdenv.mkDerivation {
-     homepage = "https://github.com/criticalstack/libevhtp";
-     license = licenses.bsd3;
-     maintainers = with maintainers; [
--      greizgh
-       schmittlauch
-       melvyn2
-     ];
-diff --git a/pkgs/by-name/se/seafile-server/package.nix b/pkgs/by-name/se/seafile-server/package.nix
-index 864eedd69663..35f2ca2378d0 100644
---- a/pkgs/by-name/se/seafile-server/package.nix
-+++ b/pkgs/by-name/se/seafile-server/package.nix
-@@ -94,7 +94,6 @@ stdenv.mkDerivation {
-     license = licenses.agpl3Plus;
-     platforms = platforms.linux;
-     maintainers = with maintainers; [
--      greizgh
-       schmittlauch
-       melvyn2
-     ];
-diff --git a/pkgs/by-name/se/seafile-shared/package.nix b/pkgs/by-name/se/seafile-shared/package.nix
-index 4e9f5c40d3f3..2fb2891eecd5 100644
---- a/pkgs/by-name/se/seafile-shared/package.nix
-+++ b/pkgs/by-name/se/seafile-shared/package.nix
-@@ -62,7 +62,6 @@ stdenv.mkDerivation rec {
-     license = licenses.gpl2Plus;
-     platforms = platforms.linux;
-     maintainers = with maintainers; [
--      greizgh
-       schmittlauch
-     ];
-   };
-diff --git a/pkgs/by-name/se/seahub/package.nix b/pkgs/by-name/se/seahub/package.nix
-index b1df123cd814..7b409165da1c 100644
---- a/pkgs/by-name/se/seahub/package.nix
-+++ b/pkgs/by-name/se/seahub/package.nix
-@@ -79,7 +79,6 @@ python3.pkgs.buildPythonApplication rec {
-     homepage = "https://github.com/haiwen/seahub";
-     license = licenses.asl20;
-     maintainers = with maintainers; [
--      greizgh
-       schmittlauch
-       melvyn2
-     ];
-diff --git a/pkgs/development/python-modules/django-formtools/default.nix b/pkgs/development/python-modules/django-formtools/default.nix
-index 0bd2d30e3413..5f74ef1802cb 100644
---- a/pkgs/development/python-modules/django-formtools/default.nix
-+++ b/pkgs/development/python-modules/django-formtools/default.nix
-@@ -40,7 +40,6 @@ buildPythonPackage rec {
-     changelog = "https://github.com/jazzband/django-formtools/blob/master/docs/changelog.rst";
-     license = licenses.bsd3;
-     maintainers = with maintainers; [
--      greizgh
-       schmittlauch
-     ];
-   };
-diff --git a/pkgs/development/python-modules/django-statici18n/default.nix b/pkgs/development/python-modules/django-statici18n/default.nix
-index e48234004cc6..d7b2e85fe2a3 100644
---- a/pkgs/development/python-modules/django-statici18n/default.nix
-+++ b/pkgs/development/python-modules/django-statici18n/default.nix
-@@ -48,7 +48,6 @@ buildPythonPackage rec {
-     homepage = "https://github.com/zyegfryed/django-statici18n";
-     license = licenses.bsd3;
-     maintainers = with maintainers; [
--      greizgh
-       schmittlauch
-     ];
-   };
+## Things done
+
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/419250
+base-commit: d543504ef820868abbae6aeb284c12551441cc71

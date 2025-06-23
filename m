@@ -1,23 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "ryan4yin" <ryan4yin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ouch: disable unrar by default
-Date: Mon, 23 Jun 2025 13:57:59 +0000
-Message-ID: <415776.rc2161706648@nixpkgs.nixlore.dev>
-In-Reply-To: <415776.rc2139820499@nixpkgs.nixlore.dev>
-References: <415776@nixpkgs.nixlore.dev> <415776.rc2139820499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nushell: 104.1 -> 105.1
+Date: Mon, 23 Jun 2025 15:19:00 +0000
+Message-ID: <415706.r2950527279@nixpkgs.nixlore.dev>
+In-Reply-To: <415706@nixpkgs.nixlore.dev>
+References: <415706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415776#discussion_r2161706648
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415706#pullrequestreview-2950527279
+X-GitHub-Login: ryan4yin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ou/ouch/package.nix b/pkgs/by-name/ou/ouch/package.nix
-> @@ -57,7 +71,7 @@ rustPlatform.buildRustPackage rec {
->      description = "Command-line utility for easily compressing and decompressing files and directories";
->      homepage = "https://github.com/ouch-org/ouch";
->      changelog = "https://github.com/ouch-org/ouch/blob/${version}/CHANGELOG.md";
-> -    license = lib.licenses.mit;
-> +    license = with lib.licenses; [ mit ] ++ lib.optionals enableUnfree [ unfree ];
+Approved.
 
-https://github.com/NixOS/nixpkgs/issues/419272
+Reviewed-by: ryan4yin <ryan4yin@users.noreply.github.com>

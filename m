@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/gitea: fix using sendmail
-Date: Mon, 23 Jun 2025 15:55:11 +0000
-Message-ID: <414965.c2997022015@nixpkgs.nixlore.dev>
-In-Reply-To: <414965@nixpkgs.nixlore.dev>
-References: <414965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fosrl-pangolin: init at 1.2.0
+Date: Mon, 23 Jun 2025 18:26:09 +0000
+Message-ID: <414976.merged.1750703169@nixpkgs.nixlore.dev>
+In-Reply-To: <414976@nixpkgs.nixlore.dev>
+References: <414976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414965#issuecomment-2997022015
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414976
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-First commit message would still be better as something like "fix using sendmail".  "allow" sounds like it's new functionality, not fixing something that was supposed to work but didn't.
+Merged into master as 5f40fd426c4cfbccea9275d19e9b32822ded6433.

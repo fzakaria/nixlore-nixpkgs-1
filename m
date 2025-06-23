@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.itables: 2.4.0 -> 2.4.2
-Date: Mon, 23 Jun 2025 09:46:04 +0000
-Message-ID: <417949.merged.1750671964@nixpkgs.nixlore.dev>
-In-Reply-To: <417949@nixpkgs.nixlore.dev>
-References: <417949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] microsoft-edge: 137.0.3296.68 -> 137.0.3296.83
+Date: Mon, 23 Jun 2025 18:09:22 +0000
+Message-ID: <417925.c2997413922@nixpkgs.nixlore.dev>
+In-Reply-To: <417925@nixpkgs.nixlore.dev>
+References: <417925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417949
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417925#issuecomment-2997413922
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 340af9a17c050c0f25ed6f5c0fd2483dee0dcaaf.
+Not backported to 24.11, which still has support until the end of the month.

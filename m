@@ -1,20 +1,46 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "C4 Patino" <c4patino@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] teamviewer: 15.61.3 -> 15.66.5
-Date: Mon, 23 Jun 2025 10:06:38 +0000
-Message-ID: <419211@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] teamviewer: 15.61.3 -> 15.66.5
+Date: Mon, 23 Jun 2025 10:06:39 +0000
+Message-ID: <419211.patch.8ac0e32cee05@nixpkgs.nixlore.dev>
+In-Reply-To: <419211@nixpkgs.nixlore.dev>
+References: <419211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419211
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419211/commits/8ac0e32cee056028bb69042a77d7c54eddac9fc3
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #416153.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 456de96e37aec5d81afa60bc31cef70603f1d35c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/419211
-base-commit: 45707d8688ea7882fb91555e622471be24d78aa4
+ pkgs/applications/networking/remote/teamviewer/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/remote/teamviewer/default.nix b/pkgs/applications/networking/remote/teamviewer/default.nix
+index ede0aff09ae3..b1053541e2ba 100644
+--- a/pkgs/applications/networking/remote/teamviewer/default.nix
++++ b/pkgs/applications/networking/remote/teamviewer/default.nix
+@@ -30,7 +30,7 @@ mkDerivation rec {
+     "out"
+     "dev"
+   ];
+-  version = "15.61.3";
++  version = "15.66.5";
+ 
+   src =
+     let
+@@ -39,11 +39,11 @@ mkDerivation rec {
+     {
+       x86_64-linux = fetchurl {
+         url = "${base_url}/teamviewer_${version}_amd64.deb";
+-        hash = "sha256-o7Em+QRW4TebRTJS5xjcx1M6KPh1ziB1j0fvlO+RYa4=";
++        hash = "sha256-yQD2iFFFHlR6vX/5vEtBqmIOtGXa4eHbE7v7MdXgBds=";
+       };
+       aarch64-linux = fetchurl {
+         url = "${base_url}/teamviewer_${version}_arm64.deb";
+-        hash = "sha256-LDByF4u9xZV1MYApBrnlNrUPndbDrQt6DKX+r8Kmq6k=";
++        hash = "sha256-WqC4/5egq3pHgb4v8EPevJDDNmashuQr+VBQuFLdr7Q=";
+       };
+     }
+     .${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");

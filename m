@@ -1,27 +1,15 @@
-From: "MikeHorn-git" <MikeHorn-git@users.noreply.github.com>
+From: "chrisportela" <chrisportela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker-explorer: init at 20241004
-Date: Mon, 23 Jun 2025 08:00:09 +0000
-Message-ID: <412430.c2995360072@nixpkgs.nixlore.dev>
-In-Reply-To: <412430@nixpkgs.nixlore.dev>
-References: <412430@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: pythonPackages312.xformers
+Date: Mon, 23 Jun 2025 22:55:31 +0000
+Message-ID: <412544.c2998199812@nixpkgs.nixlore.dev>
+In-Reply-To: <412544@nixpkgs.nixlore.dev>
+References: <412544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412430#issuecomment-2995360072
-X-GitHub-Login: MikeHorn-git
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/412544#issuecomment-2998199812
+X-GitHub-Login: chrisportela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 412430`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- docker-explorer
-- docker-explorer.dist
+Ran a new build with 42697a9d0a083b4d04279012f16500eb51bae960 and it finished successfully.

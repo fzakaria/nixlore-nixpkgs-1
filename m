@@ -1,15 +1,24 @@
-From: "DoctorDalek1963" <DoctorDalek1963@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python313Packages.plyer
-Date: Mon, 23 Jun 2025 19:08:13 +0000
-Message-ID: <418869.c2997653856@nixpkgs.nixlore.dev>
-In-Reply-To: <418869@nixpkgs.nixlore.dev>
-References: <418869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] sanitiseHeaderPathsHook: init
+Date: Mon, 23 Jun 2025 19:38:03 +0000
+Message-ID: <418819.rc2162401290@nixpkgs.nixlore.dev>
+In-Reply-To: <418819.rc2162139870@nixpkgs.nixlore.dev>
+References: <418819@nixpkgs.nixlore.dev> <418819.rc2162139870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/418869#issuecomment-2997653856
-X-GitHub-Login: DoctorDalek1963
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418819#discussion_r2162401290
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm also just using it as a dependency of something else and currently just using Python 3.12 for that derivation fixes this problem. Marking this package as broken is probably the best course of action.
+> diff --git a/pkgs/by-name/sa/sanitiseHeaderPathsHook/sanitise-header-paths-hook.bash b/pkgs/by-name/sa/sanitiseHeaderPathsHook/sanitise-header-paths-hook.bash
+> @@ -0,0 +1,9 @@
+> +sanitiseHeaderPaths() {
+> +  while IFS= read -r -d '' header; do
+> +    printf 'Sanitising header path in %s\n' "$header"
+> +    sed -i "1i#line 1 \"$header\"" "$header"
+
+> use the null terminator (`$'\0'`) instead of the empty string
+
+According to bash's documentation this is what the empty string does.

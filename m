@@ -1,15 +1,20 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vopono: 0.10.12 -> 0.10.13
-Date: Mon, 23 Jun 2025 14:15:38 +0000
-Message-ID: <419061.merged.1750688138@nixpkgs.nixlore.dev>
-In-Reply-To: <419061@nixpkgs.nixlore.dev>
-References: <419061@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.05] planify: 4.12.0 -> 4.12.2
+Date: Mon, 23 Jun 2025 14:18:28 +0000
+Message-ID: <419281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419061
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419281
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d2194a745d3788b5ad90134ecd0046a8ca8de321.
+Bot-based backport to `release-25.05`, triggered by a label in #419013.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/419281
+base-commit: 1a28c6d7a43b0308297f6b23cbc4ada4adf6defd

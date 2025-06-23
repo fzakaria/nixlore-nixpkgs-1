@@ -1,24 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python313Packages.pyliblo: switch to pyliblo3 fork
-Date: Mon, 23 Jun 2025 09:06:50 +0000
-Message-ID: <418925.rc2161102295@nixpkgs.nixlore.dev>
-In-Reply-To: <418925.patch.4276e92b4f45@nixpkgs.nixlore.dev>
-References: <418925@nixpkgs.nixlore.dev> <418925.patch.4276e92b4f45@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.translation-finder: 2.19 -> 2.22
+Date: Mon, 23 Jun 2025 09:11:09 +0000
+Message-ID: <419022.merged.1750669869@nixpkgs.nixlore.dev>
+In-Reply-To: <419022@nixpkgs.nixlore.dev>
+References: <419022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418925#discussion_r2161102295
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419022
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-> @@ -558,6 +558,7 @@ mapAliases ({
->    pyhiveapi = pyhive-integration; # Added 2025-02-22
->    pyhs100 = throw "pyhs100 has been removed in favor of python-kasa."; # added 2024-01-05
->    pylibgen = throw "pylibgen is unmaintained upstreamed, and removed from nixpkgs"; # added 2020-06-20
-> +  pyliblo = throw "pyliblo is unmaintained upstreamed, and removed from nixpkgs. Please use pyliblo3 instead"; # added 2025-06-23
-
-```suggestion
-  pyliblo = throw "pyliblo is unmaintained upstreamed and was removed from nixpkgs. Please use pyliblo3 instead"; # added 2025-06-23
-```
+Merged into master as 3ac98e61ea2781153a7448e2daad4fee61ec6689.

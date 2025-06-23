@@ -1,12 +1,12 @@
 From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python313Packages.colcon-coveragepy-result: init at 0.0.8
-Date: Mon, 23 Jun 2025 07:30:28 +0000
-Message-ID: <411173.rc2160912929@nixpkgs.nixlore.dev>
-In-Reply-To: <411173.rc2159426883@nixpkgs.nixlore.dev>
-References: <411173@nixpkgs.nixlore.dev> <411173.rc2159426883@nixpkgs.nixlore.dev>
+Date: Mon, 23 Jun 2025 07:30:40 +0000
+Message-ID: <411173.rc2160913255@nixpkgs.nixlore.dev>
+In-Reply-To: <411173.rc2159426396@nixpkgs.nixlore.dev>
+References: <411173@nixpkgs.nixlore.dev> <411173.rc2159426396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411173#discussion_r2160912929
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411173#discussion_r2160913255
 X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/python-modules/colcon-coveragepy-result/default.nix b/pkgs/development/python-modules/colcon-coveragepy-result/default.nix
 > @@ -0,0 +1,54 @@
 > [...]
+> +
+> +  dependencies = [
+> +    colcon
+> +    coverage
 > +  ];
 > +
-> +  pythonImportsCheck = [
-> +    "colcon_coveragepy_result"
-> +  ];
-> +
-> +  disabledTestPaths = [
-> +    "test/test_flake8.py"
+> +  nativeCheckInputs = [
+> +    pytest-cov
 
 done

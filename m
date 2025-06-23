@@ -1,70 +1,49 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "malik-n" <malik-n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] workflows/{check,reviewers}: don't run on PRs from secondary development branches
-Date: Mon, 23 Jun 2025 10:54:43 +0000
-Message-ID: <419222.patch.e9f22139fa33@nixpkgs.nixlore.dev>
-In-Reply-To: <419222@nixpkgs.nixlore.dev>
-References: <419222@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.lizard: 1.17.30 -> 1.17.31
+Date: Mon, 23 Jun 2025 10:59:10 +0000
+Message-ID: <419223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419222/commits/e9f22139fa3329741f2b503a23af99e150dd25ab
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419223
+X-GitHub-Login: malik-n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It makes no sense to check cherry picks or request reviewers on PRs from
-staging-next to master, the same on backbranches or for haskell-updates
-into staging.
+## Things done
 
-(cherry picked from commit a3ce5970e073eba9afcdd0ff4174d383ee3fe64e)
+Increased version. Changelog: https://github.com/terryyin/lizard/compare/1.17.30...1.17.31
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+@jpetrucciani
 ---
- .github/workflows/check.yml | 5 ++++-
- .github/workflows/pr.yml    | 5 ++++-
- 2 files changed, 8 insertions(+), 2 deletions(-)
 
-diff --git a/.github/workflows/check.yml b/.github/workflows/check.yml
-index b2d304411bb5..d77bbceb07f1 100644
---- a/.github/workflows/check.yml
-+++ b/.github/workflows/check.yml
-@@ -6,6 +6,9 @@ on:
-       baseBranch:
-         required: true
-         type: string
-+      headBranch:
-+        required: true
-+        type: string
- 
- permissions: {}
- 
-@@ -31,7 +34,7 @@ jobs:
-   cherry-pick:
-     if: |
-       github.event_name == 'pull_request' ||
--      fromJSON(inputs.baseBranch).stable
-+      (fromJSON(inputs.baseBranch).stable && !contains(fromJSON(inputs.headBranch).type, 'development'))
-     permissions:
-       pull-requests: write
-     runs-on: ubuntu-24.04-arm
-diff --git a/.github/workflows/pr.yml b/.github/workflows/pr.yml
-index 45d7c1121108..4837ae5f1fc5 100644
---- a/.github/workflows/pr.yml
-+++ b/.github/workflows/pr.yml
-@@ -72,6 +72,7 @@ jobs:
-       pull-requests: write
-     with:
-       baseBranch: ${{ needs.prepare.outputs.baseBranch }}
-+      headBranch: ${{ needs.prepare.outputs.headBranch }}
- 
-   lint:
-     name: Lint
-@@ -108,7 +109,9 @@ jobs:
-   reviewers:
-     name: Reviewers
-     needs: [prepare, eval]
--    if: needs.prepare.outputs.targetSha
-+    if: |
-+      needs.prepare.outputs.targetSha &&
-+      !contains(fromJSON(needs.prepare.outputs.headBranch).type, 'development')
-     uses: ./.github/workflows/reviewers.yml
-     secrets:
-       OWNER_APP_PRIVATE_KEY: ${{ secrets.OWNER_APP_PRIVATE_KEY }}
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/419223
+base-commit: f70ee6f93361e495cedc0d4c26b447cd4cc6e399

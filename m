@@ -1,27 +1,15 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "peterwaller-arm" <peterwaller-arm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] netbox_4_3: init at 4.3.2
-Date: Mon, 23 Jun 2025 09:36:24 +0000
-Message-ID: <414367.rc2161161897@nixpkgs.nixlore.dev>
-In-Reply-To: <414367.rc2130830149@nixpkgs.nixlore.dev>
-References: <414367@nixpkgs.nixlore.dev> <414367.rc2130830149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add 25.05 release note for use of mkDefault in fileSystems
+Date: Mon, 23 Jun 2025 09:48:46 +0000
+Message-ID: <414467.c2995729416@nixpkgs.nixlore.dev>
+In-Reply-To: <414467@nixpkgs.nixlore.dev>
+References: <414467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414367#discussion_r2161161897
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414467#issuecomment-2995729416
+X-GitHub-Login: peterwaller-arm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/strawberry-django/default.nix b/pkgs/development/python-modules/strawberry-django/default.nix
-> @@ -33,14 +34,14 @@
-> [...]
->      owner = "strawberry-graphql";
->      repo = "strawberry-django";
->      tag = "v${version}";
-> -    hash = "sha256-nwqb9AVNQNIRdjYcutTaI3YfwuMDLP4mUirSXFq+WnI=";
-> +    hash = "sha256-mMI/tPdt9XK6Lz7VmI3uDxcCjIuidUeGHjG+6AQLoeQ=";
->    };
->  
->    build-system = [
-
-I'll look into it.
+Friendly ping to @Mic92 who requested this.

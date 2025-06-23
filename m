@@ -1,34 +1,15 @@
-From: "Nikita Krasnov" <nikita.nikita.krasnov@gmail.com>
+From: "mhanberg" <mhanberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pkgs/README: suggest using `git add -A`
-Date: Mon, 23 Jun 2025 11:14:59 +0000
-Message-ID: <419227.patch.b598273a4045@nixpkgs.nixlore.dev>
-In-Reply-To: <419227@nixpkgs.nixlore.dev>
-References: <419227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prowlarr: 1.36.3.5071 -> 1.37.0.5076
+Date: Mon, 23 Jun 2025 11:18:15 +0000
+Message-ID: <419134.c2996021414@nixpkgs.nixlore.dev>
+In-Reply-To: <419134@nixpkgs.nixlore.dev>
+References: <419134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419227/commits/b598273a40453dbb7933b1b353063466066f213d
-X-GitHub-Login: nikableh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419134#issuecomment-2996021414
+X-GitHub-Login: mhanberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Suggest using `git add -A` instead of `git add .` as it is a little more robust.
-
-https://stackoverflow.com/q/26042390/13749801
----
- pkgs/README.md | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/README.md b/pkgs/README.md
-index edf3d9e3a63e..92adbddd786e 100644
---- a/pkgs/README.md
-+++ b/pkgs/README.md
-@@ -576,7 +576,7 @@ If you do need to do create this sort of patch file, one way to do so is with gi
- 
-     ```ShellSession
-     $ git init
--    $ git add .
-+    $ git add -A
-     ```
- 
- 3. Edit some files to make whatever changes need to be included in the patch.
+Oh, sorry I missed those two other PRs. I'll close this one.

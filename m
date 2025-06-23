@@ -1,41 +1,50 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "nikableh" <nikableh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] perlPackages.CryptX: 0.080 -> 0.087
-Date: Mon, 23 Jun 2025 19:34:24 +0000
-Message-ID: <419354.patch.6c9ecb6b5e7e@nixpkgs.nixlore.dev>
-In-Reply-To: <419354@nixpkgs.nixlore.dev>
-References: <419354@nixpkgs.nixlore.dev>
+Subject: Build failure: libe-book (cross-compilation)
+Date: Mon, 23 Jun 2025 19:34:28 +0000
+Message-ID: <419355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419354/commits/6c9ecb6b5e7e22f55c841ba0ca381f7278b11805
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/419355
+X-GitHub-Login: nikableh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2025-40914.
+https://github.com/NixOS/nixpkgs/blob/nixpkgs-unstable/pkgs/by-name/li/libe-book/package.nix
 
-Changes:
-https://metacpan.org/release/MIK/CryptX-0.087/source/Changes
-(cherry picked from commit 48f276fab4e3bf3e8ea100cc0ed143cf4a99283b)
+### Nixpkgs version
+
+- Unstable (25.11)
+
+### Steps to reproduce
+```
+nix-build '<nixpkgs>' -I nixpkgs=channel:nixos-unstable --arg crossSystem '{ config = "aarch64-unknown-linux-gnu"; }' -A libe-book
+```
+### Relevant log output
+```console
+checking for gperf... no
+configure: error: gperf not found
+```
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.15.1, NixOS, 25.05 (Warbler), 25.05.803579.70c74b02eac4`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.3`
+ - channels(root): `"nixos-25.05, nixos-hardware"`
+ - nixpkgs: `/nix/store/gdz4yp5sjq3b1q0g9ad9hicqsx1alvif-nixos-25.05/nixos`
+
+### Notify maintainers
+
+@7c6f434c
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
 ---
- pkgs/top-level/perl-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 36da89ac0647..b71162fc3337 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -7904,10 +7904,10 @@ with self;
- 
-   CryptX = buildPerlPackage {
-     pname = "CryptX";
--    version = "0.080";
-+    version = "0.087";
-     src = fetchurl {
--      url = "mirror://cpan/authors/id/M/MI/MIK/CryptX-0.080.tar.gz";
--      hash = "sha256-tFe3khlKbJwT8G/goLXqFYllwygvOFypPh8AorM+fok=";
-+      url = "mirror://cpan/authors/id/M/MI/MIK/CryptX-0.087.tar.gz";
-+      hash = "sha256-gHDsKVFg1I83bY/xssvwvxUtqfIDOTk4LwDxP3SM030=";
-     };
-     meta = {
-       description = "Cryptographic toolkit";
+GitHub: https://github.com/NixOS/nixpkgs/issues/419355

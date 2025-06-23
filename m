@@ -1,15 +1,15 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.fedora-messaging: 3.7.1 -> 3.8.0
-Date: Mon, 23 Jun 2025 17:17:34 +0000
-Message-ID: <419303.merged.1750699054@nixpkgs.nixlore.dev>
-In-Reply-To: <419303@nixpkgs.nixlore.dev>
-References: <419303@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_pop-wallpapers:_1.0.5_=E2=86=92_1.0.5-unstable-?= =?utf-8?q?2025-06-24?=
+Date: Mon, 23 Jun 2025 17:20:46 +0000
+Message-ID: <419142.c2997266915@nixpkgs.nixlore.dev>
+In-Reply-To: <419142@nixpkgs.nixlore.dev>
+References: <419142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419303
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419142#issuecomment-2997266915
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3d23a55dbc341d0a324eb4003b6d6805b78b09cd.
+Recommendations applied.

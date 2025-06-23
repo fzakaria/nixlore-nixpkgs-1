@@ -1,42 +1,34 @@
-From: "Marcus Ramberg" <marcus@means.no>
+From: "different-name" <different-name@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vivaldi: 7.4.3684.50 -> 7.4.3684.55
-Date: Mon, 23 Jun 2025 08:16:27 +0000
-Message-ID: <419192.patch.c90ef3b582a8@nixpkgs.nixlore.dev>
-In-Reply-To: <419192@nixpkgs.nixlore.dev>
-References: <419192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.useful-types: init at 0.2.1
+Date: Mon, 23 Jun 2025 08:19:14 +0000
+Message-ID: <419086.rc2161004249@nixpkgs.nixlore.dev>
+In-Reply-To: <419086.rc2160981926@nixpkgs.nixlore.dev>
+References: <419086@nixpkgs.nixlore.dev> <419086.rc2160981926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419192/commits/c90ef3b582a8d98f553b51fa0ab1dcb0ab66b3d6
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419086#discussion_r2161004249
+X-GitHub-Login: different-name
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vi/vivaldi/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/python-modules/useful-types/default.nix b/pkgs/development/python-modules/useful-types/default.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +  pname = "useful-types";
+> +  version = "0.2.1";
+> +  format = "pyproject";
+> +
+> +  src = fetchPypi {
+> +    inherit version;
+> +    pname = "useful_types";
+> +    sha256 = "870a0bcc8fcb7d0b2f14055438c1cab7e248fded942b0943a4d7019e7fbbdacd";
 
-diff --git a/pkgs/by-name/vi/vivaldi/package.nix b/pkgs/by-name/vi/vivaldi/package.nix
-index 0b897add5442..f94d6b5e68ee 100644
---- a/pkgs/by-name/vi/vivaldi/package.nix
-+++ b/pkgs/by-name/vi/vivaldi/package.nix
-@@ -66,7 +66,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "vivaldi";
--  version = "7.4.3684.50";
-+  version = "7.4.3684.55";
- 
-   suffix =
-     {
-@@ -79,8 +79,8 @@ stdenv.mkDerivation rec {
-     url = "https://downloads.vivaldi.com/stable/vivaldi-stable_${version}-1_${suffix}.deb";
-     hash =
-       {
--        aarch64-linux = "sha256-we9+rJ8hOiMboNmcLlu6V/2Q/1lAwpQ+hu9s+JVXJcI=";
--        x86_64-linux = "sha256-JC/vKl2BU+P6qyU8WhiLoVd4nEG2EYYvwOVPqdVa2Eo=";
-+        aarch64-linux = "sha256-nZGVmAtEBFm3+ELvR8/7TQl/WhnfPLDSKqrhSbwdsSA=";
-+        x86_64-linux = "sha256-cXEpFa42Lq7BhZM2H7CwfJKJTzkhQfCQ0i4dbPRfdg8=";
-       }
-       .${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
-   };
+Thank you for the review!
+I used `sha256` because that is the type of hash provided by pypi on the downloads page
+
+I can use `hash` if that would be preferred, however it would be in the format `sha256-hwoLzI/LfQsvFAVUOMHKt+JI/e2UKwlDpNcBnn+72s0=` instead of using the hash provided by pypi directly
+
+I assumed it would be better to use the hash on the website
+
+Would you be able to clarify please?

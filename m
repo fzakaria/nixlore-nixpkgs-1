@@ -1,13 +1,13 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] nixos/postfix: modernize, cleanup
-Date: Mon, 23 Jun 2025 03:58:37 +0000
-Message-ID: <416840.rc2160671486@nixpkgs.nixlore.dev>
-In-Reply-To: <416840.patch.7f52135a59b6@nixpkgs.nixlore.dev>
-References: <416840@nixpkgs.nixlore.dev> <416840.patch.7f52135a59b6@nixpkgs.nixlore.dev>
+Date: Mon, 23 Jun 2025 04:13:52 +0000
+Message-ID: <416840.rc2160681885@nixpkgs.nixlore.dev>
+In-Reply-To: <416840.rc2160671486@nixpkgs.nixlore.dev>
+References: <416840@nixpkgs.nixlore.dev> <416840.rc2160671486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416840#discussion_r2160671486
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416840#discussion_r2160681885
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,10 +24,11 @@ Content-Transfer-Encoding: 8bit
 > +                  str
 > +                  (listOf str)
 
-```suggestion
-                oneOf [
-                  null
-                  str
-                  (listOf str)
+If it were a thing we could convert option types.
+
+```patch
+- type = with types; nullOr str;
++ type = with types; oneOf [ null str ];
 ```
-would work if `types.null` were a thing. Should it?
+
+and I'm not sure if that is a meaningful improvement.

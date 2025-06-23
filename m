@@ -1,32 +1,34 @@
-From: "Terje Larsen" <terlar@gmail.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libirecovery: fix udevrule
-Date: Mon, 23 Jun 2025 15:00:32 +0000
-Message-ID: <419291.patch.c07877286bbd@nixpkgs.nixlore.dev>
-In-Reply-To: <419291@nixpkgs.nixlore.dev>
-References: <419291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] msolve: 0.8.0 -> 0.9.0
+Date: Mon, 23 Jun 2025 15:01:38 +0000
+Message-ID: <419264.c2996841160@nixpkgs.nixlore.dev>
+In-Reply-To: <419264@nixpkgs.nixlore.dev>
+References: <419264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419291/commits/c07877286bbd80d7b3eb9d82e31cfd4780d814f4
-X-GitHub-Login: terlar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419264#issuecomment-2996841160
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The many layers of escaping causes this udevrule to not be created properly.
----
- pkgs/by-name/li/libirecovery/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/li/libirecovery/package.nix b/pkgs/by-name/li/libirecovery/package.nix
-index dadfb5496ead..72bb2d167b7b 100644
---- a/pkgs/by-name/li/libirecovery/package.nix
-+++ b/pkgs/by-name/li/libirecovery/package.nix
-@@ -47,7 +47,7 @@ stdenv.mkDerivation rec {
-   # without further configuration).
-   configureFlags = [
-     "--with-udevrulesdir=${placeholder "out"}/lib/udev/rules.d"
--    ''--with-udevrule="OWNER=\"root\", GROUP=\"myusergroup\", MODE=\"0660\""''
-+    ''--with-udevrule=OWNER="root",GROUP="myusergroup",MODE="0660"''
-   ];
- 
-   meta = with lib; {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 419264`
+Commit: `e09e9cec67b3f05e34dad75a0dab68c876c61796`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- msolve
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- msolve

@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] nss_latest: 3.112 -> 3.113
-Date: Mon, 23 Jun 2025 14:49:45 +0000
-Message-ID: <419288.r2950428660@nixpkgs.nixlore.dev>
-In-Reply-To: <419288@nixpkgs.nixlore.dev>
-References: <419288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] nss_latest: 3.112 -> 3.113
+Date: Mon, 23 Jun 2025 14:50:14 +0000
+Message-ID: <419289.r2950430230@nixpkgs.nixlore.dev>
+In-Reply-To: <419289@nixpkgs.nixlore.dev>
+References: <419289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419288#pullrequestreview-2950428660
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419289#pullrequestreview-2950430230
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,6 +23,6 @@ Please make sure to follow the [backporting guidelines](https://github.com/NixOS
 Occasionally, it is not possible to cherry-pick exactly the same patch. This most frequently happens when resolving merge conflicts while cherry-picking or when updating minor versions of packages which have already advanced to the next major on unstable. If you need to merge this PR despite the warnings, please [dismiss](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/dismissing-a-pull-request-review) this review.
 
 > [!CAUTION]
-> 988f6d69563acccfa49a75a5e3440eaa8c4b8e5e given in 2e60511778b711c20107f4532a21bb4348fb8a29 not found in any pickable branch.
+> 988f6d69563acccfa49a75a5e3440eaa8c4b8e5e given in 8d9dfa062fb53cc54456dcd6cf0f00e8f5b6a194 not found in any pickable branch.
 
-_Hint: The full diffs are also available in the [runner logs](https://github.com/NixOS/nixpkgs/actions/runs/15827529051/job/44611511588?pr=419288) with slightly better highlighting._
+_Hint: The full diffs are also available in the [runner logs](https://github.com/NixOS/nixpkgs/actions/runs/15827537245/job/44611539525?pr=419289) with slightly better highlighting._

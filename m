@@ -1,47 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/11] python3Packages.deebot-client: 13.3.0 -> 13.4.0
-Date: Mon, 23 Jun 2025 21:15:55 +0000
-Message-ID: <419384.patch.b3ea12521f36@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/11] python3Packages.homematicip: 2.0.5 -> 2.0.6
+Date: Mon, 23 Jun 2025 21:15:56 +0000
+Message-ID: <419384.patch.8798c7d006ff@nixpkgs.nixlore.dev>
 In-Reply-To: <419384@nixpkgs.nixlore.dev>
 References: <419384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419384/commits/b3ea12521f362a9201da2c4b506225ed743ad593
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419384/commits/8798c7d006ff932da93782f8dfd2dd1572f7e9d4
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/DeebotUniverse/client.py/releases/tag/13.4.0
+https://github.com/hahn-th/homematicip-rest-api/releases/tag/2.0.6
 ---
- pkgs/development/python-modules/deebot-client/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/homematicip/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/deebot-client/default.nix b/pkgs/development/python-modules/deebot-client/default.nix
-index 4b7d0bc16279..18ae5e569c1f 100644
---- a/pkgs/development/python-modules/deebot-client/default.nix
-+++ b/pkgs/development/python-modules/deebot-client/default.nix
-@@ -20,7 +20,7 @@
+diff --git a/pkgs/development/python-modules/homematicip/default.nix b/pkgs/development/python-modules/homematicip/default.nix
+index fb1feb4dc972..86f9eadefbe9 100644
+--- a/pkgs/development/python-modules/homematicip/default.nix
++++ b/pkgs/development/python-modules/homematicip/default.nix
+@@ -16,7 +16,7 @@
  
  buildPythonPackage rec {
-   pname = "deebot-client";
--  version = "13.3.0";
-+  version = "13.4.0";
+   pname = "homematicip";
+-  version = "2.0.5";
++  version = "2.0.6";
    pyproject = true;
  
-   disabled = pythonOlder "3.13";
-@@ -29,12 +29,12 @@ buildPythonPackage rec {
-     owner = "DeebotUniverse";
-     repo = "client.py";
+   disabled = pythonOlder "3.12";
+@@ -25,7 +25,7 @@ buildPythonPackage rec {
+     owner = "hahn-th";
+     repo = "homematicip-rest-api";
      tag = version;
--    hash = "sha256-dnh+3/viaaxlx3H0ceDH1N72kC1HBC7Szz+Gb6ryUJM=";
-+    hash = "sha256-CEE6RDcYQLJ9a8QFYpCURYV8hvs0mLK8R+p68OfHKWQ=";
+-    hash = "sha256-WvE5JTpAjRGLP7haIwD5hKOvz3hM7paV2jyds/yCxg8=";
++    hash = "sha256-HV+4ZmYr6LsSBbQnr4PUD2u0y6uWxuCMUgNh7gG9IH8=";
    };
  
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit pname version src;
--    hash = "sha256-v8FtW1gPoPfOpcxUrM7g0LKR8k0VPR13hsHCPT8uLzs=";
-+    hash = "sha256-0WdRkF5UAaPQS3A9DiAe9BuqF0aAaU0c2C0BU3Ue4n0=";
-   };
- 
-   pythonRelaxDeps = [
+   build-system = [

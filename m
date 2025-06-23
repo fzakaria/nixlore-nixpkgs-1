@@ -1,12 +1,12 @@
 From: "Marcin Serwin" <marcin@serwin.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/15] gn: 0-unstable-2025-04-28 -> 0-unstable-2025-06-19
-Date: Mon, 23 Jun 2025 18:19:14 +0000
-Message-ID: <419337.patch.b59bfde89d11@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/15] gn: remove outdated comment
+Date: Mon, 23 Jun 2025 18:19:15 +0000
+Message-ID: <419337.patch.4e3a8af46e44@nixpkgs.nixlore.dev>
 In-Reply-To: <419337@nixpkgs.nixlore.dev>
 References: <419337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419337/commits/b59bfde89d116c180cc20962fdecbf40d92f8ce7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419337/commits/4e3a8af46e4445e67ae14b13ac6905c3c41bca6e
 X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,25 +14,18 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Marcin Serwin <marcin@serwin.dev>
 ---
- pkgs/by-name/gn/gn/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/gn/gn/package.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
 diff --git a/pkgs/by-name/gn/gn/package.nix b/pkgs/by-name/gn/gn/package.nix
-index 752ada43ae1b..4c244f53e1b3 100644
+index 4c244f53e1b3..c989ff6a1417 100644
 --- a/pkgs/by-name/gn/gn/package.nix
 +++ b/pkgs/by-name/gn/gn/package.nix
-@@ -11,11 +11,11 @@
-   version ?
-     # This is a workaround for update-source-version to be able to update this
-     let
--      _version = "0-unstable-2025-04-28";
-+      _version = "0-unstable-2025-06-19";
-     in
-     _version,
--  rev ? "85cc21e94af590a267c1c7a47020d9b420f8a033",
--  hash ? "sha256-SYpWYvGGNLMZPR1LdKKgubbv+4QcxRw8EYp7cNI5wQQ=",
-+  rev ? "97b68a0bb62b7528bc3491c7949d6804223c2b82",
-+  hash ? "sha256-gwptzuirIdPAV9XCaAT09aM/fY7d6xgBU7oSu9C4tmE=",
- }:
+@@ -23,7 +23,6 @@ stdenv.mkDerivation {
+   inherit version;
  
- stdenv.mkDerivation {
+   src = fetchgit {
+-    # Note: The TAR-Archives (+archive/${rev}.tar.gz) are not deterministic!
+     url = "https://gn.googlesource.com/gn";
+     inherit rev hash;
+     leaveDotGit = true;

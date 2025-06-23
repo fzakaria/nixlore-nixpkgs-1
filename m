@@ -1,27 +1,18 @@
 From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] postgresqlPackages.vectorchord: init at 0.4.2
-Date: Mon, 23 Jun 2025 11:53:24 +0000
-Message-ID: <392710.rc2161435680@nixpkgs.nixlore.dev>
-In-Reply-To: <392710.rc2157506244@nixpkgs.nixlore.dev>
-References: <392710@nixpkgs.nixlore.dev> <392710.rc2157506244@nixpkgs.nixlore.dev>
+Date: Mon, 23 Jun 2025 11:56:47 +0000
+Message-ID: <392710.c2996193456@nixpkgs.nixlore.dev>
+In-Reply-To: <392710@nixpkgs.nixlore.dev>
+References: <392710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392710#discussion_r2161435680
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392710#issuecomment-2996193456
 X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/postgresql/ext/vectorchord/package.nix b/pkgs/servers/sql/postgresql/ext/vectorchord/package.nix
-> @@ -0,0 +1,144 @@
-> [...]
-> +let
-> +  buildPgrxExtension' = buildPgrxExtension.override {
-> +    # Upstream only works with a fixed version of cargo-pgrx for each release,
-> +    # so we're pinning it here to avoid future incompatibility.
-> +    cargo-pgrx = cargo-pgrx_0_14_1;
-> +  };
-> +
-> +  # Follow upstream and use rust-jemalloc-sys on linux aarch64 and x86_64
+I'm not planning on updating this PR to support vectorchord 0.4.3 since that would again require some patching to work with rustc 1.87 (they updated their rust unstable version). Most of the changes are rust toolchain upgrades anyway.
+Also seems like upstream is planning to move to rust stable when 1.89 comes out (7th Aug): https://github.com/tensorchord/VectorChord/commit/e068d51fd6f178a627db5ed951c844521555884f
 
-vectorchord 0.4.3 changes this again, using mimalloc on linux-aarch64. Would that fix the issue?
+Regarding the allocator changes, I've continued that conversion here: https://github.com/NixOS/nixpkgs/pull/392710#discussion_r2161435680

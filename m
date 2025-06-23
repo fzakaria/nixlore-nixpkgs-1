@@ -1,23 +1,29 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] workflows: log rate limits consistently
-Date: Mon, 23 Jun 2025 08:05:18 +0000
-Message-ID: <419080.c2995376296@nixpkgs.nixlore.dev>
-In-Reply-To: <419080@nixpkgs.nixlore.dev>
-References: <419080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.useful-types: init at 0.2.1
+Date: Mon, 23 Jun 2025 08:07:16 +0000
+Message-ID: <419086.rc2160981926@nixpkgs.nixlore.dev>
+In-Reply-To: <419086.patch.9895036cfc18@nixpkgs.nixlore.dev>
+References: <419086@nixpkgs.nixlore.dev> <419086.patch.9895036cfc18@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419080#issuecomment-2995376296
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419086#discussion_r2160981926
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Interesting! I wasn't expecting apps to have that much higher of a limit.
+> diff --git a/pkgs/development/python-modules/useful-types/default.nix b/pkgs/development/python-modules/useful-types/default.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +  pname = "useful-types";
+> +  version = "0.2.1";
+> +  format = "pyproject";
+> +
+> +  src = fetchPypi {
+> +    inherit version;
+> +    pname = "useful_types";
+> +    sha256 = "870a0bcc8fcb7d0b2f14055438c1cab7e248fded942b0943a4d7019e7fbbdacd";
 
-I guess it makes sense, if that limit is shared across all instances of the app... at least those using an app token instead of an oath token.
-
-Funny how `core` is much higher, but others such as `search` are the same limit as an installation's (30/min).
-
-But good to know a non-oauth app token has its own separate rate limit. 
-
-Thanks for investigating!
+```suggestion
+    hash = "870a0bcc8fcb7d0b2f14055438c1cab7e248fded942b0943a4d7019e7fbbdacd";
+```

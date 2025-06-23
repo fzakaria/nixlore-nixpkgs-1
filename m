@@ -1,50 +1,78 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] garage: remove 0.8, mark 0.9 eol, rename 1.0
-Date: Mon, 23 Jun 2025 21:50:19 +0000
-Message-ID: <419392@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] garage_0_8: remove
+Date: Mon, 23 Jun 2025 21:50:20 +0000
+Message-ID: <419392.patch.8a77cc3db438@nixpkgs.nixlore.dev>
+In-Reply-To: <419392@nixpkgs.nixlore.dev>
+References: <419392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419392
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419392/commits/8a77cc3db4381c675864b02c181467679e1f9cae
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [x] Should we remove 0.9 now instead of marking EOL? - No, leaving 0.9 to see if anybody shows up with issues.
-- [x] What is the backport? Mark both as EOL? Do not backport? - No backport.
-- [x] Do we want to keep a top-level `garage` or remove this as well, forcing everyone to specify a version? - No, leave as-is.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/tools/filesystems/garage/default.nix | 15 ---------------
+ pkgs/top-level/aliases.nix                |  2 ++
+ pkgs/top-level/all-packages.nix           |  1 -
+ 3 files changed, 2 insertions(+), 16 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/419392
-base-commit: 6e2869a30dfcd96434f5a85fd730dd65cbcc431b
+diff --git a/pkgs/tools/filesystems/garage/default.nix b/pkgs/tools/filesystems/garage/default.nix
+index 177862b18d26..730c0616f07c 100644
+--- a/pkgs/tools/filesystems/garage/default.nix
++++ b/pkgs/tools/filesystems/garage/default.nix
+@@ -111,19 +111,6 @@ let
+     };
+ in
+ rec {
+-  # Until Garage hits 1.0, 0.7.3 is equivalent to 7.3.0 for now, therefore
+-  # we have to keep all the numbers in the version to handle major/minor/patch level.
+-  # for <1.0.
+-  # Please add new versions to nixos/tests/garage/default.nix as well.
+-
+-  garage_0_8_7 = generic {
+-    version = "0.8.7";
+-    hash = "sha256-2QGbR6YvMQeMxN3n1MMJ5qfBcEJ5hjXARUOfEn+m4Jc=";
+-    cargoHash = "sha256-NmeAkm35Su4o5JEn75pZmxhVHh+VMwKwULKY0eCVlYo=";
+-    cargoPatches = [ ./update-time-0.8.patch ];
+-    broken = stdenv.hostPlatform.isDarwin;
+-  };
+-
+   garage_0_9_4 = generic {
+     version = "0.9.4";
+     hash = "sha256-2ZaxenwaVGYYUjUJaGgnGpZNQprQV9+Jns2sXM6cowk=";
+@@ -143,8 +130,6 @@ rec {
+     cargoHash = "sha256-6VM/EesrUIaQOeDGqzb0kOqMz4hW7zBJUnaRQ9C3cqc=";
+   };
+ 
+-  garage_0_8 = garage_0_8_7;
+-
+   garage_0_9 = garage_0_9_4;
+ 
+   garage_1_x = garage_1_2_0;
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index fda28c60bc70..952ff0a9f558 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -729,6 +729,8 @@ mapAliases {
+   g4music = gapless; # Added 2024-07-26
+   g4py = throw "'g4py' has been renamed to/replaced by 'python3Packages.geant4'"; # Converted to throw 2024-10-17
+   gamin = throw "'gamin' has been removed as it is unmaintained upstream"; # Added 2024-04-19
++  garage_0_8 = throw "'garage_0_8' has been removed as it is unmaintained upstream"; # Added 2025-06-23
++  garage_0_8_7 = throw "'garage_0_8_7' has been removed as it is unmaintained upstream"; # Added 2025-06-23
+   gbl = throw "'gbl' has been removed because the upstream repository no longer exists"; # Added 2025-01-26
+   gcc48 = throw "gcc48 has been removed from Nixpkgs, as it is unmaintained and obsolete"; # Added 2024-09-10
+   gcc49 = throw "gcc49 has been removed from Nixpkgs, as it is unmaintained and obsolete"; # Added 2024-09-11
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e9917b580922..12bac42ec4a4 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3025,7 +3025,6 @@ with pkgs;
+ 
+   inherit (callPackages ../tools/filesystems/garage { })
+     garage
+-    garage_0_8
+     garage_0_9
+     garage_0_8_7
+     garage_0_9_4

@@ -1,20 +1,27 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kanata-with-cmd: 1.8.1 -> 1.9.0
-Date: Mon, 23 Jun 2025 19:27:42 +0000
-Message-ID: <419275.r2951307322@nixpkgs.nixlore.dev>
-In-Reply-To: <419275@nixpkgs.nixlore.dev>
-References: <419275@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-24.11]_mozillavpn:_2.27.0_?= =?utf-8?q?=E2=86=92_2.29.0?=
+Date: Mon, 23 Jun 2025 19:28:04 +0000
+Message-ID: <419113.c2997704159@nixpkgs.nixlore.dev>
+In-Reply-To: <419113@nixpkgs.nixlore.dev>
+References: <419113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419275#pullrequestreview-2951307322
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419113#issuecomment-2997704159
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-- upstream diff LGTM
-- tested the new version in a NixOS test
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: jian-lin <jian-lin@users.noreply.github.com>
+Command: `nixpkgs-review pr 419113`
+Commit: `ba4efea1c51341744ee1be561a5343f72ae2a5db`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mozillavpn

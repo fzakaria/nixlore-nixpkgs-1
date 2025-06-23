@@ -1,13 +1,13 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "ninelore" <ninelore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnat-bootstrap: remove ld binaries
-Date: Mon, 23 Jun 2025 14:05:18 +0000
-Message-ID: <419162.c2996638027@nixpkgs.nixlore.dev>
-In-Reply-To: <419162@nixpkgs.nixlore.dev>
-References: <419162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.jwt: 1.3.1 -> 1.4.0; refactor; fix build
+Date: Mon, 23 Jun 2025 14:05:21 +0000
+Message-ID: <419270.c2996638156@nixpkgs.nixlore.dev>
+In-Reply-To: <419270@nixpkgs.nixlore.dev>
+References: <419270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419162#issuecomment-2996638027
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419270#issuecomment-2996638156
+X-GitHub-Login: ninelore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,141 +16,20 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 419162`
+Command: `nixpkgs-review pr 419270`
+Commit: `aa4026ae93eaaa0212316afdbf7a2a0e7a2d5629`
 
 ---
 ### `x86_64-linux`
 
-  :fast_forward: 2 packages marked as broken and skipped:
+  :white_check_mark: 9 packages built:
 
-- gnat12Packages.gpr2
-- gnat13Packages.gpr2
-
-  :x: 4 packages failed to build:
-
-- ghdl-gcc
-- gnat11
-- gnat11.info
-- gnat11.man
-
-  :white_check_mark: 119 packages built:
-
-- alire
-- coreboot-toolchain.aarch64
-- coreboot-toolchain.arm
-- coreboot-toolchain.i386
-- coreboot-toolchain.ppc64
-- coreboot-toolchain.riscv
-- coreboot-toolchain.x64
-- eepers
-- florist
-- ghdl (ghdl-mcode)
-- ghdl-llvm
-- gnat
-- gnat-bootstrap
-- gnat-bootstrap11
-- gnat-bootstrap13
-- gnat-bootstrap14
-- gnat.info
-- gnat.man
-- gnat12
-- gnat12.info
-- gnat12.man
-- gnat12Packages.gnatcoll-core
-- gnat12Packages.gnatcoll-cpp
-- gnat12Packages.gnatcoll-db2ada
-- gnat12Packages.gnatcoll-gmp
-- gnat12Packages.gnatcoll-iconv
-- gnat12Packages.gnatcoll-lzma
-- gnat12Packages.gnatcoll-omp
-- gnat12Packages.gnatcoll-postgres
-- gnat12Packages.gnatcoll-python3
-- gnat12Packages.gnatcoll-readline
-- gnat12Packages.gnatcoll-sql
-- gnat12Packages.gnatcoll-sqlite
-- gnat12Packages.gnatcoll-syslog
-- gnat12Packages.gnatcoll-xref
-- gnat12Packages.gnatcoll-zlib
-- gnat12Packages.gnatinspect
-- gnat12Packages.gnatprove
-- gnat12Packages.gprbuild
-- gnat12Packages.gprbuild-boot
-- gnat12Packages.xmlada
-- gnat13Packages.gnatcoll-core
-- gnat13Packages.gnatcoll-cpp
-- gnat13Packages.gnatcoll-db2ada
-- gnat13Packages.gnatcoll-gmp
-- gnat13Packages.gnatcoll-iconv
-- gnat13Packages.gnatcoll-lzma
-- gnat13Packages.gnatcoll-omp
-- gnat13Packages.gnatcoll-postgres
-- gnat13Packages.gnatcoll-python3
-- gnat13Packages.gnatcoll-readline
-- gnat13Packages.gnatcoll-sql
-- gnat13Packages.gnatcoll-sqlite
-- gnat13Packages.gnatcoll-syslog
-- gnat13Packages.gnatcoll-xref
-- gnat13Packages.gnatcoll-zlib
-- gnat13Packages.gnatinspect
-- gnat13Packages.gnatprove
-- gnat13Packages.gprbuild
-- gnat13Packages.gprbuild-boot
-- gnat13Packages.xmlada
-- gnat14
-- gnat14.info
-- gnat14.man
-- gnat14Packages.gnatcoll-core
-- gnat14Packages.gnatcoll-cpp
-- gnat14Packages.gnatcoll-db2ada
-- gnat14Packages.gnatcoll-gmp
-- gnat14Packages.gnatcoll-iconv
-- gnat14Packages.gnatcoll-lzma
-- gnat14Packages.gnatcoll-omp
-- gnat14Packages.gnatcoll-postgres
-- gnat14Packages.gnatcoll-python3
-- gnat14Packages.gnatcoll-readline
-- gnat14Packages.gnatcoll-sql
-- gnat14Packages.gnatcoll-sqlite
-- gnat14Packages.gnatcoll-syslog
-- gnat14Packages.gnatcoll-xref
-- gnat14Packages.gnatcoll-zlib
-- gnat14Packages.gnatinspect
-- gnat14Packages.gnatprove
-- gnat14Packages.gpr2
-- gnat14Packages.gprbuild
-- gnat14Packages.gprbuild-boot
-- gnat14Packages.xmlada
-- gnat15
-- gnat15.info
-- gnat15.man
-- gnat15Packages.gnatcoll-core
-- gnat15Packages.gnatcoll-cpp
-- gnat15Packages.gnatcoll-db2ada
-- gnat15Packages.gnatcoll-gmp
-- gnat15Packages.gnatcoll-iconv
-- gnat15Packages.gnatcoll-lzma
-- gnat15Packages.gnatcoll-omp
-- gnat15Packages.gnatcoll-postgres
-- gnat15Packages.gnatcoll-python3
-- gnat15Packages.gnatcoll-readline
-- gnat15Packages.gnatcoll-sql
-- gnat15Packages.gnatcoll-sqlite
-- gnat15Packages.gnatcoll-syslog
-- gnat15Packages.gnatcoll-xref
-- gnat15Packages.gnatcoll-zlib
-- gnat15Packages.gnatinspect
-- gnat15Packages.gpr2
-- gnat15Packages.gprbuild
-- gnat15Packages.gprbuild-boot
-- gnat15Packages.xmlada
-- nixpkgs-manual
-- powerjoular
-- python312Packages.cocotb
-- python312Packages.cocotb.dist
-- python312Packages.myhdl
-- python312Packages.myhdl.dist
-- python313Packages.cocotb
-- python313Packages.cocotb.dist
-- python313Packages.myhdl
-- python313Packages.myhdl.dist
-- yosys-ghdl
+- devtoolbox
+- python312Packages.django-rest-registration
+- python312Packages.django-rest-registration.dist
+- python312Packages.jwt
+- python312Packages.jwt.dist
+- python313Packages.django-rest-registration
+- python313Packages.django-rest-registration.dist
+- python313Packages.jwt
+- python313Packages.jwt.dist

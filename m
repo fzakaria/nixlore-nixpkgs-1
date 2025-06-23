@@ -1,15 +1,17 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] seppo: init at 0-unstable-2025-06-03
-Date: Mon, 23 Jun 2025 18:48:34 +0000
-Message-ID: <414848.merged.1750704514@nixpkgs.nixlore.dev>
-In-Reply-To: <414848@nixpkgs.nixlore.dev>
-References: <414848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/gitea: fix using sendmail
+Date: Mon, 23 Jun 2025 20:24:15 +0000
+Message-ID: <414965.c2997841055@nixpkgs.nixlore.dev>
+In-Reply-To: <414965@nixpkgs.nixlore.dev>
+References: <414965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414848
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414965#issuecomment-2997841055
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5140786aa0f86a93092c144a24fc6fbf93ab40c7.
+> First commit message would still be better as something like "fix using sendmail". "allow" sounds like it's new functionality, not fixing something that was supposed to work but didn't.
+
+Ok, renamed.

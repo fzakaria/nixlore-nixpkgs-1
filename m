@@ -1,40 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] snapcraft: 8.9.4 -> 8.9.5
-Date: Mon, 23 Jun 2025 03:49:54 +0000
-Message-ID: <419153.patch.4cffd1256d95@nixpkgs.nixlore.dev>
-In-Reply-To: <419153@nixpkgs.nixlore.dev>
-References: <419153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: refactor meta section part 2
+Date: Mon, 23 Jun 2025 03:50:41 +0000
+Message-ID: <419146.rc2160666033@nixpkgs.nixlore.dev>
+In-Reply-To: <419146.patch.33c8949e5f04@nixpkgs.nixlore.dev>
+References: <419146@nixpkgs.nixlore.dev> <419146.patch.33c8949e5f04@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419153/commits/4cffd1256d95d708e2f2d7c982f815d5da4ec5fc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419146#discussion_r2160666033
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sn/snapcraft/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ad/adapta-gtk-theme/package.nix b/pkgs/by-name/ad/adapta-gtk-theme/package.nix
+> @@ -54,14 +54,14 @@ stdenv.mkDerivation rec {
+> [...]
+> +    license = with lib.licenses; [
+>        gpl2
+>        cc-by-sa-30
+>      ];
+> -    platforms = platforms.linux;
+> -    maintainers = [ maintainers.romildo ];
+> +    platforms = lib.platforms.linux;
+> +    maintainers = with lib.maintainers; [ maintainers.romildo ];
 
-diff --git a/pkgs/by-name/sn/snapcraft/package.nix b/pkgs/by-name/sn/snapcraft/package.nix
-index d8378dc610bd..08a24df7ce85 100644
---- a/pkgs/by-name/sn/snapcraft/package.nix
-+++ b/pkgs/by-name/sn/snapcraft/package.nix
-@@ -14,7 +14,7 @@
- 
- python312Packages.buildPythonApplication rec {
-   pname = "snapcraft";
--  version = "8.9.4";
-+  version = "8.9.5";
- 
-   pyproject = true;
- 
-@@ -22,7 +22,7 @@ python312Packages.buildPythonApplication rec {
-     owner = "canonical";
-     repo = "snapcraft";
-     tag = version;
--    hash = "sha256-iiz+sVncztaCNndU+4YMhxECw7R6ks+25apRnd0WgyM=";
-+    hash = "sha256-bwk9wK8fIXhhmj4XdtpTzZfzZkAtETpfMleTrbYt6Ww=";
-   };
- 
-   patches = [
+```suggestion
+    maintainers = with lib.maintainers; [ romildo ];
+```

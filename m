@@ -1,15 +1,27 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "znaniye" <znaniye@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vscode-extensions.miguelsolorio.min-theme: init at 1.5.0
-Date: Mon, 23 Jun 2025 14:02:53 +0000
-Message-ID: <419254.merged.1750687373@nixpkgs.nixlore.dev>
-In-Reply-To: <419254@nixpkgs.nixlore.dev>
-References: <419254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] renode: use buildDotnetModule
+Date: Mon, 23 Jun 2025 14:03:34 +0000
+Message-ID: <419116.rc2161719025@nixpkgs.nixlore.dev>
+In-Reply-To: <419116.rc2161473942@nixpkgs.nixlore.dev>
+References: <419116@nixpkgs.nixlore.dev> <419116.rc2161473942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419254
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419116#discussion_r2161719025
+X-GitHub-Login: znaniye
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 786d64fb575db1309a99d5c4bf320e3ecb2864a4.
+> diff --git a/pkgs/by-name/re/renode/package.nix b/pkgs/by-name/re/renode/package.nix
+> @@ -1,99 +1,106 @@
+> [...]
+> +  '';
+> 
+> -    substituteInPlace "$out/libexec/renode/renode-test" \
+> -      --replace '$PYTHON_RUNNER' '${python3Packages.python}/bin/python3'
+> +  executables = [ "Renode" ];
+> 
+> -    runHook postInstall
+> +  postFixup = ''
+
+Indeed, done.

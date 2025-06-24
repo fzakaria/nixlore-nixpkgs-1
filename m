@@ -1,15 +1,17 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "bdd" <bdd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.05] qrencode: adopt, cleanup
-Date: Tue, 24 Jun 2025 03:11:24 +0000
-Message-ID: <419438.c2998645423@nixpkgs.nixlore.dev>
-In-Reply-To: <419438@nixpkgs.nixlore.dev>
-References: <419438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] runitor: 1.4.0 -> 1.4.1
+Date: Tue, 24 Jun 2025 03:13:48 +0000
+Message-ID: <419429.r2952047046@nixpkgs.nixlore.dev>
+In-Reply-To: <419429@nixpkgs.nixlore.dev>
+References: <419429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419438#issuecomment-2998645423
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419429#pullrequestreview-2952047046
+X-GitHub-Login: bdd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll need to rebase this once <s>#419440 is merged</s> and the staging-25.05 cycle finishes. (That will also remove the first two commits.)
+Approved.
+
+Reviewed-by: bdd <bdd@users.noreply.github.com>

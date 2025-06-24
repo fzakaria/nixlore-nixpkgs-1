@@ -1,15 +1,56 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elmPackages.elm: Unpin TLS library, apply patch
-Date: Tue, 24 Jun 2025 21:59:11 +0000
-Message-ID: <417682.c3002004863@nixpkgs.nixlore.dev>
-In-Reply-To: <417682@nixpkgs.nixlore.dev>
-References: <417682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] vectorcode.chromadb: enable check phase
+Date: Tue, 24 Jun 2025 22:00:13 +0000
+Message-ID: <417811.c3002007334@nixpkgs.nixlore.dev>
+In-Reply-To: <417811@nixpkgs.nixlore.dev>
+References: <417811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417682#issuecomment-3002004863
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417811#issuecomment-3002007334
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Did anyone actually verify that the attacks which EMS is meant to address are not applicable? That was only a hunch by me and @emilazy.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 417811`
+Commit: `3cf4c4b9dd483dfbc72360bd69281dcd4e5a3dfb`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- vectorcode
+- vectorcode.dist
+- vimPlugins.vectorcode-nvim
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- vectorcode
+- vectorcode.dist
+- vimPlugins.vectorcode-nvim
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 3 packages built:
+
+- vectorcode
+- vectorcode.dist
+- vimPlugins.vectorcode-nvim
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 3 packages built:
+
+- vectorcode
+- vectorcode.dist
+- vimPlugins.vectorcode-nvim

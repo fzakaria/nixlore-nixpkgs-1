@@ -1,17 +1,15 @@
-From: "soyouzpanda" <soyouzpanda@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/lasuite-meet: init
-Date: Mon, 23 Jun 2025 18:16:24 +0000
-Message-ID: <407742.c2997446439@nixpkgs.nixlore.dev>
-In-Reply-To: <407742@nixpkgs.nixlore.dev>
-References: <407742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.linode-api: 5.29.1 -> 5.32.0
+Date: Tue, 24 Jun 2025 03:06:10 +0000
+Message-ID: <407816.merged.1750734370@nixpkgs.nixlore.dev>
+In-Reply-To: <407816@nixpkgs.nixlore.dev>
+References: <407816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407742#issuecomment-2997446439
-X-GitHub-Login: soyouzpanda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407816
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> [suitenumerique/meet#586](https://github.com/suitenumerique/meet/pull/586)
-
-Didn't know that they made this PR ahah
+Merged into master as 34b843fafeb10a652c49f9326a7df99b2c765214.

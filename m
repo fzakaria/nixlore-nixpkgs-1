@@ -1,22 +1,23 @@
-From: "thefossguy" <thefossguy@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cosmic-session: properly update all environment variables for session
-Date: Tue, 24 Jun 2025 12:28:04 +0000
-Message-ID: <419493.c3000195415@nixpkgs.nixlore.dev>
-In-Reply-To: <419493@nixpkgs.nixlore.dev>
-References: <419493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] workflows/labels: manage stale & merge conflict labels
+Date: Tue, 24 Jun 2025 12:29:04 +0000
+Message-ID: <419481.rc2163859678@nixpkgs.nixlore.dev>
+In-Reply-To: <419481.rc2163710084@nixpkgs.nixlore.dev>
+References: <419481@nixpkgs.nixlore.dev> <419481.rc2163710084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419493#issuecomment-3000195415
-X-GitHub-Login: thefossguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419481#discussion_r2163859678
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > > Or is that only an issue with systems that don't use systemd, even with dbus-update-activation-environment?
-> > 
-> > 
-> > I don't follow. Do you mind expanding on that?
-> 
-> Can the issue where dbus-update-activation-environment fails because D-Bus hasn't started yet, that caused your upstream change to be reverted, happen on systems that use systemd, or just ones that don't?
+> diff --git a/.github/workflows/labels.yml b/.github/workflows/labels.yml
+> @@ -101,6 +93,8 @@ jobs:
+>              github.hook.wrap('request', async (request, options) => {
+>                // Requests to the /rate_limit endpoint do not count against the rate limit.
+>                if (options.url == '/rate_limit') return request(options)
+> +              // Search requests are in a different resource group. We only do 3 search requests each run.
+> +              if (options.url.startsWith('/search/')) return request(options)
 
-I'm not 100% sure about that one. And diffing the output of `systemctl --user show-environment` when using the dbus command vs systemctl has showed that the result is the same. So maybe its best to use systemctl here because there's already a check for if systemd is present or not 2 lines above that.
+Good catch. I moved it to the right commit and mentioned the 30 req/min, too. Didn't add the link.

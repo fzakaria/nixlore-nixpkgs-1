@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] talosctl: 1.10.3 -> 1.10.4
-Date: Tue, 24 Jun 2025 21:44:13 +0000
-Message-ID: <419197.merged.1750801453@nixpkgs.nixlore.dev>
-In-Reply-To: <419197@nixpkgs.nixlore.dev>
-References: <419197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] guix: 1.4.0 -> 1.4.0-unstable-2025-06.24
+Date: Tue, 24 Jun 2025 21:50:47 +0000
+Message-ID: <419555.c3001988714@nixpkgs.nixlore.dev>
+In-Reply-To: <419555@nixpkgs.nixlore.dev>
+References: <419555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419197
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419555#issuecomment-3001988714
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e20f551e1c48d9e54fb30e599a2248be691d58b0.
+Yes but it looks like some imports are also missing.

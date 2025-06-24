@@ -1,12 +1,12 @@
 From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nixos/amdgpu: rename initrd option
-Date: Tue, 24 Jun 2025 16:54:43 +0000
-Message-ID: <419624.patch.3e6c845df024@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/amdgpu: add kernelModule.patches option
+Date: Tue, 24 Jun 2025 16:54:44 +0000
+Message-ID: <419624.patch.1b9592a7404a@nixpkgs.nixlore.dev>
 In-Reply-To: <419624@nixpkgs.nixlore.dev>
 References: <419624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419624/commits/3e6c845df02456ebdd6edc9097f32a8ebd0329f0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419624/commits/1b9592a7404ad070167bc2391bb4619f78fc354d
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,88 +14,111 @@ Content-Transfer-Encoding: 8bit
 
 Co-authored-by: Atemu <git@atemu.net>
 ---
- .../manual/release-notes/rl-2411.section.md   |  2 +-
- nixos/modules/services/hardware/amdgpu.nix    | 25 ++++++++++++++-----
- nixos/modules/system/boot/unl0kr.nix          |  2 +-
- 3 files changed, 21 insertions(+), 8 deletions(-)
+ .../hardware/amdgpu-kernel-module.nix         | 42 +++++++++++++++++++
+ nixos/modules/services/hardware/amdgpu.nix    | 37 ++++++++++++++++
+ 2 files changed, 79 insertions(+)
+ create mode 100644 nixos/modules/services/hardware/amdgpu-kernel-module.nix
 
-diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
-index fc335a19f4ef..af3885d5d2f7 100644
---- a/nixos/doc/manual/release-notes/rl-2411.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2411.section.md
-@@ -27,7 +27,7 @@
-   These versions only work with old compiler versions that will be unsupported by the time of the Nixpkgs 25.05 release.
-   In the future, users should expect CUDA versions to be dropped as the compiler versions they require leave upstream support windows.
- 
--- Convenience options for `amdgpu`, the open source driver for Radeon cards, are now available under [`hardware.amdgpu`](#opt-hardware.amdgpu.initrd.enable).
-+- Convenience options for `amdgpu`, the open source driver for Radeon cards, are now available under [`hardware.amdgpu`](#opt-hardware.amdgpu.kernelModule.inInitrd).
- 
- - [AMDVLK](https://github.com/GPUOpen-Drivers/AMDVLK), AMD's open source Vulkan driver, is now available to be configured under the [`hardware.amdgpu.amdvlk`](#opt-hardware.amdgpu.amdvlk.enable) option.
-   This also allows configuring runtime settings for AMDVLK, including enabling experimental features.
+diff --git a/nixos/modules/services/hardware/amdgpu-kernel-module.nix b/nixos/modules/services/hardware/amdgpu-kernel-module.nix
+new file mode 100644
+index 000000000000..5f165d5e66d8
+--- /dev/null
++++ b/nixos/modules/services/hardware/amdgpu-kernel-module.nix
+@@ -0,0 +1,42 @@
++# TODO there should probably be a generic mechanism to patch any in-kernel module like this
++{
++  stdenv,
++  kernel, # The kernel to patch
++  patches ? [ ],
++}:
++
++stdenv.mkDerivation {
++  pname = "amdgpu-kernel-module-customised";
++  inherit (kernel)
++    src
++    version
++    postPatch
++    nativeBuildInputs
++    modDirVersion
++    ;
++  patches = kernel.patches or [ ] ++ patches;
++
++  modulePath = "drivers/gpu/drm/amd/amdgpu";
++
++  buildPhase = ''
++    BUILT_KERNEL=${kernel.dev}/lib/modules/$modDirVersion/build
++
++    cp $BUILT_KERNEL/Module.symvers $BUILT_KERNEL/.config ${kernel.dev}/vmlinux ./
++
++    make "-j$NIX_BUILD_CORES" modules_prepare
++    make "-j$NIX_BUILD_CORES" M=$modulePath modules
++  '';
++
++  installPhase = ''
++    make \
++      INSTALL_MOD_PATH="$out" \
++      XZ="xz -T$NIX_BUILD_CORES" \
++      M="$modulePath" \
++      modules_install
++  '';
++
++  meta = {
++    description = "AMDGPU kernel module";
++    inherit (kernel.meta) license;
++  };
++}
 diff --git a/nixos/modules/services/hardware/amdgpu.nix b/nixos/modules/services/hardware/amdgpu.nix
-index 4aff9cdd077d..1da97d3b7754 100644
+index 1da97d3b7754..5daea18787e1 100644
 --- a/nixos/modules/services/hardware/amdgpu.nix
 +++ b/nixos/modules/services/hardware/amdgpu.nix
-@@ -17,11 +17,6 @@ in
-       which is only available in the `radeon` driver
-     '';
- 
--    initrd.enable = lib.mkEnableOption ''
--      loading `amdgpu` kernelModule in stage 1.
--      Can fix lower resolution in boot screen during initramfs phase
--    '';
--
-     overdrive = {
-       enable = lib.mkEnableOption ''`amdgpu` overdrive mode for overclocking'';
- 
-@@ -39,10 +34,28 @@ in
-       };
+@@ -42,6 +42,36 @@ in
+         This allows for an earlier modeset to apply the preferred resolution in
+         the beginning of the initramfs phase rather than after it.
+       '';
++
++      patches = lib.mkOption {
++        type = with lib.types; listOf path;
++        default = [ ];
++        description = ''
++          Patches to apply to the kernel for the `amdgpu` kernel module build.
++
++          This is intended for applying small patches concerning only the
++          `amdgpu` module's internals without needing to rebuild the entire
++          kernel.
++
++          The patches are applied to the entire kernel tree but only the
++          `amdgpu` module will actually be built and used. You should therefore
++          not touch anything outside of `drivers/gpu/drm/amd/amdgpu` using the
++          patches as those modifications will not be present in the actual
++          kernel you will be running which might cause undefined and likely
++          erroneous behaviour.
++          Use {option}`boot.kernelPatches` instead for such cases.
++
++          A reboot is required for the patched module to be loaded.
++        '';
++        example = lib.literalExpression ''
++          [
++            (pkgs.fetchpatch2 {
++              url = "https://lore.kernel.org/lkml/20240610-amdgpu-min-backlight-quirk-v1-1-8459895a5b2a@weissschuh.net/raw";
++              hash = "";
++            })
++          ]
++        '';
++      };
      };
  
-+    kernelModule = {
-+      inInitrd = lib.mkEnableOption ''
-+        installing the `amdgpu` kernelModule into the initrd; making it
-+        available in stage 1 of the boot process.
-+
-+        This allows for an earlier modeset to apply the preferred resolution in
-+        the beginning of the initramfs phase rather than after it.
-+      '';
-+    };
-+
      opencl.enable = lib.mkEnableOption ''OpenCL support using ROCM runtime library'';
-     # cfg.amdvlk option is defined in ./amdvlk.nix module
-   };
+@@ -70,6 +100,13 @@ in
  
-+  imports = [
-+    # This can be removed post 24.11; it was only ever in unstable
-+    (lib.mkRenamedOptionModule
-+      [ "hardware" "amdgpu" "initrd" "enable" ]
-+      [ "hardware" "amdgpu" "kernelModule" "inInitrd" ]
-+    )
-+  ];
+     boot.initrd.kernelModules = lib.optionals cfg.kernelModule.inInitrd [ "amdgpu" ];
+ 
++    boot.extraModulePackages = lib.mkIf (cfg.kernelModule.patches != [ ]) [
++      (pkgs.callPackage ./amdgpu-kernel-module.nix {
++        inherit (config.boot.kernelPackages) kernel;
++        inherit (cfg.kernelModule) patches;
++      })
++    ];
 +
-   config = {
-     boot.kernelParams =
-       lib.optionals cfg.legacySupport.enable [
-@@ -55,7 +68,7 @@ in
-         "amdgpu.ppfeaturemask=${cfg.overdrive.ppfeaturemask}"
-       ];
- 
--    boot.initrd.kernelModules = lib.optionals cfg.initrd.enable [ "amdgpu" ];
-+    boot.initrd.kernelModules = lib.optionals cfg.kernelModule.inInitrd [ "amdgpu" ];
- 
      hardware.graphics = lib.mkIf cfg.opencl.enable {
        enable = lib.mkDefault true;
-diff --git a/nixos/modules/system/boot/unl0kr.nix b/nixos/modules/system/boot/unl0kr.nix
-index 7b7197cb0c10..89a34215061b 100644
---- a/nixos/modules/system/boot/unl0kr.nix
-+++ b/nixos/modules/system/boot/unl0kr.nix
-@@ -55,7 +55,7 @@ in
-     ];
- 
-     warnings = lib.mkMerge [
--      (lib.mkIf (config.hardware.amdgpu.initrd.enable) [
-+      (lib.mkIf (config.hardware.amdgpu.kernelModule.inInitrd) [
-         ''Use early video loading at your risk. It's not guaranteed to work with unl0kr.''
-       ])
-       (lib.mkIf (config.boot.plymouth.enable) [
+       extraPackages = [

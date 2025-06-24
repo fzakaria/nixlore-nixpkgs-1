@@ -1,32 +1,15 @@
-From: "Connor Baker" <ConnorBaker01@gmail.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] obs-studio-plugins.obs-backgroundremoval: use OpenCV's cxxdev output
-Date: Tue, 24 Jun 2025 23:34:30 +0000
-Message-ID: <419716.patch.30dc713a3149@nixpkgs.nixlore.dev>
-In-Reply-To: <419716@nixpkgs.nixlore.dev>
-References: <419716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant: 2025.6.2 -> 2026.6.3
+Date: Tue, 24 Jun 2025 23:34:45 +0000
+Message-ID: <419712.merged.1750808085@nixpkgs.nixlore.dev>
+In-Reply-To: <419712@nixpkgs.nixlore.dev>
+References: <419712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419716/commits/30dc713a31492c0435e855845cda294db5669ae9
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419712
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Connor Baker <ConnorBaker01@gmail.com>
----
- .../video/obs-studio/plugins/obs-backgroundremoval/default.nix  | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/video/obs-studio/plugins/obs-backgroundremoval/default.nix b/pkgs/applications/video/obs-studio/plugins/obs-backgroundremoval/default.nix
-index 408e2bb709cc..08526e81b8ee 100644
---- a/pkgs/applications/video/obs-studio/plugins/obs-backgroundremoval/default.nix
-+++ b/pkgs/applications/video/obs-studio/plugins/obs-backgroundremoval/default.nix
-@@ -29,7 +29,7 @@ stdenv.mkDerivation rec {
-   buildInputs = [
-     obs-studio
-     onnxruntime
--    opencv
-+    opencv.cxxdev
-     qt6.qtbase
-     curl
-   ];
+Merged into master as 5d0aa4675f7a35ec9661325d1dc22dfcbba5d040.

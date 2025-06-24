@@ -1,15 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "felschr" <felschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pytensor: 2.31.3 -> 2.31.4
-Date: Tue, 24 Jun 2025 21:35:24 +0000
-Message-ID: <419586.merged.1750800924@nixpkgs.nixlore.dev>
-In-Reply-To: <419586@nixpkgs.nixlore.dev>
-References: <419586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.11] {tor,mullvad}-browser: 14.5.3 -> 14.5.4
+Date: Tue, 24 Jun 2025 21:36:11 +0000
+Message-ID: <419694.c3001961016@nixpkgs.nixlore.dev>
+In-Reply-To: <419694@nixpkgs.nixlore.dev>
+References: <419694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419586
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419694#issuecomment-3001961016
+X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 49cd45adad89b1468d85c55ce3c825bc3b0e02dd.
+Still getting segfaults when running this on NixOS 25.05, just like before:
+https://github.com/NixOS/nixpkgs/pull/409497#issuecomment-2898857943
+https://github.com/NixOS/nixpkgs/pull/412454#pullrequestreview-2882521832
+
+Should work fine on an actual NixOS 24.11 system, but I can't test it right now.

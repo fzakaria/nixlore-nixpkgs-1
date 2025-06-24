@@ -1,35 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] halo: 2.21.0 -> 2.21.1
-Date: Tue, 24 Jun 2025 06:14:44 +0000
-Message-ID: <419461.patch.9034c1e40a24@nixpkgs.nixlore.dev>
-In-Reply-To: <419461@nixpkgs.nixlore.dev>
-References: <419461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quickemu: correctly handle version 10.0.0 of QEMU
+Date: Tue, 24 Jun 2025 06:19:15 +0000
+Message-ID: <419119.c2998967461@nixpkgs.nixlore.dev>
+In-Reply-To: <419119@nixpkgs.nixlore.dev>
+References: <419119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419461/commits/9034c1e40a24876a5c0aa8a64a0ba3af65995b2c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419119#issuecomment-2998967461
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ha/halo/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ha/halo/package.nix b/pkgs/by-name/ha/halo/package.nix
-index e6250f0011e3..7057e304e91b 100644
---- a/pkgs/by-name/ha/halo/package.nix
-+++ b/pkgs/by-name/ha/halo/package.nix
-@@ -8,10 +8,10 @@
- }:
- stdenv.mkDerivation rec {
-   pname = "halo";
--  version = "2.21.0";
-+  version = "2.21.1";
-   src = fetchurl {
-     url = "https://github.com/halo-dev/halo/releases/download/v${version}/halo-${version}.jar";
--    hash = "sha256-taEaHhPy/jR2ThY9Qk+cded3+LyZSNnrytWh8G5zqVE=";
-+    hash = "sha256-1R4xeXANk2LUbIcHEEwNOnBhKsIBkf+naB9b9VSOg9w=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 419119`
+Commit: `3dd6e7500a1127f0e09e05d39124a443d1db1993`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- quickemu
+- quickgui
+- quickgui.debug
+- quickgui.pubcache
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- quickemu
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- quickemu

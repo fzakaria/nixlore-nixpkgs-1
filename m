@@ -1,51 +1,291 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] workflows/labels: manage stale & merge conflict labels
-Date: Tue, 24 Jun 2025 07:48:07 +0000
-Message-ID: <419481@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] workflows/labels: refactor into handle() function
+Date: Tue, 24 Jun 2025 07:48:08 +0000
+Message-ID: <419481.patch.042a2fd6d683@nixpkgs.nixlore.dev>
+In-Reply-To: <419481@nixpkgs.nixlore.dev>
+References: <419481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419481
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419481/commits/042a2fd6d6834366b142c74e518fd2674de69725
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To manage `2.status: stale` and `2.status: merge conflict` labels, we need to restructure the code a bit: The "list all PRs and stop iterating after updated_at cutoff" approach won't work anymore, because we also need to look at much older PRs.
-
-I thought about being smart and trying to filter out pull requests which certainly won't change, for example when they already have a merge conflict label or when they are already stale. But this quickly becomes quite complicated, considering all edge-cases. Thus, I opted for a simpler approach: We now scan *all* PRs twice a day. We still operate on the last updated PRs every 10 minutes, that doesn't change. But we additionally operate on a batch of 100 "other" PRs. This batch is rotated through across the 144 workflow runs each day. 7k PRs / 100 per page = 70 pages ~ 2x / day.
-
-To label a merge conflict, the PR needs to be touched twice: The first time around the API GET request will trigger the creation of a new test merge commit. The second time around, this will have completed, the `merge_commit_sha` state be updated and the label applied. This means that stale labels are updated within 12 hours and merge conflict labels within 24 hours. Which is more than OK.
-
-Of course, this will use a lot more API requests. My estimation is in the range of 3-4k / hour now. But this is not a problem at all, because with #419188 we have about 11k requests / hour to spare without any impact on other jobs. In fact, the "scan all PRs" approach has one more benefit: We don't need to manually backfill anything, the labeling will just fix those labels within 24 hours. Thus, I removed the "update within" input from `workflow_dispatch` - this trigger is now only useful from forks for testing.
-
-With #419188 and this, the labeler should become much more hands-off and just do its thing. (Not that it was much hands-on so far anyway...).
-
-To make those changes, I had to make a few refactors, which caused huge indentation changes. I tried to split them into separate commits, so that reviewing the PR with "hide whitespace" should work reasonably well. Don't even try to look at this PR with whitespace changes visible and/or at the full diff of all commits...
-
-Refactors:
-- Using the `/search/issues` endpoint doesn't allow to find "a single PR", so the "pull request event" case is now handled differently.
-- Older PRs might not have the right workflow runs or artifacts, but still need to label. Handling this case gracefully now, which also works a bit towards #416719.
-
-Open items:
-- [x] Some PRs might be hit twice in the same run, when they are both on the current page and recently updated.
-- [ ] Potentially for later: Issues should also be labeled as stale, so extend the logic to handle issues, too?
-
-Note: The settings for stale labeling are taken from `.github/stale.yml`. It seems like the stale bot has not been working for some time anymore, at least https://github.com/probot/stale is archived and the app seems to be disabled.
-
-Assuming this works well, this should close #100477.
-
-## Things done
-
-- [x] Tested in my fork, including actual merge-conflict and stale labeling.
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+Separate commit for better diff.
 ---
+ .github/workflows/labels.yml | 254 ++++++++++++++++++-----------------
+ 1 file changed, 128 insertions(+), 126 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/419481
-base-commit: 6f7fdf8e4b237e4b8dd3e34625b96e4a0c3c20d4
+diff --git a/.github/workflows/labels.yml b/.github/workflows/labels.yml
+index 83cf0511fc5e..aacaa311a0c9 100644
+--- a/.github/workflows/labels.yml
++++ b/.github/workflows/labels.yml
+@@ -165,6 +165,133 @@ jobs:
+               base: context.payload.pull_request.base.ref
+             }
+ 
++            async function handle(pull_request, done) {
++              try {
++                const log = (k,v,skip) => {
++                  core.info(`PR #${pull_request.number} - ${k}: ${v}` + (skip ? ' (skipped)' : ''))
++                  return skip
++                }
++
++                if (log('Last updated at', pull_request.updated_at, new Date(pull_request.updated_at) < cutoff))
++                  return done()
++                stats.prs++
++                log('URL', pull_request.html_url)
++
++                const run_id = (await github.rest.actions.listWorkflowRuns({
++                  ...context.repo,
++                  workflow_id: 'pr.yml',
++                  event: 'pull_request_target',
++                  // For PR events, the workflow run is still in progress with this job itself.
++                  status: prEventCondition ? 'in_progress' : 'success',
++                  exclude_pull_requests: true,
++                  head_sha: pull_request.head.sha
++                })).data.workflow_runs[0]?.id ??
++                  // TODO: Remove this after 2025-09-17, at which point all eval.yml artifacts will have expired.
++                  (await github.rest.actions.listWorkflowRuns({
++                    ...context.repo,
++                    // In older PRs, we need eval.yml instead of pr.yml.
++                    workflow_id: 'eval.yml',
++                    event: 'pull_request_target',
++                    status: 'success',
++                    exclude_pull_requests: true,
++                    head_sha: pull_request.head.sha
++                  })).data.workflow_runs[0]?.id
++
++                // Newer PRs might not have run Eval to completion, yet. We can skip them, because this
++                // job will be run as part of that Eval run anyway.
++                if (log('Last eval run', run_id ?? '<pending>', !run_id))
++                  return;
++
++                const artifact = (await github.rest.actions.listWorkflowRunArtifacts({
++                  ...context.repo,
++                  run_id,
++                  name: 'comparison'
++                })).data.artifacts[0]
++
++                // Instead of checking the boolean artifact.expired, we will give us a minute to
++                // actually download the artifact in the next step and avoid that race condition.
++                // Older PRs, where the workflow run was already eval.yml, but the artifact was not
++                // called "comparison", yet, will be skipped as well.
++                const expired = new Date(artifact?.expires_at ?? 0) < new Date(new Date().getTime() + 60 * 1000)
++                if (log('Artifact expires at', artifact?.expires_at ?? '<not found>', expired))
++                  return;
++                stats.artifacts++
++
++                await artifactClient.downloadArtifact(artifact.id, {
++                  findBy: {
++                    repositoryName: context.repo.repo,
++                    repositoryOwner: context.repo.owner,
++                    token: core.getInput('github-token')
++                  },
++                  path: path.resolve(pull_request.number.toString()),
++                  expectedHash: artifact.digest
++                })
++
++                // Create a map (Label -> Boolean) of all currently set labels.
++                // Each label is set to True and can be disabled later.
++                const before = Object.fromEntries(
++                  (await github.paginate(github.rest.issues.listLabelsOnIssue, {
++                    ...context.repo,
++                    issue_number: pull_request.number
++                  }))
++                  .map(({ name }) => [name, true])
++                )
++
++                const approvals = new Set(
++                  (await github.paginate(github.rest.pulls.listReviews, {
++                    ...context.repo,
++                    pull_number: pull_request.number
++                  }))
++                  .filter(review => review.state == 'APPROVED')
++                  .map(review => review.user?.id)
++                )
++
++                const maintainers = new Set(Object.keys(
++                  JSON.parse(await readFile(`${pull_request.number}/maintainers.json`, 'utf-8'))
++                ).map(m => Number.parseInt(m, 10)))
++
++                const evalLabels = JSON.parse(await readFile(`${pull_request.number}/changed-paths.json`, 'utf-8')).labels
++
++                // Manage the labels
++                const after = Object.assign(
++                  {},
++                  before,
++                  // Ignore `evalLabels` if it's an array.
++                  // This can happen for older eval runs, before we switched to objects.
++                  // The old eval labels would have been set by the eval run,
++                  // so now they'll be present in `before`.
++                  // TODO: Simplify once old eval results have expired (~2025-10)
++                  (Array.isArray(evalLabels) ? undefined : evalLabels),
++                  {
++                    '12.approvals: 1': approvals.size == 1,
++                    '12.approvals: 2': approvals.size == 2,
++                    '12.approvals: 3+': approvals.size >= 3,
++                    '12.approved-by: package-maintainer': Array.from(maintainers).some(m => approvals.has(m)),
++                    '12.first-time contribution':
++                      [ 'NONE', 'FIRST_TIMER', 'FIRST_TIME_CONTRIBUTOR' ].includes(pull_request.author_association),
++                  }
++                )
++
++                // No need for an API request, if all labels are the same.
++                const hasChanges = Object.keys(after).some(name => (before[name] ?? false) != after[name])
++                if (log('Has changes', hasChanges, !hasChanges))
++                  return;
++
++                // Skipping labeling on a pull_request event, because we have no privileges.
++                const labels = Object.entries(after).filter(([,value]) => value).map(([name]) => name)
++                if (log('Set labels', labels, context.eventName == 'pull_request'))
++                  return;
++
++                await github.rest.issues.setLabels({
++                  ...context.repo,
++                  issue_number: pull_request.number,
++                  labels
++                })
++              } catch (cause) {
++                throw new Error(`Labeling PR #${pull_request.number} failed.`, { cause })
++              }
++            }
++
+             const prs = await github.paginate(
+               github.rest.pulls.list,
+               {
+@@ -174,132 +301,7 @@ jobs:
+                 direction: 'desc',
+                 ...prEventCondition
+               },
+-              (response, done) => response.data.map(async (pull_request) => {
+-                try {
+-                  const log = (k,v,skip) => {
+-                    core.info(`PR #${pull_request.number} - ${k}: ${v}` + (skip ? ' (skipped)' : ''))
+-                    return skip
+-                  }
+-
+-                  if (log('Last updated at', pull_request.updated_at, new Date(pull_request.updated_at) < cutoff))
+-                    return done()
+-                  stats.prs++
+-                  log('URL', pull_request.html_url)
+-
+-                  const run_id = (await github.rest.actions.listWorkflowRuns({
+-                    ...context.repo,
+-                    workflow_id: 'pr.yml',
+-                    event: 'pull_request_target',
+-                    // For PR events, the workflow run is still in progress with this job itself.
+-                    status: prEventCondition ? 'in_progress' : 'success',
+-                    exclude_pull_requests: true,
+-                    head_sha: pull_request.head.sha
+-                  })).data.workflow_runs[0]?.id ??
+-                    // TODO: Remove this after 2025-09-17, at which point all eval.yml artifacts will have expired.
+-                    (await github.rest.actions.listWorkflowRuns({
+-                      ...context.repo,
+-                      // In older PRs, we need eval.yml instead of pr.yml.
+-                      workflow_id: 'eval.yml',
+-                      event: 'pull_request_target',
+-                      status: 'success',
+-                      exclude_pull_requests: true,
+-                      head_sha: pull_request.head.sha
+-                    })).data.workflow_runs[0]?.id
+-
+-                  // Newer PRs might not have run Eval to completion, yet. We can skip them, because this
+-                  // job will be run as part of that Eval run anyway.
+-                  if (log('Last eval run', run_id ?? '<pending>', !run_id))
+-                    return;
+-
+-                  const artifact = (await github.rest.actions.listWorkflowRunArtifacts({
+-                    ...context.repo,
+-                    run_id,
+-                    name: 'comparison'
+-                  })).data.artifacts[0]
+-
+-                  // Instead of checking the boolean artifact.expired, we will give us a minute to
+-                  // actually download the artifact in the next step and avoid that race condition.
+-                  // Older PRs, where the workflow run was already eval.yml, but the artifact was not
+-                  // called "comparison", yet, will be skipped as well.
+-                  const expired = new Date(artifact?.expires_at ?? 0) < new Date(new Date().getTime() + 60 * 1000)
+-                  if (log('Artifact expires at', artifact?.expires_at ?? '<not found>', expired))
+-                    return;
+-                  stats.artifacts++
+-
+-                  await artifactClient.downloadArtifact(artifact.id, {
+-                    findBy: {
+-                      repositoryName: context.repo.repo,
+-                      repositoryOwner: context.repo.owner,
+-                      token: core.getInput('github-token')
+-                    },
+-                    path: path.resolve(pull_request.number.toString()),
+-                    expectedHash: artifact.digest
+-                  })
+-
+-                  // Create a map (Label -> Boolean) of all currently set labels.
+-                  // Each label is set to True and can be disabled later.
+-                  const before = Object.fromEntries(
+-                    (await github.paginate(github.rest.issues.listLabelsOnIssue, {
+-                      ...context.repo,
+-                      issue_number: pull_request.number
+-                    }))
+-                    .map(({ name }) => [name, true])
+-                  )
+-
+-                  const approvals = new Set(
+-                    (await github.paginate(github.rest.pulls.listReviews, {
+-                      ...context.repo,
+-                      pull_number: pull_request.number
+-                    }))
+-                    .filter(review => review.state == 'APPROVED')
+-                    .map(review => review.user?.id)
+-                  )
+-
+-                  const maintainers = new Set(Object.keys(
+-                    JSON.parse(await readFile(`${pull_request.number}/maintainers.json`, 'utf-8'))
+-                  ).map(m => Number.parseInt(m, 10)))
+-
+-                  const evalLabels = JSON.parse(await readFile(`${pull_request.number}/changed-paths.json`, 'utf-8')).labels
+-
+-                  // Manage the labels
+-                  const after = Object.assign(
+-                    {},
+-                    before,
+-                    // Ignore `evalLabels` if it's an array.
+-                    // This can happen for older eval runs, before we switched to objects.
+-                    // The old eval labels would have been set by the eval run,
+-                    // so now they'll be present in `before`.
+-                    // TODO: Simplify once old eval results have expired (~2025-10)
+-                    (Array.isArray(evalLabels) ? undefined : evalLabels),
+-                    {
+-                      '12.approvals: 1': approvals.size == 1,
+-                      '12.approvals: 2': approvals.size == 2,
+-                      '12.approvals: 3+': approvals.size >= 3,
+-                      '12.approved-by: package-maintainer': Array.from(maintainers).some(m => approvals.has(m)),
+-                      '12.first-time contribution':
+-                        [ 'NONE', 'FIRST_TIMER', 'FIRST_TIME_CONTRIBUTOR' ].includes(pull_request.author_association),
+-                    }
+-                  )
+-
+-                  // No need for an API request, if all labels are the same.
+-                  const hasChanges = Object.keys(after).some(name => (before[name] ?? false) != after[name])
+-                  if (log('Has changes', hasChanges, !hasChanges))
+-                    return;
+-
+-                  // Skipping labeling on a pull_request event, because we have no privileges.
+-                  const labels = Object.entries(after).filter(([,value]) => value).map(([name]) => name)
+-                  if (log('Set labels', labels, context.eventName == 'pull_request'))
+-                    return;
+-
+-                  await github.rest.issues.setLabels({
+-                    ...context.repo,
+-                    issue_number: pull_request.number,
+-                    labels
+-                  })
+-                } catch (cause) {
+-                  throw new Error(`Labeling PR #${pull_request.number} failed.`, { cause })
+-                }
+-              })
++              (response, done) => response.data.map(pull_request => handle(pull_request, done))
+             );
+ 
+             (await Promise.allSettled(prs.flat()))

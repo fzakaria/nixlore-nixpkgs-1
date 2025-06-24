@@ -1,17 +1,31 @@
-From: "PatrickDaG" <PatrickDaG@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.05] firezone-headless-client: 1.4.7 -> 1.5.0
-Date: Tue, 24 Jun 2025 17:10:48 +0000
-Message-ID: <419437.r2954670718@nixpkgs.nixlore.dev>
-In-Reply-To: <419437@nixpkgs.nixlore.dev>
-References: <419437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] workflows/labels: manage stale & merge conflict labels
+Date: Tue, 24 Jun 2025 17:16:11 +0000
+Message-ID: <419481.rc2164526628@nixpkgs.nixlore.dev>
+In-Reply-To: <419481.rc2164200690@nixpkgs.nixlore.dev>
+References: <419481@nixpkgs.nixlore.dev> <419481.rc2164200690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419437#pullrequestreview-2954670718
-X-GitHub-Login: PatrickDaG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419481#discussion_r2164526628
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/.github/workflows/labels.yml b/.github/workflows/labels.yml
+> @@ -215,11 +215,28 @@ jobs:
+> [...]
+> +                      ...context.repo,
+> +                      issue_number,
+> +                      per_page: 100
+> +                    }
+> +                  ))
+> +                  // We also ignore base_ref_force_pushed, which will not happen in nixpkgs, but
+> +                  // is very useful for testing in forks.
+> +                  .findLast(({ event }) => !['labeled', 'unlabeled', 'base_ref_force_pushed'].includes(event))
 
-Reviewed-by: PatrickDaG <PatrickDaG@users.noreply.github.com>
+> > committed
+> 
+> This event.. doesn't have _any_ timestamp...
+
+Judging from the API response, it has `committer.date`, that should work (and matches the date displayed in the UI).

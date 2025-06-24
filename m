@@ -1,27 +1,15 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.root: add Python package for root
-Date: Mon, 23 Jun 2025 22:25:53 +0000
-Message-ID: <418688.rc2162621559@nixpkgs.nixlore.dev>
-In-Reply-To: <418688.patch.6d046b620a18@nixpkgs.nixlore.dev>
-References: <418688@nixpkgs.nixlore.dev> <418688.patch.6d046b620a18@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] koboldcpp: 1.92 -> 1.94
+Date: Tue, 24 Jun 2025 02:07:38 +0000
+Message-ID: <418815.merged.1750730858@nixpkgs.nixlore.dev>
+In-Reply-To: <418815@nixpkgs.nixlore.dev>
+References: <418815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418688#discussion_r2162621559
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418815
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/root/default.nix b/pkgs/development/python-modules/root/default.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +buildPythonPackage rec {
-> +  # ROOT builds the C++ libraries and CPython extensions in one package and
-> +  # python versions must never be mixed
-> +  passthru = {
-> +    inherit unwrapped;
-> +  };
-> +
-> +  inherit (unwrapped) name version meta;
-
-Why forcing the same name as `pkgs.root`?
+Merged into master as a605b42f55bd2a175408d71571450bc18514d7f1.

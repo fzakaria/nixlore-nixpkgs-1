@@ -1,24 +1,27 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] overpush: init at 0.4.3
-Date: Tue, 24 Jun 2025 18:10:19 +0000
-Message-ID: <419205.c3001434462@nixpkgs.nixlore.dev>
-In-Reply-To: <419205@nixpkgs.nixlore.dev>
-References: <419205@nixpkgs.nixlore.dev>
+Date: Tue, 24 Jun 2025 18:11:34 +0000
+Message-ID: <419205.rc2164616765@nixpkgs.nixlore.dev>
+In-Reply-To: <419205.rc2161512781@nixpkgs.nixlore.dev>
+References: <419205@nixpkgs.nixlore.dev> <419205.rc2161512781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419205#issuecomment-3001434462
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419205#discussion_r2164616765
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Have you tried adding `versionCheckHook`?
+> diff --git a/pkgs/by-name/ov/overpush/package.nix b/pkgs/by-name/ov/overpush/package.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +
+> +  vendorHash = "sha256-iYG8WHMhr9Q3KozS9WiARN7+xfZXQOsy85f7upBLu2w=";
+> +
+> +  env.CGO_ENABLED = "0";
+> +
+> +  ldflags = [
+> +    "-s"
+> +    "-w"
 
-Hi,
-
-Yes have try : 
-
-That would be fix in other release : 
-https://github.com/mrusme/overpush/pull/7
-
-Best Regards
+@liberodark can you apply this suggestion please?

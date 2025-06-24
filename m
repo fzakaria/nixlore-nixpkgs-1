@@ -1,15 +1,24 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] qrencode: adopt, cleanup
-Date: Tue, 24 Jun 2025 02:48:45 +0000
-Message-ID: <418487.merged.1750733325@nixpkgs.nixlore.dev>
+Date: Tue, 24 Jun 2025 02:49:25 +0000
+Message-ID: <418487.c2998597019@nixpkgs.nixlore.dev>
 In-Reply-To: <418487@nixpkgs.nixlore.dev>
 References: <418487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418487
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418487#issuecomment-2998597019
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 96bb9d0efcdd2686bd1584c029a384b7fa698a86.
+Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-24.11
+git worktree add -d .worktree/backport-418487-to-release-24.11 origin/release-24.11
+cd .worktree/backport-418487-to-release-24.11
+git switch --create backport-418487-to-release-24.11
+git cherry-pick -x 9d644e7eedb4abfb24b34185f9c27bfd1a99fb6f
+```

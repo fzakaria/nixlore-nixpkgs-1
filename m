@@ -1,15 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: citrix_workspace
-Date: Tue, 24 Jun 2025 21:20:26 +0000
-Message-ID: <419476.closed.1750800026@nixpkgs.nixlore.dev>
-In-Reply-To: <419476@nixpkgs.nixlore.dev>
-References: <419476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] floorp: 11.27.0 -> 11.28.0
+Date: Tue, 24 Jun 2025 21:41:01 +0000
+Message-ID: <419500.merged.1750801261@nixpkgs.nixlore.dev>
+In-Reply-To: <419500@nixpkgs.nixlore.dev>
+References: <419500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/419476
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419500
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 080bb8012530fec2d660839276a96a20bc6aaa07.

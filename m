@@ -1,15 +1,15 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] trafficserver: 9.2.10 -> 9.2.11
-Date: Tue, 24 Jun 2025 02:02:59 +0000
-Message-ID: <419353.merged.1750730579@nixpkgs.nixlore.dev>
-In-Reply-To: <419353@nixpkgs.nixlore.dev>
-References: <419353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] trafficserver: 9.2.10 -> 9.2.11
+Date: Tue, 24 Jun 2025 02:03:11 +0000
+Message-ID: <419352.merged.1750730591@nixpkgs.nixlore.dev>
+In-Reply-To: <419352@nixpkgs.nixlore.dev>
+References: <419352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419353
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419352
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as b572a076de2d1fa2b8a7ae81daa79d80bbfa1957.
+Merged into release-24.11 as 156e8324feee66eb10c2ff9c2d089c9fea199d97.

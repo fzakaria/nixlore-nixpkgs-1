@@ -1,232 +1,89 @@
 From: "Thierry Delafontaine" <delafthi@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] opencode: 0.0.52 -> 0.1.169
-Date: Tue, 24 Jun 2025 15:52:23 +0000
-Message-ID: <419604.patch.f89a4b3cd805@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] opencode: 0.1.69 -> 0.1.176
+Date: Tue, 24 Jun 2025 15:52:24 +0000
+Message-ID: <419604.patch.4721ddd76f0e@nixpkgs.nixlore.dev>
 In-Reply-To: <419604@nixpkgs.nixlore.dev>
 References: <419604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419604/commits/f89a4b3cd805369480ca441e77fd234fad53b6bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419604/commits/4721ddd76f0ebd076f1e782ad3d22ec21f6bffe2
 X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-BREAKING CHANGE: This version forked from the original opencode and was
-partially rebuilt. Therefore, there are various breaking changes.
 ---
- .../op/opencode/fix-models-macro.patch        |   8 +
- pkgs/by-name/op/opencode/package.nix          | 166 ++++++++++++++----
- 2 files changed, 139 insertions(+), 35 deletions(-)
- create mode 100644 pkgs/by-name/op/opencode/fix-models-macro.patch
+ pkgs/by-name/op/opencode/package.nix | 26 +++++++++++++++-----------
+ 1 file changed, 15 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/by-name/op/opencode/fix-models-macro.patch b/pkgs/by-name/op/opencode/fix-models-macro.patch
-new file mode 100644
-index 000000000000..662ee617de83
---- /dev/null
-+++ b/pkgs/by-name/op/opencode/fix-models-macro.patch
-@@ -0,0 +1,8 @@
-+--- a/packages/opencode/src/provider/models-macro.ts
-++++ b/packages/opencode/src/provider/models-macro.ts
-+@@ -1,4 +1,3 @@
-+ export async function data() {
-+-  const json = await fetch("https://models.dev/api.json").then((x) => x.text())
-+-  return json
-++  return process.env.MODELS_JSON || '{}';
-+ }
 diff --git a/pkgs/by-name/op/opencode/package.nix b/pkgs/by-name/op/opencode/package.nix
-index ded50ee0de41..7a5748b16a36 100644
+index 7a5748b16a36..2c2953b3bae9 100644
 --- a/pkgs/by-name/op/opencode/package.nix
 +++ b/pkgs/by-name/op/opencode/package.nix
-@@ -1,60 +1,156 @@
- {
-   lib,
--  fetchFromGitHub,
-+  stdenv,
-   buildGoModule,
--  versionCheckHook,
-+  bun,
-+  fetchFromGitHub,
-+  fetchurl,
-   nix-update-script,
-+  testers,
+@@ -10,12 +10,12 @@
  }:
  
--buildGoModule (finalAttrs: {
--  pname = "opencode";
--  version = "0.0.52";
--
-+let
-+  version = "0.1.169";
+ let
+-  version = "0.1.169";
++  version = "0.1.176";
    src = fetchFromGitHub {
      owner = "sst";
      repo = "opencode";
--    tag = "v${finalAttrs.version}";
--    hash = "sha256-wniGu8EXOI2/sCI7gv2luQgODRdes7tt1CoJ6Gs09ig=";
-+    tag = "v${version}";
-+    hash = "sha256-XCtO89yj+ov+f1Quof4hCWxL8l4xcFkqRWFW808GiUs=";
-+  };
-+
-+  opencode-tui = buildGoModule {
-+    pname = "opencode-tui";
-+    inherit version src;
-+
-+    sourceRoot = "source/packages/tui";
-+
-+    vendorHash = "sha256-jUxBlBP8eKyDXVvYIZhcrSMfUvGb8/mTPZiPxlCfwLs=";
-+
-+    subPackages = [ "cmd/opencode" ];
-+
-+    env.CGO_ENABLED = 0;
-+
-+    ldflags = [
-+      "-s"
-+      "-w"
-+      "-X=main.Version=${version}"
-+    ];
-+  };
-+
-+  opencode-node-modules-hash = {
-+    "aarch64-darwin" = "sha256-5Y9bfzYaO1iwSgpkCwPuUCDRtG8uXwgKm98sq78HisI=";
-+    "aarch64-linux" = "sha256-t7dcyPsWeqYJv4/DPP15bvVurVPGCXWXVPUfpk1+l1Q=";
-+    "x86_64-darwin" = "sha256-qYljdz4iyl3aZBhVU+uIVx4ZsvY9ubTTLNxJ94TUkBo=";
-+    "x86_64-linux" = "sha256-TYjcA7MTfOKkvTwGSK1SotMDIH9xag79dikf6hMF8us=";
-+  };
-+  node_modules = stdenv.mkDerivation {
-+    name = "opencode-${version}-node-modules";
-+    inherit version src;
-+
-+    impureEnvVars = lib.fetchers.proxyImpureEnvVars ++ [
-+      "GIT_PROXY_COMMAND"
-+      "SOCKS_SERVER"
-+    ];
-+
-+    nativeBuildInputs = [ bun ];
-+
-+    dontConfigure = true;
-+
-+    buildPhase = ''
-+      bun install \
-+        --no-cache \
-+        --no-progress \
-+        --frozen-lockfile \
-+        --filter=opencode
-+    '';
-+
-+    installPhase = ''
-+      mkdir -p $out/node_modules
-+
-+      cp -R ./node_modules $out
-+    '';
-+
-+    # Required else we get errors that our fixed-output derivation references store paths
-+    dontFixup = true;
-+
-+    outputHash = opencode-node-modules-hash.${stdenv.hostPlatform.system};
-+    outputHashAlgo = "sha256";
-+    outputHashMode = "recursive";
+     tag = "v${version}";
+-    hash = "sha256-XCtO89yj+ov+f1Quof4hCWxL8l4xcFkqRWFW808GiUs=";
++    hash = "sha256-AKC8nAOa+33nOGSNzlQdbw2ESy+fg0j1h0k29qCCzd8=";
    };
  
--  vendorHash = "sha256-pnev0o2/jirTqG67amCeI49XUdMCCulpGq/jYqGqzRY=";
-+  modelsDevData = fetchurl {
-+    url = "https://models.dev/api.json";
-+    sha256 = "sha256-+VpQjvOOtuoltE3n9MZn8d0srYDacOh6B4wM0RqBmBM=";
-+  };
-+  bun-target = {
-+    "aarch64-darwin" = "bun-darwin-arm64";
-+    "aarch64-linux" = "bun-linux-arm64";
-+    "x86_64-darwin" = "bun-darwin-x64";
-+    "x86_64-linux" = "bun-linux-x64";
-+  };
-+in
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "opencode";
-+  inherit version src;
-+
-+  nativeBuildInputs = [ bun ];
-+
-+  patches = [ ./fix-models-macro.patch ];
+   opencode-tui = buildGoModule {
+@@ -24,7 +24,7 @@ let
  
--  ldflags = [
--    "-s"
--    "-w"
--    "-X github.com/sst/opencode/internal/version.Version=${finalAttrs.version}"
--  ];
-+  configurePhase = ''
-+    runHook preConfigure
+     sourceRoot = "source/packages/tui";
  
--  checkFlags =
--    let
--      skippedTests = [
--        # permission denied
--        "TestBashTool_Run"
--        "TestSourcegraphTool_Run"
--        "TestLsTool_Run"
-+    cp -R ${node_modules}/node_modules .
+-    vendorHash = "sha256-jUxBlBP8eKyDXVvYIZhcrSMfUvGb8/mTPZiPxlCfwLs=";
++    vendorHash = "sha256-gkaxjMGoJfDX6QjDCn6SSyyO7/mRqYrh+IRhWeBzj48=";
  
--        # Difference with snapshot
--        "TestGetContextFromPaths"
--      ];
--    in
--    [ "-skip=^${lib.concatStringsSep "$|^" skippedTests}$" ];
-+    runHook postConfigure
-+  '';
+     subPackages = [ "cmd/opencode" ];
  
--  nativeCheckInputs = [
--    versionCheckHook
--  ];
--  versionCheckProgramArg = "--version";
--  doInstallCheck = true;
-+  buildPhase = ''
-+    runHook preBuild
- 
--  passthru.updateScript = nix-update-script { };
-+    export MODELS_JSON="$(cat ${modelsDevData})"
-+    bun build \
-+      --define OPENCODE_VERSION="'${version}'" \
-+      --compile \
-+      --minify \
-+      --target=${bun-target.${stdenv.hostPlatform.system}} \
-+      --outfile=opencode \
-+      ./packages/opencode/src/index.ts \
-+      ${opencode-tui}/bin/opencode
-+
-+    runHook postBuild
-+  '';
-+
-+  dontStrip = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/bin
-+    cp opencode $out/bin/opencode
-+
-+    runHook postInstall
-+  '';
-+
-+  passthru = {
-+    tests.version = testers.testVersion { package = finalAttrs.finalPackage; };
-+    updateScript = nix-update-script { };
-+  };
- 
-   meta = {
--    description = "Powerful terminal-based AI assistant providing intelligent coding assistance";
-+    description = "AI coding agent built for the terminal";
-+    longDescription = ''
-+      OpenCode is a terminal-based agent that can build anything.
-+      It combines a TypeScript/JavaScript core with a Go-based TUI
-+      to provide an interactive AI coding experience.
-+    '';
-     homepage = "https://github.com/sst/opencode";
--    changelog = "https://github.com/sst/opencode/releases/tag/v${finalAttrs.version}";
--    mainProgram = "opencode";
-     license = lib.licenses.mit;
-+    platforms = lib.platforms.unix;
-     maintainers = with lib.maintainers; [
-       zestsystem
-+      delafthi
-     ];
-+    mainProgram = "opencode";
+@@ -38,10 +38,10 @@ let
    };
- })
+ 
+   opencode-node-modules-hash = {
+-    "aarch64-darwin" = "sha256-5Y9bfzYaO1iwSgpkCwPuUCDRtG8uXwgKm98sq78HisI=";
+-    "aarch64-linux" = "sha256-t7dcyPsWeqYJv4/DPP15bvVurVPGCXWXVPUfpk1+l1Q=";
+-    "x86_64-darwin" = "sha256-qYljdz4iyl3aZBhVU+uIVx4ZsvY9ubTTLNxJ94TUkBo=";
+-    "x86_64-linux" = "sha256-TYjcA7MTfOKkvTwGSK1SotMDIH9xag79dikf6hMF8us=";
++    "aarch64-darwin" = "sha256-ZI4wJvBeSejhHjyRsYqpfUvJ959WU01JCW+2HIBs3Cg=";
++    "aarch64-linux" = "sha256-g/IyhBxVyU39rh2R9SfmHwBi4oMS12bo60Apbay06v0=";
++    "x86_64-darwin" = "sha256-ckWsqrwJEpL1ejrOSp5wTGwQYsDapLH3imNnSOEHQSw=";
++    "x86_64-linux" = "sha256-Q3zlrS7kuyKJReuIFqsqG5yfDuwLwBoCm0hUpJo9hSU=";
+   };
+   node_modules = stdenv.mkDerivation {
+     name = "opencode-${version}-node-modules";
+@@ -57,11 +57,15 @@ let
+     dontConfigure = true;
+ 
+     buildPhase = ''
++
++      export HOME=$(mktemp -d)
++      export BUN_INSTALL_CACHE_DIR=$(mktemp -d)
++
+       bun install \
+-        --no-cache \
+-        --no-progress \
++        --filter=opencode \
++        --force \
+         --frozen-lockfile \
+-        --filter=opencode
++        --no-progress
+     '';
+ 
+     installPhase = ''
+@@ -80,7 +84,7 @@ let
+ 
+   modelsDevData = fetchurl {
+     url = "https://models.dev/api.json";
+-    sha256 = "sha256-+VpQjvOOtuoltE3n9MZn8d0srYDacOh6B4wM0RqBmBM=";
++    sha256 = "sha256-igxQOC+Hz2FnXIW/S4Px9WhRuBhcIQIHO+7U8jHU1TQ=";
+   };
+   bun-target = {
+     "aarch64-darwin" = "bun-darwin-arm64";

@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: gnat
-Date: Mon, 23 Jun 2025 21:08:05 +0000
-Message-ID: <413309.closed.1750712885@nixpkgs.nixlore.dev>
-In-Reply-To: <413309@nixpkgs.nixlore.dev>
-References: <413309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.gguf: 0.16.3 -> 0.17.1
+Date: Tue, 24 Jun 2025 03:39:52 +0000
+Message-ID: <413150.merged.1750736392@nixpkgs.nixlore.dev>
+In-Reply-To: <413150@nixpkgs.nixlore.dev>
+References: <413150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/413309
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413150
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 7a60b23ca69479264538dfda43b97fef6827921f.

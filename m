@@ -1,270 +1,237 @@
 From: "Vincent Fischer" <fischervincent98@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] stormchecker: init at 1.10.0-unstable-2025-07-02
-Date: Tue, 24 Jun 2025 13:51:57 +0000
-Message-ID: <419571.patch.ba437568ff89@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] carl-parser: init at 0-unstable-2025-07-01
+Date: Tue, 24 Jun 2025 13:51:58 +0000
+Message-ID: <419571.patch.9eee9ec457b3@nixpkgs.nixlore.dev>
 In-Reply-To: <419571@nixpkgs.nixlore.dev>
 References: <419571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419571/commits/ba437568ff89c12d851f435d8cb68998fc767965
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419571/commits/9eee9ec457b3b940c17f586e0620b232f5edf98e
 X-GitHub-Login: astrobeastie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../st/stormchecker/dont-fetch-external.patch | 132 ++++++++++++++++++
- pkgs/by-name/st/stormchecker/package.nix      | 105 ++++++++++++++
- 2 files changed, 237 insertions(+)
- create mode 100644 pkgs/by-name/st/stormchecker/dont-fetch-external.patch
- create mode 100644 pkgs/by-name/st/stormchecker/package.nix
+ pkgs/by-name/ca/carl-parser/cmake.patch | 150 ++++++++++++++++++++++++
+ pkgs/by-name/ca/carl-parser/package.nix |  54 +++++++++
+ 2 files changed, 204 insertions(+)
+ create mode 100644 pkgs/by-name/ca/carl-parser/cmake.patch
+ create mode 100644 pkgs/by-name/ca/carl-parser/package.nix
 
-diff --git a/pkgs/by-name/st/stormchecker/dont-fetch-external.patch b/pkgs/by-name/st/stormchecker/dont-fetch-external.patch
+diff --git a/pkgs/by-name/ca/carl-parser/cmake.patch b/pkgs/by-name/ca/carl-parser/cmake.patch
 new file mode 100644
-index 000000000000..4d8c4f5cf015
+index 000000000000..2236fac95a1b
 --- /dev/null
-+++ b/pkgs/by-name/st/stormchecker/dont-fetch-external.patch
-@@ -0,0 +1,132 @@
-+--- a/resources/3rdparty/CMakeLists.txt
-++++ b/resources/3rdparty/CMakeLists.txt
-+@@ -17,8 +17,7 @@ message(STATUS "Storm - Building external resources with ${STORM_RESOURCES_BUILD
-+ message (STATUS "Storm - Including l3pp logging.")
-+ ExternalProject_Add(
-+         l3pp_ext
-+-        GIT_REPOSITORY https://github.com/hbruintjes/l3pp.git
-+-        GIT_TAG e4f8d7fe6c328849aff34d2dfd6fd592c14070d5
-++        URL file://@l3ppSrc@
-+         SOURCE_DIR ${STORM_3RDPARTY_BINARY_DIR}/l3pp
-+         UPDATE_COMMAND ""
-+         CONFIGURE_COMMAND ""
-+@@ -68,38 +67,7 @@ endif()
-+ ##
-+ #############################################################
++++ b/pkgs/by-name/ca/carl-parser/cmake.patch
+@@ -0,0 +1,150 @@
++diff --git a/CMakeLists.txt b/CMakeLists.txt
++index 88cb1e6..fd3532f 100644
++--- a/CMakeLists.txt
+++++ b/CMakeLists.txt
++@@ -63,14 +63,10 @@ message(STATUS "Using carl ${carl_VERSION} from ${carlLOCATION}.")
++ include(ExternalProject)
++ SET_DIRECTORY_PROPERTIES(PROPERTIES EP_PREFIX ${CMAKE_BINARY_DIR}/resources)
 + 
-+-# Checkout Eigen
-+-# We're checking out Eigen using the (currently not officially released) version 3.4.1
-+-# See here https://gitlab.com/libeigen/eigen/-/commit/bae907b8f6078b1df290729eef946360315bd312
-+-# The current official release is 3.4.0 which results in issues, see https://github.com/moves-rwth/storm/issues/162
-+-message (STATUS "Storm - Including Eigen commit bae907b8f6078b1df290729eef946360315bd312 (unofficial 3.4.1 release).")
-+-ExternalProject_Add(
-+-        eigen_src
-+-        GIT_REPOSITORY https://gitlab.com/libeigen/eigen.git
-+-        GIT_TAG bae907b8f6078b1df290729eef946360315bd312
-+-        SOURCE_DIR ${STORM_3RDPARTY_BINARY_DIR}/StormEigen
-+-        # First check whether patch was already applied (--reverse --check), otherwise apply patch
-+-        PATCH_COMMAND git apply ${STORM_3RDPARTY_SOURCE_DIR}/patches/eigen341alpha.patch --reverse --check -q || git apply ${STORM_3RDPARTY_SOURCE_DIR}/patches/eigen341alpha.patch
-+-        UPDATE_COMMAND ""
-+-        CONFIGURE_COMMAND ""
-+-        BUILD_COMMAND ""
-+-        INSTALL_COMMAND ""
-+-        LOG_DOWNLOAD ON
-+-        LOG_INSTALL ON
-+-)
-+-add_library(eigen3storm INTERFACE) # Not imported, we are in control of the sources.
-+-add_dependencies(eigen3storm eigen_src)
-+-# note that we include without StormEigen
-+-target_include_directories(eigen3storm INTERFACE
-+-        $<BUILD_INTERFACE:${STORM_3RDPARTY_BINARY_DIR}>
-+-        $<INSTALL_INTERFACE:${STORM_RESOURCE_INCLUDE_INSTALL_DIR}>
-+-)
-+-install(TARGETS eigen3storm EXPORT storm_Targets)
-+-install(DIRECTORY ${STORM_3RDPARTY_BINARY_DIR}/StormEigen/
-+-        DESTINATION ${STORM_RESOURCE_INCLUDE_INSTALL_DIR}/StormEigen
-+-        PATTERN ".git" EXCLUDE)
-+-add_dependencies(storm_resources eigen3storm)
-+-list(APPEND STORM_DEP_TARGETS eigen3storm)
-++include_directories(${EIGEN3_INCLUDE_DIR})
-+ 
-+ #############################################################
-+ ##
-+@@ -345,58 +313,34 @@ include(${STORM_3RDPARTY_SOURCE_DIR}/include_cudd.cmake)
-+ ##
-+ #############################################################
-+ # Set compile flags for dependencies
-+-if(STORM_USE_CLN_EA OR STORM_USE_CLN_RF)
-+-    set(SHIPPED_CARL_USE_CLN_NUMBERS ON)
-+-    set(SHIPPED_CARL_USE_GINAC ON)
++-set(ANTLR_VERSION "4.7.2")
++-if (BUILD_JAR)
++-    message(STATUS "Built jar file of ANTLR ${ANTLR_VERSION}")
 +-else()
-+-    set(SHIPPED_CARL_USE_CLN_NUMBERS OFF)
-+-    set(SHIPPED_CARL_USE_GINAC OFF)
++-    message(STATUS "Use shipped jar file of ANTLR ${ANTLR_VERSION}")
 +-endif()
++-include(resources/antlr4.cmake)
+++find_package(antlr4-runtime REQUIRED)
++ 
+++include_directories("${EIGEN3_INCLUDE_DIR}")
+++include_directories("${ANTLR4_INCLUDE_DIR}")
++ # Add actual sources
++ add_subdirectory(src)
++ 
++@@ -85,11 +81,36 @@ export(TARGETS ${EXPORT_TARGETS} FILE "${PROJECT_BINARY_DIR}/carlparserTargets.c
++ message(STATUS "Registered with cmake")
++ export(PACKAGE carlparser)
++ 
+++include(GNUInstallDirs)
+++set(CMAKE_INSTALL_DIR lib/cmake/carlparser CACHE PATH "Installation directory for executables")
+++
+++# 1) Install the library itself
+++install(
+++  TARGETS carl-parser
+++  EXPORT carlparserTargets           # makes this target available for export
+++  LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}   # .so/.dylib on Unix/macOS
+++  ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}   # .a/.lib
+++  RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}   # .dll or executables
+++)
+++
+++# 3) Export the target for downstream find_package()
+++install(
+++  EXPORT carlparserTargets
+++  FILE   carlparserTargets.cmake
+++  NAMESPACE carlparser::             # so users do find_package(carlparser) & target_link_libraries(... carlparser::carl-parser)
+++  DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/carlparser
+++)
+++
+++# 4) Install the config file you already generate
+++install(
+++  FILES ${PROJECT_BINARY_DIR}/install/carlparserConfig.cmake
+++  DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/carlparser
+++)
+++
++ set(INCLUDE_DIR include/)
++ include(CMakePackageConfigHelpers)
++ include(cmake/export_target.cmake)
++ 
++-export_target(DEP_TARGETS antlr4shared)
++ set(CONF_INCLUDE_DIRS "${PROJECT_SOURCE_DIR}/src")
++ configure_package_config_file(
++         cmake/carlparserConfig.cmake.in
++@@ -98,7 +119,13 @@ configure_package_config_file(
++         PATH_VARS INCLUDE_DIR
++ )
++ 
 +-
-+ set(STORM_HAVE_CARL OFF)
-+ set(CARL_MINVERSION "14.30")
-+ set(CARL_C14VERSION "14")
-+ 
-+ include(FetchContent)
-+-FETCHCONTENT_DECLARE(
-+-        carl
-+-        GIT_REPOSITORY ${STORM_CARL_GIT_REPO}
-+-        GIT_TAG ${STORM_CARL_GIT_TAG}
-+-)
-+-SET(EXCLUDE_TESTS_FROM_ALL ON)  #carl without tests
-+-SET(THREAD_SAFE ON) #carl thread safe code
-+-SET(USE_CLN_NUMBERS ${SHIPPED_CARL_USE_CLN_NUMBERS})
-+-SET(USE_GINAC ${SHIPPED_CARL_USE_GINAC})
-+-SET(PORTABLE ${STORM_PORTABLE})
-+-SET(CARL_LIB_INSTALL_DIR "lib/storm/resources")
-+-SET(CARL_INCLUDE_INSTALL_DIR "include/storm/resources") # maybe use resources folder /carl instead for consistency?
-+-SET(CARL_EXPORT_TO_CMAKE OFF)
-+-SET(CARL_CMAKE_INSTALL_DIR "lib/cmake/storm")
-+-# We do not want to build or own version of ginac and cln, it adds levels of complexity that we currently do not want to handle.
-+-SET(ALLOW_SHIPPED_CLN OFF)
-+-SET(ALLOW_SHIPPED_GINAC OFF)
-+-FETCHCONTENT_MAKEAVAILABLE(carl)
-+-include(${carl_BINARY_DIR}/carlConfig.cmake)
-+-# Read variables from this config.
-++find_package(carl ${CARL_MINVERSION} REQUIRED CONFIG)
-++
-+ set(STORM_HAVE_CLN ${CARL_HAVE_CLN})
-+ set(STORM_HAVE_GINAC ${CARL_HAVE_GINAC})
-+-message(STATUS "Storm - Using carl version ${carl_VERSION} from ${carl_SOURCE_DIR} (CLN: ${STORM_HAVE_CLN}, GiNaC: ${STORM_HAVE_GINAC})")
-+-#
-++message(STATUS "Storm - Using system carl version ${carl_VERSION} from ${CARL_DIR} (CLN: ${STORM_HAVE_CLN}, GiNaC: ${STORM_HAVE_GINAC})")
-++
-+ # TODO this old flag is no longer really relevant as CARL must always be present.
-+ set(STORM_HAVE_CARL ON)
-+ # This flag is currently required to pick the right carl adapter.
-+ # TODO It can be removed as the old versions that did not support forward declarations are no longer supported either way.
-+ set(STORM_CARL_SUPPORTS_FWD_DECL ON)
-++
-++
-+ add_dependencies(storm_resources lib_carl)
-+ list(APPEND STORM_FETCHED_TARGETS lib_carl)
-+ 
-+ # Some checks to see whether we correctly configured carl.
-+-if(SHIPPED_CARL_USE_CLN_NUMBERS AND NOT STORM_HAVE_CLN)
-++if(CARL_USE_CLN_NUMBERS AND NOT STORM_HAVE_CLN)
-+     message(FATAL_ERROR "Cannot use CLN numbers. Consider installing {cln, ginac} or run cmake with STORM_USE_CLN_EA=OFF and STORM_USE_CLN_RF=OFF. Please also consult the documentation regarding dependencies for more information about prerequisites. ")
+++set(CONF_INCLUDE_DIRS "${CMAKE_INSTALL_INCLUDEDIR}/carl-parser")
+++configure_package_config_file(
+++        cmake/carlparserConfig.cmake.in
+++        ${PROJECT_BINARY_DIR}/install/carlparserConfig.cmake
+++        INSTALL_DESTINATION ${CMAKE_INSTALL_DIR}
+++        PATH_VARS INCLUDE_DIR
+++)
++ if (APPLE)
++     message(WARNING "If tests are unsuccessful or errors occur, try running 'cmake ..' and 'make' once again.")
 + endif()
-+-if(SHIPPED_CARL_USE_GINAC AND NOT STORM_HAVE_GINAC)
-++if(CARL_USE_GINAC AND NOT STORM_HAVE_GINAC)
-+     message(FATAL_ERROR "Cannot use CLN numbers without ginac. Consider installing ginac  or run cmake with STORM_USE_CLN_EA=OFF and STORM_USE_CLN_RF=OFF. Please also consult the documentation regarding dependencies for more information about prerequisites.")
-+ endif()
++diff --git a/cmake/carlparserConfig.cmake.in b/cmake/carlparserConfig.cmake.in
++index 845aae8..4858314 100644
++--- a/cmake/carlparserConfig.cmake.in
+++++ b/cmake/carlparserConfig.cmake.in
++@@ -1,6 +1,6 @@
++ ## Our library dependencies (contains definitions for IMPORTED targets)
 + 
-+ #############################################################
-+ ##
-+diff --git a/resources/cmake/stormConfig.cmake.install.in b/resources/cmake/stormConfig.cmake.install.in
-+index 1090d01c0..bb7691b3e 100644
-+--- a/resources/cmake/stormConfig.cmake.install.in
-++++ b/resources/cmake/stormConfig.cmake.install.in
-+@@ -17,7 +17,7 @@ endif()
-+ set(STORM_RESOURCE_INCLUDE_INSTALL_DIR "${_IMPORT_PREFIX}/@STORM_RESOURCE_INCLUDE_INSTALL_DIR@")
-+ set(STORM_RESOURCE_LIBRARY_INSTALL_DIR "${_IMPORT_PREFIX}/@STORM_RESOURCE_LIBRARY_INSTALL_DIR@")
++-include("@PROJECT_BINARY_DIR@/carlparserTargets.cmake")
+++include("${CMAKE_CURRENT_LIST_DIR}/carlparserTargets.cmake")
 + 
-+-include("${CMAKE_CURRENT_LIST_DIR}/carlConfig.cmake")
-++find_package(carl ${CARL_MINVERSION} REQUIRED CONFIG)
-+ if(NOT TARGET lib_carl)
-+     message(FATAL_ERROR "Including ${CMAKE_CURRENT_LIST_DIR}/carlConfig.cmake did not define target lib_carl.")
-+ endif()
-diff --git a/pkgs/by-name/st/stormchecker/package.nix b/pkgs/by-name/st/stormchecker/package.nix
++ @DEP_TARGETS@
++ 
++diff --git a/src/CMakeLists.txt b/src/CMakeLists.txt
++index 014495b..c40739c 100644
++--- a/src/CMakeLists.txt
+++++ b/src/CMakeLists.txt
++@@ -11,17 +11,6 @@ function(create_antlr_targets)
++         set(ANTLR_generated_include "" PARENT_SCOPE)
++         set(ANTLR_generated_sources "" PARENT_SCOPE)
++ 
++-		set(ANTLR_JAR "${PROJECT_SOURCE_DIR}/resources/lib/antlr-${ANTLR_VERSION}-complete.jar")
++-
++-		if (BUILD_JAR)
++-			add_custom_command(OUTPUT ${ANTLR_JAR}
++-				COMMAND ${CMAKE_COMMAND} --build . --target ANTLR-jar
++-				COMMAND mkdir -p ${CMAKE_SOURCE_DIR}/lib/
++-				COMMAND cp ${SOURCE_DIR}/tool/target/antlr4-${ANTLR_VERSION}-complete.jar ${ANTLR_JAR}
++-				WORKING_DIRECTORY ${CMAKE_BINARY_DIR}
++-			)
++-		endif()
++-
++         foreach(file ${antlr_grammars})
++                 get_filename_component(DIR ${file} DIRECTORY)
++                 file(RELATIVE_PATH DIR ${CMAKE_SOURCE_DIR}/src "${DIR}")
++@@ -43,8 +32,8 @@ function(create_antlr_targets)
++                 add_custom_command(
++                         OUTPUT ${generated_sources}
++                         COMMAND ${CMAKE_COMMAND} -E make_directory ${DESTDIR}
++-                        COMMAND ${Java_JAVA_EXECUTABLE} -jar ${ANTLR_JAR} -Werror -Dlanguage=Cpp -listener -visitor -o ${DESTDIR} -package carlparser ${file}
++-                        DEPENDS ${file} ${ANTLR_JAR}
+++                        COMMAND antlr -Werror -Dlanguage=Cpp -listener -visitor -o ${DESTDIR} -package carlparser ${file}
+++                        DEPENDS ${file}
++                         WORKING_DIRECTORY ${CMAKE_BINARY_DIR}/src
++                 )
++         endforeach()
++@@ -57,15 +46,25 @@ create_antlr_targets()
++ #set(CMAKE_DEBUG_TARGET_PROPERTIES INCLUDE_DIRECTORIES)
++ 
++ add_library(carl-parser SHARED ${CMAKE_CURRENT_SOURCE_DIR}/carl-parser/ParseTreeVisitor.cpp ${CMAKE_CURRENT_SOURCE_DIR}/carl-parser/Parser.cpp ${ANTLR_generated_sources})
++-target_include_directories(carl-parser PUBLIC ${ANTLR_generated_include})
++-target_link_libraries(carl-parser PUBLIC lib_carl PRIVATE antlr4shared)
+++target_link_libraries(carl-parser PUBLIC lib_carl PRIVATE antlr4-runtime)
++ 
++ set(PARSER_INCLUDES ${CMAKE_CURRENT_SOURCE_DIR}/)
++-list(APPEND PARSER_INCLUDES ${ANTLR_generated_include})
++ 
+++# 2) Install all public headers (the handwritten ones and the generated ones)
+++#    adjust paths if your headers live elsewhere
+++install(
+++  DIRECTORY
+++      ${CMAKE_CURRENT_SOURCE_DIR}/carl-parser
+++      ${ANTLR_generated_include}/carl-parser
+++  DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}
+++  FILES_MATCHING PATTERN "*.h" PATTERN "*.hpp"
+++)
+++
+++list(APPEND PARSER_INCLUDES ${ANTLR_generated_include})
++ 
+++message(WARNING "PARSER_INCLUDES: ${PARSER_INCLUDES}")
++ 
++ target_include_directories( carl-parser PUBLIC
++-        $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}/src>
+++        $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}/carl-parser>
++         "$<BUILD_INTERFACE:${PARSER_INCLUDES}>"
++         )
+diff --git a/pkgs/by-name/ca/carl-parser/package.nix b/pkgs/by-name/ca/carl-parser/package.nix
 new file mode 100644
-index 000000000000..2ba05193b341
+index 000000000000..2c64a4c19216
 --- /dev/null
-+++ b/pkgs/by-name/st/stormchecker/package.nix
-@@ -0,0 +1,105 @@
++++ b/pkgs/by-name/ca/carl-parser/package.nix
+@@ -0,0 +1,54 @@
 +{
 +  lib,
 +  stdenv,
 +  fetchFromGitHub,
-+  fetchFromGitLab,
 +  cmake,
-+  boost,
-+  cln,
-+  gmp,
-+  ginac,
-+  automake,
-+  autoconf,
-+  glpk,
-+  hwloc,
-+  z3,
-+  xercesc,
-+  storm-eigen,
 +  carl-storm,
-+  substitute,
-+  tbb,
-+  spot-automata,
++  maven,
++  antlr4_8,
++  jre,
++  storm-eigen,
 +}:
 +
-+let
-+  l3ppSrc = fetchFromGitHub {
-+    owner = "hbruintjes";
-+    repo = "l3pp";
-+    rev = "e4f8d7fe6c328849aff34d2dfd6fd592c14070d5";
-+    hash = "sha256-F6Y9V9zPGtFkSUR7WdrBBldoSmgna0NK8sXHIyGpoC0=";
-+  };
-+in
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "storm";
-+  version = "1.10.0-unstable-2025-07-02";
++  pname = "carl-parser";
++  version = "0-unstable-2025-07-01";
 +
 +  src = fetchFromGitHub {
 +    owner = "moves-rwth";
-+    repo = "storm";
-+    rev = "c7448a2ee1c4db5d4bd892995768fa790247511b";
-+    hash = "sha256-U34tRdN4IGGq/39a5AmAYvuCTJE32btLbnxVK6T434o=";
++    repo = "carl-parser";
++    rev = "d3d697c36be065599178acb519e5857e3b1c7dc5";
++    hash = "sha256-RvJCQasDp9Wih8RyjkOOfk6O7sdiSpJzdh6kha48qKY=";
 +    fetchSubmodules = true;
 +  };
 +
-+  patches = [
-+    (substitute {
-+      src = ./dont-fetch-external.patch;
-+      substitutions = [
-+        "--subst-var-by"
-+        "l3ppSrc"
-+        "${l3ppSrc}"
-+      ];
-+    })
-+  ];
-+
-+  dontDetectUnsubstitutedVars = true;
-+
 +  nativeBuildInputs = [
 +    cmake
-+    automake
-+    autoconf
++    maven
++    jre
++    antlr4_8
++  ];
++
++  patches = [ ./cmake.patch ];
++
++  cmakeFlags = [
++    "-Dcarl_DIR=${carl-storm}/lib/cmake"
++    "-Dantlr4-runtime_DIR=${antlr4_8.runtime.cpp.dev}/lib/cmake/antlr4"
++    (lib.cmakeFeature "EIGEN3_INCLUDE_DIR" "${storm-eigen}/include/eigen3")
++    (lib.cmakeFeature "ANTLR4_INCLUDE_DIR" "${antlr4_8}/include/antlr4-runtime")
 +  ];
 +
 +  buildInputs = [
-+    boost
-+    cln
-+    gmp
-+    ginac
-+    glpk
-+    hwloc
-+    z3
-+    xercesc
-+    storm-eigen
 +    carl-storm
-+    tbb
-+    spot-automata
++    antlr4_8.runtime.cpp
++    storm-eigen
 +  ];
-+
-+  prePatch = ''
-+    substituteInPlace src/storm/adapters/eigen.h \
-+        --replace '<StormEigen/Eigen/Dense>' '<Eigen/Dense>' \
-+        --replace '<StormEigen/Eigen/Sparse>' '<Eigen/Sparse>' \
-+        --replace '<StormEigen/unsupported/Eigen/IterativeSolvers>' '<unsupported/Eigen/IterativeSolvers>'
-+  '';
-+
-+  cmakeFlags = [
-+    "-DSTORM_LOAD_QVBS=OFF"
-+    "-DSTORM_USE_INTELTBB=ON"
-+    "-Dcarl_DIR=${carl-storm}/lib/cmake"
-+    "-DEIGEN3_INCLUDE_DIR=${storm-eigen}/include/eigen3"
-+  ];
-+
-+  cmakeTargets = [ "storm-cli" ];
 +
 +  meta = {
-+    description = "Storm: modern probabilistic model checker";
-+    homepage = "https://www.stormchecker.org/";
-+    license = lib.licenses.gpl3Plus;
++    description = "An ANTLR-based parser which is meant as an extension to CArL.";
++    homepage = "https://github.com/moves-rwth/carl-parser";
++    license = lib.licenses.mit;
 +    maintainers = [ lib.maintainers.astrobeastie ];
 +    platforms = lib.platforms.linux ++ lib.platforms.darwin;
-+    longDescription = ''
-+      Storm is a C++20 probabilistic model checker supporting various engines,
-+      input languages (PRISM, JANI, etc.), LTL/PCTL/CSL, and includes stormpy bindings.
-+    '';
 +  };
 +})

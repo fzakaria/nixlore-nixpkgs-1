@@ -1,17 +1,17 @@
-From: "ProjectInitiative" <ProjectInitiative@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: signal-desktop
-Date: Tue, 24 Jun 2025 13:36:57 +0000
-Message-ID: <419547.c3000531614@nixpkgs.nixlore.dev>
-In-Reply-To: <419547@nixpkgs.nixlore.dev>
-References: <419547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] proton-ge-bin: GE-Proton10-3 -> GE-Proton10-4
+Date: Tue, 24 Jun 2025 13:37:10 +0000
+Message-ID: <419457.r2953886262@nixpkgs.nixlore.dev>
+In-Reply-To: <419457@nixpkgs.nixlore.dev>
+References: <419457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/419547#issuecomment-3000531614
-X-GitHub-Login: ProjectInitiative
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419457#pullrequestreview-2953886262
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@teutat3s this might be new, I see https://github.com/NixOS/nixpkgs/pull/419048
+Approved.
 
-I pulled in the latest nixpkgs this morning and still running into this build issue
+Reviewed-by: NotAShelf <NotAShelf@users.noreply.github.com>

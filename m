@@ -1,42 +1,40 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] phpPackages.php-codesniffer: 3.13.1 -> 3.13.2
+Subject: [PATCH 1/1] python3Packages.pontos: 25.4.0 -> 25.6.0
 Date: Tue, 24 Jun 2025 23:45:38 +0000
-Message-ID: <419718.patch.c42742c5a6e7@nixpkgs.nixlore.dev>
-In-Reply-To: <419718@nixpkgs.nixlore.dev>
-References: <419718@nixpkgs.nixlore.dev>
+Message-ID: <419719.patch.32b9c68ba12f@nixpkgs.nixlore.dev>
+In-Reply-To: <419719@nixpkgs.nixlore.dev>
+References: <419719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419718/commits/c42742c5a6e7fe741900cb8d18833ad3d1527ae7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419719/commits/32b9c68ba12f67af504296a961db9a2be7367de8
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/php-packages/php-codesniffer/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/pontos/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/php-packages/php-codesniffer/default.nix b/pkgs/development/php-packages/php-codesniffer/default.nix
-index c4a007031441..fb77f15451b1 100644
---- a/pkgs/development/php-packages/php-codesniffer/default.nix
-+++ b/pkgs/development/php-packages/php-codesniffer/default.nix
-@@ -6,16 +6,16 @@
+diff --git a/pkgs/development/python-modules/pontos/default.nix b/pkgs/development/python-modules/pontos/default.nix
+index b5f1fe44c994..839cd3c78c8b 100644
+--- a/pkgs/development/python-modules/pontos/default.nix
++++ b/pkgs/development/python-modules/pontos/default.nix
+@@ -19,7 +19,7 @@
  
- php.buildComposerProject2 (finalAttrs: {
-   pname = "php-codesniffer";
--  version = "3.13.1";
-+  version = "3.13.2";
+ buildPythonPackage rec {
+   pname = "pontos";
+-  version = "25.4.0";
++  version = "25.6.0";
+   pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "PHPCSStandards";
-     repo = "PHP_CodeSniffer";
-     tag = finalAttrs.version;
--    hash = "sha256-4znDEHFdDvshpa6BTyr+YV+IcSB486jTtnAk1fzPFt8=";
-+    hash = "sha256-W+svoVatRY53KM7ZJQmFxyDf+N738TrCljv1erZUFuU=";
+   disabled = pythonOlder "3.9";
+@@ -28,7 +28,7 @@ buildPythonPackage rec {
+     owner = "greenbone";
+     repo = "pontos";
+     tag = "v${version}";
+-    hash = "sha256-/RX4lYtMk+X4BmMWH8Su2sfE3sUTawxIb8D10UNvP/E=";
++    hash = "sha256-WRK+KxMUT2kk86KV8gGb8RvrtSvann4W/TkH3U9o+QI=";
    };
  
--  vendorHash = "sha256-j4SFRDf+JO3vnB7yo3wP9U00zjSPURr0fMuSvn4leAk=";
-+  vendorHash = "sha256-y1tC9owXaa/l6M4RH/DEIuqTWgcU7zjrWi//zjwMvuo=";
- 
-   meta = {
-     changelog = "https://github.com/PHPCSStandards/PHP_CodeSniffer/releases/tag/${finalAttrs.version}";
+   build-system = [ poetry-core ];

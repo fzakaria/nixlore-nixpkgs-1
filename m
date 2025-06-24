@@ -1,104 +1,58 @@
-From: "Kenichi Kamiya" <kachick1@gmail.com>
+From: "tuxy" <tuxy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] morewaita-icon-theme: 48.1 -> 48.2
-Date: Tue, 24 Jun 2025 10:47:14 +0000
-Message-ID: <419521.patch.867b22d69876@nixpkgs.nixlore.dev>
-In-Reply-To: <419521@nixpkgs.nixlore.dev>
-References: <419521@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xenia-canary: 0-unstable-2025-06-14 -> 0-unstable-2025-06-22
+Date: Tue, 24 Jun 2025 10:48:38 +0000
+Message-ID: <419522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419521/commits/867b22d69876c3c130e6506df337f573deca66b5
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419522
+X-GitHub-Login: tuxy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/somepaulo/MoreWaita/compare/v48.1...v48.2
+Bulk update for xenia-canary:
 
-This version requires an unmerged patch to avoid the `noBrokenSymlinks` error
+https://github.com/xenia-canary/xenia-canary/pull/647
+https://github.com/xenia-canary/xenia-canary/pull/648
+https://github.com/xenia-canary/xenia-canary/pull/652
+https://github.com/xenia-canary/xenia-canary/pull/655
+https://github.com/xenia-canary/xenia-canary/pull/656
+
+Updated llvmPackages to from 18 -> 19. Also fixing pr issues with nixpkgs.
+
+edit: nixpkgs CI is now ok.
+
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [X] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
 ---
- .../fix-broken-symlinks.patch                 | 48 +++++++++++++++++++
- .../mo/morewaita-icon-theme/package.nix       |  9 +++-
- 2 files changed, 55 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/by-name/mo/morewaita-icon-theme/fix-broken-symlinks.patch
 
-diff --git a/pkgs/by-name/mo/morewaita-icon-theme/fix-broken-symlinks.patch b/pkgs/by-name/mo/morewaita-icon-theme/fix-broken-symlinks.patch
-new file mode 100644
-index 000000000000..4c7e42f4afb6
---- /dev/null
-+++ b/pkgs/by-name/mo/morewaita-icon-theme/fix-broken-symlinks.patch
-@@ -0,0 +1,48 @@
-+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
-+From: Kenichi Kamiya <kachick1@gmail.com>
-+Date: Sun, 15 Jun 2025 10:35:51 +0900
-+Subject: [PATCH] Fix broken symlinks
-+
-+---
-+ scalable/apps/gnome-character-map.svg    | 2 +-
-+ symbolic/apps/pamac-manager-symbolic.svg | 2 +-
-+ symbolic/apps/pamac-symbolic.svg         | 2 +-
-+ symbolic/apps/pamac-updater-symbolic.svg | 2 +-
-+ 4 files changed, 4 insertions(+), 4 deletions(-)
-+
-+diff --git a/scalable/apps/gnome-character-map.svg b/scalable/apps/gnome-character-map.svg
-+index f04d4679adb66b897b42396e75896f4c46199c24..d400f7677eefaa10db958bb324247825d8c3578e 120000
-+--- a/scalable/apps/gnome-character-map.svg
-++++ b/scalable/apps/gnome-character-map.svg
-+@@ -1 +1 @@
-+-accessories-character-map.svg
-+\ No newline at end of file
-++../legacy/accessories-character-map.svg
-+\ No newline at end of file
-+diff --git a/symbolic/apps/pamac-manager-symbolic.svg b/symbolic/apps/pamac-manager-symbolic.svg
-+index 758557a5c791b43de172d29f466fe6b6cb9d5207..106458e72401668bca4b9457cd6c2eff9ea7e4e2 120000
-+--- a/symbolic/apps/pamac-manager-symbolic.svg
-++++ b/symbolic/apps/pamac-manager-symbolic.svg
-+@@ -1 +1 @@
-+-system-software-install-symbolic.svg
-+\ No newline at end of file
-++../legacy/system-software-install-symbolic.svg
-+\ No newline at end of file
-+diff --git a/symbolic/apps/pamac-symbolic.svg b/symbolic/apps/pamac-symbolic.svg
-+index 758557a5c791b43de172d29f466fe6b6cb9d5207..106458e72401668bca4b9457cd6c2eff9ea7e4e2 120000
-+--- a/symbolic/apps/pamac-symbolic.svg
-++++ b/symbolic/apps/pamac-symbolic.svg
-+@@ -1 +1 @@
-+-system-software-install-symbolic.svg
-+\ No newline at end of file
-++../legacy/system-software-install-symbolic.svg
-+\ No newline at end of file
-+diff --git a/symbolic/apps/pamac-updater-symbolic.svg b/symbolic/apps/pamac-updater-symbolic.svg
-+index 758557a5c791b43de172d29f466fe6b6cb9d5207..106458e72401668bca4b9457cd6c2eff9ea7e4e2 120000
-+--- a/symbolic/apps/pamac-updater-symbolic.svg
-++++ b/symbolic/apps/pamac-updater-symbolic.svg
-+@@ -1 +1 @@
-+-system-software-install-symbolic.svg
-+\ No newline at end of file
-++../legacy/system-software-install-symbolic.svg
-+\ No newline at end of file
-diff --git a/pkgs/by-name/mo/morewaita-icon-theme/package.nix b/pkgs/by-name/mo/morewaita-icon-theme/package.nix
-index 74b7318caec5..66a8d865ae1a 100644
---- a/pkgs/by-name/mo/morewaita-icon-theme/package.nix
-+++ b/pkgs/by-name/mo/morewaita-icon-theme/package.nix
-@@ -8,15 +8,20 @@
- }:
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "morewaita-icon-theme";
--  version = "48.1";
-+  version = "48.2";
- 
-   src = fetchFromGitHub {
-     owner = "somepaulo";
-     repo = "MoreWaita";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-18jI4hADVHC/WCmMTlA+VBuZ1jNGSxL+lO3GwWDiNoU=";
-+    hash = "sha256-eCMU5RNlqHN6tImGd2ur+rSC+kR5xQ8Zh4BaRgjBHVc=";
-   };
- 
-+  patches = [
-+    # Avoiding "ERROR: noBrokenSymlinks". ref: https://github.com/somepaulo/MoreWaita/pull/335
-+    ./fix-broken-symlinks.patch
-+  ];
-+
-   postPatch = ''
-     patchShebangs install.sh
- 
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/419522
+base-commit: e8a0a671c69b1a22e3b2d08238f20a24cad7d7fa

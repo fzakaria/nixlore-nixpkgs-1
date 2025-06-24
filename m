@@ -1,13 +1,13 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] workflows/labels: manage stale & merge conflict labels
-Date: Tue, 24 Jun 2025 17:56:42 +0000
-Message-ID: <419481.rc2164593217@nixpkgs.nixlore.dev>
+Date: Tue, 24 Jun 2025 17:59:26 +0000
+Message-ID: <419481.rc2164597284@nixpkgs.nixlore.dev>
 In-Reply-To: <419481.rc2164154450@nixpkgs.nixlore.dev>
 References: <419481@nixpkgs.nixlore.dev> <419481.rc2164154450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419481#discussion_r2164593217
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419481#discussion_r2164597284
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +                page: total_runs % Math.ceil(total_pulls / 100)
 > +              })).data.items
 
-> It seems unlikely that the "recently updated" (`updatedItems`) will match over 1000 items, but we could just handle that edge-case with a try-catch?
+> this can't happen
 
-I looked into this, and this can't happen. That's because `.paginate` works by following the `Link` headers in the response - and on the last supported page for the search request, there is no Link header for `next`.
-
-This only hit us, because we point at the respective `page` directly.
+As in the error can't occur, because `.paginate` will know it is on the last page?

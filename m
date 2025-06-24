@@ -1,48 +1,82 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sourcegit: 2025.19 -> 2025.23, add updateScript
-Date: Tue, 24 Jun 2025 09:01:44 +0000
-Message-ID: <419497@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sourcegit: 2025.19 -> 2025.23, add updateScript
+Date: Tue, 24 Jun 2025 09:01:45 +0000
+Message-ID: <419497.patch.8655c3569c49@nixpkgs.nixlore.dev>
+In-Reply-To: <419497@nixpkgs.nixlore.dev>
+References: <419497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419497
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419497/commits/8655c3569c49773d7514eb97855e0171d31ec22f
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/sourcegit-scm/sourcegit/releases
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/so/sourcegit/deps.json   | 10 ++++++++++
+ pkgs/by-name/so/sourcegit/package.nix |  8 ++++++--
+ 2 files changed, 16 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/419497
-base-commit: 5b62148ab01f6ec8d8cfbee579ebc462c251cfab
+diff --git a/pkgs/by-name/so/sourcegit/deps.json b/pkgs/by-name/so/sourcegit/deps.json
+index b702e5011c1e..2bc9068de752 100644
+--- a/pkgs/by-name/so/sourcegit/deps.json
++++ b/pkgs/by-name/so/sourcegit/deps.json
+@@ -104,6 +104,11 @@
+     "version": "1.44.1",
+     "hash": "sha256-0su/ylZ68+FDZ6mgfp3qsm7qpfPtD5SW75HXbVhs5qk="
+   },
++  {
++    "pname": "BitMiracle.LibTiff.NET",
++    "version": "2.4.660",
++    "hash": "sha256-J3nFOSYvXGizfrGdYiIOF/zKvMQJ/KaUi+lSmmD/9Xo="
++  },
+   {
+     "pname": "CommunityToolkit.Mvvm",
+     "version": "8.4.0",
+@@ -174,6 +179,11 @@
+     "version": "2.2.0-beta.4",
+     "hash": "sha256-kkNb9Jp7djvE2060+HIGoqnkFpOzQ5l/PK5oH4FO3e4="
+   },
++  {
++    "pname": "Pfim",
++    "version": "0.11.3",
++    "hash": "sha256-SNngIsloTjRymY64AGw+agXeG4U3kIgE+Pk8NqxMBO8="
++  },
+   {
+     "pname": "SkiaSharp",
+     "version": "2.88.9",
+diff --git a/pkgs/by-name/so/sourcegit/package.nix b/pkgs/by-name/so/sourcegit/package.nix
+index d5486e70bd91..4fc18113d035 100644
+--- a/pkgs/by-name/so/sourcegit/package.nix
++++ b/pkgs/by-name/so/sourcegit/package.nix
+@@ -15,17 +15,19 @@
+ 
+   git,
+   xdg-utils,
++
++  nix-update-script,
+ }:
+ 
+ buildDotnetModule (finalAttrs: {
+   pname = "sourcegit";
+-  version = "2025.19";
++  version = "2025.23";
+ 
+   src = fetchFromGitHub {
+     owner = "sourcegit-scm";
+     repo = "sourcegit";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-4DZ4fZPvDHmpKtre6Gl7YtjmFN+tglAW9+Axld+m7dM=";
++    hash = "sha256-q8w1AOVsj9zVGRQzn8paUnjH3VDf+2egVSjiH24q6zI=";
+   };
+ 
+   patches = [ ./fix-darwin-git-path.patch ];
+@@ -106,6 +108,8 @@ buildDotnetModule (finalAttrs: {
+       ln -s $out/bin/SourceGit $out/Applications/SourceGit.app/Contents/MacOS/SourceGit
+     '';
+ 
++  passthru.updateScript = nix-update-script { };
++
+   meta = {
+     changelog = "https://github.com/sourcegit-scm/sourcegit/releases/tag/${finalAttrs.src.tag}";
+     description = "Free & OpenSource GUI client for GIT users";

@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bundlerApp: compress man pages
-Date: Tue, 24 Jun 2025 10:06:14 +0000
-Message-ID: <419503.closed.1750759574@nixpkgs.nixlore.dev>
+Date: Tue, 24 Jun 2025 10:06:15 +0000
+Message-ID: <419503.reopened.1750759575@nixpkgs.nixlore.dev>
 In-Reply-To: <419503@nixpkgs.nixlore.dev>
 References: <419503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

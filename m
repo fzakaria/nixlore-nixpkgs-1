@@ -1,17 +1,20 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "Alexdelia" <Alexdelia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] workflows/labels: manage stale & merge conflict labels
-Date: Tue, 24 Jun 2025 09:09:16 +0000
-Message-ID: <419481.c2999473520@nixpkgs.nixlore.dev>
-In-Reply-To: <419481@nixpkgs.nixlore.dev>
-References: <419481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rmpc: 0.8.0 -> 0.9.0
+Date: Tue, 24 Jun 2025 09:11:02 +0000
+Message-ID: <419427.c2999482619@nixpkgs.nixlore.dev>
+In-Reply-To: <419427@nixpkgs.nixlore.dev>
+References: <419427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419481#issuecomment-2999473520
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419427#issuecomment-2999482619
+X-GitHub-Login: Alexdelia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> But this would cause the big list to change more frequently from run-to-run and thus make it more likely to miss some PRs when going from page-to-page in different runs. This problem still exists when older PRs are merged or closed, the whole list will shift a bit and thus some PRs will be lost in the current iteration.
+the description is not up-to-date
 
-I was going to hold off asking until I'd looked at the diff... But I was curious how you were handling pagination here. Especially given we're dealing with a moving target and between each run it is likely that more PRs were "updated", therefore shifting their position in search results and changing whether they match the search query.
+`rmpc` now supports more than just the `kitty` image protocol
+
+`github` about section:
+> A configurable, terminal based Media Player Client with album art support via **various terminal image protocols**

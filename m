@@ -1,108 +1,48 @@
-From: "Thierry Delafontaine" <delafthi@pm.me>
+From: "HU90m" <HU90m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] opencode: 0.1.185 -> 0.1.194
-Date: Tue, 24 Jun 2025 15:52:29 +0000
-Message-ID: <419604.patch.4acc22caf616@nixpkgs.nixlore.dev>
-In-Reply-To: <419604@nixpkgs.nixlore.dev>
-References: <419604@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] fusesoc: Updated to 2.4.3
+Date: Tue, 24 Jun 2025 15:53:25 +0000
+Message-ID: <419605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419604/commits/4acc22caf616f5958042d2746921f39203277edc
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419605
+X-GitHub-Login: HU90m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/opencode/package.nix | 37 ++++++++++++++++------------
- 1 file changed, 21 insertions(+), 16 deletions(-)
+The new `jsonschema2md` dependency isn't actually needed for FuseSoC but rather it's documentation build, so was removed rather than being packaged in nixpkgs. This should be fixed upstream in future versions.
 
-diff --git a/pkgs/by-name/op/opencode/package.nix b/pkgs/by-name/op/opencode/package.nix
-index 06673e3fa50a..0177c0224b4a 100644
---- a/pkgs/by-name/op/opencode/package.nix
-+++ b/pkgs/by-name/op/opencode/package.nix
-@@ -7,14 +7,15 @@
-   fetchurl,
-   nix-update-script,
-   testers,
-+  writableTmpDirAsHomeHook,
- }:
- 
- let
-   opencode-node-modules-hash = {
--    "aarch64-darwin" = "sha256-ZI4wJvBeSejhHjyRsYqpfUvJ959WU01JCW+2HIBs3Cg=";
--    "aarch64-linux" = "sha256-g/IyhBxVyU39rh2R9SfmHwBi4oMS12bo60Apbay06v0=";
--    "x86_64-darwin" = "sha256-ckWsqrwJEpL1ejrOSp5wTGwQYsDapLH3imNnSOEHQSw=";
--    "x86_64-linux" = "sha256-Q3zlrS7kuyKJReuIFqsqG5yfDuwLwBoCm0hUpJo9hSU=";
-+    "aarch64-darwin" = "sha256-+eXXWskZg0CIY12+Ee4Y3uwpB5I92grDiZ600Whzx/I=";
-+    "aarch64-linux" = "sha256-rxLPrYAIiKDh6de/GACPfcYXY7nIskqAu1Xi12y5DpU=";
-+    "x86_64-darwin" = "sha256-LOz7N6gMRaZLPks+y5fDIMOuUCXTWpHIss1v0LHPnqw=";
-+    "x86_64-linux" = "sha256-GKLR+T+lCa7GFQr6HqSisfa4uf8F2b79RICZmePmCBE=";
-   };
-   bun-target = {
-     "aarch64-darwin" = "bun-darwin-arm64";
-@@ -25,12 +26,12 @@ let
- in
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "opencode";
--  version = "0.1.189";
-+  version = "0.1.194";
-   src = fetchFromGitHub {
-     owner = "sst";
-     repo = "opencode";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-vQZE1b+/B3NV9wEp/T1ayP5pEuxmv37XRXx95XtUK9M=";
-+    hash = "sha256-51Mc0Qrg3C0JTpXl2OECKEUvle+6X+j9+/Blu8Nu9Ao=";
-   };
- 
-   tui = buildGoModule {
-@@ -38,7 +39,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     inherit (finalAttrs) version;
-     src = "${finalAttrs.src}/packages/tui";
- 
--    vendorHash = "sha256-cDQ2ElnpGIqbTt13OY8QKhey9CsI/DoClHQrEUkXBMk=";
-+    vendorHash = "sha256-hxtQHlaV2Em8CyTK3BNaoo/LgnGbMjj5XafbleF+p9I=";
- 
-     subPackages = [ "cmd/opencode" ];
- 
-@@ -46,7 +47,6 @@ stdenvNoCC.mkDerivation (finalAttrs: {
- 
-     ldflags = [
-       "-s"
--      "-w"
-       "-X=main.Version=${finalAttrs.version}"
-     ];
- 
-@@ -68,20 +68,25 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-       "SOCKS_SERVER"
-     ];
- 
--    nativeBuildInputs = [ bun ];
-+    nativeBuildInputs = [
-+      bun
-+      writableTmpDirAsHomeHook
-+    ];
- 
-     dontConfigure = true;
- 
-     buildPhase = ''
-+      runHook preBuild
-+
-+       export BUN_INSTALL_CACHE_DIR=$(mktemp -d)
- 
--      export HOME=$(mktemp -d)
--      export BUN_INSTALL_CACHE_DIR=$(mktemp -d)
-+       bun install \
-+         --filter=opencode \
-+         --force \
-+         --frozen-lockfile \
-+         --no-progress
- 
--      bun install \
--        --filter=opencode \
--        --force \
--        --frozen-lockfile \
--        --no-progress
-+      runHook postBuild
-     '';
- 
-     installPhase = ''
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [x] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/419605
+base-commit: b1fb0503ec5876a64c1f8c1efe9319b81d41020b

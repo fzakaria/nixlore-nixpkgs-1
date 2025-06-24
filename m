@@ -1,27 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "ironhak" <ironhak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] workflows/labels: manage stale & merge conflict labels
-Date: Tue, 24 Jun 2025 12:34:23 +0000
-Message-ID: <419481.rc2163871091@nixpkgs.nixlore.dev>
-In-Reply-To: <419481.rc2163677256@nixpkgs.nixlore.dev>
-References: <419481@nixpkgs.nixlore.dev> <419481.rc2163677256@nixpkgs.nixlore.dev>
+Subject: Re: Package Request: pter
+Date: Tue, 24 Jun 2025 12:34:25 +0000
+Message-ID: <419502.c3000254591@nixpkgs.nixlore.dev>
+In-Reply-To: <419502@nixpkgs.nixlore.dev>
+References: <419502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419481#discussion_r2163871091
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/419502#issuecomment-3000254591
+X-GitHub-Login: ironhak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/labels.yml b/.github/workflows/labels.yml
-> @@ -131,17 +131,27 @@ jobs:
-> [...]
->                throw new Error('Please enter "updated within" as integer in hours.')
->  
-> -            async function handlePullRequest(pull_request, done, cutoff) {
-> +            async function handleIssueAndPullRequest(item) {
->                try {
->                  const log = (k,v,skip) => {
-> -                  core.info(`PR #${pull_request.number} - ${k}: ${v}` + (skip ? ' (skipped)' : ''))
-> +                  core.info(`#${item.number} - ${k}: ${v}` + (skip ? ' (skipped)' : ''))
+Thanks so much! I'll try to find out the difference between yours and mine. Of course yours is better :) 
 
-With the name change to `handle()` only, I'd rather stick with `item`.
+No chance of someone making a package for it and having pter easily declarable inside environement pakcages?

@@ -1,15 +1,15 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [Backport release-25.05] Firefox: 139.0.4 -> 140.0; 128.11.0esr -> 128.12.0esr
-Date: Tue, 24 Jun 2025 13:45:49 +0000
-Message-ID: <419526.c3000565036@nixpkgs.nixlore.dev>
-In-Reply-To: <419526@nixpkgs.nixlore.dev>
-References: <419526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] workflows/labels: manage stale & merge conflict labels
+Date: Tue, 24 Jun 2025 13:45:50 +0000
+Message-ID: <419481.c3000565058@nixpkgs.nixlore.dev>
+In-Reply-To: <419481@nixpkgs.nixlore.dev>
+References: <419481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419526#issuecomment-3000565036
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419481#issuecomment-3000565058
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mweinelt to confirm, that's aarch64-darwin and it only happens when backported (not in 25.11)?
+Stale labeling doesn't work as expected, yet in https://github.com/NixOS/nixpkgs/pull/238561. This should not be stale!

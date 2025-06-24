@@ -1,60 +1,54 @@
-From: "brianmay" <brianmay@users.noreply.github.com>
+From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_openobserve_0.14.0_=E2=86=92_0.14.7?=
-Date: Tue, 24 Jun 2025 08:12:05 +0000
-Message-ID: <419488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/timekpr: init at 0.5.8
+Date: Tue, 24 Jun 2025 08:12:12 +0000
+Message-ID: <419487.rc2163254998@nixpkgs.nixlore.dev>
+In-Reply-To: <419487.patch.33dfc47d5e3b@nixpkgs.nixlore.dev>
+References: <419487@nixpkgs.nixlore.dev> <419487.patch.33dfc47d5e3b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/419488
-X-GitHub-Login: brianmay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419487#discussion_r2163254998
+X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+> diff --git a/pkgs/by-name/ti/timekpr/package.nix b/pkgs/by-name/ti/timekpr/package.nix
+> @@ -0,0 +1,175 @@
+> [...]
+> +              # Remove 'lib/' prefix and prepend '$out/lib/'
+> +              target_relative_path="''${dest_path#lib/}"
+> +              target_install_dir="$out/lib/$target_relative_path"
+> +              target_mode=444
+> +              ;;
+> +          var/*)
+> +              # Remove 'var/' prefix and prepend '$out/var/'
+> +              target_relative_path="''${dest_path#var/}"
 
-- Stable (25.05)
-
-### Package name
-
-openobserve
-
-### Upstream version
-
-0.14.7
-
-### Nixpkgs version
-
-0.14.0
-
-### Changelog
-
-_No response_
-
-### Additional context
-
-_No response_
-
-### Notify maintainers
-
-@happysalada
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/419488
+The use of double single quotes at the beginning of the variable assignment appears extraneous and may lead to unexpected path names. Consider verifying if these extra quotes are intended or if they can be removed for clarity.
+```suggestion
+              target_relative_path="${dest_path#usr/share/}"
+              target_install_dir="$out/share/$target_relative_path"
+              target_mode=444
+              ;;
+          usr/bin/*)
+              # Remove 'usr/bin/' prefix and prepend '$out/bin/'
+              target_relative_path="${dest_path#usr/bin/}"
+              target_install_dir="$out/bin/$target_relative_path"
+              target_mode=555
+              ;;
+          etc/*)
+              # Remove 'etc/' prefix and prepend '$out/etc/'
+              target_relative_path="${dest_path#etc/}"
+              target_install_dir="$out/etc/$target_relative_path"
+              target_mode=444
+              ;;
+          lib/*)
+              # Remove 'lib/' prefix and prepend '$out/lib/'
+              target_relative_path="${dest_path#lib/}"
+              target_install_dir="$out/lib/$target_relative_path"
+              target_mode=444
+              ;;
+          var/*)
+              # Remove 'var/' prefix and prepend '$out/var/'
+              target_relative_path="${dest_path#var/}"
+```

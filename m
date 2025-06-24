@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] guacamole-client: 1.5.5 -> 1.6.0
-Date: Tue, 24 Jun 2025 05:45:24 +0000
-Message-ID: <419410.merged.1750743924@nixpkgs.nixlore.dev>
-In-Reply-To: <419410@nixpkgs.nixlore.dev>
-References: <419410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] roddhjav-apparmor-rules: 0-unstable-2025-06-12 -> 0-unstable-2025-06-21
+Date: Tue, 24 Jun 2025 05:50:34 +0000
+Message-ID: <419399.merged.1750744234@nixpkgs.nixlore.dev>
+In-Reply-To: <419399@nixpkgs.nixlore.dev>
+References: <419399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419410
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419399
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 048f0d80fa4561695a3b3f0277ecc20105b1e8e4.
+Merged into master as 3515e24a18155120d39a82b8844b3bf67bc7cf9e.

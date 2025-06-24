@@ -1,15 +1,15 @@
-From: "vifino" <vifino@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] haproxy: 3.2.0 -> 3.2.1
-Date: Tue, 24 Jun 2025 20:01:13 +0000
-Message-ID: <418672.c3001704249@nixpkgs.nixlore.dev>
+Date: Tue, 24 Jun 2025 20:01:22 +0000
+Message-ID: <418672.merged.1750795282@nixpkgs.nixlore.dev>
 In-Reply-To: <418672@nixpkgs.nixlore.dev>
 References: <418672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418672#issuecomment-3001704249
-X-GitHub-Login: vifino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418672
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 7bfbc77d8201ebed7f3962cec8e54c48f01bf2cf.

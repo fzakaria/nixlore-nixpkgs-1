@@ -1,15 +1,16 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_postman_11.46.6_=E2=86=92_11.49.4?=
-Date: Tue, 24 Jun 2025 02:20:29 +0000
-Message-ID: <417009.closed.1750731629@nixpkgs.nixlore.dev>
-In-Reply-To: <417009@nixpkgs.nixlore.dev>
-References: <417009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] which: add mdaniels5757 as maintainer, set updateScript, use finalAttrs
+Date: Tue, 24 Jun 2025 03:07:40 +0000
+Message-ID: <416757.c2998639266@nixpkgs.nixlore.dev>
+In-Reply-To: <416757@nixpkgs.nixlore.dev>
+References: <416757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/417009
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416757#issuecomment-2998639266
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Successfully created backport PR for `release-25.05`:
+- #419440

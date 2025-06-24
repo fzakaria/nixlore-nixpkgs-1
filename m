@@ -1,55 +1,52 @@
-From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] citrix_workspace: 25.03.0.66 -> 25.05.0.44
-Date: Tue, 24 Jun 2025 18:32:35 +0000
-Message-ID: <419646.patch.6f311e1e0612@nixpkgs.nixlore.dev>
-In-Reply-To: <419646@nixpkgs.nixlore.dev>
-References: <419646@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wavebox: drop
+Date: Tue, 24 Jun 2025 18:35:44 +0000
+Message-ID: <419647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419646/commits/6f311e1e06120538142ee4e6a7385301b71bdf75
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419647
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/remote/citrix-workspace/sources.nix     | 10 ++++++++++
- pkgs/top-level/all-packages.nix                        |  3 ++-
- 2 files changed, 12 insertions(+), 1 deletion(-)
+wavebox was only updated by r-ryantm since mid 2024. Backports are often done late or missing (24.11 received its last update in Feb). This is not acceptable for a browser, a security critical package.
 
-diff --git a/pkgs/applications/networking/remote/citrix-workspace/sources.nix b/pkgs/applications/networking/remote/citrix-workspace/sources.nix
-index 6bcf1307deda..597d24487271 100644
---- a/pkgs/applications/networking/remote/citrix-workspace/sources.nix
-+++ b/pkgs/applications/networking/remote/citrix-workspace/sources.nix
-@@ -95,6 +95,16 @@ let
-       homepage = "https://www.citrix.com/downloads/workspace-app/legacy-workspace-app-for-linux/workspace-app-for-linux-latest-2503.html";
-     };
- 
-+    "25.05.0" = {
-+      major = "25";
-+      minor = "05";
-+      patch = "0";
-+      x64hash = "0fwqsxggswms40b5k8saxpm1ghkxppl27x19w8jcslq1f0i1fwqx";
-+      x86hash = "";
-+      x64suffix = "44";
-+      x86suffix = "";
-+      homepage = "https://www.citrix.com/downloads/workspace-app/linux/workspace-app-for-linux-latest.html";
-+    };
-   };
- 
-   # Retain attribute-names for abandoned versions of Citrix workspace to
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a5fa720ed543..cdd826124d45 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2554,8 +2554,9 @@ with pkgs;
-     citrix_workspace_24_08_0
-     citrix_workspace_24_11_0
-     citrix_workspace_25_03_0
-+    citrix_workspace_25_05_0
-     ;
--  citrix_workspace = citrix_workspace_25_03_0;
-+  citrix_workspace = citrix_workspace_25_05_0;
- 
-   cmst = libsForQt5.callPackage ../tools/networking/cmst { };
- 
+Also, it has no committer among its maintainers, which [is required](https://github.com/NixOS/nixpkgs/tree/master/pkgs#quick-start-to-adding-a-package).
+
+As a personal note: Please do consider if you want to maintain a browser, for Nixpkgs this means manually updating the package very timely. If you find a committer who is willing to co-maintain, feel free to re-introduce this package. Also you can consider maintaining this package outside of Nixpkgs.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/419647
+base-commit: 497681876754e8b9ed5772b050187292707bd818

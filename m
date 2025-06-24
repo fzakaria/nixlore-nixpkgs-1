@@ -1,32 +1,32 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.mmengine: fix on python 3.13
-Date: Tue, 24 Jun 2025 15:58:01 +0000
-Message-ID: <419607.patch.f005289e1232@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.mmcv: fix on python 3.13
+Date: Tue, 24 Jun 2025 15:58:02 +0000
+Message-ID: <419607.patch.d5a9a624062d@nixpkgs.nixlore.dev>
 In-Reply-To: <419607@nixpkgs.nixlore.dev>
 References: <419607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419607/commits/f005289e1232e42a8833fba962de9b2e6d21dfdd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419607/commits/d5a9a624062d065e0328c13cae42fa05bc2b2d1e
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/mmengine/default.nix       | 20 +++++++++++++++----
- 1 file changed, 16 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/mmcv/default.nix | 15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mmengine/default.nix b/pkgs/development/python-modules/mmengine/default.nix
-index 3de90cbfd427..816b042cf7bf 100644
---- a/pkgs/development/python-modules/mmengine/default.nix
-+++ b/pkgs/development/python-modules/mmengine/default.nix
-@@ -52,10 +52,22 @@ buildPythonPackage rec {
-     })
-   ];
+diff --git a/pkgs/development/python-modules/mmcv/default.nix b/pkgs/development/python-modules/mmcv/default.nix
+index 3f7b5f9f4ce9..cc9efa952bf3 100644
+--- a/pkgs/development/python-modules/mmcv/default.nix
++++ b/pkgs/development/python-modules/mmcv/default.nix
+@@ -48,10 +48,17 @@ buildPythonPackage rec {
+     hash = "sha256-NNF9sLJWV1q6uBE73LUW4UWwYm4TBMTBJjJkFArBmsc=";
+   };
  
 -  postPatch = ''
--    substituteInPlace tests/test_config/test_lazy.py \
--      --replace-fail "import numpy.compat" ""
+-    substituteInPlace setup.py \
+-      --replace-fail "cpu_use = 4" "cpu_use = $NIX_BUILD_CORES"
 -  '';
 +  postPatch =
 +    # Fails in python >= 3.13
@@ -36,14 +36,9 @@ index 3de90cbfd427..816b042cf7bf 100644
 +    # https://peps.python.org/pep-0558/
 +    ''
 +      substituteInPlace setup.py \
-+        --replace-fail \
-+          "return locals()['__version__']" \
-+          "return '${version}'"
-+    ''
-+    + ''
-+      substituteInPlace tests/test_config/test_lazy.py \
-+        --replace-fail "import numpy.compat" ""
++        --replace-fail "cpu_use = 4" "cpu_use = $NIX_BUILD_CORES" \
++        --replace-fail "return locals()['__version__']" "return '${version}'"
 +    '';
  
-   build-system = [ setuptools ];
- 
+   nativeBuildInputs = [
+     ninja

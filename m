@@ -1,36 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] twilio-cli: 5.23.1 -> 6.0.0
-Date: Tue, 24 Jun 2025 13:01:42 +0000
-Message-ID: <419559.patch.b9b805b92321@nixpkgs.nixlore.dev>
-In-Reply-To: <419559@nixpkgs.nixlore.dev>
-References: <419559@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] olivetin: 2025.6.6 -> 2025.6.22
+Date: Tue, 24 Jun 2025 13:01:56 +0000
+Message-ID: <419560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419559/commits/b9b805b92321715f3c850c4c6a11440b386ca490
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419560
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tw/twilio-cli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #419110.
 
-diff --git a/pkgs/by-name/tw/twilio-cli/package.nix b/pkgs/by-name/tw/twilio-cli/package.nix
-index 780a73fbd8f6..1bfc3d3e3f0b 100644
---- a/pkgs/by-name/tw/twilio-cli/package.nix
-+++ b/pkgs/by-name/tw/twilio-cli/package.nix
-@@ -8,11 +8,11 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "twilio-cli";
--  version = "5.23.1";
-+  version = "6.0.0";
- 
-   src = fetchzip {
-     url = "https://twilio-cli-prod.s3.amazonaws.com/twilio-v${finalAttrs.version}/twilio-v${finalAttrs.version}.tar.gz";
--    hash = "sha256-GPOISOR3N8CTS7eNtDYQkzX1bjZYfOMz4zj//K32Dsw=";
-+    hash = "sha256-Trg5UIySxPbwDoXYF4xNSVjP2xXqBVxMHEqOdzpIiaI=";
-   };
- 
-   buildInputs = [ nodejs-slim ];
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/419560
+base-commit: 20e085b99c8b0ce50b2bc08ae9c2d9259e04ad1e

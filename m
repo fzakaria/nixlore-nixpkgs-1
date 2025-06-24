@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ibus-engines.typing-booster-unwrapped: 2.27.64 -> 2.27.65
-Date: Tue, 24 Jun 2025 19:54:13 +0000
-Message-ID: <419669.patch.2d96edf9fb2f@nixpkgs.nixlore.dev>
-In-Reply-To: <419669@nixpkgs.nixlore.dev>
-References: <419669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Reapply "workflows/labels: manage stale & merge conflict labels"
+Date: Tue, 24 Jun 2025 19:55:26 +0000
+Message-ID: <419654.rc2164784530@nixpkgs.nixlore.dev>
+In-Reply-To: <419654.rc2164753900@nixpkgs.nixlore.dev>
+References: <419654@nixpkgs.nixlore.dev> <419654.rc2164753900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419669/commits/2d96edf9fb2faf76ec2a6040c592d12755e3c276
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419654#discussion_r2164784530
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../inputmethods/ibus-engines/ibus-typing-booster/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/.github/workflows/labels.yml b/.github/workflows/labels.yml
+> @@ -232,81 +193,187 @@ jobs:
+> [...]
+> +                page: total_runs % Math.ceil(total_pulls / 100)
+> +              })).data.items
+> +
+> +              // Some items might be in both search results, so filtering out duplicates as well.
+> +              const items = [].concat(updatedItems, allItems)
+> +                .filter((thisItem, idx, arr) => idx == arr.findIndex(firstItem => firstItem.number == thisItem.number))
+> +
+> +              ;(await Promise.allSettled(items.map(handle)))
 
-diff --git a/pkgs/tools/inputmethods/ibus-engines/ibus-typing-booster/default.nix b/pkgs/tools/inputmethods/ibus-engines/ibus-typing-booster/default.nix
-index f6c00c245a44..c874580f840f 100644
---- a/pkgs/tools/inputmethods/ibus-engines/ibus-typing-booster/default.nix
-+++ b/pkgs/tools/inputmethods/ibus-engines/ibus-typing-booster/default.nix
-@@ -25,13 +25,13 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "ibus-typing-booster";
--  version = "2.27.64";
-+  version = "2.27.65";
- 
-   src = fetchFromGitHub {
-     owner = "mike-fabian";
-     repo = "ibus-typing-booster";
-     rev = version;
--    hash = "sha256-ZeAmIZNayXpy1jplMzT1PR0E4gCtn9vVLb1CtRXBNWY=";
-+    hash = "sha256-panhKPoSs/rObr1kgAyznZCveiYKVJv1O0hI7dgdKKI=";
-   };
- 
-   nativeBuildInputs = [
+Yes. This is one of the very few cases where a `;` is needed in Javascript - because this command starts with `(`. Without `;`, this would be interpreted as a function call on the result of the line before... which results in very funny / odd error messages. I previously had the `;` at the end of the line before.. but then it bit me more than once after moving things around, so I moved it where it belongs: To that odd parenthesized top-level await statement.

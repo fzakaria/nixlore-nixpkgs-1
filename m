@@ -1,52 +1,81 @@
-From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
+From: "Amadej Kastelic" <amadejkastelic7@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] pter: init at 3.20.1
-Date: Tue, 24 Jun 2025 12:18:44 +0000
-Message-ID: <419544@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.pytodotxt: init at 3.0.0
+Date: Tue, 24 Jun 2025 12:18:45 +0000
+Message-ID: <419544.patch.5012fd561564@nixpkgs.nixlore.dev>
+In-Reply-To: <419544@nixpkgs.nixlore.dev>
+References: <419544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419544
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419544/commits/5012fd56156455c67d424870323c69c19b1d40c2
 X-GitHub-Login: amadejkastelic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #419502
-
-Also had to add two new python packages that pter depends on:
-- cursedspace
-- pytodotxt
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ .../python-modules/pytodotxt/default.nix      | 42 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 44 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pytodotxt/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/419544
-base-commit: ad9f5fcf6b2eb1b70695f8122121760a98b52bd8
+diff --git a/pkgs/development/python-modules/pytodotxt/default.nix b/pkgs/development/python-modules/pytodotxt/default.nix
+new file mode 100644
+index 000000000000..9552d1105c7c
+--- /dev/null
++++ b/pkgs/development/python-modules/pytodotxt/default.nix
+@@ -0,0 +1,42 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitea,
++  setuptools,
++  unittestCheckHook,
++}:
++
++buildPythonPackage rec {
++  pname = "pytodotxt";
++  version = "3.0.0";
++  pyproject = true;
++
++  src = fetchFromGitea {
++    domain = "codeberg.org";
++    owner = "vonshednob";
++    repo = "pytodotxt";
++    tag = "v${version}";
++    hash = "sha256-f85PgMIMoR/HPPqTdwjymF1mE19pWaPMtSJNQ8UfvP0=";
++  };
++
++  build-system = [ setuptools ];
++
++  nativeCheckInputs = [
++    unittestCheckHook
++  ];
++
++  unittestFlagsArray = [
++    "-s"
++    "tests"
++  ];
++
++  pythonImportsCheck = [ "pytodotxt" ];
++
++  meta = {
++    description = "Python library to access todo.txt-like task lists";
++    homepage = "https://vonshednob.cc/pytodotxt/";
++    changelog = "https://codeberg.org/vonshednob/pytodotxt/src/branch/main/CHANGELOG.md";
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.amadejkastelic ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 8e2bc6a2c695..91f8c089436f 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -14717,6 +14717,8 @@ self: super: with self; {
+ 
+   pytmx = callPackage ../development/python-modules/pytmx { };
+ 
++  pytodotxt = callPackage ../development/python-modules/pytodotxt { };
++
+   pytomlpp = callPackage ../development/python-modules/pytomlpp { };
+ 
+   pytomorrowio = callPackage ../development/python-modules/pytomorrowio { };

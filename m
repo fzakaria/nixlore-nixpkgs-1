@@ -1,42 +1,28 @@
-From: "Armin Mahdilou" <Armin.Mahdilou@gmail.com>
+From: "felschr" <felschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] winbox: add UDP port range
-Date: Tue, 24 Jun 2025 21:32:22 +0000
-Message-ID: <419696.patch.f1dc4ca736b8@nixpkgs.nixlore.dev>
-In-Reply-To: <419696@nixpkgs.nixlore.dev>
-References: <419696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.11] {tor,mullvad}-browser: 14.5.3 -> 14.5.4
+Date: Tue, 24 Jun 2025 21:32:29 +0000
+Message-ID: <419694.c3001953778@nixpkgs.nixlore.dev>
+In-Reply-To: <419694@nixpkgs.nixlore.dev>
+References: <419694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419696/commits/f1dc4ca736b8a8f8a81a63df892dbcb7c3e5475f
-X-GitHub-Login: 1nv0k32
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419694#issuecomment-3001953778
+X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wine needs to listen to UDP ports 40k to 50k. Winbox can
-use these ports to discover and connect.
+## `nixpkgs-review` result
 
-Signed-off-by: Armin Mahdilou <Armin.Mahdilou@gmail.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 419694`
+Commit: `61551f162e3abb4f0114164546bba7a1f3c4c71a`
+
 ---
- nixos/modules/programs/winbox.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+### `x86_64-linux`
 
-diff --git a/nixos/modules/programs/winbox.nix b/nixos/modules/programs/winbox.nix
-index d4be0a08d871..e0643030166b 100644
---- a/nixos/modules/programs/winbox.nix
-+++ b/nixos/modules/programs/winbox.nix
-@@ -24,6 +24,14 @@ in
- 
-   config = lib.mkIf cfg.enable {
-     environment.systemPackages = [ cfg.package ];
--    networking.firewall.allowedUDPPorts = lib.optionals cfg.openFirewall [ 5678 ];
-+    networking.firewall = lib.mkIf cfg.openFirewall {
-+      allowedUDPPorts = [ 5678 ];
-+      allowedUDPPortRanges = [
-+        {
-+          from = 40000;
-+          to = 50000;
-+        }
-+      ];
-+    };
-   };
- }
+  :white_check_mark: 2 packages built:
+
+- mullvad-browser
+- tor-browser

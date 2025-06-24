@@ -1,15 +1,15 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "Nebucatnetzer" <Nebucatnetzer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Resizing Rio window crashes GNOME
-Date: Tue, 17 Jun 2025 13:21:45 +0000
-Message-ID: <271214.closed.1750166505@nixpkgs.nixlore.dev>
-In-Reply-To: <271214@nixpkgs.nixlore.dev>
-References: <271214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] librenms-agent: init, nixos/librenms-agent: init
+Date: Tue, 24 Jun 2025 16:04:18 +0000
+Message-ID: <271427.c3001077058@nixpkgs.nixlore.dev>
+In-Reply-To: <271427@nixpkgs.nixlore.dev>
+References: <271427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271214
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271427#issuecomment-3001077058
+X-GitHub-Login: Nebucatnetzer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+What is required to get this going again?

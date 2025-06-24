@@ -1,51 +1,84 @@
-From: "nerdbude" <nerdbude@users.noreply.github.com>
+From: "nerdbude" <post@nerbude.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] dsym: init at 1.0.3
-Date: Tue, 24 Jun 2025 08:38:16 +0000
-Message-ID: <419494@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/10] Add 0x17 to the maintainer list
+Date: Tue, 24 Jun 2025 08:38:17 +0000
+Message-ID: <419494.patch.63f308338109@nixpkgs.nixlore.dev>
+In-Reply-To: <419494@nixpkgs.nixlore.dev>
+References: <419494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419494/commits/63f3083381097c4f1693179179a9b18983908504
 X-GitHub-Login: nerdbude
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Motivation for this change
-
-This PR adds `dsym`, a tool to manage dotfiles with Git, to nixpkgs.
-It simplifies managing dotfiles by providing a clean CLI interface.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [X] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ maintainers/maintainer-list.nix  | 11 ++++++++++
+ pkgs/by-name/ds/dsym/default.nix | 35 ++++++++++++++++++++++++++++++++
+ 2 files changed, 46 insertions(+)
+ create mode 100644 pkgs/by-name/ds/dsym/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/419494
-base-commit: 5dbc8a39b5e8ef70341156f3898616d1280b73b3
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index bbfa91c4d222..155905edd383 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -96,7 +96,18 @@
+     github = "0x120581f";
+     githubId = 130835755;
+   };
++<<<<<<< HEAD
+   _0x3f = {
++=======
++  _0x17 = {
++    email = "nixpkgs@nerdbude.com";
++    matrix = "@0x17:kyb3r.space";
++    name = "0x17";
++    github = "nerdbude";
++    githubId = 55981615;
++  };
++ _0x3f = {
++>>>>>>> 926ca8ab1b58 (Add 0x17 to the maintainer list)
+     name = "0x3f";
+     github = "0x3fiona";
+     githubId = 178507884;
+diff --git a/pkgs/by-name/ds/dsym/default.nix b/pkgs/by-name/ds/dsym/default.nix
+new file mode 100644
+index 000000000000..0f53227d1fab
+--- /dev/null
++++ b/pkgs/by-name/ds/dsym/default.nix
+@@ -0,0 +1,35 @@
++{
++  lib,
++  python3,
++  fetchFromGitHub,
++}:
++
++python3.pkgs.buildPythonApplication rec {
++  pname = "dsym";
++  version = "1.0.3";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "nerdbude";
++    repo = "dsym";
++    rev = version;
++    hash = "sha256-rJHW0/odcav/3H7REBhMqKlORpsFdWJdO5pzowFhbDY=";
++  };
++
++  build-system = [
++    python3.pkgs.setuptools
++    python3.pkgs.wheel
++  ];
++
++  pythonImportsCheck = [
++    "dsym"
++  ];
++
++  meta = {
++    description = "Manage your dotfiles";
++    homepage = "https://github.com/nerdbude/dsym";
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [ 0x17 ];
++    mainProgram = "dsym";
++  };
++}

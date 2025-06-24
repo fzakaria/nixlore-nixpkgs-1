@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] olivetin: 2025.6.6 -> 2025.6.22
-Date: Tue, 24 Jun 2025 13:01:56 +0000
-Message-ID: <419110.c3000403248@nixpkgs.nixlore.dev>
-In-Reply-To: <419110@nixpkgs.nixlore.dev>
-References: <419110@nixpkgs.nixlore.dev>
+Subject: Re: nixos/paperless: Endless loading / service not responding after some usage
+Date: Tue, 24 Jun 2025 13:03:03 +0000
+Message-ID: <419274.c3000406679@nixpkgs.nixlore.dev>
+In-Reply-To: <419274@nixpkgs.nixlore.dev>
+References: <419274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419110#issuecomment-3000403248
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/419274#issuecomment-3000406679
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #419560
+You are using sqlite, right? Can you try switching to postgres?
+
+PS: Please don't post journalctl logs with -x, as the explanations there are pretty much useless.

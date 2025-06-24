@@ -1,48 +1,66 @@
-From: "phodina" <phodina@users.noreply.github.com>
+From: "Petr Hodina" <petr.hodina@luxonis.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] oakctl: 0.2.12 -> 0.11.0
-Date: Tue, 24 Jun 2025 09:01:58 +0000
-Message-ID: <419499@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] oakctl: 0.2.12 -> 0.11.0
+Date: Tue, 24 Jun 2025 09:01:59 +0000
+Message-ID: <419499.patch.6f0ded032df7@nixpkgs.nixlore.dev>
+In-Reply-To: <419499@nixpkgs.nixlore.dev>
+References: <419499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419499
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419499/commits/6f0ded032df79790f07e0115cc55a7a1308eab52
 X-GitHub-Login: phodina
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update to latest version
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/oa/oakctl/package.nix | 15 +++++++++------
+ 1 file changed, 9 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/419499
-base-commit: 5b62148ab01f6ec8d8cfbee579ebc462c251cfab
+diff --git a/pkgs/by-name/oa/oakctl/package.nix b/pkgs/by-name/oa/oakctl/package.nix
+index 2f8f4f2a2a43..dfad861ca1be 100644
+--- a/pkgs/by-name/oa/oakctl/package.nix
++++ b/pkgs/by-name/oa/oakctl/package.nix
+@@ -9,26 +9,26 @@
+ }:
+ 
+ let
+-  version = "0.2.12";
++  version = "0.11.0";
+ 
+   # Note: Extracted from install script
+   # https://oakctl-releases.luxonis.com/oakctl-installer.sh
+   sources = {
+     x86_64-linux = fetchurl {
+       url = "https://oakctl-releases.luxonis.com/data/${version}/linux_x86_64/oakctl";
+-      hash = "sha256-HCnFD0LD6sQp9k3SP2g4svjA5/kLvfrnN+IwiuMWGCY=";
++      hash = "sha256-AJo1xFKWtjMZNsY9M2cENe+3y9Simv+mT/fLKOWeIys=";
+     };
+     aarch64-linux = fetchurl {
+       url = "https://oakctl-releases.luxonis.com/data/${version}/linux_aarch64/oakctl";
+-      hash = "sha256-1oJQs57/tW3rsMM+LAuKiBUf1aKOKFoPQAMcVUfXqlE=";
++      hash = "sha256-sRHfmv1cUWCWkQHARpzTgSns464RlAkgw/JOKPQk//8=";
+     };
+     aarch64-darwin = fetchurl {
+       url = "https://oakctl-releases.luxonis.com/data/${version}/darwin_arm64/oakctl";
+-      hash = "sha256-arS2qfd/Z/ZCNWAKD9bc2PMwkhVtO5WViTibMST7zd8=";
++      hash = "sha256-AgvV8rgVaD+TrjTDvWPGXVSBk9YUVmh7OK3j5mNU+0s=";
+     };
+     x86_64-darwin = fetchurl {
+       url = "https://oakctl-releases.luxonis.com/data/${version}/darwin_x86_64/oakctl";
+-      hash = "sha256-yyvDQbFEtlB8xmdbxquy22wAIUcCSVchP/AuSpi4TAU=";
++      hash = "sha256-AgvV8rgVaD+TrjTDvWPGXVSBk9YUVmh7OK3j5mNU+0s=";
+     };
+   };
+ 
+@@ -51,7 +51,10 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   nativeBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [ autoPatchelfHook ];
+ 
+-  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [ libgcc ];
++  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
++    libgcc
++    stdenv.cc.cc.lib
++  ];
+ 
+   installPhase = ''
+     runHook preInstall

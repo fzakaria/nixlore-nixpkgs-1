@@ -1,19 +1,31 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mastodon: 4.3.8 -> 4.4.0
-Date: Tue, 24 Jun 2025 21:05:50 +0000
-Message-ID: <414502.c3001860279@nixpkgs.nixlore.dev>
-In-Reply-To: <414502@nixpkgs.nixlore.dev>
-References: <414502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/newt: init
+Date: Tue, 24 Jun 2025 21:22:36 +0000
+Message-ID: <414337.rc2164936191@nixpkgs.nixlore.dev>
+In-Reply-To: <414337.patch.9501130c3886@nixpkgs.nixlore.dev>
+References: <414337@nixpkgs.nixlore.dev> <414337.patch.9501130c3886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414502#issuecomment-3001860279
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414337#discussion_r2164936191
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Or `services.mastodon.environments` to avoid changing the current settings.
+> diff --git a/nixos/modules/services/networking/newt.nix b/nixos/modules/services/networking/newt.nix
+> @@ -0,0 +1,166 @@
+> [...]
+> +let
+> +  cfg = config.services.newt;
+> +in
+> +{
+> +  options = {
+> +    services.newt = {
+> +      enable = lib.mkEnableOption "Newt, user space tunnel client for Pangolin";
+> +
 
-> The referrer could just be set using `services.mastodon.extraConfig.ALLOW_REFERRER_ORIGIN = true`. I know this is true for a lot of other settings that we already have dedicated options for, but I'm really skeptical of adding even more abstractions to the Mastodon configuration interface.
-
-Then the presence of such a parameter can only be found out from the mastodon documentation.
+```suggestion
+      enable = lib.mkEnableOption "Newt, user space tunnel client for Pangolin";
+      package = lib.mkPackageOption ...
+```
+and don't forget `cfg.package` too.

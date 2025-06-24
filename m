@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-public-api: 0.47.1 -> 0.48.0
-Date: Tue, 24 Jun 2025 12:52:02 +0000
-Message-ID: <419552.c3000353654@nixpkgs.nixlore.dev>
-In-Reply-To: <419552@nixpkgs.nixlore.dev>
-References: <419552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Plasma 6.4.1
+Date: Tue, 24 Jun 2025 12:52:28 +0000
+Message-ID: <419554.r2953706387@nixpkgs.nixlore.dev>
+In-Reply-To: <419554@nixpkgs.nixlore.dev>
+References: <419554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419552#issuecomment-3000353654
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419554#pullrequestreview-2953706387
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One or more checks are still pending, I will retry this after they complete. Darwin checks can be ignored.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

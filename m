@@ -1,25 +1,30 @@
-From: "RoyalOughtness" <RoyalOughtness@users.noreply.github.com>
+From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Package request: Trivalent Browser (previously known as hardened-chromium)
-Date: Tue, 24 Jun 2025 21:06:59 +0000
-Message-ID: <352131.c3001862844@nixpkgs.nixlore.dev>
+Date: Tue, 24 Jun 2025 22:07:57 +0000
+Message-ID: <352131.c3002022252@nixpkgs.nixlore.dev>
 In-Reply-To: <352131@nixpkgs.nixlore.dev>
 References: <352131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352131#issuecomment-3001862844
-X-GitHub-Login: RoyalOughtness
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352131#issuecomment-3002022252
+X-GitHub-Login: surfaceflinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@surfaceflinger I'm not sure where you got this information... 😅 
+I wrote that comment before looking at Secureblue itself, I eventually did read the docs but forgor about this comment, lmao
+I remembered reading few articles/discussions suggesting to use suid sandbox and have user namespaces disabled, wasn't aware of solving this with Selinux. but selinux isn't available yet in nixpkgs, there's an open PR though (https://github.com/NixOS/nixpkgs/pull/396177)
 
-> Executable should be wrapped with hardened_malloc preloaded
+Regarding LD_PRELOAD, Vanadium suggests that it's using malloc from OS
 
-It's the opposite, you want to prevent it from being preloaded like Trivalent [does](https://github.com/secureblue/Trivalent/blob/live/build/trivalent.sh#L67). Chromium has its own allocator.
+> GrapheneOS already provides a hardened malloc implementation so there's no need for Vanadium to replace it.
 
-> It should be integrated inside security.chromiumSuidSandbox because Trivalent is meant to use SUID sandbox on secureblue.
+(but [here](https://grapheneos.social/@GrapheneOS/111693423025940806) they say that it's using PartitionAlloc)
 
-The opposite. Trivalent does **not** use the suid sandbox on secureblue. We remove suid from much as possible and our images will be going suidless once Polkit 127 ships and drops their dependency on suid. 
+> In Vanadium, we enable Chromium's PartitionAlloc MTE implementation. 
 
-Trivalent uses the namespace layer-1 sandbox. It's granted an exemption to our unconfined user namespaces SELinux [restriction](https://github.com/secureblue/secureblue/tree/live/files/scripts/selinux/user_namespace) via our policy to [confine Trivalent](https://github.com/secureblue/secureblue/blob/live/files/scripts/selinux/trivalent/trivalent.te).
+also Secureblue mentions this in features
+
+> Install and enable [hardened_malloc](https://github.com/GrapheneOS/hardened_malloc) globally, including for Flatpaks.
+
+so in the end I assumed this would be true for Trivalent too :p

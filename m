@@ -1,48 +1,111 @@
-From: "dwt" <dwt@users.noreply.github.com>
+From: =?utf-8?q?Martin_Ha=CC=88cker?= <spamfaenger@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] llm-lmstudio: init at 0.2.1
-Date: Tue, 24 Jun 2025 06:40:49 +0000
-Message-ID: <419464@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] llm-lmstudio: init at 0.2.1
+Date: Tue, 24 Jun 2025 06:40:50 +0000
+Message-ID: <419464.patch.a9a4d79c197d@nixpkgs.nixlore.dev>
+In-Reply-To: <419464@nixpkgs.nixlore.dev>
+References: <419464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419464
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419464/commits/a9a4d79c197db7374b296ee461b9dde29fefe25a
 X-GitHub-Login: dwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This Package allows you to easily hook into the models you serve with lm-studio from the shell with the llm tool. I find it invaluable to access those models with ease and introduce them into advanced workflows.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ .../python-modules/llm-lmstudio/default.nix   | 59 +++++++++++++++++++
+ .../python-modules/llm/default.nix            |  1 +
+ pkgs/top-level/python-packages.nix            |  2 +
+ 3 files changed, 62 insertions(+)
+ create mode 100644 pkgs/development/python-modules/llm-lmstudio/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/419464
-base-commit: 5156de68c554d9837ad0d69874b9cd442a5b1704
+diff --git a/pkgs/development/python-modules/llm-lmstudio/default.nix b/pkgs/development/python-modules/llm-lmstudio/default.nix
+new file mode 100644
+index 000000000000..35ea01899c26
+--- /dev/null
++++ b/pkgs/development/python-modules/llm-lmstudio/default.nix
+@@ -0,0 +1,59 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  setuptools,
++  wheel,
++  httpx,
++  llm,
++  requests,
++  pytest,
++  pytest-asyncio,
++  pytest-mock,
++  pytest-vcr,
++}:
++
++buildPythonPackage rec {
++  pname = "llm-lmstudio";
++  version = "0.2.1";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "agustif";
++    repo = "llm-lmstudio";
++    rev = "v${version}";
++    hash = "sha256-dPrkvoVLDIk/JxUhvUUyjMzovH+Q/O13eTdA6qvdKxY=";
++  };
++
++  build-system = [
++    setuptools
++    wheel
++  ];
++
++  dependencies = [
++    httpx
++    llm
++    requests
++  ];
++
++  optional-dependencies = {
++    test = [
++      pytest
++      pytest-asyncio
++      pytest-mock
++      pytest-vcr
++    ];
++  };
++
++  pythonImportsCheck = [
++    "llm_lmstudio"
++  ];
++
++  meta = {
++    description = "Plugin to use local models via LM Studio API with https://llm.datasette.io";
++    homepage = "https://github.com/agustif/llm-lmstudio";
++    changelog = "https://github.com/agustif/llm-lmstudio/blob/${src.rev}/CHANGELOG.md";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ dwt ];
++  };
++}
+diff --git a/pkgs/development/python-modules/llm/default.nix b/pkgs/development/python-modules/llm/default.nix
+index a943c405d447..2580d22ef2a3 100644
+--- a/pkgs/development/python-modules/llm/default.nix
++++ b/pkgs/development/python-modules/llm/default.nix
+@@ -81,6 +81,7 @@ let
+       llm-hacker-news ? false,
+       llm-jq ? false,
+       llm-llama-server ? false,
++      llm-lmstudio ? false,
+       llm-mistral ? false,
+       llm-ollama ? false,
+       llm-openai-plugin ? false,
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index e8ef24a53722..ca8a5c2e04fe 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -8904,6 +8904,8 @@ self: super: with self; {
+ 
+   llm-llama-server = callPackage ../development/python-modules/llm-llama-server { };
+ 
++  llm-lmstudio = callPackage ../development/python-modules/llm-lmstudio { };
++
+   llm-mistral = callPackage ../development/python-modules/llm-mistral { };
+ 
+   llm-ollama = callPackage ../development/python-modules/llm-ollama { };

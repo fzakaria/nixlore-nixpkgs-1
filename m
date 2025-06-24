@@ -1,34 +1,23 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] fixup! actions/get-merge-commit: checkout trusted/untrusted as worktrees
-Date: Tue, 24 Jun 2025 19:41:49 +0000
-Message-ID: <419666.patch.9be7a9fd1b9b@nixpkgs.nixlore.dev>
-In-Reply-To: <419666@nixpkgs.nixlore.dev>
-References: <419666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Reapply "workflows/labels: manage stale & merge conflict labels"
+Date: Tue, 24 Jun 2025 19:45:18 +0000
+Message-ID: <419654.r2955051288@nixpkgs.nixlore.dev>
+In-Reply-To: <419654@nixpkgs.nixlore.dev>
+References: <419654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419666/commits/9be7a9fd1b9b476c2d5efa319f74ae4955f77b2b
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419654#pullrequestreview-2955051288
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .github/actions/get-merge-commit/action.yml | 2 ++
- 1 file changed, 2 insertions(+)
+I don't see any obvious issues.
 
-diff --git a/.github/actions/get-merge-commit/action.yml b/.github/actions/get-merge-commit/action.yml
-index 0de95c8604d5..2fbf0f2264a3 100644
---- a/.github/actions/get-merge-commit/action.yml
-+++ b/.github/actions/get-merge-commit/action.yml
-@@ -84,9 +84,11 @@ runs:
-       run: |
-         git fetch --depth 1 origin ${{ inputs.mergedSha || steps.commits.outputs.mergedSha }}
-         git worktree add untrusted ${{ inputs.mergedSha || steps.commits.outputs.mergedSha }}
-+        git -C untrusted sparse-checkout disable
- 
-     - if: inputs.target-as-trusted && (inputs.targetSha || steps.commits.outputs.targetSha)
-       shell: bash
-       run: |
-         git fetch --depth 1 origin ${{ inputs.targetSha || steps.commits.outputs.targetSha }}
-         git worktree add trusted ${{ inputs.targetSha || steps.commits.outputs.targetSha }}
-+        git -C trusted sparse-checkout disable
+---
+
+Unrelated:
+
+The _size_ of the workflow step is starting to make me uncomfortable... maybe we can consider moving it into `ci/` in another PR, although that'd mean introducing a sparse checkout into this job :frowning: 
+
+TBH, even moving the logic out of the workflow won't help _much_ for testing or maintaining it... It is so tightly coupled to the reality of github's APIs and nixpkgs' scale. So probably not worth it.

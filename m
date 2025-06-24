@@ -1,12 +1,12 @@
 From: "Connor Baker" <ConnorBaker01@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] qimgv: use OpenCV's cxxdev output
-Date: Tue, 24 Jun 2025 23:34:28 +0000
-Message-ID: <419716.patch.5859ccdca36c@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] rpcs3: use OpenCV's cxxdev output
+Date: Tue, 24 Jun 2025 23:34:29 +0000
+Message-ID: <419716.patch.7c4cbeea8ee6@nixpkgs.nixlore.dev>
 In-Reply-To: <419716@nixpkgs.nixlore.dev>
 References: <419716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419716/commits/5859ccdca36c7036b73b5551857a53a7b91b163b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419716/commits/7c4cbeea8ee659bb40035052b26f94cbc71c2a44
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,19 +14,19 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Connor Baker <ConnorBaker01@gmail.com>
 ---
- pkgs/by-name/qi/qimgv/package.nix | 2 +-
+ pkgs/by-name/rp/rpcs3/package.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/qi/qimgv/package.nix b/pkgs/by-name/qi/qimgv/package.nix
-index 03b78893bf06..0fc80b57d0a9 100644
---- a/pkgs/by-name/qi/qimgv/package.nix
-+++ b/pkgs/by-name/qi/qimgv/package.nix
-@@ -34,7 +34,7 @@ stdenv.mkDerivation rec {
-   buildInputs = [
-     exiv2
-     mpv
--    opencv4
-+    opencv4.cxxdev
-     libsForQt5.qtbase
-     libsForQt5.qtimageformats
-     libsForQt5.qtsvg
+diff --git a/pkgs/by-name/rp/rpcs3/package.nix b/pkgs/by-name/rp/rpcs3/package.nix
+index 097f83d4c951..91cd8081ea54 100644
+--- a/pkgs/by-name/rp/rpcs3/package.nix
++++ b/pkgs/by-name/rp/rpcs3/package.nix
+@@ -129,7 +129,7 @@ stdenv.mkDerivation (finalAttrs: {
+       flatbuffers
+       llvm_18
+       libSM
+-      opencv
++      opencv.cxxdev
+       cubeb
+     ]
+     ++ lib.optional faudioSupport faudio

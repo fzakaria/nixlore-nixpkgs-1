@@ -1,20 +1,45 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Christoph Heiss" <christoph@c8h4.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] floorp: 11.27.0 -> 11.28.0
-Date: Tue, 24 Jun 2025 21:42:04 +0000
-Message-ID: <419700@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] floorp: 11.27.0 -> 11.28.0
+Date: Tue, 24 Jun 2025 21:42:05 +0000
+Message-ID: <419700.patch.f50c2a320590@nixpkgs.nixlore.dev>
+In-Reply-To: <419700@nixpkgs.nixlore.dev>
+References: <419700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419700/commits/f50c2a32059097b0f057652c2eae93c6b01d9869
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #419500.
+Git changelog: https://github.com/Floorp-Projects/Floorp/compare/v11.27.0...v11.28.0
+Release notes: https://blog.floorp.app/en/release/11.28.0.html
 
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+Signed-off-by: Christoph Heiss <christoph@c8h4.io>
+(cherry picked from commit 64b6c52e5a8401a986133398a133d7a4a2dee26b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/419700
-base-commit: 8e197410a93ca6a48bc97b4068e748b6c1e8e156
+ pkgs/applications/networking/browsers/floorp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/floorp/default.nix b/pkgs/applications/networking/browsers/floorp/default.nix
+index cf62d68d1009..69968b869a30 100644
+--- a/pkgs/applications/networking/browsers/floorp/default.nix
++++ b/pkgs/applications/networking/browsers/floorp/default.nix
+@@ -9,7 +9,7 @@
+ (
+   (buildMozillaMach rec {
+     pname = "floorp";
+-    packageVersion = "11.27.0";
++    packageVersion = "11.28.0";
+     applicationName = "Floorp";
+     binaryName = "floorp";
+     branding = "browser/branding/official";
+@@ -24,7 +24,7 @@
+       repo = "Floorp";
+       fetchSubmodules = true;
+       rev = "v${packageVersion}";
+-      hash = "sha256-lQ84NNWlu4hVKK/CDIDS5JKGdD4i7TTjv4x/dQhDJwo=";
++      hash = "sha256-2BSl7RHhqFAYSpshBYxuVWwLlVXdOT3xgH4tva5ShY4=";
+     };
+ 
+     extraConfigureFlags = [

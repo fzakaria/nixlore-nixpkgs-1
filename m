@@ -1,19 +1,33 @@
-From: "vdemeester" <vdemeester@users.noreply.github.com>
+From: "JBassett" <JBassett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] containerd: 2.1.1 -> 2.1.3
-Date: Tue, 24 Jun 2025 09:46:55 +0000
-Message-ID: <418940.r2953023429@nixpkgs.nixlore.dev>
-In-Reply-To: <418940@nixpkgs.nixlore.dev>
-References: <418940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] jetbrains: 2025.1.1 -> 2025.1.5
+Date: Tue, 24 Jun 2025 11:45:40 +0000
+Message-ID: <419026.c3000006490@nixpkgs.nixlore.dev>
+In-Reply-To: <419026@nixpkgs.nixlore.dev>
+References: <419026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418940#pullrequestreview-2953023429
-X-GitHub-Login: vdemeester
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419026#issuecomment-3000006490
+X-GitHub-Login: JBassett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-LGTM 🐯
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: vdemeester <vdemeester@users.noreply.github.com>
+Command: `nixpkgs-review pr 419026`
+Commit: `1c5759d13f6472ccd7c463b6221d631d6244a209`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- jetbrains.clion
+- jetbrains.goland
+- jetbrains.idea-community-bin
+- jetbrains.idea-ultimate
+- jetbrains.rider
+- jetbrains.ruby-mine
+- jetbrains.webstorm

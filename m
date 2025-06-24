@@ -1,15 +1,24 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "Atry" <Atry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mdbook-d2: 0.3.4 -> 0.3.5
-Date: Tue, 24 Jun 2025 08:14:05 +0000
-Message-ID: <419483.c2999286794@nixpkgs.nixlore.dev>
-In-Reply-To: <419483@nixpkgs.nixlore.dev>
-References: <419483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/timekpr: init at 0.5.8
+Date: Tue, 24 Jun 2025 08:15:35 +0000
+Message-ID: <419487.rc2163261993@nixpkgs.nixlore.dev>
+In-Reply-To: <419487.rc2163255020@nixpkgs.nixlore.dev>
+References: <419487@nixpkgs.nixlore.dev> <419487.rc2163255020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419483#issuecomment-2999286794
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419487#discussion_r2163261993
+X-GitHub-Login: Atry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+> diff --git a/nixos/modules/services/security/timekpr.nix b/nixos/modules/services/security/timekpr.nix
+> @@ -0,0 +1,44 @@
+> +{ pkgs, lib, config, ... }:
+> +let
+> +  cfg = config.services.timekpr;
+> +  targetBaseDir = "/var/lib/timekpr";
+> +  timekprUser = "root";
+> +  timekprGroup = "root";
+
+The upstream is using `root` to run the service. I think non-root users are not supported. See https://git.launchpad.net/timekpr-next/tree/resource/server/systemd/timekpr.service#n8

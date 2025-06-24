@@ -1,65 +1,115 @@
-From: "Roeland van Houte" <roeland.vanhoute@shopify.com>
+From: "onurbbr" <onurbbr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Remove broken symlinks after install and prior to packaging
-Date: Tue, 24 Jun 2025 11:48:47 +0000
-Message-ID: <419538.patch.040bcb506d9d@nixpkgs.nixlore.dev>
-In-Reply-To: <419538@nixpkgs.nixlore.dev>
-References: <419538@nixpkgs.nixlore.dev>
+Subject: atlassian-cli: unable to install package
+Date: Tue, 24 Jun 2025 11:49:15 +0000
+Message-ID: <419539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419538/commits/040bcb506d9d168d96d54fd3ed6a1789b18e4e5b
-X-GitHub-Login: roelandvh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/419539
+X-GitHub-Login: onurbbr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This solves the following error:
-```
-...
-error: builder for '/nix/store/jjn5jckyrbbf1lbl7sy3jylhkvckg6vl-promptfoo-0.115.1.drv' failed with exit code 1;
-       last 25 log lines:
-       > patching script interpreter paths in node_modules
-       > node_modules/better-sqlite3/build/gyp-mac-tool: interpreter directive changed from "#!/usr/bin/env python3" to "/nix/store/vfdk6q81hdjqjfiqz8f92hibdck3kmn6-python3-3.12.10/bin/python3"
-       > Finished npmConfigHook
-       > patchPhase completed in 38 seconds
-       > Running phase: updateAutotoolsGnuConfigScriptsPhase
-       > Running phase: configurePhase
-       > no configure script, doing nothing
-       > Running phase: buildPhase
-       > no Makefile or custom buildPhase, doing nothing
-       > Running phase: installPhase
-       > Executing npmInstallHook
-       >
-       > up to date, audited 748 packages in 9s
-       >
-       > 87 packages are looking for funding
-       >   run `npm fund` for details
-       >
-       > found 0 vulnerabilities
-       > Finished npmInstallHook
-       > Running phase: fixupPhase
-       > checking for references to /private/tmp/nix-build-promptfoo-0.115.1.drv-0/ in /nix/store/p8ps9pmbm3mkgjh1z5y250wpdcwfwcrw-promptfoo-0.115.1...
-       > patching script interpreter paths in /nix/store/p8ps9pmbm3mkgjh1z5y250wpdcwfwcrw-promptfoo-0.115.1
-       > ERROR: noBrokenSymlinks: the symlink /nix/store/p8ps9pmbm3mkgjh1z5y250wpdcwfwcrw-promptfoo-0.115.1/lib/node_modules/promptfoo/node_modules/app points to a missing target: /nix/store/p8ps9pmbm3mkgjh1z5y250wpdcwfwcrw-promptfoo-0.115.1/lib/node_modules/promptfoo/src/app
-       > ERROR: noBrokenSymlinks: the symlink /nix/store/p8ps9pmbm3mkgjh1z5y250wpdcwfwcrw-promptfoo-0.115.1/lib/node_modules/promptfoo/node_modules/promptfoo-docs points to a missing target: /nix/store/p8ps9pmbm3mkgjh1z5y250wpdcwfwcrw-promptfoo-0.115.1/lib/node_modules/promptfoo/site
-       > ERROR: noBrokenSymlinks: found 2 dangling symlinks, 0 reflexive symlinks and 0 unreadable symlinks
-       For full logs, run 'nix log /nix/store/jjn5jckyrbbf1lbl7sy3jylhkvckg6vl-promptfoo-0.115.1.drv'.
-```
----
- pkgs/by-name/pr/promptfoo/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/pr/promptfoo/package.nix b/pkgs/by-name/pr/promptfoo/package.nix
-index 06f18754f618..7c32b796ab4f 100644
---- a/pkgs/by-name/pr/promptfoo/package.nix
-+++ b/pkgs/by-name/pr/promptfoo/package.nix
-@@ -30,4 +30,10 @@ buildNpmPackage rec {
- 
-    # Prevent Playwright download as that will cause the package build to fail
-   PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD = "1";
-+
-+  # Remove broken symlinks after installation
-+  postInstall = ''
-+    rm -f $out/lib/node_modules/promptfoo/node_modules/app
-+    rm -f $out/lib/node_modules/promptfoo/node_modules/promptfoo-docs
-+  '';
- }
+- Unstable (25.11)
+
+### Describe the bug
+
+I can't download Atlassian CLI version 9.6.0. I add it to the configuration.nix file as indicated on the NixOS Packages page and after the nixos-rebuild switch command I get an error.
+
+### Steps to reproduce
+
+1. Add the Atlassian CLI package to configuration.nix, save and exit.
+2. run nixos-rebuild switch
+3. See the error.
+
+### Expected behaviour
+
+Successful completion of the installation.
+
+### Screenshots
+
+![Image](https://github.com/user-attachments/assets/57e4369e-8eee-44e0-bfeb-84b30035e0d0)
+
+### Relevant log output
+```console
+building the system configuration...
+these 16 derivations will be built:
+  /nix/store/cqqmy52ga6x7x9wyjsj53bd4z7qp68vg-source.drv
+  /nix/store/z3yccjq9bq1lgqk0mmjn0gq4mljj50r8-atlassian-cli-9.6.0.drv
+  /nix/store/gvnsf25b04psg2dg2ci8dpmbidpd7g9l-system-path.drv
+  /nix/store/rigcjjf15rvqdmp143pb113944kjrfyw-dbus-1.drv
+  /nix/store/wm1gq6p2087gy2zmmg25sq1q6g4ci7xk-X-Restart-Triggers-dbus.drv
+  /nix/store/piyg41kppkzvx53046sqwy90n9xj7ss4-unit-dbus.service.drv
+  /nix/store/ks3zpi2kgsyhxpbb7614gl06g3id43gv-system-units.drv
+  /nix/store/miq7abmcsci2bni0a62am56jw3bsmhvn-man-paths.drv
+  /nix/store/bs0bc06hg8csjli0hplsmw6vap2ky9gx-man-cache.drv
+  /nix/store/m1f4xrk7m2aq02bzqbj74fn43rs981fd-etc-man_db.conf.drv
+  /nix/store/nbcfha4kkqn9rxybcm690ni9jwwr93d4-unit-dbus.service.drv
+  /nix/store/w1sxl7h0js799pdjjxajdcw2qlx4bysh-user-units.drv
+  /nix/store/gjp1rykhig9z0w1rb7m85h29p25z125n-atlassian-cli-9.6.0_fish-completions.drv
+  /nix/store/xqnxvgy1gfiaakavalb5grydn328wxbp-system_fish-completions.drv
+  /nix/store/85qk7jbf90hg2air69hlvxfvkv930arg-etc.drv
+  /nix/store/7iiv4ngv8bd2smbaf9xsaiivy3all9la-nixos-system-nixos-25.11pre819493.4206c4cb5675.drv
+building '/nix/store/cqqmy52ga6x7x9wyjsj53bd4z7qp68vg-source.drv'...
+
+trying https://bobswift.atlassian.net/wiki/download/attachments/16285777/atlassian-cli-9.6.0-distribution.zip
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+100   138  100   138    0     0     83      0  0:00:01  0:00:01 --:--:--    83
+100   381  100   381    0     0    160      0  0:00:02  0:00:02 --:--:--     0
+100  4610  100  4610    0     0   1776      0  0:00:02  0:00:02 --:--:--  1776
+unpacking source archive /build/atlassian-cli-9.6.0-distribution.zip
+[/build/atlassian-cli-9.6.0-distribution.zip]
+  End-of-central-directory signature not found.  Either this file is not
+  a zipfile, or it constitutes one disk of a multi-part archive.  In the
+  latter case the central directory and zipfile comment will be found on
+  the last disk(s) of this archive.
+unzip:  cannot find zipfile directory in one of /build/atlassian-cli-9.6.0-distribution.zip or
+        /build/atlassian-cli-9.6.0-distribution.zip.zip, and cannot find /build/atlassian-cli-9.6.0-distribution.zip.ZIP, period.
+do not know how to unpack source archive /build/atlassian-cli-9.6.0-distribution.zip
+error: builder for '/nix/store/cqqmy52ga6x7x9wyjsj53bd4z7qp68vg-source.drv' failed with exit code 1
+error: 1 dependencies of derivation '/nix/store/z3yccjq9bq1lgqk0mmjn0gq4mljj50r8-atlassian-cli-9.6.0.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/gjp1rykhig9z0w1rb7m85h29p25z125n-atlassian-cli-9.6.0_fish-completions.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/miq7abmcsci2bni0a62am56jw3bsmhvn-man-paths.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/gvnsf25b04psg2dg2ci8dpmbidpd7g9l-system-path.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/7iiv4ngv8bd2smbaf9xsaiivy3all9la-nixos-system-nixos-25.11pre819493.4206c4cb5675.drv' failed to build
+Command '['nix-build', '<nixpkgs/nixos>', '--attr', 'config.system.build.toplevel', '--no-out-link']' returned non-zero exit status 1.
+```
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.87.2-microsoft-standard-WSL2, NixOS, 25.11 (Xantusia), 25.11pre819493.4206c4cb5675`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.3`
+ - channels(root): `"home-manager, nixos, nixos-wsl"`
+ - nixpkgs: `/nix/store/z2hvk7vkk5h9s4nlpzvs90z9j9kjkzc9-nixos/nixos`
+
+### Notify maintainers
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/419539

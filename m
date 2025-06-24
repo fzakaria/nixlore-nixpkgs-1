@@ -1,27 +1,17 @@
-From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
+From: "jerith666" <jerith666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/pangolin: init
-Date: Tue, 24 Jun 2025 15:34:10 +0000
-Message-ID: <416148.rc2164338396@nixpkgs.nixlore.dev>
-In-Reply-To: <416148.rc2164333731@nixpkgs.nixlore.dev>
-References: <416148@nixpkgs.nixlore.dev> <416148.rc2164333731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eclipses.eclipse-platform: 4.35 -> 4.36
+Date: Tue, 24 Jun 2025 16:32:19 +0000
+Message-ID: <416135.c3001149855@nixpkgs.nixlore.dev>
+In-Reply-To: <416135@nixpkgs.nixlore.dev>
+References: <416135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416148#discussion_r2164338396
-X-GitHub-Login: jackrosenberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416135#issuecomment-3001149855
+X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/pangolin.nix b/nixos/modules/services/networking/pangolin.nix
-> @@ -0,0 +1,567 @@
-> [...]
-> +            ];
-> +            ExecStartPre = utils.escapeSystemdExecArgs [
-> +              (lib.getExe pkgs.nodejs_22)
-> +              "${pkgs.fosrl-pangolin}/dist/migrations.mjs"
-> +            ];
-> +            ExecStart = utils.escapeSystemdExecArgs [
-> +              (lib.getExe pkgs.nodejs_22)
-> +              "${pkgs.fosrl-pangolin}/dist/server.mjs"
+My usage has been quite light.  No real issues to report, except that the window icon seems to have regressed to the [default X logo](https://en.wikipedia.org/wiki/X.Org_Server#/media/File:X.Org_Logo.svg).  Not sure what would've caused that, but I doubt it'll bother me enough to look into it.  :)
 
-Yeaaa, that would do it.
+I have successfully built all the eclipse variants locally as well, but have had time to confirm they all launch cleanly.

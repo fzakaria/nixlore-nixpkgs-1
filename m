@@ -1,30 +1,24 @@
-From: "mhemeryck" <mhemeryck@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] structurizr-cli: init at 2025.05.28
-Date: Tue, 24 Jun 2025 12:49:50 +0000
-Message-ID: <417630.rc2163915049@nixpkgs.nixlore.dev>
-In-Reply-To: <417630.rc2163841959@nixpkgs.nixlore.dev>
-References: <417630@nixpkgs.nixlore.dev> <417630.rc2163841959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mapserver: fix darwin install
+Date: Tue, 24 Jun 2025 13:52:22 +0000
+Message-ID: <417795.c3000593260@nixpkgs.nixlore.dev>
+In-Reply-To: <417795@nixpkgs.nixlore.dev>
+References: <417795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417630#discussion_r2163915049
-X-GitHub-Login: mhemeryck
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417795#issuecomment-3000593260
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/st/structurizr-cli/package.nix b/pkgs/by-name/st/structurizr-cli/package.nix
-> @@ -9,6 +9,7 @@
->    jre,
->    gradle,
->    makeBinaryWrapper,
-> +  git,
-
-I'm guessing it didn't work because of gradle using `git` to get a version number: https://github.com/structurizr/cli/pull/175/files#diff-49a96e7eea8a94af862798a45174e6ac43eb4f8b4bd40759b5da63ba31ec3ef7R63
-
-Still, I'm not entirely sure how to read the builds.
-
-I did try it with
+```sh
+otool -L result/lib/python3.13/site-packages/mapscript/_mapscript.so
+result/lib/python3.13/site-packages/mapscript/_mapscript.so:
+	/nix/store/il3s6rjh49l9ccg1nlqm93w67lcnfmqn-python3-3.13.4/lib/libpython3.13.dylib (compatibility version 3.13.0, current version 3.13.0)
+	@rpath/libmapserver.2.dylib (compatibility version 2.0.0, current version 8.4.0)
+	/nix/store/5qi7j7hqbp157iygygys9pb36d8ik4i0-gettext-0.22.5/lib/libintl.8.dylib (compatibility version 13.0.0, current version 13.0.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1292.100.5)
 ```
-nix run nixpkgs#nixpkgs-review -- pr 417630
-```
-and it did seem like the build was successful, despite there still seeming some to be some error traces?
+
+Looks like some fix required around https://github.com/MapServer/MapServer/blob/e6eba841ae2c4fc92061ac11fa01c7595cbb492d/src/mapscript/python/CMakeLists.txt#L30

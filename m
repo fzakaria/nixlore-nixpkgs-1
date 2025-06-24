@@ -1,102 +1,25 @@
-From: "rollf" <rollf@users.noreply.github.com>
+From: "RoyalOughtness" <RoyalOughtness@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tmuxPlugins.continuum
-Date: Fri, 20 Jun 2025 06:36:03 +0000
-Message-ID: <352290.c2989953058@nixpkgs.nixlore.dev>
-In-Reply-To: <352290@nixpkgs.nixlore.dev>
-References: <352290@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Trivalent Browser (previously known as hardened-chromium)
+Date: Tue, 24 Jun 2025 21:06:59 +0000
+Message-ID: <352131.c3001862844@nixpkgs.nixlore.dev>
+In-Reply-To: <352131@nixpkgs.nixlore.dev>
+References: <352131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352290#issuecomment-2989953058
-X-GitHub-Login: rollf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352131#issuecomment-3001862844
+X-GitHub-Login: RoyalOughtness
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The continuum [README](https://github.com/tmux-plugins/tmux-continuum) says:
+@surfaceflinger I'm not sure where you got this information... 😅 
 
-> This action starts automatically when the plugin is installed. Note it requires the status line to be on to run (since it uses a hook in status-right to run).
+> Executable should be wrapped with hardened_malloc preloaded
 
-> In order to be executed periodically, the plugin updates the status-right tmux variable. In case some plugin (usually themes) overwrites the status-right variable, the autosave feature stops working. To fix this issue, place the plugin last in the TPM plugins list.
+It's the opposite, you want to prevent it from being preloaded like Trivalent [does](https://github.com/secureblue/Trivalent/blob/live/build/trivalent.sh#L67). Chromium has its own allocator.
 
-I've been experimenting  issues with tmux resurrect + continuum on and off. Right now (using nixos 25.05), the following works for me (not saying this is the only way it works, this file has been grown over time):
+> It should be integrated inside security.chromiumSuidSandbox because Trivalent is meant to use SUID sandbox on secureblue.
 
-```nix
-# tmux.nix
-{
-  config,
-  lib,
-  pkgs,
-  modulesPath,
-  ...
-}:
-let
-  continuum = pkgs.tmuxPlugins.continuum.overrideAttrs (oldAttrs: {
-    version = "unstable-2024-01-20";
-    src = pkgs.fetchFromGitHub {
-      owner = "tmux-plugins";
-      repo = "tmux-continuum";
-      rev = "0698e8f4b17d6454c71bf5212895ec055c578da0";
-      sha256 = "sha256-W71QyLwC/MXz3bcLR2aJeWcoXFI/A3itjpcWKAdVFJY=";
-    };
-  });
-  resurrect = pkgs.tmuxPlugins.resurrect;
-  resurrect-tmux-sessions = pkgs.writeShellApplication {
-    name = "resurrect-tmux-sessions";
-    text = ''
-      # Assumes `tmux` in PATH.
-      # Note: Do *not* run `..../restore.sh` directly (i.e. without `tmux
-      # run-shell`) because it would screw up window layouts (maybe due to
-      # catppuccin?). `tmux run-shell` only works when tmux is running (i.e. an
-      # initial session needs to be started).
-      tmux run-shell ${resurrect}/share/tmux-plugins/resurrect/scripts/restore.sh
-    '';
-  };
-in
-{
-  environment.systemPackages = with pkgs; [
-    resurrect-tmux-sessions
-  ];
+The opposite. Trivalent does **not** use the suid sandbox on secureblue. We remove suid from much as possible and our images will be going suidless once Polkit 127 ships and drops their dependency on suid. 
 
-  programs.fish.shellInit = ''
-    function restore-tmux-sessions
-      if tmux info &> /dev/null
-        set --local sessions (tmux list-sessions | cut -d: -f 1 | paste -s)
-        set --local session (tmux display-message -p "#S")
-        if string match --quiet "0" $session; and string match "0" $sessions
-          echo "Ctrl+C or restoring Tmux..." && sleep 5 && ${resurrect-tmux-sessions}/bin/resurrect-tmux-sessions
-        else
-          echo "Too many sessions." >&2
-        end
-      else
-        echo "Tmux not running." >&2
-      end
-    end
-
-    restore-tmux-sessions 2>/dev/null
-  '';
-
-  programs.tmux = {
-    enable = true;
-    plugins = [
-      pkgs.tmuxPlugins.catppuccin
-      resurrect
-      continuum
-    ];
-    extraConfigBeforePlugins = ''
-      set -g @continuum-save-interval '5'
-      set -g status-right 'Continuum: #{continuum_status}'
-
-      set -g @catppuccin_flavor 'frappe'
-      set -g @catppuccin_window_current_text " #{window_name}"
-      set -g @catppuccin_window_text " #{window_name}"
-    '';
-    extraConfig = ''
-      set -g status-left-length 100 # otherwise, the session name gets abbreviated
-      set -g status-left "#{E:@catppuccin_status_session}"
-    '';
-  };
-}
-
-```
-
-(Upon a manual launch of `tmux` (or using `konsole -e tmux` as KDE autostart), all sessions get restored unless the user aborts within 5 seconds _or_ sessions already exist. I'm using `fish` as my shell but that doesn't matter IMHO.)
+Trivalent uses the namespace layer-1 sandbox. It's granted an exemption to our unconfined user namespaces SELinux [restriction](https://github.com/secureblue/secureblue/tree/live/files/scripts/selinux/user_namespace) via our policy to [confine Trivalent](https://github.com/secureblue/secureblue/blob/live/files/scripts/selinux/trivalent/trivalent.te).

@@ -1,46 +1,89 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] fluffychat: 1.27.0 -> 2.0.0
-Date: Tue, 24 Jun 2025 04:03:30 +0000
-Message-ID: <419446@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] dart.flutter_vodozemac: init at 0.2.2
+Date: Tue, 24 Jun 2025 04:03:31 +0000
+Message-ID: <419446.patch.36507c23aa19@nixpkgs.nixlore.dev>
+In-Reply-To: <419446@nixpkgs.nixlore.dev>
+References: <419446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419446
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419446/commits/36507c23aa19eeb05b10691e3e84ae15ef81399e
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ .../dart/package-source-builders/default.nix  |  1 +
+ .../flutter_vodozemac/default.nix             | 51 +++++++++++++++++++
+ 2 files changed, 52 insertions(+)
+ create mode 100644 pkgs/development/compilers/dart/package-source-builders/flutter_vodozemac/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/419446
-base-commit: 9a2b8940795b4ac846c3becd6701b54015945ba9
+diff --git a/pkgs/development/compilers/dart/package-source-builders/default.nix b/pkgs/development/compilers/dart/package-source-builders/default.nix
+index 687ce7d90b31..24a0440e951b 100644
+--- a/pkgs/development/compilers/dart/package-source-builders/default.nix
++++ b/pkgs/development/compilers/dart/package-source-builders/default.nix
+@@ -5,6 +5,7 @@
+   file_picker = callPackage ./file_picker { };
+   flutter_discord_rpc = callPackage ./flutter_discord_rpc { };
+   flutter_secure_storage_linux = callPackage ./flutter-secure-storage-linux { };
++  flutter_vodozemac = callPackage ./flutter_vodozemac { };
+   flutter_volume_controller = callPackage ./flutter_volume_controller { };
+   fvp = callPackage ./fvp { };
+   handy_window = callPackage ./handy-window { };
+diff --git a/pkgs/development/compilers/dart/package-source-builders/flutter_vodozemac/default.nix b/pkgs/development/compilers/dart/package-source-builders/flutter_vodozemac/default.nix
+new file mode 100644
+index 000000000000..e0325ac7209e
+--- /dev/null
++++ b/pkgs/development/compilers/dart/package-source-builders/flutter_vodozemac/default.nix
+@@ -0,0 +1,51 @@
++{
++  lib,
++  stdenv,
++  rustPlatform,
++  writeText,
++}:
++
++{ version, src, ... }:
++
++let
++  rustDep = rustPlatform.buildRustPackage {
++    pname = "flutter_vodozemac-rs";
++    inherit version src;
++
++    sourceRoot = "${src.name}/rust";
++
++    cargoHash =
++      {
++        _0_2_2 = "sha256-Iw0AkHVjR1YmPe+C0YYBTDu5FsRk/ZpaRyBilcvqm6M=";
++      }
++      .${"_" + (lib.replaceStrings [ "." ] [ "_" ] version)} or (throw ''
++        Unsupported version of pub 'flutter_vodozemac': '${version}'
++        Please add cargoHash here. If the cargoHash
++        is the same with existing versions, add an alias here.
++      '');
++
++    passthru.libraryPath = "lib/libvodozemac_bindings_dart.so";
++  };
++
++  fakeCargokitCmake = writeText "FakeCargokit.cmake" ''
++    function(apply_cargokit target manifest_dir lib_name any_symbol_name)
++      set("''${target}_cargokit_lib" ${rustDep}/${rustDep.passthru.libraryPath} PARENT_SCOPE)
++    endfunction()
++  '';
++in
++stdenv.mkDerivation {
++  pname = "flutter_vodozemac";
++  inherit version src;
++  inherit (src) passthru;
++
++  installPhase = ''
++    runHook preInstall
++
++    cp -r . $out
++    cp --no-preserve=mode ${fakeCargokitCmake} $out/cargokit/cmake/cargokit.cmake
++    substituteInPlace $out/lib/flutter_vodozemac.dart \
++      --replace-fail "libraryPath: './'" "libraryPath: Platform.resolvedExecutable + '/../${rustDep.passthru.libraryPath}'"
++
++    runHook postInstall
++  '';
++}

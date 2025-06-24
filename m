@@ -1,15 +1,17 @@
-From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
+From: "mgttlinger" <mgttlinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Consider moving php8XPackages to by-name
-Date: Tue, 24 Jun 2025 07:39:00 +0000
-Message-ID: <416911.c2999175811@nixpkgs.nixlore.dev>
-In-Reply-To: <416911@nixpkgs.nixlore.dev>
-References: <416911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nushellPlugins.highlight: 1.4.5+0.104.0 -> 1.4.7+0.105.1
+Date: Tue, 24 Jun 2025 09:56:28 +0000
+Message-ID: <416888.r2953052821@nixpkgs.nixlore.dev>
+In-Reply-To: <416888@nixpkgs.nixlore.dev>
+References: <416888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/416911#issuecomment-2999175811
-X-GitHub-Login: piotrkwiecinski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416888#pullrequestreview-2953052821
+X-GitHub-Login: mgttlinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ma27 @jtojnar thoughts?
+Approved.
+
+Reviewed-by: mgttlinger <mgttlinger@users.noreply.github.com>

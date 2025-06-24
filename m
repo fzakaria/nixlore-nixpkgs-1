@@ -1,15 +1,17 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "thevar1able" <thevar1able@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimix-gtk-themes: 2024-04-20 -> 2025-06-20
-Date: Tue, 24 Jun 2025 17:21:58 +0000
-Message-ID: <419630.merged.1750785718@nixpkgs.nixlore.dev>
-In-Reply-To: <419630@nixpkgs.nixlore.dev>
-References: <419630@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_clickhouse:_25.3.3.42_=E2=86=92_25.3.4.190?=
+Date: Tue, 24 Jun 2025 17:26:19 +0000
+Message-ID: <419598.r2954713428@nixpkgs.nixlore.dev>
+In-Reply-To: <419598@nixpkgs.nixlore.dev>
+References: <419598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419630
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419598#pullrequestreview-2954713428
+X-GitHub-Login: thevar1able
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5c2cad16c820e8cf2527d5f14e7a7718b195eb18.
+Approved.
+
+Reviewed-by: thevar1able <thevar1able@users.noreply.github.com>

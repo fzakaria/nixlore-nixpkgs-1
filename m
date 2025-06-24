@@ -1,17 +1,35 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pocket-id: 1.3.1 -> 1.4.1
-Date: Tue, 24 Jun 2025 18:18:08 +0000
-Message-ID: <419168.r2954872655@nixpkgs.nixlore.dev>
-In-Reply-To: <419168@nixpkgs.nixlore.dev>
-References: <419168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] overpush: init at 0.4.3
+Date: Tue, 24 Jun 2025 18:19:34 +0000
+Message-ID: <419205.c3001457966@nixpkgs.nixlore.dev>
+In-Reply-To: <419205@nixpkgs.nixlore.dev>
+References: <419205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419168#pullrequestreview-2954872655
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419205#issuecomment-3001457966
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: gepbird <gepbird@users.noreply.github.com>
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 419205`
+
+Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/15858312791
+
+---
+### `x86_64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- overpush
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- overpush

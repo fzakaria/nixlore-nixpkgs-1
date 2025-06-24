@@ -1,15 +1,22 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luaPackages.lrexlib-oniguruma: init at 2.9.2-1
-Date: Tue, 24 Jun 2025 12:23:28 +0000
-Message-ID: <418862.merged.1750767808@nixpkgs.nixlore.dev>
-In-Reply-To: <418862@nixpkgs.nixlore.dev>
-References: <418862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/waydroid: allow override waydroid, adopt
+Date: Tue, 24 Jun 2025 12:41:04 +0000
+Message-ID: <418875.rc2163884795@nixpkgs.nixlore.dev>
+In-Reply-To: <418875.rc2160262514@nixpkgs.nixlore.dev>
+References: <418875@nixpkgs.nixlore.dev> <418875.rc2160262514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418862
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418875#discussion_r2163884795
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a5539704d765b6ff487839cbc10728d139074a20.
+> diff --git a/nixos/modules/virtualisation/waydroid.nix b/nixos/modules/virtualisation/waydroid.nix
+> @@ -8,7 +8,6 @@
+>  let
+>    cfg = config.virtualisation.waydroid;
+>    kCfg = config.lib.kernelConfig;
+> -  kernelPackages = config.boot.kernelPackages;
+
+It is not used according to LSP.

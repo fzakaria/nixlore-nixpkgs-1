@@ -1,28 +1,20 @@
-From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/timekpr: init at 0.5.8
-Date: Tue, 24 Jun 2025 08:12:13 +0000
-Message-ID: <419487.rc2163255020@nixpkgs.nixlore.dev>
-In-Reply-To: <419487.patch.33dfc47d5e3b@nixpkgs.nixlore.dev>
-References: <419487@nixpkgs.nixlore.dev> <419487.patch.33dfc47d5e3b@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] wavebox: 10.137.9-2 -> 10.137.11-2
+Date: Tue, 24 Jun 2025 08:12:45 +0000
+Message-ID: <419489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419487#discussion_r2163255020
-X-GitHub-Login: copilot-pull-request-reviewer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419489
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/timekpr.nix b/nixos/modules/services/security/timekpr.nix
-> @@ -0,0 +1,44 @@
-> +{ pkgs, lib, config, ... }:
-> +let
-> +  cfg = config.services.timekpr;
-> +  targetBaseDir = "/var/lib/timekpr";
-> +  timekprUser = "root";
-> +  timekprGroup = "root";
+Bot-based backport to `release-25.05`, triggered by a label in #417496.
 
-Running the service as root can pose a security risk; consider using a dedicated unprivileged user for running Timekpr-nExT if supported by the upstream design.
-```suggestion
-  timekprUser = "timekpr";
-  timekprGroup = "timekpr";
-```
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/419489
+base-commit: 076c7d417d6bfa0a4f3ae9d8ceb3aa780c7b2b61

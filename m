@@ -1,31 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] workflows/labels: manage stale & merge conflict labels
-Date: Tue, 24 Jun 2025 17:16:11 +0000
-Message-ID: <419481.rc2164526628@nixpkgs.nixlore.dev>
-In-Reply-To: <419481.rc2164200690@nixpkgs.nixlore.dev>
-References: <419481@nixpkgs.nixlore.dev> <419481.rc2164200690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.jpeg-turbo: fix dep discovery and tests
+Date: Tue, 24 Jun 2025 17:19:44 +0000
+Message-ID: <419387.merged.1750785584@nixpkgs.nixlore.dev>
+In-Reply-To: <419387@nixpkgs.nixlore.dev>
+References: <419387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419481#discussion_r2164526628
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419387
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/labels.yml b/.github/workflows/labels.yml
-> @@ -215,11 +215,28 @@ jobs:
-> [...]
-> +                      ...context.repo,
-> +                      issue_number,
-> +                      per_page: 100
-> +                    }
-> +                  ))
-> +                  // We also ignore base_ref_force_pushed, which will not happen in nixpkgs, but
-> +                  // is very useful for testing in forks.
-> +                  .findLast(({ event }) => !['labeled', 'unlabeled', 'base_ref_force_pushed'].includes(event))
-
-> > committed
-> 
-> This event.. doesn't have _any_ timestamp...
-
-Judging from the API response, it has `committer.date`, that should work (and matches the date displayed in the UI).
+Merged into haskell-updates as 1c57a2a24c0e5fce7a2899162c6a5bca12ffd177.

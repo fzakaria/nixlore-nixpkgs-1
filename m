@@ -1,20 +1,44 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.05] qrencode: adopt, cleanup
-Date: Tue, 24 Jun 2025 03:03:49 +0000
-Message-ID: <419438@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] qrencode: remove rec when using finalAttrs
+Date: Tue, 24 Jun 2025 03:03:50 +0000
+Message-ID: <419438.patch.f373743f9b69@nixpkgs.nixlore.dev>
+In-Reply-To: <419438@nixpkgs.nixlore.dev>
+References: <419438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419438
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419438/commits/f373743f9b69fc1761f903a0acee34f3b499dfea
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Manual backport of #407835 (2 commits), https://github.com/NixOS/nixpkgs/pull/414239/commits/b8ade8b3a307d6eb665b8a407afec44f38ee242e#diff-f26ba77dc8656c487f887e926fa7f28c1aa0a8dd0916eb984919707b79f817a5 (just this file, which will probably set off the cherry-pick check), and #418487 to `release-25.05`. 
+Picked from a treewide.
 
-- [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-    * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
+(cherry picked from commit d75957a3bbc310475425c9042174225c837f9473)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/419438
-base-commit: 35dcca489f0f2b3912c91c653a485d1a77063525
+ pkgs/by-name/qr/qrencode/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/qr/qrencode/package.nix b/pkgs/by-name/qr/qrencode/package.nix
+index fca976b41d14..feb29facbfdc 100644
+--- a/pkgs/by-name/qr/qrencode/package.nix
++++ b/pkgs/by-name/qr/qrencode/package.nix
+@@ -8,7 +8,7 @@
+   autoreconfHook,
+ }:
+ 
+-stdenv.mkDerivation (finalAttrs: rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "qrencode";
+   version = "4.1.1";
+ 
+@@ -22,7 +22,7 @@ stdenv.mkDerivation (finalAttrs: rec {
+   src = fetchFromGitHub {
+     owner = "fukuchi";
+     repo = "libqrencode";
+-    rev = "v${version}";
++    rev = "v${finalAttrs.version}";
+     hash = "sha256-nbrmg9SqCqMrLE7WCfNEzMV/eS9UVCKCrjBrGMzAsLk";
+   };
+ 

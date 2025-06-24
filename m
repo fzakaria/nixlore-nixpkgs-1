@@ -1,28 +1,15 @@
-From: "felschr" <felschr@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.05] {tor,mullvad}-browser: 14.5.3 -> 14.5.4
-Date: Tue, 24 Jun 2025 21:33:25 +0000
-Message-ID: <419695.c3001955513@nixpkgs.nixlore.dev>
-In-Reply-To: <419695@nixpkgs.nixlore.dev>
-References: <419695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pytensor: 2.31.3 -> 2.31.4
+Date: Tue, 24 Jun 2025 21:35:24 +0000
+Message-ID: <419586.merged.1750800924@nixpkgs.nixlore.dev>
+In-Reply-To: <419586@nixpkgs.nixlore.dev>
+References: <419586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419695#issuecomment-3001955513
-X-GitHub-Login: felschr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419586
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 419695`
-Commit: `59e5313f03751a4c87f3f5b801e0113c0b473ea7`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- mullvad-browser
-- tor-browser
+Merged into master as 49cd45adad89b1468d85c55ce3c825bc3b0e02dd.

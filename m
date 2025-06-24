@@ -1,15 +1,15 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dump: 0.4b48 -> 0.4b51
-Date: Tue, 24 Jun 2025 03:25:48 +0000
-Message-ID: <416294.merged.1750735548@nixpkgs.nixlore.dev>
-In-Reply-To: <416294@nixpkgs.nixlore.dev>
-References: <416294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fldigi: 4.2.06 -> 4.2.07
+Date: Tue, 24 Jun 2025 03:26:06 +0000
+Message-ID: <416305.merged.1750735566@nixpkgs.nixlore.dev>
+In-Reply-To: <416305@nixpkgs.nixlore.dev>
+References: <416305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416294
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416305
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a4a46bf1b14096dc4e8d8892b5c0e6bda39506ea.
+Merged into master as 1c52ce646538bea6c6c22005aec2d722d1a46ffe.

@@ -1,22 +1,15 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] workflows/labels: manage stale & merge conflict labels
-Date: Tue, 24 Jun 2025 13:27:11 +0000
-Message-ID: <419481.r2953846329@nixpkgs.nixlore.dev>
-In-Reply-To: <419481@nixpkgs.nixlore.dev>
-References: <419481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nelm: 1.6.0 -> 1.7.0
+Date: Tue, 24 Jun 2025 13:31:05 +0000
+Message-ID: <419454.merged.1750771865@nixpkgs.nixlore.dev>
+In-Reply-To: <419454@nixpkgs.nixlore.dev>
+References: <419454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419481#pullrequestreview-2953846329
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419454
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Diff LGTM.
-
-:crossed_fingers: we haven't missed any important edge-cases.
-As always, let's be ready to revert if everything suddenly :boom:
-
-Reviewed-by: MattSturgeon <MattSturgeon@users.noreply.github.com>
+Merged into master as 6ff3d7b7b0dccacd4ab7fef1b98ae0614c176918.

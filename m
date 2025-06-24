@@ -1,27 +1,18 @@
-From: "xanderio" <xanderio@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] postal: init at 3.5.0; nixos/postal: init module
-Date: Tue, 24 Jun 2025 18:48:22 +0000
-Message-ID: <388939.rc2164683550@nixpkgs.nixlore.dev>
-In-Reply-To: <388939.patch.0498f12d0010@nixpkgs.nixlore.dev>
-References: <388939@nixpkgs.nixlore.dev> <388939.patch.0498f12d0010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unity-test: refactor, add configuration options, pkg-config output, and check phase
+Date: Tue, 24 Jun 2025 20:47:27 +0000
+Message-ID: <388787.c3001816714@nixpkgs.nixlore.dev>
+In-Reply-To: <388787@nixpkgs.nixlore.dev>
+References: <388787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388939#discussion_r2164683550
-X-GitHub-Login: xanderio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388787#issuecomment-3001816714
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/postal.nix b/nixos/tests/postal.nix
-> @@ -0,0 +1,113 @@
-> [...]
-> +
-> +{
-> +  name = "postal";
-> +
-> +  meta.maintainers = with lib.maintainers; [ MatthieuBarthel ];
-> +
-> +  # tests are broken on aarch64 on ofborg
-> +  meta.broken = pkgs.stdenv.hostPlatform.isAarch64;
+Ok the issues seem to be:
 
-I personally don't feel comfortable merging this with tests being marked broken on aarch64.
+1. In the tests, `-m64` is hardcoded, but that is not valid in the arm backends. The equivalent would be something like `-march=armv8-a`
+2. gcc is hardcoded, but Clang is used in the Darwin stdenv.

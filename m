@@ -1,167 +1,140 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] workflows/labels: run on every PR eventually
-Date: Tue, 24 Jun 2025 13:40:35 +0000
-Message-ID: <419565.patch.7e715403b765@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] workflows/labels: handle missing eval results gracefully
+Date: Tue, 24 Jun 2025 13:40:36 +0000
+Message-ID: <419565.patch.e2d0cc2cd199@nixpkgs.nixlore.dev>
 In-Reply-To: <419565@nixpkgs.nixlore.dev>
 References: <419565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419565/commits/7e715403b76599e9b455fff57605d2821387a5e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419565/commits/e2d0cc2cd199cc32404cee8582f93229e6889300
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This replaces the manual dispatch trigger with a batched run through all
-pull requests every day. This has the small benefit of not having to
-worry about backfilling labeling after fixing bugs - and the much bigger
-one in being able to handle merge-conflict and stale labels properly
-later. For those, it's inevitable to eventually scan through all PRs.
+We keep working through the PR, even though we don't have any eval
+results. This will allow actually managing labels for much older PRs as
+well. Most importantly, it will allow merge-conflict and stale-labeling
+next.
 
-At this stage, the vast majority of PRs will still be skipped, because
-there won't be an eval run with artifact available. This will be
-improved in the next step.
-
-Technically, the workflow_dispatch trigger is kept to allow easily
-testing this in forks, where the scheduled jobs are disabled. The
-triggered job will behave similar to the scheduled job, though, and have
-no special inputs.
-
-(cherry picked from commit e55128a079e998204d0e0721cc750ee354d0ea8e)
+(cherry picked from commit 63b9355ed892b715a881f95e71fc3c22c67bb641)
 ---
- .github/workflows/labels.yml | 87 ++++++++++++++++++++++--------------
- 1 file changed, 53 insertions(+), 34 deletions(-)
+ .github/workflows/labels.yml | 78 ++++++++++++++++++++----------------
+ 1 file changed, 44 insertions(+), 34 deletions(-)
 
 diff --git a/.github/workflows/labels.yml b/.github/workflows/labels.yml
-index 6d727e34d5c6..95385b482af8 100644
+index 95385b482af8..dc1c9344717f 100644
 --- a/.github/workflows/labels.yml
 +++ b/.github/workflows/labels.yml
-@@ -17,18 +17,12 @@ on:
-       NIXPKGS_CI_APP_PRIVATE_KEY:
-         required: true
-   workflow_dispatch:
--    inputs:
--      updatedWithin:
--        description: 'Updated within [hours]'
--        type: number
--        required: false
--        default: 0 # everything since last run
+@@ -165,12 +165,12 @@ jobs:
+                     head_sha: pull_request.head.sha
+                   })).data.workflow_runs[0]?.id
  
- concurrency:
-   # This explicitly avoids using `run_id` for the concurrency key to make sure that only
--  # *one* non-PR run can run at a time.
-+  # *one* scheduled run can run at a time.
-   group: labels-${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number }}
--  # PR- and manually-triggered runs will be cancelled, but scheduled runs will be queued.
-+  # PR-triggered runs will be cancelled, but scheduled runs will be queued.
-   cancel-in-progress: ${{ github.event_name != 'schedule' }}
+-                // Newer PRs might not have run Eval to completion, yet. We can skip them, because this
+-                // job will be run as part of that Eval run anyway.
+-                if (log('Last eval run', run_id ?? '<pending>', !run_id))
+-                  return;
++                // Newer PRs might not have run Eval to completion, yet.
++                // Older PRs might not have an eval.yml workflow, yet.
++                // In either case we continue without fetching an artifact on a best-effort basis.
++                log('Last eval run', run_id ?? '<n/a>')
  
- # This is used as fallback without app only.
-@@ -69,8 +63,6 @@ jobs:
- 
-       - name: Labels from API data and Eval results
-         uses: actions/github-script@60a0d83039c74a4aee543508d2ffcb1c3799cdea # v7.0.1
--        env:
--          UPDATED_WITHIN: ${{ inputs.updatedWithin }}
-         with:
-           github-token: ${{ steps.app-token.outputs.token || github.token }}
-           script: |
-@@ -131,9 +123,6 @@ jobs:
-             const reservoirUpdater = setInterval(updateReservoir, 60 * 1000)
-             process.on('uncaughtException', () => clearInterval(reservoirUpdater))
- 
--            if (process.env.UPDATED_WITHIN && !/^\d+$/.test(process.env.UPDATED_WITHIN))
--              throw new Error('Please enter "updated within" as integer in hours.')
+-                const artifact = (await github.rest.actions.listWorkflowRunArtifacts({
++                const artifact = run_id && (await github.rest.actions.listWorkflowRunArtifacts({
+                   ...context.repo,
+                   run_id,
+                   name: 'comparison'
+@@ -179,21 +179,22 @@ jobs:
+                 // Instead of checking the boolean artifact.expired, we will give us a minute to
+                 // actually download the artifact in the next step and avoid that race condition.
+                 // Older PRs, where the workflow run was already eval.yml, but the artifact was not
+-                // called "comparison", yet, will be skipped as well.
+-                const expired = new Date(artifact?.expires_at ?? 0) < new Date(new Date().getTime() + 60 * 1000)
+-                if (log('Artifact expires at', artifact?.expires_at ?? '<not found>', expired))
+-                  return;
+-                stats.artifacts++
 -
-             async function handle(item) {
-               try {
-                 const log = (k,v,skip) => {
-@@ -274,27 +263,22 @@ jobs:
-             if (context.payload.pull_request) {
-               await handle(context.payload.pull_request)
-             } else {
--              const cutoff = new Date(await (async () => {
--                // Manually triggered via UI when updatedWithin is set. Will fallthrough to the last
--                // option if the updatedWithin parameter is set to 0, which is the default.
--                const updatedWithin = Number.parseInt(process.env.UPDATED_WITHIN, 10)
--                if (updatedWithin) return new Date().getTime() - updatedWithin * 60 * 60 * 1000
+-                await artifactClient.downloadArtifact(artifact.id, {
+-                  findBy: {
+-                    repositoryName: context.repo.repo,
+-                    repositoryOwner: context.repo.owner,
+-                    token: core.getInput('github-token')
+-                  },
+-                  path: path.resolve(pull_number.toString()),
+-                  expectedHash: artifact.digest
+-                })
++                // called "comparison", yet, will skip the download.
++                const expired = !artifact || new Date(artifact?.expires_at ?? 0) < new Date(new Date().getTime() + 60 * 1000)
++                log('Artifact expires at', artifact?.expires_at ?? '<n/a>')
++                if (!expired) {
++                  stats.artifacts++
++
++                  await artifactClient.downloadArtifact(artifact.id, {
++                    findBy: {
++                      repositoryName: context.repo.repo,
++                      repositoryOwner: context.repo.owner,
++                      token: core.getInput('github-token')
++                    },
++                    path: path.resolve(pull_number.toString()),
++                    expectedHash: artifact.digest
++                  })
++                }
+ 
+                 // Create a map (Label -> Boolean) of all currently set labels.
+                 // Each label is set to True and can be disabled later.
+@@ -214,32 +215,41 @@ jobs:
+                   .map(review => review.user?.id)
+                 )
+ 
+-                const maintainers = new Set(Object.keys(
+-                  JSON.parse(await readFile(`${pull_number}/maintainers.json`, 'utf-8'))
+-                ).map(m => Number.parseInt(m, 10)))
 -
--                // Normally a scheduled run, but could be workflow_dispatch, see above. Go back as far
--                // as the last successful run of this workflow to make sure we are not leaving anyone
--                // behind on GHA failures.
--                // Defaults to go back 1 hour on the first run.
--                return (await github.rest.actions.listWorkflowRuns({
--                  ...context.repo,
--                  workflow_id: 'labels.yml',
--                  event: 'schedule',
--                  status: 'success',
--                  exclude_pull_requests: true
--                })).data.workflow_runs[0]?.created_at ?? new Date().getTime() - 1 * 60 * 60 * 1000
--              })())
-+              const workflowData = (await github.rest.actions.listWorkflowRuns({
-+                ...context.repo,
-+                workflow_id: 'labels.yml',
-+                event: 'schedule',
-+                status: 'success',
-+                exclude_pull_requests: true,
-+                per_page: 1
-+              })).data
-+
-+              // Go back as far as the last successful run of this workflow to make sure
-+              // we are not leaving anyone behind on GHA failures.
-+              // Defaults to go back 1 hour on the first run.
-+              const cutoff = new Date(workflowData.workflow_runs[0]?.created_at ?? new Date().getTime() - 1 * 60 * 60 * 1000)
-               core.info('cutoff timestamp: ' + cutoff.toISOString())
+-                const evalLabels = JSON.parse(await readFile(`${pull_number}/changed-paths.json`, 'utf-8')).labels
+-
+-                // Manage the labels
++                // Manage most of the labels, without eval results
+                 const after = Object.assign(
+                   {},
+                   before,
+-                  // Ignore `evalLabels` if it's an array.
+-                  // This can happen for older eval runs, before we switched to objects.
+-                  // The old eval labels would have been set by the eval run,
+-                  // so now they'll be present in `before`.
+-                  // TODO: Simplify once old eval results have expired (~2025-10)
+-                  (Array.isArray(evalLabels) ? undefined : evalLabels),
+                   {
+                     '12.approvals: 1': approvals.size == 1,
+                     '12.approvals: 2': approvals.size == 2,
+                     '12.approvals: 3+': approvals.size >= 3,
+-                    '12.approved-by: package-maintainer': Array.from(maintainers).some(m => approvals.has(m)),
+                     '12.first-time contribution':
+                       [ 'NONE', 'FIRST_TIMER', 'FIRST_TIME_CONTRIBUTOR' ].includes(pull_request.author_association),
+                   }
+                 )
  
--              const items = await github.paginate(
-+              const updatedItems = await github.paginate(
-                 github.rest.search.issuesAndPullRequests,
-                 {
-                   q: [
-@@ -306,9 +290,44 @@ jobs:
-                   // TODO: Remove in 2025-10, when it becomes the default.
-                   advanced_search: true
-                 }
--              );
-+              )
++                // Manage labels based on eval results
++                if (!expired) {
++                  const maintainers = new Set(Object.keys(
++                    JSON.parse(await readFile(`${pull_number}/maintainers.json`, 'utf-8'))
++                  ).map(m => Number.parseInt(m, 10)))
 +
-+              const allOptions = {
-+                q: [
-+                  `repo:"${process.env.GITHUB_REPOSITORY}"`,
-+                  'type:pr',
-+                  'is:open'
-+                ].join(' AND '),
-+                sort: 'created',
-+                direction: 'asc',
-+                // TODO: Remove in 2025-10, when it becomes the default.
-+                advanced_search: true
-+              }
- 
--              (await Promise.allSettled(items.map(handle)))
-+              const { total_count: total_pulls } = (await github.rest.search.issuesAndPullRequests({
-+                ...allOptions,
-+                per_page: 1
-+              })).data
-+              const { total_count: total_runs } = workflowData
-+              const allItems = (await github.rest.search.issuesAndPullRequests({
-+                ...allOptions,
-+                per_page: 100,
-+                // We iterate through pages of 100 items across scheduled runs. With currently ~7000 open PRs and
-+                // up to 6*24=144 scheduled runs per day, we hit every PR twice each day.
-+                // We might not hit every PR on one iteration, because the pages will shift slightly when
-+                // PRs are closed or merged. We assume this to be OK on the bigger scale, because a PR which was
-+                // missed once, would have to move through the whole page to be missed again. This is very unlikely,
-+                // so it should certainly be hit on the next iteration.
-+                // TODO: Evaluate after a while, whether the above holds still true and potentially implement
-+                // an overlap between runs.
-+                page: total_runs % Math.ceil(total_pulls / 100)
-+              })).data.items
++                  const evalLabels = JSON.parse(await readFile(`${pull_number}/changed-paths.json`, 'utf-8')).labels
 +
-+              // Some items might be in both search results, so filtering out duplicates as well.
-+              const items = [].concat(updatedItems, allItems)
-+                .filter((thisItem, idx, arr) => idx == arr.findIndex(firstItem => firstItem.number == thisItem.number))
++                  Object.assign(
++                    after,
++                    // Ignore `evalLabels` if it's an array.
++                    // This can happen for older eval runs, before we switched to objects.
++                    // The old eval labels would have been set by the eval run,
++                    // so now they'll be present in `before`.
++                    // TODO: Simplify once old eval results have expired (~2025-10)
++                    (Array.isArray(evalLabels) ? undefined : evalLabels),
++                    {
++                      '12.approved-by: package-maintainer': Array.from(maintainers).some(m => approvals.has(m)),
++                    }
++                  )
++                }
 +
-+              ;(await Promise.allSettled(items.map(handle)))
-                 .filter(({ status }) => status == 'rejected')
-                 .map(({ reason }) => core.setFailed(`${reason.message}\n${reason.cause.stack}`))
- 
+                 // No need for an API request, if all labels are the same.
+                 const hasChanges = Object.keys(after).some(name => (before[name] ?? false) != after[name])
+                 if (log('Has changes', hasChanges, !hasChanges))

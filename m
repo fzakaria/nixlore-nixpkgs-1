@@ -1,21 +1,15 @@
-From: "smaret" <smaret@users.noreply.github.com>
+From: "necrophcodr" <necrophcodr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.radio-beam: 0.3.8 -> 0.3.9
-Date: Tue, 24 Jun 2025 10:42:23 +0000
-Message-ID: <418788.r2953206316@nixpkgs.nixlore.dev>
-In-Reply-To: <418788@nixpkgs.nixlore.dev>
-References: <418788@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ut1999:_469d_=E2=86=92_469e-rc8?=
+Date: Tue, 24 Jun 2025 11:23:02 +0000
+Message-ID: <418715.c2999943083@nixpkgs.nixlore.dev>
+In-Reply-To: <418715@nixpkgs.nixlore.dev>
+References: <418715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418788#pullrequestreview-2953206316
-X-GitHub-Login: smaret
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418715#issuecomment-2999943083
+X-GitHub-Login: necrophcodr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks good to me. 
-
-Note: The `spectral-cube` build failure is not related to this update ( see #419536 )
-
-Reviewed-by: smaret <smaret@users.noreply.github.com>
+Tested it on x86_64 Linux, and it indeed seems to work as intended again (as opposed to the current in-tree version which is broken per #418080 )

@@ -1,75 +1,101 @@
-From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] firefox-esr-128-unwrapped: fix build on darwin
-Date: Tue, 24 Jun 2025 11:11:30 +0000
-Message-ID: <419526.patch.05094ccfadc4@nixpkgs.nixlore.dev>
-In-Reply-To: <419526@nixpkgs.nixlore.dev>
-References: <419526@nixpkgs.nixlore.dev>
+Subject: Re: unrar: licensing issue on redistribution
+Date: Tue, 24 Jun 2025 11:11:58 +0000
+Message-ID: <419272.c2999904073@nixpkgs.nixlore.dev>
+In-Reply-To: <419272@nixpkgs.nixlore.dev>
+References: <419272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419526/commits/05094ccfadc443bafee2198fabc0ddb9d21c91d8
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/419272#issuecomment-2999904073
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The patch fixes the following failure:
+## More questions
 
-Perma error[E0412]: cannot find type `_Allocator` in this scope
+1. Do we have to remove all unrar packages if we accidentally add a package violating the license?
+2. Do we have to declare acceptance of the license to use the software, like in hydra?
 
-Signed-off-by: Ihar Hrachyshka <ihar.hrachyshka@gmail.com>
-(cherry picked from commit e2908c536e25c722d2984ef4a3fd08bbb2c71df6)
----
- .../networking/browsers/firefox/common.nix    |  6 +++++
- .../firefox-cannot-find-type-Allocator.patch  | 26 +++++++++++++++++++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/applications/networking/browsers/firefox/firefox-cannot-find-type-Allocator.patch
+## My email
 
-diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
-index 3f21274f81a7..b51cc38cbc0d 100644
---- a/pkgs/applications/networking/browsers/firefox/common.nix
-+++ b/pkgs/applications/networking/browsers/firefox/common.nix
-@@ -328,6 +328,12 @@ buildStdenv.mkDerivation {
-       # Fixed on Firefox 140
-       ./build-fix-RELRHACK_LINKER-setting-when-linker-name-i.patch
-     ]
-+    ++ lib.optionals (lib.versionOlder version "138") [
-+      # https://bugzilla.mozilla.org/show_bug.cgi?id=1941479
-+      # https://phabricator.services.mozilla.com/D240572
-+      # Fixed on Firefox 138
-+      ./firefox-cannot-find-type-Allocator.patch
-+    ]
-     ++ extraPatches;
- 
-   postPatch =
-diff --git a/pkgs/applications/networking/browsers/firefox/firefox-cannot-find-type-Allocator.patch b/pkgs/applications/networking/browsers/firefox/firefox-cannot-find-type-Allocator.patch
-new file mode 100644
-index 000000000000..5ab5401e1c43
---- /dev/null
-+++ b/pkgs/applications/networking/browsers/firefox/firefox-cannot-find-type-Allocator.patch
-@@ -0,0 +1,26 @@
-+From 518049ce568d01413eeda304e8e9c341ab8849f6 Mon Sep 17 00:00:00 2001
-+From: Mike Hommey <mh+mozilla@glandium.org>
-+Date: Thu, 6 Mar 2025 09:36:10 +0000
-+Subject: [PATCH] Bug 1941479 - Mark mozilla::SmallPointerArray_Element as
-+ opaque. r=emilio
-+
-+Differential Revision: https://phabricator.services.mozilla.com/D240572
-+---
-+ layout/style/ServoBindings.toml | 1 +
-+ 1 file changed, 1 insertion(+)
-+
-+diff --git a/layout/style/ServoBindings.toml b/layout/style/ServoBindings.toml
-+index 86c6c3026ce7..2b9a34a81a0f 100644
-+--- a/layout/style/ServoBindings.toml
-++++ b/layout/style/ServoBindings.toml
-+@@ -301,6 +301,7 @@ opaque-types = [
-+     "mozilla::dom::Touch",
-+     "mozilla::dom::Sequence",
-+     "mozilla::SmallPointerArray",
-++    "mozilla::SmallPointerArray_Element",
-+     "mozilla::dom::Optional",
-+     "mozilla::dom::OwningNodeOrString_Value",
-+     "mozilla::dom::Nullable",
-+-- 
-+2.49.0
-+
+Thank you again for your timely responses—they’ve been extremely helpful. I still have a couple more questions to clarify our understanding and ensure we address all concerns fully.
+
+Suppose a popular archiving application internally incorporates UnRAR code in a way that violates the license (e.g., using it to implement compression rather than just extraction). Imagine it gets added to Nixpkgs without rigorous review, is subsequently built by Hydra, and distributed. Once this improper inclusion is discovered, our best option would be to promptly remove the package from Nixpkgs source to stop generating new builds, and with some efforts we can probably remove all previous builds from our caching server (s3), but there is no precedent in this regard.
+
+However, the UnRAR license states:
+
+> "If you don’t agree with terms of the license you must remove UnRAR files from your storage devices and cease to use the utility."
+
+This implies we must not only remove the offending package, but also **all** builds of UnRAR and any others embedding UnRAR internally. Practically, this is unmanageable for us. How would you recommend we explain or approach this situation in compliance with the license?
+
+Another nuance is that once we mark a package as redistributable, it may also be used within our CI system (Hydra) as a build tool, if other packages reference it. That means we might be using it internally, even if not distributing it ourselves. In that context, are we considered to have “accepted” the license simply by not violating it, even if we cannot formally declare acceptance?
+I apologize for my repeated questioning—I want to ensure we iron out all related compliance issues now so that we won’t need to revisit them endlessly. I also hope the outcome of this discussion could benefit other developers and Linux distribution maintainers.
+
+Best regards,
+Aleksana
+
+## Their reply
+
+Hello Aleksana,
+
+Thank you for your thoughtful follow-up questions — we appreciate your attention to compliance and your efforts to ensure clarity for the broader open-source packaging and distribution ecosystem.
+### 1. On Accidental License Violations and Retrospective Removal
+
+You're correct that the UnRAR license states:
+
+> "If you don’t agree with terms of the license you must remove UnRAR files from your storage devices and cease to use the utility."
+
+This clause is meant to cover **intentional use of UnRAR without accepting the license** — particularly relevant in individual or organizational use cases where users are aware of the license but do not agree to it.
+
+However, in the scenario you described — where a third-party package misuses UnRAR code (e.g., for compression) without detection and is later removed — the **intent of the UnRAR license is not to impose punitive, retroactive enforcement** in such edge cases, particularly where:
+
+- The violation **was unintentional**.
+
+- **Immediate remediation** (removal from Nixpkgs and cache) is pursued in good faith once discovered.
+
+- The original UnRAR binaries or sources you distribute remain **unaltered and separately licensed**.
+
+In other words, while complete retroactive purging of all build artifacts is ideal, we recognize that it may not always be technically or practically feasible in large, automated ecosystems.
+
+The core expectation is that **known violations are not perpetuated**, not that you erase all traces of misuse beyond reason.
+
+
+We recommend:
+
+- Removing any offending builds from your distribution systems when possible.
+
+- Documenting the corrective steps taken for internal and public transparency.
+
+- Reaffirming license acceptance for future builds of UnRAR and packages that reference it.
+
+This approach aligns with the spirit of the license, which is focused on preventing abuse of UnRAR code (e.g., using it to create competing RAR compressors) rather than enforcing strict liability for accidental downstream misuse.
+### 2. On Use in CI Systems and Implicit License Acceptance
+
+Regarding use within CI/build systems like Hydra: yes, **using UnRAR as a tool in your build environment (e.g., for extraction)** — even if not explicitly declared as “accepted” — **is considered implicit acceptance of the license**, provided the license terms are not violated.
+
+Formal “click-through” or user prompts are not required.
+
+The license assumes that **if you're using UnRAR, you're doing so under the terms provided** — whether manually or via automation. In practical terms:
+
+- **Using UnRAR to extract files during CI builds** is permitted, and this does not require separate legal declarations.
+
+- You are considered to have accepted the license **as long as you respect its limitations** (e.g., not using it for compression, not modifying and misrepresenting the source, etc.).
+
+### Final Thoughts
+
+We understand that automated build systems and distributed packaging environments introduce complex dynamics.
+
+Our goal is to **enable responsible redistribution and usage of UnRAR**, not to create undue legal or technical burdens for community maintainers who act in good faith.
+
+Your questions are valuable and help improve understanding across the open-source world.
+
+
+Please feel free to quote this response in your community discussions or documentation.
+
+
+We're always happy to provide further clarification if needed.
+
+Kind Regards,
+Louise Cusworth
+WinRAR Sales & Support Team

@@ -1,31 +1,19 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "zimeg" <zimeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdx-unlimiter: init at 2.13.17
-Date: Tue, 24 Jun 2025 05:54:19 +0000
-Message-ID: <419326.rc2163021428@nixpkgs.nixlore.dev>
-In-Reply-To: <419326.patch.1c5a4b57aa45@nixpkgs.nixlore.dev>
-References: <419326@nixpkgs.nixlore.dev> <419326.patch.1c5a4b57aa45@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zsh-wd: 0.10.0 -> 0.10.1
+Date: Tue, 24 Jun 2025 05:54:31 +0000
+Message-ID: <419435.r2952270688@nixpkgs.nixlore.dev>
+In-Reply-To: <419435@nixpkgs.nixlore.dev>
+References: <419435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419326#discussion_r2163021428
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419435#pullrequestreview-2952270688
+X-GitHub-Login: zimeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pd/pdx-unlimiter/package.nix b/pkgs/by-name/pd/pdx-unlimiter/package.nix
-> @@ -0,0 +1,114 @@
-> [...]
-> +  mitmCache = gradle_8.fetchDeps {
-> +    inherit (finalAttrs) pname;
-> +    data = ./gradle_deps.json;
-> +  };
-> +
-> +  gradleBuildTask = "jpackage";
-> +
-> +  installPhase = ''
+Approved.
 
-```suggestion
-  installPhase = ''
-    runHook preInstall
-```
-You forgot this one
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: zimeg <zimeg@users.noreply.github.com>

@@ -1,111 +1,72 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.caldav: 1.6.0 -> 2.0.1
-Date: Tue, 24 Jun 2025 05:43:30 +0000
-Message-ID: <419455.patch.18576adb2c39@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] calendar-cli: run tests
+Date: Tue, 24 Jun 2025 05:43:31 +0000
+Message-ID: <419455.patch.1458ea667f8d@nixpkgs.nixlore.dev>
 In-Reply-To: <419455@nixpkgs.nixlore.dev>
 References: <419455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419455/commits/18576adb2c398732d97917f81ad69589ecc795f8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419455/commits/1458ea667f8df79bb39a1fd1eda26fbebb46d27b
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/python-caldav/caldav/compare/refs/tags/v1.6.0...refs/tags/v2.0.1
-
-Changelog: https://github.com/python-caldav/caldav/blob/v2.0.1/CHANGELOG.md
 ---
- .../python-modules/caldav/default.nix         | 38 ++++++++++++-------
- 1 file changed, 25 insertions(+), 13 deletions(-)
+ pkgs/by-name/ca/calendar-cli/package.nix | 29 ++++++++++++++++++++++--
+ 1 file changed, 27 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/caldav/default.nix b/pkgs/development/python-modules/caldav/default.nix
-index 99a18e14a498..eaa4df6c3223 100644
---- a/pkgs/development/python-modules/caldav/default.nix
-+++ b/pkgs/development/python-modules/caldav/default.nix
-@@ -2,60 +2,72 @@
-   lib,
-   buildPythonPackage,
+diff --git a/pkgs/by-name/ca/calendar-cli/package.nix b/pkgs/by-name/ca/calendar-cli/package.nix
+index 38c5e282c063..88af1e0efe2b 100644
+--- a/pkgs/by-name/ca/calendar-cli/package.nix
++++ b/pkgs/by-name/ca/calendar-cli/package.nix
+@@ -3,6 +3,10 @@
+   python3,
    fetchFromGitHub,
-+  hatch-vcs,
-+  hatchling,
-   icalendar,
-   lxml,
-+  manuel,
-+  requests,
-+  proxy-py,
-+  pyfakefs,
-   pytestCheckHook,
-   pythonOlder,
-   python,
+   nixosTests,
++  perl,
 +  radicale,
-   recurring-ical-events,
--  requests,
--  setuptools,
--  setuptools-scm,
-   toPythonModule,
-   tzlocal,
-   vobject,
-+  writableTmpDirAsHomeHook,
-   xandikos,
++  which,
++  xandikos,
  }:
  
- buildPythonPackage rec {
-   pname = "caldav";
--  version = "1.6.0";
-+  version = "2.0.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "python-caldav";
-     repo = "caldav";
-     tag = "v${version}";
--    hash = "sha256-SWecaXiXp8DSOLVWzgPsbL7UGCtTBfNXYmuDQGdyqbQ=";
-+    hash = "sha256-n7ZKTBXg66firbS34J41NrTM/PL/OrKMnS4iguRz4Ho=";
+ python3.pkgs.buildPythonApplication rec {
+@@ -17,6 +21,13 @@ python3.pkgs.buildPythonApplication rec {
+     hash = "sha256-w35ySLnfxXZR/a7BrPLYqXs2kqkuYhh5PcgNxJqjDtE=";
    };
  
-   build-system = [
--    setuptools
--    setuptools-scm
-+    hatch-vcs
-+    hatchling
-   ];
- 
-   dependencies = [
--    vobject
-+    icalendar
-     lxml
-     requests
--    icalendar
-     recurring-ical-events
-   ];
- 
-   nativeCheckInputs = [
-+    manuel
-+    proxy-py
-+    pyfakefs
-     pytestCheckHook
-+    (toPythonModule (radicale.override { python3 = python; }))
-     tzlocal
-+    vobject
-+    writableTmpDirAsHomeHook
-     (toPythonModule (xandikos.override { python3Packages = python.pkgs; }))
-   ];
- 
-+  __darwinAllowLocalNetworking = true;
++  postPatch = ''
++    patchShebangs tests
++    substituteInPlace tests/test_calendar-cli.sh \
++      --replace-fail "../bin/calendar-cli.py" "$out/bin/calendar-cli" \
++      --replace-fail "../bin/calendar-cli" "$out/bin/calendar-cli"
++  '';
 +
-   pythonImportsCheck = [ "caldav" ];
+   build-system = with python3.pkgs; [
+     setuptools
+   ];
+@@ -31,8 +42,22 @@ python3.pkgs.buildPythonApplication rec {
+     six
+   ];
  
--  meta = with lib; {
-+  meta = {
-     description = "CalDAV (RFC4791) client library";
-     homepage = "https://github.com/python-caldav/caldav";
--    changelog = "https://github.com/python-caldav/caldav/blob/v${version}/CHANGELOG.md";
--    license = licenses.asl20;
--    maintainers = with maintainers; [
-+    changelog = "https://github.com/python-caldav/caldav/blob/${src.tag}/CHANGELOG.md";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [
-       marenz
-       dotlambda
-     ];
+-  # tests require networking
+-  doCheck = false;
++  nativeCheckInputs = [
++    perl
++    (python3.pkgs.toPythonModule (radicale.override { inherit python3; }))
++    which
++    xandikos
++  ];
++
++  checkPhase = ''
++    runHook preCheck
++
++    pushd tests
++    ./test_calendar-cli.sh
++    popd
++
++    runHook postCheck
++  '';
+ 
+   passthru.tests = {
+     inherit (nixosTests) radicale;

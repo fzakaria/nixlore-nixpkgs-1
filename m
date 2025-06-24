@@ -1,15 +1,19 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] build-support/rust: support default_features in cargo manifest
-Date: Tue, 24 Jun 2025 21:11:00 +0000
-Message-ID: <417808.c3001873377@nixpkgs.nixlore.dev>
-In-Reply-To: <417808@nixpkgs.nixlore.dev>
-References: <417808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] vectorcode.chromadb: enable check phase
+Date: Tue, 24 Jun 2025 21:47:46 +0000
+Message-ID: <417811.r2955457943@nixpkgs.nixlore.dev>
+In-Reply-To: <417811@nixpkgs.nixlore.dev>
+References: <417811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417808#issuecomment-3001873377
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417811#pullrequestreview-2955457943
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would appreciate a review on this.
+Approved.
+
+Thanks!
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

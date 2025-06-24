@@ -1,31 +1,16 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] biome: 2.0.0 -> 2.0.5
-Date: Tue, 24 Jun 2025 12:59:47 +0000
-Message-ID: <419485.c3000394405@nixpkgs.nixlore.dev>
-In-Reply-To: <419485@nixpkgs.nixlore.dev>
-References: <419485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] guix: 1.4.0 -> 1.4.0-unstable-2025-06.24
+Date: Tue, 24 Jun 2025 13:00:09 +0000
+Message-ID: <419555.c3000396967@nixpkgs.nixlore.dev>
+In-Reply-To: <419555@nixpkgs.nixlore.dev>
+References: <419555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419485#issuecomment-3000394405
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419555#issuecomment-3000396967
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 419485`
-Commit: `5c26366d301d3ba476addef5ce03bb5640096bc4`
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- commafeed
-
-  :white_check_mark: 1 package built:
-
-- biome
+`nix-build -A guix.tests.guix` runs on my machine for x86_64-linux.
+Haven't tried installing it.

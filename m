@@ -1,35 +1,17 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] overpush: init at 0.4.3
-Date: Tue, 24 Jun 2025 18:19:34 +0000
-Message-ID: <419205.c3001457966@nixpkgs.nixlore.dev>
-In-Reply-To: <419205@nixpkgs.nixlore.dev>
-References: <419205@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_pop-wallpapers:_1.0.5_=E2=86=92_1.0.5-unstable-?= =?utf-8?q?2025-06-24?=
+Date: Tue, 24 Jun 2025 18:20:18 +0000
+Message-ID: <419142.r2954882225@nixpkgs.nixlore.dev>
+In-Reply-To: <419142@nixpkgs.nixlore.dev>
+References: <419142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419205#issuecomment-3001457966
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419142#pullrequestreview-2954882225
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 419205`
-
-Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/15858312791
-
----
-### `x86_64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- overpush
-
----
-### `aarch64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- overpush
+Reviewed-by: Pandapip1 <Pandapip1@users.noreply.github.com>

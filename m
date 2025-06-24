@@ -1,67 +1,45 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixVersions.nix_2_29: 2.29.0 -> 2.29.1
-Date: Tue, 24 Jun 2025 15:44:59 +0000
-Message-ID: <419603.patch.b1e560bfc7bc@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixVersions.nix_2_24: 2.24.14 -> 2.24.15
+Date: Tue, 24 Jun 2025 15:45:00 +0000
+Message-ID: <419603.patch.3b3cecb403f9@nixpkgs.nixlore.dev>
 In-Reply-To: <419603@nixpkgs.nixlore.dev>
 References: <419603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419603/commits/b1e560bfc7bc25108014de7b4bc9627d7bd5df89
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419603/commits/3b3cecb403f975b5ae346b1a87a24cf973bc28eb
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/package-management/nix/default.nix |  26 +-
- .../patches/ghsa-g948-229j-48j3-2.29.patch    | 449 ------------------
- 2 files changed, 11 insertions(+), 464 deletions(-)
- delete mode 100644 pkgs/tools/package-management/nix/patches/ghsa-g948-229j-48j3-2.29.patch
+ pkgs/tools/package-management/nix/default.nix |   3 +-
+ .../patches/ghsa-g948-229j-48j3-2.24.patch    | 436 ------------------
+ 2 files changed, 1 insertion(+), 438 deletions(-)
+ delete mode 100644 pkgs/tools/package-management/nix/patches/ghsa-g948-229j-48j3-2.24.patch
 
 diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
-index fa2c7136c1b1..1b07e2283513 100644
+index 1b07e2283513..b53e3f88cfd1 100644
 --- a/pkgs/tools/package-management/nix/default.nix
 +++ b/pkgs/tools/package-management/nix/default.nix
-@@ -188,21 +188,17 @@ lib.makeExtensible (
-         self_attribute_name = "nix_2_28";
+@@ -169,9 +169,8 @@ lib.makeExtensible (
+           };
+ 
+       nix_2_24 = commonAutoconf {
+-        version = "2.24.14";
++        version = "2.24.15";
+         hash = "sha256-SthMCsj6POjawLnJq9+lj/UzObX9skaeN1UGmMZiwTY=";
+-        patches = [ ./patches/ghsa-g948-229j-48j3-2.24.patch ];
+         self_attribute_name = "nix_2_24";
        };
  
--      nixComponents_2_29 =
--        (nixDependencies.callPackage ./modular/packages.nix rec {
--          version = "2.29.0";
--          inherit (self.nix_2_24.meta) maintainers teams;
--          otherSplices = generateSplicesForNixComponents "nixComponents_2_29";
--          src = fetchFromGitHub {
--            # FIXME: back to NixOS org once they fix it
--            owner = "vcunat";
--            repo = "nix";
--            rev = "p/jq-1.8.0"; # just a tiny test-only patch atop 2.29.0
--            # see https://github.com/NixOS/nix/pull/13371
--            hash = "sha256-F2ZODsET4cBsgsyOi8Sg/quESU0DnrYri0hYniqu37k=";
--          };
--        }).appendPatches
--          [ ./patches/ghsa-g948-229j-48j3-2.29.patch ];
-+      nixComponents_2_29 = nixDependencies.callPackage ./modular/packages.nix {
-+        version = "2.29.1";
-+        inherit (self.nix_2_24.meta) maintainers teams;
-+        otherSplices = generateSplicesForNixComponents "nixComponents_2_29";
-+        src = fetchFromGitHub {
-+          owner = "NixOS";
-+          repo = "nix";
-+          rev = "2.29.1";
-+          hash = "sha256-rCL3l4t20jtMeNjCq6fMaTzWvBKgj+qw1zglLrniRfY=";
-+        };
-+      };
- 
-       nix_2_29 = addTests "nix_2_29" self.nixComponents_2_29.nix-everything;
- 
-diff --git a/pkgs/tools/package-management/nix/patches/ghsa-g948-229j-48j3-2.29.patch b/pkgs/tools/package-management/nix/patches/ghsa-g948-229j-48j3-2.29.patch
+diff --git a/pkgs/tools/package-management/nix/patches/ghsa-g948-229j-48j3-2.24.patch b/pkgs/tools/package-management/nix/patches/ghsa-g948-229j-48j3-2.24.patch
 deleted file mode 100644
-index 265c2580cfe7..000000000000
---- a/pkgs/tools/package-management/nix/patches/ghsa-g948-229j-48j3-2.29.patch
+index 27b16dc6b8c6..000000000000
+--- a/pkgs/tools/package-management/nix/patches/ghsa-g948-229j-48j3-2.24.patch
 +++ /dev/null
-@@ -1,449 +0,0 @@
--From 01619fbe2dc06b79609b95b6f95ddbf4e871e762 Mon Sep 17 00:00:00 2001
+@@ -1,436 +0,0 @@
+-From b0fab9f90b397a2b02f41df5f467ae3cf8b91c3c Mon Sep 17 00:00:00 2001
 -From: Eelco Dolstra <edolstra@gmail.com>
 -Date: Thu, 19 Jun 2025 16:20:34 +0200
 -Subject: [PATCH] Fixes for GHSA-g948-229j-48j3
@@ -193,18 +171,27 @@ index 265c2580cfe7..000000000000
 -
 -Signed-off-by: Jörg Thalheim <joerg@thalheim.io>
 ----
-- src/libstore/local-store.cc                   |  4 +-
-- src/libstore/unix/build/derivation-builder.cc | 66 ++++++++++++++++---
-- src/libutil/file-content-address.cc           |  2 +-
-- src/libutil/file-system.cc                    | 47 +++++++------
-- src/libutil/include/nix/util/file-system.hh   | 14 ++--
-- 5 files changed, 98 insertions(+), 35 deletions(-)
+- src/libstore/local-store.cc                   |  6 +--
+- .../unix/build/local-derivation-goal.cc       | 46 ++++++++++++++----
+- .../unix/build/local-derivation-goal.hh       | 20 ++++++++
+- src/libutil/file-system.cc                    | 47 +++++++++++--------
+- src/libutil/file-system.hh                    |  8 +++-
+- 5 files changed, 94 insertions(+), 33 deletions(-)
 -
 -diff --git a/src/libstore/local-store.cc b/src/libstore/local-store.cc
--index 76fadba86..1ab3ed13a 100644
+-index c6e3af456..c5489444e 100644
 ---- a/src/libstore/local-store.cc
 -+++ b/src/libstore/local-store.cc
--@@ -247,7 +247,7 @@ LocalStore::LocalStore(ref<const Config> config)
+-@@ -187,7 +187,7 @@ void migrateCASchema(SQLite& db, Path schemaPath, AutoCloseFD& lockFd)
+-             txn.commit();
+-         }
+- 
+--        writeFile(schemaPath, fmt("%d", nixCASchemaVersion), 0666, true);
+-+        writeFile(schemaPath, fmt("%d", nixCASchemaVersion), 0666, FsSync::Yes);
+-         lockFile(lockFd.get(), ltRead, true);
+-     }
+- }
+-@@ -345,7 +345,7 @@ LocalStore::LocalStore(
 -     else if (curSchema == 0) { /* new store */
 -         curSchema = nixSchemaVersion;
 -         openDB(*state, true);
@@ -213,7 +200,7 @@ index 265c2580cfe7..000000000000
 -     }
 - 
 -     else if (curSchema < nixSchemaVersion) {
--@@ -298,7 +298,7 @@ LocalStore::LocalStore(ref<const Config> config)
+-@@ -394,7 +394,7 @@ LocalStore::LocalStore(
 -             txn.commit();
 -         }
 - 
@@ -222,11 +209,97 @@ index 265c2580cfe7..000000000000
 - 
 -         lockFile(globalLock.get(), ltRead, true);
 -     }
--diff --git a/src/libstore/unix/build/derivation-builder.cc b/src/libstore/unix/build/derivation-builder.cc
--index 58e8d8ba6..856bc81c3 100644
----- a/src/libstore/unix/build/derivation-builder.cc
--+++ b/src/libstore/unix/build/derivation-builder.cc
--@@ -129,6 +129,11 @@ private:
+-diff --git a/src/libstore/unix/build/local-derivation-goal.cc b/src/libstore/unix/build/local-derivation-goal.cc
+-index f8824e9ce..82c79f361 100644
+---- a/src/libstore/unix/build/local-derivation-goal.cc
+-+++ b/src/libstore/unix/build/local-derivation-goal.cc
+-@@ -526,7 +526,14 @@ void LocalDerivationGoal::startBuilder()
+-     } else {
+-         tmpDir = topTmpDir;
+-     }
+--    chownToBuilder(tmpDir);
+-+
+-+    /* The TOCTOU between the previous mkdir call and this open call is unavoidable due to
+-+       POSIX semantics.*/
+-+    tmpDirFd = AutoCloseFD{open(tmpDir.c_str(), O_RDONLY | O_NOFOLLOW | O_DIRECTORY)};
+-+    if (!tmpDirFd)
+-+        throw SysError("failed to open the build temporary directory descriptor '%1%'", tmpDir);
+-+
+-+    chownToBuilder(tmpDirFd.get(), tmpDir);
+- 
+-     for (auto & [outputName, status] : initialOutputs) {
+-         /* Set scratch path we'll actually use during the build.
+-@@ -1110,9 +1117,7 @@ void LocalDerivationGoal::initTmpDir() {
+-             } else {
+-                 auto hash = hashString(HashAlgorithm::SHA256, i.first);
+-                 std::string fn = ".attr-" + hash.to_string(HashFormat::Nix32, false);
+--                Path p = tmpDir + "/" + fn;
+--                writeFile(p, rewriteStrings(i.second, inputRewrites));
+--                chownToBuilder(p);
+-+                writeBuilderFile(fn, rewriteStrings(i.second, inputRewrites));
+-                 env[i.first + "Path"] = tmpDirInSandbox + "/" + fn;
+-             }
+-         }
+-@@ -1217,11 +1222,9 @@ void LocalDerivationGoal::writeStructuredAttrs()
+- 
+-         auto jsonSh = writeStructuredAttrsShell(json);
+- 
+--        writeFile(tmpDir + "/.attrs.sh", rewriteStrings(jsonSh, inputRewrites));
+--        chownToBuilder(tmpDir + "/.attrs.sh");
+-+        writeBuilderFile(".attrs.sh", rewriteStrings(jsonSh, inputRewrites));
+-         env["NIX_ATTRS_SH_FILE"] = tmpDirInSandbox + "/.attrs.sh";
+--        writeFile(tmpDir + "/.attrs.json", rewriteStrings(json.dump(), inputRewrites));
+--        chownToBuilder(tmpDir + "/.attrs.json");
+-+        writeBuilderFile(".attrs.json", rewriteStrings(json.dump(), inputRewrites));
+-         env["NIX_ATTRS_JSON_FILE"] = tmpDirInSandbox + "/.attrs.json";
+-     }
+- }
+-@@ -1730,6 +1733,24 @@ void setupSeccomp()
+- #endif
+- }
+- 
+-+void LocalDerivationGoal::chownToBuilder(int fd, const Path & path)
+-+{
+-+    if (!buildUser) return;
+-+    if (fchown(fd, buildUser->getUID(), buildUser->getGID()) == -1)
+-+        throw SysError("cannot change ownership of file '%1%'", path);
+-+}
+-+
+-+void LocalDerivationGoal::writeBuilderFile(
+-+    const std::string & name,
+-+    std::string_view contents)
+-+{
+-+    auto path = std::filesystem::path(tmpDir) / name;
+-+    AutoCloseFD fd{openat(tmpDirFd.get(), name.c_str(), O_WRONLY | O_TRUNC | O_CREAT | O_CLOEXEC | O_EXCL | O_NOFOLLOW, 0666)};
+-+    if (!fd)
+-+        throw SysError("creating file %s", path);
+-+    writeFile(fd, path, contents);
+-+    chownToBuilder(fd.get(), path);
+-+}
+- 
+- void LocalDerivationGoal::runChild()
+- {
+-@@ -3006,6 +3027,15 @@ void LocalDerivationGoal::checkOutputs(const std::map<std::string, ValidPathInfo
+- void LocalDerivationGoal::deleteTmpDir(bool force)
+- {
+-     if (topTmpDir != "") {
+-+        /* As an extra precaution, even in the event of `deletePath` failing to
+-+         * clean up, the `tmpDir` will be chowned as if we were to move
+-+         * it inside the Nix store.
+-+         *
+-+         * This hardens against an attack which smuggles a file descriptor
+-+         * to make use of the temporary directory.
+-+         */
+-+        chmod(topTmpDir.c_str(), 0000);
+-+
+-         /* Don't keep temporary directories for builtins because they
+-            might have privileged stuff (like a copy of netrc). */
+-         if (settings.keepFailed && !force && !drv->isBuiltin()) {
+-diff --git a/src/libstore/unix/build/local-derivation-goal.hh b/src/libstore/unix/build/local-derivation-goal.hh
+-index bf25cf2a6..69c517c4a 100644
+---- a/src/libstore/unix/build/local-derivation-goal.hh
+-+++ b/src/libstore/unix/build/local-derivation-goal.hh
+-@@ -37,6 +37,11 @@ struct LocalDerivationGoal : public DerivationGoal
 -      */
 -     Path topTmpDir;
 - 
@@ -238,7 +311,7 @@ index 265c2580cfe7..000000000000
 -     /**
 -      * The path of the temporary directory in the sandbox.
 -      */
--@@ -325,9 +330,24 @@ private:
+-@@ -232,9 +237,24 @@ struct LocalDerivationGoal : public DerivationGoal
 - 
 -     /**
 -      * Make a file owned by the builder.
@@ -260,109 +333,14 @@ index 265c2580cfe7..000000000000
 -+        const std::string & name,
 -+        std::string_view contents);
 -+
+-     int getChildStatus() override;
+- 
 -     /**
--      * Run the builder's process.
--      */
--@@ -895,7 +915,14 @@ void DerivationBuilderImpl::startBuilder()
--     } else {
--         tmpDir = topTmpDir;
--     }
---    chownToBuilder(tmpDir);
--+
--+    /* The TOCTOU between the previous mkdir call and this open call is unavoidable due to
--+       POSIX semantics.*/
--+    tmpDirFd = AutoCloseFD{open(tmpDir.c_str(), O_RDONLY | O_NOFOLLOW | O_DIRECTORY)};
--+    if (!tmpDirFd)
--+        throw SysError("failed to open the build temporary directory descriptor '%1%'", tmpDir);
--+
--+    chownToBuilder(tmpDirFd.get(), tmpDir);
-- 
--     for (auto & [outputName, status] : initialOutputs) {
--         /* Set scratch path we'll actually use during the build.
--@@ -1469,9 +1496,7 @@ void DerivationBuilderImpl::initTmpDir()
--             } else {
--                 auto hash = hashString(HashAlgorithm::SHA256, i.first);
--                 std::string fn = ".attr-" + hash.to_string(HashFormat::Nix32, false);
---                Path p = tmpDir + "/" + fn;
---                writeFile(p, rewriteStrings(i.second, inputRewrites));
---                chownToBuilder(p);
--+                writeBuilderFile(fn, rewriteStrings(i.second, inputRewrites));
--                 env[i.first + "Path"] = tmpDirInSandbox + "/" + fn;
--             }
--         }
--@@ -1580,11 +1605,9 @@ void DerivationBuilderImpl::writeStructuredAttrs()
-- 
--         auto jsonSh = StructuredAttrs::writeShell(json);
-- 
---        writeFile(tmpDir + "/.attrs.sh", rewriteStrings(jsonSh, inputRewrites));
---        chownToBuilder(tmpDir + "/.attrs.sh");
--+        writeBuilderFile(".attrs.sh", rewriteStrings(jsonSh, inputRewrites));
--         env["NIX_ATTRS_SH_FILE"] = tmpDirInSandbox + "/.attrs.sh";
---        writeFile(tmpDir + "/.attrs.json", rewriteStrings(json.dump(), inputRewrites));
---        chownToBuilder(tmpDir + "/.attrs.json");
--+        writeBuilderFile(".attrs.json", rewriteStrings(json.dump(), inputRewrites));
--         env["NIX_ATTRS_JSON_FILE"] = tmpDirInSandbox + "/.attrs.json";
--     }
-- }
--@@ -1838,6 +1861,24 @@ void setupSeccomp()
-- #endif
-- }
-- 
--+void DerivationBuilderImpl::chownToBuilder(int fd, const Path & path)
--+{
--+    if (!buildUser) return;
--+    if (fchown(fd, buildUser->getUID(), buildUser->getGID()) == -1)
--+        throw SysError("cannot change ownership of file '%1%'", path);
--+}
--+
--+void DerivationBuilderImpl::writeBuilderFile(
--+    const std::string & name,
--+    std::string_view contents)
--+{
--+    auto path = std::filesystem::path(tmpDir) / name;
--+    AutoCloseFD fd{openat(tmpDirFd.get(), name.c_str(), O_WRONLY | O_TRUNC | O_CREAT | O_CLOEXEC | O_EXCL | O_NOFOLLOW, 0666)};
--+    if (!fd)
--+        throw SysError("creating file %s", path);
--+    writeFile(fd, path, contents);
--+    chownToBuilder(fd.get(), path);
--+}
-- 
-- void DerivationBuilderImpl::runChild()
-- {
--@@ -3043,6 +3084,15 @@ void DerivationBuilderImpl::checkOutputs(const std::map<std::string, ValidPathIn
-- void DerivationBuilderImpl::deleteTmpDir(bool force)
-- {
--     if (topTmpDir != "") {
--+        /* As an extra precaution, even in the event of `deletePath` failing to
--+         * clean up, the `tmpDir` will be chowned as if we were to move
--+         * it inside the Nix store.
--+         *
--+         * This hardens against an attack which smuggles a file descriptor
--+         * to make use of the temporary directory.
--+         */
--+        chmod(topTmpDir.c_str(), 0000);
--+
--         /* Don't keep temporary directories for builtins because they
--            might have privileged stuff (like a copy of netrc). */
--         if (settings.keepFailed && !force && !drv.isBuiltin()) {
--diff --git a/src/libutil/file-content-address.cc b/src/libutil/file-content-address.cc
--index 142bc70d5..d95781691 100644
----- a/src/libutil/file-content-address.cc
--+++ b/src/libutil/file-content-address.cc
--@@ -93,7 +93,7 @@ void restorePath(
-- {
--     switch (method) {
--     case FileSerialisationMethod::Flat:
---        writeFile(path, source, 0666, startFsync);
--+        writeFile(path, source, 0666, startFsync ? FsSync::Yes : FsSync::No);
--         break;
--     case FileSerialisationMethod::NixArchive:
--         restorePath(path, source, startFsync);
 -diff --git a/src/libutil/file-system.cc b/src/libutil/file-system.cc
--index 90ec5eda5..aeee49e9b 100644
+-index 8ec38e73b..554214d66 100644
 ---- a/src/libutil/file-system.cc
 -+++ b/src/libutil/file-system.cc
--@@ -303,7 +303,7 @@ void readFile(const Path & path, Sink & sink, bool memory_map)
+-@@ -247,7 +247,7 @@ void readFile(const Path & path, Sink & sink)
 - }
 - 
 - 
@@ -371,7 +349,7 @@ index 265c2580cfe7..000000000000
 - {
 -     AutoCloseFD fd = toDescriptor(open(path.c_str(), O_WRONLY | O_TRUNC | O_CREAT
 - // TODO
--@@ -313,22 +313,29 @@ void writeFile(const Path & path, std::string_view s, mode_t mode, bool sync)
+-@@ -257,22 +257,29 @@ void writeFile(const Path & path, std::string_view s, mode_t mode, bool sync)
 -        , mode));
 -     if (!fd)
 -         throw SysError("opening file '%1%'", path);
@@ -410,7 +388,7 @@ index 265c2580cfe7..000000000000
 - {
 -     AutoCloseFD fd = toDescriptor(open(path.c_str(), O_WRONLY | O_TRUNC | O_CREAT
 - // TODO
--@@ -352,11 +359,11 @@ void writeFile(const Path & path, Source & source, mode_t mode, bool sync)
+-@@ -296,11 +303,11 @@ void writeFile(const Path & path, Source & source, mode_t mode, bool sync)
 -         e.addTrace({}, "writing file '%1%'", path);
 -         throw;
 -     }
@@ -424,7 +402,7 @@ index 265c2580cfe7..000000000000
 -         syncParent(path);
 - }
 - 
--@@ -419,7 +426,8 @@ static void _deletePath(Descriptor parentfd, const std::filesystem::path & path,
+-@@ -318,7 +325,8 @@ static void _deletePath(Descriptor parentfd, const fs::path & path, uint64_t & b
 - #ifndef _WIN32
 -     checkInterrupt();
 - 
@@ -434,27 +412,27 @@ index 265c2580cfe7..000000000000
 - 
 -     struct stat st;
 -     if (fstatat(parentfd, name.c_str(), &st,
--@@ -460,7 +468,7 @@ static void _deletePath(Descriptor parentfd, const std::filesystem::path & path,
--                 throw SysError("chmod %1%", path);
+-@@ -359,7 +367,7 @@ static void _deletePath(Descriptor parentfd, const fs::path & path, uint64_t & b
+-                 throw SysError("chmod '%1%'", path);
 -         }
 - 
 --        int fd = openat(parentfd, path.c_str(), O_RDONLY);
 -+        int fd = openat(parentfd, name.c_str(), O_RDONLY | O_DIRECTORY | O_NOFOLLOW);
 -         if (fd == -1)
--             throw SysError("opening directory %1%", path);
+-             throw SysError("opening directory '%1%'", path);
 -         AutoCloseDir dir(fdopendir(fd));
--@@ -472,7 +480,7 @@ static void _deletePath(Descriptor parentfd, const std::filesystem::path & path,
+-@@ -371,7 +379,7 @@ static void _deletePath(Descriptor parentfd, const fs::path & path, uint64_t & b
 -             checkInterrupt();
 -             std::string childName = dirent->d_name;
 -             if (childName == "." || childName == "..") continue;
 --            _deletePath(dirfd(dir.get()), path + "/" + childName, bytesFreed);
 -+            _deletePath(dirfd(dir.get()), path / childName, bytesFreed);
 -         }
--         if (errno) throw SysError("reading directory %1%", path);
+-         if (errno) throw SysError("reading directory '%1%'", path);
 -     }
--@@ -490,14 +498,13 @@ static void _deletePath(Descriptor parentfd, const std::filesystem::path & path,
+-@@ -389,14 +397,13 @@ static void _deletePath(Descriptor parentfd, const fs::path & path, uint64_t & b
 - 
-- static void _deletePath(const std::filesystem::path & path, uint64_t & bytesFreed)
+- static void _deletePath(const fs::path & path, uint64_t & bytesFreed)
 - {
 --    Path dir = dirOf(path.string());
 --    if (dir == "")
@@ -471,13 +449,13 @@ index 265c2580cfe7..000000000000
 -     }
 - 
 -     _deletePath(dirfd.get(), path, bytesFreed);
--diff --git a/src/libutil/include/nix/util/file-system.hh b/src/libutil/include/nix/util/file-system.hh
--index b8fa4cfa0..a9a6e43bf 100644
----- a/src/libutil/include/nix/util/file-system.hh
--+++ b/src/libutil/include/nix/util/file-system.hh
--@@ -175,21 +175,27 @@ std::string readFile(const Path & path);
-- std::string readFile(const std::filesystem::path & path);
-- void readFile(const Path & path, Sink & sink, bool memory_map = true);
+-diff --git a/src/libutil/file-system.hh b/src/libutil/file-system.hh
+-index ed1112c7e..32b84456d 100644
+---- a/src/libutil/file-system.hh
+-+++ b/src/libutil/file-system.hh
+-@@ -148,12 +148,16 @@ Descriptor openDirectory(const std::filesystem::path & path);
+- std::string readFile(const Path & path);
+- void readFile(const Path & path, Sink & sink);
 - 
 -+enum struct FsSync { Yes, No };
 -+
@@ -485,28 +463,15 @@ index 265c2580cfe7..000000000000
 -  * Write a string to a file.
 -  */
 --void writeFile(const Path & path, std::string_view s, mode_t mode = 0666, bool sync = false);
---static inline void writeFile(const std::filesystem::path & path, std::string_view s, mode_t mode = 0666, bool sync = false)
 -+void writeFile(const Path & path, std::string_view s, mode_t mode = 0666, FsSync sync = FsSync::No);
 -+
--+static inline void writeFile(const std::filesystem::path & path, std::string_view s, mode_t mode = 0666, FsSync sync = FsSync::No)
-- {
--     return writeFile(path.string(), s, mode, sync);
-- }
+-+void writeFile(const Path & path, Source & source, mode_t mode = 0666, FsSync sync = FsSync::No);
 - 
 --void writeFile(const Path & path, Source & source, mode_t mode = 0666, bool sync = false);
---static inline void writeFile(const std::filesystem::path & path, Source & source, mode_t mode = 0666, bool sync = false)
--+void writeFile(const Path & path, Source & source, mode_t mode = 0666, FsSync sync = FsSync::No);
--+
--+static inline void writeFile(const std::filesystem::path & path, Source & source, mode_t mode = 0666, FsSync sync = FsSync::No)
-- {
--     return writeFile(path.string(), source, mode, sync);
-- }
-- 
 -+void writeFile(AutoCloseFD & fd, const Path & origPath, std::string_view s, mode_t mode = 0666, FsSync sync = FsSync::No);
--+
+- 
 - /**
--  * Flush a path's parent directory to disk.
--  */
+-  * Flush a file's parent directory to disk
 --- 
 -2.44.1
 -

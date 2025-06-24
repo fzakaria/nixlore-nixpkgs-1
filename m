@@ -1,15 +1,20 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nix: security updates for 2.24, 2.28 [24.11]
+Subject: [PATCH 0/1] [Backport staging-25.05] libraw: 0.21.3 -> 0.21.4
 Date: Tue, 24 Jun 2025 15:20:08 +0000
-Message-ID: <419590.c3000936681@nixpkgs.nixlore.dev>
-In-Reply-To: <419590@nixpkgs.nixlore.dev>
-References: <419590@nixpkgs.nixlore.dev>
+Message-ID: <419601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419590#issuecomment-3000936681
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419601
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-dropped the 2.26 for now. Patch seems not to apply, will just switch to release in a bit.
+Bot-based backport to `staging-25.05`, triggered by a label in #398358.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/419601
+base-commit: 18a579f4f3e7be68e3d897602375ef59cedc6a91

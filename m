@@ -1,83 +1,86 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.trafilatura: skip failing tests, cleanup
-Date: Tue, 24 Jun 2025 23:02:12 +0000
-Message-ID: <419713.patch.600d6be8d990@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.html-sanitizer: skip failing test
+Date: Tue, 24 Jun 2025 23:02:13 +0000
+Message-ID: <419713.patch.9789685dae1f@nixpkgs.nixlore.dev>
 In-Reply-To: <419713@nixpkgs.nixlore.dev>
 References: <419713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419713/commits/600d6be8d99062733138e51cfe2930a61c8676ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419713/commits/9789685dae1fb618ffb84dd61847e877db8a9b0c
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/adbar/trafilatura/issues/805
+https://github.com/matthiask/html-sanitizer/issues/53
 ---
- .../python-modules/trafilatura/default.nix    | 32 +++++++++++++------
- 1 file changed, 23 insertions(+), 9 deletions(-)
+ .../python-modules/html-sanitizer/default.nix | 23 ++++++++++++-------
+ 1 file changed, 15 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/trafilatura/default.nix b/pkgs/development/python-modules/trafilatura/default.nix
-index ecbad785b0f1..57d236ffeb03 100644
---- a/pkgs/development/python-modules/trafilatura/default.nix
-+++ b/pkgs/development/python-modules/trafilatura/default.nix
-@@ -1,17 +1,22 @@
- {
+diff --git a/pkgs/development/python-modules/html-sanitizer/default.nix b/pkgs/development/python-modules/html-sanitizer/default.nix
+index aec0c2039155..c978fdd02f6a 100644
+--- a/pkgs/development/python-modules/html-sanitizer/default.nix
++++ b/pkgs/development/python-modules/html-sanitizer/default.nix
+@@ -2,12 +2,17 @@
    lib,
    buildPythonPackage,
-+  fetchFromGitHub,
+   fetchFromGitHub,
 +
 +  # build-system
-+  setuptools,
+   hatchling,
 +
 +  # dependencies
-   certifi,
-   charset-normalizer,
-   courlan,
--  fetchPypi,
-   htmldate,
-   justext,
    lxml,
--  pytestCheckHook,
--  pythonOlder,
--  setuptools,
-   urllib3,
+   lxml-html-clean,
+   beautifulsoup4,
 +
 +  # tests
-+  pytestCheckHook,
+   pytestCheckHook,
+-  pythonOlder,
  }:
  
  buildPythonPackage rec {
-@@ -19,11 +24,11 @@ buildPythonPackage rec {
-   version = "2.0.0";
+@@ -15,8 +20,6 @@ buildPythonPackage rec {
+   version = "2.4.4";
    pyproject = true;
  
--  disabled = pythonOlder "3.9";
+-  disabled = pythonOlder "3.7";
 -
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-zrcJSm7Ml+cv6nPH26NnFMXFtXe2Rw5FINyok3BtYkc=";
-+  src = fetchFromGitHub {
-+    owner = "adbar";
-+    repo = "trafilatura";
-+    tag = "v${version}";
-+    hash = "sha256-Cf1W3JEGSMkVmRZVTXYsXzZK/Nt/aDG890Sf0/0OZAA=";
+   src = fetchFromGitHub {
+     owner = "matthiask";
+     repo = "html-sanitizer";
+@@ -24,9 +27,9 @@ buildPythonPackage rec {
+     hash = "sha256-6OWFLsuefeDzQ1uHnLmboKDgrbY/xJCwqsSQlDaJlRs=";
    };
  
-   postPatch = ''
-@@ -48,6 +53,15 @@ buildPythonPackage rec {
-   nativeCheckInputs = [ pytestCheckHook ];
+-  nativeBuildInputs = [ hatchling ];
++  build-system = [ hatchling ];
  
-   disabledTests = [
-+    # TypeError: argument of type 'NoneType' is not iterable
-+    # https://github.com/adbar/trafilatura/issues/805
-+    "test_external"
-+    "test_extract"
+-  propagatedBuildInputs = [
++  dependencies = [
+     lxml
+     lxml-html-clean
+     beautifulsoup4
+@@ -40,15 +43,19 @@ buildPythonPackage rec {
+     # Tests are sensitive to output
+     "test_billion_laughs"
+     "test_10_broken_html"
 +
-+    # AttributeError: 'NoneType' object has no attribute 'find'
-+    # https://github.com/adbar/trafilatura/issues/805
-+    "test_table_processing"
-+
-     # Disable tests that require an internet connection
-     "test_cli_pipeline"
-     "test_crawl_page"
++    # Mismatch snapshot (AssertionError)
++    # https://github.com/matthiask/html-sanitizer/issues/53
++    "test_keep_typographic_whitespace"
+   ];
+ 
+   pythonImportsCheck = [ "html_sanitizer" ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Allowlist-based and very opinionated HTML sanitizer";
+     homepage = "https://github.com/matthiask/html-sanitizer";
+     changelog = "https://github.com/matthiask/html-sanitizer/blob/${version}/CHANGELOG.rst";
+-    license = with licenses; [ bsd3 ];
+-    maintainers = with maintainers; [ fab ];
++    license = with lib.licenses; [ bsd3 ];
++    maintainers = with lib.maintainers; [ fab ];
+   };
+ }

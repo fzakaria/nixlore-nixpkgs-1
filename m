@@ -1,31 +1,60 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "mnpqraven" <mnpqraven@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] which: add mdaniels5757 as maintainer
-Date: Tue, 24 Jun 2025 03:07:42 +0000
-Message-ID: <419440.patch.3b3b049396e2@nixpkgs.nixlore.dev>
-In-Reply-To: <419440@nixpkgs.nixlore.dev>
-References: <419440@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_rmpc_0.8.0_=E2=86=92_0.9.0?=
+Date: Tue, 24 Jun 2025 03:09:39 +0000
+Message-ID: <419441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419440/commits/3b3b049396e250d1fc9d0fc8d59ab2e8b69be7a6
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/419441
+X-GitHub-Login: mnpqraven
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 91e5b8158cda97bfda7850039b4e8e643a548016)
----
- pkgs/by-name/wh/which/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/wh/which/package.nix b/pkgs/by-name/wh/which/package.nix
-index b58c7fa85ae7..c03d7a711da9 100644
---- a/pkgs/by-name/wh/which/package.nix
-+++ b/pkgs/by-name/wh/which/package.nix
-@@ -26,6 +26,7 @@ stdenv.mkDerivation (finalAttrs: {
-     homepage = "https://www.gnu.org/software/which/";
-     description = "Shows the full path of (shell) commands";
-     license = lib.licenses.gpl3Plus;
-+    maintainers = with lib.maintainers; [ mdaniels5757 ];
-     mainProgram = "which";
-     platforms = lib.platforms.all;
-   };
+- Unstable (25.11)
+
+### Package name
+
+rmpc
+
+### Upstream version
+
+0.9.0
+
+### Nixpkgs version
+
+0.8.0
+
+### Changelog
+
+https://github.com/mierak/rmpc/releases/tag/v0.9.0
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@donovanglover @bloxx12
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/419441

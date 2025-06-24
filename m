@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: cross-compiled glibc-nolibgcc-armv7l-unknown-linux-gnueabihf (on staging)
-Date: Tue, 24 Jun 2025 05:28:01 +0000
-Message-ID: <413620.closed.1750742881@nixpkgs.nixlore.dev>
-In-Reply-To: <413620@nixpkgs.nixlore.dev>
-References: <413620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] gvisor: 20240401.0 -> 20250512.0
+Date: Tue, 24 Jun 2025 08:01:34 +0000
+Message-ID: <414004.merged.1750752094@nixpkgs.nixlore.dev>
+In-Reply-To: <414004@nixpkgs.nixlore.dev>
+References: <414004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/413620
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414004
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into release-25.05 as 9e145fa744276f573d15b8a3325daa9d865950cc.

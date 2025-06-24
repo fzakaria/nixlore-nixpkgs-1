@@ -1,29 +1,61 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "rkunschke" <rkunschke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] workflows/labels: manage stale & merge conflict labels
-Date: Tue, 24 Jun 2025 11:14:09 +0000
-Message-ID: <419481.rc2163683187@nixpkgs.nixlore.dev>
-In-Reply-To: <419481.patch.36e9fe9e7d85@nixpkgs.nixlore.dev>
-References: <419481@nixpkgs.nixlore.dev> <419481.patch.36e9fe9e7d85@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_gpt4all_3.9.0_=E2=86=92_3.10.0?=
+Date: Tue, 24 Jun 2025 11:16:50 +0000
+Message-ID: <419527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419481#discussion_r2163683187
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/419527
+X-GitHub-Login: rkunschke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/labels.yml b/.github/workflows/labels.yml
-> @@ -131,17 +131,27 @@ jobs:
-> [...]
-> -                  return done()
-> +                log('Last updated at', item.updated_at)
->                  stats.prs++
-> -                log('URL', pull_request.html_url)
-> +                log('URL', item.html_url)
-> +
-> +                const pull_number = item.number
-> +                const issue_number = item.number
+### Nixpkgs version
 
-I don't understand why we need number bindings named for PRs and issues; at this stage we don't really know or care whether it is a PR or issue, right? So why not use `item.number` throughout?
+- Unstable (25.11)
 
-In fact, I don't see `issue_number` _used_ in 64b96215ac0abf7b82f64ea4249194db47c059f6. Unless I'm missing something or it is used in a later commit?
+### Package name
+
+gpt4all
+
+### Upstream version
+
+3.10.0
+
+### Nixpkgs version
+
+3.9.0
+
+### Changelog
+
+https://github.com/nomic-ai/gpt4all/releases/tag/v3.10.0
+
+### Additional context
+
+There is a second issue opened [https://github.com/NixOS/nixpkgs/issues/399842](https://github.com/NixOS/nixpkgs/issues/399842)
+But for me the package works.
+
+### Notify maintainers
+
+@Titaniumtown Thank you for maintaining that package :)
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/419527

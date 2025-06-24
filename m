@@ -1,16 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] guix: 1.4.0 -> 1.4.0-unstable-2025-06.24
-Date: Tue, 24 Jun 2025 13:00:09 +0000
-Message-ID: <419555.c3000396967@nixpkgs.nixlore.dev>
-In-Reply-To: <419555@nixpkgs.nixlore.dev>
-References: <419555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] olivetin: 2025.6.6 -> 2025.6.22
+Date: Tue, 24 Jun 2025 13:01:07 +0000
+Message-ID: <419110.merged.1750770067@nixpkgs.nixlore.dev>
+In-Reply-To: <419110@nixpkgs.nixlore.dev>
+References: <419110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419555#issuecomment-3000396967
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419110
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nix-build -A guix.tests.guix` runs on my machine for x86_64-linux.
-Haven't tried installing it.
+Merged into master as 1f72498913eba0164c57b0b7c146ab8eb246fda2.

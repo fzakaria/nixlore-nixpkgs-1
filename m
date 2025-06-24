@@ -1,13 +1,13 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] morewaita-icon-theme: 48.1 -> 48.2, remove build-related files from $out
-Date: Tue, 24 Jun 2025 10:54:50 +0000
-Message-ID: <419521.c2999815708@nixpkgs.nixlore.dev>
-In-Reply-To: <419521@nixpkgs.nixlore.dev>
-References: <419521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.sagemaker-core: 1.0.37 -> 1.0.40
+Date: Tue, 24 Jun 2025 10:57:52 +0000
+Message-ID: <419501.c2999833259@nixpkgs.nixlore.dev>
+In-Reply-To: <419501@nixpkgs.nixlore.dev>
+References: <419501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419521#issuecomment-2999815708
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419501#issuecomment-2999833259
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,19 +16,61 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 419521`
-Commit: `867b22d69876c3c130e6506df337f573deca66b5`
+Command: `nixpkgs-review pr 419501`
+Commit: `80cec4fc92ef19d522a17b7ad500d65573aaf299`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 8 packages built:
 
-- morewaita-icon-theme
+- python312Packages.sagemaker
+- python312Packages.sagemaker-core
+- python312Packages.sagemaker-core.dist
+- python312Packages.sagemaker.dist
+- python313Packages.sagemaker
+- python313Packages.sagemaker-core
+- python313Packages.sagemaker-core.dist
+- python313Packages.sagemaker.dist
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 8 packages built:
 
-- morewaita-icon-theme
+- python312Packages.sagemaker
+- python312Packages.sagemaker-core
+- python312Packages.sagemaker-core.dist
+- python312Packages.sagemaker.dist
+- python313Packages.sagemaker
+- python313Packages.sagemaker-core
+- python313Packages.sagemaker-core.dist
+- python313Packages.sagemaker.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.sagemaker
+- python312Packages.sagemaker-core
+- python312Packages.sagemaker-core.dist
+- python312Packages.sagemaker.dist
+- python313Packages.sagemaker
+- python313Packages.sagemaker-core
+- python313Packages.sagemaker-core.dist
+- python313Packages.sagemaker.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.sagemaker
+- python312Packages.sagemaker-core
+- python312Packages.sagemaker-core.dist
+- python312Packages.sagemaker.dist
+- python313Packages.sagemaker
+- python313Packages.sagemaker-core
+- python313Packages.sagemaker-core.dist
+- python313Packages.sagemaker.dist

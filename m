@@ -1,134 +1,78 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python3Packages.urllib3-future: init at 2.13.907
-Date: Tue, 24 Jun 2025 15:36:27 +0000
-Message-ID: <419602.patch.dd4af1f390e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3Packages.wassima: init at 2.0.1
+Date: Tue, 24 Jun 2025 15:36:28 +0000
+Message-ID: <419602.patch.f23570097926@nixpkgs.nixlore.dev>
 In-Reply-To: <419602@nixpkgs.nixlore.dev>
 References: <419602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419602/commits/dd4af1f390e925751198b374a2308da87be7883a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419602/commits/f2357009792624063213e836faa7cb7d66a60146
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/urllib3-future/default.nix | 95 +++++++++++++++++++
+ .../python-modules/wassima/default.nix        | 39 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 97 insertions(+)
- create mode 100644 pkgs/development/python-modules/urllib3-future/default.nix
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/development/python-modules/wassima/default.nix
 
-diff --git a/pkgs/development/python-modules/urllib3-future/default.nix b/pkgs/development/python-modules/urllib3-future/default.nix
+diff --git a/pkgs/development/python-modules/wassima/default.nix b/pkgs/development/python-modules/wassima/default.nix
 new file mode 100644
-index 000000000000..15c374b1a7f5
+index 000000000000..813c6c3de917
 --- /dev/null
-+++ b/pkgs/development/python-modules/urllib3-future/default.nix
-@@ -0,0 +1,95 @@
++++ b/pkgs/development/python-modules/wassima/default.nix
+@@ -0,0 +1,39 @@
 +{
-+  aiofile,
-+  brotli,
-+  brotlicffi,
 +  buildPythonPackage,
 +  fetchFromGitHub,
 +  hatchling,
-+  h11,
-+  isPyPy,
-+  jh2,
 +  lib,
-+  pytest-asyncio,
-+  pytest-timeout,
 +  pytestCheckHook,
-+  python-socks,
-+  pythonOlder,
-+  qh3,
-+  stdenv,
-+  tornado,
-+  trustme,
-+  wsproto,
-+  zstandard,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "urllib3-future";
-+  version = "2.13.907";
++  pname = "wassima";
++  version = "2.0.1";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "jawah";
-+    repo = "urllib3.future";
++    repo = "wassima";
 +    tag = version;
-+    hash = "sha256-JDN37PxeiJhlRFEJ8vkB/2Vt0Xmv0JTpD8LCsVwh3Q4=";
++    hash = "sha256-MUGB8x4+G+B4cknCeiCcTqKwa8Gea8QrRyM4sYbVxdA=";
 +  };
-+
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail "''''ignore:.*but not measured.*:coverage.exceptions.CoverageWarning''''," "" \
-+      --replace-fail "''''ignore:.*No data was collected.*:coverage.exceptions.CoverageWarning''''," ""
-+  '';
 +
 +  build-system = [ hatchling ];
 +
-+  # prevents installing a urllib3 module and thereby shadow the urllib3 package
-+  env.URLLIB3_NO_OVERRIDE = "true";
-+
-+  dependencies = [
-+    h11
-+    jh2
-+    qh3
-+  ];
-+
-+  optional-dependencies = {
-+    brotli = [ (if isPyPy then brotlicffi else brotli) ];
-+    qh3 = [ qh3 ];
-+    secure = [ ];
-+    socks = [ python-socks ];
-+    ws = [ wsproto ];
-+    zstd = lib.optionals (pythonOlder "3.14") [ zstandard ];
-+  };
-+
-+  pythonImportsCheck = [ "urllib3_future" ];
-+
-+  # PermissionError: [Errno 1] Operation not permitted
-+  doCheck = !stdenv.buildPlatform.isDarwin;
++  pythonImportsCheck = [ "wassima" ];
 +
 +  nativeCheckInputs = [
-+    aiofile
-+    pytest-asyncio
-+    pytest-timeout
 +    pytestCheckHook
-+    tornado
-+    trustme
-+  ]
-+  ++ lib.flatten (lib.attrValues optional-dependencies);
-+
-+  disabledTestPaths = [
-+    # test connects to the internet
-+    "test/contrib/test_resolver.py::test_url_resolver"
 +  ];
 +
-+  disabledTests = [
-+    # test hangs
-+    "test_proxy_rejection"
-+  ];
++  # tests connect to the internet
++  doCheck = false;
 +
 +  meta = {
-+    changelog = "https://github.com/jawah/urllib3.future/blob/${src.tag}/CHANGES.rst";
-+    description = "Powerful HTTP 1.1, 2, and 3 client with both sync and async interfaces";
-+    homepage = "https://github.com/jawah/urllib3.future";
++    changelog = "https://github.com/jawah/wassima/blob/${src.tag}/CHANGELOG.md";
++    description = "Access your OS root certificates with utmost ease";
++    homepage = "https://github.com/jawah/wassima";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ dotlambda ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ceabd9c713f5..3550018206e0 100644
+index 3550018206e0..120c1273cf3d 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -19355,6 +19355,8 @@ self: super: with self; {
+@@ -19687,6 +19687,8 @@ self: super: with self; {
  
-   urllib3 = callPackage ../development/python-modules/urllib3 { };
+   wasserstein = callPackage ../development/python-modules/wasserstein { };
  
-+  urllib3-future = callPackage ../development/python-modules/urllib3-future { };
++  wassima = callPackage ../development/python-modules/wassima { };
 +
-   urlman = callPackage ../development/python-modules/urlman { };
+   wat = callPackage ../development/python-modules/wat { };
  
-   urlmatch = callPackage ../development/python-modules/urlmatch { };
+   watchdog = callPackage ../development/python-modules/watchdog { };

@@ -1,66 +1,50 @@
-From: "Connor Baker" <connorbaker01@gmail.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.valkey: disable failing tests on Darwin
-Date: Tue, 24 Jun 2025 23:27:30 +0000
-Message-ID: <419715.patch.97151eb1f007@nixpkgs.nixlore.dev>
-In-Reply-To: <419715@nixpkgs.nixlore.dev>
-References: <419715@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] opencv: remove CUDA toolkit
+Date: Tue, 24 Jun 2025 23:34:22 +0000
+Message-ID: <419716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419715/commits/97151eb1f0072e41d823474be07372156dc71ca4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419716
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Connor Baker <connorbaker01@gmail.com>
----
- .../python-modules/valkey/default.nix         | 29 ++++++++++++++-----
- 1 file changed, 22 insertions(+), 7 deletions(-)
+Removes `cudatoolkit`, which was re-introduced in #414647. Packages should rely on the `cxxdev` output when they require OpenCV's C++ development files.
 
-diff --git a/pkgs/development/python-modules/valkey/default.nix b/pkgs/development/python-modules/valkey/default.nix
-index 3f56124ed71d..7797304e220a 100644
---- a/pkgs/development/python-modules/valkey/default.nix
-+++ b/pkgs/development/python-modules/valkey/default.nix
-@@ -23,6 +23,7 @@
-   pytest-asyncio,
-   pytest-timeout,
-   redisTestHook,
-+  stdenv,
-   ujson,
-   uvloop,
- }:
-@@ -78,13 +79,27 @@ buildPythonPackage rec {
- 
-   pytestFlagsArray = [ "-m 'not onlycluster and not ssl'" ];
- 
--  disabledTests = [
--    # valkey.sentinel.MasterNotFoundError: No master found for 'valkey-py-test'
--    "test_get_from_cache"
--    "test_cache_decode_response"
--    # Expects another valkey instance on port 6380 *shrug*
--    "test_psync"
--  ];
-+  disabledTests =
-+    [
-+      # valkey.sentinel.MasterNotFoundError: No master found for 'valkey-py-test'
-+      "test_get_from_cache"
-+      "test_cache_decode_response"
-+      # Expects another valkey instance on port 6380 *shrug*
-+      "test_psync"
-+    ]
-+    ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+      # OSError: AF_UNIX path too long
-+      "test_uds_connect"
-+      # Connection refused
-+      "test_network_connection_failure"
-+      # The following belong to TestMultiprocessing and throw AttributeErrors because they can't get local objects off
-+      # the TestMultiprocessing object.
-+      "test_close_connection_in_child"
-+      "test_close_connection_in_parent"
-+      "test_pool"
-+      "test_close_pool_in_main"
-+      "test_valkey_client"
-+    ];
- 
-   meta = with lib; {
-     description = "Python client for Redis key-value store";
+This PR additionally has OpenCV's CMake configuration use CMake's FindCUDAToolkit module rather than the deprecated and removed FindCUDA module.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/419716
+base-commit: 07b143237db14f6b5d10aea13fc8f5c801d223a4

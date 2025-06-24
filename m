@@ -1,84 +1,46 @@
 From: "Thierry Delafontaine" <delafthi@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] opencode: 0.1.182 -> 0.1.185
-Date: Tue, 24 Jun 2025 15:52:27 +0000
-Message-ID: <419604.patch.8ff5933ccc6b@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] opencode: 0.1.182 -> 0.1.189
+Date: Tue, 24 Jun 2025 15:52:28 +0000
+Message-ID: <419604.patch.e5d1fc72d26c@nixpkgs.nixlore.dev>
 In-Reply-To: <419604@nixpkgs.nixlore.dev>
 References: <419604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419604/commits/8ff5933ccc6b06b94afc97630b075c2400d9dfc7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419604/commits/e5d1fc72d26c1cd6ff66756119e3982cfea931c6
 X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/op/opencode/package.nix | 21 ++++++++++++++++-----
- 1 file changed, 16 insertions(+), 5 deletions(-)
+ pkgs/by-name/op/opencode/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/op/opencode/package.nix b/pkgs/by-name/op/opencode/package.nix
-index deef3a91206f..6dc77a6b8249 100644
+index 6dc77a6b8249..06673e3fa50a 100644
 --- a/pkgs/by-name/op/opencode/package.nix
 +++ b/pkgs/by-name/op/opencode/package.nix
 @@ -25,12 +25,12 @@ let
  in
  stdenvNoCC.mkDerivation (finalAttrs: {
    pname = "opencode";
--  version = "0.1.182";
-+  version = "0.1.185";
+-  version = "0.1.185";
++  version = "0.1.189";
    src = fetchFromGitHub {
      owner = "sst";
      repo = "opencode";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-XTVh/lq9Ma6FATH1SPuLveig8MD/uJ/34EQzfuPAnxI=";
-+    hash = "sha256-UCYfme9l7F3oBt+3sQE37+PwsmeTbnUFarbqVlb1f0I=";
+-    hash = "sha256-UCYfme9l7F3oBt+3sQE37+PwsmeTbnUFarbqVlb1f0I=";
++    hash = "sha256-vQZE1b+/B3NV9wEp/T1ayP5pEuxmv37XRXx95XtUK9M=";
    };
  
    tui = buildGoModule {
-@@ -49,6 +49,14 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-       "-w"
-       "-X=main.Version=${finalAttrs.version}"
-     ];
-+
-+    installPhase = ''
-+      runHook preInstall
-+
-+      install -Dm755 $GOPATH/bin/opencode $out/bin/tui
-+
-+      runHook postInstall
-+    '';
-   };
+@@ -38,7 +38,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     inherit (finalAttrs) version;
+     src = "${finalAttrs.src}/packages/tui";
  
-   node_modules = stdenvNoCC.mkDerivation {
-@@ -77,9 +85,12 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     '';
+-    vendorHash = "sha256-/gDzGBCRapDBpEV9x1pB3QsOX9yua2RFY3i4OAjaIqc=";
++    vendorHash = "sha256-cDQ2ElnpGIqbTt13OY8QKhey9CsI/DoClHQrEUkXBMk=";
  
-     installPhase = ''
--      mkdir -p $out/node_modules
-+      runHook preInstall
+     subPackages = [ "cmd/opencode" ];
  
-+      mkdir -p $out/node_modules
-       cp -R ./node_modules $out
-+
-+      runHook postInstall
-     '';
- 
-     # Required else we get errors that our fixed-output derivation references store paths
-@@ -118,7 +129,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-       --target=${bun-target.${stdenvNoCC.hostPlatform.system}} \
-       --outfile=opencode \
-       ./packages/opencode/src/index.ts \
--      ${finalAttrs.tui}/bin/opencode
-+      ${finalAttrs.tui}/bin/tui
- 
-     runHook postBuild
-   '';
-@@ -129,7 +140,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     runHook preInstall
- 
-     mkdir -p $out/bin
--    cp opencode $out/bin/opencode
-+    install -Dm755 opencode $out/bin/opencode
- 
-     runHook postInstall
-   '';

@@ -1,17 +1,15 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] [Backport release-25.05] python312Packages.torch: 2.6.0 -> 2.7.0
-Date: Tue, 24 Jun 2025 08:50:53 +0000
-Message-ID: <417514.r2952798738@nixpkgs.nixlore.dev>
+Date: Tue, 24 Jun 2025 08:50:59 +0000
+Message-ID: <417514.merged.1750755059@nixpkgs.nixlore.dev>
 In-Reply-To: <417514@nixpkgs.nixlore.dev>
 References: <417514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417514#pullrequestreview-2952798738
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417514
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Merged into release-25.05 as a0a49943172dcd879bf66c23552b08629644d995.

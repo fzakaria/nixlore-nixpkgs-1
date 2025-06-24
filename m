@@ -1,24 +1,20 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos-rebuild-ng: add FLAKE_FLAGS to nix copy
-Date: Tue, 24 Jun 2025 21:03:34 +0000
-Message-ID: <419594.c3001853603@nixpkgs.nixlore.dev>
-In-Reply-To: <419594@nixpkgs.nixlore.dev>
-References: <419594@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] nixos/systemd-oomd: use the correct name for the top-level user slice
+Date: Tue, 24 Jun 2025 21:07:31 +0000
+Message-ID: <419688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419594#issuecomment-3001853603
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419688
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
+Bot-based backport to `release-24.11`, triggered by a label in #418480.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.05
-git worktree add -d .worktree/backport-419594-to-release-25.05 origin/release-25.05
-cd .worktree/backport-419594-to-release-25.05
-git switch --create backport-419594-to-release-25.05
-git cherry-pick -x 12e016d32db7b271c1985e8f3e29a441d3d99845 88fcdf4ef80148190465ff78c262d6d651813bb8
-```
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/419688
+base-commit: 9fc29a5208dfe4f4682c6129ab48db38a1306cf8

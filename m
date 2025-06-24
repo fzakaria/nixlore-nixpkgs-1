@@ -1,12 +1,12 @@
 From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] opencv4: protobuf_21 -> protobuf
-Date: Tue, 24 Jun 2025 17:32:33 +0000
-Message-ID: <419335.c3001314543@nixpkgs.nixlore.dev>
+Date: Tue, 24 Jun 2025 17:32:44 +0000
+Message-ID: <419335.c3001315219@nixpkgs.nixlore.dev>
 In-Reply-To: <419335@nixpkgs.nixlore.dev>
 References: <419335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419335#issuecomment-3001314543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419335#issuecomment-3001315219
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,17 +18,23 @@ Old `nixpkgs-review`
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 419335`
+Command: `nixpkgs-review pr 419335 --extra-nixpkgs-config '{
+  allowUnfree = true;
+  cudaSupport = true;
+  cudaCapabilities = [ "8.9" ];
+}'`
 Commit: `b5daea748fca99f357152b727cfe9d36ffa842bb`
 
 ---
 ### `aarch64-linux`
 
-  :fast_forward: 28 packages marked as broken and skipped:
+  :fast_forward: 30 packages marked as broken and skipped:
 
 - alpaca
 - deface
 - deface.dist
+- maa-assistant-arknights
+- maa-cli
 - magnetophonDSP.VoiceOfFaust
 - piper-train
 - piper-train.dist
@@ -55,7 +61,7 @@ Commit: `b5daea748fca99f357152b727cfe9d36ffa842bb`
 - shaq
 - shaq.dist
 
-  :x: 41 packages failed to build:
+  :x: 46 packages failed to build:
 
 - hydrus
 - hydrus.doc
@@ -94,12 +100,17 @@ Commit: `b5daea748fca99f357152b727cfe9d36ffa842bb`
 - python313Packages.pvextractor.dist
 - python313Packages.spectral-cube
 - python313Packages.spectral-cube.dist
+- rpcs3
+- sdrangel
 - siril
 - tplay
+- tuicam
+- ueberzugpp
 - xpraWithNvenc
 - xpraWithNvenc.dist
+- ytfzf
 
-  :white_check_mark: 968 packages built:
+  :white_check_mark: 930 packages built:
 
 - actiona
 - aider-chat (python312Packages.aider-chat)
@@ -121,8 +132,6 @@ Commit: `b5daea748fca99f357152b727cfe9d36ffa842bb`
 - apriltag
 - audiobookshelf
 - auto-multiple-choice
-- backgroundremover
-- backgroundremover.dist
 - bambu-studio
 - bambu-studio.debug
 - basalt-monado
@@ -190,7 +199,6 @@ Commit: `b5daea748fca99f357152b727cfe9d36ffa842bb`
 - flowblade
 - focus-stack
 - frei0r
-- frigate
 - gimp-with-plugins
 - gimp3-with-plugins
 - gimp3Plugins.gmic
@@ -248,8 +256,6 @@ Commit: `b5daea748fca99f357152b727cfe9d36ffa842bb`
 - libyafaray
 - liquidsoap
 - local-ai
-- maa-assistant-arknights
-- maa-cli
 - manim (python313Packages.manim)
 - manim-slides
 - manim-slides.dist
@@ -280,13 +286,15 @@ Commit: `b5daea748fca99f357152b727cfe9d36ffa842bb`
 - olive-editor
 - ome_zarr (python313Packages.ome-zarr)
 - ome_zarr.dist (python313Packages.ome-zarr.dist)
-- opencv (opencv4WithoutCuda)
-- opencv.cxxdev (opencv4WithoutCuda.cxxdev)
-- opencv.package_tests (opencv4WithoutCuda.package_tests)
+- opencv
+- opencv.cxxdev
+- opencv.package_tests
+- opencv4WithoutCuda
+- opencv4WithoutCuda.cxxdev
+- opencv4WithoutCuda.package_tests
 - openmvs
 - openseeface
-- opensplat
-- opensplatWithCuda
+- opensplat (opensplatWithCuda)
 - opentrack
 - openvino
 - openvino.python
@@ -317,8 +325,6 @@ Commit: `b5daea748fca99f357152b727cfe9d36ffa842bb`
 - python312Packages.albucore.dist
 - python312Packages.albumentations
 - python312Packages.albumentations.dist
-- python312Packages.ale-py
-- python312Packages.ale-py.dist
 - python312Packages.aplpy
 - python312Packages.aplpy.dist
 - python312Packages.atopile
@@ -327,20 +333,14 @@ Commit: `b5daea748fca99f357152b727cfe9d36ffa842bb`
 - python312Packages.auditok.dist
 - python312Packages.ax-platform
 - python312Packages.ax-platform.dist
-- python312Packages.baselines
-- python312Packages.baselines.dist
 - python312Packages.batchgenerators
 - python312Packages.batchgenerators.dist
 - python312Packages.biosppy
 - python312Packages.biosppy.dist
-- python312Packages.brax
-- python312Packages.brax.dist
 - python312Packages.bsuite
 - python312Packages.bsuite.dist
 - python312Packages.camelot
 - python312Packages.camelot.dist
-- python312Packages.dalle-mini
-- python312Packages.dalle-mini.dist
 - python312Packages.dash
 - python312Packages.dash-bootstrap-components
 - python312Packages.dash-bootstrap-components.dist
@@ -349,8 +349,6 @@ Commit: `b5daea748fca99f357152b727cfe9d36ffa842bb`
 - python312Packages.dash.dist
 - python312Packages.dask-image
 - python312Packages.dask-image.dist
-- python312Packages.deepface
-- python312Packages.deepface.dist
 - python312Packages.detectron2
 - python312Packages.detectron2.dist
 - python312Packages.docling-ibm-models
@@ -361,8 +359,6 @@ Commit: `b5daea748fca99f357152b727cfe9d36ffa842bb`
 - python312Packages.easyocr.dist
 - python312Packages.encodec
 - python312Packages.encodec.dist
-- python312Packages.energyflow
-- python312Packages.energyflow.dist
 - python312Packages.env-canada
 - python312Packages.env-canada.dist
 - python312Packages.experiment-utilities
@@ -391,8 +387,6 @@ Commit: `b5daea748fca99f357152b727cfe9d36ffa842bb`
 - python312Packages.gruut.dist
 - python312Packages.gym
 - python312Packages.gym.dist
-- python312Packages.gymnasium
-- python312Packages.gymnasium.dist
 - python312Packages.halide (python312Packages.halide.lib)
 - python312Packages.handout
 - python312Packages.handout.dist
@@ -512,8 +506,6 @@ Commit: `b5daea748fca99f357152b727cfe9d36ffa842bb`
 - python312Packages.manimgl.dist
 - python312Packages.meshtastic
 - python312Packages.meshtastic.dist
-- python312Packages.minari
-- python312Packages.minari.dist
 - python312Packages.mistral-common
 - python312Packages.mistral-common.dist
 - python312Packages.mlt
@@ -558,8 +550,6 @@ Commit: `b5daea748fca99f357152b727cfe9d36ffa842bb`
 - python312Packages.optuna.dist
 - python312Packages.pdf2docx
 - python312Packages.pdf2docx.dist
-- python312Packages.pettingzoo
-- python312Packages.pettingzoo.dist
 - python312Packages.piano-transcription-inference
 - python312Packages.piano-transcription-inference.dist
 - python312Packages.pillow-heif
@@ -608,16 +598,10 @@ Commit: `b5daea748fca99f357152b727cfe9d36ffa842bb`
 - python312Packages.rerun-sdk.dist
 - python312Packages.resampy
 - python312Packages.resampy.dist
-- python312Packages.retinaface
-- python312Packages.retinaface.dist
 - python312Packages.scenedetect
 - python312Packages.scenedetect.dist
 - python312Packages.scikit-image
 - python312Packages.scikit-image.dist
-- python312Packages.shimmy
-- python312Packages.shimmy.dist
-- python312Packages.skrl
-- python312Packages.skrl.dist
 - python312Packages.skytemple-dtef
 - python312Packages.skytemple-dtef.dist
 - python312Packages.skytemple-files
@@ -640,8 +624,6 @@ Commit: `b5daea748fca99f357152b727cfe9d36ffa842bb`
 - python312Packages.spacy.dist
 - python312Packages.speechbrain
 - python312Packages.speechbrain.dist
-- python312Packages.stable-baselines3
-- python312Packages.stable-baselines3.dist
 - python312Packages.stytra
 - python312Packages.stytra.dist
 - python312Packages.synergy
@@ -652,8 +634,6 @@ Commit: `b5daea748fca99f357152b727cfe9d36ffa842bb`
 - python312Packages.textacy.dist
 - python312Packages.textnets
 - python312Packages.textnets.dist
-- python312Packages.tianshou
-- python312Packages.tianshou.dist
 - python312Packages.torch-audiomentations
 - python312Packages.torch-audiomentations.dist
 - python312Packages.torch-pitch-shift
@@ -668,8 +648,6 @@ Commit: `b5daea748fca99f357152b727cfe9d36ffa842bb`
 - python312Packages.torcheval.dist
 - python312Packages.torchlibrosa
 - python312Packages.torchlibrosa.dist
-- python312Packages.torchrl
-- python312Packages.torchrl.dist
 - python312Packages.txtai
 - python312Packages.txtai.dist
 - python312Packages.ultralytics
@@ -1030,10 +1008,8 @@ Commit: `b5daea748fca99f357152b727cfe9d36ffa842bb`
 - realesrgan-ncnn-vulkan
 - restream
 - rofi-screenshot
-- rpcs3
 - rtabmap
 - saga
-- sdrangel
 - shotcut
 - sitespeed-io
 - skytemple
@@ -1048,8 +1024,6 @@ Commit: `b5daea748fca99f357152b727cfe9d36ffa842bb`
 - tidal-dl
 - tidal-dl.dist
 - tone
-- tuicam
-- ueberzugpp
 - upscaler
 - upscayl-ncnn
 - video2midi
@@ -1067,7 +1041,6 @@ Commit: `b5daea748fca99f357152b727cfe9d36ffa842bb`
 - xpano
 - xpra
 - xpra.dist
-- ytfzf
 - zed-open-capture
 
 ---
@@ -1077,11 +1050,11 @@ Error logs: `aarch64-linux`
 hydrus
 <pre>-               '~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^\n'
 -               '  File '
--               '"/nix/store/85lsw91v2bxh9dhsfvzsqhia8jnzi8d6-hydrus-624/lib/python3.13/site-packages/hydrus/core/files/images/HydrusImageHandling.py", '
+-               '"/nix/store/jaww1gf4sd6d3sv1b1121b8gpf77a1y8-hydrus-624/lib/python3.13/site-packages/hydrus/core/files/images/HydrusImageHandling.py", '
 -               'line 517, in GenerateThumbnailBytesFromNumPy\n'
 -               '    return GenerateFileBytesNumPy(numpy_image, ext, params)\n'
 -               '  File '
--               '"/nix/store/85lsw91v2bxh9dhsfvzsqhia8jnzi8d6-hydrus-624/lib/python3.13/site-packages/hydrus/core/files/images/HydrusImageHandling.py", '
+-               '"/nix/store/jaww1gf4sd6d3sv1b1121b8gpf77a1y8-hydrus-624/lib/python3.13/site-packages/hydrus/core/files/images/HydrusImageHandling.py", '
 -               'line 454, in GenerateFileBytesNumPy\n'
 -               '    return result_byte_array.tostring()\n'
 -               '           ^^^^^^^^^^^^^^^^^^^^^^^^^^\n'
@@ -1090,33 +1063,33 @@ hydrus
    'version': 80}
 
 ----------------------------------------------------------------------
-Ran 1 test in 1.152s
+Ran 1 test in 1.151s
 
 FAILED (failures=1)
 This was version 624
 Fontconfig error: Cannot load default config file: No such file: (null)</pre>
 
 python312Packages.chart-studio
-<pre>
-        headers = {
->           "plotly-client-platform": "python {}".format(version.stable_semver()),
-            "content-type": "application/json",
-        }
-E       AttributeError: 'str' object has no attribute 'stable_semver'
-
-chart_studio/api/v2/utils.py:101: AttributeError
-_____________________________ FilesTest.test_trash _____________________________
-
-self = <chart_studio.tests.test_plot_ly.test_api.test_v2.test_files.FilesTest testMethod=test_trash>
-
-    def test_trash(self):
->       files.trash("hodor:88")
-
-chart_studio/tests/test_plot_ly/test_api/test_v2/test_files.py:47:
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
-chart_studio/api/v2/files.py:45: in trash
-    return request("post", url)
-/nix/store/17nzciwg6i5mdghf8j9f3</pre>
+<pre>FAILED chart_studio/tests/test_plot_ly/test_api/test_v2/test_grids.py::GridsTest::test_trash - AttributeError: 'str' object has no attribute 'stable_semver'
+FAILED chart_studio/tests/test_plot_ly/test_api/test_v2/test_grids.py::GridsTest::test_update - AttributeError: 'str' object has no attribute 'stable_semver'
+FAILED chart_studio/tests/test_plot_ly/test_api/test_v2/test_images.py::ImagesTest::test_create - AttributeError: 'str' object has no attribute 'stable_semver'
+FAILED chart_studio/tests/test_plot_ly/test_api/test_v2/test_plot_schema.py::PlotSchemaTest::test_retrieve - AttributeError: 'str' object has no attribute 'stable_semver'
+FAILED chart_studio/tests/test_plot_ly/test_api/test_v2/test_plots.py::PlotsTest::test_create - AttributeError: 'str' object has no attribute 'stable_semver'
+FAILED chart_studio/tests/test_plot_ly/test_api/test_v2/test_plots.py::PlotsTest::test_lookup - AttributeError: 'str' object has no attribute 'stable_semver'
+FAILED chart_studio/tests/test_plot_ly/test_api/test_v2/test_plots.py::PlotsTest::test_permanent_delete - AttributeError: 'str' object has no attribute 'stable_semver'
+FAILED chart_studio/tests/test_plot_ly/test_api/test_v2/test_plots.py::PlotsTest::test_restore - AttributeError: 'str' object has no attribute 'stable_semver'
+FAILED chart_studio/tests/test_plot_ly/test_api/test_v2/test_plots.py::PlotsTest::test_retrieve - AttributeError: 'str' object has no attribute 'stable_semver'
+FAILED chart_studio/tests/test_plot_ly/test_api/test_v2/test_plots.py::PlotsTest::test_retrieve_share_key - AttributeError: 'str' object has no attribute 'stable_semver'
+FAILED chart_studio/tests/test_plot_ly/test_api/test_v2/test_plots.py::PlotsTest::test_trash - AttributeError: 'str' object has no attribute 'stable_semver'
+FAILED chart_studio/tests/test_plot_ly/test_api/test_v2/test_plots.py::PlotsTest::test_update - AttributeError: 'str' object has no attribute 'stable_semver'
+FAILED chart_studio/tests/test_plot_ly/test_api/test_v2/test_users.py::UsersTest::test_current - AttributeError: 'str' object has no attribute 'stable_semver'
+FAILED chart_studio/tests/test_plot_ly/test_api/test_v2/test_utils.py::GetHeadersTest::test_normal_auth - AttributeError: 'str' object has no attribute 'stable_semver'
+FAILED chart_studio/tests/test_plot_ly/test_api/test_v2/test_utils.py::GetHeadersTest::test_proxy_auth - AttributeError: 'str' object has no attribute 'stable_semver'
+FAILED chart_studio/tests/test_plot_ly/test_api/test_v2/test_utils.py::RequestTest::test_request_validate_response - AttributeError: 'str' object has no attribute 'stable_semver'
+FAILED chart_studio/tests/test_plot_ly/test_api/test_v2/test_utils.py::RequestTest::test_request_with_ConnectionError - AttributeError: 'str' object has no attribute 'stable_semver'
+FAILED chart_studio/tests/test_plot_ly/test_api/test_v2/test_utils.py::RequestTest::test_request_with_non_native_objects - AttributeError: 'str' object has no attribute 'stable_semver'
+FAILED chart_studio/tests/test_plot_ly/test_api/test_v2/test_utils.py::RequestTest::test_request_with_params - AttributeError: 'str' object has no attribute 'stable_semver'
+================== 45 failed, 27 passed, 6 warnings in 2.87s ===================</pre>
 
 python312Packages.mmengine
 <pre>    import numpy.compat
@@ -1138,7 +1111,7 @@ mmengine/runner/loops.py:416
 =========================== short test summary info ============================
 ERROR tests/test_config/test_lazy.py
 !!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
-================ 95 deselected, 18 warnings, 1 error in 12.66s =================</pre>
+================ 95 deselected, 18 warnings, 1 error in 12.30s =================</pre>
 
 python312Packages.spectral-cube
 <pre>            raise TypeError('Complex type not supported')
@@ -1160,29 +1133,29 @@ FAILED spectral_cube/tests/test_spectral_cube.py::test_smooth_update_function_pa
   - Update Function Call
   - Update Function Call
 FAILED spectral_cube/tests/test_spectral_cube.py::test_minimal_subcube[False] - TypeError: 'numpy.bool' object cannot be interpreted as an integer
-= 2 failed, 975 passed, 183 skipped, 551 deselected, 9 xfailed in 359.48s (0:05:59) =</pre>
+= 2 failed, 975 passed, 183 skipped, 551 deselected, 9 xfailed in 340.78s (0:05:40) =</pre>
 
 python313Packages.chart-studio
-<pre>
-        headers = {
->           "plotly-client-platform": "python {}".format(version.stable_semver()),
-            "content-type": "application/json",
-        }
-E       AttributeError: 'str' object has no attribute 'stable_semver'
-
-chart_studio/api/v2/utils.py:101: AttributeError
-_____________________________ FilesTest.test_trash _____________________________
-
-self = <chart_studio.tests.test_plot_ly.test_api.test_v2.test_files.FilesTest testMethod=test_trash>
-
-    def test_trash(self):
->       files.trash("hodor:88")
-
-chart_studio/tests/test_plot_ly/test_api/test_v2/test_files.py:47:
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
-chart_studio/api/v2/files.py:45: in trash
-    return request("post", url)
-/nix/store/b9jp316y3jsjldhli255d</pre>
+<pre>FAILED chart_studio/tests/test_plot_ly/test_api/test_v2/test_grids.py::GridsTest::test_trash - AttributeError: 'str' object has no attribute 'stable_semver'
+FAILED chart_studio/tests/test_plot_ly/test_api/test_v2/test_grids.py::GridsTest::test_update - AttributeError: 'str' object has no attribute 'stable_semver'
+FAILED chart_studio/tests/test_plot_ly/test_api/test_v2/test_images.py::ImagesTest::test_create - AttributeError: 'str' object has no attribute 'stable_semver'
+FAILED chart_studio/tests/test_plot_ly/test_api/test_v2/test_plot_schema.py::PlotSchemaTest::test_retrieve - AttributeError: 'str' object has no attribute 'stable_semver'
+FAILED chart_studio/tests/test_plot_ly/test_api/test_v2/test_plots.py::PlotsTest::test_create - AttributeError: 'str' object has no attribute 'stable_semver'
+FAILED chart_studio/tests/test_plot_ly/test_api/test_v2/test_plots.py::PlotsTest::test_lookup - AttributeError: 'str' object has no attribute 'stable_semver'
+FAILED chart_studio/tests/test_plot_ly/test_api/test_v2/test_plots.py::PlotsTest::test_permanent_delete - AttributeError: 'str' object has no attribute 'stable_semver'
+FAILED chart_studio/tests/test_plot_ly/test_api/test_v2/test_plots.py::PlotsTest::test_restore - AttributeError: 'str' object has no attribute 'stable_semver'
+FAILED chart_studio/tests/test_plot_ly/test_api/test_v2/test_plots.py::PlotsTest::test_retrieve - AttributeError: 'str' object has no attribute 'stable_semver'
+FAILED chart_studio/tests/test_plot_ly/test_api/test_v2/test_plots.py::PlotsTest::test_retrieve_share_key - AttributeError: 'str' object has no attribute 'stable_semver'
+FAILED chart_studio/tests/test_plot_ly/test_api/test_v2/test_plots.py::PlotsTest::test_trash - AttributeError: 'str' object has no attribute 'stable_semver'
+FAILED chart_studio/tests/test_plot_ly/test_api/test_v2/test_plots.py::PlotsTest::test_update - AttributeError: 'str' object has no attribute 'stable_semver'
+FAILED chart_studio/tests/test_plot_ly/test_api/test_v2/test_users.py::UsersTest::test_current - AttributeError: 'str' object has no attribute 'stable_semver'
+FAILED chart_studio/tests/test_plot_ly/test_api/test_v2/test_utils.py::GetHeadersTest::test_normal_auth - AttributeError: 'str' object has no attribute 'stable_semver'
+FAILED chart_studio/tests/test_plot_ly/test_api/test_v2/test_utils.py::GetHeadersTest::test_proxy_auth - AttributeError: 'str' object has no attribute 'stable_semver'
+FAILED chart_studio/tests/test_plot_ly/test_api/test_v2/test_utils.py::RequestTest::test_request_validate_response - AttributeError: 'str' object has no attribute 'stable_semver'
+FAILED chart_studio/tests/test_plot_ly/test_api/test_v2/test_utils.py::RequestTest::test_request_with_ConnectionError - AttributeError: 'str' object has no attribute 'stable_semver'
+FAILED chart_studio/tests/test_plot_ly/test_api/test_v2/test_utils.py::RequestTest::test_request_with_non_native_objects - AttributeError: 'str' object has no attribute 'stable_semver'
+FAILED chart_studio/tests/test_plot_ly/test_api/test_v2/test_utils.py::RequestTest::test_request_with_params - AttributeError: 'str' object has no attribute 'stable_semver'
+================== 45 failed, 27 passed, 6 warnings in 2.24s ===================</pre>
 
 python313Packages.mmengine
 <pre>                             ~~~~^^^^^^^^^^^^^^^^^^^^^^^^
@@ -1226,7 +1199,49 @@ FAILED spectral_cube/tests/test_spectral_cube.py::test_smooth_update_function_pa
   - Update Function Call
   - Update Function Call
 FAILED spectral_cube/tests/test_spectral_cube.py::test_minimal_subcube[False] - TypeError: 'numpy.bool' object cannot be interpreted as an integer
-= 2 failed, 975 passed, 183 skipped, 551 deselected, 9 xfailed in 322.98s (0:05:22) =</pre>
+= 2 failed, 975 passed, 183 skipped, 551 deselected, 9 xfailed in 316.32s (0:05:16) =</pre>
+
+rpcs3
+<pre>  By not providing "FindCUDA.cmake" in CMAKE_MODULE_PATH this project has
+  asked CMake to find a package configuration file provided by "CUDA", but
+  CMake did not find one.
+
+  Could not find a package configuration file provided by "CUDA" with any of
+  the following names:
+
+    CUDAConfig.cmake
+    cuda-config.cmake
+
+  Add the installation prefix of "CUDA" to CMAKE_PREFIX_PATH or set
+  "CUDA_DIR" to a directory containing one of the above files.  If "CUDA"
+  provides a separate development package or SDK, be sure it has been
+  installed.
+Call Stack (most recent call first):
+  /nix/store/4llcgsq7rax9b9wiz7svajm27nbcsvsq-opencv-4.11.0/lib/cmake/opencv4/OpenCVConfig.cmake:109 (find_host_package)
+  3rdparty/opencv/CMakeLists.txt:7 (find_package)
+
+-- Configuring incomplete, errors occurred!</pre>
+
+sdrangel
+<pre>-- Found UHD: /nix/store/jnahblckn2fi0v0p018bg3v6gfwqwibp-uhd-4.7.0.0/lib/libuhd.so
+-- SDRPLAY LIBRARIES SDRPLAY_LIBRARIES-NOTFOUND
+-- SDRPLAY INCLUDE DIRS SDRPLAY_INCLUDE_DIR-NOTFOUND
+-- Could NOT find SDRPLAY (missing: SDRPLAY_LIBRARIES SDRPLAY_INCLUDE_DIR)
+-- Checking for module 'libxtrx'
+--   No package 'libxtrx' found
+-- libxtrx not found.
+-- Found Opus: /nix/store/apw3k3dna3pf96xjyii5nhhf81phj4xs-libopus-1.5.2-dev/include
+-- Could not find nvcc, please set CUDAToolkit_ROOT.
+CMake Error at /nix/store/a59mkjs49qqcrc3kb5zvjn1sbad150sh-cmake-3.31.7/share/cmake-3.31/Modules/Internal/CMakeCUDAFindToolkit.cmake:104 (message):
+  Failed to find nvcc.
+
+  Compiler requires the CUDA toolkit.  Please set the CUDAToolkit_ROOT
+  variable.
+Call Stack (most recent call first):
+  /nix/store/a59mkjs49qqcrc3kb5zvjn1sbad150sh-cmake-3.31.7/share/cmake-3.31/Modules/CMakeDetermineCUDACompiler.cmake:85 (cmake_cuda_find_toolkit)
+  sdrbase/CMakeLists.txt:55 (enable_language)
+
+-- Configuring incomplete, errors occurred!</pre>
 
 siril
 <pre>    value = self.evaluate_statement(node.value)
@@ -1272,33 +1287,53 @@ help: provide the argument
 For more information about this error, try `rustc --explain E0061`.
 error: could not compile `tplay` (bin "tplay") due to 1 previous error</pre>
 
+tuicam
+<pre>  === Generated: tracking in 1.607582929s
+  === Generated: imgproc in 2.657111566s
+  === Generated: objdetect in 2.471363242s
+  === Generated: structured_light in 1.745798984s
+  === Generated: videoio in 1.66276206s
+  === Generated: wechat_qrcode in 1.508298583s
+  === Generated: text in 1.912269046s
+  === Generated: video in 1.919133254s
+  === Generated: dnn in 4.628022209s
+  === Generated: core in 4.772000554s
+
+  thread 'main' panicked at /build/tuicam-0.0.3-vendor/opencv-0.94.2/build/generator.rs:137:36:
+  Generator process panicked: Any { .. }
+  === Generated: rgbd in 2.545079631s
+  === Generated: videostab in 2.409842965s
+  === Generated: xobjdetect in 1.489037403s
+  === Generated: xfeatures2d in 2.133509939s
+  === Generated: xphoto in 1.6409845s
+  === Generated: stitching in 3.059067288s
+  === Generated: ximgproc in 2.568379484s</pre>
+
+ueberzugpp
+<pre>  By not providing "FindCUDA.cmake" in CMAKE_MODULE_PATH this project has
+  asked CMake to find a package configuration file provided by "CUDA", but
+  CMake did not find one.
+
+  Could not find a package configuration file provided by "CUDA" with any of
+  the following names:
+
+    CUDAConfig.cmake
+    cuda-config.cmake
+
+  Add the installation prefix of "CUDA" to CMAKE_PREFIX_PATH or set
+  "CUDA_DIR" to a directory containing one of the above files.  If "CUDA"
+  provides a separate development package or SDK, be sure it has been
+  installed.
+Call Stack (most recent call first):
+  /nix/store/4llcgsq7rax9b9wiz7svajm27nbcsvsq-opencv-4.11.0/lib/cmake/opencv4/OpenCVConfig.cmake:109 (find_host_package)
+  CMakeLists.txt:174 (find_package)
+
+-- Configuring incomplete, errors occurred!</pre>
+
 ---
 ### `x86_64-linux`
 
-  :fast_forward: 20 packages marked as broken and skipped:
-
-- piper-train
-- piper-train.dist
-- python312Packages.catboost
-- python312Packages.catboost.dist
-- python312Packages.fairseq
-- python312Packages.fairseq.dist
-- python312Packages.orange3
-- python312Packages.orange3.dist
-- python312Packages.shazamio
-- python312Packages.shazamio.dist
-- python313Packages.catboost
-- python313Packages.catboost.dist
-- python313Packages.fairseq
-- python313Packages.fairseq.dist
-- python313Packages.orange3
-- python313Packages.orange3.dist
-- python313Packages.shazamio
-- python313Packages.shazamio.dist
-- shaq
-- shaq.dist
-
-  :x: 57 packages failed to build:
+  :x: 85 packages failed to build:
 
 - citrix_workspace
 - citrix_workspace_23_09_0
@@ -1307,20 +1342,31 @@ error: could not compile `tplay` (bin "tplay") due to 1 previous error</pre>
 - citrix_workspace_24_05_0
 - citrix_workspace_24_08_0
 - citrix_workspace_24_11_0
+- docling (python313Packages.docling)
+- docling-serve (python313Packages.docling-serve)
+- docling-serve.dist (python313Packages.docling-serve.dist)
+- docling.dist (python313Packages.docling.dist)
+- exo
+- exo.dist
+- gyroflow
 - hydrus
 - hydrus.doc
-- mathematica
-- mathematica-cuda
-- mathematica-webdoc
-- mathematica-webdoc-cuda
+- mathematica (mathematica-cuda)
+- mathematica-webdoc (mathematica-webdoc-cuda)
 - mealie
 - mealie.dist
 - newelle
+- open-webui
+- open-webui.dist
 - pixinsight
 - python312Packages.chart-studio
 - python312Packages.chart-studio.dist
 - python312Packages.compressai
 - python312Packages.compressai.dist
+- python312Packages.docling
+- python312Packages.docling-serve
+- python312Packages.docling-serve.dist
+- python312Packages.docling.dist
 - python312Packages.mmcv
 - python312Packages.mmcv.dist
 - python312Packages.mmengine
@@ -1329,10 +1375,18 @@ error: could not compile `tplay` (bin "tplay") due to 1 previous error</pre>
 - python312Packages.pvextractor.dist
 - python312Packages.pymatgen
 - python312Packages.pymatgen.dist
+- python312Packages.rapidocr-onnxruntime
+- python312Packages.rapidocr-onnxruntime.dist
+- python312Packages.rembg
+- python312Packages.rembg.dist
+- python312Packages.skrl
+- python312Packages.skrl.dist
 - python312Packages.spectral-cube
 - python312Packages.spectral-cube.dist
 - python312Packages.sumo
 - python312Packages.sumo.dist
+- python312Packages.tinygrad
+- python312Packages.tinygrad.dist
 - python313Packages.chart-studio
 - python313Packages.chart-studio.dist
 - python313Packages.compressai
@@ -1347,18 +1401,27 @@ error: could not compile `tplay` (bin "tplay") due to 1 previous error</pre>
 - python313Packages.mmengine.dist
 - python313Packages.pvextractor
 - python313Packages.pvextractor.dist
+- python313Packages.rapidocr-onnxruntime
+- python313Packages.rapidocr-onnxruntime.dist
 - python313Packages.scikit-tda
 - python313Packages.scikit-tda.dist
 - python313Packages.spectral-cube
 - python313Packages.spectral-cube.dist
+- python313Packages.tinygrad
+- python313Packages.tinygrad.dist
+- rpcs3
+- sdrangel
 - siril
 - tplay
+- tuicam
+- ueberzugpp
 - wolfram-engine
 - wolfram-notebook
 - xpraWithNvenc
 - xpraWithNvenc.dist
+- ytfzf
 
-  :white_check_mark: 1033 packages built:
+  :white_check_mark: 998 packages built:
 
 - actiona
 - aider-chat (python312Packages.aider-chat)
@@ -1381,8 +1444,6 @@ error: could not compile `tplay` (bin "tplay") due to 1 previous error</pre>
 - apriltag
 - audiobookshelf
 - auto-multiple-choice
-- backgroundremover
-- backgroundremover.dist
 - bambu-studio
 - bambu-studio.debug
 - basalt-monado
@@ -1414,18 +1475,12 @@ error: could not compile `tplay` (bin "tplay") due to 1 previous error</pre>
 - deface
 - deface.dist
 - digikam
-- docling (python313Packages.docling)
-- docling-serve (python313Packages.docling-serve)
-- docling-serve.dist (python313Packages.docling-serve.dist)
-- docling.dist (python313Packages.docling.dist)
 - easyocr (python313Packages.easyocr)
 - easyocr.dist (python313Packages.easyocr.dist)
 - envision
 - escrotum
 - escrotum.dist
 - escrotum.man
-- exo
-- exo.dist
 - facedetect
 - faust2jack
 - ffcast
@@ -1473,7 +1528,6 @@ error: could not compile `tplay` (bin "tplay") due to 1 previous error</pre>
 - gmic.man
 - gruut (python313Packages.gruut)
 - gruut.dist (python313Packages.gruut.dist)
-- gyroflow
 - handbrake
 - hikounomizu
 - home-assistant-component-tests.dremel_3d_printer
@@ -1541,6 +1595,7 @@ error: could not compile `tplay` (bin "tplay") due to 1 previous error</pre>
 - napari (python312Packages.napari)
 - napari.dist (python312Packages.napari.dist)
 - ncnn
+- nixpkgs-manual
 - nomacs
 - nomacs-qt6
 - nomacs-qt6.man
@@ -1553,15 +1608,15 @@ error: could not compile `tplay` (bin "tplay") due to 1 previous error</pre>
 - olive-editor
 - ome_zarr (python313Packages.ome-zarr)
 - ome_zarr.dist (python313Packages.ome-zarr.dist)
-- open-webui
-- open-webui.dist
-- opencv (opencv4WithoutCuda)
-- opencv.cxxdev (opencv4WithoutCuda.cxxdev)
-- opencv.package_tests (opencv4WithoutCuda.package_tests)
+- opencv
+- opencv.cxxdev
+- opencv.package_tests
+- opencv4WithoutCuda
+- opencv4WithoutCuda.cxxdev
+- opencv4WithoutCuda.package_tests
 - openmvs
 - openseeface
-- opensplat
-- opensplatWithCuda
+- opensplat (opensplatWithCuda)
 - opentrack
 - openvino
 - openvino.python
@@ -1630,12 +1685,8 @@ error: could not compile `tplay` (bin "tplay") due to 1 previous error</pre>
 - python312Packages.detectron2.dist
 - python312Packages.dm-sonnet
 - python312Packages.dm-sonnet.dist
-- python312Packages.docling
 - python312Packages.docling-ibm-models
 - python312Packages.docling-ibm-models.dist
-- python312Packages.docling-serve
-- python312Packages.docling-serve.dist
-- python312Packages.docling.dist
 - python312Packages.dremel3dpy
 - python312Packages.dremel3dpy.dist
 - python312Packages.easyocr
@@ -1885,16 +1936,12 @@ error: could not compile `tplay` (bin "tplay") due to 1 previous error</pre>
 - python312Packages.pytmx.dist
 - python312Packages.qudida
 - python312Packages.qudida.dist
-- python312Packages.rapidocr-onnxruntime
-- python312Packages.rapidocr-onnxruntime.dist
 - python312Packages.rawpy
 - python312Packages.rawpy.dist
 - python312Packages.reflex
 - python312Packages.reflex-chakra
 - python312Packages.reflex-chakra.dist
 - python312Packages.reflex.dist
-- python312Packages.rembg
-- python312Packages.rembg.dist
 - python312Packages.remi
 - python312Packages.remi.dist
 - python312Packages.rerun-sdk
@@ -1911,8 +1958,6 @@ error: could not compile `tplay` (bin "tplay") due to 1 previous error</pre>
 - python312Packages.scikit-tda.dist
 - python312Packages.shimmy
 - python312Packages.shimmy.dist
-- python312Packages.skrl
-- python312Packages.skrl.dist
 - python312Packages.skytemple-dtef
 - python312Packages.skytemple-dtef.dist
 - python312Packages.skytemple-files
@@ -1951,8 +1996,6 @@ error: could not compile `tplay` (bin "tplay") due to 1 previous error</pre>
 - python312Packages.textnets.dist
 - python312Packages.tianshou
 - python312Packages.tianshou.dist
-- python312Packages.tinygrad
-- python312Packages.tinygrad.dist
 - python312Packages.torch-audiomentations
 - python312Packages.torch-audiomentations.dist
 - python312Packages.torch-pitch-shift
@@ -2206,8 +2249,6 @@ error: could not compile `tplay` (bin "tplay") due to 1 previous error</pre>
 - python313Packages.openvino
 - python313Packages.optuna
 - python313Packages.optuna.dist
-- python313Packages.paddleocr
-- python313Packages.paddleocr.dist
 - python313Packages.pdf2docx
 - python313Packages.pdf2docx.dist
 - python313Packages.piano-transcription-inference
@@ -2246,16 +2287,12 @@ error: could not compile `tplay` (bin "tplay") due to 1 previous error</pre>
 - python313Packages.pytmx.dist
 - python313Packages.qudida
 - python313Packages.qudida.dist
-- python313Packages.rapidocr-onnxruntime
-- python313Packages.rapidocr-onnxruntime.dist
 - python313Packages.rawpy
 - python313Packages.rawpy.dist
 - python313Packages.reflex
 - python313Packages.reflex-chakra
 - python313Packages.reflex-chakra.dist
 - python313Packages.reflex.dist
-- python313Packages.rembg
-- python313Packages.rembg.dist
 - python313Packages.remi
 - python313Packages.remi.dist
 - python313Packages.rerun-sdk
@@ -2294,8 +2331,6 @@ error: could not compile `tplay` (bin "tplay") due to 1 previous error</pre>
 - python313Packages.synergy.dist
 - python313Packages.textacy
 - python313Packages.textacy.dist
-- python313Packages.tinygrad
-- python313Packages.tinygrad.dist
 - python313Packages.torch-audiomentations
 - python313Packages.torch-audiomentations.dist
 - python313Packages.torch-pitch-shift
@@ -2343,16 +2378,12 @@ error: could not compile `tplay` (bin "tplay") due to 1 previous error</pre>
 - rclip.dist
 - realcugan-ncnn-vulkan
 - realesrgan-ncnn-vulkan
-- rembg
-- rembg.dist
 - restream
 - rocmPackages.mivisionx (rocmPackages.mivisionx-hip)
 - rocmPackages.mivisionx-cpu
 - rofi-screenshot
-- rpcs3
 - rtabmap
 - saga
-- sdrangel
 - shotcut
 - sitespeed-io
 - skytemple
@@ -2368,8 +2399,6 @@ error: could not compile `tplay` (bin "tplay") due to 1 previous error</pre>
 - tidal-dl.dist
 - todds
 - tone
-- tuicam
-- ueberzugpp
 - unstructured-api
 - upscaler
 - upscayl-ncnn
@@ -2391,229 +2420,7 @@ error: could not compile `tplay` (bin "tplay") due to 1 previous error</pre>
 - xpano
 - xpra
 - xpra.dist
-- ytfzf
 - zed-open-capture
 
 ---
-
-Error logs: `x86_64-linux`
-
-hydrus
-<pre>-               '~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^\n'
--               '  File '
--               '"/nix/store/li6clkral6gpx1jrhghzzhvyvnjc6n1v-hydrus-624/lib/python3.13/site-packages/hydrus/core/files/images/HydrusImageHandling.py", '
--               'line 517, in GenerateThumbnailBytesFromNumPy\n'
--               '    return GenerateFileBytesNumPy(numpy_image, ext, params)\n'
--               '  File '
--               '"/nix/store/li6clkral6gpx1jrhghzzhvyvnjc6n1v-hydrus-624/lib/python3.13/site-packages/hydrus/core/files/images/HydrusImageHandling.py", '
--               'line 454, in GenerateFileBytesNumPy\n'
--               '    return result_byte_array.tostring()\n'
--               '           ^^^^^^^^^^^^^^^^^^^^^^^^^^\n'
--               "AttributeError: 'numpy.ndarray' object has no attribute "
--               "'tostring'\n",
-   'version': 80}
-
-----------------------------------------------------------------------
-Ran 1 test in 1.072s
-
-FAILED (failures=1)
-This was version 624
-Fontconfig error: Cannot load default config file: No such file: (null)</pre>
-
-python312Packages.chart-studio
-<pre>FAILED chart_studio/tests/test_plot_ly/test_api/test_v2/test_grids.py::GridsTest::test_trash - AttributeError: 'str' object has no attribute 'stable_semver'
-FAILED chart_studio/tests/test_plot_ly/test_api/test_v2/test_grids.py::GridsTest::test_update - AttributeError: 'str' object has no attribute 'stable_semver'
-FAILED chart_studio/tests/test_plot_ly/test_api/test_v2/test_images.py::ImagesTest::test_create - AttributeError: 'str' object has no attribute 'stable_semver'
-FAILED chart_studio/tests/test_plot_ly/test_api/test_v2/test_plot_schema.py::PlotSchemaTest::test_retrieve - AttributeError: 'str' object has no attribute 'stable_semver'
-FAILED chart_studio/tests/test_plot_ly/test_api/test_v2/test_plots.py::PlotsTest::test_create - AttributeError: 'str' object has no attribute 'stable_semver'
-FAILED chart_studio/tests/test_plot_ly/test_api/test_v2/test_plots.py::PlotsTest::test_lookup - AttributeError: 'str' object has no attribute 'stable_semver'
-FAILED chart_studio/tests/test_plot_ly/test_api/test_v2/test_plots.py::PlotsTest::test_permanent_delete - AttributeError: 'str' object has no attribute 'stable_semver'
-FAILED chart_studio/tests/test_plot_ly/test_api/test_v2/test_plots.py::PlotsTest::test_restore - AttributeError: 'str' object has no attribute 'stable_semver'
-FAILED chart_studio/tests/test_plot_ly/test_api/test_v2/test_plots.py::PlotsTest::test_retrieve - AttributeError: 'str' object has no attribute 'stable_semver'
-FAILED chart_studio/tests/test_plot_ly/test_api/test_v2/test_plots.py::PlotsTest::test_retrieve_share_key - AttributeError: 'str' object has no attribute 'stable_semver'
-FAILED chart_studio/tests/test_plot_ly/test_api/test_v2/test_plots.py::PlotsTest::test_trash - AttributeError: 'str' object has no attribute 'stable_semver'
-FAILED chart_studio/tests/test_plot_ly/test_api/test_v2/test_plots.py::PlotsTest::test_update - AttributeError: 'str' object has no attribute 'stable_semver'
-FAILED chart_studio/tests/test_plot_ly/test_api/test_v2/test_users.py::UsersTest::test_current - AttributeError: 'str' object has no attribute 'stable_semver'
-FAILED chart_studio/tests/test_plot_ly/test_api/test_v2/test_utils.py::GetHeadersTest::test_normal_auth - AttributeError: 'str' object has no attribute 'stable_semver'
-FAILED chart_studio/tests/test_plot_ly/test_api/test_v2/test_utils.py::GetHeadersTest::test_proxy_auth - AttributeError: 'str' object has no attribute 'stable_semver'
-FAILED chart_studio/tests/test_plot_ly/test_api/test_v2/test_utils.py::RequestTest::test_request_validate_response - AttributeError: 'str' object has no attribute 'stable_semver'
-FAILED chart_studio/tests/test_plot_ly/test_api/test_v2/test_utils.py::RequestTest::test_request_with_ConnectionError - AttributeError: 'str' object has no attribute 'stable_semver'
-FAILED chart_studio/tests/test_plot_ly/test_api/test_v2/test_utils.py::RequestTest::test_request_with_non_native_objects - AttributeError: 'str' object has no attribute 'stable_semver'
-FAILED chart_studio/tests/test_plot_ly/test_api/test_v2/test_utils.py::RequestTest::test_request_with_params - AttributeError: 'str' object has no attribute 'stable_semver'
-================== 45 failed, 27 passed, 6 warnings in 0.93s ===================</pre>
-
-python312Packages.mmengine
-<pre>    import numpy.compat
-E   ModuleNotFoundError: No module named 'numpy.compat'
-=============================== warnings summary ===============================
-mmengine/utils/package_utils.py:17
-  /build/source/mmengine/utils/package_utils.py:17: DeprecationWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html
-    import pkg_resources
-
-../../nix/store/89laaz8x9pdydxzz74p0vd8vdj0szqbq-python3-3.12.11/lib/python3.12/importlib/__init__.py:131: 16 warnings
-  /nix/store/89laaz8x9pdydxzz74p0vd8vdj0szqbq-python3-3.12.11/lib/python3.12/importlib/__init__.py:131: DeprecationWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html
-    _bootstrap._exec(spec, module)
-
-mmengine/runner/loops.py:416
-  /build/source/mmengine/runner/loops.py:416: PytestCollectionWarning: cannot collect test class 'TestLoop' because it has a __init__ constructor (from: tests/test_runner/test_runner.py)
-    @LOOPS.register_module()
-
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-=========================== short test summary info ============================
-ERROR tests/test_config/test_lazy.py
-!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
-================= 95 deselected, 18 warnings, 1 error in 4.03s =================</pre>
-
-python312Packages.spectral-cube
-<pre>            raise TypeError('Complex type not supported')
-
-        if max_label < 1:
-            max_label = input.max()
-
->       return _nd_image.find_objects(input, max_label)
-E       TypeError: 'numpy.bool' object cannot be interpreted as an integer
-
-/nix/store/plp432p8hqmsi3inxa38d36vmwf6y87h-python3.12-scipy-1.15.3/lib/python3.12/site-packages/scipy/ndimage/_measurements.py:308: TypeError
-=========================== short test summary info ============================
-FAILED spectral_cube/tests/test_spectral_cube.py::test_smooth_update_function_parallel - AssertionError: assert '' == 'Update Funct...nction Call\n'
-
-  - Update Function Call
-  - Update Function Call
-  - Update Function Call
-  - Update Function Call
-  - Update Function Call
-  - Update Function Call
-FAILED spectral_cube/tests/test_spectral_cube.py::test_minimal_subcube[False] - TypeError: 'numpy.bool' object cannot be interpreted as an integer
-= 2 failed, 975 passed, 183 skipped, 551 deselected, 9 xfailed in 113.63s (0:01:53) =</pre>
-
-python313Packages.chart-studio
-<pre>FAILED chart_studio/tests/test_plot_ly/test_api/test_v2/test_grids.py::GridsTest::test_trash - AttributeError: 'str' object has no attribute 'stable_semver'
-FAILED chart_studio/tests/test_plot_ly/test_api/test_v2/test_grids.py::GridsTest::test_update - AttributeError: 'str' object has no attribute 'stable_semver'
-FAILED chart_studio/tests/test_plot_ly/test_api/test_v2/test_images.py::ImagesTest::test_create - AttributeError: 'str' object has no attribute 'stable_semver'
-FAILED chart_studio/tests/test_plot_ly/test_api/test_v2/test_plot_schema.py::PlotSchemaTest::test_retrieve - AttributeError: 'str' object has no attribute 'stable_semver'
-FAILED chart_studio/tests/test_plot_ly/test_api/test_v2/test_plots.py::PlotsTest::test_create - AttributeError: 'str' object has no attribute 'stable_semver'
-FAILED chart_studio/tests/test_plot_ly/test_api/test_v2/test_plots.py::PlotsTest::test_lookup - AttributeError: 'str' object has no attribute 'stable_semver'
-FAILED chart_studio/tests/test_plot_ly/test_api/test_v2/test_plots.py::PlotsTest::test_permanent_delete - AttributeError: 'str' object has no attribute 'stable_semver'
-FAILED chart_studio/tests/test_plot_ly/test_api/test_v2/test_plots.py::PlotsTest::test_restore - AttributeError: 'str' object has no attribute 'stable_semver'
-FAILED chart_studio/tests/test_plot_ly/test_api/test_v2/test_plots.py::PlotsTest::test_retrieve - AttributeError: 'str' object has no attribute 'stable_semver'
-FAILED chart_studio/tests/test_plot_ly/test_api/test_v2/test_plots.py::PlotsTest::test_retrieve_share_key - AttributeError: 'str' object has no attribute 'stable_semver'
-FAILED chart_studio/tests/test_plot_ly/test_api/test_v2/test_plots.py::PlotsTest::test_trash - AttributeError: 'str' object has no attribute 'stable_semver'
-FAILED chart_studio/tests/test_plot_ly/test_api/test_v2/test_plots.py::PlotsTest::test_update - AttributeError: 'str' object has no attribute 'stable_semver'
-FAILED chart_studio/tests/test_plot_ly/test_api/test_v2/test_users.py::UsersTest::test_current - AttributeError: 'str' object has no attribute 'stable_semver'
-FAILED chart_studio/tests/test_plot_ly/test_api/test_v2/test_utils.py::GetHeadersTest::test_normal_auth - AttributeError: 'str' object has no attribute 'stable_semver'
-FAILED chart_studio/tests/test_plot_ly/test_api/test_v2/test_utils.py::GetHeadersTest::test_proxy_auth - AttributeError: 'str' object has no attribute 'stable_semver'
-FAILED chart_studio/tests/test_plot_ly/test_api/test_v2/test_utils.py::RequestTest::test_request_validate_response - AttributeError: 'str' object has no attribute 'stable_semver'
-FAILED chart_studio/tests/test_plot_ly/test_api/test_v2/test_utils.py::RequestTest::test_request_with_ConnectionError - AttributeError: 'str' object has no attribute 'stable_semver'
-FAILED chart_studio/tests/test_plot_ly/test_api/test_v2/test_utils.py::RequestTest::test_request_with_non_native_objects - AttributeError: 'str' object has no attribute 'stable_semver'
-FAILED chart_studio/tests/test_plot_ly/test_api/test_v2/test_utils.py::RequestTest::test_request_with_params - AttributeError: 'str' object has no attribute 'stable_semver'
-================== 45 failed, 27 passed, 6 warnings in 0.81s ===================</pre>
-
-python313Packages.mmengine
-<pre>                             ~~~~^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/nix/store/hv8xyk68b48ybj912m3a3kz904s0djas-python3.13-pyproject-hooks-1.2.0/lib/python3.13/site-packages/pyproject_hooks/_in_process/_in_process.py", line 143, in get_requires_for_build_wheel
-    return hook(config_settings)
-  File "/nix/store/1jzascxfclrgksjdj84bf99c2m56jzk2-python3.13-setuptools-80.7.1/lib/python3.13/site-packages/setuptools/build_meta.py", line 331, in get_requires_for_build_wheel
-    return self._get_build_requires(config_settings, requirements=[])
-           ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/nix/store/1jzascxfclrgksjdj84bf99c2m56jzk2-python3.13-setuptools-80.7.1/lib/python3.13/site-packages/setuptools/build_meta.py", line 301, in _get_build_requires
-    self.run_setup()
-    ~~~~~~~~~~~~~~^^
-  File "/nix/store/1jzascxfclrgksjdj84bf99c2m56jzk2-python3.13-setuptools-80.7.1/lib/python3.13/site-packages/setuptools/build_meta.py", line 512, in run_setup
-    super().run_setup(setup_script=setup_script)
-    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/nix/store/1jzascxfclrgksjdj84bf99c2m56jzk2-python3.13-setuptools-80.7.1/lib/python3.13/site-packages/setuptools/build_meta.py", line 317, in run_setup
-    exec(code, locals())
-    ~~~~^^^^^^^^^^^^^^^^
-  File "<string>", line 131, in <module>
-  File "<string>", line 32, in get_version
-KeyError: '__version__'
-
-ERROR Backend subprocess exited when trying to invoke get_requires_for_build_wheel</pre>
-
-python313Packages.spectral-cube
-<pre>            raise TypeError('Complex type not supported')
-
-        if max_label < 1:
-            max_label = input.max()
-
->       return _nd_image.find_objects(input, max_label)
-E       TypeError: 'numpy.bool' object cannot be interpreted as an integer
-
-/nix/store/w961vzfk9n1h32ammf1dz161idsadxlk-python3.13-scipy-1.15.3/lib/python3.13/site-packages/scipy/ndimage/_measurements.py:308: TypeError
-=========================== short test summary info ============================
-FAILED spectral_cube/tests/test_spectral_cube.py::test_smooth_update_function_parallel - AssertionError: assert '' == 'Update Funct...nction Call\n'
-
-  - Update Function Call
-  - Update Function Call
-  - Update Function Call
-  - Update Function Call
-  - Update Function Call
-  - Update Function Call
-FAILED spectral_cube/tests/test_spectral_cube.py::test_minimal_subcube[False] - TypeError: 'numpy.bool' object cannot be interpreted as an integer
-= 2 failed, 975 passed, 183 skipped, 551 deselected, 9 xfailed in 128.97s (0:02:08) =</pre>
-
-siril
-<pre>    value = self.evaluate_statement(node.value)
-  File "/nix/store/qxxhbjhda3sm3v4j571vp2rzngcl5mi3-meson-1.8.0/lib/python3.13/site-packages/mesonbuild/interpreterbase/interpreterbase.py", line 215, in evaluate_statement
-    return self.method_call(cur)
-           ~~~~~~~~~~~~~~~~^^^^^
-  File "/nix/store/qxxhbjhda3sm3v4j571vp2rzngcl5mi3-meson-1.8.0/lib/python3.13/site-packages/mesonbuild/interpreterbase/interpreterbase.py", line 565, in method_call
-    res = obj.method_call(method_name, args, kwargs)
-  File "/nix/store/qxxhbjhda3sm3v4j571vp2rzngcl5mi3-meson-1.8.0/lib/python3.13/site-packages/mesonbuild/interpreter/interpreterobjects.py", line 890, in method_call
-    ret = method(state, args, kwargs)
-  File "/nix/store/qxxhbjhda3sm3v4j571vp2rzngcl5mi3-meson-1.8.0/lib/python3.13/site-packages/mesonbuild/interpreterbase/decorators.py", line 62, in wrapped
-    return f(*wrapped_args, **wrapped_kwargs)
-  File "/nix/store/qxxhbjhda3sm3v4j571vp2rzngcl5mi3-meson-1.8.0/lib/python3.13/site-packages/mesonbuild/interpreterbase/decorators.py", line 237, in wrapper
-    return f(*nargs, **wrapped_kwargs)
-  File "/nix/store/qxxhbjhda3sm3v4j571vp2rzngcl5mi3-meson-1.8.0/lib/python3.13/site-packages/mesonbuild/modules/cmake.py", line 160, in include_directories
-    assert isinstance(inc, build.IncludeDirs), 'for mypy'
-           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
-AssertionError: for mypy
-
-meson.build:301:24: ERROR: Unhandled python exception
-
-    This is a Meson bug and should be reported!</pre>
-
-tplay
-<pre>   Compiling reqwest v0.12.9
-   Compiling image v0.25.5
-error[E0061]: this function takes 5 arguments but 4 arguments were supplied
-    --> src/common/utils.rs:66:8
-     |
-66   |     if imgproc::cvt_color(&mat, &mut rgb_mat, imgproc::COLOR_BGR2RGB, 0).is_ok() {
-     |        ^^^^^^^^^^^^^^^^^^----------------------------------------------- argument #5 of type `AlgorithmHint` is missing
-     |
-note: function defined here
-    --> /build/source/target/x86_64-unknown-linux-gnu/release/build/opencv-7aedc55761700c10/out/opencv/imgproc.rs:6212:9
-     |
-6212 |     pub fn cvt_color(src: &impl ToInputArray, dst: &mut impl ToOutputArray, code: i32, dst_cn: i32, hint: core::AlgorithmHint) -> Result<()> {
-     |            ^^^^^^^^^
-help: provide the argument
-     |
-66   |     if imgproc::cvt_color(&mat, &mut rgb_mat, imgproc::COLOR_BGR2RGB, 0, /* AlgorithmHint */).is_ok() {
-     |                                                                        +++++++++++++++++++++
-
-For more information about this error, try `rustc --explain E0061`.
-error: could not compile `tplay` (bin "tplay") due to 1 previous error</pre>
-
-xpraWithNvenc
-<pre>
-/nix/store/x4cz3spvw0bwwz5sjsdn2qm4f89rcryn-glibc-2.40-66-dev/include/bits/stdio2.h(305): error: linkage specification is incompatible with previous "fgets" (declared at line 654 of /nix/store/x4cz3spvw0bwwz5sjsdn2qm4f89rcryn-glibc-2.40-66-dev/include/stdio.h)
-  fgets (char * __restrict const __attribute__ ((__pass_object_size__ (2 > 1))) __s, int __n,
-  ^
-
-/nix/store/x4cz3spvw0bwwz5sjsdn2qm4f89rcryn-glibc-2.40-66-dev/include/bits/stdio2.h(322): error: linkage specification is incompatible with previous "fread" (declared at line 728 of /nix/store/x4cz3spvw0bwwz5sjsdn2qm4f89rcryn-glibc-2.40-66-dev/include/stdio.h)
-  fread (void * __restrict const __attribute__ ((__pass_object_size__ (2 > 1))) __ptr,
-  ^
-
-/nix/store/x4cz3spvw0bwwz5sjsdn2qm4f89rcryn-glibc-2.40-66-dev/include/bits/stdio2.h(342): error: linkage specification is incompatible with previous "fgets_unlocked" (declared at line 677 of /nix/store/x4cz3spvw0bwwz5sjsdn2qm4f89rcryn-glibc-2.40-66-dev/include/stdio.h)
-  fgets_unlocked (char * __restrict const __attribute__ ((__pass_object_size__ (2 > 1))) __s,
-  ^
-
-/nix/store/x4cz3spvw0bwwz5sjsdn2qm4f89rcryn-glibc-2.40-66-dev/include/bits/stdio2.h(362): error: linkage specification is incompatible with previous "fread_unlocked" (declared at line 756 of /nix/store/x4cz3spvw0bwwz5sjsdn2qm4f89rcryn-glibc-2.40-66-dev/include/stdio.h)
-  fread_unlocked (void * __restrict const __attribute__ ((__pass_object_size__ (0))) __ptr,
-  ^
-
-21 errors detected in the compilation of "fs/share/xpra/cuda/XRGB_to_NV12.cu".
-
-failed to rebuild the cuda kernels ['XRGB_to_NV12', 'XRGB_to_YUV444', 'BGRX_to_NV12', 'BGRX_to_YUV444', 'BGRX_to_RGB', 'RGBX_to_RGB', 'RGBA_to_RGBAP', 'BGRA_to_RGBAP']</pre>
+WARNING: Some logs were not included in this report: there were too many.

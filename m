@@ -1,22 +1,62 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [24.11] lixVersions.*: fixes for CVE-2025-46415 and CVE-2025-46416
-Date: Tue, 24 Jun 2025 15:22:35 +0000
-Message-ID: <419585.c3000946199@nixpkgs.nixlore.dev>
-In-Reply-To: <419585@nixpkgs.nixlore.dev>
-References: <419585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nix: security updates for 2.24, 2.28 [24.11]
+Date: Tue, 24 Jun 2025 15:22:54 +0000
+Message-ID: <419590.c3000948061@nixpkgs.nixlore.dev>
+In-Reply-To: <419590@nixpkgs.nixlore.dev>
+References: <419590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419585#issuecomment-3000946199
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419590#issuecomment-3000948061
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-error: build of '/nix/store/faq4pwsviv51h41w860wycxwi4qa191a-lix-doc-2.91.2-vendor.tar.gz.drv' on 'ssh://root@meduna.lossy.network' failed: hash mismatch in fixed-output derivation '/nix/store/faq4pwsviv51h41w860wycxwi4qa191a-lix-doc-2
-1.2-vendor.tar.gz.drv':
-        likely URL: (unknown)
-         specified: sha256-F6Ld0HfRvW9r5zn8eMTP6djnV/jvwjYQet4Ghp2T90k=
-            got:    sha256-Z5NcBtDRsUGtHsquLYZ933jN6MXJAT2CmU1E/c8S7SU=
-error: builder for '/nix/store/faq4pwsviv51h41w860wycxwi4qa191a-lix-doc-2.91.2-vendor.tar.gz.drv' failed with exit code 1;
-```
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 419590 --package nix`
+Commit: `fd107b677f2f78d1fda42bb40e670ba829e66dc8`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- nix
+- nix.debug (nix.debug.debug, nix.debug.dev, nix.debug.doc, nix.debug.man)
+- nix.dev (nix.dev.debug, nix.dev.dev, nix.dev.doc, nix.dev.man)
+- nix.doc (nix.doc.debug, nix.doc.dev, nix.doc.doc, nix.doc.man)
+- nix.man (nix.man.debug, nix.man.dev, nix.man.doc, nix.man.man)
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- nix
+- nix.debug (nix.debug.debug, nix.debug.dev, nix.debug.doc, nix.debug.man)
+- nix.dev (nix.dev.debug, nix.dev.dev, nix.dev.doc, nix.dev.man)
+- nix.doc (nix.doc.debug, nix.doc.dev, nix.doc.doc, nix.doc.man)
+- nix.man (nix.man.debug, nix.man.dev, nix.man.doc, nix.man.man)
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- nix
+- nix.dev (nix.dev.dev, nix.dev.doc, nix.dev.man)
+- nix.doc (nix.doc.dev, nix.doc.doc, nix.doc.man)
+- nix.man (nix.man.dev, nix.man.doc, nix.man.man)
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- nix
+- nix.dev (nix.dev.dev, nix.dev.doc, nix.dev.man)
+- nix.doc (nix.doc.dev, nix.doc.doc, nix.doc.man)
+- nix.man (nix.man.dev, nix.man.doc, nix.man.man)

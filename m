@@ -1,15 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "goyalyashpal" <goyalyashpal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pinentry-kwallet: init at 3.03, kwalletcli: autoformat
-Date: Mon, 16 Jun 2025 09:40:12 +0000
-Message-ID: <344299.c2975835142@nixpkgs.nixlore.dev>
-In-Reply-To: <344299@nixpkgs.nixlore.dev>
-References: <344299@nixpkgs.nixlore.dev>
+Subject: Re: pin current versions too in names of language related packages
+Date: Tue, 24 Jun 2025 19:21:49 +0000
+Message-ID: <344160.closed.1750792909@nixpkgs.nixlore.dev>
+In-Reply-To: <344160@nixpkgs.nixlore.dev>
+References: <344160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344299#issuecomment-2975835142
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344160
+X-GitHub-Login: goyalyashpal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just to clarify - I'm not saying "don't add it to nixpkgs" but use `runCommandLocal` to just always build locally rather than asking the caches for it.
+Closed as not planned.

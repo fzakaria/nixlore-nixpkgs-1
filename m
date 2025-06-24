@@ -1,19 +1,20 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_pop-wallpapers:_1.0.5_=E2=86=92_1.0.5-unstable-?= =?utf-8?q?2025-06-24?=
-Date: Tue, 24 Jun 2025 03:06:19 +0000
-Message-ID: <419142.r2952038478@nixpkgs.nixlore.dev>
-In-Reply-To: <419142@nixpkgs.nixlore.dev>
-References: <419142@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-25.05] which: add mdaniels5757 as maintainer, set updateScript, use finalAttrs
+Date: Tue, 24 Jun 2025 03:07:39 +0000
+Message-ID: <419440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419142#pullrequestreview-2952038478
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419440
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-25.05`, triggered by a label in #416757.
 
-Would have liked even more commit separation (version bumps should be separate from all other changes not related to the version bump) but diff LGTM
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Reviewed-by: Pandapip1 <Pandapip1@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/419440
+base-commit: b55627820f99fb55fbd17c4dfd50b756b42f87dd

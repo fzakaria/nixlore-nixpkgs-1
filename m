@@ -1,15 +1,26 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vscode-extensions.github.{copilot,copilot-chat}: bump, make it compatible with current VSCode
-Date: Tue, 24 Jun 2025 19:27:06 +0000
-Message-ID: <419659.merged.1750793226@nixpkgs.nixlore.dev>
-In-Reply-To: <419659@nixpkgs.nixlore.dev>
-References: <419659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Reapply "workflows/labels: manage stale & merge conflict labels"
+Date: Tue, 24 Jun 2025 19:27:33 +0000
+Message-ID: <419654.rc2164742440@nixpkgs.nixlore.dev>
+In-Reply-To: <419654.patch.579bfd48daf8@nixpkgs.nixlore.dev>
+References: <419654@nixpkgs.nixlore.dev> <419654.patch.579bfd48daf8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419659
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419654#discussion_r2164742440
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 90fd47ff9f1ad3ae34a4e572dcc3c093f6f9e12c.
+> diff --git a/.github/workflows/labels.yml b/.github/workflows/labels.yml
+> @@ -362,7 +362,11 @@ jobs:
+>                    }
+>                  )
+>  
+> -                const allOptions = {
+> +                // The search endpoint only allows fetching the first 1000 records, but
+> +                // pull request list endpoint does not support counting the total number
+> +                // of results.
+> +                // Thus, we use /search for counting and /pulls for reading the response.
+
+This also applies to the "When triggered via pull_request event, this field is already available." comment above

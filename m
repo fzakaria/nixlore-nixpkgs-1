@@ -1,15 +1,31 @@
-From: "bartoostveen" <bartoostveen@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_gitbutler_0.14.19_=E2=86=92_0.14.35?=
-Date: Tue, 24 Jun 2025 20:27:40 +0000
-Message-ID: <419314.c3001770368@nixpkgs.nixlore.dev>
-In-Reply-To: <419314@nixpkgs.nixlore.dev>
-References: <419314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] overpush: init at 0.4.3
+Date: Tue, 24 Jun 2025 20:27:41 +0000
+Message-ID: <419205.rc2164844372@nixpkgs.nixlore.dev>
+In-Reply-To: <419205.rc2164839836@nixpkgs.nixlore.dev>
+References: <419205@nixpkgs.nixlore.dev> <419205.rc2164839836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/419314#issuecomment-3001770368
-X-GitHub-Login: bartoostveen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419205#discussion_r2164844372
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, it seems like that is the most suitable for now. I'll see what I can do.
+> diff --git a/pkgs/by-name/ov/overpush/package.nix b/pkgs/by-name/ov/overpush/package.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +    "-w"
+> +  ];
+> +
+> +  nativeBuildInputs = [
+> +    pkg-config
+> +  ];
+> +
+> +  doInstallCheck = true;
+
+Hi,
+
+It seems so to me, but I can delete it while I put the version check in.
+
+Best Regards

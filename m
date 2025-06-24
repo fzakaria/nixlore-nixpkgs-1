@@ -1,70 +1,52 @@
-From: "Fernando Rodrigues" <alpha@sigmasquadron.net>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fosrl-gerbil: minor refactoring
+Subject: [PATCH 0/1] fosrl-pangolin: 1.2.0 -> 1.8.0
 Date: Tue, 24 Jun 2025 11:28:16 +0000
-Message-ID: <419532.patch.c463263dcfb7@nixpkgs.nixlore.dev>
-In-Reply-To: <419532@nixpkgs.nixlore.dev>
-References: <419532@nixpkgs.nixlore.dev>
+Message-ID: <419533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419532/commits/c463263dcfb7c0edcf5f6b3d137838b7bd456be9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419533
 X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Reorders some attributes to keep the hashes closer together.
-- Adds myself as a maintainer.
-- Removes the unused `replaceVars` attribute from the function header.
-- Removes the `fosrl-` prefix from `pname`.
+Changelogs: [1.3.0](https://github.com/fosrl/pangolin/releases/tag/1.3.0), [1.3.1](https://github.com/fosrl/pangolin/releases/tag/1.3.1), [1.3.2](https://github.com/fosrl/pangolin/releases/tag/1.3.2), [1.4.0](https://github.com/fosrl/pangolin/releases/tag/1.4.0), [1.5.0](https://github.com/fosrl/pangolin/releases/tag/1.5.0), [1.5.1](https://github.com/fosrl/pangolin/releases/tag/1.5.1), [1.6.0](https://github.com/fosrl/pangolin/releases/tag/1.6.0), [1.6.1](https://github.com/fosrl/pangolin/releases/tag/1.6.1), [1.6.2](https://github.com/fosrl/pangolin/releases/tag/1.6.2), [1.7.0](https://github.com/fosrl/pangolin/releases/tag/1.7.0), [1.7.1](https://github.com/fosrl/pangolin/releases/tag/1.7.1), [1.7.2](https://github.com/fosrl/pangolin/releases/tag/1.7.2), [1.7.3](https://github.com/fosrl/pangolin/releases/tag/1.7.3), [1.8.0](https://github.com/fosrl/pangolin/releases/tag/1.8.0).
 
-Signed-off-by: Fernando Rodrigues <alpha@sigmasquadron.net>
+This combined update introduces a new database type for Pangolin: PostgreSQL. The module for it will come at a later date, so no separate package for it right now.
+
+1.6.0 also introduces the `pangctl` command, which has inspired me to write the spaghetti you see in the `preFixup` section of the diff. By wrapping the `*.mjs` files to actual commands in `$out/bin`, we can simplify the NixOS module, make it easier to access `pangctl`, and allow non-NixOS users to start a Pangolin server without much hassle.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
 ---
- pkgs/by-name/fo/fosrl-gerbil/package.nix | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/fo/fosrl-gerbil/package.nix b/pkgs/by-name/fo/fosrl-gerbil/package.nix
-index fc2f5a5fabce..ffe8cffe4fdd 100644
---- a/pkgs/by-name/fo/fosrl-gerbil/package.nix
-+++ b/pkgs/by-name/fo/fosrl-gerbil/package.nix
-@@ -3,11 +3,10 @@
-   iptables,
-   fetchFromGitHub,
-   buildGoModule,
--  replaceVars,
- }:
- 
- buildGoModule rec {
--  pname = "fosrl-gerbil";
-+  pname = "gerbil";
-   version = "1.0.0";
- 
-   src = fetchFromGitHub {
-@@ -16,21 +15,25 @@ buildGoModule rec {
-     tag = version;
-     hash = "sha256-6ZmnokXmn4KIfNZT9HrraYP4fjfY2C0sK+xAJyq/pkU=";
-   };
-+
-+  vendorHash = "sha256-lYJjw+V94oxILu+akUnzGACtsU7CLGwljysRvyUk+yA=";
-+
-   # patch out the /usr/sbin/iptables
-   postPatch = ''
-     substituteInPlace main.go \
-       --replace-fail '/usr/sbin/iptables' '${lib.getExe iptables}'
-   '';
- 
--  vendorHash = "sha256-lYJjw+V94oxILu+akUnzGACtsU7CLGwljysRvyUk+yA=";
--
-   meta = {
-     description = "Simple WireGuard interface management server";
-     mainProgram = "gerbil";
-     homepage = "https://github.com/fosrl/gerbil";
-     changelog = "https://github.com/fosrl/gerbil/releases/tag/${version}";
-     license = lib.licenses.agpl3Only;
--    maintainers = with lib.maintainers; [ jackr ];
-+    maintainers = with lib.maintainers; [
-+      jackr
-+      sigmasquadron
-+    ];
-     platforms = lib.platforms.linux;
-   };
- }
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/419533
+base-commit: f776abb2647e2e13d8b0e7b395278f175189fd50

@@ -1,31 +1,17 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] overpush: init at 0.4.3
-Date: Tue, 24 Jun 2025 18:13:02 +0000
-Message-ID: <419205.rc2164619030@nixpkgs.nixlore.dev>
-In-Reply-To: <419205.rc2161512781@nixpkgs.nixlore.dev>
-References: <419205@nixpkgs.nixlore.dev> <419205.rc2161512781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pocket-id: 1.3.1 -> 1.4.1
+Date: Tue, 24 Jun 2025 18:18:08 +0000
+Message-ID: <419168.r2954872655@nixpkgs.nixlore.dev>
+In-Reply-To: <419168@nixpkgs.nixlore.dev>
+References: <419168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419205#discussion_r2164619030
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419168#pullrequestreview-2954872655
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ov/overpush/package.nix b/pkgs/by-name/ov/overpush/package.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +
-> +  vendorHash = "sha256-iYG8WHMhr9Q3KozS9WiARN7+xfZXQOsy85f7upBLu2w=";
-> +
-> +  env.CGO_ENABLED = "0";
-> +
-> +  ldflags = [
-> +    "-s"
-> +    "-w"
+Approved.
 
-Hi,
-
-Why i no want debug dwarf info.
-
-Best Regards
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>

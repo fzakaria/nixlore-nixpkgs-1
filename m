@@ -1,37 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.wcmatch: 10.0 -> 10.1
-Date: Tue, 24 Jun 2025 03:21:31 +0000
-Message-ID: <419443.patch.31cffc1edde3@nixpkgs.nixlore.dev>
-In-Reply-To: <419443@nixpkgs.nixlore.dev>
-References: <419443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uv: 0.7.13 -> 0.7.14
+Date: Tue, 24 Jun 2025 03:23:52 +0000
+Message-ID: <419442.c2998666532@nixpkgs.nixlore.dev>
+In-Reply-To: <419442@nixpkgs.nixlore.dev>
+References: <419442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419443/commits/31cffc1edde308f007c83e8d3bf733253d4f87e4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419442#issuecomment-2998666532
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/wcmatch/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Looks like it doesn't build on x86_64-linux:
 
-diff --git a/pkgs/development/python-modules/wcmatch/default.nix b/pkgs/development/python-modules/wcmatch/default.nix
-index 4faf5b1805ce..ede8d0ace1db 100644
---- a/pkgs/development/python-modules/wcmatch/default.nix
-+++ b/pkgs/development/python-modules/wcmatch/default.nix
-@@ -9,12 +9,12 @@
- 
- buildPythonPackage rec {
-   pname = "wcmatch";
--  version = "10.0";
-+  version = "10.1";
-   format = "pyproject";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-5y8N4Ju6agTg3nCTewzwblXzbzez3rQi36+FS4Z7hAo=";
-+    hash = "sha256-8R+UIIyMhIShb09IY4qF13HZUT9Ks/N1lZeIAcuUZa8=";
-   };
- 
-   nativeBuildInputs = [ hatchling ];
+```
+Running phase: buildPhase
+Executing cargoBuildHook
+cargoBuildHook flags: -j 20 --target x86_64-unknown-linux-gnu --offline --profile release --package uv
+
+...
+
+   Compiling uv v0.7.14 (/build/source/crates/uv)
+
+thread 'main' panicked at cargo-auditable/src/rustc_wrapper.rs:109:39:
+called `Option::unwrap()` on a `None` value
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+error: could not compile `uv` (bin "uv")
+```

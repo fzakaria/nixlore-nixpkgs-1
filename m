@@ -1,50 +1,103 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Jasi" <normalc@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] asahi-audio: init at 3.4
-Date: Tue, 24 Jun 2025 02:12:01 +0000
-Message-ID: <419428@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] asahi-audio: init at 3.4
+Date: Tue, 24 Jun 2025 02:12:02 +0000
+Message-ID: <419428.patch.b88bfbd84439@nixpkgs.nixlore.dev>
+In-Reply-To: <419428@nixpkgs.nixlore.dev>
+References: <419428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419428
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419428/commits/b88bfbd84439bed62e451a0a8e6eb3cdb83e7345
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[asahi-audio](https://github.com/AsahiLinux/asahi-audio) is a set of configuration scripts for bringing up linux audio on apple silicon hardware. This package would support users of Asahi Linux on NixOS and upstream the package from [nixos-apple-silicon](https://github.com/nix-community/nixos-apple-silicon/).
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/as/asahi-audio/package.nix | 78 +++++++++++++++++++++++++
+ 1 file changed, 78 insertions(+)
+ create mode 100644 pkgs/by-name/as/asahi-audio/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
-asahi-audio: init at 3.4
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/419428
-base-commit: aded40d18d7a2a37282ef35976d620b2fad86854
+diff --git a/pkgs/by-name/as/asahi-audio/package.nix b/pkgs/by-name/as/asahi-audio/package.nix
+new file mode 100644
+index 000000000000..88b923dba3b1
+--- /dev/null
++++ b/pkgs/by-name/as/asahi-audio/package.nix
+@@ -0,0 +1,78 @@
++{
++  lib,
++  stdenvNoCC,
++  fetchFromGitHub,
++  lsp-plugins,
++  bankstown-lv2,
++  triforce-lv2,
++  nix-update-script,
++}:
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "asahi-audio";
++  version = "3.4";
++
++  src = fetchFromGitHub {
++    owner = "AsahiLinux";
++    repo = "asahi-audio";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-7AuPkR/M1a4zB9+dJuOuv9uTp+kIqPlxVOXipsyGGz8=";
++  };
++
++  makeFlags = [
++    "DESTDIR=$(out)"
++    "DATA_DIR=share"
++  ];
++
++  fixupPhase = ''
++    runHook preFixup
++
++    for config_file in $(find $out -type f -not -name '*.wav') ; do
++        substituteInPlace "$config_file" --replace-warn "/usr" "$out"
++    done
++
++    runHook postFixup
++  '';
++
++  passthru = {
++    updateScript = nix-update-script { };
++    requiredLv2Packages = [
++      lsp-plugins
++      bankstown-lv2
++      triforce-lv2
++    ];
++  };
++
++  meta = {
++    description = "Linux userspace audio configuration for Apple Silicon Macs";
++    longDescription = ''
++      This package contains DSP configuration files for Apple Silicon
++      Macs supported by the Asahi Linux project. The goal is to make
++      the Asahi Linux audio experience better than macOS, and in doing
++      so demonstrate that desktop Linux audio can be made fit for
++      purpose with a little bit of effort.
++
++      Currently Supported Devices (speakers)
++        - MacBook Air (13-inch, M1, 2020)
++        - MacBook Air (13-inch, M2, 2022)
++        - MacBook Air (15-inch, M2, 2023)
++        - MacBook Pro (13-inch, M1/M2, 2020/2022)
++        - MacBook Pro (14-inch, M1/M2 Pro/Max, 2021/2023)
++        - MacBook Pro (16-inch, M1/M2 Pro/Max, 2021/2023)
++        - Mac mini (M1/M2/M2 Pro, 2020/2023)
++        - Mac Studio (M1/M2 Max/Ultra, 2022/2023)
++
++      Currently Supported Devices (microphones)
++        - MacBook Air (13-inch, M1, 2020)
++        - MacBook Air (13-inch, M2, 2022)
++        - MacBook Air (15-inch, M2, 2023)
++        - MacBook Pro (13-inch, M1/M2, 2020/2022)
++        - MacBook Pro (14-inch, M1/M2 Pro/Max, 2021/2023)
++        - MacBook Pro (16-inch, M1/M2 Pro/Max, 2021/2023)
++    '';
++    homepage = "https://github.com/AsahiLinux/asahi-audio";
++    changelog = "https://github.com/AsahiLinux/asahi-audio/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ normalcea ];
++    platforms = [ "aarch64-linux" ];
++  };
++})

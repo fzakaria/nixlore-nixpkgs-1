@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vectorcode: fails to start bundled chromadb
-Date: Mon, 23 Jun 2025 21:38:02 +0000
-Message-ID: <415770.closed.1750714682@nixpkgs.nixlore.dev>
-In-Reply-To: <415770@nixpkgs.nixlore.dev>
-References: <415770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] localstack: 4.4.0 -> 4.5.0
+Date: Tue, 24 Jun 2025 03:17:51 +0000
+Message-ID: <415795.merged.1750735071@nixpkgs.nixlore.dev>
+In-Reply-To: <415795@nixpkgs.nixlore.dev>
+References: <415795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/415770
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415795
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 5a2a79a25460a016ce45043173331d8b9064c52a.

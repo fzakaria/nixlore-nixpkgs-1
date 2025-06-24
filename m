@@ -1,40 +1,41 @@
 From: "Ryan Omasta" <git@ryand.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] wiringpi: 3.10 -> 3.16
-Date: Tue, 24 Jun 2025 06:46:32 +0000
-Message-ID: <419466.patch.a6e883907839@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] wiringpi: remove `with lib`, add ryand56 as maintainer
+Date: Tue, 24 Jun 2025 06:46:33 +0000
+Message-ID: <419466.patch.8976f8ad3ba7@nixpkgs.nixlore.dev>
 In-Reply-To: <419466@nixpkgs.nixlore.dev>
 References: <419466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419466/commits/a6e883907839ef0543d7b870a5d7346584a45889
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419466/commits/8976f8ad3ba71ea5eaa3ca0dfd39e5b9e1500484
 X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/WiringPi/WiringPi/releases/tag/3.16
-Diff: https://github.com/WiringPi/WiringPi/compare/3.10...3.16
 ---
- pkgs/by-name/wi/wiringpi/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/wi/wiringpi/package.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/by-name/wi/wiringpi/package.nix b/pkgs/by-name/wi/wiringpi/package.nix
-index 57d72b67bcbf..b57e32c5d1c5 100644
+index b57e32c5d1c5..fa51adc7e33f 100644
 --- a/pkgs/by-name/wi/wiringpi/package.nix
 +++ b/pkgs/by-name/wi/wiringpi/package.nix
-@@ -7,12 +7,12 @@
- }:
- 
- let
--  version = "3.10";
-+  version = "3.16";
-   srcAll = fetchFromGitHub {
-     owner = "WiringPi";
-     repo = "WiringPi";
--    rev = version;
--    sha256 = "sha256-OWR+yo+SnYaMd8J+ku9ettZi+rDHcHlGZCoucCiRkCI=";
-+    tag = version;
-+    hash = "sha256-NBHmRA+6Os6/IpW8behbgpVjtN8QF9gkffXU2ZVC8ts=";
+@@ -78,11 +78,14 @@ symlinkJoin {
+     passthru.wiringPiD
+     passthru.gpio
+   ];
+-  meta = with lib; {
++  meta = {
+     description = "Gordon's Arduino wiring-like WiringPi Library for the Raspberry Pi (Unofficial Mirror for WiringPi bindings)";
+     homepage = "https://github.com/WiringPi/WiringPi";
+-    license = licenses.lgpl3Plus;
+-    maintainers = with maintainers; [ doronbehar ];
+-    platforms = platforms.linux;
++    license = lib.licenses.lgpl3Plus;
++    maintainers = with lib.maintainers; [
++      doronbehar
++      ryand56
++    ];
++    platforms = lib.platforms.linux;
    };
-   mkSubProject =
-     {
+ }

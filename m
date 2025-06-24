@@ -1,15 +1,17 @@
-From: "ryand56" <ryand56@users.noreply.github.com>
+From: "vifino" <vifino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_kcc_7.4.1_=E2=86=92_7.5.1?=
-Date: Tue, 24 Jun 2025 19:53:27 +0000
-Message-ID: <418650.closed.1750794807@nixpkgs.nixlore.dev>
-In-Reply-To: <418650@nixpkgs.nixlore.dev>
-References: <418650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haproxy: 3.2.0 -> 3.2.1
+Date: Tue, 24 Jun 2025 20:01:04 +0000
+Message-ID: <418672.r2955140828@nixpkgs.nixlore.dev>
+In-Reply-To: <418672@nixpkgs.nixlore.dev>
+References: <418672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/418650
-X-GitHub-Login: ryand56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418672#pullrequestreview-2955140828
+X-GitHub-Login: vifino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: vifino <vifino@users.noreply.github.com>

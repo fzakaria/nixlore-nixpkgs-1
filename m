@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [25.05] lixPackageSets.*: fix for CVE-2025-46415 and CVE-2025-46416
+Subject: Re: [PATCH 0/4] nix: security updates for 2.24, 2.26, 2.28 and 2.29 [25.05]
 Date: Tue, 24 Jun 2025 14:56:03 +0000
-Message-ID: <419583.c3000841373@nixpkgs.nixlore.dev>
-In-Reply-To: <419583@nixpkgs.nixlore.dev>
-References: <419583@nixpkgs.nixlore.dev>
+Message-ID: <419591.c3000841333@nixpkgs.nixlore.dev>
+In-Reply-To: <419591@nixpkgs.nixlore.dev>
+References: <419591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419583#issuecomment-3000841373
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419591#issuecomment-3000841333
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

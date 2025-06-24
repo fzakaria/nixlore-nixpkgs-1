@@ -1,27 +1,19 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "winniehell" <winniehell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] linger-users: Fix strict shell checks, fix for mutable users
-Date: Thu, 19 Jun 2025 09:58:20 +0000
-Message-ID: <363209.c2987487249@nixpkgs.nixlore.dev>
-In-Reply-To: <363209@nixpkgs.nixlore.dev>
-References: <363209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] networkmanager-vpnc: 1.2.8 -> 1.4.0
+Date: Tue, 24 Jun 2025 12:47:08 +0000
+Message-ID: <363213.c3000325579@nixpkgs.nixlore.dev>
+In-Reply-To: <363213@nixpkgs.nixlore.dev>
+References: <363213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363209#issuecomment-2987487249
-X-GitHub-Login: me-and
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363213#issuecomment-3000325579
+X-GitHub-Login: winniehell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> Upstream changes look okay.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+@jtojnar I'm experiencing https://gitlab.gnome.org/GNOME/NetworkManager-vpnc/-/issues/14 does that not happen for you?
 
-Command: `nixpkgs-review pr 363209 --no-shell --print-result -p nixosTests.systemd-user-linger -p nixosTests.systemd-user-linger-purge`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 tests built:
-
-- nixosTests.systemd-user-linger
-- nixosTests.systemd-user-linger-purge
+![screenshot of the bug: the error "unable to load VPN connection editor" is displayed](https://github.com/user-attachments/assets/a6b66685-6ad0-42c1-a27d-4ef357c3462f)

@@ -1,13 +1,13 @@
-From: "timhae" <timhae@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages.ImagePNGLibpng: 0.57 -> 0.59
+Subject: Re: [PATCH 0/1] ferron: 1.3.1 -> 1.3.3
 Date: Tue, 24 Jun 2025 19:39:46 +0000
-Message-ID: <419622.c3001653239@nixpkgs.nixlore.dev>
-In-Reply-To: <419622@nixpkgs.nixlore.dev>
-References: <419622@nixpkgs.nixlore.dev>
+Message-ID: <419660.c3001653206@nixpkgs.nixlore.dev>
+In-Reply-To: <419660@nixpkgs.nixlore.dev>
+References: <419660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419622#issuecomment-3001653239
-X-GitHub-Login: timhae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419660#issuecomment-3001653206
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,17 +16,33 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 419622`
-Commit: `a301d1662880551b7bf96d6927d723e9d17eb267`
+Command: `nixpkgs-review pr 419660`
+Commit: `3d8d1a6e37e3a05ab916bf3d927689ea1c7c7862`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 6 packages built:
+  :white_check_mark: 1 package built:
 
-- gscan2pdf
-- gscan2pdf.man
-- perl538Packages.ImagePNGLibpng
-- perl538Packages.ImagePNGLibpng.devdoc
-- perl540Packages.ImagePNGLibpng
-- perl540Packages.ImagePNGLibpng.devdoc
+- ferron
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ferron
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- ferron
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- ferron

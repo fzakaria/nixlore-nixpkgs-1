@@ -1,22 +1,17 @@
-From: "mrdev023" <mrdev023@users.noreply.github.com>
+From: "PatrickDaG" <PatrickDaG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unigine-superposition: Set mainProgram to unigine-superposition
-Date: Tue, 24 Jun 2025 17:09:34 +0000
-Message-ID: <419627.c3001246234@nixpkgs.nixlore.dev>
-In-Reply-To: <419627@nixpkgs.nixlore.dev>
-References: <419627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] firefly-iii: 6.2.17 -> 6.2.18
+Date: Tue, 24 Jun 2025 17:11:09 +0000
+Message-ID: <419613.r2954671673@nixpkgs.nixlore.dev>
+In-Reply-To: <419613@nixpkgs.nixlore.dev>
+References: <419613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419627#issuecomment-3001246234
-X-GitHub-Login: mrdev023
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419613#pullrequestreview-2954671673
+X-GitHub-Login: PatrickDaG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@barinov274
+Approved.
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 419627`
-Commit: `61c9b8a2e14d0bff36ce0265eebb85210b2c6712`
+Reviewed-by: PatrickDaG <PatrickDaG@users.noreply.github.com>

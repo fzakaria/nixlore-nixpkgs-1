@@ -1,17 +1,19 @@
-From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linuxPackages_ham: fold into standard kernels
-Date: Tue, 24 Jun 2025 12:24:49 +0000
-Message-ID: <419546.c3000164726@nixpkgs.nixlore.dev>
-In-Reply-To: <419546@nixpkgs.nixlore.dev>
-References: <419546@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_pop-wallpapers:_1.0.5_=E2=86=92_1.0.5-unstable-?= =?utf-8?q?2025-06-24?=
+Date: Tue, 24 Jun 2025 12:26:27 +0000
+Message-ID: <419142.c3000175638@nixpkgs.nixlore.dev>
+In-Reply-To: <419142@nixpkgs.nixlore.dev>
+References: <419142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419546#issuecomment-3000164726
-X-GitHub-Login: MatthewCroughan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419142#issuecomment-3000175638
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You'll also need to update this reference in the VM test
+> enableParallelBuilding = true;
 
-https://github.com/NixOS/nixpkgs/blob/178533727421475e1743fed104214009d65a93b8/nixos/tests/ax25.nix#L10
+Iirc this is true by default? Correct me if I'm wrong. 
+
+Edit: given the time difference I guess it wasn't. Interesting.

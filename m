@@ -1,15 +1,22 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "yurrriq" <yurrriq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] gvisor: 20240401.0 -> 20250512.0
-Date: Tue, 24 Jun 2025 08:01:34 +0000
-Message-ID: <414004.merged.1750752094@nixpkgs.nixlore.dev>
-In-Reply-To: <414004@nixpkgs.nixlore.dev>
-References: <414004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kops: add 1.31, 1.32, 1.33, drop 1.27, 1.28, 1.29, 1.30, set default 1.33
+Date: Tue, 24 Jun 2025 15:18:54 +0000
+Message-ID: <413580.c3000931670@nixpkgs.nixlore.dev>
+In-Reply-To: <413580@nixpkgs.nixlore.dev>
+References: <413580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414004
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413580#issuecomment-3000931670
+X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 9e145fa744276f573d15b8a3325daa9d865950cc.
+Thanks, copying from `top-level.nix`:
+
+> In general we only want keep the last three minor versions around that
+> correspond to the last three supported kubernetes versions:
+> https://kubernetes.io/docs/setup/release/version-skew-policy/#supported-versions
+> Exceptions are versions that we need to keep to allow upgrades from older NixOS releases
+
+With that in mind, should we drop 1.29 now too?

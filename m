@@ -1,33 +1,15 @@
-From: "ryand56" <ryand56@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] isle-portable: init at 0-unstable-2025-06-23
-Date: Tue, 24 Jun 2025 22:47:49 +0000
-Message-ID: <419421.rc2165071587@nixpkgs.nixlore.dev>
-In-Reply-To: <419421.patch.9d712bafa187@nixpkgs.nixlore.dev>
-References: <419421@nixpkgs.nixlore.dev> <419421.patch.9d712bafa187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] opencv4: protobuf_21 -> protobuf
+Date: Tue, 24 Jun 2025 22:47:56 +0000
+Message-ID: <419335.c3002085140@nixpkgs.nixlore.dev>
+In-Reply-To: <419335@nixpkgs.nixlore.dev>
+References: <419335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419421#discussion_r2165071587
-X-GitHub-Login: ryand56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419335#issuecomment-3002085140
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/is/isle-portable/package.nix b/pkgs/by-name/is/isle-portable/package.nix
-> @@ -0,0 +1,95 @@
-> [...]
-> +  ];
-> +
-> +  passthru.updateScript = unstableGitUpdater { hardcodeZeroVersion = true; };
-> +
-> +  meta = {
-> +    description = "A portable version of LEGO Island (Version 1.1, English) based on the isle decompilation project.";
-> +    homepage = "https://github.com/isledecomp/isle-portable";
-> +    license = lib.licenses.unfree;
-
-```suggestion
-    license = with lib.licenses; [
-      lgpl3Plus
-      mit
-    ];
-```
-This should be lgpl3Plus and MIT as upstream includes both.
+CC @autra @SuperSandro2000 @phanirithvij since you've all previously discussed OpenCV/protobuf in one way or another, what needs to be done to validate whether a protobuf bump is acceptable?

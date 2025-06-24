@@ -1,70 +1,54 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] workflows/labels: manage stale label for pull requests
-Date: Tue, 24 Jun 2025 13:40:37 +0000
-Message-ID: <419565.patch.e17f05975e04@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] workflows/labels: manage merge-conflict label for pull requests
+Date: Tue, 24 Jun 2025 13:40:38 +0000
+Message-ID: <419565.patch.ee5c92de772b@nixpkgs.nixlore.dev>
 In-Reply-To: <419565@nixpkgs.nixlore.dev>
 References: <419565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419565/commits/e17f05975e0478603d8de8c87980deef576d4d71
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419565/commits/ee5c92de772bffccf80f5c440b89f9e9f4906e8c
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This manages the `2. status: stale` label for pull requests only (not
-issues, yet) with the following conditions:
-- The last event on the timeline of the Pull Request counts.
-- Labeling and unlabeling of any kind are ignored.
-- Older than 180 days are stale.
-- Security labeled PRs are never stale.
+The code comments describe much better what we do then a commit message
+could ever do.
 
-To handle this label correctly, it's important to go through all pull
-requests. Any approach to limit the list of PRs via search are not going
-to work:
-- Filtering by `updated` is not going to work, because it includes the
-last time that *a label was set* on the PR. To actually find out whether
-a PR is stale or not, the timeline of events needs to be looked at.
-- Filtering by an existing stale label is not going to work either,
-because such a label might have been added manually and thus breaking
-the rules we set up here. Thus any existing label needs to be confirmed
-as well.
-
-(cherry picked from commit 58dd9630c38123707c6acd97fb65f33f36c70af1)
+(cherry picked from commit 36e9fe9e7d8537438cf5d8f3cf197921f171d154)
 ---
- .github/workflows/labels.yml | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
+ .github/workflows/labels.yml | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
 diff --git a/.github/workflows/labels.yml b/.github/workflows/labels.yml
-index dc1c9344717f..99a5dcf7004d 100644
+index 99a5dcf7004d..c3bc9301f67f 100644
 --- a/.github/workflows/labels.yml
 +++ b/.github/workflows/labels.yml
-@@ -215,11 +215,28 @@ jobs:
-                   .map(review => review.user?.id)
-                 )
- 
-+                const latest_event_at = new Date(
-+                  (await github.paginate(
-+                    github.rest.issues.listEventsForTimeline,
-+                    {
-+                      ...context.repo,
-+                      issue_number,
-+                      per_page: 100
-+                    }
-+                  ))
-+                  // We also ignore base_ref_force_pushed, which will not happen in nixpkgs, but
-+                  // is very useful for testing in forks.
-+                  .findLast(({ event }) => !['labeled', 'unlabeled', 'base_ref_force_pushed'].includes(event))
-+                  ?.created_at ?? item.created_at
-+                )
-+                const stale_at = new Date(new Date().setDate(new Date().getDate() - 180))
-+
-                 // Manage most of the labels, without eval results
-                 const after = Object.assign(
+@@ -141,6 +141,8 @@ jobs:
+                 // does not have all fields of a full pull_request response. Notably, it is missing `head.sha`,
+                 // which we need to fetch the workflow run below. When triggered via pull_request event,
+                 // this field is already available.
++                // This API request is also important for the merge-conflict label, because it triggers the
++                // creation of a new test merge commit. This is needed to actually determine the state of a PR.
+                 const pull_request = item.head ? item : (await github.rest.pulls.get({
+                   ...context.repo,
+                   pull_number
+@@ -236,6 +238,18 @@ jobs:
                    {},
                    before,
                    {
-+                    '2.status: stale': !before['1.severity: security'] && latest_event_at < stale_at,
++                    // We intentionally don't use the mergeable or mergeable_state attributes.
++                    // Those have an intermediate state while the test merge commit is created.
++                    // This doesn't work well for us, because we might have just triggered another
++                    // test merge commit creation by request the pull request via API at the start
++                    // of this function.
++                    // The attribute merge_commit_sha keeps the old value of null or the hash *until*
++                    // the new test merge commit has either successfully been created or failed so.
++                    // This essentially means we are updating the merge conflict label in two steps:
++                    // On the first pass of the day, we just fetch the pull request, which triggers
++                    // the creation. At this stage, the label is likely not updated, yet.
++                    // The second pass will then read the result from the first pass and set the label.
++                    '2.status: merge conflict': !pull_request.merge_commit_sha,
+                     '2.status: stale': !before['1.severity: security'] && latest_event_at < stale_at,
                      '12.approvals: 1': approvals.size == 1,
                      '12.approvals: 2': approvals.size == 2,
-                     '12.approvals: 3+': approvals.size >= 3,

@@ -1,21 +1,20 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] cargo: Add cargo-wrapper for adding cargo subcommands to Cargo's environment
-Date: Tue, 24 Jun 2025 20:09:05 +0000
-Message-ID: <419668.c3001726048@nixpkgs.nixlore.dev>
-In-Reply-To: <419668@nixpkgs.nixlore.dev>
-References: <419668@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] buildstream: Add `buildbox` to `dependencies`
+Date: Tue, 24 Jun 2025 20:11:37 +0000
+Message-ID: <419674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419668#issuecomment-3001726048
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419674
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I mainly think it is a bad idea to even have the cargo subcommands as individual packages in the first place because many of them just don't work on their own. So either they need to be wrapped in their own wrappers with cargo and such on PATH, or they should only be exposed with something like this in my opinion.
+Bot-based backport to `release-25.05`, triggered by a label in #413743.
 
-What happens:
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-1. Oh I want to use `cargo-fuzz`
-2. Run `$ , cargo-fuzz`
-3. It doesn't work
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/419674
+base-commit: 75c8cc0d6e3c1161381f22d0163d94346bf2a110

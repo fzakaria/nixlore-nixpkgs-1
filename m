@@ -1,21 +1,36 @@
 From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pve-tool: init at 0.1.2
-Date: Tue, 24 Jun 2025 18:16:07 +0000
-Message-ID: <415563.c3001448730@nixpkgs.nixlore.dev>
-In-Reply-To: <415563@nixpkgs.nixlore.dev>
-References: <415563@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/4]_memtree:_0-unstable-2024-01-04_=E2=86=92_0-unst?= =?utf-8?q?able-2025-06-10?=
+Date: Tue, 24 Jun 2025 18:48:03 +0000
+Message-ID: <415575.c3001528562@nixpkgs.nixlore.dev>
+In-Reply-To: <415575@nixpkgs.nixlore.dev>
+References: <415575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415563#issuecomment-3001448730
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415575#issuecomment-3001528562
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think that this package is too new ([initial commit](https://github.com/liberodark/pve-tool/commit/ee519d123beb484fef89e04ba2a216ca51dd8818) is less than 48 hours old). We should wait for either some longevity and/or some evidence of a user base.
+## `nixpkgs-review` result
 
-I don't think age has much to do with tool adoption.  In this case, I'd lean towards merging because there is no tool in nixpkgs providing similar functionality, and managing VM snapshots seems like a common need for administrators of virtualization clusters.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-@GaetanLepage, why did you remove the backport tag?  The change is [release-acceptable], being a new package it cannot break backwards-compatibility.
+Command: `nixpkgs-review pr 415575`
+Commit: `4e15e5bade143b0fd9e7950f09a1a981062a07a3`
 
-[release-acceptable]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- memtree
+- memtree.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- memtree
+- memtree.dist

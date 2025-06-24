@@ -1,20 +1,32 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Sizhe Zhao" <prc.zhao@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [Backport release-25.05] barman: fix changelog, fix build, add update script & 3.13.3 -> 3.14.1
-Date: Tue, 24 Jun 2025 02:37:48 +0000
-Message-ID: <419436@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] barman: fix changelog
+Date: Tue, 24 Jun 2025 02:37:49 +0000
+Message-ID: <419436.patch.7cf6bd4c7267@nixpkgs.nixlore.dev>
+In-Reply-To: <419436@nixpkgs.nixlore.dev>
+References: <419436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419436
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419436/commits/7cf6bd4c7267e27699eb094e214b2c719772d1de
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #418923.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 0d76ae1c625fe6e4be7aa8300419bbd1d1f1d049)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/419436
-base-commit: b55627820f99fb55fbd17c4dfd50b756b42f87dd
+ pkgs/by-name/ba/barman/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/ba/barman/package.nix b/pkgs/by-name/ba/barman/package.nix
+index f5696dcab8f5..0883a8a0b7df 100644
+--- a/pkgs/by-name/ba/barman/package.nix
++++ b/pkgs/by-name/ba/barman/package.nix
+@@ -62,7 +62,7 @@ python3Packages.buildPythonApplication rec {
+   meta = {
+     description = "Backup and Recovery Manager for PostgreSQL";
+     homepage = "https://www.pgbarman.org/";
+-    changelog = "https://github.com/EnterpriseDB/barman/blob/release/${src.tag}/NEWS";
++    changelog = "https://github.com/EnterpriseDB/barman/blob/${src.tag}/RELNOTES.md";
+     mainProgram = "barman";
+     license = lib.licenses.gpl3Plus;
+     maintainers = with lib.maintainers; [ freezeboy ];

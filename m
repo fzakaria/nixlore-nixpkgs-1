@@ -1,16 +1,20 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libvpx: 1.15.0 -> 1.15.2
-Date: Sat, 21 Jun 2025 22:18:35 +0000
-Message-ID: <397931.c2993795660@nixpkgs.nixlore.dev>
-In-Reply-To: <397931@nixpkgs.nixlore.dev>
-References: <397931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] hunspell: refactor, to by-name and add withDicts helper
+Date: Tue, 24 Jun 2025 07:12:38 +0000
+Message-ID: <397817.c2999103436@nixpkgs.nixlore.dev>
+In-Reply-To: <397817@nixpkgs.nixlore.dev>
+References: <397817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397931#issuecomment-2993795660
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397817#issuecomment-2999103436
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-25.05`:
-- #418856
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 397817`
+Commit: `42a03465e45059069e85e27af1046aa038bca9ee`

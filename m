@@ -1,27 +1,31 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_pop-wallpapers:_1.0.5_=E2=86=92_1.0.5-unstable-?= =?utf-8?q?2025-06-24?=
-Date: Tue, 24 Jun 2025 18:12:35 +0000
-Message-ID: <419142.rc2164618355@nixpkgs.nixlore.dev>
-In-Reply-To: <419142.rc2164586933@nixpkgs.nixlore.dev>
-References: <419142@nixpkgs.nixlore.dev> <419142.rc2164586933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] overpush: init at 0.4.3
+Date: Tue, 24 Jun 2025 18:13:02 +0000
+Message-ID: <419205.rc2164619030@nixpkgs.nixlore.dev>
+In-Reply-To: <419205.rc2161512781@nixpkgs.nixlore.dev>
+References: <419205@nixpkgs.nixlore.dev> <419205.rc2161512781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419142#discussion_r2164618355
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419205#discussion_r2164619030
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/po/pop-wallpapers/package.nix b/pkgs/by-name/po/pop-wallpapers/package.nix
-> @@ -3,25 +3,32 @@
+> diff --git a/pkgs/by-name/ov/overpush/package.nix b/pkgs/by-name/ov/overpush/package.nix
+> @@ -0,0 +1,52 @@
 > [...]
-> -    hash = "sha256-JST5Rt4Ec1lRu62PUt98S2G1vKthAyOSpyCpuCnkGmw=";
-> +    rev = "20a9fdd1ed86aadfbbfcd55dc3d2d9eb8ae28e15";
-> +    hash = "sha256-GUXxy+zRdBCsvWW9ytJZUHSw6rGc3uNTjNIsiK3l+zA=";
->    };
->  
-> +  # Future-proofs calls to imagemagick's convert feature
-> +  postPatch = ''
-> +    substituteInPlace Makefile --replace-fail "convert" "magick"
+> +
+> +  vendorHash = "sha256-iYG8WHMhr9Q3KozS9WiARN7+xfZXQOsy85f7upBLu2w=";
+> +
+> +  env.CGO_ENABLED = "0";
+> +
+> +  ldflags = [
+> +    "-s"
+> +    "-w"
 
-I've opened a PR now. So we can most likely just wait on this until it's applied.
+Hi,
+
+Why i no want debug dwarf info.
+
+Best Regards

@@ -1,58 +1,60 @@
-From: "Austin Horstman" <khaneliman12@gmail.com>
+From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] citrix-workspace: fix libxml2 build incompatibility
-Date: Tue, 24 Jun 2025 18:32:32 +0000
-Message-ID: <419646.patch.e4032e1e817d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] citrix_workspace: remove versions <= 23.09
+Date: Tue, 24 Jun 2025 18:32:33 +0000
+Message-ID: <419646.patch.1c25ad4c5d97@nixpkgs.nixlore.dev>
 In-Reply-To: <419646@nixpkgs.nixlore.dev>
 References: <419646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419646/commits/e4032e1e817da9a06f16218fff1273d177abb4ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419646/commits/1c25ad4c5d9750a0e51ecf8b37c122255b59d2b6
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Breaking ABI change for libxml2 recently, need to override to use
-supported libxml version.
-
-Signed-off-by: Austin Horstman <khaneliman12@gmail.com>
 ---
- .../networking/remote/citrix-workspace/generic.nix    | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+ .../networking/remote/citrix-workspace/sources.nix    | 11 +----------
+ pkgs/top-level/all-packages.nix                       |  1 -
+ 2 files changed, 1 insertion(+), 11 deletions(-)
 
-diff --git a/pkgs/applications/networking/remote/citrix-workspace/generic.nix b/pkgs/applications/networking/remote/citrix-workspace/generic.nix
-index e794bbb21854..35f7f893a8d3 100644
---- a/pkgs/applications/networking/remote/citrix-workspace/generic.nix
-+++ b/pkgs/applications/networking/remote/citrix-workspace/generic.nix
-@@ -55,6 +55,7 @@
-   libsecret,
-   libcanberra-gtk3,
-   sane-backends,
-+  fetchurl,
+diff --git a/pkgs/applications/networking/remote/citrix-workspace/sources.nix b/pkgs/applications/networking/remote/citrix-workspace/sources.nix
+index d9de08380bb3..ff7117e9e7ff 100644
+--- a/pkgs/applications/networking/remote/citrix-workspace/sources.nix
++++ b/pkgs/applications/networking/remote/citrix-workspace/sources.nix
+@@ -28,16 +28,6 @@ let
+   # The latest versions can be found at https://www.citrix.com/downloads/workspace-app/linux/
+   # x86 is unsupported past 23.11, see https://docs.citrix.com/en-us/citrix-workspace-app-for-linux/deprecation
+   supportedVersions = lib.mapAttrs mkVersionInfo {
+-    "23.09.0" = {
+-      major = "23";
+-      minor = "9";
+-      patch = "0";
+-      x64hash = "7b06339654aa27258d6dfa922828b43256e780b282d07109f452246c7aa27514";
+-      x86hash = "95436fb289602cf31c65b7df89da145fc170233cb2e758a2f11116f15b57d382";
+-      x64suffix = "24";
+-      x86suffix = "24";
+-      homepage = "https://www.citrix.com/downloads/workspace-app/legacy-workspace-app-for-linux/workspace-app-for-linux-latest9.html";
+-    };
  
-   homepage,
-   version,
-@@ -87,6 +88,14 @@ let
-     '';
-   };
- 
-+  libxml2' = libxml2.overrideAttrs rec {
-+    version = "2.13.8";
-+    src = fetchurl {
-+      url = "mirror://gnome/sources/libxml2/${lib.versions.majorMinor version}/libxml2-${version}.tar.xz";
-+      hash = "sha256-J3KUyzMRmrcbK8gfL0Rem8lDW4k60VuyzSsOhZoO6Eo=";
-+    };
-+  };
-+
+     "23.11.0" = {
+       major = "23";
+@@ -114,6 +104,7 @@ let
+   unsupportedVersions = [
+     "23.02.0"
+     "23.07.0"
++    "23.09.0"
+   ];
  in
+ {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 03fb17ebc456..a5fa720ed543 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2548,7 +2548,6 @@ with pkgs;
+   circus = with python310Packages; toPythonApplication circus;
  
- stdenv.mkDerivation rec {
-@@ -157,7 +166,7 @@ stdenv.mkDerivation rec {
-     libsecret
-     libsoup_2_4
-     libvorbis
--    libxml2
-+    libxml2'
-     llvmPackages.libunwind
-     libgbm
-     nspr
+   inherit (callPackage ../applications/networking/remote/citrix-workspace { })
+-    citrix_workspace_23_09_0
+     citrix_workspace_23_11_0
+     citrix_workspace_24_02_0
+     citrix_workspace_24_05_0

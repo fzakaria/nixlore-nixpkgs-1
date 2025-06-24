@@ -1,27 +1,32 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] yosys*: cleanup, update
-Date: Sat, 21 Jun 2025 14:18:15 +0000
-Message-ID: <397611.rc2160049475@nixpkgs.nixlore.dev>
-In-Reply-To: <397611.rc2154288066@nixpkgs.nixlore.dev>
-References: <397611@nixpkgs.nixlore.dev> <397611.rc2154288066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] peertube: 7.0.1 -> 7.2.1
+Date: Tue, 24 Jun 2025 23:09:38 +0000
+Message-ID: <397648.rc2165108330@nixpkgs.nixlore.dev>
+In-Reply-To: <397648.rc2129946793@nixpkgs.nixlore.dev>
+References: <397648@nixpkgs.nixlore.dev> <397648.rc2129946793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397611#discussion_r2160049475
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397648#discussion_r2165108330
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/yo/yosys/package.nix b/pkgs/by-name/yo/yosys/package.nix
-> @@ -110,17 +110,31 @@ stdenv.mkDerivation (finalAttrs: {
+> diff --git a/pkgs/by-name/pe/peertube/package.nix b/pkgs/by-name/pe/peertube/package.nix
+> @@ -106,6 +106,42 @@ stdenv.mkDerivation rec {
 > [...]
->      [
->        libffi
->        (python3.withPackages (
->          pp: with pp; [
->            click
-> +          pip
-> +          setuptools
-> +          wheel
+> +          ln -s "../../../../../../sass/sass.js" "$sass_bin"
+> +          ;;
+> +        "node_modules/@vitejs/plugin-basic-ssl/node_modules/vite/node_modules/.bin/sass")
+> +          ln -s "../../../../../../sass/sass.js" "$sass_bin"
+> +          ;;
+> +      esac
+> +    fi
+> +    done
 
-They should probably not be added unless `enablePython` is `true`.
+Hi,
+
+@dotlambda if you have time to check this PR ?
+For leave a commentary.
+
+Best Regards

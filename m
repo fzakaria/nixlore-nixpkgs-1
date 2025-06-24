@@ -1,17 +1,25 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bcachefs-unlock: respect x-systemd mount options
-Date: Tue, 24 Jun 2025 17:42:02 +0000
-Message-ID: <419473.r2954761446@nixpkgs.nixlore.dev>
-In-Reply-To: <419473@nixpkgs.nixlore.dev>
-References: <419473@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_pop-wallpapers:_1.0.5_=E2=86=92_1.0.5-unstable-?= =?utf-8?q?2025-06-24?=
+Date: Tue, 24 Jun 2025 17:46:32 +0000
+Message-ID: <419142.c3001366467@nixpkgs.nixlore.dev>
+In-Reply-To: <419142@nixpkgs.nixlore.dev>
+References: <419142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419473#pullrequestreview-2954761446
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419142#issuecomment-3001366467
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+- Changed to use the `unstableGitUpdater` since we are tracking commit by commit, of course, this will change if upstream does a tagged release.
+- I submitted the 2nd patch upstream and it was accepted, so now we can drop that. I decided against suggesting the 1st patch because Ubuntu 22.04 only carries IMv6 in its repositories, so it doesn't make sense for upstream to change that. Pop-wallpapers will soon be superseded by cosmic-wallpapers anyway when the time comes afaik.
 
-No. We cannot accept this. `systemd-udev-settle.service` has been deprecated for a long time. It's a problem that our ZFS module uses it. If you need to wait for other devices, add `x-systemd.wants=/dev/foo` or `x-systemd.requires=/dev/foo`. EDIT: I guess those don't help with the unlock service but the same principle applies; add such an ordering to the service, because `udev-settle` is not an acceptable solution.
+> Still LGTM but the `$(out)` -> `${placeholder "out"}` change got dropped somewhere.
+
+Using `$(out)` avoids some gotchas you can get with `${placeholder "out"}`  as the value changes between phases. I consulted this post[^1] as well. It should only be used when Bash in not accessible or some other caveat that prevents the use of $out.
+
+- 1: https://discourse.nixos.org/t/what-is-the-difference-between-placeholder-out-and-out/4862
+
+-----
+- Rebased on current master

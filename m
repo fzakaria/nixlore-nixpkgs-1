@@ -1,73 +1,227 @@
 From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] cargo: Add a withCommands builder for cargo subcommand wrapper.
-Date: Tue, 24 Jun 2025 19:50:23 +0000
-Message-ID: <419668.patch.2a29f3f00531@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] hdr10plus: Use cargo-wrapper for cargo-c
+Date: Tue, 24 Jun 2025 19:50:24 +0000
+Message-ID: <419668.patch.fbee5abbf759@nixpkgs.nixlore.dev>
 In-Reply-To: <419668@nixpkgs.nixlore.dev>
 References: <419668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419668/commits/2a29f3f0053167c85c77dba4b358a8a3bdb81d7b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419668/commits/fbee5abbf7594eb07abc1890c549cbb24a07d0b6
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/rust/cargo.nix     |  6 +++++
- .../compilers/rust/make-cargo-wrapper.nix     | 23 +++++++++++++++++++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/development/compilers/rust/make-cargo-wrapper.nix
+ pkgs/by-name/hd/hdr10plus/package.nix | 190 +++++++++++++-------------
+ 1 file changed, 96 insertions(+), 94 deletions(-)
 
-diff --git a/pkgs/development/compilers/rust/cargo.nix b/pkgs/development/compilers/rust/cargo.nix
-index d025d47be128..17d0a76e309a 100644
---- a/pkgs/development/compilers/rust/cargo.nix
-+++ b/pkgs/development/compilers/rust/cargo.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   pkgsHostHost,
-+  callPackage,
-   file,
-   curl,
-   pkg-config,
-@@ -36,6 +37,11 @@ rustPlatform.buildRustPackage.override
-       passthru = {
-         rustc = rustc;
-         inherit (rustc.unwrapped) tests;
-+
-+        # cargo.withCommands (c: [ c.cargo-fuzz c.cargo-vet c.cargo-pgo ]);
-+        withCommands = callPackage ./make-cargo-wrapper.nix {
-+          cargoSubcommands = lib.filterAttrs (name: _: lib.hasPrefix "cargo-" name) pkgsHostHost;
-+        };
-       };
+diff --git a/pkgs/by-name/hd/hdr10plus/package.nix b/pkgs/by-name/hd/hdr10plus/package.nix
+index 675e5247256b..a3f7a611fdae 100644
+--- a/pkgs/by-name/hd/hdr10plus/package.nix
++++ b/pkgs/by-name/hd/hdr10plus/package.nix
+@@ -4,7 +4,6 @@
+   rust,
+   rustPlatform,
+   hdr10plus_tool,
+-  cargo-c,
+   fontconfig,
+ }:
  
-       # changes hash of vendor directory otherwise
-diff --git a/pkgs/development/compilers/rust/make-cargo-wrapper.nix b/pkgs/development/compilers/rust/make-cargo-wrapper.nix
-new file mode 100644
-index 000000000000..b2aae7fa25c0
---- /dev/null
-+++ b/pkgs/development/compilers/rust/make-cargo-wrapper.nix
-@@ -0,0 +1,23 @@
-+{
-+  lib,
-+  runCommand,
-+  cargo,
-+  makeBinaryWrapper,
-+  cargoSubcommands,
-+}:
+@@ -12,100 +11,103 @@ let
+   inherit (lib) optionals concatStringsSep;
+   inherit (rust.envVars) setEnv;
+ in
+-rustPlatform.buildRustPackage (finalAttrs: {
+-  __structuredAttrs = true;
+-
+-  pname = "hdr10plus";
+-  version = "2.1.3";
+-
+-  outputs = [
+-    "out"
+-    "dev"
+-  ];
+-
+-  inherit (hdr10plus_tool)
+-    src
+-    useFetchCargoVendor
+-    cargoDeps
+-    cargoHash
+-    ;
+-
+-  nativeBuildInputs = [ cargo-c ];
+-  buildInputs = [ fontconfig ];
+-
+-  cargoCFlags = [
+-    "--package=hdr10plus"
+-    "--frozen"
+-    "--prefix=${placeholder "out"}"
+-    "--includedir=${placeholder "dev"}/include"
+-    "--pkgconfigdir=${placeholder "dev"}/lib/pkgconfig"
+-    "--target=${stdenv.hostPlatform.rust.rustcTarget}"
+-  ];
+-
+-  # mirror Cargo flags
+-  cargoCBuildFlags =
+-    optionals (finalAttrs.cargoBuildType != "debug") [
+-      "--profile=${finalAttrs.cargoBuildType}"
+-    ]
+-    ++ optionals (finalAttrs.cargoBuildNoDefaultFeatures) [
+-      "--no-default-features"
+-    ]
+-    ++ optionals (finalAttrs.cargoBuildFeatures != [ ]) [
+-      "--features=${concatStringsSep "," finalAttrs.cargoBuildFeatures}"
++rustPlatform.buildRustPackage.override
++  (old: {
++    cargo = old.cargo.withCommands (c: [ c.cargo-c ]);
++  })
++  (finalAttrs: {
++    __structuredAttrs = true;
 +
-+lib.makeOverridable (
-+  subcommands: f:
-+  runCommand "cargo-wrapper"
-+    {
-+      inherit (cargo) version meta;
-+      buildInputs = [
-+        makeBinaryWrapper
++    pname = "hdr10plus";
++    version = "2.1.3";
++
++    outputs = [
++      "out"
++      "dev"
+     ];
+ 
+-  cargoCTestFlags =
+-    optionals (finalAttrs.cargoCheckType != "debug") [
+-      "--profile=${finalAttrs.cargoCheckType}"
+-    ]
+-    ++ optionals (finalAttrs.cargoCheckNoDefaultFeatures) [
+-      "--no-default-features"
+-    ]
+-    ++ optionals (finalAttrs.cargoCheckFeatures != [ ]) [
+-      "--features=${concatStringsSep "," finalAttrs.cargoCheckFeatures}"
++    inherit (hdr10plus_tool)
++      src
++      useFetchCargoVendor
++      cargoDeps
++      cargoHash
++      ;
++
++    buildInputs = [ fontconfig ];
++
++    cargoCFlags = [
++      "--package=hdr10plus"
++      "--frozen"
++      "--prefix=${placeholder "out"}"
++      "--includedir=${placeholder "dev"}/include"
++      "--pkgconfigdir=${placeholder "dev"}/lib/pkgconfig"
++      "--target=${stdenv.hostPlatform.rust.rustcTarget}"
+     ];
+ 
+-  configurePhase = ''
+-    # let stdenv handle stripping
+-    export "CARGO_PROFILE_''${cargoBuildType@U}_STRIP"=false
+-
+-    prependToVar cargoCFlags -j "$NIX_BUILD_CORES"
+-  '';
+-
+-  buildPhase = ''
+-    runHook preBuild
+-
+-    ${setEnv} cargo cbuild "''${cargoCFlags[@]}" "''${cargoCBuildFlags[@]}"
+-
+-    runHook postBuild
+-  '';
+-
+-  checkPhase = ''
+-    runHook preCheck
+-
+-    ${setEnv} cargo ctest "''${cargoCFlags[@]}" "''${cargoCTestFlags[@]}"
+-
+-    runHook postCheck
+-  '';
+-
+-  installPhase = ''
+-    runHook preInstall
+-
+-    ${setEnv} cargo cinstall "''${cargoCFlags[@]}" "''${cargoCBuildFlags[@]}"
+-
+-    runHook postInstall
+-  '';
+-
+-  passthru.tests = {
+-    inherit hdr10plus_tool;
+-  };
+-
+-  meta = {
+-    description = "Library to work with HDR10+ in HEVC files";
+-    homepage = "https://github.com/quietvoid/hdr10plus_tool";
+-    changelog = "https://github.com/quietvoid/hdr10plus_tool/releases/tag/${hdr10plus_tool.version}";
+-    license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ mvs ];
+-    pkgConfigModules = [ "hdr10plus-rs" ];
+-  };
+-})
++    # mirror Cargo flags
++    cargoCBuildFlags =
++      optionals (finalAttrs.cargoBuildType != "debug") [
++        "--profile=${finalAttrs.cargoBuildType}"
++      ]
++      ++ optionals (finalAttrs.cargoBuildNoDefaultFeatures) [
++        "--no-default-features"
++      ]
++      ++ optionals (finalAttrs.cargoBuildFeatures != [ ]) [
++        "--features=${concatStringsSep "," finalAttrs.cargoBuildFeatures}"
 +      ];
-+    }
-+    ''
-+      mkdir -p "$out/bin"
-+      makeWrapper "${lib.getExe cargo}" "$out/bin/cargo" \
-+        --prefix PATH : ${lib.makeBinPath (f subcommands)}
-+    ''
-+) cargoSubcommands
++
++    cargoCTestFlags =
++      optionals (finalAttrs.cargoCheckType != "debug") [
++        "--profile=${finalAttrs.cargoCheckType}"
++      ]
++      ++ optionals (finalAttrs.cargoCheckNoDefaultFeatures) [
++        "--no-default-features"
++      ]
++      ++ optionals (finalAttrs.cargoCheckFeatures != [ ]) [
++        "--features=${concatStringsSep "," finalAttrs.cargoCheckFeatures}"
++      ];
++
++    configurePhase = ''
++      # let stdenv handle stripping
++      export "CARGO_PROFILE_''${cargoBuildType@U}_STRIP"=false
++
++      prependToVar cargoCFlags -j "$NIX_BUILD_CORES"
++    '';
++
++    buildPhase = ''
++      runHook preBuild
++
++      ${setEnv} cargo cbuild "''${cargoCFlags[@]}" "''${cargoCBuildFlags[@]}"
++
++      runHook postBuild
++    '';
++
++    checkPhase = ''
++      runHook preCheck
++
++      ${setEnv} cargo ctest "''${cargoCFlags[@]}" "''${cargoCTestFlags[@]}"
++
++      runHook postCheck
++    '';
++
++    installPhase = ''
++      runHook preInstall
++
++      ${setEnv} cargo cinstall "''${cargoCFlags[@]}" "''${cargoCBuildFlags[@]}"
++
++      runHook postInstall
++    '';
++
++    passthru.tests = {
++      inherit hdr10plus_tool;
++    };
++
++    meta = {
++      description = "Library to work with HDR10+ in HEVC files";
++      homepage = "https://github.com/quietvoid/hdr10plus_tool";
++      changelog = "https://github.com/quietvoid/hdr10plus_tool/releases/tag/${hdr10plus_tool.version}";
++      license = lib.licenses.mit;
++      maintainers = with lib.maintainers; [ mvs ];
++      pkgConfigModules = [ "hdr10plus-rs" ];
++    };
++  })

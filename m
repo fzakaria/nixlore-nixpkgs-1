@@ -1,15 +1,19 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.lib4package: 0.3.2 -> 0.3.3
-Date: Tue, 24 Jun 2025 07:59:16 +0000
-Message-ID: <419472.merged.1750751956@nixpkgs.nixlore.dev>
-In-Reply-To: <419472@nixpkgs.nixlore.dev>
-References: <419472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] workflows/labels: manage stale & merge conflict labels
+Date: Tue, 24 Jun 2025 08:02:37 +0000
+Message-ID: <419481.c2999248539@nixpkgs.nixlore.dev>
+In-Reply-To: <419481@nixpkgs.nixlore.dev>
+References: <419481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419472
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419481#issuecomment-2999248539
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6c0d44918440a4be7271562a5b85975ded5c0dec.
+> Some PRs might be hit twice in the same run, when they are both on the current page and recently updated.
+
+One approach would be to remember which PR numbers this run has looked at in a Set, Array, or Object; i.e. when either the "recent" or "backlog" code path starts work on a PR, it does its work within a java-style `visitedPullRequests.computeIfAbsent()`, or simply after an `includes()` check.
+
+If checking for presence in the set and _adding_ to the set aren't done in one atomic transaction, there's still potential for a race condition... But I guess that's pretty unlikely, and not too important; the worst that'd happen is a PR is checked twice.

@@ -1,30 +1,20 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/timekpr: init at 0.5.8
-Date: Tue, 24 Jun 2025 08:27:36 +0000
-Message-ID: <419487.rc2163290266@nixpkgs.nixlore.dev>
-In-Reply-To: <419487.patch.33dfc47d5e3b@nixpkgs.nixlore.dev>
-References: <419487@nixpkgs.nixlore.dev> <419487.patch.33dfc47d5e3b@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] moonlight: 1.3.19 -> 1.3.21
+Date: Tue, 24 Jun 2025 08:28:01 +0000
+Message-ID: <419491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419487#discussion_r2163290266
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419491
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ti/timekpr/package.nix b/pkgs/by-name/ti/timekpr/package.nix
-> @@ -0,0 +1,175 @@
-> [...]
-> +      target_file_path="$target_install_dir_clean/$filename"
-> +
-> +      echo "Installing '$source_path' to '$target_file_path' with mode $target_mode"
-> +
-> +      install -Dm "$target_mode" "$source_path" "$target_file_path"
-> +    done < debian/install
-> +  '';
-> +  meta = {
+Bot-based backport to `release-25.05`, triggered by a label in #419214.
 
-```suggestion
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-  meta = {
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/419491
+base-commit: 8096277f9c1db2954ede29d351078c41640507ce

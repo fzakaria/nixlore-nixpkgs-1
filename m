@@ -1,27 +1,48 @@
-From: "thefossguy" <thefossguy@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cosmic-session: properly update all environment variables for session
+Subject: [PATCH 0/4] [Backport release-24.11] Firefox: 139.0.4 -> 140.0; 128.11.0esr -> 128.12.0esr #419526
 Date: Tue, 24 Jun 2025 11:21:23 +0000
-Message-ID: <419493.c2999938088@nixpkgs.nixlore.dev>
-In-Reply-To: <419493@nixpkgs.nixlore.dev>
-References: <419493@nixpkgs.nixlore.dev>
+Message-ID: <419528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419493#issuecomment-2999938088
-X-GitHub-Login: thefossguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419528
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Okay, so the next question I have is what problem this solves. My mental model is that if systemd is in use, D-Bus activation won't be, because D-Bus will instead get systemd to spawn new services. What's the advantage, on systems with systemd, of using dbus-update-activation-enviornment over systemctl?
+Backport of https://github.com/NixOS/nixpkgs/pull/419290.
 
-![image](https://github.com/user-attachments/assets/32478a7f-84cb-40d9-817e-c56d35851adf)
+## Things done
 
-I used `dbus-update-activation-environment` in the PR sent upstream mainly for systems without systemd. If systemd isn't present, then at the very least, dbus is running and the environment variables can be updated. If systemd is present, the `--systemd` flag updates it for systemd too. So it was more appropriate for upstream. But that's not _necessary_ for inclusion in nixpkgs.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
 
-I forgot that systemd is basically a hard requirement for `nix` (at least in a practical purpose and we--the COSMIC team--don't support darwin, I hope). Considering that, we are indifferent to `dbus-update-activation-environment --systemd` and `systemctl --user import-environment`. The actual fix is to not specify any variables and import _all_ environment variables from current environment into the user's session.
+---
 
-And given that the `start-cosmic` script doesn't export any conflicting variables' values (or does anything else problematic with environment variables), the environment of the script is okay to import variables from.
+Add a :+1: [reaction] to [pull requests you find important].
 
-I have captured the logs from an ISO with this patch: [journalctl.log](https://github.com/user-attachments/files/20882580/journalctl.log)
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-`grep` for `dbus-update-activation-environment` to see which variables were imported and with which value.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/419528
+base-commit: d151adf663580deb0ac6cf1d353a5eef5e4dc691

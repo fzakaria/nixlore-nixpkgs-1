@@ -1,96 +1,157 @@
 From: "Rajwol Chapagain" <rajwolchapagain@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/10] python3Packages.google-cloud-aiplatform: init at 1.98.0
-Date: Tue, 24 Jun 2025 16:27:41 +0000
-Message-ID: <419611.patch.e45864618606@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/10] python3Packages.google-adk: init at 1.4.2
+Date: Tue, 24 Jun 2025 16:27:42 +0000
+Message-ID: <419611.patch.ef1cb7364e97@nixpkgs.nixlore.dev>
 In-Reply-To: <419611@nixpkgs.nixlore.dev>
 References: <419611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419611/commits/e458646186061d8c2b85421d1725f71ba6063d58
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419611/commits/ef1cb7364e97e1796f5726edc40271f144fd5ea4
 X-GitHub-Login: RajwolChapagain
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This package is a required dependency of google-adk, which will be added in a later commit.
+Introduces the google-adk python3 module for building AI agents using python.
 ---
- .../google-cloud-aiplatform/default.nix       | 56 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 58 insertions(+)
- create mode 100644 pkgs/development/python-modules/google-cloud-aiplatform/default.nix
+ .../python-modules/google-adk/default.nix     | 117 ++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |   2 +
+ 2 files changed, 119 insertions(+)
+ create mode 100644 pkgs/development/python-modules/google-adk/default.nix
 
-diff --git a/pkgs/development/python-modules/google-cloud-aiplatform/default.nix b/pkgs/development/python-modules/google-cloud-aiplatform/default.nix
+diff --git a/pkgs/development/python-modules/google-adk/default.nix b/pkgs/development/python-modules/google-adk/default.nix
 new file mode 100644
-index 000000000000..dfbcf17e788f
+index 000000000000..b70f6dc6e575
 --- /dev/null
-+++ b/pkgs/development/python-modules/google-cloud-aiplatform/default.nix
-@@ -0,0 +1,56 @@
++++ b/pkgs/development/python-modules/google-adk/default.nix
+@@ -0,0 +1,117 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  pythonOlder,
++  pythonRelaxDepsHook,
 +  fetchFromGitHub,
 +
++  # build tools
++  flit-core,
++  setuptools,
++
 +  # dependencies
++  authlib,
++  click,
++  fastapi,
++  docstring-parser,
 +  google-api-core,
++  google-api-python-client,
 +  google-auth,
-+  google-cloud-core,
-+  google-cloud-storage_2_19,
++  google-cloud-aiplatform,
 +  google-cloud-bigquery,
 +  google-cloud-resource-manager,
-+  grpcio,
-+  packaging,
-+  proto-plus,
++  google-cloud-secret-manager,
++  google-cloud-speech,
++  google-cloud-storage_2_19,
++  google-genai,
++  graphviz,
++  mcp,
++  opentelemetry-api,
++  opentelemetry-exporter-gcp-trace,
++  opentelemetry-sdk,
 +  protobuf,
++  proto-plus,
++  pydantic,
++  python-dotenv,
++  pyyaml,
++  requests,
 +  shapely,
++  sqlalchemy,
++  starlette,
++  typing-extensions,
++  tzlocal,
++  uvicorn,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "google-cloud-aiplatform";
-+  version = "1.98.0";
++  pname = "google-adk";
++  version = "1.4.2";
++  pyproject = true;
 +
 +  disabled = pythonOlder "3.9";
 +
++  build-system = [
++    flit-core
++    setuptools
++  ];
++
 +  src = fetchFromGitHub {
-+    owner = "googleapis";
-+    repo = "python-aiplatform";
++    owner = "google";
++    repo = "adk-python";
 +    tag = "v${version}";
-+    hash = "sha256-qy83UljhUCKfplE3mgy83Se3JT9Mn/C8v1uhpdSB9+8=";
++    hash = "sha256-IY+NJVEdn47UPuOM9KtVpnY4EtOJxaZ362qq9srlOzM=";
 +  };
 +
 +  dependencies = [
++    authlib
++    click
++    fastapi
++    docstring-parser
 +    google-api-core
++    google-api-python-client
 +    google-auth
-+    google-cloud-core
-+    google-cloud-storage_2_19
++    google-cloud-aiplatform
 +    google-cloud-bigquery
 +    google-cloud-resource-manager
-+    grpcio
-+    packaging
-+    proto-plus
++    google-cloud-secret-manager
++    google-cloud-speech
++    google-cloud-storage_2_19
++    google-genai
++    graphviz
++    mcp
++    opentelemetry-api
++    opentelemetry-exporter-gcp-trace
++    opentelemetry-sdk
 +    protobuf
++    proto-plus
++    pydantic
++    python-dotenv
++    pyyaml
++    requests
 +    shapely
++    sqlalchemy
++    starlette
++    typing-extensions
++    tzlocal
++    uvicorn
 +  ];
 +
-+  pythonImportsCheck = [ "google.cloud.aiplatform" ];
++  nativeBuildInputs = [
++    pythonRelaxDepsHook
++  ];
++
++  pythonRelaxDeps = [
++    # project.toml lists requests 2.32.4 as required.
++    # But nixpkgs-master only has requests 2.32.3 at the time of writing.
++    "requests"
++  ];
++
++  pythonImportsCheck = [ "google.adk" ];
 +
 +  meta = with lib; {
-+    description = "A Python SDK for Vertex AI, a fully managed, end-to-end platform for data science and machine learning.";
-+    homepage = "https://github.com/googleapis/python-aiplatform";
++    description = "An open-source, Python toolkit for building, evaluating, and deploying sophisticated AI agents.";
++    homepage = "https://github.com/google/adk-python";
 +    license = licenses.asl20;
 +    maintainers = with maintainers; [ RajwolChapagain ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 7343979674d3..32cfe22ec100 100644
+index 32cfe22ec100..d9f3b47bbaf7 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5856,6 +5856,8 @@ self: super: with self; {
-     callPackage ../development/python-modules/google-cloud-access-context-manager
-       { };
+@@ -5838,6 +5838,8 @@ self: super: with self; {
  
-+  google-cloud-aiplatform = callPackage ../development/python-modules/google-cloud-aiplatform { };
+   google = callPackage ../development/python-modules/google { };
+ 
++  google-adk = callPackage ../development/python-modules/google-adk { };
 +
-   google-cloud-appengine-logging =
-     callPackage ../development/python-modules/google-cloud-appengine-logging
+   google-ai-generativelanguage =
+     callPackage ../development/python-modules/google-ai-generativelanguage
        { };

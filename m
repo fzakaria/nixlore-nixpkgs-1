@@ -1,44 +1,27 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.mmcv: fix on python 3.13
-Date: Tue, 24 Jun 2025 15:58:02 +0000
-Message-ID: <419607.patch.d5a9a624062d@nixpkgs.nixlore.dev>
-In-Reply-To: <419607@nixpkgs.nixlore.dev>
-References: <419607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [25.05] lixPackageSets.*: fix for CVE-2025-46415 and CVE-2025-46416
+Date: Tue, 24 Jun 2025 16:01:36 +0000
+Message-ID: <419583.c3001069355@nixpkgs.nixlore.dev>
+In-Reply-To: <419583@nixpkgs.nixlore.dev>
+References: <419583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419607/commits/d5a9a624062d065e0328c13cae42fa05bc2b2d1e
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419583#issuecomment-3001069355
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/mmcv/default.nix | 15 +++++++++++----
- 1 file changed, 11 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/development/python-modules/mmcv/default.nix b/pkgs/development/python-modules/mmcv/default.nix
-index 3f7b5f9f4ce9..cc9efa952bf3 100644
---- a/pkgs/development/python-modules/mmcv/default.nix
-+++ b/pkgs/development/python-modules/mmcv/default.nix
-@@ -48,10 +48,17 @@ buildPythonPackage rec {
-     hash = "sha256-NNF9sLJWV1q6uBE73LUW4UWwYm4TBMTBJjJkFArBmsc=";
-   };
- 
--  postPatch = ''
--    substituteInPlace setup.py \
--      --replace-fail "cpu_use = 4" "cpu_use = $NIX_BUILD_CORES"
--  '';
-+  postPatch =
-+    # Fails in python >= 3.13
-+    # exec(compile(f.read(), version_file, "exec")) does not populate the locals() namesp
-+    # In python 3.13, the locals() dictionary in a function does not automatically update with
-+    # changes made by exec().
-+    # https://peps.python.org/pep-0558/
-+    ''
-+      substituteInPlace setup.py \
-+        --replace-fail "cpu_use = 4" "cpu_use = $NIX_BUILD_CORES" \
-+        --replace-fail "return locals()['__version__']" "return '${version}'"
-+    '';
- 
-   nativeBuildInputs = [
-     ninja
+And `lixPackageSets.git` misses a python dependency for tests
+```
+______________________ ERROR collecting lang/test_lang.py ______________________
+ImportError while importing test module '/build/pytest-of-nixbld/pytest-0/popen-gw5/test_updates_expected_output_f0/functional2/lang/test_lang.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/nix/store/8w718rm43x7z73xhw9d6vh8s4snrq67h-python3-3.12.10/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+lang/test_lang.py:11: in <module>
+    from functional2.lang.lang_util import LangTest, fetch_all_lang_tests, LangTestRunner
+lang/lang_util.py:10: in <module>
+    import toml
+E   ModuleNotFoundError: No module named 'toml'

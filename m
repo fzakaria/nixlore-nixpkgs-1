@@ -1,153 +1,48 @@
-From: "PerchunPak" <git@perchun.it>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hyprpanel: init at 0-unstable-2025-06-20
-Date: Tue, 24 Jun 2025 15:55:52 +0000
-Message-ID: <419606.patch.a527b3a9bf81@nixpkgs.nixlore.dev>
-In-Reply-To: <419606@nixpkgs.nixlore.dev>
-References: <419606@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python3Packages.mmengine: remove failing numpy.compat import
+Date: Tue, 24 Jun 2025 15:57:59 +0000
+Message-ID: <419607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419606/commits/a527b3a9bf81b1b98645c2d3f1d2b8afe89557a6
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419607
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0b310d215dacbc03786605ff42cfff9210a21294)
----
- pkgs/by-name/hy/hyprpanel/package.nix | 127 ++++++++++++++++++++++++++
- 1 file changed, 127 insertions(+)
- create mode 100644 pkgs/by-name/hy/hyprpanel/package.nix
+## Things done
 
-diff --git a/pkgs/by-name/hy/hyprpanel/package.nix b/pkgs/by-name/hy/hyprpanel/package.nix
-new file mode 100644
-index 000000000000..2d52a4de3a5a
---- /dev/null
-+++ b/pkgs/by-name/hy/hyprpanel/package.nix
-@@ -0,0 +1,127 @@
-+{
-+  lib,
-+  config,
-+  ags,
-+  astal,
-+  bluez,
-+  bluez-tools,
-+  brightnessctl,
-+  btop,
-+  dart-sass,
-+  fetchFromGitHub,
-+  glib,
-+  glib-networking,
-+  gnome-bluetooth,
-+  gpu-screen-recorder,
-+  gpustat,
-+  grimblast,
-+  gtksourceview3,
-+  gvfs,
-+  hyprpicker,
-+  libgtop,
-+  libnotify,
-+  libsoup_3,
-+  matugen,
-+  networkmanager,
-+  nix-update-script,
-+  python3,
-+  pywal,
-+  stdenv,
-+  swww,
-+  upower,
-+  wireplumber,
-+  wl-clipboard,
-+  writeShellScript,
-+
-+  enableCuda ? config.cudaSupport,
-+}:
-+ags.bundle {
-+  pname = "hyprpanel";
-+  version = "0-unstable-2025-06-20";
-+
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "Jas-SinghFSU";
-+    repo = "HyprPanel";
-+    rev = "d563cdb1f6499d981901336bd0f86303ab95c4a5";
-+    hash = "sha256-oREAoOQeAExqWMkw2r3BJfiaflh7QwHFkp8Qm0qDu6o=";
-+  };
-+
-+  # keep in sync with https://github.com/Jas-SinghFSU/HyprPanel/blob/master/flake.nix#L42
-+  dependencies = [
-+    astal.apps
-+    astal.battery
-+    astal.bluetooth
-+    astal.cava
-+    astal.hyprland
-+    astal.mpris
-+    astal.network
-+    astal.notifd
-+    astal.powerprofiles
-+    astal.tray
-+    astal.wireplumber
-+
-+    bluez
-+    bluez-tools
-+    brightnessctl
-+    btop
-+    dart-sass
-+    glib
-+    gnome-bluetooth
-+    grimblast
-+    gtksourceview3
-+    gvfs
-+    hyprpicker
-+    libgtop
-+    libnotify
-+    libsoup_3
-+    matugen
-+    networkmanager
-+    pywal
-+    swww
-+    upower
-+    wireplumber
-+    wl-clipboard
-+    (python3.withPackages (
-+      ps:
-+      with ps;
-+      [
-+        dbus-python
-+        pygobject3
-+      ]
-+      ++ lib.optional enableCuda gpustat
-+    ))
-+  ] ++ (lib.optionals (stdenv.hostPlatform.system == "x86_64-linux") [ gpu-screen-recorder ]);
-+
-+  passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
-+
-+  postFixup =
-+    let
-+      script = writeShellScript "hyprpanel" ''
-+        export GIO_EXTRA_MODULES='${glib-networking}/lib/gio/modules'
-+        if [ "$#" -eq 0 ]; then
-+          exec @out@/bin/.hyprpanel
-+        else
-+          exec ${astal.io}/bin/astal -i hyprpanel "$*"
-+        fi
-+      '';
-+    in
-+    # bash
-+    ''
-+      mv "$out/bin/hyprpanel" "$out/bin/.hyprpanel"
-+      cp '${script}' "$out/bin/hyprpanel"
-+      substituteInPlace "$out/bin/hyprpanel" \
-+        --replace-fail '@out@' "$out"
-+    '';
-+
-+  meta = {
-+    description = "Bar/Panel for Hyprland with extensive customizability";
-+    homepage = "https://github.com/Jas-SinghFSU/HyprPanel";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ perchun ];
-+    mainProgram = "hyprpanel";
-+    platforms = lib.platforms.linux;
-+  };
-+}
+cc @benxiao
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/419607
+base-commit: 0c437d83ab27e9885a1ec51e35c157f239e66a26

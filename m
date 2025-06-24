@@ -1,17 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/gitea: fix using sendmail
-Date: Mon, 23 Jun 2025 20:24:15 +0000
-Message-ID: <414965.c2997841055@nixpkgs.nixlore.dev>
-In-Reply-To: <414965@nixpkgs.nixlore.dev>
-References: <414965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] m17n_lib: 1.8.5 -> 1.8.6
+Date: Tue, 24 Jun 2025 03:08:27 +0000
+Message-ID: <415027.merged.1750734507@nixpkgs.nixlore.dev>
+In-Reply-To: <415027@nixpkgs.nixlore.dev>
+References: <415027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414965#issuecomment-2997841055
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415027
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> First commit message would still be better as something like "fix using sendmail". "allow" sounds like it's new functionality, not fixing something that was supposed to work but didn't.
-
-Ok, renamed.
+Merged into master as 96a9ebd1b2184cc743c10e30165a17367606efdf.

@@ -1,46 +1,115 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] python3Packages.niquests: init at 3.14.1
-Date: Tue, 24 Jun 2025 15:36:25 +0000
-Message-ID: <419602@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python3Packages.qh3: init at 1.5.4
+Date: Tue, 24 Jun 2025 15:36:26 +0000
+Message-ID: <419602.patch.10534f21bba7@nixpkgs.nixlore.dev>
+In-Reply-To: <419602@nixpkgs.nixlore.dev>
+References: <419602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419602
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419602/commits/10534f21bba7a6919421c1d7b9709ff270eaf4f0
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ .../python-modules/qh3/default.nix            | 74 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  4 +
+ 2 files changed, 78 insertions(+)
+ create mode 100644 pkgs/development/python-modules/qh3/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/419602
-base-commit: 429fe18d7a70fbe69dbd4ac2deae11071ab30c9c
+diff --git a/pkgs/development/python-modules/qh3/default.nix b/pkgs/development/python-modules/qh3/default.nix
+new file mode 100644
+index 000000000000..b53871ad97d5
+--- /dev/null
++++ b/pkgs/development/python-modules/qh3/default.nix
+@@ -0,0 +1,74 @@
++{
++  buildPythonPackage,
++  cmake,
++  cryptography,
++  fetchFromGitHub,
++  lib,
++  pytest-asyncio,
++  pytest-mock,
++  pytestCheckHook,
++  rustPlatform,
++  stdenv,
++}:
++
++buildPythonPackage rec {
++  pname = "qh3";
++  version = "1.5.4";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "jawah";
++    repo = "qh3";
++    tag = "v${version}";
++    hash = "sha256-VlqkZk+7803dzwMBFpsSSQUSVu5/1jKouwuK7jNuMGU=";
++  };
++
++  cargoDeps = rustPlatform.fetchCargoVendor {
++    inherit pname version src;
++    hash = "sha256-Dgx7CSH+XyVZSVHAcr65QULsY//rxgeQe5jYQQkSjHc=";
++  };
++
++  nativeBuildInputs = [
++    cmake
++    rustPlatform.bindgenHook
++    rustPlatform.cargoSetupHook
++    rustPlatform.maturinBuildHook
++  ];
++
++  dontUseCmakeConfigure = true;
++
++  env.NIX_CFLAGS_COMPILE = toString (
++    lib.optionals stdenv.cc.isGNU [
++      "-Wno-error=stringop-overflow"
++    ]
++  );
++
++  pythonImportsCheck = [ "qh3" ];
++
++  nativeCheckInputs = [
++    cryptography
++    pytest-asyncio
++    pytest-mock
++    pytestCheckHook
++  ];
++
++  __darwinAllowLocalNetworking = true;
++
++  preCheck = ''
++    # import from $out
++    rm -r qh3
++  '';
++
++  disabledTests = lib.optionals stdenv.buildPlatform.isDarwin [
++    # ConnectionError
++    "test_connect_and_serve_ipv4"
++  ];
++
++  meta = {
++    changelog = "https://github.com/jawah/qh3/blob/${src.tag}/CHANGELOG.rst";
++    description = "Lightweight QUIC and HTTP/3 implementation in Python";
++    homepage = "https://github.com/jawah/qh3";
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [ dotlambda ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 26b8f22f5e0b..ceabd9c713f5 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -15327,6 +15327,10 @@ self: super: with self; {
+ 
+   qgrid = callPackage ../development/python-modules/qgrid { };
+ 
++  qh3 = callPackage ../development/python-modules/qh3 {
++    inherit (pkgs) cmake;
++  };
++
+   qiling = callPackage ../development/python-modules/qiling { };
+ 
+   qimage2ndarray = callPackage ../development/python-modules/qimage2ndarray { };

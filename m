@@ -1,12 +1,12 @@
 From: "Connor Baker" <ConnorBaker01@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] orca-slicer: use OpenCV's cxxdev output
-Date: Tue, 24 Jun 2025 23:34:27 +0000
-Message-ID: <419716.patch.23cb263c38ac@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] qimgv: use OpenCV's cxxdev output
+Date: Tue, 24 Jun 2025 23:34:28 +0000
+Message-ID: <419716.patch.5859ccdca36c@nixpkgs.nixlore.dev>
 In-Reply-To: <419716@nixpkgs.nixlore.dev>
 References: <419716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419716/commits/23cb263c38ac576f1abeebff3fa9f0fd17a58892
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419716/commits/5859ccdca36c7036b73b5551857a53a7b91b163b
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,19 +14,19 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Connor Baker <ConnorBaker01@gmail.com>
 ---
- pkgs/by-name/or/orca-slicer/package.nix | 2 +-
+ pkgs/by-name/qi/qimgv/package.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/or/orca-slicer/package.nix b/pkgs/by-name/or/orca-slicer/package.nix
-index bbf9e443160b..ca46b28ccdee 100644
---- a/pkgs/by-name/or/orca-slicer/package.nix
-+++ b/pkgs/by-name/or/orca-slicer/package.nix
-@@ -116,7 +116,7 @@ stdenv.mkDerivation (finalAttrs: {
-       webkitgtk_4_0
-       wxGTK'
-       xorg.libX11
--      opencv
-+      opencv.cxxdev
-       libnoise
-     ]
-     ++ lib.optionals withSystemd [ systemd ]
+diff --git a/pkgs/by-name/qi/qimgv/package.nix b/pkgs/by-name/qi/qimgv/package.nix
+index 03b78893bf06..0fc80b57d0a9 100644
+--- a/pkgs/by-name/qi/qimgv/package.nix
++++ b/pkgs/by-name/qi/qimgv/package.nix
+@@ -34,7 +34,7 @@ stdenv.mkDerivation rec {
+   buildInputs = [
+     exiv2
+     mpv
+-    opencv4
++    opencv4.cxxdev
+     libsForQt5.qtbase
+     libsForQt5.qtimageformats
+     libsForQt5.qtsvg

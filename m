@@ -1,60 +1,15 @@
-From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos-rebuild-ng: allow `withNix218` to be overriden
-Date: Tue, 24 Jun 2025 14:53:10 +0000
-Message-ID: <419594.patch.88fcdf4ef801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos-rebuild-ng: add FLAKE_FLAGS to nix copy
+Date: Tue, 24 Jun 2025 14:53:19 +0000
+Message-ID: <419594.c3000832064@nixpkgs.nixlore.dev>
 In-Reply-To: <419594@nixpkgs.nixlore.dev>
 References: <419594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419594/commits/88fcdf4ef80148190465ff78c262d6d651813bb8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419594#issuecomment-3000832064
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`withNix218` controls if `nixos-rebuild-ng` is built with Nix 2.18+, so
-it can use some features depending on newer version of Nix, for example
-using `nix copy` instead of `nix-copy-closure` for more efficient copies
-when both `--build-host` and `--target-host`. This is computed by
-looking at the Nix derivation at compile time.
-
-It is unlikely but it could happen that some specific use case an user
-wants to use the Nix <2.18 path without actually using an older version
-of Nix. For those cases we are exposing the `withNix218` as a derivation
-parameter, so it can be overriden.
----
- pkgs/by-name/ni/nixos-rebuild-ng/package.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
-
-diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/package.nix b/pkgs/by-name/ni/nixos-rebuild-ng/package.nix
-index e29b7d924149..020b9ae7694a 100644
---- a/pkgs/by-name/ni/nixos-rebuild-ng/package.nix
-+++ b/pkgs/by-name/ni/nixos-rebuild-ng/package.nix
-@@ -15,6 +15,13 @@
-   # Very long tmp dirs lead to "too long for Unix domain socket"
-   # SSH ControlPath errors. Especially macOS sets long TMPDIR paths.
-   withTmpdir ? if stdenv.hostPlatform.isDarwin then "/tmp" else null,
-+  # This version is kind of arbitrary, we use some features that were
-+  # implemented in newer versions of Nix, but not necessary 2.18.
-+  # However, Lix is a fork of Nix 2.18, so this looks like a good version
-+  # to cut specific functionality.
-+  # ATTN: This currently doesn't disambiguate between Nix and Lix, so using this
-+  # in a conditional needs careful checking against both Nix implementations.
-+  withNix218 ? lib.versionAtLeast nix.version "2.18",
-   # passthru.tests
-   nixosTests,
-   nixVersions,
-@@ -23,13 +30,6 @@
- }:
- let
-   executable = if withNgSuffix then "nixos-rebuild-ng" else "nixos-rebuild";
--  # This version is kind of arbitrary, we use some features that were
--  # implemented in newer versions of Nix, but not necessary 2.18.
--  # However, Lix is a fork of Nix 2.18, so this looks like a good version
--  # to cut specific functionality.
--  # ATTN: This currently doesn't disambiguate between Nix and Lix, so using this
--  # in a conditional needs careful checking against both Nix implementations.
--  withNix218 = lib.versionAtLeast nix.version "2.18";
- in
- python3Packages.buildPythonApplication rec {
-   pname = "nixos-rebuild-ng";
+CC @alyssais for review/testing.

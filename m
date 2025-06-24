@@ -1,50 +1,40 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "Connor Baker" <ConnorBaker01@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] opencv: remove CUDA toolkit
-Date: Tue, 24 Jun 2025 23:34:22 +0000
-Message-ID: <419716@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] Revert "opencv: export CUDA_TOOLKIT_ROOT_DIR so findCUDA uses Nix-selected toolkit"
+Date: Tue, 24 Jun 2025 23:34:23 +0000
+Message-ID: <419716.patch.8b38ae246601@nixpkgs.nixlore.dev>
+In-Reply-To: <419716@nixpkgs.nixlore.dev>
+References: <419716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419716
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419716/commits/8b38ae2466016293517461e1fc5a4d78a7943a00
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Removes `cudatoolkit`, which was re-introduced in #414647. Packages should rely on the `cxxdev` output when they require OpenCV's C++ development files.
+This reverts commit 9bb1700d790325f5a8608e3287b51bd5bdb56e90.
 
-This PR additionally has OpenCV's CMake configuration use CMake's FindCUDAToolkit module rather than the deprecated and removed FindCUDA module.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+Packages should use `opencv.cxxdev` to bring in OpenCV's C++ dev files.
 ---
+ pkgs/development/libraries/opencv/4.x.nix | 6 +-----
+ 1 file changed, 1 insertion(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/419716
-base-commit: 07b143237db14f6b5d10aea13fc8f5c801d223a4
+diff --git a/pkgs/development/libraries/opencv/4.x.nix b/pkgs/development/libraries/opencv/4.x.nix
+index fc2432d6bc94..dd62e5398981 100644
+--- a/pkgs/development/libraries/opencv/4.x.nix
++++ b/pkgs/development/libraries/opencv/4.x.nix
+@@ -585,13 +585,9 @@ effectiveStdenv.mkDerivation {
+       mkdir -p "$cxxdev/nix-support"
+       echo "''${!outputDev}" >> "$cxxdev/nix-support/propagated-build-inputs"
+     ''
+-    # hard-wire CUDA_TOOLKIT_ROOT_DIR so FindCUDA sees the toolkit
+     # remove the requirement that the exact same version of CUDA is used in packages
+-    #   consuming OpenCV's CMakes files
++    # consuming OpenCV's CMakes files
+     + optionalString enableCuda ''
+-      sed -i '1s;^;set(CUDA_TOOLKIT_ROOT_DIR ${cudaPackages.cudatoolkit})\n;' \
+-        "$out/lib/cmake/opencv4/OpenCVConfig.cmake"
+-
+       substituteInPlace "$out/lib/cmake/opencv4/OpenCVConfig.cmake" \
+         --replace-fail \
+           'find_host_package(CUDA ''${OpenCV_CUDA_VERSION} EXACT REQUIRED)' \

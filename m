@@ -1,78 +1,136 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.wassima: init at 2.0.1
-Date: Tue, 24 Jun 2025 15:36:28 +0000
-Message-ID: <419602.patch.f23570097926@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python3Packages.niquests: init at 3.15.2
+Date: Tue, 24 Jun 2025 15:36:29 +0000
+Message-ID: <419602.patch.cda82db15084@nixpkgs.nixlore.dev>
 In-Reply-To: <419602@nixpkgs.nixlore.dev>
 References: <419602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419602/commits/f2357009792624063213e836faa7cb7d66a60146
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419602/commits/cda82db150841f5b35ad59648d2ea29e663e9b4f
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/wassima/default.nix        | 39 +++++++++++++++++++
+ .../python-modules/niquests/default.nix       | 97 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 41 insertions(+)
- create mode 100644 pkgs/development/python-modules/wassima/default.nix
+ 2 files changed, 99 insertions(+)
+ create mode 100644 pkgs/development/python-modules/niquests/default.nix
 
-diff --git a/pkgs/development/python-modules/wassima/default.nix b/pkgs/development/python-modules/wassima/default.nix
+diff --git a/pkgs/development/python-modules/niquests/default.nix b/pkgs/development/python-modules/niquests/default.nix
 new file mode 100644
-index 000000000000..813c6c3de917
+index 000000000000..e9e52639cd98
 --- /dev/null
-+++ b/pkgs/development/python-modules/wassima/default.nix
-@@ -0,0 +1,39 @@
++++ b/pkgs/development/python-modules/niquests/default.nix
+@@ -0,0 +1,97 @@
 +{
 +  buildPythonPackage,
++  charset-normalizer,
++  cryptography,
 +  fetchFromGitHub,
 +  hatchling,
 +  lib,
++  orjson,
++  pytest-asyncio,
++  pytest-httpbin,
 +  pytestCheckHook,
++  stdenv,
++  urllib3-future,
++  wassima,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "wassima";
-+  version = "2.0.1";
++  pname = "niquests";
++  version = "3.15.2";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "jawah";
-+    repo = "wassima";
-+    tag = version;
-+    hash = "sha256-MUGB8x4+G+B4cknCeiCcTqKwa8Gea8QrRyM4sYbVxdA=";
++    repo = "niquests";
++    tag = "v${version}";
++    hash = "sha256-QRVefE/85k6fT0zhAzX4wFB79ANf7LUshWsbi+fpSgk=";
 +  };
 +
 +  build-system = [ hatchling ];
 +
-+  pythonImportsCheck = [ "wassima" ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
++  pythonRelaxDeps = [
++    "wassima"
 +  ];
 +
-+  # tests connect to the internet
-+  doCheck = false;
++  dependencies = [
++    charset-normalizer
++    urllib3-future
++    wassima
++  ];
++
++  optional-dependencies = {
++    inherit (urllib3-future.optional-dependencies)
++      brotli
++      socks
++      ws
++      zstd
++      ;
++    full = [
++      orjson
++    ]
++    ++ urllib3-future.optional-dependencies.brotli
++    ++ urllib3-future.optional-dependencies.socks
++    ++ urllib3-future.optional-dependencies.qh3
++    ++ urllib3-future.optional-dependencies.ws
++    ++ urllib3-future.optional-dependencies.zstd;
++    http3 = urllib3-future.optional-dependencies.qh3;
++    ocsp = urllib3-future.optional-dependencies.qh3;
++    speedups = [
++      orjson
++    ]
++    ++ urllib3-future.optional-dependencies.brotli
++    ++ urllib3-future.optional-dependencies.zstd;
++  };
++
++  pythonImportsCheck = [ "niquests" ];
++
++  nativeCheckInputs = [
++    cryptography
++    pytest-asyncio
++    pytest-httpbin
++    pytestCheckHook
++  ]
++  ++ optional-dependencies.socks;
++
++  disabledTestPaths = [
++    # tests connect to the internet
++    "tests/test_requests.py"
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    # NameResolutionError: Failed to resolve 'localhost'
++    "tests/test_lowlevel.py"
++    "tests/test_testserver.py"
++  ];
++
++  disabledTests = lib.optionals stdenv.hostPlatform.isDarwin [
++    # PermissionError: [Errno 1] Operation not permitted
++    "test_use_proxy_from_environment"
++  ];
 +
 +  meta = {
-+    changelog = "https://github.com/jawah/wassima/blob/${src.tag}/CHANGELOG.md";
-+    description = "Access your OS root certificates with utmost ease";
-+    homepage = "https://github.com/jawah/wassima";
-+    license = lib.licenses.mit;
++    changelog = "https://github.com/jawah/niquests/blob/${src.tag}/HISTORY.md";
++    description = "Simple HTTP library that is a drop-in replacement for Requests";
++    homepage = "https://github.com/jawah/niquests";
++    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ dotlambda ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 3550018206e0..120c1273cf3d 100644
+index 120c1273cf3d..1c2e8fd31b60 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -19687,6 +19687,8 @@ self: super: with self; {
+@@ -10443,6 +10443,8 @@ self: super: with self; {
  
-   wasserstein = callPackage ../development/python-modules/wasserstein { };
+   nipype = callPackage ../development/python-modules/nipype { inherit (pkgs) which; };
  
-+  wassima = callPackage ../development/python-modules/wassima { };
++  niquests = callPackage ../development/python-modules/niquests { };
 +
-   wat = callPackage ../development/python-modules/wat { };
+   nitime = callPackage ../development/python-modules/nitime { };
  
-   watchdog = callPackage ../development/python-modules/watchdog { };
+   nitpick = callPackage ../applications/version-management/nitpick { };

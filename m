@@ -1,19 +1,15 @@
-From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plexRaw: 1.41.7.9823-59f304c16 -> 1.41.8.9834-071366d65
-Date: Tue, 24 Jun 2025 21:12:20 +0000
-Message-ID: <416315.r2955354669@nixpkgs.nixlore.dev>
-In-Reply-To: <416315@nixpkgs.nixlore.dev>
-References: <416315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.onnxruntime: mark as broken on aarch64-linux
+Date: Tue, 24 Jun 2025 22:03:07 +0000
+Message-ID: <416434.c3002013586@nixpkgs.nixlore.dev>
+In-Reply-To: <416434@nixpkgs.nixlore.dev>
+References: <416434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416315#pullrequestreview-2955354669
-X-GitHub-Login: rhoriguchi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416434#issuecomment-3002013586
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Works on `x86_64-linux`
-
-Reviewed-by: rhoriguchi <rhoriguchi@users.noreply.github.com>
+The initial motivation for this PR (`vectorcode` failing to build on `aarch64-linux`) has been dealt with in #417811.

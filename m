@@ -1,50 +1,51 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] linuxPackages_ham: fold into standard kernels
-Date: Tue, 24 Jun 2025 12:22:12 +0000
-Message-ID: <419546@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] linux/common-config: enable AX25
+Date: Tue, 24 Jun 2025 12:22:13 +0000
+Message-ID: <419546.patch.d735743b3984@nixpkgs.nixlore.dev>
+In-Reply-To: <419546@nixpkgs.nixlore.dev>
+References: <419546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419546
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419546/commits/d735743b3984a9b0a0808adab35ccc8c174bdd95
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As discussed in https://github.com/NixOS/nixpkgs/pull/389291#issuecomment-2994117868, Fedora sets these in their default kernel, so I don't anticipate any problem with us doing the same.
+This will allow dropping the linuxPackages_ham variant.  Fedora sets
+these in their default kernel, so I don't anticipate any problem with
+us doing the same.
 
 Tested building linux_5_4, linux, and linux_latest on x86_64.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ nixos/tests/ax25.nix                            | 1 -
+ pkgs/os-specific/linux/kernel/common-config.nix | 4 ++++
+ 2 files changed, 4 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/419546
-base-commit: e1a2d75db36ddc90f6baaeff3bb168be7cf893ca
+diff --git a/nixos/tests/ax25.nix b/nixos/tests/ax25.nix
+index df4e3de04cb1..abfa003a077e 100644
+--- a/nixos/tests/ax25.nix
++++ b/nixos/tests/ax25.nix
+@@ -7,7 +7,6 @@ let
+   socatPort = 1234;
+ 
+   createAX25Node = nodeId: {
+-    boot.kernelPackages = pkgs.linuxPackages_ham;
+     boot.kernelModules = [ "ax25" ];
+ 
+     networking.firewall.allowedTCPPorts = [ socatPort ];
+diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+index 2e233e073177..0408659f19c6 100644
+--- a/pkgs/os-specific/linux/kernel/common-config.nix
++++ b/pkgs/os-specific/linux/kernel/common-config.nix
+@@ -398,6 +398,10 @@ let
+         # Enable debugfs for wireless drivers
+         CFG80211_DEBUGFS = yes;
+         MAC80211_DEBUGFS = yes;
++
++        # HAM radio
++        HAMRADIO = yes;
++        AX25 = module;
+       }
+       // lib.optionalAttrs (stdenv.hostPlatform.system == "aarch64-linux") {
+         # Not enabled by default, hides modules behind it

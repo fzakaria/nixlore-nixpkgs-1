@@ -1,50 +1,68 @@
-From: "tejing1" <tejing1@users.noreply.github.com>
+From: "Jeff Huffman" <tejing@tejing.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hred: convert to finalAttrs, add binlore
-Date: Tue, 24 Jun 2025 20:24:26 +0000
-Message-ID: <419679@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hred: convert to finalAttrs, add binlore
+Date: Tue, 24 Jun 2025 20:24:27 +0000
+Message-ID: <419679.patch.bdf3d512be23@nixpkgs.nixlore.dev>
+In-Reply-To: <419679@nixpkgs.nixlore.dev>
+References: <419679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419679
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419679/commits/bdf3d512be23448e066992ab5acc4df6ec106852
 X-GitHub-Login: tejing1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Added binlore entry to ease use in `resholve`d scripts.
-- Converted to `finalAttrs` since `buildNpmPackage` supports that now.
-- Using `finalAttrs.finalPackage` ensures that the binlore passthru corresponds correctly even when the package is overridden outside of an overlay, which otherwise wouldn't be possible. (tests, too... though that's not all that important)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/hr/hred/package.nix | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/419679
-base-commit: 2d768f33f6375f72ec2832b7db2cfd44f63dd5eb
+diff --git a/pkgs/by-name/hr/hred/package.nix b/pkgs/by-name/hr/hred/package.nix
+index d946f8665b07..289c4d753a3d 100644
+--- a/pkgs/by-name/hr/hred/package.nix
++++ b/pkgs/by-name/hr/hred/package.nix
+@@ -3,18 +3,18 @@
+   buildNpmPackage,
+   fetchFromGitHub,
+   runCommand,
+-  hred,
+   jq,
++  binlore,
+ }:
+ 
+-buildNpmPackage rec {
++buildNpmPackage (finalAttrs: {
+   pname = "hred";
+   version = "1.5.1";
+ 
+   src = fetchFromGitHub {
+     owner = "danburzo";
+     repo = "hred";
+-    rev = "v${version}";
++    rev = "v${finalAttrs.version}";
+     hash = "sha256-+0+WQRI8rdIMbPN0eBUdsWUMWDCxZhTRLiFo1WRd2xc=";
+   };
+ 
+@@ -23,13 +23,15 @@ buildNpmPackage rec {
+   dontNpmBuild = true;
+ 
+   passthru.tests = {
+-    simple = runCommand "${pname}-test" { } ''
++    simple = runCommand "hred-test" { } ''
+       set -e -o pipefail
+-      echo '<i id="foo">bar</i>' | ${hred}/bin/hred 'i#foo { @id => id, @.textContent => text }' -c | ${jq}/bin/jq -c > $out
++      echo '<i id="foo">bar</i>' | ${finalAttrs.finalPackage}/bin/hred 'i#foo { @id => id, @.textContent => text }' -c | ${jq}/bin/jq -c > $out
+       [ "$(cat $out)" = '{"id":"foo","text":"bar"}' ]
+     '';
+   };
+ 
++  passthru.binlore.out = binlore.synthesize finalAttrs.finalPackage "execer cannot bin/hred";
++
+   meta = {
+     description = "Command-line tool to extract data from HTML";
+     mainProgram = "hred";
+@@ -37,4 +39,4 @@ buildNpmPackage rec {
+     homepage = "https://github.com/danburzo/hred";
+     maintainers = with lib.maintainers; [ tejing ];
+   };
+-}
++})

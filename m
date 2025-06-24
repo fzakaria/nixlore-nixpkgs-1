@@ -1,39 +1,50 @@
 From: "purpole" <101905225+purpole@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] sccmhunter: 1.0.9 -> 1.0.10
-Date: Tue, 24 Jun 2025 18:15:59 +0000
-Message-ID: <419644.patch.e014cb68ccd5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] sccmhunter: use python3.12
+Date: Tue, 24 Jun 2025 18:16:00 +0000
+Message-ID: <419644.patch.d0c18c0adc86@nixpkgs.nixlore.dev>
 In-Reply-To: <419644@nixpkgs.nixlore.dev>
 References: <419644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419644/commits/e014cb68ccd512fde1de37a678607d98735cff38
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419644/commits/d0c18c0adc86d4e38cd957708d55353e287bf133
 X-GitHub-Login: purpole
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sc/sccmhunter/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/sc/sccmhunter/package.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/by-name/sc/sccmhunter/package.nix b/pkgs/by-name/sc/sccmhunter/package.nix
-index b47540c07f19..be7568e72786 100644
+index be7568e72786..2d4a4f773e44 100644
 --- a/pkgs/by-name/sc/sccmhunter/package.nix
 +++ b/pkgs/by-name/sc/sccmhunter/package.nix
-@@ -5,14 +5,14 @@
+@@ -1,9 +1,11 @@
+ {
+   lib,
+   fetchFromGitHub,
+-  python3Packages,
++  # Pinned to Python 3.12 because future-1.0.0 is not supported for Python 3.13:
++  # error: future-1.0.0 not supported for interpreter python3.13
++  python312Packages,
  }:
- python3Packages.buildPythonApplication rec {
+-python3Packages.buildPythonApplication rec {
++python312Packages.buildPythonApplication rec {
    pname = "sccmhunter";
--  version = "1.0.9";
-+  version = "1.0.10";
+   version = "1.0.10";
    pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "garrettfoster13";
-     repo = "sccmhunter";
-     rev = "v${version}";
--    hash = "sha256-Db+kBLy2ejIKKjCskAE4arppk/sq9qQ3w1nCQmeLYhs=";
-+    hash = "sha256-h7P+ry4J26Hm1s9U37t1EDWBaYRL32WA3sk8caA1edg=";
+@@ -15,11 +17,11 @@ python3Packages.buildPythonApplication rec {
+     hash = "sha256-h7P+ry4J26Hm1s9U37t1EDWBaYRL32WA3sk8caA1edg=";
    };
  
-   build-system = with python3Packages; [
+-  build-system = with python3Packages; [
++  build-system = with python312Packages; [
+     setuptools
+   ];
+ 
+-  dependencies = with python3Packages; [
++  dependencies = with python312Packages; [
+     cmd2
+     cryptography
+     impacket

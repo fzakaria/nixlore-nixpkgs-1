@@ -1,15 +1,18 @@
-From: "JohnTitor" <JohnTitor@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bcachefs-unlock: respect x-systemd mount options
-Date: Tue, 24 Jun 2025 09:31:14 +0000
-Message-ID: <419473.c2999547458@nixpkgs.nixlore.dev>
-In-Reply-To: <419473@nixpkgs.nixlore.dev>
-References: <419473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quickemu: correctly handle version 10.0.0 of QEMU
+Date: Tue, 24 Jun 2025 09:35:43 +0000
+Message-ID: <419119.c2999560411@nixpkgs.nixlore.dev>
+In-Reply-To: <419119@nixpkgs.nixlore.dev>
+References: <419119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419473#issuecomment-2999547458
-X-GitHub-Login: JohnTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419119#issuecomment-2999560411
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think you mean @JohnRTitor 😅
+> I trust you for having tested
+
+I haven't. Otherwise I would have checked the appropriate box.
+But the upstream change only changes the version parsing logic, so it should be fine.

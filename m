@@ -1,17 +1,15 @@
-From: "sleepy-nols" <sleepy-nols@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/immich-machine-learning: huggingface-hub permissions error
-Date: Tue, 24 Jun 2025 15:36:24 +0000
-Message-ID: <418799.c3000992215@nixpkgs.nixlore.dev>
-In-Reply-To: <418799@nixpkgs.nixlore.dev>
-References: <418799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] appmenu-glib-translator: adress code review
+Date: Tue, 24 Jun 2025 16:18:14 +0000
+Message-ID: <418736.merged.1750781894@nixpkgs.nixlore.dev>
+In-Reply-To: <418736@nixpkgs.nixlore.dev>
+References: <418736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/418799#issuecomment-3000992215
-X-GitHub-Login: sleepy-nols
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418736
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That sounds plausible although it seems strange to me that `/var/empty` is "unset" in nixos. The workaround also works for me. :)
-
-I guess the right way would be to define a home directory for the user in the module or package itself?
+Merged into master as 6ff856f8db7b3b352cd31bf5b383e182a93cdf52.

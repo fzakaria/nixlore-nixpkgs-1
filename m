@@ -1,20 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "guitargeek" <guitargeek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] thunderbird-latest: 138.0.1 -> 139.0.2
-Date: Tue, 24 Jun 2025 07:18:34 +0000
-Message-ID: <418647.c2999119955@nixpkgs.nixlore.dev>
-In-Reply-To: <418647@nixpkgs.nixlore.dev>
-References: <418647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.root: add Python package for root
+Date: Tue, 24 Jun 2025 07:20:40 +0000
+Message-ID: <418688.rc2163153475@nixpkgs.nixlore.dev>
+In-Reply-To: <418688.rc2162621559@nixpkgs.nixlore.dev>
+References: <418688@nixpkgs.nixlore.dev> <418688.rc2162621559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418647#issuecomment-2999119955
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418688#discussion_r2163153475
+X-GitHub-Login: guitargeek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, but I can't start it on my 25.05 system.  Apparently it's trying to load gvfs stuff impurely and it's too new for it
-```
-Failed to load module: /nix/store/.../lib/gio/modules/libgvfsdbus.so
-```
+> diff --git a/pkgs/development/python-modules/root/default.nix b/pkgs/development/python-modules/root/default.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +buildPythonPackage rec {
+> +  # ROOT builds the C++ libraries and CPython extensions in one package and
+> +  # python versions must never be mixed
+> +  passthru = {
+> +    inherit unwrapped;
+> +  };
+> +
+> +  inherit (unwrapped) name version meta;
 
-I expect it should work on 24.11 systems, at least.
+Why not? You have a suggestion other than calling it "root", just like the main package?

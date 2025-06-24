@@ -1,10 +1,12 @@
-From: "1nv0k32" <1nv0k32@users.noreply.github.com>
+From: "Armin Mahdilou" <Armin.Mahdilou@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/luksroot: add tpm2 device option
-Date: Tue, 24 Jun 2025 21:53:13 +0000
-Message-ID: <419703@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/luksroot: add tpm2 device option
+Date: Tue, 24 Jun 2025 21:53:14 +0000
+Message-ID: <419703.patch.7e99418243c0@nixpkgs.nixlore.dev>
+In-Reply-To: <419703@nixpkgs.nixlore.dev>
+References: <419703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419703
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419703/commits/7e99418243c062249ad47f7acaf85cbe6c60ef24
 X-GitHub-Login: 1nv0k32
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,37 +14,37 @@ Content-Transfer-Encoding: 8bit
 
 This option will help to open luks device with TPM2.
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [x] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+Signed-off-by: Armin Mahdilou <Armin.Mahdilou@gmail.com>
 ---
+ nixos/modules/system/boot/luksroot.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/419703
-base-commit: 10386b6dce41fd8d0985e7e20c5012f2ec4af213
+diff --git a/nixos/modules/system/boot/luksroot.nix b/nixos/modules/system/boot/luksroot.nix
+index af7362231ea5..a27976680e9b 100644
+--- a/nixos/modules/system/boot/luksroot.nix
++++ b/nixos/modules/system/boot/luksroot.nix
+@@ -601,6 +601,7 @@ let
+               "no-write-workqueue"
+             ]
+             ++ optional (v.header != null) "header=${v.header}"
++            ++ optional (v.tpm2Device != null) "tpm2-device=${v.tpm2Device}"
+             ++ optional (v.keyFileOffset != null) "keyfile-offset=${toString v.keyFileOffset}"
+             ++ optional (v.keyFileSize != null) "keyfile-size=${toString v.keyFileSize}"
+             ++ optional (v.keyFileTimeout != null) "keyfile-timeout=${builtins.toString v.keyFileTimeout}s"
+@@ -821,6 +822,16 @@ in
+                   '';
+                 };
+ 
++                tpm2Device = mkOption {
++                  default = "auto";
++                  example = "/dev/tpmrm0";
++                  type = types.nullOr types.str;
++                  description = ''
++                    Takes either the special value "auto" or the path to a device node (e.g. /dev/tpmrm0) referring to a TPM2 security chip.
++                    null will remove the option from crypttab.
++                  '';
++                };
++
+                 gpgCard = mkOption {
+                   default = null;
+                   description = ''

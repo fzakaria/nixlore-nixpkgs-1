@@ -1,183 +1,129 @@
 From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] tracexec: Use cargo-wrapper, rec -> finalAttrs
-Date: Tue, 24 Jun 2025 19:50:25 +0000
-Message-ID: <419668.patch.a604286ea87c@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] open-scq30: Use cargo-wrapper, rec -> finalAttrs, remove with lib;
+Date: Tue, 24 Jun 2025 19:50:26 +0000
+Message-ID: <419668.patch.20b7af380c85@nixpkgs.nixlore.dev>
 In-Reply-To: <419668@nixpkgs.nixlore.dev>
 References: <419668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419668/commits/a604286ea87c45b51bea7f7b2cb638782f2f6ab5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419668/commits/20b7af380c85af4482c0ca7d5d9c61879a8d10af
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/tr/tracexec/package.nix | 136 +++++++++++++--------------
- 1 file changed, 68 insertions(+), 68 deletions(-)
+ pkgs/by-name/op/open-scq30/package.nix | 92 +++++++++++++-------------
+ 1 file changed, 47 insertions(+), 45 deletions(-)
 
-diff --git a/pkgs/by-name/tr/tracexec/package.nix b/pkgs/by-name/tr/tracexec/package.nix
-index 77f12a8e20bc..4607955fc8a6 100644
---- a/pkgs/by-name/tr/tracexec/package.nix
-+++ b/pkgs/by-name/tr/tracexec/package.nix
-@@ -3,7 +3,6 @@
-   stdenv,
-   fetchFromGitHub,
-   rustPlatform,
--  cargo-about,
-   nix-update-script,
-   pkg-config,
-   libbpf,
-@@ -13,84 +12,85 @@
-   clang,
+diff --git a/pkgs/by-name/op/open-scq30/package.nix b/pkgs/by-name/op/open-scq30/package.nix
+index eb59f6b8e6d3..7b5da6ecdca4 100644
+--- a/pkgs/by-name/op/open-scq30/package.nix
++++ b/pkgs/by-name/op/open-scq30/package.nix
+@@ -12,59 +12,61 @@
+   gtk4,
+   libadwaita,
+   pango,
+-  cargo-make,
  }:
  
 -rustPlatform.buildRustPackage rec {
--  pname = "tracexec";
--  version = "0.12.0";
+-  pname = "open-scq30";
+-  version = "1.12.0";
 +rustPlatform.buildRustPackage.override
-+  (old: { cargo = old.cargo.withCommands (c: [ c.cargo-about ]); })
++  (old: {
++    cargo = old.cargo.withCommands (c: [ c.cargo-make ]);
++  })
 +  (finalAttrs: {
-+    pname = "tracexec";
-+    version = "0.12.0";
++    pname = "open-scq30";
++    version = "1.12.0";
  
 -  src = fetchFromGitHub {
--    owner = "kxxt";
--    repo = "tracexec";
--    tag = "v${version}";
--    hash = "sha256-j1zgHDO5bmJAXi9KvkHqenm/QfM9DmD9yNqF6TxJ9sY=";
+-    owner = "Oppzippy";
+-    repo = "OpenSCQ30";
+-    rev = "v${version}";
+-    hash = "sha256-DL2hYm1j27K0nnBvE3iGnguqm0m1k56bkuG+6+u4u4c=";
 -  };
 +    src = fetchFromGitHub {
-+      owner = "kxxt";
-+      repo = "tracexec";
++      owner = "Oppzippy";
++      repo = "OpenSCQ30";
 +      tag = "v${finalAttrs.version}";
-+      hash = "sha256-j1zgHDO5bmJAXi9KvkHqenm/QfM9DmD9yNqF6TxJ9sY=";
++      hash = "sha256-DL2hYm1j27K0nnBvE3iGnguqm0m1k56bkuG+6+u4u4c=";
 +    };
  
--  # remove if updating to rust 1.85
--  postPatch = ''
--    substituteInPlace Cargo.toml \
--      --replace-fail "[package]" ''$'cargo-features = ["edition2024"]\n[package]' \
--      --replace-fail 'rust-version = "1.85"' ""
--  '';
-+    # remove if updating to rust 1.85
-+    postPatch = ''
-+      substituteInPlace Cargo.toml \
-+        --replace-fail "[package]" ''$'cargo-features = ["edition2024"]\n[package]' \
-+        --replace-fail 'rust-version = "1.85"' ""
-+    '';
- 
--  # remove if updating to rust 1.85
--  env.RUSTC_BOOTSTRAP = 1;
-+    # remove if updating to rust 1.85
-+    env.RUSTC_BOOTSTRAP = 1;
- 
--  useFetchCargoVendor = true;
--  cargoHash = "sha256-XuuLuIeD/S60by/hg1fR+ML3PtIyX9JNrEvgGzI3UiM=";
-+    useFetchCargoVendor = true;
-+    cargoHash = "sha256-XuuLuIeD/S60by/hg1fR+ML3PtIyX9JNrEvgGzI3UiM=";
- 
--  hardeningDisable = [ "zerocallusedregs" ];
-+    hardeningDisable = [ "zerocallusedregs" ];
- 
 -  nativeBuildInputs = [
--    cargo-about
 -    pkg-config
--    clang
+-    protobuf
+-    wrapGAppsHook4
+-    cargo-make
 -  ];
 +    nativeBuildInputs = [
 +      pkg-config
-+      clang
++      protobuf
++      wrapGAppsHook4
 +    ];
  
 -  buildInputs = [
--    libbpf
--    elfutils
--    libseccomp
--    zlib
+-    cairo
+-    dbus
+-    gdk-pixbuf
+-    glib
+-    gtk4
+-    libadwaita
+-    pango
 -  ];
 +    buildInputs = [
-+      libbpf
-+      elfutils
-+      libseccomp
-+      zlib
++      cairo
++      dbus
++      gdk-pixbuf
++      glib
++      gtk4
++      libadwaita
++      pango
 +    ];
  
--  cargoBuildFlags =
--    [
--      "--no-default-features"
--      "--features=recommended"
--    ]
--    # Remove RiscV64 specialisation when this is fixed:
--    # * https://github.com/NixOS/nixpkgs/pull/310158#pullrequestreview-2046944158
--    # * https://github.com/rust-vmm/seccompiler/pull/72
--    ++ lib.optional stdenv.hostPlatform.isRiscV64 "--no-default-features";
-+    cargoBuildFlags =
-+      [
-+        "--no-default-features"
-+        "--features=recommended"
-+      ]
-+      # Remove RiscV64 specialisation when this is fixed:
-+      # * https://github.com/NixOS/nixpkgs/pull/310158#pullrequestreview-2046944158
-+      # * https://github.com/rust-vmm/seccompiler/pull/72
-+      ++ lib.optional stdenv.hostPlatform.isRiscV64 "--no-default-features";
+-  useFetchCargoVendor = true;
+-  cargoHash = "sha256-3K+/CpTGWSjCRa2vOEcDvLIiZMdntugIqnzkXF4wkng=";
++    useFetchCargoVendor = true;
++    cargoHash = "sha256-3K+/CpTGWSjCRa2vOEcDvLIiZMdntugIqnzkXF4wkng=";
  
--  preBuild = ''
--    sed -i '1ino-clearly-defined = true' about.toml  # disable network requests
--    cargo about generate --config about.toml -o THIRD_PARTY_LICENSES.HTML about.hbs
+-  INSTALL_PREFIX = placeholder "out";
++    INSTALL_PREFIX = placeholder "out";
+ 
+-  # Requires headphones
+-  doCheck = false;
++    # Requires headphones
++    doCheck = false;
+ 
+-  buildPhase = ''
+-    cargo make --profile release build
 -  '';
-+    preBuild = ''
-+      sed -i '1ino-clearly-defined = true' about.toml  # disable network requests
-+      cargo about generate --config about.toml -o THIRD_PARTY_LICENSES.HTML about.hbs
++    buildPhase = ''
++      cargo make --profile release build
 +    '';
  
--  checkFlags = [
--    "--skip=cli::test::log_mode_without_args_works" # `Permission denied` (needs `CAP_SYS_PTRACE`)
--  ];
-+    checkFlags = [
-+      "--skip=cli::test::log_mode_without_args_works" # `Permission denied` (needs `CAP_SYS_PTRACE`)
-+    ];
- 
--  postInstall = ''
--    # Remove test binaries (e.g. `empty-argv`, `corrupted-envp`) and only retain `tracexec`
--    find "$out/bin" -type f \! -name tracexec -print0 | xargs -0 rm -v
-+    postInstall = ''
-+      # Remove test binaries (e.g. `empty-argv`, `corrupted-envp`) and only retain `tracexec`
-+      find "$out/bin" -type f \! -name tracexec -print0 | xargs -0 rm -v
- 
--    install -Dm644 LICENSE -t "$out/share/licenses/tracexec/"
--    install -Dm644 THIRD_PARTY_LICENSES.HTML -t "$out/share/licenses/tracexec/"
+-  installPhase = ''
+-    cargo make --profile release install
 -  '';
-+      install -Dm644 LICENSE -t "$out/share/licenses/tracexec/"
-+      install -Dm644 THIRD_PARTY_LICENSES.HTML -t "$out/share/licenses/tracexec/"
++    installPhase = ''
++      cargo make --profile release install
 +    '';
  
--  passthru.updateScript = nix-update-script { };
-+    passthru.updateScript = nix-update-script { };
- 
--  meta = {
--    changelog = "https://github.com/kxxt/tracexec/blob/v${version}/CHANGELOG.md";
--    description = "Small utility for tracing execve{,at} and pre-exec behavior";
--    homepage = "https://github.com/kxxt/tracexec";
--    license = lib.licenses.gpl2Plus;
--    mainProgram = "tracexec";
--    maintainers = with lib.maintainers; [
--      fpletz
--      nh2
--    ];
--    platforms = lib.platforms.linux;
+-  meta = with lib; {
+-    description = "Cross platform application for controlling settings of Soundcore headphones";
+-    homepage = "https://github.com/Oppzippy/OpenSCQ30";
+-    changelog = "https://github.com/Oppzippy/OpenSCQ30/blob/${src.rev}/CHANGELOG.md";
+-    license = licenses.gpl3Only;
+-    maintainers = with maintainers; [ mkg20001 ];
+-    mainProgram = "open-scq30";
 -  };
 -}
 +    meta = {
-+      changelog = "https://github.com/kxxt/tracexec/blob/v${finalAttrs.version}/CHANGELOG.md";
-+      description = "Small utility for tracing execve{,at} and pre-exec behavior";
-+      homepage = "https://github.com/kxxt/tracexec";
-+      license = lib.licenses.gpl2Plus;
-+      mainProgram = "tracexec";
-+      maintainers = with lib.maintainers; [
-+        fpletz
-+        nh2
-+      ];
-+      platforms = lib.platforms.linux;
++      description = "Cross platform application for controlling settings of Soundcore headphones";
++      homepage = "https://github.com/Oppzippy/OpenSCQ30";
++      changelog = "https://github.com/Oppzippy/OpenSCQ30/blob/v${finalAttrs.version}/CHANGELOG.md";
++      license = lib.licenses.gpl3Only;
++      maintainers = with lib.maintainers; [ mkg20001 ];
++      mainProgram = "open-scq30";
 +    };
 +  })

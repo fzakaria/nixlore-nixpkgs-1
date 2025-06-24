@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cvc5: enable libpoly and drop antlr
-Date: Mon, 23 Jun 2025 06:56:57 +0000
-Message-ID: <412972.c2995173878@nixpkgs.nixlore.dev>
-In-Reply-To: <412972@nixpkgs.nixlore.dev>
-References: <412972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libtorch-bin: 2.5.0 -> 2.7.0
+Date: Tue, 24 Jun 2025 07:14:36 +0000
+Message-ID: <412902.c2999108179@nixpkgs.nixlore.dev>
+In-Reply-To: <412902@nixpkgs.nixlore.dev>
+References: <412902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412972#issuecomment-2995173878
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412902#issuecomment-2999108179
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #419180
+> We should bump libtorch-ffi of hasktorch to 2.0.1.5. https://hackage.haskell.org/package/libtorch-ffi-2.0.1.5
+
+Can this be done manually? Aren't haskell packages updated in bulk?

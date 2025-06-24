@@ -1,34 +1,36 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "qlibp" <qlibp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: "SSL certificate problem: unable to get local issuer certificate" on several packages
-Date: Tue, 24 Jun 2025 08:38:05 +0000
-Message-ID: <409848.c2999361873@nixpkgs.nixlore.dev>
+Date: Tue, 24 Jun 2025 09:49:49 +0000
+Message-ID: <409848.c2999603579@nixpkgs.nixlore.dev>
 In-Reply-To: <409848@nixpkgs.nixlore.dev>
 References: <409848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/409848#issuecomment-2999361873
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/409848#issuecomment-2999603579
+X-GitHub-Login: qlibp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Any updates? I encounter similar problems.
-> 
-> I manually test this cmd: `/nix/store/ymdd6n9m3lxybvhxx7d1axdrpp4njy1x-nix-prefetch-git https://github.com/stevearc/conform.nvim.git`
-> 
-> and get the log:
-> 
-> ```
-> fatal: unable to access 'https://github.com/stevearc/conform.nvim.git/': SSL certificate problem: self-signed certificate in certificate chain
-> ```
-> 
-> I try set & unset all possible SSL related env var, but nothing works. I could make a successful curl to github with server ca-certificates.
-> 
-> I'm executing this within a container with `sandbox false` option.
+@TomaSajt Thanks for your response. Here's some detail settings.
 
-Thanks for reporting.
+I'm behind my company proxy. But the certificate should be valid. (I tested it with local installed curl). 
 
+Also, I try the following command, and it did work.
+```
+nix-shell -p curl --run "curl -vI https://github.com/stevearc/conform.nvim.git"
+```
 
-AFAICT "SSL certificate problem: self-signed certificate in certificate chain" means that the machine is probably behind a proxy or something, but the local certificate bundle, which would make it trust the proxy, is not being detected. Unsetting the env vars leads to this, usually.
+---
+- OS: ubuntu (try both 18.04 & 20.04)
+- user-only nix installation, through Determinate Nix Installer
+```
+curl --proto '=https' --tlsv1.2 -sSf -L https://install.determinate.systems/nix | sh -s -- install linux \
+  --extra-conf "sandbox = false" \
+  --init none
+```
 
-Could you elaborate what system you are using? (OS, nixpkgs revision/release, user-only nix installation or daemon-based nix installation)
+- nixpkgs revision: 4206c4cb56751df534751b058295ea61357bbbaa (I try multiple version already, I remeber that I don't encounter this situation in old version 1925c603f17fc89f4c8f6bf6f631a802ad85d784.)
+
+---
+I suspect the error is caused by `nix-prefetch-git` tool. I don't even have problem with nixpkg built-in `fecthFromGithub` function.

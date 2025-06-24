@@ -1,23 +1,93 @@
 From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] [Backport release-24.11] libxmp: 4.6.0 -> 4.6.3; cleanup
-Date: Tue, 24 Jun 2025 13:51:26 +0000
-Message-ID: <419035.rc2164070923@nixpkgs.nixlore.dev>
-In-Reply-To: <419035.rc2162895030@nixpkgs.nixlore.dev>
-References: <419035@nixpkgs.nixlore.dev> <419035.rc2162895030@nixpkgs.nixlore.dev>
+Date: Tue, 24 Jun 2025 13:57:41 +0000
+Message-ID: <419035.c3000618016@nixpkgs.nixlore.dev>
+In-Reply-To: <419035@nixpkgs.nixlore.dev>
+References: <419035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419035#discussion_r2164070923
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419035#issuecomment-3000618016
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix b/pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix
-> @@ -17,14 +17,14 @@ let
->  in
->  python3.pkgs.buildPythonApplication rec {
->    pname = "matrix-synapse";
-> -  version = "1.131.0";
-> +  version = "1.132.0";
+The ut1999 failure is just because it requires an unfree binary be retrieved via nix-prefetch-url.
 
-Not sure how I managed to mistakenly include that! Removed, thanks for catching it!
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 419035 `
+
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/15852382877
+
+---
+### `x86_64-linux` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- ut1999
+
+  :white_check_mark: 11 packages built:
+
+- easyrpg-player
+- ironwail
+- libretro.easyrpg
+- libxmp
+- libxmp.dev
+- libxmp.man
+- openarena
+- quakespasm
+- retroarchFull
+- woof-doom
+- xmp
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- ut1999
+
+  :white_check_mark: 11 packages built:
+
+- easyrpg-player
+- ironwail
+- libretro.easyrpg
+- libxmp
+- libxmp.dev
+- libxmp.man
+- openarena
+- quakespasm
+- retroarchFull
+- woof-doom
+- xmp
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- ut1999
+
+  :white_check_mark: 6 packages built:
+
+- easyrpg-player
+- libxmp
+- libxmp.dev
+- libxmp.man
+- quakespasm
+- xmp
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 6 packages built:
+
+- easyrpg-player
+- libxmp
+- libxmp.dev
+- libxmp.man
+- quakespasm
+- xmp

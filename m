@@ -1,33 +1,23 @@
-From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pnpm_10: 10.12.1 -> 10.12.3
-Date: Tue, 24 Jun 2025 12:12:54 +0000
-Message-ID: <419542.patch.0ba30f8150ce@nixpkgs.nixlore.dev>
-In-Reply-To: <419542@nixpkgs.nixlore.dev>
-References: <419542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/cupsd: create lpadmin group and add it SystemGroups
+Date: Tue, 24 Jun 2025 12:14:08 +0000
+Message-ID: <419233.rc2163814218@nixpkgs.nixlore.dev>
+In-Reply-To: <419233.patch.bd09794abe40@nixpkgs.nixlore.dev>
+References: <419233@nixpkgs.nixlore.dev> <419233.patch.bd09794abe40@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419542/commits/0ba30f8150cea73888476499a2f71f0668251301
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419233#discussion_r2163814218
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/pnpm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/printing/cupsd.nix b/nixos/modules/services/printing/cupsd.nix
+> @@ -71,7 +71,7 @@ let
+>      };
+>  
+>    cupsFilesFile = writeConf "cups-files.conf" ''
+> -    SystemGroup root wheel
+> +    SystemGroup root wheel ${lib.optionalString (cfg.extraSystemGroup != null) cfg.extraSystemGroup}
 
-diff --git a/pkgs/development/tools/pnpm/default.nix b/pkgs/development/tools/pnpm/default.nix
-index 4eb4627e75a2..93ce38acf6b2 100644
---- a/pkgs/development/tools/pnpm/default.nix
-+++ b/pkgs/development/tools/pnpm/default.nix
-@@ -16,8 +16,8 @@ let
-       hash = "sha256-z4anrXZEBjldQoam0J1zBxFyCsxtk+nc6ax6xNxKKKc=";
-     };
-     "10" = {
--      version = "10.12.1";
--      hash = "sha256-iJusRw7JPMw3ZEiKGda6j5xkitXlCppuS+N2il3jh6M=";
-+      version = "10.12.3";
-+      hash = "sha256-6XFzlGofF14dbCJFJ5Z6X0aLSCFXL69qxSf97O+sZM0=";
-     };
-   };
- 
+`man cups-files.conf` says the default is `"admin", "lpadmin", "root", "sys", and/or "system"`. Why don't we at least add "lpadmin" unconditionally, update the documentation, and not add the extraSystemGroup option?

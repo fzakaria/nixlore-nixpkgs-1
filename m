@@ -1,17 +1,20 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/bcachefs: include poly1305 and chacha20 kernel modules for kernel < 6.15
-Date: Tue, 24 Jun 2025 06:34:07 +0000
-Message-ID: <418829.r2952353594@nixpkgs.nixlore.dev>
-In-Reply-To: <418829@nixpkgs.nixlore.dev>
-References: <418829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] thunderbird-latest: 138.0.1 -> 139.0.2
+Date: Tue, 24 Jun 2025 07:18:34 +0000
+Message-ID: <418647.c2999119955@nixpkgs.nixlore.dev>
+In-Reply-To: <418647@nixpkgs.nixlore.dev>
+References: <418647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418829#pullrequestreview-2952353594
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418647#issuecomment-2999119955
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Hmm, but I can't start it on my 25.05 system.  Apparently it's trying to load gvfs stuff impurely and it's too new for it
+```
+Failed to load module: /nix/store/.../lib/gio/modules/libgvfsdbus.so
+```
 
-Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>
+I expect it should work on 24.11 systems, at least.

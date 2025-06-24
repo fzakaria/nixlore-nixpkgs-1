@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos-rebuild-ng: add FLAKE_FLAGS to nix copy
-Date: Tue, 24 Jun 2025 17:18:15 +0000
-Message-ID: <419594.r2954693378@nixpkgs.nixlore.dev>
-In-Reply-To: <419594@nixpkgs.nixlore.dev>
-References: <419594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] warp-terminal: 0.2025.06.18.08.11.stable_03 -> 0.2025.06.20.22.47.stable_05
+Date: Tue, 24 Jun 2025 17:21:38 +0000
+Message-ID: <419615.merged.1750785698@nixpkgs.nixlore.dev>
+In-Reply-To: <419615@nixpkgs.nixlore.dev>
+References: <419615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419594#pullrequestreview-2954693378
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419615
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-First commit looks good and solves my problem. The second commit should explain why the change is being made in its commit message.
+Merged into master as b3bcdb74980477c6d18cadd5f576ecd033b907dc.

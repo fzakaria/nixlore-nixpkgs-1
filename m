@@ -1,15 +1,19 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: plover.dev: won't start (has no such extra feature 'gui_qt')
-Date: Tue, 24 Jun 2025 14:09:00 +0000
-Message-ID: <419420.c3000666872@nixpkgs.nixlore.dev>
-In-Reply-To: <419420@nixpkgs.nixlore.dev>
-References: <419420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] workflows/labels: manage stale & merge conflict labels
+Date: Tue, 24 Jun 2025 14:09:46 +0000
+Message-ID: <419481.c3000669879@nixpkgs.nixlore.dev>
+In-Reply-To: <419481@nixpkgs.nixlore.dev>
+References: <419481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/419420#issuecomment-3000666872
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419481#issuecomment-3000669879
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Whoops didn't mean to close. I am working on revamping plover.
+> Merge conflict was properly set in #415587.
+
+Apparently the merge conflict label didn't work when opening a PR, though, as can be seen in #419574.
+
+💥

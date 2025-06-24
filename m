@@ -1,266 +1,92 @@
-From: "awwpotato" <awwpotato@voidq.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vorta: move to by-name
-Date: Tue, 24 Jun 2025 01:08:35 +0000
-Message-ID: <419419.patch.c79a19cea1bf@nixpkgs.nixlore.dev>
-In-Reply-To: <419419@nixpkgs.nixlore.dev>
-References: <419419@nixpkgs.nixlore.dev>
+Subject: plover.dev: won't start (has no such extra feature 'gui_qt')
+Date: Tue, 24 Jun 2025 01:12:31 +0000
+Message-ID: <419420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419419/commits/c79a19cea1bf20524269f2fd3bf232a907bd467b
-X-GitHub-Login: 0xda157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/419420
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/backup/vorta/default.nix | 112 ---------------------
- pkgs/by-name/vo/vorta/package.nix          | 107 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix            |   2 -
- 3 files changed, 107 insertions(+), 114 deletions(-)
- delete mode 100644 pkgs/applications/backup/vorta/default.nix
- create mode 100644 pkgs/by-name/vo/vorta/package.nix
+### Nixpkgs version
 
-diff --git a/pkgs/applications/backup/vorta/default.nix b/pkgs/applications/backup/vorta/default.nix
-deleted file mode 100644
-index bb2d649bd099..000000000000
---- a/pkgs/applications/backup/vorta/default.nix
-+++ /dev/null
-@@ -1,112 +0,0 @@
--{
--  lib,
--  stdenv,
--  python3Packages,
--  fetchFromGitHub,
--  wrapQtAppsHook,
--  qtwayland,
--  borgbackup,
--  versionCheckHook,
--  makeFontsConf,
--  qtbase,
--  qtsvg,
--}:
--
--python3Packages.buildPythonApplication rec {
--  pname = "vorta";
--  version = "0.10.3";
--  pyproject = true;
--
--  src = fetchFromGitHub {
--    owner = "borgbase";
--    repo = "vorta";
--    tag = "v${version}";
--    hash = "sha256-VhM782mFWITA0VlKw0sBIu/UxUqlFLgq5XVdCpQggCw=";
--  };
--
--  nativeBuildInputs = [
--    wrapQtAppsHook
--  ];
--
--  buildInputs =
--    [
--      qtsvg
--    ]
--    ++ lib.optionals stdenv.hostPlatform.isLinux [
--      qtwayland
--    ];
--
--  build-system = with python3Packages; [
--    setuptools
--  ];
--
--  dependencies = with python3Packages; [
--    packaging
--    peewee
--    platformdirs
--    psutil
--    pyqt6
--    secretstorage
--  ];
--
--  postPatch = ''
--    substituteInPlace src/vorta/assets/metadata/com.borgbase.Vorta.desktop \
--    --replace-fail com.borgbase.Vorta "com.borgbase.Vorta-symbolic"
--  '';
--
--  postInstall = ''
--    install -Dm644 src/vorta/assets/metadata/com.borgbase.Vorta.desktop $out/share/applications/com.borgbase.Vorta.desktop
--    install -Dm644 src/vorta/assets/icons/icon.svg $out/share/pixmaps/com.borgbase.Vorta-symbolic.svg
--  '';
--
--  preFixup = ''
--    makeWrapperArgs+=(
--      "''${qtWrapperArgs[@]}"
--      --prefix PATH : ${lib.makeBinPath [ borgbackup ]}
--    )
--  '';
--
--  nativeCheckInputs = with python3Packages; [
--    pytest-qt
--    pytest-mock
--    pytestCheckHook
--    versionCheckHook
--  ];
--  versionCheckProgramArg = "--version";
--
--  preCheck =
--    let
--      fontsConf = makeFontsConf {
--        fontDirectories = [ ];
--      };
--    in
--    ''
--      export HOME=$(mktemp -d)
--      export FONTCONFIG_FILE=${fontsConf};
--      # For tests/test_misc.py::test_autostart
--      mkdir -p $HOME/.config/autostart
--      export QT_PLUGIN_PATH="${qtbase}/${qtbase.qtPluginPrefix}"
--      export QT_QPA_PLATFORM=offscreen
--    '';
--
--  disabledTestPaths =
--    [
--      # QObject::connect: No such signal QPlatformNativeInterface::systemTrayWindowChanged(QScreen*)    "tests/test_excludes.py"
--      "tests/integration"
--      "tests/unit"
--    ]
--    ++ lib.optionals stdenv.hostPlatform.isLinux [
--      # Darwin-only test
--      "tests/network_manager/test_darwin.py"
--    ];
--
--  meta = {
--    changelog = "https://github.com/borgbase/vorta/releases/tag/v${version}";
--    description = "Desktop Backup Client for Borg";
--    homepage = "https://vorta.borgbase.com/";
--    license = lib.licenses.gpl3Only;
--    maintainers = with lib.maintainers; [ ma27 ];
--    platforms = lib.platforms.linux;
--    mainProgram = "vorta";
--  };
--}
-diff --git a/pkgs/by-name/vo/vorta/package.nix b/pkgs/by-name/vo/vorta/package.nix
-new file mode 100644
-index 000000000000..05e277e07e34
---- /dev/null
-+++ b/pkgs/by-name/vo/vorta/package.nix
-@@ -0,0 +1,107 @@
-+{
-+  lib,
-+  stdenv,
-+  python3Packages,
-+  fetchFromGitHub,
-+  qt6Packages,
-+  borgbackup,
-+  versionCheckHook,
-+  makeFontsConf,
-+}:
-+
-+python3Packages.buildPythonApplication rec {
-+  pname = "vorta";
-+  version = "0.10.3";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "borgbase";
-+    repo = "vorta";
-+    tag = "v${version}";
-+    hash = "sha256-VhM782mFWITA0VlKw0sBIu/UxUqlFLgq5XVdCpQggCw=";
-+  };
-+
-+  nativeBuildInputs = [
-+    qt6Packages.wrapQtAppsHook
-+  ];
-+
-+  buildInputs =
-+    [ qt6Packages.qtsvg ]
-+    ++ lib.optionals stdenv.hostPlatform.isLinux [
-+      qt6Packages.qtwayland
-+    ];
-+
-+  build-system = with python3Packages; [
-+    setuptools
-+  ];
-+
-+  dependencies = with python3Packages; [
-+    packaging
-+    peewee
-+    platformdirs
-+    psutil
-+    pyqt6
-+    secretstorage
-+  ];
-+
-+  postPatch = ''
-+    substituteInPlace src/vorta/assets/metadata/com.borgbase.Vorta.desktop \
-+    --replace-fail com.borgbase.Vorta "com.borgbase.Vorta-symbolic"
-+  '';
-+
-+  postInstall = ''
-+    install -Dm644 src/vorta/assets/metadata/com.borgbase.Vorta.desktop $out/share/applications/com.borgbase.Vorta.desktop
-+    install -Dm644 src/vorta/assets/icons/icon.svg $out/share/pixmaps/com.borgbase.Vorta-symbolic.svg
-+  '';
-+
-+  preFixup = ''
-+    makeWrapperArgs+=(
-+      "''${qtWrapperArgs[@]}"
-+      --prefix PATH : ${lib.makeBinPath [ borgbackup ]}
-+    )
-+  '';
-+
-+  nativeCheckInputs = with python3Packages; [
-+    pytest-qt
-+    pytest-mock
-+    pytestCheckHook
-+    versionCheckHook
-+  ];
-+  versionCheckProgramArg = "--version";
-+
-+  preCheck =
-+    let
-+      fontsConf = makeFontsConf {
-+        fontDirectories = [ ];
-+      };
-+    in
-+    ''
-+      export HOME=$(mktemp -d)
-+      export FONTCONFIG_FILE=${fontsConf};
-+      # For tests/test_misc.py::test_autostart
-+      mkdir -p $HOME/.config/autostart
-+      export QT_PLUGIN_PATH="${qt6Packages.qtbase}/${qt6Packages.qtbase.qtPluginPrefix}"
-+      export QT_QPA_PLATFORM=offscreen
-+    '';
-+
-+  disabledTestPaths =
-+    [
-+      # QObject::connect: No such signal QPlatformNativeInterface::systemTrayWindowChanged(QScreen*)    "tests/test_excludes.py"
-+      "tests/integration"
-+      "tests/unit"
-+    ]
-+    ++ lib.optionals stdenv.hostPlatform.isLinux [
-+      # Darwin-only test
-+      "tests/network_manager/test_darwin.py"
-+    ];
-+
-+  meta = {
-+    changelog = "https://github.com/borgbase/vorta/releases/tag/v${version}";
-+    description = "Desktop Backup Client for Borg";
-+    homepage = "https://vorta.borgbase.com/";
-+    license = lib.licenses.gpl3Only;
-+    maintainers = with lib.maintainers; [ ma27 ];
-+    platforms = lib.platforms.linux;
-+    mainProgram = "vorta";
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e9917b580922..5ec5ee023e71 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2877,8 +2877,6 @@ with pkgs;
- 
-   uutils-coreutils-noprefix = uutils-coreutils.override { prefix = null; };
- 
--  vorta = qt6Packages.callPackage ../applications/backup/vorta { };
--
-   xkcdpass = with python3Packages; toPythonApplication xkcdpass;
- 
-   zonemaster-cli = perlPackages.ZonemasterCLI;
+- Unstable (25.11)
+
+### Describe the bug
+
+Plover just... won't start
+
+### Steps to reproduce
+```
+~ via  v3.11.12
+❯ plover --help
+Traceback (most recent call last):
+  File "/nix/store/1jzascxfclrgksjdj84bf99c2m56jzk2-python3.13-setuptools-80.7.1/lib/python3.13/site-packages/pkg_resources/__init__.py", line 3104, in requires
+    deps.extend(dm[safe_extra(ext)])
+                ~~^^^^^^^^^^^^^^^^^
+KeyError: 'gui_qt'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/nix/store/6qj4hsggi81jlr3i6cwaqmj4536apzfi-python3.13-plover-4.0.0.dev10/bin/.plover-wrapped", line 6, in <module>
+    from plover.scripts.main import main
+  File "/nix/store/6qj4hsggi81jlr3i6cwaqmj4536apzfi-python3.13-plover-4.0.0.dev10/lib/python3.13/site-packages/plover/__init__.py", line 7, in <module>
+    from plover.i18n import Translator
+  File "/nix/store/6qj4hsggi81jlr3i6cwaqmj4536apzfi-python3.13-plover-4.0.0.dev10/lib/python3.13/site-packages/plover/i18n.py", line 7, in <module>
+    from plover.oslayer.config import CONFIG_DIR, PLATFORM
+  File "/nix/store/6qj4hsggi81jlr3i6cwaqmj4536apzfi-python3.13-plover-4.0.0.dev10/lib/python3.13/site-packages/plover/oslayer/config.py", line 60, in <module>
+    for req in plover_dist.requires(('gui_qt',)):
+               ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/nix/store/1jzascxfclrgksjdj84bf99c2m56jzk2-python3.13-setuptools-80.7.1/lib/python3.13/site-packages/pkg_resources/__init__.py", line 3106, in requires
+    raise UnknownExtra(f"{self} has no such extra feature {ext!r}") from e
+pkg_resources.UnknownExtra: plover 4.0.0.dev10 has no such extra feature 'gui_qt'
+```
+### Expected behaviour
+
+Plover starts
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+```console
+
+```
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.15.3, NixOS, 25.11 (Xantusia), 25.11.20250621.4206c4c`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.3`
+ - nixpkgs: `/nix/store/si3k775n94ax09w3cjgc5hr2vjs84v7m-source`
+
+### Notify maintainers
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/419420

@@ -1,15 +1,26 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixVersions.nix: 2.28.3 -> 2.28.4, 2.29.0 -> 2.29.1, 2.24.14 -> 2.24.15
-Date: Tue, 24 Jun 2025 16:58:19 +0000
-Message-ID: <419603.c3001216406@nixpkgs.nixlore.dev>
-In-Reply-To: <419603@nixpkgs.nixlore.dev>
-References: <419603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] .github/ISSUE_TEMPLATE: add config.yml to explain why package requests were removed
+Date: Tue, 24 Jun 2025 16:58:32 +0000
+Message-ID: <419618.rc2164497949@nixpkgs.nixlore.dev>
+In-Reply-To: <419618.rc2164485790@nixpkgs.nixlore.dev>
+References: <419618@nixpkgs.nixlore.dev> <419618.rc2164485790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419603#issuecomment-3001216406
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419618#discussion_r2164497949
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We have security patches already in master. So this is not security related anymore. So no need to rush this PR.
+> diff --git a/.github/ISSUE_TEMPLATE/config.yml b/.github/ISSUE_TEMPLATE/config.yml
+> @@ -0,0 +1,22 @@
+> +blank_issues_enabled: true
+> +contact_links:
+> +  - name: Package Request
+> +    url: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-create-pull-requests
+> +    about: |
+> +      Package requests were removed, as maintainers should generally try to package stuff
+> +      that they use. There's an increased risk of breakage being unnoticed over time, and
+> +      a broken package is often worse than no package. Since there's no notability
+
+Forgot about that. Fixed.

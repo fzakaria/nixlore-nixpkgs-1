@@ -1,17 +1,27 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_pop-wallpapers:_1.0.5_=E2=86=92_1.0.5-unstable-?= =?utf-8?q?2025-06-24?=
-Date: Tue, 24 Jun 2025 17:53:33 +0000
-Message-ID: <419142.r2954790047@nixpkgs.nixlore.dev>
-In-Reply-To: <419142@nixpkgs.nixlore.dev>
-References: <419142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] workflows/labels: manage stale & merge conflict labels
+Date: Tue, 24 Jun 2025 17:53:36 +0000
+Message-ID: <419481.rc2164587623@nixpkgs.nixlore.dev>
+In-Reply-To: <419481.rc2164200690@nixpkgs.nixlore.dev>
+References: <419481@nixpkgs.nixlore.dev> <419481.rc2164200690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419142#pullrequestreview-2954790047
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419481#discussion_r2164587623
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/.github/workflows/labels.yml b/.github/workflows/labels.yml
+> @@ -215,11 +215,28 @@ jobs:
+> [...]
+> +                      ...context.repo,
+> +                      issue_number,
+> +                      per_page: 100
+> +                    }
+> +                  ))
+> +                  // We also ignore base_ref_force_pushed, which will not happen in nixpkgs, but
+> +                  // is very useful for testing in forks.
+> +                  .findLast(({ event }) => !['labeled', 'unlabeled', 'base_ref_force_pushed'].includes(event))
 
-Reviewed-by: Pandapip1 <Pandapip1@users.noreply.github.com>
+Yeah, but in this case the commit would appear the same way in the GitHub UI, I think. And that's ultimately what we want to match.

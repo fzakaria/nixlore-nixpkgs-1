@@ -1,25 +1,29 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "llakala" <llakala@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Removal of outdated / unused labels
-Date: Wed, 25 Jun 2025 16:53:27 +0000
-Message-ID: <419944.c3005477444@nixpkgs.nixlore.dev>
-In-Reply-To: <419944@nixpkgs.nixlore.dev>
-References: <419944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maintainers/README.md: expand section on maintainer tooling
+Date: Wed, 25 Jun 2025 16:54:23 +0000
+Message-ID: <419690.rc2167188174@nixpkgs.nixlore.dev>
+In-Reply-To: <419690.patch.129709a08292@nixpkgs.nixlore.dev>
+References: <419690@nixpkgs.nixlore.dev> <419690.patch.129709a08292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/419944#issuecomment-3005477444
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419690#discussion_r2167188174
+X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These all seem reasonable to remove.
+> diff --git a/maintainers/README.md b/maintainers/README.md
+> @@ -58,10 +58,34 @@ person as a reviewer, and then waiting a week for a reaction.
+> [...]
+> +Maintainers can also invoke the [nixpkgs-merge-bot](https://github.com/nixos/nixpkgs-merge-bot)
+> +to merge pull requests targeting packages they are the maintainer of which satisfy the current
+> +security [constraints](https://github.com/NixOS/nixpkgs-merge-bot/blob/main/README.md#constraints).
+> +Examples: [#397273](https://github.com/NixOS/nixpkgs/pull/397273#issuecomment-2789382120) and [#377027](https://github.com/NixOS/nixpkgs/pull/377027#issuecomment-2614510869)
+> +
+> +New maintainers will automatically get invited to join the [NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) GitHub team.
+> +By joining it you will get some triaging rights in the nixpkgs repository, like the ability to add and remove labels.
+> +However, the GitHub team invite is usually only sent by email and is only valid for one week!
 
-> `merge-queue`
-
-I think this may have been from when Mergify was briefly in use. Mergify users often use a label to enqueue PRs.
-
-> `2.status: work-in-progress` - this one is actually used a bit, but I don't understand why: This is what GitHub's "draft" feature is for!
-
-For this one specifically, should we mark all labelled PRs as draft before deleting the label?
-
-Maybe some people are using it on issues, to indicate someone is working on them? This is probably better represented by GitHub's references.
+```suggestion
+However, the GitHub team invite is usually only sent by email, and is only valid for one week!
+```

@@ -1,15 +1,15 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] staruml: 6.3.2 -> 6.3.3
-Date: Wed, 25 Jun 2025 02:43:22 +0000
-Message-ID: <417395.c3002556139@nixpkgs.nixlore.dev>
+Date: Wed, 25 Jun 2025 02:43:31 +0000
+Message-ID: <417395.merged.1750819411@nixpkgs.nixlore.dev>
 In-Reply-To: <417395@nixpkgs.nixlore.dev>
 References: <417395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417395#issuecomment-3002556139
-X-GitHub-Login: kashw2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417395
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 8eff0be761d12d7e463c2f2f3a863393ab5c5c4c.

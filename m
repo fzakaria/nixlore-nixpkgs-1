@@ -1,98 +1,52 @@
-From: "Johan Herland" <johan@herland.net>
+From: "wrbbz" <wrbbz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.cometx: init at 2.6.0
-Date: Wed, 25 Jun 2025 13:07:25 +0000
-Message-ID: <419869.patch.d2ff00287c04@nixpkgs.nixlore.dev>
-In-Reply-To: <419869@nixpkgs.nixlore.dev>
-References: <419869@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python313Packages.lxml-html-clean: pin libxml2 to 2.13.8
+Date: Wed, 25 Jun 2025 13:08:55 +0000
+Message-ID: <419870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419869/commits/d2ff00287c0430a1b89053100fef677907079401
-X-GitHub-Login: jherland
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419870
+X-GitHub-Login: wrbbz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/cometx/default.nix         | 59 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 61 insertions(+)
- create mode 100644 pkgs/development/python-modules/cometx/default.nix
+Mitigates error in tests: #418689
+Born from my comment on: #419520
 
-diff --git a/pkgs/development/python-modules/cometx/default.nix b/pkgs/development/python-modules/cometx/default.nix
-new file mode 100644
-index 000000000000..e1c1638ba3de
---- /dev/null
-+++ b/pkgs/development/python-modules/cometx/default.nix
-@@ -0,0 +1,59 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  setuptools,
-+  comet-ml,
-+  ipython,
-+  matplotlib,
-+  numpy,
-+  requests,
-+  scipy,
-+  selenium,
-+  urllib3,
-+  zipfile2,
-+  tqdm,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "cometx";
-+  version = "2.6.0";
-+
-+  pyproject = true;
-+  build-system = [ setuptools ];
-+
-+  src = fetchFromGitHub {
-+    owner = "comet-ml";
-+    repo = "cometx";
-+    tag = version;
-+    hash = "sha256-zlSk3DlrkvPOPCe6gtiXvn65NCw/y5BxCiVmC0GzvFg=";
-+  };
-+
-+  dependencies = [
-+    comet-ml
-+    ipython
-+    matplotlib
-+    numpy
-+    requests
-+    scipy
-+    selenium
-+    urllib3
-+    zipfile2
-+    tqdm
-+  ];
-+
-+  # WARNING: Running the tests will create experiments, models, assets, etc.
-+  # on your Comet account.
-+  doCheck = false;
-+
-+  pythonImportsCheck = [ "cometx" ];
-+
-+  meta = {
-+    description = "Open source extensions for the Comet SDK";
-+    homepage = "https://github.com/comet-ml/comet-sdk-extensions/";
-+    changelog = "https://github.com/comet-ml/cometx/releases/tag/${version}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ jherland ];
-+    mainProgram = "cometx";
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 12bdfaa1046a..232b3c4a8347 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2875,6 +2875,8 @@ self: super: with self; {
- 
-   cometblue-lite = callPackage ../development/python-modules/cometblue-lite { };
- 
-+  cometx = callPackage ../development/python-modules/cometx { };
-+
-   comicapi = callPackage ../development/python-modules/comicapi { };
- 
-   comicon = callPackage ../development/python-modules/comicon { };
+This PR pins libxml2 version to the previous working one - 2.13.8
+For the proper fix we have to wait while libxml 2.14 will be released in Fedora and the resolution for the https://github.com/fedora-python/lxml_html_clean/issues/24
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/419870
+base-commit: a9d77de3280ccd287e80dc18bd9df2cce2ce0aa7

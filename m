@@ -1,60 +1,48 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Samasaur1" <Samasaur1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.numba: fix compat with Python 3.13.4
-Date: Wed, 25 Jun 2025 00:51:45 +0000
-Message-ID: <419738.patch.3ccba4c4075e@nixpkgs.nixlore.dev>
-In-Reply-To: <419738@nixpkgs.nixlore.dev>
-References: <419738@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ao3downloader: init at 2025.6.1
+Date: Wed, 25 Jun 2025 00:52:12 +0000
+Message-ID: <419739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419738/commits/3ccba4c4075e501551b770532788a3c169954449
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419739
+X-GitHub-Login: Samasaur1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In python 3.13.4 the bytecode for list comprehension was changed, so
-numba needs to catch up. It was reversed in 3.13.5, so this workaround is
-only required temporarily.
----
- .../python-modules/numba/default.nix          | 21 +++++++++++++------
- 1 file changed, 15 insertions(+), 6 deletions(-)
+Adds [ao3downloader](https://github.com/nianeyna/ao3downloader). Also adds [pdfquery](https://github.com/jcushman/pdfquery), since it is a dependency that was not yet packaged.
 
-diff --git a/pkgs/development/python-modules/numba/default.nix b/pkgs/development/python-modules/numba/default.nix
-index 467f33626080..4f90733b5cf7 100644
---- a/pkgs/development/python-modules/numba/default.nix
-+++ b/pkgs/development/python-modules/numba/default.nix
-@@ -4,6 +4,7 @@
-   pythonAtLeast,
-   pythonOlder,
-   fetchFromGitHub,
-+  fetchpatch2,
-   python,
-   buildPythonPackage,
-   setuptools,
-@@ -86,12 +87,20 @@ buildPythonPackage rec {
-     llvmlite
-   ];
- 
--  patches = lib.optionals cudaSupport [
--    (replaceVars ./cuda_path.patch {
--      cuda_toolkit_path = cudatoolkit;
--      cuda_toolkit_lib_path = lib.getLib cudatoolkit;
--    })
--  ];
-+  patches =
-+    [
-+      (fetchpatch2 {
-+        url = "https://github.com/numba/numba/commit/e2c8984ba60295def17e363a926d6f75e7fa9f2d.patch";
-+        includes = [ "numba/core/bytecode.py" ];
-+        hash = "sha256-HIVbp3GSmnq6W7zrRIirIbhGjJsFN3PNyHSfAE8fdDw=";
-+      })
-+    ]
-+    ++ lib.optionals cudaSupport [
-+      (replaceVars ./cuda_path.patch {
-+        cuda_toolkit_path = cudatoolkit;
-+        cuda_toolkit_lib_path = lib.getLib cudatoolkit;
-+      })
-+    ];
- 
-   nativeCheckInputs = [
-     pytestCheckHook
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/419739
+base-commit: 4740cd095075f58e17cd79c1bcfa3bf0bcbb6b4a

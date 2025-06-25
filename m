@@ -1,34 +1,43 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] git-lfs: migrate fetchgit `rev = "refs/tags/..."` to `tag`
-Date: Wed, 25 Jun 2025 04:15:13 +0000
-Message-ID: <419769.patch.e06a51767295@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] git-lfs: 3.6.0 -> 3.6.1
+Date: Wed, 25 Jun 2025 04:15:14 +0000
+Message-ID: <419769.patch.8176237e26cd@nixpkgs.nixlore.dev>
 In-Reply-To: <419769@nixpkgs.nixlore.dev>
 References: <419769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419769/commits/e06a51767295a73a9b7f36f9f3d4f6c714fc5b0e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419769/commits/8176237e26cda0328d79329be6247e4c88d6ef7b
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not a cherry-pick, as the filename changed and the commit is a treewide.
+Fixes CVE-2024-53263
 
-But identical to the diff for this file from 0cd04d30366f52fe9dd7664fb7decf4b93b1d789.
+Changes:
+https://github.com/git-lfs/git-lfs/releases/tag/v3.6.1
+(cherry picked from commit 8ab70837ff5b7406c9e57a5e81b22fc8d8b08330)
 ---
- pkgs/applications/version-management/git-lfs/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/applications/version-management/git-lfs/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/version-management/git-lfs/default.nix b/pkgs/applications/version-management/git-lfs/default.nix
-index da5fa88179cc..cecabf2a76e1 100644
+index cecabf2a76e1..8df608c614fe 100644
 --- a/pkgs/applications/version-management/git-lfs/default.nix
 +++ b/pkgs/applications/version-management/git-lfs/default.nix
-@@ -17,7 +17,7 @@ buildGoModule rec {
+@@ -12,13 +12,13 @@
+ 
+ buildGoModule rec {
+   pname = "git-lfs";
+-  version = "3.6.0";
++  version = "3.6.1";
+ 
    src = fetchFromGitHub {
      owner = "git-lfs";
      repo = "git-lfs";
--    rev = "refs/tags/v${version}";
-+    tag = "v${version}";
-     hash = "sha256-PpNdbvtDAZDT43yyEkUvnhfUTAMM+mYImb3dVbAVPic=";
+     tag = "v${version}";
+-    hash = "sha256-PpNdbvtDAZDT43yyEkUvnhfUTAMM+mYImb3dVbAVPic=";
++    hash = "sha256-zZ9VYWVV+8G3gojj1m74syvsYM1mX0YT4hKnpkdMAQk=";
    };
  
+   vendorHash = "sha256-JT0r/hs7ZRtsYh4aXy+v8BjwiLvRJ10e4yRirqmWVW0=";

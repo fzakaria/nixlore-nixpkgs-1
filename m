@@ -1,17 +1,20 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protoc-gen-lint: init at 0.3.0
-Date: Wed, 25 Jun 2025 12:09:34 +0000
-Message-ID: <419837.r2957901316@nixpkgs.nixlore.dev>
-In-Reply-To: <419837@nixpkgs.nixlore.dev>
-References: <419837@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] miniflux: 2.2.9 -> 2.2.10
+Date: Wed, 25 Jun 2025 12:09:51 +0000
+Message-ID: <419852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419837#pullrequestreview-2957901316
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419852
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-25.05`, triggered by a label in #419629.
 
-Reviewed-by: 06kellyjac <06kellyjac@users.noreply.github.com>
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/419852
+base-commit: 5a53bd7e0a36d5f7d8aad488be2e9d14e048af03

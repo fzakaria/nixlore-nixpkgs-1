@@ -1,19 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stdenv: make meta.position overridable
-Date: Mon, 16 Jun 2025 13:12:39 +0000
-Message-ID: <295973.c2976605207@nixpkgs.nixlore.dev>
-In-Reply-To: <295973@nixpkgs.nixlore.dev>
-References: <295973@nixpkgs.nixlore.dev>
+Subject: Re: electron-bin is chronically outdated
+Date: Wed, 25 Jun 2025 13:57:17 +0000
+Message-ID: <295770.c3004881550@nixpkgs.nixlore.dev>
+In-Reply-To: <295770@nixpkgs.nixlore.dev>
+References: <295770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295973#issuecomment-2976605207
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295770#issuecomment-3004881550
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> and in retrospect, your closing was done for the wrong reasons
+Electron 34 went EOL yesterday. https://endoflife.date/electron
 
-WTF? I'll refrain from further discussion here...
+Is anyone working on its removal yet?
 
-I have this issue on my list and now know about the challenges in solving it. That's enough for me.
+- rstudio @TomaSajt 
+- lx-music-desktop @oosquare 
+- bitwarden-desktop @amarshall @SuperSandro2000 
+- mattermost-desktop @jokogr @liff 
+- appium-inspector @NyCodeGHG 
+- deltachat-desktop @dotlambda 
+- whalebird @Weathercold 
+- breitbandmessung @B4dM4n 
+- webcord-vencord @NotAShelf @FlafyDev

@@ -1,30 +1,27 @@
-From: "astrobeastie" <astrobeastie@users.noreply.github.com>
+From: "jherland" <jherland@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] spot-automata: init at 2.16.2
-Date: Wed, 25 Jun 2025 11:23:07 +0000
-Message-ID: <419673.rc2166475914@nixpkgs.nixlore.dev>
-In-Reply-To: <419673.rc2165820137@nixpkgs.nixlore.dev>
-References: <419673@nixpkgs.nixlore.dev> <419673.rc2165820137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protoc-gen-lint: init at 0.3.0
+Date: Wed, 25 Jun 2025 11:23:26 +0000
+Message-ID: <419837.rc2166476546@nixpkgs.nixlore.dev>
+In-Reply-To: <419837.rc2166420557@nixpkgs.nixlore.dev>
+References: <419837@nixpkgs.nixlore.dev> <419837.rc2166420557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419673#discussion_r2166475914
-X-GitHub-Login: astrobeastie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419837#discussion_r2166476546
+X-GitHub-Login: jherland
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sp/spot-tools/package.nix b/pkgs/by-name/sp/spot-tools/package.nix
-> @@ -0,0 +1,30 @@
+> diff --git a/pkgs/by-name/pr/protoc-gen-lint/package.nix b/pkgs/by-name/pr/protoc-gen-lint/package.nix
+> @@ -0,0 +1,26 @@
 > [...]
-> +  version = "2.13.2";
+> +  lib,
+> +  buildGoModule,
+> +  fetchFromGitHub,
+> +}:
 > +
-> +  src = fetchurl {
-> +    url = "https://www.lrde.epita.fr/dload/spot/spot-${version}.tar.gz";
-> +    hash = "sha256-pBKzu675UCFaL3GHDuJPAdciM4tlfK2YOfOaz/GEEBE=";
-> +  };
-> +
-> +  buildInputs = [ python3 ];
+> +buildGoModule (finalAttrs: {
+> +  pname = "protoc-gen-lint";
+> +  version = "0.3.0";
 
-It should only be needed when building from the git repository.
-Since were downloading a tarball it should work fine without:
-
-https://gitlab.lre.epita.fr/spot/spot/-/blob/next/HACKING
+We're still using v0.3.0 in our deployment, and although we can override the version, I have a small preference for sticking to the upstream release.

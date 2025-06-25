@@ -1,27 +1,20 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] hyprpanel: init at 0-unstable-2025-06-20
+Subject: [PATCH 0/1] [Backport release-25.05] vencord: 1.12.3 -> 1.12.4
 Date: Wed, 25 Jun 2025 07:12:36 +0000
-Message-ID: <419606.c3003642012@nixpkgs.nixlore.dev>
-In-Reply-To: <419606@nixpkgs.nixlore.dev>
-References: <419606@nixpkgs.nixlore.dev>
+Message-ID: <419805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419606#issuecomment-3003642012
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419805
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.05`, triggered by a label in #419792.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 419606`
-Commit: `a527b3a9bf81b1b98645c2d3f1d2b8afe89557a6`
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- hyprpanel
+GitHub: https://github.com/NixOS/nixpkgs/pull/419805
+base-commit: 33a1a5e1dd5135d45ec06e0810d7322553759c9e

@@ -1,27 +1,17 @@
-From: "spikespaz" <spikespaz@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tidal-hifi: improve quality of the desktop entry
-Date: Wed, 25 Jun 2025 05:25:04 +0000
-Message-ID: <419474.rc2165808302@nixpkgs.nixlore.dev>
-In-Reply-To: <419474.rc2165075316@nixpkgs.nixlore.dev>
-References: <419474@nixpkgs.nixlore.dev> <419474.rc2165075316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bcachefs-unlock: respect x-systemd mount options
+Date: Wed, 25 Jun 2025 05:35:31 +0000
+Message-ID: <419473.c3003392723@nixpkgs.nixlore.dev>
+In-Reply-To: <419473@nixpkgs.nixlore.dev>
+References: <419473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419474#discussion_r2165808302
-X-GitHub-Login: spikespaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419473#issuecomment-3003392723
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ti/tidal-hifi/package.nix b/pkgs/by-name/ti/tidal-hifi/package.nix
-> @@ -125,24 +125,23 @@ buildNpmPackage {
-> [...]
->    desktopItems = [
->      (makeDesktopItem {
-> -      exec = "tidal-hifi";
-> -      name = "TIDAL Hi-Fi";
-> -      desktopName = "tidal-hifi";
-> -      genericName = "TIDAL Hi-Fi";
-> -      comment = "The web version of listen.tidal.com running in electron with hifi support thanks to widevine.";
-> +      name = self.pname;
+the device that ends up being mounted ends up being a drive in `/dev/disk/by-uuid/`. this appears once one of the constituent disks has gotten probed, so by the time a mount is attempted the other disks may not have been probed yet, or are in the process of being probed (causing the error). the unlock script *is* correctly ordered to that for single-disk fses.
 
-That comment you linked covers a very specific circumstance. That is not this circumstance. In this case, that's the reason to use `self.pname` recursively, where it is not a footgun.
+Is there an alternative to systemd-udev-settle that waits for all disks to be probed that isn’t deprecated?

@@ -1,42 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nextcloud-whiteboard-server: 1.1.0 -> 1.1.2
-Date: Wed, 25 Jun 2025 13:50:03 +0000
-Message-ID: <419884.patch.bfd587a590d4@nixpkgs.nixlore.dev>
-In-Reply-To: <419884@nixpkgs.nixlore.dev>
-References: <419884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] workflows/labels: label stale issues
+Date: Wed, 25 Jun 2025 13:51:23 +0000
+Message-ID: <419878.rc2166775335@nixpkgs.nixlore.dev>
+In-Reply-To: <419878.rc2166750560@nixpkgs.nixlore.dev>
+References: <419878@nixpkgs.nixlore.dev> <419878.rc2166750560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419884/commits/bfd587a590d4bf3850f14e85dbb8ce31cbc4dac9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419878#discussion_r2166775335
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ne/nextcloud-whiteboard-server/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/.github/workflows/labels.yml b/.github/workflows/labels.yml
+> @@ -30,7 +30,7 @@ concurrency:
+>  # Labels will most likely not exist in forks, yet. For this case,
+>  # we add the issues permission only here.
+>  permissions:
+> -  issues: write # needed to create *new* labels
+> +  issues: write
 
-diff --git a/pkgs/by-name/ne/nextcloud-whiteboard-server/package.nix b/pkgs/by-name/ne/nextcloud-whiteboard-server/package.nix
-index dcd787b834fb..857752585a09 100644
---- a/pkgs/by-name/ne/nextcloud-whiteboard-server/package.nix
-+++ b/pkgs/by-name/ne/nextcloud-whiteboard-server/package.nix
-@@ -8,16 +8,16 @@
- }:
- buildNpmPackage rec {
-   pname = "nextcloud-whiteboard-server";
--  version = "1.1.0";
-+  version = "1.1.2";
- 
-   src = fetchFromGitHub {
-     owner = "nextcloud";
-     repo = "whiteboard";
-     tag = "v${version}";
--    hash = "sha256-zqJL/eeTl1cekLlJess2IH8piEZpn2ubTB2NRsj8OjQ=";
-+    hash = "sha256-nDZnO1aqOP78xqcQKBJd7B8idG3Jbjqj5ifWqMslB6M=";
-   };
- 
--  npmDepsHash = "sha256-GdoVwBU/uSk1g+7R2kg8tExAXagdVelaj6xii+NRf/w=";
-+  npmDepsHash = "sha256-EiD1fAT6i8V1arXBNaqHk8GvAgetL3VZT9d2/3zPIj8=";
- 
-   nativeBuildInputs = [ makeWrapper ];
- 
+> 1. Unless there's a particularly surprising behaviour, we generally don't describe what something from github's API does; if you want to know that you are better off reading GitHub's docs than our comments 😁 [↩](#user-content-fnref-1-f3a57fc7d884caeee275e32cf1ae47ec)
+
+Funny because I just copied a piece of the docs in *this* PR in a comment :D

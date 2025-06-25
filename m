@@ -1,73 +1,29 @@
-From: "PerchunPak" <git@perchun.it>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] appmenu-glib-translator: adress code review
-Date: Wed, 25 Jun 2025 06:41:40 +0000
-Message-ID: <419793.patch.f5932d196ac3@nixpkgs.nixlore.dev>
-In-Reply-To: <419793@nixpkgs.nixlore.dev>
-References: <419793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] stormchecker: init at 1.10.0
+Date: Wed, 25 Jun 2025 06:42:28 +0000
+Message-ID: <419571.rc2165921638@nixpkgs.nixlore.dev>
+In-Reply-To: <419571.r2956806192@nixpkgs.nixlore.dev>
+References: <419571@nixpkgs.nixlore.dev> <419571.r2956806192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419793/commits/f5932d196ac3a9f5d93d07193e047ea48d8a8998
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419571#discussion_r2165921638
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6ff856f8db7b3b352cd31bf5b383e182a93cdf52)
----
- .../ap/appmenu-glib-translator/package.nix    | 19 ++++++-------------
- 1 file changed, 6 insertions(+), 13 deletions(-)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -5167,6 +5167,21 @@ with pkgs;
+> [...]
+> +        repo = "eigen";
+> +        rev = "bae907b8f6078b1df290729eef946360315bd312";
+> +        sha256 = "sha256-hqrrBOZ1MxTMKyXyu5CxrZc8m/cisr+fJSEQwHWqQLA=";
+> +      };
+> +      patches = old.patches ++ [ ../by-name/st/stormchecker/eigen341alpha.patch ];
+> +
+> +    });
+> +    carl-storm = callPackage ../by-name/st/stormchecker/carl.nix { inherit eigen; };
 
-diff --git a/pkgs/by-name/ap/appmenu-glib-translator/package.nix b/pkgs/by-name/ap/appmenu-glib-translator/package.nix
-index 88265a3086c0..310b3e5b5548 100644
---- a/pkgs/by-name/ap/appmenu-glib-translator/package.nix
-+++ b/pkgs/by-name/ap/appmenu-glib-translator/package.nix
-@@ -1,15 +1,13 @@
- {
-   lib,
-   fetchFromGitLab,
-+  stdenv,
-   glib,
--  gtk3,
-+  gobject-introspection,
-   meson,
-   ninja,
-   pkg-config,
--  gobject-introspection,
-   vala,
--  stdenv,
--  wrapGAppsHook3,
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "appmenu-glib-translator";
-@@ -19,7 +17,6 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "vala-panel-project";
-     repo = "vala-panel-appmenu";
-     tag = finalAttrs.version;
--    fetchSubmodules = true;
-     hash = "sha256-v5J3nwViNiSKRPdJr+lhNUdKaPG82fShPDlnmix5tlY=";
-   };
- 
-@@ -30,19 +27,15 @@ stdenv.mkDerivation (finalAttrs: {
-     ninja
- 
-     pkg-config
--    wrapGAppsHook3
-+    gobject-introspection
-     vala
-   ];
- 
--  buildInputs = [
--    glib
--    gobject-introspection
--    gtk3
--  ];
-+  propagatedBuildInputs = [ glib ];
- 
-   meta = {
--    description = "GTK module that strips menus from all GTK programs, converts to MenuModel and sends to AppMenu";
--    homepage = "https://gitlab.com/vala-panel-project/vala-panel-appmenu/-/tree/${finalAttrs.version}/subprojects/appmenu-gtk-module";
-+    description = "Library for translating from DBusMenu to GMenuModel";
-+    homepage = "https://gitlab.com/vala-panel-project/vala-panel-appmenu/-/tree/${finalAttrs.version}/subprojects/appmenu-glib-translator";
-     license = lib.licenses.lgpl3Plus;
-     maintainers = with lib.maintainers; [ perchun ];
-     platforms = lib.platforms.linux;
+```suggestion
+```
+Better make them their own pkgs/by-name entries, `all-packages` isn't supposed to contain this kinda code

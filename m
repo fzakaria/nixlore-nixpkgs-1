@@ -1,20 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?Alexandru_Scvor=C8=9Bov?= <code@scvalex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] containerd: 2.1.1 -> 2.1.3
-Date: Wed, 25 Jun 2025 07:37:48 +0000
-Message-ID: <419811@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] containerd: 2.1.1 -> 2.1.3
+Date: Wed, 25 Jun 2025 07:37:49 +0000
+Message-ID: <419811.patch.a35e2c14be62@nixpkgs.nixlore.dev>
+In-Reply-To: <419811@nixpkgs.nixlore.dev>
+References: <419811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419811
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419811/commits/a35e2c14be62c5e01b7e47984ef7823ea3b4d1f8
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #418940.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 5715cb1e8f4e0bae8f8f54f3b38acb24dfa60196)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/419811
-base-commit: 8bf63c5ca306987a65937d79faec5c2648f62e51
+ pkgs/by-name/co/containerd/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/co/containerd/package.nix b/pkgs/by-name/co/containerd/package.nix
+index 555f0bc2fe80..355d3ce4241f 100644
+--- a/pkgs/by-name/co/containerd/package.nix
++++ b/pkgs/by-name/co/containerd/package.nix
+@@ -16,7 +16,7 @@
+ 
+ buildGoModule rec {
+   pname = "containerd";
+-  version = "2.1.1";
++  version = "2.1.3";
+ 
+   outputs = [
+     "out"
+@@ -27,7 +27,7 @@ buildGoModule rec {
+     owner = "containerd";
+     repo = "containerd";
+     tag = "v${version}";
+-    hash = "sha256-ZqQX+bogzAsMvqYNKyWvHF2jdPOIhNQDizKEDbcbmOg=";
++    hash = "sha256-MqHcwomsVYbjziO0vIpGAcREChe5mbJVGsvM96bszLA=";
+   };
+ 
+   postPatch = "patchShebangs .";

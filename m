@@ -1,27 +1,25 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gemini-cli: init at 0.1.5
-Date: Wed, 25 Jun 2025 16:53:18 +0000
-Message-ID: <419945.c3005477117@nixpkgs.nixlore.dev>
-In-Reply-To: <419945@nixpkgs.nixlore.dev>
-References: <419945@nixpkgs.nixlore.dev>
+Subject: Re: Removal of outdated / unused labels
+Date: Wed, 25 Jun 2025 16:53:27 +0000
+Message-ID: <419944.c3005477444@nixpkgs.nixlore.dev>
+In-Reply-To: <419944@nixpkgs.nixlore.dev>
+References: <419944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419945#issuecomment-3005477117
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/419944#issuecomment-3005477444
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+These all seem reasonable to remove.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+> `merge-queue`
 
-Command: `nixpkgs-review pr 419945`
-Commit: `6574cde9e881474ca4ee3438d4ad0ab471f58b0b`
+I think this may have been from when Mergify was briefly in use. Mergify users often use a label to enqueue PRs.
 
----
-### `x86_64-linux`
+> `2.status: work-in-progress` - this one is actually used a bit, but I don't understand why: This is what GitHub's "draft" feature is for!
 
-  :white_check_mark: 1 package built:
+For this one specifically, should we mark all labelled PRs as draft before deleting the label?
 
-- gemini-cli
+Maybe some people are using it on issues, to indicate someone is working on them? This is probably better represented by GitHub's references.

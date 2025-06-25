@@ -1,101 +1,48 @@
-From: "Mike Kusold" <git@mikekusold.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] victoriametrics & vmagent: Make the config check optional
-Date: Wed, 25 Jun 2025 14:58:12 +0000
-Message-ID: <419908.patch.292073c5cce5@nixpkgs.nixlore.dev>
-In-Reply-To: <419908@nixpkgs.nixlore.dev>
-References: <419908@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] responsively-app: drop
+Date: Wed, 25 Jun 2025 14:59:08 +0000
+Message-ID: <419909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419908/commits/292073c5cce560c375a17e754cdc4be292d1abb4
-X-GitHub-Login: kusold
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419909
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This follows the pattern that AlertManager uses. Currently if you use
-environment variables, the config check will fail.
----
- .../services/databases/victoriametrics.nix    | 22 +++++++++++++++----
- nixos/modules/services/monitoring/vmagent.nix | 22 +++++++++++++++----
- 2 files changed, 36 insertions(+), 8 deletions(-)
+responsively-app has been unmaintained upsteam since January 2025. This is not acceptable for a browser (as security relevant package).
 
-diff --git a/nixos/modules/services/databases/victoriametrics.nix b/nixos/modules/services/databases/victoriametrics.nix
-index e22b85371c3a..b606d574b5d3 100644
---- a/nixos/modules/services/databases/victoriametrics.nix
-+++ b/nixos/modules/services/databases/victoriametrics.nix
-@@ -24,10 +24,13 @@ let
- 
-   checkedConfig =
-     file:
--    pkgs.runCommand "checked-config" { nativeBuildInputs = [ cfg.package ]; } ''
--      ln -s ${file} $out
--      ${lib.escapeShellArgs startCLIList} -promscrape.config=${file} -dryRun
--    '';
-+    if cfg.checkConfig then
-+      pkgs.runCommand "checked-config" { nativeBuildInputs = [ cfg.package ]; } ''
-+        ln -s ${file} $out
-+        ${lib.escapeShellArgs startCLIList} -promscrape.config=${file} -dryRun
-+      ''
-+    else
-+      file;
- in
- {
-   options.services.victoriametrics = {
-@@ -127,6 +130,17 @@ in
-         or {command}`victoriametrics -help` for more information.
-       '';
-     };
-+
-+    checkConfig = lib.mkOption {
-+      type = lib.types.bool;
-+      default = true;
-+      description = ''
-+        Check configuration.
-+
-+        If you use credentials stored in external files (`environmentFile`, etc),
-+        they will not be visible  and it will report errors, despite a correct configuration.
-+      '';
-+    };
-   };
- 
-   config = lib.mkIf cfg.enable {
-diff --git a/nixos/modules/services/monitoring/vmagent.nix b/nixos/modules/services/monitoring/vmagent.nix
-index db65e72cefff..cce800c6c751 100644
---- a/nixos/modules/services/monitoring/vmagent.nix
-+++ b/nixos/modules/services/monitoring/vmagent.nix
-@@ -30,10 +30,13 @@ let
- 
-   checkedConfig =
-     file:
--    pkgs.runCommand "checked-config" { nativeBuildInputs = [ cfg.package ]; } ''
--      ln -s ${file} $out
--      ${lib.escapeShellArgs startCLIList} -promscrape.config=${file} -dryRun
--    '';
-+    if cfg.checkConfig then
-+      pkgs.runCommand "checked-config" { nativeBuildInputs = [ cfg.package ]; } ''
-+        ln -s ${file} $out
-+        ${lib.escapeShellArgs startCLIList} -promscrape.config=${file} -dryRun
-+      ''
-+    else
-+      file;
- in
- {
-   imports = [
-@@ -119,6 +122,17 @@ in
-         or {command}`vmagent -help` for more information.
-       '';
-     };
-+
-+    checkConfig = lib.mkOption {
-+      type = lib.types.bool;
-+      default = true;
-+      description = ''
-+        Check configuration.
-+
-+        If you use credentials stored in external files (`environmentFile`, etc),
-+        they will not be visible  and it will report errors, despite a correct configuration.
-+      '';
-+    };
-   };
- 
-   config = lib.mkIf cfg.enable {
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/419909
+base-commit: cc80af1b81627d5a61f075d5de486dd143a8540e

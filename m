@@ -1,17 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] signal-desktop-bin: 7.55.0 -> 7.58.0
-Date: Wed, 25 Jun 2025 14:50:02 +0000
-Message-ID: <418947.r2958522717@nixpkgs.nixlore.dev>
-In-Reply-To: <418947@nixpkgs.nixlore.dev>
-References: <418947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] jetbrains: 2025.1.1 -> 2025.1.5
+Date: Wed, 25 Jun 2025 15:08:22 +0000
+Message-ID: <419026.c3005142285@nixpkgs.nixlore.dev>
+In-Reply-To: <419026@nixpkgs.nixlore.dev>
+References: <419026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418947#pullrequestreview-2958522717
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419026#issuecomment-3005142285
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Looks like on aarch64-linux, rider & clion need `libxml2.so.2`
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+On aarch64-darwin, the failure was a local failure (No space left on device) caused by trying to build too much stuff in a github actions runner, so it is possible the build would've succeeded if there was more disk space.

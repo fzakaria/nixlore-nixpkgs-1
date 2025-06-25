@@ -1,12 +1,12 @@
 From: "ForgottenBeast" <ForgottenBeast@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] onionbalance: init at 0.2.4
-Date: Wed, 25 Jun 2025 09:55:28 +0000
-Message-ID: <418363.c3004160780@nixpkgs.nixlore.dev>
-In-Reply-To: <418363@nixpkgs.nixlore.dev>
-References: <418363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onionprobe: init at 1.4.0
+Date: Wed, 25 Jun 2025 09:55:35 +0000
+Message-ID: <418360.c3004161137@nixpkgs.nixlore.dev>
+In-Reply-To: <418360@nixpkgs.nixlore.dev>
+References: <418360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418363#issuecomment-3004160780
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418360#issuecomment-3004161137
 X-GitHub-Login: ForgottenBeast
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

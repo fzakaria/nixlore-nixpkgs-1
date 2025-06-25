@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildbox: 1.3.11 -> 1.3.21
-Date: Wed, 25 Jun 2025 16:41:58 +0000
-Message-ID: <418155.c3005444759@nixpkgs.nixlore.dev>
-In-Reply-To: <418155@nixpkgs.nixlore.dev>
-References: <418155@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_openssh:_`ssh-keygen`=E2=80=99s_man_page_says_=E2=80=9Cline?= =?utf-8?q?s_Ns_=3D_Ns_number=E2=80=9D_instead_of_=E2=80=9Clines=3Dnumber?= =?utf-8?q?=E2=80=9D?=
+Date: Wed, 25 Jun 2025 17:41:31 +0000
+Message-ID: <418140.c3005632865@nixpkgs.nixlore.dev>
+In-Reply-To: <418140@nixpkgs.nixlore.dev>
+References: <418140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418155#issuecomment-3005444759
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/418140#issuecomment-3005632865
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #419959
+Fixed by #419785.

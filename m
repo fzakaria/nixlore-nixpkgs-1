@@ -1,27 +1,15 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_clickhouse:_25.3.3.42_=E2=86=92_25.3.4.190?=
-Date: Wed, 25 Jun 2025 09:27:43 +0000
-Message-ID: <419598.c3004074894@nixpkgs.nixlore.dev>
-In-Reply-To: <419598@nixpkgs.nixlore.dev>
-References: <419598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] redisTestHook: fix failure when run directory already exists
+Date: Wed, 25 Jun 2025 09:28:14 +0000
+Message-ID: <419823.c3004076487@nixpkgs.nixlore.dev>
+In-Reply-To: <419823@nixpkgs.nixlore.dev>
+References: <419823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419598#issuecomment-3004074894
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419823#issuecomment-3004076487
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 419598`
-Commit: `833696f07c90d2cbd4bc75003681fe6120b243e4`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- clickhouse
+`-p` was originally used for the `mkdir` but (accidentally?) removed in #408185 (cc @mweinelt)

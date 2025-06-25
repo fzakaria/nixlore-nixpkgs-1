@@ -1,39 +1,84 @@
-From: "Ryan Hendrickson" <ryan.hendrickson@alum.mit.edu>
+From: "rehmano" <rehmano@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] firefox-devedition-unwrapped: 140.0b9 -> 141.0b1
-Date: Wed, 25 Jun 2025 21:43:17 +0000
-Message-ID: <420048.patch.467d0c80d684@nixpkgs.nixlore.dev>
-In-Reply-To: <420048@nixpkgs.nixlore.dev>
-References: <420048@nixpkgs.nixlore.dev>
+Subject: bolt-launcher: RS3 crashes on loading window
+Date: Wed, 25 Jun 2025 21:43:56 +0000
+Message-ID: <420049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420048/commits/467d0c80d68461c97ac6f6236940fa6009e88e3d
-X-GitHub-Login: rhendric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/420049
+X-GitHub-Login: rehmano
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 02d91c78d566dc1d6510496b332ab291de145da7)
----
- .../browsers/firefox/packages/firefox-devedition.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/applications/networking/browsers/firefox/packages/firefox-devedition.nix b/pkgs/applications/networking/browsers/firefox/packages/firefox-devedition.nix
-index d62b5c31159a..23e716086366 100644
---- a/pkgs/applications/networking/browsers/firefox/packages/firefox-devedition.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages/firefox-devedition.nix
-@@ -9,13 +9,13 @@
- 
- buildMozillaMach rec {
-   pname = "firefox-devedition";
--  version = "140.0b9";
-+  version = "141.0b1";
-   applicationName = "Mozilla Firefox Developer Edition";
-   requireSigning = false;
-   branding = "browser/branding/aurora";
-   src = fetchurl {
-     url = "mirror://mozilla/devedition/releases/${version}/source/firefox-${version}.source.tar.xz";
--    sha512 = "c653824a5be5e376f53bd73589760af6bb74d7ee66f6557ec9fda4e3d795a851f49d73c063abac69aa6663f7f8b3c76b9487d0c067e33bd1c2be7733b9356325";
-+    sha512 = "a849c601ce2076422d3f3cccfc74adbbf83c72805d7ec5ae336e3e4e2c6124a2853b3817589cf5779430784fe492b43bf8a4e48f6c7761d499e4b779f105d5a1";
-   };
- 
-   meta = {
+- Unstable (25.11)
+
+### Describe the bug
+
+RS3 recently started crashing on the `loading application resources` stage for the initial startup window. Issue for `bolt-launcher` [here](https://github.com/Adamcake/Bolt/issues/137). 
+
+Creating this issue for Nixpkgs as only Nix users have reported the issue.
+
+I did attempt updating the package to 0.17.0 myself and that did not seem to resolve the issue.
+
+### Steps to reproduce
+
+- Start RS3.
+- Wait for `loading application resources`.
+- Crash.
+
+### Expected behaviour
+
+RS3 starting up and loading as expected.
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.15.2-cachyos, NixOS, 25.11 (Xantusia), 25.11.20250619.08f2208`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.3`
+ - channels(root): `"nixos, nixos-unstable"`
+ - nixpkgs: `/nix/store/k948lhivp5zpgswwnikm14hh6hqbjwcg-source`
+
+Flake based configuration, config available [here](https://github.com/rehmano/nixos-config).
+
+### Notify maintainers
+
+@nezia1 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/420049

@@ -1,15 +1,28 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_clickhouse:_25.3.3.42_=E2=86=92_25.3.4.190?=
-Date: Wed, 25 Jun 2025 09:29:47 +0000
-Message-ID: <419598.merged.1750843787@nixpkgs.nixlore.dev>
-In-Reply-To: <419598@nixpkgs.nixlore.dev>
-References: <419598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cleanlab: skip failing test
+Date: Wed, 25 Jun 2025 09:32:35 +0000
+Message-ID: <419824.c3004090153@nixpkgs.nixlore.dev>
+In-Reply-To: <419824@nixpkgs.nixlore.dev>
+References: <419824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419598
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419824#issuecomment-3004090153
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f499fc287434abe574f02929a7693d806d280514.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 419824`
+Commit: `841721f5e896a6456c512c34fc5f01a5b7cda35f`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python312Packages.cleanlab
+- python312Packages.cleanlab.dist

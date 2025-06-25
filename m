@@ -1,43 +1,77 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] git-lfs: 3.5.1 -> 3.6.0
-Date: Wed, 25 Jun 2025 04:15:10 +0000
-Message-ID: <419769.patch.b9481444f41c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] git-lfs: minor improvements
+Date: Wed, 25 Jun 2025 04:15:11 +0000
+Message-ID: <419769.patch.6d864b07647c@nixpkgs.nixlore.dev>
 In-Reply-To: <419769@nixpkgs.nixlore.dev>
 References: <419769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419769/commits/b9481444f41c876118bcd4251c94c10fe6d1bae3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419769/commits/6d864b07647c77b910484dc4983f54ec7baafa08
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1c537cf04ac89ffb85f45963d114d5463eae90e2)
+(cherry picked from commit 719b30aeb3c06744480f754f7ad5109d1de46c08)
 ---
- pkgs/applications/version-management/git-lfs/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../version-management/git-lfs/default.nix    | 24 ++++++++++++-------
+ 1 file changed, 15 insertions(+), 9 deletions(-)
 
 diff --git a/pkgs/applications/version-management/git-lfs/default.nix b/pkgs/applications/version-management/git-lfs/default.nix
-index b62466e85b12..eb6b52c2809a 100644
+index eb6b52c2809a..7b2e8381155e 100644
 --- a/pkgs/applications/version-management/git-lfs/default.nix
 +++ b/pkgs/applications/version-management/git-lfs/default.nix
-@@ -12,16 +12,16 @@
+@@ -1,13 +1,13 @@
+ {
+   lib,
++  stdenv,
+   buildGoModule,
+   fetchFromGitHub,
+   asciidoctor,
+   installShellFiles,
+   git,
+-  testers,
+-  git-lfs,
+-  stdenv,
++  versionCheckHook,
++  nix-update-script,
+ }:
  
  buildGoModule rec {
-   pname = "git-lfs";
--  version = "3.5.1";
-+  version = "3.6.0";
- 
+@@ -17,7 +17,7 @@ buildGoModule rec {
    src = fetchFromGitHub {
      owner = "git-lfs";
      repo = "git-lfs";
-     rev = "v${version}";
--    hash = "sha256-xSLXbAvIoY3c341qi89pTrjBZdXh/bPrweJD2O2gkjY=";
-+    hash = "sha256-PpNdbvtDAZDT43yyEkUvnhfUTAMM+mYImb3dVbAVPic=";
+-    rev = "v${version}";
++    rev = "refs/tags/v${version}";
+     hash = "sha256-PpNdbvtDAZDT43yyEkUvnhfUTAMM+mYImb3dVbAVPic=";
    };
  
--  vendorHash = "sha256-N8HB2qwBxjzfNucftHxmX2W9srCx62pjmkCWzwiCj/I=";
-+  vendorHash = "sha256-JT0r/hs7ZRtsYh4aXy+v8BjwiLvRJ10e4yRirqmWVW0=";
+@@ -61,16 +61,22 @@ buildGoModule rec {
+         --zsh <($out/bin/git-lfs completion zsh)
+     '';
  
-   nativeBuildInputs = [
-     asciidoctor
+-  passthru.tests.version = testers.testVersion {
+-    package = git-lfs;
++  nativeInstallCheckInputs = [
++    versionCheckHook
++  ];
++  versionCheckProgramArg = [ "--version" ];
++  doInstallCheck = true;
++
++  passthru = {
++    updateScript = nix-update-script { };
+   };
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Git extension for versioning large files";
+     homepage = "https://git-lfs.github.com/";
+     changelog = "https://github.com/git-lfs/git-lfs/raw/v${version}/CHANGELOG.md";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ twey ];
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ twey ];
+     mainProgram = "git-lfs";
+   };
+ }

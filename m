@@ -1,17 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix: 2.26.3 -> 2.26.4
-Date: Wed, 25 Jun 2025 12:07:04 +0000
-Message-ID: <419839.c3004532334@nixpkgs.nixlore.dev>
-In-Reply-To: <419839@nixpkgs.nixlore.dev>
-References: <419839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] miniflux: 2.2.9 -> 2.2.10
+Date: Wed, 25 Jun 2025 12:08:36 +0000
+Message-ID: <419629.merged.1750853316@nixpkgs.nixlore.dev>
+In-Reply-To: <419629@nixpkgs.nixlore.dev>
+References: <419629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419839#issuecomment-3004532334
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419629
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Maybe remove the patch file too, since it's not sourced anymore?
-
-Forgot to git add it.
+Merged into master as a05a1db2ecef323ebf3667c877bfc1438484b7ad.

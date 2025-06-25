@@ -1,17 +1,26 @@
-From: "hexadecimalDinosaur" <hexadecimalDinosaur@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghidra-extensions.ghidra-firmware-utils: init at 2024.04.20
-Date: Tue, 24 Jun 2025 19:41:54 +0000
-Message-ID: <415414.r2955094424@nixpkgs.nixlore.dev>
-In-Reply-To: <415414@nixpkgs.nixlore.dev>
-References: <415414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghidra: Prevent lock file creation in with-extensions directory
+Date: Wed, 25 Jun 2025 06:30:33 +0000
+Message-ID: <415412.rc2165898275@nixpkgs.nixlore.dev>
+In-Reply-To: <415412.patch.185451d742f8@nixpkgs.nixlore.dev>
+References: <415412@nixpkgs.nixlore.dev> <415412.patch.185451d742f8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415414#pullrequestreview-2955094424
-X-GitHub-Login: hexadecimalDinosaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415412#discussion_r2165898275
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/security/ghidra/build-extension.nix b/pkgs/tools/security/ghidra/build-extension.nix
+> @@ -58,6 +58,11 @@ let
+>              mkdir -p $out/lib/ghidra/Ghidra/Extensions
+>              unzip -d $out/lib/ghidra/Ghidra/Extensions dist/*.zip
+>  
+> +            # Prevent attempted creation of plugin lock files in the Nix store.
+> +            for i in $out/lib/ghidra/Ghidra/Extensions/*; do
+> +              touch $i/.dbDirLock
 
-Reviewed-by: hexadecimalDinosaur <hexadecimalDinosaur@users.noreply.github.com>
+```suggestion
+              touch "$i"/.dbDirLock
+```

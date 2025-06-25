@@ -1,15 +1,15 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] floorp: 11.27.0 -> 11.28.0
-Date: Wed, 25 Jun 2025 13:37:53 +0000
-Message-ID: <419700.merged.1750858673@nixpkgs.nixlore.dev>
-In-Reply-To: <419700@nixpkgs.nixlore.dev>
-References: <419700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] workflows/labels: label stale issues
+Date: Wed, 25 Jun 2025 13:38:52 +0000
+Message-ID: <419878.c3004820039@nixpkgs.nixlore.dev>
+In-Reply-To: <419878@nixpkgs.nixlore.dev>
+References: <419878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419700
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419878#issuecomment-3004820039
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 915b2acae3ff7bcfb36bac3cdfa3c111eb275cec.
+Makes sense. Also I don't have label creation perms, that must have been a bug with the Beta UI a few weeks back.

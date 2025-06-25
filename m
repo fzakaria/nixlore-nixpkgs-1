@@ -1,24 +1,29 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: shogun
-Date: Wed, 25 Jun 2025 16:03:41 +0000
-Message-ID: <419311.c3005328432@nixpkgs.nixlore.dev>
-In-Reply-To: <419311@nixpkgs.nixlore.dev>
-References: <419311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] dsym: init at 1.0.3
+Date: Wed, 25 Jun 2025 16:07:46 +0000
+Message-ID: <419494.rc2167094628@nixpkgs.nixlore.dev>
+In-Reply-To: <419494.rc2167019038@nixpkgs.nixlore.dev>
+References: <419494@nixpkgs.nixlore.dev> <419494.rc2167019038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/419311#issuecomment-3005328432
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419494#discussion_r2167094628
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Shogun is basically unmaintained upstream. I believe we are the only ones keeping it alive (other distros have dropped it) since I keep a heavily patched derivation to do so.
+> diff --git a/nixos/modules/programs/dsym.nix b/nixos/modules/programs/dsym.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +      type = lib.types.str;
+> +      example = "https://github.com/username/dotfiles";
+> +      description = "The URL to your dotfile Git repository.";
+> +    };
+> +
+> +    dotfilePath = lib.mkOption {
+> +      type = lib.types.path;
+> +      default = "/home/${config.users.users.${config.users.defaultUser}.name}/.config/";
 
-I'll see if I can make it work again (but Death Stranding 2 is coming out :joy:). If not, we may consider it finally dropping it.
+Hol up, `config.users.defaultUser` doesn't exist at all.
 
-Removal already proposed in #142811.
-
------
-
-
-The other alternative may be to upgrade to latest snapshot in develop branch, but that's still two years ago.
+@nerdbude, admit: did some genAI (ChatGPT/Gemini/Grok/Mistral) write this?

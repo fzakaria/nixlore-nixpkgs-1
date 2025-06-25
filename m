@@ -1,24 +1,17 @@
-From: "wrbbz" <wrbbz@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.lxml-html-clean: disable failing tests
-Date: Wed, 25 Jun 2025 09:41:40 +0000
-Message-ID: <419520.c3004120448@nixpkgs.nixlore.dev>
-In-Reply-To: <419520@nixpkgs.nixlore.dev>
-References: <419520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] deno: 2.3.6 -> 2.3.7
+Date: Wed, 25 Jun 2025 09:47:28 +0000
+Message-ID: <419511.c3004137013@nixpkgs.nixlore.dev>
+In-Reply-To: <419511@nixpkgs.nixlore.dev>
+References: <419511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419520#issuecomment-3004120448
-X-GitHub-Login: wrbbz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419511#issuecomment-3004137013
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Theese tests are failing:
-```
-> =========================== short test summary info ============================
-> FAILED tests/test_autolink.txt::test_autolink.txt
-> FAILED tests/test_clean.txt::test_clean.txt
-> FAILED tests/test_clean_embed.txt::test_clean_embed.txt
-> ============ 3 failed, 24 passed, 1 skipped, 3 deselected in 0.04s =============
-```
+Not sure why there is such a big difference between the gha eval and local eval.
 
-Checking with `nixpkgs-review pr 419520`
+cc @wolfgangwalther @infinisil in case this is not on your radar at all. Skimming a bit it seems the main difference between nixpkgs-review and GHA eval is invoking `nix-env` with chunking? ref https://github.com/NixOS/nixpkgs/commit/fbbe972898fc2

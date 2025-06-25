@@ -1,33 +1,34 @@
-From: "fooker" <fooker@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] dsym: init at 1.0.3
-Date: Wed, 25 Jun 2025 17:07:56 +0000
-Message-ID: <419494.rc2167213404@nixpkgs.nixlore.dev>
-In-Reply-To: <419494.rc2167019038@nixpkgs.nixlore.dev>
-References: <419494@nixpkgs.nixlore.dev> <419494.rc2167019038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/timekpr: init at 0.5.8
+Date: Wed, 25 Jun 2025 17:14:36 +0000
+Message-ID: <419487.rc2167229831@nixpkgs.nixlore.dev>
+In-Reply-To: <419487.patch.33dfc47d5e3b@nixpkgs.nixlore.dev>
+References: <419487@nixpkgs.nixlore.dev> <419487.patch.33dfc47d5e3b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419494#discussion_r2167213404
-X-GitHub-Login: fooker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419487#discussion_r2167229831
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/dsym.nix b/nixos/modules/programs/dsym.nix
-> @@ -0,0 +1,59 @@
-> [...]
-> +      type = lib.types.str;
-> +      example = "https://github.com/username/dotfiles";
-> +      description = "The URL to your dotfile Git repository.";
-> +    };
-> +
-> +    dotfilePath = lib.mkOption {
-> +      type = lib.types.path;
-> +      default = "/home/${config.users.users.${config.users.defaultUser}.name}/.config/";
+> diff --git a/nixos/doc/manual/release-notes/rl-2511.section.md b/nixos/doc/manual/release-notes/rl-2511.section.md
+> @@ -50,6 +50,8 @@
+>  
+>  - [mautrix-discord](https://github.com/mautrix/discord), a Matrix-Discord puppeting/relay bridge. Available as [services.mautrix-discord](#opt-services.mautrix-discord.enable).
+>  
+> +- `timekpr` ([Timekpr-nExT](https://mjasnik.gitlab.io/timekpr-next/)), a time managing application that helps optimizing time spent at computer for your subordinates, children or even for yourself. Available as [services.timekpr.enable](options.html#opt-services.timekpr.enable).
 
-It is.
+Sorry for being unclear before. Includeding the package attr is more relevant for nixpkgs release notes, which aren't needed in this case. I don't think it's needed here in the NixOS release notes.
 
-I see two ways forward:
-- Simplify it and remove the defaults
-- Have another option to specify the user, use it to also run the unit under that user and default the path to this users home
+Also, we can simplify the option link. Usually we use an empty link text, so it is generated automatically:
 
-I'm happy to help if you need some more input.
+```suggestion
+- [Timekpr-nExT](https://mjasnik.gitlab.io/timekpr-next/), a time managing application that helps optimizing time spent at computer for your subordinates, children or even for yourself. Available as [](#opt-services.timekpr.enable).
+```
+
+Or if you explicitly want to omit `.enable` you can do:
+
+```suggestion
+- [Timekpr-nExT](https://mjasnik.gitlab.io/timekpr-next/), a time managing application that helps optimizing time spent at computer for your subordinates, children or even for yourself. Available as [services.timekpr](#opt-services.timekpr.enable).
+```

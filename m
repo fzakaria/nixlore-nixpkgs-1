@@ -1,84 +1,105 @@
-From: "rehmano" <rehmano@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: bolt-launcher: RS3 crashes on loading window
-Date: Wed, 25 Jun 2025 21:43:56 +0000
-Message-ID: <420049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gpsd: 3.25 -> 3.26.1
+Date: Wed, 25 Jun 2025 21:45:17 +0000
+Message-ID: <420033.c3006268665@nixpkgs.nixlore.dev>
+In-Reply-To: <420033@nixpkgs.nixlore.dev>
+References: <420033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/420049
-X-GitHub-Login: rehmano
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420033#issuecomment-3006268665
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Unstable (25.11)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-### Describe the bug
-
-RS3 recently started crashing on the `loading application resources` stage for the initial startup window. Issue for `bolt-launcher` [here](https://github.com/Adamcake/Bolt/issues/137). 
-
-Creating this issue for Nixpkgs as only Nix users have reported the issue.
-
-I did attempt updating the package to 0.17.0 myself and that did not seem to resolve the issue.
-
-### Steps to reproduce
-
-- Start RS3.
-- Wait for `loading application resources`.
-- Crash.
-
-### Expected behaviour
-
-RS3 starting up and loading as expected.
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.15.2-cachyos, NixOS, 25.11 (Xantusia), 25.11.20250619.08f2208`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.28.3`
- - channels(root): `"nixos, nixos-unstable"`
- - nixpkgs: `/nix/store/k948lhivp5zpgswwnikm14hh6hqbjwcg-source`
-
-Flake based configuration, config available [here](https://github.com/rehmano/nixos-config).
-
-### Notify maintainers
-
-@nezia1 
+Command: `nixpkgs-review pr 420033`
 
 ---
+### `x86_64-linux`
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+  :x: 4 packages failed to build:
 
+- kgeotag
+- libsForQt5.marble
+- libsForQt5.marble.dev
+- zombietrackergps
 
-### I assert that this issue is relevant for Nixpkgs
+  :white_check_mark: 73 packages built:
 
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/420049
+- alfred
+- foxtrotgps
+- gpredict
+- gpredict-unstable
+- gpsd
+- indi-3rdparty.indi-gpsd
+- indi-full
+- indi-full-nonfree
+- kdePackages.kdeplasma-addons
+- kdePackages.kdeplasma-addons.debug
+- kdePackages.kdeplasma-addons.dev
+- kdePackages.kdeplasma-addons.devtools
+- kdePackages.koi
+- kdePackages.kup
+- kdePackages.kup.debug
+- kdePackages.kup.dev
+- kdePackages.kup.devtools
+- kdePackages.kwin-x11
+- kdePackages.kwin-x11.debug
+- kdePackages.kwin-x11.dev
+- kdePackages.kwin-x11.devtools
+- kdePackages.marble
+- kdePackages.marble.debug
+- kdePackages.marble.dev
+- kdePackages.marble.devtools
+- kdePackages.plasma-browser-integration
+- kdePackages.plasma-browser-integration.debug
+- kdePackages.plasma-browser-integration.dev
+- kdePackages.plasma-browser-integration.devtools
+- kdePackages.plasma-desktop
+- kdePackages.plasma-desktop.debug
+- kdePackages.plasma-desktop.dev
+- kdePackages.plasma-desktop.devtools
+- kdePackages.plasma-mobile
+- kdePackages.plasma-mobile.debug
+- kdePackages.plasma-mobile.dev
+- kdePackages.plasma-mobile.devtools
+- kdePackages.plasma-pa
+- kdePackages.plasma-pa.debug
+- kdePackages.plasma-pa.dev
+- kdePackages.plasma-pa.devtools
+- kdePackages.plasma-sdk
+- kdePackages.plasma-sdk.debug
+- kdePackages.plasma-sdk.dev
+- kdePackages.plasma-sdk.devtools
+- kdePackages.plasma-workspace
+- kdePackages.plasma-workspace.debug
+- kdePackages.plasma-workspace.dev
+- kdePackages.plasma-workspace.devtools
+- kdePackages.plasma5support
+- kdePackages.plasma5support.debug
+- kdePackages.plasma5support.dev
+- kdePackages.plasma5support.devtools
+- kdePackages.powerdevil
+- kdePackages.powerdevil.debug
+- kdePackages.powerdevil.dev
+- kdePackages.powerdevil.devtools
+- kdePackages.wacomtablet
+- kdePackages.wacomtablet.debug
+- kdePackages.wacomtablet.dev
+- kdePackages.wacomtablet.devtools
+- kstars
+- littlenavmap
+- mepo
+- merkaartor
+- msbuild-structured-log-viewer
+- nixpkgs-manual
+- phd2
+- plasma-panel-colorizer
+- plasma-panel-spacer-extended
+- utterly-nord-plasma
+- viking
+- waybar

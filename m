@@ -1,17 +1,20 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] winterreise: init at 2.1
-Date: Wed, 25 Jun 2025 05:15:39 +0000
-Message-ID: <419741.c3003347800@nixpkgs.nixlore.dev>
-In-Reply-To: <419741@nixpkgs.nixlore.dev>
-References: <419741@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] grafana: 12.0.1+security-01 -> 12.0.2
+Date: Wed, 25 Jun 2025 05:19:24 +0000
+Message-ID: <419781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419741#issuecomment-3003347800
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419781
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ha, just noticed one more: add yourself to maintainers in a commit before your edits, `lib.maintainers` isn't so random to be aware of all GH users
+Bot-based backport to `release-25.05`, triggered by a label in #419063.
 
-And, please (2), read the manuals linked in the last line of the list (in the PR header)
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/419781
+base-commit: 99fdff22dd63d7d939a58bda19b36875cb9fa231

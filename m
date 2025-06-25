@@ -1,35 +1,33 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] [Backport release-24.11] gcsfuse: 2.5.1 -> 2.12.2
-Date: Wed, 25 Jun 2025 18:05:01 +0000
-Message-ID: <419977.c3005690818@nixpkgs.nixlore.dev>
-In-Reply-To: <419977@nixpkgs.nixlore.dev>
-References: <419977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] triforce-lv2: refactor package; add myself as maintainer
+Date: Wed, 25 Jun 2025 18:05:08 +0000
+Message-ID: <419729.c3005691099@nixpkgs.nixlore.dev>
+In-Reply-To: <419729@nixpkgs.nixlore.dev>
+References: <419729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419977#issuecomment-3005690818
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419729#issuecomment-3005691099
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result for [#419977](https://github.com/NixOS/nixpkgs/pull/419977)
+Taking your suggestion, I reverted the `stdenvNoCC` proposal and just used a `postInstall` phase to work-around the Makefile entirely. Thank you for reviewing btw I learned a lot.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Would it be worthwhile to disable tests since there are none? 
 
-Command: `nixpkgs-review pr 419977 `
+```diff
+ 
+   cargoHash = "sha256-2FC6wlFJkQryA/bcjF0GjrMQVb8hlUY+muFqPqShWss=";
+ 
++  # There are no cargo tests
++  doCheck = false;
++
+   postInstall = ''
+     install -Dm644 triforce.ttl -t $out/lib/lv2/triforce.lv2/
+     install -Dm644 manifest.ttl -t $out/lib/lv2/triforce.lv2/
+```
 
-Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/15883617260
+Also there is a `performance-test:` recipe within the Makefile but that would require building triforce again to run `examples/performance_test.rs` I think that would just be better solved by upstream transferring that to cargo tests and using a in-rust benchmarking library or equivalent that doesn't have to pull an external dep.
 
----
-### `x86_64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- gcsfuse
-
----
-### `aarch64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- gcsfuse
+Also just confirm with me to remove `with lib;` and I'll do it right away.

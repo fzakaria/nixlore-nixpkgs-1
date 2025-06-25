@@ -1,43 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "satk0" <satk0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] gcsfuse: 2.12.1 -> 2.12.2
-Date: Wed, 25 Jun 2025 17:29:21 +0000
-Message-ID: <419977.patch.82bec569bf68@nixpkgs.nixlore.dev>
-In-Reply-To: <419977@nixpkgs.nixlore.dev>
-References: <419977@nixpkgs.nixlore.dev>
+Subject: [Package request] Qt Design Studio
+Date: Wed, 25 Jun 2025 17:29:57 +0000
+Message-ID: <419978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419977/commits/82bec569bf6856e05c1bbdaecc802583b8954d29
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/419978
+X-GitHub-Login: satk0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e8d7a4d428b081e7f0f7d9285bdef9ec10e17e17)
----
- pkgs/by-name/gc/gcsfuse/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+I've found a repo with qds here: https://git.qt.io/public-demos/qt-design-studio/-/tree/qds-stable?ref_type=heads
 
-diff --git a/pkgs/by-name/gc/gcsfuse/package.nix b/pkgs/by-name/gc/gcsfuse/package.nix
-index 478e79fea8f1..c916e3ddce4e 100644
---- a/pkgs/by-name/gc/gcsfuse/package.nix
-+++ b/pkgs/by-name/gc/gcsfuse/package.nix
-@@ -7,16 +7,16 @@
- 
- buildGo124Module rec {
-   pname = "gcsfuse";
--  version = "2.12.1";
-+  version = "2.12.2";
- 
-   src = fetchFromGitHub {
-     owner = "googlecloudplatform";
-     repo = "gcsfuse";
-     rev = "v${version}";
--    hash = "sha256-5sQU1yVt4oOSpanteeH2eBHNphbPoGPhS8m2ZkPr1sE=";
-+    hash = "sha256-WuCrwL7iM9U4qXtLNntLeOxELe+tR7dsbsJyvdLHVaI=";
-   };
- 
--  vendorHash = "sha256-aXhgl7CQavI6iSQ6AVt9x536bQxlbRIqkUf99MudoYI=";
-+  vendorHash = "sha256-aj3NvgKuaBiAfPNLYK9g7kzBcdeMkC4I6jjtvFHxsU8=";
- 
-   subPackages = [
-     "."
+I tried to build it but it is linked to a problem of mixing qt5 and qt6: https://github.com/NixOS/nixpkgs/issues/357619
+
+I will try to dig deeper into that and will try to make a PR if I success.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/419978

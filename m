@@ -1,19 +1,20 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "ShyAssassin" <ShyAssassin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] vscode-extensions.reditorsupport.r: install languageserver correctly
-Date: Wed, 25 Jun 2025 20:47:49 +0000
-Message-ID: <419880.c3006102027@nixpkgs.nixlore.dev>
-In-Reply-To: <419880@nixpkgs.nixlore.dev>
-References: <419880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] renderdoc: Fix wayland support
+Date: Wed, 25 Jun 2025 20:48:44 +0000
+Message-ID: <419973.c3006104153@nixpkgs.nixlore.dev>
+In-Reply-To: <419973@nixpkgs.nixlore.dev>
+References: <419973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419880#issuecomment-3006102027
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419973#issuecomment-3006104153
+X-GitHub-Login: ShyAssassin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am requesting a committer / someone with permissions to dismiss the review (there was a merge conflict). Compare the patches:
+That is weird i didnt touch anything that would cause this...
+I can build it on my machine with `nix build .#renderdoc` and the PR CI passed... 
+running `nixpkgs-review pr 419973` myself i get the same error.
 
-https://github.com/NixOS/nixpkgs/commit/6c5d2ecc42df044b1c9ef1f8e002db6200731a2d.patch
-
-https://github.com/NixOS/nixpkgs/commit/2dd12d0b76e2c7f442672f557a7461421cc88915.patch
+I tried rebasing to see if this was an issue with something else getting merged but `nix build` works and `nixpkgs-review` still fails.
+I have no clue what would cause `nix build` to build successfully but cause `nixpkgs-review` to fail

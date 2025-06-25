@@ -1,15 +1,21 @@
-From: "Damnjelly" <Damnjelly@users.noreply.github.com>
+From: "DavSanchez" <DavSanchez@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] filebrowser-quantum: init at 0.7.10-beta
-Date: Wed, 25 Jun 2025 20:33:46 +0000
-Message-ID: <419206.c3006066007@nixpkgs.nixlore.dev>
-In-Reply-To: <419206@nixpkgs.nixlore.dev>
-References: <419206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] infrastructure-agent: 1.64.0 -> 1.65.0
+Date: Wed, 25 Jun 2025 20:35:55 +0000
+Message-ID: <419185.r2959584331@nixpkgs.nixlore.dev>
+In-Reply-To: <419185@nixpkgs.nixlore.dev>
+References: <419185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419206#issuecomment-3006066007
-X-GitHub-Login: Damnjelly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419185#pullrequestreview-2959584331
+X-GitHub-Login: DavSanchez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've created a module for filebrowser quantum over [here](https://codeberg.org/gelei/nixdots/src/branch/main/modules/nixos/filebrowser-quantum.nix), but i'm not sure what the best way is to upstream this module
+Approved.
+
+Builds and runs on `aarch64-darwin`.
+
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: DavSanchez <DavSanchez@users.noreply.github.com>

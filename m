@@ -1,21 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [Package request] CoMaps
-Date: Wed, 25 Jun 2025 06:43:19 +0000
-Message-ID: <419794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] appmenu-glib-translator: adress code review
+Date: Wed, 25 Jun 2025 06:44:02 +0000
+Message-ID: <419793.c3003556990@nixpkgs.nixlore.dev>
+In-Reply-To: <419793@nixpkgs.nixlore.dev>
+References: <419793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/419794
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419793#issuecomment-3003556990
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Description: A community-led fork of Organic Maps
-Homepage: https://www.comaps.app
-Repository: https://codeberg.org/comaps/comaps
-License: Apache License, Version 2.0
-
-Should be portable to Linux desktop according to https://codeberg.org/comaps/comaps/issues/548
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/419794
+These are just some minor fixes to the package, like fixing `meta.description`

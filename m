@@ -1,27 +1,15 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fosrl-gerbil: minor refactoring
-Date: Wed, 25 Jun 2025 03:43:27 +0000
-Message-ID: <419532.rc2165594292@nixpkgs.nixlore.dev>
-In-Reply-To: <419532.patch.c463263dcfb7@nixpkgs.nixlore.dev>
-References: <419532@nixpkgs.nixlore.dev> <419532.patch.c463263dcfb7@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_cvc5:_1.2.1_=E2=86=92_1.3.0?=
+Date: Wed, 25 Jun 2025 03:47:58 +0000
+Message-ID: <419186.merged.1750823278@nixpkgs.nixlore.dev>
+In-Reply-To: <419186@nixpkgs.nixlore.dev>
+References: <419186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419532#discussion_r2165594292
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419186
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fo/fosrl-gerbil/package.nix b/pkgs/by-name/fo/fosrl-gerbil/package.nix
-> @@ -3,11 +3,10 @@
-> [...]
->    fetchFromGitHub,
->    buildGoModule,
-> -  replaceVars,
->  }:
->  
->  buildGoModule rec {
-> -  pname = "fosrl-gerbil";
-> +  pname = "gerbil";
-
-Why is this change?
+Merged into master as 6d0f911659e167c2ce0c60be331257f309794cdf.

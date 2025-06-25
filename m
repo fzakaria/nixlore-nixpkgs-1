@@ -1,15 +1,15 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dprint-plugins.dprint-plugin-typescript: 0.95.7 -> 0.95.8
-Date: Wed, 25 Jun 2025 06:46:46 +0000
-Message-ID: <419553.c3003568090@nixpkgs.nixlore.dev>
-In-Reply-To: <419553@nixpkgs.nixlore.dev>
-References: <419553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dprint-plugins.dprint-plugin-markdown: 0.18.0 -> 0.19.0
+Date: Wed, 25 Jun 2025 06:46:54 +0000
+Message-ID: <419412.merged.1750834014@nixpkgs.nixlore.dev>
+In-Reply-To: <419412@nixpkgs.nixlore.dev>
+References: <419412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419553#issuecomment-3003568090
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419412
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 2e2a5da361988c3a260159688f5119aabae245cf.

@@ -1,15 +1,19 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] catalyst-browser: drop
-Date: Wed, 25 Jun 2025 15:22:04 +0000
-Message-ID: <419922.c3005186149@nixpkgs.nixlore.dev>
-In-Reply-To: <419922@nixpkgs.nixlore.dev>
-References: <419922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maintainers/README.md: expand section on maintainer tooling
+Date: Wed, 25 Jun 2025 15:23:24 +0000
+Message-ID: <419690.r2958643887@nixpkgs.nixlore.dev>
+In-Reply-To: <419690@nixpkgs.nixlore.dev>
+References: <419690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419922#issuecomment-3005186149
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419690#pullrequestreview-2958643887
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @jdev082
+Approved.
+
+Excellent writing! Thanks.
+
+Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>

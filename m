@@ -1,13 +1,13 @@
-From: "nerdbude" <nerdbude@users.noreply.github.com>
+From: "fooker" <fooker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] dsym: init at 1.0.3
-Date: Wed, 25 Jun 2025 16:48:52 +0000
-Message-ID: <419494.rc2167178955@nixpkgs.nixlore.dev>
+Date: Wed, 25 Jun 2025 17:07:56 +0000
+Message-ID: <419494.rc2167213404@nixpkgs.nixlore.dev>
 In-Reply-To: <419494.rc2167019038@nixpkgs.nixlore.dev>
 References: <419494@nixpkgs.nixlore.dev> <419494.rc2167019038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419494#discussion_r2167178955
-X-GitHub-Login: nerdbude
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419494#discussion_r2167213404
+X-GitHub-Login: fooker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,10 @@ Content-Transfer-Encoding: 8bit
 > +      type = lib.types.path;
 > +      default = "/home/${config.users.users.${config.users.defaultUser}.name}/.config/";
 
-haha no, this is my own crappy code that I put together with the help of various tutorials. Sorry about that. But I've already learned a lot about Nix's structure and am grateful for any advice. I hope that's okay.
+It is.
+
+I see two ways forward:
+- Simplify it and remove the defaults
+- Have another option to specify the user, use it to also run the unit under that user and default the path to this users home
+
+I'm happy to help if you need some more input.

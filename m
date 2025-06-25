@@ -1,35 +1,56 @@
 From: "Anna" <me@annahaig.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add teken
-Date: Wed, 25 Jun 2025 10:56:25 +0000
-Message-ID: <419840.patch.1938eb21186d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] streamlabels: init at 1.0.0
+Date: Wed, 25 Jun 2025 10:56:26 +0000
+Message-ID: <419840.patch.a6cb518624e4@nixpkgs.nixlore.dev>
 In-Reply-To: <419840@nixpkgs.nixlore.dev>
 References: <419840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419840/commits/1938eb21186d98ec6bce4aae3432cb0821347674
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419840/commits/a6cb518624e4d1bfec7de0e3d796d1660554e29b
 X-GitHub-Login: teken
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/st/streamlabels/package.nix | 31 ++++++++++++++++++++++++
+ 1 file changed, 31 insertions(+)
+ create mode 100644 pkgs/by-name/st/streamlabels/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 25f340886351..d849ee934a59 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -24719,6 +24719,12 @@
-     githubId = 5663576;
-     keys = [ { fingerprint = "6F0F D43B 80E5 583E 60FC  51DC 4936 D067 EB12 AB32"; } ];
-   };
-+  teken = {
-+    email = "me@teken.dev";
-+    github = "teken";
-+    githubId = 1248314;
-+    name = "Anna Haig";
+diff --git a/pkgs/by-name/st/streamlabels/package.nix b/pkgs/by-name/st/streamlabels/package.nix
+new file mode 100644
+index 000000000000..71b1bbfb191c
+--- /dev/null
++++ b/pkgs/by-name/st/streamlabels/package.nix
+@@ -0,0 +1,31 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++}:
++buildGoModule (finalAttrs: {
++  pname = "streamlabels";
++  version = "1.0.0";
++
++  src = fetchFromGitHub {
++    owner = "teken";
++    repo = "streamlabels";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-FAu00SucWHMQbhp9mJYIdPWtbiny09LABYkeZdV10GQ=";
 +  };
-   telotortium = {
-     email = "rirelan@gmail.com";
-     github = "telotortium";
++
++  vendorHash = "sha256-eZQe8gstzj9BxjuZiXV1UFnuzjICJBFjiTpJNGFiyFI=";
++
++  meta = {
++    description = "A small go app to get basic stream labels for twitch";
++    longDescription = ''
++      A simple Go program to generate text files containing Twitch stream information like newest followers, subscribers, and bits leaderboard.
++      These files can then be used as sources in OBS Studio or other streaming software.
++    '';
++    homepage = "https://github.com/teken/streamlabels";
++    license = lib.licenses.gpl3Plus;
++    maintainers = with lib.maintainers; [
++      teken
++    ];
++  };
++})

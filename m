@@ -1,27 +1,38 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] python3Packages.google-adk: init at 1.4.2
-Date: Wed, 25 Jun 2025 06:46:38 +0000
-Message-ID: <419611.rc2165928058@nixpkgs.nixlore.dev>
-In-Reply-To: <419611.patch.042b54c1d891@nixpkgs.nixlore.dev>
-References: <419611@nixpkgs.nixlore.dev> <419611.patch.042b54c1d891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] hyprpanel: init at 0-unstable-2025-06-20
+Date: Wed, 25 Jun 2025 06:47:31 +0000
+Message-ID: <419606.r2956854950@nixpkgs.nixlore.dev>
+In-Reply-To: <419606@nixpkgs.nixlore.dev>
+References: <419606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419611#discussion_r2165928058
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419606#pullrequestreview-2956854950
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/google-adk/default.nix b/pkgs/development/python-modules/google-adk/default.nix
-> @@ -0,0 +1,117 @@
-> [...]
-> +  ];
-> +
-> +  nativeBuildInputs = [
-> +    pythonRelaxDepsHook
-> +  ];
-> +
-> +  pythonRelaxDeps = [
-> +    # project.toml lists requests 2.32.4 as required.
+Approved.
 
-You can pin it, if you need to
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 419606`
+Commit: `a527b3a9bf81b1b98645c2d3f1d2b8afe89557a6`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- hyprpanel
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- hyprpanel
+
+Reviewed-by: PerchunPak <PerchunPak@users.noreply.github.com>

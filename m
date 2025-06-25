@@ -1,34 +1,58 @@
 From: "Jasi" <normalc@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] triforce-lv2: add normalcea as maintainer
-Date: Wed, 25 Jun 2025 00:22:44 +0000
-Message-ID: <419729.patch.2f6dc366e8a8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] triforce-lv2: remove overriding default phases
+Date: Wed, 25 Jun 2025 00:22:45 +0000
+Message-ID: <419729.patch.825cdd97ebd4@nixpkgs.nixlore.dev>
 In-Reply-To: <419729@nixpkgs.nixlore.dev>
 References: <419729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419729/commits/2f6dc366e8a8df99b703ed737611f125f6ba2284
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419729/commits/825cdd97ebd48095267b48b45ba19e9a100dc3c0
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/tr/triforce-lv2/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/by-name/tr/triforce-lv2/package.nix | 18 ++++++++++++------
+ 1 file changed, 12 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/by-name/tr/triforce-lv2/package.nix b/pkgs/by-name/tr/triforce-lv2/package.nix
-index 657233da0b8d..5798e8c57007 100644
+index 5798e8c57007..2418ae07a1fc 100644
 --- a/pkgs/by-name/tr/triforce-lv2/package.nix
 +++ b/pkgs/by-name/tr/triforce-lv2/package.nix
-@@ -30,7 +30,10 @@ rustPlatform.buildRustPackage rec {
-     homepage = "https://github.com/chadmed/triforce";
-     description = "Minimum Variance Distortionless Response adaptive beamformer for the microphone array found in some Apple Silicon laptops";
-     license = licenses.gpl2Plus;
--    maintainers = with maintainers; [ yuka ];
-+    maintainers = with maintainers; [
-+      normalcea
-+      yuka
-+    ];
-     platforms = platforms.linux;
+@@ -2,6 +2,7 @@
+   lib,
+   rustPlatform,
+   fetchFromGitHub,
++  stdenv,
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+@@ -15,16 +16,21 @@ rustPlatform.buildRustPackage rec {
+     hash = "sha256-f4i0S6UaVfs1CUeQRqo22PRgMNwYDNoMunHidI1XzBk=";
    };
- }
+ 
++  postPatch = ''
++    substituteInPlace Makefile \
++      --replace-fail "target/release" \
++                     "target/${stdenv.hostPlatform.rust.cargoShortTarget}/$cargoBuildType"
++  '';
++
+   useFetchCargoVendor = true;
+   cargoHash = "sha256-2FC6wlFJkQryA/bcjF0GjrMQVb8hlUY+muFqPqShWss=";
+ 
+-  installPhase = ''
+-    export LIBDIR=$out/lib
+-    mkdir -p $LIBDIR
++  dontCargoInstall = true;
+ 
+-    make
+-    make install
+-  '';
++  installFlags = [
++    "DESTDIR=$(out)"
++    "LIBDIR=lib"
++  ];
+ 
+   meta = with lib; {
+     homepage = "https://github.com/chadmed/triforce";

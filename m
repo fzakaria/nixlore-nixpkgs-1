@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uv: 0.7.14 -> 0.7.15
-Date: Wed, 25 Jun 2025 19:28:58 +0000
-Message-ID: <419921.merged.1750879738@nixpkgs.nixlore.dev>
-In-Reply-To: <419921@nixpkgs.nixlore.dev>
-References: <419921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] lib/systems: move kernel configuration out of the platform structure
+Date: Wed, 25 Jun 2025 19:29:05 +0000
+Message-ID: <419895.c3005906004@nixpkgs.nixlore.dev>
+In-Reply-To: <419895@nixpkgs.nixlore.dev>
+References: <419895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419921
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419895#issuecomment-3005906004
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e990b3a7b94f74c0ec4ac8f3ca826b4c2cbb2e4c.
+I prolly lack the required expertise for answering this, and the hardware for testing it (I have a BE-only machine, we currently only have a config for building LE).
+
+(sorry about the closing, github UI moved the text box up as i was trying to edit some earlier text…)

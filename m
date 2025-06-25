@@ -1,17 +1,49 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] intel-compute-runtime: disable mitigations
-Date: Wed, 25 Jun 2025 12:52:10 +0000
-Message-ID: <419103.r2958035730@nixpkgs.nixlore.dev>
-In-Reply-To: <419103@nixpkgs.nixlore.dev>
-References: <419103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] corteza: init at 2024.9.2
+Date: Wed, 25 Jun 2025 12:58:28 +0000
+Message-ID: <419513.c3004681035@nixpkgs.nixlore.dev>
+In-Reply-To: <419513@nixpkgs.nixlore.dev>
+References: <419513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419103#pullrequestreview-2958035730
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419513#issuecomment-3004681035
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 419513`
+
+Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/15876077768
+
+---
+### `x86_64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- corteza
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- corteza
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- corteza
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- corteza

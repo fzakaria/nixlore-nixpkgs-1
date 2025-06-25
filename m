@@ -1,38 +1,30 @@
-From: "Gliczy" <129636582+Gliczy@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vencord: 1.12.3 -> 1.12.4
-Date: Wed, 25 Jun 2025 06:23:35 +0000
-Message-ID: <419792.patch.c3a862db042c@nixpkgs.nixlore.dev>
-In-Reply-To: <419792@nixpkgs.nixlore.dev>
-References: <419792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] stormchecker: init at 1.10.0
+Date: Wed, 25 Jun 2025 06:30:07 +0000
+Message-ID: <419571.rc2165897511@nixpkgs.nixlore.dev>
+In-Reply-To: <419571.r2956806192@nixpkgs.nixlore.dev>
+References: <419571@nixpkgs.nixlore.dev> <419571.r2956806192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419792/commits/c3a862db042cc3d1956477a404eaeff1a28dca22
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419571#discussion_r2165897511
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ve/vencord/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/st/stormchecker/carl.nix b/pkgs/by-name/st/stormchecker/carl.nix
+> @@ -0,0 +1,60 @@
+> [...]
+> +  gmp,
+> +  ginac,
+> +  eigen,
+> +  replaceVars,
+> +  gtest,
+> +}:
+> +
+> +stdenv.mkDerivation rec {
 
-diff --git a/pkgs/by-name/ve/vencord/package.nix b/pkgs/by-name/ve/vencord/package.nix
-index 3b919d9e583e..c6498b649e54 100644
---- a/pkgs/by-name/ve/vencord/package.nix
-+++ b/pkgs/by-name/ve/vencord/package.nix
-@@ -14,13 +14,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "vencord";
--  version = "1.12.3";
-+  version = "1.12.4";
- 
-   src = fetchFromGitHub {
-     owner = "Vendicated";
-     repo = "Vencord";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-fOZXgyA61G+D7otNNO8d89ghR/GiYPJ7vSZtj9TeGuU=";
-+    hash = "sha256-x5tbLoNGBT3tS+QXn0piFMM8+uqoQt8gfQJap1TyLmQ=";
-   };
- 
-   pnpmDeps = pnpm_10.fetchDeps {
+```suggestion
+stdenv.mkDerivation (finalAttrs: {
+```
+https://nixos.org/manual/nixpkgs/stable/#sec-using-stdenv (second codeblock in that chapter)

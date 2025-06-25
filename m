@@ -1,15 +1,15 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_openssh:_`ssh-keygen`=E2=80=99s_man_page_says_=E2=80=9Cline?= =?utf-8?q?s_Ns_=3D_Ns_number=E2=80=9D_instead_of_=E2=80=9Clines=3Dnumber?= =?utf-8?q?=E2=80=9D?=
-Date: Wed, 25 Jun 2025 17:41:47 +0000
-Message-ID: <418140.closed.1750873307@nixpkgs.nixlore.dev>
-In-Reply-To: <418140@nixpkgs.nixlore.dev>
-References: <418140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] presage: drop
+Date: Wed, 25 Jun 2025 17:59:18 +0000
+Message-ID: <418258.c3005676741@nixpkgs.nixlore.dev>
+In-Reply-To: <418258@nixpkgs.nixlore.dev>
+References: <418258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/418140
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418258#issuecomment-3005676741
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Why wasn't I pinged?

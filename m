@@ -1,48 +1,82 @@
-From: "mahyarmirrashed" <mahyarmirrashed@users.noreply.github.com>
+From: "Mahyar Mirrashed" <mah.mirr@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.lazydocker-nvim: init at 2025-06-05
-Date: Wed, 25 Jun 2025 06:54:49 +0000
-Message-ID: <419797@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.lazydocker-nvim: init at 2025-06-05
+Date: Wed, 25 Jun 2025 06:54:50 +0000
+Message-ID: <419797.patch.2ef4bc288263@nixpkgs.nixlore.dev>
+In-Reply-To: <419797@nixpkgs.nixlore.dev>
+References: <419797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419797
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419797/commits/2ef4bc288263526729f62fbc61dcf0eb013b84e4
 X-GitHub-Login: mahyarmirrashed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The [lazydocker.nvim](https://github.com/crnvl96/lazydocker.nvim) plugin is the equivalent to the existing `lazygit.nvim` plugin. It allows you to lazily interact with Docker/Podman through a nice TUI without having to remember a bunch of Docker commands.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/applications/editors/vim/plugins/generated.nix | 13 +++++++++++++
+ pkgs/applications/editors/vim/plugins/overrides.nix |  8 ++++++++
+ .../editors/vim/plugins/vim-plugin-names            |  1 +
+ 3 files changed, 22 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/419797
-base-commit: 768fc8e43a3f8f397c20dabf9e95602156bc2027
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 7e0eb9ee3f45..187876b0d493 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -6886,6 +6886,19 @@ final: prev: {
+     meta.hydraPlatforms = [ ];
+   };
+ 
++  lazydocker-nvim = buildVimPlugin {
++    pname = "lazydocker.nvim";
++    version = "2025-06-05";
++    src = fetchFromGitHub {
++      owner = "crnvl96";
++      repo = "lazydocker.nvim";
++      rev = "d5878defd757a193fbd73f12ec54faee9a6b19e1";
++      sha256 = "0vwx3yvy4lqppjgwz5gkqxrbr5m6b6kplh5z0nh5s7i7xqahqm1r";
++    };
++    meta.homepage = "https://github.com/crnvl96/lazydocker.nvim/";
++    meta.hydraPlatforms = [ ];
++  };
++
+   lazygit-nvim = buildVimPlugin {
+     pname = "lazygit.nvim";
+     version = "2025-06-13";
+diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+index 821a7be77646..a2ef41c03cc1 100644
+--- a/pkgs/applications/editors/vim/plugins/overrides.nix
++++ b/pkgs/applications/editors/vim/plugins/overrides.nix
+@@ -118,6 +118,8 @@
+   # typst-preview dependencies
+   tinymist,
+   websocat,
++  # lazydocker.nvim dependencies
++  lazydocker,
+   # luau-lsp-nvim dependencies
+   luau-lsp,
+   # uv.nvim dependencies
+@@ -1533,6 +1535,12 @@ in
+     ];
+   };
+ 
++  lazydocker-nvim = super.lazydocker-nvim.overrideAttrs {
++    runtimeDeps = [
++      lazydocker
++    ];
++  };
++
+   LazyVim = super.LazyVim.overrideAttrs {
+     # Any other dependency is optional
+     dependencies = [ self.lazy-nvim ];
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index b0d7453038b2..ef11875716c3 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -528,6 +528,7 @@ https://github.com/latex-box-team/latex-box/,,
+ https://github.com/dundalek/lazy-lsp.nvim/,HEAD,
+ https://github.com/folke/lazy.nvim/,HEAD,
+ https://github.com/folke/lazydev.nvim/,,
++https://github.com/crnvl96/lazydocker.nvim/,HEAD,
+ https://github.com/kdheepak/lazygit.nvim/,,
+ https://github.com/Julian/lean.nvim/,,
+ https://github.com/leanprover/lean.vim/,,

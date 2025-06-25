@@ -1,56 +1,27 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.haskore: fixed broken package (doJailbreak, dontCheck)
-Date: Wed, 25 Jun 2025 14:37:17 +0000
-Message-ID: <419877.r2958472733@nixpkgs.nixlore.dev>
-In-Reply-To: <419877@nixpkgs.nixlore.dev>
-References: <419877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] workflows/labels: label stale issues
+Date: Wed, 25 Jun 2025 14:38:14 +0000
+Message-ID: <419878.rc2166898932@nixpkgs.nixlore.dev>
+In-Reply-To: <419878.rc2166796501@nixpkgs.nixlore.dev>
+References: <419878@nixpkgs.nixlore.dev> <419878.rc2166796501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419877#pullrequestreview-2958472733
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419878#discussion_r2166898932
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/.github/workflows/labels.yml b/.github/workflows/labels.yml
+> @@ -130,88 +130,129 @@ jobs:
+> [...]
+> -                  head_sha: pull_request.head.sha
+> -                })).data.workflow_runs[0]?.id ??
+> -                  // TODO: Remove this after 2025-09-17, at which point all eval.yml artifacts will have expired.
+> -                  (await github.rest.actions.listWorkflowRuns({
+> +                if (!item.pull_request) {
+> +                  stats.issues++
+> +                } else {
+> +                  stats.prs++
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 419877`
-Commit: `a69e840147fc4a7d20574335f9f597fc0787e17b`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- haskellPackages.haskore
-- haskellPackages.haskore.doc
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- haskellPackages.haskore
-- haskellPackages.haskore.doc
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- haskellPackages.haskore
-- haskellPackages.haskore.doc
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- haskellPackages.haskore
-- haskellPackages.haskore.doc
-
-Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>
+Did `handlePullRequest` and it's indeed much better.

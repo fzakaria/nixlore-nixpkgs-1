@@ -1,19 +1,27 @@
 From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nhentai: 0.5.3 -> 0.5.25
-Date: Wed, 25 Jun 2025 03:33:36 +0000
-Message-ID: <419395.r2956274756@nixpkgs.nixlore.dev>
-In-Reply-To: <419395@nixpkgs.nixlore.dev>
-References: <419395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] overpush: init at 0.4.3
+Date: Wed, 25 Jun 2025 03:34:19 +0000
+Message-ID: <419205.rc2165573231@nixpkgs.nixlore.dev>
+In-Reply-To: <419205.rc2161512781@nixpkgs.nixlore.dev>
+References: <419205@nixpkgs.nixlore.dev> <419205.rc2161512781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419395#pullrequestreview-2956274756
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419205#discussion_r2165573231
 X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ov/overpush/package.nix b/pkgs/by-name/ov/overpush/package.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +
+> +  vendorHash = "sha256-iYG8WHMhr9Q3KozS9WiARN7+xfZXQOsy85f7upBLu2w=";
+> +
+> +  env.CGO_ENABLED = "0";
+> +
+> +  ldflags = [
+> +    "-s"
+> +    "-w"
 
-Can't build (far from my PC), but if Borgo doesn't mind, neither do i. Thx for the contribution
-
-Reviewed-by: acid-bong <acid-bong@users.noreply.github.com>
+-s already implies -w, it's just redundant. Apologies for not being clear in the beginning

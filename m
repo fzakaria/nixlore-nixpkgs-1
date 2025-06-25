@@ -1,47 +1,76 @@
-From: "ProjectInitiative" <ProjectInitiative@users.noreply.github.com>
+From: "Kyle Petryszak" <6314611+ProjectInitiative@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gemini-cli: init at 0.1.1
-Date: Wed, 25 Jun 2025 16:36:15 +0000
-Message-ID: <419958@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gemini-cli: init at 0.1.1
+Date: Wed, 25 Jun 2025 16:36:16 +0000
+Message-ID: <419958.patch.a0e2be987037@nixpkgs.nixlore.dev>
+In-Reply-To: <419958@nixpkgs.nixlore.dev>
+References: <419958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419958
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419958/commits/a0e2be98703778f2e1663e3a09397761158b37d7
 X-GitHub-Login: ProjectInitiative
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-gemini-cli went early access: https://github.com/google-gemini/gemini-cli/tree/main
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [X] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/ge/gemini-cli/package.nix | 51 ++++++++++++++++++++++++++
+ 1 file changed, 51 insertions(+)
+ create mode 100644 pkgs/by-name/ge/gemini-cli/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/419958
-base-commit: 61c0f513911459945e2cb8bf333dc849f1b976ff
+diff --git a/pkgs/by-name/ge/gemini-cli/package.nix b/pkgs/by-name/ge/gemini-cli/package.nix
+new file mode 100644
+index 000000000000..6cf615cacd70
+--- /dev/null
++++ b/pkgs/by-name/ge/gemini-cli/package.nix
+@@ -0,0 +1,51 @@
++{ lib, buildNpmPackage, fetchFromGitHub, nodejs, esbuild, typescript, git }:
++
++buildNpmPackage {
++  pname = "@google/gemini-cli";
++  version = "0.1.1";
++
++  src = fetchFromGitHub {
++    owner = "google-gemini";
++    repo = "gemini-cli";
++      src = fetchFromGitHub {
++    owner = "google-gemini";
++    repo = "gemini-cli";
++    rev = "af4dfd9327950d99cc2740b3cdd91e3186258a7a";
++    hash = "sha256-iUTdkaPVhC8DWFdzlhu7mGFRZnLLgL4eNrvmnveWzms=";
++  };
++
++  npmDepsHash = "sha256-2zyMrVykKtN+1ePQko9MVhm79p7Xbo9q0+r/P22buQA=";
++
++  nativeBuildInputs = [
++    nodejs
++    esbuild
++    typescript
++    git
++  ];
++
++  prepack = ''
++    mkdir -p packages/core/src
++    echo "export const GIT_COMMIT_INFO = { hash: 'unknown', date: 'unknown' };" > packages/core/src/git-commit-info.js
++  '';
++
++  postInstall = ''
++    # The path to the node_modules where the main package is installed
++    target_node_modules=$out/lib/node_modules/@google/gemini-cli/node_modules
++
++    # Remove the broken symlinks created by npm workspaces
++    rm -f $target_node_modules/@google/gemini-cli
++    rm -f $target_node_modules/@google/gemini-cli-core
++
++    # Copy the actual built workspace packages into node_modules
++    cp -r ./packages/cli $target_node_modules/@google/gemini-cli
++    cp -r ./packages/core $target_node_modules/@google/gemini-cli-core
++  '';
++
++  meta = with lib; {
++    description = "An open-source AI agent that brings the power of Gemini directly into your terminal.";
++    homepage = "https://github.com/google-gemini/gemini-cli";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ projectinitiative ];
++  };
++}
++

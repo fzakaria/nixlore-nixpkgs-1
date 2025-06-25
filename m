@@ -1,24 +1,15 @@
-From: "GiggleSquid" <GiggleSquid@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] vintagestory: 1.20.11 -> 1.20.12, improve perf, add dtomvan as maintainer
-Date: Wed, 25 Jun 2025 18:20:20 +0000
-Message-ID: <414847.c3005728573@nixpkgs.nixlore.dev>
+Date: Wed, 25 Jun 2025 18:30:28 +0000
+Message-ID: <414847.c3005754948@nixpkgs.nixlore.dev>
 In-Reply-To: <414847@nixpkgs.nixlore.dev>
 References: <414847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414847#issuecomment-3005728573
-X-GitHub-Login: GiggleSquid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414847#issuecomment-3005754948
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That explanation is amazing, thank you!
-
-I'm very aware this pull is 3 weeks old now, and I won't have a chance to do a proper review until next week.
-If another maintainer wants to review this and approve in the mean time I'm more than happy to defer to them.
-
-Alternatively if you want to change this PR or create a new one with my "pre-approved" list of commits I'll happily approve that.
-
-Or, ofc, we'll have to wait until I have the time to do a proper review
-
-Edit: PS. And obviously someone with merge powers can just merge it anyway if they agree with the changes.
+Allright. I'll just split this PR in two: (1) the current PR, only left with the changes you've approved, and (2) a new PR, with all other changes, called something like `vintagestory: modernize`. Hope that helps.

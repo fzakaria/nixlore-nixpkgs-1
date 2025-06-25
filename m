@@ -1,40 +1,27 @@
-From: "Hugo Herter" <git@hugoherter.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.cut-cross-entropy: 25.3.1 -> 25.5.1
-Date: Wed, 25 Jun 2025 07:43:15 +0000
-Message-ID: <419813.patch.3724ebc9d5d3@nixpkgs.nixlore.dev>
-In-Reply-To: <419813@nixpkgs.nixlore.dev>
-References: <419813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maintainers/README.md: expand section on maintainer tooling
+Date: Wed, 25 Jun 2025 07:44:49 +0000
+Message-ID: <419690.rc2166033951@nixpkgs.nixlore.dev>
+In-Reply-To: <419690.rc2165819252@nixpkgs.nixlore.dev>
+References: <419690@nixpkgs.nixlore.dev> <419690.rc2165819252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419813/commits/3724ebc9d5d357313a23944c08a8e156f272589d
-X-GitHub-Login: hoh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419690#discussion_r2166033951
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/cut-cross-entropy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/maintainers/README.md b/maintainers/README.md
+> @@ -58,10 +58,33 @@ person as a reviewer, and then waiting a week for a reaction.
+> [...]
+> +[asymmetric/nixpkgs-update-notifier](https://github.com/asymmetric/nixpkgs-update-notifier) is a matrix
+> +bot that scrapes the [nixpkgs-update logs](https://nixpkgs-update-logs.nix-community.org/) and notifies
+> +you if nixpkgs-update/@r-ryantm fails to update any of the packages you've subscribed to.
+> +
+> +[repology.org](https://repology.org) tracks and compares the versions of packages between various package repositories, letting you know what packages may be out of date or insecure.
+> +You can view what packages a specific maintainer maintains and subscribe to updates with atom/rss. Example: [repology.org/maintainer/pbsds](https://repology.org/maintainer/pbsds%40hotmail.com).
+> +
+> +[nixpk.gs/pr-tracker](https://nixpk.gs/pr-tracker.html) and [nixpkgs-tracker.ocfox.me](https://nixpkgs-tracker.ocfox.me/)
 
-diff --git a/pkgs/development/python-modules/cut-cross-entropy/default.nix b/pkgs/development/python-modules/cut-cross-entropy/default.nix
-index f62b88267c7d..dd9b90b42a64 100644
---- a/pkgs/development/python-modules/cut-cross-entropy/default.nix
-+++ b/pkgs/development/python-modules/cut-cross-entropy/default.nix
-@@ -24,7 +24,7 @@
- 
- buildPythonPackage {
-   pname = "cut-cross-entropy";
--  version = "25.3.1";
-+  version = "25.5.1";
-   pyproject = true;
- 
-   # The `ml-cross-entropy` Pypi comes from a third-party.
-@@ -32,7 +32,7 @@ buildPythonPackage {
-   src = fetchFromGitHub {
-     owner = "apple";
-     repo = "ml-cross-entropy";
--    rev = "24fbe4b5dab9a6c250a014573613c1890190536c"; # no tags
-+    rev = "b616b222976b235647790a16d0388338b9e18941"; # no tags
-     hash = "sha256-BVPon+T7chkpozX/IZU3KZMw1zRzlYVvF/22JWKjT2Y=";
-   };
- 
+I remember it chocking maybe a year or more ago during some CVE event, but also I remember you back then following up with changes to handle it going forward. I put it first due to its IMO superior presentation

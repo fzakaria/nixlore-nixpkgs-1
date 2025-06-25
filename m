@@ -1,17 +1,15 @@
-From: "wrbbz" <wrbbz@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.lxml-html-clean: pin libxml2 to 2.13.8
-Date: Wed, 25 Jun 2025 22:01:58 +0000
-Message-ID: <419870.c3006369092@nixpkgs.nixlore.dev>
-In-Reply-To: <419870@nixpkgs.nixlore.dev>
-References: <419870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-25.05] [python3Packages.]uv: remove `cmake`, reuse existing `uv` binary.
+Date: Wed, 25 Jun 2025 22:05:53 +0000
+Message-ID: <420015.merged.1750889153@nixpkgs.nixlore.dev>
+In-Reply-To: <420015@nixpkgs.nixlore.dev>
+References: <420015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419870#issuecomment-3006369092
-X-GitHub-Login: wrbbz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420015
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Eval jobs have been fixed. Overlay did the trick
-
-Returned back to `fetchTarball`
+Merged into release-25.05 as f66a49001fcde51157ca84f49997976337542c27.

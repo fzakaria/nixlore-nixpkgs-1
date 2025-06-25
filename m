@@ -1,15 +1,17 @@
-From: "matshch" <matshch@users.noreply.github.com>
+From: "tejing1" <tejing1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/documentation: meta.doc for custom modules does not work anymore
-Date: Tue, 24 Jun 2025 13:02:29 +0000
-Message-ID: <412451.closed.1750770149@nixpkgs.nixlore.dev>
-In-Reply-To: <412451@nixpkgs.nixlore.dev>
-References: <412451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qmk: Add appdirs to propagatedBuildInputs
+Date: Wed, 25 Jun 2025 01:00:40 +0000
+Message-ID: <412129.c3002274254@nixpkgs.nixlore.dev>
+In-Reply-To: <412129@nixpkgs.nixlore.dev>
+References: <412129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/412451
-X-GitHub-Login: matshch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412129#issuecomment-3002274254
+X-GitHub-Login: tejing1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Just had to debug this. To be precise, this happens when building qmk_firmware <= [0.26.9](https://github.com/qmk/qmk_firmware/blob/0.26.9/requirements.txt). (compare [0.26.10](https://github.com/qmk/qmk_firmware/blob/0.26.10/requirements.txt))
+
+Given that the [zsa fork](https://github.com/zsa/qmk_firmware) of qmk_firmware still uses 0.24 by default, this is going to affect a fair number of people.

@@ -1,17 +1,52 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "karstx" <karstx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: floorp: floorp sometimes crashes when navigating youtube
-Date: Wed, 25 Jun 2025 20:27:09 +0000
-Message-ID: <418473.c3006048982@nixpkgs.nixlore.dev>
-In-Reply-To: <418473@nixpkgs.nixlore.dev>
-References: <418473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cynthion: build FPGA bitstreams
+Date: Wed, 25 Jun 2025 20:27:34 +0000
+Message-ID: <418303.c3006049991@nixpkgs.nixlore.dev>
+In-Reply-To: <418303@nixpkgs.nixlore.dev>
+References: <418303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/418473#issuecomment-3006048982
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418303#issuecomment-3006049991
+X-GitHub-Login: karstx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> [@PerchunPak](https://github.com/PerchunPak) i tried reverting floorp to nixpkgs commit to [dc7c5e0](https://github.com/NixOS/nixpkgs/commit/dc7c5e0b377ec264e3484c65ab934207e80327e4) and it seems to work for me, is this when it broke for you?
+## `nixpkgs-review` result
 
-I am not sure where you got that commit, but the issue has appeared right after https://github.com/NixOS/nixpkgs/pull/412425
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 418303`
+Commit: `7c80fac465bb459ca3f029f232cc3889f2de78e3`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python312Packages.cynthion
+- python312Packages.cynthion.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python312Packages.cynthion
+- python312Packages.cynthion.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- python312Packages.cynthion
+- python312Packages.cynthion.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- python312Packages.cynthion
+- python312Packages.cynthion.dist

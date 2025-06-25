@@ -1,13 +1,13 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] overpush: init at 0.4.3
-Date: Wed, 25 Jun 2025 03:34:19 +0000
-Message-ID: <419205.rc2165573231@nixpkgs.nixlore.dev>
+Date: Wed, 25 Jun 2025 03:38:22 +0000
+Message-ID: <419205.rc2165582660@nixpkgs.nixlore.dev>
 In-Reply-To: <419205.rc2161512781@nixpkgs.nixlore.dev>
 References: <419205@nixpkgs.nixlore.dev> <419205.rc2161512781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419205#discussion_r2165573231
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419205#discussion_r2165582660
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    "-s"
 > +    "-w"
 
--s already implies -w, it's just redundant. Apologies for not being clear in the beginning
+Good suggestion indeed, thanks.

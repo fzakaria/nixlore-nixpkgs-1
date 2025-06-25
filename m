@@ -1,40 +1,31 @@
 From: "Jasi" <normalc@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] speakersafetyd: use `DESTDIR` variable in `installFlags` attribute
-Date: Wed, 25 Jun 2025 23:28:48 +0000
-Message-ID: <420070.patch.e8e99e359532@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] speakersafetyd: shorten package description
+Date: Wed, 25 Jun 2025 23:28:49 +0000
+Message-ID: <420070.patch.9e2581c4de73@nixpkgs.nixlore.dev>
 In-Reply-To: <420070@nixpkgs.nixlore.dev>
 References: <420070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420070/commits/e8e99e359532cb20561cb63aebab3657b8e58e0b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420070/commits/9e2581c4de7374636b7f0d989252cc168261f934
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sp/speakersafetyd/package.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+ pkgs/by-name/sp/speakersafetyd/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/sp/speakersafetyd/package.nix b/pkgs/by-name/sp/speakersafetyd/package.nix
-index 79092541d6a2..1f4226419f55 100644
+index 1f4226419f55..846a1473c34e 100644
 --- a/pkgs/by-name/sp/speakersafetyd/package.nix
 +++ b/pkgs/by-name/sp/speakersafetyd/package.nix
-@@ -35,11 +35,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   '';
+@@ -47,7 +47,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   doInstallCheck = true;
  
-   installFlags = [
--    "BINDIR=$(out)/bin"
--    "UNITDIR=$(out)/lib/systemd/system"
--    "UDEVDIR=$(out)/lib/udev/rules.d"
--    "SHAREDIR=$(out)/share"
--    "TMPFILESDIR=$(out)/lib/tmpfiles.d"
-+    "DESTDIR=$(out)"
-+    "BINDIR=bin"
-+    "UNITDIR=lib/systemd/system"
-+    "UDEVDIR=lib/udev/rules.d"
-+    "SHAREDIR=share"
-+    "TMPFILESDIR=lib/tmpfiles.d"
-   ];
- 
-   dontCargoInstall = true;
+   meta = with lib; {
+-    description = "Userspace daemon written in Rust that implements an analogue of the Texas Instruments Smart Amp speaker protection model";
++    description = "Userspace daemon that implements the Smart Amp protection model";
+     mainProgram = "speakersafetyd";
+     homepage = "https://github.com/AsahiLinux/speakersafetyd";
+     maintainers = with maintainers; [

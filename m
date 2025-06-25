@@ -1,17 +1,20 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "commiterate" <commiterate@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] postgresql.withPackages.pg_config: fix paths
-Date: Tue, 24 Jun 2025 08:04:02 +0000
-Message-ID: <407920.c2999253012@nixpkgs.nixlore.dev>
-In-Reply-To: <407920@nixpkgs.nixlore.dev>
-References: <407920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab-runner: 17.11.0 -> 18.1.0
+Date: Wed, 25 Jun 2025 01:52:26 +0000
+Message-ID: <407661.c3002335761@nixpkgs.nixlore.dev>
+In-Reply-To: <407661@nixpkgs.nixlore.dev>
+References: <407661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407920#issuecomment-2999253012
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407661#issuecomment-3002335761
+X-GitHub-Login: commiterate
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm... odd. My force-push and nixpkgs-ci closing the PR temporarily happened at the same time - and now the PR can't be re-opened anymore.
+GitLab 18 is merged. We can move this out of draft and bump to match.
 
-Will open a new PR, targeting staging due to the rebuilds.
+- https://github.com/NixOS/nixpkgs/pull/408380
+- https://github.com/NixOS/nixpkgs/pull/409536
+- https://github.com/NixOS/nixpkgs/pull/416069
+- https://github.com/NixOS/nixpkgs/pull/418257

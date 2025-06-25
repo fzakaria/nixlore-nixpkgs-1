@@ -1,8 +1,8 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [Backport release-25.05] hyprpanel: init at 0-unstable-2025-06-20
-Date: Wed, 25 Jun 2025 06:39:14 +0000
-Message-ID: <419606.closed.1750833554@nixpkgs.nixlore.dev>
+Date: Wed, 25 Jun 2025 06:39:17 +0000
+Message-ID: <419606.reopened.1750833557@nixpkgs.nixlore.dev>
 In-Reply-To: <419606@nixpkgs.nixlore.dev>
 References: <419606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

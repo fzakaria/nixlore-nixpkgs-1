@@ -1,49 +1,27 @@
-From: "andrew-field" <andrew-field@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iw4x-launcher: init at 0.10.10
-Date: Wed, 25 Jun 2025 11:34:11 +0000
-Message-ID: <419845.c3004444414@nixpkgs.nixlore.dev>
-In-Reply-To: <419845@nixpkgs.nixlore.dev>
-References: <419845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protoc-gen-lint: init at 0.3.0
+Date: Wed, 25 Jun 2025 11:34:13 +0000
+Message-ID: <419837.rc2166495340@nixpkgs.nixlore.dev>
+In-Reply-To: <419837.rc2166420557@nixpkgs.nixlore.dev>
+References: <419837@nixpkgs.nixlore.dev> <419837.rc2166420557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419845#issuecomment-3004444414
-X-GitHub-Login: andrew-field
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419837#discussion_r2166495340
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/pr/protoc-gen-lint/package.nix b/pkgs/by-name/pr/protoc-gen-lint/package.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +  lib,
+> +  buildGoModule,
+> +  fetchFromGitHub,
+> +}:
+> +
+> +buildGoModule (finalAttrs: {
+> +  pname = "protoc-gen-lint";
+> +  version = "0.3.0";
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 419845`
-
-Logs: https://github.com/andrew-field/nixpkgs-review-gha/actions/runs/15875014083
-
----
-### `x86_64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- launcher
-
----
-### `aarch64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- launcher
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- launcher
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- launcher
+Yeah that's fine. It's only really necessary when there's significant dependency rot or vulns :slightly_smiling_face:

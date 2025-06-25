@@ -1,51 +1,115 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] starboard: 0.15.25 -> 0.15.26
-Date: Wed, 25 Jun 2025 12:08:48 +0000
-Message-ID: <419851@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] starboard: 0.15.25 -> 0.15.26
+Date: Wed, 25 Jun 2025 12:08:49 +0000
+Message-ID: <419851.patch.8789d7a1d0f6@nixpkgs.nixlore.dev>
+In-Reply-To: <419851@nixpkgs.nixlore.dev>
+References: <419851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419851
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419851/commits/8789d7a1d0f601612d7845a9f739f8009dff234c
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
 Diff: https://github.com/aquasecurity/starboard/compare/v0.15.25...v0.15.26
 
 Changelog: https://github.com/aquasecurity/starboard/releases/tag/v0.15.26
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - `sandbox = relaxed`
-  - [X] `sandbox = true`
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - (Module updates) Added a release notes entry if the change is significant
-  - (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/st/starboard/package.nix | 36 +++++++++++++++------------
+ 1 file changed, 20 insertions(+), 16 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/419851
-base-commit: eabba34075ff34e4c2312a2ffce747b2e2c94a77
+diff --git a/pkgs/by-name/st/starboard/package.nix b/pkgs/by-name/st/starboard/package.nix
+index 2b513ae3f1b3..c1040b0308c1 100644
+--- a/pkgs/by-name/st/starboard/package.nix
++++ b/pkgs/by-name/st/starboard/package.nix
+@@ -1,19 +1,23 @@
+ {
+   lib,
++  stdenv,
+   buildGoModule,
+   fetchFromGitHub,
+   installShellFiles,
++  versionCheckHook,
+ }:
+ 
+-buildGoModule rec {
++buildGoModule (finalAttrs: {
+   pname = "starboard";
+-  version = "0.15.25";
++  version = "0.15.26";
++
++  __darwinAllowLocalNetworking = true; # for tests
+ 
+   src = fetchFromGitHub {
+     owner = "aquasecurity";
+     repo = "starboard";
+-    rev = "v${version}";
+-    hash = "sha256-mCYnJ1SFa3OuYQlPWTq9vWV9s/jtaQ6dOousV/UNR18=";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-yQ4ABzN8EvD5qs0yjTaihM145K79LglprC2nlqAw0XU=";
+     # populate values that require us to use git. By doing this in postFetch we
+     # can delete .git afterwards and maintain better reproducibility of the src.
+     leaveDotGit = true;
+@@ -25,7 +29,7 @@ buildGoModule rec {
+       find "$out" -name .git -print0 | xargs -0 rm -rf
+     '';
+   };
+-  vendorHash = "sha256-qujObGBxUFGxtrdlJmTOTW6HUbDCjNSElPqhQfYqId4=";
++  vendorHash = "sha256-6SqghCM2dwNyosZo0wfMMHlgrgY+Ts+7lIN7+qSp0GI=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
+@@ -34,18 +38,22 @@ buildGoModule rec {
+   ldflags = [
+     "-s"
+     "-w"
+-    "-X main.version=v${version}"
++    "-X main.version=v${finalAttrs.version}"
+   ];
+ 
+   # ldflags based on metadata from git and source
+   preBuild = ''
+-    ldflags+=" -X main.gitCommit=$(cat COMMIT)"
+-    ldflags+=" -X main.buildDate=$(cat SOURCE_DATE_EPOCH)"
++    ldflags+=" -X main.commit=$(cat COMMIT)"
++    ldflags+=" -X main.date=$(cat SOURCE_DATE_EPOCH)"
+   '';
+ 
+   preCheck = ''
+     # Remove test that requires networking
+     rm pkg/plugin/aqua/client/client_integration_test.go
++    ${lib.optionalString (stdenv.isDarwin && stdenv.isx86_64) ''
++      # Remove "[It] should make a request to fetch registries" test that fails on x86_64-darwin
++      rm pkg/plugin/aqua/client/client_test.go
++    ''}
+ 
+     # Feed in all but the integration tests for testing
+     # This is because subPackages above limits what is built to just what we
+@@ -62,17 +70,13 @@ buildGoModule rec {
+       --zsh <($out/bin/starboard completion zsh)
+   '';
+ 
++  nativeInstallCheckInputs = [ versionCheckHook ];
+   doInstallCheck = true;
+-  installCheckPhase = ''
+-    runHook preInstallCheck
+-    $out/bin/starboard --help
+-    $out/bin/starboard version | grep "v${version}"
+-    runHook postInstallCheck
+-  '';
++  versionCheckProgramArg = "version";
+ 
+   meta = {
+     homepage = "https://github.com/aquasecurity/starboard";
+-    changelog = "https://github.com/aquasecurity/starboard/releases/tag/v${version}";
++    changelog = "https://github.com/aquasecurity/starboard/releases/tag/v${finalAttrs.version}";
+     description = "Kubernetes-native security tool kit";
+     mainProgram = "starboard";
+     longDescription = ''
+@@ -87,4 +91,4 @@ buildGoModule rec {
+     license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [ jk ];
+   };
+-}
++})

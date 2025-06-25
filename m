@@ -1,15 +1,15 @@
-From: "0xlua" <0xlua@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: hurl
-Date: Wed, 25 Jun 2025 14:28:41 +0000
-Message-ID: <419171.closed.1750861721@nixpkgs.nixlore.dev>
-In-Reply-To: <419171@nixpkgs.nixlore.dev>
-References: <419171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jetbrains.{idea,pycharm}-community-src: 2025.1.1.1 -> 2025.1.2
+Date: Wed, 25 Jun 2025 14:35:26 +0000
+Message-ID: <419284.c3005030033@nixpkgs.nixlore.dev>
+In-Reply-To: <419284@nixpkgs.nixlore.dev>
+References: <419284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/419171
-X-GitHub-Login: 0xlua
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419284#issuecomment-3005030033
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Note: 2025.1.3 is now available

@@ -1,84 +1,112 @@
 From: "Johan Herland" <johan@herland.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.everett: init at 3.4.0
-Date: Wed, 25 Jun 2025 13:07:23 +0000
-Message-ID: <419869.patch.b20f397ed061@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.comet-ml: init at 3.53.0
+Date: Wed, 25 Jun 2025 13:07:24 +0000
+Message-ID: <419869.patch.30068508fd4f@nixpkgs.nixlore.dev>
 In-Reply-To: <419869@nixpkgs.nixlore.dev>
 References: <419869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419869/commits/b20f397ed06188a3014e0ccf51d7eb0d2c414263
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419869/commits/30068508fd4f785bcac347f0dfaca6a1b7b6ad02
 X-GitHub-Login: jherland
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/everett/default.nix        | 45 +++++++++++++++++++
+ .../python-modules/comet-ml/default.nix       | 73 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 47 insertions(+)
- create mode 100644 pkgs/development/python-modules/everett/default.nix
+ 2 files changed, 75 insertions(+)
+ create mode 100644 pkgs/development/python-modules/comet-ml/default.nix
 
-diff --git a/pkgs/development/python-modules/everett/default.nix b/pkgs/development/python-modules/everett/default.nix
+diff --git a/pkgs/development/python-modules/comet-ml/default.nix b/pkgs/development/python-modules/comet-ml/default.nix
 new file mode 100644
-index 000000000000..718e68c10ef7
+index 000000000000..a1933a4bfa00
 --- /dev/null
-+++ b/pkgs/development/python-modules/everett/default.nix
-@@ -0,0 +1,45 @@
++++ b/pkgs/development/python-modules/comet-ml/default.nix
+@@ -0,0 +1,73 @@
 +{
 +  lib,
 +  buildPythonPackage,
-+  fetchFromGitHub,
-+  configobj,
-+  pytestCheckHook,
-+  pyyaml,
++  fetchPypi,
++  dulwich,
++  everett,
++  importlib-metadata,
++  jsonschema,
++  numpy,
++  psutil,
++  python-box,
++  requests,
++  requests-toolbelt,
++  rich,
++  semantic-version,
++  sentry-sdk,
 +  setuptools,
-+  sphinx,
++  simplejson,
++  urllib3,
++  wrapt,
++  wurlitzer,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "everett";
-+  version = "3.4.0";
-+  pyproject = true;
++  pname = "comet-ml";
++  version = "3.53.0";
 +
-+  src = fetchFromGitHub {
-+    owner = "willkg";
-+    repo = "everett";
-+    tag = "v${version}";
-+    hash = "sha256-olYxUbsKaL7C5UTAPwW+EufjbWbbHZdZcQ/lfogNJrg=";
++  src = fetchPypi {
++    pname = "comet_ml";
++    inherit version;
++    hash = "sha256-KYMe6lDNj5nyXaB0hsk2STwGATkAuRwr8SSzlz3W4tA=";
 +  };
 +
-+  build-system = [ setuptools ];
++  pyproject = true;
++  build-system = [
++    setuptools
++  ];
 +
 +  dependencies = [
-+    configobj
-+    pyyaml
++    dulwich
++    everett
++    importlib-metadata
++    jsonschema
++    numpy
++    psutil
++    python-box
++    requests
++    requests-toolbelt
++    rich
++    semantic-version
++    sentry-sdk
++    simplejson
++    urllib3
++    wrapt
++    wurlitzer
 +  ];
 +
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    sphinx
++  pythonRelaxDeps = [
++    "everett"
++    "python-box"
 +  ];
 +
-+  pythonImportsCheck = [ "everett" ];
++  pythonImportsCheck = [ "comet_ml" ];
 +
 +  meta = {
-+    description = "Python configuration library for your app";
-+    homepage = "https://github.com/willkg/everett";
-+    changelog = "https://github.com/willkg/everett/releases/tag/${version}";
-+    license = lib.licenses.mpl20;
++    description = "Platform designed to help machine learning teams track, compare, explain, and optimize their models";
++    homepage = "https://www.comet.com/site/";
++    changelog = "https://www.comet.com/docs/v2/api-and-sdk/python-sdk/releases/";
++    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ jherland ];
++    mainProgram = "comet";
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index eefb6e452e83..40a0b89240e9 100644
+index 40a0b89240e9..12bdfaa1046a 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4851,6 +4851,8 @@ self: super: with self; {
+@@ -2871,6 +2871,8 @@ self: super: with self; {
  
-   events = callPackage ../development/python-modules/events { };
+   colout = callPackage ../development/python-modules/colout { };
  
-+  everett = callPackage ../development/python-modules/everett { };
++  comet-ml = callPackage ../development/python-modules/comet-ml { };
 +
-   evohome-async = callPackage ../development/python-modules/evohome-async { };
+   cometblue-lite = callPackage ../development/python-modules/cometblue-lite { };
  
-   evolutionhttp = callPackage ../development/python-modules/evolutionhttp { };
+   comicapi = callPackage ../development/python-modules/comicapi { };

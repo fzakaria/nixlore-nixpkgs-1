@@ -1,25 +1,46 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] triforce-lv2: refactor package; add myself as maintainer
-Date: Wed, 25 Jun 2025 22:43:33 +0000
-Message-ID: <419729.c3006448735@nixpkgs.nixlore.dev>
-In-Reply-To: <419729@nixpkgs.nixlore.dev>
-References: <419729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] similarity: init at 0.2.4
+Date: Wed, 25 Jun 2025 22:44:03 +0000
+Message-ID: <419901.r2959881693@nixpkgs.nixlore.dev>
+In-Reply-To: <419901@nixpkgs.nixlore.dev>
+References: <419901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419729#issuecomment-3006448735
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419901#pullrequestreview-2959881693
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@yuyuyureka 
+Approved.
 
-> r-ryantm can update it just fine with its default update script
+LGTM, seems like and standard rust package.
 
-However, this prevents the use of the `maintainers/scripts/update.nix`
+You may also consider adding the following changes, if you want to:
+```patch
+diff --git a/pkgs/by-name/si/similarity-ts/package.nix b/pkgs/by-name/si/similarity-ts/package.nix
+index bc106f6953ca..0afb100d9df6 100644
+--- a/pkgs/by-name/si/similarity-ts/package.nix
++++ b/pkgs/by-name/si/similarity-ts/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   rustPlatform,
+   fetchFromGitHub,
++  versionCheckHook,
+ }:
 
-```shellsession
-$ nix-shell maintainers/scripts/update.nix --argstr package "triforce-lv2"
+ rustPlatform.buildRustPackage (finalAttrs: {
+@@ -17,6 +18,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
-error: Package with an attribute name `triforce-lv2` does not have a `passthru.updateScript` attribute defined.
+   cargoHash = "sha256-mWXH82jx1hb1SMkDSL2rjc+UjtcRGHHKa7evWdmHcxA=";
+
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  versionCheckProgramArg = "--version";
++  doInstallCheck = true;
++
+   meta = {
+     description = "TypeScript/JavaScript code similarity detection tool";
+     homepage = "https://github.com/mizchi/similarity-ts";
 ```
+
+Reviewed-by: TomaSajt <TomaSajt@users.noreply.github.com>

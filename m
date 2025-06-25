@@ -1,15 +1,17 @@
-From: "slendidev" <slendidev@users.noreply.github.com>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: openseeface: Exception during iniitalization
-Date: Wed, 25 Jun 2025 08:03:40 +0000
-Message-ID: <416681.c3003779473@nixpkgs.nixlore.dev>
-In-Reply-To: <416681@nixpkgs.nixlore.dev>
-References: <416681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bfs: 4.0.6 -> 4.0.8
+Date: Wed, 25 Jun 2025 08:36:58 +0000
+Message-ID: <417054.r2957218516@nixpkgs.nixlore.dev>
+In-Reply-To: <417054@nixpkgs.nixlore.dev>
+References: <417054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/416681#issuecomment-3003779473
-X-GitHub-Login: slendidev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417054#pullrequestreview-2957218516
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually, since this throws from onnxruntime, it might be an issue there. @puffnfresh @ck3d @cbourjau -- tagging for visibility. Would you mind taking a look if you have a chance? Thanks.
+Approved.
+
+Reviewed-by: cafkafk <cafkafk@users.noreply.github.com>

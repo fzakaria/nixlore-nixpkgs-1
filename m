@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] poliedros: 1.0.1 -> 1.5.0
-Date: Wed, 25 Jun 2025 06:01:05 +0000
-Message-ID: <419788.patch.ea13ae305692@nixpkgs.nixlore.dev>
-In-Reply-To: <419788@nixpkgs.nixlore.dev>
-References: <419788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maintainers/README.md: expand section on maintainer tooling
+Date: Wed, 25 Jun 2025 06:02:20 +0000
+Message-ID: <419690.rc2165857553@nixpkgs.nixlore.dev>
+In-Reply-To: <419690.rc2165819252@nixpkgs.nixlore.dev>
+References: <419690@nixpkgs.nixlore.dev> <419690.rc2165819252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419788/commits/ea13ae3056922422e18809c548e8d868f7a3b8a1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419690#discussion_r2165857553
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/po/poliedros/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/maintainers/README.md b/maintainers/README.md
+> @@ -58,10 +58,33 @@ person as a reviewer, and then waiting a week for a reaction.
+> [...]
+> +[asymmetric/nixpkgs-update-notifier](https://github.com/asymmetric/nixpkgs-update-notifier) is a matrix
+> +bot that scrapes the [nixpkgs-update logs](https://nixpkgs-update-logs.nix-community.org/) and notifies
+> +you if nixpkgs-update/@r-ryantm fails to update any of the packages you've subscribed to.
+> +
+> +[repology.org](https://repology.org) tracks and compares the versions of packages between various package repositories, letting you know what packages may be out of date or insecure.
+> +You can view what packages a specific maintainer maintains and subscribe to updates with atom/rss. Example: [repology.org/maintainer/pbsds](https://repology.org/maintainer/pbsds%40hotmail.com).
+> +
+> +[nixpk.gs/pr-tracker](https://nixpk.gs/pr-tracker.html) and [nixpkgs-tracker.ocfox.me](https://nixpkgs-tracker.ocfox.me/)
 
-diff --git a/pkgs/by-name/po/poliedros/package.nix b/pkgs/by-name/po/poliedros/package.nix
-index c1d36e41db39..48bb166275a2 100644
---- a/pkgs/by-name/po/poliedros/package.nix
-+++ b/pkgs/by-name/po/poliedros/package.nix
-@@ -14,7 +14,7 @@
-   nix-update-script,
- }:
- let
--  version = "1.0.1";
-+  version = "1.5.0";
- in
- python3Packages.buildPythonApplication {
-   pname = "poliedros";
-@@ -25,7 +25,7 @@ python3Packages.buildPythonApplication {
-     owner = "kriptolix";
-     repo = "Poliedros";
-     tag = "v${version}";
--    hash = "sha256-1lYEsfyl6ckH1TmMLRP+flnm77INiA8ntnGVWnwpLvs=";
-+    hash = "sha256-1itBovF5xGB8zMedtKKcQ2FJeOd5gT1COrJtwEOgdbk=";
-   };
- 
-   nativeBuildInputs = [
+already mentioned. i made sure to include it since it is not limited by the api restrictions of the gh token on the server

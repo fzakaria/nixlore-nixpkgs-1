@@ -1,17 +1,17 @@
-From: "MisileLab" <MisileLab@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scenefx: 0.2.1 -> 0.3
-Date: Tue, 24 Jun 2025 17:28:32 +0000
-Message-ID: <415228.c3001301971@nixpkgs.nixlore.dev>
-In-Reply-To: <415228@nixpkgs.nixlore.dev>
-References: <415228@nixpkgs.nixlore.dev>
+Subject: Re: invidious: Stopped working with inv-sig-helper?
+Date: Wed, 25 Jun 2025 06:50:46 +0000
+Message-ID: <415116.c3003579167@nixpkgs.nixlore.dev>
+In-Reply-To: <415116@nixpkgs.nixlore.dev>
+References: <415116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415228#issuecomment-3001301971
-X-GitHub-Login: MisileLab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/415116#issuecomment-3003579167
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/wlrfx/scenefx/releases/tag/0.4
-https://github.com/wlrfx/scenefx/releases/tag/0.4.1
-released
+> I don't know the invidious software much. Can something be done to improve this situation? By downgrading invidiouus, I can now watch most videos, but some will fail, and I have to look for a public instance.
+
+Is this something that has been reported upstream? Is it nixpkgs-specific?

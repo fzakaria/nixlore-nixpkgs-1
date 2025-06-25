@@ -1,45 +1,27 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] nixos/wyoming/piper: enable streaming audio
-Date: Wed, 25 Jun 2025 01:16:51 +0000
-Message-ID: <419745.patch.797f06120587@nixpkgs.nixlore.dev>
-In-Reply-To: <419745@nixpkgs.nixlore.dev>
-References: <419745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maintainers/README.md: expand section on maintainer tooling
+Date: Wed, 25 Jun 2025 01:19:20 +0000
+Message-ID: <419690.rc2165242493@nixpkgs.nixlore.dev>
+In-Reply-To: <419690.patch.129709a08292@nixpkgs.nixlore.dev>
+References: <419690@nixpkgs.nixlore.dev> <419690.patch.129709a08292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419745/commits/797f061205879ba8bfbef1e31d84881c086023c6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419690#discussion_r2165242493
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With wyoming-piper 1.6.0 we can enable streaming audio on sentence
-boundaries, which should improve the responsiveness.
----
- nixos/modules/services/home-automation/wyoming/piper.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+> diff --git a/maintainers/README.md b/maintainers/README.md
+> @@ -58,10 +58,35 @@ person as a reviewer, and then waiting a week for a reaction.
+> [...]
+> +New maintainers will automatically get invited to join the [NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) GitHub team.
+> +By joining it you will get some triaging rights in the nixpkgs repository, like the ability to add and remove labels.
+> +However, the GitHub team invite is usually only sent by email and is only valid for one week!
+> +Should it expire please ask for a re-invite in the [GitHub org owners help desk Matrix channel](https://matrix.to/#/#org_owners:nixos.org).
+> +
+> +[zh.fail](https://zh.fail/failed/overview.html) tracks all package build failures on `master` grouped by maintainer.
+> +Alternatively the nixpkgs CI [hydra.nixos.org](https://hydra.nixos.org/) allows you to star any job whose status you care about.
+> +This results in a dashboard with an overview of all starred jobs. Example: [hydra.nixos.org/dashboard/pbsds](https://hydra.nixos.org/dashboard/pbsds@hotmail.com)
 
-diff --git a/nixos/modules/services/home-automation/wyoming/piper.nix b/nixos/modules/services/home-automation/wyoming/piper.nix
-index bf14d4ce85c6..e97f99b89ce1 100644
---- a/nixos/modules/services/home-automation/wyoming/piper.nix
-+++ b/nixos/modules/services/home-automation/wyoming/piper.nix
-@@ -96,6 +96,10 @@ in
-                 apply = toString;
-               };
- 
-+              streaming = mkEnableOption "audio streaming on sentence boundaries" // {
-+                default = true;
-+              };
-+
-               extraArgs = mkOption {
-                 type = listOf str;
-                 default = [ ];
-@@ -158,6 +162,9 @@ in
-                 "--noise-w"
-                 options.noiseWidth
-               ]
-+              ++ lib.optionals options.streaming [
-+                "--streaming"
-+              ]
-               ++ options.extraArgs
-             );
-             CapabilityBoundingSet = "";
+Yeah, I think the way you are using it is a bit excessive, and we should build a better platform for that.

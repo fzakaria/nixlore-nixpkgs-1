@@ -1,42 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "hoh" <hoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] templ: 0.3.898 -> 0.3.906
-Date: Wed, 25 Jun 2025 08:31:54 +0000
-Message-ID: <419817.patch.a6efa1fd361e@nixpkgs.nixlore.dev>
-In-Reply-To: <419817@nixpkgs.nixlore.dev>
-References: <419817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.unsloth: 2025.5.9 -> 2025.6.5
+Date: Wed, 25 Jun 2025 08:32:10 +0000
+Message-ID: <419812.c3003875834@nixpkgs.nixlore.dev>
+In-Reply-To: <419812@nixpkgs.nixlore.dev>
+References: <419812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419817/commits/a6efa1fd361e78ce67923a5944b12ceebefeb83f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419812#issuecomment-3003875834
+X-GitHub-Login: hoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/te/templ/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/te/templ/package.nix b/pkgs/by-name/te/templ/package.nix
-index 0b0f4e75d14a..ee70faff83c7 100644
---- a/pkgs/by-name/te/templ/package.nix
-+++ b/pkgs/by-name/te/templ/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "templ";
--  version = "0.3.898";
-+  version = "0.3.906";
- 
-   src = fetchFromGitHub {
-     owner = "a-h";
-     repo = "templ";
-     rev = "v${version}";
--    hash = "sha256-uSIu27VgYz/+b8WHKG5poVwFPrK7iYNrQyQlI22Qho8=";
-+    hash = "sha256-Og1FPCEkBnyt1nz45imDiDNZ4CuWSJJPxGYcPzRgBE8=";
-   };
- 
--  vendorHash = "sha256-q4L+r6S0eMNd5hP9UQCI+GxSJoiMGpjd0UTxA8zb6KU=";
-+  vendorHash = "sha256-oObzlisjvS9LeMYh3DzP+l7rgqBo9bQcbNjKCUJ8rcY=";
- 
-   subPackages = [ "cmd/templ" ];
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 419812`
+Commit: `f6820ee4c3806d74c54c765b83df6ae2284e3690`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.unsloth
+- python312Packages.unsloth-zoo
+- python312Packages.unsloth-zoo.dist
+- python312Packages.unsloth.dist

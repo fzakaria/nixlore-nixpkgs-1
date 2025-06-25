@@ -1,101 +1,47 @@
 From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] nixos/auditd: add built-in plugins (default disabled)
-Date: Wed, 25 Jun 2025 21:30:29 +0000
-Message-ID: <420043.patch.ee774bb6244c@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] nixos/tests/audit: test plugins
+Date: Wed, 25 Jun 2025 21:30:30 +0000
+Message-ID: <420043.patch.916d8b65cf2c@nixpkgs.nixlore.dev>
 In-Reply-To: <420043@nixpkgs.nixlore.dev>
 References: <420043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420043/commits/ee774bb6244ca58820cdadd3bd85be6748e3fd05
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420043/commits/916d8b65cf2ca46089b03c6bb8eca45b87d3d287
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/security/auditd.nix | 65 +++++++++++++++++++++++++++++++
- 1 file changed, 65 insertions(+)
+ nixos/tests/audit.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/modules/security/auditd.nix b/nixos/modules/security/auditd.nix
-index 3d07a1d93809..ff20cc2fbbf7 100644
---- a/nixos/modules/security/auditd.nix
-+++ b/nixos/modules/security/auditd.nix
-@@ -143,6 +143,39 @@ in
-     plugins = lib.mkOption {
-       type = lib.types.attrsOf pluginOptions;
-       default = { };
-+      defaultText = lib.literalExpression ''
-+        {
-+          af_unix = {
-+            path = lib.getExe' pkgs.audit "audisp-af_unix";
-+            args = [
-+              "0640"
-+              "/var/run/audispd_events"
-+              "string"
-+            ];
-+            format = "binary";
-+          };
-+          remote = {
-+            path = lib.getExe' pkgs.audit "audisp-remote";
-+            settings = { };
-+          };
-+          filter = {
-+            path = lib.getExe' pkgs.audit "audisp-filter";
-+            args = [
-+              "allowlist"
-+              "/etc/audit/audisp-filter.conf"
-+              (lib.getExe' pkgs.audit "audisp-syslog")
-+              "LOG_USER"
-+              "LOG_INFO"
-+              "interpret"
-+            ];
-+            settings = { };
-+          };
-+          syslog = {
-+            path = lib.getExe' pkgs.audit "audisp-syslog";
-+            args = [ "LOG_INFO" ];
-+          };
-+        }
-+      '';
-       description = "Plugin definitions to register with auditd";
-     };
-   };
-@@ -193,6 +226,38 @@ in
-       }
-     ) (lib.filterAttrs (_: v: v.settings != null) cfg.plugins));
+diff --git a/nixos/tests/audit.nix b/nixos/tests/audit.nix
+index b99a0f98f0ad..6f32a004e635 100644
+--- a/nixos/tests/audit.nix
++++ b/nixos/tests/audit.nix
+@@ -12,7 +12,13 @@
+             "-a always,exit -F exe=${lib.getExe pkgs.hello} -k nixos-test"
+           ];
+         };
+-        security.auditd.enable = true;
++        security.auditd = {
++          enable = true;
++          plugins.af_unix.active = true;
++          plugins.syslog.active = true;
++          # plugins.remote.active = true; # needs configuring a remote server for logging
++          # plugins.filter.active = true; # needs configuring allowlist/denylist
++        };
  
-+    security.auditd.plugins = {
-+      af_unix = {
-+        path = lib.getExe' pkgs.audit "audisp-af_unix";
-+        args = [
-+          "0640"
-+          "/var/run/audispd_events"
-+          "string"
-+        ];
-+        format = "binary";
-+      };
-+      remote = {
-+        path = lib.getExe' pkgs.audit "audisp-remote";
-+        settings = { };
-+      };
-+      filter = {
-+        path = lib.getExe' pkgs.audit "audisp-filter";
-+        args = [
-+          "allowlist"
-+          "/etc/audit/audisp-filter.conf"
-+          (lib.getExe' pkgs.audit "audisp-syslog")
-+          "LOG_USER"
-+          "LOG_INFO"
-+          "interpret"
-+        ];
-+        settings = { };
-+      };
-+      syslog = {
-+        path = lib.getExe' pkgs.audit "audisp-syslog";
-+        args = [ "LOG_INFO" ];
-+      };
-+    };
+         environment.systemPackages = [ pkgs.hello ];
+       };
+@@ -25,6 +31,9 @@
+     with subtest("Audit subsystem gets enabled"):
+       assert "enabled 1" in machine.succeed("auditctl -s")
+ 
++    with subtest("unix socket plugin activated"):
++      machine.succeed("stat /var/run/audispd_events")
 +
-     systemd.services.auditd = {
-       description = "Security Audit Logging Service";
-       documentation = [ "man:auditd(8)" ];
+     with subtest("Custom rule produces audit traces"):
+       machine.succeed("hello")
+       print(machine.succeed("ausearch -k nixos-test -sc exit_group"))

@@ -1,50 +1,54 @@
-From: "JasperSurmont" <JasperSurmont@users.noreply.github.com>
+From: "JasperSurmont" <jasper@surmont.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] bolt-launcher: 0.15.0 -> 0.17.0
-Date: Wed, 25 Jun 2025 20:02:17 +0000
-Message-ID: <420019@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers: add jaspersurmont
+Date: Wed, 25 Jun 2025 20:02:18 +0000
+Message-ID: <420019.patch.24aea45df44f@nixpkgs.nixlore.dev>
+In-Reply-To: <420019@nixpkgs.nixlore.dev>
+References: <420019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420019
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420019/commits/24aea45df44f9706cc9357c43f12caebf7152a5b
 X-GitHub-Login: JasperSurmont
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update bolt-launcher to 0.17.0. Also including the following two packages:
-- sdl3: since SDL2 in unstable is now a compatibility layer, bolt-launcher was failing when using the plugin library as sdl3 was not found.
-- xorg.libXext: fixes a crash on Nix when attempting to open the game using the plugin launcher.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ maintainers/maintainer-list.nix           | 11 +++++++++++
+ pkgs/by-name/bo/bolt-launcher/package.nix |  2 +-
+ 2 files changed, 12 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/420019
-base-commit: e2561674b069e5468c919e1aa7493e9b22571303
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 940d7a59b496..ec0e12d1a4c7 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -11378,6 +11378,17 @@
+     githubId = 6789916;
+     name = "Jason Odoom";
+   };
++  jaspersurmont = {
++    email = "jasper@surmont.dev";
++    github = "jaspersurmont";
++    githubId = 28810440;
++    name = "Jasper Surmont";
++    keys = [
++      {
++        fingerprint = "D70D 66E3 3D82 C3F8 0F31  BE15 D213 BED5 67B1 9AF5";
++      }
++    ];
++  };
+   javaes = {
+     email = "jan+dev@vanesdonk.de";
+     github = "javaes";
+diff --git a/pkgs/by-name/bo/bolt-launcher/package.nix b/pkgs/by-name/bo/bolt-launcher/package.nix
+index 64ca0f2f81f6..6f510e0f405c 100644
+--- a/pkgs/by-name/bo/bolt-launcher/package.nix
++++ b/pkgs/by-name/bo/bolt-launcher/package.nix
+@@ -151,7 +151,7 @@ buildFHSEnv {
+       Bolt Launcher supports HDOS/RuneLite by default with an optional feature flag for RS3 (enableRS3).
+     '';
+     license = lib.licenses.agpl3Plus;
+-    maintainers = with lib.maintainers; [ nezia ];
++    maintainers = with lib.maintainers; [ nezia jaspersurmont ];
+     platforms = lib.platforms.linux;
+     mainProgram = "${bolt.name}";
+   };

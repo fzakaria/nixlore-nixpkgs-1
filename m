@@ -1,27 +1,63 @@
-From: "ocfox" <ocfox@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] maintainers/README.md: expand section on maintainer tooling
-Date: Wed, 25 Jun 2025 11:55:34 +0000
-Message-ID: <419690.rc2166535515@nixpkgs.nixlore.dev>
-In-Reply-To: <419690.rc2165819252@nixpkgs.nixlore.dev>
-References: <419690@nixpkgs.nixlore.dev> <419690.rc2165819252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] chromium,chromedriver: 137.0.7151.119 -> 138.0.7204.49
+Date: Wed, 25 Jun 2025 11:58:52 +0000
+Message-ID: <419801.c3004509276@nixpkgs.nixlore.dev>
+In-Reply-To: <419801@nixpkgs.nixlore.dev>
+References: <419801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419690#discussion_r2166535515
-X-GitHub-Login: ocfox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419801#issuecomment-3004509276
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/README.md b/maintainers/README.md
-> @@ -58,10 +58,33 @@ person as a reviewer, and then waiting a week for a reaction.
-> [...]
-> +[asymmetric/nixpkgs-update-notifier](https://github.com/asymmetric/nixpkgs-update-notifier) is a matrix
-> +bot that scrapes the [nixpkgs-update logs](https://nixpkgs-update-logs.nix-community.org/) and notifies
-> +you if nixpkgs-update/@r-ryantm fails to update any of the packages you've subscribed to.
-> +
-> +[repology.org](https://repology.org) tracks and compares the versions of packages between various package repositories, letting you know what packages may be out of date or insecure.
-> +You can view what packages a specific maintainer maintains and subscribe to updates with atom/rss. Example: [repology.org/maintainer/pbsds](https://repology.org/maintainer/pbsds%40hotmail.com).
-> +
-> +[nixpk.gs/pr-tracker](https://nixpk.gs/pr-tracker.html) and [nixpkgs-tracker.ocfox.me](https://nixpkgs-tracker.ocfox.me/)
+## `nixpkgs-review` result
 
-No problem. 🥰
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 419801 --skip-package sitespeed-io`
+Commit: `562ffd30977c6958130112a71b1ee5c906f57adb`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- archivebox
+- archivebox.dist
+
+  :white_check_mark: 23 packages built:
+
+- authentik
+- aws-azure-login
+- chromedriver
+- chromium
+- chromium.sandbox
+- decktape
+- fast-cli
+- flaresolverr
+- google-lighthouse
+- gotenberg
+- grafana-kiosk
+- html2pdf
+- mermaid-cli
+- mermaid-filter
+- percollate
+- puppeteer-cli
+- selendroid
+- selenium-server-standalone
+- sharedown
+- single-file-cli
+- undetected-chromedriver
+- vhs
+- wayback
+
+~~~bash
+# nix-build --system x86_64-linux -A nixosTests.chromium
+/nix/store/v35fkc1d2564czingmhjjjpbyi5zgcnn-vm-test-run-chromium-stable
+
+# nix-build --system aarch64-linux -A nixosTests.chromium -A chromedriver
+/nix/store/581yjl4cxpm9ig02p8nazahw3lsz2xrk-vm-test-run-chromium-stable
+/nix/store/pm75382hryg30zjwcy9li9d4nypslvah-chromedriver-unwrapped-138.0.7204.49
+~~~

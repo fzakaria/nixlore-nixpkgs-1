@@ -1,50 +1,132 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] nixos/auditd: support plugins
-Date: Wed, 25 Jun 2025 21:30:26 +0000
-Message-ID: <420043@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] nixos/auditd: support configuring service through nix
+Date: Wed, 25 Jun 2025 21:30:27 +0000
+Message-ID: <420043.patch.51a2caecf4d1@nixpkgs.nixlore.dev>
+In-Reply-To: <420043@nixpkgs.nixlore.dev>
+References: <420043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420043
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420043/commits/51a2caecf4d1ce7003bf611569fc79eefbde932c
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream PR merged: https://github.com/linux-audit/audit-userspace/pull/467
-
-Needed to fix https://github.com/NixOS/nixpkgs/issues/419093
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ nixos/modules/security/auditd.nix | 95 ++++++++++++++++++++++++++++++-
+ 1 file changed, 93 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/420043
-base-commit: 130323cfcfdfe3a28da4f9ca4593f053f07c7487
+diff --git a/nixos/modules/security/auditd.nix b/nixos/modules/security/auditd.nix
+index 45ea1d9b2af0..fb35ad35aebd 100644
+--- a/nixos/modules/security/auditd.nix
++++ b/nixos/modules/security/auditd.nix
+@@ -4,16 +4,107 @@
+   pkgs,
+   ...
+ }:
++let
++  cfg = config.security.auditd;
+ 
++  settingsType =
++    with lib.types;
++    nullOr (oneOf [
++      bool
++      nonEmptyStr
++      path
++      int
++    ]);
++
++  prepareConfigValue =
++    v:
++    if lib.isBool v then
++      (if v then "yes" else "no")
++    else if lib.isList v then
++      lib.concatStringsSep " " (map prepareConfigValue v)
++    else
++      builtins.toString v;
++  prepareConfigText =
++    conf:
++    lib.concatLines (
++      lib.mapAttrsToList (k: v: if v == null then "#${k} =" else "${k} = ${prepareConfigValue v}") conf
++    );
++in
+ {
+-  options.security.auditd.enable = lib.mkEnableOption "the Linux Audit daemon";
++  options.security.auditd = {
++    enable = lib.mkEnableOption "the Linux Audit daemon";
++
++    settings = lib.mkOption {
++      type = lib.types.submodule {
++        freeformType = lib.types.attrsOf settingsType;
++        options = {
++          # space_left needs to be larger than admin_space_left, yet they default to be the same if left open.
++          space_left = lib.mkOption {
++            type = lib.types.either lib.types.int (lib.types.strMatching "[0-9]+%");
++            default = 75;
++            description = ''
++              If the free space in the filesystem containing log_file drops below this value, the audit daemon takes the action specified by
++              {option}`space_left_action`. If the value of {option}`space_left` is specified as a whole number, it is interpreted as an absolute size in mebibytes
++              (MiB). If the value is specified as a number between 1 and 99 followed by a percentage sign (e.g., 5%), the audit daemon calculates
++              the absolute size in megabytes based on the size of the filesystem containing {option}`log_file`. (E.g., if the filesystem containing
++              {option}`log_file` is 2 gibibytes in size, and {option}`space_left` is set to 25%, then the audit daemon sets {option}`space_left` to approximately 500 mebibytes.
++
++              ::: {.note}
++              This calculation is performed when the audit daemon starts, so if you resize the filesystem containing {option}`log_file` while the
++              audit daemon is running, you should send the audit daemon SIGHUP to re-read the configuration file and recalculate the correct per‐
++              centage.
++              :::
++            '';
++          };
++          admin_space_left = lib.mkOption {
++            type = lib.types.either lib.types.int (lib.types.strMatching "[0-9]+%");
++            default = 50;
++            description = ''
++              This is a numeric value in mebibytes (MiB) that tells the audit daemon when to perform a configurable action because the system is running
++              low on disk space. This should be considered the last chance to do something before running out of disk space. The numeric value for
++              this parameter should be lower than the number for {option}`space_left`. You may also append a percent sign (e.g. 1%) to the number to have
++              the audit daemon calculate the number based on the disk partition size.
++            '';
++          };
++        };
++      };
++
++      default = { };
++      description = "auditd configuration file contents. See {auditd.conf} for supported values.";
++    };
++  };
++
++  config = lib.mkIf cfg.enable {
++    assertions = [
++      {
++        assertion =
++          let
++            cfg' = cfg.settings;
++          in
++          (
++            (lib.isInt cfg'.space_left && lib.isInt cfg'.admin_space_left)
++            -> cfg'.space_left > cfg'.admin_space_left
++          )
++          && (
++            let
++              get_percent = s: lib.toInt (lib.strings.removeSuffix "%" s);
++            in
++            (lib.isString cfg'.space_left && lib.isString cfg'.admin_space_left)
++            -> (get_percent cfg'.space_left) > (get_percent cfg'.admin_space_left)
++          );
++        message = "`security.auditd.settings.space_left` must be larger than `security.auditd.settings.admin_space_left`";
++      }
++    ];
+ 
+-  config = lib.mkIf config.security.auditd.enable {
+     # Starting auditd should also enable loading the audit rules..
+     security.audit.enable = lib.mkDefault true;
+ 
+     environment.systemPackages = [ pkgs.audit ];
+ 
++    environment.etc = {
++      "audit/auditd.conf".text = prepareConfigText cfg.settings;
++    };
++
+     systemd.services.auditd = {
+       description = "Security Audit Logging Service";
+       documentation = [ "man:auditd(8)" ];

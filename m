@@ -1,22 +1,30 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gpsd: 3.25 -> 3.26.1
-Date: Wed, 25 Jun 2025 21:48:06 +0000
-Message-ID: <420033.c3006294179@nixpkgs.nixlore.dev>
-In-Reply-To: <420033@nixpkgs.nixlore.dev>
-References: <420033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd-lsp: init at 0.1.0
+Date: Wed, 25 Jun 2025 21:48:10 +0000
+Message-ID: <420044.rc2167694992@nixpkgs.nixlore.dev>
+In-Reply-To: <420044.patch.d6e9e4dd51e7@nixpkgs.nixlore.dev>
+References: <420044@nixpkgs.nixlore.dev> <420044.patch.d6e9e4dd51e7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420033#issuecomment-3006294179
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420044#discussion_r2167694992
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ❌ 4 packages failed to build:
-> 
->     * kgeotag 
->     * libsForQt5.marble
->     * libsForQt5.marble.dev
->     * zombietrackergps
+> diff --git a/pkgs/by-name/sy/systemd-lsp/package.nix b/pkgs/by-name/sy/systemd-lsp/package.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +    rev = "9834de8b338796755e5d3bd0dede5075c11662b9";
+> +    sha256 = "sha256-xKVmpjcKAvoyBUd7W5sl72YiPtj/7U315IkbCz0njHw=";
+> +  };
+> +
+> +  cargoHash = "sha256-bYksgHTXomeEJuSk800+/PYXzMvrixSjfPnoqxStWAA=";
+> +
+> +  meta = {
+> +    description = "Language server implementation for systemd unit files made in Rust.";
 
-Already broken on master branch.
+```suggestion
+    description = "Language server implementation for systemd unit files made in Rust";
+```
+https://nixos.org/manual/nixpkgs/unstable/#var-meta-description

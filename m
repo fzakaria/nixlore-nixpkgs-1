@@ -1,60 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.anthropic: 0.52.2 -> 0.55.0
-Date: Tue, 24 Jun 2025 23:03:31 +0000
-Message-ID: <416751.c3002107000@nixpkgs.nixlore.dev>
-In-Reply-To: <416751@nixpkgs.nixlore.dev>
-References: <416751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nushellPlugins.highlight: 1.4.5+0.104.0 -> 1.4.7+0.105.1
+Date: Wed, 25 Jun 2025 00:36:27 +0000
+Message-ID: <416888.merged.1750811787@nixpkgs.nixlore.dev>
+In-Reply-To: <416888@nixpkgs.nixlore.dev>
+References: <416888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416751#issuecomment-3002107000
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416888
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 416751 --package python312Packages.anthropic --package python313Packages.anthropic`
-Commit: `c398bc61d424ad33648b920f22be76f047675579`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.anthropic
-- python312Packages.anthropic.dist (python312Packages.anthropic.dist.dist)
-- python313Packages.anthropic
-- python313Packages.anthropic.dist (python313Packages.anthropic.dist.dist)
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.anthropic
-- python312Packages.anthropic.dist (python312Packages.anthropic.dist.dist)
-- python313Packages.anthropic
-- python313Packages.anthropic.dist (python313Packages.anthropic.dist.dist)
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.anthropic
-- python312Packages.anthropic.dist (python312Packages.anthropic.dist.dist)
-- python313Packages.anthropic
-- python313Packages.anthropic.dist (python313Packages.anthropic.dist.dist)
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.anthropic
-- python312Packages.anthropic.dist (python312Packages.anthropic.dist.dist)
-- python313Packages.anthropic
-- python313Packages.anthropic.dist (python313Packages.anthropic.dist.dist)
+Merged into master as 992f916556fcfaa94451ebc7fc6e396134bbf5b1.

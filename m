@@ -1,71 +1,1167 @@
-From: "griffi-gh" <griffi-gh@users.noreply.github.com>
+From: "griffi-gh" <prasol258@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pixieditor: init at 2.0.1.14
-Date: Wed, 25 Jun 2025 20:51:17 +0000
-Message-ID: <420035@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pixieditor: init at 2.0.1.14
+Date: Wed, 25 Jun 2025 20:51:18 +0000
+Message-ID: <420035.patch.0b24b2e6d9b4@nixpkgs.nixlore.dev>
+In-Reply-To: <420035@nixpkgs.nixlore.dev>
+References: <420035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420035
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420035/commits/0b24b2e6d9b47e09601485be7b9e2756421adbf6
 X-GitHub-Login: griffi-gh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Supersedes #396644 (builds from source)
-
-PixiEditor 2.0
-
-- Homepage: https://pixieditor.net/
-- https://github.com/PixiEditor/PixiEditor
-
-### TODOs:
-
-- [x] change build id (verified with upstream this is okay)
-- [x] fix crash handler
-- [x] disable built-in updater
-  - [x] upstream just added a built-in build profile for this, TODO drop patch
-- [x] create/copy desktop file/icons
-- [x] use system ffmpeg
-- [x] set analytics url in BuildConstants
-
-### Screenshots:
-
-https://github.com/user-attachments/assets/485ca8eb-6270-45da-8123-42e4376ac9ab
-
-https://github.com/user-attachments/assets/9a46bdc0-6ad7-4049-a3bb-fde2dd12e4ef
-
-https://github.com/user-attachments/assets/9e4d9786-e6c2-49b1-b2cc-1305421f006c
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/pi/pixieditor/deps.json    | 937 ++++++++++++++++++++++++
+ pkgs/by-name/pi/pixieditor/mimeinfo.xml |   7 +
+ pkgs/by-name/pi/pixieditor/package.nix  | 182 +++++
+ 3 files changed, 1126 insertions(+)
+ create mode 100644 pkgs/by-name/pi/pixieditor/deps.json
+ create mode 100644 pkgs/by-name/pi/pixieditor/mimeinfo.xml
+ create mode 100644 pkgs/by-name/pi/pixieditor/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/420035
-base-commit: aec2312d626dabe9cb76922bbbdc8c81dafd3600
+diff --git a/pkgs/by-name/pi/pixieditor/deps.json b/pkgs/by-name/pi/pixieditor/deps.json
+new file mode 100644
+index 000000000000..70c2bca2941e
+--- /dev/null
++++ b/pkgs/by-name/pi/pixieditor/deps.json
+@@ -0,0 +1,937 @@
++[
++  {
++    "pname": "AsyncImageLoader.Avalonia",
++    "version": "3.3.0",
++    "hash": "sha256-blhfKI+vX+ojT2cOvSHu3Kp2CuxvhW/l+as88Dia4bA="
++  },
++  {
++    "pname": "Avalonia",
++    "version": "11.3.0",
++    "hash": "sha256-Hot4dWkrP5x+JzaP2/7E1QOOiXfPGhkvK1nzBacHvzg="
++  },
++  {
++    "pname": "Avalonia.Angle.Windows.Natives",
++    "version": "2.1.22045.20230930",
++    "hash": "sha256-RxPcWUT3b/+R3Tu5E5ftpr5ppCLZrhm+OTsi0SwW3pc="
++  },
++  {
++    "pname": "Avalonia.BuildServices",
++    "version": "0.0.31",
++    "hash": "sha256-wgtodGf644CsUZEBIpFKcUjYHTbnu7mZmlr8uHIxeKA="
++  },
++  {
++    "pname": "Avalonia.Controls.ColorPicker",
++    "version": "11.3.0",
++    "hash": "sha256-ee3iLrn8OdWH6Mg01p93wYMMCPXS25VM/uZeQWEr+k0="
++  },
++  {
++    "pname": "Avalonia.Desktop",
++    "version": "11.3.0",
++    "hash": "sha256-XZXmsKrYCOEWzFUbnwNKvEz5OCD/1lAPi+wM4BiMB7I="
++  },
++  {
++    "pname": "Avalonia.Diagnostics",
++    "version": "11.3.0",
++    "hash": "sha256-jO8Fs9kfNGsoZ87zQCxPdn0tyWHcEdgBRIpzkZ0ceM0="
++  },
++  {
++    "pname": "Avalonia.FreeDesktop",
++    "version": "11.3.0",
++    "hash": "sha256-nWIW3aDPI/00/k52BNU4n43sS3ymuw+e97EBSsjjtU4="
++  },
++  {
++    "pname": "Avalonia.Headless",
++    "version": "11.3.0",
++    "hash": "sha256-GMO3gnygbeHAwz21v9yIRGOq1Y8mRIPIQW0jeD0fNao="
++  },
++  {
++    "pname": "Avalonia.Labs.Lottie",
++    "version": "11.3.1",
++    "hash": "sha256-+f1jIirOw9DZSb2Y7ppXYBOuAkZ72MzD/+7rP4xaLAc="
++  },
++  {
++    "pname": "Avalonia.Native",
++    "version": "11.3.0",
++    "hash": "sha256-l6gcCeGd422mLQgVLp2sxh4/+vZxOPoMrxyfjGyhYLs="
++  },
++  {
++    "pname": "Avalonia.Remote.Protocol",
++    "version": "11.3.0",
++    "hash": "sha256-7ytabxzTbPLR3vBCCb7Z6dYRZZVvqiDpvxweOYAqi7I="
++  },
++  {
++    "pname": "Avalonia.Skia",
++    "version": "11.3.0",
++    "hash": "sha256-p+mWsyrYsC9PPhNjOxPZwarGuwmIjxaQ4Ml/2XiEuEc="
++  },
++  {
++    "pname": "Avalonia.Themes.Fluent",
++    "version": "11.3.0",
++    "hash": "sha256-o5scZcwaflLKXQD6VLGZYe4vvQ322Xzgh7F3IvriMfk="
++  },
++  {
++    "pname": "Avalonia.Themes.Simple",
++    "version": "11.3.0",
++    "hash": "sha256-F2DMHskmrJw/KqpYLHGEEuQMVP8T4fXgq5q3tfwFqG0="
++  },
++  {
++    "pname": "Avalonia.Win32",
++    "version": "11.3.0",
++    "hash": "sha256-Ltf6EuL6aIG+YSqOqD/ecdqUDsuwhNuh+XilIn7pmlE="
++  },
++  {
++    "pname": "Avalonia.X11",
++    "version": "11.3.0",
++    "hash": "sha256-QOprHb0HjsggEMWOW7/U8pqlD8M4m97FeTMWlriYHaU="
++  },
++  {
++    "pname": "Avalonia.Xaml.Behaviors",
++    "version": "11.0.5",
++    "hash": "sha256-wS0clXNKAG4uy539dUjbrRdzHrdHsloivpY5SEBCNtY="
++  },
++  {
++    "pname": "Avalonia.Xaml.Behaviors",
++    "version": "11.2.0",
++    "hash": "sha256-I9aELyXkzLGX6T4HUFbCQxn+eWqLLPK0xqEiF+6hi5k="
++  },
++  {
++    "pname": "Avalonia.Xaml.Behaviors",
++    "version": "11.2.0.14",
++    "hash": "sha256-Ep/IOiZyLDoIKrymqXtFPw2hrXQBpu8Dn+4YZ3/3Z4I="
++  },
++  {
++    "pname": "Avalonia.Xaml.Interactions",
++    "version": "11.0.5",
++    "hash": "sha256-s/o0416K/nZkVWcNPuKbqmwLKhWsMeEds/dT85QOp4c="
++  },
++  {
++    "pname": "Avalonia.Xaml.Interactions",
++    "version": "11.2.0",
++    "hash": "sha256-Wnt4xra+TPRiAJ5TIyefwkRxxA999THBstm8QuLXZlU="
++  },
++  {
++    "pname": "Avalonia.Xaml.Interactions",
++    "version": "11.2.0.14",
++    "hash": "sha256-7bk1zc2hZdTg+Y7LaDSb1CmL6yv0GeZAWKh3gf9bVm8="
++  },
++  {
++    "pname": "Avalonia.Xaml.Interactions.Custom",
++    "version": "11.0.5",
++    "hash": "sha256-0HVVQTHD+D4q4IYjMJ6H90mMefBLr5pSKDy7JMq10cE="
++  },
++  {
++    "pname": "Avalonia.Xaml.Interactions.Custom",
++    "version": "11.2.0",
++    "hash": "sha256-vLOTOHwy7RRrgrYFUetAIWSC+Pm6yxzb3Ko2BPtXGUo="
++  },
++  {
++    "pname": "Avalonia.Xaml.Interactions.Custom",
++    "version": "11.2.0.14",
++    "hash": "sha256-RSIczkm9V/fKoOavXJQd931b9r/GBvuz0hR4HD6Wgd4="
++  },
++  {
++    "pname": "Avalonia.Xaml.Interactions.DragAndDrop",
++    "version": "11.0.5",
++    "hash": "sha256-iwchyONRjTbSSNxaGROeM62RL964KCs0fWz6VIO4O/k="
++  },
++  {
++    "pname": "Avalonia.Xaml.Interactions.DragAndDrop",
++    "version": "11.2.0",
++    "hash": "sha256-rAHnjsMnaZCf+dMWe3fZAsnwY2LKFJuTVzsyNzWnh2Q="
++  },
++  {
++    "pname": "Avalonia.Xaml.Interactions.DragAndDrop",
++    "version": "11.2.0.14",
++    "hash": "sha256-kRx4GMzoHZULJoUUptt9Xa7+UFYoiirI+wE6JuBBklc="
++  },
++  {
++    "pname": "Avalonia.Xaml.Interactions.Draggable",
++    "version": "11.0.5",
++    "hash": "sha256-C8acIjqy8Akf1ZFVLBq+wKuGaP8YOlKEa+e2RaowKak="
++  },
++  {
++    "pname": "Avalonia.Xaml.Interactions.Draggable",
++    "version": "11.2.0",
++    "hash": "sha256-WI3JZm+IuKpdlhw1XpgPXJs+e9P97l0odSHPM8SSrqw="
++  },
++  {
++    "pname": "Avalonia.Xaml.Interactions.Draggable",
++    "version": "11.2.0.14",
++    "hash": "sha256-ywaaUhDqj+yHJjnRPCu3HXYr/sSPrrlwiqN30vYqRLk="
++  },
++  {
++    "pname": "Avalonia.Xaml.Interactions.Events",
++    "version": "11.0.5",
++    "hash": "sha256-NbG4wOT5d4z6OkGMLdB7pZrRcu0BOK5PBGZ098iE3IU="
++  },
++  {
++    "pname": "Avalonia.Xaml.Interactions.Events",
++    "version": "11.2.0",
++    "hash": "sha256-z1DGsetBjrzTP1pLWSqP748bl6tDWWOUlvuPc7WHb1k="
++  },
++  {
++    "pname": "Avalonia.Xaml.Interactions.Events",
++    "version": "11.2.0.14",
++    "hash": "sha256-CE7nh1ld747CGoPYiu4KlQxwP9yiG9/OMHwq8GpL0so="
++  },
++  {
++    "pname": "Avalonia.Xaml.Interactions.Reactive",
++    "version": "11.0.5",
++    "hash": "sha256-zrbr7MW+3LOyhIMi5VB8YRfr19vyWtcaxwqXjbkTDAA="
++  },
++  {
++    "pname": "Avalonia.Xaml.Interactions.Responsive",
++    "version": "11.0.5",
++    "hash": "sha256-TfcYEdLMxYffBcBzcyoKWESrQltozigJKx+CLNCMz08="
++  },
++  {
++    "pname": "Avalonia.Xaml.Interactions.Responsive",
++    "version": "11.2.0",
++    "hash": "sha256-V1YHBrPEKBgHYmEdhWmzz7NOSwExYMaz3J0N0s53Gl0="
++  },
++  {
++    "pname": "Avalonia.Xaml.Interactions.Responsive",
++    "version": "11.2.0.14",
++    "hash": "sha256-vyc/HXfDAEi1AbAwkphrlVpckrM5ykptXYp/l5ul8VQ="
++  },
++  {
++    "pname": "Avalonia.Xaml.Interactivity",
++    "version": "11.0.5",
++    "hash": "sha256-nNoI2rxJBFuYs1lg3O3rXeigJWoGjzGWdU8jsWGz7+4="
++  },
++  {
++    "pname": "Avalonia.Xaml.Interactivity",
++    "version": "11.2.0",
++    "hash": "sha256-N3maAwWG//4uHAEvux0/BwanQLviMm7uo6jxIj4kB8s="
++  },
++  {
++    "pname": "Avalonia.Xaml.Interactivity",
++    "version": "11.2.0.14",
++    "hash": "sha256-SZIVuXdT1PN3zBCpVv3F6Y5vaOp8CTsq0/HVHXrbc6Y="
++  },
++  {
++    "pname": "BmpSharp",
++    "version": "0.2.0",
++    "hash": "sha256-uUNpbOmeiOOkX5TQauqEF3yTo4puGh7/vgTTb7Eyg9s="
++  },
++  {
++    "pname": "ByteSize",
++    "version": "2.1.2",
++    "hash": "sha256-qAxJsWRRedraGr0VzvDEpzAWCZfwkMvcsC4WBEh+q6g="
++  },
++  {
++    "pname": "CLSEncoderDecoder",
++    "version": "1.0.0",
++    "hash": "sha256-RSfmfqUn+abzArefdWNT5pIS4hvMEa2abnrhnrKGiPk="
++  },
++  {
++    "pname": "CommunityToolkit.HighPerformance",
++    "version": "8.3.2",
++    "hash": "sha256-8wB8IwDi1u8WLxPHd+6cyAbhGUr1oSi1juULE1crSQc="
++  },
++  {
++    "pname": "CommunityToolkit.Mvvm",
++    "version": "8.4.0",
++    "hash": "sha256-a0D550q+ffreU9Z+kQPdzJYPNaj1UjgyPofLzUg02ZI="
++  },
++  {
++    "pname": "DeviceId",
++    "version": "6.9.0",
++    "hash": "sha256-TZjWLotGLchmhvESXa4A0eUqKCPT89aXmqY7smc952I="
++  },
++  {
++    "pname": "DeviceId.Linux",
++    "version": "6.9.0",
++    "hash": "sha256-MwPAPFD/gs9WZ8gB5BQMEwYswd3EEIpLlvMN5vmz1Wc="
++  },
++  {
++    "pname": "DiscordRichPresence",
++    "version": "1.3.0.28",
++    "hash": "sha256-KdwSl5ysunAbC21cXRrSROO2XN/ZscIVdq6+IH+5Fbs="
++  },
++  {
++    "pname": "ExCSS",
++    "version": "4.3.0",
++    "hash": "sha256-7QGbwOlT1EEkgUULKWSJO3H8BzvV4KP/mUZE/9/3r6M="
++  },
++  {
++    "pname": "ExCSS",
++    "version": "4.3.1",
++    "hash": "sha256-nNn5+YEaqKSULhtDsImNEyndU/MHna7VpZNUExmo80o="
++  },
++  {
++    "pname": "FFMpegCore",
++    "version": "5.1.0",
++    "hash": "sha256-k6AOQjAAWiZI0g7wr32z+0kb48gfcQ1n2XhK4TL53xA="
++  },
++  {
++    "pname": "Hardware.Info",
++    "version": "101.0.1.1",
++    "hash": "sha256-Bjztcg1xtZFL+3BafHAS1PWelDLc1XTQjeyr69pO7dA="
++  },
++  {
++    "pname": "HarfBuzzSharp",
++    "version": "7.3.0.3",
++    "hash": "sha256-1vDIcG1aVwVABOfzV09eAAbZLFJqibip9LaIx5k+JxM="
++  },
++  {
++    "pname": "HarfBuzzSharp",
++    "version": "8.3.0.1",
++    "hash": "sha256-ZQwyxpI6jB804Z3d1JAhLqyHIu42fo6mpmk5GVFbEzk="
++  },
++  {
++    "pname": "HarfBuzzSharp.NativeAssets.Linux",
++    "version": "7.3.0.3",
++    "hash": "sha256-HW5r16wdlgDMbE/IfE5AQGDVFJ6TS6oipldfMztx+LM="
++  },
++  {
++    "pname": "HarfBuzzSharp.NativeAssets.macOS",
++    "version": "7.3.0.3",
++    "hash": "sha256-UpAVfRIYY8Wh8xD4wFjrXHiJcvlBLuc2Xdm15RwQ76w="
++  },
++  {
++    "pname": "HarfBuzzSharp.NativeAssets.macOS",
++    "version": "8.3.0.1",
++    "hash": "sha256-bpow26ydfzv9w6XCtZOcsGqMUVcfmvnIo5qPqtl9NQo="
++  },
++  {
++    "pname": "HarfBuzzSharp.NativeAssets.WebAssembly",
++    "version": "7.3.0.3",
++    "hash": "sha256-jHrU70rOADAcsVfVfozU33t/5B5Tk0CurRTf4fVQe3I="
++  },
++  {
++    "pname": "HarfBuzzSharp.NativeAssets.Win32",
++    "version": "7.3.0.3",
++    "hash": "sha256-v/PeEfleJcx9tsEQAo5+7Q0XPNgBqiSLNnB2nnAGp+I="
++  },
++  {
++    "pname": "HarfBuzzSharp.NativeAssets.Win32",
++    "version": "8.3.0.1",
++    "hash": "sha256-2+FA4EfAQ68q1nJlXUuqDcETwIA+6OvD0DB/lMnbKVY="
++  },
++  {
++    "pname": "Humanizer.Core",
++    "version": "2.14.1",
++    "hash": "sha256-EXvojddPu+9JKgOG9NSQgUTfWq1RpOYw7adxDPKDJ6o="
++  },
++  {
++    "pname": "Instances",
++    "version": "3.0.0",
++    "hash": "sha256-tqIbgABsgi8JgT5h+WkCehANUmCzK5/p0UZH5xjOy2Y="
++  },
++  {
++    "pname": "MessagePack",
++    "version": "2.5.192",
++    "hash": "sha256-M9QUEAIeSoSgO3whVkOou0F8kbKCNJ7HHAvTZgytkPU="
++  },
++  {
++    "pname": "MessagePack.Annotations",
++    "version": "2.5.192",
++    "hash": "sha256-DLtncnaQ9Sp5YmWm89+2w3InhdU1ZQxnJgbonAq/1aM="
++  },
++  {
++    "pname": "MessagePackAnalyzer",
++    "version": "2.5.192",
++    "hash": "sha256-4JU8K72WUCW26IcrustOCBotEGqjspnjgEZcJF3ZCl4="
++  },
++  {
++    "pname": "MicroCom.Runtime",
++    "version": "0.11.0",
++    "hash": "sha256-VdwpP5fsclvNqJuppaOvwEwv2ofnAI5ZSz2V+UEdLF0="
++  },
++  {
++    "pname": "Microsoft.Bcl.AsyncInterfaces",
++    "version": "6.0.0",
++    "hash": "sha256-49+H/iFwp+AfCICvWcqo9us4CzxApPKC37Q5Eqrw+JU="
++  },
++  {
++    "pname": "Microsoft.Bcl.AsyncInterfaces",
++    "version": "8.0.0",
++    "hash": "sha256-9aWmiwMJKrKr9ohD1KSuol37y+jdDxPGJct3m2/Bknw="
++  },
++  {
++    "pname": "Microsoft.Bcl.HashCode",
++    "version": "6.0.0",
++    "hash": "sha256-87myurC/jMcX1f32167j7FTjbZ6FvUE0esrhYTGcvWs="
++  },
++  {
++    "pname": "Microsoft.CodeAnalysis.Analyzers",
++    "version": "3.11.0",
++    "hash": "sha256-hQ2l6E6PO4m7i+ZsfFlEx+93UsLPo4IY3wDkNG11/Sw="
++  },
++  {
++    "pname": "Microsoft.CodeAnalysis.Analyzers",
++    "version": "3.3.4",
++    "hash": "sha256-qDzTfZBSCvAUu9gzq2k+LOvh6/eRvJ9++VCNck/ZpnE="
++  },
++  {
++    "pname": "Microsoft.CodeAnalysis.AnalyzerUtilities",
++    "version": "3.3.0",
++    "hash": "sha256-nzFs+H0FFEgZzjl/bcmWyQQVKS2PncS6kMYHOqrxXSw="
++  },
++  {
++    "pname": "Microsoft.CodeAnalysis.Common",
++    "version": "4.11.0",
++    "hash": "sha256-cX/xgM0VmS+Bsu63KZk2ofjFOOy1mzI+CCVEY6kI+Qk="
++  },
++  {
++    "pname": "Microsoft.CodeAnalysis.Common",
++    "version": "4.14.0",
++    "hash": "sha256-ne/zxH3GqoGB4OemnE8oJElG5mai+/67ASaKqwmL2BE="
++  },
++  {
++    "pname": "Microsoft.CodeAnalysis.CSharp",
++    "version": "4.11.0",
++    "hash": "sha256-E9jEOjp9g/CFecsc5/QfRKOPXMRpSw0Tf79XsRgL+Mk="
++  },
++  {
++    "pname": "Microsoft.CodeAnalysis.CSharp",
++    "version": "4.14.0",
++    "hash": "sha256-5Mzj3XkYYLkwDWh17r1NEXSbXwwWYQPiOmkSMlgo1JY="
++  },
++  {
++    "pname": "Microsoft.CodeAnalysis.CSharp.Features",
++    "version": "4.11.0",
++    "hash": "sha256-/rQzc9HHR6h02Dm9rPsBlQyztgt4itmbTFOMV8rgWfc="
++  },
++  {
++    "pname": "Microsoft.CodeAnalysis.CSharp.Workspaces",
++    "version": "4.11.0",
++    "hash": "sha256-A3hmUJzaqRcWndwGKCHXt3in9T5GeV6ypl/ka8dDQr0="
++  },
++  {
++    "pname": "Microsoft.CodeAnalysis.Elfie",
++    "version": "1.0.0",
++    "hash": "sha256-E/+PlegvWZ59e5Ti3TvKJBLa3qCnDKmi7+DcnOo1ufg="
++  },
++  {
++    "pname": "Microsoft.CodeAnalysis.Features",
++    "version": "4.11.0",
++    "hash": "sha256-W/R3JVuWfTTcW/GZjJzdTyxZVZpk1dAgaJPz+UGcgyU="
++  },
++  {
++    "pname": "Microsoft.CodeAnalysis.Scripting.Common",
++    "version": "4.11.0",
++    "hash": "sha256-2JC9TipfoAQ1ug4i+PexZemJHFhjnFNv/FqjBIsV6J0="
++  },
++  {
++    "pname": "Microsoft.CodeAnalysis.Workspaces.Common",
++    "version": "4.11.0",
++    "hash": "sha256-8+HxGPWrxOsvqFBnx4rrNQRDfeLbPU7DGcQYyNMq/pE="
++  },
++  {
++    "pname": "Microsoft.CSharp",
++    "version": "4.7.0",
++    "hash": "sha256-Enknv2RsFF68lEPdrf5M+BpV1kHoLTVRApKUwuk/pj0="
++  },
++  {
++    "pname": "Microsoft.DiaSymReader",
++    "version": "2.0.0",
++    "hash": "sha256-8hotZmh8Rb6Q6oD9Meb74SvAdbDo39Y/1m8h43HHjjw="
++  },
++  {
++    "pname": "Microsoft.DotNet.PlatformAbstractions",
++    "version": "3.1.6",
++    "hash": "sha256-RfM2qXiqdiamPkXr4IDkNc0IZSF9iTZv4uou/E7zNS0="
++  },
++  {
++    "pname": "Microsoft.Extensions.DependencyInjection",
++    "version": "9.0.0",
++    "hash": "sha256-dAH52PPlTLn7X+1aI/7npdrDzMEFPMXRv4isV1a+14k="
++  },
++  {
++    "pname": "Microsoft.Extensions.DependencyInjection.Abstractions",
++    "version": "9.0.0",
++    "hash": "sha256-CncVwkKZ5CsIG2O0+OM9qXuYXh3p6UGyueTHSLDVL+c="
++  },
++  {
++    "pname": "Microsoft.Extensions.DependencyModel",
++    "version": "8.0.0",
++    "hash": "sha256-qkCdwemqdZY/yIW5Xmh7Exv74XuE39T8aHGHCofoVgo="
++  },
++  {
++    "pname": "Microsoft.NET.StringTools",
++    "version": "17.6.3",
++    "hash": "sha256-H2Qw8x47WyFOd/VmgRmGMc+uXySgUv68UISgK8Frsjw="
++  },
++  {
++    "pname": "Microsoft.NETCore.Platforms",
++    "version": "1.1.0",
++    "hash": "sha256-FeM40ktcObQJk4nMYShB61H/E8B7tIKfl9ObJ0IOcCM="
++  },
++  {
++    "pname": "Microsoft.NETCore.Platforms",
++    "version": "2.0.0",
++    "hash": "sha256-IEvBk6wUXSdyCnkj6tHahOJv290tVVT8tyemYcR0Yro="
++  },
++  {
++    "pname": "Microsoft.NETCore.Platforms",
++    "version": "5.0.0",
++    "hash": "sha256-LIcg1StDcQLPOABp4JRXIs837d7z0ia6+++3SF3jl1c="
++  },
++  {
++    "pname": "Microsoft.Win32.Registry",
++    "version": "4.5.0",
++    "hash": "sha256-WMBXsIb0DgPFPaFkNVxY9b9vcMxPqtgFgijKYMJfV/0="
++  },
++  {
++    "pname": "Microsoft.Win32.Registry",
++    "version": "5.0.0",
++    "hash": "sha256-9kylPGfKZc58yFqNKa77stomcoNnMeERXozWJzDcUIA="
++  },
++  {
++    "pname": "NETStandard.Library",
++    "version": "2.0.3",
++    "hash": "sha256-Prh2RPebz/s8AzHb2sPHg3Jl8s31inv9k+Qxd293ybo="
++  },
++  {
++    "pname": "Newtonsoft.Json",
++    "version": "13.0.3",
++    "hash": "sha256-hy/BieY4qxBWVVsDqqOPaLy1QobiIapkbrESm6v2PHc="
++  },
++  {
++    "pname": "OneOf",
++    "version": "3.0.271",
++    "hash": "sha256-tFWy8Jg/XVJfVOddjXeCAizq/AUljJrq6J8PF6ArYSU="
++  },
++  {
++    "pname": "protobuf-net",
++    "version": "3.2.52",
++    "hash": "sha256-phXeroBt5KbHYkApkkMa0mRCVkDY+dtOOXXNY+i50Ek="
++  },
++  {
++    "pname": "protobuf-net.Core",
++    "version": "3.2.52",
++    "hash": "sha256-/9Jj26tuSKeYJb9udwew5i5EVvaoeNu/vBCKS0VhSQQ="
++  },
++  {
++    "pname": "Qoi.NetStandard",
++    "version": "1.0.0",
++    "hash": "sha256-pjJUeRSKaU7NdFwi0gHfmRJUodzgUB4Amz8ERQso+nY="
++  },
++  {
++    "pname": "ShimSkiaSharp",
++    "version": "3.0.3",
++    "hash": "sha256-Nngzb1buTzSYvNBS5TUOiJcN71ySM8i6HrPskLEQttM="
++  },
++  {
++    "pname": "ShimSkiaSharp",
++    "version": "3.0.5",
++    "hash": "sha256-sjVmij064B96wC00JfTW9wsrK0/Uh1ewwvcw1qXxFMo="
++  },
++  {
++    "pname": "Silk.NET.Core",
++    "version": "2.22.0",
++    "hash": "sha256-1aBiBwifLel9aaGI97gxbvID/XKbFm1dpVv2zm0NSEc="
++  },
++  {
++    "pname": "Silk.NET.Maths",
++    "version": "2.22.0",
++    "hash": "sha256-wBydHf4R69A3dm8SnD82zjBd5QgwXbmipRqXtk+AjpE="
++  },
++  {
++    "pname": "Silk.NET.OpenGL",
++    "version": "2.22.0",
++    "hash": "sha256-1XWABfBzsSg1nJzbDJ/FH140WLzjpuNTxDHNZfV85xo="
++  },
++  {
++    "pname": "Silk.NET.Vulkan",
++    "version": "2.22.0",
++    "hash": "sha256-TxCjv6Q35PrJTs0SkiE1srJNZf1yh9k98Gfx8DWSWjY="
++  },
++  {
++    "pname": "Silk.NET.Vulkan.Extensions.EXT",
++    "version": "2.22.0",
++    "hash": "sha256-spbTFm5wHbVZqMNvAih6wexeZs61B8kbX4sKYSe5Syk="
++  },
++  {
++    "pname": "Silk.NET.Vulkan.Extensions.KHR",
++    "version": "2.22.0",
++    "hash": "sha256-aXgS8UxYlfBIrxmoAOuy6Z3NZuV+ruSibQPvLO1wL/U="
++  },
++  {
++    "pname": "SkiaSharp",
++    "version": "2.88.8",
++    "hash": "sha256-rD5gc4SnlRTXwz367uHm8XG5eAIQpZloGqLRGnvNu0A="
++  },
++  {
++    "pname": "SkiaSharp",
++    "version": "2.88.9",
++    "hash": "sha256-jZ/4nVXYJtrz9SBf6sYc/s0FxS7ReIYM4kMkrhZS+24="
++  },
++  {
++    "pname": "SkiaSharp",
++    "version": "3.116.1",
++    "hash": "sha256-EQW/zjk+GsJbpJ3zqyGARh3oHep8XgneWXcSTNnYwuk="
++  },
++  {
++    "pname": "SkiaSharp",
++    "version": "3.118.0-preview.1.2",
++    "hash": "sha256-3vy6mQ11MqelRv6j1eGJKkNgLkr/geT99m75xiYrVbM="
++  },
++  {
++    "pname": "SkiaSharp",
++    "version": "3.119.0",
++    "hash": "sha256-G6T0E4Wl9NW9m/9HW1Rppuxs5icp04uvqkY+Ju/vvzM="
++  },
++  {
++    "pname": "SkiaSharp.HarfBuzz",
++    "version": "3.116.1",
++    "hash": "sha256-GYu9itkxAJUmj7Z4etHGUvPLdtdNr+y0mcUauArRnhE="
++  },
++  {
++    "pname": "SkiaSharp.NativeAssets.Linux",
++    "version": "2.88.9",
++    "hash": "sha256-mQ/oBaqRR71WfS66mJCvcc3uKW7CNEHoPN2JilDbw/A="
++  },
++  {
++    "pname": "SkiaSharp.NativeAssets.Linux",
++    "version": "3.119.0",
++    "hash": "sha256-ysHXGJeui4uji6bSBIzpqMRfKJXqj/08Zd0MIBeQH3s="
++  },
++  {
++    "pname": "SkiaSharp.NativeAssets.macOS",
++    "version": "2.88.8",
++    "hash": "sha256-CdcrzQHwCcmOCPtS8EGtwsKsgdljnH41sFytW7N9PmI="
++  },
++  {
++    "pname": "SkiaSharp.NativeAssets.macOS",
++    "version": "2.88.9",
++    "hash": "sha256-qvGuAmjXGjGKMzOPBvP9VWRVOICSGb7aNVejU0lLe/g="
++  },
++  {
++    "pname": "SkiaSharp.NativeAssets.macOS",
++    "version": "3.116.1",
++    "hash": "sha256-GntlOA+Blrh43l97gHP7sZl4HY0+Hx84xId3+YTXLCE="
++  },
++  {
++    "pname": "SkiaSharp.NativeAssets.macOS",
++    "version": "3.118.0-preview.1.2",
++    "hash": "sha256-Cgf2xL9Zmib61u+IBDSivMiTr0QjB6t6nZp9npNS5f8="
++  },
++  {
++    "pname": "SkiaSharp.NativeAssets.macOS",
++    "version": "3.119.0",
++    "hash": "sha256-BPkQ5hSDK4Nal36+31AAApEbDH+FdwZik5W22vYmVDI="
++  },
++  {
++    "pname": "SkiaSharp.NativeAssets.WebAssembly",
++    "version": "2.88.9",
++    "hash": "sha256-vgFL4Pdy3O1RKBp+T9N3W4nkH9yurZ0suo8u3gPmmhY="
++  },
++  {
++    "pname": "SkiaSharp.NativeAssets.WebAssembly",
++    "version": "3.119.0",
++    "hash": "sha256-bEWnEJJZ9E0MD688vOvEusJJRJbgpMCiG9u5Tj/BIkQ="
++  },
++  {
++    "pname": "SkiaSharp.NativeAssets.Win32",
++    "version": "2.88.8",
++    "hash": "sha256-b8Vb94rNjwPKSJDQgZ0Xv2dWV7gMVFl5GwTK/QiZPPM="
++  },
++  {
++    "pname": "SkiaSharp.NativeAssets.Win32",
++    "version": "2.88.9",
++    "hash": "sha256-kP5XM5GgwHGfNJfe4T2yO5NIZtiF71Ddp0pd1vG5V/4="
++  },
++  {
++    "pname": "SkiaSharp.NativeAssets.Win32",
++    "version": "3.116.1",
++    "hash": "sha256-oraulwAja3vee2T2n9sEveSTVI8/Kvku7r09yXLENI4="
++  },
++  {
++    "pname": "SkiaSharp.NativeAssets.Win32",
++    "version": "3.118.0-preview.1.2",
++    "hash": "sha256-UWMf4l1D0Q+RkTIQ0Aslf4zsL3XrsbZ15cy4ou42+34="
++  },
++  {
++    "pname": "SkiaSharp.NativeAssets.Win32",
++    "version": "3.119.0",
++    "hash": "sha256-YltsBRADV7b3qL3/YrgG2GTwJr8PL1STeaimQagSADo="
++  },
++  {
++    "pname": "SkiaSharp.Skottie",
++    "version": "2.88.8",
++    "hash": "sha256-+ldOojWMQi51wK88msauHBnzNqyRW6RRokF6+yn4nwo="
++  },
++  {
++    "pname": "Svg.Controls.Skia.Avalonia",
++    "version": "11.3.0.1",
++    "hash": "sha256-e+GW+mFWFvw/Dzhf7xVQnZMCCn1e9Po6XKtHCd11GfY="
++  },
++  {
++    "pname": "Svg.Controls.Skia.Avalonia",
++    "version": "11.3.0.3",
++    "hash": "sha256-X0Plwm75PMMjlSLV+qr25ye5g9jc93Dv1J7bcNW1m+g="
++  },
++  {
++    "pname": "Svg.Custom",
++    "version": "3.0.3",
++    "hash": "sha256-faH73+8y0A7p+koyd3Y4CcYI8U/cAbH1X566bMd3dI4="
++  },
++  {
++    "pname": "Svg.Custom",
++    "version": "3.0.5",
++    "hash": "sha256-OY5wMjwk++n41cRDJIBvsfSjLqLCqU5lwkCWNbqrm9w="
++  },
++  {
++    "pname": "Svg.Model",
++    "version": "3.0.3",
++    "hash": "sha256-ncQwRRi51A12bpZKjG2ZhaLUJ7MD9ny1lwKUYwr63LE="
++  },
++  {
++    "pname": "Svg.Model",
++    "version": "3.0.5",
++    "hash": "sha256-QLghW+2QFzAzCLE52oqt+NT/M3LxWFX7GVG6t84Ilw8="
++  },
++  {
++    "pname": "Svg.Skia",
++    "version": "3.0.3",
++    "hash": "sha256-tQ8a1Gt92IPAXhEY9osBZXUZk2sXM19CWf4zt71mwk8="
++  },
++  {
++    "pname": "Svg.Skia",
++    "version": "3.0.5",
++    "hash": "sha256-zfmwCIfDJKfFuXAR/fdmdK3xsficRFTIMoaeaBKF2hU="
++  },
++  {
++    "pname": "System.Buffers",
++    "version": "4.5.1",
++    "hash": "sha256-wws90sfi9M7kuCPWkv1CEYMJtCqx9QB/kj0ymlsNaxI="
++  },
++  {
++    "pname": "System.Buffers",
++    "version": "4.6.0",
++    "hash": "sha256-c2QlgFB16IlfBms5YLsTCFQ/QeKoS6ph1a9mdRkq/Jc="
++  },
++  {
++    "pname": "System.CodeDom",
++    "version": "8.0.0",
++    "hash": "sha256-uwVhi3xcvX7eiOGQi7dRETk3Qx1EfHsUfchZsEto338="
++  },
++  {
++    "pname": "System.Collections.Immutable",
++    "version": "6.0.0",
++    "hash": "sha256-DKEbpFqXCIEfqp9p3ezqadn5b/S1YTk32/EQK+tEScs="
++  },
++  {
++    "pname": "System.Collections.Immutable",
++    "version": "8.0.0",
++    "hash": "sha256-F7OVjKNwpqbUh8lTidbqJWYi476nsq9n+6k0+QVRo3w="
++  },
++  {
++    "pname": "System.Collections.Immutable",
++    "version": "9.0.0",
++    "hash": "sha256-+6q5VMeoc5bm4WFsoV6nBXA9dV5pa/O4yW+gOdi8yac="
++  },
++  {
++    "pname": "System.Composition",
++    "version": "8.0.0",
++    "hash": "sha256-rA118MFj6soKN++BvD3y9gXAJf0lZJAtGARuznG5+Xg="
++  },
++  {
++    "pname": "System.Composition.AttributedModel",
++    "version": "8.0.0",
++    "hash": "sha256-n3aXiBAFIlQicSRLiNtLh++URSUxRBLggsjJ8OMNRpo="
++  },
++  {
++    "pname": "System.Composition.Convention",
++    "version": "8.0.0",
++    "hash": "sha256-Z9HOAnH1lt1qc38P3Y0qCf5gwBwiLXQD994okcy53IE="
++  },
++  {
++    "pname": "System.Composition.Hosting",
++    "version": "8.0.0",
++    "hash": "sha256-axKJC71oKiNWKy66TVF/c3yoC81k03XHAWab3mGNbr0="
++  },
++  {
++    "pname": "System.Composition.Runtime",
++    "version": "8.0.0",
++    "hash": "sha256-AxwZ29+GY0E35Pa255q8AcMnJU52Txr5pBy86t6V1Go="
++  },
++  {
++    "pname": "System.Composition.TypedParts",
++    "version": "8.0.0",
++    "hash": "sha256-+ZJawThmiYEUNJ+cB9uJK+u/sCAVZarGd5ShZoSifGo="
++  },
++  {
++    "pname": "System.Configuration.ConfigurationManager",
++    "version": "8.0.0",
++    "hash": "sha256-xhljqSkNQk8DMkEOBSYnn9lzCSEDDq4yO910itptqiE="
++  },
++  {
++    "pname": "System.Data.DataSetExtensions",
++    "version": "4.5.0",
++    "hash": "sha256-qppO0L8BpI7cgaStqBhn6YJYFjFdSwpXlRih0XFsaT4="
++  },
++  {
++    "pname": "System.Diagnostics.EventLog",
++    "version": "8.0.0",
++    "hash": "sha256-rt8xc3kddpQY4HEdghlBeOK4gdw5yIj4mcZhAVtk2/Y="
++  },
++  {
++    "pname": "System.Diagnostics.PerformanceCounter",
++    "version": "8.0.0",
++    "hash": "sha256-CbTL+orc5YcEJfKbBtr/9p/0rNVVOQPz/fOEaA6Pu5k="
++  },
++  {
++    "pname": "System.IO.Pipelines",
++    "version": "8.0.0",
++    "hash": "sha256-LdpB1s4vQzsOODaxiKstLks57X9DTD5D6cPx8DE1wwE="
++  },
++  {
++    "pname": "System.IO.Pipelines",
++    "version": "9.0.3",
++    "hash": "sha256-JV50VXnofGfL8lB/vNIpJstoBJper9tsXcjNFwGqL68="
++  },
++  {
++    "pname": "System.Management",
++    "version": "8.0.0",
++    "hash": "sha256-HwpfDb++q7/vxR6q57mGFgl5U0vxy+oRJ6orFKORfP0="
++  },
++  {
++    "pname": "System.Memory",
++    "version": "4.5.5",
++    "hash": "sha256-EPQ9o1Kin7KzGI5O3U3PUQAZTItSbk9h/i4rViN3WiI="
++  },
++  {
++    "pname": "System.Numerics.Vectors",
++    "version": "4.4.0",
++    "hash": "sha256-auXQK2flL/JpnB/rEcAcUm4vYMCYMEMiWOCAlIaqu2U="
++  },
++  {
++    "pname": "System.Numerics.Vectors",
++    "version": "4.5.0",
++    "hash": "sha256-qdSTIFgf2htPS+YhLGjAGiLN8igCYJnCCo6r78+Q+c8="
++  },
++  {
++    "pname": "System.Reactive",
++    "version": "5.0.0",
++    "hash": "sha256-M5Z8pw8rVb8ilbnTdaOptzk5VFd5DlKa7zzCpuytTtE="
++  },
++  {
++    "pname": "System.Reactive",
++    "version": "6.0.0",
++    "hash": "sha256-hXB18OsiUHSCmRF3unAfdUEcbXVbG6/nZxcyz13oe9Y="
++  },
++  {
++    "pname": "System.Reactive",
++    "version": "6.0.1",
++    "hash": "sha256-Lo5UMqp8DsbVSUxa2UpClR1GoYzqQQcSxkfyFqB/d4Q="
++  },
++  {
++    "pname": "System.Reflection.Emit",
++    "version": "4.7.0",
++    "hash": "sha256-Fw/CSRD+wajH1MqfKS3Q/sIrUH7GN4K+F+Dx68UPNIg="
++  },
++  {
++    "pname": "System.Reflection.Emit.ILGeneration",
++    "version": "4.7.0",
++    "hash": "sha256-GUnQeGo/DtvZVQpFnESGq7lJcjB30/KnDY7Kd2G/ElE="
++  },
++  {
++    "pname": "System.Reflection.Emit.Lightweight",
++    "version": "4.7.0",
++    "hash": "sha256-V0Wz/UUoNIHdTGS9e1TR89u58zJjo/wPUWw6VaVyclU="
++  },
++  {
++    "pname": "System.Reflection.Metadata",
++    "version": "8.0.0",
++    "hash": "sha256-dQGC30JauIDWNWXMrSNOJncVa1umR1sijazYwUDdSIE="
++  },
++  {
++    "pname": "System.Reflection.Metadata",
++    "version": "9.0.0",
++    "hash": "sha256-avEWbcCh7XgpsSesnR3/SgxWi/6C5OxjR89Jf/SfRjQ="
++  },
++  {
++    "pname": "System.Runtime.CompilerServices.Unsafe",
++    "version": "4.5.3",
++    "hash": "sha256-lnZMUqRO4RYRUeSO8HSJ9yBHqFHLVbmenwHWkIU20ak="
++  },
++  {
++    "pname": "System.Runtime.CompilerServices.Unsafe",
++    "version": "6.0.0",
++    "hash": "sha256-bEG1PnDp7uKYz/OgLOWs3RWwQSVYm+AnPwVmAmcgp2I="
++  },
++  {
++    "pname": "System.Security.AccessControl",
++    "version": "4.5.0",
++    "hash": "sha256-AFsKPb/nTk2/mqH/PYpaoI8PLsiKKimaXf+7Mb5VfPM="
++  },
++  {
++    "pname": "System.Security.AccessControl",
++    "version": "5.0.0",
++    "hash": "sha256-ueSG+Yn82evxyGBnE49N4D+ngODDXgornlBtQ3Omw54="
++  },
++  {
++    "pname": "System.Security.Cryptography.ProtectedData",
++    "version": "8.0.0",
++    "hash": "sha256-fb0pa9sQxN+mr0vnXg1Igbx49CaOqS+GDkTfWNboUvs="
++  },
++  {
++    "pname": "System.Security.Principal.Windows",
++    "version": "4.5.0",
++    "hash": "sha256-BkUYNguz0e4NJp1kkW7aJBn3dyH9STwB5N8XqnlCsmY="
++  },
++  {
++    "pname": "System.Security.Principal.Windows",
++    "version": "5.0.0",
++    "hash": "sha256-CBOQwl9veFkrKK2oU8JFFEiKIh/p+aJO+q9Tc2Q/89Y="
++  },
++  {
++    "pname": "System.Text.Encoding.CodePages",
++    "version": "7.0.0",
++    "hash": "sha256-eCKTVwumD051ZEcoJcDVRGnIGAsEvKpfH3ydKluHxmo="
++  },
++  {
++    "pname": "System.Text.Encodings.Web",
++    "version": "7.0.0",
++    "hash": "sha256-tF8qt9GZh/nPy0mEnj6nKLG4Lldpoi/D8xM5lv2CoYQ="
++  },
++  {
++    "pname": "System.Text.Encodings.Web",
++    "version": "8.0.0",
++    "hash": "sha256-IUQkQkV9po1LC0QsqrilqwNzPvnc+4eVvq+hCvq8fvE="
++  },
++  {
++    "pname": "System.Text.Encodings.Web",
++    "version": "9.0.3",
++    "hash": "sha256-ZGRcKnblIdt1fHZ4AehyyWCgM+/1FcZyxoGJFe4K3JE="
++  },
++  {
++    "pname": "System.Text.Json",
++    "version": "7.0.2",
++    "hash": "sha256-bkfxuc3XPxtYcOJTGRMc/AkJiyIU+fTLK7PxtbuN3sQ="
++  },
++  {
++    "pname": "System.Text.Json",
++    "version": "8.0.0",
++    "hash": "sha256-XFcCHMW1u2/WujlWNHaIWkbW1wn8W4kI0QdrwPtWmow="
++  },
++  {
++    "pname": "System.Text.Json",
++    "version": "9.0.3",
++    "hash": "sha256-I7z6sRb2XbbXNZ2MyNbn2wysh1P2cnk4v6BM0zucj1w="
++  },
++  {
++    "pname": "System.Threading.Channels",
++    "version": "7.0.0",
++    "hash": "sha256-Cu0gjQsLIR8Yvh0B4cOPJSYVq10a+3F9pVz/C43CNeM="
++  },
++  {
++    "pname": "System.Threading.Tasks.Extensions",
++    "version": "4.5.4",
++    "hash": "sha256-owSpY8wHlsUXn5xrfYAiu847L6fAKethlvYx97Ri1ng="
++  },
++  {
++    "pname": "Tmds.DBus.Protocol",
++    "version": "0.21.2",
++    "hash": "sha256-gaK/5aAummyin6ptnhaJbnA0ih4+2xADrtrLfFbHwYI="
++  },
++  {
++    "pname": "Wasmtime",
++    "version": "22.0.0",
++    "hash": "sha256-Q6NWraxWlVz5p/2rY6d9XZBv/VM6tRG2eCNRpMLAp6A="
++  }
++]
+diff --git a/pkgs/by-name/pi/pixieditor/mimeinfo.xml b/pkgs/by-name/pi/pixieditor/mimeinfo.xml
+new file mode 100644
+index 000000000000..b1d0c9aece16
+--- /dev/null
++++ b/pkgs/by-name/pi/pixieditor/mimeinfo.xml
+@@ -0,0 +1,7 @@
++<?xml version="1.0" encoding="UTF-8" ?>
++<mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
++  <mime-type type="application/x-pixieditor">
++    <comment>PixiEditor project file</comment>
++    <glob pattern="*.pixi" />
++  </mime-type>
++</mime-info>
+diff --git a/pkgs/by-name/pi/pixieditor/package.nix b/pkgs/by-name/pi/pixieditor/package.nix
+new file mode 100644
+index 000000000000..a358771d1315
+--- /dev/null
++++ b/pkgs/by-name/pi/pixieditor/package.nix
+@@ -0,0 +1,182 @@
++{
++  lib,
++  stdenv,
++  writeText,
++
++  fetchFromGitHub,
++
++  dotnetCorePackages,
++  buildDotnetModule,
++
++  ffmpeg-headless,
++
++  vulkan-loader,
++  openssl,
++  libGL,
++  libX11,
++  libICE,
++  libSM,
++  libXi,
++  libXcursor,
++  libXext,
++  libXrandr,
++
++  makeDesktopItem,
++  copyDesktopItems,
++}:
++let
++  inherit (dotnetCorePackages) fetchNupkg;
++
++  buildInfo = {
++    id = "NixOS";
++    name = "for NixOS";
++  };
++
++  appSettings = writeText "appsettings.json" (
++    lib.strings.toJSON {
++      PixiEditorApiUrl = "https://auth.pixieditor.net";
++      PixiEditorApiKey = "waIvElX0fPqaxnyD7Rh1SSEvdq8qfKUs";
++      AnalyticsUrl = "https://api.pixieditor.net/analytics/";
++    }
++  );
++in
++buildDotnetModule (finalAttrs: {
++  pname = "pixieditor";
++  version = "2.0.1.14";
++
++  src = fetchFromGitHub {
++    owner = "PixiEditor";
++    repo = "PixiEditor";
++    tag = finalAttrs.version;
++    hash = "sha256-wyqt5mpT4xmaTk7RidQOOZAgkgMfcKiz5/7Nle0/Tkg=";
++    fetchSubmodules = true;
++  };
++
++  postPatch = ''
++    substituteInPlace ./src/PixiEditor/Helpers/VersionHelpers.cs \
++      --replace-fail 'builder.Append(" Release Build");' 'builder.Append(" ${buildInfo.name}");' \
++      --replace-fail 'return "Release";' 'return "${buildInfo.id}";';
++
++    substituteInPlace ./src/PixiEditor/Models/ExceptionHandling/CrashReport.cs \
++      --replace-fail 'ShellExecute(fileName,' 'ShellExecute("${placeholder "out"}/bin/pixieditor",';
++
++    rm -rf ./src/PixiEditor.AnimationRenderer.FFmpeg/ThirdParty/{Linux,Macos,Windows}/*
++    substituteInPlace ./src/PixiEditor.AnimationRenderer.FFmpeg/FFMpegRenderer.cs \
++      --replace-fail 'new FFOptions() { BinaryFolder = binaryPath }' 'new FFOptions() { BinaryFolder = "${ffmpeg-headless}/bin" }' \
++      --replace-fail 'MakeExecutableIfNeeded(binaryPath);' ' ';
++  '';
++
++  nativeBuildInputs = [
++    copyDesktopItems
++  ];
++
++  buildInputs = [
++    (fetchNupkg {
++      pname = "protobuf-net.protogen";
++      version = "3.2.52";
++      hash = "sha256-sKVCXtd5qD86D2FOgjMXh37P6IrcmqmaoJregAhLFGY=";
++    })
++  ];
++
++  nugetDeps = ./deps.json;
++  linkNugetPackages = true;
++
++  dotnet-sdk = dotnetCorePackages.sdk_8_0;
++  dotnet-runtime = dotnetCorePackages.runtime_8_0;
++  dotnetFlags =
++    lib.optionals stdenv.hostPlatform.isx86_64 [ "-p:Runtimeidentifier=linux-x64" ]
++    ++ lib.optionals stdenv.hostPlatform.isAarch64 [ "-p:Runtimeidentifier=linux-arm64" ];
++
++  buildType = "ReleaseNoUpdate";
++  projectFile = [
++    "src/PixiEditor.Desktop/PixiEditor.Desktop.csproj"
++    "src/PixiEditor/PixiEditor.csproj"
++    "src/PixiEditor.Linux/PixiEditor.Linux.csproj"
++    "src/PixiEditor.Platform.Standalone/PixiEditor.Platform.Standalone.csproj"
++  ];
++  executables = [ "PixiEditor.Desktop" ];
++
++  runtimeDeps = [
++    vulkan-loader
++    openssl
++    libGL
++    libX11
++    libICE
++    libSM
++    libXi
++    libXcursor
++    libXext
++    libXrandr
++  ];
++
++  desktopItems = [
++    (makeDesktopItem {
++      name = "pixieditor";
++      type = "Application";
++      desktopName = "PixiEditor";
++      genericName = "2D Editor";
++      comment = finalAttrs.meta.description;
++      icon = "pixieditor";
++      exec = "pixieditor %f";
++      tryExec = "pixieditor";
++      startupWMClass = "pixieditor";
++      terminal = false;
++      categories = [
++        "Graphics"
++        "2DGraphics"
++        "RasterGraphics"
++        "VectorGraphics"
++      ];
++      keywords = [
++        "editor"
++        "image"
++        "2d"
++        "graphics"
++        "design"
++        "vector"
++        "raster"
++      ];
++      mimeTypes = [
++        "application/x-pixieditor"
++      ];
++      extraConfig.SingleMainWindow = "true";
++    })
++  ];
++
++  postConfigure = ''
++    dotnet build -t:InstallProtogen \
++      src/PixiEditor.Extensions.CommonApi/PixiEditor.Extensions.CommonApi.csproj
++  '';
++
++  postInstall = ''
++    install -Dm644 ${appSettings} $out/lib/pixieditor/appsettings.json;
++
++    install -Dm644 ${./mimeinfo.xml} $out/share/mime/packages/pixieditor.xml;
++
++    install -Dm644 src/PixiEditor/Images/PixiEditorLogo.svg \
++      $out/share/icons/hicolor/scalable/apps/pixieditor.svg;
++  '';
++
++  postFixup = ''
++    mv $out/bin/PixiEditor.Desktop $out/bin/pixieditor
++  '';
++
++  meta = {
++    description = "Universal editor for all your 2D needs";
++    longDescription = ''
++      PixiEditor is a universal 2D platform that aims to provide you with tools and features for all your 2D needs.
++      Create beautiful sprites for your games, animations, edit images, create logos. All packed in an eye-friendly dark theme
++    '';
++    homepage = "https://pixieditor.com";
++    changelog = "https://github.com/PixiEditor/PixiEditor/releases/tag/${finalAttrs.version}";
++    mainProgram = "pixieditor";
++    license = lib.licenses.lgpl3Only;
++    maintainers = with lib.maintainers; [
++      griffi-gh
++    ];
++    platforms = [
++      "x86_64-linux"
++      "aarch64-linux"
++    ];
++  };
++})

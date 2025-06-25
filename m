@@ -1,96 +1,61 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/14] lib/systems: remove unused platforms
-Date: Wed, 25 Jun 2025 14:28:44 +0000
-Message-ID: <419895.patch.cac95c9ee57d@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/14] lib/systems: drop `gnu64_simplekernel`
+Date: Wed, 25 Jun 2025 14:28:45 +0000
+Message-ID: <419895.patch.76c15a7e9e59@nixpkgs.nixlore.dev>
 In-Reply-To: <419895@nixpkgs.nixlore.dev>
 References: <419895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419895/commits/cac95c9ee57dc3757b951170e671b68d5af12da4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419895/commits/76c15a7e9e59c83d7069665c7dc4f25398a75286
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These were not used by the selection logic or
-`lib/systems/examples.nix`, so any consumer would have to be including
-them explicitly. Since we’re moving away from setting Linux kernel
-configuration in the platform structure, breaking these explictily
-won’t reduce the convenience and will help signal to any such expert
-users that they need to move their kernel configuration elsewhere.
+This was unused apart from a commented‐out test, and we’re moving
+away from specifying kernel configuration in the platform structure.
 ---
- lib/systems/platforms.nix | 54 ---------------------------------------
- 1 file changed, 54 deletions(-)
+ lib/systems/examples.nix    | 1 -
+ lib/systems/platforms.nix   | 4 ----
+ pkgs/test/cross/default.nix | 1 -
+ 3 files changed, 6 deletions(-)
 
+diff --git a/lib/systems/examples.nix b/lib/systems/examples.nix
+index e7e5d502ad5d..8fd41a45435b 100644
+--- a/lib/systems/examples.nix
++++ b/lib/systems/examples.nix
+@@ -135,7 +135,6 @@ rec {
+   gnu64 = {
+     config = "x86_64-unknown-linux-gnu";
+   };
+-  gnu64_simplekernel = gnu64 // platforms.pc_simplekernel; # see test/cross/default.nix
+   gnu32 = {
+     config = "i686-unknown-linux-gnu";
+   };
 diff --git a/lib/systems/platforms.nix b/lib/systems/platforms.nix
-index 20a08d14c1fe..69f4d8b4a28d 100644
+index 69f4d8b4a28d..f08384391824 100644
 --- a/lib/systems/platforms.nix
 +++ b/lib/systems/platforms.nix
-@@ -225,31 +225,6 @@ rec {
+@@ -18,10 +18,6 @@ rec {
      };
    };
  
--  utilite = {
--    linux-kernel = {
--      name = "utilite";
--      maseConfig = "multi_v7_defconfig";
--      autoModules = false;
--      extraConfig = ''
--        # Ubi for the mtd
--        MTD_UBI y
--        UBIFS_FS y
--        UBIFS_FS_XATTR y
--        UBIFS_FS_ADVANCED_COMPR y
--        UBIFS_FS_LZO y
--        UBIFS_FS_ZLIB y
--        UBIFS_FS_DEBUG n
--      '';
--      makeFlags = [ "LOADADDR=0x10800000" ];
--      target = "uImage";
--      DTB = true;
--    };
--    gcc = {
--      cpu = "cortex-a9";
--      fpu = "neon";
--    };
+-  pc_simplekernel = lib.recursiveUpdate pc {
+-    linux-kernel.autoModules = false;
 -  };
 -
-   # https://developer.android.com/ndk/guides/abis#v7a
-   armv7a-android = {
-     linux-kernel.name = "armeabi-v7a";
-@@ -378,35 +353,6 @@ rec {
-     };
-   };
- 
--  # based on:
--  #   https://www.mail-archive.com/qemu-discuss@nongnu.org/msg05179.html
--  #   https://gmplib.org/~tege/qemu.html#mips64-debian
--  mips64el-qemu-linux-gnuabi64 = {
--    linux-kernel = {
--      name = "mips64el";
--      baseConfig = "64r2el_defconfig";
--      target = "vmlinuz";
--      autoModules = false;
--      DTB = true;
--      # for qemu 9p passthrough filesystem
--      extraConfig = ''
--        MIPS_MALTA y
--        PAGE_SIZE_4KB y
--        CPU_LITTLE_ENDIAN y
--        CPU_MIPS64_R2 y
--        64BIT y
--        CPU_MIPS64_R2 y
--
--        NET_9P y
--        NET_9P_VIRTIO y
--        9P_FS y
--        9P_FS_POSIX_ACL y
--        PCI y
--        VIRTIO_PCI y
--      '';
--    };
--  };
--
-   ##
-   ## Other
-   ##
+   powernv = {
+     linux-kernel = {
+       name = "PowerNV";
+diff --git a/pkgs/test/cross/default.nix b/pkgs/test/cross/default.nix
+index 8035abbc2902..193863c1739e 100644
+--- a/pkgs/test/cross/default.nix
++++ b/pkgs/test/cross/default.nix
+@@ -184,7 +184,6 @@ let
+       pkgs.pkgsMusl.stdenv
+       pkgs.pkgsLLVM.stdenv
+       pkgs.pkgsStatic.bash
+-      #pkgs.pkgsCross.gnu64_simplekernel.bash   # https://github.com/NixOS/nixpkgs/issues/264989
+       pkgs.pkgsCross.arm-embedded.stdenv
+       pkgs.pkgsCross.sheevaplug.stdenv # for armv5tel
+       pkgs.pkgsCross.raspberryPi.stdenv # for armv6l

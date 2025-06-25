@@ -1,34 +1,49 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] workflows/labels: fix merge conflict label
-Date: Wed, 25 Jun 2025 10:31:01 +0000
-Message-ID: <419836@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] workflows/labels: fix merge conflict label
+Date: Wed, 25 Jun 2025 10:31:02 +0000
+Message-ID: <419836.patch.59ac9479e467@nixpkgs.nixlore.dev>
+In-Reply-To: <419836@nixpkgs.nixlore.dev>
+References: <419836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419836
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419836/commits/59ac9479e4675cb052723b971cc02064e85209c8
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 The previous implementation had two problems:
-- When switching from /search to /pulls, we disabled the additional GET on each single pull request - which causes no test merge commit creation for all PRs. This means, merge conflicts will not actually be detected.
-- By using `item` in the pull-request triggered case, this goes back to `context.payload.pull_request`, which is the state *at the beginning* of the workflow run. But this renders our "let's wait 3 minutes before checking merge_commit_sha" logic void. While we wait for 3 minutes, we still use the *old* value afterwards...
+- When switching from /search to /pulls, we disabled the additional GET
+on each single pull request - which causes no test merge commit creation
+for all PRs. This means, merge conflicts will not actually be detected.
+- By using `item` in the pull-request triggered case, this goes back to
+`context.payload.pull_request`, which is the state *at the beginning* of
+the workflow run. But this renders our "let's wait 3 minutes before
+checking merge_commit_sha" logic void. While we wait for 3 minutes, we
+still use the *old* value afterwards...
 
-Just making the extra request every time simplifies the logic and solves both problems.
-
-Fixes https://github.com/NixOS/nixpkgs/pull/419654#discussion_r2166057182
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+Just making the extra request every time simplifies the logic and solves
+both problems.
 ---
+ .github/workflows/labels.yml | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/419836
-base-commit: b1fb0503ec5876a64c1f8c1efe9319b81d41020b
+diff --git a/.github/workflows/labels.yml b/.github/workflows/labels.yml
+index 1aa46d751206..3421ef77da5e 100644
+--- a/.github/workflows/labels.yml
++++ b/.github/workflows/labels.yml
+@@ -136,12 +136,9 @@ jobs:
+                 const pull_number = item.number
+                 const issue_number = item.number
+ 
+-                // The search result is of a format that works for both issues and pull requests and thus
+-                // does not have all fields of a full pull_request response. Notably, it is missing `head.sha`,
+-                // which we need to fetch the workflow run below. This field is already available non-search sources.
+-                // This API request is also important for the merge-conflict label, because it triggers the
++                // This API request is important for the merge-conflict label, because it triggers the
+                 // creation of a new test merge commit. This is needed to actually determine the state of a PR.
+-                const pull_request = item.head ? item : (await github.rest.pulls.get({
++                const pull_request = (await github.rest.pulls.get({
+                   ...context.repo,
+                   pull_number
+                 })).data

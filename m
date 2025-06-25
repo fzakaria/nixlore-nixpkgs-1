@@ -1,16 +1,15 @@
-From: "mahyarmirrashed" <mahyarmirrashed@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: bake (makefile formatter)
-Date: Wed, 25 Jun 2025 18:15:54 +0000
-Message-ID: <419989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] triforce-lv2: refactor package; add myself as maintainer
+Date: Wed, 25 Jun 2025 18:17:07 +0000
+Message-ID: <419729.c3005720969@nixpkgs.nixlore.dev>
+In-Reply-To: <419729@nixpkgs.nixlore.dev>
+References: <419729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/419989
-X-GitHub-Login: mahyarmirrashed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419729#issuecomment-3005720969
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Link: https://github.com/EbodShojaei/bake
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/419989
+Just splitting the commits to make it easier to revert removing `with lib;`  and for readability.

@@ -1,47 +1,57 @@
-From: "jherland" <jherland@users.noreply.github.com>
+From: "Johan Herland" <johan@herland.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hdrhistogram_c: init at 0.11.8
-Date: Wed, 25 Jun 2025 10:03:58 +0000
-Message-ID: <419828@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hdrhistogram_c: init at 0.11.8
+Date: Wed, 25 Jun 2025 10:03:59 +0000
+Message-ID: <419828.patch.7db47b0fffc1@nixpkgs.nixlore.dev>
+In-Reply-To: <419828@nixpkgs.nixlore.dev>
+References: <419828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419828
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419828/commits/7db47b0fffc12d14369d026be49d2a555be90ebd
 X-GitHub-Login: jherland
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/hd/hdrhistogram_c/package.nix | 32 ++++++++++++++++++++++
+ 1 file changed, 32 insertions(+)
+ create mode 100644 pkgs/by-name/hd/hdrhistogram_c/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/419828
-base-commit: 4ebec4814c38e005ec5162b55426631f6079fd2f
+diff --git a/pkgs/by-name/hd/hdrhistogram_c/package.nix b/pkgs/by-name/hd/hdrhistogram_c/package.nix
+new file mode 100644
+index 000000000000..f1d128e6a1f6
+--- /dev/null
++++ b/pkgs/by-name/hd/hdrhistogram_c/package.nix
+@@ -0,0 +1,32 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  cmake,
++  zlib,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "hdrhistogram_c";
++  version = "0.11.8";
++
++  src = fetchFromGitHub {
++    owner = "HdrHistogram";
++    repo = "HdrHistogram_c";
++    tag = finalAttrs.version;
++    hash = "sha256-TFlrC4bgK8o5KRZcLMlYU5EO9Oqaqe08PjJgmsUl51M=";
++  };
++
++  buildInputs = [ zlib ];
++  nativeBuildInputs = [ cmake ];
++
++  doCheck = true;
++
++  meta = {
++    description = "C port or High Dynamic Range (HDR) Histogram";
++    homepage = "https://github.com/HdrHistogram/HdrHistogram_c";
++    changelog = "https://github.com/HdrHistogram/HdrHistogram_c/releases/tag/${finalAttrs.version}";
++    license = lib.licenses.publicDomain;
++    maintainers = with lib.maintainers; [ jherland ];
++  };
++})

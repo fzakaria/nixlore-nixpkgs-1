@@ -1,63 +1,38 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] workflows/labels: fix stale label
-Date: Wed, 25 Jun 2025 07:07:08 +0000
-Message-ID: <419802.patch.e62078710dea@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] workflows/labels: fix running in pull_request context
+Date: Wed, 25 Jun 2025 07:07:09 +0000
+Message-ID: <419802.patch.da05ea8a051c@nixpkgs.nixlore.dev>
 In-Reply-To: <419802@nixpkgs.nixlore.dev>
 References: <419802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419802/commits/e62078710deaf947bcf422b87331602535fec869
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419802/commits/da05ea8a051c0c23fc0cd8e98da85bca061f69f0
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To set the stale label properly, we need to consider the right timeline
-events only - and their respective relevant timestamps.
+When running in a pull_request context, the labels job is part of the
+currently running workflow - which will never have succeeded, yet.
+Apparently it could be failed already, so in this case we take *any*
+workflow run, no matter its state.
 
-(cherry picked from commit d5072dd3444b7da967eecd6c6b35687cfde444c6)
+(cherry picked from commit ed1fc4c6b3561fcef919ac289aaeddba37d112cc)
 ---
- .github/workflows/labels.yml | 29 +++++++++++++++++++++++++----
- 1 file changed, 25 insertions(+), 4 deletions(-)
+ .github/workflows/labels.yml | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/.github/workflows/labels.yml b/.github/workflows/labels.yml
-index c3bc9301f67f..3abf5011a97f 100644
+index 3abf5011a97f..c2b33ef8adba 100644
 --- a/.github/workflows/labels.yml
 +++ b/.github/workflows/labels.yml
-@@ -226,11 +226,32 @@ jobs:
-                       per_page: 100
-                     }
-                   ))
--                  // We also ignore base_ref_force_pushed, which will not happen in nixpkgs, but
--                  // is very useful for testing in forks.
--                  .findLast(({ event }) => !['labeled', 'unlabeled', 'base_ref_force_pushed'].includes(event))
--                  ?.created_at ?? item.created_at
-+                  .filter(({ event }) => [
-+                    // These events are hand-picked from:
-+                    //   https://docs.github.com/en/rest/using-the-rest-api/issue-event-types?apiVersion=2022-11-28
-+                    // Each of those causes a PR/issue to *not* be considered as stale anymore.
-+                    // Most of these use created_at.
-+                    'assigned',
-+                    'commented', // uses updated_at, because that could be > created_at
-+                    'committed', // uses committer.date
-+                    'head_ref_force_pushed',
-+                    'milestoned',
-+                    'pinned',
-+                    'ready_for_review',
-+                    'renamed',
-+                    'reopened',
-+                    'review_dismissed',
-+                    'review_requested',
-+                    'reviewed', // uses submitted_at
-+                    'unlocked',
-+                    'unmarked_as_duplicate',
-+                  ].includes(event))
-+                  .map(({ created_at, updated_at, committer, submitted_at }) => new Date(updated_at ?? created_at ?? submitted_at ?? committer.date))
-+                  .sort()
-+                  .reverse()
-+                  .at(0) ?? item.created_at
-                 )
-+
-                 const stale_at = new Date(new Date().setDate(new Date().getDate() - 180))
- 
-                 // Manage most of the labels, without eval results
+@@ -152,7 +152,8 @@ jobs:
+                   ...context.repo,
+                   workflow_id: 'pr.yml',
+                   event: 'pull_request_target',
+-                  status: 'success',
++                  // In pull_request contexts the workflow is still running.
++                  status: context.payload.pull_request ? undefined : 'success',
+                   exclude_pull_requests: true,
+                   head_sha: pull_request.head.sha
+                 })).data.workflow_runs[0]?.id ??

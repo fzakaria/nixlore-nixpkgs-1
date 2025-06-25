@@ -1,24 +1,43 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] [Backport release-24.11] git-lfs: 3.5.1 -> 3.6.1; assorted other commits
-Date: Wed, 25 Jun 2025 04:15:09 +0000
-Message-ID: <419769@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] git-lfs: 3.5.1 -> 3.6.0
+Date: Wed, 25 Jun 2025 04:15:10 +0000
+Message-ID: <419769.patch.b9481444f41c@nixpkgs.nixlore.dev>
+In-Reply-To: <419769@nixpkgs.nixlore.dev>
+References: <419769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419769
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419769/commits/b9481444f41c876118bcd4251c94c10fe6d1bae3
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Manual backport to `release-24.11` of:
-* #357914
-* #361797 (excluding the move to by-name)
-* #373823 (which has a fix for CVE-2024-53263)
-* 2 treewides, as applied to pkgs/applications/version-management/git-lfs/default.nix. **The cherry-pick check will fail due to these.**
-
-- [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-    * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 1c537cf04ac89ffb85f45963d114d5463eae90e2)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/419769
-base-commit: e3003c1464819fda468cf19dcb717e5c17f64d83
+ pkgs/applications/version-management/git-lfs/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/version-management/git-lfs/default.nix b/pkgs/applications/version-management/git-lfs/default.nix
+index b62466e85b12..eb6b52c2809a 100644
+--- a/pkgs/applications/version-management/git-lfs/default.nix
++++ b/pkgs/applications/version-management/git-lfs/default.nix
+@@ -12,16 +12,16 @@
+ 
+ buildGoModule rec {
+   pname = "git-lfs";
+-  version = "3.5.1";
++  version = "3.6.0";
+ 
+   src = fetchFromGitHub {
+     owner = "git-lfs";
+     repo = "git-lfs";
+     rev = "v${version}";
+-    hash = "sha256-xSLXbAvIoY3c341qi89pTrjBZdXh/bPrweJD2O2gkjY=";
++    hash = "sha256-PpNdbvtDAZDT43yyEkUvnhfUTAMM+mYImb3dVbAVPic=";
+   };
+ 
+-  vendorHash = "sha256-N8HB2qwBxjzfNucftHxmX2W9srCx62pjmkCWzwiCj/I=";
++  vendorHash = "sha256-JT0r/hs7ZRtsYh4aXy+v8BjwiLvRJ10e4yRirqmWVW0=";
+ 
+   nativeBuildInputs = [
+     asciidoctor

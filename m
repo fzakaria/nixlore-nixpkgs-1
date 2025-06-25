@@ -1,17 +1,20 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] catalyst-browser: drop
-Date: Wed, 25 Jun 2025 16:41:00 +0000
-Message-ID: <419922.r2958914794@nixpkgs.nixlore.dev>
-In-Reply-To: <419922@nixpkgs.nixlore.dev>
-References: <419922@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] buildbox: 1.3.11 -> 1.3.21
+Date: Wed, 25 Jun 2025 16:41:57 +0000
+Message-ID: <419959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419922#pullrequestreview-2958914794
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419959
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-25.05`, triggered by a label in #418155.
 
-Reviewed-by: TomaSajt <TomaSajt@users.noreply.github.com>
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/419959
+base-commit: 5bb22b6dcfa2374d820350acbe4513f5374a076c

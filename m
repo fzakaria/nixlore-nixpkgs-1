@@ -1,46 +1,145 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "Tom van Dijk" <18gatenmaker6@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] vintagestory: modernize
-Date: Wed, 25 Jun 2025 18:49:53 +0000
-Message-ID: <420002@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] vintagestory: factor out `makeWrapperArgs`
+Date: Wed, 25 Jun 2025 18:49:54 +0000
+Message-ID: <420002.patch.da26db7be45e@nixpkgs.nixlore.dev>
+In-Reply-To: <420002@nixpkgs.nixlore.dev>
+References: <420002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420002
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420002/commits/da26db7be45ea9a205f708f97076d83ccd4853ed
 X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+Co-authored-by: ShamrockLee <shamrocklee@posteo.net>
 ---
+ pkgs/by-name/vi/vintagestory/package.nix | 102 ++++++++++++-----------
+ 1 file changed, 55 insertions(+), 47 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/420002
-base-commit: ab1dc0460f91b5731bf9cc9699e7dd8cb86e416b
+diff --git a/pkgs/by-name/vi/vintagestory/package.nix b/pkgs/by-name/vi/vintagestory/package.nix
+index ce5ee91fcdbc..42a4bd89f292 100644
+--- a/pkgs/by-name/vi/vintagestory/package.nix
++++ b/pkgs/by-name/vi/vintagestory/package.nix
+@@ -39,34 +39,14 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-LkiL/8W9MKpmJxtK+s5JvqhOza0BLap1SsaDvbLYR0c=";
+   };
+ 
++  __structuredAttrs = true;
++
+   nativeBuildInputs = [
+     makeWrapper
+     copyDesktopItems
+     imagemagick
+   ];
+ 
+-  runtimeLibs = [
+-    gtk2
+-    sqlite
+-    openal
+-    cairo
+-    libGLU
+-    SDL2
+-    freealut
+-    libglvnd
+-    pipewire
+-    libpulseaudio
+-  ]
+-  ++ lib.optionals x11Support [
+-    libx11
+-    libxi
+-    libxcursor
+-  ]
+-  ++ lib.optionals waylandSupport [
+-    wayland
+-    libxkbcommon
+-  ];
+-
+   desktopItems = [
+     (makeDesktopItem {
+       name = "vintagestory";
+@@ -99,31 +79,59 @@ stdenv.mkDerivation (finalAttrs: {
+     runHook postInstall
+   '';
+ 
+-  preFixup =
+-    let
+-      runtimeLibs' = lib.strings.makeLibraryPath finalAttrs.runtimeLibs;
+-    in
+-    ''
+-      makeWrapper ${lib.meta.getExe dotnet-runtime_8} $out/bin/vintagestory \
+-        --prefix LD_LIBRARY_PATH : "${runtimeLibs'}" \
+-        --set-default mesa_glthread true \
+-        ${lib.strings.optionalString waylandSupport ''
+-          --set-default OPENTK_4_USE_WAYLAND 1 \
+-        ''} \
+-        --add-flags $out/share/vintagestory/Vintagestory.dll
+-
+-      makeWrapper ${lib.meta.getExe dotnet-runtime_8} $out/bin/vintagestory-server \
+-        --prefix LD_LIBRARY_PATH : "${runtimeLibs'}" \
+-        --set-default mesa_glthread true \
+-        --add-flags $out/share/vintagestory/VintagestoryServer.dll
+-
+-      find "$out/share/vintagestory/assets/" -not -path "*/fonts/*" -regex ".*/.*[A-Z].*" | while read -r file; do
+-        local filename="$(basename -- "$file")"
+-        ln -sf "$filename" "''${file%/*}"/"''${filename,,}"
+-      done
+-    '';
+-
+-  passthru.updateScript = ./update.sh;
++  makeWrapperArgs = [
++    "--set-default"
++    "mesa_glthread"
++    "true"
++  ]
++  ++ lib.optionals waylandSupport [
++    "--set-default"
++    "OPENTK_4_USE_WAYLAND"
++    "1"
++  ];
++
++  runtimeLibraryPath = lib.makeLibraryPath finalAttrs.passthru.runtimeLibs;
++  preFixup = ''
++     makeWrapperArgs+=(--prefix LD_LIBRARY_PATH : "$runtimeLibraryPath")
++
++     makeWrapper ${lib.meta.getExe dotnet-runtime_8} $out/bin/vintagestory \
++      "''${makeWrapperArgs[@]}" \
++       --add-flags $out/share/vintagestory/Vintagestory.dll
++
++    makeWrapper ${lib.getExe dotnet-runtime_8} $out/bin/vintagestory-server \
++      "''${makeWrapperArgs[@]}" \
++      --add-flags $out/share/vintagestory/VintagestoryServer.dll
++
++     find "$out/share/vintagestory/assets/" -not -path "*/fonts/*" -regex ".*/.*[A-Z].*" | while read -r file; do
++       local filename="$(basename -- "$file")"
++       ln -sf "$filename" "''${file%/*}"/"''${filename,,}"
++     done
++  '';
++
++  passthru = {
++    updateScript = ./update.sh;
++    runtimeLibs = [
++      gtk2
++      sqlite
++      openal
++      cairo
++      libGLU
++      SDL2
++      freealut
++      libglvnd
++      pipewire
++      libpulseaudio
++    ]
++    ++ lib.optionals x11Support [
++      libx11
++      libxi
++      libxcursor
++    ]
++    ++ lib.optionals waylandSupport [
++      wayland
++      libxkbcommon
++    ];
++  };
+ 
+   meta = {
+     description = "In-development indie sandbox game about innovation and exploration";

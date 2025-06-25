@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] [Backport release-25.05] home-assistant: 2025.5.2 -> 2025.5.3
-Date: Wed, 25 Jun 2025 20:38:38 +0000
-Message-ID: <420026.closed.1750883918@nixpkgs.nixlore.dev>
+Date: Wed, 25 Jun 2025 20:38:39 +0000
+Message-ID: <420026.reopened.1750883919@nixpkgs.nixlore.dev>
 In-Reply-To: <420026@nixpkgs.nixlore.dev>
 References: <420026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

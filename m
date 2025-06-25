@@ -1,40 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Marvin v3: Tracking a PR's lifecycle
-Date: Wed, 25 Jun 2025 18:41:10 +0000
-Message-ID: <371069.c3005782872@nixpkgs.nixlore.dev>
+Date: Wed, 25 Jun 2025 18:45:05 +0000
+Message-ID: <371069.c3005791797@nixpkgs.nixlore.dev>
 In-Reply-To: <371069@nixpkgs.nixlore.dev>
 References: <371069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371069#issuecomment-3005782872
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371069#issuecomment-3005791797
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thinking about it some more, there is a gap between these two:
+_(this was written concurrently with the comment above)_
 
-> `4.stage: awaiting review`, for when a PR has review requests, but no published reviews yet.
-> `4.stage: awaiting changes`, for when there is any published review with unresolved comments.
+I was recently impressed by the gitea label bot in https://github.com/go-gitea/gitea/pull/34857. It manages merging requirements not review state. With something like it achieving https://delroth.net/posts/nixos-security-wishlist/#two-people-rule-for-nixpkgs-merges may become possible.
 
-So, I got a review, the state changes to "awaiting changes". I address those... what will the state now become? I'm not going to approve it as the author, I need a reviewer to come in (again). So the state should arguably be "awaiting review" again (?).
+I also think it may make sense to rephrase the `4.stage: *` "state machine" to instead be a union of met conditions, meaning the labels are not mutually exclusive. This makes it so contributors and reviewers don't have to fight/babysit them as much. 
 
-Aka: *Every* PR *must* be, per definition, in one of the 3 states "awaiting reviewer", "awaiting review" or "awaiting changes". "awaiting reviewer" is pretty clear, but the other two must be defined in a `awaiting review == ! awaiting changes` relationship.
+What about?
 
-Thus, I would argue, that one of the two labels is not required. I would drop "awaiting changes". So, a PR either has an "awaiting review" label - or it doesn't.
-
-"awaiting review" should be defined as:
-- there are reviewers requested
-- all given review comments have been resolved
-
-So it would be set initially, when no reviews have been given, but it would also be set once the changes have been made.
-
-> Should any comment by a pinged reviewer count as a review? We could make a 👍 reaction by the "reviewer" or PR author count as it being resolved.
-
-I feat this would make it incredibly error-prone. If somebody comments without giving a review, the worst thing that happens is.. that the PR *keeps* the "awaiting review" label. Which is not bad, it only invites more reviews.
-
-> I fear also that nit reviews will with this automation make otherwise correct PRs far less discoverable.
-
-*If* we do https://github.com/NixOS/org/issues/122#issuecomment-2962111269, we might make a distinction between "requested changes" and... everything else. Everything that is not "requested changes" is automatically a nit.
-
-I can't find a reasonable way *how* to take this into account, though :/
+* `4.review: needs reviewers`, for when a PR has no reviewers, meaning no one has it on their radar.
+* `4.review: needs review`, for when a PR has review requests, but no published reviews by anyone or comments by those pinged. This could even be relaxed to simply having to be interacted with by anyone other than the author.
+* `4.review: needs changes`, for when there is any published *"request changes"* reviews with unresolved comments. I prefer the `needs` to be somehow opt-in by the reviewer, not the default. We should maybe also consider making _any_ (force)push "address" the review to avoid false labeling.
+* `4.review: needs committer`, for ~~approved~~ PRs which have not been interacted with by any committer. The moment a committer has interacted with the issue we can assume they're subcribed. This mirrors my [go-to 5kb-url search deselecting involvment from any committer](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+is%3Aopen+-involves%3A0x4A6F+-involves%3A7c6f434c+-involves%3Aaanderse+-involves%3Aabysssol+-involves%3Aacowley+-involves%3Aadamcstephens+-involves%3Aadisbladis+-involves%3Aafh+-involves%3Aaforemny+-involves%3Aajs124+-involves%3AAleksanaa+-involves%3Aalexfmpe+-involves%3Aalyssais+-involves%3Aambroisie+-involves%3Aandir+-involves%3Aandresilva+-involves%3Aanthonyroussel+-involves%3Aarianvp+-involves%3Aartemist+-involves%3AArtturin+-involves%3Aasymmetric+-involves%3Aaszlig+-involves%3AAtemu+-involves%3Aazahi+-involves%3Abachp+-involves%3Abaloo+-involves%3Abalsoft+-involves%3Abbigras+-involves%3Abendlas+-involves%3Abenley+-involves%3Abhipple+-involves%3Abjornfor+-involves%3Abobby285271+-involves%3ABr1ght0ne+-involves%3Ac0bw3b+-involves%3Acab404+-involves%3Acafkafk+-involves%3Acdepillabout+-involves%3Ack3d+-involves%3Acole-h+-involves%3Acolemickens+-involves%3Acollares+-involves%3AConnorBaker+-involves%3Acorngood+-involves%3ADamienCassou+-involves%3ADanielSidhion+-involves%3AdasJ+-involves%3Adavidak+-involves%3ADefelo+-involves%3Adguibert+-involves%3Adomenkozar+-involves%3Adonovanglover+-involves%3Adoronbehar+-involves%3Adotlambda+-involves%3Adrupol+-involves%3Adywedir+-involves%3Aedef1c+-involves%3Aedolstra+-involves%3Aedwtjo+-involves%3AEkleog+-involves%3AElvishJerricco+-involves%3Aemilazy+-involves%3Aemilylange+-involves%3Aemilytrau+-involves%3AEricson2314+-involves%3Aerictapen+-involves%3Aetu+-involves%3Afabaff+-involves%3Afabianhjr+-involves%3Afelschr+-involves%3Afgaz+-involves%3Afigsoda+-involves%3AFliegendeWurst+-involves%3Aflokli+-involves%3Afpletz+-involves%3Africklerhandwerk+-involves%3AFRidh+-involves%3AGabriella439+-involves%3Agador+-involves%3AGaetanLepage+-involves%3Agarbas+-involves%3Agetchoo+-involves%3Aglobin+-involves%3Agrahamc+-involves%3Ah7x4+-involves%3Ahappysalada+-involves%3Ahrdinka+-involves%3Ahsjobeki+-involves%3Aimincik+-involves%3Ainfinisil+-involves%3Aisabelroses+-involves%3Ajagajaga+-involves%3Ajbedo+-involves%3Ajian-lin+-involves%3Ajnsgruk+-involves%3Ajoachifm+-involves%3AJohnAZoidberg+-involves%3Ajokogr+-involves%3Ajopejoe1+-involves%3Ajtojnar+-involves%3AJulienMalka+-involves%3Ajwiegley+-involves%3AK900+-involves%3Akalbasit+-involves%3Akatexochen+-involves%3Akevincox+-involves%3Akhaneliman+-involves%3Akira-bruneau+-involves%3Akirillrdy+-involves%3AKranzes+-involves%3Akubukoz+-involves%3ALassulus+-involves%3Alayus+-involves%3Aleona-ya+-involves%3ALeSuisse+-involves%3Alf-+-involves%3Alovesegfault+-involves%3Alsix+-involves%3Alukegb+-involves%3AMa27+-involves%3Amadjar+-involves%3Amaralorn+-involves%3Amarcusramberg+-involves%3Amarkuskowa+-involves%3Amatteo-pacini+-involves%3Amatthewbauer+-involves%3AMatthewCroughan+-involves%3Amatthiasbeyer+-involves%3Amattpolzin+-involves%3AMic92+-involves%3AMindavi+-involves%3Aminijackson+-involves%3Amisuzu+-involves%3Amkg20001+-involves%3Amsanft+-involves%3Amweinelt+-involves%3Anatsukium+-involves%3Ancfavier+-involves%3ANeQuissimus+-involves%3ANetaliDev+-involves%3Anh2+-involves%3ANickCao+-involves%3ANickHu+-involves%3Anicoonoclaste+-involves%3Aniklaskorz+-involves%3Anikstur+-involves%3Anlewo+-involves%3ANobbZ+-involves%3Anuminit+-involves%3Aonny+-involves%3AOPNA2608+-involves%3Apbsds+-involves%3Apeterhoeg+-involves%3Apeti+-involves%3Aphaer+-involves%3Aphiliptaron+-involves%3Apicnoir+-involves%3Apiegamesde+-involves%3Aprimeos+-involves%3AProfpatsch+-involves%3Aprusnak+-involves%3ApSub+-involves%3Apyrox0+-involves%3Araboof+-involves%3ARaghavSood+-involves%3ARaitoBezarius+-involves%3Ar-burns+-involves%3Areckenrode+-involves%3Arhelmot+-involves%3Arhendric+-involves%3Arickynils+-involves%3Arisicle+-involves%3Arnhmjoj+-involves%3Aroberth+-involves%3Aromildo+-involves%3ARossComputerGuy+-involves%3Aryantm+-involves%3Arycee+-involves%3Asamuela+-involves%3AScrumplex+-involves%3ASebTM+-involves%3AShamrockLee+-involves%3Ashlevy+-involves%3ASigmanificient+-involves%3Asikmir+-involves%3Asiraben+-involves%3Asmancill+-involves%3ASomeoneSerge+-involves%3Asrhb+-involves%3Astepbrobd+-involves%3Asternenseemann+-involves%3Astigtsp+-involves%3AStunkymonkey+-involves%3ASuperSandro2000+-involves%3Asvanderburg+-involves%3Asymphorien+-involves%3Ataku0+-involves%3Atalyz+-involves%3Ateto+-involves%3Atfc+-involves%3Athefloweringash+-involves%3Athiagokokada+-involves%3Athoughtpolice+-involves%3Atie+-involves%3Atimokau+-involves%3Atjni+-involves%3ATomaSajt+-involves%3Atomberek+-involves%3Atomfitzhenry+-involves%3Atomodachi94+-involves%3Atoonn+-involves%3Attuegel+-involves%3AturboMaCk+-involves%3Aturion+-involves%3Aulrikstrid+-involves%3Auninsane+-involves%3Auri-canva+-involves%3Avbgl+-involves%3Avcunat+-involves%3Aveprbl+-involves%3Aviraptor+-involves%3Awegank+-involves%3Awillcohen+-involves%3AWilliButz+-involves%3Awineee+-involves%3Awinterqt+-involves%3Awmertens+-involves%3Awolfgangwalther+-involves%3Axanderio+-involves%3Ayayayayaka+-involves%3AyorickvP+-involves%3Ayurrriq+-involves%3Ayuyuyureka+-involves%3Azakame+-involves%3Azimbatm+-involves%3AZimmi48+-involves%3Azowoq+-involves%3Ar-ryantm+-label%3A%222.status%3A+merge+conflict%22+-label%3A%222.status%3A+stale%22+)
+* ~~`4.review: awaiting merge`~~, how do we even programatically track this?

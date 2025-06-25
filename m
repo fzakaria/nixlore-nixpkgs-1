@@ -1,18 +1,23 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mcpelauncher-{client,ui-qt}: 1.3.0-qt6 -> 1.4.0-qt6
-Date: Wed, 25 Jun 2025 05:47:43 +0000
-Message-ID: <419783.c3003417308@nixpkgs.nixlore.dev>
-In-Reply-To: <419783@nixpkgs.nixlore.dev>
-References: <419783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openssh: fix a 17 year old bug by using --with-mantype=doc
+Date: Wed, 25 Jun 2025 05:49:45 +0000
+Message-ID: <419785.c3003420566@nixpkgs.nixlore.dev>
+In-Reply-To: <419785@nixpkgs.nixlore.dev>
+References: <419785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419783#issuecomment-3003417308
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419785#issuecomment-3003420566
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for updating! I cannot test it atm, could you check:
+To rule out terminal shenanigans:
 
-1. output depends on sdl3 (`nix path-info --recursive ./result | grep sdl3`)
-2. mcpelauncher-ui-qt launches minecraft
+On a normal tty on a 24.05 install:
+
+![Screenshot_20250624_224539_Gallery.jpg](https://github.com/user-attachments/assets/96f6befc-a435-4874-830e-cf7349f40dda)
+
+On a serial console on a 25.11 unstable install:
+
+![Screenshot_20250624_224752_Gallery.jpg](https://github.com/user-attachments/assets/e41ca6fc-03af-4fb4-bb1e-5b17d7085c4e)

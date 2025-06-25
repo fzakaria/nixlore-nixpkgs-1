@@ -1,31 +1,64 @@
-From: "ryan4yin" <ryan4yin@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mihomo: 1.19.10 -> 1.19.11
-Date: Wed, 25 Jun 2025 13:57:17 +0000
-Message-ID: <419882.r2958272181@nixpkgs.nixlore.dev>
-In-Reply-To: <419882@nixpkgs.nixlore.dev>
-References: <419882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] workflows/labels: label stale issues
+Date: Wed, 25 Jun 2025 14:00:22 +0000
+Message-ID: <419878.rc2166796501@nixpkgs.nixlore.dev>
+In-Reply-To: <419878.patch.2fa1151e5444@nixpkgs.nixlore.dev>
+References: <419878@nixpkgs.nixlore.dev> <419878.patch.2fa1151e5444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419882#pullrequestreview-2958272181
-X-GitHub-Login: ryan4yin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419878#discussion_r2166796501
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/.github/workflows/labels.yml b/.github/workflows/labels.yml
+> @@ -130,88 +130,129 @@ jobs:
+> [...]
+> -                  head_sha: pull_request.head.sha
+> -                })).data.workflow_runs[0]?.id ??
+> -                  // TODO: Remove this after 2025-09-17, at which point all eval.yml artifacts will have expired.
+> -                  (await github.rest.actions.listWorkflowRuns({
+> +                if (!item.pull_request) {
+> +                  stats.issues++
+> +                } else {
+> +                  stats.prs++
 
-## `nixpkgs-review` result
+I'm a little concerned about the readability of another nested conditional block.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Perhaps we could extract this `else` block into a named function?
 
-Command: `nixpkgs-review pr 419882 --package mihomo.passthru.tests`
-Commit: `6f39ba165410eaea7b5a82ccd02122326cebee8d`
+```js
+if (!item.pull_request) {
+  stats.issues++
+} else {
+  stats.prs++
+  Object.assign(labelsMap, await handlePullRequest(item))
+  // or: await handlePullRequest(labelsMap, item)
+}
+```
 
----
-### `x86_64-linux`
+Extracting to a function will make the diff noisier, but I think the end result will be easier to follow.
 
-  :white_check_mark: 1 package built:
+This would also allow avoiding the `!` without loosing readablilty:
 
-- mihomo.passthru.tests.mihomo
+```js
+if (item.pull_request) {
+  stats.prs++
+  Object.assign(labelsMap, await handlePullRequest(item))
+} else {
+  stats.issues++
+}
+```
 
-Reviewed-by: ryan4yin <ryan4yin@users.noreply.github.com>
+And would set-up for any issue-specific labels in the future:
+
+```js
+if (item.pull_request) {
+  stats.prs++
+  Object.assign(labelsMap, await handlePullRequest(item))
+} else {
+  stats.issues++
+  Object.assign(labelsMap, await handleIssue(item))
+}
+```

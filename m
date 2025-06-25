@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] XML::SAX: fix cross-compilation
-Date: Wed, 25 Jun 2025 12:06:21 +0000
-Message-ID: <419834.closed.1750853181@nixpkgs.nixlore.dev>
+Date: Wed, 25 Jun 2025 12:06:22 +0000
+Message-ID: <419834.reopened.1750853182@nixpkgs.nixlore.dev>
 In-Reply-To: <419834@nixpkgs.nixlore.dev>
 References: <419834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

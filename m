@@ -1,38 +1,48 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] workflows/labels: fix running in pull_request context
-Date: Wed, 25 Jun 2025 07:07:24 +0000
-Message-ID: <419803.patch.3460ac2fbb25@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] workflows/labels: handle PR-creation-edge-case for merge conflict label
+Date: Wed, 25 Jun 2025 07:07:25 +0000
+Message-ID: <419803.patch.e803fd6d9752@nixpkgs.nixlore.dev>
 In-Reply-To: <419803@nixpkgs.nixlore.dev>
 References: <419803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419803/commits/3460ac2fbb25a26c82aeb58bc6487829983720fa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419803/commits/e803fd6d975205f6e9202336f0abb5c0fca0bf88
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When running in a pull_request context, the labels job is part of the
-currently running workflow - which will never have succeeded, yet.
-Apparently it could be failed already, so in this case we take *any*
-workflow run, no matter its state.
+Explained very well by the code comment.
 
-(cherry picked from commit ed1fc4c6b3561fcef919ac289aaeddba37d112cc)
+(cherry picked from commit 39dc87db4bf75ad01e1f56d47e187861fbe8790a)
 ---
- .github/workflows/labels.yml | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ .github/workflows/labels.yml | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
 diff --git a/.github/workflows/labels.yml b/.github/workflows/labels.yml
-index 3abf5011a97f..c2b33ef8adba 100644
+index c2b33ef8adba..38f5071efebd 100644
 --- a/.github/workflows/labels.yml
 +++ b/.github/workflows/labels.yml
-@@ -152,7 +152,8 @@ jobs:
-                   ...context.repo,
-                   workflow_id: 'pr.yml',
-                   event: 'pull_request_target',
--                  status: 'success',
-+                  // In pull_request contexts the workflow is still running.
-+                  status: context.payload.pull_request ? undefined : 'success',
-                   exclude_pull_requests: true,
-                   head_sha: pull_request.head.sha
-                 })).data.workflow_runs[0]?.id ??
+@@ -255,6 +255,13 @@ jobs:
+ 
+                 const stale_at = new Date(new Date().setDate(new Date().getDate() - 180))
+ 
++                // After creation of a Pull Request, `merge_commit_sha` will be null initially:
++                // The very first merge commit will only be calculated after a little while.
++                // To avoid labeling the PR as conflicted before that, we wait a few minutes.
++                // This is intentionally less than the time that Eval takes, so that the label job
++                // running after Eval can indeed label the PR as conflicted if that is the case.
++                const merge_commit_sha_valid = new Date() - new Date(pull_request.created_at) > 3 * 60 * 1000
++
+                 // Manage most of the labels, without eval results
+                 const after = Object.assign(
+                   {},
+@@ -271,7 +278,7 @@ jobs:
+                     // On the first pass of the day, we just fetch the pull request, which triggers
+                     // the creation. At this stage, the label is likely not updated, yet.
+                     // The second pass will then read the result from the first pass and set the label.
+-                    '2.status: merge conflict': !pull_request.merge_commit_sha,
++                    '2.status: merge conflict': merge_commit_sha_valid && !pull_request.merge_commit_sha,
+                     '2.status: stale': !before['1.severity: security'] && latest_event_at < stale_at,
+                     '12.approvals: 1': approvals.size == 1,
+                     '12.approvals: 2': approvals.size == 2,

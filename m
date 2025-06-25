@@ -1,48 +1,136 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rstudio: bump electron version
-Date: Wed, 25 Jun 2025 15:07:07 +0000
-Message-ID: <419913@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rstudio: bump electron version
+Date: Wed, 25 Jun 2025 15:07:08 +0000
+Message-ID: <419913.patch.a2a536719121@nixpkgs.nixlore.dev>
+In-Reply-To: <419913@nixpkgs.nixlore.dev>
+References: <419913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419913
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419913/commits/a2a5367191218126e63cbda85bbb203d192155af
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tracking issue: https://github.com/NixOS/nixpkgs/pull/419903
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/rs/rstudio/bump-node-abi.patch | 67 +++++++++++++++++++++
+ pkgs/by-name/rs/rstudio/package.nix         | 11 +++-
+ 2 files changed, 75 insertions(+), 3 deletions(-)
+ create mode 100644 pkgs/by-name/rs/rstudio/bump-node-abi.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/419913
-base-commit: 716c3919dc0f512381e6abf3098f4809c54bb3b7
+diff --git a/pkgs/by-name/rs/rstudio/bump-node-abi.patch b/pkgs/by-name/rs/rstudio/bump-node-abi.patch
+new file mode 100644
+index 000000000000..10d3c424f25d
+--- /dev/null
++++ b/pkgs/by-name/rs/rstudio/bump-node-abi.patch
+@@ -0,0 +1,67 @@
++diff --git a/src/node/desktop/package-lock.json b/src/node/desktop/package-lock.json
++index e4cf455..f822c46 100644
++--- a/src/node/desktop/package-lock.json
+++++ b/src/node/desktop/package-lock.json
++@@ -18,7 +18,7 @@
++         "line-reader": "0.4.0",
++         "lodash.debounce": "4.0.8",
++         "net-ipc": "2.2.0",
++-        "node-abi": "3.71.0",
+++        "node-abi": "^4.10.0",
++         "node-addon-api": "8.3.1",
++         "node-system-fonts": "1.0.1",
++         "properties-reader": "2.3.0",
++@@ -1068,6 +1068,19 @@
++         "node": ">=12.13.0"
++       }
++     },
+++    "node_modules/@electron/rebuild/node_modules/node-abi": {
+++      "version": "3.75.0",
+++      "resolved": "https://registry.npmjs.org/node-abi/-/node-abi-3.75.0.tgz",
+++      "integrity": "sha512-OhYaY5sDsIka7H7AtijtI9jwGYLyl29eQn/W623DiN/MIv5sUqc4g7BIDThX+gb7di9f6xK02nkp8sdfFWZLTg==",
+++      "dev": true,
+++      "license": "MIT",
+++      "dependencies": {
+++        "semver": "^7.3.5"
+++      },
+++      "engines": {
+++        "node": ">=10"
+++      }
+++    },
++     "node_modules/@electron/universal": {
++       "version": "2.0.2",
++       "resolved": "https://registry.npmjs.org/@electron/universal/-/universal-2.0.2.tgz",
++@@ -9615,15 +9628,15 @@
++       }
++     },
++     "node_modules/node-abi": {
++-      "version": "3.71.0",
++-      "resolved": "https://registry.npmjs.org/node-abi/-/node-abi-3.71.0.tgz",
++-      "integrity": "sha512-SZ40vRiy/+wRTf21hxkkEjPJZpARzUMVcJoQse2EF8qkUWbbO2z7vd5oA/H6bVH6SZQ5STGcu0KRDS7biNRfxw==",
+++      "version": "4.10.0",
+++      "resolved": "https://registry.npmjs.org/node-abi/-/node-abi-4.10.0.tgz",
+++      "integrity": "sha512-99+BHGmmk969uU3Q4DM9t2tBvDKmqZ3prz/yumY7n+fV2zA+DAOBXuodsp9ZD/QSXK8aSKgWIpkg8tbrAe9JBg==",
++       "license": "MIT",
++       "dependencies": {
++-        "semver": "^7.3.5"
+++        "semver": "^7.6.3"
++       },
++       "engines": {
++-        "node": ">=10"
+++        "node": ">=22.12.0"
++       }
++     },
++     "node_modules/node-abort-controller": {
++diff --git a/src/node/desktop/package.json b/src/node/desktop/package.json
++index 1fe9294..e3797cf 100644
++--- a/src/node/desktop/package.json
+++++ b/src/node/desktop/package.json
++@@ -76,7 +76,7 @@
++     "line-reader": "0.4.0",
++     "lodash.debounce": "4.0.8",
++     "net-ipc": "2.2.0",
++-    "node-abi": "3.71.0",
+++    "node-abi": "^4.10.0",
++     "node-addon-api": "8.3.1",
++     "node-system-fonts": "1.0.1",
++     "properties-reader": "2.3.0",
+diff --git a/pkgs/by-name/rs/rstudio/package.nix b/pkgs/by-name/rs/rstudio/package.nix
+index 758428d1f05a..f20943963c5a 100644
+--- a/pkgs/by-name/rs/rstudio/package.nix
++++ b/pkgs/by-name/rs/rstudio/package.nix
+@@ -26,7 +26,7 @@
+ 
+   apple-sdk_11,
+   boost187,
+-  electron_34,
++  electron_36,
+   fontconfig,
+   gnumake,
+   hunspellDicts,
+@@ -45,7 +45,7 @@
+ }:
+ 
+ let
+-  electron = electron_34;
++  electron = electron_36;
+ 
+   mathJaxSrc = fetchzip {
+     url = "https://s3.amazonaws.com/rstudio-buildtools/mathjax-27.zip";
+@@ -211,6 +211,7 @@ stdenv.mkDerivation rec {
+     ./ignore-etc-os-release.patch
+     ./dont-yarn-install.patch
+     ./fix-darwin.patch
++    ./bump-node-abi.patch
+   ];
+ 
+   postPatch = ''
+@@ -241,7 +242,11 @@ stdenv.mkDerivation rec {
+     name = "rstudio-${version}-npm-deps";
+     inherit src;
+     postPatch = "cd ${npmRoot}";
+-    hash = "sha256-ispV6FJdtOELtFNIZDn1lKbwvO/iTO8mrZ8nIOs2uhs=";
++    patches = [
++      # needed for support for electron versions above electron_34
++      ./bump-node-abi.patch
++    ];
++    hash = "sha256-64PJPUE/xwdQdxVGiKzy8ADnxXH/qGQtFMib0unZpoA=";
+   };
+ 
+   preConfigure =

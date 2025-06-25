@@ -1,17 +1,20 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zoom-us: 6.4.13.2309 -> 6.5.1.2550
-Date: Wed, 25 Jun 2025 18:33:10 +0000
-Message-ID: <419757.c3005762206@nixpkgs.nixlore.dev>
-In-Reply-To: <419757@nixpkgs.nixlore.dev>
-References: <419757@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] asahi-audio: init at 3.4
+Date: Wed, 25 Jun 2025 18:34:15 +0000
+Message-ID: <419995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419757#issuecomment-3005762206
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419995
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Bot-based backport to `release-25.05`, triggered by a label in #419428.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2438
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/419995
+base-commit: b431d759109c39001b00a42a0caba9d717797a34

@@ -1,15 +1,29 @@
-From: "taranarmo" <taranarmo@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.lxml-html-clean: pin libxml2 to 2.13.8
-Date: Wed, 25 Jun 2025 17:56:50 +0000
-Message-ID: <419870.c3005670676@nixpkgs.nixlore.dev>
-In-Reply-To: <419870@nixpkgs.nixlore.dev>
-References: <419870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maintainers/README.md: expand section on maintainer tooling
+Date: Wed, 25 Jun 2025 18:01:11 +0000
+Message-ID: <419690.rc2167305804@nixpkgs.nixlore.dev>
+In-Reply-To: <419690.patch.129709a08292@nixpkgs.nixlore.dev>
+References: <419690@nixpkgs.nixlore.dev> <419690.patch.129709a08292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419870#issuecomment-3005670676
-X-GitHub-Login: taranarmo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419690#discussion_r2167305804
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jaredmontoya I believe the culprit is `libxml2` though it may be that Fedora users do not face the problem because of the old version of it (see [the upstream discussion](https://github.com/fedora-python/lxml_html_clean/issues/24#issuecomment-2983689481))
+> diff --git a/maintainers/README.md b/maintainers/README.md
+> @@ -58,10 +58,34 @@ person as a reviewer, and then waiting a week for a reaction.
+> [...]
+> +
+> +Maintainers can also invoke the [nixpkgs-merge-bot](https://github.com/nixos/nixpkgs-merge-bot)
+> +to merge pull requests targeting packages they are the maintainer of which satisfy the current
+> +security [constraints](https://github.com/NixOS/nixpkgs-merge-bot/blob/main/README.md#constraints).
+> +Examples: [#397273](https://github.com/NixOS/nixpkgs/pull/397273#issuecomment-2789382120) and [#377027](https://github.com/NixOS/nixpkgs/pull/377027#issuecomment-2614510869)
+> +
+> +New maintainers will automatically get invited to join the [NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) GitHub team.
+> +By joining it you will get some triaging rights in the nixpkgs repository, like the ability to add and remove labels.
+
+```suggestion
+By joining it you will get some triaging rights in the nixpkgs repository, like the ability to close and reopen issues made by others, and managing labels.
+```

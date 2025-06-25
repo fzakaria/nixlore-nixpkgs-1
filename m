@@ -1,48 +1,56 @@
-From: "willcohen" <willcohen@users.noreply.github.com>
+From: "Gleb Dovzhenko" <dovjenko.g@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] emscripten: node_modules fix, cache location fix
-Date: Wed, 25 Jun 2025 14:26:17 +0000
-Message-ID: <419893@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] emscripten: node_modules fix, cache location fix
+Date: Wed, 25 Jun 2025 14:26:18 +0000
+Message-ID: <419893.patch.c2618fc5e3c2@nixpkgs.nixlore.dev>
+In-Reply-To: <419893@nixpkgs.nixlore.dev>
+References: <419893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419893
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419893/commits/c2618fc5e3c2ee75261f57d6c6055e3f64beeb72
 X-GitHub-Login: willcohen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Re-opening #411979 with clean branch.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/development/compilers/emscripten/default.nix     | 11 +++++++++--
+ pkgs/development/compilers/emscripten/locate_cache.sh |  1 +
+ 2 files changed, 10 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/development/compilers/emscripten/locate_cache.sh
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/419893
-base-commit: 5ff356ea88efd07f058afce39eacb8cac807ef08
+diff --git a/pkgs/development/compilers/emscripten/default.nix b/pkgs/development/compilers/emscripten/default.nix
+index c168f87ab64b..9a3ecc553c8e 100644
+--- a/pkgs/development/compilers/emscripten/default.nix
++++ b/pkgs/development/compilers/emscripten/default.nix
+@@ -114,15 +114,22 @@ stdenv.mkDerivation rec {
+     cp -r . $appdir
+     chmod -R +w $appdir
+ 
+-    mkdir -p $appdir/node_modules
++    mkdir -p $appdir/node_modules/.bin
+     cp -r ${nodeModules}/* $appdir/node_modules
++    cp -r ${nodeModules}/* $appdir/node_modules/.bin
++
++    cp ${./locate_cache.sh} $appdir/locate_cache.sh
++    chmod +x $appdir/locate_cache.sh
++
++    export EM_CACHE=$out/share/emscripten/cache
+ 
+     mkdir -p $out/bin
+     for b in em++ em-config emar embuilder.py emcc emcmake emconfigure emmake emranlib emrun emscons emsize; do
+       makeWrapper $appdir/$b $out/bin/$b \
+         --set NODE_PATH ${nodeModules} \
+         --set EM_EXCLUSIVE_CACHE_ACCESS 1 \
+-        --set PYTHON ${python3}/bin/python
++        --set PYTHON ${python3}/bin/python \
++        --run "source $appdir/locate_cache.sh"
+     done
+ 
+     # precompile libc (etc.) in all variants:
+diff --git a/pkgs/development/compilers/emscripten/locate_cache.sh b/pkgs/development/compilers/emscripten/locate_cache.sh
+new file mode 100644
+index 000000000000..e8cab885d1be
+--- /dev/null
++++ b/pkgs/development/compilers/emscripten/locate_cache.sh
+@@ -0,0 +1 @@
++export EM_CACHE=${EM_CACHE:-"/tmp/$(basename $(realpath $(dirname $(which emcc))/..))_cache"}

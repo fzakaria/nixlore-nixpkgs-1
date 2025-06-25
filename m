@@ -1,19 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "nilathedragon" <nilathedragon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] netgen: 6.2.2501 -> 6.2.2504
-Date: Wed, 25 Jun 2025 17:59:40 +0000
-Message-ID: <417423.rc2167303423@nixpkgs.nixlore.dev>
-In-Reply-To: <417423.rc2167066910@nixpkgs.nixlore.dev>
-References: <417423@nixpkgs.nixlore.dev> <417423.rc2167066910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bink-player: init at 2025.05
+Date: Wed, 25 Jun 2025 18:51:31 +0000
+Message-ID: <417387.c3005808034@nixpkgs.nixlore.dev>
+In-Reply-To: <417387@nixpkgs.nixlore.dev>
+References: <417387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417423#discussion_r2167303423
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417387#issuecomment-3005808034
+X-GitHub-Login: nilathedragon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ne/netgen/package.nix b/pkgs/by-name/ne/netgen/package.nix
-> @@ -163,7 +164,7 @@ stdenv.mkDerivation (finalAttrs: {
->        mkdir -p $out/Applications/netgen.app/Contents/{MacOS,Resouces}
-
-I don't have a mac either, so unfortunately I also can't test. I just noticed this as I was backporting.
+I have messaged them, lets see if they have anything. If they don't, then I'll proceed with the archive link. Updated the PR with the other changes already though.

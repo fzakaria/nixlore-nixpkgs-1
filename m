@@ -1,19 +1,28 @@
-From: "arcadio" <arcadio@users.noreply.github.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_star_2.7.10b_=E2=86=92_2.7.11b?=
-Date: Wed, 25 Jun 2025 15:59:33 +0000
-Message-ID: <419752.c3005316082@nixpkgs.nixlore.dev>
-In-Reply-To: <419752@nixpkgs.nixlore.dev>
-References: <419752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-chrome: 137.0.7151.119 -> 138.0.7204.49
+Date: Wed, 25 Jun 2025 16:00:34 +0000
+Message-ID: <419941.c3005319181@nixpkgs.nixlore.dev>
+In-Reply-To: <419941@nixpkgs.nixlore.dev>
+References: <419941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/419752#issuecomment-3005316082
-X-GitHub-Login: arcadio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419941#issuecomment-3005319181
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-STAR doesn't seem to support any architecture other than x86_64. There are some unmerged pull requests in their repository to add support for aarch64.
+## `nixpkgs-review` result
 
-However, Conda appears to have builds for aarch64, so adding support might not be difficult. Unfortunately, I don't have access to aarch64 hardware for testing.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-If you can test it thoroughly, I can enable aarch64-darwin.
+Command: `nixpkgs-review pr 419941`
+Commit: `6317e5d72703ccfd5d8826b4461d7cf97a5d965c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- google-chrome
+- netflix

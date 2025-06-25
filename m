@@ -1,21 +1,27 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/timekpr: init at 0.5.8
-Date: Wed, 25 Jun 2025 12:12:56 +0000
-Message-ID: <419487.r2957749663@nixpkgs.nixlore.dev>
-In-Reply-To: <419487@nixpkgs.nixlore.dev>
-References: <419487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] corteza: init at 2024.9.2
+Date: Wed, 25 Jun 2025 12:20:31 +0000
+Message-ID: <419513.rc2166580911@nixpkgs.nixlore.dev>
+In-Reply-To: <419513.patch.d5753cb42e90@nixpkgs.nixlore.dev>
+References: <419513@nixpkgs.nixlore.dev> <419513.patch.d5753cb42e90@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419487#pullrequestreview-2957749663
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419513#discussion_r2166580911
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looking much better, thanks!
+> diff --git a/pkgs/by-name/co/corteza/package.nix b/pkgs/by-name/co/corteza/package.nix
+> @@ -0,0 +1,167 @@
+> [...]
+> +  });
+> +
+> +  corteza-server = buildGoModule (finalAttrs: {
+> +    pname = "corteza-server";
+> +    inherit version src;
+> +
+> +    sourceRoot = "${finalAttrs.src.name}/server";
+> +    vendorHash = null;
 
-I've tried to look closer at the packaging details this time. Some things are a bit unusual with this package, mostly because upstream is itself unusual!
-
-Without spending some time testing this locally, I may struggle to help much more. But it shouldn't have to be perfect for the initial merge, assuming there's nothing objectively wrong.
-
-Some feedback and questions below:
+Maybe a note here that dependencies are already vendored?

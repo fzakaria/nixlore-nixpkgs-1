@@ -1,48 +1,71 @@
-From: "mahyarmirrashed" <mahyarmirrashed@users.noreply.github.com>
+From: "Mahyar Mirrashed" <mah.mirr@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.lightswitch-nvim: init at 2025-06-09
-Date: Wed, 25 Jun 2025 18:14:19 +0000
-Message-ID: <419987@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.lightswitch-nvim: init at 2025-06-09
+Date: Wed, 25 Jun 2025 18:14:20 +0000
+Message-ID: <419987.patch.c9ca3767edff@nixpkgs.nixlore.dev>
+In-Reply-To: <419987@nixpkgs.nixlore.dev>
+References: <419987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419987
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419987/commits/c9ca3767edffbba328ae7aa8df2e7b2f0686ed26
 X-GitHub-Login: mahyarmirrashed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds [lightswitch.nvim](https://github.com/markgandolfo/lightswitch.nvim) which adds a nice user interface for values that can be toggled similar to a light switch board.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/applications/editors/vim/plugins/generated.nix | 13 +++++++++++++
+ pkgs/applications/editors/vim/plugins/overrides.nix |  4 ++++
+ .../editors/vim/plugins/vim-plugin-names            |  1 +
+ 3 files changed, 18 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/419987
-base-commit: e1a2d75db36ddc90f6baaeff3bb168be7cf893ca
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 7e0eb9ee3f45..68d2833561b0 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -7146,6 +7146,19 @@ final: prev: {
+     meta.hydraPlatforms = [ ];
+   };
+ 
++  lightswitch-nvim = buildVimPlugin {
++    pname = "lightswitch.nvim";
++    version = "2025-06-09";
++    src = fetchFromGitHub {
++      owner = "markgandolfo";
++      repo = "lightswitch.nvim";
++      rev = "304a1af454a65d5a77fcd1a8c36d886d72b8749a";
++      sha256 = "00mp8jv899nnszi7wamyjfvaqk5z4hwdvs98nsqp4i3135ympbr8";
++    };
++    meta.homepage = "https://github.com/markgandolfo/lightswitch.nvim/";
++    meta.hydraPlatforms = [ ];
++  };
++
+   limelight-vim = buildVimPlugin {
+     pname = "limelight.vim";
+     version = "2024-09-12";
+diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+index 821a7be77646..c7f8c5101388 100644
+--- a/pkgs/applications/editors/vim/plugins/overrides.nix
++++ b/pkgs/applications/editors/vim/plugins/overrides.nix
+@@ -1674,6 +1674,10 @@ in
+     checkInputs = [ self.nvim-web-devicons ];
+   };
+ 
++  lightswitch-nvim = super.lightswitch-nvim.overrideAttrs {
++    dependencies = [ self.nui-nvim ];
++  };
++
+   lir-nvim = super.lir-nvim.overrideAttrs {
+     dependencies = [ self.plenary-nvim ];
+   };
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index b0d7453038b2..009c09be6439 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -548,6 +548,7 @@ https://github.com/shinchu/lightline-gruvbox.vim/,,
+ https://github.com/spywhere/lightline-lsp/,,
+ https://github.com/itchyny/lightline.vim/,,
+ https://github.com/ggandor/lightspeed.nvim/,,
++https://github.com/markgandolfo/lightswitch.nvim/,HEAD,
+ https://github.com/junegunn/limelight.vim/,,
+ https://github.com/AndrewRadev/linediff.vim/,HEAD,
+ https://github.com/lf-lang/lingua-franca.vim/,,

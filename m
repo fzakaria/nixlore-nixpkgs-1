@@ -1,31 +1,15 @@
-From: "Joshua Manchester" <JManch@protonmail.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/upower: fix service not auto-starting
-Date: Wed, 25 Jun 2025 21:32:26 +0000
-Message-ID: <420045.patch.15fe436b5752@nixpkgs.nixlore.dev>
-In-Reply-To: <420045@nixpkgs.nixlore.dev>
-References: <420045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/auditd: support plugins
+Date: Wed, 25 Jun 2025 21:34:14 +0000
+Message-ID: <420043.c3006211922@nixpkgs.nixlore.dev>
+In-Reply-To: <420043@nixpkgs.nixlore.dev>
+References: <420043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420045/commits/15fe436b5752c6cf83d6dd9a2ccc60598616f28f
-X-GitHub-Login: JManch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420043#issuecomment-3006211922
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/hardware/upower.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/nixos/modules/services/hardware/upower.nix b/nixos/modules/services/hardware/upower.nix
-index 8853ea9c1a83..d1c3de0a3c6a 100644
---- a/nixos/modules/services/hardware/upower.nix
-+++ b/nixos/modules/services/hardware/upower.nix
-@@ -247,6 +247,8 @@ in
- 
-     systemd.packages = [ cfg.package ];
- 
-+    systemd.services.upower.wantedBy = [ "graphical.target" ];
-+
-     environment.etc."UPower/UPower.conf".text = lib.generators.toINI { } {
-       UPower = {
-         EnableWattsUpPro = cfg.enableWattsUpPro;
+This would be augmented by https://github.com/NixOS/nixpkgs/pull/420001, but not strictly necessary. I just believe it makes sense to adopt both, and bring both to modern standards. This is a good opportunity.

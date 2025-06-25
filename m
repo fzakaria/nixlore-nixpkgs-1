@@ -1,17 +1,27 @@
 From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssh: fix a 17 year old bug by using --with-mantype=doc
-Date: Wed, 25 Jun 2025 07:16:57 +0000
-Message-ID: <419785.r2956950389@nixpkgs.nixlore.dev>
-In-Reply-To: <419785@nixpkgs.nixlore.dev>
-References: <419785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maintainers/README.md: expand section on maintainer tooling
+Date: Wed, 25 Jun 2025 07:18:48 +0000
+Message-ID: <419690.rc2165985469@nixpkgs.nixlore.dev>
+In-Reply-To: <419690.rc2165360392@nixpkgs.nixlore.dev>
+References: <419690@nixpkgs.nixlore.dev> <419690.rc2165360392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419785#pullrequestreview-2956950389
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419690#discussion_r2165985469
 X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/maintainers/README.md b/maintainers/README.md
+> @@ -58,10 +58,33 @@ person as a reviewer, and then waiting a week for a reaction.
+> [...]
+> +security [constraints](https://github.com/NixOS/nixpkgs-merge-bot/blob/main/README.md#constraints).
+> +
+> +New maintainers will automatically get invited to join the [NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) GitHub team.
+> +By joining it you will get some triaging rights in the nixpkgs repository, like the ability to add and remove labels.
+> +However, the GitHub team invite is usually only sent by email and is only valid for one week!
+> +Should it expire please ask for a re-invite in the [GitHub org owners help desk Matrix channel](https://matrix.to/#/#org_owners:nixos.org).
+> +
+> +[zh.fail](https://zh.fail/failed/overview.html) tracks all package build failures on `master` grouped by maintainer.
 
-Reviewed-by: dasJ <dasJ@users.noreply.github.com>
+It is unofficial, I hacked that together while i was release manager

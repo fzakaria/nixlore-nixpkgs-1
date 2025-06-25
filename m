@@ -1,45 +1,41 @@
 From: "Acid Bong" <acidbong@tilde.club>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] triforce-lv2: replace `rec` with `finalAttrs`
-Date: Wed, 25 Jun 2025 16:42:11 +0000
-Message-ID: <419960.patch.693153d8c38d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] triforce-lv2: remove `with lib`
+Date: Wed, 25 Jun 2025 16:42:12 +0000
+Message-ID: <419960.patch.93ca49e6457d@nixpkgs.nixlore.dev>
 In-Reply-To: <419960@nixpkgs.nixlore.dev>
 References: <419960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419960/commits/693153d8c38de40b48adc041341a7be07ff5b4af
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419960/commits/93ca49e6457df215cbec42825d76c1327008e051
 X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Also make `meta.maintainers` a bit more diff-friendly.
 ---
- pkgs/by-name/tr/triforce-lv2/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/tr/triforce-lv2/package.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/by-name/tr/triforce-lv2/package.nix b/pkgs/by-name/tr/triforce-lv2/package.nix
-index c8f175cd5722..6463ba965b80 100644
+index 6463ba965b80..272a5c5aa6c3 100644
 --- a/pkgs/by-name/tr/triforce-lv2/package.nix
 +++ b/pkgs/by-name/tr/triforce-lv2/package.nix
-@@ -4,14 +4,14 @@
-   fetchFromGitHub,
- }:
+@@ -32,11 +32,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       runHook postInstall
+     '';
  
--rustPlatform.buildRustPackage rec {
-+rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "triforce-lv2";
-   version = "0.3.2";
- 
-   src = fetchFromGitHub {
-     owner = "chadmed";
-     repo = "triforce";
--    rev = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-f4i0S6UaVfs1CUeQRqo22PRgMNwYDNoMunHidI1XzBk=";
+-  meta = with lib; {
++  meta = {
+     homepage = "https://github.com/chadmed/triforce";
+     description = "Minimum Variance Distortionless Response adaptive beamformer for the microphone array found in some Apple Silicon laptops";
+-    license = licenses.gpl2Plus;
+-    maintainers = with maintainers; [ yuka ];
+-    platforms = platforms.linux;
++    license = lib.licenses.gpl2Plus;
++    maintainers = with lib.maintainers; [
++      yuka
++    ];
++    platforms = lib.platforms.linux;
    };
- 
-@@ -39,4 +39,4 @@ rustPlatform.buildRustPackage rec {
-     maintainers = with maintainers; [ yuka ];
-     platforms = platforms.linux;
-   };
--}
-+})
+ })

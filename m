@@ -1,48 +1,29 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "baileylu121" <baileylu121@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-mcp-server: init at 0.2.2
-Date: Wed, 25 Jun 2025 07:14:46 +0000
-Message-ID: <414579.c3003647755@nixpkgs.nixlore.dev>
-In-Reply-To: <414579@nixpkgs.nixlore.dev>
-References: <414579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kamal-proxy: init at 0.9.1
+Date: Wed, 25 Jun 2025 17:14:35 +0000
+Message-ID: <415043.rc2167229751@nixpkgs.nixlore.dev>
+In-Reply-To: <415043.patch.768e7f8d1683@nixpkgs.nixlore.dev>
+References: <415043@nixpkgs.nixlore.dev> <415043.patch.768e7f8d1683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414579#issuecomment-3003647755
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415043#discussion_r2167229751
+X-GitHub-Login: baileylu121
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ka/kamal-proxy/package.nix b/pkgs/by-name/ka/kamal-proxy/package.nix
+> @@ -0,0 +1,38 @@
+> +{
+> +  lib,
+> +  buildGoModule,
+> +  fetchFromGitHub,
+> +}:
+> +
+> +buildGoModule rec {
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+```suggestion
+buildGoModule (finalAttrs: {
+```
 
-Command: `nixpkgs-review pr 414579`
-Commit: `62d2a205cb2b06021e91d01d119370ea83a6f8e6`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- terraform-mcp-server
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- terraform-mcp-server
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- terraform-mcp-server
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- terraform-mcp-server
+`finalAttrs` is usually preferred over `rec` where supported as it [better allows overriding](https://nixos.org/manual/nixpkgs/unstable/#mkderivation-recursive-attributes)

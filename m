@@ -1,60 +1,66 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/nextcloud: sync nginx config with upstream
-Date: Wed, 25 Jun 2025 19:38:36 +0000
-Message-ID: <420017@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/nextcloud: sync nginx config with upstream
+Date: Wed, 25 Jun 2025 19:38:37 +0000
+Message-ID: <420017.patch.0c7a8d5255c2@nixpkgs.nixlore.dev>
+In-Reply-To: <420017@nixpkgs.nixlore.dev>
+References: <420017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420017
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420017/commits/0c7a8d5255c2724f0c6076832fd2766ebd5125c1
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://docs.nextcloud.com/server/31/admin_manual/installation/nginx.html#nextcloud-in-the-webroot-of-nginx
+Upstream changes were checked by checking out the stable31 branch of the
+https://github.com/nextcloud/documentation and comparing:
 
-Upstream changes were checked by checking out the `stable31` branch of the https://github.com/nextcloud/documentation and comparing:
-```
 git diff c1c9b0a072537544769fdd6062989a631d4fb17c admin_manual/installation/nginx-root.conf.sample
-```
-Notably, this adds the `text/javascript` and `application/wasm` mime types to the list of gzip'ed mime types, which improves nextcloud loading in our testing. [Link to commit](https://github.com/nextcloud/documentation/commit/1ef2afca31a1895ebea56bb3f42a1ed79340411d).
 
-Removes `X-Download-Options` [which is no longer used](https://github.com/nextcloud/documentation/commit/e543bec9ba0d9768ef64b50e4ce9a97081cf4d5a) in nextcloud.
+Notably, this adds the text/javascript and application/wasm mime types to the list of
+gzip'ed mime types, which improves nextcloud loading in our testing.
 
-Also adds `webp` support. [Link to commit](https://github.com/nextcloud/documentation/commit/64cfff1db89b437e758bfc6975dff5983d2cef0d).
-
-https://github.com/nextcloud/documentation/commits/stable31/admin_manual/installation/nginx-root.conf.sample
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+Also adds webp support.
 ---
+ nixos/modules/services/web-apps/nextcloud.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/420017
-base-commit: e990b3a7b94f74c0ec4ac8f3ca826b4c2cbb2e4c
+diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
+index 2f870af477ea..6e8328716d0e 100644
+--- a/nixos/modules/services/web-apps/nextcloud.nix
++++ b/nixos/modules/services/web-apps/nextcloud.nix
+@@ -1450,7 +1450,7 @@ in
+             priority = 500;
+             extraConfig = ''
+               # legacy support (i.e. static files and directories in cfg.package)
+-              rewrite ^/(?!index|remote|public|cron|core\/ajax\/update|status|ocs\/v[12]|updater\/.+|ocs-provider\/.+|.+\/richdocumentscode\/proxy) /index.php$request_uri;
++              rewrite ^/(?!index|remote|public|cron|core\/ajax\/update|status|ocs\/v[12]|updater\/.+|ocs-provider\/.+|.+\/richdocumentscode(_arm64)?\/proxy) /index.php$request_uri;
+               include ${config.services.nginx.package}/conf/fastcgi.conf;
+               fastcgi_split_path_info ^(.+?\.php)(\\/.*)$;
+               set $path_info $fastcgi_path_info;
+@@ -1466,7 +1466,7 @@ in
+               fastcgi_read_timeout ${builtins.toString cfg.fastcgiTimeout}s;
+             '';
+           };
+-          "~ \\.(?:css|js|mjs|svg|gif|png|jpg|jpeg|ico|wasm|tflite|map|html|ttf|bcmap|mp4|webm|ogg|flac)$".extraConfig =
++          "~ \\.(?:css|js|mjs|svg|gif|ico|jpg|jpeg|png|webp|wasm|tflite|map|html|ttf|bcmap|mp4|webm|ogg|flac)$".extraConfig =
+             ''
+               try_files $uri /index.php$request_uri;
+               expires 6M;
+@@ -1501,7 +1501,6 @@ in
+             add_header X-Content-Type-Options nosniff;
+             add_header X-XSS-Protection "1; mode=block";
+             add_header X-Robots-Tag "noindex, nofollow";
+-            add_header X-Download-Options noopen;
+             add_header X-Permitted-Cross-Domain-Policies none;
+             add_header X-Frame-Options sameorigin;
+             add_header Referrer-Policy no-referrer;
+@@ -1517,7 +1516,7 @@ in
+           gzip_comp_level 4;
+           gzip_min_length 256;
+           gzip_proxied expired no-cache no-store private no_last_modified no_etag auth;
+-          gzip_types application/atom+xml application/javascript application/json application/ld+json application/manifest+json application/rss+xml application/vnd.geo+json application/vnd.ms-fontobject application/x-font-ttf application/x-web-app-manifest+json application/xhtml+xml application/xml font/opentype image/bmp image/svg+xml image/x-icon text/cache-manifest text/css text/plain text/vcard text/vnd.rim.location.xloc text/vtt text/x-component text/x-cross-domain-policy;
++          gzip_types application/atom+xml text/javascript application/javascript application/json application/ld+json application/manifest+json application/rss+xml application/vnd.geo+json application/vnd.ms-fontobject application/wasm application/x-font-ttf application/x-web-app-manifest+json application/xhtml+xml application/xml font/opentype image/bmp image/svg+xml image/x-icon text/cache-manifest text/css text/plain text/vcard text/vnd.rim.location.xloc text/vtt text/x-component text/x-cross-domain-policy;
+ 
+           ${optionalString cfg.webfinger ''
+             rewrite ^/.well-known/host-meta /public.php?service=host-meta last;

@@ -1,48 +1,55 @@
-From: "mahyarmirrashed" <mahyarmirrashed@users.noreply.github.com>
+From: "Mahyar Mirrashed" <mah.mirr@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.auto-fix-return-nvim: init at 2025-06-23
-Date: Wed, 25 Jun 2025 05:40:26 +0000
-Message-ID: <419786@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.auto-fix-return-nvim: init at 2025-06-23
+Date: Wed, 25 Jun 2025 05:40:27 +0000
+Message-ID: <419786.patch.561c53736866@nixpkgs.nixlore.dev>
+In-Reply-To: <419786@nixpkgs.nixlore.dev>
+References: <419786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419786
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419786/commits/561c53736866dcf9af9b6533038f45bf8be61758
 X-GitHub-Login: mahyarmirrashed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds [auto-fix-return.nvim](https://github.com/Jay-Madden/auto-fix-return.nvim), a Nvim plugin that automatically adjusts the parentheses for the return format depending on what your function is returning.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/applications/editors/vim/plugins/generated.nix | 13 +++++++++++++
+ .../editors/vim/plugins/vim-plugin-names            |  1 +
+ 2 files changed, 14 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/419786
-base-commit: cf2d8d4cb39dc2bf1437b27a5955a0c3c58877a9
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 7e0eb9ee3f45..f7e5d05c7184 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -1114,6 +1114,19 @@ final: prev: {
+     meta.hydraPlatforms = [ ];
+   };
+ 
++  auto-fix-return-nvim = buildVimPlugin {
++    pname = "auto-fix-return.nvim";
++    version = "2025-06-23";
++    src = fetchFromGitHub {
++      owner = "Jay-Madden";
++      repo = "auto-fix-return.nvim";
++      rev = "01ccaa47e286f1627b730b9cc58e7ebb2a622fd1";
++      sha256 = "06as097zfdvrzx7ajdmib3czsbmh7r5l5szvlmj8lf8wfk7d35bq";
++    };
++    meta.homepage = "https://github.com/Jay-Madden/auto-fix-return.nvim/";
++    meta.hydraPlatforms = [ ];
++  };
++
+   auto-git-diff = buildVimPlugin {
+     pname = "auto-git-diff";
+     version = "2022-10-29";
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index b0d7453038b2..b3ef38fe9b29 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -84,6 +84,7 @@ https://github.com/skywind3000/asynctasks.vim/,,
+ https://github.com/vmchale/ats-vim/,,
+ https://github.com/augmentcode/augment.vim/,HEAD,
+ https://github.com/ray-x/aurora/,,
++https://github.com/Jay-Madden/auto-fix-return.nvim/,HEAD,
+ https://github.com/hotwatermorning/auto-git-diff/,,
+ https://github.com/asiryk/auto-hlsearch.nvim/,HEAD,
+ https://github.com/jiangmiao/auto-pairs/,,

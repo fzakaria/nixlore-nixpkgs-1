@@ -1,15 +1,15 @@
-From: "bwolf" <bwolf@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: linux-firmware: amdgpu still broken on 20250621
-Date: Wed, 25 Jun 2025 22:30:56 +0000
-Message-ID: <419838.c3006427466@nixpkgs.nixlore.dev>
-In-Reply-To: <419838@nixpkgs.nixlore.dev>
-References: <419838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gemini-cli: init at 0.1.3
+Date: Wed, 25 Jun 2025 22:34:31 +0000
+Message-ID: <420047.c3006435359@nixpkgs.nixlore.dev>
+In-Reply-To: <420047@nixpkgs.nixlore.dev>
+References: <420047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/419838#issuecomment-3006427466
-X-GitHub-Login: bwolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420047#issuecomment-3006435359
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The thing is, that this firmware blobs target various hardware right? Not just what it is here about (AMD radeon). Could this harm other stuff?
+Close in favor of #419945

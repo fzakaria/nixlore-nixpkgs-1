@@ -1,17 +1,21 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] stormchecker: init at 1.10.0
-Date: Wed, 25 Jun 2025 06:42:49 +0000
-Message-ID: <419571.r2956806192@nixpkgs.nixlore.dev>
-In-Reply-To: <419571@nixpkgs.nixlore.dev>
-References: <419571@nixpkgs.nixlore.dev>
+Subject: [Package request] CoMaps
+Date: Wed, 25 Jun 2025 06:43:19 +0000
+Message-ID: <419794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419571#pullrequestreview-2956806192
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/419794
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Description: A community-led fork of Organic Maps
+Homepage: https://www.comaps.app
+Repository: https://codeberg.org/comaps/comaps
+License: Apache License, Version 2.0
 
-Moin. A couple of notes to consider
+Should be portable to Linux desktop according to https://codeberg.org/comaps/comaps/issues/548
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/419794

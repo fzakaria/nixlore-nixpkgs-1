@@ -1,15 +1,19 @@
-From: "usertam" <usertam@users.noreply.github.com>
+From: "ryan4yin" <ryan4yin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firecracker: 1.12.0 -> 1.12.1
-Date: Wed, 25 Jun 2025 01:46:05 +0000
-Message-ID: <419672.c3002328646@nixpkgs.nixlore.dev>
-In-Reply-To: <419672@nixpkgs.nixlore.dev>
-References: <419672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] code-cursor: 1.0.0 -> 1.1.3
+Date: Wed, 25 Jun 2025 01:52:45 +0000
+Message-ID: <419561.r2955932217@nixpkgs.nixlore.dev>
+In-Reply-To: <419561@nixpkgs.nixlore.dev>
+References: <419561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419672#issuecomment-3002328646
-X-GitHub-Login: usertam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419561#pullrequestreview-2955932217
+X-GitHub-Login: ryan4yin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested `firecracker` on `x86_64-linux`, it runs.
+Approved.
+
+Tested on x86_64-linux NixOS+Hyprland.
+
+Reviewed-by: ryan4yin <ryan4yin@users.noreply.github.com>

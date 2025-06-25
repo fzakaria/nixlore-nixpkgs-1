@@ -1,15 +1,49 @@
-From: "Lewenhaupt" <Lewenhaupt@users.noreply.github.com>
+From: "TophC7" <TophC7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gemini-cli: init at 0.1.3
-Date: Wed, 25 Jun 2025 22:24:31 +0000
-Message-ID: <420047.c3006412305@nixpkgs.nixlore.dev>
-In-Reply-To: <420047@nixpkgs.nixlore.dev>
-References: <420047@nixpkgs.nixlore.dev>
+Subject: Re: linux-firmware: amdgpu still broken on 20250621
+Date: Wed, 25 Jun 2025 22:24:48 +0000
+Message-ID: <419838.c3006412842@nixpkgs.nixlore.dev>
+In-Reply-To: <419838@nixpkgs.nixlore.dev>
+References: <419838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420047#issuecomment-3006412305
-X-GitHub-Login: Lewenhaupt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/419838#issuecomment-3006412842
+X-GitHub-Login: TophC7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think I faced the same issue as you did when I didn't download the `package-lock.json` but instead tried to generate it myself. Not sure why that broke though. I also noticed something strange, if I run it via npx, the version is 0.1.1 and that seems to be the version of main in the repo as well. But for some reason I also got 0.1.3 at one point. Unfortunately they don't seem to have any tags yet.
+> > It should apparently be fixed with https://gitlab.com/kernel-firmware/linux-firmware/-/commit/cbbce56d6dcc1ec8fb485dfb92c68cb9acd51410 according to https://gitlab.freedesktop.org/drm/amd/-/issues/4348
+> > I will test it.
+> 
+> I can report that cbbce56 indeed works. Overlay:
+> 
+> ```
+> (self: super: {
+>   linux-firmware = super.linux-firmware.overrideAttrs (old: rec {
+>     pname = "linux-firmware";
+>     version = "20250625";
+>     src = super.fetchFromGitLab {
+>       owner = "kernel-firmware";
+>       repo = "linux-firmware";
+>       rev = "cbbce56d6dcc1ec8fb485dfb92c68cb9acd51410";
+>       hash = "sha256-7XN2g4cnHLnICs/ynt8dCpTJbbBkbOdtRm3by/XrDps=";
+>     };
+>   });
+> })
+> ```
+
+came here to report the same, working on latest commit from main
+
+```
+linux-firmware = prev.linux-firmware.overrideAttrs (old: rec {
+      version = "20250625";
+      src = prev.fetchFromGitLab {
+        owner = "kernel-firmware";
+        repo = "linux-firmware";
+        rev = "b05fabcd6f2a16d50b5f86c389dde7a33f00bb81";
+        hash = "sha256-AvSsyfKP57Uhb3qMrf6PpNHKbXhD9IvFT1kcz5J7khM=";
+      };
+    });
+```
+
+Edit: 9070xt and my issue was no display output

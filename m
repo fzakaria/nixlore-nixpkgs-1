@@ -1,49 +1,15 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] corteza: init at 2024.9.2
-Date: Wed, 25 Jun 2025 12:58:28 +0000
-Message-ID: <419513.c3004681035@nixpkgs.nixlore.dev>
-In-Reply-To: <419513@nixpkgs.nixlore.dev>
-References: <419513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pantheon.xdg-desktop-portal-pantheon: 8.0.3 -> 8.0.4
+Date: Wed, 25 Jun 2025 12:58:57 +0000
+Message-ID: <419292.merged.1750856337@nixpkgs.nixlore.dev>
+In-Reply-To: <419292@nixpkgs.nixlore.dev>
+References: <419292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419513#issuecomment-3004681035
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419292
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 419513`
-
-Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/15876077768
-
----
-### `x86_64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- corteza
-
----
-### `aarch64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- corteza
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- corteza
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- corteza
+Merged into master as 579bac1b8e2f915e6b2bde4b0802f64bbcfe810f.

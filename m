@@ -1,36 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] level-zero: 1.21.9 -> 1.22.4
-Date: Wed, 25 Jun 2025 17:10:20 +0000
-Message-ID: <419892.c3005536249@nixpkgs.nixlore.dev>
-In-Reply-To: <419892@nixpkgs.nixlore.dev>
-References: <419892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] nano: update nixSyntaxHighlight
+Date: Wed, 25 Jun 2025 17:10:28 +0000
+Message-ID: <419972.r2959008536@nixpkgs.nixlore.dev>
+In-Reply-To: <419972@nixpkgs.nixlore.dev>
+References: <419972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419892#issuecomment-3005536249
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419972#pullrequestreview-2959008536
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+`nano` builds and runs on x86_64-linux; `nano.passthru.tests` pass.
 
-Command: `nixpkgs-review pr 419892 --skip-package update-python-libraries --skip-package-regex ^tests\.pkg-config\.defaultPkgConfigPackages\..*`
-Commit: `97add77ce19ec8afc089ee2ffc6390b9f893aaa9`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 10 packages built:
-
-- frigate
-- intel-compute-runtime
-- intel-compute-runtime-legacy1
-- intel-compute-runtime-legacy1.drivers
-- intel-compute-runtime.drivers
-- level-zero
-- openvino
-- openvino.python
-- python312Packages.openvino
-- python313Packages.openvino
+Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>

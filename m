@@ -1,32 +1,27 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.cleanlab: skip failing test
-Date: Wed, 25 Jun 2025 09:26:48 +0000
-Message-ID: <419824.patch.1b72114a2329@nixpkgs.nixlore.dev>
-In-Reply-To: <419824@nixpkgs.nixlore.dev>
-References: <419824@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_clickhouse:_25.3.3.42_=E2=86=92_25.3.4.190?=
+Date: Wed, 25 Jun 2025 09:27:43 +0000
+Message-ID: <419598.c3004074894@nixpkgs.nixlore.dev>
+In-Reply-To: <419598@nixpkgs.nixlore.dev>
+References: <419598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419824/commits/1b72114a2329a562de736b09b0c7bbf411bf3397
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419598#issuecomment-3004074894
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/cleanlab/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/cleanlab/default.nix b/pkgs/development/python-modules/cleanlab/default.nix
-index f88e85a9e336..9cd1d44d90da 100644
---- a/pkgs/development/python-modules/cleanlab/default.nix
-+++ b/pkgs/development/python-modules/cleanlab/default.nix
-@@ -81,6 +81,9 @@ buildPythonPackage rec {
- 
-   disabledTests =
-     [
-+      # Incorrect snapshots (AssertionError)
-+      "test_color_sentence"
-+
-       # Requires the datasets we prevent from downloading
-       "test_create_imagelab"
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 419598`
+Commit: `833696f07c90d2cbd4bc75003681fe6120b243e4`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- clickhouse

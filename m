@@ -1,15 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rutabaga_gfx: add loongarch64-linux to bad platforms
-Date: Tue, 24 Jun 2025 15:23:53 +0000
-Message-ID: <402906.c3000951310@nixpkgs.nixlore.dev>
-In-Reply-To: <402906@nixpkgs.nixlore.dev>
-References: <402906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] speedscope: init at 1.22.2
+Date: Wed, 25 Jun 2025 06:53:35 +0000
+Message-ID: <402996.c3003585213@nixpkgs.nixlore.dev>
+In-Reply-To: <402996@nixpkgs.nixlore.dev>
+References: <402996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402906#issuecomment-3000951310
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402996#issuecomment-3003585213
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please make sure package maintainers are CCed on changes like this. In this case the right thing to do would be to list supported Linux architectures rather than treating loongarch64 as an exception, as the package needs arch-specific code.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2437

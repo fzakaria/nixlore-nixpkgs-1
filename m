@@ -1,22 +1,48 @@
-From: "Atry" <Atry@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/timekpr: init at 0.5.8
-Date: Wed, 25 Jun 2025 20:01:43 +0000
-Message-ID: <419487.rc2167524810@nixpkgs.nixlore.dev>
-In-Reply-To: <419487.rc2167229831@nixpkgs.nixlore.dev>
-References: <419487@nixpkgs.nixlore.dev> <419487.rc2167229831@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_pop-wallpapers:_1.0.5_=E2=86=92_1.0.5-unstable-?= =?utf-8?q?2025-06-24?=
+Date: Wed, 25 Jun 2025 20:11:39 +0000
+Message-ID: <419142.c3006009441@nixpkgs.nixlore.dev>
+In-Reply-To: <419142@nixpkgs.nixlore.dev>
+References: <419142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419487#discussion_r2167524810
-X-GitHub-Login: Atry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419142#issuecomment-3006009441
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2511.section.md b/nixos/doc/manual/release-notes/rl-2511.section.md
-> @@ -50,6 +50,8 @@
->  
->  - [mautrix-discord](https://github.com/mautrix/discord), a Matrix-Discord puppeting/relay bridge. Available as [services.mautrix-discord](#opt-services.mautrix-discord.enable).
->  
-> +- `timekpr` ([Timekpr-nExT](https://mjasnik.gitlab.io/timekpr-next/)), a time managing application that helps optimizing time spent at computer for your subordinates, children or even for yourself. Available as [services.timekpr.enable](options.html#opt-services.timekpr.enable).
+## `nixpkgs-review` result
 
-Thank you! Applied.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 419142`
+Commit: `74a55427badc7e0c8162b0d5a6df5bf190fd59da`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pop-wallpapers
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pop-wallpapers
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- pop-wallpapers
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- pop-wallpapers

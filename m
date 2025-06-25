@@ -1,40 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openapi-generator-cli: 7.13.0 -> 7.14.0
-Date: Wed, 25 Jun 2025 13:29:37 +0000
-Message-ID: <419879.patch.520250a23bb2@nixpkgs.nixlore.dev>
-In-Reply-To: <419879@nixpkgs.nixlore.dev>
-References: <419879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.haskore: fixed broken package (doJailbreak, dontCheck)
+Date: Wed, 25 Jun 2025 13:30:18 +0000
+Message-ID: <419877.rc2166726830@nixpkgs.nixlore.dev>
+In-Reply-To: <419877.patch.0edfc9c6ca0a@nixpkgs.nixlore.dev>
+References: <419877@nixpkgs.nixlore.dev> <419877.patch.0edfc9c6ca0a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419879/commits/520250a23bb2564a7e9950ebc773c5893f5220dd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419877#discussion_r2166726830
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/openapi-generator-cli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+> @@ -2465,7 +2465,6 @@ broken-packages:
+>    - haskoin # failure in job https://hydra.nixos.org/build/233201668 at 2023-09-02
+>    - haskoin-util # failure in job https://hydra.nixos.org/build/233222171 at 2023-09-02
+>    - haskoin-wallet # failure in job https://hydra.nixos.org/build/233206922 at 2023-09-02
+> -  - haskore # failure in job https://hydra.nixos.org/build/233238668 at 2023-09-02
 
-diff --git a/pkgs/tools/networking/openapi-generator-cli/default.nix b/pkgs/tools/networking/openapi-generator-cli/default.nix
-index 62f9fbfbaf6c..19782c0af6ad 100644
---- a/pkgs/tools/networking/openapi-generator-cli/default.nix
-+++ b/pkgs/tools/networking/openapi-generator-cli/default.nix
-@@ -9,7 +9,7 @@
- 
- let
-   this = stdenv.mkDerivation (finalAttrs: {
--    version = "7.13.0";
-+    version = "7.14.0";
-     pname = "openapi-generator-cli";
- 
-     jarfilename = "openapi-generator-cli-${finalAttrs.version}.jar";
-@@ -20,7 +20,7 @@ let
- 
-     src = fetchurl {
-       url = "mirror://maven/org/openapitools/openapi-generator-cli/${finalAttrs.version}/${finalAttrs.jarfilename}";
--      sha256 = "sha256-0G2kaAm2L96cp6ism9OZv7omUWYbF+JMqlMDQtBoH+I=";
-+      sha256 = "sha256-4DGGg1AiygLaSqleOWe2o7bUTC5fdgbm1cIkZvUZx1c=";
-     };
- 
-     dontUnpack = true;
+Removing here is the first step, now you need to run `maintainers/scripts/haskell/regenerate-hackage-packages.sh --fast` as well. Only then the package becomes actually unbroken.

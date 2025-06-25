@@ -1,15 +1,29 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.05] appmenu-glib-translator: init at 25.04
-Date: Wed, 25 Jun 2025 06:31:51 +0000
-Message-ID: <419608.merged.1750833111@nixpkgs.nixlore.dev>
-In-Reply-To: <419608@nixpkgs.nixlore.dev>
-References: <419608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] stormchecker: init at 1.10.0
+Date: Wed, 25 Jun 2025 06:31:53 +0000
+Message-ID: <419571.rc2165900247@nixpkgs.nixlore.dev>
+In-Reply-To: <419571.r2956806192@nixpkgs.nixlore.dev>
+References: <419571@nixpkgs.nixlore.dev> <419571.r2956806192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419608
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419571#discussion_r2165900247
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 27dd311333cf80ddeda63fda913d15a726a3e152.
+> diff --git a/pkgs/by-name/st/stormchecker/carl.nix b/pkgs/by-name/st/stormchecker/carl.nix
+> @@ -0,0 +1,60 @@
+> [...]
+> +  pname = "carl-storm";
+> +  version = "14.30";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "moves-rwth";
+> +    repo = "carl-storm";
+> +    rev = "${version}";
+> +    sha256 = "sha256-vfcB1mBOoBIkL7X4E7ClLgyfh++of/dVN3iTOJFKtdY=";
+
+```suggestion
+    hash = "sha256-vfcB1mBOoBIkL7X4E7ClLgyfh++of/dVN3iTOJFKtdY=";
+```

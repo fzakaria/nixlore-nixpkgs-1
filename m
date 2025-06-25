@@ -1,15 +1,17 @@
-From: "nilathedragon" <nilathedragon@users.noreply.github.com>
+From: "yvesf" <yvesf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bink-player: init at 2025.05
-Date: Wed, 25 Jun 2025 18:51:31 +0000
-Message-ID: <417387.c3005808034@nixpkgs.nixlore.dev>
-In-Reply-To: <417387@nixpkgs.nixlore.dev>
-References: <417387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qcad: 3.32.1.0 -> 3.32.3.1
+Date: Wed, 25 Jun 2025 20:28:21 +0000
+Message-ID: <417416.c3006051835@nixpkgs.nixlore.dev>
+In-Reply-To: <417416@nixpkgs.nixlore.dev>
+References: <417416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417387#issuecomment-3005808034
-X-GitHub-Login: nilathedragon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417416#issuecomment-3006051835
+X-GitHub-Login: yvesf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have messaged them, lets see if they have anything. If they don't, then I'll proceed with the archive link. Updated the PR with the other changes already though.
+@NixOS/nixpkgs-merge-bot merge
+
+tested basic functionality OK under x86-64-linux.

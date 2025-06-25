@@ -1,112 +1,98 @@
 From: "Johan Herland" <johan@herland.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.comet-ml: init at 3.53.0
-Date: Wed, 25 Jun 2025 13:07:24 +0000
-Message-ID: <419869.patch.30068508fd4f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.cometx: init at 2.6.0
+Date: Wed, 25 Jun 2025 13:07:25 +0000
+Message-ID: <419869.patch.d2ff00287c04@nixpkgs.nixlore.dev>
 In-Reply-To: <419869@nixpkgs.nixlore.dev>
 References: <419869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419869/commits/30068508fd4f785bcac347f0dfaca6a1b7b6ad02
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419869/commits/d2ff00287c0430a1b89053100fef677907079401
 X-GitHub-Login: jherland
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/comet-ml/default.nix       | 73 +++++++++++++++++++
+ .../python-modules/cometx/default.nix         | 59 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 75 insertions(+)
- create mode 100644 pkgs/development/python-modules/comet-ml/default.nix
+ 2 files changed, 61 insertions(+)
+ create mode 100644 pkgs/development/python-modules/cometx/default.nix
 
-diff --git a/pkgs/development/python-modules/comet-ml/default.nix b/pkgs/development/python-modules/comet-ml/default.nix
+diff --git a/pkgs/development/python-modules/cometx/default.nix b/pkgs/development/python-modules/cometx/default.nix
 new file mode 100644
-index 000000000000..a1933a4bfa00
+index 000000000000..e1c1638ba3de
 --- /dev/null
-+++ b/pkgs/development/python-modules/comet-ml/default.nix
-@@ -0,0 +1,73 @@
++++ b/pkgs/development/python-modules/cometx/default.nix
+@@ -0,0 +1,59 @@
 +{
 +  lib,
 +  buildPythonPackage,
-+  fetchPypi,
-+  dulwich,
-+  everett,
-+  importlib-metadata,
-+  jsonschema,
-+  numpy,
-+  psutil,
-+  python-box,
-+  requests,
-+  requests-toolbelt,
-+  rich,
-+  semantic-version,
-+  sentry-sdk,
++  fetchFromGitHub,
 +  setuptools,
-+  simplejson,
++  comet-ml,
++  ipython,
++  matplotlib,
++  numpy,
++  requests,
++  scipy,
++  selenium,
 +  urllib3,
-+  wrapt,
-+  wurlitzer,
++  zipfile2,
++  tqdm,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "comet-ml";
-+  version = "3.53.0";
-+
-+  src = fetchPypi {
-+    pname = "comet_ml";
-+    inherit version;
-+    hash = "sha256-KYMe6lDNj5nyXaB0hsk2STwGATkAuRwr8SSzlz3W4tA=";
-+  };
++  pname = "cometx";
++  version = "2.6.0";
 +
 +  pyproject = true;
-+  build-system = [
-+    setuptools
-+  ];
++  build-system = [ setuptools ];
++
++  src = fetchFromGitHub {
++    owner = "comet-ml";
++    repo = "cometx";
++    tag = version;
++    hash = "sha256-zlSk3DlrkvPOPCe6gtiXvn65NCw/y5BxCiVmC0GzvFg=";
++  };
 +
 +  dependencies = [
-+    dulwich
-+    everett
-+    importlib-metadata
-+    jsonschema
++    comet-ml
++    ipython
++    matplotlib
 +    numpy
-+    psutil
-+    python-box
 +    requests
-+    requests-toolbelt
-+    rich
-+    semantic-version
-+    sentry-sdk
-+    simplejson
++    scipy
++    selenium
 +    urllib3
-+    wrapt
-+    wurlitzer
++    zipfile2
++    tqdm
 +  ];
 +
-+  pythonRelaxDeps = [
-+    "everett"
-+    "python-box"
-+  ];
++  # WARNING: Running the tests will create experiments, models, assets, etc.
++  # on your Comet account.
++  doCheck = false;
 +
-+  pythonImportsCheck = [ "comet_ml" ];
++  pythonImportsCheck = [ "cometx" ];
 +
 +  meta = {
-+    description = "Platform designed to help machine learning teams track, compare, explain, and optimize their models";
-+    homepage = "https://www.comet.com/site/";
-+    changelog = "https://www.comet.com/docs/v2/api-and-sdk/python-sdk/releases/";
++    description = "Open source extensions for the Comet SDK";
++    homepage = "https://github.com/comet-ml/comet-sdk-extensions/";
++    changelog = "https://github.com/comet-ml/cometx/releases/tag/${version}";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ jherland ];
-+    mainProgram = "comet";
++    mainProgram = "cometx";
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 40a0b89240e9..12bdfaa1046a 100644
+index 12bdfaa1046a..232b3c4a8347 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2871,6 +2871,8 @@ self: super: with self; {
+@@ -2875,6 +2875,8 @@ self: super: with self; {
  
-   colout = callPackage ../development/python-modules/colout { };
- 
-+  comet-ml = callPackage ../development/python-modules/comet-ml { };
-+
    cometblue-lite = callPackage ../development/python-modules/cometblue-lite { };
  
++  cometx = callPackage ../development/python-modules/cometx { };
++
    comicapi = callPackage ../development/python-modules/comicapi { };
+ 
+   comicon = callPackage ../development/python-modules/comicon { };

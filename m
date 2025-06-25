@@ -1,27 +1,19 @@
-From: "donn" <donn@users.noreply.github.com>
+From: "necrophcodr" <necrophcodr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyglet: add darwin support
-Date: Wed, 25 Jun 2025 11:08:48 +0000
-Message-ID: <418779.rc2166451449@nixpkgs.nixlore.dev>
-In-Reply-To: <418779.rc2166278540@nixpkgs.nixlore.dev>
-References: <418779@nixpkgs.nixlore.dev> <418779.rc2166278540@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ut1999:_469d_=E2=86=92_469e-rc8?=
+Date: Wed, 25 Jun 2025 11:13:08 +0000
+Message-ID: <418715.r2957737055@nixpkgs.nixlore.dev>
+In-Reply-To: <418715@nixpkgs.nixlore.dev>
+References: <418715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418779#discussion_r2166451449
-X-GitHub-Login: donn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418715#pullrequestreview-2957737055
+X-GitHub-Login: necrophcodr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyglet/default.nix b/pkgs/development/python-modules/pyglet/default.nix
-> @@ -41,51 +42,81 @@ buildPythonPackage rec {
-> [...]
-> -              elif name == 'Xi':
-> -                  path = '${xorg.libXi}/lib/libXi${ext}'
-> -              elif name == 'Xinerama':
-> -                  path = '${xorg.libXinerama}/lib/libXinerama${ext}'
-> -              elif name == 'Xxf86vm':
-> -                  path = '${xorg.libXxf86vm}/lib/libXxf86vm${ext}'
-> -              elif name == 'harfbuzz':
-> -                  path = '${harfbuzz}/lib/libharfbuzz${ext}'
+Approved.
 
-I believe that may have been an accident. Sorry. Restoring it.
+I'm not a fan of the string splitting, but if we really do prefer to keep one version string then that would be the way to do it.
+
+Reviewed-by: necrophcodr <necrophcodr@users.noreply.github.com>

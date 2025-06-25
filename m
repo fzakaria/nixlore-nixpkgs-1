@@ -1,24 +1,17 @@
 From: "shymega" <shymega@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] input-leap: build on Darwin at 3.0.3
-Date: Wed, 25 Jun 2025 23:25:55 +0000
-Message-ID: <420038.rc2167801193@nixpkgs.nixlore.dev>
-In-Reply-To: <420038.rc2167685090@nixpkgs.nixlore.dev>
-References: <420038@nixpkgs.nixlore.dev> <420038.rc2167685090@nixpkgs.nixlore.dev>
+Date: Wed, 25 Jun 2025 23:26:38 +0000
+Message-ID: <420038.rc2167801796@nixpkgs.nixlore.dev>
+In-Reply-To: <420038.rc2167684256@nixpkgs.nixlore.dev>
+References: <420038@nixpkgs.nixlore.dev> <420038.rc2167684256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420038#discussion_r2167801193
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420038#discussion_r2167801796
 X-GitHub-Login: shymega
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/input-leap/default.nix b/pkgs/applications/misc/input-leap/default.nix
-> @@ -63,16 +66,11 @@ stdenv.mkDerivation rec {
->      ++ lib.optionals withLibei [
->        libei
->        libportal
-> +    ]
-> +    ++ lib.optionals stdenv.hostPlatform.isDarwin [
-> +      pkgsStatic.openssl
+> diff --git a/pkgs/by-name/li/libei/package.nix b/pkgs/by-name/li/libei/package.nix
 
-Ah, I'm likely thinking of my local Linux setup. OK. LGTM.
+Yeah. I think we should not enforce this in our CMakeLists, so if you want to create an issue on our tracker so that Nixpkgs *doesn't* need this patch; that may be prudent. My memory is absymal.

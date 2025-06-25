@@ -1,27 +1,17 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "michaelBelsanti" <michaelBelsanti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] plover: unbork and move to by-name
-Date: Wed, 25 Jun 2025 16:40:29 +0000
-Message-ID: <419593.rc2167161460@nixpkgs.nixlore.dev>
-In-Reply-To: <419593.rc2166847849@nixpkgs.nixlore.dev>
-References: <419593@nixpkgs.nixlore.dev> <419593.rc2166847849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosmic-session: fix XDG desktop portal binary location
+Date: Wed, 25 Jun 2025 16:40:57 +0000
+Message-ID: <419948.r2958914670@nixpkgs.nixlore.dev>
+In-Reply-To: <419948@nixpkgs.nixlore.dev>
+References: <419948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419593#discussion_r2167161460
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419948#pullrequestreview-2958914670
+X-GitHub-Login: michaelBelsanti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pl/plover/package.nix b/pkgs/by-name/pl/plover/package.nix
-> @@ -0,0 +1,101 @@
-> [...]
-> +
-> +  # Segfaults?!
-> +  disabledTestPaths = [ "test/gui_qt/test_dictionaries_widget.py" ];
-> +
-> +  preFixup = ''
-> +    makeWrapperArgs+=("''${qtWrapperArgs[@]}")
-> +  '';
-> +
+Approved.
 
-Well okay it does seem to work so I'll readd it
+Reviewed-by: michaelBelsanti <michaelBelsanti@users.noreply.github.com>

@@ -1,17 +1,27 @@
-From: "ojsef39" <ojsef39@users.noreply.github.com>
+From: "donn" <donn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tbb_2021: 2021.13.0 -> 2021.12.0
-Date: Wed, 25 Jun 2025 10:08:15 +0000
-Message-ID: <418720.c3004197950@nixpkgs.nixlore.dev>
-In-Reply-To: <418720@nixpkgs.nixlore.dev>
-References: <418720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyglet: add darwin support
+Date: Wed, 25 Jun 2025 11:08:48 +0000
+Message-ID: <418779.rc2166451449@nixpkgs.nixlore.dev>
+In-Reply-To: <418779.rc2166278540@nixpkgs.nixlore.dev>
+References: <418779@nixpkgs.nixlore.dev> <418779.rc2166278540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418720#issuecomment-3004197950
-X-GitHub-Login: ojsef39
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418779#discussion_r2166451449
+X-GitHub-Login: donn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @Prince213 Did this work for you? I'm still getting the same build error that you were in your issue.
+> diff --git a/pkgs/development/python-modules/pyglet/default.nix b/pkgs/development/python-modules/pyglet/default.nix
+> @@ -41,51 +42,81 @@ buildPythonPackage rec {
+> [...]
+> -              elif name == 'Xi':
+> -                  path = '${xorg.libXi}/lib/libXi${ext}'
+> -              elif name == 'Xinerama':
+> -                  path = '${xorg.libXinerama}/lib/libXinerama${ext}'
+> -              elif name == 'Xxf86vm':
+> -                  path = '${xorg.libXxf86vm}/lib/libXxf86vm${ext}'
+> -              elif name == 'harfbuzz':
+> -                  path = '${harfbuzz}/lib/libharfbuzz${ext}'
 
-Got it working by also overriding nix-init and nurl to build from master branch
+I believe that may have been an accident. Sorry. Restoring it.

@@ -1,38 +1,17 @@
-From: "Morgan Jones" <me@numin.it>
+From: "aspauldingcode" <aspauldingcode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mattermost: disable MySQL tests
-Date: Wed, 25 Jun 2025 05:02:21 +0000
-Message-ID: <419777.patch.832348682114@nixpkgs.nixlore.dev>
-In-Reply-To: <419777@nixpkgs.nixlore.dev>
-References: <419777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] code-cursor: 1.0.0 -> 1.1.3
+Date: Wed, 25 Jun 2025 05:04:36 +0000
+Message-ID: <419561.r2956582548@nixpkgs.nixlore.dev>
+In-Reply-To: <419561@nixpkgs.nixlore.dev>
+References: <419561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419777/commits/832348682114ac3e3bfaaf4675e92c03410195b3
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419561#pullrequestreview-2956582548
+X-GitHub-Login: aspauldingcode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/mattermost/tests.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ma/mattermost/tests.nix b/pkgs/by-name/ma/mattermost/tests.nix
-index e6918b8bff70..39b60f60c8bc 100644
---- a/pkgs/by-name/ma/mattermost/tests.nix
-+++ b/pkgs/by-name/ma/mattermost/tests.nix
-@@ -145,9 +145,12 @@ mattermost.overrideAttrs (
-         "TestRunServerNoSystemd"
- 
-         # Appear to be broken.
--        "TestSessionStore/MySQL/SessionGetWithDeviceId"
--        "TestSessionStore/MySQL/GetMobileSessionMetadata"
--        "TestSessionStore/MySQL/GetSessionsWithActiveDeviceIds"
-+        "TestSessionStore/MySQL"
-+        "TestAccessControlPolicyStore/MySQL"
-+        "TestAttributesStore/MySQL"
-+        "TestBasicAPIPlugins"
-+
-+        "TestRunExportJobE2EByType"
-         "TestUpdateTeam"
-         "TestSyncSyncableRoles"
-       ]
+Reviewed-by: aspauldingcode <aspauldingcode@users.noreply.github.com>

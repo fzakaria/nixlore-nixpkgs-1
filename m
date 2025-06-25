@@ -1,48 +1,85 @@
-From: "mahyarmirrashed" <mahyarmirrashed@users.noreply.github.com>
+From: "Mahyar Mirrashed" <mah.mirr@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] systemd-lsp: init at 0.1.0
-Date: Wed, 25 Jun 2025 21:30:35 +0000
-Message-ID: <420044@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] feat: add systemd-lsp package
+Date: Wed, 25 Jun 2025 21:30:36 +0000
+Message-ID: <420044.patch.d6e9e4dd51e7@nixpkgs.nixlore.dev>
+In-Reply-To: <420044@nixpkgs.nixlore.dev>
+References: <420044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420044
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420044/commits/d6e9e4dd51e795a28b1f7fc140d21aff2efcb0d9
 X-GitHub-Login: mahyarmirrashed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds [systemd-lsp](https://github.com/JFryy/systemd-lsp), a Rust-based LSP for SystemD. https://github.com/JFryy/systemd-lsp/issues/2 is currently tracking the exact improvements over the existing `systemd-language-server` package in Nixpkgs.
+chore: update version name to match guidelines
 
-## Things done
+Co-authored-by: Gaétan Lepage <33058747+GaetanLepage@users.noreply.github.com>
 
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+chore: remove period at end of description
 
+Co-authored-by: Gaétan Lepage <33058747+GaetanLepage@users.noreply.github.com>
+
+chore: add passthru
+
+Co-authored-by: Gaétan Lepage <33058747+GaetanLepage@users.noreply.github.com>
+
+chore: add steps to perform version checks
+
+refactor: use `hash` instead of `sha256`
+
+Co-authored-by: Gaétan Lepage <33058747+GaetanLepage@users.noreply.github.com>
+
+chore: list main program binary name
+
+Co-authored-by: Gaétan Lepage <33058747+GaetanLepage@users.noreply.github.com>
 ---
+ pkgs/by-name/sy/systemd-lsp/package.nix | 39 +++++++++++++++++++++++++
+ 1 file changed, 39 insertions(+)
+ create mode 100644 pkgs/by-name/sy/systemd-lsp/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/420044
-base-commit: 3da707896d91be9acd14fb55dde1c7b481644d66
+diff --git a/pkgs/by-name/sy/systemd-lsp/package.nix b/pkgs/by-name/sy/systemd-lsp/package.nix
+new file mode 100644
+index 000000000000..5fae4ff54d38
+--- /dev/null
++++ b/pkgs/by-name/sy/systemd-lsp/package.nix
+@@ -0,0 +1,39 @@
++{
++  lib,
++  fetchFromGitHub,
++  nix-update-script,
++  rustPlatform,
++  versionCheckHook,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "systemd-lsp";
++  version = "0.1.0";
++
++  src = fetchFromGitHub {
++    owner = "JFryy";
++    repo = "systemd-lsp";
++    rev = "43e0a26b12653b97939612ce8f4e2f3bae562ea1";
++    hash = "sha256-l2/8khzXZjyga4nEdl4pcl3AOscCBxZHH3tW3Cv+RUk=";
++  };
++
++  cargoHash = "sha256-bYksgHTXomeEJuSk800+/PYXzMvrixSjfPnoqxStWAA=";
++
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  versionCheckProgramArg = "--version";
++  doInstallCheck = true;
++
++  passthru = {
++    updateScript = nix-update-script {
++      extraArgs = [ "--version=branch" ];
++    };
++  };
++
++  meta = {
++    description = "Language server implementation for systemd unit files made in Rust";
++    homepage = "https://github.com/JFryy/systemd-lsp";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ mahyarmirrashed ];
++    mainProgram = "systemd-lsp";
++  };
++})

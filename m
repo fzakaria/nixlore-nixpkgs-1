@@ -1,145 +1,42 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] home-assistant: 2025.5.2 -> 2025.5.3
-Date: Wed, 25 Jun 2025 20:22:04 +0000
-Message-ID: <420026.patch.8dc819aba94f@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] python313Packages.homeassistant-stubs: 2025.5.2 -> 2025.5.3
+Date: Wed, 25 Jun 2025 20:22:05 +0000
+Message-ID: <420026.patch.2ad4d777a0bc@nixpkgs.nixlore.dev>
 In-Reply-To: <420026@nixpkgs.nixlore.dev>
 References: <420026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420026/commits/8dc819aba94f1a8475dc7347849816c77361883e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420026/commits/2ad4d777a0bcabfc31a066ba574ef3585c21df97
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/home-assistant/core/releases/tag/2025.5.3
-(cherry picked from commit 2bfe49e3973641f38e0b6f8a8b37f17f4d3a3dee)
+https://github.com/KapJI/homeassistant-stubs/releases/tag/2025.5.3
+(cherry picked from commit babb4f7fe7d809138126470eef373c23004752d8)
 ---
- .../home-assistant/component-packages.nix     | 14 ++++++++++-
- pkgs/servers/home-assistant/default.nix       | 23 +++++++++++++------
- pkgs/servers/home-assistant/tests.nix         | 10 +++++---
- 3 files changed, 36 insertions(+), 11 deletions(-)
+ pkgs/servers/home-assistant/stubs.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index 04f90c937090..96d2b5fee9e4 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -2,7 +2,7 @@
- # Do not edit!
+diff --git a/pkgs/servers/home-assistant/stubs.nix b/pkgs/servers/home-assistant/stubs.nix
+index 3882398665d1..7aae398e2d13 100644
+--- a/pkgs/servers/home-assistant/stubs.nix
++++ b/pkgs/servers/home-assistant/stubs.nix
+@@ -10,7 +10,7 @@
  
- {
+ buildPythonPackage rec {
+   pname = "homeassistant-stubs";
 -  version = "2025.5.2";
 +  version = "2025.5.3";
-   components = {
-     "3_day_blinds" =
-       ps: with ps; [
-@@ -4086,7 +4086,19 @@
-       ];
-     "onedrive" =
-       ps: with ps; [
-+        aiohasupervisor
-+        cronsim
-+        ha-ffmpeg
-+        hass-nabucasa
-+        hassil
-+        home-assistant-intents
-+        mutagen
-         onedrive-personal-sdk
-+        pymicro-vad
-+        pyspeex-noise
-+        python-matter-server
-+        pyturbojpeg
-+        securetar
-       ];
-     "onewire" =
-       ps: with ps; [
-diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index 37069221a449..002257de09c3 100644
---- a/pkgs/servers/home-assistant/default.nix
-+++ b/pkgs/servers/home-assistant/default.nix
-@@ -163,12 +163,12 @@ let
-         };
-       });
+   pyproject = true;
  
--      openhomedevice = super.openhomedevice.overridePythonAttrs (oldAttrs: rec {
--        version = "2.2";
-+      mcp = super.mcp.overridePythonAttrs (oldAttrs: rec {
-+        version = "1.5.0";
-         src = fetchFromGitHub {
-           inherit (oldAttrs.src) owner repo;
--          rev = "refs/tags/${version}";
--          hash = "sha256-GGp7nKFH01m1KW6yMkKlAdd26bDi8JDWva6OQ0CWMIw=";
-+          tag = "v${version}";
-+          hash = "sha256-Z2NN6k4mD6NixDON1MUOELpBZW9JvMvFErcCbFPdg2o=";
-         };
-       });
- 
-@@ -194,6 +194,15 @@ let
-         doCheck = false; # no tests
-       });
- 
-+      openhomedevice = super.openhomedevice.overridePythonAttrs (oldAttrs: rec {
-+        version = "2.2";
-+        src = fetchFromGitHub {
-+          inherit (oldAttrs.src) owner repo;
-+          rev = "refs/tags/${version}";
-+          hash = "sha256-GGp7nKFH01m1KW6yMkKlAdd26bDi8JDWva6OQ0CWMIw=";
-+        };
-+      });
-+
-       plexapi = super.plexapi.overrideAttrs (oldAttrs: rec {
-         version = "4.15.16";
-         src = fetchFromGitHub {
-@@ -377,7 +386,7 @@ let
-   extraBuildInputs = extraPackages python.pkgs;
- 
-   # Don't forget to run update-component-packages.py after updating
--  hassVersion = "2025.5.2";
-+  hassVersion = "2025.5.3";
- 
- in
- python.pkgs.buildPythonApplication rec {
-@@ -398,13 +407,13 @@ python.pkgs.buildPythonApplication rec {
-     owner = "home-assistant";
-     repo = "core";
+   disabled = python.version != home-assistant.python.version;
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
+     owner = "KapJI";
+     repo = "homeassistant-stubs";
      tag = version;
--    hash = "sha256-el5s82R4MuTjUnMVXRQj4PhPxJxHoL6Jqvc6XRnJl8w=";
-+    hash = "sha256-qqPO7dr+Sb1RKYoOV7MhT2E1FcW7lAKTTB0T+UzLwzk=";
+-    hash = "sha256-jvXsGWVXviwC2KjMuRPdLy2uY5fkqsMALG1RZ3XvzvU=";
++    hash = "sha256-9RL6p68L3lvH5h/kBekiu1pqJ1mXEUB6nmp+qe0sAsg=";
    };
  
-   # Secondary source is pypi sdist for translations
-   sdist = fetchPypi {
-     inherit pname version;
--    hash = "sha256-lddnAM3fja9enPYRSonwSe1aG8t55jSJQNveWPwrhOE=";
-+    hash = "sha256-8WusUfZEyoBPltVrDpDQVkbIFEHn1GGdA4Pt0Zb1+Fo=";
-   };
- 
-   build-system = with python.pkgs; [
-diff --git a/pkgs/servers/home-assistant/tests.nix b/pkgs/servers/home-assistant/tests.nix
-index 303aff68c116..a2bb4400aa68 100644
---- a/pkgs/servers/home-assistant/tests.nix
-+++ b/pkgs/servers/home-assistant/tests.nix
-@@ -63,6 +63,10 @@ let
-   };
- 
-   extraDisabledTests = {
-+    forecast_solar = [
-+      # language fixture mismatch
-+      "test_enabling_disable_by_default"
-+    ];
-     sensor = [
-       # Failed: Translation not found for sensor
-       "test_validate_unit_change_convertible"
-@@ -78,9 +82,9 @@ let
-       # tries to retrieve file from github
-       "test_non_text_stdout_capture"
-     ];
--    stream = [
--      # crashes with x265>=4.0
--      "test_h265_video_is_hvc1"
-+    smartthings = [
-+      # outdated snapshots
-+      "test_all_entities"
-     ];
-     websocket_api = [
-       # AssertionError: assert 'unknown_error' == 'template_error'
+   build-system = [

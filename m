@@ -1,15 +1,17 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "lelambda" <lelambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] comaps: init at 2025.08.13-8
-Date: Wed, 25 Jun 2025 13:44:43 +0000
-Message-ID: <419820.r2958213985@nixpkgs.nixlore.dev>
-In-Reply-To: <419820@nixpkgs.nixlore.dev>
-References: <419820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.haskore: fixed broken package (doJailbreak, dontCheck)
+Date: Wed, 25 Jun 2025 13:47:19 +0000
+Message-ID: <419877.c3004848581@nixpkgs.nixlore.dev>
+In-Reply-To: <419877@nixpkgs.nixlore.dev>
+References: <419877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419820#pullrequestreview-2958213985
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419877#issuecomment-3004848581
+X-GitHub-Login: lelambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Great code, thx for the contribution. A couple of notes
+Thank you for the review. 
+Unfortunately, I'm quite new to GitHub, so I don't know the ropes yet:
+Am I supposed to fix my mistakes and create a new pull request or is there a possibility to 'add' to this one?

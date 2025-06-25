@@ -1,103 +1,149 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/14] linux: drop uImage support
-Date: Wed, 25 Jun 2025 14:28:48 +0000
-Message-ID: <419895.patch.57183f1ad286@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/14] lib/systems: remove `linux-kernel.name`
+Date: Wed, 25 Jun 2025 14:28:49 +0000
+Message-ID: <419895.patch.0be2ffc2bcc6@nixpkgs.nixlore.dev>
 In-Reply-To: <419895@nixpkgs.nixlore.dev>
 References: <419895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419895/commits/57183f1ad286ff6517c11561b216a5878c98a84b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419895/commits/0be2ffc2bcc6f6b955a256789da16e50e36331df
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now that ARMv5 no longer uses `uImage`, there’s no point in keeping
-around support for this deprecated format that the rest of the NixOS
-infrastructure doesn’t handle. Modern U‐Boot setups should not
-be affected in any way by this.
+This was basically unused.
 ---
- doc/release-notes/rl-2511.section.md          |  2 ++
- .../linux/kernel/manual-config.nix            | 33 ++-----------------
- 2 files changed, 4 insertions(+), 31 deletions(-)
+ lib/systems/platforms.nix                 | 16 ----------------
+ nixos/release.nix                         |  2 +-
+ pkgs/os-specific/linux/kernel/generic.nix |  7 +------
+ 3 files changed, 2 insertions(+), 23 deletions(-)
 
-diff --git a/doc/release-notes/rl-2511.section.md b/doc/release-notes/rl-2511.section.md
-index 279030f29268..fad933426d17 100644
---- a/doc/release-notes/rl-2511.section.md
-+++ b/doc/release-notes/rl-2511.section.md
-@@ -24,6 +24,8 @@
-   `lib.systems.{examples,platforms}.{sheevaplug,pogoplug4}` have been unified into `lib.systems.examples.armv5tel-multiplatform`.
-   Note that there is no official support for ARMv5 and it is not possible to build even a simple NixOS configuration out of the box.
- 
-+- Support for the legacy U‐Boot image format has been removed from the Linux kernel builders, as it is deprecated upstream and no longer used by any platform in Nixpkgs.
-+
- - `victoriametrics` no longer contains VictoriaLogs components. These have been separated into the new package `victorialogs`.
- 
- - `gnome-keyring` no longer ships with an SSH agent anymore because it has been deprecated upstream. You should use `gcr_4` instead, which provides the same features. More information on why this was done can be found on [the relevant GCR upstream PR](https://gitlab.gnome.org/GNOME/gcr/-/merge_requests/67).
-diff --git a/pkgs/os-specific/linux/kernel/manual-config.nix b/pkgs/os-specific/linux/kernel/manual-config.nix
-index 77eb4965bda1..c4ea0e717599 100644
---- a/pkgs/os-specific/linux/kernel/manual-config.nix
-+++ b/pkgs/os-specific/linux/kernel/manual-config.nix
-@@ -21,7 +21,6 @@
-   zlib,
-   pahole,
-   kmod,
--  ubootTools,
-   fetchpatch,
-   rustc,
-   rust-bindgen,
-@@ -109,31 +108,6 @@ lib.makeOverridable (
-     drvAttrs =
-       config_: kernelConf: kernelPatches: configfile:
-       let
--        # Folding in `ubootTools` in the default nativeBuildInputs is problematic, as
--        # it makes updating U-Boot cumbersome, since it will go above the current
--        # threshold of rebuilds
--        #
--        # To prevent these needless rounds of staging for U-Boot builds, we can
--        # limit the inclusion of ubootTools to target platforms where uImage *may*
--        # be produced.
--        #
--        # This command lists those (kernel-named) platforms:
--        #     .../linux $ grep -l uImage ./arch/*/Makefile | cut -d'/' -f3 | sort
--        #
--        # This is still a guesstimation, but since none of our cached platforms
--        # coincide in that list, this gives us "perfect" decoupling here.
--        linuxPlatformsUsingUImage = [
--          "arc"
--          "arm"
--          "csky"
--          "mips"
--          "powerpc"
--          "sh"
--          "sparc"
--          "xtensa"
--        ];
--        needsUbootTools = lib.elem stdenv.hostPlatform.linuxArch linuxPlatformsUsingUImage;
+diff --git a/lib/systems/platforms.nix b/lib/systems/platforms.nix
+index 9550eed94fe8..1908d83522be 100644
+--- a/lib/systems/platforms.nix
++++ b/lib/systems/platforms.nix
+@@ -9,8 +9,6 @@
+ rec {
+   pc = {
+     linux-kernel = {
+-      name = "pc";
 -
-         config =
-           let
-             attrName = attr: "CONFIG_" + attr;
-@@ -226,7 +200,6 @@ lib.makeOverridable (
-             kmod
-             hexdump
-           ]
--          ++ optional needsUbootTools ubootTools
-           ++ optionals (lib.versionAtLeast version "5.2") [
-             cpio
-             pahole
-@@ -406,12 +379,10 @@ lib.makeOverridable (
-             export HOME=${installkernel}
-           '';
+       baseConfig = "defconfig";
+       # Build whatever possible as a module, if not stated in the extra config.
+       autoModules = true;
+@@ -20,8 +18,6 @@ rec {
  
--        # Some image types need special install targets (e.g. uImage is installed with make uinstall on arm)
-+        # Some image types need special install targets
-         installTargets = [
-           (kernelConf.installTarget or (
--            if kernelConf.target == "uImage" && stdenv.hostPlatform.linuxArch == "arm" then
--              "uinstall"
--            else if
-+            if
-               (
-                 kernelConf.target == "zImage"
-                 || kernelConf.target == "Image.gz"
+   powernv = {
+     linux-kernel = {
+-      name = "PowerNV";
+-
+       baseConfig = "powernv_defconfig";
+       target = "vmlinux";
+       autoModules = true;
+@@ -42,8 +38,6 @@ rec {
+ 
+   armv5tel-multiplatform = {
+     linux-kernel = {
+-      name = "armv5tel-multiplatform";
+-
+       baseConfig = "multi_v5_defconfig";
+       DTB = true;
+       autoModules = true;
+@@ -57,8 +51,6 @@ rec {
+ 
+   raspberrypi = {
+     linux-kernel = {
+-      name = "raspberrypi";
+-
+       baseConfig = "bcm2835_defconfig";
+       DTB = true;
+       autoModules = true;
+@@ -99,7 +91,6 @@ rec {
+ 
+   # https://developer.android.com/ndk/guides/abis#v7a
+   armv7a-android = {
+-    linux-kernel.name = "armeabi-v7a";
+     gcc = {
+       arch = "armv7-a";
+       float-abi = "softfp";
+@@ -109,7 +100,6 @@ rec {
+ 
+   armv7l-hf-multiplatform = {
+     linux-kernel = {
+-      name = "armv7l-hf-multiplatform";
+       baseConfig = "defconfig";
+       DTB = true;
+       autoModules = true;
+@@ -141,7 +131,6 @@ rec {
+ 
+   aarch64-multiplatform = {
+     linux-kernel = {
+-      name = "aarch64-multiplatform";
+       baseConfig = "defconfig";
+       DTB = true;
+       autoModules = true;
+@@ -170,9 +159,6 @@ rec {
+   ##
+ 
+   ben_nanonote = {
+-    linux-kernel = {
+-      name = "ben_nanonote";
+-    };
+     gcc = {
+       arch = "mips32";
+       float = "soft";
+@@ -231,7 +217,6 @@ rec {
+ 
+   riscv-multiplatform = {
+     linux-kernel = {
+-      name = "riscv-multiplatform";
+       target = "Image";
+       autoModules = true;
+       preferBuiltin = true;
+@@ -252,7 +237,6 @@ rec {
+       cmodel = "medium";
+     };
+     linux-kernel = {
+-      name = "loongarch-multiplatform";
+       target = "vmlinuz.efi";
+       autoModules = true;
+       preferBuiltin = true;
+diff --git a/nixos/release.nix b/nixos/release.nix
+index 3bcacf1e471c..5b26b69eca5b 100644
+--- a/nixos/release.nix
++++ b/nixos/release.nix
+@@ -120,7 +120,7 @@ let
+     tarball
+     // {
+       meta = {
+-        description = "NixOS system tarball for ${system} - ${stdenv.hostPlatform.linux-kernel.name}";
++        description = "NixOS system tarball for ${system}";
+         maintainers = map (x: lib.maintainers.${x}) maintainers;
+       };
+       inherit config;
+diff --git a/pkgs/os-specific/linux/kernel/generic.nix b/pkgs/os-specific/linux/kernel/generic.nix
+index 50c5d9683760..41cea206d599 100644
+--- a/pkgs/os-specific/linux/kernel/generic.nix
++++ b/pkgs/os-specific/linux/kernel/generic.nix
+@@ -64,11 +64,7 @@ let
+       # symbolic name and `patch' is the actual patch.  The patch may
+       # optionally be compressed with gzip or bzip2.
+       kernelPatches ? [ ],
+-      ignoreConfigErrors ?
+-        !lib.elem stdenv.hostPlatform.linux-kernel.name [
+-          "aarch64-multiplatform"
+-          "pc"
+-        ],
++      ignoreConfigErrors ? !(stdenv.hostPlatform.isx86 || stdenv.hostPlatform.isAarch64),
+       extraMeta ? { },
+       extraPassthru ? { },
+ 
+@@ -199,7 +195,6 @@ let
+ 
+         RUST_LIB_SRC = lib.optionalString withRust rustPlatform.rustLibSrc;
+ 
+-        platformName = stdenv.hostPlatform.linux-kernel.name;
+         # e.g. "defconfig"
+         kernelBaseConfig =
+           if defconfig != null then defconfig else stdenv.hostPlatform.linux-kernel.baseConfig;

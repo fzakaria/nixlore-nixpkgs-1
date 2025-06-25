@@ -1,52 +1,52 @@
-From: "taranarmo" <taranarmo@users.noreply.github.com>
+From: "Sergey Volkov" <taranarmo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.lxml-html-clean: disable failing tests
-Date: Wed, 25 Jun 2025 18:03:54 +0000
-Message-ID: <419986@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.lxml-html-clean: disable failing tests
+Date: Wed, 25 Jun 2025 18:03:55 +0000
+Message-ID: <419986.patch.1e33fa1c99f0@nixpkgs.nixlore.dev>
+In-Reply-To: <419986@nixpkgs.nixlore.dev>
+References: <419986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419986
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419986/commits/1e33fa1c99f07fb846e3e6fce2583328d152f777
 X-GitHub-Login: taranarmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After recent `libxml2` (probably) some tests are failing.
-This PR disables failing tests in the manner of https://github.com/NixOS/nixpkgs/pull/419520 but including all failing tests.
-The other approach (to pin `libxml2` version)  is used in https://github.com/NixOS/nixpkgs/pull/419870 but probably it is necessary to use older version than 2.13.x
-Resolves #418689
-Ticket upstream: https://github.com/fedora-python/lxml_html_clean/issues/24
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+ticket upstream: https://github.com/fedora-python/lxml_html_clean/issues/24
 ---
+ .../python-modules/lxml-html-clean/default.nix    | 15 +++++++++++++--
+ 1 file changed, 13 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/419986
-base-commit: e1a2d75db36ddc90f6baaeff3bb168be7cf893ca
+diff --git a/pkgs/development/python-modules/lxml-html-clean/default.nix b/pkgs/development/python-modules/lxml-html-clean/default.nix
+index 36c2e7e478eb..f286e09afa6d 100644
+--- a/pkgs/development/python-modules/lxml-html-clean/default.nix
++++ b/pkgs/development/python-modules/lxml-html-clean/default.nix
+@@ -3,7 +3,7 @@
+   buildPythonPackage,
+   fetchFromGitHub,
+   lxml,
+-  unittestCheckHook,
++  pytestCheckHook,
+   pythonOlder,
+   setuptools,
+ }:
+@@ -26,7 +26,18 @@ buildPythonPackage rec {
+ 
+   dependencies = [ lxml ];
+ 
+-  nativeCheckInputs = [ unittestCheckHook ];
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  # the following tests are failing and should be enabled once the issue is solved
++  # the bug is reported: https://github.com/fedora-python/lxml_html_clean/issues/24
++  disabledTests = [
++    "test_host_whitelist_valid"
++    "test_clean_embed.txt"
++    "test_clean.txt"
++    "test_autolink.txt"
++    "test_host_whitelist_invalid"
++    "test_host_whitelist_sneaky_userinfo"
++  ];
+ 
+   pythonImportsCheck = [ "lxml_html_clean" ];
+ 

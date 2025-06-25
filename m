@@ -1,19 +1,15 @@
-From: "necrophcodr" <necrophcodr@users.noreply.github.com>
+From: "usertam" <usertam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ut1999:_469d_=E2=86=92_469e-rc8?=
-Date: Wed, 25 Jun 2025 11:13:08 +0000
-Message-ID: <418715.r2957737055@nixpkgs.nixlore.dev>
-In-Reply-To: <418715@nixpkgs.nixlore.dev>
-References: <418715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyglet: add darwin support
+Date: Wed, 25 Jun 2025 11:17:15 +0000
+Message-ID: <418779.c3004399880@nixpkgs.nixlore.dev>
+In-Reply-To: <418779@nixpkgs.nixlore.dev>
+References: <418779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418715#pullrequestreview-2957737055
-X-GitHub-Login: necrophcodr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418779#issuecomment-3004399880
+X-GitHub-Login: usertam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I'm not a fan of the string splitting, but if we really do prefer to keep one version string then that would be the way to do it.
-
-Reviewed-by: necrophcodr <necrophcodr@users.noreply.github.com>
+Btw @donn the darwin-maintainers list is made to be pinged for these kind of PRs, or at least that's my understanding of the list's purpose. You are doing it right :D

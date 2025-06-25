@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] confy: 0.8.0 -> 0.8.1
-Date: Wed, 25 Jun 2025 00:58:02 +0000
-Message-ID: <419742.patch.643d10d7321d@nixpkgs.nixlore.dev>
-In-Reply-To: <419742@nixpkgs.nixlore.dev>
-References: <419742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bluez: 5.80 -> 5.83
+Date: Wed, 25 Jun 2025 01:01:29 +0000
+Message-ID: <419657.closed.1750813289@nixpkgs.nixlore.dev>
+In-Reply-To: <419657@nixpkgs.nixlore.dev>
+References: <419657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419742/commits/643d10d7321d2c55ab7381660d747d0ee80c0e05
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419657
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/confy/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/co/confy/package.nix b/pkgs/by-name/co/confy/package.nix
-index 1f2a8ab4f067..46a658e3db5d 100644
---- a/pkgs/by-name/co/confy/package.nix
-+++ b/pkgs/by-name/co/confy/package.nix
-@@ -17,13 +17,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "confy";
--  version = "0.8.0";
-+  version = "0.8.1";
- 
-   src = fetchFromSourcehut {
-     owner = "~fabrixxm";
-     repo = "confy";
-     rev = finalAttrs.version;
--    hash = "sha256-lQZ9joLK6w+sIjCVOEHstnnQomUl2E4F8FXCZukMUkI=";
-+    hash = "sha256-rkVem9bPjp68Pk8fVPMDZLFFQsqeeRsynWciCk6xWhU=";
-   };
- 
-   nativeBuildInputs = [
+Closed without merging.

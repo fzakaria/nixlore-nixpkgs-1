@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "loco-choco" <loco-choco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] msbuild-structured-log-viewer: 2.2.508 -> 2.3.13
-Date: Wed, 25 Jun 2025 21:05:40 +0000
-Message-ID: <419847.c3006146773@nixpkgs.nixlore.dev>
-In-Reply-To: <419847@nixpkgs.nixlore.dev>
-References: <419847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] opencv: remove CUDA toolkit
+Date: Wed, 25 Jun 2025 21:09:41 +0000
+Message-ID: <419716.r2959677354@nixpkgs.nixlore.dev>
+In-Reply-To: <419716@nixpkgs.nixlore.dev>
+References: <419716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419847#issuecomment-3006146773
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419716#pullrequestreview-2959677354
+X-GitHub-Login: loco-choco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Approved.
+
+Reviewed-by: loco-choco <loco-choco@users.noreply.github.com>

@@ -1,15 +1,15 @@
-From: "msanft" <msanft@users.noreply.github.com>
+From: "ForgottenBeast" <ForgottenBeast@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] librepo: 1.19.0 -> 1.20.0; dnf5: 5.2.13.1 -> 5.2.14.0
-Date: Wed, 25 Jun 2025 09:32:43 +0000
-Message-ID: <418381.merged.1750843963@nixpkgs.nixlore.dev>
-In-Reply-To: <418381@nixpkgs.nixlore.dev>
-References: <418381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onionbalance: init at 0.2.4
+Date: Wed, 25 Jun 2025 09:55:28 +0000
+Message-ID: <418363.c3004160780@nixpkgs.nixlore.dev>
+In-Reply-To: <418363@nixpkgs.nixlore.dev>
+References: <418363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418381
-X-GitHub-Login: msanft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418363#issuecomment-3004160780
+X-GitHub-Login: ForgottenBeast
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9d70a3bd8fca3a3d12c0e0ad8c83c182c3ee1806.
+@FliegendeWurst , if you'd be so kind as to give me some feedback so I can  improve this?

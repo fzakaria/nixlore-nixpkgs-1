@@ -1,17 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "ShadowApex" <ShadowApex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bcachefs-unlock: respect x-systemd mount options
-Date: Wed, 25 Jun 2025 05:35:31 +0000
-Message-ID: <419473.c3003392723@nixpkgs.nixlore.dev>
-In-Reply-To: <419473@nixpkgs.nixlore.dev>
-References: <419473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] powerstation: 0.6.0 -> 0.6.1
+Date: Wed, 25 Jun 2025 05:43:37 +0000
+Message-ID: <419453.c3003410841@nixpkgs.nixlore.dev>
+In-Reply-To: <419453@nixpkgs.nixlore.dev>
+References: <419453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419473#issuecomment-3003392723
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419453#issuecomment-3003410841
+X-GitHub-Login: ShadowApex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the device that ends up being mounted ends up being a drive in `/dev/disk/by-uuid/`. this appears once one of the constituent disks has gotten probed, so by the time a mount is attempted the other disks may not have been probed yet, or are in the process of being probed (causing the error). the unlock script *is* correctly ordered to that for single-disk fses.
-
-Is there an alternative to systemd-udev-settle that waits for all disks to be probed that isn’t deprecated?
+@NixOS/nixpkgs-merge-bot merge

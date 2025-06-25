@@ -1,17 +1,19 @@
-From: "thilobillerbeck" <thilobillerbeck@users.noreply.github.com>
+From: "OulipianSummer" <OulipianSummer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pocketbase: 0.28.3 -> 0.28.4
-Date: Wed, 25 Jun 2025 23:28:44 +0000
-Message-ID: <419791.r2959941667@nixpkgs.nixlore.dev>
-In-Reply-To: <419791@nixpkgs.nixlore.dev>
-References: <419791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] drupal: 11.1.7 -> 11.2.1
+Date: Wed, 25 Jun 2025 23:29:18 +0000
+Message-ID: <419988.r2959942350@nixpkgs.nixlore.dev>
+In-Reply-To: <419988@nixpkgs.nixlore.dev>
+References: <419988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419791#pullrequestreview-2959941667
-X-GitHub-Login: thilobillerbeck
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419988#pullrequestreview-2959942350
+X-GitHub-Login: OulipianSummer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: thilobillerbeck <thilobillerbeck@users.noreply.github.com>
+This looks good. I think eventually the Drupal package will need a better passthru script so we can target a specific series of releases instead of whatever the latest release is.
+
+Reviewed-by: OulipianSummer <OulipianSummer@users.noreply.github.com>

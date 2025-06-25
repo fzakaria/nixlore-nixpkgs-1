@@ -1,44 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] telegraf: 1.35.0 -> 1.35.1
-Date: Wed, 25 Jun 2025 23:34:47 +0000
-Message-ID: <420072.patch.c80400a6ec2a@nixpkgs.nixlore.dev>
-In-Reply-To: <420072@nixpkgs.nixlore.dev>
-References: <420072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keymap-drawer: init at 0.22.0
+Date: Wed, 25 Jun 2025 23:38:29 +0000
+Message-ID: <420068.c3006530602@nixpkgs.nixlore.dev>
+In-Reply-To: <420068@nixpkgs.nixlore.dev>
+References: <420068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420072/commits/c80400a6ec2a806e4bb67fe8f502bce9aeb571c6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420068#issuecomment-3006530602
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/te/telegraf/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/te/telegraf/package.nix b/pkgs/by-name/te/telegraf/package.nix
-index dc609c2f012f..48af298648ea 100644
---- a/pkgs/by-name/te/telegraf/package.nix
-+++ b/pkgs/by-name/te/telegraf/package.nix
-@@ -10,7 +10,7 @@
- 
- buildGoModule rec {
-   pname = "telegraf";
--  version = "1.35.0";
-+  version = "1.35.1";
- 
-   subPackages = [ "cmd/telegraf" ];
- 
-@@ -18,10 +18,10 @@ buildGoModule rec {
-     owner = "influxdata";
-     repo = "telegraf";
-     rev = "v${version}";
--    hash = "sha256-lBD+GzFlm1CRfOQORYCDndNvObzxkkCijsGu2YsagYI=";
-+    hash = "sha256-vdn/c3EVtGnCh750IqjMjRxeW2Zimn8PazREL9KZX2Y=";
-   };
- 
--  vendorHash = "sha256-RVpw94W8rrJSIsFmZRSo29h6ZN9xzYBqbGs46ZIwzKc=";
-+  vendorHash = "sha256-W5Ng7IH4WKq1v1PfO1Wi3eBDonITcIuJzJTmtHPnCmg=";
-   proxyVendor = true;
- 
-   ldflags = [
+I'm not sure if this package even supports darwin (I can't find it mentioned anywhere upstream).
+
+These logs seem to indicate the `tree_sitter_devicetree` module (a transitive dependency) is trying to import a `parser` library, and cypthon can't find it:
+```
+Did not find version 0.22.0 in the output of the command /nix/store/1p0c95n6272qh059q14qrc6chpvcwv6x-python3.13-keymap-drawer-0.22.0/bin/keymap --version
+
+Traceback (most recent call last):
+  File "{{storeDir}}/bin/.keymap-wrapped", line 6, in <module>
+    from keymap_drawer.__main__ import main
+  File "{{storeDir}}/lib/python3.13/site-packages/keymap_drawer/__main__.py", line 17, in <module>
+    from keymap_drawer.draw import KeymapDrawer
+  File "{{storeDir}}/lib/python3.13/site-packages/keymap_drawer/draw/__init__.py", line 3, in <module>
+    from .draw import KeymapDrawer
+  File "{{storeDir}}/lib/python3.13/site-packages/keymap_drawer/draw/draw.py", line 13, in <module>
+    from keymap_drawer.draw.combo import ComboDrawerMixin
+  File "{{storeDir}}/lib/python3.13/site-packages/keymap_drawer/draw/combo.py", line 8, in <module>
+    from keymap_drawer.draw.utils import UtilsMixin
+  File "{{storeDir}}/lib/python3.13/site-packages/keymap_drawer/draw/utils.py", line 11, in <module>
+    from keymap_drawer.draw.glyph import GlyphMixin
+  File "{{storeDir}}/lib/python3.13/site-packages/keymap_drawer/draw/glyph.py", line 20, in <module>
+    from keymap_drawer.keymap import KeymapData, LayoutKey
+  File "{{storeDir}}/lib/python3.13/site-packages/keymap_drawer/keymap.py", line 14, in <module>
+    from keymap_drawer.physical_layout import PhysicalLayout, PhysicalLayoutGenerator
+  File "{{storeDir}}/lib/python3.13/site-packages/keymap_drawer/physical_layout.py", line 24, in <module>
+    from keymap_drawer.dts import DeviceTree
+  File "{{storeDir}}/lib/python3.13/site-packages/keymap_drawer/dts.py", line 16, in <module>
+    import tree_sitter_devicetree as ts
+  File "{{storeDir}}/lib/python3.13/site-packages/tree_sitter_devicetree/__init__.py", line 1, in <module>
+    from ._binding import language
+ImportError: dlopen({{storeDir}}/lib/python3.13/site-packages/tree_sitter_devicetree/_binding.cpython-313-darwin.so, 0x0002): Library not loaded: parser
+  Referenced from: <F0D5A9F8-FECD-3275-A29C-121AABBC74EC> {{storeDir}}/lib/python3.13/site-packages/tree_sitter_devicetree/_binding.cpython-313-darwin.so
+  Reason: tried: 'parser' (no such file), '/usr/local/lib/parser' (no such file), '/usr/lib/parser' (no such file, not in dyld cache), '//parser' (no such file), '/usr/local/lib/parser' (no such file), '/usr/lib/parser' (no such file, not in dyld cache)
+
+error: Cannot build '/nix/store/wcw17f8sk7anm3wpzhdji71xpf8v1lc7-python3.13-keymap-drawer-0.22.0.drv'.
+```
+This gets caught by the `versionCheckHook` when it tries to run `keymap --version`.
+
+I can mark it as `broken` on darwin, or I can specify `platforms` as linux[^1], or I can investigate possible solutions (if anyone has ideas).
+
+[^1]: or use `buildPythonModule`'s `disabled` attr on darwin?

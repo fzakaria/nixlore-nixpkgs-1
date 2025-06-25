@@ -1,15 +1,15 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: godot: not available on darwin platform
-Date: Wed, 25 Jun 2025 13:44:23 +0000
-Message-ID: <419753.c3004838696@nixpkgs.nixlore.dev>
-In-Reply-To: <419753@nixpkgs.nixlore.dev>
-References: <419753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] comaps: init at 2025.08.13-8
+Date: Wed, 25 Jun 2025 13:44:43 +0000
+Message-ID: <419820.r2958213985@nixpkgs.nixlore.dev>
+In-Reply-To: <419820@nixpkgs.nixlore.dev>
+References: <419820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/419753#issuecomment-3004838696
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419820#pullrequestreview-2958213985
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can take a look at building this, but I don't have graphical access to a darwin machine, so I'll likely need help testing it.
+Great code, thx for the contribution. A couple of notes

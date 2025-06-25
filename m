@@ -1,55 +1,46 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keymap-drawer: init at 0.22.0
-Date: Wed, 25 Jun 2025 23:38:29 +0000
-Message-ID: <420068.c3006530602@nixpkgs.nixlore.dev>
-In-Reply-To: <420068@nixpkgs.nixlore.dev>
-References: <420068@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.django-postgres-partition: 0.1.1 -> 0.1.4
+Date: Wed, 25 Jun 2025 23:47:21 +0000
+Message-ID: <420073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420068#issuecomment-3006530602
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420073
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+## Things done
 
-I'm not sure if this package even supports darwin (I can't find it mentioned anywhere upstream).
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
 
-These logs seem to indicate the `tree_sitter_devicetree` module (a transitive dependency) is trying to import a `parser` library, and cypthon can't find it:
-```
-Did not find version 0.22.0 in the output of the command /nix/store/1p0c95n6272qh059q14qrc6chpvcwv6x-python3.13-keymap-drawer-0.22.0/bin/keymap --version
+---
 
-Traceback (most recent call last):
-  File "{{storeDir}}/bin/.keymap-wrapped", line 6, in <module>
-    from keymap_drawer.__main__ import main
-  File "{{storeDir}}/lib/python3.13/site-packages/keymap_drawer/__main__.py", line 17, in <module>
-    from keymap_drawer.draw import KeymapDrawer
-  File "{{storeDir}}/lib/python3.13/site-packages/keymap_drawer/draw/__init__.py", line 3, in <module>
-    from .draw import KeymapDrawer
-  File "{{storeDir}}/lib/python3.13/site-packages/keymap_drawer/draw/draw.py", line 13, in <module>
-    from keymap_drawer.draw.combo import ComboDrawerMixin
-  File "{{storeDir}}/lib/python3.13/site-packages/keymap_drawer/draw/combo.py", line 8, in <module>
-    from keymap_drawer.draw.utils import UtilsMixin
-  File "{{storeDir}}/lib/python3.13/site-packages/keymap_drawer/draw/utils.py", line 11, in <module>
-    from keymap_drawer.draw.glyph import GlyphMixin
-  File "{{storeDir}}/lib/python3.13/site-packages/keymap_drawer/draw/glyph.py", line 20, in <module>
-    from keymap_drawer.keymap import KeymapData, LayoutKey
-  File "{{storeDir}}/lib/python3.13/site-packages/keymap_drawer/keymap.py", line 14, in <module>
-    from keymap_drawer.physical_layout import PhysicalLayout, PhysicalLayoutGenerator
-  File "{{storeDir}}/lib/python3.13/site-packages/keymap_drawer/physical_layout.py", line 24, in <module>
-    from keymap_drawer.dts import DeviceTree
-  File "{{storeDir}}/lib/python3.13/site-packages/keymap_drawer/dts.py", line 16, in <module>
-    import tree_sitter_devicetree as ts
-  File "{{storeDir}}/lib/python3.13/site-packages/tree_sitter_devicetree/__init__.py", line 1, in <module>
-    from ._binding import language
-ImportError: dlopen({{storeDir}}/lib/python3.13/site-packages/tree_sitter_devicetree/_binding.cpython-313-darwin.so, 0x0002): Library not loaded: parser
-  Referenced from: <F0D5A9F8-FECD-3275-A29C-121AABBC74EC> {{storeDir}}/lib/python3.13/site-packages/tree_sitter_devicetree/_binding.cpython-313-darwin.so
-  Reason: tried: 'parser' (no such file), '/usr/local/lib/parser' (no such file), '/usr/lib/parser' (no such file, not in dyld cache), '//parser' (no such file), '/usr/local/lib/parser' (no such file), '/usr/lib/parser' (no such file, not in dyld cache)
+Add a :+1: [reaction] to [pull requests you find important].
 
-error: Cannot build '/nix/store/wcw17f8sk7anm3wpzhdji71xpf8v1lc7-python3.13-keymap-drawer-0.22.0.drv'.
-```
-This gets caught by the `versionCheckHook` when it tries to run `keymap --version`.
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-I can mark it as `broken` on darwin, or I can specify `platforms` as linux[^1], or I can investigate possible solutions (if anyone has ideas).
-
-[^1]: or use `buildPythonModule`'s `disabled` attr on darwin?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/420073
+base-commit: 66f5935fc360e54d281de12106d20ca89004bf30

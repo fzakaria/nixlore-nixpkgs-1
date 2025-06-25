@@ -1,34 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] docker: 28.2.2 -> 28.3.1
-Date: Wed, 25 Jun 2025 13:02:58 +0000
-Message-ID: <419867.patch.fd28319b58ab@nixpkgs.nixlore.dev>
-In-Reply-To: <419867@nixpkgs.nixlore.dev>
-References: <419867@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] tclPackages.zesty: init at 0.1
+Date: Wed, 25 Jun 2025 13:05:49 +0000
+Message-ID: <419868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419867/commits/fd28319b58ab641ab36aaf8519881e7145193022
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419868
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/virtualization/docker/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #418849.
 
-diff --git a/pkgs/applications/virtualization/docker/default.nix b/pkgs/applications/virtualization/docker/default.nix
-index 8449e7a75a64..aa0988971e52 100644
---- a/pkgs/applications/virtualization/docker/default.nix
-+++ b/pkgs/applications/virtualization/docker/default.nix
-@@ -383,9 +383,9 @@ rec {
-   };
- 
-   docker_28 = callPackage dockerGen rec {
--    version = "28.2.2";
-+    version = "28.3.1";
-     cliRev = "v${version}";
--    cliHash = "sha256-ZaKG4H8BqIzgs9OFktH9bjHSf9exAlh5kPCGP021BWI=";
-+    cliHash = "sha256-flPE/XQ6R0o3p6LOXBG/IJtZom29nYwm7Q+VJbIwI0A=";
-     mobyRev = "v${version}";
-     mobyHash = "sha256-Y2yP2NBJLrI83iHe2EoA7/cXiQifrCkUKlwJhINKBXE=";
-     runcRev = "v1.2.6";
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/419868
+base-commit: 20cf3df0a4cccd398599e64ede16acb74d703300

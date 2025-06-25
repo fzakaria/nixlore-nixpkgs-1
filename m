@@ -1,27 +1,24 @@
-From: "jfly" <jfly@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.lxml-html-clean: skip failing tests; python3Packages.trafilatura: skip failing tests, cleanup; python3Packages.html-sanitizer: skip failing test
-Date: Wed, 25 Jun 2025 05:06:28 +0000
-Message-ID: <419713.rc2165783790@nixpkgs.nixlore.dev>
-In-Reply-To: <419713.patch.d9228030170c@nixpkgs.nixlore.dev>
-References: <419713@nixpkgs.nixlore.dev> <419713.patch.d9228030170c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] code-cursor: 1.0.0 -> 1.1.3
+Date: Wed, 25 Jun 2025 05:07:36 +0000
+Message-ID: <419561.c3003329074@nixpkgs.nixlore.dev>
+In-Reply-To: <419561@nixpkgs.nixlore.dev>
+References: <419561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419713#discussion_r2165783790
-X-GitHub-Login: jfly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419561#issuecomment-3003329074
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/lxml-html-clean/default.nix b/pkgs/development/python-modules/lxml-html-clean/default.nix
-> @@ -26,15 +23,31 @@ buildPythonPackage rec {
-> [...]
-> +  nativeCheckInputs = [
-> +    # Tests should be run with unittest, which pytest is not completely compatible with.
-> +    # However, only pytest allows us to skip specific tests.
-> +    pytestCheckHook
-> +  ];
-> +
-> +  disabledTests = [
-> +    # Snapshot tests are failing (AssertionError)
+Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
 
-Please link to the upstream issue: https://github.com/fedora-python/lxml_html_clean/issues/24.
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.05
+git worktree add -d .worktree/backport-419561-to-release-25.05 origin/release-25.05
+cd .worktree/backport-419561-to-release-25.05
+git switch --create backport-419561-to-release-25.05
+git cherry-pick -x b88508efe084e550c2edb5e7da56a8de252934eb
+```

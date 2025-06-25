@@ -1,16 +1,16 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos-rebuild-ng: skip broken test for Nix < 2.18
-Date: Tue, 24 Jun 2025 22:40:23 +0000
-Message-ID: <418572.c3002074536@nixpkgs.nixlore.dev>
-In-Reply-To: <418572@nixpkgs.nixlore.dev>
-References: <418572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/bcachefs: include poly1305 and chacha20 kernel modules for kernel < 6.15
+Date: Wed, 25 Jun 2025 00:46:05 +0000
+Message-ID: <418829.c3002257759@nixpkgs.nixlore.dev>
+In-Reply-To: <418829@nixpkgs.nixlore.dev>
+References: <418829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418572#issuecomment-3002074536
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418829#issuecomment-3002257759
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Successfully created backport PR for `release-25.05`:
-- #419710
+- #419737

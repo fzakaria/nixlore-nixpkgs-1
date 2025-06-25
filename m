@@ -1,25 +1,36 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docs: merge-bot requires authoring by r-ryantm or a committer
-Date: Tue, 24 Jun 2025 23:18:05 +0000
-Message-ID: <416359.rc2165119876@nixpkgs.nixlore.dev>
-In-Reply-To: <416359.patch.9b0f8f81860f@nixpkgs.nixlore.dev>
-References: <416359@nixpkgs.nixlore.dev> <416359.patch.9b0f8f81860f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eclipses.eclipse-platform: 4.35 -> 4.36
+Date: Wed, 25 Jun 2025 00:29:33 +0000
+Message-ID: <416135.c3002237855@nixpkgs.nixlore.dev>
+In-Reply-To: <416135@nixpkgs.nixlore.dev>
+References: <416135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416359#discussion_r2165119876
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416135#issuecomment-3002237855
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/README.md b/maintainers/README.md
-> @@ -178,7 +178,7 @@ are available under `./scripts/`.  See its [README](./scripts/README.md)
->  for further information.
->  
->  # nixpkgs-merge-bot
-> -To streamline autoupdates, leverage the nixpkgs-merge-bot by commenting `@NixOS/nixpkgs-merge-bot merge` if the package resides in pkgs-by-name and the commenter is among the package maintainers. The bot ensures that all ofborg checks, except for darwin, are successfully completed before merging the pull request. Should the checks still be underway, the bot patiently waits for ofborg to finish before attempting the merge again.
-> +To streamline autoupdates, leverage the nixpkgs-merge-bot by commenting `@NixOS/nixpkgs-merge-bot merge` if the package resides in pkgs-by-name, the commenter is among the package maintainers, and the pull request author is @r-ryantm or a nixpkgs committer. The bot ensures that all ofborg checks, except for darwin, are successfully completed before merging the pull request. Should the checks still be underway, the bot patiently waits for ofborg to finish before attempting the merge again.
+## `nixpkgs-review` result
 
-```suggestion
-To streamline autoupdates, leverage the nixpkgs-merge-bot by commenting `@NixOS/nixpkgs-merge-bot merge` if the package resides in pkgs-by-name, the commenter is among the package maintainers, and the pull request author is @r-ryantm or a Nixpkgs committer. The bot ensures that all ofborg checks, except for darwin, are successfully completed before merging the pull request. Should the checks still be underway, the bot patiently waits for ofborg to finish before attempting the merge again.
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 416135`
+Commit: `72b9eecc9eda437049c5cc64d17d807535972958`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- eclipses.eclipse-committers
+- eclipses.eclipse-cpp
+- eclipses.eclipse-dsl
+- eclipses.eclipse-embedcpp
+- eclipses.eclipse-java
+- eclipses.eclipse-jee
+- eclipses.eclipse-modeling
+- eclipses.eclipse-platform
+- eclipses.eclipse-rcp
+- eclipses.eclipse-sdk

@@ -1,37 +1,51 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] workflows/labels: fix stale label date sorting
-Date: Wed, 25 Jun 2025 07:07:28 +0000
-Message-ID: <419803.patch.cb7dd7f25521@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] workflows/labels: fix merge conflict label
+Date: Wed, 25 Jun 2025 07:07:29 +0000
+Message-ID: <419803.patch.cc2830d4a80f@nixpkgs.nixlore.dev>
 In-Reply-To: <419803@nixpkgs.nixlore.dev>
 References: <419803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419803/commits/cb7dd7f25521692a03e9e849b97d508afed32058
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419803/commits/cc2830d4a80fb4327ab81602eca1977bf2d09825
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With the help of:
-https://stackabuse.com/how-to-sort-an-array-by-date-in-javascript/
+The previous implementation had two problems:
+- When switching from /search to /pulls, we disabled the additional GET
+on each single pull request - which causes no test merge commit creation
+for all PRs. This means, merge conflicts will not actually be detected.
+- By using `item` in the pull-request triggered case, this goes back to
+`context.payload.pull_request`, which is the state *at the beginning* of
+the workflow run. But this renders our "let's wait 3 minutes before
+checking merge_commit_sha" logic void. While we wait for 3 minutes, we
+still use the *old* value afterwards...
 
-(cherry picked from commit c9257371dc8bc0a2f1e2c65997d2cc4a5ad7996e)
+Just making the extra request every time simplifies the logic and solves
+both problems.
+
+(cherry picked from commit 59ac9479e4675cb052723b971cc02064e85209c8)
 ---
- .github/workflows/labels.yml | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .github/workflows/labels.yml | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
 
 diff --git a/.github/workflows/labels.yml b/.github/workflows/labels.yml
-index 9c664d9c11f9..1aa46d751206 100644
+index 1aa46d751206..3421ef77da5e 100644
 --- a/.github/workflows/labels.yml
 +++ b/.github/workflows/labels.yml
-@@ -246,8 +246,8 @@ jobs:
-                     'unmarked_as_duplicate',
-                   ].includes(event))
-                   .map(({ created_at, updated_at, committer, submitted_at }) => new Date(updated_at ?? created_at ?? submitted_at ?? committer.date))
--                  .sort()
--                  .reverse()
-+                  // Reverse sort by date value. The default sort() sorts by string representation, which is bad for dates.
-+                  .sort((a,b) => b-a)
-                   .at(0) ?? item.created_at
-                 )
+@@ -136,12 +136,9 @@ jobs:
+                 const pull_number = item.number
+                 const issue_number = item.number
  
+-                // The search result is of a format that works for both issues and pull requests and thus
+-                // does not have all fields of a full pull_request response. Notably, it is missing `head.sha`,
+-                // which we need to fetch the workflow run below. This field is already available non-search sources.
+-                // This API request is also important for the merge-conflict label, because it triggers the
++                // This API request is important for the merge-conflict label, because it triggers the
+                 // creation of a new test merge commit. This is needed to actually determine the state of a PR.
+-                const pull_request = item.head ? item : (await github.rest.pulls.get({
++                const pull_request = (await github.rest.pulls.get({
+                   ...context.repo,
+                   pull_number
+                 })).data

@@ -1,12 +1,12 @@
 From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dprint-plugins.dprint-plugin-markdown: 0.18.0 -> 0.19.0
-Date: Wed, 25 Jun 2025 06:46:44 +0000
-Message-ID: <419412.c3003568003@nixpkgs.nixlore.dev>
-In-Reply-To: <419412@nixpkgs.nixlore.dev>
-References: <419412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dprint-plugins.dprint-plugin-typescript: 0.95.7 -> 0.95.8
+Date: Wed, 25 Jun 2025 06:46:46 +0000
+Message-ID: <419553.c3003568090@nixpkgs.nixlore.dev>
+In-Reply-To: <419553@nixpkgs.nixlore.dev>
+References: <419553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419412#issuecomment-3003568003
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419553#issuecomment-3003568090
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

@@ -1,15 +1,15 @@
-From: "kloenk" <kloenk@users.noreply.github.com>
+From: "willcohen" <willcohen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/boot/kernel: allow kernel without MODULES support
-Date: Wed, 25 Jun 2025 13:29:56 +0000
-Message-ID: <411792.c3004783373@nixpkgs.nixlore.dev>
-In-Reply-To: <411792@nixpkgs.nixlore.dev>
-References: <411792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] Emscripten: node_modules fix, cache location fix.
+Date: Wed, 25 Jun 2025 14:02:46 +0000
+Message-ID: <411979.closed.1750860166@nixpkgs.nixlore.dev>
+In-Reply-To: <411979@nixpkgs.nixlore.dev>
+References: <411979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411792#issuecomment-3004783373
-X-GitHub-Login: kloenk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411979
+X-GitHub-Login: willcohen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Think I misunderstood you first. Hope this is now how you meant
+Closed without merging.

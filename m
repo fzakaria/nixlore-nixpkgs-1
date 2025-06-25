@@ -1,15 +1,17 @@
-From: "willcohen" <willcohen@users.noreply.github.com>
+From: "griffi-gh" <griffi-gh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] Emscripten: node_modules fix, cache location fix.
-Date: Wed, 25 Jun 2025 14:09:42 +0000
-Message-ID: <411979.c3004926249@nixpkgs.nixlore.dev>
-In-Reply-To: <411979@nixpkgs.nixlore.dev>
-References: <411979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] sharkey: init at 2025.4.3
+Date: Wed, 25 Jun 2025 18:05:58 +0000
+Message-ID: <411635.r2959164446@nixpkgs.nixlore.dev>
+In-Reply-To: <411635@nixpkgs.nixlore.dev>
+References: <411635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411979#issuecomment-3004926249
-X-GitHub-Login: willcohen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411635#pullrequestreview-2959164446
+X-GitHub-Login: griffi-gh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One moment -- reapplying changes to your branch and will re-open. It wasn't applying cleanly.
+Approved.
+
+Reviewed-by: griffi-gh <griffi-gh@users.noreply.github.com>

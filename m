@@ -1,25 +1,99 @@
-From: "JyJyJcr" <JyJyJcr@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: clang-wrapper: cannot treat non-ASCII path correctly with locale env `LC_ALL=C`
-Date: Wed, 25 Jun 2025 16:52:07 +0000
-Message-ID: <419771.c3005474209@nixpkgs.nixlore.dev>
-In-Reply-To: <419771@nixpkgs.nixlore.dev>
-References: <419771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gigalixir: 1.13.1 -> 1.14.0; switch to fetching from github; modernize
+Date: Wed, 25 Jun 2025 16:52:09 +0000
+Message-ID: <419954.c3005474299@nixpkgs.nixlore.dev>
+In-Reply-To: <419954@nixpkgs.nixlore.dev>
+References: <419954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/419771#issuecomment-3005474209
-X-GitHub-Login: JyJyJcr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419954#issuecomment-3005474299
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Why not `LC_ALL=C.UTF-8`?
+## `nixpkgs-review` result
 
-I didn't/won't explicitly set `LC_ALL=C`, but `rustc` set it internally when invoking the linker, in order to avoid locale-related problems. (https://github.com/rust-lang/rust/blob/a17780db7b8eebbf42a1cbe6bc9cc83013820ba5/compiler/rustc_codegen_ssa/src/back/link.rs#L708) Though I couldn't find the documentation that the rust compiler supports non-ascii file path, it appears to do in practice.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-And, it is notable that the unwrapped clang compiler/linker can handle non-ASCII paths even with `LC_ALL=C`. This can be verified by bypassing the wrapper like:
+Command: `nixpkgs-review pr 419954`
 
-```sh
-LC_ALL=C /nix/store/702wr5c2h7z8r6nhl7sjrw5d0af9xbdv-clang-19.1.7/bin/clang あ.c -fuse-ld=/nix/store/y027c8mz3c24xgm3p7q3y6mxc3bdw5n8-cctools-binutils-darwin-1010.6/bin/ld
+Logs: https://github.com/Moraxyc/nixpkgs-review-gha/actions/runs/15882205577
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-419954-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://moraxyc.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  moraxyc.cachix.org-1:p00BlzhjSZq23aXYuzeUF2uXdE8ikh6tq9aV1seenhQ=
+  ' \
+  /nix/store/7cx5bd3m14cb2qj0p17k7kmqdp2v71rj-gigalixir-1.14.0 \
+  /nix/store/afl8haxyxr6383dvg6grwyccpnrvvhqa-gigalixir-1.14.0-dist
 ```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-419954-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://moraxyc.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  moraxyc.cachix.org-1:p00BlzhjSZq23aXYuzeUF2uXdE8ikh6tq9aV1seenhQ=
+  ' \
+  /nix/store/w5vmjlnfzz38mqgcyik54hrsmi0v4g91-gigalixir-1.14.0 \
+  /nix/store/kdgmz7wm37lp4i46x86xyhf8y6jhpvm5-gigalixir-1.14.0-dist
+```
+- `x86_64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-419954-x86_64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://moraxyc.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  moraxyc.cachix.org-1:p00BlzhjSZq23aXYuzeUF2uXdE8ikh6tq9aV1seenhQ=
+  ' \
+  /nix/store/hvc5wriah75vmzkw6n3dwz6b4ikjhc8f-gigalixir-1.14.0 \
+  /nix/store/knys1rg5h0dn631nkyswic98jskyv6ix-gigalixir-1.14.0-dist
+```
+- `aarch64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-419954-aarch64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://moraxyc.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  moraxyc.cachix.org-1:p00BlzhjSZq23aXYuzeUF2uXdE8ikh6tq9aV1seenhQ=
+  ' \
+  /nix/store/mm0xm1mymlfzin08bblcnp491w78ax03-gigalixir-1.14.0 \
+  /nix/store/d2kc2583ymmsrvi8si89ryyhhw29zg84-gigalixir-1.14.0-dist
+```
+---
+### `x86_64-linux` (sandbox = true)
 
-This means the wrapper scripts unintentionally changes the compiler/linker behavior, means, breaks non-ASCII path support. Ideally, the wrapper should preserve the original behavior of the underlying compiler, unless it's intended to override it.
+  :white_check_mark: 2 packages built:
+
+- gigalixir
+- gigalixir.dist
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- gigalixir
+- gigalixir.dist
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- gigalixir
+- gigalixir.dist
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- gigalixir
+- gigalixir.dist

@@ -1,27 +1,29 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] maintainers/README.md: expand section on maintainer tooling
-Date: Wed, 25 Jun 2025 05:32:14 +0000
-Message-ID: <419690.rc2165819252@nixpkgs.nixlore.dev>
-In-Reply-To: <419690.patch.129709a08292@nixpkgs.nixlore.dev>
-References: <419690@nixpkgs.nixlore.dev> <419690.patch.129709a08292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] spot-automata: init at 2.16.2
+Date: Wed, 25 Jun 2025 05:33:03 +0000
+Message-ID: <419673.rc2165820137@nixpkgs.nixlore.dev>
+In-Reply-To: <419673@nixpkgs.nixlore.dev>
+References: <419673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419690#discussion_r2165819252
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419673#discussion_r2165820137
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/README.md b/maintainers/README.md
-> @@ -58,10 +58,33 @@ person as a reviewer, and then waiting a week for a reaction.
+> diff --git a/pkgs/by-name/sp/spot-tools/package.nix b/pkgs/by-name/sp/spot-tools/package.nix
+> @@ -0,0 +1,30 @@
 > [...]
-> +[asymmetric/nixpkgs-update-notifier](https://github.com/asymmetric/nixpkgs-update-notifier) is a matrix
-> +bot that scrapes the [nixpkgs-update logs](https://nixpkgs-update-logs.nix-community.org/) and notifies
-> +you if nixpkgs-update/@r-ryantm fails to update any of the packages you've subscribed to.
+> +  version = "2.13.2";
 > +
-> +[repology.org](https://repology.org) tracks and compares the versions of packages between various package repositories, letting you know what packages may be out of date or insecure.
-> +You can view what packages a specific maintainer maintains and subscribe to updates with atom/rss. Example: [repology.org/maintainer/pbsds](https://repology.org/maintainer/pbsds%40hotmail.com).
+> +  src = fetchurl {
+> +    url = "https://www.lrde.epita.fr/dload/spot/spot-${version}.tar.gz";
+> +    hash = "sha256-pBKzu675UCFaL3GHDuJPAdciM4tlfK2YOfOaz/GEEBE=";
+> +  };
 > +
-> +[nixpk.gs/pr-tracker](https://nixpk.gs/pr-tracker.html) and [nixpkgs-tracker.ocfox.me](https://nixpkgs-tracker.ocfox.me/)
+> +  buildInputs = [ python3 ];
 
-I would then also mention this tool: https://nixpkgs-tracker.ocfox.me/ (I personally prefer it)
+~~And i don't understand the purpose of Python. Is it supposed to have libraries/headers to link against? or to be executed? If the latter, it belongs to `nativeBuildInputs`.~~ It's indeed used purely for the sake of its headers, ignore the text above 😅 
+
+Also, at least `python/Makefile.in` seems to run Perl, are you sure it's not needed in `nativeBuildInputs` as well?

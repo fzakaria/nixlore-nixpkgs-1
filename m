@@ -1,15 +1,15 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/newt: init
-Date: Tue, 24 Jun 2025 21:28:35 +0000
-Message-ID: <414337.r2955386263@nixpkgs.nixlore.dev>
-In-Reply-To: <414337@nixpkgs.nixlore.dev>
-References: <414337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nano: update nixSyntaxHighlight
+Date: Wed, 25 Jun 2025 03:42:21 +0000
+Message-ID: <414380.merged.1750822941@nixpkgs.nixlore.dev>
+In-Reply-To: <414380@nixpkgs.nixlore.dev>
+References: <414380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414337#pullrequestreview-2955386263
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414380
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into master as 0f39aee37efcaef113210b508e73f65fe88fb89f.

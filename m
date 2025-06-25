@@ -1,26 +1,29 @@
-From: "mightyiam" <mightyiam@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/cupsd: create lpadmin group and add it SystemGroups
-Date: Wed, 25 Jun 2025 08:02:54 +0000
-Message-ID: <419233.rc2166068862@nixpkgs.nixlore.dev>
-In-Reply-To: <419233.rc2163814218@nixpkgs.nixlore.dev>
-References: <419233@nixpkgs.nixlore.dev> <419233.rc2163814218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fosrl-gerbil: minor refactoring
+Date: Wed, 25 Jun 2025 08:13:18 +0000
+Message-ID: <419532.rc2166088753@nixpkgs.nixlore.dev>
+In-Reply-To: <419532.rc2165594292@nixpkgs.nixlore.dev>
+References: <419532@nixpkgs.nixlore.dev> <419532.rc2165594292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419233#discussion_r2166068862
-X-GitHub-Login: mightyiam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419532#discussion_r2166088753
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/printing/cupsd.nix b/nixos/modules/services/printing/cupsd.nix
-> @@ -71,7 +71,7 @@ let
->      };
+> diff --git a/pkgs/by-name/fo/fosrl-gerbil/package.nix b/pkgs/by-name/fo/fosrl-gerbil/package.nix
+> @@ -3,11 +3,10 @@
+> [...]
+>    fetchFromGitHub,
+>    buildGoModule,
+> -  replaceVars,
+>  }:
 >  
->    cupsFilesFile = writeConf "cups-files.conf" ''
-> -    SystemGroup root wheel
-> +    SystemGroup root wheel ${lib.optionalString (cfg.extraSystemGroup != null) cfg.extraSystemGroup}
+>  buildGoModule rec {
+> -  pname = "fosrl-gerbil";
+> +  pname = "gerbil";
 
-I'd be okay with that, as well. But I think being able to express this in Nix lang is also a nice feature:
-https://github.com/mightyiam/infra/blob/6653ef07382baa41fb3a6df8c12481f725db5131/modules/wife/wife.nix#L9
-
-What do you think?
+For consistency with Newt and Pangolin, and to better adhere to the naming guidelines:
+> * For the pname attribute:
+>   * It should be identical to the upstream package name.

@@ -1,17 +1,20 @@
-From: "aspauldingcode" <aspauldingcode@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] code-cursor: 1.0.0 -> 1.1.3
-Date: Wed, 25 Jun 2025 05:05:43 +0000
-Message-ID: <419561.c3003322833@nixpkgs.nixlore.dev>
-In-Reply-To: <419561@nixpkgs.nixlore.dev>
-References: <419561@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] mattermostLatest: 10.8.1 -> 10.9.1
+Date: Wed, 25 Jun 2025 05:05:55 +0000
+Message-ID: <419779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419561#issuecomment-3003322833
-X-GitHub-Login: aspauldingcode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419779
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @NixOS/nixpkgs-merge-bot merge
+Bot-based backport to `release-25.05`, triggered by a label in #414797.
 
-Idk if that works or not
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/419779
+base-commit: 99fdff22dd63d7d939a58bda19b36875cb9fa231

@@ -1,50 +1,30 @@
-From: "Ivan Mincik" <ivan.mincik@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nominatim-ui: add nixos test
-Date: Wed, 25 Jun 2025 21:46:46 +0000
-Message-ID: <420050.patch.96943417e738@nixpkgs.nixlore.dev>
-In-Reply-To: <420050@nixpkgs.nixlore.dev>
-References: <420050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd-lsp: init at 0.1.0
+Date: Wed, 25 Jun 2025 21:47:39 +0000
+Message-ID: <420044.rc2167694243@nixpkgs.nixlore.dev>
+In-Reply-To: <420044.patch.d6e9e4dd51e7@nixpkgs.nixlore.dev>
+References: <420044@nixpkgs.nixlore.dev> <420044.patch.d6e9e4dd51e7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420050/commits/96943417e73870620d6fff8b9d3613a641adb6dc
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420044#discussion_r2167694243
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/no/nominatim-ui/package.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/sy/systemd-lsp/package.nix b/pkgs/by-name/sy/systemd-lsp/package.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +  lib,
+> +  fetchFromGitHub,
+> +  rustPlatform,
+> +}:
+> +
+> +rustPlatform.buildRustPackage (finalAttrs: {
+> +  pname = "systemd-lsp";
+> +  version = "2025-06-25";
 
-diff --git a/pkgs/by-name/no/nominatim-ui/package.nix b/pkgs/by-name/no/nominatim-ui/package.nix
-index 323be48ae2cc..2efa4b66b1e8 100644
---- a/pkgs/by-name/no/nominatim-ui/package.nix
-+++ b/pkgs/by-name/no/nominatim-ui/package.nix
-@@ -3,6 +3,7 @@
-   stdenv,
-   fetchFromGitHub,
-   fetchYarnDeps,
-+  nixosTests,
-   writableTmpDirAsHomeHook,
-   writeText,
- 
-@@ -10,7 +11,7 @@
-   nodejs,
-   yarn,
- 
--  # Custom application configuration placed to theme/config.theme.js file
-+  # Custom application configuration placed to theme/config.theme.js file.
-   # For the list of available configuration options see
-   # https://github.com/osm-search/nominatim-ui/blob/master/dist/config.defaults.js
-   customConfig ? null,
-@@ -83,6 +84,10 @@ stdenv.mkDerivation (finalAttrs: {
-     runHook postInstall
-   '';
- 
-+  passthru.tests = {
-+    inherit (nixosTests) nominatim;
-+  };
-+
-   meta = {
-     description = "Debugging user interface for Nominatim geocoder";
-     homepage = "https://github.com/osm-search/nominatim-ui";
+```suggestion
+  version = "0-unstable-2025-06-25";
+```
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#versioning

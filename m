@@ -1,45 +1,46 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Removal of outdated / unused labels
-Date: Wed, 25 Jun 2025 16:01:20 +0000
-Message-ID: <419944@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gemini-cli: init at 0.1.5
+Date: Wed, 25 Jun 2025 16:01:36 +0000
+Message-ID: <419945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/419944
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419945
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd like to propose to remove the following labels:
+## Things done
 
-- [x] [`1.severity: mass-darwin-rebuild`](https://github.com/NixOS/nixpkgs/labels/1.severity%3A%20mass-darwin-rebuild) and [`1.severity: mass-rebuild`](https://github.com/NixOS/nixpkgs/labels/1.severity%3A%20mass-rebuild). Those are replaced by `10.rebuild-xxx` and are used very inconsistently.
-- [x] [`11.by: nixpkgs-member`](https://github.com/NixOS/nixpkgs/labels/11.by%3A%20nixpkgs-member). It doesn't have a description, doesn't seem to be used often and... is it really important? If the membership status of the author *is* important, we can automate the label instead.
-- [x] [`2.status: duplicate`](https://github.com/NixOS/nixpkgs/labels/2.status%3A%20duplicate). Not used much, but when it is... it seems to be built on a false premise: "duplicate" is a reason to *close* a PR. Once it's closed, a label is not really of much value anymore, because people are mostly interested in open PRs/issues. For issues, GitHub has a feature "close as duplicate" now, which is strictly superior, because it allows linking the duplicate.
-- [x] [`2.status: fix-in-staging`](https://github.com/NixOS/nixpkgs/labels/2.status%3A%20fix-in-staging) is solved via nixpkgs-pr-tracker nowadays. It *could* be useful for issues, but nobody is going to keep that up2date anyway. Largely unused.
-- [x] [`2.status: invalid`](https://github.com/NixOS/nixpkgs/labels/2.status%3A%20invalid) also a "reason to close", not a "I want to find these". Not useful. *Invalid!*.
-- [x] [`2.status: wontfix`](https://github.com/NixOS/nixpkgs/labels/2.status%3A%20wontfix) same.
-- [x] [`2.status: work-in-progress`](https://github.com/NixOS/nixpkgs/labels/2.status%3A%20work-in-progress) - this one is actually used a bit, but I don't understand why: This is what GitHub's "draft" feature is for!
-- [x] [`5.scope: tracked`](https://github.com/NixOS/nixpkgs/labels/5.scope%3A%20tracked). This is only used for issues - and this can be better expressed by "parent relationships" with GitHub features now.
-- [x] All the old marvin labels (awaiting_xxx, needs_xxx, [`marvin`](https://github.com/NixOS/nixpkgs/labels/marvin)) - why keep them around if they are not to be used? Who cares about whether an already merged PR "needed a merger" at some point? Also they are a source of confusion, because ppl *still use them*, despite the description saying otherwise.
-- [x] [`merge-queue`](https://github.com/NixOS/nixpkgs/labels/merge-queue) used 7 times, I don't think it is anymore.
-- [x] [`unresolved_build_failure`](https://github.com/NixOS/nixpkgs/labels/unresolved_build_failure) seems to have been created ad-hoc, doesn't match any of our other labels, only used 5 times overall.
-
----
-
-Those seem to be fairly recent, but still unused:
-
-- [x] [`8.has: maintainer-list (others update)`](https://github.com/NixOS/nixpkgs/labels/8.has%3A%20maintainer-list%20(others%20update))
-- [x] [`8.has: maintainer-list (self update)`](https://github.com/NixOS/nixpkgs/labels/8.has%3A%20maintainer-list%20(self%20update))
-
-If those are deemed important, they must be automated - otherwise they will be useless.
-
----
-
-- [x] Should we move the [`significant`](https://github.com/NixOS/nixpkgs/labels/significant) to category `1.severity`?
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
 
 ---
 
-cc @NixOS/nixpkgs-ci
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/419944
+GitHub: https://github.com/NixOS/nixpkgs/pull/419945
+base-commit: c6bcf009a1fcca7ea014fd56cfa29d1fa1dce246

@@ -1,15 +1,20 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.auto-fix-return-nvim: init at 2025-06-23
-Date: Wed, 25 Jun 2025 06:41:16 +0000
-Message-ID: <419786.merged.1750833676@nixpkgs.nixlore.dev>
-In-Reply-To: <419786@nixpkgs.nixlore.dev>
-References: <419786@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] appmenu-glib-translator: adress code review
+Date: Wed, 25 Jun 2025 06:41:39 +0000
+Message-ID: <419793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419786
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419793
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4bcbfce05b9835fcb6058b052fdaf549a056ec98.
+Bot-based backport to `release-25.05`, triggered by a label in #418736.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/419793
+base-commit: 25f3428cccf9e6682acafc46c872e3454556e224

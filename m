@@ -1,27 +1,17 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "Yappaholic" <Yappaholic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/vintagestory: init at 1.20.11
-Date: Wed, 25 Jun 2025 19:20:32 +0000
-Message-ID: <414845.rc2167449182@nixpkgs.nixlore.dev>
-In-Reply-To: <414845.patch.e29d673ab226@nixpkgs.nixlore.dev>
-References: <414845@nixpkgs.nixlore.dev> <414845.patch.e29d673ab226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains: introduce `mirror://`
+Date: Wed, 25 Jun 2025 21:03:58 +0000
+Message-ID: <414807.c3006143155@nixpkgs.nixlore.dev>
+In-Reply-To: <414807@nixpkgs.nixlore.dev>
+References: <414807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414845#discussion_r2167449182
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414807#issuecomment-3006143155
+X-GitHub-Login: Yappaholic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/games/vintagestory.nix b/nixos/modules/services/games/vintagestory.nix
-> @@ -0,0 +1,130 @@
-> [...]
-> +    extraFlags = lib.mkOption {
-> +      description = "Extra flags to pass to the server";
-> +      default = [ ];
-> +      type = with lib.types; listOf str;
-> +    };
-> +  };
-> +
-> +  config = lib.mkIf cfg.enable {
+> I'm not sure why this change is actually necessary. Did you have problems with downloading from downloads.jetbrains.com?
 
-By the way, should I include the `cfg.package` in `environment.systemPackages` for easy access to the `vintagestory-server` binary? (and by occasion also `vintagestory` itself)
+Some people report that downloading without a mirror can have issues (see [here](https://intellij-support.jetbrains.com/hc/en-us/articles/206544699-IDE-distribution-download-doesn-t-work-or-hangs-at-the-end)). Also, in sanctioned countries `https://download-cf.jetbrains.com` works, when `https://download.jetbrains.com` throws code 451 with message `We are sorry, but we are currently unable to provide our products or services to you due to export control regulations.`.

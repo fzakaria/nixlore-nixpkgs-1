@@ -1,144 +1,50 @@
-From: "griffi-gh" <prasol258@gmail.com>
+From: "jsoo1" <jsoo1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] directxtex: init at 2.0.7
-Date: Wed, 25 Jun 2025 16:23:41 +0000
-Message-ID: <419950.patch.2c5a978f9969@nixpkgs.nixlore.dev>
-In-Reply-To: <419950@nixpkgs.nixlore.dev>
-References: <419950@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vvenc: remove lib output on darwin - which has a cycle with out
+Date: Wed, 25 Jun 2025 16:24:03 +0000
+Message-ID: <419951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419950/commits/2c5a978f9969ce72ef85ca8a2f51736ed28bd285
-X-GitHub-Login: griffi-gh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419951
+X-GitHub-Login: jsoo1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/di/directxtex/cmake.patch | 16 +++++
- pkgs/by-name/di/directxtex/package.nix | 95 ++++++++++++++++++++++++++
- 2 files changed, 111 insertions(+)
- create mode 100644 pkgs/by-name/di/directxtex/cmake.patch
- create mode 100644 pkgs/by-name/di/directxtex/package.nix
+Found a bug on aarch64-darwin:
+```
+error: cycle detected in build of '/nix/store/cvsa1c75253sassaqb8dv0mx7sq0gnnp-vvenc-1.13.0.drv' in the references of output 'lib' from output 'out'
+```
+## Things done
 
-diff --git a/pkgs/by-name/di/directxtex/cmake.patch b/pkgs/by-name/di/directxtex/cmake.patch
-new file mode 100644
-index 000000000000..26cdbc3fc4d8
---- /dev/null
-+++ b/pkgs/by-name/di/directxtex/cmake.patch
-@@ -0,0 +1,16 @@
-+diff --git a/CMakeLists.txt b/CMakeLists.txt
-+index 6dcb690..d71ccaf 100644
-+--- a/CMakeLists.txt
-++++ b/CMakeLists.txt
-+@@ -345,8 +345,9 @@ if(MINGW OR (NOT WIN32))
-+     find_package(directxmath CONFIG REQUIRED)
-+     target_link_libraries(${PROJECT_NAME} PUBLIC Microsoft::DirectXMath)
-+ 
-+-    find_package(directx-headers CONFIG REQUIRED)
-+-    target_link_libraries(${PROJECT_NAME} PUBLIC Microsoft::DirectX-Headers)
-++    find_package(PkgConfig REQUIRED)
-++    pkg_check_modules(DIRECTXHEADERS REQUIRED DirectX-Headers)
-++    target_link_libraries(${PROJECT_NAME} PUBLIC ${DIRECTXHEADERS_LIBRARIES})
-+     target_compile_definitions(${PROJECT_NAME} PUBLIC USING_DIRECTX_HEADERS)
-+ else()
-+     find_package(directxmath CONFIG QUIET)
-diff --git a/pkgs/by-name/di/directxtex/package.nix b/pkgs/by-name/di/directxtex/package.nix
-new file mode 100644
-index 000000000000..0fce6192e399
---- /dev/null
-+++ b/pkgs/by-name/di/directxtex/package.nix
-@@ -0,0 +1,95 @@
-+{
-+  stdenv,
-+  lib,
-+  fetchFromGitHub,
-+  fetchurl,
-+
-+  cmake,
-+  ninja,
-+  pkg-config,
-+
-+  directx-headers,
-+  directxmath,
-+
-+  llvmPackages,
-+  openexr,
-+  libjpeg,
-+  libpng,
-+
-+  withOpenMpSupport ? true, # Enable the use of OpenMP for software BC6H/BC7 compression
-+  withOpenExrSupport ? true, # Build with OpenEXR support
-+  withJpegSupport ? true, # Build with libjpeg support
-+  withPngSupport ? true, # Build with libpng support
-+}:
-+let
-+  sal-stub = stdenv.mkDerivation {
-+    name = "sal-stub";
-+    src = fetchurl {
-+      url = "https://raw.githubusercontent.com/dotnet/corert/9d8bd29a71f68941aaa2c00e9c9a0eed86cafa10/src/Native/inc/unix/sal.h";
-+      hash = "sha256-u56nwdBc38EKF/6A2Hp80WDBBjx+X6CJzWQFwxxhChs=";
-+    };
-+    dontUnpack = true;
-+    dontBuild = true;
-+    installPhase = ''
-+      mkdir -p $out/include
-+      cp $src $out/include/sal.h
-+    '';
-+  };
-+in
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "directxtex";
-+  version = "2.0.7"; # DIRECTXTEX_VERSION in CMakeLists.txt
-+
-+  src = fetchFromGitHub {
-+    owner = "microsoft";
-+    repo = "DirectXTex";
-+    tag = "mar2025";
-+    hash = "sha256-7XAQePWFkErUkfrMZ3bx3oE5KjPAlSyMc0orCHSBUgE=";
-+  };
-+
-+  patches = [
-+    ./cmake.patch
-+  ];
-+
-+  nativeBuildInputs = [
-+    cmake
-+    ninja
-+    pkg-config
-+  ];
-+
-+  buildInputs =
-+    [
-+      directx-headers
-+      directxmath
-+      sal-stub
-+    ]
-+    ++ lib.optionals withOpenMpSupport [ llvmPackages.openmp ]
-+    ++ lib.optionals withOpenExrSupport [ openexr ]
-+    ++ lib.optionals withJpegSupport [ libjpeg ]
-+    ++ lib.optionals withPngSupport [ libpng ];
-+
-+  cmakeFlags = [
-+    # Build tex command-line tools.
-+    # "Command-line tool is only supported for Win32 currently"
-+    # See: https://github.com/microsoft/DirectXTex/pull/208
-+    (lib.cmakeBool "BUILD_TOOLS" false)
-+    # Build DirectXTex as a shared library
-+    (lib.cmakeBool "BUILD_SHARED_LIBS" true)
-+    # (lib.cmakeBool "BUILD_DX11" false)
-+    # (lib.cmakeBool "BUILD_DX12" false)
-+    (lib.cmakeBool "BC_USE_OPENMP" withOpenMpSupport)
-+    (lib.cmakeBool "ENABLE_OPENEXR_SUPPORT" withOpenExrSupport)
-+    (lib.cmakeBool "ENABLE_LIBJPEG_SUPPORT" withJpegSupport)
-+    (lib.cmakeBool "ENABLE_LIBPNG_SUPPORT" withPngSupport)
-+    (lib.cmakeFeature "CMAKE_CXX_FLAGS" "-I${directx-headers}/include/wsl/stubs")
-+  ];
-+
-+  meta = {
-+    description = "DirectX Texture Library";
-+    homepage = "https://github.com/microsoft/DirectXTex";
-+    changelog = "https://github.com/microsoft/DirectXTex/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ griffi-gh ];
-+    platforms = lib.platforms.all;
-+  };
-+})
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [X] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/419951
+base-commit: e1a2d75db36ddc90f6baaeff3bb168be7cf893ca

@@ -1,16 +1,24 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "soywod" <soywod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildstream: Add `buildbox` to `dependencies`
-Date: Tue, 24 Jun 2025 20:11:38 +0000
-Message-ID: <413743.c3001732123@nixpkgs.nixlore.dev>
-In-Reply-To: <413743@nixpkgs.nixlore.dev>
-References: <413743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atf: fix cross build
+Date: Wed, 25 Jun 2025 11:42:19 +0000
+Message-ID: <414036.rc2166510139@nixpkgs.nixlore.dev>
+In-Reply-To: <414036.rc2147387646@nixpkgs.nixlore.dev>
+References: <414036@nixpkgs.nixlore.dev> <414036.rc2147387646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413743#issuecomment-3001732123
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414036#discussion_r2166510139
+X-GitHub-Login: soywod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #419674
+> diff --git a/pkgs/by-name/at/atf/package.nix b/pkgs/by-name/at/atf/package.nix
+> @@ -47,6 +47,14 @@ stdenv.mkDerivation (finalAttrs: {
+>      "CXXFLAGS=-std=c++14"
+>    ];
+>  
+> +  # Needed for cross compilation to avoid check errors
+> +  # https://github.com/NixOS/nixpkgs/issues/413910
+> +  configureFlags = lib.optionals (!lib.systems.equals stdenv.buildPlatform stdenv.hostPlatform) [
+
+Changes done.

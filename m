@@ -1,46 +1,70 @@
-From: "t4ccer" <t4ccer@users.noreply.github.com>
+From: "t4ccer" <t4ccer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] measureme: 12.0.0 -> 12.0.1
-Date: Wed, 25 Jun 2025 12:16:08 +0000
-Message-ID: <419853@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] measureme: add update script
+Date: Wed, 25 Jun 2025 12:16:09 +0000
+Message-ID: <419853.patch.012200a35727@nixpkgs.nixlore.dev>
+In-Reply-To: <419853@nixpkgs.nixlore.dev>
+References: <419853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419853
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419853/commits/012200a35727ce375d1edeb28f15f59da4ec2efb
 X-GitHub-Login: t4ccer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/me/measureme/package.nix |  2 ++
+ pkgs/by-name/me/measureme/update.sh   | 31 +++++++++++++++++++++++++++
+ 2 files changed, 33 insertions(+)
+ create mode 100755 pkgs/by-name/me/measureme/update.sh
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/419853
-base-commit: fc8835d44a356d64953cb31f1b086fab1e25bb5b
+diff --git a/pkgs/by-name/me/measureme/package.nix b/pkgs/by-name/me/measureme/package.nix
+index 4a0e426d3f6f..4826bbc0384a 100644
+--- a/pkgs/by-name/me/measureme/package.nix
++++ b/pkgs/by-name/me/measureme/package.nix
+@@ -21,6 +21,8 @@ rustPlatform.buildRustPackage rec {
+     ln -s ${./Cargo.lock} Cargo.lock
+   '';
+ 
++  passthru.updateScript = ./update.sh;
++
+   meta = with lib; {
+     description = "Support crate for rustc's self-profiling feature";
+     homepage = "https://github.com/rust-lang/measureme";
+diff --git a/pkgs/by-name/me/measureme/update.sh b/pkgs/by-name/me/measureme/update.sh
+new file mode 100755
+index 000000000000..f8fa112f66d5
+--- /dev/null
++++ b/pkgs/by-name/me/measureme/update.sh
+@@ -0,0 +1,31 @@
++#!/usr/bin/env nix-shell
++#! nix-shell -i bash -p nix jq gnused curl nix-prefetch-git cargo
++
++set -eu -o pipefail
++
++package_dir="$(dirname "${BASH_SOURCE[0]}")"
++
++echo "Fetching latest version"
++version=$(curl -sfL ${GITHUB_TOKEN:+-u ":$GITHUB_TOKEN"} https://api.github.com/repos/rust-lang/measureme/releases/latest | jq -r '.tag_name')
++
++echo "Latest version is $version"
++if [[ "$UPDATE_NIX_OLD_VERSION" == "$version" ]]; then
++    echo "Already up to date!"
++    exit 0
++fi
++
++echo "Fetching source hash"
++hash="$(nix-prefetch-git https://github.com/rust-lang/measureme.git --quiet --rev "refs/tags/$version" | jq -r '.hash')"
++
++tmp=$(mktemp -d)
++trap "rm -rf $tmp" EXIT
++
++git clone --depth 1 --branch "$version" https://github.com/rust-lang/measureme.git "$tmp"
++pushd "$tmp"
++echo "Generating Cargo.lock"
++cargo update
++cp "Cargo.lock" "$package_dir/Cargo.lock"
++popd
++
++sed -i "s#hash = \".*\";#hash = \"$hash\";#g" "$package_dir/package.nix"
++sed -i "s#version = \".*\";#version = \"$version\";#g" "$package_dir/package.nix"

@@ -1,27 +1,18 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] workflows/labels: label stale issues
-Date: Wed, 25 Jun 2025 14:38:14 +0000
-Message-ID: <419878.rc2166898932@nixpkgs.nixlore.dev>
-In-Reply-To: <419878.rc2166796501@nixpkgs.nixlore.dev>
-References: <419878@nixpkgs.nixlore.dev> <419878.rc2166796501@nixpkgs.nixlore.dev>
+Subject: [Package request] gemini-cli
+Date: Wed, 25 Jun 2025 14:42:07 +0000
+Message-ID: <419897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419878#discussion_r2166898932
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/419897
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/labels.yml b/.github/workflows/labels.yml
-> @@ -130,88 +130,129 @@ jobs:
-> [...]
-> -                  head_sha: pull_request.head.sha
-> -                })).data.workflow_runs[0]?.id ??
-> -                  // TODO: Remove this after 2025-09-17, at which point all eval.yml artifacts will have expired.
-> -                  (await github.rest.actions.listWorkflowRuns({
-> +                if (!item.pull_request) {
-> +                  stats.issues++
-> +                } else {
-> +                  stats.prs++
+https://github.com/google-gemini/gemini-cli
 
-Did `handlePullRequest` and it's indeed much better.
+Assigning this to myself, will submit a pull request in 5-6 hours
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/419897

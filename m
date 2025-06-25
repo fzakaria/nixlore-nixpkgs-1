@@ -1,48 +1,85 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Reapply "workflows/labels: manage stale & merge conflict labels"
-Date: Wed, 25 Jun 2025 10:25:30 +0000
-Message-ID: <419654.rc2166376123@nixpkgs.nixlore.dev>
-In-Reply-To: <419654.rc2166057182@nixpkgs.nixlore.dev>
-References: <419654@nixpkgs.nixlore.dev> <419654.rc2166057182@nixpkgs.nixlore.dev>
+Subject: mdslides: fails on missing reveal.js
+Date: Wed, 25 Jun 2025 10:25:57 +0000
+Message-ID: <419833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419654#discussion_r2166376123
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/419833
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/labels.yml b/.github/workflows/labels.yml
-> @@ -271,7 +278,7 @@ jobs:
->                      // On the first pass of the day, we just fetch the pull request, which triggers
->                      // the creation. At this stage, the label is likely not updated, yet.
->                      // The second pass will then read the result from the first pass and set the label.
-> -                    '2.status: merge conflict': !pull_request.merge_commit_sha,
-> +                    '2.status: merge conflict': merge_commit_sha_valid && !pull_request.merge_commit_sha,
+### Nixpkgs version
 
-I think we can do much simpler. This is just bad:
+- Unstable (25.11)
 
-```javascript
-// The search result is of a format that works for both issues and pull requests and thus
-// does not have all fields of a full pull_request response. Notably, it is missing `head.sha`,
-// which we need to fetch the workflow run below. This field is already available non-search sources.
-// This API request is also important for the merge-conflict label, because it triggers the
-// creation of a new test merge commit. This is needed to actually determine the state of a PR.
-const pull_request = item.head ? item : (await github.rest.pulls.get({
-  ...context.repo,
-  pull_number
-})).data
+### Describe the bug
+
+trying `mdslides` with default options seems to error out for me.
+
+### Steps to reproduce
+
+- `wget https://raw.githubusercontent.com/dadoomer/markdown-slides/refs/heads/master/example/presentation.md`
+- `mdslides presentation.md`
+
+### Expected behaviour
+
+no error
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+```console
+Traceback (most recent call last):
+  File "/nix/store/lqgxmahwpx0lvpydb9m4ri37bln4la0i-mdslides-unstable-2022-12-15/bin/.mdslides-wrapped", line 9, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/nix/store/lqgxmahwpx0lvpydb9m4ri37bln4la0i-mdslides-unstable-2022-12-15/lib/python3.12/site-packages/mdslides/__main__.py", line 265, in main
+    build_slides(
+  File "/nix/store/lqgxmahwpx0lvpydb9m4ri37bln4la0i-mdslides-unstable-2022-12-15/lib/python3.12/site-packages/mdslides/__main__.py", line 168, in build_slides
+    shutil.copytree(revealjs_origin, revealjs_dir)
+  File "/nix/store/8w718rm43x7z73xhw9d6vh8s4snrq67h-python3-3.12.10/lib/python3.12/shutil.py", line 598, in copytree
+    with os.scandir(src) as itr:
+         ^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/nix/store/lqgxmahwpx0lvpydb9m4ri37bln4la0i-mdslides-unstable-2022-12-15/lib/python3.12/site-packages/mdslides/reveal.js'
 ```
+### Additional context
 
-First of all, when we moved from `/search` to `/pulls`... instead of adjusting the comment, I should have removed the `item.head ? ` shortcut. :see_no_evil: We always *need* that request to actually trigger merge commit creation.. as the remainder of the comment says. This is now effectively disabled, so merge-conflict detection will not work anywhere :D
+is this intended to require a flag like `-i`?
 
-And now we come to the conclusion that we need to fetch the latest pull_request data on pull-request events, too. So this becomes as simple as:
+### System metadata
 
-```javascript
-// This API request is important for the merge-conflict label, because it triggers the
-// creation of a new test merge commit. This is needed to actually determine the state of a PR.
-const pull_request = (await github.rest.pulls.get({
-  ...context.repo,
-  pull_number
-})).data
-```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.33, NixOS, 25.11 (Xantusia), 25.11pre816148.c539ae8d21e4`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Lix, like Nix) 2.91.1
+System type: x86_64-linux
+Additional system types: i686-linux, x86_64-v1-linux, x86_64-v2-linux, x86_64-v3-linux
+Features: gc, signed-caches
+System configuration file: /etc/nix/nix.conf
+User configuration files: /home/kiara/.config/nix/nix.conf:/etc/xdg/nix/nix.conf:/home/kiara/.nix-profile/etc/xdg/nix/nix.conf:/nix/profile/etc/xdg/nix/nix.conf:/home/kiara/.local/state/nix/profile/etc/xdg/nix/nix.conf:/etc/profiles/per-user/kiara/etc/xdg/nix/nix.conf:/nix/var/nix/profiles/default/etc/xdg/nix/nix.conf:/run/current-system/sw/etc/xdg/nix/nix.conf
+Store directory: /nix/store
+State directory: /nix/var/nix
+Data directory: /nix/store/3bpcfg9842vvcka9g4rb6ab600j0yxmj-lix-2.91.1/share`
+ - nixpkgs: `/nix/store/khwvbc77yyab77ncwhynjrz5ni590ih1-source`
+
+### Notify maintainers
+
+cc @qjoly
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+_No response_
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/419833

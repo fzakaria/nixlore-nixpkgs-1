@@ -1,15 +1,16 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.databricks.databricks: 2.9.4 -> 2.10.1
-Date: Wed, 25 Jun 2025 20:43:22 +0000
-Message-ID: <419523.merged.1750884202@nixpkgs.nixlore.dev>
-In-Reply-To: <419523@nixpkgs.nixlore.dev>
-References: <419523@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_pop-wallpapers:_1.0.5_=E2=86=92_1.0.5-unstable-?= =?utf-8?q?2025-06-24?=
+Date: Wed, 25 Jun 2025 20:43:24 +0000
+Message-ID: <419142.c3006091673@nixpkgs.nixlore.dev>
+In-Reply-To: <419142@nixpkgs.nixlore.dev>
+References: <419142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419523
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419142#issuecomment-3006091673
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as db4754452626b20636abd6d0aecc42a6f4b35183.
+Successfully created backport PR for `release-25.05`:
+- #420032

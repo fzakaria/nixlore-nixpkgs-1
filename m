@@ -1,50 +1,182 @@
-From: "Liam Hupfer" <liam@hpfr.net>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] guix: Fix guile-ssh detection
-Date: Wed, 25 Jun 2025 11:31:56 +0000
-Message-ID: <419849.patch.a2bea8e0081a@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] guix: 1.4.0 -> 1.4.0-unstable-2025-06.24
+Date: Wed, 25 Jun 2025 11:31:57 +0000
+Message-ID: <419849.patch.24c4c8d20b76@nixpkgs.nixlore.dev>
 In-Reply-To: <419849@nixpkgs.nixlore.dev>
 References: <419849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419849/commits/a2bea8e0081a0053f6e78e156987afb20b5827aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419849/commits/24c4c8d20b767ed0ed79de4471550502ca23dd1f
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See the upstream patch commit message. guile-ssh 0.18 inadvertently
-changed the make-session API in a way that broke Guix’s configure-time
-version check. This means Guix was built without guile-ssh support since
-the guile-ssh upgrade, but ‘guix offload’ was broken anyway due to the
-dlopen issue fixed in the previous commit.
+Fixes CVE-2025-46415, CVE-2025-52991, CVE-2025-52992, CVE-2025-52993 and
+CVE-2025-46416.
 
-(cherry picked from commit f4ad89e41e840d43f75ccfb59d98772fde953eed)
+(cherry picked from commit 25354a7d4d8e284fc83bd8d5790156a2846e642b)
 ---
- pkgs/by-name/gu/guix/package.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ .../gu/guix/missing-cstdint-include.patch     | 24 +++++++
+ pkgs/by-name/gu/guix/package.nix              | 62 +++++++------------
+ 2 files changed, 48 insertions(+), 38 deletions(-)
+ create mode 100644 pkgs/by-name/gu/guix/missing-cstdint-include.patch
 
+diff --git a/pkgs/by-name/gu/guix/missing-cstdint-include.patch b/pkgs/by-name/gu/guix/missing-cstdint-include.patch
+new file mode 100644
+index 000000000000..4799744d1043
+--- /dev/null
++++ b/pkgs/by-name/gu/guix/missing-cstdint-include.patch
+@@ -0,0 +1,24 @@
++From bdf4159dd5c1cf925512c0eb8490846c084e3c8c Mon Sep 17 00:00:00 2001
++From: Reepca Russelstein
++Date: Tue, 24 Jun 2025 22:35:04 -0500
++Subject: [PATCH] nix: libutil: add <cstdint> include to seccomp.hh.
++
++* nix/libutil/seccomp.hh (<cstdint>): add include of header.
++
++Change-Id: I0a0b2892d81dbab662eda1ba80f4736178d70c65
++---
++ nix/libutil/seccomp.hh | 1 +
++ 1 file changed, 1 insertion(+)
++
++diff --git a/nix/libutil/seccomp.hh b/nix/libutil/seccomp.hh
++index 634dfad5f8..a4b449fc66 100644
++--- a/nix/libutil/seccomp.hh
+++++ b/nix/libutil/seccomp.hh
++@@ -4,6 +4,7 @@
++ #include <linux/audit.h> /* For AUDIT_ARCH_* */
++ #include <linux/seccomp.h>
++ #include <linux/filter.h>
+++#include <cstdint>
++ 
++ 
++ /* This file provides two preprocessor macros (among other things):
 diff --git a/pkgs/by-name/gu/guix/package.nix b/pkgs/by-name/gu/guix/package.nix
-index d1806355d360..8d2283d254d1 100644
+index 8d2283d254d1..16cd1df99c8e 100644
 --- a/pkgs/by-name/gu/guix/package.nix
 +++ b/pkgs/by-name/gu/guix/package.nix
-@@ -71,6 +71,11 @@ stdenv.mkDerivation rec {
-       patch = "security/0102-daemon-Sanitize-successful-build-outputs-prior-to-ex.patch";
-       hash = "sha256-mOnlYtpIuYL+kDvSNuXuoDLJP03AA9aI2ALhap+0NOM=";
-     })
-+    (fetchpatch {
-+      name = "fix-guile-ssh-detection.patch";
-+      url = "https://git.savannah.gnu.org/cgit/guix.git/patch/?id=b8a45bd0473ab2ba9b96b7ef429a557ece9bf06c";
-+      hash = "sha256-oYkgM694qPK8kqgxatkr4fj/GL73ozTNQADNyDeU6WY=";
-+    })
+@@ -1,9 +1,9 @@
+ {
+   lib,
+   stdenv,
+-  fetchurl,
+-  fetchpatch,
+-  fetchDebianPatch,
++  fetchgit,
++  graphviz,
++  gettext,
+   autoreconfHook,
+   disarchive,
+   git,
+@@ -27,6 +27,7 @@
+   pkg-config,
+   po4a,
+   scheme-bytestructures,
++  slirp4netns,
+   texinfo,
+   bzip2,
+   libgcrypt,
+@@ -37,45 +38,21 @@
+   storeDir ? "/gnu/store",
+   confDir ? "/etc",
+ }:
+-
++let
++  rev = "30a5d140aa5a789a362749d057754783fea83dde";
++in
+ stdenv.mkDerivation rec {
+   pname = "guix";
+-  version = "1.4.0";
++  version = "1.4.0-unstable-2025-06-24";
+ 
+-  src = fetchurl {
+-    url = "mirror://gnu/guix/guix-${version}.tar.gz";
+-    hash = "sha256-Q8dpy/Yy7wVEmsH6SMG6FSwzSUxqvH5HE3u6eyFJ+KQ=";
++  src = fetchgit {
++    url = "https://codeberg.org/guix/guix.git";
++    inherit rev;
++    hash = "sha256-QsOYApnwA2hb1keSv6p3EpMT09xCs9uyoSeIdXzftF0=";
+   };
+ 
+   patches = [
+-    (fetchpatch {
+-      name = "CVE-2024-27297_1.patch";
+-      url = "https://git.savannah.gnu.org/cgit/guix.git/patch/?id=8f4ffb3fae133bb21d7991e97c2f19a7108b1143";
+-      hash = "sha256-xKo1h2uckC2pYHt+memekagfL6dWcF8gOnTOOW/wJUU=";
+-    })
+-    (fetchpatch {
+-      name = "CVE-2024-27297_2.patch";
+-      url = "https://git.savannah.gnu.org/cgit/guix.git/patch/?id=ff1251de0bc327ec478fc66a562430fbf35aef42";
+-      hash = "sha256-f4KWDVrvO/oI+4SCUHU5GandkGtHrlaM1BWygM/Qlao=";
+-    })
+-    # see https://guix.gnu.org/en/blog/2024/build-user-takeover-vulnerability
+-    (fetchDebianPatch {
+-      inherit pname version;
+-      debianRevision = "8";
+-      patch = "security/0101-daemon-Sanitize-failed-build-outputs-prior-to-exposi.patch";
+-      hash = "sha256-cbra/+K8+xHUJrCKRgzJCuhMBpzCSjgjosKAkJx7QIo=";
+-    })
+-    (fetchDebianPatch {
+-      inherit pname version;
+-      debianRevision = "8";
+-      patch = "security/0102-daemon-Sanitize-successful-build-outputs-prior-to-ex.patch";
+-      hash = "sha256-mOnlYtpIuYL+kDvSNuXuoDLJP03AA9aI2ALhap+0NOM=";
+-    })
+-    (fetchpatch {
+-      name = "fix-guile-ssh-detection.patch";
+-      url = "https://git.savannah.gnu.org/cgit/guix.git/patch/?id=b8a45bd0473ab2ba9b96b7ef429a557ece9bf06c";
+-      hash = "sha256-oYkgM694qPK8kqgxatkr4fj/GL73ozTNQADNyDeU6WY=";
+-    })
++    ./missing-cstdint-include.patch
    ];
  
    postPatch = ''
-@@ -147,7 +152,7 @@ stdenv.mkDerivation rec {
-       wrapProgram $f \
-         --prefix GUILE_LOAD_PATH : "$out/${guile.siteDir}:$GUILE_LOAD_PATH" \
-         --prefix GUILE_LOAD_COMPILED_PATH : "$out/${guile.siteCcacheDir}:$GUILE_LOAD_COMPILED_PATH" \
--        --prefix GUILE_EXTENSIONS_PATH : "${guile-ssh}/lib/guile/3.0/extensions:$GUILE_EXTENSIONS_PATH"
-+        --prefix GUILE_EXTENSIONS_PATH : "${guile-ssh}/lib/guile/3.0/extensions"
-     done
-   '';
+@@ -90,6 +67,8 @@ stdenv.mkDerivation rec {
+     autoreconfHook
+     disarchive
+     git
++    graphviz
++    gettext
+     glibcLocales
+     guile
+     guile-avahi
+@@ -110,6 +89,7 @@ stdenv.mkDerivation rec {
+     pkg-config
+     po4a
+     scheme-bytestructures
++    slirp4netns
+     texinfo
+   ];
  
+@@ -136,6 +116,7 @@ stdenv.mkDerivation rec {
+     guile-zlib
+     guile-zstd
+     scheme-bytestructures
++    slirp4netns
+   ];
+ 
+   configureFlags = [
+@@ -145,6 +126,11 @@ stdenv.mkDerivation rec {
+     "--with-bash-completion-dir=$(out)/etc/bash_completion.d"
+   ];
+ 
++  preAutoreconf = ''
++    echo ${version} > .tarball-version
++    ./bootstrap
++  '';
++
+   enableParallelBuilding = true;
+ 
+   postInstall = ''
+@@ -174,8 +160,8 @@ stdenv.mkDerivation rec {
+       Guix.
+       Guix is based on the Nix package manager.
+     '';
+-    homepage = "http://www.gnu.org/software/guix";
+-    changelog = "https://git.savannah.gnu.org/cgit/guix.git/plain/NEWS?h=v${version}";
++    homepage = "https://guix.gnu.org/";
++    changelog = "https://codeberg.org/guix/guix/raw/commit/${rev}/NEWS";
+     license = lib.licenses.gpl3Plus;
+     mainProgram = "guix";
+     maintainers = with lib.maintainers; [

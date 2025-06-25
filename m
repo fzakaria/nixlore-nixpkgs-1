@@ -1,15 +1,20 @@
-From: "yzx9" <yzx9@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.warp-lang: correct licenses for libmathdx
-Date: Wed, 25 Jun 2025 00:38:23 +0000
-Message-ID: <419722.c3002248676@nixpkgs.nixlore.dev>
-In-Reply-To: <419722@nixpkgs.nixlore.dev>
-References: <419722@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] nixos/bcachefs: include poly1305 and chacha20 kernel modules for kernel < 6.15
+Date: Wed, 25 Jun 2025 00:46:04 +0000
+Message-ID: <419737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419722#issuecomment-3002248676
-X-GitHub-Login: yzx9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419737
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, sorry, my bad. I did try building with CUDA support by explicitly changing the default value, but I’m not sure why I didn’t run into this issue. I’ll give it another try later.
+Bot-based backport to `release-25.05`, triggered by a label in #418829.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/419737
+base-commit: b510749e7990ce648a442bab452a3d2d7614a119

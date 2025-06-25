@@ -1,52 +1,70 @@
-From: "wrbbz" <wrbbz@users.noreply.github.com>
+From: "Arsenii Zorin" <me@wrb.bz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python313Packages.lxml-html-clean: pin libxml2 to 2.13.8
-Date: Wed, 25 Jun 2025 13:08:55 +0000
-Message-ID: <419870@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python313Packages.lxml-html-clean: pin libxml2 to 2.13.8
+Date: Wed, 25 Jun 2025 13:08:56 +0000
+Message-ID: <419870.patch.b4cd3402666f@nixpkgs.nixlore.dev>
+In-Reply-To: <419870@nixpkgs.nixlore.dev>
+References: <419870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419870
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419870/commits/b4cd3402666fb5f8b54bc58731cef5e63f59c639
 X-GitHub-Login: wrbbz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Mitigates error in tests: #418689
-Born from my comment on: #419520
-
-This PR pins libxml2 version to the previous working one - 2.13.8
-For the proper fix we have to wait while libxml 2.14 will be released in Fedora and the resolution for the https://github.com/fedora-python/lxml_html_clean/issues/24
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ .../lxml-html-clean/default.nix               | 29 ++++++++++++++++---
+ 1 file changed, 25 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/419870
-base-commit: a9d77de3280ccd287e80dc18bd9df2cce2ce0aa7
+diff --git a/pkgs/development/python-modules/lxml-html-clean/default.nix b/pkgs/development/python-modules/lxml-html-clean/default.nix
+index 36c2e7e478eb..2d12af84bb0f 100644
+--- a/pkgs/development/python-modules/lxml-html-clean/default.nix
++++ b/pkgs/development/python-modules/lxml-html-clean/default.nix
+@@ -1,14 +1,33 @@
+ {
+   lib,
+-  buildPythonPackage,
+   fetchFromGitHub,
+-  lxml,
+   unittestCheckHook,
+   pythonOlder,
+   setuptools,
+ }:
+ 
+-buildPythonPackage rec {
++let
++  overlays = [
++    (
++      self: super:
++      let
++        libxml2_13_8 = super.libxml2.overrideAttrs (oldAttrs: {
++          version = "2.13.8";
++          src = super.fetchurl {
++            url = "mirror://gnome/sources/libxml2/2.13/libxml2-2.13.8.tar.xz";
++            hash = "sha256-J3KUyzMRmrcbK8gfL0Rem8lDW4k60VuyzSsOhZoO6Eo=";
++          };
++        });
++      in
++      {
++        libxml2 = libxml2_13_8;
++      }
++    )
++  ];
++
++  pkgs = import <nixpkgs> { overlays = overlays; };
++in
++pkgs.python3Packages.buildPythonPackage rec {
+   pname = "lxml-html-clean";
+   version = "0.4.2";
+   pyproject = true;
+@@ -24,7 +43,9 @@ buildPythonPackage rec {
+ 
+   build-system = [ setuptools ];
+ 
+-  dependencies = [ lxml ];
++  dependencies = [
++    (pkgs.python3Packages.lxml)
++  ];
+ 
+   nativeCheckInputs = [ unittestCheckHook ];
+ 

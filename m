@@ -1,42 +1,27 @@
-From: "Morgan Jones" <me@numin.it>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openssh: fix a 17 year old bug by using --with-mantype=doc
-Date: Wed, 25 Jun 2025 05:31:42 +0000
-Message-ID: <419785.patch.827ab4b07240@nixpkgs.nixlore.dev>
-In-Reply-To: <419785@nixpkgs.nixlore.dev>
-References: <419785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maintainers/README.md: expand section on maintainer tooling
+Date: Wed, 25 Jun 2025 05:32:14 +0000
+Message-ID: <419690.rc2165819252@nixpkgs.nixlore.dev>
+In-Reply-To: <419690.patch.129709a08292@nixpkgs.nixlore.dev>
+References: <419690@nixpkgs.nixlore.dev> <419690.patch.129709a08292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419785/commits/827ab4b072400a2fb6127387e66b5f59a6f6530f
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419690#discussion_r2165819252
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Using --with-mantype=man slightly mangles ssh docs:
+> diff --git a/maintainers/README.md b/maintainers/README.md
+> @@ -58,10 +58,33 @@ person as a reviewer, and then waiting a week for a reaction.
+> [...]
+> +[asymmetric/nixpkgs-update-notifier](https://github.com/asymmetric/nixpkgs-update-notifier) is a matrix
+> +bot that scrapes the [nixpkgs-update logs](https://nixpkgs-update-logs.nix-community.org/) and notifies
+> +you if nixpkgs-update/@r-ryantm fails to update any of the packages you've subscribed to.
+> +
+> +[repology.org](https://repology.org) tracks and compares the versions of packages between various package repositories, letting you know what packages may be out of date or insecure.
+> +You can view what packages a specific maintainer maintains and subscribe to updates with atom/rss. Example: [repology.org/maintainer/pbsds](https://repology.org/maintainer/pbsds%40hotmail.com).
+> +
+> +[nixpk.gs/pr-tracker](https://nixpk.gs/pr-tracker.html) and [nixpkgs-tracker.ocfox.me](https://nixpkgs-tracker.ocfox.me/)
 
-- See #418140 for the discussion of the part of the issue that causes
-  "Ns" to be interspersed throughout the text, which dates back (and
-  was reproducible) on nixpkgs from 2007. We discovered several other
-  unimplemented control sequences, including -nosplit, Qq, and Mt, as
-  well as the lack of spacing.
-- Note the comparisons at https://github.com/numinit/ssh-man-compare.
-
-Has been around since deb889e5f25a0505356bc4ad1f2258b5079060e9, possibly
-even earlier.
----
- pkgs/tools/networking/openssh/common.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/tools/networking/openssh/common.nix b/pkgs/tools/networking/openssh/common.nix
-index 6cd3934d8360..d963d43c13b7 100644
---- a/pkgs/tools/networking/openssh/common.nix
-+++ b/pkgs/tools/networking/openssh/common.nix
-@@ -109,7 +109,7 @@ stdenv.mkDerivation (finalAttrs: {
-       "--sbindir=\${out}/bin"
-       "--localstatedir=/var"
-       "--with-pid-dir=/run"
--      "--with-mantype=man"
-+      "--with-mantype=doc"
-       "--with-libedit=yes"
-       "--disable-strip"
-       (lib.withFeature withPAM "pam")
+I would then also mention this tool: https://nixpkgs-tracker.ocfox.me/ (I personally prefer it)

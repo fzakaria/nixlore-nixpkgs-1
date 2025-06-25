@@ -1,20 +1,53 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Gavin John" <gavinnjohn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] vscode-extensions.reditorsupport.r: install languageserver correctly
-Date: Wed, 25 Jun 2025 14:42:42 +0000
-Message-ID: <419898@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vscode-extensions.reditorsupport.r: install languageserver correctly
+Date: Wed, 25 Jun 2025 14:42:43 +0000
+Message-ID: <419898.patch.54ae7be3d4bb@nixpkgs.nixlore.dev>
+In-Reply-To: <419898@nixpkgs.nixlore.dev>
+References: <419898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419898
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419898/commits/54ae7be3d4bb6736bd7c455d829daa8315355524
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Manual backport of #419610 to `release-25.05`.
-
-- [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-    * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 6c5d2ecc42df044b1c9ef1f8e002db6200731a2d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/419898
-base-commit: 0abe2d1319c595b12a69c8c4514669f386ee3728
+ .../vscode/extensions/reditorsupport.r/default.nix        | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/editors/vscode/extensions/reditorsupport.r/default.nix b/pkgs/applications/editors/vscode/extensions/reditorsupport.r/default.nix
+index 85359d2a95ca..d998f714fd94 100644
+--- a/pkgs/applications/editors/vscode/extensions/reditorsupport.r/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/reditorsupport.r/default.nix
+@@ -3,8 +3,10 @@
+   vscode-utils,
+   jq,
+   moreutils,
++  languageserver ? rPackages.languageserver,
+   python311Packages,
+   R,
++
+   rPackages,
+ }:
+ 
+@@ -19,17 +21,13 @@ vscode-utils.buildVscodeMarketplaceExtension {
+     jq
+     moreutils
+   ];
+-  buildInputs = [
+-    python311Packages.radian
+-    R
+-    rPackages.languageserver
+-  ];
+   postInstall = ''
+     cd "$out/$installPrefix"
+     jq '.contributes.configuration.properties."r.rpath.mac".default = "${lib.getExe' R "R"}"' package.json | sponge package.json
+     jq '.contributes.configuration.properties."r.rpath.linux".default = "${lib.getExe' R "R"}"' package.json | sponge package.json
+     jq '.contributes.configuration.properties."r.rterm.mac".default = "${lib.getExe python311Packages.radian}"' package.json | sponge package.json
+     jq '.contributes.configuration.properties."r.rterm.linux".default = "${lib.getExe python311Packages.radian}"' package.json | sponge package.json
++    jq '.contributes.configuration.properties."r.libPaths".default = [ "${languageserver}/library" ]' package.json | sponge package.json
+   '';
+   meta = {
+     changelog = "https://marketplace.visualstudio.com/items/REditorSupport.r/changelog";

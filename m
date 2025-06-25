@@ -1,64 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.h3-pg: 4.2.2 -> 4.2.3
-Date: Wed, 25 Jun 2025 06:09:47 +0000
-Message-ID: <419687.c3003469598@nixpkgs.nixlore.dev>
-In-Reply-To: <419687@nixpkgs.nixlore.dev>
-References: <419687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maintainers/README.md: expand section on maintainer tooling
+Date: Wed, 25 Jun 2025 06:09:52 +0000
+Message-ID: <419690.rc2165866159@nixpkgs.nixlore.dev>
+In-Reply-To: <419690.rc2165819252@nixpkgs.nixlore.dev>
+References: <419690@nixpkgs.nixlore.dev> <419690.rc2165819252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419687#issuecomment-3003469598
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419690#discussion_r2165866159
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/maintainers/README.md b/maintainers/README.md
+> @@ -58,10 +58,33 @@ person as a reviewer, and then waiting a week for a reaction.
+> [...]
+> +[asymmetric/nixpkgs-update-notifier](https://github.com/asymmetric/nixpkgs-update-notifier) is a matrix
+> +bot that scrapes the [nixpkgs-update logs](https://nixpkgs-update-logs.nix-community.org/) and notifies
+> +you if nixpkgs-update/@r-ryantm fails to update any of the packages you've subscribed to.
+> +
+> +[repology.org](https://repology.org) tracks and compares the versions of packages between various package repositories, letting you know what packages may be out of date or insecure.
+> +You can view what packages a specific maintainer maintains and subscribe to updates with atom/rss. Example: [repology.org/maintainer/pbsds](https://repology.org/maintainer/pbsds%40hotmail.com).
+> +
+> +[nixpk.gs/pr-tracker](https://nixpk.gs/pr-tracker.html) and [nixpkgs-tracker.ocfox.me](https://nixpkgs-tracker.ocfox.me/)
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 419687`
-Commit: `82dbe793af379868bfef71378a8c20695ce031d2`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- postgresql13Packages.h3-pg
-- postgresql14Packages.h3-pg
-- postgresql15Packages.h3-pg
-- postgresql16Packages.h3-pg
-- postgresqlPackages.h3-pg (postgresql17Packages.h3-pg)
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- postgresql13Packages.h3-pg
-- postgresql14Packages.h3-pg
-- postgresql15Packages.h3-pg
-- postgresql16Packages.h3-pg
-- postgresqlPackages.h3-pg (postgresql17Packages.h3-pg)
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 5 packages built:
-
-- postgresql13Packages.h3-pg
-- postgresql14Packages.h3-pg
-- postgresql15Packages.h3-pg
-- postgresql16Packages.h3-pg
-- postgresqlPackages.h3-pg (postgresql17Packages.h3-pg)
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 5 packages built:
-
-- postgresql13Packages.h3-pg
-- postgresql14Packages.h3-pg
-- postgresql15Packages.h3-pg
-- postgresql16Packages.h3-pg
-- postgresqlPackages.h3-pg (postgresql17Packages.h3-pg)
+Oops, sorry !

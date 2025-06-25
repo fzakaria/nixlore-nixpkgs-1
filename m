@@ -1,50 +1,118 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] firefox-esr-140-unwrapped: init at 140.0esr
-Date: Wed, 25 Jun 2025 17:33:15 +0000
-Message-ID: <419981@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] firefox-esr-140-unwrapped: init at 140.0esr
+Date: Wed, 25 Jun 2025 17:33:16 +0000
+Message-ID: <419981.patch.b2bc7903f2a6@nixpkgs.nixlore.dev>
+In-Reply-To: <419981@nixpkgs.nixlore.dev>
+References: <419981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419981
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419981/commits/b2bc7903f2a6e2a238e74ef72de62cf6b9662f39
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Together with the wrapper and the nixos test.
-
-Closes: #419664
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ nixos/tests/all-tests.nix                     |  4 ++
+ .../firefox/packages/firefox-esr-140.nix      | 40 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               | 17 ++++++++
+ 3 files changed, 61 insertions(+)
+ create mode 100644 pkgs/applications/networking/browsers/firefox/packages/firefox-esr-140.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/419981
-base-commit: e769aa438bc64214a8f3aeaec83930c37753a8fd
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 840b1714ff96..640c6810de84 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -503,6 +503,10 @@ in
+     imports = [ ./firefox.nix ];
+     _module.args.firefoxPackage = pkgs.firefox-esr-128;
+   };
++  firefox-esr-140 = runTest {
++    imports = [ ./firefox.nix ];
++    _module.args.firefoxPackage = pkgs.firefox-esr-140;
++  };
+   firefoxpwa = runTest ./firefoxpwa.nix;
+   firejail = runTest ./firejail.nix;
+   firewall = handleTest ./firewall.nix { nftables = false; };
+diff --git a/pkgs/applications/networking/browsers/firefox/packages/firefox-esr-140.nix b/pkgs/applications/networking/browsers/firefox/packages/firefox-esr-140.nix
+new file mode 100644
+index 000000000000..24a2e506f388
+--- /dev/null
++++ b/pkgs/applications/networking/browsers/firefox/packages/firefox-esr-140.nix
+@@ -0,0 +1,40 @@
++{
++  stdenv,
++  lib,
++  callPackage,
++  fetchurl,
++  nixosTests,
++  buildMozillaMach,
++}:
++
++buildMozillaMach rec {
++  pname = "firefox";
++  version = "140.0esr";
++  applicationName = "Firefox ESR";
++  src = fetchurl {
++    url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
++    sha512 = "12e40b81627ac4b44d43edb94aa1cd2a6c50bb49503e3b1b6f80259eed197ecb5847a0f0520ad204340dfe0ab7b5a4aa1ced2bc21ee0258471e8fdb121f6aaf4";
++  };
++
++  meta = {
++    changelog = "https://www.mozilla.org/en-US/firefox/${lib.removeSuffix "esr" version}/releasenotes/";
++    description = "Web browser built from Firefox source tree";
++    homepage = "http://www.mozilla.com/en-US/firefox/";
++    maintainers = with lib.maintainers; [ hexa ];
++    platforms = lib.platforms.unix;
++    broken = stdenv.buildPlatform.is32bit;
++    # since Firefox 60, build on 32-bit platforms fails with "out of memory".
++    # not in `badPlatforms` because cross-compilation on 64-bit machine might work.
++    maxSilent = 14400; # 4h, double the default of 7200s (c.f. #129212, #129115)
++    license = lib.licenses.mpl20;
++    mainProgram = "firefox";
++  };
++  tests = {
++    inherit (nixosTests) firefox-esr-140;
++  };
++  updateScript = callPackage ../update.nix {
++    attrPath = "firefox-esr-140-unwrapped";
++    versionPrefix = "140";
++    versionSuffix = "esr";
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index fe208733e617..43311b5f8ec1 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12318,6 +12318,18 @@ with pkgs;
+           buildMozillaMach
+           ;
+       };
++  firefox-esr-140-unwrapped =
++    import ../applications/networking/browsers/firefox/packages/firefox-esr-140.nix
++      {
++        inherit
++          stdenv
++          lib
++          callPackage
++          fetchurl
++          nixosTests
++          buildMozillaMach
++          ;
++      };
+   firefox-esr-unwrapped = firefox-esr-128-unwrapped;
+ 
+   firefox = wrapFirefox firefox-unwrapped { };
+@@ -12331,6 +12343,11 @@ with pkgs;
+     wmClass = "firefox-esr";
+     icon = "firefox-esr";
+   };
++  firefox-esr-140 = wrapFirefox firefox-esr-140-unwrapped {
++    nameSuffix = "-esr";
++    wmClass = "firefox-esr";
++    icon = "firefox-esr";
++  };
+   firefox-esr = firefox-esr-128;
+ 
+   firefox-bin-unwrapped = callPackage ../applications/networking/browsers/firefox-bin {

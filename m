@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deploy-rs: 0-unstable-2024-06-12 -> 0-unstable-2025-06-05
-Date: Wed, 25 Jun 2025 18:26:43 +0000
-Message-ID: <419556.c3005745014@nixpkgs.nixlore.dev>
-In-Reply-To: <419556@nixpkgs.nixlore.dev>
-References: <419556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker: 28.2.2 -> 28.3.1
+Date: Wed, 25 Jun 2025 18:28:07 +0000
+Message-ID: <419867.r2959219928@nixpkgs.nixlore.dev>
+In-Reply-To: <419867@nixpkgs.nixlore.dev>
+References: <419867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419556#issuecomment-3005745014
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419867#pullrequestreview-2959219928
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-25.05 with exitcode 1
+Changes requested.
+
+Please do not merge, needs an update for `mobyHash` as well.

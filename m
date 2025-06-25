@@ -1,38 +1,64 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pocketbase: 0.28.3 -> 0.28.4
-Date: Wed, 25 Jun 2025 06:15:26 +0000
-Message-ID: <419791.patch.48de7e126081@nixpkgs.nixlore.dev>
-In-Reply-To: <419791@nixpkgs.nixlore.dev>
-References: <419791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] postgresqlPackages.h3-pg: 4.2.2 -> 4.2.3
+Date: Wed, 25 Jun 2025 06:18:40 +0000
+Message-ID: <419789.c3003486183@nixpkgs.nixlore.dev>
+In-Reply-To: <419789@nixpkgs.nixlore.dev>
+References: <419789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419791/commits/48de7e12608143eb05bfc0228ea4644c742f02f3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419789#issuecomment-3003486183
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/po/pocketbase/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/po/pocketbase/package.nix b/pkgs/by-name/po/pocketbase/package.nix
-index 25aee3b0b74d..959bc9369b35 100644
---- a/pkgs/by-name/po/pocketbase/package.nix
-+++ b/pkgs/by-name/po/pocketbase/package.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule rec {
-   pname = "pocketbase";
--  version = "0.28.3";
-+  version = "0.28.4";
- 
-   src = fetchFromGitHub {
-     owner = "pocketbase";
-     repo = "pocketbase";
-     rev = "v${version}";
--    hash = "sha256-oFM2QcMxW+1iVUy7GzpNBtMQznq0vL7eeDiUhVPYCOM=";
-+    hash = "sha256-LMkyz8Eu5W9TGZva7bPiAoN21ymKvAO6oSZcvX6rX+s=";
-   };
- 
-   vendorHash = "sha256-hOB8MOfG+RHDJEP5DSDvSiphb+c86QySNEmRr8633cM=";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 419789`
+Commit: `eed1ccc834ab5753dfac44cb07b8cacc6e0fae02`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- postgresql13Packages.h3-pg
+- postgresql14Packages.h3-pg
+- postgresql15Packages.h3-pg
+- postgresql16Packages.h3-pg
+- postgresqlPackages.h3-pg (postgresql17Packages.h3-pg)
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- postgresql13Packages.h3-pg
+- postgresql14Packages.h3-pg
+- postgresql15Packages.h3-pg
+- postgresql16Packages.h3-pg
+- postgresqlPackages.h3-pg (postgresql17Packages.h3-pg)
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 5 packages built:
+
+- postgresql13Packages.h3-pg
+- postgresql14Packages.h3-pg
+- postgresql15Packages.h3-pg
+- postgresql16Packages.h3-pg
+- postgresqlPackages.h3-pg (postgresql17Packages.h3-pg)
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 5 packages built:
+
+- postgresql13Packages.h3-pg
+- postgresql14Packages.h3-pg
+- postgresql15Packages.h3-pg
+- postgresql16Packages.h3-pg
+- postgresqlPackages.h3-pg (postgresql17Packages.h3-pg)

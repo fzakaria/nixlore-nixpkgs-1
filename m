@@ -1,13 +1,13 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "spikespaz" <spikespaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] tidal-hifi: improve quality of the desktop entry
-Date: Wed, 25 Jun 2025 05:21:26 +0000
-Message-ID: <419474.rc2165803528@nixpkgs.nixlore.dev>
+Date: Wed, 25 Jun 2025 05:25:04 +0000
+Message-ID: <419474.rc2165808302@nixpkgs.nixlore.dev>
 In-Reply-To: <419474.rc2165075316@nixpkgs.nixlore.dev>
 References: <419474@nixpkgs.nixlore.dev> <419474.rc2165075316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419474#discussion_r2165803528
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419474#discussion_r2165808302
+X-GitHub-Login: spikespaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -      comment = "The web version of listen.tidal.com running in electron with hifi support thanks to widevine.";
 > +      name = self.pname;
 
-https://github.com/NixOS/nixpkgs/pull/387725#issuecomment-2924073216
+That comment you linked covers a very specific circumstance. That is not this circumstance. In this case, that's the reason to use `self.pname` recursively, where it is not a footgun.

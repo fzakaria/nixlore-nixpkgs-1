@@ -1,48 +1,82 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] draupnir: 2.3.1 -> 2.4.1
-Date: Wed, 25 Jun 2025 03:00:07 +0000
-Message-ID: <419761@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] draupnir: 2.3.1 -> 2.4.1
+Date: Wed, 25 Jun 2025 03:00:08 +0000
+Message-ID: <419761.patch.c37a519b01b1@nixpkgs.nixlore.dev>
+In-Reply-To: <419761@nixpkgs.nixlore.dev>
+References: <419761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419761
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419761/commits/c37a519b01b118367ab60ddb6737694fe2b90cda
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/the-draupnir-project/Draupnir/releases/tag/v2.4.0 https://github.com/the-draupnir-project/Draupnir/releases/tag/v2.4.1
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+https://github.com/the-draupnir-project/Draupnir/releases/tag/v2.4.0
+https://github.com/the-draupnir-project/Draupnir/releases/tag/v2.4.1
 ---
+ pkgs/by-name/dr/draupnir/hashes.json  | 2 +-
+ pkgs/by-name/dr/draupnir/package.json | 7 ++++---
+ pkgs/by-name/dr/draupnir/package.nix  | 4 ++--
+ 3 files changed, 7 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/419761
-base-commit: 8eff0be761d12d7e463c2f2f3a863393ab5c5c4c
+diff --git a/pkgs/by-name/dr/draupnir/hashes.json b/pkgs/by-name/dr/draupnir/hashes.json
+index ad614b1cecb2..3bf0d669f051 100644
+--- a/pkgs/by-name/dr/draupnir/hashes.json
++++ b/pkgs/by-name/dr/draupnir/hashes.json
+@@ -1,3 +1,3 @@
+ {
+-  "yarn_offline_cache_hash": "sha256-no2bvBNM57JEk3nypsgnqvyuiHo3T1i8KCm887cP0Ak="
++  "yarn_offline_cache_hash": "sha256-OFzs3151Y5GGMS9VfV/Y7yUSqTOCns4QE+S/Cn3TN90="
+ }
+diff --git a/pkgs/by-name/dr/draupnir/package.json b/pkgs/by-name/dr/draupnir/package.json
+index 1bf1ad16bb2b..53de23a7ee30 100644
+--- a/pkgs/by-name/dr/draupnir/package.json
++++ b/pkgs/by-name/dr/draupnir/package.json
+@@ -1,6 +1,6 @@
+ {
+   "name": "draupnir",
+-  "version": "2.3.1",
++  "version": "2.4.1",
+   "description": "A moderation tool for Matrix",
+   "main": "lib/index.js",
+   "repository": "https://github.com/the-draupnir-project/Draupnir.git",
+@@ -53,6 +53,7 @@
+     "@sinclair/typebox": "0.34.13",
+     "@the-draupnir-project/interface-manager": "4.1.0",
+     "@the-draupnir-project/matrix-basic-types": "1.3.0",
++    "@the-draupnir-project/mps-interface-adaptor": "^0.4.1",
+     "better-sqlite3": "^9.4.3",
+     "body-parser": "^1.20.2",
+     "config": "^3.3.9",
+@@ -62,8 +63,8 @@
+     "jsdom": "^24.0.0",
+     "matrix-appservice-bridge": "^10.3.1",
+     "matrix-bot-sdk": "npm:@vector-im/matrix-bot-sdk@^0.7.1-element.6",
+-    "matrix-protection-suite": "npm:@gnuxie/matrix-protection-suite@3.4.0",
+-    "matrix-protection-suite-for-matrix-bot-sdk": "npm:@gnuxie/matrix-protection-suite-for-matrix-bot-sdk@3.1.4",
++    "matrix-protection-suite": "npm:@gnuxie/matrix-protection-suite@3.6.2",
++    "matrix-protection-suite-for-matrix-bot-sdk": "npm:@gnuxie/matrix-protection-suite-for-matrix-bot-sdk@3.6.6",
+     "pg": "^8.8.0",
+     "yaml": "^2.3.2"
+   },
+diff --git a/pkgs/by-name/dr/draupnir/package.nix b/pkgs/by-name/dr/draupnir/package.nix
+index 2b1bf4742def..687399b3ee3c 100644
+--- a/pkgs/by-name/dr/draupnir/package.nix
++++ b/pkgs/by-name/dr/draupnir/package.nix
+@@ -22,13 +22,13 @@ let
+ in
+ mkYarnPackage rec {
+   pname = "draupnir";
+-  version = "2.3.1";
++  version = "2.4.1";
+ 
+   src = fetchFromGitHub {
+     owner = "the-draupnir-project";
+     repo = "Draupnir";
+     tag = "v${version}";
+-    hash = "sha256-bDesbwTGmrwFp7VQwhxam9WApbmHj1aUrbIdYHdL7YA=";
++    hash = "sha256-mH5SzguZq1H+njHxWLfjXF3y3/v34KUg45ELL+femNw=";
+   };
+ 
+   nativeBuildInputs = [

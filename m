@@ -1,32 +1,20 @@
-From: "Yves Fischer" <yvesf+git@xapek.org>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] remove irrelevant link to workflow file in README
-Date: Wed, 25 Jun 2025 20:43:10 +0000
-Message-ID: <420031.patch.e6b23a481802@nixpkgs.nixlore.dev>
-In-Reply-To: <420031@nixpkgs.nixlore.dev>
-References: <420031@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/3]_[Backport_release-25.05]_pop-wallpapers:_1.0.5_?= =?utf-8?q?=E2=86=92_1.0.5-unstable-2025-06-24?=
+Date: Wed, 25 Jun 2025 20:43:24 +0000
+Message-ID: <420032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420031/commits/e6b23a481802140d8d10b0fddc6bade9516d3d72
-X-GitHub-Login: yvesf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420032
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The workflow file was renamed in 7de034555644ba323a89633d69ebbd887ba4dc03.
----
- pkgs/by-name/README.md | 2 --
- 1 file changed, 2 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #419142.
 
-diff --git a/pkgs/by-name/README.md b/pkgs/by-name/README.md
-index d19495730995..1b6e81110d0a 100644
---- a/pkgs/by-name/README.md
-+++ b/pkgs/by-name/README.md
-@@ -140,8 +140,6 @@ You can locally emulate the CI check using
- $ ./ci/nixpkgs-vet.sh master
- ```
- 
--See [here](../../.github/workflows/nixpkgs-vet.yml) for more info.
--
- ## Recommendation for new packages with multiple versions
- 
- These checks of the `pkgs/by-name` structure can cause problems in combination:
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/420032
+base-commit: b639654086cba4ddd4ecb889a3c44635c89aa83f

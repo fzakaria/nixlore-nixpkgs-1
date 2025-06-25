@@ -1,17 +1,17 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "qtdyn" <qtdyn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages.ImagePNGLibpng: 0.57 -> 0.59
-Date: Wed, 25 Jun 2025 15:20:07 +0000
-Message-ID: <419622.c3005180362@nixpkgs.nixlore.dev>
-In-Reply-To: <419622@nixpkgs.nixlore.dev>
-References: <419622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] catalyst-browser: drop
+Date: Wed, 25 Jun 2025 15:20:09 +0000
+Message-ID: <419922.r2958631234@nixpkgs.nixlore.dev>
+In-Reply-To: <419922@nixpkgs.nixlore.dev>
+References: <419922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419622#issuecomment-3005180362
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419922#pullrequestreview-2958631234
+X-GitHub-Login: qtdyn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thanks for the information. What is the schema here? I was confused because the package version said `0.57` but the source was fetched from `0.56`
+Approved.
 
-That was very likely a mistake that has flown under the radar, thanks for noticing (and fixing) that. :smile:
+Reviewed-by: qtdyn <qtdyn@users.noreply.github.com>

@@ -1,17 +1,15 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calamares: update to qt6
-Date: Tue, 24 Jun 2025 21:39:34 +0000
-Message-ID: <399668.c3001967969@nixpkgs.nixlore.dev>
-In-Reply-To: <399668@nixpkgs.nixlore.dev>
-References: <399668@nixpkgs.nixlore.dev>
+Subject: Re: kernel: Support for Snapdragon X Elite based devices
+Date: Wed, 25 Jun 2025 21:44:48 +0000
+Message-ID: <399704.c3006267105@nixpkgs.nixlore.dev>
+In-Reply-To: <399704@nixpkgs.nixlore.dev>
+References: <399704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399668#issuecomment-3001967969
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/399704#issuecomment-3006267105
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The QML in the `calamares-nixos-extensions` repo needs porting to Qt 6.
-
-Is there anything in particular that needs porting? I'm not very familiar with QML but I don't see anything particularly wrong?
+FWIW the long‐standing policy of the kernel maintainers in Nixpkgs has been to not accept new downstream kernel forks and that they should go to nixos-hardware or similar instead. So first‐class support in the official NixOS images will only come with support in the upstream Linux kernel.

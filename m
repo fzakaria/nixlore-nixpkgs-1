@@ -1,36 +1,43 @@
 From: "Robert Sliwinski" <r@sliwi.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainer: add robsliwi
-Date: Wed, 25 Jun 2025 18:42:34 +0000
-Message-ID: <419999.patch.ebe7bb333073@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ansible: add maintainer robsliwi
+Date: Wed, 25 Jun 2025 18:42:35 +0000
+Message-ID: <419999.patch.e04293de5206@nixpkgs.nixlore.dev>
 In-Reply-To: <419999@nixpkgs.nixlore.dev>
 References: <419999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419999/commits/ebe7bb333073620131f3ea85d205f24a11c29bad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419999/commits/e04293de520624b91a2b23b637034d0c1ad762db
 X-GitHub-Login: robsliwi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/development/python-modules/ansible/core.nix    | 1 +
+ pkgs/development/python-modules/ansible/default.nix | 1 +
+ 2 files changed, 2 insertions(+)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index f30e927b0165..199038087ee5 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -21637,6 +21637,13 @@
-     githubId = 1069318;
-     name = "Robin Lambertz";
+diff --git a/pkgs/development/python-modules/ansible/core.nix b/pkgs/development/python-modules/ansible/core.nix
+index e980cd4542a9..05f9c46b1fc7 100644
+--- a/pkgs/development/python-modules/ansible/core.nix
++++ b/pkgs/development/python-modules/ansible/core.nix
+@@ -107,6 +107,7 @@ buildPythonPackage rec {
+     license = licenses.gpl3Plus;
+     maintainers = with maintainers; [
+       HarisDotParis
++      robsliwi
+     ];
    };
-+  robsliwi = {
-+    email = "r@sliwi.org";
-+    github = "robsliwi";
-+    githubId = 14806293;
-+    keys = [ { fingerprint = "37F4 9AB8 340B AAE2 4DB8  4322 08BD 6076 8CCE 08F1"; } ];
-+    name = "Robert Sliwinski";
-+  };
-   robwalt = {
-     email = "robwalter96@gmail.com";
-     github = "robwalt";
+ }
+diff --git a/pkgs/development/python-modules/ansible/default.nix b/pkgs/development/python-modules/ansible/default.nix
+index 9ac58aac6a9d..097298a3aff9 100644
+--- a/pkgs/development/python-modules/ansible/default.nix
++++ b/pkgs/development/python-modules/ansible/default.nix
+@@ -96,6 +96,7 @@ buildPythonPackage {
+     license = licenses.gpl3Plus;
+     maintainers = with maintainers; [
+       HarisDotParis
++      robsliwi
+     ];
+   };
+ }

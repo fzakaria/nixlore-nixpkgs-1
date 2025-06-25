@@ -1,62 +1,48 @@
-From: "Yarny0" <Yarny0@users.noreply.github.com>
+From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zoom-us: 6.4.13.2309 -> 6.5.1.2550
-Date: Wed, 25 Jun 2025 18:28:36 +0000
-Message-ID: <419757.r2959221263@nixpkgs.nixlore.dev>
-In-Reply-To: <419757@nixpkgs.nixlore.dev>
-References: <419757@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mbake: init at 1.2.4
+Date: Wed, 25 Jun 2025 18:28:47 +0000
+Message-ID: <419994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419757#pullrequestreview-2959221263
-X-GitHub-Login: Yarny0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419994
+X-GitHub-Login: amadejkastelic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Closes #419989
 
-#### Review per https://github.com/NixOS/nixpkgs/tree/4206c4cb56751df534751b058295ea61357bbbaa/pkgs#package-updates
+## Things done
 
-##### Reviewed points
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
 
-- [x] package name fits guidelines
-- [x] package version fits guidelines
-- [x] package builds on `x86_64-linux`
-- [x] executables tested on `x86_64-linux`
-- [x] any change of upstream are verified
-- [ ] all depending packages build
-- [x] patches have a comment describing either the upstream URL or a reason why the patch wasn't upstreamed
-- [x] patches that are remotely available are fetched rather than vendored
+---
 
-More: Tested with Plasma5/X11/Pulseaudio on a NixOS 25.05 machine, after cherry-picking the commit onto [current `nixos-unstable`](https://github.com/NixOS/nixpkgs/tree/4206c4cb56751df534751b058295ea61357bbbaa) (unchecked means "not tested"):
+Add a :+1: [reaction] to [pull requests you find important].
 
-- [x] sidebar loads (albeit empty on my installation, cf. https://github.com/NixOS/nixpkgs/issues/344931 )
-- [x] audio is "detected" by zoom: microphone VU-meter shows amplitude
-- [x] audio is produced: "Test speaker" generates audible ting-a-ling
-- [x] other participant's audio in video conference is audible
-- [x] other participants can hear me
-- [x] sending camera picture in video conference works
-- [x] participant's camera video is received in video conference
-- [x] screen sharing sends screen to other participants
-- [ ] participant's shared screen is displayed
-- [x] "Participants" dialog box is shown (cf. https://github.com/NixOS/nixpkgs/issues/116355 , **see below**)
-- [x] settings dialog is shown/useable  (cf. https://github.com/NixOS/nixpkgs/pull/410244 )
-- [x] SSO works: Zoom starts Firefox, then Firefox calls back to Zoom after login, as usual
-- [x] reading team chat messages works as expected
-- [x] writing team chat messages works
-- [ ] sidebar shows content
-- [ ] Pipewire
-- [ ] Wayland
-- [ ] xdg-desktop-portal (cf. https://github.com/NixOS/nixpkgs/issues/359533 )
-- [ ] Darwin
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-##### Possible improvements
-
-Clearing the environment variable `LANG` (cf. https://github.com/NixOS/nixpkgs/pull/410244 ) in `extraPreBwrapCmds` seems no longer necessary: In my test, the settings dialog looks nice and usable even with `LANG=de_DE.UTF-8`.  Apparently, Zoom finally fixed that bug.
-
-##### Comments
-
-Clearing the environment variable `QT_PLUGIN_PATH` (cf. https://github.com/NixOS/nixpkgs/pull/116821 ) in `extraPreBwrapCmds` is still necessary, otherwise graphical problems arise.
-
-Zoom lost most of my local zoom settings when I updated (but a few survived).  That's not fatal for me, but a notable annoyance.  It might also have been a strange one-time issue on my side; I haven't tried to reproduce it.
-
-Reviewed-by: Yarny0 <Yarny0@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/419994
+base-commit: 05eb56170424b4e9ccaeee95aed95cce4b31660d

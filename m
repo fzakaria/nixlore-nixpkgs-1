@@ -1,13 +1,13 @@
-From: "Emin017" <Emin017@users.noreply.github.com>
+From: "donn" <donn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.pyglet: add darwin support
-Date: Wed, 25 Jun 2025 12:00:32 +0000
-Message-ID: <418779.rc2166544769@nixpkgs.nixlore.dev>
-In-Reply-To: <418779@nixpkgs.nixlore.dev>
-References: <418779@nixpkgs.nixlore.dev>
+Date: Wed, 25 Jun 2025 12:13:13 +0000
+Message-ID: <418779.rc2166567055@nixpkgs.nixlore.dev>
+In-Reply-To: <418779.rc2166544769@nixpkgs.nixlore.dev>
+References: <418779@nixpkgs.nixlore.dev> <418779.rc2166544769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418779#discussion_r2166544769
-X-GitHub-Login: Emin017
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418779#discussion_r2166567055
+X-GitHub-Login: donn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >      license = licenses.mit;
 > +    broken = stdenv.isDarwin;
 
-Should we mention this change in the pull request title?
+I don't believe so - it already was broken by the transitive property. This just stops ofborg from trying to build it now that pyglet isn't until it can be fixed.

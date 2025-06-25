@@ -1,52 +1,46 @@
 From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] linuxKernel.packages.vmware: fix build for 6.15
-Date: Wed, 25 Jun 2025 12:26:06 +0000
-Message-ID: <411885.c3004588260@nixpkgs.nixlore.dev>
+Date: Wed, 25 Jun 2025 12:28:08 +0000
+Message-ID: <411885.c3004594132@nixpkgs.nixlore.dev>
 In-Reply-To: <411885@nixpkgs.nixlore.dev>
 References: <411885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411885#issuecomment-3004588260
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411885#issuecomment-3004594132
 X-GitHub-Login: amadejkastelic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+5.10 fails to build now:
+```
+error: builder for '/nix/store/zr555bmsr23li5fbpflnwh6b00l5sgjb-linux-5.10.238.drv' failed with exit code 2;
+       last 25 log lines:
+       >   LD [M]  drivers/net/wireless/realtek/rtw88/rtw88_pci.o
+       >   LD [M]  drivers/net/wireless/realtek/rtw88/rtw88_8723d.o
+       >   LD [M]  drivers/net/wireless/realtek/rtw88/rtw88_8822c.o
+       >   AR      drivers/net/wireless/built-in.a
+       >   AR      drivers/net/built-in.a
+       >   AR      drivers/built-in.a
+       >   GEN     .version
+       >   CHK     include/generated/compile.h
+       >   LD      vmlinux.o
+       >   MODPOST vmlinux.symvers
+       >   MODINFO modules.builtin.modinfo
+       >   GEN     modules.builtin
+       >   LD      .tmp_vmlinux.btf
+       >   BTF     .btf.vmlinux.bin.o
+       >   LD      .tmp_vmlinux.kallsyms1
+       >   KSYMS   .tmp_vmlinux.kallsyms1.S
+       >   AS      .tmp_vmlinux.kallsyms1.o
+       >   LD      .tmp_vmlinux.kallsyms2
+       >   KSYMS   .tmp_vmlinux.kallsyms2.S
+       >   AS      .tmp_vmlinux.kallsyms2.o
+       >   LD      vmlinux
+       >   BTFIDS  vmlinux
+       > FAILED unresolved symbol filp_close
+       > make[1]: *** [/build/linux-5.10.238/Makefile:1227: vmlinux] Error 255
+       > make: *** [../Makefile:192: __sub-make] Error 2
+```
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 411885`
-Commit: `ed549950d6639004c4399be708c6011f123e09a7`
-
----
-### `x86_64-linux`
-
-  :x: 2 packages failed to build:
-
-- linuxKernel.packages.linux_5_10.vmware
-- linuxPackages-libre.vmware (linuxKernel.packages.linux_libre.vmware)
-
-  :white_check_mark: 21 packages built:
-
-- linuxPackages_5_10_hardened.vmware (linuxKernel.packages.linux_5_10_hardened.vmware)
-- linuxKernel.packages.linux_5_15.vmware
-- linuxPackages_5_15_hardened.vmware (linuxKernel.packages.linux_5_15_hardened.vmware)
-- linuxKernel.packages.linux_5_4.vmware
-- linuxKernel.packages.linux_6_1.vmware
-- linuxPackages.vmware (linuxKernel.packages.linux_6_12.vmware)
-- linuxPackages_hardened.vmware (linuxPackages_6_12_hardened.vmware)
-- linuxKernel.packages.linux_6_13.vmware
-- linuxPackages_6_13_hardened.vmware (linuxKernel.packages.linux_6_13_hardened.vmware)
-- linuxKernel.packages.linux_6_14.vmware
-- linuxPackages_6_14_hardened.vmware (linuxKernel.packages.linux_6_14_hardened.vmware)
-- linuxPackages_latest.vmware (linuxKernel.packages.linux_6_15.vmware)
-- linuxPackages_6_1_hardened.vmware (linuxKernel.packages.linux_6_1_hardened.vmware)
-- linuxKernel.packages.linux_6_6.vmware
-- linuxPackages_6_6_hardened.vmware (linuxKernel.packages.linux_6_6_hardened.vmware)
-- linuxPackages_ham.vmware (linuxKernel.packages.linux_ham.vmware)
-- linuxPackages_latest-libre.vmware (linuxKernel.packages.linux_latest_libre.vmware)
-- linuxPackages_lqx.vmware (linuxKernel.packages.linux_lqx.vmware)
-- linuxPackages_xanmod.vmware (linuxKernel.packages.linux_xanmod.vmware)
-- linuxPackages_xanmod_latest.vmware (linuxKernel.packages.linux_xanmod_latest.vmware, linuxPackages_xanmod_stable.vmware)
-- linuxPackages_zen.vmware (linuxKernel.packages.linux_zen.vmware)
+Edit: doesn't seem related, since the build of the kernel itself is failing - https://hydra.nixos.org/build/300377786

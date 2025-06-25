@@ -1,10 +1,10 @@
 From: "ssoouurrggrraappeess" <ssoouurrggrraappeess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: GNOME: Cursor appears double while stationary and/or hovering over certain UI elements
-Date: Wed, 25 Jun 2025 21:55:39 +0000
-Message-ID: <420053@nixpkgs.nixlore.dev>
+Subject: shotcut: images do not work
+Date: Wed, 25 Jun 2025 22:00:21 +0000
+Message-ID: <420054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/420053
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/420054
 X-GitHub-Login: ssoouurrggrraappeess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,24 +16,22 @@ Content-Transfer-Encoding: 8bit
 
 ### Describe the bug
 
-After a few weeks away, I’ve re-installed Nix onto my machine and almost exactly recreated the configuration I had before. However, I’m getting this bug that I’ve never had before, where the cursor will appear double if it sits still and/or hovers over certain UI elements.
+Adding video and audio to tracks in Shotcut works just fine, but any time I try to drag an image to the track, it straight-up doesn’t work.
 
-I’ve tried to narrow down causes of the issue, but to no avail. It’s not due to any of the GNOME extensions I’m using, the cursor I’m using, the gtk theme I’m using, the system fonts I use, nor whether I use Wayland or X11. Restarting GNOME doesn’t work, and it does it on the log in screen, too.
-
-I posted this to r/NixOS, and somebody linked me a KDE discussion with similar behavior which was not resolved (or at least, not for me). As it happens, if I drop the resolution of my primary monitor to the resolution of the secondary monitor, it seems to go away. I would, of course, hope to use my monitors at their full resolution.
+On other platforms/package managers, Shotcut has been able to do this fine for years, yet not on Nix. I even added the mlt and ffmpeg-full packages to my package list, in case it was missing its dependencies, but still nothing.
 
 ### Steps to reproduce
 
-Use GNOME (on Wayland or X11)
-Leave mouse stationary and/or hover over some UI elements
+add "shotcut" (and "mlt" and "ffmpeg-full") to environment.systemPackages
+add still image to editor timeline or playlist in Shotcut
 
 ### Expected behaviour
 
-Only one cursor rendered at any given time
+images should be usable, editable, manipulable in Shotcut
 
 ### Screenshots
 
-_No response_
+https://github.com/user-attachments/assets/70674092-a39d-45b0-b719-ead2c68d4dec
 
 ### Relevant log output
 
@@ -57,7 +55,7 @@ _No response_
 
 ### Notify maintainers
 
-
+@woffs @peti 
 
 ---
 
@@ -78,4 +76,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/420053
+GitHub: https://github.com/NixOS/nixpkgs/issues/420054

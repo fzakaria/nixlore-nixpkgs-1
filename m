@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gitea-mcp-server: init at 0.2.0 and add conneroisu as maintainer
-Date: Wed, 25 Jun 2025 06:16:51 +0000
-Message-ID: <414358.merged.1750832211@nixpkgs.nixlore.dev>
-In-Reply-To: <414358@nixpkgs.nixlore.dev>
-References: <414358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.rq: disable tests on x86_64-darwin
+Date: Wed, 25 Jun 2025 08:05:13 +0000
+Message-ID: <414468.c3003783646@nixpkgs.nixlore.dev>
+In-Reply-To: <414468@nixpkgs.nixlore.dev>
+References: <414468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414358
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414468#issuecomment-3003783646
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 01644fdd6fbb2a3f274b13281f235bae1a641f08.
+Seems like it builds now.

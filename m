@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] html2text, wavpack, pinentry_mac, dosfstools: fix build with gettext 0.24.1+
-Date: Wed, 25 Jun 2025 11:14:22 +0000
-Message-ID: <419316.r2957740366@nixpkgs.nixlore.dev>
-In-Reply-To: <419316@nixpkgs.nixlore.dev>
-References: <419316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/repart-image: don't pass seed when it's null, update documentation
+Date: Wed, 25 Jun 2025 11:17:55 +0000
+Message-ID: <419339.c3004401474@nixpkgs.nixlore.dev>
+In-Reply-To: <419339@nixpkgs.nixlore.dev>
+References: <419339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419316#pullrequestreview-2957740366
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419339#issuecomment-3004401474
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would it not be better to fix the configure.ac files for these packages? There aren't many of them.
+@ofborg test appliance-repart-image

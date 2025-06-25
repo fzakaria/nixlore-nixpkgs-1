@@ -1,13 +1,13 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] maintainers/README.md: expand section on maintainer tooling
-Date: Wed, 25 Jun 2025 02:07:23 +0000
-Message-ID: <419690.rc2165315465@nixpkgs.nixlore.dev>
+Date: Wed, 25 Jun 2025 02:15:43 +0000
+Message-ID: <419690.rc2165350683@nixpkgs.nixlore.dev>
 In-Reply-To: <419690.rc2165242493@nixpkgs.nixlore.dev>
 References: <419690@nixpkgs.nixlore.dev> <419690.rc2165242493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419690#discussion_r2165315465
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419690#discussion_r2165350683
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +Alternatively the nixpkgs CI [hydra.nixos.org](https://hydra.nixos.org/) allows you to star any job whose status you care about.
 > +This results in a dashboard with an overview of all starred jobs. Example: [hydra.nixos.org/dashboard/pbsds](https://hydra.nixos.org/dashboard/pbsds@hotmail.com)
 
-zh.fail tracking both `master` and `release-xx.yy` could be a solution. In which repository is it developed?
+https://git.helsinki.tools/janne.hess/zhf
+
+But frankly, we need a proper package index.

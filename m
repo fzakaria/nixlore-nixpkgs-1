@@ -1,20 +1,15 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: system.autoUpgrade relies on deprecated functionality for flakes
-Date: Fri, 20 Jun 2025 16:00:58 +0000
-Message-ID: <349734.c2992141246@nixpkgs.nixlore.dev>
-In-Reply-To: <349734@nixpkgs.nixlore.dev>
-References: <349734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains-mono: build from source
+Date: Wed, 25 Jun 2025 14:26:57 +0000
+Message-ID: <349612.c3004999871@nixpkgs.nixlore.dev>
+In-Reply-To: <349612@nixpkgs.nixlore.dev>
+References: <349612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/349734#issuecomment-2992141246
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349612#issuecomment-3004999871
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To add to this issue, `nixos-rebuild-ng` doesn't parse `--update-input` options, so this "recommended" method in the option description and in the wiki may not work in the future.
-
-```
-error: unrecognised flag '--update-input'
-Try 'nix --help' for more information.
-```
+Latest release hasn't changed (still 2.304), so this PR shouldn't be getting stale yet. However it'd be great to have it merged!

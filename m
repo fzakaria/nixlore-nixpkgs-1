@@ -1,19 +1,27 @@
-From: "aMOPel" <aMOPel@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] buildDenoPackage: init
-Date: Wed, 25 Jun 2025 05:46:23 +0000
-Message-ID: <419255.c3003415300@nixpkgs.nixlore.dev>
-In-Reply-To: <419255@nixpkgs.nixlore.dev>
-References: <419255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bcachefs-unlock: respect x-systemd mount options
+Date: Wed, 25 Jun 2025 05:47:46 +0000
+Message-ID: <419473.c3003417377@nixpkgs.nixlore.dev>
+In-Reply-To: <419473@nixpkgs.nixlore.dev>
+References: <419473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419255#issuecomment-3003415300
-X-GitHub-Login: aMOPel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419473#issuecomment-3003417377
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@emilazy
+> Is there an alternative to systemd-udev-settle that waits for all disks to be probed that isn’t deprecated?
 
-Is there a good reason to have the option to build the dependencies with a hash, or would it be sufficient to just have a fetcher that imports all hashes from the lockfile?
+No, because that's not what you're supposed to do. The idea of waiting for all devices to be probed doesn't generally make sense, since more devices can come online later, which is why it's deprecated. You're supposed to add orderings so that the service doesn't start until after all the drives you need have appeared. Yes, only one drive earns the `/dev/disk/by-uuid/` link, but every drive should have its own links throughout `/dev/disk/` that you should order after.
 
-And another question, in the case of deno and jsr, it seems that individual files are downloaded and hashed, instead of whole tar balls. So if I implement an `importLock` functionality, it would create a lot of derivations, for each file of a dependency individually. Is that a problem?
+```nix
+systemd.services.unlock-bcachefs-foo.after = map (p: utils.escapeSystemdPath p + ".device") [
+  "/dev/disk/by-id/ata-foo"
+  "/dev/disk/by-id/ata-bar"
+  "/dev/disk/by-id/ata-baz"
+];
+```
+
+This is what I meant when I said you should add `x-systemd.wants=/dev/foo` to your file system options; I think it would be reasonable to detect those options and add them as orderings for the unlock service as well.

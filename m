@@ -1,47 +1,48 @@
 From: "Hugo Herter" <git@hugoherter.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.unsloth-zoo: 2025.5.11 -> 2025.6.4
-Date: Wed, 25 Jun 2025 07:39:35 +0000
-Message-ID: <419812.patch.90e2028bcddd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.unsloth: 2025.5.9 -> 2025.6.5
+Date: Wed, 25 Jun 2025 07:39:36 +0000
+Message-ID: <419812.patch.f6820ee4c380@nixpkgs.nixlore.dev>
 In-Reply-To: <419812@nixpkgs.nixlore.dev>
 References: <419812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419812/commits/90e2028bcddda9d80f552a720f69d6794f5c1062
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419812/commits/f6820ee4c3806d74c54c765b83df6ae2284e3690
 X-GitHub-Login: hoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/unslothai/unsloth/releases/tag/2025.6.5
 ---
- pkgs/development/python-modules/unsloth-zoo/default.nix | 5 +++--
+ pkgs/development/python-modules/unsloth/default.nix | 5 +++--
  1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/unsloth-zoo/default.nix b/pkgs/development/python-modules/unsloth-zoo/default.nix
-index 16dc99b9c96a..03f4a6e9d577 100644
---- a/pkgs/development/python-modules/unsloth-zoo/default.nix
-+++ b/pkgs/development/python-modules/unsloth-zoo/default.nix
-@@ -27,14 +27,14 @@
+diff --git a/pkgs/development/python-modules/unsloth/default.nix b/pkgs/development/python-modules/unsloth/default.nix
+index 5c88054db0ba..1e9124ad1a62 100644
+--- a/pkgs/development/python-modules/unsloth/default.nix
++++ b/pkgs/development/python-modules/unsloth/default.nix
+@@ -31,14 +31,14 @@
  
  buildPythonPackage rec {
-   pname = "unsloth-zoo";
--  version = "2025.5.11";
-+  version = "2025.6.4";
+   pname = "unsloth";
+-  version = "2025.5.9";
++  version = "2025.6.5";
    pyproject = true;
  
-   # no tags on GitHub
+   # Tags on the GitHub repo don't match
    src = fetchPypi {
-     pname = "unsloth_zoo";
+     pname = "unsloth";
      inherit version;
--    hash = "sha256-QRKcFkNlr7pICEy3il+za6hDYjvsSxHIBM6VaB1c5mk=";
-+    hash = "sha256-3KLsFYhnTPqaeydFJDHr+qNkTVi2NL3ADjzkd0NBOQQ=";
+-    hash = "sha256-ud4+6BmyNvtvJz56dhS9SIXxTDw740rSfxxoi5itw4U=";
++    hash = "sha256-o4c4gANnjM+z4Dp/0BZ48SMLMbCyIgjF3C5Q/AXV49A=";
    };
  
-   # pyproject.toml requires an obsolete version of protobuf,
-@@ -43,6 +43,7 @@ buildPythonPackage rec {
+   build-system = [
+@@ -74,6 +74,7 @@ buildPythonPackage rec {
    pythonRelaxDeps = [
      "protobuf"
      "transformers"
 +    "torch"
    ];
  
-   patches = [
+   # The source repository contains no test

@@ -1,15 +1,15 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "donn" <donn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: mysql-workbench
-Date: Wed, 25 Jun 2025 08:27:38 +0000
-Message-ID: <418803.c3003857335@nixpkgs.nixlore.dev>
-In-Reply-To: <418803@nixpkgs.nixlore.dev>
-References: <418803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyglet: add darwin support
+Date: Wed, 25 Jun 2025 08:58:19 +0000
+Message-ID: <418779.c3003980515@nixpkgs.nixlore.dev>
+In-Reply-To: <418779@nixpkgs.nixlore.dev>
+References: <418779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/418803#issuecomment-3003857335
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418779#issuecomment-3003980515
+X-GitHub-Login: donn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you look at https://nixpk.gs/pr-tracker.html?pr=418814 you can see that my fix PR hasn't hit the actual unstable branch yet.
+@NixOS/darwin-maintainers Sorry there is no one else to ask to review this (if it's not okay to ping for this just tell me and I won't do it in the future)

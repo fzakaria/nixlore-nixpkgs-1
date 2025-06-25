@@ -1,48 +1,51 @@
-From: "Hugo Herter" <git@hugoherter.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.unsloth: 2025.5.9 -> 2025.6.5
-Date: Wed, 25 Jun 2025 07:39:36 +0000
-Message-ID: <419812.patch.f6820ee4c380@nixpkgs.nixlore.dev>
-In-Reply-To: <419812@nixpkgs.nixlore.dev>
-References: <419812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Reapply "workflows/labels: manage stale & merge conflict labels"
+Date: Wed, 25 Jun 2025 07:41:07 +0000
+Message-ID: <419654.rc2166026721@nixpkgs.nixlore.dev>
+In-Reply-To: <419654.patch.579bfd48daf8@nixpkgs.nixlore.dev>
+References: <419654@nixpkgs.nixlore.dev> <419654.patch.579bfd48daf8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419812/commits/f6820ee4c3806d74c54c765b83df6ae2284e3690
-X-GitHub-Login: hoh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419654#discussion_r2166026721
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/unslothai/unsloth/releases/tag/2025.6.5
----
- pkgs/development/python-modules/unsloth/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+> diff --git a/.github/workflows/labels.yml b/.github/workflows/labels.yml
+> @@ -226,11 +226,32 @@ jobs:
+> [...]
+> +                    'review_dismissed',
+> +                    'review_requested',
+> +                    'reviewed', // uses submitted_at
+> +                    'unlocked',
+> +                    'unmarked_as_duplicate',
+> +                  ].includes(event))
+> +                  .map(({ created_at, updated_at, committer, submitted_at }) => new Date(updated_at ?? created_at ?? submitted_at ?? committer.date))
+> +                  .sort()
 
-diff --git a/pkgs/development/python-modules/unsloth/default.nix b/pkgs/development/python-modules/unsloth/default.nix
-index 5c88054db0ba..1e9124ad1a62 100644
---- a/pkgs/development/python-modules/unsloth/default.nix
-+++ b/pkgs/development/python-modules/unsloth/default.nix
-@@ -31,14 +31,14 @@
- 
- buildPythonPackage rec {
-   pname = "unsloth";
--  version = "2025.5.9";
-+  version = "2025.6.5";
-   pyproject = true;
- 
-   # Tags on the GitHub repo don't match
-   src = fetchPypi {
-     pname = "unsloth";
-     inherit version;
--    hash = "sha256-ud4+6BmyNvtvJz56dhS9SIXxTDw740rSfxxoi5itw4U=";
-+    hash = "sha256-o4c4gANnjM+z4Dp/0BZ48SMLMbCyIgjF3C5Q/AXV49A=";
-   };
- 
-   build-system = [
-@@ -74,6 +74,7 @@ buildPythonPackage rec {
-   pythonRelaxDeps = [
-     "protobuf"
-     "transformers"
-+    "torch"
-   ];
- 
-   # The source repository contains no test
+Seems like `.sort()` on Date objects doesn't properly work. I get this as an intermediate step:
+
+```
+[
+  2024-02-20T23:00:15.000Z,
+  2024-02-20T22:11:22.000Z,
+  2024-02-20T20:15:51.000Z,
+  2024-02-20T01:08:52.000Z,
+  2024-02-20T01:08:52.000Z,
+  2024-02-20T01:08:51.000Z,
+  2024-02-20T01:08:51.000Z,
+  2024-02-20T00:24:55.000Z,
+  2024-02-22T00:32:19.000Z,
+  2025-03-30T11:35:39.000Z,
+  2025-03-30T11:27:01.000Z,
+  2025-03-30T09:33:32.000Z,
+  2024-03-23T17:08:45.000Z
+]
+```
+
+Random quote from the internet:
+
+> This happens because the sort() method works by sorting the string representations of elements, not the actual elements.
+
+gnah...

@@ -1,23 +1,30 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.haskore: fixed broken package (doJailbreak, dontCheck)
+Subject: [PATCH 03/14] lib/systems: remove unused `linux-kernel.Major` field
 Date: Wed, 25 Jun 2025 14:28:40 +0000
-Message-ID: <419877.rc2166875132@nixpkgs.nixlore.dev>
-In-Reply-To: <419877.patch.0edfc9c6ca0a@nixpkgs.nixlore.dev>
-References: <419877@nixpkgs.nixlore.dev> <419877.patch.0edfc9c6ca0a@nixpkgs.nixlore.dev>
+Message-ID: <419895.patch.97decf697152@nixpkgs.nixlore.dev>
+In-Reply-To: <419895@nixpkgs.nixlore.dev>
+References: <419895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419877#discussion_r2166875132
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419895/commits/97decf697152c6f5795ac923dfa1fd8c1cabaa6f
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -3214,6 +3214,14 @@ with haskellLib;
-> 
->    # 2025-5-15: Too strict bounds on base <4.19, see: https://github.com/zachjs/sv2v/issues/317
->    sv2v = doJailbreak super.sv2v;
-> +
-> +  # 2025-06-25: Upper bounds of transformers and bytestring too strict
+---
+ lib/systems/platforms.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-The problem with comments like this is that it will be hard for future readers to tell whether they are still up-to-date. Maybe you can add something like "haskore 0.2.0.8 was released in 2016".
+diff --git a/lib/systems/platforms.nix b/lib/systems/platforms.nix
+index 3fb99b456313..98985f532896 100644
+--- a/lib/systems/platforms.nix
++++ b/lib/systems/platforms.nix
+@@ -306,7 +306,6 @@ rec {
+   armv7l-hf-multiplatform = {
+     linux-kernel = {
+       name = "armv7l-hf-multiplatform";
+-      Major = "2.6"; # Using "2.6" enables 2.6 kernel syscalls in glibc.
+       baseConfig = "defconfig";
+       DTB = true;
+       autoModules = true;

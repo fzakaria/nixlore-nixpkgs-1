@@ -1,33 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nodejs-slim: 22.16.0 -> 22.17.0
-Date: Wed, 25 Jun 2025 13:15:33 +0000
-Message-ID: <419874.patch.5c9c92e12d02@nixpkgs.nixlore.dev>
-In-Reply-To: <419874@nixpkgs.nixlore.dev>
-References: <419874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] intel-compute-runtime: 25.18.33578.6 -> 25.22.33944.8
+Date: Wed, 25 Jun 2025 13:16:05 +0000
+Message-ID: <419577.c3004735765@nixpkgs.nixlore.dev>
+In-Reply-To: <419577@nixpkgs.nixlore.dev>
+References: <419577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419874/commits/5c9c92e12d0220b3ca1a544d41646c22c6a5a00a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419577#issuecomment-3004735765
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/nodejs/v22.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/web/nodejs/v22.nix b/pkgs/development/web/nodejs/v22.nix
-index 462766a97d27..fa7d76d9c680 100644
---- a/pkgs/development/web/nodejs/v22.nix
-+++ b/pkgs/development/web/nodejs/v22.nix
-@@ -17,8 +17,8 @@ let
- in
- buildNodejs {
-   inherit enableNpm;
--  version = "22.16.0";
--  sha256 = "720894f323e5c1ac24968eb2676660c90730d715cb7f090be71a668662a17c37";
-+  version = "22.17.0";
-+  sha256 = "7a3ef2aedb905ea7926e5209157266e2376a5db619d9ac0cba3c967f6f5db4f9";
-   patches =
-     (
-       if (stdenv.hostPlatform.emulatorAvailable buildPackages) then
+@SuperSandro2000 I think it would be good to run the bot without automatically adding approvals. That's because this way, the PR will soon have the `approvals: 2` label, even though it was only you looking at it. WDYT?

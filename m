@@ -1,15 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tootik: 0.16.1 -> 0.17.0
-Date: Wed, 25 Jun 2025 21:01:22 +0000
-Message-ID: <420011.merged.1750885282@nixpkgs.nixlore.dev>
-In-Reply-To: <420011@nixpkgs.nixlore.dev>
-References: <420011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox-esr-140-unwrapped: init at 140.0esr
+Date: Wed, 25 Jun 2025 21:02:53 +0000
+Message-ID: <419981.merged.1750885373@nixpkgs.nixlore.dev>
+In-Reply-To: <419981@nixpkgs.nixlore.dev>
+References: <419981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420011
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419981
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c18b63ae0609c49091441cd9d81a7aa2f754ffec.
+Merged into master as 31f5f09b278f088872cec5f26325592bd3c59f9d.

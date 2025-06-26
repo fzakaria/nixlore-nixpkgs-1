@@ -1,27 +1,15 @@
-From: "FKouhai" <FKouhai@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] schedule: init at 0-unstable-2025-03-17
-Date: Thu, 26 Jun 2025 14:14:10 +0000
-Message-ID: <419639.rc2169180743@nixpkgs.nixlore.dev>
-In-Reply-To: <419639.rc2165853126@nixpkgs.nixlore.dev>
-References: <419639@nixpkgs.nixlore.dev> <419639.rc2165853126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [Backport release-24.11] git-lfs: 3.5.1 -> 3.6.1; assorted other commits
+Date: Thu, 26 Jun 2025 14:15:00 +0000
+Message-ID: <419769.c3008654547@nixpkgs.nixlore.dev>
+In-Reply-To: <419769@nixpkgs.nixlore.dev>
+References: <419769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419639#discussion_r2169180743
-X-GitHub-Login: FKouhai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419769#issuecomment-3008654547
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sc/schedule/package.nix b/pkgs/by-name/sc/schedule/package.nix
-> @@ -0,0 +1,54 @@
-> [...]
-> +  };
-> +
-> +  nativeBuildInputs = [
-> +    meson
-> +    ninja
-> +    pkg-config
-> +    wrapGAppsHook4
-> +    cmake
-
-okay I'll take a look at those thanks
+(Oops it's actually April 5, but same idea :) )

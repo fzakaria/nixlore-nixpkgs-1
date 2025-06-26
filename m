@@ -1,15 +1,15 @@
-From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-install returns exit code 141
-Date: Thu, 26 Jun 2025 08:58:04 +0000
-Message-ID: <418707.closed.1750928284@nixpkgs.nixlore.dev>
-In-Reply-To: <418707@nixpkgs.nixlore.dev>
-References: <418707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pulumi-bin: 3.177.0 -> 3.178.0
+Date: Thu, 26 Jun 2025 12:11:24 +0000
+Message-ID: <418709.merged.1750939884@nixpkgs.nixlore.dev>
+In-Reply-To: <418709@nixpkgs.nixlore.dev>
+References: <418709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/418707
-X-GitHub-Login: D3vil0p3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418709
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as c8f26d1ae241ce2d51d654c4181a5923522689ca.

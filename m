@@ -1,13 +1,13 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "zspher" <zspher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] rofi-calc: 2.3.1 -> 2.3.2
-Date: Thu, 26 Jun 2025 06:50:37 +0000
-Message-ID: <416452.rc2168299799@nixpkgs.nixlore.dev>
-In-Reply-To: <416452.patch.9e3145ac37be@nixpkgs.nixlore.dev>
-References: <416452@nixpkgs.nixlore.dev> <416452.patch.9e3145ac37be@nixpkgs.nixlore.dev>
+Date: Thu, 26 Jun 2025 12:56:17 +0000
+Message-ID: <416452.rc2169007971@nixpkgs.nixlore.dev>
+In-Reply-To: <416452.rc2168299799@nixpkgs.nixlore.dev>
+References: <416452@nixpkgs.nixlore.dev> <416452.rc2168299799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416452#discussion_r2168299799
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416452#discussion_r2169007971
+X-GitHub-Login: zspher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      "rofi.get_variable('pluginsdir')" \
 > +      "'$out/rofi/lib'"
 
-How did you confirm this still works? Patching the configure script with `echo $out...` is evaluated at configure time. But this seems like a hardcoded string for meson?
+hi, that was a mistake on my part, it should be `$out/lib/rofi`. This comes from the deleted patch. And is necessary to hardcode because otherwise meson will fail.

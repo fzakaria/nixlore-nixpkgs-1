@@ -1,48 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.imgw-pib: 1.0.10 -> 1.1.0
-Date: Thu, 26 Jun 2025 07:47:23 +0000
-Message-ID: <420146.patch.fb355076ed64@nixpkgs.nixlore.dev>
-In-Reply-To: <420146@nixpkgs.nixlore.dev>
-References: <420146@nixpkgs.nixlore.dev>
+Subject: Re: Package request: rsudoas
+Date: Thu, 26 Jun 2025 07:48:15 +0000
+Message-ID: <420074.c3007530547@nixpkgs.nixlore.dev>
+In-Reply-To: <420074@nixpkgs.nixlore.dev>
+References: <420074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420146/commits/fb355076ed64a07a396fbd5bdad6951b737fcf2f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/420074#issuecomment-3007530547
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/imgw-pib/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Have you considered contributing this application with a pull request [by packaging it yourself](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md)? If you plan on using this application on the long term, it will certainly be beneficial to have you as its maintainer. Should you need help with packaging, feel free to reach out on [Matrix](https://matrix.to/#/#dev:nixos.org) or [Discourse](https://discourse.nixos.org/c/dev/14).
 
-diff --git a/pkgs/development/python-modules/imgw-pib/default.nix b/pkgs/development/python-modules/imgw-pib/default.nix
-index f82c250da787..10153aab4d8d 100644
---- a/pkgs/development/python-modules/imgw-pib/default.nix
-+++ b/pkgs/development/python-modules/imgw-pib/default.nix
-@@ -13,14 +13,14 @@
- 
- buildPythonPackage rec {
-   pname = "imgw-pib";
--  version = "1.0.10";
-+  version = "1.1.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "bieniu";
-     repo = "imgw-pib";
-     tag = version;
--    hash = "sha256-Jp7ValBP/upUWUIyIHeHd6l3awBdv+Mgf458eUICNko=";
-+    hash = "sha256-6vN1f0qHDJZh80IvWhnpGr2Qg/2/jCaCSxOvlVGc3B8=";
-   };
- 
-   build-system = [ setuptools ];
-@@ -38,7 +38,7 @@ buildPythonPackage rec {
-   ];
- 
-   meta = {
--    changelog = "https://github.com/bieniu/imgw-pib/releases/tag/${version}";
-+    changelog = "https://github.com/bieniu/imgw-pib/releases/tag/${src.tag}";
-     description = "Python async wrapper for IMGW-PIB API";
-     homepage = "https://github.com/bieniu/imgw-pib";
-     license = lib.licenses.asl20;
+(Adapted from: https://github.com/NixOS/nixpkgs/issues/407200#issuecomment-2881828122)
+
+And there is a similar case just a few days earlier: https://github.com/NixOS/nixpkgs/pull/418921.

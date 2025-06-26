@@ -1,102 +1,46 @@
-From: "Mica Semrick" <mica@silentumbrella.com>
+From: "fehnomenal" <fehnomenal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] euphonica: init at 0.94.1-alpha
-Date: Thu, 26 Jun 2025 22:44:41 +0000
-Message-ID: <420363.patch.2aaf840753f4@nixpkgs.nixlore.dev>
-In-Reply-To: <420363@nixpkgs.nixlore.dev>
-References: <420363@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] prisma,prisma-engines: 6.7.0 -> 6.10.1
+Date: Thu, 26 Jun 2025 22:50:49 +0000
+Message-ID: <420364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420363/commits/2aaf840753f4b09774ab3f66a5cc0f005594b282
-X-GitHub-Login: paperdigits
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420364
+X-GitHub-Login: fehnomenal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/eu/euphonica/package.nix | 77 +++++++++++++++++++++++++++
- 1 file changed, 77 insertions(+)
- create mode 100644 pkgs/by-name/eu/euphonica/package.nix
+## Things done
 
-diff --git a/pkgs/by-name/eu/euphonica/package.nix b/pkgs/by-name/eu/euphonica/package.nix
-new file mode 100644
-index 000000000000..02a024b807a9
---- /dev/null
-+++ b/pkgs/by-name/eu/euphonica/package.nix
-@@ -0,0 +1,77 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  cargo,
-+  meson,
-+  ninja,
-+  pkg-config,
-+  rustPlatform,
-+  rustc,
-+  wrapGAppsHook4,
-+  cairo,
-+  dbus,
-+  gdk-pixbuf,
-+  glib,
-+  gtk4,
-+  libadwaita,
-+  openssl,
-+  pango,
-+  pipewire,
-+  sqlite,
-+  desktop-file-utils,
-+  libxml2,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "euphonica";
-+  version = "0.94.1-alpha";
-+
-+  src = fetchFromGitHub {
-+    owner = "htkhiem";
-+    repo = "euphonica";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-1d2GZSTr0HnVC7D6T7LFeL8kXfwGBhjqZ3lC4ZjpOtM=";
-+    fetchSubmodules = true;
-+  };
-+
-+  cargoDeps = rustPlatform.fetchCargoVendor {
-+    inherit (finalAttrs) pname version src;
-+    hash = "sha256-vb9THfSTN27rOfIlpCPkAJm+eLnh+RptOYWLS8hGDpw=";
-+  };
-+
-+  nativeBuildInputs = [
-+    cargo
-+    meson
-+    ninja
-+    pkg-config
-+    rustPlatform.bindgenHook
-+    rustPlatform.cargoSetupHook
-+    rustc
-+    wrapGAppsHook4
-+    desktop-file-utils
-+  ];
-+
-+  buildInputs = [
-+    cairo
-+    dbus
-+    gdk-pixbuf
-+    glib
-+    gtk4
-+    libadwaita
-+    openssl
-+    pango
-+    pipewire
-+    sqlite
-+    libxml2
-+  ];
-+
-+  meta = {
-+    description = "MPD client with delusions of grandeur, made with Rust, GTK and Libadwaita";
-+    homepage = "https://github.com/htkhiem/euphonica";
-+    license = lib.licenses.gpl3Plus;
-+    maintainers = with lib.maintainers; [ paperdigits ];
-+    mainProgram = "euphonica";
-+    platforms = with lib.platforms; linux;
-+  };
-+})
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/420364
+base-commit: ae82805f24b4b96822aba711a186af9121e3bec9

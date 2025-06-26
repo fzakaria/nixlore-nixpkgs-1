@@ -1,42 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sqlboiler: 4.19.1 -> 4.19.2
-Date: Thu, 26 Jun 2025 08:18:18 +0000
-Message-ID: <420160.patch.f48409309c4d@nixpkgs.nixlore.dev>
-In-Reply-To: <420160@nixpkgs.nixlore.dev>
-References: <420160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.airthings-ble: 1.0.0 -> 1.1.0
+Date: Thu, 26 Jun 2025 08:19:02 +0000
+Message-ID: <420156.c3007617460@nixpkgs.nixlore.dev>
+In-Reply-To: <420156@nixpkgs.nixlore.dev>
+References: <420156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420160/commits/f48409309c4d2a87e888d57d7050c8044fa37362
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420156#issuecomment-3007617460
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sq/sqlboiler/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sq/sqlboiler/package.nix b/pkgs/by-name/sq/sqlboiler/package.nix
-index ed15064493c9..b7eb6f471d09 100644
---- a/pkgs/by-name/sq/sqlboiler/package.nix
-+++ b/pkgs/by-name/sq/sqlboiler/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "sqlboiler";
--  version = "4.19.1";
-+  version = "4.19.2";
- 
-   src = fetchFromGitHub {
-     owner = "volatiletech";
-     repo = "sqlboiler";
-     tag = "v${version}";
--    hash = "sha256-BZZL1nRd2YGj5wJNKkla+Ve4OQ1iU/8r82yjJxmc43M=";
-+    hash = "sha256-rT0aNF7+AMO7oin5qh/IXZWt3+3b9PU4ytH6TKieEZY=";
-   };
- 
--  vendorHash = "sha256-AFpJjngGZJ14Gfg6FEavZOR6WdboJYAweaLtqB9jm1k=";
-+  vendorHash = "sha256-LMHFDOKZQa0DJLHehRBzGGlb7apppnMDbjnJ4spuZtA=";
- 
-   tags = [
-     "mysql"
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 420156`
+Commit: `3985699df0438dbb6334b163676a23f8c58a1953`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- home-assistant-component-tests.airthings_ble
+- python312Packages.airthings-ble
+- python312Packages.airthings-ble.dist
+- python313Packages.airthings-ble
+- python313Packages.airthings-ble.dist

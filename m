@@ -1,31 +1,15 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Update pkgs/development/python-modules/certifi/default.nix
-Date: Thu, 26 Jun 2025 12:10:34 +0000
-Message-ID: <420216.patch.2dab99bada5a@nixpkgs.nixlore.dev>
-In-Reply-To: <420216@nixpkgs.nixlore.dev>
-References: <420216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.chrischinchilla.vscode-pandoc: 0.4.8 -> 0.6.2
+Date: Thu, 26 Jun 2025 12:11:04 +0000
+Message-ID: <420122.merged.1750939864@nixpkgs.nixlore.dev>
+In-Reply-To: <420122@nixpkgs.nixlore.dev>
+References: <420122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420216/commits/2dab99bada5af125c9cfff426170bb742cfd6e35
-X-GitHub-Login: h0nIg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420122
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/certifi/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/python-modules/certifi/default.nix b/pkgs/development/python-modules/certifi/default.nix
-index 11ce5fb0a3ed..7d4704c7917a 100644
---- a/pkgs/development/python-modules/certifi/default.nix
-+++ b/pkgs/development/python-modules/certifi/default.nix
-@@ -16,7 +16,7 @@ buildPythonPackage rec {
-   disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
--    owner = pname;
-+    owner = "certifi";
-     repo = "python-certifi";
-     rev = version;
-     hash = "sha256-ah2a+Qspll3jZ8M7CRL7zhTIt2kuRIiWeI6vTgwb3vs=";
+Merged into master as bb81ddbf6f7a0444505bb53e94fe5e54cbcfd6cc.

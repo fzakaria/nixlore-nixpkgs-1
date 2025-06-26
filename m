@@ -1,36 +1,20 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] wireshark: link app binary to bin on darwin
-Date: Thu, 26 Jun 2025 18:28:03 +0000
-Message-ID: <420241.c3009455847@nixpkgs.nixlore.dev>
-In-Reply-To: <420241@nixpkgs.nixlore.dev>
-References: <420241@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-25.05] pypy3Packages.pycodestyle: disable broken test
+Date: Thu, 26 Jun 2025 18:28:05 +0000
+Message-ID: <420307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420241#issuecomment-3009455847
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420307
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `staging-25.05`, triggered by a label in #412921.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 420241`
-Commit: `fcfad6ae78cc3d2dc9cbf58ff02e121f6dfa3d86`
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
 ---
-### `x86_64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- wireshark (wireshark-qt)
-- wireshark.dev (wireshark-qt.dev)
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- wireshark (wireshark-qt)
-- wireshark.dev (wireshark-qt.dev)
+GitHub: https://github.com/NixOS/nixpkgs/pull/420307
+base-commit: 52b346990c491a67f869fe996118138265e3aa69

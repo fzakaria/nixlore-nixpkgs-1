@@ -1,115 +1,57 @@
-From: "awwpotato" <awwpotato@voidq.com>
+From: "kuflierl" <kuflierl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] btlejack: move to by-name
-Date: Thu, 26 Jun 2025 18:49:33 +0000
-Message-ID: <420313.patch.694c4b218040@nixpkgs.nixlore.dev>
-In-Reply-To: <420313@nixpkgs.nixlore.dev>
-References: <420313@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] micronucleus: 2.04 -> 2.6, adopt, fix versioning, dynamic linking, etc
+Date: Thu, 26 Jun 2025 18:50:48 +0000
+Message-ID: <420314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420313/commits/694c4b2180407f447d2d4e3432de378cf3101bad
-X-GitHub-Login: 0xda157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420314
+X-GitHub-Login: kuflierl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/radio/btlejack/default.nix | 34 --------------------
- pkgs/by-name/bt/btlejack/package.nix         | 34 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  2 --
- 3 files changed, 34 insertions(+), 36 deletions(-)
- delete mode 100644 pkgs/applications/radio/btlejack/default.nix
- create mode 100644 pkgs/by-name/bt/btlejack/package.nix
+micronucleus:
+- 2.04 -> 2.6
+- adopt
+- fix versioning
+- dynamic linking
+- refactor from `rec` to `finalAttr`
+- refactor away `with lib;`
 
-diff --git a/pkgs/applications/radio/btlejack/default.nix b/pkgs/applications/radio/btlejack/default.nix
-deleted file mode 100644
-index 50afe42db0b9..000000000000
---- a/pkgs/applications/radio/btlejack/default.nix
-+++ /dev/null
-@@ -1,34 +0,0 @@
--{
--  lib,
--  python3Packages,
--  fetchFromGitHub,
--}:
--
--python3Packages.buildPythonApplication rec {
--  pname = "btlejack";
--  version = "2.1.1";
--
--  src = fetchFromGitHub {
--    owner = "virtualabs";
--    repo = "btlejack";
--    tag = "v${version}";
--    sha256 = "sha256-Q6y9murV1o2i1sluqTVB5+X3B7ywFsI0ZvlJjHrHSpo=";
--  };
--
--  postPatch = ''
--    sed -i "s|^.*'argparse',$||" setup.py
--  '';
--
--  propagatedBuildInputs = [
--    python3Packages.pyserial
--    python3Packages.halo
--  ];
--
--  meta = {
--    homepage = "https://github.com/virtualabs/btlejack";
--    description = "Bluetooth Low Energy Swiss-army knife";
--    mainProgram = "btlejack";
--    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ oxzi ];
--  };
--}
-diff --git a/pkgs/by-name/bt/btlejack/package.nix b/pkgs/by-name/bt/btlejack/package.nix
-new file mode 100644
-index 000000000000..50afe42db0b9
---- /dev/null
-+++ b/pkgs/by-name/bt/btlejack/package.nix
-@@ -0,0 +1,34 @@
-+{
-+  lib,
-+  python3Packages,
-+  fetchFromGitHub,
-+}:
-+
-+python3Packages.buildPythonApplication rec {
-+  pname = "btlejack";
-+  version = "2.1.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "virtualabs";
-+    repo = "btlejack";
-+    tag = "v${version}";
-+    sha256 = "sha256-Q6y9murV1o2i1sluqTVB5+X3B7ywFsI0ZvlJjHrHSpo=";
-+  };
-+
-+  postPatch = ''
-+    sed -i "s|^.*'argparse',$||" setup.py
-+  '';
-+
-+  propagatedBuildInputs = [
-+    python3Packages.pyserial
-+    python3Packages.halo
-+  ];
-+
-+  meta = {
-+    homepage = "https://github.com/virtualabs/btlejack";
-+    description = "Bluetooth Low Energy Swiss-army knife";
-+    mainProgram = "btlejack";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ oxzi ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 09a5540fec3f..b2e41957124e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1961,8 +1961,6 @@ with pkgs;
- 
-   brasero = callPackage ../tools/cd-dvd/brasero/wrapper.nix { };
- 
--  btlejack = python3Packages.callPackage ../applications/radio/btlejack { };
--
-   bsh = fetchurl {
-     url = "http://www.beanshell.org/bsh-2.0b5.jar";
-     hash = "sha256-YjIZlWOAc1SzvLWs6z3BNlAvAixrDvdDmHqD9m/uWlw=";
+Changelog: https://github.com/micronucleus/micronucleus?tab=readme-ov-file#changes
+Diff: https://github.com/micronucleus/micronucleus/compare/2.04...v2.6
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/420314
+base-commit: 53b8a4618934db6cbcc02359ccfd49ef034f782a

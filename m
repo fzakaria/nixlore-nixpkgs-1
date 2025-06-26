@@ -1,24 +1,22 @@
-From: "Pablo1107" <Pablo1107@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] firefox-mobile: update and refactor
-Date: Wed, 25 Jun 2025 15:54:07 +0000
-Message-ID: <418920.rc2167067557@nixpkgs.nixlore.dev>
-In-Reply-To: <418920.rc2164595719@nixpkgs.nixlore.dev>
-References: <418920@nixpkgs.nixlore.dev> <418920.rc2164595719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] lcov: set correct version
+Date: Thu, 26 Jun 2025 06:19:00 +0000
+Message-ID: <419049.rc2168231509@nixpkgs.nixlore.dev>
+In-Reply-To: <419049.patch.b8c668b49c8a@nixpkgs.nixlore.dev>
+References: <419049@nixpkgs.nixlore.dev> <419049.patch.b8c668b49c8a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418920#discussion_r2167067557
-X-GitHub-Login: Pablo1107
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419049#discussion_r2168231509
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/firefox/mobile-config.nix b/pkgs/applications/networking/browsers/firefox/mobile-config.nix
-> @@ -9,111 +9,43 @@ let
->    pkg = fetchFromGitLab {
->      owner = "postmarketOS";
->      repo = "mobile-config-firefox";
-> -    rev = "ff2f07873f4ebc6e220da0e9b9f04c69f451edda";
-> -    sha256 = "sha256-8wRz8corz00+0qROMiOmZAddM4tjfmE91bx0+P8JNx4=";
-> +    rev = "3fbea365e9ea7bcd317d5d4ef7723f994bbdc381";
+> diff --git a/pkgs/by-name/lc/lcov/package.nix b/pkgs/by-name/lc/lcov/package.nix
+> @@ -58,6 +59,12 @@ stdenv.mkDerivation (finalAttrs: {
+>      done
+>    '';
+>  
+> +  doInstallCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
 
-I grabbed the last commit from master. But we can use that tag instead.
+Nit: stdenv.mkDerivation has that "canExecute" logic, so doInstallCheck can be simply "true".

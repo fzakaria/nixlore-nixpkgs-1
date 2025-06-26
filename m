@@ -1,36 +1,15 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "bwolf" <bwolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gemini-cli: init at 0.1.5
-Date: Thu, 26 Jun 2025 13:01:53 +0000
-Message-ID: <419945.rc2169019912@nixpkgs.nixlore.dev>
-In-Reply-To: <419945.rc2169015080@nixpkgs.nixlore.dev>
-References: <419945@nixpkgs.nixlore.dev> <419945.rc2169015080@nixpkgs.nixlore.dev>
+Subject: Re: linux-firmware: amdgpu still broken on 20250621
+Date: Thu, 26 Jun 2025 13:07:59 +0000
+Message-ID: <419838.c3008438516@nixpkgs.nixlore.dev>
+In-Reply-To: <419838@nixpkgs.nixlore.dev>
+References: <419838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419945#discussion_r2169019912
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/419838#issuecomment-3008438516
+X-GitHub-Login: bwolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ge/gemini-cli/package.nix b/pkgs/by-name/ge/gemini-cli/package.nix
-> @@ -0,0 +1,103 @@
-> [...]
-> +
-> +  npmDeps = fetchNpmDeps {
-> +    inherit (finalAttrs) src;
-> +    hash = "sha256-yoUAOo8OwUWG0gyI5AdwfRFzSZvSCd3HYzzpJRvdbiM=";
-> +  };
-> +
-> +  nativeBuildInputs = [
-> +    gitMinimal
-
-I was trying to fix:
-
-```
-fatal: not a git repository (or any parent up to mount point /)
-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
-```
-
-I tried also `leaveDotGit = true;` but this didn't work either
-
-I'll remove it since we don't need it
+Update, my RX 7800 XT runs stable, but my RX 6600 does not. Even not nearly with the overlay from @TophC7. Browsers are not usable at all, because they use GPU accell for so many things, even for popups, not speaking of canvas.

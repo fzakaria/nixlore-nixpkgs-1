@@ -1,15 +1,19 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rutabaga_gfx: 0.1.2 -> 0.1.6
-Date: Thu, 26 Jun 2025 07:23:00 +0000
-Message-ID: <419860.c3007457392@nixpkgs.nixlore.dev>
-In-Reply-To: <419860@nixpkgs.nixlore.dev>
-References: <419860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pontos: 25.4.0 -> 25.6.0
+Date: Thu, 26 Jun 2025 07:27:43 +0000
+Message-ID: <419719.r2961021589@nixpkgs.nixlore.dev>
+In-Reply-To: <419719@nixpkgs.nixlore.dev>
+References: <419719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419860#issuecomment-3007457392
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419719#pullrequestreview-2961021589
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/darwin-core looking for a test build of this to ensure I don't break QEMU :)
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

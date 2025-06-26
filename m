@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] treewide: remove maintainers with deleted GitHub accounts
-Date: Thu, 26 Jun 2025 15:07:31 +0000
-Message-ID: <420264.c3008827543@nixpkgs.nixlore.dev>
-In-Reply-To: <420264@nixpkgs.nixlore.dev>
-References: <420264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tray-tui: 0.2.0 -> 0.2.1
+Date: Thu, 26 Jun 2025 15:09:59 +0000
+Message-ID: <420251.merged.1750950599@nixpkgs.nixlore.dev>
+In-Reply-To: <420251@nixpkgs.nixlore.dev>
+References: <420251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420264#issuecomment-3008827543
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420251
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(The CI rerun was just because `Codeowners v2 / Request` failed due to a transient GitHub error.)
+Merged into master as 2b2a284f8fd27c16c376f34e45af7a2f2cd70bb2.

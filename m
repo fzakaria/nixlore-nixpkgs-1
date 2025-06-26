@@ -1,19 +1,27 @@
-From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] electron{-source,-bin,-chromedriver}: updates
-Date: Thu, 26 Jun 2025 15:50:03 +0000
-Message-ID: <420027.r2962621281@nixpkgs.nixlore.dev>
-In-Reply-To: <420027@nixpkgs.nixlore.dev>
-References: <420027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-authentication-service: 0.16.0 -> 0.17.1
+Date: Thu, 26 Jun 2025 15:50:08 +0000
+Message-ID: <419671.c3008958347@nixpkgs.nixlore.dev>
+In-Reply-To: <419671@nixpkgs.nixlore.dev>
+References: <419671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420027#pullrequestreview-2962621281
-X-GitHub-Login: yuyuyureka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419671#issuecomment-3008958347
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-electron_35 & electron_36 built on aarch64-linux ✅
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: yuyuyureka <yuyuyureka@users.noreply.github.com>
+Command: `nixpkgs-review pr 419671`
+Commit: `b1744596816c4e2e48e94158215162721f90f62a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- matrix-authentication-service

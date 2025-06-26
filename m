@@ -1,13 +1,13 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pkg-config: Fix build with gcc-15
-Date: Thu, 26 Jun 2025 03:44:45 +0000
-Message-ID: <420107.rc2168038476@nixpkgs.nixlore.dev>
+Date: Thu, 26 Jun 2025 03:46:49 +0000
+Message-ID: <420107.rc2168039890@nixpkgs.nixlore.dev>
 In-Reply-To: <420107.rc2168029726@nixpkgs.nixlore.dev>
 References: <420107@nixpkgs.nixlore.dev> <420107.rc2168029726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420107#discussion_r2168038476
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420107#discussion_r2168039890
+X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -    lib.optional (!vanilla) ./requires-private.patch
 > +    [ ./gcc-15.patch ]
 
-That's not the point, it is that currently this would cause a world rebuild. By adding an optional with the condition I mentioned, we wouldn't have to push this to staging.
+Isn't staging merged into every two weeks or so? What are really downsides of staging?

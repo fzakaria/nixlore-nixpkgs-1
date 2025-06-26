@@ -1,19 +1,17 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitcomet: 2.10.0 -> 2.11.0
-Date: Wed, 18 Jun 2025 18:56:48 +0000
-Message-ID: <355775.c2985380164@nixpkgs.nixlore.dev>
-In-Reply-To: <355775@nixpkgs.nixlore.dev>
-References: <355775@nixpkgs.nixlore.dev>
+Subject: Re: Tracking: `substitute*` functions `--replace` -> `--replace-fail`
+Date: Thu, 26 Jun 2025 19:03:31 +0000
+Message-ID: <356002.c3009621824@nixpkgs.nixlore.dev>
+In-Reply-To: <356002@nixpkgs.nixlore.dev>
+References: <356002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355775#issuecomment-2985380164
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356002#issuecomment-3009621824
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-https://discourse.nixos.org/t/7-prs-disappeared-all-by-the-same-author/65797/1
-
-[This PR was used as an example for a PR created by a now deleted user.]
+https://discourse.nixos.org/t/python-library-with-run-time-lib-dpendency/65842/4

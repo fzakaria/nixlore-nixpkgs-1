@@ -1,42 +1,58 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python313Packages.aioboto3: 14.2.0 -> 14.3.0
-Date: Thu, 26 Jun 2025 09:48:34 +0000
-Message-ID: <420177.patch.4bf9da293239@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.karton-core: 5.7.0 -> 5.8.0
+Date: Thu, 26 Jun 2025 09:48:35 +0000
+Message-ID: <420177.patch.e67e2906de08@nixpkgs.nixlore.dev>
 In-Reply-To: <420177@nixpkgs.nixlore.dev>
 References: <420177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420177/commits/4bf9da293239c4413f7eb3ed0d2843da8195b736
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420177/commits/e67e2906de0843ebdbbe1afd0dae4c949fb71a32
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/terrycain/aioboto3/compare/refs/tags/v14.2.0...refs/tags/v14.3.0
-
-Changelog: https://github.com/terrycain/aioboto3/blob/refs/tags/v14.3.0/CHANGELOG.rst
+Changelog: https://github.com/CERT-Polska/karton/releases/tag/v5.8.0
 ---
- pkgs/development/python-modules/aioboto3/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/karton-core/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aioboto3/default.nix b/pkgs/development/python-modules/aioboto3/default.nix
-index 810ec74151f4..e0474f8f4226 100644
---- a/pkgs/development/python-modules/aioboto3/default.nix
-+++ b/pkgs/development/python-modules/aioboto3/default.nix
-@@ -16,14 +16,14 @@
+diff --git a/pkgs/development/python-modules/karton-core/default.nix b/pkgs/development/python-modules/karton-core/default.nix
+index 0726f786b980..57b51af427f6 100644
+--- a/pkgs/development/python-modules/karton-core/default.nix
++++ b/pkgs/development/python-modules/karton-core/default.nix
+@@ -1,6 +1,6 @@
+ {
+   lib,
+-  boto3,
++  aioboto3,
+   buildPythonPackage,
+   fetchFromGitHub,
+   orjson,
+@@ -12,7 +12,7 @@
  
  buildPythonPackage rec {
-   pname = "aioboto3";
--  version = "14.2.0";
-+  version = "14.3.0";
+   pname = "karton-core";
+-  version = "5.7.0";
++  version = "5.8.0";
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "terrycain";
-     repo = "aioboto3";
+   disabled = pythonOlder "3.8";
+@@ -21,7 +21,7 @@ buildPythonPackage rec {
+     owner = "CERT-Polska";
+     repo = "karton";
      tag = "v${version}";
--    hash = "sha256-RzaMsJtGvC6IILgwj09kymw+Hv3gjyBf2PHBzYC9itE=";
-+    hash = "sha256-3GdTpbU0uEEzezQPHJTGPB42Qu604eIhcIAP4rZMQiY=";
+-    hash = "sha256-XmhOPtgrK5rgnYsm5cj1kjJw/yClskVCT6RpDIepbvc=";
++    hash = "sha256-OWaGjH9FKv5FOG6ttoT+zvLKcrD4j6y1cSpArtCEn4w=";
    };
  
-   pythonRelaxDeps = [
+   build-system = [ setuptools ];
+@@ -29,7 +29,7 @@ buildPythonPackage rec {
+   pythonRelaxDeps = [ "boto3" ];
+ 
+   dependencies = [
+-    boto3
++    aioboto3
+     orjson
+     redis
+   ];

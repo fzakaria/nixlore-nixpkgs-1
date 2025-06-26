@@ -1,54 +1,90 @@
-From: "cafkafk" <cafkafk@users.noreply.github.com>
+From: =?utf-8?q?Christina_S=C3=B8rensen?= <ces@fem.gg>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gemini-cli: init at latest
-Date: Thu, 26 Jun 2025 06:02:41 +0000
-Message-ID: <420119@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gemini-cli: init at latest
+Date: Thu, 26 Jun 2025 06:02:42 +0000
+Message-ID: <420119.patch.15a2509ee3b3@nixpkgs.nixlore.dev>
+In-Reply-To: <420119@nixpkgs.nixlore.dev>
+References: <420119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420119
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420119/commits/15a2509ee3b35b21ba1348ff2ca9fe5797767f25
 X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-# Description
-Google has released an open source CLI for interacting with their gemini models.
-
-- https://blog.google/technology/developers/introducing-gemini-cli-open-source-ai-agent/
-- https://github.com/google-gemini/gemini-cli
-
-I believe we already have similar tools for other models, so I'm sure this will be a welcome addition.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+Signed-off-by: Christina Sørensen <ces@fem.gg>
 ---
+ pkgs/by-name/ge/gemini-cli/package.nix | 64 ++++++++++++++++++++++++++
+ 1 file changed, 64 insertions(+)
+ create mode 100644 pkgs/by-name/ge/gemini-cli/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/420119
-base-commit: fcde5a91e4d851e949c616eaf5c1e74c327f2f50
+diff --git a/pkgs/by-name/ge/gemini-cli/package.nix b/pkgs/by-name/ge/gemini-cli/package.nix
+new file mode 100644
+index 000000000000..3204e6651c29
+--- /dev/null
++++ b/pkgs/by-name/ge/gemini-cli/package.nix
+@@ -0,0 +1,64 @@
++{
++  lib,
++  buildNpmPackage,
++  fetchFromGitHub,
++  fetchNpmDeps,
++  nodejs,
++  git,
++}:
++buildNpmPackage rec {
++  pname = "gemini-cli";
++  version = "latest";
++
++  src = fetchFromGitHub {
++    owner = "google-gemini";
++    repo = "gemini-cli";
++    rev = "ee5bf842eb5a4c6f19870a3c42eea35a8e3aacef";
++    hash = "sha256-84aCujYelXDegJMBYeGk4ykjIjo1uDFH74oITc4nh2c=";
++  };
++
++  npmDeps = fetchNpmDeps {
++    inherit src;
++    hash = "sha256-yoUAOo8OwUWG0gyI5AdwfRFzSZvSCd3HYzzpJRvdbiM=";
++  };
++
++  nativeBuildInputs = [
++    nodejs
++    git
++  ];
++
++  preConfigure = ''
++    mkdir -p packages/generated
++    echo "export const GIT_COMMIT_INFO = { commitHash: '${src.rev}' };" > packages/generated/git-commit.ts
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/lib
++
++    cp -r node_modules $out/lib/
++
++    rm $out/lib/node_modules/@google/gemini-cli
++    rm $out/lib/node_modules/@google/gemini-cli-core
++
++    cp -r packages/cli $out/lib/node_modules/@google/gemini-cli
++    cp -r packages/core $out/lib/node_modules/@google/gemini-cli-core
++
++    mkdir -p $out/bin
++    ln -s ../lib/node_modules/@google/gemini-cli/dist/index.js $out/bin/gemini
++
++    runHook postInstall
++  '';
++
++  postInstall = ''
++    chmod +x $out/bin/gemini
++  '';
++
++  meta = {
++    description = "A CLI for interacting with the Google Gemini family of models";
++    homepage = "https://github.com/google-gemini/gemini-cli";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ cafkafk ];
++  };
++}

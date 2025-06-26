@@ -1,52 +1,39 @@
-From: "Michael Evans" <michaelgrahamevans@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] bruno: fix version in side bar and about page
-Date: Thu, 26 Jun 2025 08:41:20 +0000
-Message-ID: <420164.patch.719d0787383a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] bruno: 2.3.0 -> 2.4.0
+Date: Thu, 26 Jun 2025 08:41:21 +0000
+Message-ID: <420164.patch.af3a0c32f67d@nixpkgs.nixlore.dev>
 In-Reply-To: <420164@nixpkgs.nixlore.dev>
 References: <420164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420164/commits/719d0787383af439f341faa06ffe7242eddff205
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420164/commits/af3a0c32f67d1bb1bebaf6437048f90e7137f7a1
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f2169b47e63003ac780f93b345e7de9dcae8680a)
+(cherry picked from commit 1014f7e9b3e5803c40210b50186108ba375cef36)
 ---
- pkgs/by-name/br/bruno/package.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/by-name/br/bruno/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/br/bruno/package.nix b/pkgs/by-name/br/bruno/package.nix
-index b7a9bb82e1a8..affbae8974e5 100644
+index affbae8974e5..690601abe917 100644
 --- a/pkgs/by-name/br/bruno/package.nix
 +++ b/pkgs/by-name/br/bruno/package.nix
-@@ -13,6 +13,8 @@
-   cairo,
-   pango,
-   npm-lockfile-fix,
-+  jq,
-+  moreutils,
- }:
+@@ -19,13 +19,13 @@
  
  buildNpmPackage rec {
-@@ -36,6 +38,8 @@ buildNpmPackage rec {
-   nativeBuildInputs =
-     [
-       pkg-config
-+      jq
-+      moreutils
-     ]
-     ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
-       makeWrapper
-@@ -67,6 +71,10 @@ buildNpmPackage rec {
-     # disable telemetry
-     substituteInPlace packages/bruno-app/src/providers/App/index.js \
-       --replace-fail "useTelemetry({ version });" ""
-+
-+    # fix version reported in sidebar and about page
-+    jq '.version |= "${version}"' packages/bruno-electron/package.json | sponge packages/bruno-electron/package.json
-+    jq '.version |= "${version}"' packages/bruno-app/package.json | sponge packages/bruno-app/package.json
-   '';
+   pname = "bruno";
+-  version = "2.3.0";
++  version = "2.4.0";
  
-   postConfigure = ''
+   src = fetchFromGitHub {
+     owner = "usebruno";
+     repo = "bruno";
+     tag = "v${version}";
+-    hash = "sha256-ch8xqa4XZJvK6HDrDidgL+z8E9rezDkAqcpgBRy4E9E=";
++    hash = "sha256-fE4WwgdwTB4s8NYQclUeDWJ132HJO0/3Hmesp9yvzGg=";
+ 
+     postFetch = ''
+       ${lib.getExe npm-lockfile-fix} $out/package-lock.json

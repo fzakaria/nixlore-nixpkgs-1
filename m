@@ -1,33 +1,27 @@
-From: "XYenon" <i@xyenon.bid>
+From: "vinnymeller" <vinnymeller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] pam_rssh: add xyenon as maintainer
-Date: Thu, 26 Jun 2025 07:34:01 +0000
-Message-ID: <420141.patch.34565774c8ad@nixpkgs.nixlore.dev>
-In-Reply-To: <420141@nixpkgs.nixlore.dev>
-References: <420141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gemini-cli: init at latest
+Date: Thu, 26 Jun 2025 07:41:07 +0000
+Message-ID: <420119.rc2168409576@nixpkgs.nixlore.dev>
+In-Reply-To: <420119.rc2168255528@nixpkgs.nixlore.dev>
+References: <420119@nixpkgs.nixlore.dev> <420119.rc2168255528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420141/commits/34565774c8ad02b7ca71509b4536a82f8cf5f5b0
-X-GitHub-Login: XYenon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420119#discussion_r2168409576
+X-GitHub-Login: vinnymeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pa/pam_rssh/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/ge/gemini-cli/package.nix b/pkgs/by-name/ge/gemini-cli/package.nix
+> @@ -0,0 +1,64 @@
+> [...]
+> +  fetchFromGitHub,
+> +  fetchNpmDeps,
+> +  nodejs,
+> +  git,
+> +}:
+> +buildNpmPackage rec {
+> +  pname = "gemini-cli";
+> +  version = "latest";
 
-diff --git a/pkgs/by-name/pa/pam_rssh/package.nix b/pkgs/by-name/pa/pam_rssh/package.nix
-index 050b551be7d5..c128b3efd140 100644
---- a/pkgs/by-name/pa/pam_rssh/package.nix
-+++ b/pkgs/by-name/pa/pam_rssh/package.nix
-@@ -74,6 +74,9 @@ rustPlatform.buildRustPackage rec {
-     homepage = "https://github.com/z4yx/pam_rssh";
-     license = licenses.mit;
-     platforms = platforms.linux;
--    maintainers = with maintainers; [ kranzes ];
-+    maintainers = with maintainers; [
-+      kranzes
-+      xyenon
-+    ];
-   };
- }
+readme docs on versioning are here for reference: https://github.com/NixOS/nixpkgs/blob/b598273a40453dbb7933b1b353063466066f213d/pkgs/README.md#versioning

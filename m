@@ -1,17 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.array-api-strict: 2.2 -> 2.4
-Date: Thu, 26 Jun 2025 20:49:34 +0000
-Message-ID: <420258.r2963606938@nixpkgs.nixlore.dev>
-In-Reply-To: <420258@nixpkgs.nixlore.dev>
-References: <420258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dnsproxy: 0.75.6 -> 0.76.0
+Date: Thu, 26 Jun 2025 20:49:46 +0000
+Message-ID: <420326.c3009978053@nixpkgs.nixlore.dev>
+In-Reply-To: <420326@nixpkgs.nixlore.dev>
+References: <420326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420258#pullrequestreview-2963606938
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420326#issuecomment-3009978053
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge

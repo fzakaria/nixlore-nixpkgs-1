@@ -1,15 +1,15 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arc-browser: 1.100.0-64467 -> 1.101.0-64746
-Date: Thu, 26 Jun 2025 17:43:08 +0000
-Message-ID: <420287.c3009288474@nixpkgs.nixlore.dev>
-In-Reply-To: <420287@nixpkgs.nixlore.dev>
-References: <420287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] SDL2_sound: 2.0.1 -> 2.0.4; modernize
+Date: Thu, 26 Jun 2025 17:47:43 +0000
+Message-ID: <420257.c3009306055@nixpkgs.nixlore.dev>
+In-Reply-To: <420257@nixpkgs.nixlore.dev>
+References: <420257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420287#issuecomment-3009288474
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420257#issuecomment-3009306055
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not against it being dropped tbh, since "The Browser Company" moved on from Arc browser and now it's basically in maintenance mode
+Oh, good catch, I've just noticed that it's listed in deps of `angband` and `narsil` but didn't check if they actually use it. In that case I think it probably makes sense to drop it. The `main` branch has already switched to SDL3 so I guess that future packages, if any, will depend on the next release. No point in keeping a lib that's unlikely to be used.

@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pixelflasher: 8.0.1.0 -> 8.0.3.1
-Date: Thu, 26 Jun 2025 18:48:58 +0000
-Message-ID: <419089.merged.1750963738@nixpkgs.nixlore.dev>
-In-Reply-To: <419089@nixpkgs.nixlore.dev>
-References: <419089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vorta: move to by-name
+Date: Thu, 26 Jun 2025 19:09:30 +0000
+Message-ID: <419419.r2963256527@nixpkgs.nixlore.dev>
+In-Reply-To: <419419@nixpkgs.nixlore.dev>
+References: <419419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419089
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419419#pullrequestreview-2963256527
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 53b8a4618934db6cbcc02359ccfd49ef034f782a.
+Approved.
+
+Reviewed-by: donovanglover <donovanglover@users.noreply.github.com>

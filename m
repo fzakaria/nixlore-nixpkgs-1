@@ -1,15 +1,19 @@
-From: "appsforartists" <appsforartists@users.noreply.github.com>
+From: "aMOPel" <aMOPel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] handheld-daemon: 3.15.10 -> 3.17.6
-Date: Thu, 26 Jun 2025 09:52:45 +0000
-Message-ID: <419156.c3007895069@nixpkgs.nixlore.dev>
-In-Reply-To: <419156@nixpkgs.nixlore.dev>
-References: <419156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] buildDenoPackage: init
+Date: Thu, 26 Jun 2025 10:54:50 +0000
+Message-ID: <419255.c3008066984@nixpkgs.nixlore.dev>
+In-Reply-To: <419255@nixpkgs.nixlore.dev>
+References: <419255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419156#issuecomment-3007895069
-X-GitHub-Login: appsforartists
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419255#issuecomment-3008066984
+X-GitHub-Login: aMOPel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm on SteamOS now, so I'm probably done with Handheld Daemon.
+Update:
+
+implementing the jsr side of things like this went fine.
+
+the url dependencies proved to be more convoluted than expected, since they require custom transformation logic per domain and I haven't fully understood the details yet.

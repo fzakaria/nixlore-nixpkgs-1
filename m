@@ -1,17 +1,27 @@
-From: "thdxr" <thdxr@users.noreply.github.com>
+From: "FKouhai" <FKouhai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] opencode: 0.0.52 -> 0.1.194
-Date: Thu, 26 Jun 2025 13:58:22 +0000
-Message-ID: <419604.c3008600951@nixpkgs.nixlore.dev>
-In-Reply-To: <419604@nixpkgs.nixlore.dev>
-References: <419604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] schedule: init at 0-unstable-2025-03-17
+Date: Thu, 26 Jun 2025 13:59:14 +0000
+Message-ID: <419639.rc2169147371@nixpkgs.nixlore.dev>
+In-Reply-To: <419639.rc2165853126@nixpkgs.nixlore.dev>
+References: <419639@nixpkgs.nixlore.dev> <419639.rc2165853126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419604#issuecomment-3008600951
-X-GitHub-Login: thdxr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419639#discussion_r2169147371
+X-GitHub-Login: FKouhai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-so i think what's adding to the difficulty is we have our cloud stuff in the same repo. opencode itself does not use sharp it's the remote stuff that does
+> diff --git a/pkgs/by-name/sc/schedule/package.nix b/pkgs/by-name/sc/schedule/package.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +  };
+> +
+> +  nativeBuildInputs = [
+> +    meson
+> +    ninja
+> +    pkg-config
+> +    wrapGAppsHook4
+> +    cmake
 
-i'm wondering of `bun install --filter=opencode` would successfully just install packages for opencode itself
+whenever I had cmake removed trying the build it would fail, that's why I kept it

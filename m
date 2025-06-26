@@ -1,33 +1,38 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nix: 2.26.3 -> 2.26.4
+Subject: [PATCH 1/2] python3Packages.bracex: 2.5.post1 -> 2.6
 Date: Thu, 26 Jun 2025 06:58:23 +0000
-Message-ID: <420130.patch.b413859ab000@nixpkgs.nixlore.dev>
-In-Reply-To: <420130@nixpkgs.nixlore.dev>
-References: <420130@nixpkgs.nixlore.dev>
+Message-ID: <420131.patch.a1219a6470c6@nixpkgs.nixlore.dev>
+In-Reply-To: <420131@nixpkgs.nixlore.dev>
+References: <420131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420130/commits/b413859ab0001a861fa65348b1fe7b621f5bb554
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420131/commits/a1219a6470c6a266bb4cff2901ec125a48cc7758
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/package-management/nix/default.nix | 4 ++--
+ pkgs/development/python-modules/bracex/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
-index a0256ca9ffb9..9d89277d8e6a 100644
---- a/pkgs/tools/package-management/nix/default.nix
-+++ b/pkgs/tools/package-management/nix/default.nix
-@@ -236,8 +236,8 @@ lib.makeExtensible (
-       };
+diff --git a/pkgs/development/python-modules/bracex/default.nix b/pkgs/development/python-modules/bracex/default.nix
+index 2e3e847cfadd..6c65ccf0986d 100644
+--- a/pkgs/development/python-modules/bracex/default.nix
++++ b/pkgs/development/python-modules/bracex/default.nix
+@@ -9,13 +9,13 @@
  
-       nix_2_26 = commonMeson {
--        version = "2.26.3";
--        hash = "sha256-5ZV8YqU8mfFmoAMiUEuBqNwk0T3vUR//x1D12BiYCeY=";
-+        version = "2.26.4";
-+        hash = "sha256-WmGMiwwC9RLomNtpDeRoe5bqBAH84A6pLcqi1MbcQi4=";
-         self_attribute_name = "nix_2_26";
-       };
+ buildPythonPackage rec {
+   pname = "bracex";
+-  version = "2.5.post1";
++  version = "2.6";
+   format = "pyproject";
+   disabled = pythonOlder "3.8";
  
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-EsUJUkFb+nc9LZzLjnllG4zbHzGkL2CRuAT2uitKZrY=";
++    hash = "sha256-mPE0fNd+Iu6NlnowrU4xCyM/d1Tb8x/z/Ot2FFukfcc=";
+   };
+ 
+   nativeBuildInputs = [ hatchling ];

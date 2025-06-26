@@ -1,17 +1,17 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: rsudoas
-Date: Thu, 26 Jun 2025 06:03:54 +0000
-Message-ID: <420074.c3007199890@nixpkgs.nixlore.dev>
-In-Reply-To: <420074@nixpkgs.nixlore.dev>
-References: <420074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gemini-cli: init at latest
+Date: Thu, 26 Jun 2025 06:05:01 +0000
+Message-ID: <420119.c3007203102@nixpkgs.nixlore.dev>
+In-Reply-To: <420119@nixpkgs.nixlore.dev>
+References: <420119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/420074#issuecomment-3007199890
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420119#issuecomment-3007203102
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+Ahh right
 
-> How realistic is it that it will be used by other people? It's good that nixpkgs caters to various niches, but if it's a niche of 5 people it's probably too small. A good estimate is checking upstream issues and pull requests, or other software repositories. Library packages should have at least one dependent.
+> * Not end with a period (or any punctuation for that matter).

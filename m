@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pontos: 25.4.0 -> 25.6.0
+Subject: Re: [PATCH 0/2] musl: Mark ELFv1 on 64-bit POWER as an unsupported platform
 Date: Thu, 26 Jun 2025 07:27:51 +0000
-Message-ID: <419719.merged.1750922871@nixpkgs.nixlore.dev>
-In-Reply-To: <419719@nixpkgs.nixlore.dev>
-References: <419719@nixpkgs.nixlore.dev>
+Message-ID: <419970.r2961021999@nixpkgs.nixlore.dev>
+In-Reply-To: <419970@nixpkgs.nixlore.dev>
+References: <419970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419719
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419970#pullrequestreview-2961021999
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 34725f091f8b0d7331efabf8a80875e6447392c7.
+Approved.
+
+Reviewed-by: alyssais <alyssais@users.noreply.github.com>

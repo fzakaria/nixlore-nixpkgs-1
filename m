@@ -1,34 +1,41 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/netbird: robustness improvements
-Date: Thu, 26 Jun 2025 11:59:49 +0000
-Message-ID: <420183.rc2168897653@nixpkgs.nixlore.dev>
-In-Reply-To: <420183.patch.17c0c3293d09@nixpkgs.nixlore.dev>
-References: <420183@nixpkgs.nixlore.dev> <420183.patch.17c0c3293d09@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_fido2-manage:_0-unstable-2024-11-22_=E2=86=92_0?= =?utf-8?q?-unstable-2025-06-06?=
+Date: Thu, 26 Jun 2025 12:01:00 +0000
+Message-ID: <420213.c3008240452@nixpkgs.nixlore.dev>
+In-Reply-To: <420213@nixpkgs.nixlore.dev>
+References: <420213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420183#discussion_r2168897653
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420213#issuecomment-3008240452
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/netbird.nix b/nixos/modules/services/networking/netbird.nix
-> @@ -504,7 +517,14 @@ in
-> [...]
->            wantedBy = [ "multi-user.target" ];
->  
-> -          path = optional (!config.services.resolved.enable) pkgs.openresolv;
-> +          path =
-> +            optional (!config.services.resolved.enable) pkgs.openresolv
-> +            # useful for `netbird debug` system info gathering
-> +            ++ optional config.networking.nftables.enable pkgs.nftables
-> +            ++ optionals (!config.networking.nftables.enable) [
+## `nixpkgs-review` result
 
-```suggestion
-            optionals (!config.services.resolved.enable) [pkgs.openresolv]
-            # useful for `netbird debug` system info gathering
-            ++ optionals config.networking.nftables.enable [pkgs.nftables]
-            ++ optionals (!config.networking.nftables.enable) [
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Optional: same here
+Command: `nixpkgs-review pr 420213`
+Commit: `f1a51fd601a95120643b693af0231e010e7de830`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- fido2-manage
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- fido2-manage
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- fido2-manage

@@ -1,17 +1,19 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "robsliwi" <robsliwi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocmPackages.hiprt: init at 2.5.a21e075.3
-Date: Thu, 26 Jun 2025 10:12:42 +0000
-Message-ID: <411736.c3007956237@nixpkgs.nixlore.dev>
-In-Reply-To: <411736@nixpkgs.nixlore.dev>
-References: <411736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ansible: 11.5.0 -> 11.7.0
+Date: Thu, 26 Jun 2025 11:26:05 +0000
+Message-ID: <411654.r2961744416@nixpkgs.nixlore.dev>
+In-Reply-To: <411654@nixpkgs.nixlore.dev>
+References: <411654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411736#issuecomment-3007956237
-X-GitHub-Login: Flakebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411654#pullrequestreview-2961744416
+X-GitHub-Login: robsliwi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think more properly clr should be listed in buildInputs as opposed to nativeBuildInputs
+Approved.
 
-I agree, it should be a runtime dependency :)
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: robsliwi <robsliwi@users.noreply.github.com>

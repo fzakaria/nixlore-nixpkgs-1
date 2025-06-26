@@ -1,12 +1,12 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] luaPackages.grug-far.nvim: 1.6.41-1 -> 1.6.42-1
-Date: Thu, 26 Jun 2025 23:06:09 +0000
-Message-ID: <420370.patch.eb5f7264dbc5@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] luaPackages.fzf-lua: 0.0.1937-1 -> 0.0.1948-1
+Date: Thu, 26 Jun 2025 23:06:10 +0000
+Message-ID: <420370.patch.6d0d7a606224@nixpkgs.nixlore.dev>
 In-Reply-To: <420370@nixpkgs.nixlore.dev>
 References: <420370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420370/commits/eb5f7264dbc5dc7f77827164b91eb880d9f6c181
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420370/commits/6d0d7a6062248ddc05394568ee84c32df02ad132
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,27 +18,27 @@ Signed-off-by: Austin Horstman <khaneliman12@gmail.com>
  1 file changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
-index 32b3c812dd3b..bbf381ba2213 100644
+index bbf381ba2213..734d2600fea8 100644
 --- a/pkgs/development/lua-modules/generated-packages.nix
 +++ b/pkgs/development/lua-modules/generated-packages.nix
-@@ -903,15 +903,15 @@ final: prev: {
+@@ -814,15 +814,15 @@ final: prev: {
      }:
      buildLuarocksPackage {
-       pname = "grug-far.nvim";
--      version = "1.6.41-1";
-+      version = "1.6.42-1";
+       pname = "fzf-lua";
+-      version = "0.0.1937-1";
++      version = "0.0.1948-1";
        knownRockspec =
          (fetchurl {
--          url = "mirror://luarocks/grug-far.nvim-1.6.41-1.rockspec";
--          sha256 = "0fn3596z1krd916507mg8xczxf3mcxzwp78z58h6g9vnd9l32wn9";
-+          url = "mirror://luarocks/grug-far.nvim-1.6.42-1.rockspec";
-+          sha256 = "0mypn7i1cbjz97mki1adsmdrjgzqd3v4rh49bjrfmkzv2n32sp1z";
+-          url = "mirror://luarocks/fzf-lua-0.0.1937-1.rockspec";
+-          sha256 = "1xmckkrp69kxvcs2k7izrgv8af309hnw2vpdr4wzqrvyx2xvmpjl";
++          url = "mirror://luarocks/fzf-lua-0.0.1948-1.rockspec";
++          sha256 = "1409hywqgs9y6vkrbwd1d5k1fw4a2qrls64npf7ky0wyag0srggb";
          }).outPath;
        src = fetchzip {
--        url = "https://github.com/MagicDuck/grug-far.nvim/archive/1a85fba510c6086b396be5a3c7c77ab32829d7df.zip";
--        sha256 = "1ww5q8lw1lnnisr587kj4gzavscg7j7q473h5i9yjh3ca2lln6wr";
-+        url = "https://github.com/MagicDuck/grug-far.nvim/archive/b3f9412b1ed76f14cfc68e1ee899873544330c80.zip";
-+        sha256 = "1iifqvv6r6gmz0z1jdm290cm12zrv44cy4w758giyw0j4zlcbbhc";
+-        url = "https://github.com/ibhagwan/fzf-lua/archive/c53ba4f40f0514a5038646fb1e9ce05872b18eb1.zip";
+-        sha256 = "0mxlmmnrs74w9b2inkdifykhrc9csfavwj554j82g50jywiq1x24";
++        url = "https://github.com/ibhagwan/fzf-lua/archive/3d4342120cf12f36b60a8161a8835b111ec5ec9a.zip";
++        sha256 = "189dp1yqidah2w9ilhghbx59h470f72iy5kkb1fz09527jn9yd5i";
        };
  
        disabled = luaOlder "5.1";

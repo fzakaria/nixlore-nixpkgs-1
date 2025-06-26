@@ -1,27 +1,28 @@
-From: "jherland" <jherland@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.{everett,comet-ml,cometx}: init at {3.4.0,3.49.11,2.3.1}
-Date: Thu, 26 Jun 2025 09:06:29 +0000
-Message-ID: <419869.rc2168582461@nixpkgs.nixlore.dev>
-In-Reply-To: <419869.rc2168004124@nixpkgs.nixlore.dev>
-References: <419869@nixpkgs.nixlore.dev> <419869.rc2168004124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] fluffychat: 1.27.0 -> 2.0.0
+Date: Thu, 26 Jun 2025 09:09:44 +0000
+Message-ID: <419632.rc2168589472@nixpkgs.nixlore.dev>
+In-Reply-To: <419632.rc2164776220@nixpkgs.nixlore.dev>
+References: <419632@nixpkgs.nixlore.dev> <419632.rc2164776220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419869#discussion_r2168582461
-X-GitHub-Login: jherland
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419632#discussion_r2168589472
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/comet-ml/default.nix b/pkgs/development/python-modules/comet-ml/default.nix
-> @@ -0,0 +1,63 @@
-> [...]
-> +    wrapt
-> +    wurlitzer
-> +  ];
+> diff --git a/pkgs/development/compilers/rust/rust-vendor-src.nix b/pkgs/development/compilers/rust/rust-vendor-src.nix
+> @@ -0,0 +1,6 @@
+> +{ runCommand, rustc }:
 > +
-> +  pythonImportsCheck = [ "comet_ml" ];
-> +
-> +  meta = {
-> +    description = "Comet enables data scientists and teams to track, compare, explain and optimize experiments and models across the model’s entire lifecycle";
+> +runCommand "rust-vendor-src" { } ''
+> +  tar --strip-components=1 -xzf ${rustc.src}
+> +  mv vendor $out
 
-Thanks! Sorry for letting these slip through.
+The exact problem here is, https://github.com/famedly/dart-vodozemac/tree/main/rust can be compiled into both a c library and a wasm library. It is then built by `flutter_rust_bindgen_codegen build-web`, which called
+```
+wasm-pack build -t no-modules -d /build/dart/web/pkg --no-typescript --out-name vodozemac_bindings_dart /build/rust -- -Z build-std=std,panic_abort
+```
+(See https://logs.ofborg.org/?key=nixos/nixpkgs.419632&attempt_id=a42fef5d-710c-41bb-ba57-413d45619207)
+And `-Z build-std=std,panic_abort` rebuilds std which requires `rustPlatform.rustLibSrc`, and the dependencies listed in its `Cargo.lock`. Since this vendor directory should be a superset of `rustLibSrc` dependencies (as it should include all rustc dependencies), I made use of it to avoid trying to fetch the vendor of that `Cargo.lock` again.

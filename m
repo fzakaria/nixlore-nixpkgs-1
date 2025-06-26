@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amp-cli: 0.0.1750147289-g2a47fe -> 0.0.1750924878-gfee7d7
-Date: Thu, 26 Jun 2025 13:06:25 +0000
-Message-ID: <420181.c3008433801@nixpkgs.nixlore.dev>
-In-Reply-To: <420181@nixpkgs.nixlore.dev>
-References: <420181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] breitbandmessung: 3.8.0 -> 3.9.0, update electron, move to by-name
+Date: Thu, 26 Jun 2025 13:07:04 +0000
+Message-ID: <420158.merged.1750943224@nixpkgs.nixlore.dev>
+In-Reply-To: <420158@nixpkgs.nixlore.dev>
+References: <420158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420181#issuecomment-3008433801
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420158
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Merged into master as 2657a2e434d192939d98249abdd733ebec58b478.

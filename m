@@ -1,15 +1,19 @@
-From: "vinnymeller" <vinnymeller@users.noreply.github.com>
+From: "avdv" <avdv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gemini-cli: init at 0.1.5
-Date: Thu, 26 Jun 2025 05:23:38 +0000
-Message-ID: <419945.r2960590109@nixpkgs.nixlore.dev>
-In-Reply-To: <419945@nixpkgs.nixlore.dev>
-References: <419945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] colorls: fix local gem ignored warning
+Date: Thu, 26 Jun 2025 05:53:27 +0000
+Message-ID: <419968.r2960672095@nixpkgs.nixlore.dev>
+In-Reply-To: <419968@nixpkgs.nixlore.dev>
+References: <419968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419945#pullrequestreview-2960590109
-X-GitHub-Login: vinnymeller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419968#pullrequestreview-2960672095
+X-GitHub-Login: avdv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+Thank you!
+
+Reviewed-by: avdv <avdv@users.noreply.github.com>

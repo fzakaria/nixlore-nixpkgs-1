@@ -1,17 +1,20 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nominatim-ui: init at 3.7.1
-Date: Thu, 26 Jun 2025 10:34:34 +0000
-Message-ID: <420151.r2961605740@nixpkgs.nixlore.dev>
-In-Reply-To: <420151@nixpkgs.nixlore.dev>
-References: <420151@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.05] mautrix-signal: 0.8.3 -> 0.8.4
+Date: Thu, 26 Jun 2025 10:35:21 +0000
+Message-ID: <420190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420151#pullrequestreview-2961605740
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420190
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-25.05`, triggered by a label in #417313.
 
-Reviewed-by: acid-bong <acid-bong@users.noreply.github.com>
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/420190
+base-commit: 07db7d95d8c4500f6642cacbe7e8d288734a3079

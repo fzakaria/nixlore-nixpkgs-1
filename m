@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "aidalgol" <aidalgol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kdePackages.koi: Fix changing theme and icons
-Date: Mon, 16 Jun 2025 15:18:24 +0000
-Message-ID: <344580.closed.1750087104@nixpkgs.nixlore.dev>
-In-Reply-To: <344580@nixpkgs.nixlore.dev>
-References: <344580@nixpkgs.nixlore.dev>
+Subject: Re: KleverNotes: broken text rendering
+Date: Thu, 26 Jun 2025 09:18:06 +0000
+Message-ID: <344960.c3007791761@nixpkgs.nixlore.dev>
+In-Reply-To: <344960@nixpkgs.nixlore.dev>
+References: <344960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344580
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344960#issuecomment-3007791761
+X-GitHub-Login: aidalgol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I just tried running KleverNotes again after updating my system profile, since there have been several major KDE updates since I raised this issue, and the text rendering works fine now.

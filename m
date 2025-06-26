@@ -1,17 +1,17 @@
-From: "Denperidge" <Denperidge@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] filebrowser-quantum: init at 0.7.10-beta
-Date: Thu, 26 Jun 2025 11:26:34 +0000
-Message-ID: <419206.c3008149681@nixpkgs.nixlore.dev>
-In-Reply-To: <419206@nixpkgs.nixlore.dev>
-References: <419206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nss_latest: 3.112 -> 3.113
+Date: Thu, 26 Jun 2025 11:56:07 +0000
+Message-ID: <419154.c3008227351@nixpkgs.nixlore.dev>
+In-Reply-To: <419154@nixpkgs.nixlore.dev>
+References: <419154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419206#issuecomment-3008149681
-X-GitHub-Login: Denperidge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419154#issuecomment-3008227351
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I've created a module for filebrowser quantum over [here](https://codeberg.org/gelei/nixdots/src/branch/main/modules/nixos/filebrowser-quantum.nix), but i'm not sure what the best way is to upstream this module
+> Eh, what's up with the target branch 🤦
 
-You can create a repo on GitHub, use `git remote add github https://github.com/yourname/repo.git, push your module branch to it, open pull request, badabingbadabboom
+Prime example of why I want to prevent creation of arbitrary branches in the nixpkgs repo itself :D

@@ -1,15 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "mrdev023" <mrdev023@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bashdb: 5.0-1.1.2 -> 5.2-1.1.2
-Date: Sat, 21 Jun 2025 04:59:35 +0000
-Message-ID: <331015.closed.1750481975@nixpkgs.nixlore.dev>
-In-Reply-To: <331015@nixpkgs.nixlore.dev>
-References: <331015@nixpkgs.nixlore.dev>
+Subject: Re: Package request: wallpaper-engine-kde-plugin (for both Plasma 5 and Plasma 6)
+Date: Thu, 26 Jun 2025 19:23:50 +0000
+Message-ID: <330926.c3009677038@nixpkgs.nixlore.dev>
+In-Reply-To: <330926@nixpkgs.nixlore.dev>
+References: <330926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331015
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330926#issuecomment-3009677038
+X-GitHub-Login: mrdev023
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Is available only for plasma 6 kdePackages.wallpaper-engine-plugin

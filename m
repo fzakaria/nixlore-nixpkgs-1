@@ -1,15 +1,21 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] electron_34-bin: mark as insecure because it's EOL; electron-source.electron_34: remove as it's EOL
-Date: Thu, 26 Jun 2025 18:27:54 +0000
-Message-ID: <419903.c3009455339@nixpkgs.nixlore.dev>
-In-Reply-To: <419903@nixpkgs.nixlore.dev>
-References: <419903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] winterreise: init at 2.1
+Date: Thu, 26 Jun 2025 18:28:01 +0000
+Message-ID: <419741.r2963119660@nixpkgs.nixlore.dev>
+In-Reply-To: <419741@nixpkgs.nixlore.dev>
+References: <419741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419903#issuecomment-3009455339
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419741#pullrequestreview-2963119660
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll update webcord-vencord tomorrow (roughly 16 hours from now on.)
+Approved.
+
+Phew, finally done. Great job!
+
+Welcome to the Nixpkgs and good luck nixing
+
+Reviewed-by: acid-bong <acid-bong@users.noreply.github.com>

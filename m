@@ -1,23 +1,19 @@
-From: "polyfloyd" <polyfloyd@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] neovim: Make it possible to configure using Lua
-Date: Thu, 26 Jun 2025 21:29:46 +0000
-Message-ID: <410308.rc2170053741@nixpkgs.nixlore.dev>
-In-Reply-To: <410308.rc2170049592@nixpkgs.nixlore.dev>
-References: <410308@nixpkgs.nixlore.dev> <410308.rc2170049592@nixpkgs.nixlore.dev>
+Date: Thu, 26 Jun 2025 21:34:25 +0000
+Message-ID: <410308.r2963739730@nixpkgs.nixlore.dev>
+In-Reply-To: <410308@nixpkgs.nixlore.dev>
+References: <410308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410308#discussion_r2170053741
-X-GitHub-Login: polyfloyd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410308#pullrequestreview-2963739730
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/neovim.nix b/nixos/modules/programs/neovim.nix
-> @@ -75,6 +75,9 @@ in
->            customRC = '''
->              " here your custom configuration goes!
->            ''';
-> +          customLuaRC = '''
-> +            -- or if you prefer Lua, your Lua configuration goes here!
+Approved.
 
-:+1:
+Nice
+
+Reviewed-by: raboof <raboof@users.noreply.github.com>

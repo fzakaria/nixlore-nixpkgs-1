@@ -1,15 +1,21 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "merrkry" <merrkry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] buildbox: 1.3.11 -> 1.3.21
-Date: Thu, 26 Jun 2025 18:15:35 +0000
-Message-ID: <419959.merged.1750961735@nixpkgs.nixlore.dev>
-In-Reply-To: <419959@nixpkgs.nixlore.dev>
-References: <419959@nixpkgs.nixlore.dev>
+Subject: Re: linux-firmware: amdgpu still broken on 20250621
+Date: Thu, 26 Jun 2025 18:23:12 +0000
+Message-ID: <419838.c3009430710@nixpkgs.nixlore.dev>
+In-Reply-To: <419838@nixpkgs.nixlore.dev>
+References: <419838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419959
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/419838#issuecomment-3009430710
+X-GitHub-Login: merrkry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 92ef68a4941aca4ec2983ec5c127b62df0cc32f9.
+> I'm pretty sure what's happening here is a variety of unrelated bugs at this point. linux-firmware tags are really not "tested" that much, they're just tagged every once in a while.
+
+What I mean by "test" is that official tagged releases are actually used by unstable users and potentially other distros. We have more real world reports on if it works (obviously we are talking about minimal usability here) or not.
+
+Every update introduces some changes with unforseen side-effects, especially in consideration of amdgpu's worrying quality control. While delivering the updates, I wonder if we might, to some extent, limit the frequencies these possibilities are introduced i.e. limit ourselves to a set of tags (namely "official" releases), and prefer revert instead of bumping forward to random date tags.
+
+Just personal opnion. Maybe "unstable should be unstable" and we should understandably be more aggressive on this.

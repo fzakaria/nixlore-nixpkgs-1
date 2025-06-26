@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.jenkinsapi: fix build
-Date: Thu, 26 Jun 2025 12:23:56 +0000
-Message-ID: <420212.merged.1750940636@nixpkgs.nixlore.dev>
-In-Reply-To: <420212@nixpkgs.nixlore.dev>
-References: <420212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gemini-cli: init at latest
+Date: Thu, 26 Jun 2025 12:25:46 +0000
+Message-ID: <420119.c3008310918@nixpkgs.nixlore.dev>
+In-Reply-To: <420119@nixpkgs.nixlore.dev>
+References: <420119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420212
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420119#issuecomment-3008310918
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as df6ad2118bd2d7855a42c11bdf02e84f96924715.
+> Closing this PR in favor of #419945 which has been created before this one.
+
+I think I also prefer the code in that, I just packaged this hastily to try it out :p

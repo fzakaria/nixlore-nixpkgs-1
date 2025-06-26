@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "DieracDelta" <DieracDelta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.meshtastic: 2.6.3 -> 2.6.4
-Date: Thu, 26 Jun 2025 14:08:19 +0000
-Message-ID: <420142.merged.1750946899@nixpkgs.nixlore.dev>
-In-Reply-To: <420142@nixpkgs.nixlore.dev>
-References: <420142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] readest: 0.9.60 -> 0.9.61
+Date: Thu, 26 Jun 2025 14:08:29 +0000
+Message-ID: <420232.r2962276628@nixpkgs.nixlore.dev>
+In-Reply-To: <420232@nixpkgs.nixlore.dev>
+References: <420232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420142
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420232#pullrequestreview-2962276628
+X-GitHub-Login: DieracDelta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 444d1e37eaa1e2dd08437a2a25ed6d67a2aeb545.
+Approved.
+
+Reviewed-by: DieracDelta <DieracDelta@users.noreply.github.com>

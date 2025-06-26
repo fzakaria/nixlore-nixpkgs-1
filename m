@@ -1,17 +1,21 @@
-From: "blackxored" <blackxored@users.noreply.github.com>
+From: "yzx9" <yzx9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: linux-firmware: amdgpu still broken on 20250621
-Date: Thu, 26 Jun 2025 02:31:49 +0000
-Message-ID: <419838.c3006836166@nixpkgs.nixlore.dev>
-In-Reply-To: <419838@nixpkgs.nixlore.dev>
-References: <419838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.warp-lang: fix CUDA build
+Date: Thu, 26 Jun 2025 02:49:57 +0000
+Message-ID: <419750.r2960318657@nixpkgs.nixlore.dev>
+In-Reply-To: <419750@nixpkgs.nixlore.dev>
+References: <419750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/419838#issuecomment-3006836166
-X-GitHub-Login: blackxored
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419750#pullrequestreview-2960318657
+X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've been having Firefox crash intermittently and I reckon is because of libva and this faulty firmware release hiccup that's been going on, unfortunately it is refusing to save crash dumps so I haven't been able to report this further.  
+Approved.
 
-EDIT: still crashing in `cbbce56`. I could tell even before the crash since I lost video output on early boot, since I load amdgpu early so it picks that up instead of my other GPU.
+Thanks for the great work! I just have a few nits.
+
+BTW, it looks like I still have a lot to learn about CUDA in Nix. Are there any good resources or documentation you’d recommend?
+
+Reviewed-by: yzx9 <yzx9@users.noreply.github.com>

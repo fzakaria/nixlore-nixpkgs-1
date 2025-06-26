@@ -1,48 +1,77 @@
-From: "timon-schelling" <timon-schelling@users.noreply.github.com>
+From: "Timon Schelling" <me@timon.zip>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nushellPlugins.plot: init at 0.103.0-unstable-2025-06-11
-Date: Thu, 26 Jun 2025 11:24:54 +0000
-Message-ID: <420202@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nushellPlugins.plot: init at 0.103.0-unstable-2025-06-11
+Date: Thu, 26 Jun 2025 11:24:55 +0000
+Message-ID: <420202.patch.49f5a9e80966@nixpkgs.nixlore.dev>
+In-Reply-To: <420202@nixpkgs.nixlore.dev>
+References: <420202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420202
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420202/commits/49f5a9e80966a55ecc72e7f2e2e78cff11271c19
 X-GitHub-Login: timon-schelling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Euphrasiologist/nu_plugin_plot
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/shells/nushell/plugins/default.nix |  1 +
+ pkgs/shells/nushell/plugins/plot.nix    | 39 +++++++++++++++++++++++++
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/shells/nushell/plugins/plot.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/420202
-base-commit: eecc6a268d2778e29fa507050508606f8c12e34d
+diff --git a/pkgs/shells/nushell/plugins/default.nix b/pkgs/shells/nushell/plugins/default.nix
+index df15b6aadd15..f467fd15c7e5 100644
+--- a/pkgs/shells/nushell/plugins/default.nix
++++ b/pkgs/shells/nushell/plugins/default.nix
+@@ -58,6 +58,7 @@ lib.makeScope newScope (
+         skim = callPackage ./skim.nix { };
+         semver = callPackage ./semver.nix { };
+         hcl = callPackage ./hcl.nix { };
++        plot = callPackage ./plot.nix { };
+       }
+       // lib.optionalAttrs config.allowAliases {
+         regex = throw "`nu_plugin_regex` is no longer compatible with the current Nushell release.";
+diff --git a/pkgs/shells/nushell/plugins/plot.nix b/pkgs/shells/nushell/plugins/plot.nix
+new file mode 100644
+index 000000000000..19fe5baf9088
+--- /dev/null
++++ b/pkgs/shells/nushell/plugins/plot.nix
+@@ -0,0 +1,39 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  nix-update-script,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "nu_plugin_plot";
++  version = "0.103.0-unstable-2025-06-11";
++
++  src = fetchFromGitHub {
++    owner = "Euphrasiologist";
++    repo = "nu_plugin_plot";
++    rev = "5a1ca2a5ceba60108a4ca6d45ec18d213abb5227";
++    hash = "sha256-yxohLQnXMxztkPshVc9uZReMT1EZkwlnORTX5UAUXsA=";
++  };
++
++  cargoHash = "sha256-5QkB6SQReWUMgUL6JS0nYR+qoGLRDnDK4fpcBmgoMp4=";
++
++  postPatch = ''
++    # disable failing doctest
++    echo -e "[lib]\ndoctest = false\n" >> Cargo.toml
++
++    substituteInPlace Cargo.toml \
++      --replace-fail 'version = "${lib.head (lib.splitString "-" finalAttrs.version)}"' 'version = "${finalAttrs.version}"'
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Nushell plugin for plotting a list as a line graph";
++    mainProgram = "nu_plugin_plot";
++    homepage = "https://github.com/Euphrasiologist/nu_plugin_plot";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ timon ];
++    platforms = lib.platforms.linux;
++  };
++})

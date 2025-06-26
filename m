@@ -1,115 +1,52 @@
-From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] OVMF: include UninstallMemAttrProtocol patch
-Date: Thu, 26 Jun 2025 00:05:31 +0000
-Message-ID: <420069.c3006576382@nixpkgs.nixlore.dev>
-In-Reply-To: <420069@nixpkgs.nixlore.dev>
-References: <420069@nixpkgs.nixlore.dev>
+Subject: Package request: bash2json
+Date: Thu, 26 Jun 2025 00:06:43 +0000
+Message-ID: <420076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420069#issuecomment-3006576382
-X-GitHub-Login: surfaceflinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/420076
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### Describe the package
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+ The most bash-based JSON parser
 
-Command: `nixpkgs-review`
-Commit: `11b932cb61c11ebae3d9eaed966f76e063ba42df`
+### Upstream homepage
+
+https://github.com/Tirito6626/bash2json
+
+### Source URL
+
+https://github.com/Tirito6626/bash2json
+
+### License
+
+Apache-2.0
+
+### Platforms
+
+All
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### For this package's maintainers:
+
+
+Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
 ---
-### `x86_64-linux`
 
-  :fast_forward: 2 packages marked as broken and skipped:
+Add a :+1: [reaction] to [issues you find important].
 
-- htcondor
-- qubes-core-vchan-xen
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
-  :x: 3 packages failed to build:
-
-- diffoscope
-- diffoscope.dist
-- diffoscope.man
-
-  :white_check_mark: 74 packages built:
-
-- OVMF
-- OVMF-cloud-hypervisor
-- OVMF-cloud-hypervisor.fd
-- OVMF.fd
-- OVMFFull
-- OVMFFull.fd
-- appvm
-- collectd
-- docker-machine-kvm2
-- fdroidserver
-- fdroidserver.dist
-- gnome-boxes
-- goldboot
-- guestfs-tools
-- libguestfs (python313Packages.guestfs)
-- libguestfs-with-appliance
-- libguestfs-with-appliance.guestfsd
-- libguestfs.guestfsd (python313Packages.guestfs.guestfsd)
-- librenms
-- libvirt
-- libvirt-glib
-- libvirt-glib.dev
-- libvirt-glib.devdoc
-- libvmi
-- libvmi.dev
-- libvmi.lib
-- lxd-lts
-- mgmt
-- minikube
-- multipass
-- ocamlPackages.ocaml_libvirt
-- perl538Packages.SysVirt
-- perl538Packages.SysVirt.devdoc
-- perl540Packages.SysVirt
-- perl540Packages.SysVirt.devdoc
-- podman-bootc
-- prometheus-libvirt-exporter
-- python312Packages.guestfs
-- python312Packages.guestfs.guestfsd
-- python312Packages.libvirt
-- python312Packages.libvirt.dist
-- python312Packages.xen
-- python312Packages.xen.boot
-- python312Packages.xen.dev
-- python312Packages.xen.doc
-- python312Packages.xen.man
-- python313Packages.libvirt
-- python313Packages.libvirt.dist
-- xen (python313Packages.xen)
-- xen.boot (python313Packages.xen.boot)
-- xen.dev (python313Packages.xen.dev)
-- xen.doc (python313Packages.xen.doc)
-- xen.man (python313Packages.xen.man)
-- qemu_xen
-- qemu_xen.debug
-- qemu_xen.doc
-- qemu_xen.ga
-- quickemu
-- quickgui
-- quickgui.debug
-- quickgui.pubcache
-- rubyPackages.ruby-libvirt
-- rubyPackages_3_1.ruby-libvirt
-- rubyPackages_3_2.ruby-libvirt
-- rubyPackages_3_4.ruby-libvirt
-- vagrant
-- virt-manager
-- virt-manager-qt
-- virt-top
-- virt-v2v
-- virt-viewer
-- virtnbdbackup
-- virtnbdbackup.dist
-- xen-guest-agent
-
-<hr>
-
-diffoscope failing filename tests probably because of me using zfs
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/420076

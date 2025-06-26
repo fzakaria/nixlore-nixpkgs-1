@@ -1,15 +1,15 @@
-From: "Rijndael1998" <Rijndael1998@users.noreply.github.com>
+From: "alexstaeding" <alexstaeding@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: opensplat
-Date: Wed, 25 Jun 2025 23:52:07 +0000
-Message-ID: <414981.closed.1750895527@nixpkgs.nixlore.dev>
-In-Reply-To: <414981@nixpkgs.nixlore.dev>
-References: <414981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] feishin: 0.12.6 -> 0.17.0
+Date: Thu, 26 Jun 2025 14:50:13 +0000
+Message-ID: <414929.c3008770590@nixpkgs.nixlore.dev>
+In-Reply-To: <414929@nixpkgs.nixlore.dev>
+References: <414929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/414981
-X-GitHub-Login: Rijndael1998
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414929#issuecomment-3008770590
+X-GitHub-Login: alexstaeding
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Should we maybe jump to 0.16.0 now? https://github.com/jeffvli/feishin/releases/tag/v0.16.0

@@ -1,16 +1,21 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "cameronraysmith" <cameronraysmith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gemini-cli: init at 0.1.5
-Date: Thu, 26 Jun 2025 13:39:33 +0000
-Message-ID: <419945.c3008539683@nixpkgs.nixlore.dev>
-In-Reply-To: <419945@nixpkgs.nixlore.dev>
-References: <419945@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_star_2.7.10b_=E2=86=92_2.7.11b?=
+Date: Thu, 26 Jun 2025 13:39:35 +0000
+Message-ID: <419752.c3008539775@nixpkgs.nixlore.dev>
+In-Reply-To: <419752@nixpkgs.nixlore.dev>
+References: <419752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419945#issuecomment-3008539683
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/419752#issuecomment-3008539775
+X-GitHub-Login: cameronraysmith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #420243
+Sounds great. Thank you so much!
+
+We can continue discussing how to enhance the derivation with additional platform and architecture support in
+
+- https://github.com/NixOS/nixpkgs/issues/420249
+
+after #419937 is merged.

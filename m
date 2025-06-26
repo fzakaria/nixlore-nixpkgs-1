@@ -1,8 +1,8 @@
 From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Package request: rsudoas
-Date: Thu, 26 Jun 2025 11:49:58 +0000
-Message-ID: <420074.closed.1750938598@nixpkgs.nixlore.dev>
+Date: Thu, 26 Jun 2025 11:50:06 +0000
+Message-ID: <420074.closed.1750938606@nixpkgs.nixlore.dev>
 In-Reply-To: <420074@nixpkgs.nixlore.dev>
 References: <420074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed as not planned.

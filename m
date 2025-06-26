@@ -1,54 +1,27 @@
-From: "name_snrl" <Demogorgon-74@ya.ru>
+From: "caguiclajmg" <caguiclajmg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pkgs-lib/hocon: separate includes from the following fields
-Date: Thu, 26 Jun 2025 13:36:23 +0000
-Message-ID: <420239.patch.935f232934b9@nixpkgs.nixlore.dev>
-In-Reply-To: <420239@nixpkgs.nixlore.dev>
-References: <420239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] epson_202101w: init at 1.0.2
+Date: Thu, 26 Jun 2025 13:37:46 +0000
+Message-ID: <420219.rc2169099106@nixpkgs.nixlore.dev>
+In-Reply-To: <420219.rc2169001213@nixpkgs.nixlore.dev>
+References: <420219@nixpkgs.nixlore.dev> <420219.rc2169001213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420239/commits/935f232934b9453369d86203a30513c346ac7986
-X-GitHub-Login: name-snrl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420219#discussion_r2169099106
+X-GitHub-Login: caguiclajmg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/pkgs-lib/formats/hocon/src/src/main.rs            | 10 ++++++++--
- .../formats/hocon/test/comprehensive/expected.txt      |  1 +
- 2 files changed, 9 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ep/epson-202101w/package.nix b/pkgs/by-name/ep/epson-202101w/package.nix
+> @@ -0,0 +1,85 @@
+> [...]
+> +  file,
+> +  libjpeg,
+> +  cups,
+> +}:
+> +
+> +let
+> +  version = "1.0.2";
+> +  filterVersion = "1.0.2";
 
-diff --git a/pkgs/pkgs-lib/formats/hocon/src/src/main.rs b/pkgs/pkgs-lib/formats/hocon/src/src/main.rs
-index 2e53f3fd5659..3262be5d4428 100644
---- a/pkgs/pkgs-lib/formats/hocon/src/src/main.rs
-+++ b/pkgs/pkgs-lib/formats/hocon/src/src/main.rs
-@@ -210,10 +210,16 @@ impl ToString for HOCONValue {
-                 let content = (if includes.is_empty() {
-                     items
-                 } else {
--                    format!("{}{}", includes, items)
-+                    format!("{}\n{}", includes, items)
-                 })
-                 .split('\n')
--                .map(|s| format!("  {}", s))
-+                .map(|s| {
-+                    if s.is_empty() {
-+                        "".to_string()
-+                    } else {
-+                        format!("  {}", s)
-+                    }
-+                })
-                 .collect::<Vec<String>>()
-                 .join("\n");
- 
-diff --git a/pkgs/pkgs-lib/formats/hocon/test/comprehensive/expected.txt b/pkgs/pkgs-lib/formats/hocon/test/comprehensive/expected.txt
-index ec196be4f686..a9c477ea006c 100644
---- a/pkgs/pkgs-lib/formats/hocon/test/comprehensive/expected.txt
-+++ b/pkgs/pkgs-lib/formats/hocon/test/comprehensive/expected.txt
-@@ -42,6 +42,7 @@
-     include required(file("/nix/store/ccnzr53dpipdacxgci3ii3bqacvb5hxm-hocon-test-include.conf"))
-     include "/nix/store/ccnzr53dpipdacxgci3ii3bqacvb5hxm-hocon-test-include.conf"
-     include url("https://example.com")
-+
-   }
- }
- 
+Fixed. They can, but rarely; some of the previous Epson packages do. Easy to split if that becomes the case.

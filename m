@@ -1,27 +1,34 @@
-From: "zspher" <zspher@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] rofi-calc: 2.3.1 -> 2.3.2
-Date: Thu, 26 Jun 2025 12:56:17 +0000
-Message-ID: <416452.rc2169007971@nixpkgs.nixlore.dev>
-In-Reply-To: <416452.rc2168299799@nixpkgs.nixlore.dev>
-References: <416452@nixpkgs.nixlore.dev> <416452.rc2168299799@nixpkgs.nixlore.dev>
+Date: Thu, 26 Jun 2025 13:12:40 +0000
+Message-ID: <416452.c3008452288@nixpkgs.nixlore.dev>
+In-Reply-To: <416452@nixpkgs.nixlore.dev>
+References: <416452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416452#discussion_r2169007971
-X-GitHub-Login: zspher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416452#issuecomment-3008452288
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ro/rofi-calc/package.nix b/pkgs/by-name/ro/rofi-calc/package.nix
-> @@ -37,12 +39,16 @@ stdenv.mkDerivation rec {
-> [...]
-> -    sed "s|qalc_binary = \"qalc\"|qalc_binary = \"${libqalculate}/bin/qalc\"|" -i src/calc.c
-> +    substituteInPlace src/calc.c --replace-fail \
-> +      "qalc_binary = \"qalc\"" \
-> +      "qalc_binary = \"${libqalculate}/bin/qalc\""
-> +
-> +    substituteInPlace src/meson.build --replace-fail \
-> +      "rofi.get_variable('pluginsdir')" \
-> +      "'$out/rofi/lib'"
+## `nixpkgs-review` result
 
-hi, that was a mistake on my part, it should be `$out/lib/rofi`. This comes from the deleted patch. And is necessary to hardcode because otherwise meson will fail.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 416452`
+Commit: `9e3145ac37bebd94049fdbfdcb5a92798efe491d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rofi-calc
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rofi-calc

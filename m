@@ -1,15 +1,17 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "bwolf" <bwolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [Backport release-24.11] git-lfs: 3.5.1 -> 3.6.1; assorted other commits
-Date: Thu, 26 Jun 2025 14:15:00 +0000
-Message-ID: <419769.c3008654547@nixpkgs.nixlore.dev>
-In-Reply-To: <419769@nixpkgs.nixlore.dev>
-References: <419769@nixpkgs.nixlore.dev>
+Subject: Re: linux-firmware: amdgpu still broken on 20250621
+Date: Thu, 26 Jun 2025 14:21:33 +0000
+Message-ID: <419838.c3008675837@nixpkgs.nixlore.dev>
+In-Reply-To: <419838@nixpkgs.nixlore.dev>
+References: <419838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419769#issuecomment-3008654547
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/419838#issuecomment-3008675837
+X-GitHub-Login: bwolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(Oops it's actually April 5, but same idea :) )
+I'm currently really frustated about this situtation. I mean I have to downgrade my work machine to `nixos-25.05` in order to fix this without luck. Normally I use unstable without any problems. Now we have this problem even in a released version. That shoulden't happen at. What do you think Firmware blobs are too critical to push in between. I'm eager to here you!
+
+Sorry for my broken english

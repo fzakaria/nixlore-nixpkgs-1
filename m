@@ -1,13 +1,13 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] python3Packages.niquests: init at 3.14.1
-Date: Thu, 26 Jun 2025 05:56:40 +0000
-Message-ID: <419602.rc2168188211@nixpkgs.nixlore.dev>
+Date: Thu, 26 Jun 2025 06:02:02 +0000
+Message-ID: <419602.rc2168198849@nixpkgs.nixlore.dev>
 In-Reply-To: <419602.rc2166818097@nixpkgs.nixlore.dev>
 References: <419602@nixpkgs.nixlore.dev> <419602.rc2166818097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419602#discussion_r2168188211
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419602#discussion_r2168198849
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    cmake
 > +    rustfmt
 
-did you build it in a devshell and then with Nix or immediately with Nix? i wonder which of the environments might've called rustfmt
-
-(who the hell checks the formatting during build?)
+The latter.

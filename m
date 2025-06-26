@@ -1,16 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix: 2.26.3 -> 2.26.4
-Date: Thu, 26 Jun 2025 04:46:05 +0000
-Message-ID: <419839.c3007035450@nixpkgs.nixlore.dev>
-In-Reply-To: <419839@nixpkgs.nixlore.dev>
-References: <419839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-commander-rs: 0.10.1 -> 1.0.0
+Date: Thu, 26 Jun 2025 04:48:18 +0000
+Message-ID: <419963.c3007038639@nixpkgs.nixlore.dev>
+In-Reply-To: <419963@nixpkgs.nixlore.dev>
+References: <419963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419839#issuecomment-3007035450
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419963#issuecomment-3007038639
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #420114
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 419963`
+Commit: `1c57ff7b201d9bcb2e82f4b8ec8acc64298dce3a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- matrix-commander-rs

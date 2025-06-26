@@ -1,13 +1,13 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] {envision-unwrapped, envision}: add txkyel as maintainer
-Date: Thu, 26 Jun 2025 09:57:39 +0000
-Message-ID: <374602.rc2168685631@nixpkgs.nixlore.dev>
+Date: Thu, 26 Jun 2025 12:08:12 +0000
+Message-ID: <374602.rc2168911995@nixpkgs.nixlore.dev>
 In-Reply-To: <374602.rc1949291957@nixpkgs.nixlore.dev>
 References: <374602@nixpkgs.nixlore.dev> <374602.rc1949291957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374602#discussion_r2168685631
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374602#discussion_r2168911995
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +  txkyel = {
 > +    email = "56144092+txkyel@users.noreply.github.com";
 
-@pandapip1 please remove the email as discussed, and then we can merge.
+Whoops, sorry, I forgot this was my own PR.

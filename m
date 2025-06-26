@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.reptor: 0.28 -> 0.31
-Date: Thu, 26 Jun 2025 09:25:43 +0000
-Message-ID: <416830.c3007814140@nixpkgs.nixlore.dev>
+Date: Thu, 26 Jun 2025 09:30:56 +0000
+Message-ID: <416830.c3007829344@nixpkgs.nixlore.dev>
 In-Reply-To: <416830@nixpkgs.nixlore.dev>
 References: <416830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416830#issuecomment-3007814140
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416830#issuecomment-3007829344
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

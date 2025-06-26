@@ -1,15 +1,34 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] gradle-dependency-tree-diff: init at 1.2.1
-Date: Thu, 26 Jun 2025 20:26:43 +0000
-Message-ID: <415104.merged.1750969603@nixpkgs.nixlore.dev>
-In-Reply-To: <415104@nixpkgs.nixlore.dev>
-References: <415104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] soundsource: 5.8.2 -> 5.8.3
+Date: Thu, 26 Jun 2025 20:31:20 +0000
+Message-ID: <415298.c3009902925@nixpkgs.nixlore.dev>
+In-Reply-To: <415298@nixpkgs.nixlore.dev>
+References: <415298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415104
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415298#issuecomment-3009902925
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 23f6d6e845aaef68ed2cca0bd62732e2806e81c6.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 415298`
+Commit: `b20752d317ccfad7a57a5d4962401d0358848218`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- soundsource
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- soundsource

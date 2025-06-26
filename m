@@ -1,13 +1,13 @@
-From: "addict3d" <addict3d@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.diagrams: fix add missing pngs
-Date: Thu, 26 Jun 2025 16:02:38 +0000
-Message-ID: <417585.rc2169407488@nixpkgs.nixlore.dev>
+Date: Thu, 26 Jun 2025 16:09:10 +0000
+Message-ID: <417585.rc2169418526@nixpkgs.nixlore.dev>
 In-Reply-To: <417585.rc2152608308@nixpkgs.nixlore.dev>
 References: <417585@nixpkgs.nixlore.dev> <417585.rc2152608308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417585#discussion_r2169407488
-X-GitHub-Login: addict3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417585#discussion_r2169418526
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,6 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +    # Fix poetry include, https://github.com/mingrammer/diagrams/pull/1128
 > +    (fetchpatch {
 
-Okay, assuming I duplicate my patch to be vendored in this commit, what about the other instance of this immediately above the patch I was adding?
-
-Do I need to open a separate PR to vendor that patch too or can it be left alone to possibly break later?
+You can vendor that patch as well.

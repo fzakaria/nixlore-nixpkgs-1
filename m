@@ -1,27 +1,29 @@
-From: "ereslibre" <ereslibre@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: docker: nvidia container runtime (`--gpus all`) broken on NixOS 25.05
-Date: Thu, 26 Jun 2025 06:45:35 +0000
-Message-ID: <419597.c3007344642@nixpkgs.nixlore.dev>
-In-Reply-To: <419597@nixpkgs.nixlore.dev>
-References: <419597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd-lsp: init at 0.1.0
+Date: Thu, 26 Jun 2025 06:46:12 +0000
+Message-ID: <420044.rc2168289714@nixpkgs.nixlore.dev>
+In-Reply-To: <420044.patch.d6e9e4dd51e7@nixpkgs.nixlore.dev>
+References: <420044@nixpkgs.nixlore.dev> <420044.patch.d6e9e4dd51e7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/419597#issuecomment-3007344642
-X-GitHub-Login: ereslibre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420044#discussion_r2168289714
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello @Interpause,
+> diff --git a/pkgs/by-name/sy/systemd-lsp/package.nix b/pkgs/by-name/sy/systemd-lsp/package.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +  pname = "systemd-lsp";
+> +  version = "0-unstable-2025-06-25";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "JFryy";
+> +    repo = "systemd-lsp";
+> +    rev = "9834de8b338796755e5d3bd0dede5075c11662b9";
+> +    sha256 = "sha256-xKVmpjcKAvoyBUd7W5sl72YiPtj/7U315IkbCz0njHw=";
 
-I found some time yesterday to debug and inspect the issue. I will write a more detailed response later tonight/tomorrow tops, and hopefully open a PR along that time too. Right now:
-
-```
-❯ docker run --rm --runtime=nvidia --gpus=all -it ubuntu:latest nvidia-smi -L
-GPU 0: NVIDIA GeForce RTX 4090 (UUID: GPU-c475e08b-0cc5-f5aa-4326-99699429b449)
-GPU 1: NVIDIA GeForce RTX 2080 SUPER (UUID: GPU-5cca1a6f-7cee-b649-40f0-2d3ecb0aa207)
-
-❯ docker run --rm --device=nvidia.com/gpu=all -it ubuntu:latest nvidia-smi -L
-GPU 0: NVIDIA GeForce RTX 4090 (UUID: GPU-c475e08b-0cc5-f5aa-4326-99699429b449)
-GPU 1: NVIDIA GeForce RTX 2080 SUPER (UUID: GPU-5cca1a6f-7cee-b649-40f0-2d3ecb0aa207)
+```suggestion
+    hash = "sha256-xKVmpjcKAvoyBUd7W5sl72YiPtj/7U315IkbCz0njHw=";
 ```

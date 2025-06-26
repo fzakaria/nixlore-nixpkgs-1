@@ -1,27 +1,19 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] e2fsprogs: support mkfs.ext4 -d with libarchive
-Date: Thu, 26 Jun 2025 14:57:08 +0000
-Message-ID: <408333.rc2169276420@nixpkgs.nixlore.dev>
-In-Reply-To: <408333.rc2168897631@nixpkgs.nixlore.dev>
-References: <408333@nixpkgs.nixlore.dev> <408333.rc2168897631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] game-rs: 0.2.0 -> 5
+Date: Thu, 26 Jun 2025 19:50:58 +0000
+Message-ID: <408360.r2963394869@nixpkgs.nixlore.dev>
+In-Reply-To: <408360@nixpkgs.nixlore.dev>
+References: <408360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408333#discussion_r2169276420
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408360#pullrequestreview-2963394869
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/e2/e2fsprogs/package.nix b/pkgs/by-name/e2/e2fsprogs/package.nix
-> @@ -12,6 +13,13 @@
-> [...]
->    runCommand,
-> +  withLibarchive ? true,
-> +  libarchive,
-> +  # Break the cyclic dependency with libarchive.
-> +  # Will disable ext2fs/ext2_fs.h and EXT2_IOC_GETFLAGS during config.
-> +  libarchive' ? libarchive.override {
-> +    e2fsprogs = null;
-> +  },
+Approved.
 
-Ah right, in this case the override is simple enough.
+Tested that it builds and runs on `x86_64-linux`.
+
+Reviewed-by: marcin-serwin <marcin-serwin@users.noreply.github.com>

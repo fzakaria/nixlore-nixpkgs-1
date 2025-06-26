@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/0] build: update promptfoo vers to latest, 0.115.4
-Date: Thu, 26 Jun 2025 21:26:39 +0000
-Message-ID: <420342.closed.1750973199@nixpkgs.nixlore.dev>
+Date: Thu, 26 Jun 2025 21:26:40 +0000
+Message-ID: <420342.reopened.1750973200@nixpkgs.nixlore.dev>
 In-Reply-To: <420342@nixpkgs.nixlore.dev>
 References: <420342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

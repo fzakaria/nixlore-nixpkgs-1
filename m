@@ -1,27 +1,23 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "christoph-heiss" <christoph-heiss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.smtml: init at 0.7.0
-Date: Thu, 26 Jun 2025 15:13:07 +0000
-Message-ID: <418547.rc2169310443@nixpkgs.nixlore.dev>
-In-Reply-To: <418547.patch.56248dcf3b66@nixpkgs.nixlore.dev>
-References: <418547@nixpkgs.nixlore.dev> <418547.patch.56248dcf3b66@nixpkgs.nixlore.dev>
+Subject: Re: floorp: floorp sometimes crashes when navigating youtube
+Date: Thu, 26 Jun 2025 15:18:56 +0000
+Message-ID: <418473.c3008863921@nixpkgs.nixlore.dev>
+In-Reply-To: <418473@nixpkgs.nixlore.dev>
+References: <418473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418547#discussion_r2169310443
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/418473#issuecomment-3008863921
+X-GitHub-Login: christoph-heiss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/smtml/default.nix b/pkgs/development/ocaml-modules/smtml/default.nix
-> @@ -0,0 +1,74 @@
-> [...]
-> +    ounit2
-> +  ];
-> +
-> +  nativeCheckInputs = [
-> +    mdx.bin
-> +  ];
-> +
-> +  doCheck = !stdenv.hostPlatform.isDarwin;
+> > Upstream doesn't seem to really care about/support the 11.x branch anymore
+> 
+> We should add `floorp-beta`
 
-Tests fail for OCaml 5.0 so you may want to also disable them in that case.
+Nope, we should not add _more_ browsers to nixpkgs. Browsers are at the same time one of the most security-relevant and heaviest packages to build. Maintaining such a package is also quite a lot of work and generally burns a lot of resources, both time and energy (maintainer- and environment-wise). 
+
+See also [pkgs/README.md](./pkgs/README.md#:~:text=Packages%20typically%20used%20with%20untrusted%20data)
+
+There is actually currently an effort to drop unmaintained browers from nixpkgs. Even dropping all browser forks too (which would include Floorp) is being discussed.

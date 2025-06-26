@@ -1,55 +1,86 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "cameronraysmith" <cameronraysmith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.tekumara.typos-vscode: 0.1.38 -> 0.1.39
-Date: Thu, 26 Jun 2025 13:56:13 +0000
-Message-ID: <420248.patch.b1ab6b3d65cf@nixpkgs.nixlore.dev>
-In-Reply-To: <420248@nixpkgs.nixlore.dev>
-References: <420248@nixpkgs.nixlore.dev>
+Subject: star: not available on aarch64 or darwin
+Date: Thu, 26 Jun 2025 13:56:34 +0000
+Message-ID: <420249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420248/commits/b1ab6b3d65cf5687452e052426f43d8acd6dc004
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/420249
+X-GitHub-Login: cameronraysmith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../extensions/tekumara.typos-vscode/default.nix       | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+[star](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/st/star/package.nix) is currently not available on aarch64 or darwin
 
-diff --git a/pkgs/applications/editors/vscode/extensions/tekumara.typos-vscode/default.nix b/pkgs/applications/editors/vscode/extensions/tekumara.typos-vscode/default.nix
-index 28025feb27c9..cbd26f0634de 100644
---- a/pkgs/applications/editors/vscode/extensions/tekumara.typos-vscode/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/tekumara.typos-vscode/default.nix
-@@ -14,19 +14,19 @@ let
-     {
-       x86_64-linux = {
-         arch = "linux-x64";
--        hash = "sha256-pEmDg//DyZvSiJdvqlNH7kuK6Dz3w2tpeAPpUTVCraI=";
-+        hash = "sha256-eXDHPU9QH95EcgOC8dl8H1ea6drkyKhrsz3/Dc83tVY=";
-       };
-       aarch64-linux = {
-         arch = "linux-arm64";
--        hash = "sha256-Vh7VkYH93wVS+WzGsGZ/w+DzbE5Z4y4KFl2SvmAgcVI=";
-+        hash = "sha256-gxJeffxK1q6hUt+j1i32WlUZoc+YAXgUfDBuxA1y73g=";
-       };
-       x86_64-darwin = {
-         arch = "darwin-x64";
--        hash = "sha256-Lmru00/I43IP9Wf3wtXsnh5rlzWPdvMtNImJzN5ELsg=";
-+        hash = "sha256-F+OfjPnUbuUnfHp+r8yQwiJ9kCZMWUVOz2zcMTzfhgI=";
-       };
-       aarch64-darwin = {
-         arch = "darwin-arm64";
--        hash = "sha256-lh7YX65p/88GeAHAAGHovektYci3sXrXgdSyXJwfUF4=";
-+        hash = "sha256-w2sL0rojNrVnmjiG5efqtdQOjV7/vWx16Yev+8pUxsg=";
-       };
-     }
-     .${system} or (throw "Unsupported system: ${system}");
-@@ -38,7 +38,7 @@ vscode-utils.buildVscodeMarketplaceExtension {
-     # Please update the corresponding binary (typos-lsp)
-     # when updating this extension.
-     # See pkgs/by-name/ty/typos-lsp/package.nix
--    version = "0.1.38";
-+    version = "0.1.39";
-     inherit (extInfo) hash arch;
-   };
- 
+https://github.com/NixOS/nixpkgs/blob/b0f3749e2d26801ffdf6fbd8690841ce2240252f/pkgs/by-name/st/star/package.nix#L40-L46
+
+aarch64-darwin in particular is a common end-user platform for this package and should be able to be built for it as discussed in association with the [recent version upgrade](https://github.com/NixOS/nixpkgs/pull/419937) https://nixpk.gs/pr-tracker.html?pr=419937
+
+---
+
+> Thanks. I suggest we merge [PR 419937](https://github.com/NixOS/nixpkgs/pull/419937) as it is, and then look into enabling x86_64-darwin, and then aarch64-linux & aarch64-darwin. aarch64 will require patching.
+> 
+> Ideally, we can get this done upstream. When I originally packaged STAR for NixOS, I first committed some changes upstream to remove hardcoded paths and improve maintainability.
+> 
+>  
+
+ _Originally posted by @arcadio in [#419752](https://github.com/NixOS/nixpkgs/issues/419752#issuecomment-3008358419)_
+
+> However, Conda appears to have builds for aarch64, so adding support might not be difficult.
+
+ _Originally posted by @arcadio in [#419752](https://github.com/NixOS/nixpkgs/issues/419752#issuecomment-3005316082)_
+
+---
+
+I believe you're referencing 
+
+- https://github.com/bioconda/bioconda-recipes/blob/25923c31f818834b48d971443f8ead41178a20a0/recipes/star/build.sh
+which follows this path for aarch64/arm64
+https://github.com/bioconda/bioconda-recipes/blob/25923c31f818834b48d971443f8ead41178a20a0/recipes/star/build.sh#L36-L38
+
+and
+
+- https://github.com/bioconda/bioconda-recipes/blob/25923c31f818834b48d971443f8ead41178a20a0/recipes/star/meta.yaml ,
+which has two osx-specific modifications that may or may not be useful to reference for the nix derivation
+
+```yaml
+source:
+  url: https://github.com/alexdobin/STAR/archive/{{ version }}.tar.gz
+  sha256: {{ sha256 }}
+  patches:
+    # Fixing shared lib issues
+...
+    - patches/0004-use-cxxflags-depends.patch   # [osx]
+...
+  host:
+...
+    - llvm-openmp   # [osx]
+```
+
+The referenced patch file is in https://github.com/bioconda/bioconda-recipes/blob/25923c31f818834b48d971443f8ead41178a20a0/recipes/star/patches/0004-use-cxxflags-depends.patch .
+
+_Originally posted by @cameronraysmith in https://github.com/NixOS/nixpkgs/issues/419937#issuecomment-3006278774_
+
+---
+
+> aarch64 will require patching. Ideally, we can get this done upstream. When I originally packaged STAR for NixOS, I first committed some changes upstream to remove hardcoded paths and improve maintainability.
+
+- [x] enable x86_64-darwin #420855
+- [x] enable aarch64-linux & aarch64-darwin #420855
+
+> _Originally posted by [@arcadio](https://github.com/arcadio) in [#419752](https://github.com/NixOS/nixpkgs/issues/419752#issuecomment-3008358419)_
+
+---
+
+Related
+
+- #421968
+  - [repology](https://repology.org/project/rna-star/versions) https://github.com/NixOS/nixpkgs/pull/420855#discussion_r2181428073
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/420249

@@ -1,15 +1,15 @@
-From: "rehmano" <rehmano@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bolt-launcher: RS3 crashes on loading window
-Date: Thu, 26 Jun 2025 17:41:39 +0000
-Message-ID: <420049.c3009274235@nixpkgs.nixlore.dev>
-In-Reply-To: <420049@nixpkgs.nixlore.dev>
-References: <420049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] wkg: init at 0.11.0
+Date: Thu, 26 Jun 2025 17:42:58 +0000
+Message-ID: <419768.merged.1750959778@nixpkgs.nixlore.dev>
+In-Reply-To: <419768@nixpkgs.nixlore.dev>
+References: <419768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/420049#issuecomment-3009274235
-X-GitHub-Login: rehmano
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419768
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After further debugging it seems to launch fine on X11 with `bolt-launcher:0.15.0` however crashes on Wayland, not sure what caused that to break.
+Merged into release-25.05 as ce84c04a20d6e1b411a9da8c778422991800704e.

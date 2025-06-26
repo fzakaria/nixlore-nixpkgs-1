@@ -1,15 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] OVMF: include UninstallMemAttrProtocol patch
-Date: Thu, 26 Jun 2025 19:30:07 +0000
-Message-ID: <420069.c3009693171@nixpkgs.nixlore.dev>
-In-Reply-To: <420069@nixpkgs.nixlore.dev>
-References: <420069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] git-sync: 0-unstable-2024-11-30 -> 0-unstable-2025-06-26
+Date: Thu, 26 Jun 2025 19:33:32 +0000
+Message-ID: <420280.c3009702368@nixpkgs.nixlore.dev>
+In-Reply-To: <420280@nixpkgs.nixlore.dev>
+References: <420280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420069#issuecomment-3009693171
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420280#issuecomment-3009702368
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems like upstream considers this a bug in the shim, and even Debian isn't enabling this by default. Is there any reason you can't disable secureboot until RedHat fixes this on their end?
+@colonelpanic8 If you could give your feedback here, it would be nice.

@@ -1,35 +1,19 @@
 From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [Backport release-25.05] arc-browser: 1.97.0-63507 -> 1.100.0-64467
-Date: Thu, 26 Jun 2025 17:18:41 +0000
-Message-ID: <420218.c3009199891@nixpkgs.nixlore.dev>
+Date: Thu, 26 Jun 2025 17:18:42 +0000
+Message-ID: <420218.r2962858148@nixpkgs.nixlore.dev>
 In-Reply-To: <420218@nixpkgs.nixlore.dev>
 References: <420218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420218#issuecomment-3009199891
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420218#pullrequestreview-2962858148
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Approved automatically following the successful run of `nixpkgs-review`.
 
-Command: `nixpkgs-review pr 420218 `
-
-Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/15908206489
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- arc-browser
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- arc-browser
+Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>

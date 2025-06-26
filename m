@@ -1,15 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "shymega" <shymega@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_star_2.7.10b_=E2=86=92_2.7.11b?=
-Date: Thu, 26 Jun 2025 19:49:31 +0000
-Message-ID: <419752.closed.1750967371@nixpkgs.nixlore.dev>
-In-Reply-To: <419752@nixpkgs.nixlore.dev>
-References: <419752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] input-leap: 3.0.2 -> 3.0.3
+Date: Thu, 26 Jun 2025 20:11:51 +0000
+Message-ID: <419991.rc2169896910@nixpkgs.nixlore.dev>
+In-Reply-To: <419991.rc2168948445@nixpkgs.nixlore.dev>
+References: <419991@nixpkgs.nixlore.dev> <419991.rc2168948445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/419752
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419991#discussion_r2169896910
+X-GitHub-Login: shymega
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/applications/misc/input-leap/default.nix b/pkgs/applications/misc/input-leap/default.nix
+> @@ -86,7 +77,7 @@ stdenv.mkDerivation rec {
+>    '';
+>  
+>    postFixup = ''
+> -    substituteInPlace $out/share/applications/io.github.input_leap.InputLeap.desktop \
+> +    substituteInPlace $out/share/applications/io.github.input_leap.input-leap.desktop \
+>        --replace "Exec=input-leap" "Exec=$out/bin/input-leap"
+
+Fixed.

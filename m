@@ -1,17 +1,31 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: floorp: floorp sometimes crashes when navigating youtube
-Date: Thu, 26 Jun 2025 15:07:40 +0000
-Message-ID: <418473.c3008828057@nixpkgs.nixlore.dev>
-In-Reply-To: <418473@nixpkgs.nixlore.dev>
-References: <418473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.smtml: init at 0.7.0
+Date: Thu, 26 Jun 2025 15:12:29 +0000
+Message-ID: <418547.rc2169309002@nixpkgs.nixlore.dev>
+In-Reply-To: <418547.patch.56248dcf3b66@nixpkgs.nixlore.dev>
+References: <418547@nixpkgs.nixlore.dev> <418547.patch.56248dcf3b66@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/418473#issuecomment-3008828057
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418547#discussion_r2169309002
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Upstream doesn't seem to really care about/support the 11.x branch anymore
+> diff --git a/pkgs/development/ocaml-modules/smtml/default.nix b/pkgs/development/ocaml-modules/smtml/default.nix
+> @@ -0,0 +1,74 @@
+> [...]
+> +  menhir,
+> +  bos,
+> +  cmdliner,
+> +  dolmen_type,
+> +  fpath,
+> +  hc,
+> +  menhirLib,
+> +  ocaml_intrinsics,
 
-We should add `floorp-beta`
+```suggestion
+  ocaml_intrinsics ? null,
+```
+
+This fixes evaluation for legacy versions of OCaml.

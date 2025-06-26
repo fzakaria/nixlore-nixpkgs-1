@@ -1,15 +1,19 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "B4dM4n" <B4dM4n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] breitbandmessung: 3.8.0 -> 3.9.0, update electron, move to by-name
-Date: Thu, 26 Jun 2025 13:07:04 +0000
-Message-ID: <420158.merged.1750943224@nixpkgs.nixlore.dev>
-In-Reply-To: <420158@nixpkgs.nixlore.dev>
-References: <420158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ausweisapp: 2.3.1 -> 2.3.2
+Date: Thu, 26 Jun 2025 13:07:13 +0000
+Message-ID: <420221.r2962055876@nixpkgs.nixlore.dev>
+In-Reply-To: <420221@nixpkgs.nixlore.dev>
+References: <420221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420158
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420221#pullrequestreview-2962055876
+X-GitHub-Login: B4dM4n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2657a2e434d192939d98249abdd733ebec58b478.
+Approved.
+
+App starts fine and smartphone card-reader function is working.
+
+Reviewed-by: B4dM4n <B4dM4n@users.noreply.github.com>

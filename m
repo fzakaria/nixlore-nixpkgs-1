@@ -1,15 +1,15 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: floorp: floorp sometimes crashes when navigating youtube
-Date: Thu, 26 Jun 2025 17:40:49 +0000
-Message-ID: <418473.c3009270138@nixpkgs.nixlore.dev>
-In-Reply-To: <418473@nixpkgs.nixlore.dev>
-References: <418473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] garage: 1.1.0 -> 1.2.0
+Date: Thu, 26 Jun 2025 18:03:51 +0000
+Message-ID: <418460.merged.1750961031@nixpkgs.nixlore.dev>
+In-Reply-To: <418460@nixpkgs.nixlore.dev>
+References: <418460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/418473#issuecomment-3009270138
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418460
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also using hyprland but on Nvidia GPU
+Merged into release-25.05 as 41225bd88f9d73299cc1f54497a4d07e7d83fb7a.

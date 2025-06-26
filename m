@@ -1,27 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slipshow: init at 0.2.0
-Date: Thu, 26 Jun 2025 17:34:55 +0000
-Message-ID: <417039.rc2169560553@nixpkgs.nixlore.dev>
-In-Reply-To: <417039.rc2169528422@nixpkgs.nixlore.dev>
-References: <417039@nixpkgs.nixlore.dev> <417039.rc2169528422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] sydbox: 3.34.0 -> 3.35.1
+Date: Thu, 26 Jun 2025 18:11:47 +0000
+Message-ID: <416991.merged.1750961507@nixpkgs.nixlore.dev>
+In-Reply-To: <416991@nixpkgs.nixlore.dev>
+References: <416991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417039#discussion_r2169560553
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416991
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sl/slipshow/package.nix b/pkgs/by-name/sl/slipshow/package.nix
-> @@ -0,0 +1,62 @@
-> [...]
-> +
-> +  nativeCheckInputs = [ versionCheckHook ];
-> +  versionCheckProgramArg = "--version";
-> +  doInstallCheck = true;
-> +
-> +  passthru.updateScript = nix-update-script { };
-> +
-> +  meta = {
-
-Fixed in: https://github.com/NixOS/nixpkgs/pull/420290
+Merged into release-25.05 as 02092a08fd20f650c6e56ebaf633b19f2f84ef0c.

@@ -1,13 +1,13 @@
-From: "KAction" <KAction@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pkg-config: Fix build with gcc-15
-Date: Thu, 26 Jun 2025 03:47:38 +0000
-Message-ID: <420107.rc2168040470@nixpkgs.nixlore.dev>
+Date: Thu, 26 Jun 2025 03:48:10 +0000
+Message-ID: <420107.rc2168040832@nixpkgs.nixlore.dev>
 In-Reply-To: <420107.rc2168029726@nixpkgs.nixlore.dev>
 References: <420107@nixpkgs.nixlore.dev> <420107.rc2168029726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420107#discussion_r2168040470
-X-GitHub-Login: KAction
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420107#discussion_r2168040832
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -    lib.optional (!vanilla) ./requires-private.patch
 > +    [ ./gcc-15.patch ]
 
-Re-targeted to master as you requested, thought.
+Sometimes, staging's pace can change.

@@ -1,37 +1,62 @@
-From: "tejing1" <tejing1@users.noreply.github.com>
+From: "ryan4yin" <ryan4yin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qmk: Add appdirs to propagatedBuildInputs
-Date: Wed, 25 Jun 2025 22:32:17 +0000
-Message-ID: <412129.c3006430990@nixpkgs.nixlore.dev>
-In-Reply-To: <412129@nixpkgs.nixlore.dev>
-References: <412129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bcc: 0.34.0 -> 0.35.0
+Date: Thu, 26 Jun 2025 01:34:20 +0000
+Message-ID: <412393.r2960161520@nixpkgs.nixlore.dev>
+In-Reply-To: <412393@nixpkgs.nixlore.dev>
+References: <412393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412129#issuecomment-3006430990
-X-GitHub-Login: tejing1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412393#pullrequestreview-2960161520
+X-GitHub-Login: ryan4yin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Read my above comment. This only happens when building sufficiently old versions of qmk_firmware. Which includes anything from zsa's fork, so affects those using their products.
+Approved.
 
-Or you can piggyback on my public config for a repro:
-We replace the overridden `qmk` in `nativeBuildInputs` [here](https://github.com/tejing1/nixos-config/blob/bd328c3d511efaa76703b74de6acc38aab35fe46/packagesFunc/moonlander-firmware/default.nix#L36-L42) with stock nixpkgs `qmk`, and here's the result:
-```
-$ nix build --expr 'let myflake = builtins.getFlake "github:tejing1/nixos-config/bd328c3d511efaa76703b74de6acc38aab35fe46"; pkgs = myflake.inputs.nixpkgs.legacyPackages.x86_64-linux; mypkgs = myflake.packages.x86_64-linux; in mypkgs.moonlander-firmware.overrideAttrs (old: { nativeBuildInputs = [ pkgs.qmk ]; })'
-error: builder for '/nix/store/zx4d0snv6h0kbcs61la7sxcly5adrlha-moonlander_GLExg-azDrG.c2008634f8996340c7eb8e95d640a20e37228089.bin.drv' failed with exit code 1;
-       last 12 log lines:
-       > Running phase: unpackPhase
-       > unpacking source archive /nix/store/f4cjfsrcfva6hazf479fxgwrb6izhgia-source
-       > source root is source
-       > Running phase: patchPhase
-       > Running phase: updateAutotoolsGnuConfigScriptsPhase
-       > Running phase: configurePhase
-       > no configure script, doing nothing
-       > Running phase: buildPhase
-       > Could not find module appdirs!
-       >
-       > Please run `/nix/store/8w718rm43x7z73xhw9d6vh8s4snrq67h-python3-3.12.10/bin/python3.12 -m pip install -r /build/source/requirements.txt` to install required python dependencies.
-       > 
-       For full logs, run:
-         nix log /nix/store/zx4d0snv6h0kbcs61la7sxcly5adrlha-moonlander_GLExg-azDrG.c2008634f8996340c7eb8e95d640a20e37228089.bin.drv
-```
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 412393 --package bcc.passthru.tests`
+Commit: `b21fcdd5d88c6653421f5bd37f294598f6c8ad30`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- bcc.passthru.tests.bpf
+
+---
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 412393`
+Commit: `b21fcdd5d88c6653421f5bd37f294598f6c8ad30`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- picosnitch
+- picosnitch.dist
+
+  :white_check_mark: 11 packages built:
+
+- bcc (linuxKernel.packages.linux_5_10.bcc, linuxKernel.packages.linux_5_10_hardened.bcc, linuxKer
+- bcc.man (linuxKernel.packages.linux_5_10.bcc.man, linuxKernel.packages.linux_5_10_hardened.bcc.m
+- bpftrace (linuxKernel.packages.linux_5_10.bpftrace, linuxKernel.packages.linux_5_10_hardened.bpf
+- bpftrace.man (linuxKernel.packages.linux_5_10.bpftrace.man, linuxKernel.packages.linux_5_10_hard
+- ebpf-usb
+- oci-seccomp-bpf-hook (linuxPackages.oci-seccomp-bpf-hook)
+- oci-seccomp-bpf-hook.man (linuxPackages.oci-seccomp-bpf-hook.man)
+- python312Packages.bcc
+- python312Packages.bcc.man
+- sockdump
+- system76-scheduler
+
+Reviewed-by: ryan4yin <ryan4yin@users.noreply.github.com>

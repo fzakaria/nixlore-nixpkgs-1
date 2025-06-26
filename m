@@ -1,17 +1,15 @@
-From: "cafkafk" <cafkafk@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gemini-cli: init at latest
-Date: Thu, 26 Jun 2025 12:25:46 +0000
-Message-ID: <420119.c3008310918@nixpkgs.nixlore.dev>
-In-Reply-To: <420119@nixpkgs.nixlore.dev>
-References: <420119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python313Packages.certifi: 2025.4.26 -> 2025.6.15
+Date: Thu, 26 Jun 2025 12:29:01 +0000
+Message-ID: <420216.closed.1750940941@nixpkgs.nixlore.dev>
+In-Reply-To: <420216@nixpkgs.nixlore.dev>
+References: <420216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420119#issuecomment-3008310918
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420216
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Closing this PR in favor of #419945 which has been created before this one.
-
-I think I also prefer the code in that, I just packaged this hastily to try it out :p
+Closed without merging.

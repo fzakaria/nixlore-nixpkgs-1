@@ -1,21 +1,26 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] svd2rust-form: init at 0.13.0
-Date: Thu, 26 Jun 2025 12:43:05 +0000
-Message-ID: <420171.r2961972028@nixpkgs.nixlore.dev>
-In-Reply-To: <420171@nixpkgs.nixlore.dev>
-References: <420171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] picocrypt-cli: 2.10 -> 1.48
+Date: Thu, 26 Jun 2025 12:43:49 +0000
+Message-ID: <420161.rc2168981699@nixpkgs.nixlore.dev>
+In-Reply-To: <420161.patch.30f94f539da9@nixpkgs.nixlore.dev>
+References: <420161@nixpkgs.nixlore.dev> <420161.patch.30f94f539da9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420171#pullrequestreview-2961972028
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420161#discussion_r2168981699
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/pi/picocrypt-cli/package.nix b/pkgs/by-name/pi/picocrypt-cli/package.nix
+> @@ -4,19 +4,19 @@
+>    fetchFromGitHub,
+>  }:
+>  
+> -buildGoModule rec {
+> +buildGoModule (finalAttrs: {
+>    pname = "picocrypt-cli";
+> -  version = "2.10";
+> +  version = "1.48";
 
-Hell👏 yeah👏
-
-Thx for your contribution
-
-Reviewed-by: acid-bong <acid-bong@users.noreply.github.com>
+Note: Upstream changed their tagging scheme. So this is not a downgrade

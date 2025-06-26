@@ -1,19 +1,27 @@
-From: "tejing1" <tejing1@users.noreply.github.com>
+From: "centromere" <centromere@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vieb: drop
-Date: Thu, 26 Jun 2025 00:33:00 +0000
-Message-ID: <419916.c3006613785@nixpkgs.nixlore.dev>
-In-Reply-To: <419916@nixpkgs.nixlore.dev>
-References: <419916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zcash: 5.4.2 -> 6.10.0
+Date: Thu, 26 Jun 2025 00:39:22 +0000
+Message-ID: <420022.rc2167860488@nixpkgs.nixlore.dev>
+In-Reply-To: <420022.rc2167750048@nixpkgs.nixlore.dev>
+References: <420022@nixpkgs.nixlore.dev> <420022.rc2167750048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419916#issuecomment-3006613785
-X-GitHub-Login: tejing1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420022#discussion_r2167860488
+X-GitHub-Login: centromere
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, that does lay it out pretty clearly. Particularly this following sentence:
+> diff --git a/pkgs/applications/blockchains/zcash/default.nix b/pkgs/applications/blockchains/zcash/default.nix
+> @@ -25,26 +26,41 @@
+> [...]
+>  
+>    patches = [
+>      # upstream has a custom way of specifying a cargo vendor-directory
+>      # we'll remove that logic, since cargoSetupHook from nixpkgs works better
+>      ./dont-use-custom-vendoring-logic.patch
+> +
+> +    ./add-missing-headers.patch
+> +    ./reorder-dependencies.patch
 
-> With that in mind, be aware that displaying arbitrary content from untrusted sources poses a severe security risk that Electron is not intended to handle.
-
-To be clear, there *are* a lot of isolation mechanisms at play, but it seems that they're considered by electron as "extra lines of defense" against compromise of the remote source or the connection, rather than acceptable defenses for viewing arbitrary web sites.
+I have done so.

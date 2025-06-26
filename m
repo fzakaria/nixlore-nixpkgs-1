@@ -1,34 +1,15 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] README: update stable links to 25.05
-Date: Thu, 26 Jun 2025 15:07:25 +0000
-Message-ID: <420267.patch.b678f71919ea@nixpkgs.nixlore.dev>
-In-Reply-To: <420267@nixpkgs.nixlore.dev>
-References: <420267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] treewide: remove maintainers with deleted GitHub accounts
+Date: Thu, 26 Jun 2025 15:07:31 +0000
+Message-ID: <420264.c3008827543@nixpkgs.nixlore.dev>
+In-Reply-To: <420264@nixpkgs.nixlore.dev>
+References: <420264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420267/commits/b678f71919ea34c503a135a782e9014feb5135fe
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420264#issuecomment-3008827543
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- README.md | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/README.md b/README.md
-index a4d9d0515b69..05424ed0afc1 100644
---- a/README.md
-+++ b/README.md
-@@ -52,9 +52,9 @@ Nixpkgs and NixOS are built and tested by our continuous integration
- system, [Hydra](https://hydra.nixos.org/).
- 
- * [Continuous package builds for unstable/master](https://hydra.nixos.org/jobset/nixos/trunk-combined)
--* [Continuous package builds for the NixOS 24.11 release](https://hydra.nixos.org/jobset/nixos/release-24.11)
-+* [Continuous package builds for the NixOS 25.05 release](https://hydra.nixos.org/jobset/nixos/release-25.05)
- * [Tests for unstable/master](https://hydra.nixos.org/job/nixos/trunk-combined/tested#tabs-constituents)
--* [Tests for the NixOS 24.11 release](https://hydra.nixos.org/job/nixos/release-24.11/tested#tabs-constituents)
-+* [Tests for the NixOS 25.05 release](https://hydra.nixos.org/job/nixos/release-25.05/tested#tabs-constituents)
- 
- Artifacts successfully built with Hydra are published to cache at
- https://cache.nixos.org/. When successful build and test criteria are
+(The CI rerun was just because `Codeowners v2 / Request` failed due to a transient GitHub error.)

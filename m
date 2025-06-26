@@ -1,15 +1,17 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] seaweedfs: 3.91 -> 3.92
-Date: Thu, 26 Jun 2025 22:32:00 +0000
-Message-ID: <420066.merged.1750977120@nixpkgs.nixlore.dev>
-In-Reply-To: <420066@nixpkgs.nixlore.dev>
-References: <420066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dsda-doom: 0.29.0 -> 0.29.2, use finalAttrs
+Date: Thu, 26 Jun 2025 22:33:50 +0000
+Message-ID: <420253.r2963905229@nixpkgs.nixlore.dev>
+In-Reply-To: <420253@nixpkgs.nixlore.dev>
+References: <420253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420066
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420253#pullrequestreview-2963905229
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e04838fee78a7a65aca55330b163b0d985cf95e9.
+Approved.
+
+Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>

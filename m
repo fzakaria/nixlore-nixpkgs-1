@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "fidgetingbits" <fidgetingbits@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openapi-python-client: 0.25.0 -> 0.25.1
-Date: Thu, 26 Jun 2025 12:41:51 +0000
-Message-ID: <420186.c3008358043@nixpkgs.nixlore.dev>
-In-Reply-To: <420186@nixpkgs.nixlore.dev>
-References: <420186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] svd2rust-form: init at 0.13.0
+Date: Thu, 26 Jun 2025 12:42:00 +0000
+Message-ID: <420171.c3008358409@nixpkgs.nixlore.dev>
+In-Reply-To: <420171@nixpkgs.nixlore.dev>
+References: <420171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420186#issuecomment-3008358043
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420171#issuecomment-3008358409
+X-GitHub-Login: fidgetingbits
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Great thanks, that should all be resolved now and I've tested building/running again.

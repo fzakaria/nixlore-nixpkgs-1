@@ -1,13 +1,13 @@
-From: "addict3d" <addict3d@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.diagrams: fix add missing pngs
-Date: Thu, 26 Jun 2025 14:01:20 +0000
-Message-ID: <417585.rc2169152183@nixpkgs.nixlore.dev>
+Date: Thu, 26 Jun 2025 14:10:09 +0000
+Message-ID: <417585.rc2169171642@nixpkgs.nixlore.dev>
 In-Reply-To: <417585.rc2152608308@nixpkgs.nixlore.dev>
 References: <417585@nixpkgs.nixlore.dev> <417585.rc2152608308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417585#discussion_r2169152183
-X-GitHub-Login: addict3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417585#discussion_r2169171642
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,8 +20,16 @@ Content-Transfer-Encoding: 8bit
 > +    # Fix poetry include, https://github.com/mingrammer/diagrams/pull/1128
 > +    (fetchpatch {
 
-Could you help me understand your concern?
+> Could you help me understand your concern?
 
-> Patches referencing open pull requests will change when the PR is updated
+Have you noticed that this paragraph is just above the lines you referenced?
 
-Who do you imagine is going to update https://github.com/mingrammer/diagrams/pull/1128?
+> Could you help me understand your concern?
+> 
+> > Patches referencing open pull requests will change when the PR is updated
+> 
+> Who do you imagine is going to update [mingrammer/diagrams#1128](https://github.com/mingrammer/diagrams/pull/1128)?
+
+Could you read the sentence after that?
+
+> and code forges (such as GitHub) usually garbage collect commits that are no longer reachable due to rebases/amends.

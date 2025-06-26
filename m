@@ -1,74 +1,48 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "Lilacious" <Lilacious@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.timm: 1.0.15 -> 1.0.16
-Date: Thu, 26 Jun 2025 22:11:25 +0000
-Message-ID: <420354.patch.292e869674f3@nixpkgs.nixlore.dev>
-In-Reply-To: <420354@nixpkgs.nixlore.dev>
-References: <420354@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] komga: fix WebP images showing yellow tint
+Date: Thu, 26 Jun 2025 22:11:43 +0000
+Message-ID: <420355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420354/commits/292e869674f337c5a6a41aa8cd85b33712ba8dca
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420355
+X-GitHub-Login: Lilacious
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/huggingface/pytorch-image-models/compare/refs/tags/v1.0.15...refs/tags/v1.0.16
+The WebP color issue was fixed in version `1.8.3`, but the plugin requires libwebp to work.
 
-Changelog: https://github.com/huggingface/pytorch-image-models/blob/v1.0.16/README.md#whats-new
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
 ---
- .../python-modules/timm/default.nix           | 25 ++++++-------------
- 1 file changed, 8 insertions(+), 17 deletions(-)
 
-diff --git a/pkgs/development/python-modules/timm/default.nix b/pkgs/development/python-modules/timm/default.nix
-index a514235bcdf6..c41f4ce8d41a 100644
---- a/pkgs/development/python-modules/timm/default.nix
-+++ b/pkgs/development/python-modules/timm/default.nix
-@@ -18,19 +18,18 @@
-   expecttest,
-   pytestCheckHook,
-   pytest-timeout,
--  pythonAtLeast,
- }:
- 
- buildPythonPackage rec {
-   pname = "timm";
--  version = "1.0.15";
-+  version = "1.0.16";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "huggingface";
-     repo = "pytorch-image-models";
-     tag = "v${version}";
--    hash = "sha256-TXc+D8GRrO46q88fOH44ZHKOGnCdP47ipEcobnGTxWU=";
-+    hash = "sha256-8z23KQvb+wAlM/IXDC9j6OV8ioZE1dx0xhITSzdHoeY=";
-   };
- 
-   build-system = [ pdm-backend ];
-@@ -51,20 +50,12 @@ buildPythonPackage rec {
- 
-   pytestFlagsArray = [ "tests" ];
- 
--  disabledTests =
--    lib.optionals
--      (
--        # RuntimeError: Dynamo is not supported on Python 3.13+
--        (pythonAtLeast "3.13")
--
--        # torch._dynamo.exc.BackendCompilerFailed: backend='inductor' raised:
--        # CppCompileError: C++ compile error
--        # OpenMP support not found.
--        || stdenv.hostPlatform.isDarwin
--      )
--      [
--        "test_kron"
--      ];
-+  disabledTests = lib.optionals stdenv.hostPlatform.isDarwin [
-+    # torch._dynamo.exc.BackendCompilerFailed: backend='inductor' raised:
-+    # CppCompileError: C++ compile error
-+    # OpenMP support not found.
-+    "test_kron"
-+  ];
- 
-   disabledTestPaths = [
-     # Takes too long and also tries to download models
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/420355
+base-commit: 6498bfe1ae6368ce331d3050c898d6ba31ddf6ff

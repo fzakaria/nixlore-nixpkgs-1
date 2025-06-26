@@ -1,29 +1,15 @@
 From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] svd2rust-form: init at 0.13.0
-Date: Thu, 26 Jun 2025 10:37:59 +0000
-Message-ID: <420171.rc2168757798@nixpkgs.nixlore.dev>
-In-Reply-To: <420171.patch.8ace7bce144c@nixpkgs.nixlore.dev>
-References: <420171@nixpkgs.nixlore.dev> <420171.patch.8ace7bce144c@nixpkgs.nixlore.dev>
+Date: Thu, 26 Jun 2025 10:38:32 +0000
+Message-ID: <420171.r2961613717@nixpkgs.nixlore.dev>
+In-Reply-To: <420171@nixpkgs.nixlore.dev>
+References: <420171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420171#discussion_r2168757798
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420171#pullrequestreview-2961613717
 X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sv/svd2rust-form/package.nix b/pkgs/by-name/sv/svd2rust-form/package.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +
-> +rustPlatform.buildRustPackage rec {
-> +  pname = "svd2rust-form";
-> +  version = "0.13.0";
-> +
-> +  src = fetchCrate {
-> +    pname = "form";
-> +    inherit version;
-
-```suggestion
-    inherit (finalAttrs) version;
-```
+Looks great, one note tho

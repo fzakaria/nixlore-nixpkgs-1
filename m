@@ -1,19 +1,29 @@
-From: "avdv" <avdv@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] colorls: fix local gem ignored warning
-Date: Thu, 26 Jun 2025 05:53:27 +0000
-Message-ID: <419968.r2960672095@nixpkgs.nixlore.dev>
-In-Reply-To: <419968@nixpkgs.nixlore.dev>
-References: <419968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.niquests: init at 3.14.1
+Date: Thu, 26 Jun 2025 05:56:40 +0000
+Message-ID: <419602.rc2168188211@nixpkgs.nixlore.dev>
+In-Reply-To: <419602.rc2166818097@nixpkgs.nixlore.dev>
+References: <419602@nixpkgs.nixlore.dev> <419602.rc2166818097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419968#pullrequestreview-2960672095
-X-GitHub-Login: avdv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419602#discussion_r2168188211
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/qh3/default.nix b/pkgs/development/python-modules/qh3/default.nix
+> @@ -0,0 +1,76 @@
+> [...]
+> +  cargoDeps = rustPlatform.fetchCargoVendor {
+> +    inherit pname version src;
+> +    hash = "sha256-60CNjI3d0pCk6L0nzM+Dbtg8CTppudZPudvY0MFFHvI=";
+> +  };
+> +
+> +  nativeBuildInputs = [
+> +    cmake
+> +    rustfmt
 
-Thank you!
+did you build it in a devshell and then with Nix or immediately with Nix? i wonder which of the environments might've called rustfmt
 
-Reviewed-by: avdv <avdv@users.noreply.github.com>
+(who the hell checks the formatting during build?)

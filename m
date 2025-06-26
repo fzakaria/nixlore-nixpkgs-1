@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] clamav: 1.4.2 -> 1.4.3
-Date: Thu, 26 Jun 2025 18:08:21 +0000
-Message-ID: <418086.merged.1750961301@nixpkgs.nixlore.dev>
-In-Reply-To: <418086@nixpkgs.nixlore.dev>
-References: <418086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] rimsort: init at 1.0.30
+Date: Thu, 26 Jun 2025 18:44:55 +0000
+Message-ID: <418507.c3009499078@nixpkgs.nixlore.dev>
+In-Reply-To: <418507@nixpkgs.nixlore.dev>
+References: <418507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418086
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418507#issuecomment-3009499078
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 77b65afc54f3d7671588def8d7ff509f7f3dd712.
+Have you worked with upstream on some of the patches maybe we can merge them upstream?

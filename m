@@ -1,27 +1,20 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gemini-cli: init at latest
-Date: Thu, 26 Jun 2025 06:30:02 +0000
-Message-ID: <420119.rc2168255528@nixpkgs.nixlore.dev>
-In-Reply-To: <420119.patch.15a2509ee3b3@nixpkgs.nixlore.dev>
-References: <420119@nixpkgs.nixlore.dev> <420119.patch.15a2509ee3b3@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] pnpm_10: 10.12.1 -> 10.12.3
+Date: Thu, 26 Jun 2025 06:35:14 +0000
+Message-ID: <420125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420119#discussion_r2168255528
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420125
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ge/gemini-cli/package.nix b/pkgs/by-name/ge/gemini-cli/package.nix
-> @@ -0,0 +1,64 @@
-> [...]
-> +  fetchFromGitHub,
-> +  fetchNpmDeps,
-> +  nodejs,
-> +  git,
-> +}:
-> +buildNpmPackage rec {
-> +  pname = "gemini-cli";
-> +  version = "latest";
+Bot-based backport to `release-25.05`, triggered by a label in #419542.
 
-Even tho it's a duplicate, a note for the future: if you use commits outside of versions, format the package version like `VERSION-unstable-DATE`, where VERSION is the latest version (or 0, of none) and DATE is the commit's date
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/420125
+base-commit: 225c53c7ce6816b4670ab661274521d006d65d9c

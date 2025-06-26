@@ -1,39 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro-shaders-slang: 0-unstable-2025-06-14 -> 0-unstable-2025-07-03
-Date: Thu, 26 Jun 2025 20:46:14 +0000
-Message-ID: <420334.patch.bdf4c745c649@nixpkgs.nixlore.dev>
-In-Reply-To: <420334@nixpkgs.nixlore.dev>
-References: <420334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unrar: 7.1.7 -> 7.1.8
+Date: Thu, 26 Jun 2025 20:46:16 +0000
+Message-ID: <420086.c3009951159@nixpkgs.nixlore.dev>
+In-Reply-To: <420086@nixpkgs.nixlore.dev>
+References: <420086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420334/commits/bdf4c745c64964a82d3c5e0949bc01d2663fa3e4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420086#issuecomment-3009951159
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libretro-shaders-slang/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/li/libretro-shaders-slang/package.nix b/pkgs/by-name/li/libretro-shaders-slang/package.nix
-index 7e05c3a808da..004488565f04 100644
---- a/pkgs/by-name/li/libretro-shaders-slang/package.nix
-+++ b/pkgs/by-name/li/libretro-shaders-slang/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenvNoCC.mkDerivation {
-   pname = "libretro-shaders-slang";
--  version = "0-unstable-2025-06-14";
-+  version = "0-unstable-2025-07-03";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "slang-shaders";
--    rev = "536b12633d56ae38cdc440a9804e9f245728bec1";
--    hash = "sha256-rf8wul91X9My9RPAr1iPdV/eTuTQzF3R60TjR+NcUNE=";
-+    rev = "5c2c28f79716968381f71b3470ee0064762d7c6f";
-+    hash = "sha256-L+jTTZA2qg/PlZtI0G0rzLk5is6cUFiTfy2RTcry5vA=";
-   };
- 
-   dontConfigure = true;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 420086`
+Commit: `dc0de82b9629d04c01bd081435f1a3eeecacdae8`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 7 packages built:
+
+- python312Packages.unrardll
+- python312Packages.unrardll.dist
+- python313Packages.unrardll
+- python313Packages.unrardll.dist
+- rarcrack
+- unrar
+- unrar.dev
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 7 packages built:
+
+- python312Packages.unrardll
+- python312Packages.unrardll.dist
+- python313Packages.unrardll
+- python313Packages.unrardll.dist
+- rarcrack
+- unrar
+- unrar.dev

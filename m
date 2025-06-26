@@ -1,15 +1,19 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: linux-firmware: amdgpu still broken on 20250621
-Date: Thu, 26 Jun 2025 13:11:47 +0000
-Message-ID: <419838.c3008449677@nixpkgs.nixlore.dev>
-In-Reply-To: <419838@nixpkgs.nixlore.dev>
-References: <419838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gemini-cli: init at 0.1.5
+Date: Thu, 26 Jun 2025 13:21:23 +0000
+Message-ID: <419945.r2962106373@nixpkgs.nixlore.dev>
+In-Reply-To: <419945@nixpkgs.nixlore.dev>
+References: <419945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/419838#issuecomment-3008449677
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419945#pullrequestreview-2962106373
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As stated, there are likely multiple unrelated issues at play here. I'm updating linux-firmware to the latest commit in https://github.com/NixOS/nixpkgs/pull/420231, but it's unlikely to help ALL of your issue.
+Approved.
+
+Please test functionality again.
+
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>

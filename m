@@ -1,15 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "semi710" <semi710@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] wireshark: link app binary to bin on darwin
-Date: Thu, 26 Jun 2025 20:12:26 +0000
-Message-ID: <420242.merged.1750968746@nixpkgs.nixlore.dev>
-In-Reply-To: <420242@nixpkgs.nixlore.dev>
-References: <420242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tmuxPlugins.minimal-tmux-status: init at 0-unstable-2025-06-04
+Date: Thu, 26 Jun 2025 20:22:58 +0000
+Message-ID: <420215.rc2169922030@nixpkgs.nixlore.dev>
+In-Reply-To: <420215.rc2169454212@nixpkgs.nixlore.dev>
+References: <420215@nixpkgs.nixlore.dev> <420215.rc2169454212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420242
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420215#discussion_r2169922030
+X-GitHub-Login: semi710
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as c53f080fc9847674af23806ad8c3e61e84cf6620.
+> diff --git a/pkgs/misc/tmux-plugins/default.nix b/pkgs/misc/tmux-plugins/default.nix
+> @@ -408,6 +408,31 @@ in
+> [...]
+> +    version = "1.0";
+> +    src = fetchFromGitHub {
+> +      owner = "niksingh710";
+> +      repo = "minimal-tmux-status";
+> +      rev = "de2bb049a743e0f05c08531a0461f7f81da0fc72";
+> +      hash = "sha256-0gXtFVan+Urb79AjFOjHdjl3Q73m8M3wFSo3ZhjxcBA=";
+> +    };
+> +    meta = with lib; {
+
+Pushed the changes, thanks for the suggestion.

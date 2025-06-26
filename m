@@ -1,40 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openapi-python-client: 0.25.0 -> 0.25.1
-Date: Thu, 26 Jun 2025 10:17:20 +0000
-Message-ID: <420186.patch.71493c918fd3@nixpkgs.nixlore.dev>
-In-Reply-To: <420186@nixpkgs.nixlore.dev>
-References: <420186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.cdcs: 0.2.5 -> 0.2.6
+Date: Thu, 26 Jun 2025 10:17:53 +0000
+Message-ID: <420178.c3007970324@nixpkgs.nixlore.dev>
+In-Reply-To: <420178@nixpkgs.nixlore.dev>
+References: <420178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420186/commits/71493c918fd3cebde1eeee3596b1130b18639ab5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420178#issuecomment-3007970324
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/openapi-python-client/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/op/openapi-python-client/package.nix b/pkgs/by-name/op/openapi-python-client/package.nix
-index 53c804e7174e..62c429dcddd4 100644
---- a/pkgs/by-name/op/openapi-python-client/package.nix
-+++ b/pkgs/by-name/op/openapi-python-client/package.nix
-@@ -11,7 +11,7 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "openapi-python-client";
--  version = "0.25.0";
-+  version = "0.25.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-@@ -19,7 +19,7 @@ python3Packages.buildPythonApplication rec {
-     owner = "openapi-generators";
-     repo = "openapi-python-client";
-     tag = "v${version}";
--    hash = "sha256-bFGqOrBPoywx/r35zpViAWUGiF1ZL3IG1E3TA+Qa354=";
-+    hash = "sha256-8ehqUYYFBkYgXm/fHOf3d6Gpz9zPoPekfdF22FO1TSE=";
-   };
- 
-   nativeBuildInputs =
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 420178`
+Commit: `0b9e211741402dd083684c3fe1a72abe050bb3ca`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 16 packages built:
+
+- python312Packages.atomman
+- python312Packages.atomman.dist
+- python312Packages.cdcs
+- python312Packages.cdcs.dist
+- python312Packages.potentials
+- python312Packages.potentials.dist
+- python312Packages.yabadaba
+- python312Packages.yabadaba.dist
+- python313Packages.atomman
+- python313Packages.atomman.dist
+- python313Packages.cdcs
+- python313Packages.cdcs.dist
+- python313Packages.potentials
+- python313Packages.potentials.dist
+- python313Packages.yabadaba
+- python313Packages.yabadaba.dist

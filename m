@@ -1,15 +1,15 @@
-From: "cameronraysmith" <cameronraysmith@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] star: 2.7.10b -> 2.7.11b
-Date: Thu, 26 Jun 2025 20:23:54 +0000
-Message-ID: <419937.c3009872717@nixpkgs.nixlore.dev>
-In-Reply-To: <419937@nixpkgs.nixlore.dev>
-References: <419937@nixpkgs.nixlore.dev>
+Subject: Re: [Package request] gemini-cli
+Date: Thu, 26 Jun 2025 20:30:28 +0000
+Message-ID: <419897.closed.1750969828@nixpkgs.nixlore.dev>
+In-Reply-To: <419897@nixpkgs.nixlore.dev>
+References: <419897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419937#issuecomment-3009872717
-X-GitHub-Login: cameronraysmith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/419897
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://nixpk.gs/pr-tracker.html?pr=419937
+Closed.

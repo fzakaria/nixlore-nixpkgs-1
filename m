@@ -1,42 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nwjs-ffmpeg-prebuilt: 0.100.1 -> 0.101.1
-Date: Thu, 26 Jun 2025 07:50:37 +0000
-Message-ID: <420149.patch.94d5a6ce9764@nixpkgs.nixlore.dev>
-In-Reply-To: <420149@nixpkgs.nixlore.dev>
-References: <420149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.tencentcloud-sdk-python: 3.0.1407 -> 3.0.1408
+Date: Thu, 26 Jun 2025 07:50:55 +0000
+Message-ID: <420139.c3007538047@nixpkgs.nixlore.dev>
+In-Reply-To: <420139@nixpkgs.nixlore.dev>
+References: <420139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420149/commits/94d5a6ce97640d40987d07f71673bbbc456ec9b0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420139#issuecomment-3007538047
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/nw/nwjs-ffmpeg-prebuilt/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/nw/nwjs-ffmpeg-prebuilt/package.nix b/pkgs/by-name/nw/nwjs-ffmpeg-prebuilt/package.nix
-index c0a83a38dfad..e9a453578bda 100644
---- a/pkgs/by-name/nw/nwjs-ffmpeg-prebuilt/package.nix
-+++ b/pkgs/by-name/nw/nwjs-ffmpeg-prebuilt/package.nix
-@@ -7,7 +7,7 @@
- 
- let
-   bits = if stdenv.hostPlatform.is64bit then "x64" else "ia32";
--  version = "0.100.1";
-+  version = "0.101.1";
- in
- stdenv.mkDerivation {
-   pname = "nwjs-ffmpeg-prebuilt";
-@@ -16,8 +16,8 @@ stdenv.mkDerivation {
-   src =
-     let
-       hashes = {
--        "x64" = "sha256-+XvY8zK/HlrE8difeMnc+smy2+ydAqKd+7nZ1slx5y4=";
--        "ia32" = "sha256-+XvY8zK/HlrE8difeMnc+smy2+ydAqKd+7nZ1slx5y4=";
-+        "x64" = "sha256-pXD2ZEzKlJmCq1VCRouexrH8drrKUNiFLcvnT00z0uo=";
-+        "ia32" = "sha256-pXD2ZEzKlJmCq1VCRouexrH8drrKUNiFLcvnT00z0uo=";
-       };
-     in
-     fetchurl {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 420139`
+Commit: `e18f5986fa7be8df7fd14297975f5dbde7858489`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- open-webui
+- open-webui.dist
+- python312Packages.tencentcloud-sdk-python
+- python312Packages.tencentcloud-sdk-python.dist
+- python313Packages.tencentcloud-sdk-python
+- python313Packages.tencentcloud-sdk-python.dist

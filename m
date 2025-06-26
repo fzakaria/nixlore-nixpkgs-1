@@ -1,15 +1,15 @@
-From: "jwiegley" <jwiegley@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] maintainer.jwiegley: add key fingerprint
-Date: Thu, 26 Jun 2025 19:51:25 +0000
-Message-ID: <409883.c3009761084@nixpkgs.nixlore.dev>
+Date: Thu, 26 Jun 2025 20:16:07 +0000
+Message-ID: <409883.merged.1750968967@nixpkgs.nixlore.dev>
 In-Reply-To: <409883@nixpkgs.nixlore.dev>
 References: <409883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409883#issuecomment-3009761084
-X-GitHub-Login: jwiegley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409883
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wolfgangwalther Done, good suggestion thank you.
+Merged into master as 1632145466a624040526647989554133e479281b.

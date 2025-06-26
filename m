@@ -1,31 +1,31 @@
 From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] netsurf-browser: add fgaz to maintainers
-Date: Thu, 26 Jun 2025 17:11:24 +0000
-Message-ID: <420285.patch.7b758d86ac1c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] dillo: add fgaz to maintainers
+Date: Thu, 26 Jun 2025 17:11:25 +0000
+Message-ID: <420285.patch.6d52dcb6611e@nixpkgs.nixlore.dev>
 In-Reply-To: <420285@nixpkgs.nixlore.dev>
 References: <420285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420285/commits/7b758d86ac1cf1579bfd52562c19ba469902fc47
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420285/commits/6d52dcb6611ebd8f155463661bcb8a11fa2cc3f2
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/browsers/netsurf/buildsystem.nix | 2 +-
+ pkgs/by-name/di/dillo/package.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/networking/browsers/netsurf/buildsystem.nix b/pkgs/applications/networking/browsers/netsurf/buildsystem.nix
-index 3aa6ed08e41c..aae1857ba079 100644
---- a/pkgs/applications/networking/browsers/netsurf/buildsystem.nix
-+++ b/pkgs/applications/networking/browsers/netsurf/buildsystem.nix
-@@ -21,7 +21,7 @@ stdenv.mkDerivation (finalAttrs: {
-     homepage = "https://www.netsurf-browser.org/";
-     description = "NetSurf browser shared build system";
-     license = lib.licenses.mit;
+diff --git a/pkgs/by-name/di/dillo/package.nix b/pkgs/by-name/di/dillo/package.nix
+index e32387f02ca2..53b234f354ca 100644
+--- a/pkgs/by-name/di/dillo/package.nix
++++ b/pkgs/by-name/di/dillo/package.nix
+@@ -78,7 +78,7 @@ stdenv.mkDerivation (finalAttrs: {
+       - Helps authors to comply with web standards by using the bug meter.
+     '';
+     mainProgram = "dillo";
 -    maintainers = with lib.maintainers; [ ];
 +    maintainers = with lib.maintainers; [ fgaz ];
-     platforms = lib.platforms.unix;
+     license = lib.licenses.gpl3Plus;
+     platforms = lib.platforms.all;
    };
- })

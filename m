@@ -1,15 +1,15 @@
-From: "RalleKa" <RalleKa@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: add ralleka
-Date: Thu, 26 Jun 2025 16:24:25 +0000
-Message-ID: <418973.closed.1750955065@nixpkgs.nixlore.dev>
-In-Reply-To: <418973@nixpkgs.nixlore.dev>
-References: <418973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] [Backport release-25.05] Update discord packages
+Date: Thu, 26 Jun 2025 16:25:08 +0000
+Message-ID: <419045.merged.1750955108@nixpkgs.nixlore.dev>
+In-Reply-To: <419045@nixpkgs.nixlore.dev>
+References: <419045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418973
-X-GitHub-Login: RalleKa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419045
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into release-25.05 as 30a9401a97a157b7894ad49683f15ed2bf766447.

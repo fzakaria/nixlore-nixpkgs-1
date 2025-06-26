@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.yolink-api: 0.5.4 -> 0.5.5
-Date: Thu, 26 Jun 2025 07:20:29 +0000
-Message-ID: <419846.merged.1750922429@nixpkgs.nixlore.dev>
-In-Reply-To: <419846@nixpkgs.nixlore.dev>
-References: <419846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rutabaga_gfx: 0.1.2 -> 0.1.6
+Date: Thu, 26 Jun 2025 07:23:00 +0000
+Message-ID: <419860.c3007457392@nixpkgs.nixlore.dev>
+In-Reply-To: <419860@nixpkgs.nixlore.dev>
+References: <419860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419846
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419860#issuecomment-3007457392
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 69366a24dfa4acbdb73b145b4a9dc0c904f0b307.
+@NixOS/darwin-core looking for a test build of this to ensure I don't break QEMU :)

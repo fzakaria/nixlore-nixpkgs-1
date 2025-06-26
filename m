@@ -1,17 +1,15 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] comaps: init at 2025.08.13-8
-Date: Thu, 26 Jun 2025 01:56:21 +0000
-Message-ID: <419820.r2960242324@nixpkgs.nixlore.dev>
-In-Reply-To: <419820@nixpkgs.nixlore.dev>
-References: <419820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] poliedros: 1.0.1 -> 1.5.0
+Date: Thu, 26 Jun 2025 01:58:59 +0000
+Message-ID: <419788.c3006771527@nixpkgs.nixlore.dev>
+In-Reply-To: <419788@nixpkgs.nixlore.dev>
+References: <419788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419820#pullrequestreview-2960242324
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419788#issuecomment-3006771527
+X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: acid-bong <acid-bong@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge

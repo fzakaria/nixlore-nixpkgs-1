@@ -1,41 +1,32 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python313Packages.gwcs: 0.24.0 -> 0.25.1
-Date: Thu, 26 Jun 2025 09:30:21 +0000
-Message-ID: <420174.patch.93ac4152f735@nixpkgs.nixlore.dev>
-In-Reply-To: <420174@nixpkgs.nixlore.dev>
-References: <420174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.tencentcloud-sdk-python: 3.0.1408 -> 3.0.1409
+Date: Thu, 26 Jun 2025 09:30:51 +0000
+Message-ID: <420170.c3007829166@nixpkgs.nixlore.dev>
+In-Reply-To: <420170@nixpkgs.nixlore.dev>
+References: <420170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420174/commits/93ac4152f73544675d734bb17e52e0f637e93fa1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420170#issuecomment-3007829166
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/spacetelescope/gwcs/blob/0.25.1/CHANGES.rst
----
- pkgs/development/python-modules/gwcs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/gwcs/default.nix b/pkgs/development/python-modules/gwcs/default.nix
-index dd344dde1622..58359d328efb 100644
---- a/pkgs/development/python-modules/gwcs/default.nix
-+++ b/pkgs/development/python-modules/gwcs/default.nix
-@@ -17,7 +17,7 @@
- 
- buildPythonPackage rec {
-   pname = "gwcs";
--  version = "0.24.0";
-+  version = "0.25.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.10";
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
-     owner = "spacetelescope";
-     repo = "gwcs";
-     tag = version;
--    hash = "sha256-XxC61AzyZt0lVVwOr2yiN0/ldjcq/ABtzNDSQaGo9as=";
-+    hash = "sha256-jGO3/qFNL8aovlU/jXIZpk2GHmwZ+o8tSSqnPHgtFqU=";
-   };
- 
-   build-system = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 420170`
+Commit: `ab4d265be13e97e993222f5f294757d18988c63b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- open-webui
+- open-webui.dist
+- python312Packages.tencentcloud-sdk-python
+- python312Packages.tencentcloud-sdk-python.dist
+- python313Packages.tencentcloud-sdk-python
+- python313Packages.tencentcloud-sdk-python.dist

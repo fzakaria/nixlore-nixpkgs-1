@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hunspellDictsChromium: add sv_SE
-Date: Wed, 25 Jun 2025 22:13:28 +0000
-Message-ID: <414357.c3006394002@nixpkgs.nixlore.dev>
-In-Reply-To: <414357@nixpkgs.nixlore.dev>
-References: <414357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python313Packages.pydevccu: 0.1.10 -> 0.1.11
+Date: Thu, 26 Jun 2025 13:46:59 +0000
+Message-ID: <414073.closed.1750945619@nixpkgs.nixlore.dev>
+In-Reply-To: <414073@nixpkgs.nixlore.dev>
+References: <414073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414357#issuecomment-3006394002
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414073
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5610
+Closed without merging.

@@ -1,16 +1,27 @@
-From: "robsliwi" <robsliwi@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ansible: add maintainer robsliwi
-Date: Thu, 26 Jun 2025 06:58:06 +0000
-Message-ID: <419999.c3007384653@nixpkgs.nixlore.dev>
-In-Reply-To: <419999@nixpkgs.nixlore.dev>
-References: <419999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] opencode: 0.0.52 -> 0.1.194
+Date: Thu, 26 Jun 2025 06:58:10 +0000
+Message-ID: <419604.rc2168313904@nixpkgs.nixlore.dev>
+In-Reply-To: <419604.patch.4acc22caf616@nixpkgs.nixlore.dev>
+References: <419604@nixpkgs.nixlore.dev> <419604.patch.4acc22caf616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419999#issuecomment-3007384653
-X-GitHub-Login: robsliwi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419604#discussion_r2168313904
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased on `master` as https://github.com/NixOS/nixpkgs/pull/419319 has landed that I haven't seen before :innocent: 
-@HarisDotParis hope you're fine with it ;)
+> diff --git a/pkgs/by-name/op/opencode/package.nix b/pkgs/by-name/op/opencode/package.nix
+> @@ -1,60 +1,72 @@
+> [...]
+> -    [ "-skip=^${lib.concatStringsSep "$|^" skippedTests}$" ];
+> +    install -Dm 755 ./opencode $out/bin/opencode
+>  
+> -  nativeCheckInputs = [
+> -    versionCheckHook
+> -  ];
+> -  versionCheckProgramArg = "--version";
+> -  doInstallCheck = true;
+
+They removed `--version`?

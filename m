@@ -1,15 +1,21 @@
-From: "applePrincess" <applePrincess@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.lxml-html-clean: pin libxml2 to 2.13.8
-Date: Thu, 26 Jun 2025 04:38:41 +0000
-Message-ID: <419870.c3007024929@nixpkgs.nixlore.dev>
-In-Reply-To: <419870@nixpkgs.nixlore.dev>
-References: <419870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uv: 0.7.14 -> 0.7.15
+Date: Thu, 26 Jun 2025 04:39:13 +0000
+Message-ID: <419921.c3007025676@nixpkgs.nixlore.dev>
+In-Reply-To: <419921@nixpkgs.nixlore.dev>
+References: <419921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419870#issuecomment-3007024929
-X-GitHub-Login: applePrincess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419921#issuecomment-3007025676
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was bisecting libxml2 (https://github.com/NixOS/nixpkgs/commit/5b2bb408a08e07180d872525414f38d7e2d69a92). they are trying to comply HTML5 Spec (probably was before but more than that)
+Hi @bengsparks and @GaetanLepage thanks for the merge.
+
+Until recently I've been paying little efforts into backporting PRs as I'm a {nixos,nixpkgs}-unstable user, even for those that are acceptable for releases and I'm trying to change that.
+
+A quick search for the word `break' didn't find any results so it should be okay to backport the changes.
+
+I see that https://github.com/NixOS/nixpkgs/pull/420015 has been merged already.  What else needs to be done?

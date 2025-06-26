@@ -1,46 +1,98 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.gitingest: 0.1.4 -> 0.1.5
-Date: Thu, 26 Jun 2025 06:21:52 +0000
-Message-ID: <420123@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.gitingest: 0.1.4 -> 0.1.5
+Date: Thu, 26 Jun 2025 06:21:53 +0000
+Message-ID: <420123.patch.60235c936ec3@nixpkgs.nixlore.dev>
+In-Reply-To: <420123@nixpkgs.nixlore.dev>
+References: <420123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420123/commits/60235c936ec32fda87af08ccdac1e5ee113b0838
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+Changelog: https://github.com/cyclotruc/gitingest/releases/tag/v0.1.5
+Diff: https://github.com/cyclotruc/gitingest/compare/v0.1.4..v0.1.5
 ---
+ .../python-modules/gitingest/default.nix      | 25 ++++++++++++++-----
+ 1 file changed, 19 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/420123
-base-commit: 701ee4e4f458940a335ae6a8289db75302eb8d79
+diff --git a/pkgs/development/python-modules/gitingest/default.nix b/pkgs/development/python-modules/gitingest/default.nix
+index 30084817b05a..cbd1942461cb 100644
+--- a/pkgs/development/python-modules/gitingest/default.nix
++++ b/pkgs/development/python-modules/gitingest/default.nix
+@@ -7,6 +7,8 @@
+   setuptools,
+   click,
+   fastapi,
++  pathspec,
++  pydantic,
+   python-dotenv,
+   slowapi,
+   starlette,
+@@ -17,33 +19,34 @@
+   # Tests
+   httpx,
+   jinja2,
++  gitMinimal,
++  pytest-asyncio,
++  pytest-mock,
+   pytestCheckHook,
+   python-multipart,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "gitingest";
+-  version = "0.1.4";
++  version = "0.1.5";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "cyclotruc";
+     repo = "gitingest";
+     tag = "v${version}";
+-    hash = "sha256-2zt4pYgj5fieYS74QCMA9Kw9FUNb13ZJB/tX7WkMQew=";
++    hash = "sha256-f/srwLhTXboSlW28qnShqTuc2yLMuHH3MyzfKpDIitQ=";
+   };
+ 
+   build-system = [
+     setuptools
+   ];
+ 
+-  pythonRelaxDeps = [
+-    "fastapi"
+-  ];
+-
+   dependencies = [
+     click
+     fastapi
++    pathspec
++    pydantic
+     python-dotenv
+     slowapi
+     starlette
+@@ -59,6 +62,9 @@ buildPythonPackage rec {
+   nativeCheckInputs = [
+     httpx
+     jinja2
++    gitMinimal
++    pytest-asyncio
++    pytest-mock
+     pytestCheckHook
+     python-multipart
+   ];
+@@ -67,6 +73,13 @@ buildPythonPackage rec {
+     # Tests require network
+     "test_cli_with_default_options"
+     "test_cli_with_options"
++    "test_cli_with_stdout_output"
++    "test_cli_writes_file"
++    "test_clone_specific_branch"
++    "test_include_ignore_patterns"
++    "test_ingest_with_gitignore"
++    "test_parse_query_with_branch"
++    "test_parse_query_without_host"
+     "test_run_ingest_query"
+   ];
+ 

@@ -1,15 +1,28 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.05] tp_smapi: 0.43 -> 0.44-unstable-2025-05-26; remove update script
-Date: Thu, 26 Jun 2025 20:30:06 +0000
-Message-ID: <416061.merged.1750969806@nixpkgs.nixlore.dev>
-In-Reply-To: <416061@nixpkgs.nixlore.dev>
-References: <416061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-24.11] teamviewer: 15.54.3 -> 15.61.3
+Date: Thu, 26 Jun 2025 20:34:57 +0000
+Message-ID: <416196.c3009911763@nixpkgs.nixlore.dev>
+In-Reply-To: <416196@nixpkgs.nixlore.dev>
+References: <416196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416061
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416196#issuecomment-3009911763
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 5f4be61823bf9afa429f24b85c0788bfeb668a04.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 416196`
+Commit: `34b3890bf0d896651d09f1b918c337901af3e5f0`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- teamviewer
+- teamviewer.dev

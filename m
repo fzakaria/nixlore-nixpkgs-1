@@ -1,102 +1,60 @@
-From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
+From: "Darkflicker" <Darkflicker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jqjq: init at 0-unstable-2025-06-02
-Date: Thu, 26 Jun 2025 04:04:47 +0000
-Message-ID: <420108.patch.dfdc2ee42f3d@nixpkgs.nixlore.dev>
-In-Reply-To: <420108@nixpkgs.nixlore.dev>
-References: <420108@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_pyload-ng_0.5.0b3.dev87_=E2=86=92_0.5.0b3.dev88?=
+Date: Thu, 26 Jun 2025 04:05:22 +0000
+Message-ID: <420109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420108/commits/dfdc2ee42f3d64dbdc8f3c596fcfb4590cc1a50b
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/420109
+X-GitHub-Login: Darkflicker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/jq/jqjq/package.nix | 77 ++++++++++++++++++++++++++++++++
- 1 file changed, 77 insertions(+)
- create mode 100644 pkgs/by-name/jq/jqjq/package.nix
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/jq/jqjq/package.nix b/pkgs/by-name/jq/jqjq/package.nix
-new file mode 100644
-index 000000000000..e4e6b03d0b8e
---- /dev/null
-+++ b/pkgs/by-name/jq/jqjq/package.nix
-@@ -0,0 +1,77 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  fetchFromGitHub,
-+  makeBinaryWrapper,
-+  nix-update-script,
-+  bashNonInteractive,
-+  jaq,
-+}:
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "jqjq";
-+  version = "0-unstable-2025-06-02";
-+
-+  src = fetchFromGitHub {
-+    owner = "wader";
-+    repo = "jqjq";
-+    rev = "46aabe64866de73bdc0b68cbaf6659266fe03254";
-+    hash = "sha256-ypfT8L9ujBGbi1P2R1WmEN6lw3K2NI8d4GRZEcRhjx4=";
-+  };
-+
-+  # So checkPhase can run
-+  postPatch = "patchShebangs --build jqjq.jq";
-+
-+  strictDeps = true;
-+  nativeBuildInputs = [ makeBinaryWrapper ];
-+  buildInputs = [
-+    bashNonInteractive
-+  ];
-+  dontBuild = true;
-+
-+  doCheck = true;
-+  nativeCheckInputs = [
-+    jaq
-+    bashNonInteractive
-+  ];
-+
-+  # For some reason it doesn't detect the Makefile
-+  checkPhase = ''
-+    runHook preCheck
-+
-+    make JQ=jaq test-jqjq
-+
-+    runHook postCheck
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p "$out/share"
-+    cp jqjq.jq "$out/share/jqjq.jq"
-+
-+    makeWrapper "$out/share/jqjq.jq" "$out/bin/jqjq" \
-+      --set JQ ${lib.getExe jaq}
-+
-+    runHook postInstall
-+  '';
-+
-+  doInstallCheck = true;
-+  installCheckPhase = ''
-+    runHook preInstallCheck
-+
-+    "$out/bin/jqjq" --run-tests < ${finalAttrs.src}/jqjq.test
-+
-+    runHook postInstallCheck
-+  '';
-+
-+  passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
-+
-+  meta = {
-+    description = "jq implementation in jq";
-+    homepage = "https://github.com/wader/jqjq";
-+    maintainers = with lib.maintainers; [ RossSmyth ];
-+    mainProgram = "jqjq";
-+    license = lib.licenses.mit;
-+    platforms = jaq.meta.platforms;
-+  };
-+})
+- Unstable (25.11)
+
+### Package name
+
+pyload-ng
+
+### Upstream version
+
+0.5.0b3.dev88
+
+### Nixpkgs version
+
+0.5.0b3.dev87
+
+### Changelog
+
+_No response_
+
+### Additional context
+
+Current version fails to build due to missing `cgi` module.
+
+### Notify maintainers
+
+@ruby0b 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/420109

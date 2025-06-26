@@ -1,17 +1,15 @@
-From: "andrevmatos" <andrevmatos@users.noreply.github.com>
+From: "cameronraysmith" <cameronraysmith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pritunl-client: Add optional wireguard support
-Date: Thu, 26 Jun 2025 20:21:29 +0000
-Message-ID: <419665.r2963506726@nixpkgs.nixlore.dev>
-In-Reply-To: <419665@nixpkgs.nixlore.dev>
-References: <419665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] star: 2.7.10b -> 2.7.11b
+Date: Thu, 26 Jun 2025 20:23:54 +0000
+Message-ID: <419937.c3009872717@nixpkgs.nixlore.dev>
+In-Reply-To: <419937@nixpkgs.nixlore.dev>
+References: <419937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419665#pullrequestreview-2963506726
-X-GitHub-Login: andrevmatos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419937#issuecomment-3009872717
+X-GitHub-Login: cameronraysmith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: andrevmatos <andrevmatos@users.noreply.github.com>
+https://nixpk.gs/pr-tracker.html?pr=419937

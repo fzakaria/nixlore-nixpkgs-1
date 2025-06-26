@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unrar: 7.1.7 -> 7.1.8
-Date: Thu, 26 Jun 2025 21:43:16 +0000
-Message-ID: <420086.c3010231854@nixpkgs.nixlore.dev>
-In-Reply-To: <420086@nixpkgs.nixlore.dev>
-References: <420086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.lazyjj-nvim: init at 2024-11-28
+Date: Thu, 26 Jun 2025 21:47:46 +0000
+Message-ID: <420337.c3010245764@nixpkgs.nixlore.dev>
+In-Reply-To: <420337@nixpkgs.nixlore.dev>
+References: <420337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420086#issuecomment-3010231854
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420337#issuecomment-3010245764
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+> Out of curiosity, why does the auto-generator use `sha256` instead of `hash` inside the `fetchFromGithub` bloq?
+
+I don't see any technical reason. It could probably be updated.

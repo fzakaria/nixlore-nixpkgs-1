@@ -1,16 +1,21 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pnpm_10: 10.12.1 -> 10.12.3
-Date: Thu, 26 Jun 2025 06:35:15 +0000
-Message-ID: <419542.c3007311698@nixpkgs.nixlore.dev>
-In-Reply-To: <419542@nixpkgs.nixlore.dev>
-References: <419542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fosrl-newt: rename from newt-go
+Date: Thu, 26 Jun 2025 07:17:44 +0000
+Message-ID: <419531.c3007443010@nixpkgs.nixlore.dev>
+In-Reply-To: <419531@nixpkgs.nixlore.dev>
+References: <419531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419542#issuecomment-3007311698
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419531#issuecomment-3007443010
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #420125
+> Newt is part of the Fossorial stack. It only makes sense that it is also prefixed by fosrl-.
+
+Not according to the guideline (https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#conventions). Upstream calls their parts of the stack `gerbil`, `pangolin` and `newt`, not `fosrl-*`. 
+
+The situation is unfortunate as two of the three names upstream has chosen are already used by other open source projects and are present in Nixpkgs. I guess that this lead to `fosrl-pangolin` in the first place.  `newt-go` is also a result of this.
+
+The proper solution would be to ask upstream to rename but as this is likely not going to happen. If we agree that going the route with prefixing is an exception for convenience and not set precedence then I fine with with.

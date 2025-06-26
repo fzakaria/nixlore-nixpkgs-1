@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netgen: typo fix: Resouces-> Resources
-Date: Thu, 26 Jun 2025 08:53:42 +0000
-Message-ID: <419984.merged.1750928022@nixpkgs.nixlore.dev>
-In-Reply-To: <419984@nixpkgs.nixlore.dev>
-References: <419984@nixpkgs.nixlore.dev>
+Subject: Re: nixos/xserver: keyboard compilation relies on the presence of `/bin/sh`
+Date: Thu, 26 Jun 2025 08:54:05 +0000
+Message-ID: <419829.c3007720847@nixpkgs.nixlore.dev>
+In-Reply-To: <419829@nixpkgs.nixlore.dev>
+References: <419829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419984
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/419829#issuecomment-3007720847
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c4fd6f30554d21240be4e051c071df2ebf406d5d.
+No, not what I'm doing. I just wanted them to be mounted to tmpfs (with backups for NM connections and SSH keys ofc) before activation fills em up with content. 
+
+And thx for the libc clarification

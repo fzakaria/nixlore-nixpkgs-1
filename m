@@ -1,12 +1,12 @@
 From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ocamlPackages.smtml: init at 0.7.0
-Date: Thu, 26 Jun 2025 15:23:33 +0000
-Message-ID: <418547.rc2169332197@nixpkgs.nixlore.dev>
-In-Reply-To: <418547.rc2169310443@nixpkgs.nixlore.dev>
-References: <418547@nixpkgs.nixlore.dev> <418547.rc2169310443@nixpkgs.nixlore.dev>
+Date: Thu, 26 Jun 2025 15:23:40 +0000
+Message-ID: <418547.rc2169332433@nixpkgs.nixlore.dev>
+In-Reply-To: <418547.rc2169309002@nixpkgs.nixlore.dev>
+References: <418547@nixpkgs.nixlore.dev> <418547.rc2169309002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418547#discussion_r2169332197
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418547#discussion_r2169332433
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/ocaml-modules/smtml/default.nix b/pkgs/development/ocaml-modules/smtml/default.nix
 > @@ -0,0 +1,74 @@
 > [...]
-> +    ounit2
-> +  ];
-> +
-> +  nativeCheckInputs = [
-> +    mdx.bin
-> +  ];
-> +
-> +  doCheck = !stdenv.hostPlatform.isDarwin;
+> +  menhir,
+> +  bos,
+> +  cmdliner,
+> +  dolmen_type,
+> +  fpath,
+> +  hc,
+> +  menhirLib,
+> +  ocaml_intrinsics,
 
-Good idea.
+Nice.

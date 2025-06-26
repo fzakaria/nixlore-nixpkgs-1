@@ -1,15 +1,22 @@
-From: "Business-Wizard" <Business-Wizard@users.noreply.github.com>
+From: "dpc" <dpc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] build: update promptfoo vers to latest, 0.115.4
-Date: Thu, 26 Jun 2025 21:29:04 +0000
-Message-ID: <420342.closed.1750973344@nixpkgs.nixlore.dev>
-In-Reply-To: <420342@nixpkgs.nixlore.dev>
-References: <420342@nixpkgs.nixlore.dev>
+Subject: Warn but don't fail?
+Date: Thu, 26 Jun 2025 21:29:24 +0000
+Message-ID: <420343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420342
-X-GitHub-Login: Business-Wizard
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/420343
+X-GitHub-Login: dpc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+When introducing a new rule, I'd like to grant developers some grace period. I'd like semgrep to print errors when ran, but not fail (non-zero exit code).
+
+Ideally, I imagine this would be accomplished by some rules having error serverity level, and some other warning, and some flags passed to semgrep would print warnings, but not fail the run on them.
+
+Since semgrep is already taking noticable time in our git commit hook, I'd like to avoid running it twice.
+
+Is it already possible? If not, could be be added?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/420343

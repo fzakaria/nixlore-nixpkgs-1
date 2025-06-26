@@ -1,29 +1,15 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keymap-drawer: init at 0.22.0
-Date: Thu, 26 Jun 2025 09:40:16 +0000
-Message-ID: <420068.rc2168650989@nixpkgs.nixlore.dev>
-In-Reply-To: <420068.rc2168552133@nixpkgs.nixlore.dev>
-References: <420068@nixpkgs.nixlore.dev> <420068.rc2168552133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.gitingest: 0.1.4 -> 0.1.5
+Date: Thu, 26 Jun 2025 09:43:18 +0000
+Message-ID: <420123.merged.1750930998@nixpkgs.nixlore.dev>
+In-Reply-To: <420123@nixpkgs.nixlore.dev>
+References: <420123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420068#discussion_r2168650989
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420123
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/keymap-drawer/default.nix b/pkgs/development/python-modules/keymap-drawer/default.nix
-> @@ -0,0 +1,77 @@
-> [...]
-> +
-> +  versionCheckProgram = "${placeholder "out"}/bin/keymap";
-> +  versionCheckProgramArg = "--version";
-> +  versionCheckKeepEnvironment = [ "DYLD_LIBRARY_PATH" ];
-> +
-> +  env = lib.optionalAttrs stdenv.buildPlatform.isDarwin {
-> +    DYLD_LIBRARY_PATH = tree-sitter-native.builtGrammars.tree-sitter-devicetree;
-> +  };
-
-i think it’s possible to fix this up at python tree sitter
-
-will take a look the the coming week
+Merged into master as 5d6b848b3086b8c630e9a4e140206dfa99b5d5a9.

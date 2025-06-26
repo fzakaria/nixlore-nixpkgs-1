@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "andrevmatos" <andrevmatos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] containerd: 2.1.1 -> 2.1.3
-Date: Thu, 26 Jun 2025 20:13:42 +0000
-Message-ID: <419811.merged.1750968822@nixpkgs.nixlore.dev>
-In-Reply-To: <419811@nixpkgs.nixlore.dev>
-References: <419811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pritunl-client: Add optional wireguard support
+Date: Thu, 26 Jun 2025 20:21:29 +0000
+Message-ID: <419665.r2963506726@nixpkgs.nixlore.dev>
+In-Reply-To: <419665@nixpkgs.nixlore.dev>
+References: <419665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419811
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419665#pullrequestreview-2963506726
+X-GitHub-Login: andrevmatos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 9dd393a726740f121aa07d88f7d54039186a104f.
+Approved.
+
+Reviewed-by: andrevmatos <andrevmatos@users.noreply.github.com>

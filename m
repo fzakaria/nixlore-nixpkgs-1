@@ -1,51 +1,28 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] epson_202101w: init at 1.0.2
-Date: Thu, 26 Jun 2025 12:55:31 +0000
-Message-ID: <420219.rc2169006411@nixpkgs.nixlore.dev>
-In-Reply-To: <420219.patch.6212eaa047ec@nixpkgs.nixlore.dev>
-References: <420219@nixpkgs.nixlore.dev> <420219.patch.6212eaa047ec@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] .github/labeler: label changes to nixpkgs release notes as "has changelog"
+Date: Thu, 26 Jun 2025 12:56:34 +0000
+Message-ID: <420225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420219#discussion_r2169006411
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420225
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ep/epson-202101w/package.nix b/pkgs/by-name/ep/epson-202101w/package.nix
-> @@ -0,0 +1,85 @@
-> [...]
-> +    '';
-> +    license = with licenses; [
-> +      lgpl21
-> +      epson
-> +    ];
-> +    platforms = platforms.linux;
-> +    maintainers = [ maintainers.caguiclajmg ];
-> +  };
+Previously only the NixOS release notes were taken into account.
 
-```suggestion
-  meta = {
-    homepage = "https://www.openprinting.org/driver/epson-202101w";
-    description = "Epson printer driver (L1210, L1250, L3200, L3210)";
-    longDescription = ''
-      This software is a filter program used with the Common UNIX Printing
-      System (CUPS) under Linux. It supplies high quality printing with
-      Seiko Epson Color Ink Jet Printers.
+## Things done
 
-      To use the driver adjust your configuration.nix file:
-        services.printing = {
-          enable = true;
-          drivers = [ pkgs.epson-202101w ];
-        };
-    '';
-    license = with lib.licenses; [
-      lgpl21
-      epson
-    ];
-    platforms = lib.platforms.linux;
-    maintainers = with lib.maintainers; [
-      caguiclajmg
-    ];
-  };
-```
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/420225
+base-commit: e65f8ad8380b77defce5b82b831431cbbfb510db

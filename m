@@ -1,17 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add maintainer tesujimath
-Date: Thu, 26 Jun 2025 11:04:53 +0000
-Message-ID: <418307.r2961688930@nixpkgs.nixlore.dev>
-In-Reply-To: <418307@nixpkgs.nixlore.dev>
-References: <418307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] verso: init at 0-unstable-2025-06-15
+Date: Thu, 26 Jun 2025 11:29:18 +0000
+Message-ID: <418476.c3008156881@nixpkgs.nixlore.dev>
+In-Reply-To: <418476@nixpkgs.nixlore.dev>
+References: <418476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418307#pullrequestreview-2961688930
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418476#issuecomment-3008156881
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+I have added a commit that essentially applies something like what your fix PR does, but directly in the middle of the vendoring process.
 
-Please add yourself to the maintainer list *in the same PR* where you become a maintainer of a package. It should be in a *separate commit* before touching the package, but in the same PR. Otherwise we risk having unused maintainer entries.
+If you think this is a good solution, you can squash my commit into the main commit.

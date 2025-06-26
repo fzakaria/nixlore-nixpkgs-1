@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nix: 2.26.3 -> 2.26.4 [release-24.11]
-Date: Thu, 26 Jun 2025 06:59:39 +0000
-Message-ID: <420130.r2960911058@nixpkgs.nixlore.dev>
+Date: Thu, 26 Jun 2025 07:01:32 +0000
+Message-ID: <420130.r2960919896@nixpkgs.nixlore.dev>
 In-Reply-To: <420130@nixpkgs.nixlore.dev>
 References: <420130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420130#pullrequestreview-2960911058
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420130#pullrequestreview-2960919896
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,6 +21,6 @@ Please make sure to follow the [backporting guidelines](https://github.com/NixOS
 Occasionally, it is not possible to cherry-pick exactly the same patch. This most frequently happens when resolving merge conflicts while cherry-picking or when updating minor versions of packages which have already advanced to the next major on unstable. If you need to merge this PR despite the warnings, please [dismiss](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/dismissing-a-pull-request-review) this review.
 
 > [!WARNING]
-> Couldn't locate original commit hash in message of 42ed99bbb77a5bf850c111faaae94a9e9fa5af04.
+> Couldn't locate original commit hash in message of b413859ab0001a861fa65348b1fe7b621f5bb554.
 
-_Hint: The full diffs are also available in the [runner logs](https://github.com/NixOS/nixpkgs/actions/runs/15895127775/job/44824943047?pr=420130) with slightly better highlighting._
+_Hint: The full diffs are also available in the [runner logs](https://github.com/NixOS/nixpkgs/actions/runs/15895152496/job/44825035046?pr=420130) with slightly better highlighting._

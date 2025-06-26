@@ -1,29 +1,27 @@
-From: "earldouglas" <earldouglas@users.noreply.github.com>
+From: "OulipianSummer" <OulipianSummer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mp3blaster: fix build on darwin
-Date: Thu, 26 Jun 2025 18:00:15 +0000
-Message-ID: <420260.rc2169616238@nixpkgs.nixlore.dev>
-In-Reply-To: <420260.patch.b0c205a093ec@nixpkgs.nixlore.dev>
-References: <420260@nixpkgs.nixlore.dev> <420260.patch.b0c205a093ec@nixpkgs.nixlore.dev>
+Subject: nixos/drupal: enhanced module testing
+Date: Thu, 26 Jun 2025 18:00:54 +0000
+Message-ID: <420301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420260#discussion_r2169616238
-X-GitHub-Login: earldouglas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/420301
+X-GitHub-Login: OulipianSummer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mp/mp3blaster/package.nix b/pkgs/by-name/mp/mp3blaster/package.nix
-> @@ -8,15 +8,15 @@
-> [...]
->    version = "3.2.6";
->  
->    src = fetchFromGitHub {
->      owner = "stragulus";
->      repo = "mp3blaster";
-> -    rev = "v${version}";
-> -    sha256 = "0pzwml3yhysn8vyffw9q9p9rs8gixqkmg4n715vm23ib6wxbliqs";
-> +    tag = "v${finalAttrs.version}";
+The Drupal module for NixOS has some very basic tests that check if the supporting server architecture is running. In particular, it looks to see if the MYSQL service, PHP-FPM service,and webserver are running when the module is enabled.
 
-I've seen this pattern a few times now, but I don't understand it.  If the version comes from `finalAttrs`, then isn't the `version` variable up on line 13 unused?  I don't quite follow how passing a function to `mkDerivation` works, or where `finalAttrs` comes from.
+However, it doesn't actually check if the Drupal install worked properly or if certain key server features are working.
 
-Based on the explanation [here](https://ryantm.github.io/nixpkgs/stdenv/stdenv/#mkderivation-recursive-attributes), I think `finalAttrs.version` references whatever value is set on line 13, but I'm not sure.
+Ideally, we should have a testing routine that:
+
+- Tests each of the available webservers is working, not just nginx
+- Tests that http and https protocols are configured correctly
+- Tests virtualhosts
+- Tests that the install.php page gets served properly (meaning that, the Drupal install worked)
+- Tests that the install.php workflow has no errors (meaning that the module configuration works)
+- Other tests as needed.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/420301

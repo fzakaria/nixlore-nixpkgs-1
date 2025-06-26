@@ -1,147 +1,48 @@
-From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos-rebuild-ng: enable unused arguments linter
-Date: Thu, 26 Jun 2025 22:07:28 +0000
-Message-ID: <420352.patch.86665fc0a296@nixpkgs.nixlore.dev>
-In-Reply-To: <420352@nixpkgs.nixlore.dev>
-References: <420352@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xbyak: init at 7.28
+Date: Thu, 26 Jun 2025 22:08:15 +0000
+Message-ID: <420353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420352/commits/86665fc0a29698ff84b407900109999a93ae11ba
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420353
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../src/nixos_rebuild/__init__.py                 |  4 ++--
- .../nixos-rebuild-ng/src/nixos_rebuild/models.py  |  2 +-
- .../ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py  |  4 ++--
- .../src/nixos_rebuild/services.py                 |  2 --
- .../ni/nixos-rebuild-ng/src/pyproject.toml        | 15 +++++++++++++--
- .../ni/nixos-rebuild-ng/src/tests/test_nix.py     |  6 +++---
- 6 files changed, 21 insertions(+), 12 deletions(-)
+Adds [xbyak](https://github.com/herumi/xbyak), a JIT assembler for x86/x64 architectures supporting advanced instruction sets up to AVX10.2.
 
-diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py
-index 1759317fc733..a72750f516e3 100644
---- a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py
-+++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py
-@@ -366,9 +366,9 @@ def execute(argv: list[str]) -> None:
- 
-         case Action.REPL:
-             if flake:
--                nix.repl_flake("toplevel", flake, flake_build_flags)
-+                nix.repl_flake(flake, flake_build_flags)
-             else:
--                nix.repl("system", build_attr, build_flags)
-+                nix.repl(build_attr, build_flags)
- 
-         case _:
-             assert_never(action)
-diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/models.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/models.py
-index c0183e1a265b..79be8f4cbc3d 100644
---- a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/models.py
-+++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/models.py
-@@ -154,7 +154,7 @@ class Flake:
-             return cls(path, nixos_attr)
- 
-     @classmethod
--    def from_arg(cls, flake_arg: Any, target_host: Remote | None) -> Self | None:
-+    def from_arg(cls, flake_arg: Any, target_host: Remote | None) -> Self | None:  # noqa: ANN401
-         match flake_arg:
-             case str(s):
-                 return cls.parse(s, target_host)
-diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py
-index 0d8abca0f92d..513c5e43e1a4 100644
---- a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py
-+++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py
-@@ -545,14 +545,14 @@ def list_generations(profile: Profile) -> list[GenerationJson]:
-         )
- 
- 
--def repl(attr: str, build_attr: BuildAttr, nix_flags: Args | None = None) -> None:
-+def repl(build_attr: BuildAttr, nix_flags: Args | None = None) -> None:
-     run_args = ["nix", "repl", "--file", build_attr.path]
-     if build_attr.attr:
-         run_args.append(build_attr.attr)
-     run_wrapper([*run_args, *dict_to_flags(nix_flags)])
- 
- 
--def repl_flake(attr: str, flake: Flake, flake_flags: Args | None = None) -> None:
-+def repl_flake(flake: Flake, flake_flags: Args | None = None) -> None:
-     expr = Template(
-         files(__package__).joinpath(FLAKE_REPL_TEMPLATE).read_text()
-     ).substitute(
-diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/services.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/services.py
-index fd9ec3bfea93..8826bbf61ad6 100644
---- a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/services.py
-+++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/services.py
-@@ -204,7 +204,6 @@ def _activate_system(
-     path_to_config: Path,
-     action: Action,
-     args: argparse.Namespace,
--    build_host: Remote | None,
-     target_host: Remote | None,
-     profile: Profile,
-     flake: Flake | None,
-@@ -309,7 +308,6 @@ def build_and_activate_system(
-         path_to_config,
-         action=action,
-         args=args,
--        build_host=build_host,
-         target_host=target_host,
-         profile=profile,
-         flake=flake,
-diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/pyproject.toml b/pkgs/by-name/ni/nixos-rebuild-ng/src/pyproject.toml
-index 3eb78f58e032..757067db9f06 100644
---- a/pkgs/by-name/ni/nixos-rebuild-ng/src/pyproject.toml
-+++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/pyproject.toml
-@@ -65,10 +65,21 @@ extend-select = [
-     "ISC001",
-     "ISC002",
-     "ISC003",
-+    # unused arguments
-+    "ARG001",
-+    "ARG002",
-+    "ARG003",
-+    "ARG004",
-+    "ARG005",
- ]
--ignore = [
-+
-+[tool.ruff.lint.per-file-ignores]
-+"tests/*" = [
-+    # allow unused arguments in tests (e.g., mocks)
-+    "ARG001",
-+    "ARG005",
-     # allow Any type
--   "ANN401"
-+    "ANN401"
- ]
- 
- [tool.pytest.ini_options]
-diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_nix.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_nix.py
-index 1bca16260012..a8f00fbfc8a6 100644
---- a/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_nix.py
-+++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_nix.py
-@@ -579,18 +579,18 @@ def test_list_generations(mock_get_generations: Mock, tmp_path: Path) -> None:
- 
- @patch(get_qualified_name(n.run_wrapper, n), autospec=True)
- def test_repl(mock_run: Mock) -> None:
--    n.repl("attr", m.BuildAttr("<nixpkgs/nixos>", None), {"nix_flag": True})
-+    n.repl(m.BuildAttr("<nixpkgs/nixos>", None), {"nix_flag": True})
-     mock_run.assert_called_with(
-         ["nix", "repl", "--file", "<nixpkgs/nixos>", "--nix-flag"]
-     )
- 
--    n.repl("attr", m.BuildAttr(Path("file.nix"), "myAttr"))
-+    n.repl(m.BuildAttr(Path("file.nix"), "myAttr"))
-     mock_run.assert_called_with(["nix", "repl", "--file", Path("file.nix"), "myAttr"])
- 
- 
- @patch(get_qualified_name(n.run_wrapper, n), autospec=True)
- def test_repl_flake(mock_run: Mock) -> None:
--    n.repl_flake("attr", m.Flake(Path("flake.nix"), "myAttr"), {"nix_flag": True})
-+    n.repl_flake(m.Flake(Path("flake.nix"), "myAttr"), {"nix_flag": True})
-     # See nixos-rebuild-ng.tests.repl for a better test,
-     # this is mostly for sanity check
-     assert mock_run.call_count == 1
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/420353
+base-commit: afd9b6c48ca0e8f56ed2213f7f4fab8933d9ec32

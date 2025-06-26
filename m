@@ -1,15 +1,15 @@
-From: "ArtemChandragupta" <ArtemChandragupta@users.noreply.github.com>
+From: "witchof0x20" <witchof0x20@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_carapace_1.3.2_=E2=86=92_1.3.3?=
-Date: Thu, 26 Jun 2025 22:54:13 +0000
-Message-ID: <420018.closed.1750978453@nixpkgs.nixlore.dev>
-In-Reply-To: <420018@nixpkgs.nixlore.dev>
-References: <420018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xivlauncher: 1.1.2 -> 1.2.0
+Date: Thu, 26 Jun 2025 23:02:20 +0000
+Message-ID: <419723.c3010478776@nixpkgs.nixlore.dev>
+In-Reply-To: <419723@nixpkgs.nixlore.dev>
+References: <419723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/420018
-X-GitHub-Login: ArtemChandragupta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419723#issuecomment-3010478776
+X-GitHub-Login: witchof0x20
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Game installed and running, seems to be working fine.

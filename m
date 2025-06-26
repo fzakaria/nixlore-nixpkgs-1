@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] git-sync: 0-unstable-2024-11-30 -> 0-unstable-2025-06-26
-Date: Thu, 26 Jun 2025 17:18:35 +0000
-Message-ID: <420280.c3009199583@nixpkgs.nixlore.dev>
-In-Reply-To: <420280@nixpkgs.nixlore.dev>
-References: <420280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] arc-browser: 1.97.0-63507 -> 1.100.0-64467
+Date: Thu, 26 Jun 2025 17:18:41 +0000
+Message-ID: <420218.c3009199891@nixpkgs.nixlore.dev>
+In-Reply-To: <420218@nixpkgs.nixlore.dev>
+References: <420218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420280#issuecomment-3009199583
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420218#issuecomment-3009199891
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,34 +16,20 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 420280`
+Command: `nixpkgs-review pr 420218 `
 
-Logs: https://github.com/GaetanLepage/nixpkgs-review-gha/actions/runs/15908223402
-
----
-### `x86_64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- git-sync
-
----
-### `aarch64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- git-sync
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/15908206489
 
 ---
 ### `x86_64-darwin` (sandbox = true)
 
   :white_check_mark: 1 package built:
 
-- git-sync
+- arc-browser
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
   :white_check_mark: 1 package built:
 
-- git-sync
+- arc-browser

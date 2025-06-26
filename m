@@ -1,30 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.reptor: 0.28 -> 0.31
-Date: Thu, 26 Jun 2025 09:30:56 +0000
-Message-ID: <416830.c3007829344@nixpkgs.nixlore.dev>
+Date: Thu, 26 Jun 2025 09:36:43 +0000
+Message-ID: <416830.merged.1750930603@nixpkgs.nixlore.dev>
 In-Reply-To: <416830@nixpkgs.nixlore.dev>
 References: <416830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416830#issuecomment-3007829344
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416830
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 416830`
-Commit: `654dfa0da4501a6592f76b7259b510d9547e4dfc`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.reptor
-- python312Packages.reptor.dist
-- reptor (python313Packages.reptor)
-- reptor.dist (python313Packages.reptor.dist)
+Merged into master as e44888f4db46756143d8f6563a4f4c26c1d370f1.

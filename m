@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: i3lock{,-color}: fails to unlock with pam_warn
-Date: Mon, 23 Jun 2025 13:20:14 +0000
-Message-ID: <401891.closed.1750684814@nixpkgs.nixlore.dev>
-In-Reply-To: <401891@nixpkgs.nixlore.dev>
-References: <401891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: update platform support
+Date: Thu, 26 Jun 2025 20:48:46 +0000
+Message-ID: <401821.c3009969703@nixpkgs.nixlore.dev>
+In-Reply-To: <401821@nixpkgs.nixlore.dev>
+References: <401821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/401891
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401821#issuecomment-3009969703
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Sorry for the long delay, thank you @haylinmoore for that. I've updated the documentation.

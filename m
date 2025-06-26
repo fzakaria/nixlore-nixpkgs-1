@@ -1,48 +1,49 @@
-From: "astrobeastie" <astrobeastie@users.noreply.github.com>
+From: "Vincent Fischer" <fischervincent98@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] prism-model-checker: use gcc 13
-Date: Thu, 26 Jun 2025 14:39:04 +0000
-Message-ID: <420261@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] prism-model-checker: use gcc 13
+Date: Thu, 26 Jun 2025 14:39:05 +0000
+Message-ID: <420261.patch.cc05b7ff15cc@nixpkgs.nixlore.dev>
+In-Reply-To: <420261@nixpkgs.nixlore.dev>
+References: <420261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420261
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420261/commits/cc05b7ff15ccb0a5b1f34fccfb8b59f70bedb313
 X-GitHub-Login: astrobeastie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The package is currently broken, as the build fails with newer versions of gcc.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+Build fails with newer versions.
 ---
+ pkgs/by-name/pr/prism-model-checker/package.nix | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/420261
-base-commit: 2b2a284f8fd27c16c376f34e45af7a2f2cd70bb2
+diff --git a/pkgs/by-name/pr/prism-model-checker/package.nix b/pkgs/by-name/pr/prism-model-checker/package.nix
+index ffab24608469..80575f375bb2 100644
+--- a/pkgs/by-name/pr/prism-model-checker/package.nix
++++ b/pkgs/by-name/pr/prism-model-checker/package.nix
+@@ -1,7 +1,7 @@
+ {
+   lib,
+-  stdenv,
+-  gccStdenv,
++  #  stdenv,
++  gcc13Stdenv,
+   coreutils,
+   fetchFromGitHub,
+   openjdk,
+@@ -11,8 +11,14 @@
+   makeDesktopItem,
+   makeWrapper,
+ }:
++
+ let
+-  stdenv' = if stdenv.hostPlatform.isDarwin then gccStdenv else stdenv;
++  # The current version of prism does not build with gcc > 13
++  # it should be fixed in the upcoming version of prism.
++  # at that point revert stdenv' to :
++  #
++  # stdenv' = if stdenv.hostPlatform.isDarwin then gccStdenv else stdenv;
++  stdenv' = gcc13Stdenv;
+ in
+ stdenv'.mkDerivation (finalAttrs: {
+   pname = "prism-model-checker";

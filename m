@@ -1,48 +1,70 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python313Packages.demetriek: 1.2.0 -> 1.3.0
-Date: Thu, 26 Jun 2025 09:53:23 +0000
-Message-ID: <420180@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python313Packages.demetriek: 1.2.0 -> 1.3.0
+Date: Thu, 26 Jun 2025 09:53:24 +0000
+Message-ID: <420180.patch.3d75ec0a5d39@nixpkgs.nixlore.dev>
+In-Reply-To: <420180@nixpkgs.nixlore.dev>
+References: <420180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420180
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420180/commits/3d75ec0a5d39c6a8c732f967c70f9f08093e5206
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/frenck/python-demetriek/releases/tag/v1.3.0
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ .../python-modules/demetriek/default.nix          | 15 +++++----------
+ 1 file changed, 5 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/420180
-base-commit: 0ae04331a72d8ab7c3d5815322be5899c4fe9964
+diff --git a/pkgs/development/python-modules/demetriek/default.nix b/pkgs/development/python-modules/demetriek/default.nix
+index 640649fa1bb7..b68ee3ad2364 100644
+--- a/pkgs/development/python-modules/demetriek/default.nix
++++ b/pkgs/development/python-modules/demetriek/default.nix
+@@ -12,22 +12,20 @@
+   pytest-asyncio,
+   pytest-cov-stub,
+   pytestCheckHook,
+-  pythonOlder,
++  syrupy,
+   yarl,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "demetriek";
+-  version = "1.2.0";
++  version = "1.3.0";
+   pyproject = true;
+ 
+-  disabled = pythonOlder "3.11";
+-
+   src = fetchFromGitHub {
+     owner = "frenck";
+     repo = "python-demetriek";
+     tag = "v${version}";
+-    hash = "sha256-KqLkct4Kd8wa5eKYJJq1y/5z5PbO0XaK0aGzs3bm8fs=";
++    hash = "sha256-6vzQaifvQ24LpSQFwPMvEvb1wuyv0iRpLCFHFO9V7sc=";
+   };
+ 
+   postPatch = ''
+@@ -36,11 +34,7 @@ buildPythonPackage rec {
+       --replace-fail "0.0.0" "${version}"
+   '';
+ 
+-  pythonRelaxDeps = [ "pydantic" ];
+-
+-  build-system = [
+-    poetry-core
+-  ];
++  build-system = [ poetry-core ];
+ 
+   dependencies = [
+     aiohttp
+@@ -56,6 +50,7 @@ buildPythonPackage rec {
+     pytest-asyncio
+     pytest-cov-stub
+     pytestCheckHook
++    syrupy
+   ];
+ 
+   pythonImportsCheck = [ "demetriek" ];

@@ -1,21 +1,30 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: rsudoas
-Date: Thu, 26 Jun 2025 07:54:25 +0000
-Message-ID: <420074.c3007547785@nixpkgs.nixlore.dev>
-In-Reply-To: <420074@nixpkgs.nixlore.dev>
-References: <420074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.meshtastic: 2.6.3 -> 2.6.4
+Date: Thu, 26 Jun 2025 07:54:55 +0000
+Message-ID: <420142.c3007549196@nixpkgs.nixlore.dev>
+In-Reply-To: <420142@nixpkgs.nixlore.dev>
+References: <420142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/420074#issuecomment-3007547785
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420142#issuecomment-3007549196
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Have you considered contributing this application with a pull request [by packaging it yourself](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md)? If you plan on using this application on the long term, it will certainly be beneficial to have you as its maintainer. Should you need help with packaging, feel free to reach out on [Matrix](https://matrix.to/#/#dev:nixos.org) or [Discourse](https://discourse.nixos.org/c/dev/14).
-> 
-> (Adapted from: [#407200 (comment)](https://github.com/NixOS/nixpkgs/issues/407200#issuecomment-2881828122))
-> 
-> And there is a similar case just a few days earlier: [#418921](https://github.com/NixOS/nixpkgs/pull/418921).
+## `nixpkgs-review` result
 
-I only have experience packaging some simple programs.  For packages like `doas` and `sudo`, often require a module to work with things such as PAM, I don't feel confident in doing so.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 420142`
+Commit: `e0f5c3ef6f651f8aaa5581a869b12b151ec44efb`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.meshtastic
+- python312Packages.meshtastic.dist
+- python313Packages.meshtastic
+- python313Packages.meshtastic.dist

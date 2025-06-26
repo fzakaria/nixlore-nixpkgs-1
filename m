@@ -1,15 +1,19 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Krutonium" <Krutonium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_libsForQt5.kwin-dynamic-workspaces_1.0.1_?= =?utf-8?q?=E2=86=92_3.1?=
-Date: Wed, 25 Jun 2025 19:22:45 +0000
-Message-ID: <418021.closed.1750879365@nixpkgs.nixlore.dev>
-In-Reply-To: <418021@nixpkgs.nixlore.dev>
-References: <418021@nixpkgs.nixlore.dev>
+Subject: Re: [Request] (optional?) patch to disable grabbing file associations in Wine
+Date: Thu, 26 Jun 2025 03:19:28 +0000
+Message-ID: <417972.c3006904577@nixpkgs.nixlore.dev>
+In-Reply-To: <417972@nixpkgs.nixlore.dev>
+References: <417972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/418021
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/417972#issuecomment-3006904577
+X-GitHub-Login: Krutonium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> I'm basically in favor. Although, it would be good to also bring this up with upstream. Maybe there is a rationale, we're missing?
+> 
+> If we do decide to implement it - and make it optional - , let's please make sure that toggling the option does not trigger a full rebuild. We've already got more than plenty distinct wine builds floating around ..
+
+I won't say I've searched deeply or extensively, but I havn't stumbled across a rationale. I'd love to know if there is one, though!

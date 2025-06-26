@@ -1,19 +1,35 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] git-sync: 0-unstable-2024-11-30 -> 0-unstable-2025-06-26
-Date: Thu, 26 Jun 2025 21:38:58 +0000
-Message-ID: <420280.r2963754140@nixpkgs.nixlore.dev>
-In-Reply-To: <420280@nixpkgs.nixlore.dev>
-References: <420280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unrar: 7.1.7 -> 7.1.8
+Date: Thu, 26 Jun 2025 21:40:49 +0000
+Message-ID: <420086.c3010226482@nixpkgs.nixlore.dev>
+In-Reply-To: <420086@nixpkgs.nixlore.dev>
+References: <420086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420280#pullrequestreview-2963754140
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420086#issuecomment-3010226482
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-LGTM!
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Command: `nixpkgs-review pr 420086`
+Commit: `dc0de82b9629d04c01bd081435f1a3eeecacdae8`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 9 packages built:
+
+- python312Packages.unrardll
+- python312Packages.unrardll.dist
+- python313Packages.unrardll
+- python313Packages.unrardll.dist
+- rar2fs
+- rarcrack
+- sabnzbd
+- unrar
+- unrar.dev

@@ -1,12 +1,12 @@
 From: "addict3d" <addict3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.diagrams: fix add missing pngs
-Date: Thu, 26 Jun 2025 16:30:21 +0000
-Message-ID: <417585.rc2169454279@nixpkgs.nixlore.dev>
+Date: Thu, 26 Jun 2025 16:36:13 +0000
+Message-ID: <417585.rc2169463437@nixpkgs.nixlore.dev>
 In-Reply-To: <417585.rc2152608308@nixpkgs.nixlore.dev>
 References: <417585@nixpkgs.nixlore.dev> <417585.rc2152608308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417585#discussion_r2169454279
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417585#discussion_r2169463437
 X-GitHub-Login: addict3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +    # Fix poetry include, https://github.com/mingrammer/diagrams/pull/1128
 > +    (fetchpatch {
 
-Okay, I've vendored both of those patches.
+Thank you for spelling out the reasoning behind the policy.

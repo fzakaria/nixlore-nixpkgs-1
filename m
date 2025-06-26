@@ -1,38 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grpc-gateway: 2.27.0 -> 2.27.1
-Date: Thu, 26 Jun 2025 23:21:09 +0000
-Message-ID: <420373.patch.f3d4b7668f90@nixpkgs.nixlore.dev>
-In-Reply-To: <420373@nixpkgs.nixlore.dev>
-References: <420373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] ungoogled-chromium: 137.0.7151.119-1 -> 138.0.7204.49-1
+Date: Thu, 26 Jun 2025 23:29:40 +0000
+Message-ID: <420305.c3010619070@nixpkgs.nixlore.dev>
+In-Reply-To: <420305@nixpkgs.nixlore.dev>
+References: <420305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420373/commits/f3d4b7668f90506b630df021aa63f287058a809b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420305#issuecomment-3010619070
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gr/grpc-gateway/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/gr/grpc-gateway/package.nix b/pkgs/by-name/gr/grpc-gateway/package.nix
-index 994dab141fd2..1f9dc8232834 100644
---- a/pkgs/by-name/gr/grpc-gateway/package.nix
-+++ b/pkgs/by-name/gr/grpc-gateway/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule rec {
-   pname = "grpc-gateway";
--  version = "2.27.0";
-+  version = "2.27.1";
- 
-   src = fetchFromGitHub {
-     owner = "grpc-ecosystem";
-     repo = "grpc-gateway";
-     tag = "v${version}";
--    sha256 = "sha256-q1jYruLeXjXu5KmUpwSxzwLusKxSrf2RMirwdPN0Uf4=";
-+    sha256 = "sha256-a7i3tONdSzKq0pWx3okIu65XFTFcXbJd21UItCFz7TA=";
-   };
- 
-   vendorHash = "sha256-Sa2AOwX0McSGQs1Y0evVhdhpjHNNcgyouOtu6H9/AYI=";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 420305`
+Commit: `b25248d93daa94cb9f30a1d1d53473c72fd20449`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- ungoogled-chromium
+- ungoogled-chromium.sandbox
+- vscode-extensions.yzane.markdown-pdf
+
+~~~bash
+# nix-build -A ungoogled nixos/tests/chromium.nix
+/nix/store/q12dv46m2527cpvd3fz2jx3l2jawr95i-vm-test-run-chromium-ungoogled
+~~~

@@ -1,15 +1,20 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] SDL2_sound: 2.0.1 -> 2.0.4; modernize
-Date: Thu, 26 Jun 2025 18:39:52 +0000
-Message-ID: <420257.c3009485181@nixpkgs.nixlore.dev>
-In-Reply-To: <420257@nixpkgs.nixlore.dev>
-References: <420257@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] qnial: drop
+Date: Thu, 26 Jun 2025 18:40:41 +0000
+Message-ID: <420309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420257#issuecomment-3009485181
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420309
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-oh crap no i meant `dosbox-staging`, thats what i get for tabbing around too much
+Bot-based backport to `release-25.05`, triggered by a label in #420299.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/420309
+base-commit: 92ef68a4941aca4ec2983ec5c127b62df0cc32f9

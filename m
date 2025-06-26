@@ -1,19 +1,17 @@
-From: "aMOPel" <aMOPel@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] buildDenoPackage: init
-Date: Thu, 26 Jun 2025 10:54:50 +0000
-Message-ID: <419255.c3008066984@nixpkgs.nixlore.dev>
-In-Reply-To: <419255@nixpkgs.nixlore.dev>
-References: <419255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloudPackages.dav_push: init at 0.0.3
+Date: Thu, 26 Jun 2025 11:06:29 +0000
+Message-ID: <419305.r2961693083@nixpkgs.nixlore.dev>
+In-Reply-To: <419305@nixpkgs.nixlore.dev>
+References: <419305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419255#issuecomment-3008066984
-X-GitHub-Login: aMOPel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419305#pullrequestreview-2961693083
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update:
+Approved.
 
-implementing the jsr side of things like this went fine.
-
-the url dependencies proved to be more convoluted than expected, since they require custom transformation logic per domain and I haven't fully understood the details yet.
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>

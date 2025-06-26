@@ -1,23 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "myypo" <myypo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] correct the link to workflow file in pkgs/by-name/README.md
-Date: Thu, 26 Jun 2025 06:38:32 +0000
-Message-ID: <420031.rc2168275000@nixpkgs.nixlore.dev>
-In-Reply-To: <420031.patch.e6b23a481802@nixpkgs.nixlore.dev>
-References: <420031@nixpkgs.nixlore.dev> <420031.patch.e6b23a481802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] restate: 1.3.2 -> 1.4.1
+Date: Thu, 26 Jun 2025 06:38:49 +0000
+Message-ID: <420055.c3007325030@nixpkgs.nixlore.dev>
+In-Reply-To: <420055@nixpkgs.nixlore.dev>
+References: <420055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420031#discussion_r2168275000
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420055#issuecomment-3007325030
+X-GitHub-Login: myypo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/README.md b/pkgs/by-name/README.md
-> @@ -140,7 +140,7 @@ You can locally emulate the CI check using
->  $ ./ci/nixpkgs-vet.sh master
->  ```
->  
-> -See [here](../../.github/workflows/nixpkgs-vet.yml) for more info.
-> +See [here](../../.github/workflows/lint.yml) for more info.
+## `nixpkgs-review` result
 
-tbh, I don't see much additional information in there (anymore). I'd just remove the whole sentence.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 420055`
+Commit: `c1a76c60111f23c79aef78fc6c123f4a706574c0`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- restate

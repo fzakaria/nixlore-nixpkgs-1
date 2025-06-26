@@ -1,46 +1,136 @@
-From: "qskkk" <qskkk@users.noreply.github.com>
+From: "qskkk" <durand.romain.rd@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] feat(git-fleet): add git fleet package
-Date: Thu, 26 Jun 2025 20:24:47 +0000
-Message-ID: <420327@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] feat(git-fleet): add git fleet package
+Date: Thu, 26 Jun 2025 20:24:48 +0000
+Message-ID: <420327.patch.ee00181677a0@nixpkgs.nixlore.dev>
+In-Reply-To: <420327@nixpkgs.nixlore.dev>
+References: <420327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420327
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420327/commits/ee00181677a073e9c1e8418a06db427d5dd7363d
 X-GitHub-Login: qskkk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/gi/git-fleet/package.nix | 111 ++++++++++++++++++++++++++
+ 1 file changed, 111 insertions(+)
+ create mode 100644 pkgs/by-name/gi/git-fleet/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/420327
-base-commit: 1357d1f455a3558c729423b74debddebf57230d4
+diff --git a/pkgs/by-name/gi/git-fleet/package.nix b/pkgs/by-name/gi/git-fleet/package.nix
+new file mode 100644
+index 000000000000..af4104b23ea0
+--- /dev/null
++++ b/pkgs/by-name/gi/git-fleet/package.nix
+@@ -0,0 +1,111 @@
++{
++  lib,
++  stdenv,
++  fetchurl,
++  installShellFiles,
++  testers,
++  versionCheckHook,
++  git-fleet,
++}:
++
++stdenv.mkDerivation (finalAttrs: 
++let
++  # Map platform to release info
++  platformMap = {
++    "x86_64-linux" = {
++      name = "linux-amd64";
++      hash = "sha256-7+0OkWxNnzj8EpzL10LnHMbhO5EF8uhzlmmL9Klfl+E=";
++    };
++    "aarch64-linux" = {
++      name = "linux-arm64"; 
++      hash = "sha256-hvkGRqn0Lm5Ch3L+2lcQcSO9LWmmAkIQQQ8vm+GKS88=";
++    };
++    "x86_64-darwin" = {
++      name = "darwin-amd64";
++      hash = "sha256-D4NAQBLXJSLxb4gZn4HcyRfq/hznbpCm+kzyZXQzMHo=";
++    };
++    "aarch64-darwin" = {
++      name = "darwin-arm64";
++      hash = "sha256-E/HrQ3ovhlR91Bjvq4654MzZaWYF8wdC9ChcEulsPiU=";
++    };
++  };
++  
++  platformInfo = platformMap.${stdenv.hostPlatform.system} or (throw "Unsupported platform: ${stdenv.hostPlatform.system}");
++in
++{
++  pname = "git-fleet";
++  version = "2.4.2";
++
++  src = fetchurl {
++    url = "https://github.com/qskkk/git-fleet/releases/download/v${finalAttrs.version}/git-fleet-v${finalAttrs.version}-${platformInfo.name}.tar.gz";
++    hash = platformInfo.hash;
++  };
++
++  nativeBuildInputs = [
++    installShellFiles
++  ];
++
++  nativeInstallCheckInputs = [
++    versionCheckHook
++  ];
++
++  sourceRoot = ".";
++
++  installPhase = ''
++    runHook preInstall
++    
++    mkdir -p $out/bin
++    cp gf $out/bin/
++    chmod +x $out/bin/gf
++    
++    runHook postInstall
++  '';
++
++  versionCheckProgram = "${placeholder "out"}/bin/gf";
++  versionCheckProgramArg = "--version";
++  versionCheckPhase = ''
++    runHook preInstallCheck
++
++    $versionCheckProgram $versionCheckProgramArg
++    
++    runHook postInstallCheck
++  '';
++  doInstallCheck = true;
++
++  passthru = {
++    tests = {
++      version = testers.testVersion {
++        package = git-fleet;
++        command = "gf --version";
++      };
++    };
++  };
++
++  meta = {
++    description = "Powerful command-line tool for managing multiple Git repositories";
++    longDescription = ''
++      GitFleet is a high-performance command-line tool written in Go that helps 
++      developers efficiently manage multiple Git repositories from a single place. 
++      Built with concurrency in mind, GitFleet leverages Go's powerful goroutines 
++      to parallelize operations across repositories, dramatically reducing execution 
++      time for bulk operations.
++      
++      Designed for teams, DevOps engineers, and power users working across many 
++      projects, GitFleet excels at handling large repository fleets with 
++      lightning-fast parallel execution. Whether you're performing status checks, 
++      pulling updates, or running custom commands across hundreds of repositories, 
++      GitFleet's concurrent architecture ensures optimal performance and resource 
++      utilization.
++      
++      The tool provides both an intuitive interactive interface and powerful 
++      command-line operations, making it easy to coordinate complex workflows 
++      across distributed development environments while maintaining peak efficiency.
++    '';
++    homepage = "https://github.com/qskkk/git-fleet";
++    changelog = "https://github.com/qskkk/git-fleet/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [ ]; # Add your maintainer name here
++    mainProgram = "gf";
++    platforms = [ "x86_64-linux" "aarch64-linux" "x86_64-darwin" "aarch64-darwin" ];
++  };
++})

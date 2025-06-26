@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "steinuil" <steinuil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rutabaga_gfx: 0.1.2 -> 0.1.6
-Date: Thu, 26 Jun 2025 22:22:42 +0000
-Message-ID: <419860.c3010331308@nixpkgs.nixlore.dev>
-In-Reply-To: <419860@nixpkgs.nixlore.dev>
-References: <419860@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_carapace_1.3.2_=E2=86=92_1.3.3?=
+Date: Thu, 26 Jun 2025 22:48:39 +0000
+Message-ID: <420018.c3010397781@nixpkgs.nixlore.dev>
+In-Reply-To: <420018@nixpkgs.nixlore.dev>
+References: <420018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419860#issuecomment-3010331308
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/420018#issuecomment-3010397781
+X-GitHub-Login: steinuil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, it was [just because of nixpkgs-review](https://github.com/NixOS/nixpkgs/pull/298441#issue-2204040320).  I guess it doesn't really matter whether it builds on Darwin then.
+It was updated two days ago in #419578

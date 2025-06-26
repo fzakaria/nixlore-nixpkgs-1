@@ -1,15 +1,27 @@
-From: "mahyarmirrashed" <mahyarmirrashed@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd-lsp: init at 0.1.0
-Date: Thu, 26 Jun 2025 15:07:47 +0000
-Message-ID: <420044.c3008828397@nixpkgs.nixlore.dev>
-In-Reply-To: <420044@nixpkgs.nixlore.dev>
-References: <420044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitwig-studio: 5.3.8 -> 5.3.11
+Date: Thu, 26 Jun 2025 15:09:12 +0000
+Message-ID: <419932.r2962490939@nixpkgs.nixlore.dev>
+In-Reply-To: <419932@nixpkgs.nixlore.dev>
+References: <419932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420044#issuecomment-3008828397
-X-GitHub-Login: mahyarmirrashed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419932#pullrequestreview-2962490939
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yep, just waiting for upstream to merge my feature for `--version`, then it should pass the build.
+Changes requested.
+
+Hello,
+
+Thanks for your first PR!
+
+I will kindly ask you to read the contributing guide to learn how to properly format commit log messages and PR titles at https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions
+
+Please don't close this PR and don't re-open a new one, everything can be done within this PR, even rewriting the git history.
+
+I'll mark this PR as draft until the changes are implemented, feel free to set it back to ready for review when you believe the changes are done.
+
+Feel free to request for assistance if needed, too, we are here to help.

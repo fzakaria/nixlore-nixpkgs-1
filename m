@@ -1,17 +1,28 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/paperless: Endless loading / service not responding after some usage
-Date: Thu, 26 Jun 2025 19:52:09 +0000
-Message-ID: <419274.c3009763098@nixpkgs.nixlore.dev>
-In-Reply-To: <419274@nixpkgs.nixlore.dev>
-References: <419274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] teamviewer: 15.61.3 -> 15.66.5
+Date: Thu, 26 Jun 2025 20:12:53 +0000
+Message-ID: <419211.c3009827462@nixpkgs.nixlore.dev>
+In-Reply-To: <419211@nixpkgs.nixlore.dev>
+References: <419211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/419274#issuecomment-3009763098
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419211#issuecomment-3009827462
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I use Postgres and sometimes experience an issue that I _think_ is related (trying to upload a document will stop endlessly after the "upload completed" step, requiring a restart of `system-paperless.slice`).
+## `nixpkgs-review` result
 
-Will try to provide logs if and when it happens again.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 419211`
+Commit: `8ac0e32cee056028bb69042a77d7c54eddac9fc3`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- teamviewer
+- teamviewer.dev

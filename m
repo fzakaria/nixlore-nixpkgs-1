@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dns-collector: init at 1.7.0
-Date: Wed, 25 Jun 2025 19:59:25 +0000
-Message-ID: <412019.merged.1750881565@nixpkgs.nixlore.dev>
-In-Reply-To: <412019@nixpkgs.nixlore.dev>
-References: <412019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocmPackages.hiprt: init at 2.5.a21e075.3
+Date: Thu, 26 Jun 2025 10:12:42 +0000
+Message-ID: <411736.c3007956237@nixpkgs.nixlore.dev>
+In-Reply-To: <411736@nixpkgs.nixlore.dev>
+References: <411736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412019
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411736#issuecomment-3007956237
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7d7f26089219e03cd47eff924eac18deb525ea62.
+> I think more properly clr should be listed in buildInputs as opposed to nativeBuildInputs
+
+I agree, it should be a runtime dependency :)

@@ -1,39 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "athyfr" <athyfr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zoekt: 3.7.2-2-unstable-2025-06-04 -> 3.7.2-2-unstable-2025-06-26
-Date: Thu, 26 Jun 2025 17:38:23 +0000
-Message-ID: <420291.patch.1c69c31fe42e@nixpkgs.nixlore.dev>
-In-Reply-To: <420291@nixpkgs.nixlore.dev>
-References: <420291@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_scribus_1.6.4_=E2=86=92_1.7.0?=
+Date: Thu, 26 Jun 2025 17:39:48 +0000
+Message-ID: <420292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420291/commits/1c69c31fe42ed1bf3731e2c5dc6dfc7bf7d06e05
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/420292
+X-GitHub-Login: athyfr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/zo/zoekt/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/zo/zoekt/package.nix b/pkgs/by-name/zo/zoekt/package.nix
-index 1f1acff8286e..bb45a5eed12d 100644
---- a/pkgs/by-name/zo/zoekt/package.nix
-+++ b/pkgs/by-name/zo/zoekt/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule {
-   pname = "zoekt";
--  version = "3.7.2-2-unstable-2025-06-04";
-+  version = "3.7.2-2-unstable-2025-06-26";
- 
-   src = fetchFromGitHub {
-     owner = "sourcegraph";
-     repo = "zoekt";
--    rev = "fd39c591438fbce188ed9dd0211aefc56bc7322a";
--    hash = "sha256-gmpa3Jxh1UPpyWEiAkcTaNEXODVaKEn1b82mDFD/I68=";
-+    rev = "bf9caa2750947b52df419fb4dd3d0ab000bd182f";
-+    hash = "sha256-5LuKn3GjtUk7tJE2uxjuDU1kTiRDzc9KruJbzg6DKCI=";
-   };
- 
-   vendorHash = "sha256-1WfQbvT5pKZRfs2DWv6+jBpHKGpcxhYAnc+NXvMT6WE=";
+- Unstable (25.11)
+
+### Package name
+
+scribus
+
+### Upstream version
+
+1.7.0
+
+### Nixpkgs version
+
+1.6.4
+
+### Changelog
+
+https://wiki.scribus.net/canvas/1.7.0_Release
+
+### Additional context
+
+This is a big update, and includes, for example, an update from Qt 5 to Qt 6.
+
+### Notify maintainers
+
+@arthsmn 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/420292

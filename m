@@ -1,17 +1,30 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "sdht0" <sdht0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: add ralleka
-Date: Thu, 26 Jun 2025 11:02:24 +0000
-Message-ID: <418973.r2961682283@nixpkgs.nixlore.dev>
-In-Reply-To: <418973@nixpkgs.nixlore.dev>
-References: <418973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] jetbrains: 2025.1.1 -> 2025.1.5
+Date: Thu, 26 Jun 2025 15:49:14 +0000
+Message-ID: <419026.c3008955635@nixpkgs.nixlore.dev>
+In-Reply-To: <419026@nixpkgs.nixlore.dev>
+References: <419026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418973#pullrequestreview-2961682283
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419026#issuecomment-3008955635
+X-GitHub-Login: sdht0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Probably better to use patchelf instead like some existing usages? The following has been working for me on aarch64-linux:
+```nix
+jetbrains-clion = prev.jetbrains.clion.overrideAttrs (old: {
+  postFixup = ''
+    ${old.postFixup}
+    patchelf --replace-needed libxml2.so.2 libxml2.so $out/clion/bin/lldb/linux/*/lib/liblldb.so
+  '';
+});
 
-Please add yourself to the maintainer list *in the same PR* where you become a maintainer of a package. It should be in a *separate commit* before touching the package, but in the same PR. Otherwise we risk having unused maintainer entries.
+jetbrains-rust-rover = prev.jetbrains.rust-rover.overrideAttrs (old: {
+  postFixup = ''
+    ${old.postFixup}
+    patchelf --replace-needed libxml2.so.2 libxml2.so $out/rust-rover/bin/lldb/linux/*/lib/liblldb.so
+  '';
+});
+```

@@ -1,39 +1,39 @@
 From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] angband: remove unused SDL2_sound dependency
-Date: Thu, 26 Jun 2025 21:06:00 +0000
-Message-ID: <420339.patch.8bb02cee0e6c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] narsil: remove unused SDL2_sound dependency
+Date: Thu, 26 Jun 2025 21:06:01 +0000
+Message-ID: <420339.patch.90922faedf17@nixpkgs.nixlore.dev>
 In-Reply-To: <420339@nixpkgs.nixlore.dev>
 References: <420339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420339/commits/8bb02cee0e6cdff2f6ea91cf810570efd7c77e19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420339/commits/90922faedf17af15f2b427487d5a12b748ab10b8
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`angband` referrs to SDL2_sound in debug outputs of
+`narsil` referrs to SDL2_sound in debug outputs of
 configure script/cmake, but actually depends on
 SDL2_mixer instead.
 
-[1] https://github.com/angband/angband/blob/f3797fe9acb712fb9c7ba43d2f779bd18eaf2ada/configure.ac#L699
+[1] https://github.com/NickMcConnell/NarSil/blob/781c0f9c3b485263c5b56c13e8c9875507306cab/configure.ac#L680
 ---
- pkgs/by-name/an/angband/package.nix | 2 --
+ pkgs/by-name/na/narsil/package.nix | 2 --
  1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/by-name/an/angband/package.nix b/pkgs/by-name/an/angband/package.nix
-index ac2d60a74480..9c2e47a20e4e 100644
---- a/pkgs/by-name/an/angband/package.nix
-+++ b/pkgs/by-name/an/angband/package.nix
-@@ -7,7 +7,6 @@
-   enableSdl2 ? false,
+diff --git a/pkgs/by-name/na/narsil/package.nix b/pkgs/by-name/na/narsil/package.nix
+index 70e4a30afb66..c182ee06aa0a 100644
+--- a/pkgs/by-name/na/narsil/package.nix
++++ b/pkgs/by-name/na/narsil/package.nix
+@@ -8,7 +8,6 @@
+   enableSdl2 ? true,
    SDL2,
    SDL2_image,
 -  SDL2_sound,
    SDL2_mixer,
    SDL2_ttf,
  }:
-@@ -29,7 +28,6 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -31,7 +30,6 @@ stdenv.mkDerivation rec {
      ++ lib.optionals enableSdl2 [
        SDL2
        SDL2_image

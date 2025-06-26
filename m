@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.stripe: 12.1.0 -> 12.4.0
-Date: Thu, 26 Jun 2025 06:03:10 +0000
-Message-ID: <420120.patch.6b38c18ba49c@nixpkgs.nixlore.dev>
-In-Reply-To: <420120@nixpkgs.nixlore.dev>
-References: <420120@nixpkgs.nixlore.dev>
+Subject: Re: Package request: rsudoas
+Date: Thu, 26 Jun 2025 06:03:54 +0000
+Message-ID: <420074.c3007199890@nixpkgs.nixlore.dev>
+In-Reply-To: <420074@nixpkgs.nixlore.dev>
+References: <420074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420120/commits/6b38c18ba49c14a4949ebdba33f204a9ea7c343b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/420074#issuecomment-3007199890
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/stripe/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
 
-diff --git a/pkgs/development/python-modules/stripe/default.nix b/pkgs/development/python-modules/stripe/default.nix
-index 60e199561ab8..618d1cf3a1cd 100644
---- a/pkgs/development/python-modules/stripe/default.nix
-+++ b/pkgs/development/python-modules/stripe/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage rec {
-   pname = "stripe";
--  version = "12.1.0";
-+  version = "12.4.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-SkuFFpUs9QlemCJX8NR8RcHSu/d0PiyxLWaF9V2ouNQ=";
-+    hash = "sha256-HNH1sFeYZ5IwgbrPWUlZ0fQD8hgiOgbcOCc76wfQFWc=";
-   };
- 
-   build-system = [ setuptools ];
+> How realistic is it that it will be used by other people? It's good that nixpkgs caters to various niches, but if it's a niche of 5 people it's probably too small. A good estimate is checking upstream issues and pull requests, or other software repositories. Library packages should have at least one dependent.

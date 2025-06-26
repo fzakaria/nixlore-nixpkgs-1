@@ -1,15 +1,17 @@
-From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] OVMF: include UninstallMemAttrProtocol patch
-Date: Thu, 26 Jun 2025 21:51:53 +0000
-Message-ID: <420069.c3010254558@nixpkgs.nixlore.dev>
-In-Reply-To: <420069@nixpkgs.nixlore.dev>
-References: <420069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.spellwarn-nvim: init at 2024-11-03
+Date: Thu, 26 Jun 2025 21:52:43 +0000
+Message-ID: <420344.r2963798693@nixpkgs.nixlore.dev>
+In-Reply-To: <420344@nixpkgs.nixlore.dev>
+References: <420344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420069#issuecomment-3010254558
-X-GitHub-Login: surfaceflinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420344#pullrequestreview-2963798693
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Secure boot is off in my vm, these features are always enabled
+Approved.
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

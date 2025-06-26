@@ -1,24 +1,27 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "mahyarmirrashed" <mahyarmirrashed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] input-leap: 3.0.2 -> 3.0.3
-Date: Thu, 26 Jun 2025 12:27:38 +0000
-Message-ID: <419991.rc2168948445@nixpkgs.nixlore.dev>
-In-Reply-To: <419991.patch.7a61ac36c7ac@nixpkgs.nixlore.dev>
-References: <419991@nixpkgs.nixlore.dev> <419991.patch.7a61ac36c7ac@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd-lsp: init at 0.1.0
+Date: Thu, 26 Jun 2025 12:29:06 +0000
+Message-ID: <420044.rc2168951159@nixpkgs.nixlore.dev>
+In-Reply-To: <420044.rc2168294685@nixpkgs.nixlore.dev>
+References: <420044@nixpkgs.nixlore.dev> <420044.rc2168294685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419991#discussion_r2168948445
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420044#discussion_r2168951159
+X-GitHub-Login: mahyarmirrashed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/input-leap/default.nix b/pkgs/applications/misc/input-leap/default.nix
-> @@ -86,7 +77,7 @@ stdenv.mkDerivation rec {
->    '';
->  
->    postFixup = ''
-> -    substituteInPlace $out/share/applications/io.github.input_leap.InputLeap.desktop \
-> +    substituteInPlace $out/share/applications/io.github.input_leap.input-leap.desktop \
->        --replace "Exec=input-leap" "Exec=$out/bin/input-leap"
+> diff --git a/pkgs/by-name/sy/systemd-lsp/package.nix b/pkgs/by-name/sy/systemd-lsp/package.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +    };
+> +  };
+> +
+> +  meta = {
+> +    description = "Language server implementation for systemd unit files made in Rust";
+> +    homepage = "https://github.com/JFryy/systemd-lsp";
+> +    license = lib.licenses.mit;
+> +    maintainers = with lib.maintainers; [ mahyarmirrashed ];
 
-Please remove this, it is not needed in most cases: https://github.com/NixOS/nixpkgs/issues/308324
+Yes, I believe so. I've been executing the program with `./result/bin/systemd-lsp`.

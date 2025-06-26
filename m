@@ -1,19 +1,17 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: rsudoas
-Date: Thu, 26 Jun 2025 07:48:15 +0000
-Message-ID: <420074.c3007530547@nixpkgs.nixlore.dev>
-In-Reply-To: <420074@nixpkgs.nixlore.dev>
-References: <420074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: 0.191.9 -> 0.192.5
+Date: Thu, 26 Jun 2025 07:49:02 +0000
+Message-ID: <420090.r2961093670@nixpkgs.nixlore.dev>
+In-Reply-To: <420090@nixpkgs.nixlore.dev>
+References: <420090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/420074#issuecomment-3007530547
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420090#pullrequestreview-2961093670
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Have you considered contributing this application with a pull request [by packaging it yourself](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md)? If you plan on using this application on the long term, it will certainly be beneficial to have you as its maintainer. Should you need help with packaging, feel free to reach out on [Matrix](https://matrix.to/#/#dev:nixos.org) or [Discourse](https://discourse.nixos.org/c/dev/14).
+Approved.
 
-(Adapted from: https://github.com/NixOS/nixpkgs/issues/407200#issuecomment-2881828122)
-
-And there is a similar case just a few days earlier: https://github.com/NixOS/nixpkgs/pull/418921.
+Reviewed-by: niklaskorz <niklaskorz@users.noreply.github.com>

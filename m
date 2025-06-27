@@ -1,32 +1,33 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] workflows/labels: a few fixes
-Date: Fri, 27 Jun 2025 07:19:24 +0000
-Message-ID: <420455@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] workflows/labels: fix processing the 100 oldest PRs
+Date: Fri, 27 Jun 2025 07:19:25 +0000
+Message-ID: <420455.patch.10c63e51170f@nixpkgs.nixlore.dev>
+In-Reply-To: <420455@nixpkgs.nixlore.dev>
+References: <420455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420455
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420455/commits/10c63e51170fa43f4e2ff021e8e113578f855662
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This takes the 3 smaller fixes from #419878, because there is no need to wait merging them.
-
-Also it tries to fix [random failures of the scheduled labels job](https://github.com/NixOS/nixpkgs/actions/workflows/labels.yml?query=event%3Aschedule%20is%3Afailure). Those happen a few times each day and each of them fails with a single HttpError of different sorts. I'm hoping that those would be caught by actions/github-script's `retries` option - and would work when retrying.
-
-(I don't care much about those random failures in the log... but the annoying thing with a scheduled workflow is, that whoever touched it last will be *notified* about those failures. So I get multiple notifications each day for this...)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+The `page` number is 1-based, but the remainder might very well be 0.
+This lead to not looking at the 100 oldest PRs, ever.
 ---
+ .github/workflows/labels.yml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/420455
-base-commit: efa93a72fc82b178fb35bc8c26c3a17f9da79443
+diff --git a/.github/workflows/labels.yml b/.github/workflows/labels.yml
+index 3421ef77da5e..e1b7bd987cb2 100644
+--- a/.github/workflows/labels.yml
++++ b/.github/workflows/labels.yml
+@@ -390,7 +390,7 @@ jobs:
+                   // so it should certainly be hit on the next iteration.
+                   // TODO: Evaluate after a while, whether the above holds still true and potentially implement
+                   // an overlap between runs.
+-                  page: total_runs % Math.ceil(total_pulls / 100)
++                  page: (total_runs % Math.ceil(total_pulls / 100)) + 1
+                 })).data
+ 
+                 // Some items might be in both search results, so filtering out duplicates as well.

@@ -1,15 +1,15 @@
-From: "spiage" <spiage@users.noreply.github.com>
+From: "cterence" <cterence@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos-rebuild-ng: refactor part of __init__.py code in services.py
-Date: Fri, 27 Jun 2025 10:27:47 +0000
-Message-ID: <420352.c3012516335@nixpkgs.nixlore.dev>
-In-Reply-To: <420352@nixpkgs.nixlore.dev>
-References: <420352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gowebly: 3.0.3 -> 3.0.4
+Date: Fri, 27 Jun 2025 10:28:32 +0000
+Message-ID: <420396.c3012518737@nixpkgs.nixlore.dev>
+In-Reply-To: <420396@nixpkgs.nixlore.dev>
+References: <420396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420352#issuecomment-3012516335
-X-GitHub-Login: spiage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420396#issuecomment-3012518737
+X-GitHub-Login: cterence
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@thiagokokada @AndersonTorres
+@NixOS/nixpkgs-merge-bot merge

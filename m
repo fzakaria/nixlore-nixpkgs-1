@@ -1,30 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "GKHWB" <GKHWB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.webidl: init at 0-unstable-2025-06-15
-Date: Fri, 27 Jun 2025 15:15:36 +0000
-Message-ID: <419338.rc2172265480@nixpkgs.nixlore.dev>
-In-Reply-To: <419338.patch.03c351dbfb48@nixpkgs.nixlore.dev>
-References: <419338@nixpkgs.nixlore.dev> <419338.patch.03c351dbfb48@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jellyfin-tui:1.1.3->1.2.1
+Date: Fri, 27 Jun 2025 15:24:19 +0000
+Message-ID: <419402.c3013450093@nixpkgs.nixlore.dev>
+In-Reply-To: <419402@nixpkgs.nixlore.dev>
+References: <419402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419338#discussion_r2172265480
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419402#issuecomment-3013450093
+X-GitHub-Login: GKHWB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/webidl/default.nix b/pkgs/development/python-modules/webidl/default.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +  pythonImportsCheck = [
-> +    "WebIDL"
-> +  ];
-> +
-> +  # no pytests exist
-> +
-> +  meta = {
-> +    description = "WebIDL parser written in Python";
+> Maybe it tries to put a lock file in $HOME? Run it under strace to see what it does (or tries to do).
 
-```suggestion
-    description = "WebIDL parser written in Python";
-    homepage = "https://gitlab.com/verso-browser/verso";
-```
+I ran it through strace, and it does in fact try to put a lockfile at $HOME/.cache/jellyfin-tui.lock. I made a custom fork and turned that functionality off and lo and behold, building the package from that fork works without issue. Do you happen to know what the best practice for accommodating that lockfile in the package would be?

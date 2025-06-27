@@ -1,15 +1,15 @@
-From: "al3xtjames" <al3xtjames@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dash-mpd-cli: 0.2.26 -> 0.2.27
-Date: Fri, 27 Jun 2025 05:16:42 +0000
-Message-ID: <420430.closed.1751001402@nixpkgs.nixlore.dev>
-In-Reply-To: <420430@nixpkgs.nixlore.dev>
-References: <420430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] wivrn: 0.25 -> 25.6
+Date: Fri, 27 Jun 2025 05:16:55 +0000
+Message-ID: <420420.merged.1751001415@nixpkgs.nixlore.dev>
+In-Reply-To: <420420@nixpkgs.nixlore.dev>
+References: <420420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420430
-X-GitHub-Login: al3xtjames
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420420
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into release-25.05 as d19f65143a32dd49881500c33e46a52d10701b38.

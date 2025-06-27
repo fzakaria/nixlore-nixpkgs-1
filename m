@@ -1,25 +1,153 @@
-From: "gshpychka" <gshpychka@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: devenv
-Date: Fri, 27 Jun 2025 18:27:02 +0000
-Message-ID: <420134.c3014023944@nixpkgs.nixlore.dev>
-In-Reply-To: <420134@nixpkgs.nixlore.dev>
-References: <420134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] miniserve: 0.29.0 -> 0.31.0
+Date: Fri, 27 Jun 2025 18:28:01 +0000
+Message-ID: <420189.c3014025659@nixpkgs.nixlore.dev>
+In-Reply-To: <420189@nixpkgs.nixlore.dev>
+References: <420189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/420134#issuecomment-3014023944
-X-GitHub-Login: gshpychka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420189#issuecomment-3014025659
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > > I have to admit that it's quite ironic that my commit access was removed because I merged a PR that fixed a critical flaw in the package _too fast_ and now a month later devenv package is broken :) I hope nixpkgs committer team is happy :)
-> > 
-> > Are you referring to you re-enabling telemetry in devenv when you say you fixed a critical flaw?
-> > 
-> > If so - that sounds disingenuous. Why would telemetry being disabled be considered a critical flaw? It doesn't affect the functionality of the package from the user's perspective, does it?
-> 
-> It had nothing to do with telemetry. (We have removed that feature from devenv and is part of devenv-generate package since a few days after the release.)
+## `nixpkgs-review` result
 
-Then I guess it's worth mentioning for context that you insta-merged a PR re-enabling telemetry by default, which is probably one of the reasons why your committer status was revoked.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-https://github.com/NixOS/nixpkgs/pull/381981
+Command: `nixpkgs-review pr 420189`
+
+Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/15933088255
+
+---
+### `x86_64-linux` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- miniserve
+
+---
+
+Error logs: `x86_64-linux`
+
+miniserve
+<pre>    = note: see issue #53667 <https://github.com/rust-lang/rust/issues/53667> for more information
+
+error[E0658]: `let` expressions in this position are unstable
+  --> src/webdav_fs.rs:72:20
+   |
+72 |                 if let Ok(md) = fs::symlink_metadata(&current_path).await
+   |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: see issue #53667 <https://github.com/rust-lang/rust/issues/53667> for more information
+
+error[E0658]: `let` expressions in this position are unstable
+   --> src/webdav_fs.rs:138:36
+    |
+138 | ...                   if let Ok(md) = fs::symlink_metadata(&entry_path).await
+    |                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: see issue #53667 <https://github.com/rust-lang/rust/issues/53667> for more information
+
+For more information about this error, try `rustc --explain E0658`.
+error: could not compile `miniserve` (bin "miniserve") due to 11 previous errors</pre>
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- miniserve
+
+---
+
+Error logs: `aarch64-linux`
+
+miniserve
+<pre>    = note: see issue #53667 <https://github.com/rust-lang/rust/issues/53667> for more information
+
+error[E0658]: `let` expressions in this position are unstable
+  --> src/webdav_fs.rs:72:20
+   |
+72 |                 if let Ok(md) = fs::symlink_metadata(&current_path).await
+   |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: see issue #53667 <https://github.com/rust-lang/rust/issues/53667> for more information
+
+error[E0658]: `let` expressions in this position are unstable
+   --> src/webdav_fs.rs:138:36
+    |
+138 | ...                   if let Ok(md) = fs::symlink_metadata(&entry_path).await
+    |                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: see issue #53667 <https://github.com/rust-lang/rust/issues/53667> for more information
+
+For more information about this error, try `rustc --explain E0658`.
+error: could not compile `miniserve` (bin "miniserve") due to 11 previous errors</pre>
+
+---
+### `x86_64-darwin` (sandbox = false)
+
+  :x: 1 package failed to build:
+
+- miniserve
+
+---
+
+Error logs: `x86_64-darwin`
+
+miniserve
+<pre>    = note: see issue #53667 <https://github.com/rust-lang/rust/issues/53667> for more information
+
+error[E0658]: `let` expressions in this position are unstable
+  --> src/webdav_fs.rs:72:20
+   |
+72 |                 if let Ok(md) = fs::symlink_metadata(&current_path).await
+   |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: see issue #53667 <https://github.com/rust-lang/rust/issues/53667> for more information
+
+error[E0658]: `let` expressions in this position are unstable
+   --> src/webdav_fs.rs:138:36
+    |
+138 | ...                   if let Ok(md) = fs::symlink_metadata(&entry_path).await
+    |                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: see issue #53667 <https://github.com/rust-lang/rust/issues/53667> for more information
+
+For more information about this error, try `rustc --explain E0658`.
+error: could not compile `miniserve` (bin "miniserve") due to 11 previous errors</pre>
+
+---
+### `aarch64-darwin` (sandbox = false)
+
+  :x: 1 package failed to build:
+
+- miniserve
+
+---
+
+Error logs: `aarch64-darwin`
+
+miniserve
+<pre>    = note: see issue #53667 <https://github.com/rust-lang/rust/issues/53667> for more information
+
+error[E0658]: `let` expressions in this position are unstable
+  --> src/webdav_fs.rs:72:20
+   |
+72 |                 if let Ok(md) = fs::symlink_metadata(&current_path).await
+   |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: see issue #53667 <https://github.com/rust-lang/rust/issues/53667> for more information
+
+error[E0658]: `let` expressions in this position are unstable
+   --> src/webdav_fs.rs:138:36
+    |
+138 | ...                   if let Ok(md) = fs::symlink_metadata(&entry_path).await
+    |                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: see issue #53667 <https://github.com/rust-lang/rust/issues/53667> for more information
+
+For more information about this error, try `rustc --explain E0658`.
+error: could not compile `miniserve` (bin "miniserve") due to 11 previous errors</pre>

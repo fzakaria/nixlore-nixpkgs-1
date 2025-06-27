@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sqldef: 2.0.2 -> 2.0.4
-Date: Fri, 27 Jun 2025 14:10:29 +0000
-Message-ID: <420542.patch.24ec343f49ba@nixpkgs.nixlore.dev>
-In-Reply-To: <420542@nixpkgs.nixlore.dev>
-References: <420542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] OVMF: include UninstallMemAttrProtocol patch
+Date: Fri, 27 Jun 2025 14:11:10 +0000
+Message-ID: <420069.c3013217863@nixpkgs.nixlore.dev>
+In-Reply-To: <420069@nixpkgs.nixlore.dev>
+References: <420069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420542/commits/24ec343f49bac4484287a93d72d0d33f28a3d1dd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420069#issuecomment-3013217863
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sq/sqldef/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/sq/sqldef/package.nix b/pkgs/by-name/sq/sqldef/package.nix
-index 615cbf04f10e..74e6f5f3fa47 100644
---- a/pkgs/by-name/sq/sqldef/package.nix
-+++ b/pkgs/by-name/sq/sqldef/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule rec {
-   pname = "sqldef";
--  version = "2.0.2";
-+  version = "2.0.4";
- 
-   src = fetchFromGitHub {
-     owner = "sqldef";
-     repo = "sqldef";
-     rev = "v${version}";
--    hash = "sha256-oko+JJkXqFVnUO15NGJV+Vc/MnuVNwhr+Ck0jMpQ0QY=";
-+    hash = "sha256-UTGLq+IbY/H9KdchVQ4cV7JWL9PDnBZJZGsH4syjIyo=";
-   };
- 
-   proxyVendor = true;
+What's the scope of impact here? Just RHEL-based distros?

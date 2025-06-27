@@ -1,15 +1,49 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "andrew-field" <andrew-field@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-next-25.05] nodejs_24: 24.2.0 -> 24.3.0
-Date: Fri, 27 Jun 2025 08:32:03 +0000
-Message-ID: <419806.merged.1751013123@nixpkgs.nixlore.dev>
-In-Reply-To: <419806@nixpkgs.nixlore.dev>
-References: <419806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iw4x-launcher: init at 0.10.10
+Date: Fri, 27 Jun 2025 08:40:02 +0000
+Message-ID: <419845.c3012209426@nixpkgs.nixlore.dev>
+In-Reply-To: <419845@nixpkgs.nixlore.dev>
+References: <419845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419806
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419845#issuecomment-3012209426
+X-GitHub-Login: andrew-field
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next-25.05 as 3473a062182f7336298a73c3da12ca3a647c23ce.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 419845`
+
+Logs: https://github.com/andrew-field/nixpkgs-review-gha/actions/runs/15921773247
+
+---
+### `x86_64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- iw4x-launcher
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- iw4x-launcher
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- iw4x-launcher
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- iw4x-launcher

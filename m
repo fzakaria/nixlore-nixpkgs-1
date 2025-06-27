@@ -1,17 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] met: init at 0.0.5
-Date: Tue, 24 Jun 2025 14:46:09 +0000
-Message-ID: <387282.r2954207043@nixpkgs.nixlore.dev>
-In-Reply-To: <387282@nixpkgs.nixlore.dev>
-References: <387282@nixpkgs.nixlore.dev>
+Subject: Re: nwjs: process_memory_range.cc(75) read out of range
+Date: Fri, 27 Jun 2025 04:20:17 +0000
+Message-ID: <387111.closed.1750998017@nixpkgs.nixlore.dev>
+In-Reply-To: <387111@nixpkgs.nixlore.dev>
+References: <387111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387282#pullrequestreview-2954207043
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/387111
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+Closed.

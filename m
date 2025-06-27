@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "maulik13" <maulik13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.05] gcsfuse: 2.11.1 -> 2.12.2
-Date: Fri, 27 Jun 2025 20:00:44 +0000
-Message-ID: <419980.merged.1751054444@nixpkgs.nixlore.dev>
-In-Reply-To: <419980@nixpkgs.nixlore.dev>
-References: <419980@nixpkgs.nixlore.dev>
+Subject: Re: [Package request] gemini-cli
+Date: Fri, 27 Jun 2025 20:13:27 +0000
+Message-ID: <419897.c3014256000@nixpkgs.nixlore.dev>
+In-Reply-To: <419897@nixpkgs.nixlore.dev>
+References: <419897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419980
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/419897#issuecomment-3014256000
+X-GitHub-Login: maulik13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as bf0ba2bcf994afa494c4efd58f4f8a12c881fc5c.
+Ah I see. Thank you for that link.

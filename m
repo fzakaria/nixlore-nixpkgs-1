@@ -1,17 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "waltmck" <waltmck@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] socklog: set __darwinAllowLocalNetworking
-Date: Fri, 27 Jun 2025 22:07:33 +0000
-Message-ID: <418239.c3014445364@nixpkgs.nixlore.dev>
-In-Reply-To: <418239@nixpkgs.nixlore.dev>
-References: <418239@nixpkgs.nixlore.dev>
+Subject: Re: telegram-desktop: high CPU usage when not connected to internet
+Date: Fri, 27 Jun 2025 23:40:55 +0000
+Message-ID: <418259.c3014657164@nixpkgs.nixlore.dev>
+In-Reply-To: <418259@nixpkgs.nixlore.dev>
+References: <418259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418239#issuecomment-3014445364
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/418259#issuecomment-3014657164
+X-GitHub-Login: waltmck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Closes: #414979
-
-I merged that PR with most of the changes from here already, please rebase so we get the remainder.
+I just tried to replicate this again on the same hardware and I was unable to, so it seems to be at least inconsistent (before filing this bug I repeated the problem three times in a row). Thank you for your testing @LazyStability, I will close this issue for now.

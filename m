@@ -1,40 +1,26 @@
-From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ceph: Add patch to fix CVE-2025-52555
-Date: Fri, 27 Jun 2025 04:38:37 +0000
-Message-ID: <420426.patch.aa1a92e268c8@nixpkgs.nixlore.dev>
-In-Reply-To: <420426@nixpkgs.nixlore.dev>
-References: <420426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] komga: fix WebP images showing yellow tint
+Date: Fri, 27 Jun 2025 04:39:11 +0000
+Message-ID: <420355.rc2170762669@nixpkgs.nixlore.dev>
+In-Reply-To: <420355.patch.5549ec9c59a3@nixpkgs.nixlore.dev>
+References: <420355@nixpkgs.nixlore.dev> <420355.patch.5549ec9c59a3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420426/commits/aa1a92e268c8b071b95202ac6c2f2a579e49b955
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420355#discussion_r2170762669
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/ceph/ceph/security/advisories/GHSA-89hm-qq33-2fjm
+> diff --git a/pkgs/by-name/ko/komga/package.nix b/pkgs/by-name/ko/komga/package.nix
+> @@ -21,7 +22,8 @@ stdenvNoCC.mkDerivation rec {
+>    ];
+>  
+>    buildCommand = ''
+> -    makeWrapper ${jdk23_headless}/bin/java $out/bin/komga --add-flags "-jar $src"
+> +    makeWrapper ${jdk23_headless}/bin/java $out/bin/komga --add-flags "-jar $src" \
+> +      --set LD_LIBRARY_PATH ${libwebp}/lib
 
-(cherry picked from commit ab0558d53293a2f20ff1d20c9e6634a4f940b6c9)
----
- pkgs/tools/filesystems/ceph/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
-
-diff --git a/pkgs/tools/filesystems/ceph/default.nix b/pkgs/tools/filesystems/ceph/default.nix
-index 52e3054b6ce7..ecfa6e205bd0 100644
---- a/pkgs/tools/filesystems/ceph/default.nix
-+++ b/pkgs/tools/filesystems/ceph/default.nix
-@@ -389,6 +389,14 @@ rec {
-       # * <https://aur.archlinux.org/cgit/aur.git/commit/?h=ceph&id=8c5cc7d8deec002f7596b6d0860859a0a718f12b>
-       # * <https://github.com/ceph/ceph/pull/60999>
-       ./boost-1.86-PyModule.patch
-+
-+      # TODO: Remove with Ceph >= 19.2.3
-+      (fetchpatch2 {
-+        name = "ceph-squid-client-disallow-unprivileged-users-to-escalate-root-privileges.patch";
-+        url = "https://github.com/ceph/ceph/commit/380da5049e8ea7c35f34022fba24d3e2d4db6dd8.patch?full_index=1";
-+        hash = "sha256-hVJ1v/n2YCJLusw+DEyK12MG73sJ/ccwbSc+2pLRxvw=";
-+      })
-+
-     ];
- 
-     nativeBuildInputs = [
+```suggestion
+      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ libwebp ]}
+```

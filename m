@@ -1,15 +1,19 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "jherland" <jherland@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] komga: fix WebP images showing yellow tint
-Date: Fri, 27 Jun 2025 16:50:44 +0000
-Message-ID: <420355.merged.1751043044@nixpkgs.nixlore.dev>
-In-Reply-To: <420355@nixpkgs.nixlore.dev>
-References: <420355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fawltydeps: init at 0.20.0
+Date: Fri, 27 Jun 2025 16:51:53 +0000
+Message-ID: <420483.r2967244332@nixpkgs.nixlore.dev>
+In-Reply-To: <420483@nixpkgs.nixlore.dev>
+References: <420483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420355
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420483#pullrequestreview-2967244332
+X-GitHub-Login: jherland
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 71bef1d450e1dc51301dbda61c38562fa1a3eb2f.
+Approved.
+
+Thanks! ❤️ This has been on my TODO for a while...
+
+Reviewed-by: jherland <jherland@users.noreply.github.com>

@@ -1,15 +1,15 @@
-From: "GameDungeon" <GameDungeon@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bindfs: incompatibility with fuse3 results in many different packages crash with SIGBUS
-Date: Fri, 27 Jun 2025 23:27:56 +0000
-Message-ID: <420513.c3014641823@nixpkgs.nixlore.dev>
-In-Reply-To: <420513@nixpkgs.nixlore.dev>
-References: <420513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] clash-verge-rev: move IPC path to /run/clash-verge-rev/service.sock for better security
+Date: Fri, 27 Jun 2025 23:31:24 +0000
+Message-ID: <420530.c3014646552@nixpkgs.nixlore.dev>
+In-Reply-To: <420530@nixpkgs.nixlore.dev>
+References: <420530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/420513#issuecomment-3014641823
-X-GitHub-Login: GameDungeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420530#issuecomment-3014646552
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am also using impermanence, but can't really confirm anything about that theory. Now that I have the time, I'll run a proper bisect.
+@Prince213 It's clear. This program will create IPC for other programs in userspace. This systemd harden options is typical.

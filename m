@@ -1,27 +1,20 @@
-From: "kkflt" <kkflt@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dam: init at 0-unstable-2025-04-20
-Date: Fri, 27 Jun 2025 18:11:48 +0000
-Message-ID: <420590.c3013982671@nixpkgs.nixlore.dev>
-In-Reply-To: <420590@nixpkgs.nixlore.dev>
-References: <420590@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] [Backport release-25.05] electron{-source,-bin,-chromedriver}: updates
+Date: Fri, 27 Jun 2025 18:12:00 +0000
+Message-ID: <420597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420590#issuecomment-3013982671
-X-GitHub-Login: kkflt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420597
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.05`, triggered by a label in #420027.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 420590`
-Commit: `2ce4bc4cf428e8723ed702bee4ac56901ebb7a56`
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- dam
+GitHub: https://github.com/NixOS/nixpkgs/pull/420597
+base-commit: fe727fa6b54a34da7747b443af7aa7a8b7acce9b

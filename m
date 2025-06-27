@@ -1,51 +1,59 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "PerchunPak" <git@perchun.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cli-tips: 0-unstable-2025-02-03 -> 0-unstable-2025-06-13
-Date: Fri, 27 Jun 2025 15:21:52 +0000
-Message-ID: <420560@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cli-tips: 0-unstable-2025-02-03 -> 0-unstable-2025-06-13
+Date: Fri, 27 Jun 2025 15:21:53 +0000
+Message-ID: <420560.patch.05fa4107175f@nixpkgs.nixlore.dev>
+In-Reply-To: <420560@nixpkgs.nixlore.dev>
+References: <420560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420560
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420560/commits/05fa4107175fd712cf4b13083024f80c0db06dae
 X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/cli-stuff/cli-tips: CLI tool that provides useful tips and commands for Linux users
-Changes: https://github.com/cli-stuff/cli-tips/compare/34e37224b51362003d1c5af2b0b6bc2a02b668d9...be62dcd3fef8a32166775d90c5538a18bf7fed94
-
-Commit https://github.com/cli-stuff/cli-tips/commit/bcf6cafa5de3441a5a794f356f1bad92d6a47e4a (xd) has broken the update script
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/cl/cli-tips/package.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/420560
-base-commit: df7d622f2a3d56b7572049b3d0603c35fc1426fa
+diff --git a/pkgs/by-name/cl/cli-tips/package.nix b/pkgs/by-name/cl/cli-tips/package.nix
+index 03951f22319a..df70e999ec21 100644
+--- a/pkgs/by-name/cl/cli-tips/package.nix
++++ b/pkgs/by-name/cl/cli-tips/package.nix
+@@ -8,13 +8,13 @@
+ 
+ stdenvNoCC.mkDerivation {
+   pname = "cli-tips";
+-  version = "0-unstable-2025-02-03";
++  version = "0-unstable-2025-06-13";
+ 
+   src = fetchFromGitHub {
+     owner = "cli-stuff";
+     repo = "cli-tips";
+-    rev = "34e37224b51362003d1c5af2b0b6bc2a02b668d9";
+-    hash = "sha256-ZJQGa7gaR76zsdZOVoIf87h2wraFFOuonJEDy6J8ygQ=";
++    rev = "be62dcd3fef8a32166775d90c5538a18bf7fed94";
++    hash = "sha256-irl9TXk+8ME8dXQmsYR13uIlqFyZyUgREXROxeX65VY=";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
+@@ -24,16 +24,16 @@ stdenvNoCC.mkDerivation {
+   installPhase = ''
+     runHook preInstall
+ 
+-    mkdir -p $out/share
++    mkdir -p $out/share/tips
+     install -Dm755 cli-tips.sh $out/bin/cli-tips
+-    cp -r translations $out/share
++    cp tips.txt $out/share/tips
+ 
+     runHook postInstall
+   '';
+ 
+   postInstall = ''
+     wrapProgram $out/bin/cli-tips \
+-      --set TIPS_FOLDER "$out/share/translations"
++      --set TIPS_FOLDER "$out/share/tips"
+   '';
+ 
+   passthru.updateScript = nix-update-script {

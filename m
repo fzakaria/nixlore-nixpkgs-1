@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] Enable Virtualbox guest additions for AARCH64
-Date: Fri, 27 Jun 2025 15:00:14 +0000
-Message-ID: <420547.closed.1751036414@nixpkgs.nixlore.dev>
+Date: Fri, 27 Jun 2025 15:00:15 +0000
+Message-ID: <420547.reopened.1751036415@nixpkgs.nixlore.dev>
 In-Reply-To: <420547@nixpkgs.nixlore.dev>
 References: <420547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

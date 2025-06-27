@@ -1,17 +1,17 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "raj-magesh" <raj-magesh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] trgui-ng: init at 1.4.0-unstable-2025-05-18
-Date: Fri, 27 Jun 2025 14:26:37 +0000
-Message-ID: <408232.r2966800166@nixpkgs.nixlore.dev>
-In-Reply-To: <408232@nixpkgs.nixlore.dev>
-References: <408232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.rapidocr-onnxruntime: 1.4.4 -> 2.1.0
+Date: Fri, 27 Jun 2025 15:02:21 +0000
+Message-ID: <408208.c3013380217@nixpkgs.nixlore.dev>
+In-Reply-To: <408208@nixpkgs.nixlore.dev>
+References: <408208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408232#pullrequestreview-2966800166
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408208#issuecomment-3013380217
+X-GitHub-Login: raj-magesh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Could this be merged?
 
-Reviewed-by: marcin-serwin <marcin-serwin@users.noreply.github.com>
+I notice the check that hasn't been completed yet seems to be `python312Packages.rapidocr-onnxruntime, python312Packages.rapidocr-onnxruntime.passthru.tests on x86_64-darwin` but I'm not sure if this is supposed to be run.

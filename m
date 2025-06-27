@@ -1,38 +1,32 @@
 From: "Sizhe Zhao" <prc.zhao@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] dsf2flac: avoid with lib;
-Date: Fri, 27 Jun 2025 14:33:35 +0000
-Message-ID: <420547.patch.606b5900a03e@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] dsf2flac: fix build
+Date: Fri, 27 Jun 2025 14:33:36 +0000
+Message-ID: <420547.patch.262e6b9e1886@nixpkgs.nixlore.dev>
 In-Reply-To: <420547@nixpkgs.nixlore.dev>
 References: <420547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420547/commits/606b5900a03e853d9b49706615c59ad329f846d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420547/commits/262e6b9e1886b461e74e30877352b408f2629afc
 X-GitHub-Login: ahbrosha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8d81e1a9b8a82af195aafec0ace218ae8593d76b)
+(cherry picked from commit e3db3c2433dffb33430812524c9e29c77e4b2b9e)
 ---
- pkgs/by-name/ds/dsf2flac/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ds/dsf2flac/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/ds/dsf2flac/package.nix b/pkgs/by-name/ds/dsf2flac/package.nix
-index 0296c08a4429..a0eeef57b39c 100644
+index a0eeef57b39c..1f94ca04820d 100644
 --- a/pkgs/by-name/ds/dsf2flac/package.nix
 +++ b/pkgs/by-name/ds/dsf2flac/package.nix
-@@ -43,11 +43,11 @@ stdenv.mkDerivation {
+@@ -38,7 +38,7 @@ stdenv.mkDerivation {
+   enableParallelBuilding = true;
+ 
+   preConfigure = ''
+-    export LIBS="$LIBS -lz"
++    export LIBS="$LIBS -lz -lboost_timer"
+   '';
  
    configureFlags = [ "--with-boost-libdir=${boost.out}/lib" ];
- 
--  meta = with lib; {
-+  meta = {
-     description = "DSD to FLAC transcoding tool";
-     homepage = "https://github.com/hank/dsf2flac";
--    license = licenses.gpl2;
--    maintainers = with maintainers; [ artemist ];
-+    license = lib.licenses.gpl2;
-+    maintainers = with lib.maintainers; [ artemist ];
-     platforms = [ "x86_64-linux" ];
-     mainProgram = "dsf2flac";
-   };

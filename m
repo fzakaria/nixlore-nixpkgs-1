@@ -1,28 +1,19 @@
-From: "GiggleSquid" <GiggleSquid@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] vintagestory: 1.20.11 -> 1.20.12, improve perf, add dtomvan as maintainer
-Date: Fri, 27 Jun 2025 19:05:29 +0000
-Message-ID: <414847.c3014104821@nixpkgs.nixlore.dev>
+Date: Fri, 27 Jun 2025 20:57:36 +0000
+Message-ID: <414847.c3014339443@nixpkgs.nixlore.dev>
 In-Reply-To: <414847@nixpkgs.nixlore.dev>
 References: <414847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414847#issuecomment-3014104821
-X-GitHub-Login: GiggleSquid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414847#issuecomment-3014339443
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> On another note I do wonder if we can hack dotnet 8 to vintagesupport since dotnet 7 is EOL and marked insecure: This user apparently somehow got to do it https://www.vintagestory.at/forums/topic/11608-add-net-8-support/?page=2#findComment-61003
+Dotnet 8 will be used for 1.21, we'll be fine 😅 I tried to use 1.20.12 with dotnet 8, and dotnet 8 will refuse to run any app built for dotnet 7, so we would probably need to override that in some way. But again we can just wait for 1.21 to land stable. Should dotnet 7 be removed _before_ that point in time (which we could object to if we found out), I think we could either accept our losses (mark this package as broken temporarily), or use a prerelease for nixpkgs temporarily.
 
-The problem is:
-- ***For the moment*** dotnet7 is still packaged in nixpkgs
-- Debugging any potential problems would be left to us
-- We really don't want to be maintaining what would effectively be a fork of vintagestory
-- This could be a trivial patch, or monstrous
+Also if anyone wants to use the vintagestory prerelease, I maintain an overlay at vs2nix, previously mentioned in this thread I think.
 
-I don't think we're going to make a concerted effort to try right now. But it will become a problem.
-
-It could be as simple as patching the runtime version requirements and it just worksTM.
-I don't know what's been deprecated or removed or changed between dotnet 7 & 8 since I'm not a dotnet developer (I just help maintain vintage story bc it's awesome).
-
-If anyone wants to have a go and verify that everything functions as expected then, depending on the size and complexity of the patch, I'd be happy to have a look.
+As for right now, I just hope some committer will find out about this PR, because it's starting to collect dust... again see vs2nix if you cannot wait before this lands in unstable.

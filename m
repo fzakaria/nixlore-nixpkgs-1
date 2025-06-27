@@ -1,17 +1,17 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] league-mono: init at 2.300
-Date: Fri, 27 Jun 2025 11:52:07 +0000
-Message-ID: <417865.r2966224320@nixpkgs.nixlore.dev>
-In-Reply-To: <417865@nixpkgs.nixlore.dev>
-References: <417865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pure-sasl: init at 0.6.2
+Date: Fri, 27 Jun 2025 13:47:42 +0000
+Message-ID: <417583.r2966657971@nixpkgs.nixlore.dev>
+In-Reply-To: <417583@nixpkgs.nixlore.dev>
+References: <417583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417865#pullrequestreview-2966224320
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417583#pullrequestreview-2966657971
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: minijackson <minijackson@users.noreply.github.com>
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>

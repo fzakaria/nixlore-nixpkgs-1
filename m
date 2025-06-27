@@ -1,29 +1,29 @@
-From: "PRESFIL" <PRESFIL@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] linuxPackages.r8168: 8.053.00 -> 8.055.00
-Date: Fri, 27 Jun 2025 20:35:29 +0000
-Message-ID: <361629.c3014294577@nixpkgs.nixlore.dev>
-In-Reply-To: <361629@nixpkgs.nixlore.dev>
-References: <361629@nixpkgs.nixlore.dev>
+Date: Fri, 27 Jun 2025 20:58:56 +0000
+Message-ID: <361629.rc2172866639@nixpkgs.nixlore.dev>
+In-Reply-To: <361629.patch.9f1b57d841bb@nixpkgs.nixlore.dev>
+References: <361629@nixpkgs.nixlore.dev> <361629.patch.9f1b57d841bb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361629#issuecomment-3014294577
-X-GitHub-Login: PRESFIL
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361629#discussion_r2172866639
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Upstream][1]:
-> GBE Ethernet LINUX driver r8168 for kernel up to 6.12	8.055.00	2025/02/03
+> diff --git a/pkgs/os-specific/linux/r8168/default.nix b/pkgs/os-specific/linux/r8168/default.nix
+> @@ -13,18 +13,18 @@ in
+> [...]
+> +  version = "8.055.00";
+>  
+>    # This is a mirror. The original website[1] doesn't allow non-interactive
+>    # downloads, instead emailing you a download link.
+>    # [1] https://www.realtek.com/Download/List?cate_id=584
+> -  # I've verified manually (`diff -r`) that the source code for version 8.053.00
+> +  # I've verified manually (`diff -r`) that the source code for version 8.055.00
+>    # is the same as the one available on the realtek website.
 
-So, also following changes should be made:
+I adjusted `broken`.
 
-```diff
--    broken = lib.versionAtLeast kernel.modDirVersion "6.9";
-+    broken = lib.versionAtLeast kernel.modDirVersion "6.13";
-```
-
-Build compleates without errors with `nixpkgs-unstable` and `linux==6.12`.
-
-@wolfgangwalther, could you please make these changes and merge the PR?
-
-[1]: https://www.realtek.com/Download/List?cate_id=584
+But, I did not confirm the source matches, so won't merge.

@@ -1,23 +1,31 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ceph: Add patch to fix CVE-2025-52555
-Date: Fri, 27 Jun 2025 00:46:35 +0000
-Message-ID: <420380.c3010897857@nixpkgs.nixlore.dev>
-In-Reply-To: <420380@nixpkgs.nixlore.dev>
-References: <420380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rerun: 0.23.3 -> 0.23.4
+Date: Fri, 27 Jun 2025 00:48:22 +0000
+Message-ID: <420359.c3010902231@nixpkgs.nixlore.dev>
+In-Reply-To: <420359@nixpkgs.nixlore.dev>
+References: <420359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420380#issuecomment-3010897857
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420359#issuecomment-3010902231
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I scheduled this on my machines:
+## `nixpkgs-review` result
 
-```sh
-nix-store -r   /nix/store/b48s42jnygpni8yidlhz5syjsfdnkl7f-vm-test-run-basic-single-node-ceph-cluster-bluestore.drv /nix/store/i3crr4n7908d4pp7nqcxjs8lfx5azv9h-vm-test-run-basic-multi-node-ceph-cluster.drv /nix/store/ycw5d46mrgmxgz76vivnax9l49harw5z-vm-test-run-basic-single-node-ceph-cluster-bluestore-dmcrypt.drv && gh issue comment 'https://github.com/NixOS/nixpkgs/pull/420380' --body "Automatic comment: Build and tests succeeded for nixos-unstable on my machine."
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-If the message gets posted, ready to merge from my side.
+Command: `nixpkgs-review pr 420359`
+Commit: `9f672c7f4ccf2be77e2d179439c185b945acebcb`
 
-I queued 2 more such automatic messages for the backports for 24.11 and 25.05; if they get posted, you can also immediately merge the automatic backports that will be created from the labels I attached.
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- python312Packages.rerun-sdk
+- python312Packages.rerun-sdk.dist
+- python313Packages.rerun-sdk
+- python313Packages.rerun-sdk.dist
+- rerun

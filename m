@@ -1,40 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.elevenlabs: 2.3.0 -> 2.5.0
-Date: Fri, 27 Jun 2025 05:13:56 +0000
-Message-ID: <420429.patch.45fb7af33741@nixpkgs.nixlore.dev>
-In-Reply-To: <420429@nixpkgs.nixlore.dev>
-References: <420429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.openai-whisper: 20240930-unstable-2025-01-04 -> 20250625
+Date: Fri, 27 Jun 2025 05:14:22 +0000
+Message-ID: <420367.c3011700384@nixpkgs.nixlore.dev>
+In-Reply-To: <420367@nixpkgs.nixlore.dev>
+References: <420367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420429/commits/45fb7af337410e64d248c943a6e71221be5f4eb6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420367#issuecomment-3011700384
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/elevenlabs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/elevenlabs/default.nix b/pkgs/development/python-modules/elevenlabs/default.nix
-index a870f36a6088..e1744be1aba1 100644
---- a/pkgs/development/python-modules/elevenlabs/default.nix
-+++ b/pkgs/development/python-modules/elevenlabs/default.nix
-@@ -13,7 +13,7 @@
- }:
- 
- let
--  version = "2.3.0";
-+  version = "2.5.0";
-   tag = "v${version}";
- in
- buildPythonPackage {
-@@ -25,7 +25,7 @@ buildPythonPackage {
-     owner = "elevenlabs";
-     repo = "elevenlabs-python";
-     inherit tag;
--    hash = "sha256-vj4ZmtumLq7Jveq7ID/FoPjlIz7Dv8uqMN4Nq6tSW/E=";
-+    hash = "sha256-GA+CQR5QPbXWpOMOp+P6fOjBiJemI2vOctM7zCnfmk4=";
-   };
- 
-   build-system = [ poetry-core ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 420367`
+Commit: `b4b3ae49af4c14438484de83c56d2ec284d9e6e7`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- newelle
+
+  :white_check_mark: 19 packages built:
+
+- alpaca
+- lacus
+- lacus.dist
+- openai-whisper (python313Packages.openai-whisper)
+- openai-whisper.dist (python313Packages.openai-whisper.dist)
+- python312Packages.lacuscore
+- python312Packages.lacuscore.dist
+- python312Packages.markitdown
+- python312Packages.markitdown.dist
+- python312Packages.openai-whisper
+- python312Packages.openai-whisper.dist
+- python312Packages.speechrecognition
+- python312Packages.speechrecognition.dist
+- python313Packages.lacuscore
+- python313Packages.lacuscore.dist
+- python313Packages.markitdown
+- python313Packages.markitdown.dist
+- python313Packages.speechrecognition
+- python313Packages.speechrecognition.dist

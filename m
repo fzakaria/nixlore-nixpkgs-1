@@ -1,19 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.django-postgres-partition: 0.1.1 -> 0.1.4
-Date: Fri, 27 Jun 2025 16:15:09 +0000
-Message-ID: <420073.r2967133306@nixpkgs.nixlore.dev>
-In-Reply-To: <420073@nixpkgs.nixlore.dev>
-References: <420073@nixpkgs.nixlore.dev>
+Subject: Re: btrfs-assistant: Could not load the Qt platform plugin
+Date: Fri, 27 Jun 2025 16:16:22 +0000
+Message-ID: <420500.c3013599620@nixpkgs.nixlore.dev>
+In-Reply-To: <420500@nixpkgs.nixlore.dev>
+References: <420500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420073#pullrequestreview-2967133306
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/420500#issuecomment-3013599620
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> > need to launch with `btrfs-assisstant-launcher`
+> 
+> Thanks that worked! Is this documented somewhere or am I just blind?
 
-LGTM
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+I don't see anything at a quick glance, but knew from contributing upstream a while back. The `.desktop` file calls the launcher https://gitlab.com/btrfs-assistant/btrfs-assistant/-/blob/main/src/btrfs-assistant.desktop?ref_type=heads

@@ -1,50 +1,189 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "Sizhe Zhao" <prc.zhao@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixosTests.omnom: test snapshot workflow
-Date: Fri, 27 Jun 2025 12:01:30 +0000
-Message-ID: <420506@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixosTests.omnom: test snapshot workflow
+Date: Fri, 27 Jun 2025 12:01:31 +0000
+Message-ID: <420506.patch.9208872b04d6@nixpkgs.nixlore.dev>
+In-Reply-To: <420506@nixpkgs.nixlore.dev>
+References: <420506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420506
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420506/commits/9208872b04d670899c708e83f6dd61006eaa83ba
 X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Related to:
-- https://github.com/NixOS/nixpkgs/pull/409314
-- https://github.com/ngi-nix/projects/issues/1821
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ nixos/tests/omnom.nix | 142 +++++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 139 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/420506
-base-commit: 8b9f41b794283156f46ae6e7927dd47ea2adf32e
+diff --git a/nixos/tests/omnom.nix b/nixos/tests/omnom.nix
+index 4bfdbd679b39..6a0f3a001e6a 100644
+--- a/nixos/tests/omnom.nix
++++ b/nixos/tests/omnom.nix
+@@ -8,9 +8,16 @@ in
+     maintainers = lib.teams.ngi.members;
+   };
+ 
++  interactive.sshBackdoor.enable = true;
++
+   nodes = {
+     server =
+-      { config, lib, ... }:
++      {
++        config,
++        lib,
++        pkgs,
++        ...
++      }:
+       {
+         services.omnom = {
+           enable = true;
+@@ -26,17 +33,146 @@ in
+             server.address = "0.0.0.0:${toString servicePort}";
+           };
+         };
++
++        environment.systemPackages =
++          let
++            addon = "${pkgs.omnom}/share/addons/omnom_ext_firefox.zip";
++            seleniumScript =
++              pkgs.writers.writePython3Bin "selenium-script"
++                {
++                  libraries = with pkgs.python3Packages; [ selenium ];
++                  flakeIgnore = [ "E501" ];
++                }
++                # python
++                ''
++                  import re
++                  import sys
++                  from selenium.webdriver import Firefox, FirefoxService
++                  from selenium.webdriver.common.by import By
++                  from selenium.webdriver.firefox.firefox_profile import FirefoxProfile
++                  from selenium.webdriver.firefox.options import Options
++                  from selenium.webdriver.support import expected_conditions as EC
++                  from selenium.webdriver.support.ui import WebDriverWait
++
++                  uuid = "2b09138b-b2a5-4e14-b938-4e8ff510941d"
++
++                  service = FirefoxService(executable_path="${lib.getExe pkgs.geckodriver}")
++                  profile = FirefoxProfile()
++                  # https://github.com/mozilla/geckodriver/issues/1996
++                  # Allocate a UUID for accessing addon pages later
++                  # the key is specified in manifest.json of the addon
++                  profile.set_preference(
++                      "extensions.webextensions.uuids",
++                      '{"{f0bca7ce-0cda-41dc-9ea8-126a50fed280}": "' + uuid + '"}',
++                  )
++                  options = Options()
++                  options.add_argument("--headless")
++                  options.profile = profile
++                  driver = Firefox(service=service, options=options)
++                  # use True for https://github.com/mozilla/geckodriver/issues/1912
++                  addon = driver.install_addon("${addon}", True)
++
++                  # log in
++                  driver.get(sys.argv[1])
++                  wait = WebDriverWait(driver, 3)
++                  wait.until(EC.url_changes(sys.argv[1]))
++
++                  # set up the addon
++                  driver.get(f"moz-extension://{uuid}/options.html")
++                  wait = WebDriverWait(driver, 3)
++                  wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, 'input[type="submit"]')))
++
++                  form = driver.find_element(By.CSS_SELECTOR, "form")
++                  token = form.find_element(By.CSS_SELECTOR, 'input[name="token"]')
++                  url = form.find_element(By.CSS_SELECTOR, 'input[name="url"]')
++                  submit = form.find_element(By.CSS_SELECTOR, 'input[type="submit"]')
++
++                  token.send_keys(sys.argv[2])
++                  url.send_keys(sys.argv[3])
++                  submit.click()
++
++                  # take snapshot
++                  # This will snapshot the popup page
++                  driver.get(f"moz-extension://{uuid}/popup.html")
++                  wait = WebDriverWait(driver, 3)
++                  wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, 'input[type="submit"]')))
++
++                  form = driver.find_element(By.CSS_SELECTOR, "form")
++                  submit = form.find_element(By.CSS_SELECTOR, 'input[type="submit"]')
++
++                  submit.click()
++
++                  wait = WebDriverWait(driver, 3)
++                  wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, '#status.success')))
++
++                  driver.get(f"{sys.argv[3]}")
++                  wait = WebDriverWait(driver, 10)
++                  wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, ".content")))
++
++                  driver.save_full_page_screenshot("home.png")
++
++                  driver.get(f"{sys.argv[3]}/bookmark?id=1")
++                  wait = WebDriverWait(driver, 3)
++                  wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, ".snapshot__link > div > a")))
++
++                  snapshot = driver.find_element(By.CSS_SELECTOR, ".snapshot__link > div > a")
++
++                  snapshot.click()
++
++                  wait = WebDriverWait(driver, 3)
++                  wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, ".snapshot-iframe")))
++
++                  driver.save_full_page_screenshot("screenshot.png")
++
++                  match = re.search(r"sid=([0-9a-fA-F]+)", driver.current_url)
++                  assert match is not None, "sid not found"
++                  sid = match[1]
++
++                  driver.get(f"{sys.argv[3]}/snapshot_details?sid={sid}")
++                  wait = WebDriverWait(driver, 3)
++                  wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, ".content")))
++
++                  driver.save_full_page_screenshot("snapshot_details.png")
++
++                  driver.quit()
++                '';
++          in
++          [
++            pkgs.firefox-unwrapped
++            pkgs.geckodriver
++            seleniumScript
++            (pkgs.python3.withPackages (ps: with ps; [ selenium ]))
++          ];
+       };
+   };
+ 
+-  # TODO: take a snapshot
+   testScript =
+     { nodes, ... }:
+     # python
+     ''
++      import re
++
++      service_url = "http://127.0.0.1:${toString servicePort}"
++
+       server.start()
+       server.wait_for_unit("omnom.service")
+       server.wait_for_open_port(${toString servicePort})
+-      server.succeed("curl -sf http://localhost:${toString servicePort}")
++      server.succeed(f"curl -sf {service_url}")
++
++      output = server.succeed("omnom create-user user user@example.com")
++      match = re.search(r"Visit (.+?) to sign in", output)
++      assert match is not None, "Login URL not found"
++      login_url = match[1].replace("0.0.0.0", "127.0.0.1")
++
++      output = server.succeed("omnom create-token user addon")
++      match = re.search(r"Token (.+?) created", output)
++      assert match is not None, "Addon token not found"
++      token = match[1]
++
++      server.succeed(f"selenium-script 'http://{login_url}' '{token}' '{service_url}'")
++
++      server.copy_from_vm("home.png", ".")
++      server.copy_from_vm("screenshot.png", ".")
++      server.copy_from_vm("snapshot_details.png", ".")
+     '';
+ }

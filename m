@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: perl (cross-compilation)
-Date: Fri, 27 Jun 2025 20:41:10 +0000
-Message-ID: <419345.closed.1751056870@nixpkgs.nixlore.dev>
-In-Reply-To: <419345@nixpkgs.nixlore.dev>
-References: <419345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pter: init at 3.20.1
+Date: Fri, 27 Jun 2025 20:57:05 +0000
+Message-ID: <419544.r2967962117@nixpkgs.nixlore.dev>
+In-Reply-To: <419544@nixpkgs.nixlore.dev>
+References: <419544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/419345
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419544#pullrequestreview-2967962117
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: ghost <ghost@users.noreply.github.com>

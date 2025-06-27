@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "h0nIg" <h0nIg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gpupad: 2.6.1 -> 2.7.0
-Date: Fri, 27 Jun 2025 16:53:43 +0000
-Message-ID: <417045.merged.1751043223@nixpkgs.nixlore.dev>
-In-Reply-To: <417045@nixpkgs.nixlore.dev>
-References: <417045@nixpkgs.nixlore.dev>
+Subject: Re: libxml2: CVE-2025-6021 / CVE-2025-49794 / CVE-2025-49796
+Date: Fri, 27 Jun 2025 18:00:59 +0000
+Message-ID: <416933.c3013951907@nixpkgs.nixlore.dev>
+In-Reply-To: <416933@nixpkgs.nixlore.dev>
+References: <416933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417045
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/416933#issuecomment-3013951907
+X-GitHub-Login: h0nIg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5376cd6f5fe53560d83a3c11ced1f8f3883b3ba6.
+9.1: https://nvd.nist.gov/vuln/detail/CVE-2025-49794
+9.1: https://nvd.nist.gov/vuln/detail/CVE-2025-49796
+7.3: https://nvd.nist.gov/vuln/detail/CVE-2025-6021

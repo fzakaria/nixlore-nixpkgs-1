@@ -1,13 +1,13 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] atf: fix cross build
-Date: Fri, 27 Jun 2025 02:00:37 +0000
-Message-ID: <414036.rc2170543705@nixpkgs.nixlore.dev>
-In-Reply-To: <414036.patch.fd6bfb9f14eb@nixpkgs.nixlore.dev>
-References: <414036@nixpkgs.nixlore.dev> <414036.patch.fd6bfb9f14eb@nixpkgs.nixlore.dev>
+Date: Fri, 27 Jun 2025 03:07:52 +0000
+Message-ID: <414036.rc2170627471@nixpkgs.nixlore.dev>
+In-Reply-To: <414036.rc2170543705@nixpkgs.nixlore.dev>
+References: <414036@nixpkgs.nixlore.dev> <414036.rc2170543705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414036#discussion_r2170543705
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414036#discussion_r2170627471
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,9 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    "kyua_cv_attribute_noreturn=yes"
 > +    "kyua_cv_getcwd_works=yes"
 
-to get this using the host `bash`, add to configureFlags:
-```
-  "ATF_SHELL=${lib.getExe bashNonInteractive}"
-```
+`/bin/sh` is impure and also a really old version of Bash.
 
-I'm not sure the solution on darwin: if they have `/bin/sh`, you could just use that instead of `bashNonInteractive`?
+This probably needs a change to the stdenv bootstrap to use Bash from a previous stage to break the infinite recursion. Alternatively, try only adding `bash` to `buildInputs` when cross-compiling.

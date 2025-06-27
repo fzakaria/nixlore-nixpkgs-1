@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] snipe-it: 8.1.3 -> 8.1.4
-Date: Fri, 27 Jun 2025 14:33:07 +0000
-Message-ID: <412503.merged.1751034787@nixpkgs.nixlore.dev>
-In-Reply-To: <412503@nixpkgs.nixlore.dev>
-References: <412503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/74] qgroundcontrol: 4.4.5 -> 5.1.5
+Date: Fri, 27 Jun 2025 15:54:54 +0000
+Message-ID: <412266.c3013529521@nixpkgs.nixlore.dev>
+In-Reply-To: <412266@nixpkgs.nixlore.dev>
+References: <412266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412503
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412266#issuecomment-3013529521
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as f000a6b4130eac38106a9b60ddb9d620bb63bcce.
+Oh dear god this might end up depending on some of https://github.com/NixOS/nixpkgs/pull/355629 and is going to need *so* many upstream patches. This is going to be such a massive headache.

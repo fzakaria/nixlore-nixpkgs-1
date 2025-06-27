@@ -1,15 +1,20 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wivrn: 0.25 -> 25.6
-Date: Fri, 27 Jun 2025 03:54:20 +0000
-Message-ID: <420335.merged.1750996460@nixpkgs.nixlore.dev>
-In-Reply-To: <420335@nixpkgs.nixlore.dev>
-References: <420335@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] wivrn: 0.25 -> 25.6
+Date: Fri, 27 Jun 2025 03:55:05 +0000
+Message-ID: <420420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420335
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420420
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 90a29f2f870d5dd44851f09905c839f13e05dcd5.
+Bot-based backport to `release-25.05`, triggered by a label in #420335.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/420420
+base-commit: f2ddfea970766814902ea9b5d630198b2c2de43a

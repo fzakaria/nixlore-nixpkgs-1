@@ -1,15 +1,15 @@
-From: "shymega" <shymega@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] input-leap: build on Darwin at 3.0.3
-Date: Fri, 27 Jun 2025 17:29:01 +0000
-Message-ID: <420038.r2967366115@nixpkgs.nixlore.dev>
-In-Reply-To: <420038@nixpkgs.nixlore.dev>
-References: <420038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.xone: 0.3.1 -> 0.3.2
+Date: Fri, 27 Jun 2025 17:32:36 +0000
+Message-ID: <419754.merged.1751045556@nixpkgs.nixlore.dev>
+In-Reply-To: <419754@nixpkgs.nixlore.dev>
+References: <419754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420038#pullrequestreview-2967366115
-X-GitHub-Login: shymega
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419754
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks OK to me so far, have you tested it on macOS?
+Merged into master as c8a0de7b45b951ebecb1e0fca4686a2f231d1dee.

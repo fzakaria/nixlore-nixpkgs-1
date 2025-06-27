@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.dissect-esedb: refactor
-Date: Fri, 27 Jun 2025 17:44:49 +0000
-Message-ID: <410650.merged.1751046289@nixpkgs.nixlore.dev>
-In-Reply-To: <410650@nixpkgs.nixlore.dev>
-References: <410650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.py3status: 3.61 -> 3.62
+Date: Fri, 27 Jun 2025 19:19:57 +0000
+Message-ID: <410562.c3014135647@nixpkgs.nixlore.dev>
+In-Reply-To: <410562@nixpkgs.nixlore.dev>
+References: <410562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410650
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410562#issuecomment-3014135647
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c85b639bb1d82e38c8107d8f218e6747e614c571.
+I think the package should be dropped as it is unmaintained.

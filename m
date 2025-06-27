@@ -1,34 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typeinc: init at 1.0.1
-Date: Fri, 27 Jun 2025 11:52:53 +0000
-Message-ID: <418369.rc2171785809@nixpkgs.nixlore.dev>
-In-Reply-To: <418369.patch.1e52bfac959e@nixpkgs.nixlore.dev>
-References: <418369@nixpkgs.nixlore.dev> <418369.patch.1e52bfac959e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/lomiri: remove unneded options, refactor
+Date: Fri, 27 Jun 2025 13:03:01 +0000
+Message-ID: <418138.c3013010575@nixpkgs.nixlore.dev>
+In-Reply-To: <418138@nixpkgs.nixlore.dev>
+References: <418138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418369#discussion_r2171785809
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418138#issuecomment-3013010575
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ty/typeinc/package.nix b/pkgs/by-name/ty/typeinc/package.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +
-> +  dependencies = with python3Packages; [
-> +    setuptools
-> +    pyttsx3
-> +    pyperclip
-> +    keyboard
-> +  ];
-> +
-
-```suggestion
-
-    nativeInstallCheckInputs = [
-      versionCheckHook
-    ];
-    doInstallCheck = true;
-
-```
+Retitle commit & PR title to `nixos/lomiri: Remove redundant options, refactor` please. This change is not to the `lomiri` package (which doesn't exist either, `lomiri` is an attrset of all Lomiri packages, `lomiri.lomiri` would be the name of that), but to the Lomiri DE module.

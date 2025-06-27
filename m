@@ -1,40 +1,32 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] pretix.plugins.zugferd: 2.4.0 -> 2.4.1
-Date: Fri, 27 Jun 2025 23:20:23 +0000
-Message-ID: <420653.patch.f94f7e26fd8b@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] pretalx: update css-inline relax entry
+Date: Fri, 27 Jun 2025 23:20:24 +0000
+Message-ID: <420653.patch.1fc698054ccf@nixpkgs.nixlore.dev>
 In-Reply-To: <420653@nixpkgs.nixlore.dev>
 References: <420653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420653/commits/f94f7e26fd8b1aa5ddb8ca29ebaef13c61f7ab7d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420653/commits/1fc698054ccf44bac4d15de2e48204ec5b456947
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pretix/pretix-zugferd/compare/v2.4.0...v2.4.1
+Looks like the distinfo name changed at some point.
 ---
- pkgs/by-name/pr/pretix/plugins/zugferd/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/pr/pretalx/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/pr/pretix/plugins/zugferd/package.nix b/pkgs/by-name/pr/pretix/plugins/zugferd/package.nix
-index bda526e184b4..cc9a6f33f82c 100644
---- a/pkgs/by-name/pr/pretix/plugins/zugferd/package.nix
-+++ b/pkgs/by-name/pr/pretix/plugins/zugferd/package.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage rec {
-   pname = "pretix-zugferd";
--  version = "2.4.0";
-+  version = "2.4.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "pretix";
-     repo = "pretix-zugferd";
-     rev = "v${version}";
--    hash = "sha256-VtmlgxqV34e3Yu9uTYwJAZoZQ/TQoEJgjHcpqUsxxq8=";
-+    hash = "sha256-GChHhtWYION84hmGZl92FKDvfLjlZ0QWHuTcc9ScWk8=";
-   };
- 
-   postPatch = ''
+diff --git a/pkgs/by-name/pr/pretalx/package.nix b/pkgs/by-name/pr/pretalx/package.nix
+index 20a38795168a..0f684765681a 100644
+--- a/pkgs/by-name/pr/pretalx/package.nix
++++ b/pkgs/by-name/pr/pretalx/package.nix
+@@ -83,7 +83,7 @@ python.pkgs.buildPythonApplication rec {
+     "bleach"
+     "beautifulsoup4"
+     "celery"
+-    "css-inline"
++    "css_inline"
+     "cssutils"
+     "defusedxml"
+     "django-compressor"

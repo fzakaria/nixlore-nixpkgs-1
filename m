@@ -1,81 +1,27 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-25.05] nvchecker: 2.16 -> 2.18; adopt; set passthru.updateScript
-Date: Fri, 27 Jun 2025 06:25:25 +0000
-Message-ID: <420439.c3011835233@nixpkgs.nixlore.dev>
-In-Reply-To: <420439@nixpkgs.nixlore.dev>
-References: <420439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.freeze-nvim: init at 2025-03-25
+Date: Fri, 27 Jun 2025 06:32:48 +0000
+Message-ID: <420376.c3011850170@nixpkgs.nixlore.dev>
+In-Reply-To: <420376@nixpkgs.nixlore.dev>
+References: <420376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420439#issuecomment-3011835233
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420376#issuecomment-3011850170
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result for [#420439](https://github.com/NixOS/nixpkgs/pull/420439)
+## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 420439 `
-
-Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/15919582769
-
----
-### `x86_64-linux` (sandbox = true)
-
-  :white_check_mark: 9 packages built:
-
-- haskellPackages.nvfetcher
-- haskellPackages.nvfetcher.doc
-- nvchecker
-- nvchecker.dist
-- nvfetcher
-- python312Packages.nvchecker
-- python312Packages.nvchecker.dist
-- python313Packages.nvchecker
-- python313Packages.nvchecker.dist
+Command: `nixpkgs-review pr 420376 --package vimPlugins.freeze-nvim`
+Commit: `54f3721c45e8f71d62a812f5831b8e7f8adbc883`
 
 ---
-### `aarch64-linux` (sandbox = true)
+### `x86_64-linux`
 
-  :white_check_mark: 9 packages built:
+  :white_check_mark: 1 package built:
 
-- haskellPackages.nvfetcher
-- haskellPackages.nvfetcher.doc
-- nvchecker
-- nvchecker.dist
-- nvfetcher
-- python312Packages.nvchecker
-- python312Packages.nvchecker.dist
-- python313Packages.nvchecker
-- python313Packages.nvchecker.dist
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 9 packages built:
-
-- haskellPackages.nvfetcher
-- haskellPackages.nvfetcher.doc
-- nvchecker
-- nvchecker.dist
-- nvfetcher
-- python312Packages.nvchecker
-- python312Packages.nvchecker.dist
-- python313Packages.nvchecker
-- python313Packages.nvchecker.dist
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 9 packages built:
-
-- haskellPackages.nvfetcher
-- haskellPackages.nvfetcher.doc
-- nvchecker
-- nvchecker.dist
-- nvfetcher
-- python312Packages.nvchecker
-- python312Packages.nvchecker.dist
-- python313Packages.nvchecker
-- python313Packages.nvchecker.dist
+- vimPlugins.freeze-nvim

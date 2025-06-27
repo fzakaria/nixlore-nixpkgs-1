@@ -1,15 +1,15 @@
 From: "ahbrosha" <ahbrosha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] [25.05] ci/treefmt: add yamlfmt (#416923)
-Date: Fri, 27 Jun 2025 14:33:03 +0000
-Message-ID: <420547.patch.7b504baa106a@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_054/100]_[Backport_release-25.05]_franz:_Fix_screenshari?= =?utf-8?q?ng_under_wayland_(#416=E2=80=A6?=
+Date: Fri, 27 Jun 2025 14:33:04 +0000
+Message-ID: <420547.patch.f19b0fbf9931@nixpkgs.nixlore.dev>
 In-Reply-To: <420547@nixpkgs.nixlore.dev>
 References: <420547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420547/commits/7b504baa106adba155e1cfeeb89e8e38bb2cadf1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420547/commits/f19b0fbf99317dd622b71e96ef6cde564972cd67
 X-GitHub-Login: ahbrosha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 7b504baa106adba155e1cfeeb89e8e38bb2cadf1 is a merge and has no patch of its own.]
+[nixlore: commit f19b0fbf99317dd622b71e96ef6cde564972cd67 is a merge and has no patch of its own.]

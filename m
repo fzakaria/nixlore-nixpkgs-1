@@ -1,38 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cyrus-imapd: 3.12.0 -> 3.12.1
-Date: Fri, 27 Jun 2025 12:43:17 +0000
-Message-ID: <420518.patch.5dbda211822f@nixpkgs.nixlore.dev>
-In-Reply-To: <420518@nixpkgs.nixlore.dev>
-References: <420518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] paperless-ngx: 2.16.3 -> 2.17.1
+Date: Fri, 27 Jun 2025 12:44:58 +0000
+Message-ID: <420266.c3012961162@nixpkgs.nixlore.dev>
+In-Reply-To: <420266@nixpkgs.nixlore.dev>
+References: <420266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420518/commits/5dbda211822f404fc405f56a570812b425c6691f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420266#issuecomment-3012961162
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cy/cyrus-imapd/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/cy/cyrus-imapd/package.nix b/pkgs/by-name/cy/cyrus-imapd/package.nix
-index 8bc78f051514..c390f82234dc 100644
---- a/pkgs/by-name/cy/cyrus-imapd/package.nix
-+++ b/pkgs/by-name/cy/cyrus-imapd/package.nix
-@@ -66,13 +66,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "cyrus-imapd";
--  version = "3.12.0";
-+  version = "3.12.1";
- 
-   src = fetchFromGitHub {
-     owner = "cyrusimap";
-     repo = "cyrus-imapd";
-     tag = "cyrus-imapd-${finalAttrs.version}";
--    hash = "sha256-sdHAxlrxQHzcSt2buOGfRv/OR8BYFHrNoo+r/ePVFsg=";
-+    hash = "sha256-fwt8ierxM4bMp+ZfYINXUIcKNMnkTIWJTNWyv8GyX0c=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 420266`
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/15926346599
+
+---
+### `x86_64-linux` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- paperless-ngx
+- paperless-ngx.dist
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- paperless-ngx
+- paperless-ngx.dist

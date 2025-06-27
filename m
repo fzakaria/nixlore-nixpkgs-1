@@ -1,27 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.control: init at 0.10.1
-Date: Fri, 27 Jun 2025 14:21:10 +0000
-Message-ID: <417209.rc2172156158@nixpkgs.nixlore.dev>
-In-Reply-To: <417209.patch.0bd247ffb5a5@nixpkgs.nixlore.dev>
-References: <417209@nixpkgs.nixlore.dev> <417209.patch.0bd247ffb5a5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] furnace: 0.6.8.2 -> 0.6.8.3
+Date: Fri, 27 Jun 2025 15:22:08 +0000
+Message-ID: <417099.merged.1751037728@nixpkgs.nixlore.dev>
+In-Reply-To: <417099@nixpkgs.nixlore.dev>
+References: <417099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417209#discussion_r2172156158
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417099
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -19463,6 +19463,17 @@
-> [...]
->      githubId = 89916;
->    };
-> +  Peter3579 = {
-> +    github = "Peter3579";
-> +    githubId = 170885528;
-> +    name = "Peter3579";
-> +  };
-> +  petercommand = {
-
-What is this added for? Not listed in the package
+Merged into master as c93722f79d5ecb7660fb45892c91e62484a5bb49.

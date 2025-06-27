@@ -1,49 +1,15 @@
-From: "andrew-field" <andrew-field@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] iw4x-launcher: init at 0.10.10
-Date: Fri, 27 Jun 2025 08:40:02 +0000
-Message-ID: <419845.c3012209426@nixpkgs.nixlore.dev>
+Date: Fri, 27 Jun 2025 08:42:08 +0000
+Message-ID: <419845.merged.1751013728@nixpkgs.nixlore.dev>
 In-Reply-To: <419845@nixpkgs.nixlore.dev>
 References: <419845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419845#issuecomment-3012209426
-X-GitHub-Login: andrew-field
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419845
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 419845`
-
-Logs: https://github.com/andrew-field/nixpkgs-review-gha/actions/runs/15921773247
-
----
-### `x86_64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- iw4x-launcher
-
----
-### `aarch64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- iw4x-launcher
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- iw4x-launcher
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- iw4x-launcher
+Merged into master as b4bdd81b87a392ee7244c960b116921a50ddd2ec.

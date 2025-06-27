@@ -1,15 +1,33 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vscode-json-languageserver: migrate from nodePackages
-Date: Fri, 27 Jun 2025 06:13:02 +0000
-Message-ID: <418336.merged.1751004782@nixpkgs.nixlore.dev>
-In-Reply-To: <418336@nixpkgs.nixlore.dev>
-References: <418336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typeinc: init at 1.0.1
+Date: Fri, 27 Jun 2025 11:51:45 +0000
+Message-ID: <418369.rc2171782869@nixpkgs.nixlore.dev>
+In-Reply-To: <418369.patch.1e52bfac959e@nixpkgs.nixlore.dev>
+References: <418369@nixpkgs.nixlore.dev> <418369.patch.1e52bfac959e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418336
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418369#discussion_r2171782869
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2b0a3c6fc453167b986bb4e4b7f55c518cefb750.
+> diff --git a/pkgs/by-name/ty/typeinc/package.nix b/pkgs/by-name/ty/typeinc/package.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +
+> +  dependencies = with python3Packages; [
+> +    setuptools
+> +    pyttsx3
+> +    pyperclip
+> +    keyboard
+> +  ];
+> +
+
+```suggestion
+
+  postInstall = ''
+    installManPage docs/man/typeinc.1
+  '';
+
+```

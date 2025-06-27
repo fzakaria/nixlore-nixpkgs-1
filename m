@@ -1,36 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "benaryorg" <benaryorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] photoqt: 4.9.1 -> 4.9.2
-Date: Fri, 27 Jun 2025 00:54:16 +0000
-Message-ID: <420388.patch.fc2a3ffb4ba8@nixpkgs.nixlore.dev>
-In-Reply-To: <420388@nixpkgs.nixlore.dev>
-References: <420388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ceph: Add patch to fix CVE-2025-52555
+Date: Fri, 27 Jun 2025 00:55:28 +0000
+Message-ID: <420380.c3010932702@nixpkgs.nixlore.dev>
+In-Reply-To: <420380@nixpkgs.nixlore.dev>
+References: <420380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420388/commits/fc2a3ffb4ba81250ad4426c6cba5dde45be7b126
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420380#issuecomment-3010932702
+X-GitHub-Login: benaryorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ph/photoqt/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ph/photoqt/package.nix b/pkgs/by-name/ph/photoqt/package.nix
-index 972c9a19424b..e03e58a4d643 100644
---- a/pkgs/by-name/ph/photoqt/package.nix
-+++ b/pkgs/by-name/ph/photoqt/package.nix
-@@ -17,11 +17,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "photoqt";
--  version = "4.9.1";
-+  version = "4.9.2";
- 
-   src = fetchurl {
-     url = "https://photoqt.org/pkgs/photoqt-${version}.tar.gz";
--    hash = "sha256-dAqAM9zsFWPiGF7njhy7SM6f/5S19jMyTv57JadgHu8=";
-+    hash = "sha256-kPhxWekecE57wY45qLy/EnfmjFLn0cEmZ+4qWHGbL4U=";
-   };
- 
-   nativeBuildInputs = [
+@nh2 correct me on that please, but I don't think we currently cover CephFS in the tests (IIRC it barely even touches RADOS)? Do we want such a test? If so, you could create an issue (and tag me in it) to at least keep track of it, maybe I could get around to writing one that really covers a full setup including RADOS, CephFS (including FUSE), RBD, and maybe S3, maybe even sometime this year. At least for me it'd be a long-term goal to get to that level of coverage.

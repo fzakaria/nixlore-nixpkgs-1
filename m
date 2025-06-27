@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yaziPlugins.gitui: init at 0-unstable-2025-05-26
-Date: Fri, 27 Jun 2025 14:38:20 +0000
-Message-ID: <411158.merged.1751035100@nixpkgs.nixlore.dev>
-In-Reply-To: <411158@nixpkgs.nixlore.dev>
-References: <411158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wasmtime: 32.0.0 -> 33.0.0
+Date: Fri, 27 Jun 2025 22:05:53 +0000
+Message-ID: <411163.merged.1751061953@nixpkgs.nixlore.dev>
+In-Reply-To: <411163@nixpkgs.nixlore.dev>
+References: <411163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411158
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411163
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ccc919c55a1dc9908029761c8d6059a233093361.
+Merged into master as 71c22e61985a86a8f6e66ea211d58a5553fefaf1.

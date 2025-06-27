@@ -1,17 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins.avante-nvim: 0.0.25-unstable-2025-06-21 -> 0.0.25-unstable-2025-06-26
-Date: Fri, 27 Jun 2025 08:38:54 +0000
-Message-ID: <420358.c3012206491@nixpkgs.nixlore.dev>
-In-Reply-To: <420358@nixpkgs.nixlore.dev>
-References: <420358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.chrischinchilla.vscode-pandoc: 0.4.8 -> 0.6.2
+Date: Fri, 27 Jun 2025 08:39:20 +0000
+Message-ID: <420443.merged.1751013560@nixpkgs.nixlore.dev>
+In-Reply-To: <420443@nixpkgs.nixlore.dev>
+References: <420443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420358#issuecomment-3012206491
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420443
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My PR got reverted in https://github.com/yetone/avante.nvim/pull/2353 with not much technical details so we should probably hold on the update (though it makes me sad).
-
-@khaneliman does this PR work for your on macos ? in which case it might mean the darwin avante users had a cache issue.
+Merged into master as 03df85b06bd442f960980b19557c245c21e818fe.

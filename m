@@ -1,15 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "beeb" <beeb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] broot: 1.46.5 -> 1.47.0
-Date: Fri, 27 Jun 2025 13:47:51 +0000
-Message-ID: <420331.merged.1751032071@nixpkgs.nixlore.dev>
-In-Reply-To: <420331@nixpkgs.nixlore.dev>
-References: <420331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lintspec: 0.6.0 -> 0.6.1
+Date: Fri, 27 Jun 2025 13:47:56 +0000
+Message-ID: <420535.c3013151316@nixpkgs.nixlore.dev>
+In-Reply-To: <420535@nixpkgs.nixlore.dev>
+References: <420535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420331
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420535#issuecomment-3013151316
+X-GitHub-Login: beeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 51c92d0b2026c06abb33ce5dc10ea966e2e9bd81.
+@NixOS/nixpkgs-merge-bot merge

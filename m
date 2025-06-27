@@ -1,19 +1,20 @@
-From: "DieracDelta" <DieracDelta@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netbox_4_3: 4.3.2 -> 4.3.3
-Date: Fri, 27 Jun 2025 21:20:03 +0000
-Message-ID: <420568.r2967998639@nixpkgs.nixlore.dev>
-In-Reply-To: <420568@nixpkgs.nixlore.dev>
-References: <420568@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] pnpm: 10.12.3 -> 10.12.4
+Date: Fri, 27 Jun 2025 21:23:45 +0000
+Message-ID: <420635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420568#pullrequestreview-2967998639
-X-GitHub-Login: DieracDelta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420635
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-25.05`, triggered by a label in #420432.
 
-Builds and seems to run (I didn't try more than running the help menu, though)
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Reviewed-by: DieracDelta <DieracDelta@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/420635
+base-commit: 940086cea01c55d6e69c73a25ecafd0f3c2852a1

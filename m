@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: linuxPackages_5_{10,15}_hardened.ajantv2
-Date: Fri, 27 Jun 2025 14:56:07 +0000
-Message-ID: <417937.closed.1751036167@nixpkgs.nixlore.dev>
-In-Reply-To: <417937@nixpkgs.nixlore.dev>
-References: <417937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] benthos: 4.52.0 -> 4.53.0
+Date: Fri, 27 Jun 2025 15:34:14 +0000
+Message-ID: <417888.merged.1751038454@nixpkgs.nixlore.dev>
+In-Reply-To: <417888@nixpkgs.nixlore.dev>
+References: <417888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/417937
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417888
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 94fa54e2cd5b866ea345efe839e9d657a55473f4.

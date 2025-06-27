@@ -1,254 +1,79 @@
 From: "Zhaofeng Li" <hello@zhaofeng.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] python3Packages.frictionless: init at 5.18.1
-Date: Fri, 27 Jun 2025 06:04:52 +0000
-Message-ID: <420437.patch.13743dda295e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] python3Packages.py3amf: init at 0.8.11
+Date: Fri, 27 Jun 2025 06:04:53 +0000
+Message-ID: <420437.patch.728e634a6941@nixpkgs.nixlore.dev>
 In-Reply-To: <420437@nixpkgs.nixlore.dev>
 References: <420437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420437/commits/13743dda295e6dea37dbfd6d5b3a6c43480e5348
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420437/commits/728e634a6941d6d39c7beacfcc3738792329accc
 X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/frictionless/default.nix   | 215 ++++++++++++++++++
- pkgs/top-level/python-packages.nix            |   2 +
- 2 files changed, 217 insertions(+)
- create mode 100644 pkgs/development/python-modules/frictionless/default.nix
+ .../python-modules/py3amf/default.nix         | 40 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/development/python-modules/py3amf/default.nix
 
-diff --git a/pkgs/development/python-modules/frictionless/default.nix b/pkgs/development/python-modules/frictionless/default.nix
+diff --git a/pkgs/development/python-modules/py3amf/default.nix b/pkgs/development/python-modules/py3amf/default.nix
 new file mode 100644
-index 000000000000..2609a1a9d299
+index 000000000000..725f4ca951e1
 --- /dev/null
-+++ b/pkgs/development/python-modules/frictionless/default.nix
-@@ -0,0 +1,215 @@
++++ b/pkgs/development/python-modules/py3amf/default.nix
+@@ -0,0 +1,40 @@
 +{
 +  lib,
 +  buildPythonPackage,
++  setuptools,
 +  fetchFromGitHub,
-+  hatchling,
-+  attrs,
-+  chardet,
-+  humanize,
-+  isodate,
-+  jinja2,
-+  jsonschema,
-+  marko,
-+  petl,
-+  pydantic,
-+  python-dateutil,
-+  python-slugify,
-+  pyyaml,
-+  requests,
-+  rfc3986,
-+  simpleeval,
-+  tabulate,
-+  typer,
-+  typing-extensions,
-+  validators,
-+
-+  # Optional formats
-+  boto3,
-+  google-api-python-client,
-+  datasette,
-+  duckdb,
-+  duckdb-engine,
-+  sqlalchemy,
-+  pygithub,
-+  pyquery,
-+  ijson,
-+  jsonlines,
-+  pymysql,
-+  ezodf,
-+  lxml,
-+  pandas,
-+  pyarrow,
-+  fastparquet,
-+  psycopg,
-+  psycopg2,
-+  visidata,
-+  tatsu,
-+
-+  # Tests
-+  pytestCheckHook,
-+  pytest-cov,
-+  pytest-dotenv,
-+  pytest-lazy-fixtures,
-+  pytest-mock,
-+  pytest-timeout,
-+  pytest-vcr,
-+  moto,
-+  requests-mock,
-+
-+  # Tests depending on excel
-+  openpyxl,
-+  xlrd,
++  defusedxml,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "frictionless";
-+  version = "5.18.1";
++  pname = "py3amf";
++  version = "0.8.11";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "frictionlessdata";
-+    repo = "frictionless-py";
++    owner = "StdCarrot";
++    repo = "Py3AMF";
 +    tag = "v${version}";
-+    hash = "sha256-svspEHcEw994pEjnuzWf0FFaYeFZuqriK96yFAB6/gI=";
++    hash = "sha256-9zuHh5+ggIjv1LcjpBNHy2yh09KsFpxUdGrtKGm94Zg=";
 +  };
 +
 +  build-system = [
-+    hatchling
++    setuptools
 +  ];
 +
 +  dependencies = [
-+    attrs
-+    chardet
-+    humanize
-+    isodate
-+    jinja2
-+    jsonschema
-+    marko
-+    petl
-+    pydantic
-+    python-dateutil
-+    python-slugify
-+    pyyaml
-+    requests
-+    rfc3986
-+    simpleeval
-+    tabulate
-+    typer
-+    typing-extensions
-+    validators
-+  ];
-+
-+  optional-dependencies = {
-+    # The commented-out formats require dependencies that have not been packaged
-+    # They are intentionally left in for reference - Please do not remove them
-+    aws = [
-+      boto3
-+    ];
-+    bigquery = [
-+      google-api-python-client
-+    ];
-+    #ckan = [
-+    #  frictionless-ckan-mapper # not packaged
-+    #];
-+    datasette = [
-+      datasette
-+    ];
-+    duckdb = [
-+      duckdb
-+      duckdb-engine
-+      sqlalchemy
-+    ];
-+    #excel = [
-+    #  openpyxl
-+    #  tableschema-to-template # not packaged
-+    #  xlrd
-+    #  xlwt
-+    #];
-+    github = [
-+      pygithub
-+    ];
-+    #gsheets = [
-+    #  pygsheets # not packaged
-+    #];
-+    html = [
-+      pyquery
-+    ];
-+    json = [
-+      ijson
-+      jsonlines
-+    ];
-+    mysql = [
-+      pymysql
-+      sqlalchemy
-+    ];
-+    ods = [
-+      ezodf
-+      lxml
-+    ];
-+    pandas = [
-+      pandas
-+      pyarrow
-+    ];
-+    parquet = [
-+      fastparquet
-+    ];
-+    postgresql = [
-+      psycopg
-+      psycopg2
-+      sqlalchemy
-+    ];
-+    #spss = [
-+    #  savreaderwriter # not packaged
-+    #];
-+    sql = [
-+      sqlalchemy
-+    ];
-+    visidata = [
-+      # Not ideal: This is actually outside pythonPackages set and depends on whatever
-+      # Python version the top-level python3Packages set refers to
-+      visidata
-+    ];
-+    wkt = [
-+      tatsu
-+    ];
-+    #zenodo = [
-+    #  pyzenodo3 # not packaged
-+    #];
-+  };
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    pytest-cov
-+    pytest-dotenv
-+    pytest-lazy-fixtures
-+    pytest-mock
-+    pytest-timeout
-+    pytest-vcr
-+    moto
-+    requests-mock
-+
-+    # We do not have all packages for the `excel` format to fully function,
-+    # but it's required for some of the tests.
-+    openpyxl
-+    xlrd
-+  ] ++ lib.flatten (lib.attrValues optional-dependencies);
-+
-+  disabledTestPaths = [
-+    # Requires optional dependencies that have not been packaged (commented out above)
-+    # The tests of other unavailable formats are auto-skipped
-+    "frictionless/formats/excel"
-+    "frictionless/formats/spss"
++    defusedxml
 +  ];
 +
 +  pythonImportsCheck = [
-+    "frictionless"
++    "pyamf"
 +  ];
 +
 +  meta = {
-+    description = "Data management framework for Python that provides functionality to describe, extract, validate, and transform tabular data";
-+    homepage = "https://github.com/frictionlessdata/frictionless-py";
-+    changelog = "https://github.com/frictionlessdata/frictionless-py/blob/${src.rev}/CHANGELOG.md";
++    description = "Action Message Format (AMF) support for Python 3";
++    homepage = "https://github.com/StdCarrot/Py3AMF";
++    changelog = "https://github.com/StdCarrot/Py3AMF/blob/${src.rev}/CHANGES.txt";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ zhaofengli ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a41ddd294453..2ca60c4469a9 100644
+index 2ca60c4469a9..aa01cb5e833d 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5407,6 +5407,8 @@ self: super: with self; {
+@@ -12107,6 +12107,8 @@ self: super: with self; {
  
-   freud = callPackage ../development/python-modules/freud { };
+   py2vega = callPackage ../development/python-modules/py2vega { };
  
-+  frictionless = callPackage ../development/python-modules/frictionless { };
++  py3amf = callPackage ../development/python-modules/py3amf { };
 +
-   frida-python = callPackage ../development/python-modules/frida-python { };
+   py3buddy = callPackage ../development/python-modules/py3buddy { };
  
-   frigidaire = callPackage ../development/python-modules/frigidaire { };
+   py3dns = callPackage ../development/python-modules/py3dns { };

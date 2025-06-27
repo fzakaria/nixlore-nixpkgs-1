@@ -1,34 +1,34 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] linux_6_12: 6.12.34 -> 6.12.35
-Date: Fri, 27 Jun 2025 12:12:44 +0000
-Message-ID: <420509.patch.e2e1b04afdea@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] linux_6_6: 6.6.94 -> 6.6.95
+Date: Fri, 27 Jun 2025 12:12:45 +0000
+Message-ID: <420509.patch.a4c3c45340b5@nixpkgs.nixlore.dev>
 In-Reply-To: <420509@nixpkgs.nixlore.dev>
 References: <420509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420509/commits/e2e1b04afdea3bbeac58bec0c8ff8fe81e9e1c2c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420509/commits/a4c3c45340b5a9420679f18702f5f12bfbd435f6
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit cebfdcddfa10c3ecceafccf6478932b450d467c0)
+(cherry picked from commit 80a07153b974448b2260d7e7ac5a3566f5e9cce2)
 ---
  pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index 5e2d97fe8909..1ab1d8d2773a 100644
+index 1ab1d8d2773a..69cedc8f3bf5 100644
 --- a/pkgs/os-specific/linux/kernel/kernels-org.json
 +++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -24,8 +24,8 @@
-         "hash": "sha256:0mncdsqbqrxii0hirnymi1kmg50jn9v0p26flimlf2xj4vm82fbi"
+@@ -20,8 +20,8 @@
+         "hash": "sha256:16bv0x4c9ssr66vrd6jnv2dw5na1y7hxfn4d67g0zaksh6xd0yf8"
+     },
+     "6.6": {
+-        "version": "6.6.94",
+-        "hash": "sha256:0mncdsqbqrxii0hirnymi1kmg50jn9v0p26flimlf2xj4vm82fbi"
++        "version": "6.6.95",
++        "hash": "sha256:11gaczm68mqm72f3mfg656nkiqd9y66kf943hvwghln9lblhlr0q"
      },
      "6.12": {
--        "version": "6.12.34",
--        "hash": "sha256:0kf2f3r96npzs01kdq3q2ag7zg8l3avfyqwv5qbs9v373wwgxwx7"
-+        "version": "6.12.35",
-+        "hash": "sha256:0j577lqmzbzx45gxvxirx627pv6cbhq9slzb50rqqmyy3nqf1x05"
-     },
-     "6.13": {
-         "version": "6.13.12",
+         "version": "6.12.35",

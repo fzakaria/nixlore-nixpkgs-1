@@ -1,19 +1,17 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flutter332: 3.32.2 -> 3.32.5
-Date: Fri, 27 Jun 2025 14:41:37 +0000
-Message-ID: <419595.r2966851057@nixpkgs.nixlore.dev>
-In-Reply-To: <419595@nixpkgs.nixlore.dev>
-References: <419595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprlux: init at 0.1.8
+Date: Fri, 27 Jun 2025 14:47:07 +0000
+Message-ID: <420004.r2966867860@nixpkgs.nixlore.dev>
+In-Reply-To: <420004@nixpkgs.nixlore.dev>
+References: <420004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419595#pullrequestreview-2966851057
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420004#pullrequestreview-2966867860
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: RossComputerGuy <RossComputerGuy@users.noreply.github.com>
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>

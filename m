@@ -1,13 +1,13 @@
-From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
+From: "alemonmk" <alemonmk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Warpgate: init at 0.17.0
-Date: Fri, 27 Jun 2025 12:48:37 +0000
-Message-ID: <409821.rc2171980155@nixpkgs.nixlore.dev>
-In-Reply-To: <409821.patch.16c01fbc4de6@nixpkgs.nixlore.dev>
-References: <409821@nixpkgs.nixlore.dev> <409821.patch.16c01fbc4de6@nixpkgs.nixlore.dev>
+Date: Fri, 27 Jun 2025 13:04:32 +0000
+Message-ID: <409821.rc2172007448@nixpkgs.nixlore.dev>
+In-Reply-To: <409821.rc2171980155@nixpkgs.nixlore.dev>
+References: <409821@nixpkgs.nixlore.dev> <409821.rc2171980155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409821#discussion_r2171980155
-X-GitHub-Login: yuyuyureka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409821#discussion_r2172007448
+X-GitHub-Login: alemonmk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        openapi-generator-cli-7p7 = openapi-generator-cli.overrideAttrs (old: {
 > +          version = "7.7.0";
 
-7.12.0 seems to work as well, just 7.13 is broken
+I tried with 7.9.0 back when we are at 24.11 and it was also broken, so I just went with what was specified by the developer.

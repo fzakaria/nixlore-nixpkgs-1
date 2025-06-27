@@ -1,27 +1,19 @@
-From: "weirdrock" <weirdrock@users.noreply.github.com>
+From: "Jayman2000" <Jayman2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] rimsort: init at 1.0.30
-Date: Fri, 27 Jun 2025 18:24:24 +0000
-Message-ID: <418507.rc2172633665@nixpkgs.nixlore.dev>
-In-Reply-To: <418507.rc2172275348@nixpkgs.nixlore.dev>
-References: <418507@nixpkgs.nixlore.dev> <418507.rc2172275348@nixpkgs.nixlore.dev>
+Subject: Re: resholve: When an overlay replaces `resholve`, `resholve.writeScriptBin` is unaffected
+Date: Fri, 27 Jun 2025 19:27:58 +0000
+Message-ID: <418458.c3014164513@nixpkgs.nixlore.dev>
+In-Reply-To: <418458@nixpkgs.nixlore.dev>
+References: <418458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418507#discussion_r2172633665
-X-GitHub-Login: weirdrock
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/418458#issuecomment-3014164513
+X-GitHub-Login: Jayman2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/gevent-eventemitter/default.nix b/pkgs/development/python-modules/gevent-eventemitter/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +  inherit version;
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "rossengeorgiev";
-> +    repo = "gevent-eventemitter";
-> +    tag = "v${version}";
-> +    inherit hash;
-> +  };
+> I'm not sure if this is collateral damage from the weird override dance we have to do to narrowly-enable python2, or if it predated that.
+> 
+> It might be instructive to see if this approach worked on a nixpkgs rev predating whenever knownVulnerabilities was set on python2 (I think this was early 2023)?
 
-Nevermind, now I remember why I did that
+I ended up finding a fix for this and submitting it as  #420618. It probably would have been instructive to test an older Nixpkgs revision, but I didn’t bother. That being said, you were right. This problem was related to the weird override dance we have to do to narrowly-enable python2.

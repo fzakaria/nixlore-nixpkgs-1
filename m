@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] [Backport release-25.05] Kernel updates for 2025-06-27
-Date: Fri, 27 Jun 2025 14:13:46 +0000
-Message-ID: <420509.merged.1751033626@nixpkgs.nixlore.dev>
-In-Reply-To: <420509@nixpkgs.nixlore.dev>
-References: <420509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.quaternion: 2024.0.8 -> 2024.0.9
+Date: Fri, 27 Jun 2025 14:27:29 +0000
+Message-ID: <420527.merged.1751034449@nixpkgs.nixlore.dev>
+In-Reply-To: <420527@nixpkgs.nixlore.dev>
+References: <420527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420509
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420527
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as d91057cad2deb222d0ea43b0b8e8ab56c4fdd09d.
+Merged into master as ad89ca3a22dbff477e26271fc5dbcf7055117708.

@@ -1,27 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: update platform support
-Date: Fri, 27 Jun 2025 08:56:18 +0000
-Message-ID: <401821.rc2171299921@nixpkgs.nixlore.dev>
-In-Reply-To: <401821.patch.7ed6a3f3e7f5@nixpkgs.nixlore.dev>
-References: <401821@nixpkgs.nixlore.dev> <401821.patch.7ed6a3f3e7f5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uwsgi: upgrade from pcre to pcre2
+Date: Fri, 27 Jun 2025 11:43:05 +0000
+Message-ID: <401979.merged.1751024585@nixpkgs.nixlore.dev>
+In-Reply-To: <401979@nixpkgs.nixlore.dev>
+References: <401979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401821#discussion_r2171299921
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401979
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/using/platform-support.chapter.md b/doc/using/platform-support.chapter.md
-> @@ -1,18 +1,47 @@
-> [...]
-> +
-> +### Tier 4-7 {#sec-platform-tier4-7}
-> +
-> +Platform Tiers [4 through 7](https://github.com/NixOS/rfcs/blob/master/rfcs/0046-platform-support-tiers.md#tier-4) indicate varying levels of minimal support going from receiving only limited fixes to platforms with no support, but a path to support.
-> +
-> +## Breakdown {#sec-platform-breakdown}
-> +
-> +| Triple                        | Support Tier | Channel Blockers | User Adoption | Hydra Support | Ofborg Support | Bootstrap Tarballs | Cross Compiling Support |
-
-How can there be a boolean "user adoption"? What's that supposed to mean? Measured how, and by whom?
+Merged into master as f0b2b126e5f04a9d056a071135d20e99460073f2.

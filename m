@@ -1,26 +1,33 @@
 From: "David McFarland" <corngood@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 082/100] dotnetCorePackages.sdk_10_0-bin: 10.0.100-preview.4.25258.110 -> 10.0.100-preview.5.25277.114
-Date: Fri, 27 Jun 2025 14:33:32 +0000
-Message-ID: <420547.patch.6497f05f5032@nixpkgs.nixlore.dev>
+Subject: [PATCH 083/100] dotnetCorePackages.dotnet_10.vmr: 10.0.0-preview.4 -> 10.0.0-preview.5
+Date: Fri, 27 Jun 2025 14:33:33 +0000
+Message-ID: <420547.patch.756c5d1cccb1@nixpkgs.nixlore.dev>
 In-Reply-To: <420547@nixpkgs.nixlore.dev>
 References: <420547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420547/commits/6497f05f50329911f91c9af12c0665bbc79312e4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420547/commits/756c5d1cccb136e914f11f848ce144ca6a00ef04
 X-GitHub-Login: ahbrosha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 992097b1b291c6a8b9cd49b682e7eef0fd4b9223)
+(cherry picked from commit efeeb8cd2c20f2a4358e9e38d0869e06f2cc67b4)
 ---
- .../compilers/dotnet/versions/10.0.nix        | 376 +++++++++---------
- 1 file changed, 188 insertions(+), 188 deletions(-)
+ .../compilers/dotnet/10/bootstrap-sdk.nix     | 376 +++++++++---------
+ .../development/compilers/dotnet/10/deps.json |  48 +--
+ .../compilers/dotnet/10/release-info.json     |   6 +-
+ .../compilers/dotnet/10/release.json          |  14 +-
+ .../dotnet/record-downloaded-packages.proj    |   6 +-
+ ...ernals-overwrite-rather-than-append-.patch |  26 ++
+ pkgs/development/compilers/dotnet/vmr.nix     |  94 +++--
+ 7 files changed, 304 insertions(+), 266 deletions(-)
+ create mode 100644 pkgs/development/compilers/dotnet/source-build-externals-overwrite-rather-than-append-.patch
 
-diff --git a/pkgs/development/compilers/dotnet/versions/10.0.nix b/pkgs/development/compilers/dotnet/versions/10.0.nix
-index dad1d16ce06c..c1fd4ffbfe38 100644
---- a/pkgs/development/compilers/dotnet/versions/10.0.nix
-+++ b/pkgs/development/compilers/dotnet/versions/10.0.nix
+diff --git a/pkgs/development/compilers/dotnet/10/bootstrap-sdk.nix b/pkgs/development/compilers/dotnet/10/bootstrap-sdk.nix
+index 305169f877a0..c01ae1f5664e 100644
+--- a/pkgs/development/compilers/dotnet/10/bootstrap-sdk.nix
++++ b/pkgs/development/compilers/dotnet/10/bootstrap-sdk.nix
 @@ -11,28 +11,28 @@ let
    commonPackages = [
      (fetchNupkg {
@@ -719,3 +726,292 @@ index dad1d16ce06c..c1fd4ffbfe38 100644
        };
      };
      inherit commonPackages hostPackages targetPackages;
+diff --git a/pkgs/development/compilers/dotnet/10/deps.json b/pkgs/development/compilers/dotnet/10/deps.json
+index 87355e6f6558..83ea7f516a81 100644
+--- a/pkgs/development/compilers/dotnet/10/deps.json
++++ b/pkgs/development/compilers/dotnet/10/deps.json
+@@ -1,50 +1,50 @@
+ [
+   {
+     "pname": "runtime.linux-arm64.Microsoft.NETCore.ILAsm",
+-    "sha256": "b890722011b39a8884ec857bb499438d520538191b2601a304911b1349ce679b",
+-    "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/299b99f1-f3f1-4630-81e2-4fb223c52e70/nuget/v3/flat2/runtime.linux-arm64.microsoft.netcore.ilasm/10.0.0-preview.4.25225.6/runtime.linux-arm64.microsoft.netcore.ilasm.10.0.0-preview.4.25225.6.nupkg",
+-    "version": "10.0.0-preview.4.25225.6"
++    "sha256": "1ddbad5cdb2cd9ae46210b857a51b7600bd9c0486fffdf2eec7b706cad3a5dc0",
++    "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/299b99f1-f3f1-4630-81e2-4fb223c52e70/nuget/v3/flat2/runtime.linux-arm64.microsoft.netcore.ilasm/10.0.0-preview.5.25265.107/runtime.linux-arm64.microsoft.netcore.ilasm.10.0.0-preview.5.25265.107.nupkg",
++    "version": "10.0.0-preview.5.25265.107"
+   },
+   {
+     "pname": "runtime.linux-arm64.Microsoft.NETCore.ILDAsm",
+-    "sha256": "b1185d89292819b14ea9c393868be5eed0fd722b651a4016bfa80f0cac46e7d4",
+-    "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/299b99f1-f3f1-4630-81e2-4fb223c52e70/nuget/v3/flat2/runtime.linux-arm64.microsoft.netcore.ildasm/10.0.0-preview.4.25225.6/runtime.linux-arm64.microsoft.netcore.ildasm.10.0.0-preview.4.25225.6.nupkg",
+-    "version": "10.0.0-preview.4.25225.6"
++    "sha256": "c0007a54f1131ce85bf5505ab43ba789f54e32473025b3c0b0e70d284f69ab98",
++    "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/299b99f1-f3f1-4630-81e2-4fb223c52e70/nuget/v3/flat2/runtime.linux-arm64.microsoft.netcore.ildasm/10.0.0-preview.5.25265.107/runtime.linux-arm64.microsoft.netcore.ildasm.10.0.0-preview.5.25265.107.nupkg",
++    "version": "10.0.0-preview.5.25265.107"
+   },
+   {
+-    "hash": "sha256-r8cqB6Nkhq5J+ikxa+hIQnDphhrVYhTz7XbNfcixVXE=",
++    "hash": "sha256-rXwgVbPq3Pcg7uW3g33YXKZVcsV6FpVStDj3Bj5GehA=",
+     "pname": "runtime.linux-x64.Microsoft.NETCore.ILAsm",
+-    "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/299b99f1-f3f1-4630-81e2-4fb223c52e70/nuget/v3/flat2/runtime.linux-x64.microsoft.netcore.ilasm/10.0.0-preview.4.25225.6/runtime.linux-x64.microsoft.netcore.ilasm.10.0.0-preview.4.25225.6.nupkg",
+-    "version": "10.0.0-preview.4.25225.6"
++    "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/299b99f1-f3f1-4630-81e2-4fb223c52e70/nuget/v3/flat2/runtime.linux-x64.microsoft.netcore.ilasm/10.0.0-preview.5.25265.107/runtime.linux-x64.microsoft.netcore.ilasm.10.0.0-preview.5.25265.107.nupkg",
++    "version": "10.0.0-preview.5.25265.107"
+   },
+   {
+-    "hash": "sha256-cjJgmHTj5fjPx++B0gjcbCFtWRykCkXsBPePXg+e5Zw=",
++    "hash": "sha256-kxlWQfdAFHyG+0bbIXfRJLC5Lqdexmbg3C6TJvxrQgs=",
+     "pname": "runtime.linux-x64.Microsoft.NETCore.ILDAsm",
+-    "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/299b99f1-f3f1-4630-81e2-4fb223c52e70/nuget/v3/flat2/runtime.linux-x64.microsoft.netcore.ildasm/10.0.0-preview.4.25225.6/runtime.linux-x64.microsoft.netcore.ildasm.10.0.0-preview.4.25225.6.nupkg",
+-    "version": "10.0.0-preview.4.25225.6"
++    "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/299b99f1-f3f1-4630-81e2-4fb223c52e70/nuget/v3/flat2/runtime.linux-x64.microsoft.netcore.ildasm/10.0.0-preview.5.25265.107/runtime.linux-x64.microsoft.netcore.ildasm.10.0.0-preview.5.25265.107.nupkg",
++    "version": "10.0.0-preview.5.25265.107"
+   },
+   {
+     "pname": "runtime.osx-arm64.Microsoft.NETCore.ILAsm",
+-    "sha256": "828340b2f9b3e9b13385f840df271731d9caa7ff363b042287d1a62da4ef8212",
+-    "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/299b99f1-f3f1-4630-81e2-4fb223c52e70/nuget/v3/flat2/runtime.osx-arm64.microsoft.netcore.ilasm/10.0.0-preview.4.25225.6/runtime.osx-arm64.microsoft.netcore.ilasm.10.0.0-preview.4.25225.6.nupkg",
+-    "version": "10.0.0-preview.4.25225.6"
++    "sha256": "6a92974d09a17d1c8877ba6d2240098a5bc3ff7e8402bfd0a954ed5c3c08cc5b",
++    "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/299b99f1-f3f1-4630-81e2-4fb223c52e70/nuget/v3/flat2/runtime.osx-arm64.microsoft.netcore.ilasm/10.0.0-preview.5.25265.107/runtime.osx-arm64.microsoft.netcore.ilasm.10.0.0-preview.5.25265.107.nupkg",
++    "version": "10.0.0-preview.5.25265.107"
+   },
+   {
+     "pname": "runtime.osx-arm64.Microsoft.NETCore.ILDAsm",
+-    "sha256": "a6ad2d037d9fe92c63461582123f684ed8ed42f62c5ff798060d792eee480d37",
+-    "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/299b99f1-f3f1-4630-81e2-4fb223c52e70/nuget/v3/flat2/runtime.osx-arm64.microsoft.netcore.ildasm/10.0.0-preview.4.25225.6/runtime.osx-arm64.microsoft.netcore.ildasm.10.0.0-preview.4.25225.6.nupkg",
+-    "version": "10.0.0-preview.4.25225.6"
++    "sha256": "9c184f7bbd1604574ca85861f7b56eb23995512fa5794fa59ad2bd351878e3d3",
++    "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/299b99f1-f3f1-4630-81e2-4fb223c52e70/nuget/v3/flat2/runtime.osx-arm64.microsoft.netcore.ildasm/10.0.0-preview.5.25265.107/runtime.osx-arm64.microsoft.netcore.ildasm.10.0.0-preview.5.25265.107.nupkg",
++    "version": "10.0.0-preview.5.25265.107"
+   },
+   {
+     "pname": "runtime.osx-x64.Microsoft.NETCore.ILAsm",
+-    "sha256": "0376c6dea743d4126071f8069e0a8614874c13a7c96b62bcdf24d1d35902a0e5",
+-    "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/299b99f1-f3f1-4630-81e2-4fb223c52e70/nuget/v3/flat2/runtime.osx-x64.microsoft.netcore.ilasm/10.0.0-preview.4.25225.6/runtime.osx-x64.microsoft.netcore.ilasm.10.0.0-preview.4.25225.6.nupkg",
+-    "version": "10.0.0-preview.4.25225.6"
++    "sha256": "58baffa553eea84d182a2bfdc231e78bde3515f0077198a4853eadc40dc8e70b",
++    "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/299b99f1-f3f1-4630-81e2-4fb223c52e70/nuget/v3/flat2/runtime.osx-x64.microsoft.netcore.ilasm/10.0.0-preview.5.25265.107/runtime.osx-x64.microsoft.netcore.ilasm.10.0.0-preview.5.25265.107.nupkg",
++    "version": "10.0.0-preview.5.25265.107"
+   },
+   {
+     "pname": "runtime.osx-x64.Microsoft.NETCore.ILDAsm",
+-    "sha256": "ab2ae08e77877b34cba335f3523456b01582b9015b28c7d7ef6b8f788b55d325",
+-    "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/299b99f1-f3f1-4630-81e2-4fb223c52e70/nuget/v3/flat2/runtime.osx-x64.microsoft.netcore.ildasm/10.0.0-preview.4.25225.6/runtime.osx-x64.microsoft.netcore.ildasm.10.0.0-preview.4.25225.6.nupkg",
+-    "version": "10.0.0-preview.4.25225.6"
++    "sha256": "80f8dc69af1b0cd55093b8a743598cb400be721050d20c900726780eb705bf33",
++    "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/299b99f1-f3f1-4630-81e2-4fb223c52e70/nuget/v3/flat2/runtime.osx-x64.microsoft.netcore.ildasm/10.0.0-preview.5.25265.107/runtime.osx-x64.microsoft.netcore.ildasm.10.0.0-preview.5.25265.107.nupkg",
++    "version": "10.0.0-preview.5.25265.107"
+   }
+ ]
+diff --git a/pkgs/development/compilers/dotnet/10/release-info.json b/pkgs/development/compilers/dotnet/10/release-info.json
+index 05ce0960e447..872ff7c8b108 100644
+--- a/pkgs/development/compilers/dotnet/10/release-info.json
++++ b/pkgs/development/compilers/dotnet/10/release-info.json
+@@ -1,5 +1,5 @@
+ {
+-  "tarballHash": "sha256-L5uuZAzVnltb0DUX2hZUaQ/z56vF4bnDbX95uV8XN+o=",
+-  "artifactsUrl": "https://builds.dotnet.microsoft.com/source-built-artifacts/assets/Private.SourceBuilt.Artifacts.10.0.100-preview.4.25228.1.centos.9-x64.tar.gz",
+-  "artifactsHash": "sha256-fLqwaZScsClR+QR+Zewfh6XEL3FJhNPFGhSZjk06CAg="
++  "tarballHash": "sha256-CPQoYRY4inICvVxad/P0bC0HS96wWFW4tSCvL3agWiw=",
++  "artifactsUrl": "https://builds.dotnet.microsoft.com/source-built-artifacts/assets/Private.SourceBuilt.Artifacts.10.0.100-preview.5.25265.107.centos.9-x64.tar.gz",
++  "artifactsHash": "sha256-TTovg4C0TZs3f6vjj7FHLvvspHPEVrDuIXAHdwAJQRI="
+ }
+diff --git a/pkgs/development/compilers/dotnet/10/release.json b/pkgs/development/compilers/dotnet/10/release.json
+index 86e291ae8e79..abcdf41c9538 100644
+--- a/pkgs/development/compilers/dotnet/10/release.json
++++ b/pkgs/development/compilers/dotnet/10/release.json
+@@ -1,11 +1,11 @@
+ {
+-  "release": "10.0.0-preview.4",
++  "release": "10.0.0-preview.5",
+   "channel": "10.0",
+-  "tag": "v10.0.0-preview.4.25258.110",
+-  "sdkVersion": "10.0.100-preview.4.25258.110",
+-  "runtimeVersion": "10.0.0-preview.4.25258.110",
+-  "aspNetCoreVersion": "10.0.0-preview.4.25258.110",
++  "tag": "v10.0.0-preview.5.25277.114",
++  "sdkVersion": "10.0.100-preview.5.25277.114",
++  "runtimeVersion": "10.0.0-preview.5.25277.114",
++  "aspNetCoreVersion": "10.0.0-preview.5.25277.114",
+   "sourceRepository": "https://github.com/dotnet/dotnet",
+-  "sourceVersion": "c22dcd0c7a78d095a94d20e59ec0271b9924c82c",
+-  "officialBuildId": "20250508.10"
++  "sourceVersion": "ddf39a1b4690fbe23aea79c78da67004a5c31094",
++  "officialBuildId": "20250527.14"
+ }
+diff --git a/pkgs/development/compilers/dotnet/record-downloaded-packages.proj b/pkgs/development/compilers/dotnet/record-downloaded-packages.proj
+index 87ede16716a3..f5483f3b9d70 100644
+--- a/pkgs/development/compilers/dotnet/record-downloaded-packages.proj
++++ b/pkgs/development/compilers/dotnet/record-downloaded-packages.proj
+@@ -2,8 +2,12 @@
+   <Target Name="NuGetToNix"
+     BeforeTargets="CopyInnerBuildRestoredPackages">
+     <ItemGroup>
+-      <_NuGetToNixPackageCache Include="$(ProjectDirectory)artifacts/sb/package-cache/"/>
++      <!-- dotnet 8 -->
+       <_NuGetToNixPackageCache Include="$(ProjectDirectory)artifacts/source-build/self/package-cache/"/>
++      <!-- dotnet 9 -->
++      <_NuGetToNixPackageCache Include="$(ProjectDirectory)artifacts/sb/package-cache/"/>
++      <!-- dotnet 10 -->
++      <_NuGetToNixPackageCache Include="$(RepoArtifactsPackageCache)"/>
+     </ItemGroup>
+     <Exec
+       Command="nuget-to-json '@(_NuGetToNixPackageCache)' >'$(ProjectDirectory)deps.json'"
+diff --git a/pkgs/development/compilers/dotnet/source-build-externals-overwrite-rather-than-append-.patch b/pkgs/development/compilers/dotnet/source-build-externals-overwrite-rather-than-append-.patch
+new file mode 100644
+index 000000000000..a52fb2d9244a
+--- /dev/null
++++ b/pkgs/development/compilers/dotnet/source-build-externals-overwrite-rather-than-append-.patch
+@@ -0,0 +1,26 @@
++From 393d224e7b05c73baf9f5d5130d7c9d15c5fc526 Mon Sep 17 00:00:00 2001
++From: David McFarland <corngood@gmail.com>
++Date: Fri, 13 Jun 2025 15:32:52 -0300
++Subject: [PATCH] source-build-externals: overwrite rather than append
++ NuGet.config
++
++---
++ .../src/repos/projects/Directory.Build.targets                  | 2 +-
++ 1 file changed, 1 insertion(+), 1 deletion(-)
++
++diff --git a/src/source-build-externals/src/repos/projects/Directory.Build.targets b/src/source-build-externals/src/repos/projects/Directory.Build.targets
++index 5b374f4fc42..9ed8cff895c 100644
++--- a/src/source-build-externals/src/repos/projects/Directory.Build.targets
+++++ b/src/source-build-externals/src/repos/projects/Directory.Build.targets
++@@ -101,7 +101,7 @@
++ ]]>
++       </NewNuGetConfigContent>
++     </PropertyGroup>
++-    <WriteLinesToFile Lines="$(NewNuGetConfigContent)" File="$(NewNuGetConfigFile)" />
+++    <WriteLinesToFile Lines="$(NewNuGetConfigContent)" File="$(NewNuGetConfigFile)" Overwrite="True" />
++ 
++     <AddSourceToNuGetConfig NuGetConfigFile="$(NewNuGetConfigFile)"
++                             SourceName="%(_DependencyProjectsPackagesOutput.RepositoryName)"
++-- 
++2.49.0
++
+diff --git a/pkgs/development/compilers/dotnet/vmr.nix b/pkgs/development/compilers/dotnet/vmr.nix
+index 0be6e57fa8c4..702e0fe43606 100644
+--- a/pkgs/development/compilers/dotnet/vmr.nix
++++ b/pkgs/development/compilers/dotnet/vmr.nix
+@@ -139,6 +139,11 @@ stdenv.mkDerivation rec {
+     ]
+     ++ lib.optionals (lib.versionOlder version "9") [
+       ./fix-aspnetcore-portable-build.patch
++    ]
++    ++ lib.optionals (lib.versionAtLeast version "10") [
++      # src/repos/projects/Directory.Build.targets(106,5): error MSB4018: The "AddSourceToNuGetConfig" task failed unexpectedly.
++      # src/repos/projects/Directory.Build.targets(106,5): error MSB4018: System.Xml.XmlException->Microsoft.Build.Framework.BuildException.GenericBuildTransferredException: There are multiple root elements. Line 9, position 2.
++      ./source-build-externals-overwrite-rather-than-append-.patch
+     ];
+ 
+   postPatch =
+@@ -178,7 +183,7 @@ stdenv.mkDerivation rec {
+       xmlstarlet ed \
+         --inplace \
+         -u //_:Project/_:PropertyGroup/_:BuildNumber -v 0 \
+-        src/source-build-externals/src/application-insights/.props/_GlobalStaticVersion.props
++        src/source-build-externals/src/${lib.optionalString (lib.versionAtLeast version "10") "repos/src/"}application-insights/.props/_GlobalStaticVersion.props
+ 
+       # this fixes compile errors with clang 15 (e.g. darwin)
+       substituteInPlace \
+@@ -193,53 +198,56 @@ stdenv.mkDerivation rec {
+         -s \$prev -t elem -n KeepNativeSymbols -v false \
+         src/runtime/Directory.Build.props
+     ''
+-    + lib.optionalString (lib.versionAtLeast version "9") ''
+-      # repro.csproj fails to restore due to missing freebsd packages
+-      xmlstarlet ed \
+-        --inplace \
+-        -s //Project -t elem -n PropertyGroup \
+-        -s \$prev -t elem -n RuntimeIdentifiers -v ${targetRid} \
+-        src/runtime/src/coreclr/tools/aot/ILCompiler/repro/repro.csproj
+-
+-      # https://github.com/dotnet/runtime/pull/98559#issuecomment-1965338627
+-      xmlstarlet ed \
+-        --inplace \
+-        -s //Project -t elem -n PropertyGroup \
+-        -s \$prev -t elem -n NoWarn -v '$(NoWarn);CS9216' \
+-        src/runtime/Directory.Build.props
++    + lib.optionalString (lib.versionAtLeast version "9") (
++      ''
++        # repro.csproj fails to restore due to missing freebsd packages
++        xmlstarlet ed \
++          --inplace \
++          -s //Project -t elem -n PropertyGroup \
++          -s \$prev -t elem -n RuntimeIdentifiers -v ${targetRid} \
++          src/runtime/src/coreclr/tools/aot/ILCompiler/repro/repro.csproj
+ 
+-      # patch packages installed from npm cache
+-      xmlstarlet ed \
+-        --inplace \
+-        -s //Project -t elem -n Import \
+-        -i \$prev -t attr -n Project -v "${./patch-npm-packages.proj}" \
+-        src/aspnetcore/eng/DotNetBuild.props
++        # https://github.com/dotnet/runtime/pull/98559#issuecomment-1965338627
++        xmlstarlet ed \
++          --inplace \
++          -s //Project -t elem -n PropertyGroup \
++          -s \$prev -t elem -n NoWarn -v '$(NoWarn);CS9216' \
++          src/runtime/Directory.Build.props
+ 
+-      # https://github.com/dotnet/source-build/issues/3131#issuecomment-2030215805
+-      substituteInPlace \
+-        src/aspnetcore/eng/Dependencies.props \
+-        --replace-fail \
+-        "'\$(DotNetBuildSourceOnly)' == 'true'" \
+-        "'\$(DotNetBuildSourceOnly)' == 'true' and \$(PortableBuild) == 'false'"
++        # https://github.com/dotnet/source-build/issues/3131#issuecomment-2030215805
++        substituteInPlace \
++          src/aspnetcore/eng/Dependencies.props \
++          --replace-fail \
++          "'\$(DotNetBuildSourceOnly)' == 'true'" \
++          "'\$(DotNetBuildSourceOnly)' == 'true' and \$(PortableBuild) == 'false'"
+ 
+-      # https://github.com/dotnet/source-build/issues/4325
+-      xmlstarlet ed \
+-        --inplace \
+-        -r '//Target[@Name="UnpackTarballs"]/Move' -v Copy \
+-        eng/init-source-only.proj
++        # https://github.com/dotnet/source-build/issues/4325
++        xmlstarlet ed \
++          --inplace \
++          -r '//Target[@Name="UnpackTarballs"]/Move' -v Copy \
++          eng/init-source-only.proj
+ 
+-      # error: _FORTIFY_SOURCE requires compiling with optimization (-O) [-Werror,-W#warnings]
+-      substituteInPlace \
+-        src/runtime/src/coreclr/ilasm/CMakeLists.txt \
+-        --replace-fail 'set_source_files_properties( prebuilt/asmparse.cpp PROPERTIES COMPILE_FLAGS "-O0" )' ""
++        # error: _FORTIFY_SOURCE requires compiling with optimization (-O) [-Werror,-W#warnings]
++        substituteInPlace \
++          src/runtime/src/coreclr/ilasm/CMakeLists.txt \
++          --replace-fail 'set_source_files_properties( prebuilt/asmparse.cpp PROPERTIES COMPILE_FLAGS "-O0" )' ""
+ 
+-      # https://github.com/dotnet/source-build/issues/4444
+-      xmlstarlet ed \
+-        --inplace \
+-        -s '//Project/Target/MSBuild[@Targets="Restore"]' \
+-        -t attr -n Properties -v "NUGET_PACKAGES='\$(CurrentRepoSourceBuildPackageCache)'" \
+-        src/aspnetcore/eng/Tools.props
+-    ''
++        # https://github.com/dotnet/source-build/issues/4444
++        xmlstarlet ed \
++          --inplace \
++          -s '//Project/Target/MSBuild[@Targets="Restore"]' \
++          -t attr -n Properties -v "NUGET_PACKAGES='\$(CurrentRepoSourceBuildPackageCache)'" \
++          src/aspnetcore/eng/Tools.props
++      ''
++      + lib.optionalString (lib.versionOlder version "10") ''
++        # patch packages installed from npm cache
++        xmlstarlet ed \
++          --inplace \
++          -s //Project -t elem -n Import \
++          -i \$prev -t attr -n Project -v "${./patch-npm-packages.proj}" \
++          src/aspnetcore/eng/DotNetBuild.props
++      ''
++    )
+     + lib.optionalString isLinux (
+       ''
+         substituteInPlace \

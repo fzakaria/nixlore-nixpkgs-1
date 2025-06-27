@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/8]_speakersafetyd:_1.0.2_=E2=86=92_1.1.2;_refactor?= =?utf-8?q?_package;_add_myself_as_maintainer?=
-Date: Fri, 27 Jun 2025 09:17:20 +0000
-Message-ID: <420070.merged.1751015840@nixpkgs.nixlore.dev>
-In-Reply-To: <420070@nixpkgs.nixlore.dev>
-References: <420070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.saoudrizwan.claude-dev: 3.17.14 -> 3.18.0
+Date: Fri, 27 Jun 2025 09:18:12 +0000
+Message-ID: <420475.merged.1751015892@nixpkgs.nixlore.dev>
+In-Reply-To: <420475@nixpkgs.nixlore.dev>
+References: <420475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420070
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420475
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4aa536df572f247e1bb1915985568ce697212644.
+Merged into master as 10fa426b3db03a22e7c9f79c97fbcff9b72cbb59.

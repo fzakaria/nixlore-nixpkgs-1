@@ -1,48 +1,59 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cdrtools: unpin llvmPackages_14
-Date: Fri, 27 Jun 2025 12:33:54 +0000
-Message-ID: <420515@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] cdrtools: unpin llvmPackages_14
+Date: Fri, 27 Jun 2025 12:33:55 +0000
+Message-ID: <420515.patch.dea8b6121865@nixpkgs.nixlore.dev>
+In-Reply-To: <420515@nixpkgs.nixlore.dev>
+References: <420515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420515
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420515/commits/dea8b612186514a574c35c726ff6925af4c09527
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Continuation of #358871
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/tools/cd-dvd/cdrtools/default.nix | 14 ++++++++++----
+ pkgs/top-level/all-packages.nix        |  4 +---
+ 2 files changed, 11 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/420515
-base-commit: d838e584bbbd0c5bcfe4da8cdccb2bca79b81c18
+diff --git a/pkgs/tools/cd-dvd/cdrtools/default.nix b/pkgs/tools/cd-dvd/cdrtools/default.nix
+index 6ac321e61fc6..1b8e568b1bab 100644
+--- a/pkgs/tools/cd-dvd/cdrtools/default.nix
++++ b/pkgs/tools/cd-dvd/cdrtools/default.nix
+@@ -22,10 +22,16 @@ stdenv.mkDerivation rec {
+     libcap
+   ];
+ 
+-  env.CFLAGS = toString [
+-    "-Wno-error=implicit-int"
+-    "-Wno-error=implicit-function-declaration"
+-  ];
++  env.NIX_CFLAGS_COMPILE = toString (
++    [
++      "-Wno-error=implicit-int"
++      "-Wno-error=implicit-function-declaration"
++    ]
++    # https://github.com/macports/macports-ports/commit/656932616eebe60f4e8cfd96d8268801dad8224d
++    ++ lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64) [
++      "-DNO_SCANSTACK"
++    ]
++  );
+ 
+   postPatch = ''
+     sed "/\.mk3/d" -i libschily/Targets.man
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8fe50aec5a33..5df52cad410a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2505,9 +2505,7 @@ with pkgs;
+ 
+   cdist = python3Packages.callPackage ../tools/admin/cdist { };
+ 
+-  cdrtools = callPackage ../tools/cd-dvd/cdrtools {
+-    stdenv = if stdenv.hostPlatform.isDarwin then llvmPackages_14.stdenv else stdenv;
+-  };
++  cdrtools = callPackage ../tools/cd-dvd/cdrtools { };
+ 
+   cemu-ti = qt5.callPackage ../applications/science/math/cemu-ti { };
+ 

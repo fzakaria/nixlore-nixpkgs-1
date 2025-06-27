@@ -1,17 +1,27 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "sapphire-arches" <sapphire-arches@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chameleon-cli: init at 2.0.0-unstable-2025-08-04
-Date: Fri, 27 Jun 2025 03:42:15 +0000
-Message-ID: <418420.r2964623766@nixpkgs.nixlore.dev>
-In-Reply-To: <418420@nixpkgs.nixlore.dev>
-References: <418420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cynthion: build FPGA bitstreams
+Date: Fri, 27 Jun 2025 05:22:03 +0000
+Message-ID: <418303.rc2170811973@nixpkgs.nixlore.dev>
+In-Reply-To: <418303.rc2170608692@nixpkgs.nixlore.dev>
+References: <418303@nixpkgs.nixlore.dev> <418303.rc2170608692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418420#pullrequestreview-2964623766
-X-GitHub-Login: 0xda157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418303#discussion_r2170811973
+X-GitHub-Login: sapphire-arches
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/cynthion/build-gateware.sh b/pkgs/development/python-modules/cynthion/build-gateware.sh
+> @@ -0,0 +1,62 @@
+> [...]
+> +        mkdir -p "$platform_folder"
+> +        for j in "${!bitstreams[@]}"; do
+> +            k=$((i*${#bitstreams[@]}+j))
+> +            bitstream="${bitstreams[j]}"
+> +
+> +            export LUNA_PLATFORM="cynthion.gateware.platform:${platform}"
+> +            out_path="${platform_folder}/${bitstream}.bit"
+> +            python -m cynthion.gateware.${bitstream}.top --output "${out_path}" &
 
-Reviewed-by: 0xda157 <0xda157@users.noreply.github.com>
+thanks, i'll give this a shot in a day or two

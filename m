@@ -1,48 +1,132 @@
-From: "ahbrosha" <ahbrosha@users.noreply.github.com>
+From: "Menken Philipp" <mepzbo@bosch.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Enable Virtualbox guest additions for AARCH64
-Date: Fri, 27 Jun 2025 15:06:07 +0000
-Message-ID: <420556@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] virtualbox: Enable build of guest additions for aarch64
+Date: Fri, 27 Jun 2025 15:06:08 +0000
+Message-ID: <420556.patch.081fb2099338@nixpkgs.nixlore.dev>
+In-Reply-To: <420556@nixpkgs.nixlore.dev>
+References: <420556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420556
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420556/commits/081fb20993389588e8fdbe059c14ee7750598318
 X-GitHub-Login: ahbrosha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The virtualbox guest additions are supported on aarch64. This PR enables them and address https://github.com/NixOS/nixpkgs/issues/404735
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ .../virtualbox/guest-additions/builder.nix    | 13 ++++++------
+ .../virtualbox/guest-additions/default.nix    | 20 +++++++++++++++----
+ .../guest-additions-aarch64-fix.patch         | 15 ++++++++++++++
+ 3 files changed, 37 insertions(+), 11 deletions(-)
+ create mode 100644 pkgs/applications/virtualization/virtualbox/guest-additions/guest-additions-aarch64-fix.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/420556
-base-commit: 086d8553559732ebdfc4873dc93a535d2c3c56cf
+diff --git a/pkgs/applications/virtualization/virtualbox/guest-additions/builder.nix b/pkgs/applications/virtualization/virtualbox/guest-additions/builder.nix
+index a955a9551ed4..732b3923249a 100644
+--- a/pkgs/applications/virtualization/virtualbox/guest-additions/builder.nix
++++ b/pkgs/applications/virtualization/virtualbox/guest-additions/builder.nix
+@@ -23,6 +23,7 @@
+   virtualboxVersion,
+   virtualboxSubVersion,
+   virtualboxSha256,
++  platform,
+ }:
+ 
+ let
+@@ -77,13 +78,15 @@ stdenv.mkDerivation (finalAttrs: {
+     rm -r src/libs/zlib*/
+   '';
+ 
++  # Apply fix for: https://www.virtualbox.org/ticket/22397
++  patches = lib.optional stdenv.hostPlatform.isAarch64 ./guest-additions-aarch64-fix.patch;
++
+   postPatch = ''
+     set -x
+     sed -e 's@MKISOFS --version@MKISOFS -version@' \
+         -e 's@CXX_FLAGS="\(.*\)"@CXX_FLAGS="-std=c++17 \1"@' \
+         -i configure
+-    ls kBuild/bin/linux.x86/k* tools/linux.x86/bin/* | xargs -n 1 patchelf --set-interpreter ${stdenv.cc.libc}/lib/ld-linux.so.2
+-    ls kBuild/bin/linux.amd64/k* tools/linux.amd64/bin/* | xargs -n 1 patchelf --set-interpreter ${stdenv.cc.libc}/lib/ld-linux-x86-64.so.2
++    ls kBuild/bin/linux.${platform}/k* tools/linux.${platform}/bin/* | xargs -n 1 patchelf --set-interpreter ${stdenv.cc.bintools.dynamicLinker}
+ 
+     substituteInPlace ./include/VBox/dbus-calls.h --replace-fail libdbus-1.so.3 ${dbus.lib}/lib/libdbus-1.so.3
+ 
+@@ -166,11 +169,7 @@ stdenv.mkDerivation (finalAttrs: {
+     runHook preInstall
+ 
+     mkdir -p $out
+-    cp -rv ./out/linux.${
+-      if stdenv.hostPlatform.is32bit then "x86" else "amd64"
+-    }/${buildType}/bin/additions/VBoxGuestAdditions-${
+-      if stdenv.hostPlatform.is32bit then "x86" else "amd64"
+-    }.tar.bz2 $out/
++    cp -rv ./out/linux.${platform}/${buildType}/bin/additions/VBoxGuestAdditions-${platform}.tar.bz2 $out/
+ 
+     runHook postInstall
+   '';
+diff --git a/pkgs/applications/virtualization/virtualbox/guest-additions/default.nix b/pkgs/applications/virtualization/virtualbox/guest-additions/default.nix
+index 9a7d0e2e6227..7c360b9a18cf 100644
+--- a/pkgs/applications/virtualization/virtualbox/guest-additions/default.nix
++++ b/pkgs/applications/virtualization/virtualbox/guest-additions/default.nix
+@@ -16,8 +16,21 @@ let
+   virtualboxSubVersion = "";
+   virtualboxSha256 = "6f9618f39168898134975f51df7c2d6d5129c0aa82b6ae11cf47f920c70df276";
+ 
++  platform =
++    if stdenv.hostPlatform.isAarch64 then
++      "arm64"
++    else if stdenv.hostPlatform.is32bit then
++      "x86"
++    else
++      "amd64";
++
+   virtualBoxNixGuestAdditionsBuilder = callPackage ./builder.nix {
+-    inherit virtualboxVersion virtualboxSubVersion virtualboxSha256;
++    inherit
++      virtualboxVersion
++      virtualboxSubVersion
++      virtualboxSha256
++      platform
++      ;
+   };
+ 
+   # Specifies how to patch binaries to make sure that libraries loaded using
+@@ -54,9 +67,7 @@ stdenv.mkDerivation {
+   pname = "VirtualBox-GuestAdditions";
+   version = "${virtualboxVersion}${virtualboxSubVersion}-${kernel.version}";
+ 
+-  src = "${virtualBoxNixGuestAdditionsBuilder}/VBoxGuestAdditions-${
+-    if stdenv.hostPlatform.is32bit then "x86" else "amd64"
+-  }.tar.bz2";
++  src = "${virtualBoxNixGuestAdditionsBuilder}/VBoxGuestAdditions-${platform}.tar.bz2";
+   sourceRoot = ".";
+ 
+   KERN_DIR = "${kernel.dev}/lib/modules/${kernel.modDirVersion}/build";
+@@ -159,6 +170,7 @@ stdenv.mkDerivation {
+     platforms = [
+       "i686-linux"
+       "x86_64-linux"
++      "aarch64-linux"
+     ];
+     broken = stdenv.hostPlatform.is32bit && (kernel.kernelAtLeast "5.10");
+   };
+diff --git a/pkgs/applications/virtualization/virtualbox/guest-additions/guest-additions-aarch64-fix.patch b/pkgs/applications/virtualization/virtualbox/guest-additions/guest-additions-aarch64-fix.patch
+new file mode 100644
+index 000000000000..e787da94dcc1
+--- /dev/null
++++ b/pkgs/applications/virtualization/virtualbox/guest-additions/guest-additions-aarch64-fix.patch
+@@ -0,0 +1,15 @@
++diff --git a/configure b/configure
++index e845993..a5b526e 100644q
++--- a/configure
+++++ b/configure
++@@ -422,6 +422,10 @@ check_environment()
++         BUILD_MACHINE='sparc32'
++         BUILD_CPU='blend'
++         ;;
+++    aarch64)
+++        BUILD_MACHINE='arm64'
+++        BUILD_CPU='blend'
+++        ;;
++     *)
++       log_failure "Cannot determine system"
++       exit 1
+\ No newline at end of file

@@ -1,113 +1,56 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] python3Packages.django-redis: 5.4.0 -> 6.0.0
-Date: Fri, 27 Jun 2025 23:20:20 +0000
-Message-ID: <420653.patch.bbea7d1df4b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] pretix: 2025.5.0 -> 2025.6.0
+Date: Fri, 27 Jun 2025 23:20:21 +0000
+Message-ID: <420653.patch.b51f9d3acb6d@nixpkgs.nixlore.dev>
 In-Reply-To: <420653@nixpkgs.nixlore.dev>
 References: <420653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420653/commits/bbea7d1df4b92d997a57c7016e36b38f5333959b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420653/commits/b51f9d3acb6d0c44361729d918ec269793f5dcdb
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/jazzband/django-redis/releases/tag/6.0.0
+https://pretix.eu/about/en/blog/20250627-release-2025-6-0/
 ---
- .../python-modules/django-redis/default.nix   | 38 +++++++------------
- 1 file changed, 13 insertions(+), 25 deletions(-)
+ pkgs/by-name/pr/pretix/package.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/django-redis/default.nix b/pkgs/development/python-modules/django-redis/default.nix
-index 6dacbbc2e433..e85f28807750 100644
---- a/pkgs/development/python-modules/django-redis/default.nix
-+++ b/pkgs/development/python-modules/django-redis/default.nix
-@@ -7,22 +7,23 @@
- 
-   # propagated
-   django,
--  hiredis,
-   lz4,
-   msgpack,
-+  pyzstd,
-   redis,
- 
-   # testing
--  pkgs,
-   pytest-cov-stub,
-   pytest-django,
-   pytest-mock,
-+  pytest-xdist,
-   pytestCheckHook,
-+  redisTestHook,
- }:
- 
- buildPythonPackage rec {
-   pname = "django-redis";
--  version = "5.4.0";
-+  version = "6.0.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.6";
-@@ -31,15 +32,16 @@ buildPythonPackage rec {
-     owner = "jazzband";
-     repo = "django-redis";
-     tag = version;
--    hash = "sha256-m7z3c7My24vrSSnyfDQ/LlWhy7pV4U0L8LATMvkfczc=";
-+    hash = "sha256-QfiyeeDQSRp/TkOun/HAQaPbIUY9yKPoOOEhKBX9Tec=";
+diff --git a/pkgs/by-name/pr/pretix/package.nix b/pkgs/by-name/pr/pretix/package.nix
+index 14a47e331bad..8f9da05cc50f 100644
+--- a/pkgs/by-name/pr/pretix/package.nix
++++ b/pkgs/by-name/pr/pretix/package.nix
+@@ -42,13 +42,13 @@ let
    };
  
-   build-system = [ setuptools ];
+   pname = "pretix";
+-  version = "2025.5.0";
++  version = "2025.6.0";
  
--  propagatedBuildInputs = [
-+  dependencies = [
-     django
-     lz4
-     msgpack
-+    pyzstd
-     redis
-   ];
+   src = fetchFromGitHub {
+     owner = "pretix";
+     repo = "pretix";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-vu+7jKXIuNZ4BN2IamdDxGJkraj93eNYUT3sUU2LCAg=";
++    hash = "sha256-bDE4ygTCX7hynWjoni9ZWMGujKvPk0TKaG42SQ6w9Rk=";
+   };
  
-@@ -51,37 +53,23 @@ buildPythonPackage rec {
+   npmDeps = buildNpmPackage {
+@@ -56,7 +56,7 @@ let
+     inherit version src;
  
-   preCheck = ''
-     export DJANGO_SETTINGS_MODULE=tests.settings.sqlite
--
--    ${pkgs.valkey}/bin/redis-server &
--    REDIS_PID=$!
--  '';
--
--  postCheck = ''
--    kill $REDIS_PID
-   '';
+     sourceRoot = "${src.name}/src/pretix/static/npm_dir";
+-    npmDepsHash = "sha256-NSBSL6+0ancoPHbvJu4fBxK8EVj06dbltjHqJi2yh5w=";
++    npmDepsHash = "sha256-LQPbOC9SaolD/fyiFoObndx7pcS7iaYVytz6y+bQZqQ=";
  
-   nativeCheckInputs = [
-     pytest-cov-stub
-     pytest-django
-     pytest-mock
-+    pytest-xdist
-     pytestCheckHook
-+    redisTestHook
-   ] ++ lib.flatten (lib.attrValues optional-dependencies);
+     dontBuild = true;
  
--  pytestFlagsArray = [
--    "-W"
--    "ignore::DeprecationWarning"
--  ];
-+  # https://github.com/jazzband/django-redis/issues/777
-+  dontUsePytestXdist = true;
- 
-   disabledTests = [
--    # ModuleNotFoundError: No module named 'test_cache_options'
--    "test_custom_key_function"
--    # ModuleNotFoundError: No module named 'test_client'
--    "test_delete_pattern_calls_delete_for_given_keys"
--    "test_delete_pattern_calls_get_client_given_no_client"
--    "test_delete_pattern_calls_make_pattern"
--    "test_delete_pattern_calls_pipeline_delete_and_execute"
--    "test_delete_pattern_calls_scan_iter"
--    "test_delete_pattern_calls_scan_iter_with_count_if_itersize_given"
-+    # AttributeError: <asgiref.local._CVar object at 0x7ffff57ed950> object has no attribute 'default'
-+    "test_delete_pattern_with_settings_default_scan_count"
-   ];
- 
-   __darwinAllowLocalNetworking = true;
+@@ -91,6 +91,7 @@ python.pkgs.buildPythonApplication rec {
+     "importlib-metadata"
+     "kombu"
+     "markdown"
++    "oauthlib"
+     "phonenumberslite"
+     "pillow"
+     "protobuf"

@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "huantianad" <huantianad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [25.05] prusa-slicer: 2.9.0 -> 2.9.2
-Date: Fri, 27 Jun 2025 19:40:32 +0000
-Message-ID: <418163.merged.1751053232@nixpkgs.nixlore.dev>
-In-Reply-To: <418163@nixpkgs.nixlore.dev>
-References: <418163@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: unityhub
+Date: Fri, 27 Jun 2025 19:58:34 +0000
+Message-ID: <418451.c3014227356@nixpkgs.nixlore.dev>
+In-Reply-To: <418451@nixpkgs.nixlore.dev>
+References: <418451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418163
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/418451#issuecomment-3014227356
+X-GitHub-Login: huantianad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 97a894b4724417c5f434939aa6e5043c503efab6.
+Sorry, forgot about this for a while. Doesn't seem like there's any plans to fix gconf, so let's drop 2019 support. I'll open a PR later today, if someone else also wants to, feel free.

@@ -1,40 +1,47 @@
 From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos-rebuild-ng: fix tests when `withReexec = true`
-Date: Fri, 27 Jun 2025 10:49:42 +0000
-Message-ID: <420495.patch.e18c13918771@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos-rebuild-ng: add test when `withReexec`/`withNgSuffix` is used
+Date: Fri, 27 Jun 2025 10:49:43 +0000
+Message-ID: <420495.patch.31d8e6535b6b@nixpkgs.nixlore.dev>
 In-Reply-To: <420495@nixpkgs.nixlore.dev>
 References: <420495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420495/commits/e18c139187712e7739cc88a5ee7a1dbd7fb24a76
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420495/commits/31d8e6535b6b8c86629f3f02583fecf129e1618b
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This is to make sure that we don't introduce regressions in those code
+paths.
 ---
- pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_main.py | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ni/nixos-rebuild-ng/package.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_main.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_main.py
-index fdf4cdb31a96..425997aa82b1 100644
---- a/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_main.py
-+++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_main.py
-@@ -132,7 +132,7 @@ def test_parse_args() -> None:
- @patch("os.execve", autospec=True)
- @patch(get_qualified_name(nr.nix.build), autospec=True)
- def test_reexec(mock_build: Mock, mock_execve: Mock, monkeypatch: MonkeyPatch) -> None:
--    monkeypatch.setattr(nr, "EXECUTABLE", "nixos-rebuild-ng")
-+    monkeypatch.setattr(nr.services, "EXECUTABLE", "nixos-rebuild-ng")
-     argv = ["/path/bin/nixos-rebuild-ng", "switch", "--no-flake"]
-     args, _ = nr.parse_args(argv)
-     mock_build.return_value = Path("/path")
-@@ -178,7 +178,7 @@ def test_reexec(mock_build: Mock, mock_execve: Mock, monkeypatch: MonkeyPatch) -
- def test_reexec_flake(
-     mock_build: Mock, mock_execve: Mock, monkeypatch: MonkeyPatch
- ) -> None:
--    monkeypatch.setattr(nr, "EXECUTABLE", "nixos-rebuild-ng")
-+    monkeypatch.setattr(nr.services, "EXECUTABLE", "nixos-rebuild-ng")
-     argv = ["/path/bin/nixos-rebuild-ng", "switch", "--flake"]
-     args, _ = nr.parse_args(argv)
-     mock_build.return_value = Path("/path")
+diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/package.nix b/pkgs/by-name/ni/nixos-rebuild-ng/package.nix
+index 020b9ae7694a..955ba82e420f 100644
+--- a/pkgs/by-name/ni/nixos-rebuild-ng/package.nix
++++ b/pkgs/by-name/ni/nixos-rebuild-ng/package.nix
+@@ -111,6 +111,10 @@ python3Packages.buildPythonApplication rec {
+       };
+ 
+       tests = {
++        with_reexec = nixos-rebuild-ng.override {
++          withReexec = true;
++          withNgSuffix = false;
++        };
+         with_nix_latest = nixos-rebuild-ng.override {
+           nix = nixVersions.latest;
+         };
+@@ -122,11 +126,9 @@ python3Packages.buildPythonApplication rec {
+           nix = nixVersions.nix_2_3;
+         };
+         with_lix_latest = nixos-rebuild-ng.override {
+-          # oldest / minimum supported version in nixpkgs
+           nix = lixPackageSets.latest.lix;
+         };
+         with_lix_stable = nixos-rebuild-ng.override {
+-          # oldest / minimum supported version in nixpkgs
+           nix = lixPackageSets.stable.lix;
+         };
+ 

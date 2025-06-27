@@ -1,67 +1,48 @@
-From: "Lein Matsumaru" <applePrincess@applePrincess.io>
+From: "andrew-field" <andrew-field@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] exploitdb: cleanup
-Date: Fri, 27 Jun 2025 08:56:28 +0000
-Message-ID: <420472.patch.c28e22852fae@nixpkgs.nixlore.dev>
-In-Reply-To: <420472@nixpkgs.nixlore.dev>
-References: <420472@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] alterware-launcher: do not vendor openssl
+Date: Fri, 27 Jun 2025 09:01:23 +0000
+Message-ID: <420473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420472/commits/c28e22852faed039e14d4734f7e39b6bf6cc2fd7
-X-GitHub-Login: applePrincess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420473
+X-GitHub-Login: andrew-field
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- rev -> tag
-- use finalAttrs instead of rec
-- remove `with lib;`
----
- pkgs/by-name/ex/exploitdb/package.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+Removes the implicitly vendored openssl version.
 
-diff --git a/pkgs/by-name/ex/exploitdb/package.nix b/pkgs/by-name/ex/exploitdb/package.nix
-index 768b8494c505..5e78747dcc88 100644
---- a/pkgs/by-name/ex/exploitdb/package.nix
-+++ b/pkgs/by-name/ex/exploitdb/package.nix
-@@ -5,14 +5,14 @@
-   makeWrapper,
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "exploitdb";
-   version = "2025-06-27";
- 
-   src = fetchFromGitLab {
-     owner = "exploit-database";
-     repo = "exploitdb";
--    rev = "refs/tags/${version}";
-+    tag = finalAttrs.version;
-     hash = "sha256-Gm3SRdt6a3hSe64iP7j+5HQ5bGZ6s3eKvxFlCkQWZHo=";
-   };
- 
-@@ -26,19 +26,19 @@ stdenv.mkDerivation rec {
-     runHook postInstall
-   '';
- 
--  meta = with lib; {
-+  meta = {
-     description = "Archive of public exploits and corresponding vulnerable software";
-     homepage = "https://gitlab.com/exploit-database/exploitdb";
--    license = with licenses; [
-+    license = with lib.licenses; [
-       gpl2Plus
-       gpl3Plus
-       mit
-     ];
--    maintainers = with maintainers; [
-+    maintainers = with lib.maintainers; [
-       applePrincess
-       fab
-     ];
-     mainProgram = "searchsploit";
--    platforms = platforms.unix;
-+    platforms = lib.platforms.unix;
-   };
--}
-+})
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/420473
+base-commit: af136988cf2ee057890a489de87e89e0d1d3c21e

@@ -1,17 +1,20 @@
-From: "commiterate" <commiterate@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] sonar-scanner-cli-minimal: init at 7.1.0.4889
-Date: Tue, 24 Jun 2025 16:23:46 +0000
-Message-ID: <409394.r2954548828@nixpkgs.nixlore.dev>
-In-Reply-To: <409394@nixpkgs.nixlore.dev>
-References: <409394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libarchive: 3.7.8 -> 3.8.0
+Date: Fri, 27 Jun 2025 18:08:20 +0000
+Message-ID: <409300.c3013972196@nixpkgs.nixlore.dev>
+In-Reply-To: <409300@nixpkgs.nixlore.dev>
+References: <409300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409394#pullrequestreview-2954548828
-X-GitHub-Login: commiterate
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409300#issuecomment-3013972196
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: commiterate <commiterate@users.noreply.github.com>
+This PR addresses:
+CVE-2025-5914
+CVE-2025-5915
+CVE-2025-5916
+CVE-2025-5917
+CVE-2025-5918

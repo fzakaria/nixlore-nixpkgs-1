@@ -1,13 +1,13 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/gitea: drop mailerUseSendmail option and use PROTOCOL as an indication instead
-Date: Thu, 26 Jun 2025 16:14:23 +0000
-Message-ID: <384582.rc2169427437@nixpkgs.nixlore.dev>
-In-Reply-To: <384582.patch.0886377f64fb@nixpkgs.nixlore.dev>
-References: <384582@nixpkgs.nixlore.dev> <384582.patch.0886377f64fb@nixpkgs.nixlore.dev>
+Date: Fri, 27 Jun 2025 08:59:56 +0000
+Message-ID: <384582.rc2171312950@nixpkgs.nixlore.dev>
+In-Reply-To: <384582.rc2169427437@nixpkgs.nixlore.dev>
+References: <384582@nixpkgs.nixlore.dev> <384582.rc2169427437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384582#discussion_r2169427437
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384582#discussion_r2171312950
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -        ] ++ optional cfg.mailerUseSendmail "AF_NETLINK";
 > +        ] ++ optional (useSendmail && config.services.postfix.enable) "AF_NETLINK";
 
-What if another MTA server is used?
+Then it might not need netlink, and if it turns out to we can enable it.

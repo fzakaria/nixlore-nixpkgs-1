@@ -1,93 +1,44 @@
-From: "ipetkov" <ipetkov@users.noreply.github.com>
+From: "mausch" <mausch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.lxml-html-clean: skip failing tests; python3Packages.trafilatura: skip failing tests, cleanup; python3Packages.html-sanitizer: skip failing test
-Date: Fri, 27 Jun 2025 21:12:35 +0000
-Message-ID: <419713.c3014364673@nixpkgs.nixlore.dev>
-In-Reply-To: <419713@nixpkgs.nixlore.dev>
-References: <419713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/modules: add nominatim module and test
+Date: Fri, 27 Jun 2025 22:01:56 +0000
+Message-ID: <420050.c3014438248@nixpkgs.nixlore.dev>
+In-Reply-To: <420050@nixpkgs.nixlore.dev>
+References: <420050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419713#issuecomment-3014364673
-X-GitHub-Login: ipetkov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420050#issuecomment-3014438248
+X-GitHub-Login: mausch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A lot more things passing now
+Hi, this is fantastic stuff, great work! :+1:
 
-## `nixpkgs-review` result
+I wanted to test it locally, so I added:
+```
+    services.nominatim = {
+      enable = true;
+      ui = {
+        enable = true;
+        package = (systemPkgsNominatim "x86_64-linux").nominatim-ui;
+      };
+    };
+```
+(never mind `systemPkgsNominatim` it's just how I wired up the flake for this PR)
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+but I got `error: The option 'services.nominatim.hostName' was accessed but has no value defined. Try setting the option.`
 
-Command: `nixpkgs-review pr 419713`
-Commit: `95e705583542ab3737d2c6f6fc6151bef5ee408d`
+so I set it to "localhost" but then I got:
+```
+error:
+       Failed assertions:
+       - You must define `security.acme.certs.<name>.email` or
+       `security.acme.defaults.email` to register with the CA. Note that using
+       many different addresses for certs may trigger account rate limits.
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 65 packages built:
-
-- archivy
-- archivy.dist
-- changedetection-io
-- changedetection-io.dist
-- gnome-feeds
-- mealie
-- mealie.dist
-- mediagoblin
-- mediagoblin.dist
-- newelle
-- odoo
-- odoo.dist
-- odoo16
-- odoo16.dist
-- odoo17
-- odoo17.dist
-- offpunk
-- offpunk.dist
-- open-web-calendar
-- open-web-calendar.dist
-- python312Packages.extruct
-- python312Packages.extruct.dist
-- python312Packages.html-sanitizer
-- python312Packages.html-sanitizer.dist
-- python312Packages.html-text
-- python312Packages.html-text.dist
-- python312Packages.justext
-- python312Packages.justext.dist
-- python312Packages.lxml-html-clean
-- python312Packages.lxml-html-clean.dist
-- python312Packages.newspaper3k
-- python312Packages.newspaper3k.dist
-- python312Packages.pywebcopy
-- python312Packages.pywebcopy.dist
-- python312Packages.readability-lxml
-- python312Packages.readability-lxml.dist
-- python312Packages.recipe-scrapers
-- python312Packages.recipe-scrapers.dist
-- python312Packages.trafilatura
-- python312Packages.trafilatura.dist
-- python313Packages.extruct
-- python313Packages.extruct.dist
-- python313Packages.html-sanitizer
-- python313Packages.html-sanitizer.dist
-- python313Packages.html-text
-- python313Packages.html-text.dist
-- python313Packages.justext
-- python313Packages.justext.dist
-- python313Packages.lxml-html-clean
-- python313Packages.lxml-html-clean.dist
-- python313Packages.newspaper3k
-- python313Packages.newspaper3k.dist
-- python313Packages.pywebcopy
-- python313Packages.pywebcopy.dist
-- python313Packages.readability-lxml
-- python313Packages.readability-lxml.dist
-- python313Packages.recipe-scrapers
-- python313Packages.recipe-scrapers.dist
-- python313Packages.trafilatura
-- python313Packages.trafilatura.dist
-- qutebrowser
-- qutebrowser-qt5
-- qutebrowser-qt5.dist
-- qutebrowser.dist
-- tandoor-recipes
+       - You must accept the CA's terms of service before using
+       the ACME module by setting `security.acme.acceptTerms`
+       to `true`. For Let's Encrypt's ToS see https://letsencrypt.org/repository/
+```
+so it seems I can't serve this without SSL + an actual cert? i.e. if I want to just test it, or terminate SSL elsewhere?
+Maybe I'm missing something?

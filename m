@@ -1,27 +1,17 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] toolhive: init at 0.0.47
-Date: Fri, 27 Jun 2025 11:02:53 +0000
-Message-ID: <420384.rc2171642716@nixpkgs.nixlore.dev>
-In-Reply-To: <420384.rc2170771807@nixpkgs.nixlore.dev>
-References: <420384@nixpkgs.nixlore.dev> <420384.rc2170771807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.solis-sensor: 3.11.0 -> 3.12.0
+Date: Fri, 27 Jun 2025 11:03:45 +0000
+Message-ID: <420338.r2966042922@nixpkgs.nixlore.dev>
+In-Reply-To: <420338@nixpkgs.nixlore.dev>
+References: <420338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420384#discussion_r2171642716
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420338#pullrequestreview-2966042922
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/to/toolhive/package.nix b/pkgs/by-name/to/toolhive/package.nix
-> @@ -0,0 +1,55 @@
-> [...]
-> +      ToolHive is an open-source tool for deploying Model Context Protocol (MCP)
-> +      servers with a focus on security and ease of use. It provides a CLI to
-> +      discover and deploy MCP servers, run servers in isolated containers,
-> +      manage server configurations, and auto-configure clients like GitHub Copilot.
-> +    '';
-> +    homepage = "https://github.com/stacklok/toolhive";
-> +    license = licenses.asl20;
-> +    maintainers = with maintainers; [ thrix ];
+Approved.
 
-Nope. Reread the docs
+Reviewed-by: jnsgruk <jnsgruk@users.noreply.github.com>

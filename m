@@ -1,31 +1,39 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] workflows/labels: slightly improve logging
-Date: Fri, 27 Jun 2025 10:09:47 +0000
-Message-ID: <420488.patch.e410689d6c6a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] workflows/labels: label rebuilds on failed PR workflow
+Date: Fri, 27 Jun 2025 10:09:48 +0000
+Message-ID: <420488.patch.4c2af3e7f82b@nixpkgs.nixlore.dev>
 In-Reply-To: <420488@nixpkgs.nixlore.dev>
 References: <420488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420488/commits/e410689d6c6a512fcbb0348557c69ddad9402057
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420488/commits/4c2af3e7f82b11126c97b25d5a34bfb4056cc30a
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4e9df2fc31d16dc04dff3d500583e4569c3ff07e)
+We already tried to fix this case earlier, but didn't account for all
+cases: A scheduled workflow can also encounter a pull request with
+failed PR workflow. This failure doesn't need to be in the Eval part, so
+artifacts could *still* be available. To make sure PRs always get
+rebuild labels, just ignore the status condition. Either the artifact is
+there, or it is not.
+
+(cherry picked from commit 3be9e2afc1f5745477addf578a87dad76d3d6517)
 ---
- .github/workflows/labels.yml | 1 +
- 1 file changed, 1 insertion(+)
+ .github/workflows/labels.yml | 2 --
+ 1 file changed, 2 deletions(-)
 
 diff --git a/.github/workflows/labels.yml b/.github/workflows/labels.yml
-index e1b7bd987cb2..e10f4832d513 100644
+index e10f4832d513..c92a9ac8da9a 100644
 --- a/.github/workflows/labels.yml
 +++ b/.github/workflows/labels.yml
-@@ -247,6 +247,7 @@ jobs:
-                   .sort((a,b) => b-a)
-                   .at(0) ?? item.created_at
-                 )
-+                log('latest_event_at', latest_event_at.toISOString())
- 
-                 const stale_at = new Date(new Date().setDate(new Date().getDate() - 180))
- 
+@@ -147,8 +147,6 @@ jobs:
+                   ...context.repo,
+                   workflow_id: 'pr.yml',
+                   event: 'pull_request_target',
+-                  // In pull_request contexts the workflow is still running.
+-                  status: context.payload.pull_request ? undefined : 'success',
+                   exclude_pull_requests: true,
+                   head_sha: pull_request.head.sha
+                 })).data.workflow_runs[0]?.id ??

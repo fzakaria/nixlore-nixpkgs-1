@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "hpfr" <hpfr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rescript-language-server: Fix updateScript, slight refactor
-Date: Fri, 27 Jun 2025 03:47:11 +0000
-Message-ID: <420030.merged.1750996031@nixpkgs.nixlore.dev>
-In-Reply-To: <420030@nixpkgs.nixlore.dev>
-References: <420030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [24.11] guix: 1.4.0 -> 1.4.0-unstable-2025-06.24
+Date: Fri, 27 Jun 2025 03:50:12 +0000
+Message-ID: <419849.r2964637649@nixpkgs.nixlore.dev>
+In-Reply-To: <419849@nixpkgs.nixlore.dev>
+References: <419849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420030
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419849#pullrequestreview-2964637649
+X-GitHub-Login: hpfr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8cd470011837901331f35a3e72021dbaa7c21355.
+Approved.
+
+Reviewed-by: hpfr <hpfr@users.noreply.github.com>

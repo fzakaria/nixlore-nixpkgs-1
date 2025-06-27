@@ -1,13 +1,13 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "Svenum" <Svenum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] fanctrl: init at 1.0.3; add nixos module
-Date: Thu, 26 Jun 2025 21:58:38 +0000
-Message-ID: <388514.rc2170103049@nixpkgs.nixlore.dev>
+Date: Fri, 27 Jun 2025 07:04:39 +0000
+Message-ID: <388514.rc2170964201@nixpkgs.nixlore.dev>
 In-Reply-To: <388514.rc2169894998@nixpkgs.nixlore.dev>
 References: <388514@nixpkgs.nixlore.dev> <388514.rc2169894998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388514#discussion_r2170103049
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388514#discussion_r2170964201
+X-GitHub-Login: Svenum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,10 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +              else
 > +                pkgs.writeText "fw-fanctrl-config.json" (builtins.toJSON cfg.config);
 
-> And where should I execute the `jq`?
-
-You could do it at build-time e.g. using `runCommand` (which I think I would prefer in this case) or at runtime in the systemd service's `preStart`.
-
-> what is valid if I set for example defaultStrategy, the default or the option set by the user
-
-If the user specifies a value, this value is used. Otherwise the default value is used.
+Done. Thanks for the input :smile:

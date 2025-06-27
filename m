@@ -1,15 +1,15 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [Backport release-25.05] code-cursor: 0.49.6 -> 1.1.3; use generic vscode package builder
-Date: Fri, 27 Jun 2025 19:55:50 +0000
-Message-ID: <419928.merged.1751054150@nixpkgs.nixlore.dev>
-In-Reply-To: <419928@nixpkgs.nixlore.dev>
-References: <419928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] responsively-app: drop
+Date: Fri, 27 Jun 2025 19:57:53 +0000
+Message-ID: <419909.c3014225841@nixpkgs.nixlore.dev>
+In-Reply-To: <419909@nixpkgs.nixlore.dev>
+References: <419909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419909#issuecomment-3014225841
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as f5b4d13dac0701bd3572c6f28112b0de50b724af.
+This was not a general purpose browser, but a dev tool.

@@ -1,15 +1,15 @@
-From: "typedrat" <typedrat@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: freecad: assembly mode fails to open because PySide2 can't be found
-Date: Fri, 27 Jun 2025 18:48:21 +0000
-Message-ID: <420391.closed.1751050101@nixpkgs.nixlore.dev>
-In-Reply-To: <420391@nixpkgs.nixlore.dev>
-References: <420391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] firefox-{beta,devedition}-unwrapped: 140.0b9 -> 141.0b2
+Date: Fri, 27 Jun 2025 18:51:55 +0000
+Message-ID: <420273.merged.1751050315@nixpkgs.nixlore.dev>
+In-Reply-To: <420273@nixpkgs.nixlore.dev>
+References: <420273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/420391
-X-GitHub-Login: typedrat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420273
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as a397e4564b99241743dbf575c3781850ba3a7be9.

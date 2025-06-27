@@ -1,17 +1,16 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/pangolin: init
-Date: Fri, 27 Jun 2025 14:29:02 +0000
-Message-ID: <416148.r2966808735@nixpkgs.nixlore.dev>
-In-Reply-To: <416148@nixpkgs.nixlore.dev>
-References: <416148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teamviewer: 15.61.3 -> 15.66.5
+Date: Fri, 27 Jun 2025 14:29:20 +0000
+Message-ID: <416153.c3013277557@nixpkgs.nixlore.dev>
+In-Reply-To: <416153@nixpkgs.nixlore.dev>
+References: <416153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416148#pullrequestreview-2966808735
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416153#issuecomment-3013277557
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Remove approval following wildcard certificate changes
+Successfully created backport PR for `release-24.11`:
+- #420546

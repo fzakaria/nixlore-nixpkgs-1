@@ -1,26 +1,15 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] toolhive: init at 0.0.47
-Date: Fri, 27 Jun 2025 04:44:36 +0000
-Message-ID: <420384.rc2170768977@nixpkgs.nixlore.dev>
-In-Reply-To: <420384.r2964701386@nixpkgs.nixlore.dev>
-References: <420384@nixpkgs.nixlore.dev> <420384.r2964701386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafana-dash-n-grab: 0.7.2 -> 0.8.0
+Date: Fri, 27 Jun 2025 04:44:56 +0000
+Message-ID: <420088.merged.1750999496@nixpkgs.nixlore.dev>
+In-Reply-To: <420088@nixpkgs.nixlore.dev>
+References: <420088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420384#discussion_r2170768977
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420088
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/to/toolhive/update.sh b/pkgs/by-name/to/toolhive/update.sh
-> @@ -0,0 +1,17 @@
-> +#!/usr/bin/env nix-shell
-> +#!nix-shell -i bash -p curl gnused jq nix-update
-> +
-> +set -euo pipefail
-> +
-> +ROOT="$(dirname "$(readlink -f "$0")")"
-> +
-> +latestVersion=$(curl -sL ${GITHUB_TOKEN:+-u ":$GITHUB_TOKEN"} https://api.github.com/repos/stacklok/toolhive/releases/latest | jq -r .tag_name | sed 's/^v//')
-
-Are you sure the bot had its token configured? Does the updating not work with just `nix-update-script {}`?
+Merged into master as 8abaf211393aaec0b38f5ae68c6f5efaadcdf8b4.

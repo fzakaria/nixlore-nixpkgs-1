@@ -1,39 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.stella: 0-unstable-2025-06-12 -> 0-unstable-2025-06-26
-Date: Fri, 27 Jun 2025 05:17:14 +0000
-Message-ID: <420431.patch.e707db3c4455@nixpkgs.nixlore.dev>
-In-Reply-To: <420431@nixpkgs.nixlore.dev>
-References: <420431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-24.11] python3Packages.aria2p: enable tui by default; mark broken on darwin
+Date: Fri, 27 Jun 2025 05:17:46 +0000
+Message-ID: <420417.c3011705976@nixpkgs.nixlore.dev>
+In-Reply-To: <420417@nixpkgs.nixlore.dev>
+References: <420417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420431/commits/e707db3c4455c2cc6048a4292879ccf7a512e767
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420417#issuecomment-3011705976
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/libretro/cores/stella.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/emulators/libretro/cores/stella.nix b/pkgs/applications/emulators/libretro/cores/stella.nix
-index e499fe2f887a..748f6d250486 100644
---- a/pkgs/applications/emulators/libretro/cores/stella.nix
-+++ b/pkgs/applications/emulators/libretro/cores/stella.nix
-@@ -5,13 +5,13 @@
- }:
- mkLibretroCore {
-   core = "stella";
--  version = "0-unstable-2025-06-12";
-+  version = "0-unstable-2025-06-26";
- 
-   src = fetchFromGitHub {
-     owner = "stella-emu";
-     repo = "stella";
--    rev = "ee0b96cd87710ad19aa47156d39df5a92c156a34";
--    hash = "sha256-BnDF/UC3GiBC/06zBCDYrWA5cJPv7vtJ0grYgn5CcKo=";
-+    rev = "c6ce6e80e87c828701629980e8a7119f3b08c5ab";
-+    hash = "sha256-403Z0W9OQYbb8+O8kSWbpHkqywVhXbqqIyfsGlgEi+M=";
-   };
- 
-   makefile = "Makefile";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 420417`
+Commit: `64bd31898756731d90c52c4eea5e9515f09d24e3`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- python311Packages.aria2p
+- python311Packages.aria2p.dist
+- python312Packages.aria2p
+- python312Packages.aria2p.dist
+- varia

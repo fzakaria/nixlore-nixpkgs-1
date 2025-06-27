@@ -1,15 +1,15 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] plover: unbork and move to by-name
-Date: Fri, 27 Jun 2025 14:04:35 +0000
-Message-ID: <419593.c3013198977@nixpkgs.nixlore.dev>
-In-Reply-To: <419593@nixpkgs.nixlore.dev>
-References: <419593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] [Backport release-24.11] gcsfuse: 2.5.1 -> 2.12.2
+Date: Fri, 27 Jun 2025 14:06:42 +0000
+Message-ID: <419977.merged.1751033202@nixpkgs.nixlore.dev>
+In-Reply-To: <419977@nixpkgs.nixlore.dev>
+References: <419977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419593#issuecomment-3013198977
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419977
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, most of the changes can now be backported. It'll still be a manual backport though since the last two commits aren't backportable.
+Merged into release-24.11 as 4ee3f0a474ab09117bedae297f4b8a3a03eea28e.

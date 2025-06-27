@@ -1,17 +1,17 @@
-From: "Rishabh5321" <Rishabh5321@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gemini-cli: init at 0.1.5
-Date: Fri, 27 Jun 2025 12:06:37 +0000
-Message-ID: <419945.c3012791146@nixpkgs.nixlore.dev>
-In-Reply-To: <419945@nixpkgs.nixlore.dev>
-References: <419945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] gitlab-runner: 17.11.0 -> 18.1.0
+Date: Fri, 27 Jun 2025 12:07:00 +0000
+Message-ID: <420013.r2966290274@nixpkgs.nixlore.dev>
+In-Reply-To: <420013@nixpkgs.nixlore.dev>
+References: <420013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419945#issuecomment-3012791146
-X-GitHub-Login: Rishabh5321
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420013#pullrequestreview-2966290274
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://nixpk.gs/pr-tracker.html?pr=419945
+Approved.
 
-Will be available when nixos-unstable is marked.
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>

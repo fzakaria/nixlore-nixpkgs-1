@@ -1,36 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bililiverecorder: 2.17.0 -> 2.17.1
-Date: Fri, 27 Jun 2025 21:12:31 +0000
-Message-ID: <420633.patch.23d467f3537a@nixpkgs.nixlore.dev>
-In-Reply-To: <420633@nixpkgs.nixlore.dev>
-References: <420633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] incus: 6.13.0 -> 6.14.0
+Date: Fri, 27 Jun 2025 21:14:14 +0000
+Message-ID: <420599.merged.1751058854@nixpkgs.nixlore.dev>
+In-Reply-To: <420599@nixpkgs.nixlore.dev>
+References: <420599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420633/commits/23d467f3537a932370cb95fa401d913b059b9fed
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420599
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bi/bililiverecorder/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/bi/bililiverecorder/package.nix b/pkgs/by-name/bi/bililiverecorder/package.nix
-index 990ea12d4579..9cb70d68d122 100644
---- a/pkgs/by-name/bi/bililiverecorder/package.nix
-+++ b/pkgs/by-name/bi/bililiverecorder/package.nix
-@@ -16,11 +16,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "bililiverecorder";
--  version = "2.17.0";
-+  version = "2.17.1";
- 
-   src = fetchzip {
-     url = "https://github.com/BililiveRecorder/BililiveRecorder/releases/download/v${version}/BililiveRecorder-CLI-any.zip";
--    hash = "sha256-6ucOngVWbtPQ1HTNrmbd15JTuzOPMt0Bj4QaoqUEUDQ=";
-+    hash = "sha256-XgZPnPwIbUn/KNou1VXp8QbYJL5U5bVs/bLWx43bh7w=";
-     stripRoot = false;
-   };
- 
+Merged into master as fc81d49c9fd805be6f8d56ba7edc0acf81dead02.

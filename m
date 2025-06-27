@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crun: 1.21 -> 1.22
-Date: Fri, 27 Jun 2025 17:34:33 +0000
-Message-ID: <420550.merged.1751045673@nixpkgs.nixlore.dev>
-In-Reply-To: <420550@nixpkgs.nixlore.dev>
-References: <420550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] [Backport release-25.05] bruno: 2.2.0 -> 2.6.1, fix version in side bar and about page
+Date: Fri, 27 Jun 2025 17:36:36 +0000
+Message-ID: <420164.reopened.1751045796@nixpkgs.nixlore.dev>
+In-Reply-To: <420164@nixpkgs.nixlore.dev>
+References: <420164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420550
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420164
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bc3d03d344e5bc837c3d6cbf13aa7740281c1666.
+Reopened.

@@ -1,60 +1,46 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] spade: 0.13.0 -> 0.14.0
-Date: Fri, 27 Jun 2025 02:11:57 +0000
-Message-ID: <420405@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] spade: 0.13.0 -> 0.14.0
+Date: Fri, 27 Jun 2025 02:11:58 +0000
+Message-ID: <420405.patch.52e602dfb942@nixpkgs.nixlore.dev>
+In-Reply-To: <420405@nixpkgs.nixlore.dev>
+References: <420405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420405
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420405/commits/52e602dfb94205843b2c9b8aa23aaf2fd372c9d1
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- **spade: 0.13.0 -> 0.14.0**
-- **swim: 0.13.0 -> 0.14.0**
-
-Blog:
-* https://blog.spade-lang.org/v0-14-0/
-
-Diff:
-* https://gitlab.com/spade-lang/spade/-/compare/v0.13.0...v0.14.0
-* https://gitlab.com/spade-lang/swim/-/compare/v0.13.0...v0.14.0
-
-Changelog:
-* https://gitlab.com/spade-lang/spade/-/blob/v0.14.0/CHANGELOG.md
-* https://gitlab.com/spade-lang/swim/-/blob/v0.14.0/CHANGELOG.md
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+Changelog: https://gitlab.com/spade-lang/spade/-/blob/v0.14.0/CHANGELOG.md
 ---
+ pkgs/by-name/sp/spade/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/420405
-base-commit: 24f52bd430a187d6cfeff107e4fb9235dd0d039f
+diff --git a/pkgs/by-name/sp/spade/package.nix b/pkgs/by-name/sp/spade/package.nix
+index 657976b3d2cb..0b4de2cf9149 100644
+--- a/pkgs/by-name/sp/spade/package.nix
++++ b/pkgs/by-name/sp/spade/package.nix
+@@ -16,19 +16,19 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "spade";
+-  version = "0.13.0";
++  version = "0.14.0";
+ 
+   src = fetchFromGitLab {
+     owner = "spade-lang";
+     repo = "spade";
+     rev = "v${version}";
+-    hash = "sha256-eWeEbwIm+PC0XHmvV3xZqUIcA01arnalbGFtPTUP9tg=";
++    hash = "sha256-YcskJNcYg7X8iOanlUP5cx+pH3NzEGLJ68sdtMS7GUk=";
+     # only needed for vatch, which contains test data
+     fetchSubmodules = true;
+   };
+ 
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-YMUeHr9eUOYIcO7PbaFgZa0Ib10GMF+jT10ZCSG7PNo=";
++  cargoHash = "sha256-+jhEWqADXWyTElQbBPCp94mPn+YbfJvqOJxQBAmAt5M=";
+ 
+   # TODO: somehow respect https://nixos.org/manual/nixpkgs/stable/#var-passthru-updateScript-commit
+   passthru.updateScript = _experimental-update-script-combinators.sequence [

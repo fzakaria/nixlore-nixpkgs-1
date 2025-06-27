@@ -1,869 +1,134 @@
 From: "David McFarland" <corngood@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] dotnet-hook.sh: indent
-Date: Fri, 27 Jun 2025 13:46:55 +0000
-Message-ID: <420536.patch.861ed441f6ae@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] dotnet-hook.sh: fix shellcheck warnings
+Date: Fri, 27 Jun 2025 13:46:56 +0000
+Message-ID: <420536.patch.6fbf1d8a15c8@nixpkgs.nixlore.dev>
 In-Reply-To: <420536@nixpkgs.nixlore.dev>
 References: <420536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420536/commits/861ed441f6ae9a572eeff6561cc8dbf4a36ad810
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420536/commits/6fbf1d8a15c8a07b195803198714525ed6ea87db
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../build-dotnet-module/hook/dotnet-hook.sh   | 768 +++++++++---------
- 1 file changed, 384 insertions(+), 384 deletions(-)
+ .../build-dotnet-module/hook/dotnet-hook.sh   | 19 +++++++++++++++----
+ 1 file changed, 15 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/build-support/dotnet/build-dotnet-module/hook/dotnet-hook.sh b/pkgs/build-support/dotnet/build-dotnet-module/hook/dotnet-hook.sh
-index e7f6f14cb3c1..15c35ca58511 100644
+index 15c35ca58511..0d2023c89e44 100644
 --- a/pkgs/build-support/dotnet/build-dotnet-module/hook/dotnet-hook.sh
 +++ b/pkgs/build-support/dotnet/build-dotnet-module/hook/dotnet-hook.sh
-@@ -1,251 +1,251 @@
+@@ -1,8 +1,11 @@
++# shellcheck shell=bash
++
  dotnetConfigurePhase() {
--    echo "Executing dotnetConfigureHook"
--
--    runHook preConfigure
--
--    if [[ -n $__structuredAttrs ]]; then
--        local dotnetProjectFilesArray=( "${dotnetProjectFiles[@]}" )
--        local dotnetTestProjectFilesArray=( "${dotnetTestProjectFiles[@]}" )
--        local dotnetFlagsArray=( "${dotnetFlags[@]}" )
--        local dotnetRestoreFlagsArray=( "${dotnetRestoreFlags[@]}" )
--        local dotnetRuntimeIdsArray=( "${dotnetRuntimeIds[@]}" )
-+  echo "Executing dotnetConfigureHook"
-+
-+  runHook preConfigure
-+
-+  if [[ -n $__structuredAttrs ]]; then
-+    local dotnetProjectFilesArray=( "${dotnetProjectFiles[@]}" )
-+    local dotnetTestProjectFilesArray=( "${dotnetTestProjectFiles[@]}" )
-+    local dotnetFlagsArray=( "${dotnetFlags[@]}" )
-+    local dotnetRestoreFlagsArray=( "${dotnetRestoreFlags[@]}" )
-+    local dotnetRuntimeIdsArray=( "${dotnetRuntimeIds[@]}" )
-+  else
-+    local dotnetProjectFilesArray=($dotnetProjectFiles)
-+    local dotnetTestProjectFilesArray=($dotnetTestProjectFiles)
-+    local dotnetFlagsArray=($dotnetFlags)
-+    local dotnetRestoreFlagsArray=($dotnetRestoreFlags)
-+    local dotnetRuntimeIdsArray=($dotnetRuntimeIds)
-+  fi
-+
-+  if [[ -z ${enableParallelBuilding-} ]]; then
-+    local -r parallelFlag="--disable-parallel"
-+  fi
-+
-+  if [[ -v dotnetSelfContainedBuild ]]; then
-+    if [[ -n $dotnetSelfContainedBuild ]]; then
-+      dotnetRestoreFlagsArray+=("-p:SelfContained=true")
-     else
--        local dotnetProjectFilesArray=($dotnetProjectFiles)
--        local dotnetTestProjectFilesArray=($dotnetTestProjectFiles)
--        local dotnetFlagsArray=($dotnetFlags)
--        local dotnetRestoreFlagsArray=($dotnetRestoreFlags)
--        local dotnetRuntimeIdsArray=($dotnetRuntimeIds)
--    fi
--
--    if [[ -z ${enableParallelBuilding-} ]]; then
--        local -r parallelFlag="--disable-parallel"
-+      dotnetRestoreFlagsArray+=("-p:SelfContained=false")
-     fi
--
--    if [[ -v dotnetSelfContainedBuild ]]; then
--        if [[ -n $dotnetSelfContainedBuild ]]; then
--            dotnetRestoreFlagsArray+=("-p:SelfContained=true")
--        else
--            dotnetRestoreFlagsArray+=("-p:SelfContained=false")
--        fi
--    fi
--
--    dotnetRestore() {
--        local -r projectFile="${1-}"
--        for runtimeId in "${dotnetRuntimeIdsArray[@]}"; do
--            dotnet restore ${1+"$projectFile"} \
--                -p:ContinuousIntegrationBuild=true \
--                -p:Deterministic=true \
--                -p:NuGetAudit=false \
--                --runtime "$runtimeId" \
--                ${parallelFlag-} \
--                "${dotnetRestoreFlagsArray[@]}" \
--                "${dotnetFlagsArray[@]}"
--        done
--    }
--
--    if [[ -f .config/dotnet-tools.json || -f dotnet-tools.json ]]; then
--        dotnet tool restore
-+  fi
-+
-+  dotnetRestore() {
-+    local -r projectFile="${1-}"
-+    for runtimeId in "${dotnetRuntimeIdsArray[@]}"; do
-+      dotnet restore ${1+"$projectFile"} \
-+             -p:ContinuousIntegrationBuild=true \
-+             -p:Deterministic=true \
-+             -p:NuGetAudit=false \
-+             --runtime "$runtimeId" \
-+             ${parallelFlag-} \
-+             "${dotnetRestoreFlagsArray[@]}" \
-+             "${dotnetFlagsArray[@]}"
-+    done
-+  }
-+
-+  if [[ -f .config/dotnet-tools.json || -f dotnet-tools.json ]]; then
-+    dotnet tool restore
-+  fi
-+
-+  # dotnetGlobalTool is set in buildDotnetGlobalTool to patch dependencies but
-+  # avoid other project-specific logic. This is a hack, but the old behavior
-+  # is worse as it relied on a bug: setting projectFile to an empty string
-+  # made the hooks actually skip all project-specific logic. It’s hard to keep
-+  # backwards compatibility with this odd behavior now since we are using
-+  # arrays, so instead we just pass a variable to indicate that we don’t have
-+  # projects.
-+  if [[ -z ${dotnetGlobalTool-} ]]; then
-+    if (( ${#dotnetProjectFilesArray[@]} == 0 )); then
-+      dotnetRestore
-     fi
+   echo "Executing dotnetConfigureHook"
  
--    # dotnetGlobalTool is set in buildDotnetGlobalTool to patch dependencies but
--    # avoid other project-specific logic. This is a hack, but the old behavior
--    # is worse as it relied on a bug: setting projectFile to an empty string
--    # made the hooks actually skip all project-specific logic. It’s hard to keep
--    # backwards compatibility with this odd behavior now since we are using
--    # arrays, so instead we just pass a variable to indicate that we don’t have
--    # projects.
--    if [[ -z ${dotnetGlobalTool-} ]]; then
--        if (( ${#dotnetProjectFilesArray[@]} == 0 )); then
--            dotnetRestore
--        fi
--
--        local projectFile
--        for projectFile in "${dotnetProjectFilesArray[@]}" "${dotnetTestProjectFilesArray[@]}"; do
--            dotnetRestore "$projectFile"
--        done
--    fi
-+    local projectFile
-+    for projectFile in "${dotnetProjectFilesArray[@]}" "${dotnetTestProjectFilesArray[@]}"; do
-+      dotnetRestore "$projectFile"
-+    done
-+  fi
+   runHook preConfigure
  
--    runHook postConfigure
-+  runHook postConfigure
++  # shellcheck disable=2206
+   if [[ -n $__structuredAttrs ]]; then
+     local dotnetProjectFilesArray=( "${dotnetProjectFiles[@]}" )
+     local dotnetTestProjectFilesArray=( "${dotnetTestProjectFiles[@]}" )
+@@ -18,7 +21,7 @@ dotnetConfigurePhase() {
+   fi
  
--    echo "Finished dotnetConfigureHook"
-+  echo "Finished dotnetConfigureHook"
- }
+   if [[ -z ${enableParallelBuilding-} ]]; then
+-    local -r parallelFlag="--disable-parallel"
++    dotnetRestoreFlagsArray+=(--disable-parallel)
+   fi
  
- if [[ -z "${dontDotnetConfigure-}" && -z "${configurePhase-}" ]]; then
--    configurePhase=dotnetConfigurePhase
-+  configurePhase=dotnetConfigurePhase
- fi
- 
- dotnetBuildPhase() {
--    echo "Executing dotnetBuildHook"
--
--    runHook preBuild
--
--    local -r dotnetBuildType="${dotnetBuildType-Release}"
--
--    if [[ -n $__structuredAttrs ]]; then
--        local dotnetProjectFilesArray=( "${dotnetProjectFiles[@]}" )
--        local dotnetTestProjectFilesArray=( "${dotnetTestProjectFiles[@]}" )
--        local dotnetFlagsArray=( "${dotnetFlags[@]}" )
--        local dotnetBuildFlagsArray=( "${dotnetBuildFlags[@]}" )
--        local dotnetRuntimeIdsArray=( "${dotnetRuntimeIds[@]}" )
--    else
--        local dotnetProjectFilesArray=($dotnetProjectFiles)
--        local dotnetTestProjectFilesArray=($dotnetTestProjectFiles)
--        local dotnetFlagsArray=($dotnetFlags)
--        local dotnetBuildFlagsArray=($dotnetBuildFlags)
--        local dotnetRuntimeIdsArray=($dotnetRuntimeIds)
--    fi
--
--    if [[ -n "${enableParallelBuilding-}" ]]; then
--        local -r maxCpuFlag="$NIX_BUILD_CORES"
--        local -r parallelBuildFlag="true"
-+  echo "Executing dotnetBuildHook"
-+
-+  runHook preBuild
-+
-+  local -r dotnetBuildType="${dotnetBuildType-Release}"
-+
-+  if [[ -n $__structuredAttrs ]]; then
-+    local dotnetProjectFilesArray=( "${dotnetProjectFiles[@]}" )
-+    local dotnetTestProjectFilesArray=( "${dotnetTestProjectFiles[@]}" )
-+    local dotnetFlagsArray=( "${dotnetFlags[@]}" )
-+    local dotnetBuildFlagsArray=( "${dotnetBuildFlags[@]}" )
-+    local dotnetRuntimeIdsArray=( "${dotnetRuntimeIds[@]}" )
-+  else
-+    local dotnetProjectFilesArray=($dotnetProjectFiles)
-+    local dotnetTestProjectFilesArray=($dotnetTestProjectFiles)
-+    local dotnetFlagsArray=($dotnetFlags)
-+    local dotnetBuildFlagsArray=($dotnetBuildFlags)
-+    local dotnetRuntimeIdsArray=($dotnetRuntimeIds)
-+  fi
-+
-+  if [[ -n "${enableParallelBuilding-}" ]]; then
-+    local -r maxCpuFlag="$NIX_BUILD_CORES"
-+    local -r parallelBuildFlag="true"
-+  else
-+    local -r maxCpuFlag="1"
-+    local -r parallelBuildFlag="false"
-+  fi
-+
-+  if [[ -v dotnetSelfContainedBuild ]]; then
-+    if [[ -n $dotnetSelfContainedBuild ]]; then
-+      dotnetBuildFlagsArray+=("-p:SelfContained=true")
-     else
--        local -r maxCpuFlag="1"
--        local -r parallelBuildFlag="false"
--    fi
--
--    if [[ -v dotnetSelfContainedBuild ]]; then
--        if [[ -n $dotnetSelfContainedBuild ]]; then
--            dotnetBuildFlagsArray+=("-p:SelfContained=true")
--        else
--            dotnetBuildFlagsArray+=("-p:SelfContained=false")
--        fi
--    fi
--
--    if [[ -n ${dotnetUseAppHost-} ]]; then
--        dotnetBuildFlagsArray+=("-p:UseAppHost=true")
-+      dotnetBuildFlagsArray+=("-p:SelfContained=false")
-     fi
-+  fi
-+
-+  if [[ -n ${dotnetUseAppHost-} ]]; then
-+    dotnetBuildFlagsArray+=("-p:UseAppHost=true")
-+  fi
-+
-+  local versionFlagsArray=()
-+  if [[ -n ${version-} ]]; then
-+    versionFlagsArray+=("-p:InformationalVersion=$version")
-+  fi
-+
-+  if [[ -n ${versionForDotnet-} ]]; then
-+    versionFlagsArray+=("-p:Version=$versionForDotnet")
-+  fi
-+
-+  dotnetBuild() {
-+    local -r projectFile="${1-}"
-+
-+    for runtimeId in "${dotnetRuntimeIdsArray[@]}"; do
-+      local runtimeIdFlagsArray=()
-+      if [[ $projectFile == *.csproj || -n ${dotnetSelfContainedBuild-} ]]; then
-+        runtimeIdFlagsArray+=("--runtime" "$runtimeId")
-+      fi
-+
-+      dotnet build ${1+"$projectFile"} \
-+             -maxcpucount:"$maxCpuFlag" \
-+             -p:BuildInParallel="$parallelBuildFlag" \
-+             -p:ContinuousIntegrationBuild=true \
-+             -p:Deterministic=true \
-+             -p:OverwriteReadOnlyFiles=true \
-+             --configuration "$dotnetBuildType" \
-+             --no-restore \
-+             "${versionFlagsArray[@]}" \
-+             "${runtimeIdFlagsArray[@]}" \
-+             "${dotnetBuildFlagsArray[@]}" \
-+             "${dotnetFlagsArray[@]}"
-+    done
-+  }
- 
--    local versionFlagsArray=()
--    if [[ -n ${version-} ]]; then
--        versionFlagsArray+=("-p:InformationalVersion=$version")
--    fi
--
--    if [[ -n ${versionForDotnet-} ]]; then
--        versionFlagsArray+=("-p:Version=$versionForDotnet")
--    fi
--
--    dotnetBuild() {
--        local -r projectFile="${1-}"
--
--        for runtimeId in "${dotnetRuntimeIdsArray[@]}"; do
--            local runtimeIdFlagsArray=()
--            if [[ $projectFile == *.csproj || -n ${dotnetSelfContainedBuild-} ]]; then
--                runtimeIdFlagsArray+=("--runtime" "$runtimeId")
--            fi
--
--            dotnet build ${1+"$projectFile"} \
--                -maxcpucount:"$maxCpuFlag" \
--                -p:BuildInParallel="$parallelBuildFlag" \
--                -p:ContinuousIntegrationBuild=true \
--                -p:Deterministic=true \
--                -p:OverwriteReadOnlyFiles=true \
--                --configuration "$dotnetBuildType" \
--                --no-restore \
--                "${versionFlagsArray[@]}" \
--                "${runtimeIdFlagsArray[@]}" \
--                "${dotnetBuildFlagsArray[@]}" \
--                "${dotnetFlagsArray[@]}"
--        done
--    }
--
--    if (( ${#dotnetProjectFilesArray[@]} == 0 )); then
--        dotnetBuild
--    fi
-+  if (( ${#dotnetProjectFilesArray[@]} == 0 )); then
-+    dotnetBuild
-+  fi
- 
--    local projectFile
--    for projectFile in "${dotnetProjectFilesArray[@]}" "${dotnetTestProjectFilesArray[@]}"; do
--        dotnetBuild "$projectFile"
--    done
-+  local projectFile
-+  for projectFile in "${dotnetProjectFilesArray[@]}" "${dotnetTestProjectFilesArray[@]}"; do
-+    dotnetBuild "$projectFile"
-+  done
- 
--    runHook postBuild
-+  runHook postBuild
- 
--    echo "Finished dotnetBuildHook"
-+  echo "Finished dotnetBuildHook"
- }
- 
- if [[ -z ${dontDotnetBuild-} && -z ${buildPhase-} ]]; then
--    buildPhase=dotnetBuildPhase
-+  buildPhase=dotnetBuildPhase
- fi
- 
- dotnetCheckPhase() {
--    echo "Executing dotnetCheckHook"
--
--    runHook preCheck
--
--    local -r dotnetBuildType="${dotnetBuildType-Release}"
--
--    if [[ -n $__structuredAttrs ]]; then
--        local dotnetProjectFilesArray=( "${dotnetProjectFiles[@]}" )
--        local dotnetTestProjectFilesArray=( "${dotnetTestProjectFiles[@]}" )
--        local dotnetTestFlagsArray=( "${dotnetTestFlags[@]}" )
--        local dotnetTestFiltersArray=( "${dotnetTestFilters[@]}" )
--        local dotnetDisabledTestsArray=( "${dotnetDisabledTests[@]}" )
--        local dotnetRuntimeDepsArray=( "${dotnetRuntimeDeps[@]}" )
--        local dotnetRuntimeIdsArray=( "${dotnetRuntimeIds[@]}" )
--    else
--        local dotnetProjectFilesArray=($dotnetProjectFiles)
--        local dotnetTestProjectFilesArray=($dotnetTestProjectFiles)
--        local dotnetTestFlagsArray=($dotnetTestFlags)
--        local dotnetTestFiltersArray=($dotnetTestFilters)
--        local dotnetDisabledTestsArray=($dotnetDisabledTests)
--        local dotnetRuntimeDepsArray=($dotnetRuntimeDeps)
--        local dotnetRuntimeIdsArray=($dotnetRuntimeIds)
--    fi
--
--    if (( ${#dotnetDisabledTestsArray[@]} > 0 )); then
--        local disabledTestsFilters=("${dotnetDisabledTestsArray[@]/#/FullyQualifiedName!=}")
--        dotnetTestFiltersArray=( "${dotnetTestFiltersArray[@]}" "${disabledTestsFilters[@]//,/%2C}" )
--    fi
--
--    if (( ${#dotnetTestFiltersArray[@]} > 0 )); then
--        local OLDIFS="$IFS" IFS='&'
--        dotnetTestFlagsArray+=("--filter:${dotnetTestFiltersArray[*]}")
--        IFS="$OLDIFS"
--    fi
--
--    local libraryPath="${LD_LIBRARY_PATH-}"
--    if (( ${#dotnetRuntimeDepsArray[@]} > 0 )); then
--        local libraryPathArray=("${dotnetRuntimeDepsArray[@]/%//lib}")
--        local OLDIFS="$IFS" IFS=':'
--        libraryPath="${libraryPathArray[*]}${libraryPath:+':'}$libraryPath"
--        IFS="$OLDIFS"
--    fi
--
--    if [[ -n ${enableParallelBuilding-} ]]; then
--        local -r maxCpuFlag="$NIX_BUILD_CORES"
--    else
--        local -r maxCpuFlag="1"
--    fi
--
--    local projectFile runtimeId
--    for projectFile in "${dotnetTestProjectFilesArray[@]-${dotnetProjectFilesArray[@]}}"; do
--        for runtimeId in "${dotnetRuntimeIdsArray[@]}"; do
--            local runtimeIdFlagsArray=()
--            if [[ $projectFile == *.csproj ]]; then
--                runtimeIdFlagsArray=("--runtime" "$runtimeId")
--            fi
--
--            LD_LIBRARY_PATH=$libraryPath \
--                dotnet test "$projectFile" \
--                -maxcpucount:"$maxCpuFlag" \
--                -p:ContinuousIntegrationBuild=true \
--                -p:Deterministic=true \
--                --configuration "$dotnetBuildType" \
--                --no-restore \
--                --no-build \
--                --logger "console;verbosity=normal" \
--                "${runtimeIdFlagsArray[@]}" \
--                "${dotnetTestFlagsArray[@]}" \
--                "${dotnetFlagsArray[@]}"
--        done
-+  echo "Executing dotnetCheckHook"
-+
-+  runHook preCheck
-+
-+  local -r dotnetBuildType="${dotnetBuildType-Release}"
-+
-+  if [[ -n $__structuredAttrs ]]; then
-+    local dotnetProjectFilesArray=( "${dotnetProjectFiles[@]}" )
-+    local dotnetTestProjectFilesArray=( "${dotnetTestProjectFiles[@]}" )
-+    local dotnetTestFlagsArray=( "${dotnetTestFlags[@]}" )
-+    local dotnetTestFiltersArray=( "${dotnetTestFilters[@]}" )
-+    local dotnetDisabledTestsArray=( "${dotnetDisabledTests[@]}" )
-+    local dotnetRuntimeDepsArray=( "${dotnetRuntimeDeps[@]}" )
-+    local dotnetRuntimeIdsArray=( "${dotnetRuntimeIds[@]}" )
-+  else
-+    local dotnetProjectFilesArray=($dotnetProjectFiles)
-+    local dotnetTestProjectFilesArray=($dotnetTestProjectFiles)
-+    local dotnetTestFlagsArray=($dotnetTestFlags)
-+    local dotnetTestFiltersArray=($dotnetTestFilters)
-+    local dotnetDisabledTestsArray=($dotnetDisabledTests)
-+    local dotnetRuntimeDepsArray=($dotnetRuntimeDeps)
-+    local dotnetRuntimeIdsArray=($dotnetRuntimeIds)
-+  fi
-+
-+  if (( ${#dotnetDisabledTestsArray[@]} > 0 )); then
-+    local disabledTestsFilters=("${dotnetDisabledTestsArray[@]/#/FullyQualifiedName!=}")
-+    dotnetTestFiltersArray=( "${dotnetTestFiltersArray[@]}" "${disabledTestsFilters[@]//,/%2C}" )
-+  fi
-+
-+  if (( ${#dotnetTestFiltersArray[@]} > 0 )); then
-+    local OLDIFS="$IFS" IFS='&'
-+    dotnetTestFlagsArray+=("--filter:${dotnetTestFiltersArray[*]}")
-+    IFS="$OLDIFS"
-+  fi
-+
-+  local libraryPath="${LD_LIBRARY_PATH-}"
-+  if (( ${#dotnetRuntimeDepsArray[@]} > 0 )); then
-+    local libraryPathArray=("${dotnetRuntimeDepsArray[@]/%//lib}")
-+    local OLDIFS="$IFS" IFS=':'
-+    libraryPath="${libraryPathArray[*]}${libraryPath:+':'}$libraryPath"
-+    IFS="$OLDIFS"
-+  fi
-+
-+  if [[ -n ${enableParallelBuilding-} ]]; then
-+    local -r maxCpuFlag="$NIX_BUILD_CORES"
-+  else
-+    local -r maxCpuFlag="1"
-+  fi
-+
-+  local projectFile runtimeId
-+  for projectFile in "${dotnetTestProjectFilesArray[@]-${dotnetProjectFilesArray[@]}}"; do
-+    for runtimeId in "${dotnetRuntimeIdsArray[@]}"; do
-+      local runtimeIdFlagsArray=()
-+      if [[ $projectFile == *.csproj ]]; then
-+        runtimeIdFlagsArray=("--runtime" "$runtimeId")
-+      fi
-+
-+      LD_LIBRARY_PATH=$libraryPath \
-+        dotnet test "$projectFile" \
-+        -maxcpucount:"$maxCpuFlag" \
-+        -p:ContinuousIntegrationBuild=true \
-+        -p:Deterministic=true \
-+        --configuration "$dotnetBuildType" \
-+        --no-restore \
-+        --no-build \
-+        --logger "console;verbosity=normal" \
-+        "${runtimeIdFlagsArray[@]}" \
-+        "${dotnetTestFlagsArray[@]}" \
-+        "${dotnetFlagsArray[@]}"
+   if [[ -v dotnetSelfContainedBuild ]]; then
+@@ -37,7 +40,6 @@ dotnetConfigurePhase() {
+              -p:Deterministic=true \
+              -p:NuGetAudit=false \
+              --runtime "$runtimeId" \
+-             ${parallelFlag-} \
+              "${dotnetRestoreFlagsArray[@]}" \
+              "${dotnetFlagsArray[@]}"
      done
-+  done
+@@ -81,6 +83,7 @@ dotnetBuildPhase() {
  
--    runHook postCheck
-+  runHook postCheck
+   local -r dotnetBuildType="${dotnetBuildType-Release}"
  
--    echo "Finished dotnetCheckHook"
-+  echo "Finished dotnetCheckHook"
- }
++  # shellcheck disable=2206
+   if [[ -n $__structuredAttrs ]]; then
+     local dotnetProjectFilesArray=( "${dotnetProjectFiles[@]}" )
+     local dotnetTestProjectFilesArray=( "${dotnetTestProjectFiles[@]}" )
+@@ -173,6 +176,7 @@ dotnetCheckPhase() {
  
- if [[ -z "${dontDotnetCheck-}" && -z "${checkPhase-}" ]]; then
--    checkPhase=dotnetCheckPhase
-+  checkPhase=dotnetCheckPhase
- fi
+   local -r dotnetBuildType="${dotnetBuildType-Release}"
  
- # For compatibility, convert makeWrapperArgs to an array unless we are using
-@@ -254,16 +254,16 @@ fi
++  # shellcheck disable=2206
+   if [[ -n $__structuredAttrs ]]; then
+     local dotnetProjectFilesArray=( "${dotnetProjectFiles[@]}" )
+     local dotnetTestProjectFilesArray=( "${dotnetTestProjectFiles[@]}" )
+@@ -253,6 +257,7 @@ fi
+ # array.
  # See https://github.com/NixOS/nixpkgs/blob/858f4db3048c5be3527e183470e93c1a72c5727c/pkgs/build-support/dotnet/build-dotnet-module/hooks/dotnet-fixup-hook.sh#L1-L3
  # and https://github.com/NixOS/nixpkgs/pull/313005#issuecomment-2175482920
++# shellcheck disable=2206
  if [[ -z $__structuredAttrs ]]; then
--    makeWrapperArgs=( ${makeWrapperArgs-} )
-+  makeWrapperArgs=( ${makeWrapperArgs-} )
+   makeWrapperArgs=( ${makeWrapperArgs-} )
  fi
+@@ -263,6 +268,7 @@ wrapDotnetProgram() {
+   local -r dotnetRuntime=@dotnetRuntime@
+   local -r wrapperPath=@wrapperPath@
  
- # First argument is the executable you want to wrap,
- # the second is the destination for the wrapper.
- wrapDotnetProgram() {
--    local -r dotnetRuntime=@dotnetRuntime@
--    local -r wrapperPath=@wrapperPath@
-+  local -r dotnetRuntime=@dotnetRuntime@
-+  local -r wrapperPath=@wrapperPath@
- 
--    local -r dotnetFromEnvScript='dotnetFromEnv() {
-+  local -r dotnetFromEnvScript='dotnetFromEnv() {
++  # shellcheck disable=2016
+   local -r dotnetFromEnvScript='dotnetFromEnv() {
      local dotnetPath
      if command -v dotnet 2>&1 >/dev/null; then
-         dotnetPath=$(which dotnet) && \
-@@ -274,193 +274,193 @@ wrapDotnetProgram() {
+@@ -274,6 +280,7 @@ wrapDotnetProgram() {
  }
  dotnetFromEnv'
  
--    if [[ -n $__structuredAttrs ]]; then
--        local -r dotnetRuntimeDepsArray=( "${dotnetRuntimeDeps[@]}" )
--    else
--        local -r dotnetRuntimeDepsArray=($dotnetRuntimeDeps)
--    fi
--
--    local dotnetRuntimeDepsFlags=()
--    if (( ${#dotnetRuntimeDepsArray[@]} > 0 )); then
--        local libraryPathArray=("${dotnetRuntimeDepsArray[@]/%//lib}")
--        local OLDIFS="$IFS" IFS=':'
--        dotnetRuntimeDepsFlags+=("--suffix" "LD_LIBRARY_PATH" ":" "${libraryPathArray[*]}")
--        IFS="$OLDIFS"
--    fi
--
--    local dotnetRootFlagsArray=()
--    if [[ -z ${dotnetSelfContainedBuild-} ]]; then
--        if [[ -n ${useDotnetFromEnv-} ]]; then
--            # if dotnet CLI is available, set DOTNET_ROOT based on it. Otherwise set to default .NET runtime
--            dotnetRootFlagsArray+=("--suffix" "PATH" ":" "$wrapperPath")
--            dotnetRootFlagsArray+=("--run" "$dotnetFromEnvScript")
--            if [[ -n $dotnetRuntime ]]; then
--                dotnetRootFlagsArray+=("--set-default" "DOTNET_ROOT" "$dotnetRuntime/share/dotnet")
--                dotnetRootFlagsArray+=("--suffix" "PATH" ":" "$dotnetRuntime/bin")
--            fi
--        elif [[ -n $dotnetRuntime ]]; then
--            dotnetRootFlagsArray+=("--set" "DOTNET_ROOT" "$dotnetRuntime/share/dotnet")
--            dotnetRootFlagsArray+=("--prefix" "PATH" ":" "$dotnetRuntime/bin")
--        fi
-+  if [[ -n $__structuredAttrs ]]; then
-+    local -r dotnetRuntimeDepsArray=( "${dotnetRuntimeDeps[@]}" )
-+  else
-+    local -r dotnetRuntimeDepsArray=($dotnetRuntimeDeps)
-+  fi
-+
-+  local dotnetRuntimeDepsFlags=()
-+  if (( ${#dotnetRuntimeDepsArray[@]} > 0 )); then
-+    local libraryPathArray=("${dotnetRuntimeDepsArray[@]/%//lib}")
-+    local OLDIFS="$IFS" IFS=':'
-+    dotnetRuntimeDepsFlags+=("--suffix" "LD_LIBRARY_PATH" ":" "${libraryPathArray[*]}")
-+    IFS="$OLDIFS"
-+  fi
-+
-+  local dotnetRootFlagsArray=()
-+  if [[ -z ${dotnetSelfContainedBuild-} ]]; then
-+    if [[ -n ${useDotnetFromEnv-} ]]; then
-+      # if dotnet CLI is available, set DOTNET_ROOT based on it. Otherwise set to default .NET runtime
-+      dotnetRootFlagsArray+=("--suffix" "PATH" ":" "$wrapperPath")
-+      dotnetRootFlagsArray+=("--run" "$dotnetFromEnvScript")
-+      if [[ -n $dotnetRuntime ]]; then
-+        dotnetRootFlagsArray+=("--set-default" "DOTNET_ROOT" "$dotnetRuntime/share/dotnet")
-+        dotnetRootFlagsArray+=("--suffix" "PATH" ":" "$dotnetRuntime/bin")
-+      fi
-+    elif [[ -n $dotnetRuntime ]]; then
-+      dotnetRootFlagsArray+=("--set" "DOTNET_ROOT" "$dotnetRuntime/share/dotnet")
-+      dotnetRootFlagsArray+=("--prefix" "PATH" ":" "$dotnetRuntime/bin")
++  # shellcheck disable=2206
+   if [[ -n $__structuredAttrs ]]; then
+     local -r dotnetRuntimeDepsArray=( "${dotnetRuntimeDeps[@]}" )
+   else
+@@ -304,13 +311,14 @@ dotnetFromEnv'
      fi
-+  fi
+   fi
  
--    makeWrapper "$1" "$2" \
--        "${dotnetRuntimeDepsFlags[@]}" \
--        "${dotnetRootFlagsArray[@]}" \
--        "${gappsWrapperArgs[@]}" \
--        "${makeWrapperArgs[@]}"
-+  makeWrapper "$1" "$2" \
-+              "${dotnetRuntimeDepsFlags[@]}" \
-+              "${dotnetRootFlagsArray[@]}" \
-+              "${gappsWrapperArgs[@]}" \
-+              "${makeWrapperArgs[@]}"
++  # shellcheck disable=2154
+   makeWrapper "$1" "$2" \
+               "${dotnetRuntimeDepsFlags[@]}" \
+               "${dotnetRootFlagsArray[@]}" \
+               "${gappsWrapperArgs[@]}" \
+               "${makeWrapperArgs[@]}"
  
--    echo "installed wrapper to "$2""
-+  echo "installed wrapper to "$2""
+-  echo "installed wrapper to "$2""
++  echo "installed wrapper to $2"
  }
  
  dotnetFixupPhase() {
--    local -r dotnetInstallPath="${dotnetInstallPath-$out/lib/$pname}"
--
--    local executable executableBasename
--
--    # check if dotnetExecutables is declared (including empty values, in which case we generate no executables)
--    if declare -p dotnetExecutables &>/dev/null; then
--        if [[ -n $__structuredAttrs ]]; then
--            local dotnetExecutablesArray=( "${dotnetExecutables[@]}" )
--        else
--            local dotnetExecutablesArray=($dotnetExecutables)
--        fi
--        for executable in "${dotnetExecutablesArray[@]}"; do
--            executableBasename=$(basename "$executable")
--
--            local path="$dotnetInstallPath/$executable"
--
--            if test -x "$path"; then
--                wrapDotnetProgram "$path" "$out/bin/$executableBasename"
--            else
--                echo "Specified binary \"$executable\" is either not an executable or does not exist!"
--                echo "Looked in $path"
--                exit 1
--            fi
--        done
-+  local -r dotnetInstallPath="${dotnetInstallPath-$out/lib/$pname}"
-+
-+  local executable executableBasename
-+
-+  # check if dotnetExecutables is declared (including empty values, in which case we generate no executables)
-+  if declare -p dotnetExecutables &>/dev/null; then
-+    if [[ -n $__structuredAttrs ]]; then
-+      local dotnetExecutablesArray=( "${dotnetExecutables[@]}" )
+@@ -319,7 +327,9 @@ dotnetFixupPhase() {
+   local executable executableBasename
+ 
+   # check if dotnetExecutables is declared (including empty values, in which case we generate no executables)
++  # shellcheck disable=2154
+   if declare -p dotnetExecutables &>/dev/null; then
++    # shellcheck disable=2206
+     if [[ -n $__structuredAttrs ]]; then
+       local dotnetExecutablesArray=( "${dotnetExecutables[@]}" )
      else
--        while IFS= read -d '' executable; do
--            executableBasename=$(basename "$executable")
--            wrapDotnetProgram "$executable" "$out/bin/$executableBasename" \;
--        done < <(find "$dotnetInstallPath" ! -name "*.dll" -executable -type f -print0)
-+      local dotnetExecutablesArray=($dotnetExecutables)
-     fi
-+    for executable in "${dotnetExecutablesArray[@]}"; do
-+      executableBasename=$(basename "$executable")
-+
-+      local path="$dotnetInstallPath/$executable"
-+
-+      if test -x "$path"; then
-+        wrapDotnetProgram "$path" "$out/bin/$executableBasename"
-+      else
-+        echo "Specified binary \"$executable\" is either not an executable or does not exist!"
-+        echo "Looked in $path"
-+        exit 1
-+      fi
-+    done
-+  else
-+    while IFS= read -d '' executable; do
-+      executableBasename=$(basename "$executable")
-+      wrapDotnetProgram "$executable" "$out/bin/$executableBasename" \;
-+    done < <(find "$dotnetInstallPath" ! -name "*.dll" -executable -type f -print0)
-+  fi
- }
+@@ -339,7 +349,7 @@ dotnetFixupPhase() {
+       fi
+     done
+   else
+-    while IFS= read -d '' executable; do
++    while IFS= read -r -d '' executable; do
+       executableBasename=$(basename "$executable")
+       wrapDotnetProgram "$executable" "$out/bin/$executableBasename" \;
+     done < <(find "$dotnetInstallPath" ! -name "*.dll" -executable -type f -print0)
+@@ -358,6 +368,7 @@ dotnetInstallPhase() {
+   local -r dotnetInstallPath="${dotnetInstallPath-$out/lib/$pname}"
+   local -r dotnetBuildType="${dotnetBuildType-Release}"
  
- if [[ -z "${dontFixup-}" && -z "${dontDotnetFixup-}" ]]; then
--    appendToVar preFixupPhases dotnetFixupPhase
-+  appendToVar preFixupPhases dotnetFixupPhase
- fi
- 
- dotnetInstallPhase() {
--    echo "Executing dotnetInstallHook"
--
--    runHook preInstall
--
--    local -r dotnetInstallPath="${dotnetInstallPath-$out/lib/$pname}"
--    local -r dotnetBuildType="${dotnetBuildType-Release}"
--
--    if [[ -n $__structuredAttrs ]]; then
--        local dotnetProjectFilesArray=( "${dotnetProjectFiles[@]}" )
--        local dotnetFlagsArray=( "${dotnetFlags[@]}" )
--        local dotnetInstallFlagsArray=( "${dotnetInstallFlags[@]}" )
--        local dotnetPackFlagsArray=( "${dotnetPackFlags[@]}" )
--        local dotnetRuntimeIdsArray=( "${dotnetRuntimeIds[@]}" )
-+  echo "Executing dotnetInstallHook"
-+
-+  runHook preInstall
-+
-+  local -r dotnetInstallPath="${dotnetInstallPath-$out/lib/$pname}"
-+  local -r dotnetBuildType="${dotnetBuildType-Release}"
-+
-+  if [[ -n $__structuredAttrs ]]; then
-+    local dotnetProjectFilesArray=( "${dotnetProjectFiles[@]}" )
-+    local dotnetFlagsArray=( "${dotnetFlags[@]}" )
-+    local dotnetInstallFlagsArray=( "${dotnetInstallFlags[@]}" )
-+    local dotnetPackFlagsArray=( "${dotnetPackFlags[@]}" )
-+    local dotnetRuntimeIdsArray=( "${dotnetRuntimeIds[@]}" )
-+  else
-+    local dotnetProjectFilesArray=($dotnetProjectFiles)
-+    local dotnetFlagsArray=($dotnetFlags)
-+    local dotnetInstallFlagsArray=($dotnetInstallFlags)
-+    local dotnetPackFlagsArray=($dotnetPackFlags)
-+    local dotnetRuntimeIdsArray=($dotnetRuntimeIds)
-+  fi
-+
-+  if [[ -v dotnetSelfContainedBuild ]]; then
-+    if [[ -n $dotnetSelfContainedBuild ]]; then
-+      dotnetInstallFlagsArray+=("--self-contained")
-     else
--        local dotnetProjectFilesArray=($dotnetProjectFiles)
--        local dotnetFlagsArray=($dotnetFlags)
--        local dotnetInstallFlagsArray=($dotnetInstallFlags)
--        local dotnetPackFlagsArray=($dotnetPackFlags)
--        local dotnetRuntimeIdsArray=($dotnetRuntimeIds)
--    fi
--
--    if [[ -v dotnetSelfContainedBuild ]]; then
--        if [[ -n $dotnetSelfContainedBuild ]]; then
--            dotnetInstallFlagsArray+=("--self-contained")
--        else
--            dotnetInstallFlagsArray+=("--no-self-contained")
--            # https://learn.microsoft.com/en-us/dotnet/core/deploying/trimming/trim-self-contained
--            # Trimming is only available for self-contained build, so force disable it here
--            dotnetInstallFlagsArray+=("-p:PublishTrimmed=false")
--        fi
--    fi
--
--    if [[ -n ${dotnetUseAppHost-} ]]; then
--        dotnetInstallFlagsArray+=("-p:UseAppHost=true")
--    fi
--
--    if [[ -n ${enableParallelBuilding-} ]]; then
--        local -r maxCpuFlag="$NIX_BUILD_CORES"
--    else
--        local -r maxCpuFlag="1"
-+      dotnetInstallFlagsArray+=("--no-self-contained")
-+      # https://learn.microsoft.com/en-us/dotnet/core/deploying/trimming/trim-self-contained
-+      # Trimming is only available for self-contained build, so force disable it here
-+      dotnetInstallFlagsArray+=("-p:PublishTrimmed=false")
-     fi
-+  fi
-+
-+  if [[ -n ${dotnetUseAppHost-} ]]; then
-+    dotnetInstallFlagsArray+=("-p:UseAppHost=true")
-+  fi
-+
-+  if [[ -n ${enableParallelBuilding-} ]]; then
-+    local -r maxCpuFlag="$NIX_BUILD_CORES"
-+  else
-+    local -r maxCpuFlag="1"
-+  fi
-+
-+  dotnetPublish() {
-+    local -r projectFile="${1-}"
-+
-+    for runtimeId in "${dotnetRuntimeIdsArray[@]}"; do
-+      runtimeIdFlagsArray=()
-+      if [[ $projectFile == *.csproj || -n ${dotnetSelfContainedBuild-} ]]; then
-+        runtimeIdFlagsArray+=("--runtime" "$runtimeId")
-+      fi
-+
-+      dotnet publish ${1+"$projectFile"} \
-+             -maxcpucount:"$maxCpuFlag" \
-+             -p:ContinuousIntegrationBuild=true \
-+             -p:Deterministic=true \
-+             -p:OverwriteReadOnlyFiles=true \
-+             --output "$dotnetInstallPath" \
-+             --configuration "$dotnetBuildType" \
-+             --no-restore \
-+             --no-build \
-+             "${runtimeIdFlagsArray[@]}" \
-+             "${dotnetInstallFlagsArray[@]}" \
-+             "${dotnetFlagsArray[@]}"
-+    done
-+  }
-+
-+  dotnetPack() {
-+    local -r projectFile="${1-}"
-+
-+    for runtimeId in "${dotnetRuntimeIdsArray[@]}"; do
-+      dotnet pack ${1+"$projectFile"} \
-+             -maxcpucount:"$maxCpuFlag" \
-+             -p:ContinuousIntegrationBuild=true \
-+             -p:Deterministic=true \
-+             -p:OverwriteReadOnlyFiles=true \
-+             --output "$out/share/nuget/source" \
-+             --configuration "$dotnetBuildType" \
-+             --no-restore \
-+             --no-build \
-+             --runtime "$runtimeId" \
-+             "${dotnetPackFlagsArray[@]}" \
-+             "${dotnetFlagsArray[@]}"
-+    done
-+  }
- 
--    dotnetPublish() {
--        local -r projectFile="${1-}"
--
--        for runtimeId in "${dotnetRuntimeIdsArray[@]}"; do
--            runtimeIdFlagsArray=()
--            if [[ $projectFile == *.csproj || -n ${dotnetSelfContainedBuild-} ]]; then
--                runtimeIdFlagsArray+=("--runtime" "$runtimeId")
--            fi
--
--            dotnet publish ${1+"$projectFile"} \
--                -maxcpucount:"$maxCpuFlag" \
--                -p:ContinuousIntegrationBuild=true \
--                -p:Deterministic=true \
--                -p:OverwriteReadOnlyFiles=true \
--                --output "$dotnetInstallPath" \
--                --configuration "$dotnetBuildType" \
--                --no-restore \
--                --no-build \
--                "${runtimeIdFlagsArray[@]}" \
--                "${dotnetInstallFlagsArray[@]}" \
--                "${dotnetFlagsArray[@]}"
--        done
--    }
--
--    dotnetPack() {
--        local -r projectFile="${1-}"
--
--        for runtimeId in "${dotnetRuntimeIdsArray[@]}"; do
--            dotnet pack ${1+"$projectFile"} \
--                   -maxcpucount:"$maxCpuFlag" \
--                   -p:ContinuousIntegrationBuild=true \
--                   -p:Deterministic=true \
--                   -p:OverwriteReadOnlyFiles=true \
--                   --output "$out/share/nuget/source" \
--                   --configuration "$dotnetBuildType" \
--                   --no-restore \
--                   --no-build \
--                   --runtime "$runtimeId" \
--                   "${dotnetPackFlagsArray[@]}" \
--                   "${dotnetFlagsArray[@]}"
--        done
--    }
-+  if (( ${#dotnetProjectFilesArray[@]} == 0 )); then
-+    dotnetPublish
-+  else
-+    local projectFile
-+    for projectFile in "${dotnetProjectFilesArray[@]}"; do
-+      dotnetPublish "$projectFile"
-+    done
-+  fi
- 
-+  if [[ -n ${packNupkg-} ]]; then
-     if (( ${#dotnetProjectFilesArray[@]} == 0 )); then
--        dotnetPublish
-+      dotnetPack
-     else
--        local projectFile
--        for projectFile in "${dotnetProjectFilesArray[@]}"; do
--            dotnetPublish "$projectFile"
--        done
--    fi
--
--    if [[ -n ${packNupkg-} ]]; then
--        if (( ${#dotnetProjectFilesArray[@]} == 0 )); then
--            dotnetPack
--        else
--            local projectFile
--            for projectFile in "${dotnetProjectFilesArray[@]}"; do
--                dotnetPack "$projectFile"
--            done
--        fi
-+      local projectFile
-+      for projectFile in "${dotnetProjectFilesArray[@]}"; do
-+        dotnetPack "$projectFile"
-+      done
-     fi
-+  fi
- 
--    runHook postInstall
-+  runHook postInstall
- 
--    echo "Finished dotnetInstallHook"
-+  echo "Finished dotnetInstallHook"
- }
- 
- if [[ -z "${dontDotnetInstall-}" && -z "${installPhase-}" ]]; then
--    installPhase=dotnetInstallPhase
-+  installPhase=dotnetInstallPhase
- fi
++  # shellcheck disable=2206
+   if [[ -n $__structuredAttrs ]]; then
+     local dotnetProjectFilesArray=( "${dotnetProjectFiles[@]}" )
+     local dotnetFlagsArray=( "${dotnetFlags[@]}" )

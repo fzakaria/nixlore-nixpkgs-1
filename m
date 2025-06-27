@@ -1,38 +1,17 @@
-From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ceph: Add patch to fix CVE-2025-52555
-Date: Fri, 27 Jun 2025 00:09:36 +0000
-Message-ID: <420380.patch.ab0558d53293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ceph: Add patch to fix CVE-2025-52555
+Date: Fri, 27 Jun 2025 00:10:39 +0000
+Message-ID: <420380.c3010767386@nixpkgs.nixlore.dev>
 In-Reply-To: <420380@nixpkgs.nixlore.dev>
 References: <420380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420380/commits/ab0558d53293a2f20ff1d20c9e6634a4f940b6c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420380#issuecomment-3010767386
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/ceph/ceph/security/advisories/GHSA-89hm-qq33-2fjm
----
- pkgs/tools/filesystems/ceph/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+On my machine I have in parallel kicked off this build, and conflict-free cherry-picks on `nixos-24.11` and `nixos-25.05`.
 
-diff --git a/pkgs/tools/filesystems/ceph/default.nix b/pkgs/tools/filesystems/ceph/default.nix
-index 88c636048ab4..be9009f6c051 100644
---- a/pkgs/tools/filesystems/ceph/default.nix
-+++ b/pkgs/tools/filesystems/ceph/default.nix
-@@ -392,6 +392,14 @@ rec {
-       # * <https://aur.archlinux.org/cgit/aur.git/commit/?h=ceph&id=8c5cc7d8deec002f7596b6d0860859a0a718f12b>
-       # * <https://github.com/ceph/ceph/pull/60999>
-       ./boost-1.86-PyModule.patch
-+
-+      # TODO: Remove with Ceph >= 19.2.3
-+      (fetchpatch2 {
-+        name = "ceph-squid-client-disallow-unprivileged-users-to-escalate-root-privileges.patch";
-+        url = "https://github.com/ceph/ceph/commit/380da5049e8ea7c35f34022fba24d3e2d4db6dd8.patch?full_index=1";
-+        hash = "sha256-hVJ1v/n2YCJLusw+DEyK12MG73sJ/ccwbSc+2pLRxvw=";
-+      })
-+
-     ];
- 
-     nativeBuildInputs = [
+In ~10 hours I can report their build results.

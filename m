@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Redhawk18" <Redhawk18@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crosvm: 0-unstable-2025-06-17 -> 0-unstable-2025-06-26
-Date: Fri, 27 Jun 2025 18:03:10 +0000
-Message-ID: <420423.merged.1751047390@nixpkgs.nixlore.dev>
-In-Reply-To: <420423@nixpkgs.nixlore.dev>
-References: <420423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust: 1.87.0 -> 1.88.0
+Date: Fri, 27 Jun 2025 18:10:11 +0000
+Message-ID: <420390.c3013978669@nixpkgs.nixlore.dev>
+In-Reply-To: <420390@nixpkgs.nixlore.dev>
+References: <420390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420423
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420390#issuecomment-3013978669
+X-GitHub-Login: Redhawk18
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3d8d3359788f15539ab8d8732e459bdbfb9a93c6.
+built cargo on `x86_64-linux`

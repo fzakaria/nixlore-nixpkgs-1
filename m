@@ -1,17 +1,81 @@
-From: "toyboot4e" <toyboot4e@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] online-judge-verify-helper: init at 5.6.0
-Date: Fri, 27 Jun 2025 14:49:02 +0000
-Message-ID: <420544.rc2172211797@nixpkgs.nixlore.dev>
-In-Reply-To: <420544.patch.4e0a5c2b25f1@nixpkgs.nixlore.dev>
-References: <420544@nixpkgs.nixlore.dev> <420544.patch.4e0a5c2b25f1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] voicevox: 0.23.0 -> 0.24.1; voicevox-engine: 0.23.0 -> 0.24.0; voicevox-core: 0.15.7 -> 0.15.8; python313Packages.kanalizer: init at 0.1.1
+Date: Fri, 27 Jun 2025 14:49:40 +0000
+Message-ID: <420296.r2966875676@nixpkgs.nixlore.dev>
+In-Reply-To: <420296@nixpkgs.nixlore.dev>
+References: <420296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420544#discussion_r2172211797
-X-GitHub-Login: toyboot4e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420296#pullrequestreview-2966875676
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+Approved.
 
-Sorry, I'll remove this change
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 420296`
+
+Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/15927937805
+
+---
+### `x86_64-linux` (sandbox = true)
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.kanalizer
+- python312Packages.kanalizer.dist
+- python313Packages.kanalizer
+- python313Packages.kanalizer.dist
+- voicevox
+- voicevox-core
+- voicevox-engine
+- voicevox-engine.dist
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.kanalizer
+- python312Packages.kanalizer.dist
+- python313Packages.kanalizer
+- python313Packages.kanalizer.dist
+- voicevox
+- voicevox-core
+- voicevox-engine
+- voicevox-engine.dist
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.kanalizer
+- python312Packages.kanalizer.dist
+- python313Packages.kanalizer
+- python313Packages.kanalizer.dist
+- voicevox
+- voicevox-core
+- voicevox-engine
+- voicevox-engine.dist
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.kanalizer
+- python312Packages.kanalizer.dist
+- python313Packages.kanalizer
+- python313Packages.kanalizer.dist
+- voicevox
+- voicevox-core
+- voicevox-engine
+- voicevox-engine.dist
+
+Reviewed-by: eljamm <eljamm@users.noreply.github.com>

@@ -1,18 +1,24 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: freecad: assembly mode fails to open because PySide2 can't be found
-Date: Fri, 27 Jun 2025 18:52:28 +0000
-Message-ID: <420391.c3014075612@nixpkgs.nixlore.dev>
-In-Reply-To: <420391@nixpkgs.nixlore.dev>
-References: <420391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] firefox-{beta,devedition}-unwrapped: 140.0b9 -> 141.0b2
+Date: Fri, 27 Jun 2025 18:52:44 +0000
+Message-ID: <420273.c3014076068@nixpkgs.nixlore.dev>
+In-Reply-To: <420273@nixpkgs.nixlore.dev>
+References: <420273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/420391#issuecomment-3014075612
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420273#issuecomment-3014076068
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh i suspect i know.... I recently removed the Qt5 version of freecad because it depended on pyside2 which is broken on python 3.13 and also very crusty, while upstream distributes qt6 on most of the official channels.
+Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
 
-I suspect you had some piece of code cached in some state directory loading pyside2?
-This would be very hard to prove/debug, but i suspect there was an unclean update because of caches...
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-24.11
+git worktree add -d .worktree/backport-420273-to-release-24.11 origin/release-24.11
+cd .worktree/backport-420273-to-release-24.11
+git switch --create backport-420273-to-release-24.11
+git cherry-pick -x 6c57a54925d72a9142c65c1171c0e86a93c8ae50 b79ae227e152989f0abd2fe5e34bb5cfefddbf1f
+```

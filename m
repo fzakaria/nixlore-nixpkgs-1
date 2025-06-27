@@ -1,24 +1,20 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] firefox-unwrapped: 140.0 -> 140.0.1
-Date: Fri, 27 Jun 2025 02:20:33 +0000
-Message-ID: <420369.c3011139270@nixpkgs.nixlore.dev>
-In-Reply-To: <420369@nixpkgs.nixlore.dev>
-References: <420369@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.05] firefox-unwrapped: 140.0 -> 140.0.1
+Date: Fri, 27 Jun 2025 02:20:48 +0000
+Message-ID: <420407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420369#issuecomment-3011139270
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420407
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
+Bot-based backport to `release-25.05`, triggered by a label in #420369.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.11
-git worktree add -d .worktree/backport-420369-to-release-24.11 origin/release-24.11
-cd .worktree/backport-420369-to-release-24.11
-git switch --create backport-420369-to-release-24.11
-git cherry-pick -x 484e2f243a29d3be86c33c44b233ef26a36e695b fce68634c523157701fe868d5a782db33789fb8a
-```
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/420407
+base-commit: 3bf47d71b99e43f1c8bc6cfdec0c8d55a0fe6acf

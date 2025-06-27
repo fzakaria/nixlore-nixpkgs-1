@@ -1,15 +1,15 @@
-From: "me-it-is" <me-it-is@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: floorp: floorp sometimes crashes when navigating youtube
-Date: Fri, 27 Jun 2025 19:37:52 +0000
-Message-ID: <418473.c3014185108@nixpkgs.nixlore.dev>
-In-Reply-To: <418473@nixpkgs.nixlore.dev>
-References: <418473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [25.05] prusa-slicer: 2.9.0 -> 2.9.2
+Date: Fri, 27 Jun 2025 19:40:32 +0000
+Message-ID: <418163.merged.1751053232@nixpkgs.nixlore.dev>
+In-Reply-To: <418163@nixpkgs.nixlore.dev>
+References: <418163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/418473#issuecomment-3014185108
-X-GitHub-Login: me-it-is
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418163
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Im currently trying to find the exact commit that causes the issue but its taking a while because of the long rebuild times, but i will post them here once im done
+Merged into release-25.05 as 97a894b4724417c5f434939aa6e5043c503efab6.

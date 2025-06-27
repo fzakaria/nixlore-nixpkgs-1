@@ -1,15 +1,19 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdfarranger: 1.12.0 -> 1.12.1
+Subject: Re: [PATCH 0/2] kodiPackages.sendtokodi: fix PYTHON_PATH conflict with Kodi and yt-dlp
 Date: Fri, 27 Jun 2025 12:00:33 +0000
-Message-ID: <420187.c3012773852@nixpkgs.nixlore.dev>
-In-Reply-To: <420187@nixpkgs.nixlore.dev>
-References: <420187@nixpkgs.nixlore.dev>
+Message-ID: <420504.r2966262662@nixpkgs.nixlore.dev>
+In-Reply-To: <420504@nixpkgs.nixlore.dev>
+References: <420504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420187#issuecomment-3012773852
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420504#pullrequestreview-2966262662
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport: https://github.com/NixOS/nixpkgs/pull/420505
+Approved.
+
+Otherwise LGTM
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

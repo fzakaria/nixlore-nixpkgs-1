@@ -1,28 +1,20 @@
-From: "octvs" <octvs@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [25.05] pdfarranger: 1.11.1 -> 1.12.1
-Date: Fri, 27 Jun 2025 13:25:55 +0000
-Message-ID: <420505.c3013085743@nixpkgs.nixlore.dev>
-In-Reply-To: <420505@nixpkgs.nixlore.dev>
-References: <420505@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] plover.dev: 4.0.0.dev10 -> 4.0.2
+Date: Fri, 27 Jun 2025 13:26:14 +0000
+Message-ID: <420529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420505#issuecomment-3013085743
-X-GitHub-Login: octvs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420529
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.05`, triggered by a label in #415144.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 420505`
-Commit: `5d776b557e324528607f947411ee6e69d248c760`
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- pdfarranger
-- pdfarranger.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/420529
+base-commit: 1875da7f49a86b4af12a4361a77fbf98786f39ad

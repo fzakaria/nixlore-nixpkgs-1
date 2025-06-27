@@ -1,37 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cdrtools: unpin llvmPackages_14
-Date: Fri, 27 Jun 2025 13:36:09 +0000
-Message-ID: <420515.c3013118299@nixpkgs.nixlore.dev>
-In-Reply-To: <420515@nixpkgs.nixlore.dev>
-References: <420515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] broot: 1.46.5 -> 1.47.0
+Date: Fri, 27 Jun 2025 13:36:55 +0000
+Message-ID: <420331.r2966623693@nixpkgs.nixlore.dev>
+In-Reply-To: <420331@nixpkgs.nixlore.dev>
+References: <420331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420515#issuecomment-3013118299
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420331#pullrequestreview-2966623693
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 420515`
-Commit: `e46de4648ac3ab96226eff2af82fbed76273910d`
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 3 packages built:
-
-- dvdplusrwtools
-- quickemu
-- terraform-providers.libvirt
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- dvdplusrwtools
-- terraform-providers.libvirt
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>

@@ -1,34 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pnpm: 10.12.3 -> 10.12.4
-Date: Fri, 27 Jun 2025 21:23:46 +0000
-Message-ID: <420635.patch.dc90d0beefab@nixpkgs.nixlore.dev>
-In-Reply-To: <420635@nixpkgs.nixlore.dev>
-References: <420635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] honeyfetch: init at 0-unstable-2025-06-27
+Date: Fri, 27 Jun 2025 21:24:28 +0000
+Message-ID: <420610.c3014383358@nixpkgs.nixlore.dev>
+In-Reply-To: <420610@nixpkgs.nixlore.dev>
+References: <420610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420635/commits/dc90d0beefabd18ccaec2b786f19c8f4d29fa675
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420610#issuecomment-3014383358
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ed36821449e7d093bd55afe65378cedd653d6db7)
----
- pkgs/development/tools/pnpm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+https://github.com/ahoneybun/honeyfetch is a 404 to me?
 
-diff --git a/pkgs/development/tools/pnpm/default.nix b/pkgs/development/tools/pnpm/default.nix
-index 93ce38acf6b2..f80c99449696 100644
---- a/pkgs/development/tools/pnpm/default.nix
-+++ b/pkgs/development/tools/pnpm/default.nix
-@@ -16,8 +16,8 @@ let
-       hash = "sha256-z4anrXZEBjldQoam0J1zBxFyCsxtk+nc6ax6xNxKKKc=";
-     };
-     "10" = {
--      version = "10.12.3";
--      hash = "sha256-6XFzlGofF14dbCJFJ5Z6X0aLSCFXL69qxSf97O+sZM0=";
-+      version = "10.12.4";
-+      hash = "sha256-yt/Z5sn8wst2/nwHeaUlC2MomK6l9T2DOnNpDHeneNk=";
-     };
-   };
- 
+```
+$ curl -sIL https://github.com/ahoneybun/honeyfetch | head -n2
+HTTP/2 404
+date: Fri, 27 Jun 2025 21:15:04 GMT
+```
+
+You do have a [fork of freshfetch (link to diff at time of writing this comment)](https://github.com/K4rakara/freshfetch/compare/ace04ea8b0eb55d1deee6ad2daa3f45cc913f5ab...ahoneybun:freshfetch:7a857ee5ddf10909c17ee7591a399281ed2a3810), but it doesn't really do much, except for a `nix-store` and `nix-env` query to measure the system closure, which I think could get contributed upstream...
+
+Also even [freshfetch](https://repology.org/project/freshfetch/versions) only seems to be available in nixpkgs and the AUR, so even the project you are forking is questionable for suitability to nixpkgs at best...
+
+Thanks for maintaining various cosmic apps in nixpkgs, but I think you're better off using a flake for this application.

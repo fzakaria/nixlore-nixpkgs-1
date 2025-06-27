@@ -1,50 +1,40 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos-rebuild-ng: fix test failure introduced in #420352
-Date: Fri, 27 Jun 2025 10:49:41 +0000
-Message-ID: <420495@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos-rebuild-ng: fix tests when `withReexec = true`
+Date: Fri, 27 Jun 2025 10:49:42 +0000
+Message-ID: <420495.patch.e18c13918771@nixpkgs.nixlore.dev>
+In-Reply-To: <420495@nixpkgs.nixlore.dev>
+References: <420495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420495
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420495/commits/e18c139187712e7739cc88a5ee7a1dbd7fb24a76
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix a test failure introduced in #420352 when `nixos-rebuild-ng` is built with `withReexec = true; withNgSuffix = false;` (that is the default when building it for NixOS, but not as a package).
-
-This error was not caught in the tests, this is why we are adding a new test to make sure this case is tested.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_main.py | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/420495
-base-commit: 01e0a89fe33adac25178fc03e334c9389071b1ba
+diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_main.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_main.py
+index fdf4cdb31a96..425997aa82b1 100644
+--- a/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_main.py
++++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_main.py
+@@ -132,7 +132,7 @@ def test_parse_args() -> None:
+ @patch("os.execve", autospec=True)
+ @patch(get_qualified_name(nr.nix.build), autospec=True)
+ def test_reexec(mock_build: Mock, mock_execve: Mock, monkeypatch: MonkeyPatch) -> None:
+-    monkeypatch.setattr(nr, "EXECUTABLE", "nixos-rebuild-ng")
++    monkeypatch.setattr(nr.services, "EXECUTABLE", "nixos-rebuild-ng")
+     argv = ["/path/bin/nixos-rebuild-ng", "switch", "--no-flake"]
+     args, _ = nr.parse_args(argv)
+     mock_build.return_value = Path("/path")
+@@ -178,7 +178,7 @@ def test_reexec(mock_build: Mock, mock_execve: Mock, monkeypatch: MonkeyPatch) -
+ def test_reexec_flake(
+     mock_build: Mock, mock_execve: Mock, monkeypatch: MonkeyPatch
+ ) -> None:
+-    monkeypatch.setattr(nr, "EXECUTABLE", "nixos-rebuild-ng")
++    monkeypatch.setattr(nr.services, "EXECUTABLE", "nixos-rebuild-ng")
+     argv = ["/path/bin/nixos-rebuild-ng", "switch", "--flake"]
+     args, _ = nr.parse_args(argv)
+     mock_build.return_value = Path("/path")

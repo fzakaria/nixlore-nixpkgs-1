@@ -1,25 +1,21 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bitwarden-desktop: 2025.5.1 -> 2025.6.0
-Date: Fri, 27 Jun 2025 13:16:31 +0000
-Message-ID: <420516.c3013051205@nixpkgs.nixlore.dev>
-In-Reply-To: <420516@nixpkgs.nixlore.dev>
-References: <420516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.chrischinchilla.vscode-pandoc: 0.4.8 -> 0.6.2
+Date: Fri, 27 Jun 2025 13:17:25 +0000
+Message-ID: <420443.c3013053963@nixpkgs.nixlore.dev>
+In-Reply-To: <420443@nixpkgs.nixlore.dev>
+References: <420443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420516#issuecomment-3013051205
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420443#issuecomment-3013053963
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I manually cloned the repo and ran `npm ci --ignore-scripts` in the apps/cli directory.
+Huh it's doing the thing where it opens a the same PR after the last one was merged: https://github.com/NixOS/nixpkgs/pull/420122
 
-In 2025.5.1, the root node_modules directory gets generated, but I don't get an apps/cli/node_modules directory.
+Guess I have to do some more troubleshooting.
 
-In 2025.6.0, apps/cli/node_modules gets generated, and the only thing inside is the `open` package.
-This is what we see from the error logs.
+(This doesn't cause any issues except opening completely unnecessary PRs and adding empty commits if they get merged, so this should be fixed but it's not *terribly* bad)
 
-In the current `main` branch, even more things get placed under `apps/cli/node_modules`:
-(define-lazy-prop, is-docker, is-wsl, open)
-
-I am not yet sure what is going on
+Update: Yea that was a stupid bug. Fixed in https://github.com/PandapipBot/PandapipBot/commit/4ac46fa8ebffddb687025a1faea018c39ab6cac4

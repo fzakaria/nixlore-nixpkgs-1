@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ffmpeg: fix nvcc build
-Date: Fri, 27 Jun 2025 23:05:44 +0000
-Message-ID: <416101.closed.1751065544@nixpkgs.nixlore.dev>
+Date: Fri, 27 Jun 2025 23:05:45 +0000
+Message-ID: <416101.reopened.1751065545@nixpkgs.nixlore.dev>
 In-Reply-To: <416101@nixpkgs.nixlore.dev>
 References: <416101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

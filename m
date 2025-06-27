@@ -1,17 +1,27 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "FKouhai" <FKouhai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprlux: init at 0.1.8
-Date: Fri, 27 Jun 2025 18:36:01 +0000
-Message-ID: <420004.r2967585885@nixpkgs.nixlore.dev>
-In-Reply-To: <420004@nixpkgs.nixlore.dev>
-References: <420004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] schedule: init at 0-unstable-2025-03-17
+Date: Fri, 27 Jun 2025 18:42:41 +0000
+Message-ID: <419639.rc2172662549@nixpkgs.nixlore.dev>
+In-Reply-To: <419639.rc2171334468@nixpkgs.nixlore.dev>
+References: <419639@nixpkgs.nixlore.dev> <419639.rc2171334468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420004#pullrequestreview-2967585885
-X-GitHub-Login: 0xda157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419639#discussion_r2172662549
+X-GitHub-Login: FKouhai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/sc/schedule/package.nix b/pkgs/by-name/sc/schedule/package.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +    gtk4
+> +    json-glib
+> +    libadwaita
+> +    gettext
+> +  ];
+> +
+> +  meta = {
+> +    description = "Kanban-styled planner that aims to help you organize your week!";
 
-Reviewed-by: 0xda157 <0xda157@users.noreply.github.com>
+just changed it, thank you!

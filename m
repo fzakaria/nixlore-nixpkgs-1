@@ -1,20 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] openbao: 2.2.2 -> 2.3.1
-Date: Fri, 27 Jun 2025 09:13:59 +0000
-Message-ID: <420477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openbao: 2.2.2 -> 2.3.1
+Date: Fri, 27 Jun 2025 09:14:00 +0000
+Message-ID: <420081.c3012303868@nixpkgs.nixlore.dev>
+In-Reply-To: <420081@nixpkgs.nixlore.dev>
+References: <420081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420477
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420081#issuecomment-3012303868
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #420081.
+Hi,
 
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+Have add backport label to 25.05 because this have CVE fixe in this release.
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/420477
-base-commit: f57f8dfc5df238946f2cdc070c2a29c2839d19e2
+Best Regards

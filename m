@@ -1,24 +1,38 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "VincentSaelzler" <VincentSaelzler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lp_solve: fix cross-compilation
-Date: Fri, 27 Jun 2025 02:17:08 +0000
-Message-ID: <419322.c3011132674@nixpkgs.nixlore.dev>
-In-Reply-To: <419322@nixpkgs.nixlore.dev>
-References: <419322@nixpkgs.nixlore.dev>
+Subject: Re: nixos/ollama: AMD GPU Not Detected Until Manual Service Restart
+Date: Fri, 27 Jun 2025 02:23:20 +0000
+Message-ID: <419097.c3011144380@nixpkgs.nixlore.dev>
+In-Reply-To: <419097@nixpkgs.nixlore.dev>
+References: <419097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419322#issuecomment-3011132674
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/419097#issuecomment-3011144380
+X-GitHub-Login: VincentSaelzler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Btw, I have some concerns about having to launch an emulator during build time. Is it a good approach in general? And would `x86_64-linux` > `x86_64-linux` non-cross build launch it?
+_Update:_ Apologies, the system was on the stable branch before. I switched the system as a whole to the unstable branch. Before, Ollama was the stable version, now it is the unstable version.
+
+There is no change in the behavior of the system. The bug still persists.
+
 ```sh
-$ nix eval --impure --expr 'with import <nixpkgs> {}; stdenv.hostPlatform.emulator buildPackages'
-"/nix/store/wjq0dhc78n818mmcl7lg7da64ds3iai3-exec/bin/exec"
+# updated (unstable) system metadata
+nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.15.3, NixOS, 25.11 (Xantusia), 25.11pre820854.30a61f056ac4`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.3`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/store/v4lw1xzkzyqisqkvliki65hg0rv76kri-nixos/nixos`
 ```
-when the buildPlatform can natively execute the hostPlatform then the "emulator" just `exec`'s its command. it's a fine thing to do.
 
-> Also, is it okay to declare and export env variables like I did? How idiomatic is it? I've seen [makeFlags](https://nixos.org/manual/nixpkgs/stable/#var-stdenv-makeFlags), but it only works with Make.
+```sh
+# ollama version info
+readlink -f $(which ollama)
+/nix/store/kah28w67i994r15qiz7v3qfyprjg8wx0-ollama-0.9.1/bin/ollama
 
-for this specific case, you can use `replaceVars`, like [this](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/python-modules/pulsectl/default.nix#L25)
+ollama --version
+ollama version is 0.9.1
+```

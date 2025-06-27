@@ -1,15 +1,24 @@
-From: "GKHWB" <GKHWB@users.noreply.github.com>
+From: "nikableh" <nikableh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jellyfin-tui:1.1.3->1.2.1
-Date: Fri, 27 Jun 2025 19:05:34 +0000
-Message-ID: <419402.c3014104993@nixpkgs.nixlore.dev>
-In-Reply-To: <419402@nixpkgs.nixlore.dev>
-References: <419402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lp_solve: fix cross-compilation
+Date: Fri, 27 Jun 2025 19:23:50 +0000
+Message-ID: <419322.rc2172717642@nixpkgs.nixlore.dev>
+In-Reply-To: <419322.rc2162048850@nixpkgs.nixlore.dev>
+References: <419322@nixpkgs.nixlore.dev> <419322.rc2162048850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419402#issuecomment-3014104993
-X-GitHub-Login: GKHWB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419322#discussion_r2172717642
+X-GitHub-Login: nikableh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually fixed the formatting issues this time, something in my editor config was causing issues with tabs
+> diff --git a/pkgs/applications/science/math/lp_solve/default.nix b/pkgs/applications/science/math/lp_solve/default.nix
+> @@ -23,6 +25,9 @@ stdenv.mkDerivation rec {
+>      ]
+>      ++ lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64) [
+>        autoSignDarwinBinariesHook
+> +    ]
+> +    ++ [
+> +      binutils
+
+Fixed.

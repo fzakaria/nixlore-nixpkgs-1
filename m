@@ -1,36 +1,49 @@
-From: "simaotwx" <simaotwx@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd: missing systemd-sysupdated service
-Date: Fri, 27 Jun 2025 11:49:44 +0000
-Message-ID: <420485.c3012737406@nixpkgs.nixlore.dev>
-In-Reply-To: <420485@nixpkgs.nixlore.dev>
-References: <420485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diffoci: 0.1.6 -> 0.1.7
+Date: Fri, 27 Jun 2025 11:50:14 +0000
+Message-ID: <420328.c3012738690@nixpkgs.nixlore.dev>
+In-Reply-To: <420328@nixpkgs.nixlore.dev>
+References: <420328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/420485#issuecomment-3012737406
-X-GitHub-Login: simaotwx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420328#issuecomment-3012738690
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The relevant option is here:
-https://github.com/systemd/systemd/blob/v257-stable/meson_options.txt#L111C1-L113C63
+## `nixpkgs-review` result
 
-```
-option('sysupdated', type: 'combo', value : 'auto',
-       choices : ['auto', 'enabled', 'disabled'],
-       description : 'install the systemd-sysupdated service')
-```
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-`withSysupdate` does exist here: https://github.com/NixOS/nixpkgs/blob/nixos-25.05/pkgs/os-specific/linux/systemd/default.nix#L156
+Command: `nixpkgs-review pr 420328`
 
-But `withSysupdated` is missing, so I think the goal is to add `withSysupdated` at the top along with:
+Logs: https://github.com/06kellyjac/nixpkgs-review-gha/actions/runs/15925493855
 
-at [this line](https://github.com/NixOS/nixpkgs/blob/nixos-25.05/pkgs/os-specific/linux/systemd/default.nix#L191)
-```
-assert withSysupdated -> withSysupdate;
-```
+---
+### `x86_64-linux` (sandbox = true)
 
-and at [this line](https://github.com/NixOS/nixpkgs/blob/nixos-25.05/pkgs/os-specific/linux/systemd/default.nix#L560)
-```
-      (lib.mesonEnable "sysupdated" withSysupdated)
-```
+  :white_check_mark: 1 package built:
+
+- diffoci
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- diffoci
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- diffoci
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- diffoci

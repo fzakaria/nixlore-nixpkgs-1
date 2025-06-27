@@ -1,49 +1,17 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "kesor" <kesor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd-lsp: init at 0.1.0
-Date: Fri, 27 Jun 2025 12:12:38 +0000
-Message-ID: <420044.c3012813960@nixpkgs.nixlore.dev>
-In-Reply-To: <420044@nixpkgs.nixlore.dev>
-References: <420044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] opencode: 0.0.52 -> 0.1.194
+Date: Fri, 27 Jun 2025 12:18:03 +0000
+Message-ID: <419604.c3012831449@nixpkgs.nixlore.dev>
+In-Reply-To: <419604@nixpkgs.nixlore.dev>
+References: <419604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420044#issuecomment-3012813960
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419604#issuecomment-3012831449
+X-GitHub-Login: kesor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+I am trying to use this derivation, but the binary is just bun. Each time I run `opencode -h` all I get is bun, `opencode --version`, 1.2.17, which is bun's version.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 420044`
-
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/15925850688
-
----
-### `x86_64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- systemd-lsp
-
----
-### `aarch64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- systemd-lsp
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- systemd-lsp
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- systemd-lsp
+Doesn't the opencode project provide the actual project in its releases? Why would they package bun?!

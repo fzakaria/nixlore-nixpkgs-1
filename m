@@ -1,27 +1,27 @@
-From: "paperdigits" <paperdigits@users.noreply.github.com>
+From: "zhaofengli" <zhaofengli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] euphonica: init at 0.94.1-alpha
-Date: Fri, 27 Jun 2025 18:36:09 +0000
-Message-ID: <420363.rc2172653555@nixpkgs.nixlore.dev>
-In-Reply-To: <420363.patch.2aaf840753f4@nixpkgs.nixlore.dev>
-References: <420363@nixpkgs.nixlore.dev> <420363.patch.2aaf840753f4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] py-wacz: init at 0.5.0
+Date: Fri, 27 Jun 2025 18:39:13 +0000
+Message-ID: <420437.rc2172657416@nixpkgs.nixlore.dev>
+In-Reply-To: <420437.rc2171123212@nixpkgs.nixlore.dev>
+References: <420437@nixpkgs.nixlore.dev> <420437.rc2171123212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420363#discussion_r2172653555
-X-GitHub-Login: paperdigits
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420437#discussion_r2172657416
+X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/eu/euphonica/package.nix b/pkgs/by-name/eu/euphonica/package.nix
-> @@ -0,0 +1,78 @@
+> diff --git a/pkgs/development/python-modules/cdxj-indexer/default.nix b/pkgs/development/python-modules/cdxj-indexer/default.nix
+> @@ -0,0 +1,61 @@
 > [...]
-> +    glib
-> +    gtk4
-> +    libadwaita
-> +    openssl
-> +    pango
-> +    pipewire
-> +    sqlite
-> +    desktop-file-utils
+> +    "cdxj_indexer"
+> +  ];
+> +
+> +  # Upstream specifies idna<3.0, but the issue that triggered the pinning
+> +  # has since been fixed: <https://github.com/webrecorder/cdxj-indexer/issues/26>
+> +  #
+> +  # Furthermore, we do not enable the signing feature at the moment.
+> +  dontCheckRuntimeDeps = true;
 
-Done
+I looked a bit deeper, and upstream appears to engage in the questionable practice of pinning transitive dependencies to solve package conflicts, and there are also dependencies that are completely unused. Overall it's a bit disappointing.

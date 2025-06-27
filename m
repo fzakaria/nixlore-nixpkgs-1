@@ -1,33 +1,30 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] triforce-lv2: refactor package; add myself as maintainer
-Date: Fri, 27 Jun 2025 04:49:01 +0000
-Message-ID: <419729.rc2170773375@nixpkgs.nixlore.dev>
-In-Reply-To: <419729.patch.edc4fedd7f01@nixpkgs.nixlore.dev>
-References: <419729@nixpkgs.nixlore.dev> <419729.patch.edc4fedd7f01@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.unsloth: 2025.5.9 -> 2025.6.5
+Date: Fri, 27 Jun 2025 05:04:06 +0000
+Message-ID: <419812.c3011680806@nixpkgs.nixlore.dev>
+In-Reply-To: <419812@nixpkgs.nixlore.dev>
+References: <419812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419729#discussion_r2170773375
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419812#issuecomment-3011680806
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tr/triforce-lv2/package.nix b/pkgs/by-name/tr/triforce-lv2/package.nix
-> @@ -2,35 +2,59 @@
-> [...]
-> +      - MacBook Air 15" (M2)
-> +    '';
-> +    license = lib.licenses.gpl2Plus;
-> +    maintainers = with lib.maintainers; [
-> +      normalcea
-> +      yuka
-> +    ];
-> +    platforms = lib.platforms.linux;
+## `nixpkgs-review` result
 
-```suggestion
-    platforms = [ "aarch64-linux" ];
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-https://github.com/chadmed/triforce?tab=readme-ov-file#why
+Command: `nixpkgs-review pr 419812`
+Commit: `f6820ee4c3806d74c54c765b83df6ae2284e3690`
 
-Doesn't make sense on other architectures; doesn't make sense on macOS
+---
+### `x86_64-linux`
+
+  :x: 4 packages failed to build:
+
+- python312Packages.unsloth
+- python312Packages.unsloth-zoo
+- python312Packages.unsloth-zoo.dist
+- python312Packages.unsloth.dist

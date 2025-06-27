@@ -1,27 +1,20 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/corteza: init, nixosTests.corteza: init
-Date: Fri, 27 Jun 2025 09:13:28 +0000
-Message-ID: <420428.rc2171348037@nixpkgs.nixlore.dev>
-In-Reply-To: <420428.patch.c721b7dfe981@nixpkgs.nixlore.dev>
-References: <420428@nixpkgs.nixlore.dev> <420428.patch.c721b7dfe981@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] openbao: 2.2.2 -> 2.3.1
+Date: Fri, 27 Jun 2025 09:13:59 +0000
+Message-ID: <420477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420428#discussion_r2171348037
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420477
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/development/corteza.nix b/nixos/modules/services/development/corteza.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +  ...
-> +}:
-> +let
-> +  cfg = config.services.corteza;
-> +in
-> +{
-> +  options.services.corteza = {
-> +    enable = lib.mkEnableOption "Corteza, a low-code platform";
+Bot-based backport to `release-25.05`, triggered by a label in #420081.
 
-It should be able to configure `port` and `openFirewall`
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/420477
+base-commit: f57f8dfc5df238946f2cdc070c2a29c2839d19e2

@@ -1,15 +1,16 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ibus-engines.typing-booster-unwrapped: 2.27.64 -> 2.27.65
-Date: Fri, 27 Jun 2025 17:22:59 +0000
-Message-ID: <419669.merged.1751044979@nixpkgs.nixlore.dev>
-In-Reply-To: <419669@nixpkgs.nixlore.dev>
-References: <419669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] input-leap: 3.0.2 -> 3.0.3
+Date: Fri, 27 Jun 2025 17:25:44 +0000
+Message-ID: <419991.c3013866565@nixpkgs.nixlore.dev>
+In-Reply-To: <419991@nixpkgs.nixlore.dev>
+References: <419991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419669
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419991#issuecomment-3013866565
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bb81be5acb36bca828eabc35df539150c5628116.
+Successfully created backport PR for `release-25.05`:
+- #420585

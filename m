@@ -1,12 +1,12 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aws-lambda-builders: 1.53.0 -> 1.56.0
-Date: Fri, 27 Jun 2025 20:59:19 +0000
-Message-ID: <403950.c3014342226@nixpkgs.nixlore.dev>
-In-Reply-To: <403950@nixpkgs.nixlore.dev>
-References: <403950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.willow: 1.9.0 -> 1.10.0
+Date: Fri, 27 Jun 2025 21:04:52 +0000
+Message-ID: <404000.c3014351628@nixpkgs.nixlore.dev>
+In-Reply-To: <404000@nixpkgs.nixlore.dev>
+References: <404000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403950#issuecomment-3014342226
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404000#issuecomment-3014351628
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,46 +16,60 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 403950`
-Commit: `5223488b8f71de8783ea59e6481521cf188205cb`
+Command: `nixpkgs-review pr 404000`
+Commit: `b56df4f02955aeee348f4e7e95427e4debe8a886`
 
 ---
 ### `x86_64-linux`
 
-  :x: 2 packages failed to build:
+  :x: 8 packages failed to build:
 
-- aws-sam-cli
-- aws-sam-cli.dist
+- python312Packages.wagtail-localize
+- python312Packages.wagtail-localize.dist
+- python312Packages.wagtail-modeladmin
+- python312Packages.wagtail-modeladmin.dist
+- python313Packages.wagtail-localize
+- python313Packages.wagtail-localize.dist
+- python313Packages.wagtail-modeladmin
+- python313Packages.wagtail-modeladmin.dist
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 12 packages built:
 
-- python312Packages.aws-lambda-builders
-- python312Packages.aws-lambda-builders.dist
-- python313Packages.aws-lambda-builders
-- python313Packages.aws-lambda-builders.dist
+- python312Packages.wagtail
+- python312Packages.wagtail-factories
+- python312Packages.wagtail-factories.dist
+- python312Packages.wagtail.dist
+- python312Packages.willow
+- python312Packages.willow.dist
+- python313Packages.wagtail
+- python313Packages.wagtail-factories
+- python313Packages.wagtail-factories.dist
+- python313Packages.wagtail.dist
+- python313Packages.willow
+- python313Packages.willow.dist
 
 ---
 
 Error logs: `x86_64-linux`
 
-aws-sam-cli
-<pre>adding 'samcli/vendor/serverlessrepo/parser.py'
-adding 'samcli/vendor/serverlessrepo/publish.py'
-adding 'aws_sam_cli-1.135.0.dist-info/METADATA'
-adding 'aws_sam_cli-1.135.0.dist-info/WHEEL'
-adding 'aws_sam_cli-1.135.0.dist-info/entry_points.txt'
-adding 'aws_sam_cli-1.135.0.dist-info/top_level.txt'
-adding 'aws_sam_cli-1.135.0.dist-info/RECORD'
-removing build/bdist.linux-x86_64/wheel
-Successfully built aws_sam_cli-1.135.0-py3-none-any.whl
-Finished creating a wheel...
-/build/source/dist /build/source
-Unpacking to: unpacked/aws_sam_cli-1.135.0...OK
-Repacking wheel as ./aws_sam_cli-1.135.0-py3-none-any.whl...OK
-/build/source
-Finished executing pypaBuildPhase
-Running phase: pythonRuntimeDepsCheckHook
-@nix { "action": "setPhase", "phase": "pythonRuntimeDepsCheckHook" }
-Executing pythonRuntimeDepsCheck
-Checking runtime dependencies for aws_sam_cli-1.135.0-py3-none-any.whl
-  - aws-lambda-builders==1.53.0 not satisfied by version 1.54.0</pre>
+python312Packages.wagtail-modeladmin
+<pre>unpacking source archive /nix/store/sa99gx5zj613m7rs7yifb2vszdm956ik-source
+source root is source
+setting SOURCE_DATE_EPOCH to timestamp 315619200 of file "source/wagtail_modeladmin/wagtail_hooks.py"
+Running phase: patchPhase
+@nix { "action": "setPhase", "phase": "patchPhase" }
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+@nix { "action": "setPhase", "phase": "updateAutotoolsGnuConfigScriptsPhase" }
+Running phase: configurePhase
+@nix { "action": "setPhase", "phase": "configurePhase" }
+no configure script, doing nothing
+Running phase: buildPhase
+@nix { "action": "setPhase", "phase": "buildPhase" }
+Executing pypaBuildPhase
+Creating a wheel...
+pypa build flags: --no-isolation --outdir dist/ --wheel
+* Getting build dependencies for wheel...
+
+ERROR Missing dependencies:
+	Wagtail>=5.2
+	Willow[heif]<2,>=1.8.0 -> pillow-heif<0.22.0,>=0.13.0</pre>

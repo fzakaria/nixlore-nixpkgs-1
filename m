@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] rimsort: init at 1.0.30
-Date: Fri, 27 Jun 2025 15:23:24 +0000
-Message-ID: <418507.rc2172279565@nixpkgs.nixlore.dev>
+Date: Fri, 27 Jun 2025 15:23:46 +0000
+Message-ID: <418507.rc2172280121@nixpkgs.nixlore.dev>
 In-Reply-To: <418507.patch.ff90ff193ef0@nixpkgs.nixlore.dev>
 References: <418507@nixpkgs.nixlore.dev> <418507.patch.ff90ff193ef0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418507#discussion_r2172279565
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418507#discussion_r2172280121
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,14 +16,12 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,157 @@
 > [...]
 > +
-> +    mkdir -p $out/bin
-> +
-> +    makeWrapper \
-> +      ${python3Packages.python.interpreter} \
-> +      $out/bin/rimsort \
-> +      --add-flags "-m app" \
-> +      --chdir $out/usr/lib/rimsort \
+> +  buildInputs =
+> +    [
+> +      todds
+> +      steamfiles
+> +    ]
+> +    ++ builtins.attrValues {
+> +      inherit (python3Packages)
 
-```suggestion
-      --chdir $out/lib/rimsort \
-```
+We can simplify this by using with python3Packages.

@@ -1,45 +1,47 @@
-From: "Sizhe Zhao" <prc.zhao@outlook.com>
+From: "David McFarland" <corngood@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] ats2: fix build
-Date: Fri, 27 Jun 2025 14:33:24 +0000
-Message-ID: <420547.patch.05b17ac3606f@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] dotnetCorePackages.dotnet_{8..10}.vmr: ignore dotnet audit errors in fetch-deps
+Date: Fri, 27 Jun 2025 14:33:25 +0000
+Message-ID: <420547.patch.be5cd6aa6781@nixpkgs.nixlore.dev>
 In-Reply-To: <420547@nixpkgs.nixlore.dev>
 References: <420547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420547/commits/05b17ac3606f73183f4b7a852e5fddaa3bf61ff3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420547/commits/be5cd6aa6781aaf42838a53b15502d97d4060ecb
 X-GitHub-Login: ahbrosha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 617a1010b506fb99bfc77358d1173be627dc2564)
+(cherry picked from commit ebdae8aa4abf14367239001baafd20ff4ff38915)
 ---
- pkgs/by-name/at/ats2/package.nix | 15 ++++++++++++---
- 1 file changed, 12 insertions(+), 3 deletions(-)
+ pkgs/development/compilers/dotnet/stage0.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/pkgs/by-name/at/ats2/package.nix b/pkgs/by-name/at/ats2/package.nix
-index dfe6fe406525..8a648c98238d 100644
---- a/pkgs/by-name/at/ats2/package.nix
-+++ b/pkgs/by-name/at/ats2/package.nix
-@@ -37,9 +37,18 @@ stdenv.mkDerivation rec {
-     hash = "sha256-UWgDjFojPBYgykrCrJyYvVWY+Gc5d4aRGjTWjc528AM=";
-   };
- 
--  postPatch = lib.optionalString stdenv.cc.isClang ''
--    sed -i 's/gcc/clang/g' utils/*/DATS/atscc_util.dats
--  '';
-+  postPatch =
-+    ''
-+      for i in cstream intinf libgmp libjson-c libpcre; do
-+        ln -sf ../../../../../share/Makefile.gen contrib/atscntrb/atscntrb-hx-$i/SATS/DOCUGEN/Makefile.gen
-+      done
-+      for i in libcairo libsdl2; do
-+        ln -sf ../../../../../../share/Makefile.gen npm-utils/contrib/atscntrb/atscntrb-hx-$i/SATS/DOCUGEN/Makefile.gen
-+      done
-+    ''
-+    + lib.optionalString stdenv.cc.isClang ''
-+      sed -i 's/gcc/clang/g' utils/*/DATS/atscc_util.dats
-+    '';
- 
-   buildInputs = [ gmp ];
- 
+diff --git a/pkgs/development/compilers/dotnet/stage0.nix b/pkgs/development/compilers/dotnet/stage0.nix
+index acc28a0025c9..841b81f0544b 100644
+--- a/pkgs/development/compilers/dotnet/stage0.nix
++++ b/pkgs/development/compilers/dotnet/stage0.nix
+@@ -113,6 +113,7 @@ let
+                       -s //Project -t elem -n Import \
+                       -i \$prev -t attr -n Project -v "${./record-downloaded-packages.proj}" \
+                       repo-projects/Directory.Build.targets
++
+                     # make nuget-client use the standard arcade package-cache dir, which
+                     # is where we scan for dependencies
+                     xmlstarlet ed \
+@@ -121,6 +122,15 @@ let
+                       -s \$prev -t elem -n EnvironmentVariables \
+                       -i \$prev -t attr -n Include -v 'NUGET_PACKAGES=$(ProjectDirectory)artifacts/sb/package-cache/' \
+                       repo-projects/nuget-client.proj
++
++                    # https://github.com/dotnet/dotnet/pull/546
++                    for proj in arcade nuget-client; do
++                      xmlstarlet ed \
++                        --inplace \
++                        -s //Project -t elem -n PropertyGroup \
++                        -s \$prev -t elem -n NoWarn -v '$(NoWarn);NU1901' \
++                        src/$proj/Directory.Build.props
++                    done
+                   '';
+                 buildFlags = [ "--online" ] ++ old.buildFlags;
+                 prebuiltPackages = null;

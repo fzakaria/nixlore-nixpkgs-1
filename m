@@ -1,13 +1,13 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] doc: update platform support
-Date: Fri, 27 Jun 2025 15:09:07 +0000
-Message-ID: <401821.rc2172253630@nixpkgs.nixlore.dev>
+Date: Fri, 27 Jun 2025 15:10:34 +0000
+Message-ID: <401821.rc2172256139@nixpkgs.nixlore.dev>
 In-Reply-To: <401821.rc2171299921@nixpkgs.nixlore.dev>
 References: <401821@nixpkgs.nixlore.dev> <401821.rc2171299921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401821#discussion_r2172253630
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401821#discussion_r2172256139
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +| Triple                        | Support Tier | Channel Blockers | User Adoption | Hydra Support | Ofborg Support | Bootstrap Tarballs | Cross Compiling Support |
 
-Not until we find a reliable way to measure it, that can be represented as an actual number rather than one person's idea of "good".
+That's why I was thinking about the hw team doing a survey, if we can get concrete numbers of what people use then it'll be easier to break things down.

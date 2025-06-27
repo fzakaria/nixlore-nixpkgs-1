@@ -1,45 +1,101 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "GamerBene19" <GamerBene19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] godot: add darwin support
-Date: Fri, 27 Jun 2025 13:53:55 +0000
-Message-ID: <420528.c3013168716@nixpkgs.nixlore.dev>
-In-Reply-To: <420528@nixpkgs.nixlore.dev>
-References: <420528@nixpkgs.nixlore.dev>
+Subject: juno-theme: GTK4 Apps fail to find theme
+Date: Fri, 27 Jun 2025 13:53:58 +0000
+Message-ID: <420537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420528#issuecomment-3013168716
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/420537
+X-GitHub-Login: GamerBene19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Running godot in the sandbox (e.g. for the export test) results in:
+### Nixpkgs version
 
+- Unstable (25.11)
+
+### Describe the bug
+
+I have Juno theme configured via
 ```
-error: builder for '/nix/store/y673bb4gv9llg7i3vnfdjqc0x62i2wn3-godot-template-4.4.1-stable-export.drv' failed with exit code 134;
-       last 25 log lines:
-       > *** Terminating app due to uncaught exception 'NSInternalInconsistencyException', reason: 'Critical error: required built-in appearance SystemAppearance not found'
-       > *** First throw call stack:
-       > (
-       >   0   CoreFoundation                      0x000000018be0eca0 __exceptionPreprocess + 176
-       >  1   libobjc.A.dylib                     0x000000018b8d2b90 objc_exception_throw + 88
-       >    2   CoreFoundation                      0x000000018be0eb90 +[NSException exceptionWithName:reason:userInfo:] + 0
-       >        3   AppKit                              0x000000018fc9252c __33+[NSAppearance _initializeCoreUI]_block_invoke + 88
-       >      4   libdispatch.dylib                   0x000000018bb1485c _dispatch_client_callout + 16
-       >        5   libdispatch.dylib                   0x000000018bafda28 _dispatch_once_callout + 32
-       >  6   AppKit                              0x000000018fcb31f0 +[NSAppearance _aquaAppearance] + 60
-       >         7   AppKit                              0x000000018fc91c94 +[NSAppearance appearanceNamed:] + 32
-       >        8   AppKit                              0x000000018fc912e4 -[NSSystemAppearanceProxy init] + 124
-       >        9   AppKit                              0x000000018fc91258 __38+[NSSystemAppearanceProxy systemProxy]_block_invoke + 24
-       >         10  libdispatch.dylib                   0x000000018bb1485c _dispatch_client_callout + 16
-       >        11  libdispatch.dylib                   0x000000018bafda28 _dispatch_once_callout + 32
-       >  12  AppKit                              0x000000018fc91234 +[NSSystemAppearanceProxy systemProxy] + 60
-       >  13  AppKit                              0x000000018fc911c4 -[NSApplication(NSApplicationAppearance_Internal) _registerForAppearanceNotifications] + 32
-       >  14  AppKit                              0x000000018fc8ee1c -[NSApplication init] + 908
-       >  15  AppKit                              0x000000018fc8e8c4 +[NSApplication sharedApplication] + 128
-       >     16  godot.macos.editor.arm64            0x000000010030c49c _ZN8OS_MacOSC2Ev + 784
-       >       17  godot.macos.editor.arm64            0x000000010034273c main + 172
-       >   18  dyld                                0x000000018b912b98 start + 6076
-       > )
-       > libc++abi: terminating due to uncaught exception of type NSException
-       > /nix/store/h2mfmyzgdjlym84291gqz1v8cc9bsjcw-stdenv-darwin/setup: line 1776: 79585 Abort trap: 6           godot --headless --build-solutions -s create-scene.gd
+ gtk = {
+    enable = true;
+    theme = {
+      name = "Juno";
+      package = pkgs.juno-theme;
+    };
+    iconTheme = {
+      name = "Papirus-Dark";
+      package = pkgs.papirus-icon-theme;
+    };
+  };
 ```
+which creates `~/.config/gtk-4.0/gtk.css` with following content
+```
+/**
+ * GTK 4 reads the theme configured by gtk-theme-name, but ignores it.
+ * It does however respect user CSS, so import the theme from here.
+**/
+@import url("file:///nix/store/sh68hyi93aaj4ra0gnaz8fhs6y2gjs0d-juno-0.0.1/share/themes/Juno/gtk-4.0/gtk.css");
+```
+However, the specified directory does not contain a gtk-4.0 subdirectory:
+```
+[~] <> * ls -lh /nix/store/sh68hyi93aaj4ra0gnaz8fhs6y2gjs0d-juno-0.0.1/share/themes/Juno/
+total 52K
+dr-xr-xr-x 2 root root  20K  1. Jan 1970  assets
+dr-xr-xr-x 4 root root 4,0K  1. Jan 1970  cinnamon
+dr-xr-xr-x 3 root root 4,0K  1. Jan 1970  gnome-shell
+dr-xr-xr-x 4 root root 4,0K  1. Jan 1970  gtk-2.0
+dr-xr-xr-x 2 root root 4,0K  1. Jan 1970  gtk-3.0
+-r-xr-xr-x 3 root root  229  1. Jan 1970  index.theme
+dr-xr-xr-x 2 root root 4,0K  1. Jan 1970  metacity-1
+dr-xr-xr-x 2 root root 4,0K  1. Jan 1970  xfwm4
+```
+which causes GTK4 Programs (e.g. `pavucontrol`) to fail to load the theme
+```
+[~] <> * pavucontrol
+
+(pavucontrol:12019): Gtk-WARNING **: 15:50:17.021: Theme parser error: gtk.css:5:1-112: Failed to import: Error opening file /nix/store/sh68hyi93aaj4ra0gnaz8fhs6y2gjs0d-juno-0.0.1/share/themes/Juno/gtk-4.0/gtk.css: No such file or directory
+```
+### Steps to reproduce
+
+1. Add gtk config mentioned above and pavucontrol package
+2. Start pavucontrol, see default theme (instead of Juno)
+
+### Expected behaviour
+
+I'd expect the folder to contain the gtk-4.0 subfolder and pavucontrol to find the theme
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.33, NixOS, 25.11 (Xantusia), 25.11.20250617.9e83b64`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.3`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/store/ny8c07vsrfwcb1c4i3jcpbi3qi4w9wy6-source`
+
+### Notify maintainers
+
+@gvolpe
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/420537

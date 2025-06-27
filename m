@@ -1,73 +1,48 @@
-From: "jopejoe1" <jopejoe1@missing.ninja>
+From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.gftools: 0.9.85 -> 0.9.86
-Date: Fri, 27 Jun 2025 19:16:35 +0000
-Message-ID: <420616.patch.c37985699555@nixpkgs.nixlore.dev>
-In-Reply-To: <420616@nixpkgs.nixlore.dev>
-References: <420616@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] papirus-maia-icon-theme: fix build
+Date: Fri, 27 Jun 2025 19:23:17 +0000
+Message-ID: <420617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420616/commits/c37985699555f89a42d1124134a30403a9bd3741
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420617
+X-GitHub-Login: amadejkastelic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/gftools/default.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+Closes #420454
 
-diff --git a/pkgs/development/python-modules/gftools/default.nix b/pkgs/development/python-modules/gftools/default.nix
-index 720335d69654..42424aeb4a0c 100644
---- a/pkgs/development/python-modules/gftools/default.nix
-+++ b/pkgs/development/python-modules/gftools/default.nix
-@@ -15,6 +15,7 @@
-   bumpfontversion,
-   coreutils,
-   diffenator2,
-+  ffmpeg-python,
-   font-v,
-   fontbakery,
-   fontfeatures,
-@@ -61,14 +62,14 @@ let
- in
- buildPythonPackage rec {
-   pname = "gftools";
--  version = "0.9.85";
-+  version = "0.9.86";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "googlefonts";
-     repo = "gftools";
-     tag = "v${version}";
--    hash = "sha256-D7s4msdJFiBlIvREiOqLACDwciNi9Di0dRB+qLpfhFY=";
-+    hash = "sha256-4N27R+rbPSnxg701OGtrD7/iwTaUBdhp528+9n4ZIt8=";
-   };
- 
-   postPatch = ''
-@@ -91,7 +92,7 @@ buildPythonPackage rec {
- 
-     substituteInPlace \
-       Lib/gftools/builder/operations/autohintOTF.py \
--      --replace-fail '"otfautohint' '"${lib.getExe' afdko "otfautohint"}'
-+      --replace-fail 'otfautohint' '${lib.getExe' afdko "otfautohint"}'
- 
-     substituteInPlace \
-       Lib/gftools/builder/operations/paintcompiler.py \
-@@ -106,7 +107,7 @@ buildPythonPackage rec {
-       --replace-fail '"cp' '"${lib.getExe' coreutils "cp"}'
- 
-     substituteInPlace \
--      Lib/gftools/builder/operations/{fix,remap,autohint,buildStat,addSubset,remapLayout,buildVTT}.py \
-+      Lib/gftools/builder/operations/{fix,remap,autohint,buildStat,addSubset,remapLayout,buildVTT,buildAvar2}.py \
-       --replace-fail '"gftools' '"${placeholder "out"}/bin/gftools'
- 
-     substituteInPlace \
-@@ -135,6 +136,7 @@ buildPythonPackage rec {
-       beautifulsoup4
-       brotli
-       bumpfontversion
-+      ffmpeg-python
-       font-v
-       fontfeatures
-       fontmake
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/420617
+base-commit: 5f4000841c45003d6b0b2add4f8e9e00c8e6b92a

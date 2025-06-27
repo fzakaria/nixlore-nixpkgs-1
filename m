@@ -1,27 +1,20 @@
-From: "paperdigits" <paperdigits@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] euphonica: init at 0.94.1-alpha
-Date: Fri, 27 Jun 2025 02:59:15 +0000
-Message-ID: <420363.rc2170618782@nixpkgs.nixlore.dev>
-In-Reply-To: <420363.rc2170181964@nixpkgs.nixlore.dev>
-References: <420363@nixpkgs.nixlore.dev> <420363.rc2170181964@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] matrix-authentication-service: 0.16.0 -> 0.17.1
+Date: Fri, 27 Jun 2025 03:01:07 +0000
+Message-ID: <420409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420363#discussion_r2170618782
-X-GitHub-Login: paperdigits
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420409
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/eu/euphonica/package.nix b/pkgs/by-name/eu/euphonica/package.nix
-> @@ -0,0 +1,84 @@
-> [...]
-> +  pipewire,
-> +  sqlite,
-> +  desktop-file-utils,
-> +  libxml2,
-> +  darwin,
-> +}:
-> +
-> +stdenv.mkDerivation rec {
+Bot-based backport to `release-25.05`, triggered by a label in #419671.
 
-Done I think ;)
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/420409
+base-commit: f2ddfea970766814902ea9b5d630198b2c2de43a

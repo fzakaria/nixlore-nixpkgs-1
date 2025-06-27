@@ -1,15 +1,15 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_maple-mono_7.2_=E2=86=92_7.3?=
-Date: Fri, 27 Jun 2025 03:10:06 +0000
-Message-ID: <414560.closed.1750993806@nixpkgs.nixlore.dev>
-In-Reply-To: <414560@nixpkgs.nixlore.dev>
-References: <414560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyaml: 25.1.0 -> 25.5.0
+Date: Fri, 27 Jun 2025 07:48:48 +0000
+Message-ID: <414636.merged.1751010528@nixpkgs.nixlore.dev>
+In-Reply-To: <414636@nixpkgs.nixlore.dev>
+References: <414636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/414560
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414636
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as a64e3f51f12016405495996abb2690d2a5b6e807.

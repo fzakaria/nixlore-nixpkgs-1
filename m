@@ -1,15 +1,15 @@
 From: "abysssol" <abysssol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ollama: 0.9.2 -> 0.9.3
-Date: Fri, 27 Jun 2025 07:14:42 +0000
-Message-ID: <420368.merged.1751008482@nixpkgs.nixlore.dev>
-In-Reply-To: <420368@nixpkgs.nixlore.dev>
-References: <420368@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_ollama_0.9.2_=E2=86=92_0.9.3?=
+Date: Fri, 27 Jun 2025 07:14:43 +0000
+Message-ID: <420361.closed.1751008483@nixpkgs.nixlore.dev>
+In-Reply-To: <420361@nixpkgs.nixlore.dev>
+References: <420361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420368
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/420361
 X-GitHub-Login: abysssol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as efa93a72fc82b178fb35bc8c26c3a17f9da79443.
+Closed.

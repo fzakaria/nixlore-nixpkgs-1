@@ -1,13 +1,13 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] doc: update platform support
-Date: Fri, 27 Jun 2025 13:48:27 +0000
-Message-ID: <401821.rc2172088723@nixpkgs.nixlore.dev>
+Date: Fri, 27 Jun 2025 14:55:40 +0000
+Message-ID: <401821.rc2172225063@nixpkgs.nixlore.dev>
 In-Reply-To: <401821.rc2171299921@nixpkgs.nixlore.dev>
 References: <401821@nixpkgs.nixlore.dev> <401821.rc2171299921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401821#discussion_r2172088723
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401821#discussion_r2172225063
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +| Triple                        | Support Tier | Channel Blockers | User Adoption | Hydra Support | Ofborg Support | Bootstrap Tarballs | Cross Compiling Support |
 
-I'd say it's based on what is common right now. But we could set up a survey through the hardware team. I could bring it up next month in the hardware team meeting.
+I just don't think it makes sense to describe as a boolean at all. It would be completely arbitrary where to draw the line, and I don't understand how it's supposed to be useful to readers, because it's vanishingly unlikely that even if that line is drawn rigorously, it would be drawn in the exact place they care about.

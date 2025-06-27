@@ -1,32 +1,15 @@
-From: "Maxim Schuwalow" <maxim.schuwalow@gmail.com>
+From: "ahbrosha" <ahbrosha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] franz: Fix screensharing under wayland
-Date: Fri, 27 Jun 2025 14:33:02 +0000
-Message-ID: <420547.patch.4fc71c449e42@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] [25.05] ci/treefmt: add yamlfmt (#416923)
+Date: Fri, 27 Jun 2025 14:33:03 +0000
+Message-ID: <420547.patch.7b504baa106a@nixpkgs.nixlore.dev>
 In-Reply-To: <420547@nixpkgs.nixlore.dev>
 References: <420547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420547/commits/4fc71c449e4256cb7b3d0956da7bd1a8fcf8e555
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420547/commits/7b504baa106adba155e1cfeeb89e8e38bb2cadf1
 X-GitHub-Login: ahbrosha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f727cfdb6fe1cfee92a49a882e8c32c2e255ff9b)
----
- .../networking/instant-messengers/franz/generic.nix             | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/networking/instant-messengers/franz/generic.nix b/pkgs/applications/networking/instant-messengers/franz/generic.nix
-index 9c9731455daf..f7e6833ec59d 100644
---- a/pkgs/applications/networking/instant-messengers/franz/generic.nix
-+++ b/pkgs/applications/networking/instant-messengers/franz/generic.nix
-@@ -126,7 +126,7 @@ stdenv.mkDerivation (
-       wrapProgramShell $out/opt/${name}/${pname} \
-         --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath runtimeDependencies}" \
-         --suffix PATH : ${xdg-utils}/bin \
--        --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}" \
-+        --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations,WebRTCPipeWireCapturer --enable-wayland-ime=true}}" \
-         "''${gappsWrapperArgs[@]}"
-     '';
-   }
+[nixlore: commit 7b504baa106adba155e1cfeeb89e8e38bb2cadf1 is a merge and has no patch of its own.]

@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "dpc" <dpc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.05] tailwindcss_4: 4.1.8 -> 4.1.11
-Date: Fri, 27 Jun 2025 20:03:45 +0000
-Message-ID: <420533.merged.1751054625@nixpkgs.nixlore.dev>
-In-Reply-To: <420533@nixpkgs.nixlore.dev>
-References: <420533@nixpkgs.nixlore.dev>
+Subject: Re: Warn but don't fail?
+Date: Fri, 27 Jun 2025 20:09:43 +0000
+Message-ID: <420343.c3014248577@nixpkgs.nixlore.dev>
+In-Reply-To: <420343@nixpkgs.nixlore.dev>
+References: <420343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420533
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/420343#issuecomment-3014248577
+X-GitHub-Login: dpc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 74b1db3ade2a1bd1ee65e5adf296a14472446882.
+Ooop. Sorry!

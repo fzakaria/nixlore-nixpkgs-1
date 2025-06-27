@@ -1,56 +1,90 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kube-bench: 0.10.7 -> 0.11.1
-Date: Fri, 27 Jun 2025 15:22:54 +0000
-Message-ID: <420561@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kube-bench: 0.10.7 -> 0.11.1
+Date: Fri, 27 Jun 2025 15:22:55 +0000
+Message-ID: <420561.patch.bb295589ec9c@nixpkgs.nixlore.dev>
+In-Reply-To: <420561@nixpkgs.nixlore.dev>
+References: <420561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420561
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420561/commits/bb295589ec9c669c3bc89b6672afff150942b45b
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
 Diff: https://github.com/aquasecurity/kube-bench/compare/refs/tags/v0.10.7...refs/tags/v0.11.1
 
 Changelog: https://github.com/aquasecurity/kube-bench/releases/tag/v0.11.1
-
-Moved to finalAttrs
-Moved to use versionCheckHook
-Added `__darwinAllowLocalNetworking = true;` for the tests fixing darwin
-
-Replaces #420217 to address the above matters.
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [X] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/ku/kube-bench/package.nix | 29 +++++++++++++-------------
+ 1 file changed, 15 insertions(+), 14 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/420561
-base-commit: c93722f79d5ecb7660fb45892c91e62484a5bb49
+diff --git a/pkgs/by-name/ku/kube-bench/package.nix b/pkgs/by-name/ku/kube-bench/package.nix
+index d7b6b371184e..d0ea98761382 100644
+--- a/pkgs/by-name/ku/kube-bench/package.nix
++++ b/pkgs/by-name/ku/kube-bench/package.nix
+@@ -2,28 +2,33 @@
+   lib,
+   buildGoModule,
+   fetchFromGitHub,
++
+   installShellFiles,
++
++  versionCheckHook,
+ }:
+ 
+-buildGoModule rec {
++buildGoModule (finalAttrs: {
+   pname = "kube-bench";
+-  version = "0.10.7";
++  version = "0.11.1";
++
++  __darwinAllowLocalNetworking = true; # required for tests
+ 
+   src = fetchFromGitHub {
+     owner = "aquasecurity";
+     repo = "kube-bench";
+-    tag = "v${version}";
+-    hash = "sha256-5QY7rDFv6UV5qIdgKUGkb1DYZYid3POgEzPwSPKtHDU=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-3P5Cgnq7a/02c8zE6Rx1CUSwaq9K9EjfF0/AwarO4UE=";
+   };
+ 
+-  vendorHash = "sha256-fmhlqPizAIVVzJAIHfY2gtCpJZY5Sx1Uih/7m7YEM98=";
++  vendorHash = "sha256-xgvK6se9f0c6pI3+rcj0+/bogvSYJkyMzVGrwv2gi84=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
+   ldflags = [
+     "-s"
+     "-w"
+-    "-X github.com/aquasecurity/kube-bench/cmd.KubeBenchVersion=v${version}"
++    "-X github.com/aquasecurity/kube-bench/cmd.KubeBenchVersion=v${finalAttrs.version}"
+   ];
+ 
+   postInstall = ''
+@@ -36,20 +41,16 @@ buildGoModule rec {
+       --zsh <($out/bin/kube-bench completion zsh)
+   '';
+ 
++  nativeInstallCheckInputs = [ versionCheckHook ];
+   doInstallCheck = true;
+-  installCheckPhase = ''
+-    runHook preInstallCheck
+-    $out/bin/kube-bench --help
+-    $out/bin/kube-bench version | grep "v${version}"
+-    runHook postInstallCheck
+-  '';
++  versionCheckProgramArg = "version";
+ 
+   meta = {
+     homepage = "https://github.com/aquasecurity/kube-bench";
+-    changelog = "https://github.com/aquasecurity/kube-bench/releases/tag/v${version}";
++    changelog = "https://github.com/aquasecurity/kube-bench/releases/tag/v${finalAttrs.version}";
+     description = "Checks whether Kubernetes is deployed according to security best practices as defined in the CIS Kubernetes Benchmark";
+     mainProgram = "kube-bench";
+     license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [ jk ];
+   };
+-}
++})

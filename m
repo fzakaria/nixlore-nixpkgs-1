@@ -1,15 +1,15 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uxn: 1.0-unstable-2025-05-17 -> 1.0-unstable-2025-06-16
-Date: Fri, 27 Jun 2025 15:21:47 +0000
-Message-ID: <417041.merged.1751037707@nixpkgs.nixlore.dev>
-In-Reply-To: <417041@nixpkgs.nixlore.dev>
-References: <417041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] readsb: 3.14.1666 -> 3.14.1683
+Date: Fri, 27 Jun 2025 16:52:57 +0000
+Message-ID: <416648.merged.1751043177@nixpkgs.nixlore.dev>
+In-Reply-To: <416648@nixpkgs.nixlore.dev>
+References: <416648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417041
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416648
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 11febfd74782881a762bcdb997b582755e435321.
+Merged into master as f445b337205a71bf70fe80b5640fbc8da7ac056e.

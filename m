@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proton-pass: 1.31.5 -> 1.32.0
-Date: Fri, 27 Jun 2025 17:22:45 +0000
-Message-ID: <419549.merged.1751044965@nixpkgs.nixlore.dev>
-In-Reply-To: <419549@nixpkgs.nixlore.dev>
-References: <419549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jellyfin-tui:1.1.3->1.2.1
+Date: Fri, 27 Jun 2025 17:33:14 +0000
+Message-ID: <419402.c3013885001@nixpkgs.nixlore.dev>
+In-Reply-To: <419402@nixpkgs.nixlore.dev>
+References: <419402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419549
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419402#issuecomment-3013885001
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 979bedb05d9f4d97e78c2ec147a428beec92715a.
+> I ran it through strace, and it does in fact try to put a lockfile at $HOME/.cache/jellyfin-tui.lock. I made a custom fork and turned that functionality off and lo and behold, building the package from that fork works without issue. Do you happen to know what the best practice for accommodating that lockfile in the package would be?
+
+Good find. Then I think the solution is `nativeBuildInputs = [ writableTmpDirAsHomeHook ];`.

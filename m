@@ -1,15 +1,15 @@
-From: "Jonas-Sander" <Jonas-Sander@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/paperless: Endless loading / service not responding after some usage
-Date: Fri, 27 Jun 2025 14:14:26 +0000
-Message-ID: <419274.c3013227224@nixpkgs.nixlore.dev>
-In-Reply-To: <419274@nixpkgs.nixlore.dev>
-References: <419274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresql.withPackages.pg_config: fix paths
+Date: Fri, 27 Jun 2025 14:38:44 +0000
+Message-ID: <419486.merged.1751035124@nixpkgs.nixlore.dev>
+In-Reply-To: <419486@nixpkgs.nixlore.dev>
+References: <419486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/419274#issuecomment-3013227224
-X-GitHub-Login: Jonas-Sander
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419486
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also don't know how to debug or fix this, first and foremost I opened this issue to see if more people experience this error on NixOS.
+Merged into staging as f307abef1e02f17edc9fed1b2b290932fd313ca6.

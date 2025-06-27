@@ -1,17 +1,29 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] schedule: init at 0-unstable-2025-03-17
-Date: Fri, 27 Jun 2025 09:06:54 +0000
-Message-ID: <419639.r2965564165@nixpkgs.nixlore.dev>
-In-Reply-To: <419639@nixpkgs.nixlore.dev>
-References: <419639@nixpkgs.nixlore.dev>
+Date: Fri, 27 Jun 2025 09:07:12 +0000
+Message-ID: <419639.rc2171334468@nixpkgs.nixlore.dev>
+In-Reply-To: <419639.patch.b4cd4ab074fd@nixpkgs.nixlore.dev>
+References: <419639@nixpkgs.nixlore.dev> <419639.patch.b4cd4ab074fd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419639#pullrequestreview-2965564165
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419639#discussion_r2171334468
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/sc/schedule/package.nix b/pkgs/by-name/sc/schedule/package.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +    gtk4
+> +    json-glib
+> +    libadwaita
+> +    gettext
+> +  ];
+> +
+> +  meta = {
+> +    description = "Kanban-styled planner that aims to help you organize your week!";
 
-Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>
+```suggestion
+    description = "Kanban-styled planner that aims to help you organize your week";
+```

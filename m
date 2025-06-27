@@ -1,17 +1,27 @@
-From: "lblasc" <lblasc@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildRustCrate: add missing env variables for build scripts
-Date: Fri, 27 Jun 2025 13:45:17 +0000
-Message-ID: <401965.c3013143352@nixpkgs.nixlore.dev>
-In-Reply-To: <401965@nixpkgs.nixlore.dev>
-References: <401965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: update platform support
+Date: Fri, 27 Jun 2025 13:48:27 +0000
+Message-ID: <401821.rc2172088723@nixpkgs.nixlore.dev>
+In-Reply-To: <401821.rc2171299921@nixpkgs.nixlore.dev>
+References: <401821@nixpkgs.nixlore.dev> <401821.rc2171299921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401965#issuecomment-3013143352
-X-GitHub-Login: lblasc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401821#discussion_r2172088723
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-can we get this merged ?
+> diff --git a/doc/using/platform-support.chapter.md b/doc/using/platform-support.chapter.md
+> @@ -1,18 +1,47 @@
+> [...]
+> +
+> +### Tier 4-7 {#sec-platform-tier4-7}
+> +
+> +Platform Tiers [4 through 7](https://github.com/NixOS/rfcs/blob/master/rfcs/0046-platform-support-tiers.md#tier-4) indicate varying levels of minimal support going from receiving only limited fixes to platforms with no support, but a path to support.
+> +
+> +## Breakdown {#sec-platform-breakdown}
+> +
+> +| Triple                        | Support Tier | Channel Blockers | User Adoption | Hydra Support | Ofborg Support | Bootstrap Tarballs | Cross Compiling Support |
 
-pinging last few commiters @Kranzes @flokli @thehabbos007 @RaitoBezarius
+I'd say it's based on what is common right now. But we could set up a survey through the hardware team. I could bring it up next month in the hardware team meeting.

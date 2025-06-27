@@ -1,17 +1,15 @@
-From: "nikableh" <nikableh@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] XML::SAX: fix cross-compilation
-Date: Fri, 27 Jun 2025 05:30:49 +0000
-Message-ID: <419834.c3011726841@nixpkgs.nixlore.dev>
-In-Reply-To: <419834@nixpkgs.nixlore.dev>
-References: <419834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd-lsp: init at 0.1.0
+Date: Fri, 27 Jun 2025 05:36:48 +0000
+Message-ID: <420044.r2964818016@nixpkgs.nixlore.dev>
+In-Reply-To: <420044@nixpkgs.nixlore.dev>
+References: <420044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419834#issuecomment-3011726841
-X-GitHub-Login: nikableh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420044#pullrequestreview-2964818016
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'd suggest applying SFrijters' change, but either should work.
-
-Sure! I'll apply the suggestions as soon as I have some time to do that.
+Last thing, update your commit message, it must match the PR title.

@@ -1,47 +1,52 @@
 From: "Zhaofeng Li" <hello@zhaofeng.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] python3Packages.py3amf: init at 0.8.11
-Date: Fri, 27 Jun 2025 06:04:53 +0000
-Message-ID: <420437.patch.728e634a6941@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] cdxj-indexer: init at 1.4.6
+Date: Fri, 27 Jun 2025 06:04:54 +0000
+Message-ID: <420437.patch.b96dd66941fa@nixpkgs.nixlore.dev>
 In-Reply-To: <420437@nixpkgs.nixlore.dev>
 References: <420437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420437/commits/728e634a6941d6d39c7beacfcc3738792329accc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420437/commits/b96dd66941fa4c4f995eb0e57ac9e2771d513b88
 X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/py3amf/default.nix         | 40 +++++++++++++++++++
+ .../python-modules/cdxj-indexer/default.nix   | 57 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/development/python-modules/py3amf/default.nix
+ 3 files changed, 61 insertions(+)
+ create mode 100644 pkgs/development/python-modules/cdxj-indexer/default.nix
 
-diff --git a/pkgs/development/python-modules/py3amf/default.nix b/pkgs/development/python-modules/py3amf/default.nix
+diff --git a/pkgs/development/python-modules/cdxj-indexer/default.nix b/pkgs/development/python-modules/cdxj-indexer/default.nix
 new file mode 100644
-index 000000000000..725f4ca951e1
+index 000000000000..f0a28354411d
 --- /dev/null
-+++ b/pkgs/development/python-modules/py3amf/default.nix
-@@ -0,0 +1,40 @@
++++ b/pkgs/development/python-modules/cdxj-indexer/default.nix
+@@ -0,0 +1,57 @@
 +{
 +  lib,
 +  buildPythonPackage,
-+  setuptools,
 +  fetchFromGitHub,
-+  defusedxml,
++  setuptools,
++  warcio,
++  surt,
++  py3amf,
++  multipart,
++  pytestCheckHook,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "py3amf";
-+  version = "0.8.11";
++  pname = "cdxj-indexer";
++  version = "1.4.6";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "StdCarrot";
-+    repo = "Py3AMF";
++    owner = "webrecorder";
++    repo = "cdxj-indexer";
 +    tag = "v${version}";
-+    hash = "sha256-9zuHh5+ggIjv1LcjpBNHy2yh09KsFpxUdGrtKGm94Zg=";
++    hash = "sha256-E3b/IfjngyXhWvRYP9CkQGvBFeC8pAm4KxZA9MwOo4s=";
 +  };
 +
 +  build-system = [
@@ -49,31 +54,57 @@ index 000000000000..725f4ca951e1
 +  ];
 +
 +  dependencies = [
-+    defusedxml
++    warcio
++    surt
++    py3amf
++    multipart
++  ];
++
++  pythonRemoveDeps = [
++    # Transitive dependency that does not need to be pinned
++    # Proposed fix in <https://github.com/webrecorder/cdxj-indexer/pull/25>
++    "idna"
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
 +  ];
 +
 +  pythonImportsCheck = [
-+    "pyamf"
++    "cdxj_indexer"
 +  ];
 +
 +  meta = {
-+    description = "Action Message Format (AMF) support for Python 3";
-+    homepage = "https://github.com/StdCarrot/Py3AMF";
-+    changelog = "https://github.com/StdCarrot/Py3AMF/blob/${src.rev}/CHANGES.txt";
-+    license = lib.licenses.mit;
++    description = "CDXJ Indexing of WARC/ARCs";
++    homepage = "https://github.com/webrecorder/cdxj-indexer";
++    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ zhaofengli ];
++    mainProgram = "cdxj-indexer";
 +  };
 +}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 03fb17ebc456..1a886e62864f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11949,6 +11949,8 @@ with pkgs;
+ 
+   cdparanoia = cdparanoiaIII;
+ 
++  cdxj-indexer = with python3Packages; toPythonApplication cdxj-indexer;
++
+   chromium = callPackage ../applications/networking/browsers/chromium (config.chromium or { });
+ 
+   chuck = callPackage ../applications/audio/chuck {
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2ca60c4469a9..aa01cb5e833d 100644
+index aa01cb5e833d..27348052e871 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -12107,6 +12107,8 @@ self: super: with self; {
+@@ -2332,6 +2332,8 @@ self: super: with self; {
  
-   py2vega = callPackage ../development/python-modules/py2vega { };
+   cddlparser = callPackage ../development/python-modules/cddlparser { };
  
-+  py3amf = callPackage ../development/python-modules/py3amf { };
++  cdxj-indexer = callPackage ../development/python-modules/cdxj-indexer { };
 +
-   py3buddy = callPackage ../development/python-modules/py3buddy { };
+   celery = callPackage ../development/python-modules/celery { };
  
-   py3dns = callPackage ../development/python-modules/py3dns { };
+   celery-batches = callPackage ../development/python-modules/celery-batches { };

@@ -1,20 +1,33 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] [Backport release-24.11] Kernel updates for 2025-06-27
-Date: Fri, 27 Jun 2025 12:12:21 +0000
-Message-ID: <420508@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] linux_testing: 6.16-rc2 -> 6.16-rc3
+Date: Fri, 27 Jun 2025 12:12:22 +0000
+Message-ID: <420508.patch.41bbcef35ac3@nixpkgs.nixlore.dev>
+In-Reply-To: <420508@nixpkgs.nixlore.dev>
+References: <420508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420508
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420508/commits/41bbcef35ac3b36880333b500b964fbedb0f56a2
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #420502.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 0bb03280b7b9a7c2ea90016204360e507ac500a2)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/420508
-base-commit: 2c479147634e148f4a387168f2c1213a97c2e47a
+ pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
+index 9aa6f46d5121..fd457395c904 100644
+--- a/pkgs/os-specific/linux/kernel/kernels-org.json
++++ b/pkgs/os-specific/linux/kernel/kernels-org.json
+@@ -1,7 +1,7 @@
+ {
+     "testing": {
+-        "version": "6.16-rc2",
+-        "hash": "sha256:1hzkpp5161ss40d8j9nzvzyw6vljslx0pk5fin0klj884l5i8igh"
++        "version": "6.16-rc3",
++        "hash": "sha256:04inkd3aqpikjarxy3lxzw2v2f45mnfzlq82r8mdsm23lkn68glr"
+     },
+     "6.1": {
+         "version": "6.1.141",

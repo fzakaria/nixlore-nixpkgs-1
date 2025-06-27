@@ -1,15 +1,15 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] electron_34-bin: mark as insecure because it's EOL; electron-source.electron_34: remove as it's EOL
-Date: Fri, 27 Jun 2025 12:49:31 +0000
-Message-ID: <419903.c3012975116@nixpkgs.nixlore.dev>
-In-Reply-To: <419903@nixpkgs.nixlore.dev>
-References: <419903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd-lsp: init at 0.1.0
+Date: Fri, 27 Jun 2025 13:04:16 +0000
+Message-ID: <420044.merged.1751029456@nixpkgs.nixlore.dev>
+In-Reply-To: <420044@nixpkgs.nixlore.dev>
+References: <420044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419903#issuecomment-3012975116
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420044
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've opened [420519](https://github.com/NixOS/nixpkgs/pull/420519) for webcord-vencord. Further testing would be appreciated.
+Merged into master as 8715ab821b17e35d93d3d5c9b6e040413fe419de.

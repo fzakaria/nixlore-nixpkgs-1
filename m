@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs_22: 22.16.0 -> 22.17.0
-Date: Fri, 27 Jun 2025 09:31:55 +0000
-Message-ID: <419727.c3012351016@nixpkgs.nixlore.dev>
-In-Reply-To: <419727@nixpkgs.nixlore.dev>
-References: <419727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] nano: update nixSyntaxHighlight
+Date: Fri, 27 Jun 2025 10:41:06 +0000
+Message-ID: <419972.merged.1751020866@nixpkgs.nixlore.dev>
+In-Reply-To: <419972@nixpkgs.nixlore.dev>
+References: <419972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419727#issuecomment-3012351016
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419972
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do you mind running `nixpkgs-review` on this ? The CI seems to be broken for x86_64-linux.
+Merged into release-25.05 as 786590e7db06904fac5f59854430312655a8bed3.

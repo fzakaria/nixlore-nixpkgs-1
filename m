@@ -1,27 +1,21 @@
-From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] papirus-maia-icon-theme: fix build
-Date: Fri, 27 Jun 2025 19:29:06 +0000
-Message-ID: <420617.c3014166541@nixpkgs.nixlore.dev>
-In-Reply-To: <420617@nixpkgs.nixlore.dev>
-References: <420617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] fetchedMavenDeps: support proxy and custom cacerts
+Date: Fri, 27 Jun 2025 19:33:24 +0000
+Message-ID: <420608.r2967734698@nixpkgs.nixlore.dev>
+In-Reply-To: <420608@nixpkgs.nixlore.dev>
+References: <420608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420617#issuecomment-3014166541
-X-GitHub-Login: amadejkastelic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420608#pullrequestreview-2967734698
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+The intention is sound IMV and this feels like a good implementation given the constraints.
 
-Command: `nixpkgs-review pr 420617`
-Commit: `d4cabb74d346b3952a4410b0e6167541db771974`
+I had a glance and the diff broadly LGTM too.
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- papirus-maia-icon-theme
+Reviewed-by: Atemu <Atemu@users.noreply.github.com>

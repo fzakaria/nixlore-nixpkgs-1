@@ -1,47 +1,17 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "pcc" <pcc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nushellPlugins.file: init at 0.16.0
-Date: Fri, 27 Jun 2025 22:07:49 +0000
-Message-ID: <420247.r2968035315@nixpkgs.nixlore.dev>
-In-Reply-To: <420247@nixpkgs.nixlore.dev>
-References: <420247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages.clang: embed resource directory in Clang libraries
+Date: Fri, 27 Jun 2025 22:11:20 +0000
+Message-ID: <420382.c3014453645@nixpkgs.nixlore.dev>
+In-Reply-To: <420382@nixpkgs.nixlore.dev>
+References: <420382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420247#pullrequestreview-2968035315
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420382#issuecomment-3014453645
+X-GitHub-Login: pcc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Great! So do we draft this until the patch is accepted upstream?
 
-Builds, tests, and seems to be able to identify itself. I'll call that a success :+1:
-
-```ShellSession
-$ file ./result/bin/nu_plugin_file | to json
-{
-  "description": "elf64 binary, x86_64",
-  "format": "Executable",
-  "magics": [
-    {
-      "offset": 0,
-      "length": 4,
-      "bytes": [
-        127,
-        69,
-        76,
-        70
-      ]
-    }
-  ],
-  "details": {
-    "arch": "x86_64",
-    "format": "elf64",
-    "dependencies": [
-      "libgcc_s.so.1",
-      "libc.so.6"
-    ]
-  }
-}
-```
-
-Reviewed-by: dtomvan <dtomvan@users.noreply.github.com>
+Makes sense, done

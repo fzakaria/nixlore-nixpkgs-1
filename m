@@ -1,16 +1,25 @@
-From: "LiHRaM" <LiHRaM@users.noreply.github.com>
+From: "sincorchetes" <sincorchetes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_carapace_1.3.2_=E2=86=92_1.3.3?=
-Date: Fri, 27 Jun 2025 11:13:03 +0000
-Message-ID: <420375.c3012639560@nixpkgs.nixlore.dev>
-In-Reply-To: <420375@nixpkgs.nixlore.dev>
-References: <420375@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: devenv
+Date: Fri, 27 Jun 2025 11:14:37 +0000
+Message-ID: <420134.c3012644234@nixpkgs.nixlore.dev>
+In-Reply-To: <420134@nixpkgs.nixlore.dev>
+References: <420134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/420375#issuecomment-3012639560
-X-GitHub-Login: LiHRaM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/420134#issuecomment-3012644234
+X-GitHub-Login: sincorchetes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Duplicate of: https://github.com/NixOS/nixpkgs/issues/420018
-Change has already been merged: https://github.com/NixOS/nixpkgs/pull/419578
+Confirmed for stable 25.05
+
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.15.3, NixOS, 25.05 (Warbler), 25.05.20250622.c7ab752`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.3`
+ - nixpkgs: `/nix/store/m9ixqfn070r888862v5q94fhjrqppxrf-source`
+
+```

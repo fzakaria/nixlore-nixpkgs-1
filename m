@@ -1,31 +1,23 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rerun: 0.23.3 -> 0.23.4
-Date: Fri, 27 Jun 2025 00:48:22 +0000
-Message-ID: <420359.c3010902231@nixpkgs.nixlore.dev>
-In-Reply-To: <420359@nixpkgs.nixlore.dev>
-References: <420359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ceph: Add patch to fix CVE-2025-52555
+Date: Fri, 27 Jun 2025 00:49:10 +0000
+Message-ID: <420380.c3010904659@nixpkgs.nixlore.dev>
+In-Reply-To: <420380@nixpkgs.nixlore.dev>
+References: <420380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420359#issuecomment-3010902231
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420380#issuecomment-3010904659
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> I haven't looked into it yet, but it sounds like the fix is client-side right?
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+@benaryorg Yes.
 
-Command: `nixpkgs-review pr 420359`
-Commit: `9f672c7f4ccf2be77e2d179439c185b945acebcb`
+> whether I can just test using a client and then get the update via the merge, so it's just about how to test this on my end.
 
----
-### `x86_64-linux`
+Indeed, the current Ceph NixOS VM tests don't test `ceph-fuse`, ~but use the kernel mount~ (**Edit:** The NixOS tests don't test CephFS at all, only the cluster status). We should probably add that.
 
-  :white_check_mark: 5 packages built:
-
-- python312Packages.rerun-sdk
-- python312Packages.rerun-sdk.dist
-- python313Packages.rerun-sdk
-- python313Packages.rerun-sdk.dist
-- rerun
+However, since this patch is already in Ceph for ~9 months in Ceph 17, and only affects `ceph-fuse`, it is unlikely to break anything and likely quite safe to merge overall.

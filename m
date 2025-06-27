@@ -1,46 +1,32 @@
-From: "misilelab" <misileminecord@gmail.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] glab: 1.60.2 -> 1.61.0
-Date: Fri, 27 Jun 2025 04:59:45 +0000
-Message-ID: <420427.patch.ef9cba938b8d@nixpkgs.nixlore.dev>
-In-Reply-To: <420427@nixpkgs.nixlore.dev>
-References: <420427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fzf-preview: init at 0-unstable-2025-06-26
+Date: Fri, 27 Jun 2025 05:04:52 +0000
+Message-ID: <420244.rc2170790413@nixpkgs.nixlore.dev>
+In-Reply-To: <420244.patch.64d601469ca0@nixpkgs.nixlore.dev>
+References: <420244@nixpkgs.nixlore.dev> <420244.patch.64d601469ca0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420427/commits/ef9cba938b8d9728f0311f69181df2d063f40c2b
-X-GitHub-Login: MisileLab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420244#discussion_r2170790413
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.com/gitlab-org/cli/-/releases/v1.61.0
+> diff --git a/pkgs/by-name/fz/fzf-preview/package.nix b/pkgs/by-name/fz/fzf-preview/package.nix
+> @@ -0,0 +1,101 @@
+> [...]
+> +      fzf preview pane. It supports a wide variety of filetypes—including images and
+> +      text—and delivers relevant file information in the terminal. The script aims to
+> +      be simple, fast, and highly compatible, making it a useful tool for anyone
+> +      leveraging fzf for file navigation or search.
+> +    '';
+> +    homepage = "https://github.com/niksingh710/fzf-preview";
+> +    license = lib.licenses.gpl3;
+> +    maintainers = [ lib.maintainers.niksingh710 ];
 
-Signed-off-by: misilelab <misileminecord@gmail.com>
----
- pkgs/by-name/gl/glab/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/by-name/gl/glab/package.nix b/pkgs/by-name/gl/glab/package.nix
-index 015ba6da0cda..dc99f424e6d7 100644
---- a/pkgs/by-name/gl/glab/package.nix
-+++ b/pkgs/by-name/gl/glab/package.nix
-@@ -10,16 +10,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "glab";
--  version = "1.60.2";
-+  version = "1.61.0";
- 
-   src = fetchFromGitLab {
-     owner = "gitlab-org";
-     repo = "cli";
--    rev = "v${finalAttrs.version}";
--    hash = "sha256-uZHQ11tnxyccolFm5NcHuGMRZqS2Xqaq/GhU7glOjGk=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-pouFnmHCfRFDy+MMbRI82o73jO8hRewHeXgGnJ4hnww=";
-   };
- 
--  vendorHash = "sha256-9iBH13P8QTRPlD5UlTbdRH3wht/UNrCwhRC9HwzQ+I8=";
-+  vendorHash = "sha256-COp4RebkU36OChbZFeLALUppXqHLRbrm3D64Hb5RmI4=";
- 
-   ldflags = [
-     "-s"
+```suggestion
+    maintainers = with lib.maintainers; [
+      niksingh710
+    ];
+```
+Non-blocking suggestion: `meta.maintainers` is that rare place where it's not an antipattern to use `with`; also separate lines are more diff-friendly, in case someone wants to join your efforts in maintenance

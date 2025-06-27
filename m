@@ -1,33 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pnpm: 10.12.3 -> 10.12.4
-Date: Fri, 27 Jun 2025 05:18:45 +0000
-Message-ID: <420432.patch.ed36821449e7@nixpkgs.nixlore.dev>
-In-Reply-To: <420432@nixpkgs.nixlore.dev>
-References: <420432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-25.05] python313Packages.aria2p: enable tui by default; mark broken on darwin
+Date: Fri, 27 Jun 2025 05:19:15 +0000
+Message-ID: <420413.merged.1751001555@nixpkgs.nixlore.dev>
+In-Reply-To: <420413@nixpkgs.nixlore.dev>
+References: <420413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420432/commits/ed36821449e7d093bd55afe65378cedd653d6db7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420413
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/pnpm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/tools/pnpm/default.nix b/pkgs/development/tools/pnpm/default.nix
-index 93ce38acf6b2..f80c99449696 100644
---- a/pkgs/development/tools/pnpm/default.nix
-+++ b/pkgs/development/tools/pnpm/default.nix
-@@ -16,8 +16,8 @@ let
-       hash = "sha256-z4anrXZEBjldQoam0J1zBxFyCsxtk+nc6ax6xNxKKKc=";
-     };
-     "10" = {
--      version = "10.12.3";
--      hash = "sha256-6XFzlGofF14dbCJFJ5Z6X0aLSCFXL69qxSf97O+sZM0=";
-+      version = "10.12.4";
-+      hash = "sha256-yt/Z5sn8wst2/nwHeaUlC2MomK6l9T2DOnNpDHeneNk=";
-     };
-   };
- 
+Merged into release-25.05 as b4c4236a4060b7889ea57e9ab92adbae7e52537b.

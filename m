@@ -1,27 +1,16 @@
-From: "arunoruto" <arunoruto@users.noreply.github.com>
+From: "airRnot1106" <airRnot1106@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] copilot-language-server: move from binaries to js execution
-Date: Fri, 27 Jun 2025 11:00:18 +0000
-Message-ID: <419881.rc2171639129@nixpkgs.nixlore.dev>
-In-Reply-To: <419881.rc2171605925@nixpkgs.nixlore.dev>
-References: <419881@nixpkgs.nixlore.dev> <419881.rc2171605925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] similarity: init at 0.2.4
+Date: Fri, 27 Jun 2025 11:04:27 +0000
+Message-ID: <419901.c3012617135@nixpkgs.nixlore.dev>
+In-Reply-To: <419901@nixpkgs.nixlore.dev>
+References: <419901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419881#discussion_r2171639129
-X-GitHub-Login: arunoruto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419901#issuecomment-3012617135
+X-GitHub-Login: airRnot1106
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/copilot-language-server/package.nix b/pkgs/by-name/co/copilot-language-server/package.nix
-> @@ -1,71 +1,46 @@
-> [...]
-> +  ];
-> +
->    installPhase = ''
->      runHook preInstall
->  
-> -    install "${os}-${arch}/${executableName}" -Dm755 -t "$out"/bin
-> +    mkdir -p $out/lib/${finalAttrs.pname}
-> +    cp -r ./* $out/lib/${finalAttrs.pname}/
-
-👍🏼
+It appears that the project structure has changed.
+It still seems too new, so we will put it on hold.

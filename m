@@ -1,12 +1,12 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.property-cached: init at 1.6.4
-Date: Fri, 27 Jun 2025 13:49:28 +0000
-Message-ID: <417884.rc2172090654@nixpkgs.nixlore.dev>
+Date: Fri, 27 Jun 2025 13:49:35 +0000
+Message-ID: <417884.rc2172090868@nixpkgs.nixlore.dev>
 In-Reply-To: <417884.patch.e9c52b5ce993@nixpkgs.nixlore.dev>
 References: <417884@nixpkgs.nixlore.dev> <417884.patch.e9c52b5ce993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417884#discussion_r2172090654
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417884#discussion_r2172090868
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,16 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/python-modules/property-cached/default.nix b/pkgs/development/python-modules/property-cached/default.nix
 > @@ -0,0 +1,50 @@
 > [...]
-> +    # https://github.com/althonos/property-cached/pull/118
-> +    rm -rf tests/test_coroutine_cached_property.py tests/test_async_cached_property.py
+> +  fetchFromGitHub,
+> +  freezegun,
+> +  pytestCheckHook,
+> +}:
 > +
-> +    # Remove use of pkg_resources
-> +    substituteInPlace property_cached/__init__.py \
-> +      --replace-fail 'import pkg_resources' "" \
-> +      --replace-fail '__version__ = ' '__version__ = "${version}" # '
-> +  '';
+> +buildPythonPackage rec {
+> +  pname = "property-cached";
+> +  version = "1.6.4";
 
-Better to put this after `src`
+```suggestion
+  version = "1.6.4";
+  pyproject = true;
+```

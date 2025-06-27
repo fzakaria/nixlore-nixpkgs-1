@@ -1,29 +1,15 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] toolhive: init at 0.0.47
-Date: Fri, 27 Jun 2025 04:34:49 +0000
-Message-ID: <420384.rc2170754832@nixpkgs.nixlore.dev>
-In-Reply-To: <420384.patch.00cc60953c18@nixpkgs.nixlore.dev>
-References: <420384@nixpkgs.nixlore.dev> <420384.patch.00cc60953c18@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ceph: Add patch to fix CVE-2025-52555
+Date: Fri, 27 Jun 2025 04:37:21 +0000
+Message-ID: <420380.merged.1750999041@nixpkgs.nixlore.dev>
+In-Reply-To: <420380@nixpkgs.nixlore.dev>
+References: <420380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420384#discussion_r2170754832
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420380
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/to/toolhive/package.nix b/pkgs/by-name/to/toolhive/package.nix
-> @@ -0,0 +1,55 @@
-> [...]
-> +      manage server configurations, and auto-configure clients like GitHub Copilot.
-> +    '';
-> +    homepage = "https://github.com/stacklok/toolhive";
-> +    license = licenses.asl20;
-> +    maintainers = with maintainers; [ thrix ];
-> +    mainProgram = "thv";
-> +  };
-> +}
-
-```suggestion
-})
-```
+Merged into master as 0e5a2ccaa5132cd9ed041594474926ce9848fd2f.

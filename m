@@ -1,17 +1,15 @@
-From: "sdht0" <sdht0@users.noreply.github.com>
+From: "ahoneybun" <ahoneybun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kuzu: 0.10.0 -> 0.10.1
-Date: Fri, 27 Jun 2025 20:10:53 +0000
-Message-ID: <420625.r2967867921@nixpkgs.nixlore.dev>
-In-Reply-To: <420625@nixpkgs.nixlore.dev>
-References: <420625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] honeyfetch: init at 0-unstable-2025-06-27
+Date: Fri, 27 Jun 2025 20:12:17 +0000
+Message-ID: <420610.c3014253471@nixpkgs.nixlore.dev>
+In-Reply-To: <420610@nixpkgs.nixlore.dev>
+References: <420610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420625#pullrequestreview-2967867921
-X-GitHub-Login: sdht0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420610#issuecomment-3014253471
+X-GitHub-Login: ahoneybun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: sdht0 <sdht0@users.noreply.github.com>
+How do you count the number of users?

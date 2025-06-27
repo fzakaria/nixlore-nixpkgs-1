@@ -1,41 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "p0lyw0lf" <p0lyw0lf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mongodb-atlas-cli: 1.43.2 -> 1.44.0
-Date: Fri, 27 Jun 2025 12:58:57 +0000
-Message-ID: <420521.patch.40c9cf8e3b81@nixpkgs.nixlore.dev>
-In-Reply-To: <420521@nixpkgs.nixlore.dev>
-References: <420521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tracerite: 1.1.1 -> 1.1.3
+Date: Fri, 27 Jun 2025 13:01:59 +0000
+Message-ID: <420512.c3013007752@nixpkgs.nixlore.dev>
+In-Reply-To: <420512@nixpkgs.nixlore.dev>
+References: <420512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420521/commits/40c9cf8e3b81257f44bcfd8e3c00a83f736d6392
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420512#issuecomment-3013007752
+X-GitHub-Login: p0lyw0lf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mo/mongodb-atlas-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Will test this when I have time. In the meantime, I will note that the full changelog is https://github.com/sanic-org/tracerite/compare/v1.1.1...v1.1.3 — they had to make a quick patch because of a regression introduced in v1.1.2 regarding parenthesized exceptions.
 
-diff --git a/pkgs/by-name/mo/mongodb-atlas-cli/package.nix b/pkgs/by-name/mo/mongodb-atlas-cli/package.nix
-index 2864e52b48ce..b861bfa2e3c9 100644
---- a/pkgs/by-name/mo/mongodb-atlas-cli/package.nix
-+++ b/pkgs/by-name/mo/mongodb-atlas-cli/package.nix
-@@ -10,15 +10,15 @@
- 
- buildGoModule rec {
-   pname = "mongodb-atlas-cli";
--  version = "1.43.2";
-+  version = "1.44.0";
- 
--  vendorHash = "sha256-Pem+3HH/bdf1SulsLo/5hsFYN8p7kQve0vXptUFnvsM=";
-+  vendorHash = "sha256-FSf+JbIbM7EumkVmQ/ASRCIu7X6tyerhRx01/Rn0+LM=";
- 
-   src = fetchFromGitHub {
-     owner = "mongodb";
-     repo = "mongodb-atlas-cli";
-     rev = "refs/tags/atlascli/v${version}";
--    sha256 = "sha256-Xb/6kgqee38DqbLPLkel8NhXxdjq4UYX4E/y3xUW7og=";
-+    sha256 = "sha256-1XSIXLI0ItQPOcFXhswnnrKN5LqWRs/th4EdfvdS/G8=";
-   };
- 
-   nativeBuildInputs = [ installShellFiles ];
+Also, a change in v1.1.2 makes it so we no longer need `setuptools` in our dependencies, because it uses the built-in `importlib` instead. Should I make that change in this PR or a follow-up PR?

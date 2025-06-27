@@ -1,12 +1,12 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] typeinc: init at 1.0.1
-Date: Fri, 27 Jun 2025 13:31:46 +0000
-Message-ID: <418369.rc2172057503@nixpkgs.nixlore.dev>
-In-Reply-To: <418369.patch.1e52bfac959e@nixpkgs.nixlore.dev>
-References: <418369@nixpkgs.nixlore.dev> <418369.patch.1e52bfac959e@nixpkgs.nixlore.dev>
+Date: Fri, 27 Jun 2025 13:35:56 +0000
+Message-ID: <418369.rc2172065435@nixpkgs.nixlore.dev>
+In-Reply-To: <418369.rc2172057503@nixpkgs.nixlore.dev>
+References: <418369@nixpkgs.nixlore.dev> <418369.rc2172057503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418369#discussion_r2172057503
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418369#discussion_r2172065435
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,7 +25,5 @@ Content-Transfer-Encoding: 8bit
 > +  doInstallCheck = true;
 
 ```suggestion
-  checkInputs = [ versionCheckHook ];
+  nativeCheckInputs = [ versionCheckHook ];
 ```
-
-Sorry. https://github.com/NixOS/nixpkgs/issues/420531

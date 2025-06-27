@@ -1,239 +1,178 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] workflows/labels: manage approval labels
-Date: Fri, 27 Jun 2025 14:32:18 +0000
-Message-ID: <420547.patch.cf25ce07e800@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] workflows: prevent accidental cancelling of other PRs
+Date: Fri, 27 Jun 2025 14:32:19 +0000
+Message-ID: <420547.patch.93ecbedbaed9@nixpkgs.nixlore.dev>
 In-Reply-To: <420547@nixpkgs.nixlore.dev>
 References: <420547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420547/commits/cf25ce07e8005927ff40c01756a8dc096645d3bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420547/commits/93ecbedbaed9f1592d6f384c7d95b8f1e0b1e010
 X-GitHub-Login: ahbrosha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The category 12 labels for number of approvals and approved by package
-maintainer are now automatically managed by the labels workflow. The
-logic is slightly different from the "by: package-maintainer" label. For
-approval, it's enough if *any one* maintainer approves the PR to have
-the label added, even if the PR touches multiple packages.
+This can happen when two PRs run at the same time, which come from
+different forks, but have the same head branch name.
 
-The workflow only counts approved reviews, no matter whether there had
-been a push in the meantime or not. To achieve the currently used logic
-of "expiring approvals after push", we will have to set up a branch
-protection rule, which actually dismissed those reviews automatically.
+github.head_ref is suggested by GitHub's docs, but.. that's not really
+useful for cases with forks.
 
-(cherry picked from commit 5f09e16f001a875e6fe7060dd49062bfe2312d76)
+(cherry picked from commit 7ba7720b28cc03d44d5ad1f5931ad4a88e068470)
 ---
- .github/workflows/labels.yml           | 120 +++++++++++++++++++------
- .github/workflows/review-submitted.yml |  17 ++++
- 2 files changed, 110 insertions(+), 27 deletions(-)
- create mode 100644 .github/workflows/review-submitted.yml
+ .github/workflows/backport.yml         | 2 +-
+ .github/workflows/build.yml            | 2 +-
+ .github/workflows/check.yml            | 2 +-
+ .github/workflows/codeowners-v2.yml    | 2 +-
+ .github/workflows/dismissed-review.yml | 2 +-
+ .github/workflows/edited.yml           | 2 +-
+ .github/workflows/eval-aliases.yml     | 2 +-
+ .github/workflows/eval.yml             | 2 +-
+ .github/workflows/labels.yml           | 2 +-
+ .github/workflows/lint.yml             | 2 +-
+ .github/workflows/reviewers.yml        | 2 +-
+ 11 files changed, 11 insertions(+), 11 deletions(-)
 
-diff --git a/.github/workflows/labels.yml b/.github/workflows/labels.yml
-index b66573e1d968..950b5f07f775 100644
---- a/.github/workflows/labels.yml
-+++ b/.github/workflows/labels.yml
-@@ -12,6 +12,11 @@ on:
-         description: Name of the calling workflow.
-         required: true
-         type: string
-+  workflow_run:
-+    workflows:
-+      - Review dismissed
-+      - Review submitted
-+    types: [completed]
+diff --git a/.github/workflows/backport.yml b/.github/workflows/backport.yml
+index 9cd96cd4e73f..c5ba0126aeb2 100644
+--- a/.github/workflows/backport.yml
++++ b/.github/workflows/backport.yml
+@@ -10,7 +10,7 @@ on:
+     types: [closed, labeled]
  
  concurrency:
-   group: ${{ inputs.caller }}-${{ github.workflow }}-${{ github.event_name }}-${{ github.head_ref || github.run_id }}
-@@ -31,56 +36,113 @@ jobs:
-     runs-on: ubuntu-24.04-arm
-     if: "!contains(github.event.pull_request.title, '[skip treewide]')"
-     steps:
-+      - uses: actions/github-script@60a0d83039c74a4aee543508d2ffcb1c3799cdea # v7.0.1
-+        id: eval
-+        with:
-+          script: |
-+            const run_id = (await github.rest.actions.listWorkflowRuns({
-+              owner: context.repo.owner,
-+              repo: context.repo.repo,
-+              workflow_id: 'eval.yml',
-+              event: 'pull_request_target',
-+              head_sha: context.payload.pull_request?.head.sha ?? context.payload.workflow_run.head_sha
-+            })).data.workflow_runs[0]?.id
-+            core.setOutput('run-id', run_id)
-+
-       - name: Download the comparison results
-+        if: steps.eval.outputs.run-id
-         uses: actions/download-artifact@fa0a91b85d4f404e444e00e005971372dc801d16 # v4.1.8
-         with:
-+          run-id: ${{ steps.eval.outputs.run-id }}
-+          github-token: ${{ github.token }}
-           pattern: comparison
-           path: comparison
-           merge-multiple: true
+-  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.head_ref || github.run_id }}
++  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
+   cancel-in-progress: true
  
-       - name: Labels from eval
--        if: ${{ github.event_name != 'pull_request' }}
-+        if: steps.eval.outputs.run-id && github.event_name != 'pull_request'
-         uses: actions/github-script@60a0d83039c74a4aee543508d2ffcb1c3799cdea # v7.0.1
-         with:
-           script: |
-             const { readFile } = require('node:fs/promises')
+ permissions:
+diff --git a/.github/workflows/build.yml b/.github/workflows/build.yml
+index d92f73eb0d3a..5013c7da1524 100644
+--- a/.github/workflows/build.yml
++++ b/.github/workflows/build.yml
+@@ -7,7 +7,7 @@ on:
+   pull_request_target:
  
--            const pr = {
--              owner: context.repo.owner,
--              repo: context.repo.repo,
--              issue_number: context.payload.pull_request.number
-+            let pull_requests
-+            if (context.payload.workflow_run) {
-+              // PRs from forks don't have any PRs associated by default.
-+              // Thus, we request the PR number with an API call *to* the fork's repo.
-+              // Multiple pull requests can be open from the same head commit, either via
-+              // different base branches or head branches.
-+              const { head_repository, head_sha, repository } = context.payload.workflow_run
-+              pull_requests = (await github.paginate(github.rest.repos.listPullRequestsAssociatedWithCommit, {
-+                owner: head_repository.owner.login,
-+                repo: head_repository.name,
-+                commit_sha: head_sha
-+              })).filter(pull_request => pull_request.base.repo.id == repository.id)
-+            } else {
-+              pull_requests = [ context.payload.pull_request ]
-             }
+ concurrency:
+-  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.head_ref || github.run_id }}
++  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
+   cancel-in-progress: true
  
--            // Get all currently set labels that we manage
--            const before =
--              (await github.paginate(github.rest.issues.listLabelsOnIssue, pr))
--              .map(({ name }) => name)
--              .filter(name => name.startsWith('10.rebuild') || name == '11.by: package-maintainer')
-+            await Promise.all(
-+              pull_requests.map(async (pull_request) => {
-+                const pr = {
-+                  owner: context.repo.owner,
-+                  repo: context.repo.repo,
-+                  issue_number: pull_request.number
-+                }
+ permissions: {}
+diff --git a/.github/workflows/check.yml b/.github/workflows/check.yml
+index b348bef5bfc0..3bcac620c7ed 100644
+--- a/.github/workflows/check.yml
++++ b/.github/workflows/check.yml
+@@ -7,7 +7,7 @@ on:
+   pull_request_target:
  
--            // And the labels that should be there
--            const after = JSON.parse(await readFile('comparison/changed-paths.json', 'utf-8')).labels
-+                // Get all currently set labels that we manage
-+                const before =
-+                  (await github.paginate(github.rest.issues.listLabelsOnIssue, pr))
-+                  .map(({ name }) => name)
-+                  .filter(name =>
-+                    name.startsWith('10.rebuild') ||
-+                    name == '11.by: package-maintainer' ||
-+                    name.startsWith('12.approvals:') ||
-+                    name == '12.approved-by: package-maintainer'
-+                  )
+ concurrency:
+-  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.head_ref || github.run_id }}
++  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
+   cancel-in-progress: true
  
--            // Remove the ones not needed anymore
--            await Promise.all(
--              before.filter(name => !after.includes(name))
--              .map(name => github.rest.issues.removeLabel({
--                ...pr,
--                name
--              }))
--            )
-+                const approvals =
-+                  (await github.paginate(github.rest.pulls.listReviews, {
-+                    owner: context.repo.owner,
-+                    repo: context.repo.repo,
-+                    pull_number: pull_request.number
-+                  }))
-+                  .filter(review => review.state == 'APPROVED')
-+                  .map(review => review.user.id)
-+
-+                const maintainers = Object.keys(
-+                  JSON.parse(await readFile('comparison/maintainers.json', 'utf-8'))
-+                )
-+
-+                // And the labels that should be there
-+                const after = JSON.parse(await readFile('comparison/changed-paths.json', 'utf-8')).labels
-+                if (approvals.length > 0) after.push(`12.approvals: ${approvals.length > 2 ? '3+' : approvals.length}`)
-+                if (maintainers.some(id => approvals.includes(id))) after.push('12.approved-by: package-maintainer')
-+
-+                // Remove the ones not needed anymore
-+                await Promise.all(
-+                  before.filter(name => !after.includes(name))
-+                  .map(name => github.rest.issues.removeLabel({
-+                    ...pr,
-+                    name
-+                  }))
-+                )
+ permissions: {}
+diff --git a/.github/workflows/codeowners-v2.yml b/.github/workflows/codeowners-v2.yml
+index 84bbbc980633..f8f909aff6d7 100644
+--- a/.github/workflows/codeowners-v2.yml
++++ b/.github/workflows/codeowners-v2.yml
+@@ -30,7 +30,7 @@ on:
+     types: [opened, ready_for_review, synchronize, reopened]
  
--            // And add the ones that aren't set already
--            const added = after.filter(name => !before.includes(name))
--            if (added.length > 0) {
--              await github.rest.issues.addLabels({
--                ...pr,
--                labels: added
-+                // And add the ones that aren't set already
-+                const added = after.filter(name => !before.includes(name))
-+                if (added.length > 0) {
-+                  await github.rest.issues.addLabels({
-+                    ...pr,
-+                    labels: added
-+                  })
-+                }
-               })
--            }
-+            )
+ concurrency:
+-  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.head_ref || github.run_id }}
++  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
+   cancel-in-progress: true
  
-       - uses: actions/labeler@8558fd74291d67161a8a78ce36a881fa63b766a9 # v5.0.0
-         name: Labels from touched files
-         if: |
-+          github.event_name != 'workflow_run' &&
-           github.event.pull_request.head.repo.owner.login != 'NixOS' || !(
-             github.head_ref == 'haskell-updates' ||
-             github.head_ref == 'python-updates' ||
-@@ -91,9 +153,11 @@ jobs:
-           repo-token: ${{ secrets.GITHUB_TOKEN }}
-           configuration-path: .github/labeler.yml # default
-           sync-labels: true
-+
-       - uses: actions/labeler@8558fd74291d67161a8a78ce36a881fa63b766a9 # v5.0.0
-         name: Labels from touched files (no sync)
-         if: |
-+          github.event_name != 'workflow_run' &&
-           github.event.pull_request.head.repo.owner.login != 'NixOS' || !(
-             github.head_ref == 'haskell-updates' ||
-             github.head_ref == 'python-updates' ||
-@@ -104,12 +168,14 @@ jobs:
-           repo-token: ${{ secrets.GITHUB_TOKEN }}
-           configuration-path: .github/labeler-no-sync.yml
-           sync-labels: false
-+
-       - uses: actions/labeler@8558fd74291d67161a8a78ce36a881fa63b766a9 # v5.0.0
-         name: Labels from touched files (development branches)
-         # Development branches like staging-next, haskell-updates and python-updates get special labels.
-         # This is to avoid the mass of labels there, which is mostly useless - and really annoying for
-         # the backport labels.
-         if: |
-+          github.event_name != 'workflow_run' &&
-           github.event.pull_request.head.repo.owner.login == 'NixOS' && (
-             github.head_ref == 'haskell-updates' ||
-             github.head_ref == 'python-updates' ||
-diff --git a/.github/workflows/review-submitted.yml b/.github/workflows/review-submitted.yml
-new file mode 100644
-index 000000000000..69663054f15b
---- /dev/null
-+++ b/.github/workflows/review-submitted.yml
-@@ -0,0 +1,17 @@
-+name: Review submitted
-+
-+on:
-+  pull_request_review:
-+    types: [submitted]
-+
-+permissions: {}
-+
-+defaults:
-+  run:
-+    shell: bash
-+
-+jobs:
-+  trigger:
-+    runs-on: ubuntu-24.04-arm
-+    steps:
-+      - run: echo This is a no-op only used as a trigger for workflow_run.
+ permissions: {}
+diff --git a/.github/workflows/dismissed-review.yml b/.github/workflows/dismissed-review.yml
+index 256627af6616..82cfe75dc3fc 100644
+--- a/.github/workflows/dismissed-review.yml
++++ b/.github/workflows/dismissed-review.yml
+@@ -7,7 +7,7 @@ on:
+     types: [completed]
+ 
+ concurrency:
+-  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.head_ref || github.run_id }}
++  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
+   cancel-in-progress: true
+ 
+ permissions:
+diff --git a/.github/workflows/edited.yml b/.github/workflows/edited.yml
+index 186bd9cb8a0c..23e7afb624a1 100644
+--- a/.github/workflows/edited.yml
++++ b/.github/workflows/edited.yml
+@@ -17,7 +17,7 @@ on:
+     types: [edited]
+ 
+ concurrency:
+-  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.head_ref || github.run_id }}
++  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
+   cancel-in-progress: true
+ 
+ permissions: {}
+diff --git a/.github/workflows/eval-aliases.yml b/.github/workflows/eval-aliases.yml
+index 913341d6c814..91930ea3d6e3 100644
+--- a/.github/workflows/eval-aliases.yml
++++ b/.github/workflows/eval-aliases.yml
+@@ -7,7 +7,7 @@ on:
+   pull_request_target:
+ 
+ concurrency:
+-  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.head_ref || github.run_id }}
++  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
+   cancel-in-progress: true
+ 
+ permissions: {}
+diff --git a/.github/workflows/eval.yml b/.github/workflows/eval.yml
+index edbaf78d961f..447561dca73c 100644
+--- a/.github/workflows/eval.yml
++++ b/.github/workflows/eval.yml
+@@ -17,7 +17,7 @@ on:
+       - python-updates
+ 
+ concurrency:
+-  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.head_ref || github.run_id }}
++  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
+   cancel-in-progress: true
+ 
+ permissions: {}
+diff --git a/.github/workflows/labels.yml b/.github/workflows/labels.yml
+index 950b5f07f775..225c913c08b2 100644
+--- a/.github/workflows/labels.yml
++++ b/.github/workflows/labels.yml
+@@ -19,7 +19,7 @@ on:
+     types: [completed]
+ 
+ concurrency:
+-  group: ${{ inputs.caller }}-${{ github.workflow }}-${{ github.event_name }}-${{ github.head_ref || github.run_id }}
++  group: ${{ inputs.caller }}-${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
+   cancel-in-progress: true
+ 
+ permissions:
+diff --git a/.github/workflows/lint.yml b/.github/workflows/lint.yml
+index c26160ba8f07..b5ed0c4323c4 100644
+--- a/.github/workflows/lint.yml
++++ b/.github/workflows/lint.yml
+@@ -7,7 +7,7 @@ on:
+   pull_request_target:
+ 
+ concurrency:
+-  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.head_ref || github.run_id }}
++  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
+   cancel-in-progress: true
+ 
+ permissions: {}
+diff --git a/.github/workflows/reviewers.yml b/.github/workflows/reviewers.yml
+index 71d0bcb27382..1a47e38d7b0f 100644
+--- a/.github/workflows/reviewers.yml
++++ b/.github/workflows/reviewers.yml
+@@ -17,7 +17,7 @@ on:
+         type: string
+ 
+ concurrency:
+-  group: ${{ inputs.caller }}-${{ github.workflow }}-${{ github.event_name }}-${{ github.head_ref || github.run_id }}
++  group: ${{ inputs.caller }}-${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
+   cancel-in-progress: true
+ 
+ permissions: {}

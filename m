@@ -1,23 +1,17 @@
-From: "TheNeikos" <TheNeikos@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/jellyfin: unable to transcode videos with Nvidia
-Date: Fri, 27 Jun 2025 13:54:38 +0000
-Message-ID: <417038.c3013170702@nixpkgs.nixlore.dev>
-In-Reply-To: <417038@nixpkgs.nixlore.dev>
-References: <417038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lmath: init at 1.10.15
+Date: Fri, 27 Jun 2025 14:05:11 +0000
+Message-ID: <417018.c3013200768@nixpkgs.nixlore.dev>
+In-Reply-To: <417018@nixpkgs.nixlore.dev>
+References: <417018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/417038#issuecomment-3013170702
-X-GitHub-Login: TheNeikos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417018#issuecomment-3013200768
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Heya! Sorry for the late reply.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-So if we look at the [compat matrix](https://developer.nvidia.com/video-encode-and-decode-gpu-support-matrix-new), we can see only h264 is supported really.
-
-What settings have you enabled in your transcoding? Make sure to only check what your GPU can support in this case.
-
----
-
-I sometimes also get this error, but only once or twice. After that it works as well, so the previous point might not be related.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5615

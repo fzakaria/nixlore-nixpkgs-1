@@ -1,10 +1,12 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] anubis: 1.19.1 -> 1.20.0
-Date: Fri, 27 Jun 2025 18:11:13 +0000
-Message-ID: <420596@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] anubis: 1.19.1 -> 1.20.0
+Date: Fri, 27 Jun 2025 18:11:14 +0000
+Message-ID: <420596.patch.c11e60c8ea16@nixpkgs.nixlore.dev>
+In-Reply-To: <420596@nixpkgs.nixlore.dev>
+References: <420596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420596
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420596/commits/c11e60c8ea167e6a49af95704704d7eb4e42eda3
 X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,38 +14,66 @@ Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/TecharoHQ/anubis/releases/tag/v1.20.0
 Diff: https://github.com/TecharoHQ/anubis/compare/v1.19.1...v1.20.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ nixos/tests/anubis.nix             | 7 +------
+ pkgs/by-name/an/anubis/package.nix | 8 ++++----
+ 2 files changed, 5 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/420596
-base-commit: 7ae0be94c6235a1999289d209e437117e92f5fbb
+diff --git a/nixos/tests/anubis.nix b/nixos/tests/anubis.nix
+index 05771339f4aa..973c1b3f369f 100644
+--- a/nixos/tests/anubis.nix
++++ b/nixos/tests/anubis.nix
+@@ -8,11 +8,7 @@
+   ];
+ 
+   nodes.machine =
+-    {
+-      config,
+-      pkgs,
+-      ...
+-    }:
++    { config, pkgs, ... }:
+     {
+       services.anubis = {
+         defaultOptions.settings = {
+@@ -100,7 +96,6 @@
+     machine.succeed('curl -f http://basic.localhost | grep "it works"')
+     machine.succeed('curl -f http://basic.localhost -H "User-Agent: Mozilla" | grep anubis')
+     machine.succeed('curl -f http://basic.localhost/metrics | grep anubis_challenges_issued')
+-    machine.succeed('curl -f -X POST http://basic.localhost/.within.website/x/cmd/anubis/api/make-challenge -d "redir=/" | grep challenge')
+ 
+     # TCP mode
+     machine.succeed('curl -f http://tcp.localhost -H "User-Agent: Mozilla" | grep anubis')
+diff --git a/pkgs/by-name/an/anubis/package.nix b/pkgs/by-name/an/anubis/package.nix
+index 50ca02b7ad17..fc026c175bcc 100644
+--- a/pkgs/by-name/an/anubis/package.nix
++++ b/pkgs/by-name/an/anubis/package.nix
+@@ -13,16 +13,16 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "anubis";
+-  version = "1.19.1";
++  version = "1.20.0";
+ 
+   src = fetchFromGitHub {
+     owner = "TecharoHQ";
+     repo = "anubis";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-aWdkPNwTD+ooaE0PazcOaama7k1a8n5pRxr8X6wm4zs=";
++    hash = "sha256-pdfe2D9KAg/vesTgOi+b5ZVkUkuWhmZC/xYXiiYzlPs=";
+   };
+ 
+-  vendorHash = "sha256-wJOGYOWFKep2IFzX+Hia9m1jPG+Rskg8Np9WfEc+TUY=";
++  vendorHash = "sha256-cOl+eVnj6aMKIJCjCM0aacp4/Jg5BhZqFwum+u9tOKE=";
+ 
+   nativeBuildInputs = [
+     esbuild
+@@ -34,7 +34,7 @@ buildGoModule (finalAttrs: {
+     pname = "anubis-xess";
+     inherit (finalAttrs) version src;
+ 
+-    npmDepsHash = "sha256-wI8XCUGq3aI20B++RAT3lc/nBrDMEmE9+810lewzXa0=";
++    npmDepsHash = "sha256-kBnexaBAMgA7QdKevW3mmlSn+QEbkTW//hYVTRFLQeQ=";
+ 
+     buildPhase = ''
+       runHook preBuild

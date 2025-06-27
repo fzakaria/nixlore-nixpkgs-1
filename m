@@ -1,15 +1,55 @@
 From: "ahbrosha" <ahbrosha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_054/100]_[Backport_release-25.05]_franz:_Fix_screenshari?= =?utf-8?q?ng_under_wayland_(#416=E2=80=A6?=
-Date: Fri, 27 Jun 2025 14:33:04 +0000
-Message-ID: <420547.patch.f19b0fbf9931@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] build(deps): bump cachix/install-nix-action from 31.3.0 to 31.4.0
+Date: Fri, 27 Jun 2025 14:33:05 +0000
+Message-ID: <420547.patch.14ff4bb5db0c@nixpkgs.nixlore.dev>
 In-Reply-To: <420547@nixpkgs.nixlore.dev>
 References: <420547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420547/commits/f19b0fbf99317dd622b71e96ef6cde564972cd67
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420547/commits/14ff4bb5db0c03836f8f1e714d275316009f3cad
 X-GitHub-Login: ahbrosha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit f19b0fbf99317dd622b71e96ef6cde564972cd67 is a merge and has no patch of its own.]
+Bumps [cachix/install-nix-action](https://github.com/cachix/install-nix-action) from 31.3.0 to 31.4.0.
+- [Release notes](https://github.com/cachix/install-nix-action/releases)
+- [Changelog](https://github.com/cachix/install-nix-action/blob/master/RELEASE.md)
+- [Commits](https://github.com/cachix/install-nix-action/compare/31.3.0...17fe5fb4a23ad6cbbe47d6b3f359611ad276644c)
+
+---
+updated-dependencies:
+- dependency-name: cachix/install-nix-action
+  dependency-version: 31.4.0
+  dependency-type: direct:production
+  update-type: version-update:semver-minor
+...
+
+Signed-off-by: dependabot[bot] <support@github.com>
+(cherry picked from commit 3b2e355ae36eb92cea81612f604db79f1d9ebb14)
+---
+ .github/workflows/lint.yml | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/.github/workflows/lint.yml b/.github/workflows/lint.yml
+index 3b212a18e0e0..2c2401ecdfff 100644
+--- a/.github/workflows/lint.yml
++++ b/.github/workflows/lint.yml
+@@ -59,7 +59,7 @@ jobs:
+         with:
+           merged-as-untrusted: true
+ 
+-      - uses: cachix/install-nix-action@526118121621777ccd86f79b04685a9319637641 # v31
++      - uses: cachix/install-nix-action@17fe5fb4a23ad6cbbe47d6b3f359611ad276644c # v31
+         with:
+           extra_nix_config: sandbox = true
+ 
+@@ -82,7 +82,7 @@ jobs:
+           merged-as-untrusted: true
+           target-as-trusted: true
+ 
+-      - uses: cachix/install-nix-action@526118121621777ccd86f79b04685a9319637641 # v31
++      - uses: cachix/install-nix-action@17fe5fb4a23ad6cbbe47d6b3f359611ad276644c # v31
+         with:
+           extra_nix_config: sandbox = true
+ 

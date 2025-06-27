@@ -1,16 +1,17 @@
-From: "andrew-isakov" <andrew-isakov@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos-rebuild-ng: refactor part of __init__.py code in services.py
-Date: Fri, 27 Jun 2025 10:41:58 +0000
-Message-ID: <420352.c3012558545@nixpkgs.nixlore.dev>
-In-Reply-To: <420352@nixpkgs.nixlore.dev>
-References: <420352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] voicevox: 0.23.0 -> 0.24.1; voicevox-engine: 0.23.0 -> 0.24.0; voicevox-core: 0.15.7 -> 0.15.8; python313Packages.kanalizer: init at 0.1.1
+Date: Fri, 27 Jun 2025 10:46:09 +0000
+Message-ID: <420296.c3012567952@nixpkgs.nixlore.dev>
+In-Reply-To: <420296@nixpkgs.nixlore.dev>
+References: <420296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420352#issuecomment-3012558545
-X-GitHub-Login: andrew-isakov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420296#issuecomment-3012567952
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/420352#issuecomment-3012494160
-i has this problem too. now.
+Improved some of the patches:
+the pnpm unlock patch was removed in favor of a `jq` + `sponge` call. This is better, since I don't have to update the patch every time the surrounding code changes a little bit.
+The `dart-sass` substitution used to use the resolved path, now it just uses the dart-sass from the PATH.

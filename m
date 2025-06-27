@@ -1,15 +1,27 @@
-From: "cab404" <cab404@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] micronucleus: 2.04 -> 2.6, adopt, fix versioning, dynamic linking, etc
-Date: Fri, 27 Jun 2025 09:04:37 +0000
-Message-ID: <420314.merged.1751015077@nixpkgs.nixlore.dev>
-In-Reply-To: <420314@nixpkgs.nixlore.dev>
-References: <420314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] exploitdb: 2025-06-21 -> 2025-06-27
+Date: Fri, 27 Jun 2025 09:04:58 +0000
+Message-ID: <420472.c3012279246@nixpkgs.nixlore.dev>
+In-Reply-To: <420472@nixpkgs.nixlore.dev>
+References: <420472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420314
-X-GitHub-Login: cab404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420472#issuecomment-3012279246
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6b6da6aa9c32b72806383593bc7826ac0bd8aad3.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 420472`
+Commit: `c28e22852faed039e14d4734f7e39b6bf6cc2fd7`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- exploitdb

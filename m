@@ -1,28 +1,20 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] spade: 0.13.0 -> 0.14.0
-Date: Fri, 27 Jun 2025 02:22:38 +0000
-Message-ID: <420405.c3011142875@nixpkgs.nixlore.dev>
-In-Reply-To: <420405@nixpkgs.nixlore.dev>
-References: <420405@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] makeHardcodeGsettingsPatch: Fix `schemaExistsFunction` w/o stdbool.h
+Date: Fri, 27 Jun 2025 02:48:56 +0000
+Message-ID: <420408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420405#issuecomment-3011142875
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420408
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.05`, triggered by a label in #408074.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 420405 --extra-nixpkgs-config '{  }'`
-Commit: `8503714918202285e6d53a63634e6c5ffef8f39e`
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- spade
-- swim
+GitHub: https://github.com/NixOS/nixpkgs/pull/420408
+base-commit: 3bf47d71b99e43f1c8bc6cfdec0c8d55a0fe6acf

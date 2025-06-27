@@ -1,61 +1,30 @@
 From: "David McFarland" <corngood@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] dotnet: add buildDotnetModule tests to sdk passthru.tests
-Date: Fri, 27 Jun 2025 13:46:50 +0000
-Message-ID: <420536.patch.cf8caed16990@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] pinta: disable restore in dotnet build
+Date: Fri, 27 Jun 2025 13:46:51 +0000
+Message-ID: <420536.patch.fbdbf0f6495a@nixpkgs.nixlore.dev>
 In-Reply-To: <420536@nixpkgs.nixlore.dev>
 References: <420536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420536/commits/cf8caed16990c1812bf7defdcccd0095de01b304
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420536/commits/fbdbf0f6495a96ad6cedbe6fb6ce4902677ca4c5
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/dotnet/wrapper.nix    | 11 +++++++++++
- pkgs/test/dotnet/use-dotnet-from-env/default.nix |  2 +-
- 2 files changed, 12 insertions(+), 1 deletion(-)
+ pkgs/by-name/pi/pinta/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/compilers/dotnet/wrapper.nix b/pkgs/development/compilers/dotnet/wrapper.nix
-index 2fcaa17f3c6a..e303e1d948d2 100644
---- a/pkgs/development/compilers/dotnet/wrapper.nix
-+++ b/pkgs/development/compilers/dotnet/wrapper.nix
-@@ -18,6 +18,7 @@
-   replaceVars,
-   nugetPackageHook,
-   xmlstarlet,
-+  pkgs,
- }:
- type: unwrapped:
- stdenvNoCC.mkDerivation (finalAttrs: {
-@@ -280,6 +281,16 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-         };
-       }
-       // lib.optionalAttrs (type == "sdk") ({
-+        buildDotnetModule =
-+          (pkgs.appendOverlays [
-+            (self: super: {
-+              dotnet-sdk = finalAttrs.finalPackage;
-+              dotnet-runtime = finalAttrs.finalPackage.runtime;
-+            })
-+          ]).callPackage
-+            ../../../test/dotnet/default.nix
-+            { };
-+
-         console = lib.recurseIntoAttrs {
-           # yes, older SDKs omit the comma
-           cs = mkConsoleTests "C#" "cs" "Hello,?\\ World!";
-diff --git a/pkgs/test/dotnet/use-dotnet-from-env/default.nix b/pkgs/test/dotnet/use-dotnet-from-env/default.nix
-index 97f4b139a673..5e9d20aa1c97 100644
---- a/pkgs/test/dotnet/use-dotnet-from-env/default.nix
-+++ b/pkgs/test/dotnet/use-dotnet-from-env/default.nix
-@@ -26,7 +26,7 @@ let
-     '';
-   });
+diff --git a/pkgs/by-name/pi/pinta/package.nix b/pkgs/by-name/pi/pinta/package.nix
+index 61a7888805fe..b179a3e85e6f 100644
+--- a/pkgs/by-name/pi/pinta/package.nix
++++ b/pkgs/by-name/pi/pinta/package.nix
+@@ -57,6 +57,7 @@ buildDotnetModule rec {
  
--  runtimeVersion = lib.getVersion dotnet-runtime;
-+  runtimeVersion = lib.head (lib.splitString "-" (lib.getVersion dotnet-runtime));
-   runtimeVersionFile = builtins.toFile "dotnet-version.txt" runtimeVersion;
- in
- {
+     # Build translations
+     dotnet build Pinta \
++      --no-restore \
+       -p:ContinuousIntegrationBuild=true \
+       -p:Deterministic=true \
+       -target:CompileTranslations,PublishTranslations \

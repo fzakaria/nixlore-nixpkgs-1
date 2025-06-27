@@ -1,17 +1,27 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "paperdigits" <paperdigits@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zrythm: move to by-name
-Date: Fri, 27 Jun 2025 18:33:03 +0000
-Message-ID: <420311.c3014037089@nixpkgs.nixlore.dev>
-In-Reply-To: <420311@nixpkgs.nixlore.dev>
-References: <420311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] euphonica: init at 0.94.1-alpha
+Date: Fri, 27 Jun 2025 18:36:04 +0000
+Message-ID: <420363.rc2172653460@nixpkgs.nixlore.dev>
+In-Reply-To: <420363.rc2170743986@nixpkgs.nixlore.dev>
+References: <420363@nixpkgs.nixlore.dev> <420363.rc2170743986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420311#issuecomment-3014037089
-X-GitHub-Login: 0xda157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420363#discussion_r2172653460
+X-GitHub-Login: paperdigits
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `error: cython-0.29.37.1 not supported for interpreter python3.13`
+> diff --git a/pkgs/by-name/eu/euphonica/package.nix b/pkgs/by-name/eu/euphonica/package.nix
+> @@ -0,0 +1,78 @@
+> [...]
+> +    tag = "v${finalAttrs.version}";
+> +    hash = "sha256-HfWjNoyAUd2fVRnc5Ii7suyTel7tPKjPs5bUmQCY6R4=";
+> +    fetchSubmodules = true;
+> +  };
+> +
+> +  cargoDeps = rustPlatform.fetchCargoVendor {
+> +    inherit (finalAttrs) src;
+> +    name = "${finalAttrs.pname}-${finalAttrs.version}";
 
-same error is happening on master, this pr doesn't cause any rebuilds.
+Done

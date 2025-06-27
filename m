@@ -1,17 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Minimal: remove dependency on pkg-config + add withMinimal flag
-Date: Fri, 27 Jun 2025 18:28:53 +0000
-Message-ID: <417581.c3014027287@nixpkgs.nixlore.dev>
-In-Reply-To: <417581@nixpkgs.nixlore.dev>
-References: <417581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [25.05] ardour: 8.11 -> 8.12, use finalAttrs pattern
+Date: Fri, 27 Jun 2025 19:38:54 +0000
+Message-ID: <417840.merged.1751053134@nixpkgs.nixlore.dev>
+In-Reply-To: <417840@nixpkgs.nixlore.dev>
+References: <417840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417581#issuecomment-3014027287
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417840
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, I was just annoyed by the `withMinimal` name, but couldn't find a moment to pinpoint the reason.
-
-It should be `whenMinimal`, so "make this decision when we are building minimal". Or `minimalFlavor`.
+Merged into release-25.05 as 4d8e2745ed0c819c8ba932c7662d9f4417141a19.

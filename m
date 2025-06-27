@@ -1,31 +1,74 @@
-From: "NotAShelf" <raf@notashelf.dev>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] webcord-vencord: bump electron to `electron_36`
-Date: Fri, 27 Jun 2025 12:49:06 +0000
-Message-ID: <420519.patch.ac91c7554d35@nixpkgs.nixlore.dev>
-In-Reply-To: <420519@nixpkgs.nixlore.dev>
-References: <420519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] agate: 3.3.16 -> 3.3.17
+Date: Fri, 27 Jun 2025 12:50:21 +0000
+Message-ID: <420517.c3012977291@nixpkgs.nixlore.dev>
+In-Reply-To: <420517@nixpkgs.nixlore.dev>
+References: <420517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420519/commits/ac91c7554d357364d5c9cf633bc88c0d470713cf
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420517#issuecomment-3012977291
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2c3f49361d7b..ecd4dfa87b14 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -14286,7 +14286,7 @@ with pkgs;
- 
-   webcord = callPackage ../by-name/we/webcord/package.nix { electron = electron_36; };
- 
--  webcord-vencord = callPackage ../by-name/we/webcord-vencord/package.nix { electron = electron_34; };
-+  webcord-vencord = callPackage ../by-name/we/webcord-vencord/package.nix { electron = electron_36; };
- 
-   webmacs = libsForQt5.callPackage ../applications/networking/browsers/webmacs {
-     stdenv = if stdenv.cc.isClang then gccStdenv else stdenv;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 420517`
+
+Logs: https://github.com/06kellyjac/nixpkgs-review-gha/actions/runs/15926491644
+
+---
+### `x86_64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- agate
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- agate
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- agate
+
+---
+
+Error logs: `x86_64-darwin`
+
+agate
+<pre>test vhosts::example_com ... ok
+test vhosts::example_org ... ok
+
+failures:
+
+---- directory_listing::with_preamble stdout ----
+log: [2025-06-27T12:49:57Z DEBUG agate::certificates] certs loaded for [""]
+log: [2025-06-27T12:49:57Z INFO  agate] Started listener on 127.0.0.1:1968
+
+thread 'directory_listing::with_preamble' panicked at tests/tests.rs:634:14:
+could not get page: "Failed to establish tcp connection: Operation not permitted (os error 1)"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+failures:
+    directory_listing::with_preamble
+
+test result: FAILED. 31 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.23s
+
+error: test failed, to rerun pass `--test tests`</pre>
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- agate

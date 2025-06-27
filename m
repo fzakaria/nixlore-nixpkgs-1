@@ -1,15 +1,39 @@
-From: "ahbrosha" <ahbrosha@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] [Backport release-25.05] ukmm: add desktop file (#416727)
-Date: Fri, 27 Jun 2025 14:32:33 +0000
-Message-ID: <420547.patch.3719fefbafc1@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] firefox-devedition-unwrapped: 140.0b4 -> 140.0b9
+Date: Fri, 27 Jun 2025 14:32:34 +0000
+Message-ID: <420547.patch.bdc2540a8b5f@nixpkgs.nixlore.dev>
 In-Reply-To: <420547@nixpkgs.nixlore.dev>
 References: <420547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420547/commits/3719fefbafc13571402681208e2e4a25ddf42fd1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420547/commits/bdc2540a8b5fa4ca59c311987569cff4e394d1f7
 X-GitHub-Login: ahbrosha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 3719fefbafc13571402681208e2e4a25ddf42fd1 is a merge and has no patch of its own.]
+(cherry picked from commit 97845ee289be2a3f3b19815aafc00ed1e9d185b3)
+---
+ .../browsers/firefox/packages/firefox-devedition.nix          | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/firefox/packages/firefox-devedition.nix b/pkgs/applications/networking/browsers/firefox/packages/firefox-devedition.nix
+index cd1f7f72219f..45ad9b2a0d2f 100644
+--- a/pkgs/applications/networking/browsers/firefox/packages/firefox-devedition.nix
++++ b/pkgs/applications/networking/browsers/firefox/packages/firefox-devedition.nix
+@@ -10,13 +10,13 @@
+ buildMozillaMach rec {
+   pname = "firefox-devedition";
+   binaryName = pname;
+-  version = "140.0b4";
++  version = "140.0b9";
+   applicationName = "Firefox Developer Edition";
+   requireSigning = false;
+   branding = "browser/branding/aurora";
+   src = fetchurl {
+     url = "mirror://mozilla/devedition/releases/${version}/source/firefox-${version}.source.tar.xz";
+-    sha512 = "bc71e5183b7f527f006b82ba729cb9556a0c756059025392d31ace1e3e49c0a48f5f7c8b64615353c7ae72ab67eb77212f3b573ea06a278f806328093d1424a4";
++    sha512 = "c653824a5be5e376f53bd73589760af6bb74d7ee66f6557ec9fda4e3d795a851f49d73c063abac69aa6663f7f8b3c76b9487d0c067e33bd1c2be7733b9356325";
+   };
+ 
+   meta = {

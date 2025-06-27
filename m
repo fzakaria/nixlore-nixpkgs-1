@@ -1,15 +1,15 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skeditor: 2.8.9 -> 2.9.0
-Date: Fri, 27 Jun 2025 02:08:28 +0000
-Message-ID: <410448.c3011114003@nixpkgs.nixlore.dev>
-In-Reply-To: <410448@nixpkgs.nixlore.dev>
-References: <410448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neovim: Make it possible to configure using Lua
+Date: Fri, 27 Jun 2025 08:11:27 +0000
+Message-ID: <410308.c3012131581@nixpkgs.nixlore.dev>
+In-Reply-To: <410308@nixpkgs.nixlore.dev>
+References: <410308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410448#issuecomment-3011114003
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410308#issuecomment-3012131581
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @wolfgangwalther I didn't have time this week to get around to it.
+I was waiting for the answer to my question to elaborate the follow up. For good or bad reasons the neovim nixpkgs code can be tricky and breaking it spurs quite the reactions. So extending the interfaces can be painful for maintainers. This needs to be tested in pkgs/applications/editors/neovim/tests/default.nix else it's bound to break.

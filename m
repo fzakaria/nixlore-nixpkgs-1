@@ -1,41 +1,89 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] adguardhome: 0.107.62 -> 0.107.63
-Date: Fri, 27 Jun 2025 13:09:41 +0000
-Message-ID: <420525.patch.be22bc784704@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] adguardhome: modernize
+Date: Fri, 27 Jun 2025 13:09:42 +0000
+Message-ID: <420525.patch.e10eed94d8e6@nixpkgs.nixlore.dev>
 In-Reply-To: <420525@nixpkgs.nixlore.dev>
 References: <420525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420525/commits/be22bc7847046b35bda83a6a589d1d23082ef395
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420525/commits/e10eed94d8e6d2488ffae8498205b103c7d27e15
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/adguardhome/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/servers/adguardhome/default.nix | 26 ++++++++++++++++++--------
+ 1 file changed, 18 insertions(+), 8 deletions(-)
 
 diff --git a/pkgs/servers/adguardhome/default.nix b/pkgs/servers/adguardhome/default.nix
-index da2bacd0ee9c..efdfc94c42bf 100644
+index efdfc94c42bf..3b2db9ab6b80 100644
 --- a/pkgs/servers/adguardhome/default.nix
 +++ b/pkgs/servers/adguardhome/default.nix
-@@ -8,15 +8,15 @@
+@@ -4,22 +4,23 @@
+   buildGoModule,
+   buildNpmPackage,
+   nixosTests,
++  testers,
+ }:
  
- buildGoModule rec {
+-buildGoModule rec {
++buildGoModule (finalAttrs: {
    pname = "adguardhome";
--  version = "0.107.62";
-+  version = "0.107.63";
+   version = "0.107.63";
    src = fetchFromGitHub {
      owner = "AdguardTeam";
      repo = "AdGuardHome";
-     tag = "v${version}";
--    hash = "sha256-CqXf19DyDFgSnd/dziUq9Gl1d1V20OWE5MTQMi260Zc=";
-+    hash = "sha256-yu+rw1is5Egs1O2mww8MGe48Cl74j7RULm4FB2JhQN4=";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-yu+rw1is5Egs1O2mww8MGe48Cl74j7RULm4FB2JhQN4=";
    };
  
--  vendorHash = "sha256-lY24TtW4vpMRUzOZmeX3Ip9ikUc4z1HG49DpeECExdk=";
-+  vendorHash = "sha256-9w2P3kNSf8I6tGq3K0ULoV+qeq3rUzrevDC+mktfsis=";
+   vendorHash = "sha256-9w2P3kNSf8I6tGq3K0ULoV+qeq3rUzrevDC+mktfsis=";
  
    dashboard = buildNpmPackage {
-     inherit src;
+-    inherit src;
++    inherit (finalAttrs) src;
+     name = "dashboard";
+     postPatch = ''
+       cd client
+@@ -33,25 +34,34 @@ buildGoModule rec {
+   };
+ 
+   preBuild = ''
+-    cp -r ${dashboard}/build/static build
++    cp -r ${finalAttrs.dashboard}/build/static build
+   '';
+ 
++  ldflags = [
++    "-s"
++    "-w"
++    "-X github.com/AdguardTeam/AdGuardHome/internal/version.version=${finalAttrs.version}"
++  ];
++
+   passthru = {
+     updateScript = ./update.sh;
+     schema_version = 29;
+     tests.adguardhome = nixosTests.adguardhome;
++    tests.version = testers.testVersion {
++      package = finalAttrs.finalPackage;
++    };
+   };
+ 
+-  meta = with lib; {
++  meta = {
+     homepage = "https://github.com/AdguardTeam/AdGuardHome";
+     description = "Network-wide ads & trackers blocking DNS server";
+-    maintainers = with maintainers; [
++    maintainers = with lib.maintainers; [
+       numkem
+       iagoq
+       rhoriguchi
+       baksa
+     ];
+-    license = licenses.gpl3Only;
++    license = lib.licenses.gpl3Only;
+     mainProgram = "AdGuardHome";
+   };
+-}
++})

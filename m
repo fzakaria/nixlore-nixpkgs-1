@@ -1,46 +1,34 @@
-From: "ccicnce113424" <ccicnce113424@gmail.com>
+From: "Eman Resu" <78693624+quatquatt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] linuxPackages.nvidiaPackages.production: fix for linux 6.15
-Date: Fri, 27 Jun 2025 14:32:40 +0000
-Message-ID: <420547.patch.c666daca6a03@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] [Backport release-25.05] gleam: add myself as maintainer
+Date: Fri, 27 Jun 2025 14:32:41 +0000
+Message-ID: <420547.patch.97279bbe58ec@nixpkgs.nixlore.dev>
 In-Reply-To: <420547@nixpkgs.nixlore.dev>
 References: <420547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420547/commits/c666daca6a031d263473c2b661741d9de00ff737
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420547/commits/97279bbe58ec9387b3ad15bc89f921e2bc8b1f9a
 X-GitHub-Login: ahbrosha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d3a965f419d230b175b5fba31ceb0ca9bda6d161)
 ---
- pkgs/os-specific/linux/nvidia-x11/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/by-name/gl/gleam/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/os-specific/linux/nvidia-x11/default.nix b/pkgs/os-specific/linux/nvidia-x11/default.nix
-index 5c8fca50ea56..e34a19073b68 100644
---- a/pkgs/os-specific/linux/nvidia-x11/default.nix
-+++ b/pkgs/os-specific/linux/nvidia-x11/default.nix
-@@ -53,6 +53,14 @@ let
-     rev = "94dffc01e23a93c354a765ea7ac64484a3ef96c1";
-     hash = "sha256-c94qXNZyMrSf7Dik7jvz2ECaGELqN7WEYNpnbUkzeeU=";
+diff --git a/pkgs/by-name/gl/gleam/package.nix b/pkgs/by-name/gl/gleam/package.nix
+index f5bf49d08e5f..ba739669ea84 100644
+--- a/pkgs/by-name/gl/gleam/package.nix
++++ b/pkgs/by-name/gl/gleam/package.nix
+@@ -53,7 +53,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     homepage = "https://gleam.run/";
+     changelog = "https://github.com/gleam-lang/gleam/blob/v${finalAttrs.version}/CHANGELOG.md";
+     license = lib.licenses.asl20;
+-    maintainers = [ lib.maintainers.philtaken ];
++    maintainers = with lib.maintainers; [
++      philtaken
++      llakala
++    ];
+     teams = [ lib.teams.beam ];
    };
-+
-+  # https://github.com/NVIDIA/open-gpu-kernel-modules/issues/840
-+  gpl_symbols_linux_615_patch = fetchpatch {
-+    url = "https://github.com/CachyOS/kernel-patches/raw/914aea4298e3744beddad09f3d2773d71839b182/6.15/misc/nvidia/0003-Workaround-nv_vm_flags_-calling-GPL-only-code.patch";
-+    hash = "sha256-YOTAvONchPPSVDP9eJ9236pAPtxYK5nAePNtm2dlvb4=";
-+    stripLen = 1;
-+    extraPrefix = "kernel/";
-+  };
- in
- rec {
-   mkDriver = generic;
-@@ -70,6 +78,7 @@ rec {
-     openSha256 = "sha256-2DpY3rgQjYFuPfTY4U/5TcrvNqsWWnsOSX0f2TfVgTs=";
-     settingsSha256 = "sha256-5m6caud68Owy4WNqxlIQPXgEmbTe4kZV2vZyTWHWe+M=";
-     persistencedSha256 = "sha256-OSo4Od7NmezRdGm7BLLzYseWABwNGdsomBCkOsNvOxA=";
-+    patches = [ gpl_symbols_linux_615_patch ];
-   };
- 
-   latest = selectHighestVersion production (generic {
+ })

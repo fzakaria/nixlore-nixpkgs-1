@@ -1,29 +1,15 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atf: fix cross build
-Date: Fri, 27 Jun 2025 03:07:52 +0000
-Message-ID: <414036.rc2170627471@nixpkgs.nixlore.dev>
-In-Reply-To: <414036.rc2170543705@nixpkgs.nixlore.dev>
-References: <414036@nixpkgs.nixlore.dev> <414036.rc2170543705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] libraw: 0.21.3 -> 0.21.4
+Date: Fri, 27 Jun 2025 03:33:39 +0000
+Message-ID: <413867.c3011390568@nixpkgs.nixlore.dev>
+In-Reply-To: <413867@nixpkgs.nixlore.dev>
+References: <413867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414036#discussion_r2170627471
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413867#issuecomment-3011390568
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/at/atf/package.nix b/pkgs/by-name/at/atf/package.nix
-> @@ -47,6 +50,14 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
->    ];
->  
-> +  # Needed for cross compilation to avoid check errors
-> +  # https://github.com/NixOS/nixpkgs/issues/413910
-> +  configureFlags = lib.optionals (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
-> +    "kyua_cv_getopt_plus=yes"
-> +    "kyua_cv_attribute_noreturn=yes"
-> +    "kyua_cv_getcwd_works=yes"
-
-`/bin/sh` is impure and also a really old version of Bash.
-
-This probably needs a change to the stdenv bootstrap to use Bash from a previous stage to break the infinite recursion. Alternatively, try only adding `bash` to `buildInputs` when cross-compiling.
+* https://github.com/NixOS/nixpkgs/pull/419600

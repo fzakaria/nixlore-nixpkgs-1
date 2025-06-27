@@ -1,13 +1,13 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] doc: update platform support
-Date: Fri, 27 Jun 2025 14:55:40 +0000
-Message-ID: <401821.rc2172225063@nixpkgs.nixlore.dev>
+Date: Fri, 27 Jun 2025 15:00:50 +0000
+Message-ID: <401821.rc2172235899@nixpkgs.nixlore.dev>
 In-Reply-To: <401821.rc2171299921@nixpkgs.nixlore.dev>
 References: <401821@nixpkgs.nixlore.dev> <401821.rc2171299921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401821#discussion_r2172225063
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401821#discussion_r2172235899
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +| Triple                        | Support Tier | Channel Blockers | User Adoption | Hydra Support | Ofborg Support | Bootstrap Tarballs | Cross Compiling Support |
 
-I just don't think it makes sense to describe as a boolean at all. It would be completely arbitrary where to draw the line, and I don't understand how it's supposed to be useful to readers, because it's vanishingly unlikely that even if that line is drawn rigorously, it would be drawn in the exact place they care about.
+Gotcha, should we drop the field or change it? If we were to have a user adoption field, it would convey that there's a good amount of people using the platform with nixpkgs. `aarch64-darwin` and `x86_64-linux-gnu` fits that bill. But in the future, it's possible `aarch64-linux` would be as well. Is there a way we could convey the same sort of thing but in a different way?

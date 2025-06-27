@@ -1,15 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "spacekitteh" <spacekitteh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linkerd_edge: 25.6.1 -> 25.6.2
-Date: Fri, 27 Jun 2025 07:48:13 +0000
-Message-ID: <417444.merged.1751010493@nixpkgs.nixlore.dev>
-In-Reply-To: <417444@nixpkgs.nixlore.dev>
-References: <417444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] WIP: nixos/openthread-border-router
+Date: Fri, 27 Jun 2025 08:54:36 +0000
+Message-ID: <417435.rc2171294606@nixpkgs.nixlore.dev>
+In-Reply-To: <417435.rc2170432877@nixpkgs.nixlore.dev>
+References: <417435@nixpkgs.nixlore.dev> <417435.rc2170432877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417444
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417435#discussion_r2171294606
+X-GitHub-Login: spacekitteh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0f83f7b139b0aecd9466f8d7cd48440d6bd65a7f.
+> diff --git a/pkgs/by-name/op/openthread-border-router/package.nix b/pkgs/by-name/op/openthread-border-router/package.nix
+> @@ -0,0 +1,136 @@
+> [...]
+> +  passthru = {
+> +    # updateScript = nix-update-script {
+> +    #   extraArgs = [
+> +    #     "--version=branch=main"
+> +    #     "--test"
+> +    #   ];
+> +    # };
+> +  };
+
+It wasn't grabbing HEAD, and the last actual tagged release is from 2023, so that's what it would grab.

@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cirrus-cli: 0.144.3 -> 0.145.1
-Date: Fri, 27 Jun 2025 22:26:58 +0000
-Message-ID: <420650.patch.82571f886425@nixpkgs.nixlore.dev>
-In-Reply-To: <420650@nixpkgs.nixlore.dev>
-References: <420650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] jenkins: 2.504.2 -> 2.504.3
+Date: Fri, 27 Jun 2025 22:35:05 +0000
+Message-ID: <420643.merged.1751063705@nixpkgs.nixlore.dev>
+In-Reply-To: <420643@nixpkgs.nixlore.dev>
+References: <420643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420650/commits/82571f88642528f13d7f56c4272501acb607ba9e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420643
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ci/cirrus-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ci/cirrus-cli/package.nix b/pkgs/by-name/ci/cirrus-cli/package.nix
-index 7929e98226af..94f2e3e1067e 100644
---- a/pkgs/by-name/ci/cirrus-cli/package.nix
-+++ b/pkgs/by-name/ci/cirrus-cli/package.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule rec {
-   pname = "cirrus-cli";
--  version = "0.144.3";
-+  version = "0.145.1";
- 
-   src = fetchFromGitHub {
-     owner = "cirruslabs";
-     repo = "cirrus-cli";
-     rev = "v${version}";
--    hash = "sha256-aqsPh6pZ2v5ysYoD9rG/ATAPBKUslxlif1uKMPGY6gU=";
-+    hash = "sha256-RyT0pR/hcqkvavI4HkWjCG5AS4H5hBbjOChHrUoq2GI=";
-   };
- 
--  vendorHash = "sha256-fcaOMSOLcl1rzp4zn6KiojC0ewJMFbyG4+1uod+/6yc=";
-+  vendorHash = "sha256-CvypJVRLdMr38Qn8E67IZ33cSq5fYhM3i5HyifXGYNE=";
- 
-   ldflags = [
-     "-X github.com/cirruslabs/cirrus-cli/internal/version.Version=v${version}"
+Merged into release-25.05 as c794263f35ffa87d06f5eca809444d707d1f1107.

@@ -1,15 +1,15 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdfarranger: 1.11.1 -> 1.12.0
-Date: Fri, 27 Jun 2025 12:00:51 +0000
-Message-ID: <412739.c3012774819@nixpkgs.nixlore.dev>
-In-Reply-To: <412739@nixpkgs.nixlore.dev>
-References: <412739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] confd-calico: 3.30.0 -> 3.30.1
+Date: Fri, 27 Jun 2025 16:43:23 +0000
+Message-ID: <412650.merged.1751042603@nixpkgs.nixlore.dev>
+In-Reply-To: <412650@nixpkgs.nixlore.dev>
+References: <412650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412739#issuecomment-3012774819
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412650
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport: https://github.com/NixOS/nixpkgs/pull/420505
+Merged into master as de08992710593133d411e48807314e348e56a3fe.

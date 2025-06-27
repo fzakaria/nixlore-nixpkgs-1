@@ -1,15 +1,17 @@
-From: "felbinger" <felbinger@users.noreply.github.com>
+From: "Chaostheorie" <Chaostheorie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.netbox-{topology-views,floorplan-plugin}: enable python313 support
-Date: Fri, 27 Jun 2025 22:06:57 +0000
-Message-ID: <420644.c3014444609@nixpkgs.nixlore.dev>
+Date: Fri, 27 Jun 2025 22:12:08 +0000
+Message-ID: <420644.c3014459007@nixpkgs.nixlore.dev>
 In-Reply-To: <420644@nixpkgs.nixlore.dev>
 References: <420644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420644#issuecomment-3014444609
-X-GitHub-Login: felbinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420644#issuecomment-3014459007
+X-GitHub-Login: Chaostheorie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this whole pr isn't a great idea. I'm to tired to think about better solutions... I might just have some weird configuration. Can anyone confirm if the plugins are working for your own instance on unstable?
+Hey, at least nixos-unstable `30a61f056ac492e3b7cdcb69c1e6abdcf00e39cf` does not contain netbox 4.3 yet. It might take some time to go through staging before landing there. I have tested the original PR and it did work oob for my instance.
+
+I will test with `master`, but it might be an issue with a partial override of netbox deps.

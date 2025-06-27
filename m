@@ -1,19 +1,15 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "0xDubdub" <0xDubdub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protoc-gen-lint: init at 0.3.0
-Date: Fri, 27 Jun 2025 13:49:40 +0000
-Message-ID: <419837.r2966664471@nixpkgs.nixlore.dev>
-In-Reply-To: <419837@nixpkgs.nixlore.dev>
-References: <419837@nixpkgs.nixlore.dev>
+Subject: Re: linux-firmware: amdgpu still broken on 20250621
+Date: Fri, 27 Jun 2025 13:49:42 +0000
+Message-ID: <419838.c3013156644@nixpkgs.nixlore.dev>
+In-Reply-To: <419838@nixpkgs.nixlore.dev>
+References: <419838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419837#pullrequestreview-2966664471
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/419838#issuecomment-3013156644
+X-GitHub-Login: 0xDubdub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: 06kellyjac <06kellyjac@users.noreply.github.com>
+Just to confirm, #420231 resolves the issue for me (9070XT). Thanks for the quick fix!

@@ -1,17 +1,23 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "marcovr" <marcovr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protoc-gen-lint: init at 0.3.0
-Date: Fri, 27 Jun 2025 18:34:31 +0000
-Message-ID: <419837.r2967581154@nixpkgs.nixlore.dev>
-In-Reply-To: <419837@nixpkgs.nixlore.dev>
-References: <419837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pritunl-client: Add optional wireguard support
+Date: Fri, 27 Jun 2025 18:34:57 +0000
+Message-ID: <419665.rc2172651924@nixpkgs.nixlore.dev>
+In-Reply-To: <419665.rc2170117259@nixpkgs.nixlore.dev>
+References: <419665@nixpkgs.nixlore.dev> <419665.rc2170117259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419837#pullrequestreview-2967581154
-X-GitHub-Login: 0xda157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419665#discussion_r2172651924
+X-GitHub-Login: marcovr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/pr/pritunl-client/package.nix b/pkgs/by-name/pr/pritunl-client/package.nix
+> @@ -17,6 +17,8 @@
+>    iproute2,
+>    openvpn,
+>    electron,
+> +  wireguard-tools,
+> +  withWireguard ? true,
 
-Reviewed-by: 0xda157 <0xda157@users.noreply.github.com>
+Yep, seems reasonable

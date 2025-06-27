@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "DavHau" <DavHau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] infisical: 0.41.7 -> 0.41.85
-Date: Fri, 27 Jun 2025 16:51:33 +0000
-Message-ID: <414464.merged.1751043093@nixpkgs.nixlore.dev>
-In-Reply-To: <414464@nixpkgs.nixlore.dev>
-References: <414464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] patch-shebangs.sh: fix for macos sandbox
+Date: Fri, 27 Jun 2025 16:56:46 +0000
+Message-ID: <414448.c3013755497@nixpkgs.nixlore.dev>
+In-Reply-To: <414448@nixpkgs.nixlore.dev>
+References: <414448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414464
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414448#issuecomment-3013755497
+X-GitHub-Login: DavHau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 681827de1c1d3bc25ae8b5bfa676a788b8ce2ff4.
+I ran the tests on aarch64-darwin and they succeeded. I think this is ready to merge

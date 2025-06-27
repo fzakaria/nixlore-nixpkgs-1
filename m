@@ -1,81 +1,31 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "NotAShelf" <raf@notashelf.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] webcord-vencord: bump electron to `electron_36`
-Date: Fri, 27 Jun 2025 12:49:05 +0000
-Message-ID: <420519@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] webcord-vencord: bump electron to `electron_36`
+Date: Fri, 27 Jun 2025 12:49:06 +0000
+Message-ID: <420519.patch.ac91c7554d35@nixpkgs.nixlore.dev>
+In-Reply-To: <420519@nixpkgs.nixlore.dev>
+References: <420519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420519
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420519/commits/ac91c7554d357364d5c9cf633bc88c0d470713cf
 X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bumps webcord-vencord's Electron version to 36, from 34, in light of the recent
-EOL for Electron 34. Upstream does have a history of not playing nicely with
-recent Electron versions, but as per my testing. the window itself opens
-perfectly fine. I unfortunately cannot test further functionality as Discord is
-banned in my country, and I cannot get past the initial loading screen.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See
-  [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests)
-    (look inside
-    [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or
-    [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in
-    [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or
-    [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are
-    [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package)
-    to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using
-      `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all
-      changes have to be committed, also see
-      [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in
-      `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md)
-  (or backporting
-  [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md)
-  and
-  [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md)
-  Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or
-        breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md)
-  (or backporting
-  [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md)
-  and
-  [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md)
-  NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is
-        significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS
-        module
-- [ ] Fits
-      [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md),
-      [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md),
-      [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md)
-      and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/420519
-base-commit: 9bb3e93ca4647c95750f32563db0f819ab04e450
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 2c3f49361d7b..ecd4dfa87b14 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14286,7 +14286,7 @@ with pkgs;
+ 
+   webcord = callPackage ../by-name/we/webcord/package.nix { electron = electron_36; };
+ 
+-  webcord-vencord = callPackage ../by-name/we/webcord-vencord/package.nix { electron = electron_34; };
++  webcord-vencord = callPackage ../by-name/we/webcord-vencord/package.nix { electron = electron_36; };
+ 
+   webmacs = libsForQt5.callPackage ../applications/networking/browsers/webmacs {
+     stdenv = if stdenv.cc.isClang then gccStdenv else stdenv;

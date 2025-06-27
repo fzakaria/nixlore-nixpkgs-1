@@ -1,30 +1,25 @@
-From: "ShyAssassin" <ShyAssassin@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] renderdoc: Fix wayland support
-Date: Fri, 27 Jun 2025 15:08:16 +0000
-Message-ID: <419973.c3013403843@nixpkgs.nixlore.dev>
-In-Reply-To: <419973@nixpkgs.nixlore.dev>
-References: <419973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.warp-lang: fix CUDA build
+Date: Fri, 27 Jun 2025 15:14:51 +0000
+Message-ID: <419750.rc2172264312@nixpkgs.nixlore.dev>
+In-Reply-To: <419750.rc2167956313@nixpkgs.nixlore.dev>
+References: <419750@nixpkgs.nixlore.dev> <419750.rc2167956313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419973#issuecomment-3013403843
-X-GitHub-Login: ShyAssassin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419750#discussion_r2172264312
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/warp-lang/default.nix b/pkgs/development/python-modules/warp-lang/default.nix
+> @@ -25,63 +29,69 @@
+>    # Build Warp with MathDx support (requires CUDA support)
+>    # Most linear-algebra tile operations like tile_cholesky(), tile_fft(),
+>    # and tile_matmul() require Warp to be built with the MathDx library.
+> -  libmathdxSupport ? cudaSupport && stdenv.hostPlatform.isLinux,
+> -}:
+> -
+> +  # libmathdxSupport ? cudaSupport && stdenv.hostPlatform.isLinux,
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 419973`
-Commit: `752e52a56f00bff475d3b83c5b5a863ac60afae2`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- renderdoc
-- renderdoc.dev
-- renderdoc.doc
-- shadps4
+Good catch! Fixed in latest.

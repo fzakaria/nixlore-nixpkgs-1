@@ -1,48 +1,86 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "Samuel Ainsworth" <skainsworth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.fast-array-utils: init at 1.2.1
-Date: Fri, 27 Jun 2025 17:07:29 +0000
-Message-ID: <420580@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.hatch-docstring-description: init at 1.1.1
+Date: Fri, 27 Jun 2025 17:07:30 +0000
+Message-ID: <420580.patch.40785b6dd06a@nixpkgs.nixlore.dev>
+In-Reply-To: <420580@nixpkgs.nixlore.dev>
+References: <420580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420580
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420580/commits/40785b6dd06ad5627733f4d0bcfec87044ff5db3
 X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In pursuit of https://github.com/NixOS/nixpkgs/issues/313389
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ .../hatch-docstring-description/default.nix   | 45 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  4 ++
+ 2 files changed, 49 insertions(+)
+ create mode 100644 pkgs/development/python-modules/hatch-docstring-description/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/420580
-base-commit: e4da1ae8acd1eebc8b4c7a2ab6cabf5aa8fef5a5
+diff --git a/pkgs/development/python-modules/hatch-docstring-description/default.nix b/pkgs/development/python-modules/hatch-docstring-description/default.nix
+new file mode 100644
+index 000000000000..b591db9cd797
+--- /dev/null
++++ b/pkgs/development/python-modules/hatch-docstring-description/default.nix
+@@ -0,0 +1,45 @@
++{
++  buildPythonPackage,
++  fetchFromGitHub,
++  hatch-vcs,
++  hatchling,
++  lib,
++  pytestCheckHook,
++}:
++
++buildPythonPackage rec {
++  pname = "hatch-docstring-description";
++  version = "1.1.1";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "flying-sheep";
++    repo = "hatch-docstring-description";
++    tag = "v${version}";
++    hash = "sha256-ouor0FV3qdXYJx5EWFUWSKp8Cc/EuD1WXrtLvbYG+XI=";
++  };
++
++  build-system = [
++    hatchling
++    hatch-vcs
++  ];
++
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  disabledTests = [
++    # See https://github.com/flying-sheep/hatch-docstring-description/issues/107
++    "test_e2e[.]"
++    "test_e2e[src]"
++  ];
++
++  pythonImportsCheck = [ "hatch_docstring_description" ];
++
++  meta = {
++    description = "Derive PyPI package description from Python package docstring";
++    homepage = "https://github.com/flying-sheep/hatch-docstring-description";
++    license = lib.licenses.gpl3;
++    maintainers = with lib.maintainers; [
++      samuela
++    ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 56ce5f4d779d..98f26f4200dc 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6355,6 +6355,10 @@ self: super: with self; {
+ 
+   hatch-babel = callPackage ../development/python-modules/hatch-babel { };
+ 
++  hatch-docstring-description =
++    callPackage ../development/python-modules/hatch-docstring-description
++      { };
++
+   hatch-fancy-pypi-readme = callPackage ../development/python-modules/hatch-fancy-pypi-readme { };
+ 
+   hatch-jupyter-builder = callPackage ../development/python-modules/hatch-jupyter-builder { };

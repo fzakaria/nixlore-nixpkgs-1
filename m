@@ -1,26 +1,29 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "PRESFIL" <PRESFIL@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Not propagating python by default when using buildPythonApplication
-Date: Fri, 27 Jun 2025 10:11:33 +0000
-Message-ID: <361662.c3012469420@nixpkgs.nixlore.dev>
-In-Reply-To: <361662@nixpkgs.nixlore.dev>
-References: <361662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.r8168: 8.053.00 -> 8.055.00
+Date: Fri, 27 Jun 2025 20:35:29 +0000
+Message-ID: <361629.c3014294577@nixpkgs.nixlore.dev>
+In-Reply-To: <361629@nixpkgs.nixlore.dev>
+References: <361629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/361662#issuecomment-3012469420
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361629#issuecomment-3014294577
+X-GitHub-Login: PRESFIL
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So the problem is:
+[Upstream][1]:
+> GBE Ethernet LINUX driver r8168 for kernel up to 6.12	8.055.00	2025/02/03
 
-1. The large number of derivations we have written currently require that python must be propagated when python module is added alone.
-2. `buildPythonApplication` must reserve the propagation like `buildPythonPackage`, to avoid rebuilds of `toPythonApplication` and `toPythonModule`. In order to make this possible we even don't change the name of package/module after they are converted.
+So, also following changes should be made:
 
-In order to solve the problem, we must choose to:
-1. Stop propagating python for both functions. This requires a lot of treewide changes and out of tree changes?
-2. Break the symmetry between two functions, adding a number of rebuilds.
+```diff
+-    broken = lib.versionAtLeast kernel.modDirVersion "6.9";
++    broken = lib.versionAtLeast kernel.modDirVersion "6.13";
+```
 
-Honestly I think 2 isn't the end of the world. But 1 is also fair considering that only adding the module isn't correct in any sense.
+Build compleates without errors with `nixpkgs-unstable` and `linux==6.12`.
 
-Related: https://github.com/NixOS/nixpkgs/issues/170887
+@wolfgangwalther, could you please make these changes and merge the PR?
+
+[1]: https://www.realtek.com/Download/List?cate_id=584

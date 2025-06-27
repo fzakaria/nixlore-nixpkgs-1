@@ -1,24 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] input-leap: build on Darwin at 3.0.3
-Date: Fri, 27 Jun 2025 17:07:55 +0000
-Message-ID: <420038.rc2172490753@nixpkgs.nixlore.dev>
-In-Reply-To: <420038.rc2167685090@nixpkgs.nixlore.dev>
-References: <420038@nixpkgs.nixlore.dev> <420038.rc2167685090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fishPlugins.exercism-cli-fish-wrapper: 0-unstable-2025-06-12 -> 0-unstable-2025-06-23
+Date: Fri, 27 Jun 2025 17:14:16 +0000
+Message-ID: <419810.merged.1751044456@nixpkgs.nixlore.dev>
+In-Reply-To: <419810@nixpkgs.nixlore.dev>
+References: <419810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420038#discussion_r2172490753
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419810
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/input-leap/default.nix b/pkgs/applications/misc/input-leap/default.nix
-> @@ -63,16 +66,11 @@ stdenv.mkDerivation rec {
->      ++ lib.optionals withLibei [
->        libei
->        libportal
-> +    ]
-> +    ++ lib.optionals stdenv.hostPlatform.isDarwin [
-> +      pkgsStatic.openssl
-
-substitute and remove that line. See if it breaks.
+Merged into master as 90c2588150083600b599e1acd527fc0046a00ac0.

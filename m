@@ -1,87 +1,81 @@
-From: "Maiko Tan" <maiko.tan.coding@gmail.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gh-signoff: init at 0.2.1
-Date: Fri, 27 Jun 2025 06:25:01 +0000
-Message-ID: <420446.patch.0619df716ed7@nixpkgs.nixlore.dev>
-In-Reply-To: <420446@nixpkgs.nixlore.dev>
-References: <420446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-25.05] nvchecker: 2.16 -> 2.18; adopt; set passthru.updateScript
+Date: Fri, 27 Jun 2025 06:25:25 +0000
+Message-ID: <420439.c3011835233@nixpkgs.nixlore.dev>
+In-Reply-To: <420439@nixpkgs.nixlore.dev>
+References: <420439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420446/commits/0619df716ed738e1818532bc6fd74c701a92f572
-X-GitHub-Login: MaikoTan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420439#issuecomment-3011835233
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Aleksana <alexander.huang.y@gmail.com>
----
- pkgs/by-name/gh/gh-signoff/package.nix | 61 ++++++++++++++++++++++++++
- 1 file changed, 61 insertions(+)
- create mode 100644 pkgs/by-name/gh/gh-signoff/package.nix
+## `nixpkgs-review` result for [#420439](https://github.com/NixOS/nixpkgs/pull/420439)
 
-diff --git a/pkgs/by-name/gh/gh-signoff/package.nix b/pkgs/by-name/gh/gh-signoff/package.nix
-new file mode 100644
-index 000000000000..51dbcb45377a
---- /dev/null
-+++ b/pkgs/by-name/gh/gh-signoff/package.nix
-@@ -0,0 +1,61 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  fetchFromGitHub,
-+
-+  bash,
-+  gh,
-+  git,
-+  jq,
-+
-+  makeWrapper,
-+  nix-update-script,
-+}:
-+
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "gh-signoff";
-+  version = "0.2.1"; # version is in the script
-+
-+  src = fetchFromGitHub {
-+    owner = "basecamp";
-+    repo = "gh-signoff";
-+    rev = "24f274070c9dfbb3916347dbf6f9d38d4fb64eca"; # Repo didn't have a valid Git tag for specific version
-+    hash = "sha256-jqRbh4To6uHoohkNZrzgmGWOBp/Mahmjm5NwXjmshhM=";
-+  };
-+
-+  nativeBuildInputs = [
-+    makeWrapper
-+  ];
-+
-+  buildInputs = [ bash ];
-+
-+  strictDeps = true;
-+
-+  runtimeDeps = [
-+    gh
-+    git
-+    jq
-+  ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+    install -D -m755 "gh-signoff" "$out/bin/gh-signoff"
-+    runHook postInstall
-+  '';
-+
-+  postFixup = ''
-+    wrapProgram "$out/bin/gh-signoff" \
-+      --prefix PATH : "${lib.makeBinPath finalAttrs.runtimeDeps}"
-+  '';
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "GitHub CLI extension for local CI to sign off on your own work";
-+    homepage = "https://github.com/basecamp/gh-signoff";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ maikotan ];
-+    mainProgram = "gh-signoff";
-+    inherit (gh.meta) platforms;
-+  };
-+})
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 420439 `
+
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/15919582769
+
+---
+### `x86_64-linux` (sandbox = true)
+
+  :white_check_mark: 9 packages built:
+
+- haskellPackages.nvfetcher
+- haskellPackages.nvfetcher.doc
+- nvchecker
+- nvchecker.dist
+- nvfetcher
+- python312Packages.nvchecker
+- python312Packages.nvchecker.dist
+- python313Packages.nvchecker
+- python313Packages.nvchecker.dist
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :white_check_mark: 9 packages built:
+
+- haskellPackages.nvfetcher
+- haskellPackages.nvfetcher.doc
+- nvchecker
+- nvchecker.dist
+- nvfetcher
+- python312Packages.nvchecker
+- python312Packages.nvchecker.dist
+- python313Packages.nvchecker
+- python313Packages.nvchecker.dist
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 9 packages built:
+
+- haskellPackages.nvfetcher
+- haskellPackages.nvfetcher.doc
+- nvchecker
+- nvchecker.dist
+- nvfetcher
+- python312Packages.nvchecker
+- python312Packages.nvchecker.dist
+- python313Packages.nvchecker
+- python313Packages.nvchecker.dist
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 9 packages built:
+
+- haskellPackages.nvfetcher
+- haskellPackages.nvfetcher.doc
+- nvchecker
+- nvchecker.dist
+- nvfetcher
+- python312Packages.nvchecker
+- python312Packages.nvchecker.dist
+- python313Packages.nvchecker
+- python313Packages.nvchecker.dist

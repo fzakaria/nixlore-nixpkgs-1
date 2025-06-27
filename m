@@ -1,15 +1,20 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] honeyfetch: init at 0-unstable-2025-06-27
-Date: Fri, 27 Jun 2025 21:35:27 +0000
-Message-ID: <420610.c3014399021@nixpkgs.nixlore.dev>
-In-Reply-To: <420610@nixpkgs.nixlore.dev>
-References: <420610@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] [Backport release-25.05] python312Packages.netbox-*: fix
+Date: Fri, 27 Jun 2025 21:36:12 +0000
+Message-ID: <420639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420610#issuecomment-3014399021
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420639
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Then I think you still have `honeyfetch` as a private repository. Because I cannot access it from here.
+Bot-based backport to `release-25.05`, triggered by a label in #419382.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/420639
+base-commit: 940086cea01c55d6e69c73a25ecafd0f3c2852a1

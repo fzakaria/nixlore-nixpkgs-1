@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "octvs" <octvs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] correct the link to workflow file in pkgs/by-name/README.md
-Date: Fri, 27 Jun 2025 06:28:30 +0000
-Message-ID: <420031.c3011840912@nixpkgs.nixlore.dev>
-In-Reply-To: <420031@nixpkgs.nixlore.dev>
-References: <420031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.lxml-html-clean: disable failing tests
+Date: Fri, 27 Jun 2025 06:38:09 +0000
+Message-ID: <419986.c3011869594@nixpkgs.nixlore.dev>
+In-Reply-To: <419986@nixpkgs.nixlore.dev>
+References: <419986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420031#issuecomment-3011840912
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419986#issuecomment-3011869594
+X-GitHub-Login: octvs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks!
+I think there is more progress on https://github.com/NixOS/nixpkgs/pull/419713, maybe you could close this in favour of that one.

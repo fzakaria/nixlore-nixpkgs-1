@@ -1,17 +1,17 @@
-From: "antonmosich" <antonmosich@users.noreply.github.com>
+From: "GKHWB" <GKHWB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] jellyfin-tui:1.1.3->1.2.1
-Date: Fri, 27 Jun 2025 21:39:06 +0000
-Message-ID: <419402.c3014404522@nixpkgs.nixlore.dev>
+Date: Fri, 27 Jun 2025 21:44:05 +0000
+Message-ID: <419402.c3014411423@nixpkgs.nixlore.dev>
 In-Reply-To: <419402@nixpkgs.nixlore.dev>
 References: <419402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419402#issuecomment-3014404522
-X-GitHub-Login: antonmosich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419402#issuecomment-3014411423
+X-GitHub-Login: GKHWB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> unless there's a way to bypass the --ignore-environment with versionCheckHook I may have to write my own installCheckPhase
+> If you rebase your changes, you'll have #411609 available which allows you to bypass `--ignore-environment`. I don't know whether this really helps, since you are creating `$HOME/.cache` anyways.
 
-If you rebase your changes, you'll have #411609 available which allows you to bypass `--ignore-environment`. I don't know whether this really helps, since you are creating `$HOME/.cache` anyways.
+That may actually work, I don't know if there's any particular reason to do so now that the issue is fixed though unless I'm missing something

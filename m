@@ -1,121 +1,121 @@
 From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] crystal: add interpreter support
-Date: Fri, 27 Jun 2025 09:41:20 +0000
-Message-ID: <380842.r2965694505@nixpkgs.nixlore.dev>
-In-Reply-To: <380842@nixpkgs.nixlore.dev>
-References: <380842@nixpkgs.nixlore.dev>
+Date: Fri, 27 Jun 2025 11:27:35 +0000
+Message-ID: <380842.rc2171701947@nixpkgs.nixlore.dev>
+In-Reply-To: <380842.rc2171419964@nixpkgs.nixlore.dev>
+References: <380842@nixpkgs.nixlore.dev> <380842.rc2171419964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380842#pullrequestreview-2965694505
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380842#discussion_r2171701947
 X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR causes mass rebuilds. I focused nixpkgs-review on some specific packages. (Note: --package-regex didn't work as intended.)
-I'm not sure about the mint error.
+> diff --git a/pkgs/development/compilers/crystal/default.nix b/pkgs/development/compilers/crystal/default.nix
+> @@ -194,13 +197,16 @@ let
+>            zlib
+>            libxml2
+>            openssl
+> +          pcre2
+> +          libffi
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 380842 --package ameba-ls --package crystalline --package ameba --package mint --package-regex crystal_.*`
-Commit: `8baa7bcdc911c7c7cb5b97404ef071de1e1d3de7`
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- mint
-
-  :white_check_mark: 3 packages built:
-
-- ameba
-- ameba-ls
-- crystalline
-
----
-
-Error logs: `x86_64-linux`
-
-mint
-<pre>[0x11053db] *Mint::TypeChecker#check<Mint::Ast::Component>:Mint::TypeChecker::Type +6395 in /build/source/.crystal/crystal-run-spec.tmp
-[0x11250e1] *Mint::TypeChecker#resolve<Mint::Ast::Component>:(Mint::TypeChecker::Record | Mint::TypeChecker::Type | Mint::TypeChecker::Variable) +1921 in /build/source/.crystal/crystal-run-spec.tmp
-[0x113e5a6] *Mint::TypeChecker#check<Mint::Ast>:Mint::TypeChecker::Type +198 in /build/source/.crystal/crystal-run-spec.tmp
-[0x113e4d6] *Mint::TypeChecker#check:Mint::TypeChecker::Artifacts +22 in /build/source/.crystal/crystal-run-spec.tmp
-[0x10d0aae] *Mint::TypeChecker::check<Mint::Ast>:Mint::TypeChecker::Artifacts +14 in /build/source/.crystal/crystal-run-spec.tmp
-[0xa03c13] ~procProc(Nil) +275 in /build/source/.crystal/crystal-run-spec.tmp
-[0xc3ec0c] *Spec::Example#internal_run<Time::Span, Proc(Nil)>:(Array(Spec::Result) | Nil) +268 in /build/source/.crystal/crystal-run-spec.tmp
-[0xc3ead0] *Spec::Example#run:Nil +1968 in /build/source/.crystal/crystal-run-spec.tmp
-[0xbd32a8] *Spec::RootContext +136 in /build/source/.crystal/crystal-run-spec.tmp
-[0xbd3213] *Spec::RootContext#run:Nil +19 in /build/source/.crystal/crystal-run-spec.tmp
-[0xba23dd] *Spec::CLI#execute_examples:Nil +45 in /build/source/.crystal/crystal-run-spec.tmp
-[0x9a802f] ~procProc(Int32, (Exception | Nil), Nil) +95 in /build/source/.crystal/crystal-run-spec.tmp
-[0xb6b14d] *Crystal::AtExitHandlers::run<Int32, (Exception+ | Nil)>:Int32 +541 in /build/source/.crystal/crystal-run-spec.tmp
-[0xb08453] *Crystal::exit<Int32, (Exception+ | Nil)>:Int32 +35 in /build/source/.crystal/crystal-run-spec.tmp
-[0xb0839e] *Crystal::main<Int32, Pointer(Pointer(UInt8))>:Int32 +110 in /build/source/.crystal/crystal-run-spec.tmp
-[0x960eeb] main +27 in /build/source/.crystal/crystal-run-spec.tmp
-[0x7ffff722a4d8] ?? +140737339630808 in /nix/store/q4wq65gl3r8fy746v9bbwgx4gzn0r2kl-glibc-2.40-66/lib/libc.so.6
-[0x7ffff722a59b] __libc_start_main +139 in /nix/store/q4wq65gl3r8fy746v9bbwgx4gzn0r2kl-glibc-2.40-66/lib/libc.so.6
-[0x945b85] _start +37 in /build/source/.crystal/crystal-run-spec.tmp
-[0x0] ???</pre>
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- ameba
-- ameba-ls
-- crystalline
-- mint
-
----
-### `x86_64-darwin`
-
-  :x: 1 package failed to build:
-
-- mint
-
-  :white_check_mark: 3 packages built:
-
-- ameba
-- ameba-ls
-- crystalline
-
----
-
-Error logs: `x86_64-darwin`
-
-mint
-<pre>[0x10f735dd6] *Pointer(Mint::TerminalSnippet::Line)@Pointer(T)::malloc<Int32>:Pointer(Mint::TerminalSnippet::Line) +118 in /private/tmp/nix-build-mint-0.24.1.drv-0/source/.crystal/crystal-run-spec.tmp
-[0x10f734b18] *Array(Mint::TerminalSnippet::Line)@Array(T)#initialize<Int32>:Pointer(Mint::TerminalSnippet::Line) +120 in /private/tmp/nix-build-mint-0.24.1.drv-0/source/.crystal/crystal-run-spec.tmp
-[0x10f734a94] *Array(Mint::TerminalSnippet::Line)@Array(T)::new<Int32>:Array(Mint::TerminalSnippet::Line) +84 in /private/tmp/nix-build-mint-0.24.1.drv-0/source/.crystal/crystal-run-spec.tmp
-[0x10f734b8e] *Array(Mint::TerminalSnippet::Line)@Array(T)#+<Array(Mint::TerminalSnippet::Line)>:Array(Mint::TerminalSnippet::Line) +78 in /private/tmp/nix-build-mint-0.24.1.drv-0/source/.crystal/crystal-run-spec.tmp
-[0x10f7310f8] *Mint::TerminalSnippet@Mint::TerminalSnippet::render<String, String, Int64, Int64, Int32, Int32>:String +1240 in /private/tmp/nix-build-mint-0.24.1.drv-0/source/.crystal/crystal-run-spec.tmp
-[0x10f730c10] *Mint::TerminalSnippet@Mint::TerminalSnippet::render:filename:input:from:to:width<String, String, Int64, Int64, Int32>:String +64 in /private/tmp/nix-build-mint-0.24.1.drv-0/source/.crystal/crystal-run-spec.tmp
-[0x10f730959] *Mint::Render::Terminal#snippet<Mint::Error::SnippetData>:Nil +89 in /private/tmp/nix-build-mint-0.24.1.drv-0/source/.crystal/crystal-run-spec.tmp
-[0x10ef2183d] *Mint::Error#to_terminal:IO+ +477 in /private/tmp/nix-build-mint-0.24.1.drv-0/source/.crystal/crystal-run-spec.tmp
-[0x10edb1485] ~procProc(Nil)@spec/errors_spec.cr:8 +261 in /private/tmp/nix-build-mint-0.24.1.drv-0/source/.crystal/crystal-run-spec.tmp
-[0x10efd7316] *Spec::Example#internal_run<Time::Span, Proc(Nil)>:(Array(Spec::Result) | Nil) +246 in /private/tmp/nix-build-mint-0.24.1.drv-0/source/.crystal/crystal-run-spec.tmp
-[0x10efd71ff] *Spec::Example#run:Nil +1839 in /private/tmp/nix-build-mint-0.24.1.drv-0/source/.crystal/crystal-run-spec.tmp
-[0x10ef7365c] *Spec::RootContext@Spec::Context#internal_run:Nil +124 in /private/tmp/nix-build-mint-0.24.1.drv-0/source/.crystal/crystal-run-spec.tmp
-[0x10ef735da] *Spec::RootContext#run:Nil +26 in /private/tmp/nix-build-mint-0.24.1.drv-0/source/.crystal/crystal-run-spec.tmp
-[0x10ef46354] *Spec::CLI#execute_examples:Nil +52 in /private/tmp/nix-build-mint-0.24.1.drv-0/source/.crystal/crystal-run-spec.tmp
-[0x10ed6484b] ~procProc(Int32, (Exception | Nil), Nil)@/nix/store/ygdvqgh1r5a8jzsvfrz4j06j8a6ipav6-crystal-1.16.3-lib/crystal/spec/dsl.cr:212 +91 in /private/tmp/nix-build-mint-0.24.1.drv-0/source/.crystal/crystal-run-spec.tmp
-[0x10ef1532c] *Crystal::AtExitHandlers::run<Int32, (Exception+ | Nil)>:Int32 +492 in /private/tmp/nix-build-mint-0.24.1.drv-0/source/.crystal/crystal-run-spec.tmp
-[0x10eebaac1] *Crystal::exit<Int32, (Exception+ | Nil)>:Int32 +33 in /private/tmp/nix-build-mint-0.24.1.drv-0/source/.crystal/crystal-run-spec.tmp
-[0x10eebaa26] *Crystal::main<Int32, Pointer(Pointer(UInt8))>:Int32 +102 in /private/tmp/nix-build-mint-0.24.1.drv-0/source/.crystal/crystal-run-spec.tmp
-[0x10ed13b6b] main +27 in /private/tmp/nix-build-mint-0.24.1.drv-0/source/.crystal/crystal-run-spec.tmp
-[0x7ff80371a418] start +1896 in /usr/lib/dyld</pre>
-
----
-### `aarch64-darwin`
-
-  :x: 4 packages failed to build:
-
-- ameba
-- ameba-ls
-- crystalline
-- mint
+Extracted the failed log
+```
+building '/nix/store/bx7vzbsv2v4cckmnr8vggxlic08s4688-crystal-1.15.1.drv'...
+building '/nix/store/xbsnqs7sfhz32h9sn3b3w716yx98brx9-crystal-1.16.3.drv'...
+error: Cannot build '/nix/store/xbsnqs7sfhz32h9sn3b3w716yx98brx9-crystal-1.16.3.drv'.
+       Reason: builder failed with exit code 2.
+       Output paths:
+         /nix/store/137spqg0mwvajrrffkg6sxzj93vzrrvk-crystal-1.16.3-bin
+         /nix/store/n4zfrj61k8ps2f2dp8j5a0jazr8p4n7w-crystal-1.16.3
+         /nix/store/y1qrfmym1alflyahq31x81d7dssi3h9a-crystal-1.16.3-lib
+       Last 25 log lines:
+       >       _*Crystal::EnumType#ffi_type:Crystal::FFI::Type in _main.o
+       >       _*Crystal::IntegerType#ffi_type:Crystal::FFI::Type in _main.o
+       >       _*Crystal::NonGenericClassType#ffi_type:Crystal::FFI::Type in _main.o
+       >       _*Crystal::Type+@Crystal::Type#ffi_arg_type:Crystal::FFI::Type in _main.o
+       >       ...
+       >   "_ffi_type_uint8", referenced from:
+       >       _*Crystal::Repl::Compiler#visit<Crystal::Call>:Bool in _main.o
+       >       _*Crystal::ProcInstanceType#ffi_call_interface:Crystal::FFI::CallInterface in _main.o
+       >       _*Crystal::StaticArrayInstanceType#ffi_type:Crystal::FFI::Type in _main.o
+       >       _*Crystal::TypeDefType#ffi_type:Crystal::FFI::Type in _main.o
+       >       _*Crystal::EnumType#ffi_type:Crystal::FFI::Type in _main.o
+       >       _*Crystal::IntegerType#ffi_type:Crystal::FFI::Type in _main.o
+       >       _*Crystal::NonGenericClassType#ffi_type:Crystal::FFI::Type in _main.o
+       >       ...
+       >   "_ffi_type_void", referenced from:
+       >       _*Crystal::Repl::Compiler#visit<Crystal::Call>:Bool in _main.o
+       >       _*Crystal::ProcInstanceType#ffi_call_interface:Crystal::FFI::CallInterface in _main.o
+       >       _*Crystal::StaticArrayInstanceType#ffi_type:Crystal::FFI::Type in _main.o
+       >       _*Crystal::TypeDefType#ffi_type:Crystal::FFI::Type in _main.o
+       >       _*Crystal::NonGenericClassType#ffi_type:Crystal::FFI::Type in _main.o
+       >       _*Crystal::Type+@Crystal::Type#ffi_arg_type:Crystal::FFI::Type in _main.o
+       > ld: symbol(s) not found for architecture arm64
+       > clang: error: linker command failed with exit code 1 (use -v to see invocation)
+       > Error: execution of command failed with exit status 1: clang "${@}" -o /private/tmp/nix-build-crystal-1.16.3.drv-0/source/.build/crystal  -rdynamic -L/nix/store/y1qrfmym1alflyahq31x81d7dssi3h9a-crystal-1.16.3-lib/crystal -L/nix/store/zbvrh6hfv81prwjvwhz4n9adv4ri7p2a-crystal-binary-1.10.1/embedded/lib `/nix/store/avn4bhd8kbcfkrc36n0ms09bihpr3cca-llvm-18.1.8-dev/bin/llvm-config --libs --system-libs --ldflags 2> /dev/null` -lc++ -L/nix/store/a84v9np6fkwvpg0s9xjz8wbpakm1w9jf-pcre2-10.44/lib -lpcre2-8 -L/nix/store/knviywb6d8s3yq5n6qavc4rj5avs0pr6-boehm-gc-8.2.8/lib -lgc -lpthread -liconv -L/nix/store/6ga2sy8vk3m7pa6a6n4zbskrhgk1x7ak-libffi-39/lib -lffi
+       > make: *** [Makefile:254: .build/crystal] Error 1
+       For full logs, run:
+         nix log /nix/store/xbsnqs7sfhz32h9sn3b3w716yx98brx9-crystal-1.16.3.drv
+error: Cannot build '/nix/store/ybbw1z8yn2cz099nqp35xxv1vks2cbnk-crystalline-0.15.0.drv'.
+       Reason: 1 dependency failed.
+       Output paths:
+         /nix/store/a801xyccqwmck6pklzn3vdvkclpndsri-crystalline-0.15.0
+error: Cannot build '/nix/store/b6x9zhrdzcikmswbz7nngkxvrlw15rmb-shards-0.19.1.drv'.
+       Reason: 1 dependency failed.
+       Output paths:
+         /nix/store/x00rlz01dgv0ap91h1fxvh494vj4889i-shards-0.19.1
+error: Cannot build '/nix/store/nsq52fhl0sx07ih2yh764jzpyzxzs31r-ameba-1.6.4.drv'.
+       Reason: 2 dependencies failed.
+       Output paths:
+         /nix/store/nnbf8f3znxi8xm5d089sy90x2py1bqan-ameba-1.6.4
+error: Cannot build '/nix/store/wfk0ji4c41700lzchw1iyrsa1kk2737x-mint-0.24.1.drv'.
+       Reason: 2 dependencies failed.
+       Output paths:
+         /nix/store/6agl7smfgm4ayw7s8x1h8ywsymq3mh82-mint-0.24.1
+error: Cannot build '/nix/store/bx7vzbsv2v4cckmnr8vggxlic08s4688-crystal-1.15.1.drv'.
+       Reason: builder failed with exit code 2.
+       Output paths:
+         /nix/store/3a1n75l1mx6lxszrlk9hb6gqm17fhwha-crystal-1.15.1-lib
+         /nix/store/r5vvhbwl9dgvzwwdcxfj1g0mzsl31sfs-crystal-1.15.1-bin
+         /nix/store/zhb43ygcz1j65ciw0q2sr93b2y6sbimh-crystal-1.15.1
+       Last 25 log lines:
+       >       _*Crystal::EnumType#ffi_type:Crystal::FFI::Type in _main.o
+       >       _*Crystal::IntegerType#ffi_type:Crystal::FFI::Type in _main.o
+       >       _*Crystal::NonGenericClassType#ffi_type:Crystal::FFI::Type in _main.o
+       >       _*Crystal::Type+@Crystal::Type#ffi_arg_type:Crystal::FFI::Type in _main.o
+       >       ...
+       >   "_ffi_type_uint8", referenced from:
+       >       _*Crystal::Repl::Compiler#visit<Crystal::Call>:Bool in _main.o
+       >       _*Crystal::ProcInstanceType#ffi_call_interface:Crystal::FFI::CallInterface in _main.o
+       >       _*Crystal::StaticArrayInstanceType#ffi_type:Crystal::FFI::Type in _main.o
+       >       _*Crystal::TypeDefType#ffi_type:Crystal::FFI::Type in _main.o
+       >       _*Crystal::EnumType#ffi_type:Crystal::FFI::Type in _main.o
+       >       _*Crystal::IntegerType#ffi_type:Crystal::FFI::Type in _main.o
+       >       _*Crystal::NonGenericClassType#ffi_type:Crystal::FFI::Type in _main.o
+       >       ...
+       >   "_ffi_type_void", referenced from:
+       >       _*Crystal::Repl::Compiler#visit<Crystal::Call>:Bool in _main.o
+       >       _*Crystal::ProcInstanceType#ffi_call_interface:Crystal::FFI::CallInterface in _main.o
+       >       _*Crystal::StaticArrayInstanceType#ffi_type:Crystal::FFI::Type in _main.o
+       >       _*Crystal::TypeDefType#ffi_type:Crystal::FFI::Type in _main.o
+       >       _*Crystal::NonGenericClassType#ffi_type:Crystal::FFI::Type in _main.o
+       >       _*Crystal::Type+@Crystal::Type#ffi_arg_type:Crystal::FFI::Type in _main.o
+       > ld: symbol(s) not found for architecture arm64
+       > clang: error: linker command failed with exit code 1 (use -v to see invocation)
+       > Error: execution of command failed with exit status 1: clang "${@}" -o /private/tmp/nix-build-crystal-1.15.1.drv-0/source/.build/crystal  -rdynamic -L/nix/store/3a1n75l1mx6lxszrlk9hb6gqm17fhwha-crystal-1.15.1-lib/crystal -L/nix/store/zbvrh6hfv81prwjvwhz4n9adv4ri7p2a-crystal-binary-1.10.1/embedded/lib `/nix/store/avn4bhd8kbcfkrc36n0ms09bihpr3cca-llvm-18.1.8-dev/bin/llvm-config --libs --system-libs --ldflags 2> /dev/null` -lc++ -L/nix/store/a84v9np6fkwvpg0s9xjz8wbpakm1w9jf-pcre2-10.44/lib -lpcre2-8 -L/nix/store/knviywb6d8s3yq5n6qavc4rj5avs0pr6-boehm-gc-8.2.8/lib -lgc -lpthread -liconv -lffi
+       > make: *** [Makefile:246: .build/crystal] Error 1
+       For full logs, run:
+         nix log /nix/store/bx7vzbsv2v4cckmnr8vggxlic08s4688-crystal-1.15.1.drv
+error: Cannot build '/nix/store/297v4lhqkjzdpzlgzh4lc0770w1gyhd6-ameba-ls-0.1.0.drv'.
+       Reason: 2 dependencies failed.
+       Output paths:
+         /nix/store/2lxlp9ymgfgqvlcak561ysnl6qxwaip3-ameba-ls-0.1.0
+error: Cannot build '/nix/store/f7cpxwmmnw2pzvfjg3viyqqp9knmxnii-review-shell.drv'.
+       Reason: 4 dependencies failed.
+       Output paths:
+         /nix/store/pvjdhclvpjh2znc168smaq79i249p6mp-review-shell
+4 packages failed to build:
+ameba ameba-ls crystalline mint
+```

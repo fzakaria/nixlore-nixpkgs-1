@@ -1,15 +1,17 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "toyboot4e" <toyboot4e@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] python3Packages.pypcap: drop
-Date: Fri, 27 Jun 2025 14:46:18 +0000
-Message-ID: <420539.c3013332751@nixpkgs.nixlore.dev>
-In-Reply-To: <420539@nixpkgs.nixlore.dev>
-References: <420539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] online-judge-verify-helper: init at 5.6.0
+Date: Fri, 27 Jun 2025 14:49:02 +0000
+Message-ID: <420544.rc2172211797@nixpkgs.nixlore.dev>
+In-Reply-To: <420544.patch.4e0a5c2b25f1@nixpkgs.nixlore.dev>
+References: <420544@nixpkgs.nixlore.dev> <420544.patch.4e0a5c2b25f1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420539#issuecomment-3013332751
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420544#discussion_r2172211797
+X-GitHub-Login: toyboot4e
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, I had to resolve some merge conflicts.
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+
+Sorry, I'll remove this change

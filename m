@@ -1,32 +1,35 @@
-From: "jaredmontoya" <jaredmontoya@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-sitter-grammars.tree-sitter-qmljs: init
-Date: Sat, 28 Jun 2025 21:19:04 +0000
-Message-ID: <420833.c3016036095@nixpkgs.nixlore.dev>
-In-Reply-To: <420833@nixpkgs.nixlore.dev>
-References: <420833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] nushellPlugins.*: refactor, add checks, mark some as broken
+Date: Sat, 28 Jun 2025 21:21:25 +0000
+Message-ID: <420675.rc2173529436@nixpkgs.nixlore.dev>
+In-Reply-To: <420675.rc2173519928@nixpkgs.nixlore.dev>
+References: <420675@nixpkgs.nixlore.dev> <420675.rc2173519928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420833#issuecomment-3016036095
-X-GitHub-Login: jaredmontoya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420675#discussion_r2173529436
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/shells/nushell/plugins/default.nix b/pkgs/shells/nushell/plugins/default.nix
+> @@ -3,28 +3,57 @@
+> [...]
+> +                touch $out
+> +                ${nu} -n -c "plugin add --plugin-config $out ${plugin}"
+> +                ${nu} -n -c "plugin use --plugin-config $out ${plugin}"
+> +              '';
+> +          }
+> +        );
+> +      in
+> +      withChecks
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+> The `let ... in` here seems redundant, since it's the only expression in the function. Am I missing something?
 
-Command: `nixpkgs-review pr 420833`
-Commit: `961e732622922c8d5ebc848f8fc6a4ea92b3304a`
+It's self-referential: When we define `passthru.tests.loadCheck`, we need the output of the package - including the other overrides or the package will build twice - in order to run the test. At first I just called `overrideAttrs` twice, but this is more concise.
 
----
-### `x86_64-linux`
 
-  :white_check_mark: 6 packages built:
 
-- diffsitter
-- python312Packages.tree-sitter-grammars.tree-sitter-qmljs
-- python312Packages.tree-sitter-grammars.tree-sitter-qmljs.dist
-- python313Packages.tree-sitter-grammars.tree-sitter-qmljs
-- python313Packages.tree-sitter-grammars.tree-sitter-qmljs.dist
-- tree-sitter-grammars.tree-sitter-qmljs
+> Also, I think it would be worth putting a brief comment explaining the purpose of mapping this function across the plugins attrset.
+
+Done. Also added a comment on this topic (plugins only being compatible with the same major/minor version of nushell) in the main `nushell` package.

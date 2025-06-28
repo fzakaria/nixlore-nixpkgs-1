@@ -1,28 +1,37 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] maintainers/README.md: expand section on maintainer tooling
-Date: Sat, 28 Jun 2025 16:43:44 +0000
-Message-ID: <419690.rc2173418473@nixpkgs.nixlore.dev>
-In-Reply-To: <419690.rc2165360392@nixpkgs.nixlore.dev>
-References: <419690@nixpkgs.nixlore.dev> <419690.rc2165360392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.fugashi: 1.3.0 -> 1.5.1
+Date: Sat, 28 Jun 2025 16:56:13 +0000
+Message-ID: <419894.c3015758524@nixpkgs.nixlore.dev>
+In-Reply-To: <419894@nixpkgs.nixlore.dev>
+References: <419894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419690#discussion_r2173418473
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419894#issuecomment-3015758524
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/README.md b/maintainers/README.md
-> @@ -58,10 +58,33 @@ person as a reviewer, and then waiting a week for a reaction.
-> [...]
-> +security [constraints](https://github.com/NixOS/nixpkgs-merge-bot/blob/main/README.md#constraints).
-> +
-> +New maintainers will automatically get invited to join the [NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) GitHub team.
-> +By joining it you will get some triaging rights in the nixpkgs repository, like the ability to add and remove labels.
-> +However, the GitHub team invite is usually only sent by email and is only valid for one week!
-> +Should it expire please ask for a re-invite in the [GitHub org owners help desk Matrix channel](https://matrix.to/#/#org_owners:nixos.org).
-> +
-> +[zh.fail](https://zh.fail/failed/overview.html) tracks all package build failures on `master` grouped by maintainer.
+## `nixpkgs-review` result
 
-Similar fail reports (no graphs, multiple branches) is at https://malob.github.io/nix-review-tools-reports/
-That's especially useful for `staging-next*`, relatively easily estimating mass regressions.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 419894`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- mokuro
+- mokuro.dist
+- owocr
+- owocr.dist
+- python312Packages.fugashi
+- python312Packages.fugashi.dist
+- python312Packages.manga-ocr
+- python312Packages.manga-ocr.dist
+- python313Packages.fugashi
+- python313Packages.fugashi.dist
+- python313Packages.manga-ocr
+- python313Packages.manga-ocr.dist

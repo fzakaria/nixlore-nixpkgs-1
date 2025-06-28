@@ -1,15 +1,19 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "timschumi" <timschumi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/paperless: Endless loading / service not responding after some usage
-Date: Sat, 28 Jun 2025 19:16:44 +0000
-Message-ID: <419274.c3015991408@nixpkgs.nixlore.dev>
-In-Reply-To: <419274@nixpkgs.nixlore.dev>
-References: <419274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-town: 21.0.0 -> 21.1.0
+Date: Sat, 28 Jun 2025 20:38:07 +0000
+Message-ID: <419405.r2968984748@nixpkgs.nixlore.dev>
+In-Reply-To: <419405@nixpkgs.nixlore.dev>
+References: <419405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/419274#issuecomment-3015991408
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419405#pullrequestreview-2968984748
+X-GitHub-Login: timschumi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I do not log out either, for what it's worth (hence my comment noting it _might_ be the same underlying issue).
+Approved.
+
+I'm not doing reviews too often so far, but I figure this is small enough that I can confidently say that it looks alright.
+
+Reviewed-by: timschumi <timschumi@users.noreply.github.com>

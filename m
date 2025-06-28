@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "ArchercatNEO" <ArchercatNEO@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/41] [Backport release-25.05] maintainers: add ryan4yin
-Date: Sat, 28 Jun 2025 14:47:06 +0000
-Message-ID: <419017.merged.1751122026@nixpkgs.nixlore.dev>
-In-Reply-To: <419017@nixpkgs.nixlore.dev>
-References: <419017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python313Packages.pyliblo: switch to pyliblo3 fork
+Date: Sat, 28 Jun 2025 17:45:24 +0000
+Message-ID: <418925.c3015906560@nixpkgs.nixlore.dev>
+In-Reply-To: <418925@nixpkgs.nixlore.dev>
+References: <418925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419017
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418925#issuecomment-3015906560
+X-GitHub-Login: ArchercatNEO
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 4cbe5fdf2c65d6cf0f96d38e5796fc78d628b6e3.
+Are there still any outstanding changes for this to be merged? I believe I got all of them

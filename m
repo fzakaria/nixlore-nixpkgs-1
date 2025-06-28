@@ -1,15 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Sylonin" <Sylonin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] confd-calico: 3.30.0 -> 3.30.1
-Date: Fri, 27 Jun 2025 16:43:23 +0000
-Message-ID: <412650.merged.1751042603@nixpkgs.nixlore.dev>
-In-Reply-To: <412650@nixpkgs.nixlore.dev>
-References: <412650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tldx: init at 1.2.6
+Date: Sat, 28 Jun 2025 03:57:15 +0000
+Message-ID: <412998.rc2173111256@nixpkgs.nixlore.dev>
+In-Reply-To: <412998.rc2166909384@nixpkgs.nixlore.dev>
+References: <412998@nixpkgs.nixlore.dev> <412998.rc2166909384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412650
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412998#discussion_r2173111256
+X-GitHub-Login: Sylonin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as de08992710593133d411e48807314e348e56a3fe.
+> diff --git a/pkgs/by-name/tl/tldx/package.nix b/pkgs/by-name/tl/tldx/package.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +  };
+> +
+> +  vendorHash = "sha256-+I1fFsHnOMK8oW810fj2cmD3jdunSFL/btaxLZCXcts=";
+> +
+> +  ldflags = [
+> +    "-s"
+> +    "-w"
+> +    "-X main.version=v${finalAttrs.version}"
+
+Done!

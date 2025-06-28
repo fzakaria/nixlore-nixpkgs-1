@@ -1,21 +1,23 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: nixpkgs-merge-bot needs to market itself somehow
-Date: Sat, 28 Jun 2025 09:02:30 +0000
-Message-ID: <378214.c3015128824@nixpkgs.nixlore.dev>
+Date: Sat, 28 Jun 2025 10:35:05 +0000
+Message-ID: <378214.c3015171111@nixpkgs.nixlore.dev>
 In-Reply-To: <378214@nixpkgs.nixlore.dev>
 References: <378214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/378214#issuecomment-3015128824
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/378214#issuecomment-3015171111
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Once explicitly mentioned it would be hard to miss considering a mention on github is often highlighted:
+The merge bot is IMO wildly succesfull, having already climbed to number 30 on [nixpkgs/graphs/contributors](https://github.com/NixOS/nixpkgs/graphs/contributors):
 
-In theory, it would, yes. But I came back here yesterday, because I had 2 cases of maintainers approving a by-name, r-ryantm PR instead of using the merge-bot. The comment is already there, their names are right next to it - and still they don't realize they can merge.
+![Image](https://github.com/user-attachments/assets/5b19d1a8-0bdf-4b66-b8a5-1954ff9ff0a5)
 
-> And https://github.com/NixOS/nixpkgs/issues/378214#issuecomment-3015102758 but may not have communicated too well so far, posted concurrently with your reply, is pretty clear about who the affordance applies to
+I also assume you don't go looking for merged r-ryantm PRs that often, so the two cases you're talking about are subject to selection bias.
 
-This is certainly a bit clearer than the notice in r-ryantm's template. Maybe we should update that to be more precise, too?
+r-ryantm does not run any of the merge-bot checks to see if the patch could satisfy the merge requirements, so instead it just always includes the notice and burdens the reviewer check if the requirements apply. This effectively makes the notice visual noise for maintainers who mainly maintain packages outside of by-name (for example python packages). What i propose is for the notice to be added to the OP _only when all conditions apply_.
+
+But yes, this would burn a lot of CI minutes on performing a check that may apply to 5% of PRs. It may not be worth it.

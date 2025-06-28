@@ -1,15 +1,27 @@
-From: "usertam" <usertam@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libarchive: Remove dependency on e2fsprogs
-Date: Sat, 28 Jun 2025 13:04:36 +0000
-Message-ID: <420658.c3015237990@nixpkgs.nixlore.dev>
-In-Reply-To: <420658@nixpkgs.nixlore.dev>
-References: <420658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typeinc: 1.0.1 -> 1.0.3
+Date: Sat, 28 Jun 2025 13:05:28 +0000
+Message-ID: <420706.rc2173236919@nixpkgs.nixlore.dev>
+In-Reply-To: <420706.rc2173201143@nixpkgs.nixlore.dev>
+References: <420706@nixpkgs.nixlore.dev> <420706.rc2173201143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420658#issuecomment-3015237990
-X-GitHub-Login: usertam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420706#discussion_r2173236919
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is great! I will be very happy to drop my libarchive override at https://github.com/NixOS/nixpkgs/pull/408333 if this gets merged.
+> diff --git a/pkgs/by-name/ty/typeinc/package.nix b/pkgs/by-name/ty/typeinc/package.nix
+> @@ -8,27 +8,21 @@
+> [...]
+>      owner = "AnirudhG07";
+>      repo = "Typeinc";
+>      tag = "v${version}";
+> -    hash = "sha256-p549vz4PoZgFybu/X/6BZfEnQAeQEA1jZAgqB5nD5UM=";
+> +    hash = "sha256-/R3mNxZE4Pt4UlCljsQphHBCoA2JIZrTorqU4Adcdp0=";
+>    };
+>  
+>    pyproject = true;
+
+`pyproject = true`

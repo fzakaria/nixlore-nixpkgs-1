@@ -1,13 +1,13 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] doc: update platform support
-Date: Fri, 27 Jun 2025 16:54:33 +0000
-Message-ID: <401821.rc2172456652@nixpkgs.nixlore.dev>
+Date: Sat, 28 Jun 2025 08:39:52 +0000
+Message-ID: <401821.rc2173174863@nixpkgs.nixlore.dev>
 In-Reply-To: <401821.rc2171299921@nixpkgs.nixlore.dev>
 References: <401821@nixpkgs.nixlore.dev> <401821.rc2171299921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401821#discussion_r2172456652
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401821#discussion_r2173174863
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +| Triple                        | Support Tier | Channel Blockers | User Adoption | Hydra Support | Ofborg Support | Bootstrap Tarballs | Cross Compiling Support |
 
-Understandable, how would be the best way to gauge things? We could scan the issue tracker for nix-info outputs but that would take a long time and would only represent people who are using nix-info and the issue tracker. Would multiple sources of information help?
+I don't see a good way of doing it at the moment, so I think we should omit it and reconsider it if in future we end up with some better data.

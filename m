@@ -1,24 +1,28 @@
-From: "basnijholt" <basnijholt@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wyoming-faster-whisper: 2.4.0 -> 2.5.0
-Date: Sat, 28 Jun 2025 16:51:05 +0000
-Message-ID: <417413.rc2173423957@nixpkgs.nixlore.dev>
-In-Reply-To: <417413.patch.f495eb597f27@nixpkgs.nixlore.dev>
-References: <417413@nixpkgs.nixlore.dev> <417413.patch.f495eb597f27@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pixel-font-knife: 0.0.12 -> 0.0.16
+Date: Sat, 28 Jun 2025 22:38:03 +0000
+Message-ID: <417445.rc2173543096@nixpkgs.nixlore.dev>
+In-Reply-To: <417445.patch.58bef8aedf3f@nixpkgs.nixlore.dev>
+References: <417445@nixpkgs.nixlore.dev> <417445.patch.58bef8aedf3f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417413#discussion_r2173423957
-X-GitHub-Login: basnijholt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417445#discussion_r2173543096
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/home-automation/wyoming/faster-whisper.nix b/nixos/modules/services/home-automation/wyoming/faster-whisper.nix
-> @@ -256,6 +280,13 @@ in
->          ;
->      in
->      mkIf (cfg.servers != { }) {
-> +      assertions = mapAttrsToList (
-> +        server: options: {
-> +          assertion = options.useTransformers -> options.initialPromt == null;
+> diff --git a/pkgs/development/python-modules/pixel-font-knife/default.nix b/pkgs/development/python-modules/pixel-font-knife/default.nix
+> @@ -13,15 +13,15 @@
+>  
+>  buildPythonPackage rec {
+>    pname = "pixel-font-knife";
+> -  version = "0.0.12";
+> +  version = "0.0.16";
+>    pyproject = true;
+>  
+>    disabled = pythonOlder "3.10";
 
-There is a typo here. `initialPromt`. Seems to break the pkg.
+```suggestion
+  disabled = pythonOlder "3.12";
+```

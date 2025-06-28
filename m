@@ -1,23 +1,30 @@
-From: "wentasah" <wentasah@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] redmine: Move optional gems to Gemfile.local
-Date: Sat, 28 Jun 2025 06:10:10 +0000
-Message-ID: <412665.c3015010505@nixpkgs.nixlore.dev>
-In-Reply-To: <412665@nixpkgs.nixlore.dev>
-References: <412665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.kde-material-you-colors: 1.10.0 -> 1.10.1
+Date: Sat, 28 Jun 2025 19:57:46 +0000
+Message-ID: <412635.c3016005742@nixpkgs.nixlore.dev>
+In-Reply-To: <412635@nixpkgs.nixlore.dev>
+References: <412635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412665#issuecomment-3015010505
-X-GitHub-Login: wentasah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412635#issuecomment-3016005742
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After upgrading (on stable, nixos-25.05), I get the following error:
-```
-redmine-pre-start[449977]: bundler: failed to load command: rake (/nix/store/gxxavy7lq0zcp90lhbdfxk091q57xkyp-redmine-env-6.0.5/lib/ruby/gems/3.3.0/bin/rake)
-redmine-pre-start[449977]: /nix/store/9jslgkvdkn42hlc52mr25f37jsa5rxga-ruby-3.3.8/lib/ruby/3.3.0/bundler/definition.rb:419:in `ensure_equivalent_gemfile_and_lockfile': Some dependencies were deleted from your gemfile, but the lockfile can't be updated because frozen mode is set (Bundler::ProductionError)
-redmine-pre-start[449977]: You have deleted from the Gemfile:
-redmine-pre-start[449977]: * webrick
-redmine-pre-start[449977]: Run `bundle install` elsewhere and add the updated ../../../ws34cry77kb0hjix1zvbpbj4286mhbw3-gemfile-and-lockfile/Gemfile to version control.
-```
-Any hint how to resolve it?
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 412635`
+Commit: `e58df9a0d36f36a3ecce57a27d9a3e3245b317a5`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.kde-material-you-colors
+- python312Packages.kde-material-you-colors.dist
+- python313Packages.kde-material-you-colors
+- python313Packages.kde-material-you-colors.dist

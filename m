@@ -1,12 +1,12 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] maintainers/README.md: expand section on maintainer tooling
-Date: Sat, 28 Jun 2025 05:49:27 +0000
-Message-ID: <419690.rc2173137611@nixpkgs.nixlore.dev>
-In-Reply-To: <419690.rc2172634749@nixpkgs.nixlore.dev>
-References: <419690@nixpkgs.nixlore.dev> <419690.rc2172634749@nixpkgs.nixlore.dev>
+Date: Sat, 28 Jun 2025 05:51:18 +0000
+Message-ID: <419690.rc2173138124@nixpkgs.nixlore.dev>
+In-Reply-To: <419690.rc2173128807@nixpkgs.nixlore.dev>
+References: <419690@nixpkgs.nixlore.dev> <419690.rc2173128807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419690#discussion_r2173137611
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419690#discussion_r2173138124
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +#### Unofficial maintainer tooling
 
-I did this out of habit, being used to subsections on level 4 and below to not be automatically numbered :sweat_smile:
+This is more in the scope of review tooling however, not maintenance tooling. I'd be up for adding it but I think it makes sense for a follow up PR :+1:

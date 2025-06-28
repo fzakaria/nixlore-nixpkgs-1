@@ -1,13 +1,13 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mongodb-atlas-cli: merge previous init pr
-Date: Sat, 28 Jun 2025 16:35:25 +0000
-Message-ID: <385465.rc2173413605@nixpkgs.nixlore.dev>
+Date: Sat, 28 Jun 2025 17:51:02 +0000
+Message-ID: <385465.rc2173464210@nixpkgs.nixlore.dev>
 In-Reply-To: <385465.rc2173409306@nixpkgs.nixlore.dev>
 References: <385465@nixpkgs.nixlore.dev> <385465.rc2173409306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385465#discussion_r2173413605
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385465#discussion_r2173464210
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    "-X github.com/mongodb/mongodb-atlas-cli/atlascli/internal/version.GitCommit=${src.rev}"
 > +    "-X github.com/mongodb/mongodb-atlas-cli/atlascli/internal/version.GitCommit=${src.tag}"
 
-tag is preferred.
-
-https://nixos.org/manual/nixpkgs/stable/#fetchfromgithub
+Setting `tag` is preferred when calling `fetchFromGitHub`, but that doesn't mean we can't access `src.rev` here. My suggestion still stands.

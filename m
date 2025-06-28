@@ -1,15 +1,29 @@
 From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] adguardhome: 0.107.62 -> 0.107.63
-Date: Sat, 28 Jun 2025 14:37:27 +0000
-Message-ID: <420525.merged.1751121447@nixpkgs.nixlore.dev>
-In-Reply-To: <420525@nixpkgs.nixlore.dev>
-References: <420525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fzf-preview: init at 0-unstable-2025-06-26
+Date: Sat, 28 Jun 2025 14:40:57 +0000
+Message-ID: <420244.rc2173296965@nixpkgs.nixlore.dev>
+In-Reply-To: <420244.patch.64d601469ca0@nixpkgs.nixlore.dev>
+References: <420244@nixpkgs.nixlore.dev> <420244.patch.64d601469ca0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420525
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420244#discussion_r2173296965
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7f6c71eff719b46062d9e30f587b3ee1576aa582.
+> diff --git a/pkgs/by-name/fz/fzf-preview/package.nix b/pkgs/by-name/fz/fzf-preview/package.nix
+> @@ -0,0 +1,103 @@
+> [...]
+> +
+> +  # Security
+> +  openssl,
+> +}:
+> +
+> +stdenv.mkDerivation {
+> +  pname = "fzf-preview";
+> +  version = "unstable-2025-06-26";
+
+```suggestion
+  version = "0-unstable-2025-06-26";
+```

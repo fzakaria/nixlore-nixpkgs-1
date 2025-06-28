@@ -1,30 +1,23 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/newt: init
-Date: Sat, 28 Jun 2025 19:06:08 +0000
-Message-ID: <414337.rc2173495239@nixpkgs.nixlore.dev>
-In-Reply-To: <414337.patch.9501130c3886@nixpkgs.nixlore.dev>
-References: <414337@nixpkgs.nixlore.dev> <414337.patch.9501130c3886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] patch-shebangs.sh: fix for macos sandbox
+Date: Sat, 28 Jun 2025 20:10:18 +0000
+Message-ID: <414448.c3016010151@nixpkgs.nixlore.dev>
+In-Reply-To: <414448@nixpkgs.nixlore.dev>
+References: <414448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414337#discussion_r2173495239
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414448#issuecomment-3016010151
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/newt.nix b/nixos/modules/services/networking/newt.nix
-> @@ -0,0 +1,161 @@
-> [...]
-> +  options = {
-> +    services.newt = {
-> +      enable = lib.mkEnableOption "Newt, user space tunnel client for Pangolin";
-> +      # needs to be changed when newt-go changes to fosrl-newt
-> +      package = lib.mkPackageOption pkgs "newt-go" { };
-> +
-> +      id = lib.mkOption {
-> +        type = with lib.types; nullOr int;
+Bisect says c1cc6ff0c0680ae6d8228953ebba93c131e04775 `patch-shebangs.sh: fix for macos sandbox` breaks various packages on `x86_64-linux` in` staging`. `busybox` example:
 
-```suggestion
-        type = with lib.types; nullOr str;
 ```
-The ID is hexadecimal.
+$ nix build nixpkgs/staging#busybox -L
+...
+busybox> patching script interpreter paths in /nix/store/wxsnmxdj6892ykhjmqs78nksfzamca6m-busybox-1.36.1/default.script
+busybox> /nix/store/wxsnmxdj6892ykhjmqs78nksfzamca6m-busybox-1.36.1/default.script: interpreter directive changed from "#!/bin/sh" to "/nix/store/wxsnmxdj6892ykhjmqs78nksfzamca6m-busybox-1.36.1/bin/sh"
+busybox> /nix/store/vhwhh4qfsf9ifh28gdf4925c9hphf2rv-patch-shebangs.sh: line 80: /nix/store/wxsnmxdj6892ykhjmqs78nksfzamca6m-busybox-1.36.1/default.script: Permission denied
+```

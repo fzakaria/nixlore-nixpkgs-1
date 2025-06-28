@@ -1,15 +1,17 @@
-From: "GameDungeon" <GameDungeon@users.noreply.github.com>
+From: "ryan4yin" <ryan4yin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bindfs: incompatibility with fuse3 results in many different packages crash with SIGBUS
-Date: Sat, 28 Jun 2025 04:08:17 +0000
-Message-ID: <420513.c3014926118@nixpkgs.nixlore.dev>
-In-Reply-To: <420513@nixpkgs.nixlore.dev>
-References: <420513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nu_scripts: 0-unstable-2025-06-12 -> 0-unstable-2025-07-03
+Date: Sat, 28 Jun 2025 04:18:22 +0000
+Message-ID: <420452.r2968354461@nixpkgs.nixlore.dev>
+In-Reply-To: <420452@nixpkgs.nixlore.dev>
+References: <420452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/420513#issuecomment-3014926118
-X-GitHub-Login: GameDungeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420452#pullrequestreview-2968354461
+X-GitHub-Login: ryan4yin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Given how long the current build is taking I won't get to it today, but I'll try it in the morning and report back.
+Approved.
+
+Reviewed-by: ryan4yin <ryan4yin@users.noreply.github.com>

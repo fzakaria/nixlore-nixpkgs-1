@@ -1,50 +1,75 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "Cole Mickens" <cole.mickens@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tplay: 0.6.0 -> 0.6.3
-Date: Sat, 28 Jun 2025 03:14:09 +0000
-Message-ID: <420683@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tplay: 0.6.0 -> 0.6.l3
+Date: Sat, 28 Jun 2025 03:14:10 +0000
+Message-ID: <420683.patch.382ae5ceba97@nixpkgs.nixlore.dev>
+In-Reply-To: <420683@nixpkgs.nixlore.dev>
+References: <420683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420683
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420683/commits/382ae5ceba97e95148324073676f8aa697ae217c
 X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should fix: https://github.com/NixOS/nixpkgs/issues/408027
-
-Update to latest release; keep network tests disabled; specifically build against `ffmpeg_6` as per the project's readme.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [n/a] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [n/a] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/tp/tplay/package.nix | 13 ++++++-------
+ 1 file changed, 6 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/420683
-base-commit: acb82e12f9caeed479e28ac84c4912e9462f699d
+diff --git a/pkgs/by-name/tp/tplay/package.nix b/pkgs/by-name/tp/tplay/package.nix
+index 2c567f0254a1..3a754ca917c4 100644
+--- a/pkgs/by-name/tp/tplay/package.nix
++++ b/pkgs/by-name/tp/tplay/package.nix
+@@ -4,7 +4,7 @@
+   fetchFromGitHub,
+   pkg-config,
+   clang,
+-  ffmpeg,
++  ffmpeg-headless,
+   openssl,
+   alsa-lib,
+   opencv,
+@@ -12,17 +12,17 @@
+ }:
+ rustPlatform.buildRustPackage rec {
+   pname = "tplay";
+-  version = "0.6.0";
++  version = "0.6.3";
+ 
+   src = fetchFromGitHub {
+     owner = "maxcurzi";
+     repo = "tplay";
+     rev = "v${version}";
+-    hash = "sha256-SRn7kg5FdSimKMFowKNUIan+MrojtNO0apeehIRTzfw=";
++    hash = "sha256-JVkezG2bs99IFOTONeZZRljjbi0EhFf+DMxcfiWI4p4=";
+   };
+ 
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-SzOx9IPp+TjiJpAEX8+GhZ+UEEmqNpI67S40OiYrHfM=";
++  cargoHash = "sha256-LHRTmjAwDPMOP6YQfL01leEzqRKtteU1cnUqL6UeWKk=";
+   checkFlags = [
+     # requires network access
+     "--skip=pipeline::image_pipeline::tests::test_process"
+@@ -35,20 +35,19 @@ rustPlatform.buildRustPackage rec {
+     rustPlatform.bindgenHook
+     pkg-config
+     clang
+-    ffmpeg
+     makeWrapper
+   ];
+ 
+   buildInputs = [
+     openssl.dev
+     alsa-lib.dev
+-    ffmpeg.dev
++    ffmpeg-headless.dev
+     opencv
+   ];
+ 
+   postFixup = ''
+     wrapProgram $out/bin/tplay \
+-      --prefix PATH : "${lib.makeBinPath [ ffmpeg ]}"
++      --prefix PATH : "${lib.makeBinPath [ ffmpeg-headless ]}"
+   '';
+ 
+   meta = {

@@ -1,15 +1,27 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python3Packages.clldutils
-Date: Sat, 28 Jun 2025 06:39:37 +0000
-Message-ID: <420703.c3015026864@nixpkgs.nixlore.dev>
-In-Reply-To: <420703@nixpkgs.nixlore.dev>
-References: <420703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] exfetch: init at 1.3.5
+Date: Sat, 28 Jun 2025 06:41:59 +0000
+Message-ID: <420636.rc2173147695@nixpkgs.nixlore.dev>
+In-Reply-To: <420636.patch.2c110d752014@nixpkgs.nixlore.dev>
+References: <420636@nixpkgs.nixlore.dev> <420636.patch.2c110d752014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/420703#issuecomment-3015026864
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420636#discussion_r2173147695
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I ended up tracking this down to the python 3.12 -> 3.13 upgrade
+> diff --git a/pkgs/by-name/ex/exfetch/package.nix b/pkgs/by-name/ex/exfetch/package.nix
+> @@ -0,0 +1,32 @@
+> +{
+> +  crystal,
+> +  fetchgit,
+> +  lib,
+> +  ...
+> +}@args:
+
+```suggestion
+}:
+```
+Do not put an ellipsis, it's not a module. Also, `args` isn't used anywhere in the code

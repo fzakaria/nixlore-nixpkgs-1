@@ -1,27 +1,17 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_saga:_9.7.2_=E2=86=92_9.8.1?=
-Date: Sat, 28 Jun 2025 20:53:13 +0000
-Message-ID: <420838.c3016026336@nixpkgs.nixlore.dev>
-In-Reply-To: <420838@nixpkgs.nixlore.dev>
-References: <420838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [25.05] docbook2x: fix package
+Date: Sat, 28 Jun 2025 20:53:26 +0000
+Message-ID: <420679.r2968988835@nixpkgs.nixlore.dev>
+In-Reply-To: <420679@nixpkgs.nixlore.dev>
+References: <420679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420838#issuecomment-3016026336
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420679#pullrequestreview-2968988835
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 420838`
-Commit: `08ad72526a75bab8020a59df7d34e06a82a07191`
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- saga
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

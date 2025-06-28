@@ -1,49 +1,15 @@
 From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] shopify-cli: 3.69.3 -> 3.81.2
-Date: Sat, 28 Jun 2025 08:43:51 +0000
-Message-ID: <362959.c3015118668@nixpkgs.nixlore.dev>
+Date: Sat, 28 Jun 2025 08:44:42 +0000
+Message-ID: <362959.c3015119124@nixpkgs.nixlore.dev>
 In-Reply-To: <362959@nixpkgs.nixlore.dev>
 References: <362959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362959#issuecomment-3015118668
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362959#issuecomment-3015119124
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 362959`
-
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/15942378010
-
----
-### `x86_64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- shopify-cli
-
----
-### `aarch64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- shopify-cli
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- shopify-cli
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- shopify-cli
+@wolfgangwalther could you please undo draft, the passthru tests are fine now

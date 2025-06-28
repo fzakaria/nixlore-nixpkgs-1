@@ -1,15 +1,27 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] mmctl: 10.5.7 -> 10.5.8
-Date: Sat, 28 Jun 2025 15:39:53 +0000
-Message-ID: <419780.merged.1751125193@nixpkgs.nixlore.dev>
-In-Reply-To: <419780@nixpkgs.nixlore.dev>
-References: <419780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.lxml-html-clean: skip failing tests; python3Packages.trafilatura: skip failing tests, cleanup; python3Packages.html-sanitizer: skip failing test
+Date: Sat, 28 Jun 2025 15:53:59 +0000
+Message-ID: <419713.rc2173380470@nixpkgs.nixlore.dev>
+In-Reply-To: <419713.rc2166063031@nixpkgs.nixlore.dev>
+References: <419713@nixpkgs.nixlore.dev> <419713.rc2166063031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419780
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419713#discussion_r2173380470
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 090bd6584ebaaeb42f91d9bc9eda072273b97701.
+> diff --git a/pkgs/development/python-modules/trafilatura/default.nix b/pkgs/development/python-modules/trafilatura/default.nix
+> @@ -48,6 +53,13 @@ buildPythonPackage rec {
+> [...]
+>  
+>    disabledTests = [
+> +    # TypeError: argument of type 'NoneType' is not iterable
+> +    "test_external"
+> +    "test_extract"
+> +
+> +    # AttributeError: 'NoneType' object has no attribute 'find'
+> +    "test_table_processing"
+
+Done! I added the links in the derivations (and in the commit descriptions too).

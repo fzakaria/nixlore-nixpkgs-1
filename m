@@ -1,15 +1,48 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] recoll: 1.39.1 -> 1.43.2
-Date: Sat, 28 Jun 2025 09:59:01 +0000
-Message-ID: <418294.merged.1751104741@nixpkgs.nixlore.dev>
-In-Reply-To: <418294@nixpkgs.nixlore.dev>
-References: <418294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codeql: 2.21.4 -> 2.22.1
+Date: Sat, 28 Jun 2025 10:29:37 +0000
+Message-ID: <418098.c3015168838@nixpkgs.nixlore.dev>
+In-Reply-To: <418098@nixpkgs.nixlore.dev>
+References: <418098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418294
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418098#issuecomment-3015168838
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as e6117712d8b930e3aa8cf77b4816a3f0a88b3637.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 418098`
+Commit: `d63fec2de2ba5bde8074d4f66ac72273df925f4c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- codeql
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- codeql
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- codeql
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- codeql

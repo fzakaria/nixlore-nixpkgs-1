@@ -1,29 +1,17 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "0x61nas" <0x61nas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] avalanche-cli: init at 1.9.2
-Date: Sat, 28 Jun 2025 14:49:57 +0000
-Message-ID: <420680.rc2173309677@nixpkgs.nixlore.dev>
-In-Reply-To: <420680.patch.e4e1cc33fe66@nixpkgs.nixlore.dev>
-References: <420680@nixpkgs.nixlore.dev> <420680.patch.e4e1cc33fe66@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] md-tui: 0.8.7 -> 0.9.0
+Date: Sat, 28 Jun 2025 14:51:10 +0000
+Message-ID: <420758.r2968625684@nixpkgs.nixlore.dev>
+In-Reply-To: <420758@nixpkgs.nixlore.dev>
+References: <420758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420680#discussion_r2173309677
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420758#pullrequestreview-2968625684
+X-GitHub-Login: 0x61nas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/av/avalanche-cli/package.nix b/pkgs/by-name/av/avalanche-cli/package.nix
-> @@ -0,0 +1,58 @@
-> [...]
-> +        --zsh <($out/bin/avalanche completion zsh)
-> +    ''}
-> +  '';
-> +
-> +  passthru.updateScript = nix-update-script { };
-> +
-> +  meta = {
-> +    description = "Command line tool that gives developers access to everything Avalanche.";
+Approved.
 
-```suggestion
-    description = "Command line tool that gives developers access to everything Avalanche";
-```
+Reviewed-by: 0x61nas <0x61nas@users.noreply.github.com>

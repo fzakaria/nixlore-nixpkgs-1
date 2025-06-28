@@ -1,15 +1,17 @@
-From: "arcadio" <arcadio@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: star: not available on aarch64 or darwin
-Date: Sat, 28 Jun 2025 21:45:55 +0000
-Message-ID: <420249.c3016077433@nixpkgs.nixlore.dev>
-In-Reply-To: <420249@nixpkgs.nixlore.dev>
-References: <420249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskellPackages.Agda: add ncfavier as maintainer
+Date: Sat, 28 Jun 2025 22:42:29 +0000
+Message-ID: <420194.r2969022003@nixpkgs.nixlore.dev>
+In-Reply-To: <420194@nixpkgs.nixlore.dev>
+References: <420194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/420249#issuecomment-3016077433
-X-GitHub-Login: arcadio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420194#pullrequestreview-2969022003
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cameronraysmith Please, take a look at [PR 420855](https://github.com/NixOS/nixpkgs/pull/420855), and test on x86_64-darwin.
+Approved.
+
+Reviewed-by: sternenseemann <sternenseemann@users.noreply.github.com>

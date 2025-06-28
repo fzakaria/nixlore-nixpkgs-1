@@ -1,39 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.auth0: 1.21.0 -> 1.22.0
-Date: Sat, 28 Jun 2025 13:18:40 +0000
-Message-ID: <420755.patch.cfbd1159a184@nixpkgs.nixlore.dev>
-In-Reply-To: <420755@nixpkgs.nixlore.dev>
-References: <420755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glitchtip: 5.0.4 -> 5.0.5
+Date: Sat, 28 Jun 2025 13:20:04 +0000
+Message-ID: <420571.c3015251016@nixpkgs.nixlore.dev>
+In-Reply-To: <420571@nixpkgs.nixlore.dev>
+References: <420571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420755/commits/cfbd1159a1843e95083195ce4502900e17728a1d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420571#issuecomment-3015251016
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index ee15648cca74..004929948179 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -99,13 +99,13 @@
-     "vendorHash": "sha256-YIn8akPW+DCVF0eYZxsmJxmrJuYhK4QLG/uhmmrXd4c="
-   },
-   "auth0": {
--    "hash": "sha256-QYP/VyMp4veJenA/bTlEGnKAc1NB+pVWJa7jPieOZ9A=",
-+    "hash": "sha256-JjfvrkeLVLZ1DH3ITkBff2KLDnSeJA0hfzU1YYfqPQU=",
-     "homepage": "https://registry.terraform.io/providers/auth0/auth0",
-     "owner": "auth0",
-     "repo": "terraform-provider-auth0",
--    "rev": "v1.21.0",
-+    "rev": "v1.22.0",
-     "spdx": "MPL-2.0",
--    "vendorHash": "sha256-AmRdgQVREU+uN8FFMAogXVdaEG0DMPaBYqKW0yJWJJM="
-+    "vendorHash": "sha256-q+cysMe6UtJimqgcjnkOVQzCjx5KknTJg9x+/rLEdLA="
-   },
-   "avi": {
-     "hash": "sha256-e8yzc3nRP0ktcuuKyBXydS9NhoceYZKzJcqCWOfaPL0=",
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 420571`
+
+Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/15944529991
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-420571-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/x1sx8q9mr7n4a35wsifjprpqsyxbx5cf-glitchtip-5.0.5
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-420571-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/7kfzl8f7b9cq7bzinxm1d28109r34kb1-glitchtip-5.0.5
+```
+---
+### `x86_64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- glitchtip
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- glitchtip

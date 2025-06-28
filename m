@@ -1,48 +1,105 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] nixos-rebuild-ng: move more code to services.py
-Date: Sat, 28 Jun 2025 19:44:28 +0000
-Message-ID: <420826@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] nixos-rebuild-ng: move list_generations to services.py
+Date: Sat, 28 Jun 2025 19:44:29 +0000
+Message-ID: <420826.patch.b633b75cc9ca@nixpkgs.nixlore.dev>
+In-Reply-To: <420826@nixpkgs.nixlore.dev>
+References: <420826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420826
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420826/commits/b633b75cc9caff79499425776619dbba1c4e8cf2
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Continuation of #420352. Moving more code to `services.py`, making the code easier to navigate since it makes `__init__.py` smaller.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ .../src/nixos_rebuild/__init__.py             | 20 +++-------------
+ .../src/nixos_rebuild/services.py             | 23 ++++++++++++++++++-
+ 2 files changed, 25 insertions(+), 18 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/420826
-base-commit: 370b50d8a20453be0c6c7810f0c39c7fe8164766
+diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py
+index a72750f516e3..f2a1fe8caade 100644
+--- a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py
++++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py
+@@ -1,5 +1,4 @@
+ import argparse
+-import json
+ import logging
+ import os
+ import sys
+@@ -10,8 +9,8 @@ from . import nix
+ from .constants import EXECUTABLE, WITH_NIX_2_18, WITH_REEXEC, WITH_SHELL_FILES
+ from .models import Action, BuildAttr, Flake, Profile
+ from .process import Remote
+-from .services import build_and_activate_system, reexec
+-from .utils import LogFormatter, tabulate
++from .services import build_and_activate_system, list_generations, reexec
++from .utils import LogFormatter
+ 
+ logger: Final = logging.getLogger(__name__)
+ logger.setLevel(logging.INFO)
+@@ -349,20 +348,7 @@ def execute(argv: list[str]) -> None:
+             raise AssertionError("DRY_RUN should be a DRY_BUILD alias")
+ 
+         case Action.LIST_GENERATIONS:
+-            generations = nix.list_generations(profile)
+-            if args.json:
+-                print(json.dumps(generations, indent=2))
+-            else:
+-                headers = {
+-                    "generation": "Generation",
+-                    "date": "Build-date",
+-                    "nixosVersion": "NixOS version",
+-                    "kernelVersion": "Kernel",
+-                    "configurationRevision": "Configuration Revision",
+-                    "specialisations": "Specialisation",
+-                    "current": "Current",
+-                }
+-                print(tabulate(generations, headers=headers))
++            list_generations(args, profile)
+ 
+         case Action.REPL:
+             if flake:
+diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/services.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/services.py
+index 8826bbf61ad6..5c69254e27ce 100644
+--- a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/services.py
++++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/services.py
+@@ -1,4 +1,5 @@
+ import argparse
++import json
+ import logging
+ import os
+ import sys
+@@ -10,7 +11,7 @@ from . import nix, tmpdir
+ from .constants import EXECUTABLE
+ from .models import Action, BuildAttr, Flake, ImageVariants, NixOSRebuildError, Profile
+ from .process import Remote, cleanup_ssh
+-from .utils import Args
++from .utils import Args, tabulate
+ 
+ NIXOS_REBUILD_ATTR: Final = "config.system.build.nixos-rebuild"
+ 
+@@ -315,3 +316,23 @@ def build_and_activate_system(
+         common_flags=common_flags,
+         flake_common_flags=flake_common_flags,
+     )
++
++
++def list_generations(
++    args: argparse.Namespace,
++    profile: Profile,
++) -> None:
++    generations = nix.list_generations(profile)
++    if args.json:
++        print(json.dumps(generations, indent=2))
++    else:
++        headers = {
++            "generation": "Generation",
++            "date": "Build-date",
++            "nixosVersion": "NixOS version",
++            "kernelVersion": "Kernel",
++            "configurationRevision": "Configuration Revision",
++            "specialisations": "Specialisation",
++            "current": "Current",
++        }
++        print(tabulate(generations, headers=headers))

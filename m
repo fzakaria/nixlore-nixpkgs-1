@@ -1,17 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "HU90m" <HU90m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tinytuya: 1.17.2 -> 1.17.4
-Date: Sat, 28 Jun 2025 11:25:22 +0000
-Message-ID: <406335.r2968513320@nixpkgs.nixlore.dev>
-In-Reply-To: <406335@nixpkgs.nixlore.dev>
-References: <406335@nixpkgs.nixlore.dev>
+Subject: Re: buildRustPackage: Build failure if package depends on package in git repo that uses workspace inheritance
+Date: Sat, 28 Jun 2025 12:55:06 +0000
+Message-ID: <406228.c3015233599@nixpkgs.nixlore.dev>
+In-Reply-To: <406228@nixpkgs.nixlore.dev>
+References: <406228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406335#pullrequestreview-2968513320
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/406228#issuecomment-3015233599
+X-GitHub-Login: HU90m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+@dtomvan @SigmaSquadron I think this issue needs to be re-opened. The suggested changes to fix the issue don't seem to work. I've made the changes in https://codeberg.org/HU90m/rust_workspace_inheritance_test/commit/4999de7840e252c6c4093a99fe9ad40a3f156839 . (I also opened [a PR](https://codeberg.org/Frieder_Hannenheim/rust_workspace_inheritance_test/pulls/1) for visibility.)
 
-Breaks `home-assistant-custom-components.tuya_local`.
+It looks to me like the problem is due to packages from a workspace being placed at the top level of the vendor directory and not kept within their workspace.

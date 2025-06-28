@@ -1,15 +1,15 @@
-From: "OlivierLDff" <OlivierLDff@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gstreamer: 1.26.0 -> 1.26.3
-Date: Sat, 28 Jun 2025 09:37:35 +0000
-Message-ID: <420649.c3015145041@nixpkgs.nixlore.dev>
-In-Reply-To: <420649@nixpkgs.nixlore.dev>
-References: <420649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2025-06-27
+Date: Sat, 28 Jun 2025 09:45:55 +0000
+Message-ID: <420615.c3015148231@nixpkgs.nixlore.dev>
+In-Reply-To: <420615@nixpkgs.nixlore.dev>
+References: <420615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420649#issuecomment-3015145041
-X-GitHub-Login: OlivierLDff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420615#issuecomment-3015148231
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done
+Thanks!

@@ -1,42 +1,61 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "cameronraysmith" <cameronraysmith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.yte: 1.8.1 -> 1.9.0
-Date: Sat, 28 Jun 2025 22:03:09 +0000
-Message-ID: <420850.c3016085140@nixpkgs.nixlore.dev>
-In-Reply-To: <420850@nixpkgs.nixlore.dev>
-References: <420850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] star: cleanup and enable other Unix platforms
+Date: Sat, 28 Jun 2025 22:05:41 +0000
+Message-ID: <420855.c3016086463@nixpkgs.nixlore.dev>
+In-Reply-To: <420855@nixpkgs.nixlore.dev>
+References: <420855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420850#issuecomment-3016085140
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420855#issuecomment-3016086463
+X-GitHub-Login: cameronraysmith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 420850`
-Commit: `79826d67e675d5eaaaabda72a7c55c6eefa39215`
+Command: `nixpkgs-review pr 420855`
+
+Logs: https://github.com/cameronraysmith/nixpkgs-review-gha/actions/runs/15948561968
 
 ---
-### `x86_64-linux`
+### `x86_64-linux` (sandbox = true)
 
-  :white_check_mark: 16 packages built:
+  :white_check_mark: 1 package built:
 
-- python312Packages.snakemake
-- python312Packages.snakemake-storage-plugin-s3
-- python312Packages.snakemake-storage-plugin-s3.dist
-- python312Packages.snakemake-storage-plugin-xrootd
-- python312Packages.snakemake-storage-plugin-xrootd.dist
-- python312Packages.snakemake.dist
-- python312Packages.yte
-- python312Packages.yte.dist
-- snakemake (python313Packages.snakemake)
-- python313Packages.snakemake-storage-plugin-s3
-- python313Packages.snakemake-storage-plugin-s3.dist
-- python313Packages.snakemake-storage-plugin-xrootd
-- python313Packages.snakemake-storage-plugin-xrootd.dist
-- snakemake.dist (python313Packages.snakemake.dist)
-- python313Packages.yte
-- python313Packages.yte.dist
+- star
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- star
+
+---
+
+Error logs: `x86_64-darwin`
+
+star
+<pre>./IncludeDefine.h:24:10: fatal error: 'omp.h' file not found
+   24 | #include <omp.h>
+      |          ^~~~~~~
+1 error generated.
+In file included from streamFuns.cpp:1:
+In file included from ./streamFuns.h:4:
+In file included from ./Parameters.h:4:
+./IncludeDefine.h:24:10: fatal error: 'omp.h' file not found
+   24 | #include <omp.h>
+      |          ^~~~~~~
+1 error generated.
+In file included from twoPassRunPass1.cpp:1:
+In file included from ./twoPassRunPass1.h:4:
+In file included from ./Parameters.h:4:
+./IncludeDefine.h:24:10: fatal error: 'omp.h' file not found
+   24 | #include <omp.h>
+      |          ^~~~~~~
+1 error generated.
+Makefile:138: Depend.list: No such file or directory
+make: *** [Makefile:137: Depend.list] Error 1</pre>

@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xk6: 1.0.0 -> 1.0.1
-Date: Sat, 28 Jun 2025 17:46:50 +0000
-Message-ID: <420801.patch.8a058ec9ff0c@nixpkgs.nixlore.dev>
-In-Reply-To: <420801@nixpkgs.nixlore.dev>
-References: <420801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vectorcode: 0.6.12 -> 0.7.4
+Date: Sat, 28 Jun 2025 17:48:08 +0000
+Message-ID: <420770.c3015915165@nixpkgs.nixlore.dev>
+In-Reply-To: <420770@nixpkgs.nixlore.dev>
+References: <420770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420801/commits/8a058ec9ff0c60245942f1c86b4b879df10285dc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420770#issuecomment-3015915165
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xk/xk6/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> aarch64-linux failure is a regression
 
-diff --git a/pkgs/by-name/xk/xk6/package.nix b/pkgs/by-name/xk/xk6/package.nix
-index 5cfaee28773f..50d1eb1e3a1b 100644
---- a/pkgs/by-name/xk/xk6/package.nix
-+++ b/pkgs/by-name/xk/xk6/package.nix
-@@ -9,13 +9,13 @@
- 
- buildGoModule rec {
-   pname = "xk6";
--  version = "1.0.0";
-+  version = "1.0.1";
- 
-   src = fetchFromGitHub {
-     owner = "grafana";
-     repo = "xk6";
-     tag = "v${version}";
--    hash = "sha256-lSEMToo4Bjh9j2Z/wG64TIeHdJ/+HpYlEXyqIK9MJ/Y=";
-+    hash = "sha256-uFW8TogMq0Uo0SXzO7V8xK4UCo+u6CTArIWIwz+kyZc=";
-   };
- 
-   vendorHash = null;
+Yes good catch. For some reason we run into the same annoying `onnxruntime::OnnxRuntimeException` even though `pythonImportsCheck` and `checkPhase` are disabled...
+```
+Finished executing pythonRuntimeDepsCheck
+Running phase: installPhase
+Executing pypaInstallPhase
+Successfully installed vectorcode-0.7.4-py3-none-any.whl
+Error in cpuinfo: failed to parse the list of possible processors in /sys/devices/system/cpu/possible
+Error in cpuinfo: failed to parse the list of present processors in /sys/devices/system/cpu/present
+Error in cpuinfo: failed to parse both lists of possible and present processors
+terminate called after throwing an instance of 'onnxruntime::OnnxRuntimeException'
+  what():  /build/source/include/onnxruntime/core/common/logging/logging.h:371 static const onnxruntime::logging::Logger& onnxruntime::logging::LoggingManager::DefaultLogger() Attempt to use DefaultLogger but none has been registered.
+
+/nix/store/7ifp6nsq49mqp37646m76psrgiq1xljj-stdenv-linux/setup: line 269:    66 Aborted                 (core dumped) $out/bin/vectorcode --print-completion=bash > vectorcode.bash
+```

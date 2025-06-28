@@ -1,12 +1,12 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.bangla: 0.0.2 -> 0.0.5
-Date: Sat, 28 Jun 2025 15:45:39 +0000
-Message-ID: <406268.c3015556017@nixpkgs.nixlore.dev>
-In-Reply-To: <406268@nixpkgs.nixlore.dev>
-References: <406268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-sql: 1.5.2 -> 1.6.0
+Date: Sat, 28 Jun 2025 20:26:49 +0000
+Message-ID: <406141.c3016016982@nixpkgs.nixlore.dev>
+In-Reply-To: <406141@nixpkgs.nixlore.dev>
+References: <406141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406268#issuecomment-3015556017
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406141#issuecomment-3016016982
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,20 +16,19 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 406268`
-Commit: `c7e817b6bebbc9f837601e93897cf7fb3d1001f0`
+Command: `nixpkgs-review pr 406141`
+Commit: `0b83186c9dc2034058439285107a6ca7860935b3`
 
 ---
 ### `x86_64-linux`
 
-  :fast_forward: 2 packages marked as broken and skipped:
+  :white_check_mark: 8 packages built:
 
-- tts
-- tts.dist
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.bangla
-- python312Packages.bangla.dist
-- python313Packages.bangla
-- python313Packages.bangla.dist
+- python312Packages.python-sql
+- python312Packages.python-sql.dist
+- python312Packages.trytond
+- python312Packages.trytond.dist
+- python313Packages.python-sql
+- python313Packages.python-sql.dist
+- trytond (python313Packages.trytond)
+- trytond.dist (python313Packages.trytond.dist)

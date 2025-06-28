@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] responder: 3.1.5.0 -> 3.1.6.0
-Date: Thu, 26 Jun 2025 14:41:52 +0000
-Message-ID: <411399.merged.1750948912@nixpkgs.nixlore.dev>
-In-Reply-To: <411399@nixpkgs.nixlore.dev>
-References: <411399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.bitarray: 3.4.1 -> 3.4.3
+Date: Sat, 28 Jun 2025 16:00:30 +0000
+Message-ID: <411461.merged.1751126430@nixpkgs.nixlore.dev>
+In-Reply-To: <411461@nixpkgs.nixlore.dev>
+References: <411461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411399
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411461
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 40735a7b524cfe4c066fb43a539024660eaa207c.
+Merged into master as cfa01682c45bbedeed14aea8be24cfdea290ea90.

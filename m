@@ -1,49 +1,78 @@
-From: "Kabbone" <Kabbone@users.noreply.github.com>
+From: "Kabbone" <tobias@opel-online.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/mautrix-whatsapp: upgrade default config
-Date: Sat, 28 Jun 2025 08:49:30 +0000
-Message-ID: <420722@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/mautrix-whatsapp: add manual entry
+Date: Sat, 28 Jun 2025 08:49:31 +0000
+Message-ID: <420722.patch.6e5554c44c2c@nixpkgs.nixlore.dev>
+In-Reply-To: <420722@nixpkgs.nixlore.dev>
+References: <420722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420722
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420722/commits/6e5554c44c2c70bea1e25e350f8153608972a672
 X-GitHub-Login: Kabbone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since #350448 seems stale I created a new attempt to update the config for mautrix-whatsapp. I basically took the mautrix-signal code and adapted it since they share kind of a similar config.
-I guess for the future it could make sense to use a same base for both.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ nixos/doc/manual/redirects.json               |  9 ++++++
+ .../services/matrix/mautrix-whatsapp.md       | 32 +++++++++++++++++++
+ 2 files changed, 41 insertions(+)
+ create mode 100644 nixos/modules/services/matrix/mautrix-whatsapp.md
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/420722
-base-commit: 713e0c9a12cc09cb638a2229edbcfcc5172a8cc2
+diff --git a/nixos/doc/manual/redirects.json b/nixos/doc/manual/redirects.json
+index fffee51d25b0..c649d6c5c151 100644
+--- a/nixos/doc/manual/redirects.json
++++ b/nixos/doc/manual/redirects.json
+@@ -1178,6 +1178,15 @@
+   "module-services-mautrix-signal-migrate-configuration": [
+     "index.html#module-services-mautrix-signal-migrate-configuration"
+   ],
++  "module-services-mautrix-whatsapp": [
++    "index.html#module-services-mautrix-whatsapp"
++  ],
++  "module-services-mautrix-whatsapp-configuration": [
++    "index.html#module-services-mautrix-whatsapp-configuration"
++  ],
++  "module-services-mautrix-whatsapp-migrate-configuration": [
++    "index.html#module-services-mautrix-whatsapp-migrate-configuration"
++  ],
+   "module-services-maubot": [
+     "index.html#module-services-maubot"
+   ],
+diff --git a/nixos/modules/services/matrix/mautrix-whatsapp.md b/nixos/modules/services/matrix/mautrix-whatsapp.md
+new file mode 100644
+index 000000000000..a2ef973f4e60
+--- /dev/null
++++ b/nixos/modules/services/matrix/mautrix-whatsapp.md
+@@ -0,0 +1,32 @@
++# Mautrix-Whatsapp {#module-services-mautrix-whatsapp}
++
++[Mautrix-Whatsapp](https://github.com/mautrix/whatsapp) is a Matrix-Whatsapp puppeting bridge.
++
++## Configuration {#module-services-mautrix-whatsapp-configuration}
++
++1. Set [](#opt-services.mautrix-whatsapp.enable) to `true`. The service will use
++   SQLite by default.
++2. To create your configuration check the default configuration for
++   [](#opt-services.mautrix-whatsapp.settings). To obtain the complete default
++   configuration, run
++   `nix-shell -p mautrix-whatsapp --run "mautrix-whatsapp -c default.yaml -e"`.
++
++::: {.warning}
++Mautrix-Whatsapp allows for some options like `encryption.pickle_key`,
++`provisioning.shared_secret`, allow the value `generate` to be set.
++Since the configuration file is regenerated on every start of the
++service, the generated values would be discarded and might break your
++installation. Instead, set those values via
++[](#opt-services.mautrix-whatsapp.environmentFile).
++:::
++
++## Migrating from an older configuration {#module-services-mautrix-whatsapp-migrate-configuration}
++
++With Mautrix-Whatsapp v0.11.0 the configuration has been rearranged. Mautrix-Whatsapp
++performs an automatic configuration migration so your pre-0.7.0 configuration
++should just continue to work.
++
++In case you want to update your NixOS configuration, compare the migrated configuration
++at `/var/lib/mautrix-whatsapp/config.yaml` with the default configuration
++(`nix-shell -p mautrix-whatsapp --run "mautrix-whatsapp -c example.yaml -e"`) and
++update your module configuration accordingly.

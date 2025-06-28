@@ -1,76 +1,48 @@
-From: "Alexandru Tocar" <65486851+alexandrutocar@users.noreply.github.com>
+From: "IsotoxalDev" <IsotoxalDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xtool: init at 1.13.0
-Date: Sat, 28 Jun 2025 05:54:17 +0000
-Message-ID: <420696.patch.77059a74be10@nixpkgs.nixlore.dev>
-In-Reply-To: <420696@nixpkgs.nixlore.dev>
-References: <420696@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] trelby: fix .desktop file and install icon to correct path
+Date: Sat, 28 Jun 2025 05:59:37 +0000
+Message-ID: <420697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420696/commits/77059a74be100968f42e353b755c7ecc70b89112
-X-GitHub-Login: alexandrutocar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420697
+X-GitHub-Login: IsotoxalDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xt/xtool/package.nix | 51 +++++++++++++++++++++++++++++++
- 1 file changed, 51 insertions(+)
- create mode 100644 pkgs/by-name/xt/xtool/package.nix
+After the init was merged I realized I had to add the .desktop file and icons. This commit fixes it
 
-diff --git a/pkgs/by-name/xt/xtool/package.nix b/pkgs/by-name/xt/xtool/package.nix
-new file mode 100644
-index 000000000000..66a526e4bcda
---- /dev/null
-+++ b/pkgs/by-name/xt/xtool/package.nix
-@@ -0,0 +1,51 @@
-+{
-+  lib,
-+  fetchurl,
-+  appimageTools,
-+  stdenv,
-+}:
-+
-+let
-+  pname = "xtool";
-+  version = "1.13.0";
-+
-+  src =
-+    fetchurl
-+      {
-+        aarch64-linux = {
-+          url = "https://github.com/xtool-org/xtool/releases/download/${version}/xtool-aarch64.AppImage";
-+          hash = "sha256-/XfzfxHqXswv44ee6UiUyy5eJIQM57QQ695/JwPnNow=";
-+        };
-+        x86_64-linux = {
-+          url = "https://github.com/xtool-org/xtool/releases/download/${version}/xtool-x86_64.AppImage";
-+          hash = "sha256-eyXlXS5/+hGYIGr6Ndf1Xxnn4J0I/UoaU4SmZRyK8Sc=";
-+        };
-+      }
-+      .${stdenv.hostPlatform.system} or (throw "xtool: ${stdenv.hostPlatform.system} is unsupported.");
-+
-+  appimageContents = appimageTools.extractType2 {
-+    inherit pname version src;
-+  };
-+in
-+appimageTools.wrapType2 {
-+  inherit pname version src;
-+
-+  extraPkgs = pkgs: [
-+    pkgs.swift
-+    pkgs.usbmuxd
-+  ];
-+
-+  meta = {
-+    description = "Cross-platform Xcode replacement";
-+    homepage = "https://xtool.sh";
-+    changelog = "https://github.com/xtool-org/xtool/releases";
-+    license = lib.licenses.mit;
-+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-+    maintainers = with lib.maintainers; [ ];
-+    mainProgram = "xtool";
-+    platforms = [
-+      "aarch64-linux"
-+      "x86_64-linux"
-+    ];
-+  };
-+}
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/420697
+base-commit: 05eb56170424b4e9ccaeee95aed95cce4b31660d

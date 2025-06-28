@@ -1,44 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.gymnasium: 1.1.1 -> 1.2.0
-Date: Sat, 28 Jun 2025 15:24:29 +0000
-Message-ID: <420771.c3015486404@nixpkgs.nixlore.dev>
-In-Reply-To: <420771@nixpkgs.nixlore.dev>
-References: <420771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] avalanche-cli: init at 1.9.2
+Date: Sat, 28 Jun 2025 15:27:12 +0000
+Message-ID: <420680.rc2173350346@nixpkgs.nixlore.dev>
+In-Reply-To: <420680.patch.e4e1cc33fe66@nixpkgs.nixlore.dev>
+References: <420680@nixpkgs.nixlore.dev> <420680.patch.e4e1cc33fe66@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420771#issuecomment-3015486404
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420680#discussion_r2173350346
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/av/avalanche-cli/package.nix b/pkgs/by-name/av/avalanche-cli/package.nix
+> @@ -0,0 +1,63 @@
+> [...]
+> +  nix-update-script,
+> +  blst,
+> +  libusb1,
+> +}:
+> +let
+> +  emulatorAvailable = stdenv.hostPlatform.emulatorAvailable buildPackages;
+> +  emulator = stdenv.hostPlatform.emulator buildPackages;
+> +in
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 420771`
-Commit: `c4a6eaa3241fe0ed34605cfff31722893c99df69`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 18 packages built:
-
-- python312Packages.ale-py
-- python312Packages.ale-py.dist
-- python312Packages.gymnasium
-- python312Packages.gymnasium.dist
-- python312Packages.minari
-- python312Packages.minari.dist
-- python312Packages.pettingzoo
-- python312Packages.pettingzoo.dist
-- python312Packages.shimmy
-- python312Packages.shimmy.dist
-- python312Packages.skrl
-- python312Packages.skrl.dist
-- python312Packages.stable-baselines3
-- python312Packages.stable-baselines3.dist
-- python312Packages.tianshou
-- python312Packages.tianshou.dist
-- python312Packages.torchrl
-- python312Packages.torchrl.dist
+Nah, these two should go in that optionalString as the manual describes, so that `emulator` is evaluated ONLY when emulator is available, and, when it's not, the completion generation will be just skipped. In the recipe you wrote, the package won't eval AT ALL in case emulator is not available

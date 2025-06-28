@@ -1,15 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.param: 2.2.0 -> 2.2.1
-Date: Sat, 28 Jun 2025 18:35:11 +0000
-Message-ID: <416284.merged.1751135711@nixpkgs.nixlore.dev>
-In-Reply-To: <416284@nixpkgs.nixlore.dev>
-References: <416284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/pangolin: init
+Date: Sat, 28 Jun 2025 18:54:00 +0000
+Message-ID: <416148.rc2173492618@nixpkgs.nixlore.dev>
+In-Reply-To: <416148.rc2172119617@nixpkgs.nixlore.dev>
+References: <416148@nixpkgs.nixlore.dev> <416148.rc2172119617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416284
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416148#discussion_r2173492618
+X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e8c4d9530942637fd21fd45f686a5b20fccb5771.
+> diff --git a/nixos/modules/services/networking/pangolin.nix b/nixos/modules/services/networking/pangolin.nix
+> @@ -0,0 +1,617 @@
+> [...]
+> +        description = ''
+> +          Additional attributes to be merged with the configuration options and written to Pangolin's config.yml file.
+> +        '';
+> +        example = {
+> +          app = {
+> +            save_logs = true;
+> +          };
+> +          domains.domain1 = {
+
+:ok_hand:

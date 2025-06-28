@@ -1,15 +1,15 @@
-From: "tobixen" <tobixen@users.noreply.github.com>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.caldav: 1.6.0 -> 2.0.1
-Date: Sat, 28 Jun 2025 06:09:32 +0000
-Message-ID: <419455.c3015010249@nixpkgs.nixlore.dev>
-In-Reply-To: <419455@nixpkgs.nixlore.dev>
-References: <419455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.bundlewrap: 4.22.0 -> 4.23.1
+Date: Sat, 28 Jun 2025 08:05:48 +0000
+Message-ID: <419159.c3015087480@nixpkgs.nixlore.dev>
+In-Reply-To: <419159@nixpkgs.nixlore.dev>
+References: <419159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419455#issuecomment-3015010249
-X-GitHub-Login: tobixen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419159#issuecomment-3015087480
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is the homeassistant breakage also due to dependency on vobject?  I can easily revert that change and make a new release if that is needed.
+replaced by https://github.com/NixOS/nixpkgs/pull/420642

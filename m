@@ -1,15 +1,15 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "viscountexx" <viscountexx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] tk-9_0: Fix missing symlink
-Date: Sat, 28 Jun 2025 06:28:29 +0000
-Message-ID: <420609.merged.1751092109@nixpkgs.nixlore.dev>
-In-Reply-To: <420609@nixpkgs.nixlore.dev>
-References: <420609@nixpkgs.nixlore.dev>
+Subject: Re: quickshell: fails to launch on aarch64-linux
+Date: Sat, 28 Jun 2025 06:33:42 +0000
+Message-ID: <420685.c3015023115@nixpkgs.nixlore.dev>
+In-Reply-To: <420685@nixpkgs.nixlore.dev>
+References: <420685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420609
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/420685#issuecomment-3015023115
+X-GitHub-Login: viscountexx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 6c28aae2282a3aa490c78d1d1a346919e479f159.
+I'll try tomorrow! Would this just be a matter of cloning the repo and then running nix-shell pointing at that default.nix? I'm a little inexperienced working with builds outside nixpkgs ^^

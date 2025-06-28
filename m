@@ -1,51 +1,90 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] ace: 7.0.11 -> 8.0.4
-Date: Sat, 28 Jun 2025 18:55:01 +0000
-Message-ID: <420816@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] ace: 7.0.11 -> 8.0.4
+Date: Sat, 28 Jun 2025 18:55:02 +0000
+Message-ID: <420816.patch.a98bd4f17694@nixpkgs.nixlore.dev>
+In-Reply-To: <420816@nixpkgs.nixlore.dev>
+References: <420816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420816
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420816/commits/a98bd4f176949545057c775244c4f00aaf90cbc6
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-close #364797
-https://github.com/robotology/yarp/compare/v2.3.70.2...v3.12.0
-https://github.com/robotology/yarp/releases/tag/v3.12.0
-ycm-cmake-modules: YCM (YCM CMake modules) is a collection of various useful CMake modules. https://github.com/robotology/ycm-cmake-modules
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/ac/ace/package.nix | 38 ++++++++++++++++++++++++++++-----
+ 1 file changed, 33 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/420816
-base-commit: 6def02350901d6033b74b4b6f796a28757c5ed8a
+diff --git a/pkgs/by-name/ac/ace/package.nix b/pkgs/by-name/ac/ace/package.nix
+index 6b927e741c95..95701e97198b 100644
+--- a/pkgs/by-name/ac/ace/package.nix
++++ b/pkgs/by-name/ac/ace/package.nix
+@@ -7,13 +7,13 @@
+   perl,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "ace";
+-  version = "7.0.11";
++  version = "8.0.4";
+ 
+   src = fetchurl {
+-    url = "https://download.dre.vanderbilt.edu/previous_versions/ACE-${version}.tar.bz2";
+-    sha256 = "sha256-r+LRiu/u1qMcbrjkSr8ErnemX6zvhgvc5cLWu8AQhww=";
++    url = "https://download.dre.vanderbilt.edu/previous_versions/ACE-src-${finalAttrs.version}.tar.bz2";
++    hash = "sha256-OkNYxVuZCA8Nxpjv+Nsz/0r/JalhrycTXqxSlIr7dZU=";
+   };
+ 
+   enableParallelBuilding = true;
+@@ -30,8 +30,10 @@ stdenv.mkDerivation rec {
+ 
+   postPatch = ''
+     patchShebangs ./MPC/prj_install.pl
++    patchShebangs ./bin/mwc.pl
+   '';
+ 
++  # ACE.mwc: Built a select subset of components in the ACE release
+   preConfigure = ''
+     export INSTALL_PREFIX=$out
+     export ACE_ROOT=$(pwd)
+@@ -39,6 +41,32 @@ stdenv.mkDerivation rec {
+     echo '#include "ace/config-linux.h"' > ace/config.h
+     echo 'include $(ACE_ROOT)/include/makeinclude/platform_linux.GNU'\
+     > include/makeinclude/platform_macros.GNU
++    cat <<EOF > "$ACE_ROOT/ACE.mwc"
++    workspace {
++        exclude {
++            apps/gperf/tests
++            apps/Gateway
++            apps/JAWS
++            apps/JAWS2
++            apps/JAWS3
++            apps/drwho
++            apps/mkcsregdb
++            apps/soreduce
++
++            ACEXML/tests
++            Kokyu/tests
++            ACEXML/examples
++            netsvcs/clients
++            protocols/examples
++
++            ASNMP
++            examples
++            performance-tests
++            websvcs
++        }
++    }
++    EOF
++    ./bin/mwc.pl -type gnuace ACE.mwc
+   '';
+ 
+   meta = {
+@@ -49,4 +77,4 @@ stdenv.mkDerivation rec {
+     maintainers = with lib.maintainers; [ nico202 ];
+     platforms = lib.platforms.linux;
+   };
+-}
++})

@@ -1,15 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "dramforever" <dramforever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] rutabaga_gfx: tighten platforms
-Date: Sat, 28 Jun 2025 19:15:06 +0000
-Message-ID: <420781.merged.1751138106@nixpkgs.nixlore.dev>
-In-Reply-To: <420781@nixpkgs.nixlore.dev>
-References: <420781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cargoSetupHook, rustc: Force frame pointers for !isx86_32
+Date: Sat, 28 Jun 2025 19:16:31 +0000
+Message-ID: <420797.c3015991308@nixpkgs.nixlore.dev>
+In-Reply-To: <420797@nixpkgs.nixlore.dev>
+References: <420797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420781
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420797#issuecomment-3015991308
+X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as f7d1b62ae0bda6cc444ba2a75911c0f56a107458.
+@dtomvan Perhaps there was some confusion. There was no error, it compiled perfectly fine, and the generated code does not use frame pointers.
+
+I checked on aarch64-linux, and will try x86_64-linux later just in case it was a fluke.

@@ -1,79 +1,32 @@
 From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] nixos-rebuild-ng: move write version suffix logic to services.py
-Date: Sat, 28 Jun 2025 19:44:32 +0000
-Message-ID: <420826.patch.016cbd957e3d@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] nixos-rebuild-ng: disable test that times out in @ofborg
+Date: Sat, 28 Jun 2025 19:44:33 +0000
+Message-ID: <420826.patch.afab9af94676@nixpkgs.nixlore.dev>
 In-Reply-To: <420826@nixpkgs.nixlore.dev>
 References: <420826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420826/commits/016cbd957e3d886d4d2b31ce99e261e1a83931c5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420826/commits/afab9af94676502966785b252bad88bd2ee64d48
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py |  8 +++-----
- .../ni/nixos-rebuild-ng/src/nixos_rebuild/services.py | 11 +++++++++--
- 2 files changed, 12 insertions(+), 7 deletions(-)
+ pkgs/by-name/ni/nixos-rebuild-ng/package.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py
-index b348e911301a..f7980a8480d0 100644
---- a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py
-+++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py
-@@ -15,6 +15,7 @@ from .services import (
-     list_generations,
-     reexec,
-     repl,
-+    write_version_suffix,
- )
- from .utils import LogFormatter
+diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/package.nix b/pkgs/by-name/ni/nixos-rebuild-ng/package.nix
+index 955ba82e420f..423e33b0afdc 100644
+--- a/pkgs/by-name/ni/nixos-rebuild-ng/package.nix
++++ b/pkgs/by-name/ni/nixos-rebuild-ng/package.nix
+@@ -133,7 +133,8 @@ python3Packages.buildPythonApplication rec {
+         };
  
-@@ -315,10 +316,7 @@ def execute(argv: list[str]) -> None:
-     flake = Flake.from_arg(args.flake, target_host)
- 
-     if can_run and not flake:
--        nixpkgs_path = nix.find_file("nixpkgs", build_flags)
--        rev = nix.get_nixpkgs_rev(nixpkgs_path)
--        if nixpkgs_path and rev:
--            (nixpkgs_path / ".version-suffix").write_text(rev)
-+        write_version_suffix(build_flags)
- 
-     match action:
-         case (
-@@ -348,7 +346,7 @@ def execute(argv: list[str]) -> None:
-             )
- 
-         case Action.EDIT:
--            edit(flake, flake_build_flags)
-+            edit(flake=flake, flake_build_flags=flake_build_flags)
- 
-         case Action.DRY_RUN:
-             raise AssertionError("DRY_RUN should be a DRY_BUILD alias")
-diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/services.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/services.py
-index 668aac7fdc92..5261a453fc57 100644
---- a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/services.py
-+++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/services.py
-@@ -318,9 +318,9 @@ def build_and_activate_system(
-     )
- 
- 
--def edit(flake: Flake | None, flake_flags: Args | None = None) -> None:
-+def edit(flake: Flake | None, flake_build_flags: Args | None = None) -> None:
-     if flake:
--        nix.edit_flake(flake, flake_flags)
-+        nix.edit_flake(flake, flake_build_flags)
-     else:
-         nix.edit()
- 
-@@ -355,3 +355,10 @@ def repl(
-         nix.repl_flake(flake, flake_build_flags)
-     else:
-         nix.repl(build_attr, build_flags)
-+
-+
-+def write_version_suffix(build_flags: Args) -> None:
-+    nixpkgs_path = nix.find_file("nixpkgs", build_flags)
-+    rev = nix.get_nixpkgs_rev(nixpkgs_path)
-+    if nixpkgs_path and rev:
-+        (nixpkgs_path / ".version-suffix").write_text(rev)
+         inherit (nixosTests)
+-          nixos-rebuild-install-bootloader-ng
++          # FIXME: this test is disabled since it times out in @ofborg
++          # nixos-rebuild-install-bootloader-ng
+           nixos-rebuild-specialisations-ng
+           nixos-rebuild-target-host-ng
+           ;

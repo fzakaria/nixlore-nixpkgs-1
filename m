@@ -1,46 +1,90 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] abook: 0.6.1 -> 0.6.2
-Date: Sat, 28 Jun 2025 18:37:16 +0000
-Message-ID: <420813@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] abook: 0.6.1 -> 0.6.2
+Date: Sat, 28 Jun 2025 18:37:17 +0000
+Message-ID: <420813.patch.10a27266f340@nixpkgs.nixlore.dev>
+In-Reply-To: <420813@nixpkgs.nixlore.dev>
+References: <420813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420813
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420813/commits/10a27266f3405bdc7cc3d300c184b0b3324a001e
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/ab/abook/package.nix | 36 +++++++++++++++++++------------
+ 1 file changed, 22 insertions(+), 14 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/420813
-base-commit: 40a8fd31ccc6d87eff8e8aae833d213b10bb9f50
+diff --git a/pkgs/by-name/ab/abook/package.nix b/pkgs/by-name/ab/abook/package.nix
+index 0fb3850790c7..f0cf91fb19e7 100644
+--- a/pkgs/by-name/ab/abook/package.nix
++++ b/pkgs/by-name/ab/abook/package.nix
+@@ -1,35 +1,43 @@
+ {
+   lib,
+   stdenv,
+-  fetchurl,
++  fetchgit,
+   fetchpatch,
++  autoreconfHook,
+   pkg-config,
+   ncurses,
+   readline,
+-  autoreconfHook,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "abook";
+-  version = "0.6.1";
++  version = "0.6.2";
+ 
+-  src = fetchurl {
+-    url = "http://abook.sourceforge.net/devel/abook-${version}.tar.gz";
+-    sha256 = "1yf0ifyjhq2r003pnpn92mn0924bn9yxjifxxj2ldcsgd7w0vagh";
++  src = fetchgit {
++    url = "https://git.code.sf.net/p/abook/git";
++    rev = "ver_${lib.replaceStrings [ "." ] [ "_" ] finalAttrs.version}";
++    hash = "sha256-aV57Ob6KN6/eNPrxxmNOy/qfhG687uVy5WY0cd4daCU=";
+   };
+ 
+   patches = [
+     (fetchpatch {
+-      url = "https://projects.archlinux.org/svntogit/packages.git/plain/trunk/gcc5.patch?h=packages/abook";
+-      name = "gcc5.patch";
+-      sha256 = "13n3qd6yy45i5n8ppjn9hj6y63ymjrq96280683xk7f7rjavw5nn";
++      url = "https://aur.archlinux.org/cgit/aur.git/plain/abook-gcc15.patch?h=abook";
++      hash = "sha256-+73+USELoby8JvuVOWZe6E+xtdhajnLnDkzD/77QoTo=";
+     })
+   ];
+ 
++  # error: implicit declaration of function 'isalnum' [-Wimplicit-function-declaration]
++  # if (isalnum (*str)) *(p++) = *str;
++  postPatch = ''
++    substituteInPlace database.c \
++      --replace-fail '#include "xmalloc.h"' $'#include "xmalloc.h"\n#include <ctype.h>'
++  '';
++
+   nativeBuildInputs = [
+-    pkg-config
+     autoreconfHook
++    pkg-config
+   ];
++
+   buildInputs = [
+     ncurses
+     readline
+@@ -38,9 +46,9 @@ stdenv.mkDerivation rec {
+   meta = {
+     homepage = "http://abook.sourceforge.net/";
+     description = "Text-based addressbook program designed to use with mutt mail client";
+-    license = lib.licenses.gpl2;
++    license = lib.licenses.gpl3Only;
+     maintainers = [ lib.maintainers.edwtjo ];
+-    platforms = with lib.platforms; unix;
++    platforms = lib.platforms.unix;
+     mainProgram = "abook";
+   };
+-}
++})

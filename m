@@ -1,15 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] uv: 0.7.15 -> 0.7.16
-Date: Sat, 28 Jun 2025 16:46:12 +0000
-Message-ID: <420782.merged.1751129172@nixpkgs.nixlore.dev>
-In-Reply-To: <420782@nixpkgs.nixlore.dev>
-References: <420782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vectorcode: 0.6.12 -> 0.7.4
+Date: Sat, 28 Jun 2025 16:52:24 +0000
+Message-ID: <420770.r2968825476@nixpkgs.nixlore.dev>
+In-Reply-To: <420770@nixpkgs.nixlore.dev>
+References: <420770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420782
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420770#pullrequestreview-2968825476
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as dd0dd555b9ba0b3ab613f9601ae34bdc1c7f41aa.
+Approved.
+
+LGTM
+
+Reviewed-by: sarahec <sarahec@users.noreply.github.com>

@@ -1,16 +1,28 @@
-From: "ursi" <ursi@users.noreply.github.com>
+From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: anki: New online installer/launcher has been proposed
-Date: Sat, 28 Jun 2025 20:17:15 +0000
-Message-ID: <420834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ical2orgpy: fix build
+Date: Sat, 28 Jun 2025 20:20:01 +0000
+Message-ID: <420831.c3016014357@nixpkgs.nixlore.dev>
+In-Reply-To: <420831@nixpkgs.nixlore.dev>
+References: <420831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/420834
-X-GitHub-Login: ursi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420831#issuecomment-3016014357
+X-GitHub-Login: amadejkastelic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@euank @oxij I'm not knowledgeable enough about this to know if it's going to be an issue for us or not, but just in case it is, I want to make sure it's been brought to your attention, so either of you could chime in on the post. https://forums.ankiweb.net/t/new-online-installer-launcher/62745
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 420831`
+Commit: `314d8b7d65b83379a8c79565167243ec6bfcc9ef`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/420834
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- ical2orgpy
+- ical2orgpy.dist

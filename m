@@ -1,19 +1,54 @@
-From: "nipsy" <nipsy@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: linux-firmware: amdgpu still broken on 20250621
-Date: Sat, 28 Jun 2025 17:26:16 +0000
-Message-ID: <419838.c3015847728@nixpkgs.nixlore.dev>
-In-Reply-To: <419838@nixpkgs.nixlore.dev>
-References: <419838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.fugashi: 1.3.0 -> 1.5.1
+Date: Sat, 28 Jun 2025 17:43:47 +0000
+Message-ID: <419894.c3015901852@nixpkgs.nixlore.dev>
+In-Reply-To: <419894@nixpkgs.nixlore.dev>
+References: <419894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/419838#issuecomment-3015847728
-X-GitHub-Login: nipsy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419894#issuecomment-3015901852
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Just to confirm, [#420231](https://github.com/NixOS/nixpkgs/pull/420231) resolves the issue for me (9070XT). Thanks for the quick fix!
+tried to start mokuro and got
+```
+PORTANT: PLEASE READ THIS FOR ADVICE ON HOW TO SOLVE THIS ISSUE!
 
-Interestingly enough for me, linux-firmware-20250624 (and 6.15.4) on a 9070 XT (and 9950X3D, disabled in BIOS) fixed the main issue from before with the display being entirely off after boot, but seemed to have introduced a new issue.  Using i3 under X11 (with picom as a compositor) and ghostty as my terminal, the entire terminal interface was updating strangely where it almost seemed like the frame buffer simply wasn't updating on every refresh as it would do normally, but was rather stuck some number of seconds in the past until I jammed the keyboard a few times and then the screen would refresh to some future point in time, but even then, not necessarily the most recent, up to date version of the screen.  Something with buffer refresh/redraw behavior was very off.
+Importing the numpy C-extensions failed. This error can happen for
+many reasons, often due to issues with your setup or how NumPy was
+installed.
 
-Back to my last, known good configuration sadly, which was 6.15.3 and linux-firmware-20250613.  I guess at some point I might get desperate and see if I can mix and match the older firmware with the newer kernel via some of the cute overlays people have done above going the other direction.  Who knows how broken that would be though.
+We have compiled some common reasons and troubleshooting tips at:
+
+    https://numpy.org/devdocs/user/troubleshooting-importerror.html
+
+Please note and check the following:
+
+  * The Python version is: Python3.13 from "/nix/store/sd81bvmch7njdpwx3lkjslixcbj5mivz-python3-3.13.4/bin/python3.13"
+  * The NumPy version is: "2.3.0"
+
+and make sure that they are the versions you expect.
+Please carefully study the documentation linked above for further help.
+
+Original error was: No module named 'numpy._core._multiarray_umath'
+
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/nix/store/s288kx5hyypg7npjrvr7mis4qrfrx5f9-mokuro-0.2.2/bin/.mokuro-wrapped", line 6, in <module>
+    from mokuro.__main__ import main
+  File "/nix/store/s288kx5hyypg7npjrvr7mis4qrfrx5f9-mokuro-0.2.2/lib/python3.13/site-packages/mokuro/__init__.py", line 3, in <module>
+    from mokuro.manga_page_ocr import MangaPageOcr as MangaPageOcr
+  File "/nix/store/s288kx5hyypg7npjrvr7mis4qrfrx5f9-mokuro-0.2.2/lib/python3.13/site-packages/mokuro/manga_page_ocr.py", line 1, in <module>
+    import cv2
+  File "/nix/store/kpi23hs0qww48dkd3s9vv0r3z56jjhag-opencv-4.11.0/lib/python3.13/site-packages/cv2/__init__.py", line 11, in <module>
+    import numpy
+  File "/nix/store/53bh2pqlqrcmj6zh41q40l2r8d8jdzd9-python3.12-numpy-2.3.0/lib/python3.12/site-packages/numpy/__init__.py", line 117, in <module>
+    raise ImportError(msg) from e
+ImportError: Error importing numpy: you should not try to import numpy from
+        its source directory; please exit the numpy source tree, and relaunch
+        your python interpreter from there.
+```

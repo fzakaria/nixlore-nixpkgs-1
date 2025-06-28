@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [25.05] linux-firmware: 20250506 -> 20250627
+Subject: Re: [PATCH 0/1] [24.11] linux-firmware: 20250506 -> 20250627
 Date: Sat, 28 Jun 2025 15:00:47 +0000
-Message-ID: <420777.r2968644782@nixpkgs.nixlore.dev>
-In-Reply-To: <420777@nixpkgs.nixlore.dev>
-References: <420777@nixpkgs.nixlore.dev>
+Message-ID: <420778.r2968644784@nixpkgs.nixlore.dev>
+In-Reply-To: <420778@nixpkgs.nixlore.dev>
+References: <420778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420777#pullrequestreview-2968644782
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420778#pullrequestreview-2968644784
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,6 +21,6 @@ Please make sure to follow the [backporting guidelines](https://github.com/NixOS
 Occasionally, it is not possible to cherry-pick exactly the same patch. This most frequently happens when resolving merge conflicts while cherry-picking or when updating minor versions of packages which have already advanced to the next major on unstable. If you need to merge this PR despite the warnings, please [dismiss](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/dismissing-a-pull-request-review) this review.
 
 > [!WARNING]
-> Couldn't locate original commit hash in message of 8633e84d641e799b18e6e643a7fc437ec7949a8b.
+> Couldn't locate original commit hash in message of 539c5cc42b0804de66855272ceed435575907b85.
 
-_Hint: The full diffs are also available in the [runner logs](https://github.com/NixOS/nixpkgs/actions/runs/15945330349/job/44978640537?pr=420777) with slightly better highlighting._
+_Hint: The full diffs are also available in the [runner logs](https://github.com/NixOS/nixpkgs/actions/runs/15945334684/job/44978650189?pr=420778) with slightly better highlighting._

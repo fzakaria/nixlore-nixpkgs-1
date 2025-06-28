@@ -1,15 +1,23 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] python314: address CVE-2025-4517, CVE-2025-4330, CVE-2025-4138, CVE-2024-12718, CVE-2025-4435
-Date: Sat, 28 Jun 2025 09:47:10 +0000
-Message-ID: <415331.closed.1751104030@nixpkgs.nixlore.dev>
-In-Reply-To: <415331@nixpkgs.nixlore.dev>
-References: <415331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freedv: 1.9.9.2 -> 2.0
+Date: Sat, 28 Jun 2025 14:42:43 +0000
+Message-ID: <415393.rc2173299122@nixpkgs.nixlore.dev>
+In-Reply-To: <415393.patch.3587eb72e474@nixpkgs.nixlore.dev>
+References: <415393@nixpkgs.nixlore.dev> <415393.patch.3587eb72e474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415331
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415393#discussion_r2173299122
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/fr/freedv/package.nix b/pkgs/by-name/fr/freedv/package.nix
+> @@ -18,48 +20,81 @@
+>    wxGTK32,
+>    sioclient,
+
+```suggestion
+  sioclient,
+  dbus,
+```

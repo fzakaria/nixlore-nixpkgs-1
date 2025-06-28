@@ -1,13 +1,13 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "earldouglas" <earldouglas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] mp3blaster: fix build on darwin
-Date: Sat, 28 Jun 2025 15:11:44 +0000
-Message-ID: <420260.rc2173331786@nixpkgs.nixlore.dev>
+Date: Sat, 28 Jun 2025 15:18:21 +0000
+Message-ID: <420260.rc2173337865@nixpkgs.nixlore.dev>
 In-Reply-To: <420260.rc2169616238@nixpkgs.nixlore.dev>
 References: <420260@nixpkgs.nixlore.dev> <420260.rc2169616238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420260#discussion_r2173331786
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420260#discussion_r2173337865
+X-GitHub-Login: earldouglas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    sha256 = "0pzwml3yhysn8vyffw9q9p9rs8gixqkmg4n715vm23ib6wxbliqs";
 > +    tag = "v${finalAttrs.version}";
 
-More details https://nixos.org/manual/nixpkgs/stable/#mkderivation-recursive-attributes
+Thank you!

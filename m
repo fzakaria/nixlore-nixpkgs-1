@@ -1,52 +1,82 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/postfix-tlspol: migrate to static user/group
-Date: Sat, 28 Jun 2025 21:41:38 +0000
-Message-ID: <420857@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/postfix-tlspol: migrate to static user/group
+Date: Sat, 28 Jun 2025 21:41:39 +0000
+Message-ID: <420857.patch.df0eb78b31ea@nixpkgs.nixlore.dev>
+In-Reply-To: <420857@nixpkgs.nixlore.dev>
+References: <420857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420857
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420857/commits/df0eb78b31ea68334698f464c23550f1315507a4
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Followup for #418568
+This fixes postfix' membership in the postfix-tlspol group, since
+memberships in a dynamically allocated group don't seem to work out.
 
-This fixes postfix' membership in the postfix-tlspol group, since memberships in a dynamically allocated group don't seem to work out.
-
-Additionally this fixes a typo in the systemd hardening and the test now prints the results of systemd-analyze security.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+Additionally this fixes a typo in the systemd hardening and the test now
+prints the results of systemd-analyze security.
 ---
+ nixos/modules/services/mail/postfix-tlspol.nix | 11 +++++++++--
+ nixos/tests/postfix-tlspol.nix                 |  4 +++-
+ 2 files changed, 12 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/420857
-base-commit: 71678fd00a55faa59ebf539c11d63e3ab495cbb7
+diff --git a/nixos/modules/services/mail/postfix-tlspol.nix b/nixos/modules/services/mail/postfix-tlspol.nix
+index e86c65384663..16f04628c809 100644
+--- a/nixos/modules/services/mail/postfix-tlspol.nix
++++ b/nixos/modules/services/mail/postfix-tlspol.nix
+@@ -153,6 +153,12 @@ in
+ 
+       environment.systemPackages = [ cfg.package ];
+ 
++      users.users.postfix-tlspol = {
++        isSystemUser = true;
++        group = "postfix-tlspol";
++      };
++      users.groups.postfix-tlspol = { };
++
+       systemd.services.postfix-tlspol = {
+         after = [
+           "nss-lookup.target"
+@@ -178,7 +184,8 @@ in
+           Restart = "always";
+           RestartSec = 5;
+ 
+-          DynamicUser = true;
++          User = "postfix-tlspol";
++          Group = "postfix-tlspol";
+ 
+           CacheDirectory = "postfix-tlspol";
+           CapabilityBoundingSet = [ "" ];
+@@ -208,7 +215,7 @@ in
+             ++ lib.optionals (lib.hasPrefix "unix:" cfg.settings.server.address) [
+               "AF_UNIX"
+             ];
+-          RestrictNamespace = true;
++          RestrictNamespaces = true;
+           RestrictRealtime = true;
+           RestrictSUIDSGID = true;
+           SystemCallArchitectures = "native";
+diff --git a/nixos/tests/postfix-tlspol.nix b/nixos/tests/postfix-tlspol.nix
+index 158540ff676a..64da3703239a 100644
+--- a/nixos/tests/postfix-tlspol.nix
++++ b/nixos/tests/postfix-tlspol.nix
+@@ -18,7 +18,7 @@
+     import json
+ 
+     machine.wait_for_unit("postfix-tlspol.service")
+-    machine.succeed("systemctl show -P SupplementaryGroups postfix.service | grep postfix-tlspol")
++    machine.succeed("getent group postfix-tlspol | grep :postfix")
+ 
+     with subtest("Interact with the service"):
+       machine.succeed("postfix-tlspol -purge")
+@@ -26,6 +26,8 @@
+       response = json.loads((machine.succeed("postfix-tlspol -query localhost")))
+       machine.log(json.dumps(response, indent=2))
+ 
++
++    machine.log(machine.execute("systemd-analyze security postfix-tlspol.service | grep -v ✓")[1])
+   '';
+ 
+ }

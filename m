@@ -1,15 +1,15 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] nushellPlugins.*: refactor, add checks, mark some as broken
-Date: Sat, 28 Jun 2025 12:43:40 +0000
-Message-ID: <420675.c3015228189@nixpkgs.nixlore.dev>
-In-Reply-To: <420675@nixpkgs.nixlore.dev>
-References: <420675@nixpkgs.nixlore.dev>
+Subject: Re: linux: thunderbolt dock doesn't work on kernel 6.12.34
+Date: Sat, 28 Jun 2025 12:44:10 +0000
+Message-ID: <420730.c3015228432@nixpkgs.nixlore.dev>
+In-Reply-To: <420730@nixpkgs.nixlore.dev>
+References: <420730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420675#issuecomment-3015228189
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/420730#issuecomment-3015228432
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've kept the old version of the branch around, so I can revert it back if anyone objects to the suggestion by @happysalada
+Is this perhaps https://bugzilla.kernel.org/show_bug.cgi?id=220284?

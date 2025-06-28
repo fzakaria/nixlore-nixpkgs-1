@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codeql: 2.21.4 -> 2.22.1
-Date: Sat, 28 Jun 2025 10:29:50 +0000
-Message-ID: <418098.merged.1751106590@nixpkgs.nixlore.dev>
-In-Reply-To: <418098@nixpkgs.nixlore.dev>
-References: <418098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Kernel updates for 2025-06-19
+Date: Sat, 28 Jun 2025 12:40:06 +0000
+Message-ID: <418198.c3015226950@nixpkgs.nixlore.dev>
+In-Reply-To: <418198@nixpkgs.nixlore.dev>
+References: <418198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418098
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418198#issuecomment-3015226950
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fde52d54300de1f52f98cc8d177ed519c18ed93b.
+Possible regression in https://github.com/NixOS/nixpkgs/issues/420730

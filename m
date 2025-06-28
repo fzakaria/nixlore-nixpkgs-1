@@ -1,60 +1,57 @@
-From: "Amadej Kastelic" <amadejkastelic7@gmail.com>
+From: "AlexNabokikh" <AlexNabokikh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.clldutils: modernize
-Date: Sat, 28 Jun 2025 09:52:39 +0000
-Message-ID: <420728.patch.e185b875739c@nixpkgs.nixlore.dev>
-In-Reply-To: <420728@nixpkgs.nixlore.dev>
-References: <420728@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_obs-studio_31.0.3_=E2=86=92_31.0.4?=
+Date: Sat, 28 Jun 2025 09:56:06 +0000
+Message-ID: <420729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420728/commits/e185b875739cb99f86c585af2c274bf0f925c332
-X-GitHub-Login: amadejkastelic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/420729
+X-GitHub-Login: AlexNabokikh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/clldutils/default.nix          | 15 +++++++--------
- 1 file changed, 7 insertions(+), 8 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/development/python-modules/clldutils/default.nix b/pkgs/development/python-modules/clldutils/default.nix
-index 1bd3336cca43..1dc7cc8de508 100644
---- a/pkgs/development/python-modules/clldutils/default.nix
-+++ b/pkgs/development/python-modules/clldutils/default.nix
-@@ -24,18 +24,17 @@ buildPythonPackage rec {
-   pname = "clldutils";
-   version = "3.24.2";
-   pyproject = true;
--  disabled = pythonOlder "3.8";
- 
-   src = fetchFromGitHub {
-     owner = "clld";
-     repo = "clldutils";
--    rev = "v${version}";
-+    tag = "v${version}";
-     hash = "sha256-xIs6Lq9iDdcM3j51F27x408oUldvy5nlvVdbrAS5Jz0=";
-   };
- 
--  nativeBuildInputs = [ setuptools ];
-+  build-system = [ setuptools ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     attrs
-     bibtexparser_2
-     colorlog
-@@ -55,11 +54,11 @@ buildPythonPackage rec {
-     git
-   ];
- 
--  meta = with lib; {
--    changelog = "https://github.com/clld/clldutils/blob/${src.rev}/CHANGES.md";
-+  meta = {
-+    changelog = "https://github.com/clld/clldutils/blob/${src.tag}/CHANGES.md";
-     description = "Utilities for clld apps without the overhead of requiring pyramid, rdflib et al";
-     homepage = "https://github.com/clld/clldutils";
--    license = licenses.asl20;
--    maintainers = with maintainers; [ melling ];
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ melling ];
-   };
- }
+- Unstable (25.11)
+
+### Package name
+
+obs-studio
+
+### Upstream version
+
+31.0.4
+
+### Nixpkgs version
+
+31.0.3
+
+### Changelog
+
+https://github.com/obsproject/obs-studio/releases/tag/31.0.4
+
+### Additional context
+
+31.0.4 fixes V4L2 virtual camera start failure on Linux
+
+### Notify maintainers
+
+@jb55 
+@materus
+@fpletz 
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/420729

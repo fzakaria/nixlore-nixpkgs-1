@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "lunananananananana" <lunananananananana@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] nushellPlugins.*: refactor, add checks, mark some as broken
-Date: Sat, 28 Jun 2025 10:27:15 +0000
-Message-ID: <420675.c3015168034@nixpkgs.nixlore.dev>
-In-Reply-To: <420675@nixpkgs.nixlore.dev>
-References: <420675@nixpkgs.nixlore.dev>
+Subject: Re: linux: thunderbolt dock doesn't work on kernel 6.12.34
+Date: Sat, 28 Jun 2025 10:29:14 +0000
+Message-ID: <420730.c3015168709@nixpkgs.nixlore.dev>
+In-Reply-To: <420730@nixpkgs.nixlore.dev>
+References: <420730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420675#issuecomment-3015168034
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/420730#issuecomment-3015168709
+X-GitHub-Login: lunananananananana
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh minor thing actually, there are 59 commits, could you squash then into one commit per package ? I dont think we need that granularity for those changes.
+I also just tried with linuxPackages_latest (6.15.3), same behavior as 6.12.34

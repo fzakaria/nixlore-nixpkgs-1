@@ -1,38 +1,53 @@
-From: "Sizhe Zhao" <prc.zhao@outlook.com>
+From: "lonerOrz" <lonerOrz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] luau: 0.679 -> 0.680
-Date: Sat, 28 Jun 2025 07:41:38 +0000
-Message-ID: <420709.patch.a65450f56537@nixpkgs.nixlore.dev>
-In-Reply-To: <420709@nixpkgs.nixlore.dev>
-References: <420709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typeinc: 1.0.1 -> 1.0.3
+Date: Sat, 28 Jun 2025 07:41:59 +0000
+Message-ID: <420706.c3015071098@nixpkgs.nixlore.dev>
+In-Reply-To: <420706@nixpkgs.nixlore.dev>
+References: <420706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420709/commits/a65450f565376136acd89a90017c497cef732393
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420706#issuecomment-3015071098
+X-GitHub-Login: lonerOrz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lu/luau/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/lu/luau/package.nix b/pkgs/by-name/lu/luau/package.nix
-index 84d8502d773a..2e737df3b903 100644
---- a/pkgs/by-name/lu/luau/package.nix
-+++ b/pkgs/by-name/lu/luau/package.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "luau";
--  version = "0.679";
-+  version = "0.680";
- 
-   src = fetchFromGitHub {
-     owner = "luau-lang";
-     repo = "luau";
-     tag = finalAttrs.version;
--    hash = "sha256-PLYiGMdXA/PFZaOOv/fmRjU5b9fNmvUoExNjFq81tto=";
-+    hash = "sha256-CMQC11NkNq+dzHcPM/YFLdr/EWkqy3zaDc6W1EX32D4=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 420706`
+
+Logs: https://github.com/lonerOrz/nixpkgs-review-gha/actions/runs/15941844894
+
+---
+### `x86_64-linux` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- typeinc
+- typeinc.dist
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- typeinc
+- typeinc.dist
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- typeinc
+- typeinc.dist
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- typeinc
+- typeinc.dist

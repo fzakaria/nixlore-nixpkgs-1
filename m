@@ -1,15 +1,17 @@
-From: "poperigby" <poperigby@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: moonfire-nvr: unable to find UI files by default
-Date: Sat, 28 Jun 2025 07:09:40 +0000
-Message-ID: <420693.c3015043617@nixpkgs.nixlore.dev>
-In-Reply-To: <420693@nixpkgs.nixlore.dev>
-References: <420693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] exfetch: init at 1.3.5
+Date: Sat, 28 Jun 2025 07:10:38 +0000
+Message-ID: <420636.r2968415368@nixpkgs.nixlore.dev>
+In-Reply-To: <420636@nixpkgs.nixlore.dev>
+References: <420636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/420693#issuecomment-3015043617
-X-GitHub-Login: poperigby
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420636#pullrequestreview-2968415368
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looking at the package closer and trying to run it, it seems that the UI files aren't actually being built correctly. `pnpm run build` isn't being run so the static files aren't being generated. Here's my package that actually does work: https://codeberg.org/PopeRigby/config/src/branch/main/packages/moonfire-nvr/default.nix
+Changes requested.
+
+Moin and welcome. A couple of notes to consider (non-mandatory ones are specified as such)

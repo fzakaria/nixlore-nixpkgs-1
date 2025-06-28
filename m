@@ -1,17 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] maintainers/README.md: expand section on maintainer tooling
-Date: Sat, 28 Jun 2025 08:41:27 +0000
-Message-ID: <419690.r2968454781@nixpkgs.nixlore.dev>
-In-Reply-To: <419690@nixpkgs.nixlore.dev>
-References: <419690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rutabaga_gfx: 0.1.2 -> 0.1.6
+Date: Sat, 28 Jun 2025 08:42:02 +0000
+Message-ID: <419860.c3015110692@nixpkgs.nixlore.dev>
+In-Reply-To: <419860@nixpkgs.nixlore.dev>
+References: <419860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419690#pullrequestreview-2968454781
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419860#issuecomment-3015110692
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>
+@OfBorg build rutabaga_gfx

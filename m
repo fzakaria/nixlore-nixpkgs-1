@@ -1,15 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "usertam" <usertam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pywikibot: 10.0.0 -> 10.2.0
-Date: Sat, 28 Jun 2025 09:34:19 +0000
-Message-ID: <408526.merged.1751103259@nixpkgs.nixlore.dev>
-In-Reply-To: <408526@nixpkgs.nixlore.dev>
-References: <408526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] e2fsprogs: support mkfs.ext4 -d with libarchive
+Date: Sat, 28 Jun 2025 13:30:18 +0000
+Message-ID: <408333.rc2173248671@nixpkgs.nixlore.dev>
+In-Reply-To: <408333.rc2168897631@nixpkgs.nixlore.dev>
+References: <408333@nixpkgs.nixlore.dev> <408333.rc2168897631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408526
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408333#discussion_r2173248671
+X-GitHub-Login: usertam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0db0c4454e3b926104b1ff85e36e5646d689787c.
+> diff --git a/pkgs/by-name/e2/e2fsprogs/package.nix b/pkgs/by-name/e2/e2fsprogs/package.nix
+> @@ -12,6 +13,13 @@
+> [...]
+>    runCommand,
+> +  withLibarchive ? true,
+> +  libarchive,
+> +  # Break the cyclic dependency with libarchive.
+> +  # Will disable ext2fs/ext2_fs.h and EXT2_IOC_GETFLAGS during config.
+> +  libarchive' ? libarchive.override {
+> +    e2fsprogs = null;
+> +  },
+
+Sure.

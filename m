@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wasmtime: 32.0.0 -> 33.0.0
-Date: Fri, 27 Jun 2025 22:05:53 +0000
-Message-ID: <411163.merged.1751061953@nixpkgs.nixlore.dev>
-In-Reply-To: <411163@nixpkgs.nixlore.dev>
-References: <411163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.icalendar: 6.3.0 -> 6.3.1
+Date: Sat, 28 Jun 2025 11:46:31 +0000
+Message-ID: <411061.merged.1751111191@nixpkgs.nixlore.dev>
+In-Reply-To: <411061@nixpkgs.nixlore.dev>
+References: <411061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411163
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411061
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 71c22e61985a86a8f6e66ea211d58a5553fefaf1.
+Merged into master as b4c72fac350626b4d9b237df57f05f3a4768b269.

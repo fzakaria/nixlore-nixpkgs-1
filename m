@@ -1,32 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.tencentcloud-sdk-python: 3.0.1409 -> 3.0.1410
-Date: Sat, 28 Jun 2025 20:31:38 +0000
-Message-ID: <420830.c3016019022@nixpkgs.nixlore.dev>
-In-Reply-To: <420830@nixpkgs.nixlore.dev>
-References: <420830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyipp: 0.17.1 -> 0.17.2
+Date: Sat, 28 Jun 2025 20:32:28 +0000
+Message-ID: <420759.merged.1751142748@nixpkgs.nixlore.dev>
+In-Reply-To: <420759@nixpkgs.nixlore.dev>
+References: <420759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420830#issuecomment-3016019022
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420759
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 420830`
-Commit: `c8f7d3499c24982afc15110ca9d00578ff634a13`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- open-webui
-- open-webui.dist
-- python312Packages.tencentcloud-sdk-python
-- python312Packages.tencentcloud-sdk-python.dist
-- python313Packages.tencentcloud-sdk-python
-- python313Packages.tencentcloud-sdk-python.dist
+Merged into master as 61c2ace91092722ce11cec22c51dc480199aa811.

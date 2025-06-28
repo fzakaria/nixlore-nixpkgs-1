@@ -1,39 +1,63 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] GNOME updates 2025-06-28
-Date: Sat, 28 Jun 2025 10:41:11 +0000
-Message-ID: <420737@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/7]_epiphany:_48.3_=E2=86=92_48.5?=
+Date: Sat, 28 Jun 2025 10:41:12 +0000
+Message-ID: <420737.patch.92f7e7a6a7dc@nixpkgs.nixlore.dev>
+In-Reply-To: <420737@nixpkgs.nixlore.dev>
+References: <420737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420737
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420737/commits/92f7e7a6a7dc90cf2a3781bb5f2eba0c99a13679
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+https://gitlab.gnome.org/GNOME/epiphany/-/compare/48.3...48.5
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/420737
-base-commit: c72de925a767d9ad8f45a7287a92ca6e42e6931f
+ pkgs/by-name/ep/epiphany/package.nix | 21 ++-------------------
+ 1 file changed, 2 insertions(+), 19 deletions(-)
+
+diff --git a/pkgs/by-name/ep/epiphany/package.nix b/pkgs/by-name/ep/epiphany/package.nix
+index 6ac61bc3b2f5..f837c1c53e70 100644
+--- a/pkgs/by-name/ep/epiphany/package.nix
++++ b/pkgs/by-name/ep/epiphany/package.nix
+@@ -5,7 +5,6 @@
+   ninja,
+   gettext,
+   fetchurl,
+-  fetchpatch,
+   pkg-config,
+   gtk4,
+   glib,
+@@ -38,29 +37,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "epiphany";
+-  version = "48.3";
++  version = "48.5";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/epiphany/${lib.versions.major finalAttrs.version}/epiphany-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-2ilT5+K3O/dHPAozl5EE15NieVKV6qCio46hiFN9rxM=";
++    hash = "sha256-D2ZVKtZZPHlSo93uW/UVZWyMQ0hxB22fGpGnr5NGsbQ=";
+   };
+ 
+-  patches = [
+-    # shell: Fix startup crash on Pantheon
+-    # https://gitlab.gnome.org/GNOME/epiphany/-/merge_requests/1818
+-    (fetchpatch {
+-      url = "https://gitlab.gnome.org/GNOME/epiphany/-/commit/da4437beb7f1fbc9c2fa3d4629b8c826d484835e.patch";
+-      hash = "sha256-meufd5gnhLcK0dgIXEMDnid9e1R2M1D3jZ9Yoh6YobM=";
+-    })
+-
+-    # action-bar-end: Fix startup crash on Pantheon
+-    # https://gitlab.gnome.org/GNOME/epiphany/-/merge_requests/1819
+-    (fetchpatch {
+-      url = "https://gitlab.gnome.org/GNOME/epiphany/-/commit/d69866854b315123c8832fae58c6de008da20ea0.patch";
+-      hash = "sha256-GnZQC4rtBYRr+x9mF8pCFDcDOjEJj+27ECdXBNL42kQ=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [
+     desktop-file-utils
+     gettext

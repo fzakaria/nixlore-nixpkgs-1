@@ -1,29 +1,58 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] postgresql_18: init at 18beta1
-Date: Sat, 28 Jun 2025 12:45:21 +0000
-Message-ID: <411958.c3015228930@nixpkgs.nixlore.dev>
-In-Reply-To: <411958@nixpkgs.nixlore.dev>
-References: <411958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ansible: 11.5.0 -> 11.7.0
+Date: Sat, 28 Jun 2025 16:00:23 +0000
+Message-ID: <411654.c3015598353@nixpkgs.nixlore.dev>
+In-Reply-To: <411654@nixpkgs.nixlore.dev>
+References: <411654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411958#issuecomment-3015228930
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411654#issuecomment-3015598353
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> If people are using that, I don't think it's unrealistic that the goal is to actually run it on NixOS. Also, I think we'd get ourselves pretty quickly into a situation where we also lock out people doing `services.postgresql.package = import <nixpkgs/.../postgresql/generic.nix> {}` or whatever custom stuff.
+## `nixpkgs-review` result
 
-But there are very realistic use-cases without NixOS, too: Most importantly using the new version in CI to test your own stuff against the new version well in advance. And that's very important to the PostgreSQL eco-system, and also to us: There is a reason the PostgreSQL contributors release a beta version about *four months in advance*. It's important for us to test against it. It's important for extension developers to test building against it, before the version is actually released. Otherwise bad, unintended, breaking changes can't be fixed anymore. And it also just delays the whole process even more: After a new major release it takes quite some time until all extensions are updated to be compatible with the new version.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-We should not be part of the problem, but part of the solution. Especially as a package repository, where downstream projects depend on us for CI, development environments and dependency management. If anyone uses nixpkgs for that, they are essentially forced to roll their own in a complicated manner - or just wait out until the version has been released.
+Command: `nixpkgs-review pr 411654`
+Commit: `9f15b838ec5464ce6232de8d1113880d0c91b895`
 
-I'd argue we must make it a goal to always package the first beta once it's released. The timelines are also very favorable for us:
-- Each year in May the beta is released
-- Each year in September the final release happens
+---
+### `x86_64-linux`
 
-This means, that we can always sneak this into `nixpkgs-unstable` only. We only merge the new beta version after branch-off for xx.05. And we can easily merge the final version before branch-off for xx.11.
+  :white_check_mark: 32 packages built:
 
-The more I think about it... the less reason I see to prevent people from using it via the NixOS module either. The beta is out there to be tested - so people should just do exactly that! NixOS users running on nixos-unstable and explicitly setting their `package = postgresql_18` (where `postgresql` is still on 17) must be able to do so. They opt in to that beta and it's fine.
-
-Edit: As a compromise, there could be a NixOS eval *warning* when using the beta version in the module. This should be visible enough.
+- ansible (ansible_2_18)
+- ansible-later
+- ansible-later.dist
+- ansible-lint
+- ansible-lint.dist
+- ansible-navigator
+- ansible-navigator.dist
+- ansible.dist (ansible_2_18.dist)
+- ansible_2_16
+- ansible_2_16.dist
+- ansible_2_17
+- ansible_2_17.dist
+- molecule
+- molecule.dist
+- python312Packages.ansible
+- python312Packages.ansible-compat
+- python312Packages.ansible-compat.dist
+- python312Packages.ansible-core
+- python312Packages.ansible-core.dist
+- python312Packages.ansible-kernel
+- python312Packages.ansible-kernel.dist
+- python312Packages.ansible-runner
+- python312Packages.ansible-runner.dist
+- python312Packages.ansible-vault-rw
+- python312Packages.ansible-vault-rw.dist
+- python312Packages.ansible.dist
+- python312Packages.molecule
+- python312Packages.molecule.dist
+- python312Packages.pytest-ansible
+- python312Packages.pytest-ansible.dist
+- python312Packages.pytest-testinfra
+- python312Packages.pytest-testinfra.dist

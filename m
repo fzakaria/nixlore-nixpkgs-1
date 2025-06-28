@@ -1,63 +1,183 @@
-From: "scvalex" <scvalex@users.noreply.github.com>
+From: =?utf-8?q?Alexandru_Scvor=C8=9Bov?= <code@scvalex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] matrix-tuwunel: init at 1.2.0
-Date: Sat, 28 Jun 2025 10:58:55 +0000
-Message-ID: <420740@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] matrix-tuwunel: init at 1.2.0
+Date: Sat, 28 Jun 2025 10:58:56 +0000
+Message-ID: <420740.patch.45cd4c767450@nixpkgs.nixlore.dev>
+In-Reply-To: <420740@nixpkgs.nixlore.dev>
+References: <420740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420740
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420740/commits/45cd4c76745099a95c31bb58ba430778d5739843
 X-GitHub-Login: scvalex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR adds `tuwunel`, a matrix server and ["the official successor to `conduwuit`"](https://girlboss.ceo/~strawberry/conduwuit.txt) (which was in turn a fork of `conduit`).  The package itself is called `matrix-tuwunel` to keep with the nixpkgs naming convention.
-
-https://github.com/matrix-construct/tuwunel/
-
-The derivation is a copy of the `continuwuity` one (another fork of `conduwuit`), except `tuwunel` also uses a fork of `rocksdb` which some extra functions and other changes.  This `rocksdb` fork is kind of annoying because it's just a set of commits in a github repo—there's no "release" of it so to speak—so, we have to reference a repo and a particular revision.
-
-We also add the `matrix-tuwunel` service.  Again, it's mostly a copy of the `matrix-continuwuity` one, with the following differences:
-  - All references to continuwuity have been changed to tuwunel,
-  - The `allow_announcements_check` setting was removed because it doesn't exist in tuwunel,
-  - Replace `services.matrix-tuwunel.settings.global.database_path` with `services.matrix-tuwunel.stateDirectory`.  The latter controls the name of the `/var/lib/<StateDirectory>` directory and it automatically sets the former.  This allows one to switch from the `matrix-conduit` or `matrix-continuwuity` services without having to copy and chown directories.
-
-This PR also adds some basic nixos tests (mostly copied from `continuwuity` again).
-
-I have also cherry-picked this commit into my own 25.05 tree, deployed it, and it seems to work fine (as a replacement for the `tuwunel` flake and as an upgrade to `conduwuit-0.4.6`).
-
-Closes #415469
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/ma/matrix-tuwunel/package.nix | 158 +++++++++++++++++++++
+ 1 file changed, 158 insertions(+)
+ create mode 100644 pkgs/by-name/ma/matrix-tuwunel/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/420740
-base-commit: f2d7b6c4b5581c3b703baae4938884557ca0b497
+diff --git a/pkgs/by-name/ma/matrix-tuwunel/package.nix b/pkgs/by-name/ma/matrix-tuwunel/package.nix
+new file mode 100644
+index 000000000000..eebf955c80ff
+--- /dev/null
++++ b/pkgs/by-name/ma/matrix-tuwunel/package.nix
+@@ -0,0 +1,158 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  pkg-config,
++  bzip2,
++  zstd,
++  stdenv,
++  rocksdb,
++  nix-update-script,
++  testers,
++  matrix-tuwunel,
++  enableBlurhashing ? true,
++  # upstream tuwunel enables jemalloc by default, so we follow suit
++  enableJemalloc ? true,
++  rust-jemalloc-sys,
++  enableLiburing ? stdenv.hostPlatform.isLinux,
++  liburing,
++  nixosTests,
++}:
++let
++  rust-jemalloc-sys' = rust-jemalloc-sys.override {
++    unprefixed = !stdenv.hostPlatform.isDarwin;
++  };
++  # tuwunel uses a modified version of rocksdb.  The following overrides take a lot from the
++  # official flake:
++  # https://github.com/matrix-construct/tuwunel/blob/main/flake.nix#L54
++  rocksdb' =
++    (rocksdb.override {
++      inherit enableLiburing;
++      # rocksdb does not support prefixed jemalloc, which is required on darwin
++      enableJemalloc = enableJemalloc && !stdenv.hostPlatform.isDarwin;
++      jemalloc = rust-jemalloc-sys';
++    }).overrideAttrs
++      (
++        final: old: {
++          src = fetchFromGitHub {
++            owner = "matrix-construct";
++            repo = "rocksdb";
++            # The commit on the rocksdb fork, tuwunel-changes branch referenced by the upstream
++            # tuwunel flake.lock:
++            # https://github.com/matrix-construct/tuwunel/blob/main/flake.lock#L557C17-L557C57
++            rev = "cf7f65d0b377af019661c240f9165b3ef60640c3";
++            hash = "sha256-ZSjvAZBfZkJrBIpw8ANZMbJVb8AeuogvuAipGVE4Qe4=";
++          };
++          version = "tuwunel-changes";
++          patches = [ ];
++          postPatch = "";
++          cmakeFlags =
++            lib.subtractLists [
++              # no real reason to have snappy or zlib, no one uses this
++              "-DWITH_SNAPPY=1"
++              "-DZLIB=1"
++              "-DWITH_ZLIB=1"
++              # we dont need to use ldb or sst_dump (core_tools)
++              "-DWITH_CORE_TOOLS=1"
++              # we dont need to build rocksdb tests
++              "-DWITH_TESTS=1"
++              # we use rust-rocksdb via C interface and dont need C++ RTTI
++              "-DUSE_RTTI=1"
++              # this doesn't exist in RocksDB, and USE_SSE is deprecated for
++              # PORTABLE=$(march)
++              "-DFORCE_SSE42=1"
++              # PORTABLE will get set in main/default.nix
++              "-DPORTABLE=1"
++            ] old.cmakeFlags
++            ++ [
++              # no real reason to have snappy, no one uses this
++              "-DWITH_SNAPPY=0"
++              "-DZLIB=0"
++              "-DWITH_ZLIB=0"
++              # we dont need to use ldb or sst_dump (core_tools)
++              "-DWITH_CORE_TOOLS=0"
++              # we dont need trace tools
++              "-DWITH_TRACE_TOOLS=0"
++              # we dont need to build rocksdb tests
++              "-DWITH_TESTS=0"
++              # we use rust-rocksdb via C interface and dont need C++ RTTI
++              "-DUSE_RTTI=0"
++            ];
++          outputs = [ "out" ];
++          preInstall = "";
++        }
++      );
++in
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "matrix-tuwunel";
++  version = "1.2.0";
++
++  src = fetchFromGitHub {
++    owner = "matrix-construct";
++    repo = "tuwunel";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-YiZuCdSs3f4Hlfdzhz/B/u8GLf8VPgaLN8KMPLjFoVk=";
++  };
++
++  useFetchCargoVendor = true;
++  cargoHash = "sha256-y3JXG/5a9x/KM1PxGW1qmpCeRFvWXWHHplCi+MdjhQ8=";
++
++  nativeBuildInputs = [
++    pkg-config
++    rustPlatform.bindgenHook
++  ];
++
++  buildInputs =
++    [
++      bzip2
++      zstd
++    ]
++    ++ lib.optional enableJemalloc rust-jemalloc-sys'
++    ++ lib.optional enableLiburing liburing;
++
++  env = {
++    ZSTD_SYS_USE_PKG_CONFIG = true;
++    ROCKSDB_INCLUDE_DIR = "${rocksdb'}/include";
++    ROCKSDB_LIB_DIR = "${rocksdb'}/lib";
++  };
++
++  buildNoDefaultFeatures = true;
++  # See https://github.com/matrix-construct/tuwunel/blob/main/src/main/Cargo.toml
++  # for available features.
++  # We enable all default features except jemalloc, blurhashing, and io_uring, which
++  # we guard behind our own (default-enabled) flags.
++  buildFeatures =
++    [
++      "brotli_compression"
++      "direct_tls"
++      "element_hacks"
++      "gzip_compression"
++      "media_thumbnail"
++      "release_max_log_level"
++      "systemd"
++      "url_preview"
++      "zstd_compression"
++    ]
++    ++ lib.optional enableBlurhashing "blurhashing"
++    ++ lib.optional enableJemalloc [
++      "jemalloc"
++      "jemalloc_conf"
++    ]
++    ++ lib.optional enableLiburing "io_uring";
++
++  passthru = {
++    rocksdb = rocksdb'; # make used rocksdb version available (e.g., for backup scripts)
++    updateScript = nix-update-script { };
++  };
++
++  meta = {
++    description = "Matrix homeserver written in Rust, official successor to conduwuit";
++    homepage = "https://github.com/matrix-construct/tuwunel";
++    changelog = "https://github.com/matrix-construct/tuwunel/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [
++      scvalex
++    ];
++    mainProgram = "tuwunel";
++  };
++})

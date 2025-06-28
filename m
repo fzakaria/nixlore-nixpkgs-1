@@ -1,27 +1,15 @@
-From: "earldouglas" <earldouglas@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mp3blaster: fix build on darwin
-Date: Sat, 28 Jun 2025 15:18:21 +0000
-Message-ID: <420260.rc2173337865@nixpkgs.nixlore.dev>
-In-Reply-To: <420260.rc2169616238@nixpkgs.nixlore.dev>
-References: <420260@nixpkgs.nixlore.dev> <420260.rc2169616238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pipewire: 1.4.5 -> 1.4.6
+Date: Sat, 28 Jun 2025 15:20:44 +0000
+Message-ID: <420538.merged.1751124044@nixpkgs.nixlore.dev>
+In-Reply-To: <420538@nixpkgs.nixlore.dev>
+References: <420538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420260#discussion_r2173337865
-X-GitHub-Login: earldouglas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420538
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mp/mp3blaster/package.nix b/pkgs/by-name/mp/mp3blaster/package.nix
-> @@ -8,15 +8,15 @@
-> [...]
->    version = "3.2.6";
->  
->    src = fetchFromGitHub {
->      owner = "stragulus";
->      repo = "mp3blaster";
-> -    rev = "v${version}";
-> -    sha256 = "0pzwml3yhysn8vyffw9q9p9rs8gixqkmg4n715vm23ib6wxbliqs";
-> +    tag = "v${finalAttrs.version}";
-
-Thank you!
+Merged into staging as 0abc1d2b758e43a6d671150802f1be7061e25c73.

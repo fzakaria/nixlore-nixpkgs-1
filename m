@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "arcadio" <arcadio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tracerite: 1.1.1 -> 1.1.3
-Date: Sat, 28 Jun 2025 21:00:18 +0000
-Message-ID: <420512.closed.1751144418@nixpkgs.nixlore.dev>
-In-Reply-To: <420512@nixpkgs.nixlore.dev>
-References: <420512@nixpkgs.nixlore.dev>
+Subject: Re: star: not available on aarch64 or darwin
+Date: Sat, 28 Jun 2025 21:45:55 +0000
+Message-ID: <420249.c3016077433@nixpkgs.nixlore.dev>
+In-Reply-To: <420249@nixpkgs.nixlore.dev>
+References: <420249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420512
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/420249#issuecomment-3016077433
+X-GitHub-Login: arcadio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@cameronraysmith Please, take a look at [PR 420855](https://github.com/NixOS/nixpkgs/pull/420855), and test on x86_64-darwin.

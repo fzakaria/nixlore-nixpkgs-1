@@ -1,15 +1,23 @@
-From: "Sylonin" <Sylonin@users.noreply.github.com>
+From: "wentasah" <wentasah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tldx: init at 1.2.6
-Date: Sat, 28 Jun 2025 04:06:19 +0000
-Message-ID: <412998.c3014924402@nixpkgs.nixlore.dev>
-In-Reply-To: <412998@nixpkgs.nixlore.dev>
-References: <412998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] redmine: Move optional gems to Gemfile.local
+Date: Sat, 28 Jun 2025 06:10:10 +0000
+Message-ID: <412665.c3015010505@nixpkgs.nixlore.dev>
+In-Reply-To: <412665@nixpkgs.nixlore.dev>
+References: <412665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412998#issuecomment-3014924402
-X-GitHub-Login: Sylonin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412665#issuecomment-3015010505
+X-GitHub-Login: wentasah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All requested changes incorporated, changelog link added to metadata, updated version to be the latest as of this comment and I made sure I was actually overriding the version [properly](https://github.com/brandonyoungdev/tldx/blob/main/.goreleaser.yml#L19) this time. :smiley:
+After upgrading (on stable, nixos-25.05), I get the following error:
+```
+redmine-pre-start[449977]: bundler: failed to load command: rake (/nix/store/gxxavy7lq0zcp90lhbdfxk091q57xkyp-redmine-env-6.0.5/lib/ruby/gems/3.3.0/bin/rake)
+redmine-pre-start[449977]: /nix/store/9jslgkvdkn42hlc52mr25f37jsa5rxga-ruby-3.3.8/lib/ruby/3.3.0/bundler/definition.rb:419:in `ensure_equivalent_gemfile_and_lockfile': Some dependencies were deleted from your gemfile, but the lockfile can't be updated because frozen mode is set (Bundler::ProductionError)
+redmine-pre-start[449977]: You have deleted from the Gemfile:
+redmine-pre-start[449977]: * webrick
+redmine-pre-start[449977]: Run `bundle install` elsewhere and add the updated ../../../ws34cry77kb0hjix1zvbpbj4286mhbw3-gemfile-and-lockfile/Gemfile to version control.
+```
+Any hint how to resolve it?

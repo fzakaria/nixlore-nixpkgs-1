@@ -1,48 +1,74 @@
-From: "timon-schelling" <timon-schelling@users.noreply.github.com>
+From: "Timon Schelling" <me@timon.zip>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nushellPlugins.compress: init at 0.2.7-unstable-15-06-2025
-Date: Sat, 28 Jun 2025 22:49:27 +0000
-Message-ID: <420876@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nushellPlugins.compress: init at 0.2.7-unstable-15-06-2025
+Date: Sat, 28 Jun 2025 22:49:28 +0000
+Message-ID: <420876.patch.cb8da78fd80f@nixpkgs.nixlore.dev>
+In-Reply-To: <420876@nixpkgs.nixlore.dev>
+References: <420876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420876
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420876/commits/cb8da78fd80ff224000cbbe0153ac9fd731340b0
 X-GitHub-Login: timon-schelling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/yybit/nu_plugin_compress
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/shells/nushell/plugins/compress.nix | 36 ++++++++++++++++++++++++
+ pkgs/shells/nushell/plugins/default.nix  |  1 +
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/shells/nushell/plugins/compress.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/420876
-base-commit: eecc6a268d2778e29fa507050508606f8c12e34d
+diff --git a/pkgs/shells/nushell/plugins/compress.nix b/pkgs/shells/nushell/plugins/compress.nix
+new file mode 100644
+index 000000000000..fad323edb679
+--- /dev/null
++++ b/pkgs/shells/nushell/plugins/compress.nix
+@@ -0,0 +1,36 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  nix-update-script,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "nu_plugin_compress";
++  version = "0.2.7-unstable-15-06-2025";
++
++  src = fetchFromGitHub {
++    owner = "yybit";
++    repo = "nu_plugin_compress";
++    rev = "bc75b1b7758a88379eb0b162b8bd6185a05c82a2";
++    hash = "sha256-PSN82Di3v5J6ulJpSI1bKfKFQgBVC6HV7m+KwW76JGI=";
++  };
++
++  cargoHash = "sha256-ld6vqNs7p5ri3d6//mLA5+hrrhGFR8yA6f8hLFOx7R8=";
++
++  postPatch = ''
++    substituteInPlace Cargo.toml \
++      --replace-fail 'version = "${lib.head (lib.splitString "-" finalAttrs.version)}"' 'version = "${finalAttrs.version}"'
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Nushell plugin for compression and decompression";
++    mainProgram = "nu_plugin_compress";
++    homepage = "https://github.com/yybit/nu_plugin_compress";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ timon ];
++    platforms = lib.platforms.linux;
++  };
++})
+diff --git a/pkgs/shells/nushell/plugins/default.nix b/pkgs/shells/nushell/plugins/default.nix
+index df15b6aadd15..ddba24a72606 100644
+--- a/pkgs/shells/nushell/plugins/default.nix
++++ b/pkgs/shells/nushell/plugins/default.nix
+@@ -58,6 +58,7 @@ lib.makeScope newScope (
+         skim = callPackage ./skim.nix { };
+         semver = callPackage ./semver.nix { };
+         hcl = callPackage ./hcl.nix { };
++        compress = callPackage ./compress.nix { };
+       }
+       // lib.optionalAttrs config.allowAliases {
+         regex = throw "`nu_plugin_regex` is no longer compatible with the current Nushell release.";

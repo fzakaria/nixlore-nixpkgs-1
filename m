@@ -1,15 +1,15 @@
-From: "ners" <ners@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] jetbrains: 2025.1.1 -> 2025.1.5
-Date: Sat, 28 Jun 2025 08:33:26 +0000
-Message-ID: <419026.c3015106531@nixpkgs.nixlore.dev>
-In-Reply-To: <419026@nixpkgs.nixlore.dev>
-References: <419026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnum4: unconditionally disable format hardening
+Date: Sat, 28 Jun 2025 08:35:20 +0000
+Message-ID: <418934.merged.1751099720@nixpkgs.nixlore.dev>
+In-Reply-To: <418934@nixpkgs.nixlore.dev>
+References: <418934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419026#issuecomment-3015106531
-X-GitHub-Login: ners
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418934
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sdht0 thanks for the tip. I was able to easily add another `patchelf` case to Rider, Clion, and RustRover. I've also simplified the library patching.
+Merged into staging as 6e8f0006a9981dcab5b4b004f9d4089cded80d98.

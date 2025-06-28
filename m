@@ -1,27 +1,15 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] schedule: init at 0-unstable-2025-03-17
-Date: Sat, 28 Jun 2025 09:57:36 +0000
-Message-ID: <419639.rc2173191456@nixpkgs.nixlore.dev>
-In-Reply-To: <419639.rc2173172655@nixpkgs.nixlore.dev>
-References: <419639@nixpkgs.nixlore.dev> <419639.rc2173172655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ffsend: 0.2.76 -> 0.2.77
+Date: Sat, 28 Jun 2025 11:07:05 +0000
+Message-ID: <419888.merged.1751108825@nixpkgs.nixlore.dev>
+In-Reply-To: <419888@nixpkgs.nixlore.dev>
+References: <419888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419639#discussion_r2173191456
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419888
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sc/schedule/package.nix b/pkgs/by-name/sc/schedule/package.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +    gettext
-> +  ];
-> +
-> +  meta = {
-> +    description = "Kanban-styled planner that aims to help you organize your week";
-> +    mainProgram = "thisweekinmylife";
-> +    homepage = "https://github.com/zhrexl/ThisWeekInMyLife";
-> +    license = lib.licenses.gpl3Only;
-
-Opened zhrexl/ThisWeekInMyLife#45
+Merged into master as 6ebbca033df0940f5bcd0636c6035a40336a4989.

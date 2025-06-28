@@ -1,64 +1,109 @@
 From: "Jonathan Davies" <jpds@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] go-sendxmpp: init at 0.14.1
-Date: Sat, 28 Jun 2025 09:46:06 +0000
-Message-ID: <420727.patch.044e1d941f6f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] nixos/ejabberd: Integrate go-sendxmpp into test
+Date: Sat, 28 Jun 2025 09:46:07 +0000
+Message-ID: <420727.patch.3676048fb8c1@nixpkgs.nixlore.dev>
 In-Reply-To: <420727@nixpkgs.nixlore.dev>
 References: <420727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420727/commits/044e1d941f6fa408b39bae995dd0d14f2792f845
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420727/commits/3676048fb8c153964e2f57ef7024fa4b70e84026
 X-GitHub-Login: jpds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/go/go-sendxmpp/package.nix | 39 +++++++++++++++++++++++++
- 1 file changed, 39 insertions(+)
- create mode 100644 pkgs/by-name/go/go-sendxmpp/package.nix
+ nixos/tests/xmpp/ejabberd.nix           | 29 ++++++++++++++++++++++---
+ nixos/tests/xmpp/go-sendxmpp-listen.nix | 22 +++++++++++++++++++
+ 2 files changed, 48 insertions(+), 3 deletions(-)
+ create mode 100644 nixos/tests/xmpp/go-sendxmpp-listen.nix
 
-diff --git a/pkgs/by-name/go/go-sendxmpp/package.nix b/pkgs/by-name/go/go-sendxmpp/package.nix
+diff --git a/nixos/tests/xmpp/ejabberd.nix b/nixos/tests/xmpp/ejabberd.nix
+index 2172ae54bc91..10b52bdf28a2 100644
+--- a/nixos/tests/xmpp/ejabberd.nix
++++ b/nixos/tests/xmpp/ejabberd.nix
+@@ -2,7 +2,7 @@ let
+   cert =
+     pkgs:
+     pkgs.runCommand "selfSignedCerts" { buildInputs = [ pkgs.openssl ]; } ''
+-      openssl req -x509 -newkey rsa:4096 -keyout key.pem -out cert.pem -nodes -subj '/CN=example.com/CN=muc.example.com/CN=matrix.example.com' -days 36500
++      openssl req -x509 -newkey rsa:4096 -keyout key.pem -out cert.pem -nodes -subj '/CN=example.com/CN=muc.example.com/CN=matrix.example.com' -addext "subjectAltName = DNS:example.com,DNS:muc.example.com,DNS:matrix.example.com" -days 36500
+       mkdir -p $out
+       cp key.pem cert.pem $out
+     '';
+@@ -14,7 +14,18 @@ in
+     maintainers = [ ];
+   };
+   nodes = {
+-    client =
++    client-a =
++      { nodes, pkgs, ... }:
++      {
++        security.pki.certificateFiles = [ "${cert pkgs}/cert.pem" ];
++        networking.extraHosts = ''
++          ${nodes.server.networking.primaryIPAddress} example.com
++        '';
++
++        imports = [ ./go-sendxmpp-listen.nix ];
++      };
++
++    client-b =
+       { nodes, pkgs, ... }:
+       {
+         security.pki.certificateFiles = [ "${cert pkgs}/cert.pem" ];
+@@ -28,6 +39,7 @@ in
+           })
+         ];
+       };
++
+     server =
+       { config, pkgs, ... }:
+       {
+@@ -310,7 +322,18 @@ in
+           ejabberd_prefix + "register cthon98 example.com nothunter2",
+       )
+       server.fail(ejabberd_prefix + "register asdf wrong.domain")
+-      client.succeed("send-message")
++
++      for machine in client_a, client_b:
++        machine.systemctl("start network-online.target")
++        machine.wait_for_unit("network-online.target")
++
++      client_a.wait_for_unit("go-sendxmpp-listen")
++      client_b.succeed("send-message")
++
++      client_a.wait_until_succeeds(
++        "journalctl -o cat -u go-sendxmpp-listen.service | grep 'cthon98@example.com: Hello, this is dog.'"
++      )
++
+       server.succeed(
+           ejabberd_prefix + "unregister cthon98 example.com",
+           ejabberd_prefix + "unregister azurediamond example.com",
+diff --git a/nixos/tests/xmpp/go-sendxmpp-listen.nix b/nixos/tests/xmpp/go-sendxmpp-listen.nix
 new file mode 100644
-index 000000000000..44a1310a345d
+index 000000000000..96ca71ba8159
 --- /dev/null
-+++ b/pkgs/by-name/go/go-sendxmpp/package.nix
-@@ -0,0 +1,39 @@
++++ b/nixos/tests/xmpp/go-sendxmpp-listen.nix
+@@ -0,0 +1,22 @@
++{ lib, pkgs, ... }:
++
 +{
-+  buildGoModule,
-+  fetchFromGitLab,
-+  lib,
-+  nix-update-script,
-+  testers,
-+}:
++  systemd.services.go-sendxmpp-listen = {
++    after = [ "network-online.target" ];
++    requires = [ "network-online.target" ];
++    wantedBy = [ "multi-user.target" ];
 +
-+buildGoModule (finalAttrs: {
-+  pname = "go-sendxmpp";
-+  version = "0.14.1";
-+
-+  src = fetchFromGitLab {
-+    domain = "salsa.debian.org";
-+    owner = "mdosch";
-+    repo = "go-sendxmpp";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-nQ2URhkOp0mb4u4IG3wzGIdhP6svDVMctbu2CHQXj2Y=";
-+  };
-+
-+  vendorHash = "sha256-aMhUsYsQvnhEVkWbjbh84bbStQ4b/0ZHEvzEhXSlFyw=";
-+
-+  passthru = {
-+    tests.version = testers.testVersion {
-+      package = finalAttrs.finalPackage;
++    serviceConfig = {
++      ExecStart = ''
++        ${lib.getExe pkgs.go-sendxmpp} --username azurediamond@example.com --password hunter2 --listen
++      '';
++      Environment = [
++        "HOME=/var/lib/go-sendxmpp/"
++      ];
++      DynamicUser = true;
++      Restart = "on-failure";
++      RestartSec = "5s";
++      StateDirectory = "go-sendxmpp";
 +    };
-+    updateScript = nix-update-script { };
 +  };
-+
-+  meta = {
-+    description = "Tool to send messages or files to an XMPP contact or MUC";
-+    homepage = "https://salsa.debian.org/mdosch/go-sendxmpp";
-+    license = lib.licenses.bsd2;
-+    maintainers = with lib.maintainers; [
-+      jpds
-+    ];
-+    mainProgram = "go-sendxmpp";
-+  };
-+})
++}

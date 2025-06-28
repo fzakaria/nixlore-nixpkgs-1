@@ -1,31 +1,15 @@
-From: "Aaron Jheng" <wentworth@outlook.com>
+From: "demoraescosta" <demoraescosta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mesos-dns: remove aaronjheng from maintainers
-Date: Sat, 28 Jun 2025 23:33:46 +0000
-Message-ID: <420883.patch.c8e6fa473ac9@nixpkgs.nixlore.dev>
-In-Reply-To: <420883@nixpkgs.nixlore.dev>
-References: <420883@nixpkgs.nixlore.dev>
+Subject: Re: yazi: yazi fails to extract .rar files. 7zip exits with code 2.
+Date: Sat, 28 Jun 2025 23:35:51 +0000
+Message-ID: <420866.c3016149665@nixpkgs.nixlore.dev>
+In-Reply-To: <420866@nixpkgs.nixlore.dev>
+References: <420866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420883/commits/c8e6fa473ac9337eafed491ce21532eef45d7649
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/420866#issuecomment-3016149665
+X-GitHub-Login: demoraescosta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/me/mesos-dns/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/me/mesos-dns/package.nix b/pkgs/by-name/me/mesos-dns/package.nix
-index d70fa1793cce..ecd23ade69ad 100644
---- a/pkgs/by-name/me/mesos-dns/package.nix
-+++ b/pkgs/by-name/me/mesos-dns/package.nix
-@@ -29,7 +29,7 @@ buildGoModule (finalAttrs: {
-     changelog = "https://github.com/m3scluster/mesos-dns/releases/tag/v${finalAttrs.version}";
-     description = "DNS-based service discovery for Mesos";
-     license = lib.licenses.asl20;
--    maintainers = with lib.maintainers; [ aaronjheng ];
-+    maintainers = with lib.maintainers; [ ];
-     mainProgram = "mesos-dns";
-   };
- })
+I'm unsure on how I could do this as I am pretty new to Nix. Besides, wouldn't the expected behaviour be support for .rar files? The yazi package used to include urar which supports .rar files natively.

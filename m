@@ -1,34 +1,20 @@
-From: "eljamm" <fedi.jamoussi@protonmail.ch>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] linux_xanmod_latest: 6.14.11 -> 6.15.4
-Date: Sat, 28 Jun 2025 08:34:44 +0000
-Message-ID: <420718.patch.f0917503ebe4@nixpkgs.nixlore.dev>
-In-Reply-To: <420718@nixpkgs.nixlore.dev>
-References: <420718@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.05] linux_xanmod, linux_xanmod_latest: 2025-06-27
+Date: Sat, 28 Jun 2025 08:34:56 +0000
+Message-ID: <420719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420718/commits/f0917503ebe45439391514b508d19cfa47c6b467
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420719
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2da8778b92452ccc781961c251bb9a5885c1a217)
----
- pkgs/os-specific/linux/kernel/xanmod-kernels.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #420615.
 
-diff --git a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-index 91edea897f9a..768280667425 100644
---- a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-+++ b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-@@ -18,8 +18,8 @@ let
-       hash = "sha256-cvpt18bGeTj6hcUnGLPGAHeWdWyRNh/NmXROBoRUhqw=";
-     };
-     main = {
--      version = "6.14.11";
--      hash = "sha256-NhJxhyC0HrduWfEl7TnDbGVhJk23L4rzNorPMtuMXyU=";
-+      version = "6.15.4";
-+      hash = "sha256-6c60l4bQm6zoWhFXD9KZObnIqV6gGFRt9EdKZmBAaq8=";
-     };
-   };
- 
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/420719
+base-commit: c09b64f7bd3793fdf4e42469688e7e3da6c15520

@@ -1,41 +1,27 @@
-From: "Alba Mendez" <me@alba.sh>
+From: "aftix" <aftix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] docbook2x: allow configure to find osx
-Date: Sat, 28 Jun 2025 02:44:21 +0000
-Message-ID: <420679.patch.5e2d9d8bc5cb@nixpkgs.nixlore.dev>
-In-Reply-To: <420679@nixpkgs.nixlore.dev>
-References: <420679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] nushellPlugins.*: refactor, add checks, mark some as broken
+Date: Sat, 28 Jun 2025 02:56:47 +0000
+Message-ID: <420675.rc2173097042@nixpkgs.nixlore.dev>
+In-Reply-To: <420675.patch.94b1ae52c486@nixpkgs.nixlore.dev>
+References: <420675@nixpkgs.nixlore.dev> <420675.patch.94b1ae52c486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420679/commits/5e2d9d8bc5cbd3b1aea7a5c8c4a4ed9d01ea757a
-X-GitHub-Login: mildsunrise
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420675#discussion_r2173097042
+X-GitHub-Login: aftix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #412735.
+> diff --git a/pkgs/shells/nushell/plugins/hcl.nix b/pkgs/shells/nushell/plugins/hcl.nix
+> @@ -7,30 +7,31 @@
+> [...]
+> +
+>    cargoHash = "sha256-UbqKfQxut+76yB9F1gT8FEapbX/kHvaShltHpWUdhgc=";
+>  
+>    nativeBuildInputs = [ pkg-config ] ++ lib.optionals stdenv.cc.isClang [ rustPlatform.bindgenHook ];
+> -  cargoBuildFlags = [ "--package nu_plugin_hcl" ];
+> +
+> +  # there are no tests
+> +  doCheck = false;
 
-#358347 / #400315 left the package broken because configure searces for osx in PATH and hardcodes its path on the Perl code. strictDeps logically prevents the dependency from being in PATH, so an empty string is hardcoded and `sgml2xml-isoent` doesn't work.
-
-The best fix that comes to mind is overriding the autoconf test result via the environment variable.
-
-(cherry picked from commit d822ab9f51d73b214c5fc5c6fefd04d653d0c74c)
----
- pkgs/by-name/do/docbook2x/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/pkgs/by-name/do/docbook2x/package.nix b/pkgs/by-name/do/docbook2x/package.nix
-index e266b8835ee1..7833b91a3c39 100644
---- a/pkgs/by-name/do/docbook2x/package.nix
-+++ b/pkgs/by-name/do/docbook2x/package.nix
-@@ -52,6 +52,11 @@ stdenv.mkDerivation rec {
-       XMLNamespaceSupport
-     ]);
- 
-+  # configure tries to find osx in PATH and hardcodes the resulting path
-+  # (if any) on the Perl code. this fails under strictDeps, so override
-+  # the autoconf test:
-+  OSX = "${opensp}/bin/osx";
-+
-   postConfigure = ''
-     # Broken substitution is used for `perl/config.pl', which leaves literal
-     # `$prefix' in it.
+Is this needed? Upstream might add tests in the future which will then be ignored until someone stumbles upon on this line.

@@ -1,48 +1,72 @@
-From: "timon-schelling" <timon-schelling@users.noreply.github.com>
+From: "Timon Schelling" <me@timon.zip>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nushellPlugins.dns: init at 4.0.2
-Date: Sat, 28 Jun 2025 22:46:27 +0000
-Message-ID: <420874@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nushellPlugins.dns: init at 4.0.2
+Date: Sat, 28 Jun 2025 22:46:28 +0000
+Message-ID: <420874.patch.a3e676921477@nixpkgs.nixlore.dev>
+In-Reply-To: <420874@nixpkgs.nixlore.dev>
+References: <420874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420874
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420874/commits/a3e676921477abc20e37026b86945bf318649469
 X-GitHub-Login: timon-schelling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/dead10ck/nu_plugin_dns
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/shells/nushell/plugins/default.nix |  1 +
+ pkgs/shells/nushell/plugins/dns.nix     | 34 +++++++++++++++++++++++++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/shells/nushell/plugins/dns.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/420874
-base-commit: d5418126dd0a69d8e5dded11b5c2b4a68b7f4881
+diff --git a/pkgs/shells/nushell/plugins/default.nix b/pkgs/shells/nushell/plugins/default.nix
+index df15b6aadd15..d10fe37ac1f9 100644
+--- a/pkgs/shells/nushell/plugins/default.nix
++++ b/pkgs/shells/nushell/plugins/default.nix
+@@ -58,6 +58,7 @@ lib.makeScope newScope (
+         skim = callPackage ./skim.nix { };
+         semver = callPackage ./semver.nix { };
+         hcl = callPackage ./hcl.nix { };
++        dns = callPackage ./dns.nix { };
+       }
+       // lib.optionalAttrs config.allowAliases {
+         regex = throw "`nu_plugin_regex` is no longer compatible with the current Nushell release.";
+diff --git a/pkgs/shells/nushell/plugins/dns.nix b/pkgs/shells/nushell/plugins/dns.nix
+new file mode 100644
+index 000000000000..11a0f5c94d0e
+--- /dev/null
++++ b/pkgs/shells/nushell/plugins/dns.nix
+@@ -0,0 +1,34 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  nix-update-script,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "nu_plugin_dns";
++  version = "4.0.2";
++
++  src = fetchFromGitHub {
++    owner = "dead10ck";
++    repo = "nu_plugin_dns";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-EVBH+l2/cntvKXT/JYqUGeQq4FpDpB4jpLtHUnhlVh0=";
++  };
++
++  cargoHash = "sha256-oJqPE/ZJ7WZK1bmx50EnyC32IdvmmpiEH6azA4JqchQ=";
++
++  # tests need filesystem actions that are not possible inside build sandbox
++  doCheck = false;
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Nushell plugin for dns queries";
++    mainProgram = "nu_plugin_dns";
++    homepage = "https://github.com/dead10ck/nu_plugin_dns";
++    license = lib.licenses.mpl20;
++    maintainers = with lib.maintainers; [ timon ];
++    platforms = lib.platforms.linux;
++  };
++})

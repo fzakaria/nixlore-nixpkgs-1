@@ -1,24 +1,19 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vectorcode: 0.6.12 -> 0.7.4
-Date: Sat, 28 Jun 2025 17:31:41 +0000
-Message-ID: <420770.rc2173451127@nixpkgs.nixlore.dev>
-In-Reply-To: <420770.rc2173431588@nixpkgs.nixlore.dev>
-References: <420770@nixpkgs.nixlore.dev> <420770.rc2173431588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.langchain-core: 0.3.65 -> 0.3.66
+Date: Sat, 28 Jun 2025 17:33:24 +0000
+Message-ID: <420699.r2968880030@nixpkgs.nixlore.dev>
+In-Reply-To: <420699@nixpkgs.nixlore.dev>
+References: <420699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420770#discussion_r2173451127
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420699#pullrequestreview-2968880030
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/non-generated/vectorcode-nvim/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/vectorcode-nvim/default.nix
-> @@ -27,6 +27,11 @@ vimUtils.buildVimPlugin {
->      cp -r ../lua .
->    '';
->  
-> +  nvimSkipModule = [
-> +    # module 'codecompanion.config' not found
-> +    "vectorcode.integrations.codecompanion.query_tool"
+Approved.
 
-Yes, thanks :)
+LGTM
+
+Reviewed-by: sarahec <sarahec@users.noreply.github.com>

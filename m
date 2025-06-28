@@ -1,15 +1,27 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.05] nixos-rebuild-ng: fix test failure introduced in #420352
-Date: Sat, 28 Jun 2025 20:55:53 +0000
-Message-ID: <420848.merged.1751144153@nixpkgs.nixlore.dev>
-In-Reply-To: <420848@nixpkgs.nixlore.dev>
-References: <420848@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_saga:_9.7.2_=E2=86=92_9.8.1?=
+Date: Sat, 28 Jun 2025 20:56:52 +0000
+Message-ID: <420838.c3016027466@nixpkgs.nixlore.dev>
+In-Reply-To: <420838@nixpkgs.nixlore.dev>
+References: <420838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420848
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420838#issuecomment-3016027466
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 23bc3554ccf653b033ba0ee415059bf66e13bad9.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 420838`
+Commit: `08ad72526a75bab8020a59df7d34e06a82a07191`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- saga

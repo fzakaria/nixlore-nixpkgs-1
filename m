@@ -1,21 +1,28 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] opencode: 0.0.52 -> 0.1.194
-Date: Sat, 28 Jun 2025 16:40:38 +0000
-Message-ID: <419604.c3015711734@nixpkgs.nixlore.dev>
-In-Reply-To: <419604@nixpkgs.nixlore.dev>
-References: <419604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maintainers/README.md: expand section on maintainer tooling
+Date: Sat, 28 Jun 2025 16:43:44 +0000
+Message-ID: <419690.rc2173418473@nixpkgs.nixlore.dev>
+In-Reply-To: <419690.rc2165360392@nixpkgs.nixlore.dev>
+References: <419690@nixpkgs.nixlore.dev> <419690.rc2165360392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419604#issuecomment-3015711734
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419690#discussion_r2173418473
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I am trying to use this derivation, but the binary is just bun. Each time I run `opencode -h` all I get is bun, `opencode --version`, 1.2.17, which is bun's version.
-> 
-> 
-> 
-> Doesn't the opencode project provide the actual project in its releases? Why would they package bun?!
+> diff --git a/maintainers/README.md b/maintainers/README.md
+> @@ -58,10 +58,33 @@ person as a reviewer, and then waiting a week for a reaction.
+> [...]
+> +security [constraints](https://github.com/NixOS/nixpkgs-merge-bot/blob/main/README.md#constraints).
+> +
+> +New maintainers will automatically get invited to join the [NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) GitHub team.
+> +By joining it you will get some triaging rights in the nixpkgs repository, like the ability to add and remove labels.
+> +However, the GitHub team invite is usually only sent by email and is only valid for one week!
+> +Should it expire please ask for a re-invite in the [GitHub org owners help desk Matrix channel](https://matrix.to/#/#org_owners:nixos.org).
+> +
+> +[zh.fail](https://zh.fail/failed/overview.html) tracks all package build failures on `master` grouped by maintainer.
 
-I’ll try to push an update tomorrow to build opencode from source instead of just installing the binaries, so probably this issue should be resolved then.
+Similar fail reports (no graphs, multiple branches) is at https://malob.github.io/nix-review-tools-reports/
+That's especially useful for `staging-next*`, relatively easily estimating mass regressions.

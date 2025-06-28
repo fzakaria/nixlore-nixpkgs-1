@@ -1,61 +1,33 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pynvim-pp: 0-unstable-2025-02-08 -> 0-unstable-2025-05-29
-Date: Sat, 28 Jun 2025 15:15:13 +0000
-Message-ID: <420769.c3015456172@nixpkgs.nixlore.dev>
-In-Reply-To: <420769@nixpkgs.nixlore.dev>
-References: <420769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] brave: 1.79.123 -> 1.80.113
+Date: Sat, 28 Jun 2025 15:19:45 +0000
+Message-ID: <420773.r2968682921@nixpkgs.nixlore.dev>
+In-Reply-To: <420773@nixpkgs.nixlore.dev>
+References: <420773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420769#issuecomment-3015456172
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420773#pullrequestreview-2968682921
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Approved.
+
+Browsed a few pages Linux x86_64, looks OK.
+
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 420769`
-
-Logs: https://github.com/GaetanLepage/nixpkgs-review-gha/actions/runs/15945457340
-
----
-### `x86_64-linux` (sandbox = true)
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.pynvim-pp
-- python312Packages.pynvim-pp.dist
-- python313Packages.pynvim-pp
-- python313Packages.pynvim-pp.dist
+Command: `nixpkgs-review pr 420773`
+Commit: `2fcb7df57d8d46be2b441ad8281c4c2cd3c3c1a5`
 
 ---
-### `aarch64-linux` (sandbox = true)
+### `x86_64-linux`
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 1 package built:
 
-- python312Packages.pynvim-pp
-- python312Packages.pynvim-pp.dist
-- python313Packages.pynvim-pp
-- python313Packages.pynvim-pp.dist
+- brave
 
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.pynvim-pp
-- python312Packages.pynvim-pp.dist
-- python313Packages.pynvim-pp
-- python313Packages.pynvim-pp.dist
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.pynvim-pp
-- python312Packages.pynvim-pp.dist
-- python313Packages.pynvim-pp
-- python313Packages.pynvim-pp.dist
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>

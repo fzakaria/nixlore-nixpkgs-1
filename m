@@ -1,70 +1,73 @@
 From: "Tom van Dijk" <18gatenmaker6@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/18] nushellPlugins.dbus: refactor
-Date: Sat, 28 Jun 2025 02:09:42 +0000
-Message-ID: <420675.patch.a76d03be7dc1@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/18] nushellPlugins.skim: refactor
+Date: Sat, 28 Jun 2025 02:09:43 +0000
+Message-ID: <420675.patch.d22a7867e084@nixpkgs.nixlore.dev>
 In-Reply-To: <420675@nixpkgs.nixlore.dev>
 References: <420675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420675/commits/a76d03be7dc17b00a967fe811e1ee3a8c96bb7ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420675/commits/d22a7867e0843d56db7b58f1adc46256ab15244e
 X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/shells/nushell/plugins/dbus.nix | 19 +++++++++----------
- 1 file changed, 9 insertions(+), 10 deletions(-)
+ pkgs/shells/nushell/plugins/skim.nix | 20 +++++++++-----------
+ 1 file changed, 9 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/shells/nushell/plugins/dbus.nix b/pkgs/shells/nushell/plugins/dbus.nix
-index 91d63bb9f316..8e7e33ca47f0 100644
---- a/pkgs/shells/nushell/plugins/dbus.nix
-+++ b/pkgs/shells/nushell/plugins/dbus.nix
-@@ -11,18 +11,17 @@
-   nushell_plugin_dbus,
+diff --git a/pkgs/shells/nushell/plugins/skim.nix b/pkgs/shells/nushell/plugins/skim.nix
+index 5b2282b1cd2c..45d02960bf72 100644
+--- a/pkgs/shells/nushell/plugins/skim.nix
++++ b/pkgs/shells/nushell/plugins/skim.nix
+@@ -9,21 +9,20 @@
+   skim,
  }:
  
 -rustPlatform.buildRustPackage rec {
 +rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "nu_plugin_dbus";
-   version = "0.14.0";
+   pname = "nu_plugin_skim";
+   version = "0.15.0";
  
    src = fetchFromGitHub {
-     owner = "devyn";
+     owner = "idanarye";
 -    repo = pname;
--    rev = version;
-+    repo = "nu_plugin_dbus";
-+    tag = finalAttrs.version;
-     hash = "sha256-Ga+1zFwS/v+3iKVEz7TFmJjyBW/gq6leHeyH2vjawto=";
+-    tag = "v${version}";
++    repo = "nu_plugin_skim";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-8gO6pT40zBlFxPRapIO9qpMI9whutttqYgOPr91B9Ec=";
    };
  
 -  useFetchCargoVendor = true;
-   cargoHash = "sha256-7pD5LA1ytO7VqFnHwgf7vW9eS3olnZBgdsj+rmcHkbU=";
+   cargoHash = "sha256-2poE7Nnwe5rRoU8WknEgzX68z+y9ZplX53v8FURzxmE=";
  
-   nativeBuildInputs = [ pkg-config ] ++ lib.optionals stdenv.cc.isClang [ rustPlatform.bindgenHook ];
-@@ -35,19 +34,19 @@ rustPlatform.buildRustPackage rec {
+-  nativeBuildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ rustPlatform.bindgenHook ];
++  nativeBuildInputs = lib.optionals stdenv.cc.isClang [ rustPlatform.bindgenHook ];
+ 
+   passthru = {
+     updateScript = nix-update-script { };
+@@ -32,19 +31,18 @@ rustPlatform.buildRustPackage rec {
          nu = lib.getExe nushell;
-         plugin = lib.getExe nushell_plugin_dbus;
+         plugin = lib.getExe skim;
        in
 -      runCommand "${pname}-test" { } ''
 +      runCommand "${finalAttrs.pname}-test" { } ''
          touch $out
          ${nu} -n -c "plugin add --plugin-config $out ${plugin}"
-         ${nu} -n -c "plugin use --plugin-config $out dbus"
+         ${nu} -n -c "plugin use --plugin-config $out skim"
        '';
    };
  
 -  meta = with lib; {
 +  meta = {
-     description = "Nushell plugin for communicating with D-Bus";
-     mainProgram = "nu_plugin_dbus";
-     homepage = "https://github.com/devyn/nu_plugin_dbus";
+     description = "A nushell plugin that adds integrates the skim fuzzy finder";
+     mainProgram = "nu_plugin_skim";
+     homepage = "https://github.com/idanarye/nu_plugin_skim";
 -    license = licenses.mit;
 -    maintainers = with maintainers; [ aftix ];
--    platforms = with platforms; linux;
+-    platforms = platforms.all;
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ aftix ];
-+    platforms = lib.platforms.linux;
    };
 -}
 +})

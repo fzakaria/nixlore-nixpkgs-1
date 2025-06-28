@@ -1,31 +1,15 @@
-From: "kashu-02" <64694079+kashu-02@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gemini-cli: fmt
-Date: Sat, 28 Jun 2025 15:57:01 +0000
-Message-ID: <420787.patch.6096b841a7c2@nixpkgs.nixlore.dev>
-In-Reply-To: <420787@nixpkgs.nixlore.dev>
-References: <420787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cfspeedtest: 1.3.4 -> 1.4.0
+Date: Sat, 28 Jun 2025 16:05:09 +0000
+Message-ID: <420774.c3015613298@nixpkgs.nixlore.dev>
+In-Reply-To: <420774@nixpkgs.nixlore.dev>
+References: <420774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420787/commits/6096b841a7c2a224f2d57206be33a46a70932d46
-X-GitHub-Login: kashu-02
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420774#issuecomment-3015613298
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ge/gemini-cli/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/ge/gemini-cli/package.nix b/pkgs/by-name/ge/gemini-cli/package.nix
-index 574e5e57afd5..7f5ac8afb17b 100644
---- a/pkgs/by-name/ge/gemini-cli/package.nix
-+++ b/pkgs/by-name/ge/gemini-cli/package.nix
-@@ -57,7 +57,7 @@ buildNpmPackage (finalAttrs: {
-     chmod +x "$out/bin/gemini"
-   '';
- 
--  passthru.updateScript = gitUpdater {};
-+  passthru.updateScript = gitUpdater { };
- 
-   meta = {
-     description = "AI agent that brings the power of Gemini directly into your terminal";
+hot fix 1.4.1 is out

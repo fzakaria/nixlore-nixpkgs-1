@@ -1,58 +1,52 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] vectorcode: 0.6.12 -> 0.7.4
-Date: Sat, 28 Jun 2025 14:30:27 +0000
-Message-ID: <420770.patch.36c44da00537@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] vectorcode: mark as broken on aarch64-linux
+Date: Sat, 28 Jun 2025 14:30:28 +0000
+Message-ID: <420770.patch.1d49e9d6c5cf@nixpkgs.nixlore.dev>
 In-Reply-To: <420770@nixpkgs.nixlore.dev>
 References: <420770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420770/commits/36c44da00537c266345d91b67581e9f1c15c383a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420770/commits/1d49e9d6c5cf0fb01dea87622f1e8687557513ab
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Davidyz/VectorCode/compare/refs/tags/0.6.12...refs/tags/0.7.4
-
-Changelog: https://github.com/Davidyz/VectorCode/releases/tag/0.7.4
 ---
- .../vim/plugins/non-generated/vectorcode-nvim/default.nix     | 4 ++++
- pkgs/by-name/ve/vectorcode/package.nix                        | 4 ++--
- 2 files changed, 6 insertions(+), 2 deletions(-)
+ pkgs/by-name/ve/vectorcode/package.nix | 17 +++++++++++------
+ 1 file changed, 11 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/applications/editors/vim/plugins/non-generated/vectorcode-nvim/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/vectorcode-nvim/default.nix
-index ac8e52fdfbbc..e928846098f7 100644
---- a/pkgs/applications/editors/vim/plugins/non-generated/vectorcode-nvim/default.nix
-+++ b/pkgs/applications/editors/vim/plugins/non-generated/vectorcode-nvim/default.nix
-@@ -27,6 +27,10 @@ vimUtils.buildVimPlugin {
-     cp -r ../lua .
-   '';
- 
-+  checkInputs = [
-+    vimPlugins.codecompanion-nvim
-+  ];
-+
-   meta = {
-     description = "Index and navigate your code repository using vectorcode";
-     homepage = "https://github.com/Davidyz/VectorCode/blob/main/docs/neovim.md";
 diff --git a/pkgs/by-name/ve/vectorcode/package.nix b/pkgs/by-name/ve/vectorcode/package.nix
-index a54aac009134..f58cb9430cbb 100644
+index f58cb9430cbb..7af4424e2569 100644
 --- a/pkgs/by-name/ve/vectorcode/package.nix
 +++ b/pkgs/by-name/ve/vectorcode/package.nix
-@@ -92,14 +92,14 @@ let
- in
- python.pkgs.buildPythonApplication rec {
-   pname = "vectorcode";
--  version = "0.6.12";
-+  version = "0.7.4";
-   pyproject = true;
+@@ -167,12 +167,6 @@ python.pkgs.buildPythonApplication rec {
+       };
+   '';
  
-   src = fetchFromGitHub {
-     owner = "Davidyz";
-     repo = "VectorCode";
-     tag = version;
--    hash = "sha256-7RI5F7r4yX3wqAuakdBvZOvDRWn8IHntU0fyTPIXjT4=";
-+    hash = "sha256-N74XBQahUIj0rKJI0emtNvGlG9uYkeHqweppp8fUSLU=";
+-  # Test collection breaks on aarch64-linux, because the transitive onnxruntime
+-  # tries to read /sys/devices/system/cpu, which does not exist in the sandbox.
+-  #
+-  # We inherit the issue from chromadb, so inherit its `doCheck` attribute.
+-  inherit (python.pkgs.chromadb) doCheck;
+-
+   pythonImportsCheck = [ "vectorcode" ];
+ 
+   nativeCheckInputs =
+@@ -207,5 +201,16 @@ python.pkgs.buildPythonApplication rec {
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ GaetanLepage ];
+     mainProgram = "vectorcode";
++    badPlatforms = [
++      # Error in cpuinfo: failed to parse the list of possible processors in /sys/devices/system/cpu/possible
++      # Error in cpuinfo: failed to parse the list of present processors in /sys/devices/system/cpu/present
++      # Error in cpuinfo: failed to parse both lists of possible and present processors
++      # terminate called after throwing an instance of 'onnxruntime::OnnxRuntimeException'
++      #   what():  /build/source/include/onnxruntime/core/common/logging/logging.h:371 static const onnxruntime::logging::Logger& onnxruntime::logging::LoggingManager::DefaultLogger() Attempt to use DefaultLogger but none has been registered.
++      #
++      # Since 0.7.4, disabling `pythonImportsCheck` and `pytestCheckPhase` is not enough anymore.
++      # The error above happens at the end of `pypaInstallPhase`.
++      "aarch64-linux"
++    ];
    };
- 
-   build-system = with python.pkgs; [
+ }

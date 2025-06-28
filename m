@@ -1,27 +1,15 @@
-From: "MaikoTan" <MaikoTan@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gh-signoff: init at 0.2.1
-Date: Sat, 28 Jun 2025 00:50:18 +0000
-Message-ID: <420446.rc2173063085@nixpkgs.nixlore.dev>
-In-Reply-To: <420446.rc2171090174@nixpkgs.nixlore.dev>
-References: <420446@nixpkgs.nixlore.dev> <420446.rc2171090174@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_systemd_257.6_=E2=86=92_257.7?=
+Date: Sat, 28 Jun 2025 01:26:35 +0000
+Message-ID: <420522.c3014802676@nixpkgs.nixlore.dev>
+In-Reply-To: <420522@nixpkgs.nixlore.dev>
+References: <420522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420446#discussion_r2173063085
-X-GitHub-Login: MaikoTan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/420522#issuecomment-3014802676
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gh/gh-signoff/package.nix b/pkgs/by-name/gh/gh-signoff/package.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +    install -D -m755 "gh-signoff" "$out/bin/gh-signoff"
-> +  '';
-> +
-> +  postFixup = ''
-> +    wrapProgram "$out/bin/gh-signoff" \
-> +      --prefix PATH : "${
-> +        lib.makeBinPath [
-> +          gh
-
-Okay, I'll try that instead.
+Looking into this. There's some issues with our bootctl patch. It's easy to get a patch that's similar but I need to verify that it doesn't create new problems, and I'd really like to just fix the original bug so we don't need the patch.

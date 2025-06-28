@@ -1,82 +1,51 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nixos/postfix-tlspol: migrate to static user/group
-Date: Sat, 28 Jun 2025 21:41:39 +0000
-Message-ID: <420857.patch.df0eb78b31ea@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/postfix-tlspol: fix config reload
+Date: Sat, 28 Jun 2025 21:41:40 +0000
+Message-ID: <420857.patch.7874cc600524@nixpkgs.nixlore.dev>
 In-Reply-To: <420857@nixpkgs.nixlore.dev>
 References: <420857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420857/commits/df0eb78b31ea68334698f464c23550f1315507a4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420857/commits/7874cc600524a2a529eda71f203dbc1a64496eea
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes postfix' membership in the postfix-tlspol group, since
-memberships in a dynamically allocated group don't seem to work out.
-
-Additionally this fixes a typo in the systemd hardening and the test now
-prints the results of systemd-analyze security.
+Since we only pass a symlink to ExecStart we need to pass the backing
+file as a reload trigger.
 ---
- nixos/modules/services/mail/postfix-tlspol.nix | 11 +++++++++--
- nixos/tests/postfix-tlspol.nix                 |  4 +++-
- 2 files changed, 12 insertions(+), 3 deletions(-)
+ nixos/modules/services/mail/postfix-tlspol.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
 diff --git a/nixos/modules/services/mail/postfix-tlspol.nix b/nixos/modules/services/mail/postfix-tlspol.nix
-index e86c65384663..16f04628c809 100644
+index 16f04628c809..dd49700734df 100644
 --- a/nixos/modules/services/mail/postfix-tlspol.nix
 +++ b/nixos/modules/services/mail/postfix-tlspol.nix
-@@ -153,6 +153,12 @@ in
+@@ -19,6 +19,7 @@ let
+   cfg = config.services.postfix-tlspol;
+ 
+   format = pkgs.formats.yaml_1_2 { };
++  configFile = format.generate "postfix-tlspol.yaml" cfg.settings;
+ in
+ 
+ {
+@@ -148,8 +149,7 @@ in
+     })
+ 
+     (mkIf cfg.enable {
+-      environment.etc."postfix-tlspol/config.yaml".source =
+-        format.generate "postfix-tlspol.yaml" cfg.settings;
++      environment.etc."postfix-tlspol/config.yaml".source = configFile;
  
        environment.systemPackages = [ cfg.package ];
  
-+      users.users.postfix-tlspol = {
-+        isSystemUser = true;
-+        group = "postfix-tlspol";
-+      };
-+      users.groups.postfix-tlspol = { };
+@@ -173,6 +173,8 @@ in
+         description = "Postfix DANE/MTA-STS TLS policy socketmap service";
+         documentation = [ "https://github.com/Zuplu/postfix-tlspol" ];
+ 
++        reloadTriggers = [ configFile ];
 +
-       systemd.services.postfix-tlspol = {
-         after = [
-           "nss-lookup.target"
-@@ -178,7 +184,8 @@ in
-           Restart = "always";
-           RestartSec = 5;
- 
--          DynamicUser = true;
-+          User = "postfix-tlspol";
-+          Group = "postfix-tlspol";
- 
-           CacheDirectory = "postfix-tlspol";
-           CapabilityBoundingSet = [ "" ];
-@@ -208,7 +215,7 @@ in
-             ++ lib.optionals (lib.hasPrefix "unix:" cfg.settings.server.address) [
-               "AF_UNIX"
-             ];
--          RestrictNamespace = true;
-+          RestrictNamespaces = true;
-           RestrictRealtime = true;
-           RestrictSUIDSGID = true;
-           SystemCallArchitectures = "native";
-diff --git a/nixos/tests/postfix-tlspol.nix b/nixos/tests/postfix-tlspol.nix
-index 158540ff676a..64da3703239a 100644
---- a/nixos/tests/postfix-tlspol.nix
-+++ b/nixos/tests/postfix-tlspol.nix
-@@ -18,7 +18,7 @@
-     import json
- 
-     machine.wait_for_unit("postfix-tlspol.service")
--    machine.succeed("systemctl show -P SupplementaryGroups postfix.service | grep postfix-tlspol")
-+    machine.succeed("getent group postfix-tlspol | grep :postfix")
- 
-     with subtest("Interact with the service"):
-       machine.succeed("postfix-tlspol -purge")
-@@ -26,6 +26,8 @@
-       response = json.loads((machine.succeed("postfix-tlspol -query localhost")))
-       machine.log(json.dumps(response, indent=2))
- 
-+
-+    machine.log(machine.execute("systemd-analyze security postfix-tlspol.service | grep -v ✓")[1])
-   '';
- 
- }
+         # https://github.com/Zuplu/postfix-tlspol/blob/main/init/postfix-tlspol.service
+         serviceConfig = {
+           ExecStart = toString [

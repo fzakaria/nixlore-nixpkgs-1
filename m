@@ -1,19 +1,65 @@
-From: "tcb678" <tcb678@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python313Packages.accelerate: failure on darwin
-Date: Sat, 28 Jun 2025 17:52:29 +0000
-Message-ID: <420372.c3015929477@nixpkgs.nixlore.dev>
-In-Reply-To: <420372@nixpkgs.nixlore.dev>
-References: <420372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rerun: 0.23.3 -> 0.23.4
+Date: Sat, 28 Jun 2025 18:12:05 +0000
+Message-ID: <420359.c3015966181@nixpkgs.nixlore.dev>
+In-Reply-To: <420359@nixpkgs.nixlore.dev>
+References: <420359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/420372#issuecomment-3015929477
-X-GitHub-Login: tcb678
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420359#issuecomment-3015966181
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thanks for report. The issue should be fixed with [#420124](https://github.com/NixOS/nixpkgs/pull/420124).
+## `nixpkgs-review` result
 
-@Moraxyc 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Looks like the integration tests in #420124 failed with similar errors for aarch64 and x86_64 darwin so perhaps not, but will continue to monitor.
+Command: `nixpkgs-review pr 420359`
+
+Logs: https://github.com/GaetanLepage/nixpkgs-review-gha/actions/runs/15946059310
+
+---
+### `x86_64-linux` (sandbox = true)
+
+  :white_check_mark: 5 packages built:
+
+- python312Packages.rerun-sdk
+- python312Packages.rerun-sdk.dist
+- python313Packages.rerun-sdk
+- python313Packages.rerun-sdk.dist
+- rerun
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :white_check_mark: 5 packages built:
+
+- python312Packages.rerun-sdk
+- python312Packages.rerun-sdk.dist
+- python313Packages.rerun-sdk
+- python313Packages.rerun-sdk.dist
+- rerun
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 5 packages built:
+
+- python312Packages.rerun-sdk
+- python312Packages.rerun-sdk.dist
+- python313Packages.rerun-sdk
+- python313Packages.rerun-sdk.dist
+- rerun
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 5 packages built:
+
+- python312Packages.rerun-sdk
+- python312Packages.rerun-sdk.dist
+- python313Packages.rerun-sdk
+- python313Packages.rerun-sdk.dist
+- rerun

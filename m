@@ -1,42 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wtfutil: 0.43.0 -> 0.44.1
-Date: Sat, 28 Jun 2025 14:57:00 +0000
-Message-ID: <420779.patch.0754979401da@nixpkgs.nixlore.dev>
-In-Reply-To: <420779@nixpkgs.nixlore.dev>
-References: <420779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pynvim-pp: 0-unstable-2025-02-08 -> 0-unstable-2025-05-29
+Date: Sat, 28 Jun 2025 14:59:45 +0000
+Message-ID: <420769.c3015410883@nixpkgs.nixlore.dev>
+In-Reply-To: <420769@nixpkgs.nixlore.dev>
+References: <420769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420779/commits/0754979401da94ac2bffa768ba7d469562db0f32
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420769#issuecomment-3015410883
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wt/wtfutil/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/wt/wtfutil/package.nix b/pkgs/by-name/wt/wtfutil/package.nix
-index 49066e647a2b..e4cb95274bf9 100644
---- a/pkgs/by-name/wt/wtfutil/package.nix
-+++ b/pkgs/by-name/wt/wtfutil/package.nix
-@@ -11,16 +11,16 @@
- 
- buildGoModule rec {
-   pname = "wtfutil";
--  version = "0.43.0";
-+  version = "0.44.1";
- 
-   src = fetchFromGitHub {
-     owner = "wtfutil";
-     repo = "wtf";
-     rev = "v${version}";
--    sha256 = "sha256-DFrA4bx+wSOxmt1CVA1oNiYVmcWeW6wpfR5F1tnhyDY=";
-+    sha256 = "sha256-xjiNtaEgzJ9izGiYaR35NWpvUHvz54oCR2VYXwVQ8SU=";
-   };
- 
--  vendorHash = "sha256-mQdKw3DeBEkCOtV2/B5lUIHv5EBp+8QSxpA13nFxESw=";
-+  vendorHash = "sha256-Jc6kmeOLM3IWLxSwJA+nBdO76B504X/cKQ0UknlLUY4=";
-   proxyVendor = true;
- 
-   doCheck = false;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 420769`
+Commit: `060e1b1e479086175ef86c082942c15cf0426d23`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.pynvim-pp
+- python312Packages.pynvim-pp.dist
+- python313Packages.pynvim-pp
+- python313Packages.pynvim-pp.dist

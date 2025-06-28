@@ -1,36 +1,46 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.stable-baselines3: patch failing test
-Date: Sat, 28 Jun 2025 14:36:43 +0000
-Message-ID: <420771.patch.c4a6eaa3241f@nixpkgs.nixlore.dev>
-In-Reply-To: <420771@nixpkgs.nixlore.dev>
-References: <420771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] [Backport release-25.05] uv: 0.7.4 -> 0.7.15
+Date: Sat, 28 Jun 2025 14:37:15 +0000
+Message-ID: <420695.c3015346295@nixpkgs.nixlore.dev>
+In-Reply-To: <420695@nixpkgs.nixlore.dev>
+References: <420695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420771/commits/c4a6eaa3241fe0ed34605cfff31722893c99df69
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420695#issuecomment-3015346295
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/stable-baselines3/default.nix           | 7 +++++++
- 1 file changed, 7 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/stable-baselines3/default.nix b/pkgs/development/python-modules/stable-baselines3/default.nix
-index 37ea041b1c79..2a5e9091ff37 100644
---- a/pkgs/development/python-modules/stable-baselines3/default.nix
-+++ b/pkgs/development/python-modules/stable-baselines3/default.nix
-@@ -32,6 +32,13 @@ buildPythonPackage rec {
-     hash = "sha256-VnoQ8cKqPcZPpR9c3M6xJDdG7gnO9fxIa4v2kxd9Nzg=";
-   };
- 
-+  postPatch =
-+    # Environment version v0 for `CliffWalking` is deprecated
-+    ''
-+      substituteInPlace "tests/test_vec_normalize.py" \
-+        --replace-fail "CliffWalking-v0" "CliffWalking-v1"
-+    '';
-+
-   build-system = [ setuptools ];
- 
-   pythonRelaxDeps = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 420695 --skip-package-regex home-assistant.*`
+Commit: `20586b38ea4add7e6776c6e7d4b6b511570fe63c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 20 packages built:
+
+- hatch
+- hatch.dist
+- heroic
+- prefect
+- prefect.dist
+- python312Packages.uv
+- python312Packages.uv-build
+- python312Packages.uv-build.dist
+- python312Packages.uv.dist
+- python313Packages.homeassistant-stubs
+- python313Packages.homeassistant-stubs.dist
+- python313Packages.uv
+- python313Packages.uv-build
+- python313Packages.uv-build.dist
+- python313Packages.uv.dist
+- servo
+- umu-launcher
+- umu-launcher-unwrapped
+- uv
+- windmill

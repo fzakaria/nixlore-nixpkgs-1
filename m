@@ -1,36 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] plemoljp-nf: 2.0.4 -> 3.0.0
-Date: Sat, 28 Jun 2025 19:23:25 +0000
-Message-ID: <420824.patch.de209b3eada6@nixpkgs.nixlore.dev>
-In-Reply-To: <420824@nixpkgs.nixlore.dev>
-References: <420824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] exfetch: init at 1.3.5
+Date: Sat, 28 Jun 2025 19:25:46 +0000
+Message-ID: <420636.rc2173501219@nixpkgs.nixlore.dev>
+In-Reply-To: <420636.patch.2c110d752014@nixpkgs.nixlore.dev>
+References: <420636@nixpkgs.nixlore.dev> <420636.patch.2c110d752014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420824/commits/de209b3eada660390a4cc565c104ea0f30af40e1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420636#discussion_r2173501219
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pl/plemoljp-nf/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ex/exfetch/package.nix b/pkgs/by-name/ex/exfetch/package.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +  version = "1.3.5";
+> +
+> +  src = fetchFromGitea {
+> +    domain = "codeberg.org";
+> +    owner = "Izder456";
+> +    repo = "exfetch";
+> +    tag = version;
+> +    hash = "";
 
-diff --git a/pkgs/by-name/pl/plemoljp-nf/package.nix b/pkgs/by-name/pl/plemoljp-nf/package.nix
-index 8834539535cb..b54b18dada26 100644
---- a/pkgs/by-name/pl/plemoljp-nf/package.nix
-+++ b/pkgs/by-name/pl/plemoljp-nf/package.nix
-@@ -6,11 +6,11 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "plemoljp-nf";
--  version = "2.0.4";
-+  version = "3.0.0";
- 
-   src = fetchzip {
-     url = "https://github.com/yuru7/PlemolJP/releases/download/v${version}/PlemolJP_NF_v${version}.zip";
--    hash = "sha256-6CMeo6YtWbEH/6xDD1yERhlMiCcOafAsQzcHeWQxuo4=";
-+    hash = "sha256-m8zR9ySl88DnVzG4fKJtc9WjSLDMLU4YDX+KXhcP2WU=";
-   };
- 
-   installPhase = ''
+You forgot to generate the hash. Don't submit it empty

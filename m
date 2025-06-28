@@ -1,49 +1,83 @@
-From: "arthsmn" <arthsmn@users.noreply.github.com>
+From: "arthsmn" <arthsmn@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] scribus: 1.6.4 -> 1.7.0 & refactor
-Date: Sat, 28 Jun 2025 03:12:32 +0000
-Message-ID: <420682@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] libfreehand: init at 0.1.2
+Date: Sat, 28 Jun 2025 03:12:33 +0000
+Message-ID: <420682.patch.201e8fa44056@nixpkgs.nixlore.dev>
+In-Reply-To: <420682@nixpkgs.nixlore.dev>
+References: <420682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420682
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420682/commits/201e8fa440565e2180ec4b01c5d20e59cd1b4fb9
 X-GitHub-Login: arthsmn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated the major version and added some optional dependencies that were missing, making the program more complete.
-Closes https://github.com/NixOS/nixpkgs/issues/420292
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/li/libfreehand/package.nix | 58 +++++++++++++++++++++++++
+ 1 file changed, 58 insertions(+)
+ create mode 100644 pkgs/by-name/li/libfreehand/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/420682
-base-commit: dec4e4b76d1d1f1644abc9510669372ea2b62491
+diff --git a/pkgs/by-name/li/libfreehand/package.nix b/pkgs/by-name/li/libfreehand/package.nix
+new file mode 100644
+index 000000000000..3a7ae6f8565e
+--- /dev/null
++++ b/pkgs/by-name/li/libfreehand/package.nix
+@@ -0,0 +1,58 @@
++{
++  lib,
++  stdenv,
++  fetchzip,
++  fetchpatch,
++  perl,
++  pkg-config,
++  boost,
++  cppunit,
++  doxygen,
++  gperf,
++  icu,
++  lcms2,
++  librevenge,
++  zlib,
++}:
++stdenv.mkDerivation (finalAttrs: {
++  pname = "libfreehand";
++  version = "0.1.2";
++
++  src = fetchzip {
++    url = "https://dev-www.libreoffice.org/src/libfreehand/libfreehand-${finalAttrs.version}.tar.xz";
++    hash = "sha256-0icEGnTtYveP24FbYjRB7tFW/TquSOszbqZspHAhQ7I=";
++  };
++
++  nativeBuildInputs = [
++    perl
++    pkg-config
++  ];
++
++  buildInputs = [
++    boost
++    cppunit
++    doxygen
++    gperf
++    icu
++    lcms2
++    librevenge
++    zlib
++  ];
++
++  configureFlags = [ "--disable-werror" ];
++
++  patches = [
++    (fetchpatch {
++      url = "https://gitlab.archlinux.org/archlinux/packaging/packages/libfreehand/-/raw/main/libfreehand-0.1.2-icu-fix.patch?ref_type=heads";
++      hash = "sha256-SRkcF+FRkFdueLSTOMYWo6+CCl05f0OBP6G5VrXRyCw=";
++    })
++  ];
++
++  meta = {
++    description = "Adobe Freehand import library";
++    homepage = "https://wiki.documentfoundation.org/DLP/Libraries/libfreehand";
++    license = lib.licenses.mpl20;
++    maintainers = with lib.maintainers; [ arthsmn ];
++    platforms = lib.platforms.all;
++  };
++})

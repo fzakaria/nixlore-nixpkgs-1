@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] parseable: 2.3.3 -> 2.3.5
-Date: Sat, 28 Jun 2025 09:46:22 +0000
-Message-ID: <420484.c3015148431@nixpkgs.nixlore.dev>
-In-Reply-To: <420484@nixpkgs.nixlore.dev>
-References: <420484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] agate: 3.3.16 -> 3.3.17
+Date: Sat, 28 Jun 2025 09:48:41 +0000
+Message-ID: <420517.merged.1751104121@nixpkgs.nixlore.dev>
+In-Reply-To: <420517@nixpkgs.nixlore.dev>
+References: <420517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420484#issuecomment-3015148431
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420517
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Merged into master as ad0b62fdefec7ee4b76305eb7be965bbb5fcf1fb.

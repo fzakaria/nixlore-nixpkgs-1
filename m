@@ -1,30 +1,30 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] renderdoc: 1.38 -> 1.39
-Date: Sat, 28 Jun 2025 06:53:38 +0000
-Message-ID: <420705.c3015035179@nixpkgs.nixlore.dev>
-In-Reply-To: <420705@nixpkgs.nixlore.dev>
-References: <420705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] exfetch: init at 1.3.5
+Date: Sat, 28 Jun 2025 06:54:32 +0000
+Message-ID: <420636.rc2173150090@nixpkgs.nixlore.dev>
+In-Reply-To: <420636.patch.2c110d752014@nixpkgs.nixlore.dev>
+References: <420636@nixpkgs.nixlore.dev> <420636.patch.2c110d752014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420705#issuecomment-3015035179
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420636#discussion_r2173150090
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ex/exfetch/package.nix b/pkgs/by-name/ex/exfetch/package.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +    fetchSubmodules = true;
+> +  };
+> +
+> +  buildPhase = ''
+> +    make bin/exfetch
+> +  '';
+> +
+> +  checkPhase = "";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 420705 --extra-nixpkgs-config '{  }'`
-Commit: `acea6b562fe88bd1bf972e67182a6f2df95331bd`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- renderdoc
-- renderdoc.dev
-- renderdoc.doc
-- shadps4
+```suggestion
+  doCheck = false;
+```
+Do not modify phases, there are cleaner flags for disabling them

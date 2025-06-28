@@ -1,39 +1,76 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hydra: 0-unstable-2025-06-15 -> 0-unstable-2025-06-24
-Date: Sat, 28 Jun 2025 20:22:55 +0000
-Message-ID: <420835.patch.8d03df255867@nixpkgs.nixlore.dev>
-In-Reply-To: <420835@nixpkgs.nixlore.dev>
-References: <420835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] python312Packages.mypy-boto3-*: updates
+Date: Sat, 28 Jun 2025 20:23:39 +0000
+Message-ID: <420828.c3016015589@nixpkgs.nixlore.dev>
+In-Reply-To: <420828@nixpkgs.nixlore.dev>
+References: <420828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420835/commits/8d03df2558675240fe3d7ea148c0b437e9446b05
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420828#issuecomment-3016015589
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hy/hydra/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/hy/hydra/package.nix b/pkgs/by-name/hy/hydra/package.nix
-index 0b9abbf435cb..3ef92dc2aa02 100644
---- a/pkgs/by-name/hy/hydra/package.nix
-+++ b/pkgs/by-name/hy/hydra/package.nix
-@@ -130,13 +130,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "hydra";
--  version = "0-unstable-2025-06-15";
-+  version = "0-unstable-2025-06-24";
- 
-   src = fetchFromGitHub {
-     owner = "NixOS";
-     repo = "hydra";
--    rev = "ed500ca4345f7edaa6c3d84027a7599d38b15a29";
--    hash = "sha256-Mxz4n40VKxA2ILtIHX6fObgcy2WlgsM+ERfpjuVJ0BU=";
-+    rev = "aa62c7f7db31753f0cde690f8654dd1907fc0ce2";
-+    hash = "sha256-pyFDv9hK43z3PLfxoB2BuPPPj0w+U7tczDPMByeMgyM=";
-   };
- 
-   outputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 420828`
+Commit: `3099b8d8a3b03559b46061cc20a7d648cbf151ec`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 50 packages built:
+
+- aws-sam-cli
+- aws-sam-cli.dist
+- python312Packages.boto3-stubs
+- python312Packages.boto3-stubs.dist
+- python312Packages.mypy-boto3-config
+- python312Packages.mypy-boto3-config.dist
+- python312Packages.mypy-boto3-connect
+- python312Packages.mypy-boto3-connect.dist
+- python312Packages.mypy-boto3-ec2
+- python312Packages.mypy-boto3-ec2.dist
+- python312Packages.mypy-boto3-glue
+- python312Packages.mypy-boto3-glue.dist
+- python312Packages.mypy-boto3-guardduty
+- python312Packages.mypy-boto3-guardduty.dist
+- python312Packages.mypy-boto3-keyspaces
+- python312Packages.mypy-boto3-keyspaces.dist
+- python312Packages.mypy-boto3-kms
+- python312Packages.mypy-boto3-kms.dist
+- python312Packages.mypy-boto3-rds
+- python312Packages.mypy-boto3-rds.dist
+- python312Packages.mypy-boto3-sesv2
+- python312Packages.mypy-boto3-sesv2.dist
+- python312Packages.mypy-boto3-workspaces
+- python312Packages.mypy-boto3-workspaces.dist
+- python312Packages.pyiceberg
+- python312Packages.pyiceberg.dist
+- python313Packages.boto3-stubs
+- python313Packages.boto3-stubs.dist
+- python313Packages.mypy-boto3-config
+- python313Packages.mypy-boto3-config.dist
+- python313Packages.mypy-boto3-connect
+- python313Packages.mypy-boto3-connect.dist
+- python313Packages.mypy-boto3-ec2
+- python313Packages.mypy-boto3-ec2.dist
+- python313Packages.mypy-boto3-glue
+- python313Packages.mypy-boto3-glue.dist
+- python313Packages.mypy-boto3-guardduty
+- python313Packages.mypy-boto3-guardduty.dist
+- python313Packages.mypy-boto3-keyspaces
+- python313Packages.mypy-boto3-keyspaces.dist
+- python313Packages.mypy-boto3-kms
+- python313Packages.mypy-boto3-kms.dist
+- python313Packages.mypy-boto3-rds
+- python313Packages.mypy-boto3-rds.dist
+- python313Packages.mypy-boto3-sesv2
+- python313Packages.mypy-boto3-sesv2.dist
+- python313Packages.mypy-boto3-workspaces
+- python313Packages.mypy-boto3-workspaces.dist
+- python313Packages.pyiceberg
+- python313Packages.pyiceberg.dist

@@ -1,75 +1,30 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mistral-rs: 0.5.0 -> 0.7.0
-Date: Sat, 28 Jun 2025 17:45:00 +0000
-Message-ID: <415771.c3015905250@nixpkgs.nixlore.dev>
-In-Reply-To: <415771@nixpkgs.nixlore.dev>
-References: <415771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.gidgethub: 5.3.0 -> 5.4.0
+Date: Sat, 28 Jun 2025 20:06:18 +0000
+Message-ID: <415636.c3016008698@nixpkgs.nixlore.dev>
+In-Reply-To: <415636@nixpkgs.nixlore.dev>
+References: <415636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415771#issuecomment-3015905250
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415636#issuecomment-3016008698
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 415771`
-
-Logs: https://github.com/GaetanLepage/nixpkgs-review-gha/actions/runs/15946295737
-
----
-### `x86_64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- mistral-rs
+Command: `nixpkgs-review pr 415636`
+Commit: `21c2dbe5c52d70115f8029ea62b7469d6089409a`
 
 ---
-### `aarch64-linux` (sandbox = true)
+### `aarch64-darwin`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 4 packages built:
 
-- mistral-rs
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- mistral-rs
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :x: 1 package failed to build:
-
-- mistral-rs
-
----
-
-Error logs: `aarch64-darwin`
-
-mistral-rs
-<pre>   Compiling radix_trie v0.2.1
-   Compiling tracing-subscriber v0.3.19
-   Compiling derive_more v2.0.1
-   Compiling minijinja-contrib v2.10.2
-   Compiling mistralrs-mcp v0.6.0 (/private/tmp/nix-build-mistral-rs-0.6.0.drv-0/source/mistralrs-mcp)
-   Compiling clap v4.5.39
-   Compiling lrtable v0.13.10
-   Compiling tqdm v0.7.0
-   Compiling html2text v0.14.4
-   Compiling rubato v0.16.2
-   Compiling mistralrs-vision v0.6.0 (/private/tmp/nix-build-mistral-rs-0.6.0.drv-0/source/mistralrs-vision)
-error: couldn't read `mistralrs-paged-attn/src/metal/kernels/float8.metal`: No such file or directory (os error 2)
-   --> mistralrs-paged-attn/src/metal/kernels/mod.rs:103:44
-    |
-103 |         file_system.insert("float8.metal", include_str!("float8.metal"));
-    |                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-warning: mistralrs-paged-attn@0.6.0: Skipping Metal kernel precompilation (MISTRALRS_METAL_PRECOMPILE=0)
-error: could not compile `mistralrs-paged-attn` (lib) due to 1 previous error
-warning: build failed, waiting for other jobs to finish...</pre>
+- python312Packages.gidgethub
+- python312Packages.gidgethub.dist
+- python313Packages.gidgethub
+- python313Packages.gidgethub.dist

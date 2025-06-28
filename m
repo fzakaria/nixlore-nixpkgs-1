@@ -1,27 +1,27 @@
-From: "ryota2357" <ryota2357@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-css-languageserver: init at 1.101.2
-Date: Sat, 28 Jun 2025 08:19:42 +0000
-Message-ID: <420715.rc2173170401@nixpkgs.nixlore.dev>
-In-Reply-To: <420715.patch.f8b642b431d6@nixpkgs.nixlore.dev>
-References: <420715@nixpkgs.nixlore.dev> <420715.patch.f8b642b431d6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ladybird: 0-unstable-2025-06-18 -> 0-unstable-2025-06-27
+Date: Sat, 28 Jun 2025 08:22:47 +0000
+Message-ID: <420704.c3015097496@nixpkgs.nixlore.dev>
+In-Reply-To: <420704@nixpkgs.nixlore.dev>
+References: <420704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420715#discussion_r2173170401
-X-GitHub-Login: ryota2357
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420704#issuecomment-3015097496
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/vs/vscode-css-languageserver/package.nix b/pkgs/by-name/vs/vscode-css-languageserver/package.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +  '';
-> +
-> +  dontNpmBuild = true;
-> +
-> +  postInstall = ''
-> +    makeWrapper ${nodejs}/bin/node $out/bin/vscode-css-languageserver \
-> +      --add-flags $out/lib/node_modules/vscode-css-languageserver/out/node/cssServerMain.js
-> +    ln -s $out/bin/vscode-css-languageserver $out/bin/vscode-css-language-server
+## `nixpkgs-review` result
 
-The official name is `vscode-css-languageserver`, but the hyphenated version `vscode-css-language-server` is commonly used by other tools (e.g., [nvim-lspconfig](https://github.com/neovim/nvim-lspconfig), [vscode-language-servers-extracted](https://github.com/hrsh7th/vscode-langservers-extracted)).
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 420704`
+Commit: `47c9e5a3cf0517b99762642a7fe772f543326646`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ladybird

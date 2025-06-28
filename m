@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.azure-mgmt-web: 8.0.0 -> 9.0.0
-Date: Sat, 28 Jun 2025 12:57:13 +0000
-Message-ID: <417746.reopened.1751115433@nixpkgs.nixlore.dev>
-In-Reply-To: <417746@nixpkgs.nixlore.dev>
-References: <417746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] structurizr-cli: init at 2025.05.28
+Date: Sat, 28 Jun 2025 20:09:03 +0000
+Message-ID: <417630.r2968974680@nixpkgs.nixlore.dev>
+In-Reply-To: <417630@nixpkgs.nixlore.dev>
+References: <417630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417746
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417630#pullrequestreview-2968974680
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Can you please squash the commits ?

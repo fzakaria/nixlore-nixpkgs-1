@@ -1,48 +1,80 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Jasi" <normalc@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] alsa-ucm-conf-asahi: init at 8
-Date: Sat, 28 Jun 2025 18:03:26 +0000
-Message-ID: <420806@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] alsa-ucm-conf-asahi: init at 8
+Date: Sat, 28 Jun 2025 18:03:27 +0000
+Message-ID: <420806.patch.2ec2fd7aaa07@nixpkgs.nixlore.dev>
+In-Reply-To: <420806@nixpkgs.nixlore.dev>
+References: <420806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420806
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420806/commits/2ec2fd7aaa07f64efe2f4980ebfdbf2a6a194824
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-More upstreaming from [nixos-apple-silicon](https://github.com/nix-community/nixos-apple-silicon/blob/main/apple-silicon-support/packages/alsa-ucm-conf-asahi/default.nix "Link to package code from nixos-apple-silicon repo"). This contains the ALSA UCM configs that are needed for sound to properly work on supported Apple Silicon hardware. Upstream did not have a build-system so I used the GNU find/install combo in its place.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ .../al/alsa-ucm-conf-asahi/package.nix        | 55 +++++++++++++++++++
+ 1 file changed, 55 insertions(+)
+ create mode 100644 pkgs/by-name/al/alsa-ucm-conf-asahi/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/420806
-base-commit: c937324f3e1ac3645e5914b7b223b1f9219f8b4e
+diff --git a/pkgs/by-name/al/alsa-ucm-conf-asahi/package.nix b/pkgs/by-name/al/alsa-ucm-conf-asahi/package.nix
+new file mode 100644
+index 000000000000..416ce1b568f9
+--- /dev/null
++++ b/pkgs/by-name/al/alsa-ucm-conf-asahi/package.nix
+@@ -0,0 +1,55 @@
++{
++  lib,
++  stdenvNoCC,
++  fetchFromGitHub,
++  nix-update-script,
++  symlinkJoin,
++  alsa-ucm-conf,
++}:
++let
++  alsa-ucm-conf-asahi = stdenvNoCC.mkDerivation (finalAttrs: {
++    pname = "alsa-ucm-conf-asahi";
++    version = "8";
++
++    src = fetchFromGitHub {
++      owner = "AsahiLinux";
++      repo = "alsa-ucm-conf-asahi";
++      tag = "v${finalAttrs.version}";
++      hash = "sha256-FPrAzscc1ICSCQSqULaGLqG4UCq8GZU9XLV7TUSBBRM=";
++    };
++
++    installPhase = ''
++      runHook preInstall
++
++      find ucm2/conf.d -type f -exec install -Dm644 "{}" "$out/share/alsa/{}" \;
++
++      runHook postInstall
++    '';
++
++    passthru = {
++      updateScript = nix-update-script { };
++    };
++
++    meta = {
++      description = "ALSA Use Case Manager configuration (and topologies) for Apple silicon devices";
++      homepage = "https://github.com/AsahiLinux/alsa-ucm-conf-asahi";
++      changelog = "https://github.com/AsahiLinux/alsa-ucm-conf-asahi/releases/tag/${finalAttrs.src.tag}";
++      license = lib.licenses.bsd3;
++      maintainers = with lib.maintainers; [ normalcea ];
++      platforms = [ "aarch64-linux" ];
++    };
++  });
++in
++symlinkJoin {
++  inherit (alsa-ucm-conf-asahi)
++    pname
++    version
++    src
++    passthru
++    meta
++    ;
++  paths = [
++    alsa-ucm-conf
++    alsa-ucm-conf-asahi
++  ];
++}

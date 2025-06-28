@@ -1,48 +1,19 @@
-From: "wyndon" <wyndon@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Module Request: nixos/lms
-Date: Sat, 28 Jun 2025 10:24:59 +0000
-Message-ID: <420735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] nushellPlugins.*: refactor, add checks, mark some as broken
+Date: Sat, 28 Jun 2025 10:25:53 +0000
+Message-ID: <420675.r2968483570@nixpkgs.nixlore.dev>
+In-Reply-To: <420675@nixpkgs.nixlore.dev>
+References: <420675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/420735
-X-GitHub-Login: wyndon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420675#pullrequestreview-2968483570
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Approved.
 
-- Unstable (25.11)
+I dont think the changes here are very controversial, im thinking of merging this in 24h. Happy to delay, if anyone needs time, just post a message.
 
-### Describe the proposed module
-
-A module to run lms as a systemd service as well as configuring the service through various options. 
-
-### Additional context
-
-Work [had already been done in the past](https://github.com/NixOS/nixpkgs/pull/147408), but was superseded by another PR, without a module.
-
-### Notify maintainers
-
-@mksafavi as they were the one to open the new PR at the time.
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this module does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+module+%28new%29%22) or in [NixOS Unstable](https://search.nixos.org/options?channel=unstable).
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+module+%28new%29%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/420735
+Reviewed-by: happysalada <happysalada@users.noreply.github.com>

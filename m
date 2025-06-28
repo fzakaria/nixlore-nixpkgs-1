@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mongosh: tweak update scripts
-Date: Fri, 27 Jun 2025 20:34:27 +0000
-Message-ID: <408313.c3014292801@nixpkgs.nixlore.dev>
+Date: Sat, 28 Jun 2025 01:53:39 +0000
+Message-ID: <408313.c3014825066@nixpkgs.nixlore.dev>
 In-Reply-To: <408313@nixpkgs.nixlore.dev>
 References: <408313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408313#issuecomment-3014292801
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408313#issuecomment-3014825066
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aaronjheng did this not work or why did you close?
+@wolfgangwalther Implemented in #417236. I think it's working now. See https://nixpkgs-update-logs.nix-community.org/mongosh/2025-06-23.log.

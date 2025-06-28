@@ -1,15 +1,44 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-25.05] pipewire: 1.4.5 -> 1.4.6
-Date: Sat, 28 Jun 2025 15:21:39 +0000
-Message-ID: <420783.merged.1751124099@nixpkgs.nixlore.dev>
-In-Reply-To: <420783@nixpkgs.nixlore.dev>
-References: <420783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.gymnasium: 1.1.1 -> 1.2.0
+Date: Sat, 28 Jun 2025 15:24:29 +0000
+Message-ID: <420771.c3015486404@nixpkgs.nixlore.dev>
+In-Reply-To: <420771@nixpkgs.nixlore.dev>
+References: <420771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420783
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420771#issuecomment-3015486404
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-25.05 as 5b172b98ba56441295a4d5e4d8cbae5cfa0db84a.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 420771`
+Commit: `c4a6eaa3241fe0ed34605cfff31722893c99df69`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 18 packages built:
+
+- python312Packages.ale-py
+- python312Packages.ale-py.dist
+- python312Packages.gymnasium
+- python312Packages.gymnasium.dist
+- python312Packages.minari
+- python312Packages.minari.dist
+- python312Packages.pettingzoo
+- python312Packages.pettingzoo.dist
+- python312Packages.shimmy
+- python312Packages.shimmy.dist
+- python312Packages.skrl
+- python312Packages.skrl.dist
+- python312Packages.stable-baselines3
+- python312Packages.stable-baselines3.dist
+- python312Packages.tianshou
+- python312Packages.tianshou.dist
+- python312Packages.torchrl
+- python312Packages.torchrl.dist

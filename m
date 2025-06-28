@@ -1,16 +1,20 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beam26Packages.hex: 2.2.1 -> 2.2.2
+Subject: [PATCH 0/1] [Backport release-25.05] beam26Packages.hex: 2.2.1 -> 2.2.2
 Date: Sat, 28 Jun 2025 00:36:40 +0000
-Message-ID: <420652.c3014739672@nixpkgs.nixlore.dev>
-In-Reply-To: <420652@nixpkgs.nixlore.dev>
-References: <420652@nixpkgs.nixlore.dev>
+Message-ID: <420659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420652#issuecomment-3014739672
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420659
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #420659
+Bot-based backport to `release-25.05`, triggered by a label in #420652.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/420659
+base-commit: c794263f35ffa87d06f5eca809444d707d1f1107

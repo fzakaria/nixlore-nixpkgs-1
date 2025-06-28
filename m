@@ -1,18 +1,15 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.caldav: 1.6.0 -> 2.0.1
-Date: Sat, 28 Jun 2025 01:26:49 +0000
-Message-ID: <419455.c3014802803@nixpkgs.nixlore.dev>
-In-Reply-To: <419455@nixpkgs.nixlore.dev>
-References: <419455@nixpkgs.nixlore.dev>
+Subject: Re: unicode-paracode: does not work since latest python update
+Date: Sat, 28 Jun 2025 02:45:20 +0000
+Message-ID: <419447.c3014859837@nixpkgs.nixlore.dev>
+In-Reply-To: <419447@nixpkgs.nixlore.dev>
+References: <419447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419455#issuecomment-3014802803
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/419447#issuecomment-3014859837
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This breaks at least
-
-* [ ] `home-assistant.tests.components.caldav`
-* [ ] `nixosTests.radicale` https://github.com/tobixen/calendar-cli/issues/111
+You could open a PR that switches the package from `python3Packages` to `python312Packages`. Make sure to include a comment with the reason: https://github.com/NixOS/nixpkgs/pull/416728

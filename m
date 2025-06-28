@@ -1,43 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "DESPsyched" <DESPsyched@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-careful: 0.4.7 -> 0.4.8
-Date: Sat, 28 Jun 2025 13:09:57 +0000
-Message-ID: <420753.patch.bd5e6ac2f9f9@nixpkgs.nixlore.dev>
-In-Reply-To: <420753@nixpkgs.nixlore.dev>
-References: <420753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] memcached-exporter: init at 0.15.3
+Date: Sat, 28 Jun 2025 13:10:14 +0000
+Message-ID: <420752.c3015241022@nixpkgs.nixlore.dev>
+In-Reply-To: <420752@nixpkgs.nixlore.dev>
+References: <420752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420753/commits/bd5e6ac2f9f967908ff592f76ae3659045badf70
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420752#issuecomment-3015241022
+X-GitHub-Login: DESPsyched
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/cargo-careful/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Noting that there are many other prometheus exporters in [pkgs/servers/monitoring/prometheus](https://github.com/NixOS/nixpkgs/tree/master/pkgs/servers/monitoring/prometheus), but I've put this in `by-name` since they aren't part of a special package set (imported only in `pkgs/top-level/all-packages.nix`)
 
-diff --git a/pkgs/by-name/ca/cargo-careful/package.nix b/pkgs/by-name/ca/cargo-careful/package.nix
-index 23c14d69b169..8ee626535cfd 100644
---- a/pkgs/by-name/ca/cargo-careful/package.nix
-+++ b/pkgs/by-name/ca/cargo-careful/package.nix
-@@ -6,17 +6,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-careful";
--  version = "0.4.7";
-+  version = "0.4.8";
- 
-   src = fetchFromGitHub {
-     owner = "RalfJung";
-     repo = "cargo-careful";
-     rev = "v${version}";
--    hash = "sha256-aMQrPJp0AVEYfMlWZBy9IMvQQxlkW7KWuxqLn1Ds2ck=";
-+    hash = "sha256-KT0sYftintyaFKr+thnK+SV36Gt9BQZL/9j+u9DtzRM=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-5uMz1j0ZnA4wPMfC2SeY33zsiTt2NNZnWh9th2UJiNI=";
-+  cargoHash = "sha256-oLMUGbhN9/6U6mcjxJTLxqogwDaXWhf/gW10l37wNdY=";
- 
-   meta = with lib; {
-     description = "Tool to execute Rust code carefully, with extra checking along the way";
+That said, this should probably be a part of [nixos/modules/services/monitoring/prometheus/exporters.nix](https://github.com/NixOS/nixpkgs/tree/master/nixos/modules/services/monitoring/prometheus/exporters.nix). However, I'm not familiar with what changes need to be done for it. Would be great if someone shed light on it.

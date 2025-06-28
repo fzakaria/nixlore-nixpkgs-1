@@ -1,49 +1,88 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.gymnasium: 1.1.1 -> 1.2.0
-Date: Sat, 28 Jun 2025 14:36:41 +0000
-Message-ID: <420771@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.gymnasium: 1.1.1 -> 1.2.0
+Date: Sat, 28 Jun 2025 14:36:42 +0000
+Message-ID: <420771.patch.264a34a3cc8f@nixpkgs.nixlore.dev>
+In-Reply-To: <420771@nixpkgs.nixlore.dev>
+References: <420771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420771
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420771/commits/264a34a3cc8f85999b4886efca61649ef567704c
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
 Diff: https://github.com/Farama-Foundation/gymnasium/compare/refs/tags/v1.1.1...refs/tags/v1.2.0
+
 Changelog: https://github.com/Farama-Foundation/Gymnasium/releases/tag/v1.2.0
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ .../python-modules/gymnasium/default.nix        | 17 ++++++-----------
+ 1 file changed, 6 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/420771
-base-commit: 8537084b540436a1c2363514fa9836b5c0f836fd
+diff --git a/pkgs/development/python-modules/gymnasium/default.nix b/pkgs/development/python-modules/gymnasium/default.nix
+index e2a18f356ce8..d9088c43d27c 100644
+--- a/pkgs/development/python-modules/gymnasium/default.nix
++++ b/pkgs/development/python-modules/gymnasium/default.nix
+@@ -16,6 +16,7 @@
+   importlib-metadata,
+ 
+   # tests
++  array-api-compat,
+   dill,
+   flax,
+   jax,
+@@ -28,11 +29,12 @@
+   pygame,
+   pytestCheckHook,
+   scipy,
++  torch,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "gymnasium";
+-  version = "1.1.1";
++  version = "1.2.0";
+ 
+   pyproject = true;
+ 
+@@ -40,7 +42,7 @@ buildPythonPackage rec {
+     owner = "Farama-Foundation";
+     repo = "gymnasium";
+     tag = "v${version}";
+-    hash = "sha256-5uE6ANOxVCeV5GMDGG+0j5JY2t++jw+mZFFHGl+sTfw=";
++    hash = "sha256-fQsz1Qpef9js+iqkqbfxrTQgcZT+JKjwpEiWewju2Dc=";
+   };
+ 
+   build-system = [ setuptools ];
+@@ -55,6 +57,7 @@ buildPythonPackage rec {
+   pythonImportsCheck = [ "gymnasium" ];
+ 
+   nativeCheckInputs = [
++    array-api-compat
+     dill
+     flax
+     jax
+@@ -67,6 +70,7 @@ buildPythonPackage rec {
+     pygame
+     pytestCheckHook
+     scipy
++    torch
+   ];
+ 
+   # if `doCheck = true` on Darwin, `jaxlib` is evaluated, which is both
+@@ -94,15 +98,6 @@ buildPythonPackage rec {
+   '';
+ 
+   disabledTests = [
+-    # Fails since jax 0.6.0
+-    # Fixed on master https://github.com/Farama-Foundation/Gymnasium/commit/94019feee1a0f945b9569cddf62780f4e1a224a5
+-    # TODO: un-skip at the next release
+-    "test_all_env_api"
+-    "test_env_determinism_rollout"
+-    "test_jax_to_numpy_wrapper"
+-    "test_pickle_env"
+-    "test_roundtripping"
+-
+     # Succeeds for most environments but `test_render_modes[Reacher-v4]` fails because it requires
+     # OpenGL access which is not possible inside the sandbox.
+     "test_render_mode"

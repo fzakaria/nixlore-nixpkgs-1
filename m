@@ -1,15 +1,17 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bcachefs: unlock-bcachefs-*.service fails with `device = "UUID=..."`
-Date: Wed, 25 Jun 2025 10:40:15 +0000
-Message-ID: <317901.c3004298580@nixpkgs.nixlore.dev>
-In-Reply-To: <317901@nixpkgs.nixlore.dev>
-References: <317901@nixpkgs.nixlore.dev>
+Subject: Re: Add `pnpmInstallHook`?
+Date: Sat, 28 Jun 2025 15:26:01 +0000
+Message-ID: <317927.c3015491907@nixpkgs.nixlore.dev>
+In-Reply-To: <317927@nixpkgs.nixlore.dev>
+References: <317927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/317901#issuecomment-3004298580
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/317927#issuecomment-3015491907
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Finally created a PR to fix this. Please review. #419830
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/could-pnpm2nix-be-derivation-per-package/66183/1

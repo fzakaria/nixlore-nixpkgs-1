@@ -1,17 +1,15 @@
-From: "dylanmtaylor" <dylanmtaylor@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome-extensions-cli: 0.10.5 -> 0.10.6
-Date: Sat, 28 Jun 2025 14:05:42 +0000
-Message-ID: <420764.r2968573775@nixpkgs.nixlore.dev>
-In-Reply-To: <420764@nixpkgs.nixlore.dev>
-References: <420764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] incus-ui-canonical: 0.15.4 -> 0.17.1.0
+Date: Sat, 28 Jun 2025 14:08:58 +0000
+Message-ID: <420589.merged.1751119738@nixpkgs.nixlore.dev>
+In-Reply-To: <420589@nixpkgs.nixlore.dev>
+References: <420589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420764#pullrequestreview-2968573775
-X-GitHub-Login: dylanmtaylor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420589
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: dylanmtaylor <dylanmtaylor@users.noreply.github.com>
+Merged into master as 4e564f2ed6e3fcb416d9b44e100dff59ff94c2bb.

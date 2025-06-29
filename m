@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] nexus: mark as insecure and remove inactive maintainers
-Date: Sun, 29 Jun 2025 17:28:44 +0000
-Message-ID: <421051.merged.1751218124@nixpkgs.nixlore.dev>
-In-Reply-To: <421051@nixpkgs.nixlore.dev>
-References: <421051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.langchain-mongodb: 0.2.0 -> 0.2.0.dev1
+Date: Sun, 29 Jun 2025 17:29:07 +0000
+Message-ID: <420910.c3016895479@nixpkgs.nixlore.dev>
+In-Reply-To: <420910@nixpkgs.nixlore.dev>
+References: <420910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421051
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420910#issuecomment-3016895479
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 27ffd7b2cf43f26dadccfe5ce28f6aba8af79bf9.
+Not going to merge ".dev" release, wait for the next fully numbered release.

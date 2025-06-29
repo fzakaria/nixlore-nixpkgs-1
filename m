@@ -1,19 +1,52 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11]: codeblocks: 20.03 -> 25.03
-Date: Sun, 29 Jun 2025 10:43:55 +0000
-Message-ID: <420921.c3016579936@nixpkgs.nixlore.dev>
-In-Reply-To: <420921@nixpkgs.nixlore.dev>
-References: <420921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.env-extra: fix flaky test failures
+Date: Sun, 29 Jun 2025 10:45:07 +0000
+Message-ID: <420873.c3016580666@nixpkgs.nixlore.dev>
+In-Reply-To: <420873@nixpkgs.nixlore.dev>
+References: <420873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420921#issuecomment-3016579936
-X-GitHub-Login: kashw2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420873#issuecomment-3016580666
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The original commit removed plenty of patches - this one doesn't. Why?
-> 
-> Also Eval is failing.
+## `nixpkgs-review` result
 
-Made a mistake when resolving the cherrypick conflict the second time around after performing a hard reset on release-24.11. Should be resolved now. Thanks for picking up on it
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 420873`
+Commit: `de3611a70226356e87fbfa52e5657712b0bf35a3`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- haskellPackages.env-extra
+- haskellPackages.env-extra.doc
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- haskellPackages.env-extra
+- haskellPackages.env-extra.doc
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- haskellPackages.env-extra
+- haskellPackages.env-extra.doc
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- haskellPackages.env-extra
+- haskellPackages.env-extra.doc

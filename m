@@ -1,15 +1,15 @@
-From: "komar007" <komar007@users.noreply.github.com>
+From: "invertedEcho" <invertedEcho@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: linuxKernel.packages.linux: black screen/freeze after wake up from hibernate on amdgpu/framework laptop 13
-Date: Sun, 29 Jun 2025 20:44:16 +0000
-Message-ID: <413932.c3017089548@nixpkgs.nixlore.dev>
-In-Reply-To: <413932@nixpkgs.nixlore.dev>
-References: <413932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] beammp-launcher: init at 2.4.0
+Date: Sun, 29 Jun 2025 20:52:14 +0000
+Message-ID: <413940.c3017102815@nixpkgs.nixlore.dev>
+In-Reply-To: <413940@nixpkgs.nixlore.dev>
+References: <413940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/413932#issuecomment-3017089548
-X-GitHub-Login: komar007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413940#issuecomment-3017102815
+X-GitHub-Login: invertedEcho
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If anyone's interested, I've experienced a complete freeze after resume from hibernate on amdgpu, ryzen 5 7640U (framework 13 laptop) on 6.12.34, so I'm back to 6.12.31:) I guess something has been really unstable on the kernel side for AMD recently.
+Also, I will test this throughly with BeamNG installed, once I find the time in the following days..

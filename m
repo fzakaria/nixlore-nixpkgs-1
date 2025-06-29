@@ -1,15 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: linux: thunderbolt dock doesn't work on kernel 6.12.34
-Date: Sun, 29 Jun 2025 16:56:46 +0000
-Message-ID: <420730.c3016859338@nixpkgs.nixlore.dev>
-In-Reply-To: <420730@nixpkgs.nixlore.dev>
-References: <420730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] steam-lancache-prefill: init at 3.3.0
+Date: Sun, 29 Jun 2025 16:56:48 +0000
+Message-ID: <420791.r2969333977@nixpkgs.nixlore.dev>
+In-Reply-To: <420791@nixpkgs.nixlore.dev>
+References: <420791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/420730#issuecomment-3016859338
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420791#pullrequestreview-2969333977
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(Unless you want to do that part yourself, of course, which would be very welcome!)
+Approved.
+
+Reviewed-by: acid-bong <acid-bong@users.noreply.github.com>

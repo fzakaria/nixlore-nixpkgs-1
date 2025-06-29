@@ -1,30 +1,21 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] isle-portable: init at 0-unstable-2025-06-23
-Date: Sun, 29 Jun 2025 21:48:50 +0000
-Message-ID: <419421.r2969472048@nixpkgs.nixlore.dev>
-In-Reply-To: <419421@nixpkgs.nixlore.dev>
-References: <419421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lp_solve: fix cross-compilation
+Date: Sun, 29 Jun 2025 22:33:37 +0000
+Message-ID: <419322.r2969559034@nixpkgs.nixlore.dev>
+In-Reply-To: <419322@nixpkgs.nixlore.dev>
+References: <419322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419421#pullrequestreview-2969472048
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419322#pullrequestreview-2969559034
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+nice
 
-Command: `nixpkgs-review pr 419421`
-Commit: `c535a1bda86b3beb04e65ecc901617f858c7a0fe`
+the emulator stuff is pretty specific to us, but upstream would probably be interested in taking the CC, AR and RANLIB changes if you get an extra moment to submit those. [looks like](https://groups.google.com/g/lp_solve/c/4GNqUKBQXnA) development has migrated to Github (CC @sergei-mironov if you want to check the validity of that post & update our sources for lp_solve if it's accurate).
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- isle-portable
-- isle-portable.lib
-
-Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
+Reviewed-by: uninsane <uninsane@users.noreply.github.com>

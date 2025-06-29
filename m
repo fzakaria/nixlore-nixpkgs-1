@@ -1,15 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "jasoncrevier" <jasoncrevier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] networkmanager: drop hard dependency on openconnect and cleanup plugin handling
-Date: Sun, 29 Jun 2025 20:34:43 +0000
-Message-ID: <421042.c3017081359@nixpkgs.nixlore.dev>
-In-Reply-To: <421042@nixpkgs.nixlore.dev>
-References: <421042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] heynote: 2.2.2 -> 2.3.2
+Date: Sun, 29 Jun 2025 20:35:08 +0000
+Message-ID: <420945.c3017081748@nixpkgs.nixlore.dev>
+In-Reply-To: <420945@nixpkgs.nixlore.dev>
+References: <420945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421042#issuecomment-3017081359
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420945#issuecomment-3017081748
+X-GitHub-Login: jasoncrevier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Uh but the manual build should probably be fixed :)
+@NixOS/nixpkgs-merge-bot merge

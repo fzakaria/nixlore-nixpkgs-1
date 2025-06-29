@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pyahocorasick: 2.1.0 -> 2.2.0
-Date: Sat, 28 Jun 2025 23:02:53 +0000
-Message-ID: <417661.merged.1751151773@nixpkgs.nixlore.dev>
-In-Reply-To: <417661@nixpkgs.nixlore.dev>
-References: <417661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pure-sasl: init at 0.6.2
+Date: Sun, 29 Jun 2025 00:45:26 +0000
+Message-ID: <417583.merged.1751157926@nixpkgs.nixlore.dev>
+In-Reply-To: <417583@nixpkgs.nixlore.dev>
+References: <417583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417661
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417583
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aff4505986ac10252725a15b5147669d26b0e088.
+Merged into master as 35d2d19bbec40ef3dadd9810c08364bc9ed48f4d.

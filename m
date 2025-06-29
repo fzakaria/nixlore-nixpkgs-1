@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protoc-gen-dart: 22.3.0 -> 22.4.0
-Date: Sun, 29 Jun 2025 21:53:22 +0000
-Message-ID: <420901.c3017165217@nixpkgs.nixlore.dev>
-In-Reply-To: <420901@nixpkgs.nixlore.dev>
-References: <420901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.clldutils: 3.21.0 -> 3.24.2
+Date: Sun, 29 Jun 2025 22:02:02 +0000
+Message-ID: <420728.c3017175027@nixpkgs.nixlore.dev>
+In-Reply-To: <420728@nixpkgs.nixlore.dev>
+References: <420728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420901#issuecomment-3017165217
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420728#issuecomment-3017175027
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+I spent all of yesterday working on the same thing 🤣
+
+In any case, I learned things.

@@ -1,32 +1,34 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "cipharius" <cipharius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/installer: ship the minimal ISO with networkmanager
-Date: Sun, 29 Jun 2025 20:03:31 +0000
-Message-ID: <421082.rc2173897153@nixpkgs.nixlore.dev>
-In-Reply-To: <421082.patch.1ef7d6322889@nixpkgs.nixlore.dev>
-References: <421082@nixpkgs.nixlore.dev> <421082.patch.1ef7d6322889@nixpkgs.nixlore.dev>
+Subject: arcan: disable tracy
+Date: Sun, 29 Jun 2025 20:06:02 +0000
+Message-ID: <421103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421082#discussion_r2173897153
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/421103
+X-GitHub-Login: cipharius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/installation/installing.chapter.md b/nixos/doc/manual/installation/installing.chapter.md
-> @@ -154,54 +154,13 @@ The boot process should have brought up networking (check `ip
-> [...]
->  
-> -On the graphical installer, you can configure the network, wifi
-> -included, through NetworkManager. Using the `nmtui` program, you can do
-> -so even in a non-graphical session. If you prefer to configure the
-> -network manually, disable NetworkManager with
-> +You can configure the network, wifi included, through NetworkManager.
-> +Using the `nmtui` program, you can do so even in a non-graphical session.
-> + If you prefer to configure the network manually, disable NetworkManager with
+Arcan package currently has tracy enabled by default which undermines arcan security.
+Tracy integration is a debug tool and should always be opt-in.
 
-nit:
-```suggestion
-You can configure the network, WiFi included, through NetworkManager.
-Using the `nmtui` program, you can do so even in a non-graphical session.
-If you prefer to configure the network manually, disable NetworkManager with
+I am not familiar with contributing to nixpkgs, so I would really appreciate if someone else could apply this one line fix:
+```patch
+diff --git a/pkgs/by-name/ar/arcan/package.nix b/pkgs/by-name/ar/arcan/package.nix
+index 47f6f512d..5d3e02d8a 100644
+--- a/pkgs/by-name/ar/arcan/package.nix
++++ b/pkgs/by-name/ar/arcan/package.nix
+@@ -53,7 +53,7 @@
+   useStaticLibuvc ? true,
+   useStaticOpenAL ? true,
+   useStaticSqlite ? true,
+-  useTracy ? true,
++  useTracy ? false,
+   # Configurable options
+   sources ? callPackage ./sources.nix { },
+ }:
 ```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/421103

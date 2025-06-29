@@ -1,17 +1,17 @@
-From: "djacu" <djacu@users.noreply.github.com>
+From: "womeier" <womeier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: add idabzo
-Date: Sun, 29 Jun 2025 17:48:42 +0000
-Message-ID: <420819.c3016914608@nixpkgs.nixlore.dev>
-In-Reply-To: <420819@nixpkgs.nixlore.dev>
-References: <420819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rocqPackages.parseque init at 0.3.0
+Date: Sun, 29 Jun 2025 17:49:00 +0000
+Message-ID: <420742.c3016914784@nixpkgs.nixlore.dev>
+In-Reply-To: <420742@nixpkgs.nixlore.dev>
+References: <420742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420819#issuecomment-3016914608
-X-GitHub-Login: djacu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420742#issuecomment-3016914784
+X-GitHub-Login: womeier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Would be easier to add them in the same PR where they are added to the team, but not a blocker for me in this specific case. (normally, we don't want to merge just maintainer entries, because they're stale)
+> @womeier you may want to hack coqPackages.parseque so as to act as a wrapper for Coq >= 9.0 (as done for stdlib and bignums for instance)
 
-@wolfgangwalther Thanks for the information. Can you explain what you mean by stale. I do not understand what it means in this context.
+will there still be coqPackages_9_2 etc.? (I assumed that one would use rocqPackages for later versions)

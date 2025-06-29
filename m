@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] nushellPlugins.*: refactor, add checks, mark some as broken
-Date: Sun, 29 Jun 2025 18:08:50 +0000
-Message-ID: <420675.merged.1751220530@nixpkgs.nixlore.dev>
-In-Reply-To: <420675@nixpkgs.nixlore.dev>
-References: <420675@nixpkgs.nixlore.dev>
+Subject: Re: kitty: Failed to find executable TERMINFO
+Date: Sun, 29 Jun 2025 18:09:25 +0000
+Message-ID: <420903.c3016938585@nixpkgs.nixlore.dev>
+In-Reply-To: <420903@nixpkgs.nixlore.dev>
+References: <420903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420675
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/420903#issuecomment-3016938585
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 67c6a0c938fb6e6c3685f3f9240092a03daf49e5.
+Also, its just rust+clap. Without arguments, nothing special is going on. The shim is extremely simple, and if this is broken then likely more rust apps are broken too... Though, as noted above, i can't really test anything right now...

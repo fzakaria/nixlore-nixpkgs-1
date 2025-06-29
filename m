@@ -1,27 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nicolas-goudry" <nicolas-goudry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] **/README.md: one sentence per line
-Date: Sun, 29 Jun 2025 17:41:11 +0000
-Message-ID: <421062.c3016909041@nixpkgs.nixlore.dev>
-In-Reply-To: <421062@nixpkgs.nixlore.dev>
-References: <421062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.osc-sdk-python: 0.33.0 -> 0.34.0
+Date: Sun, 29 Jun 2025 17:42:14 +0000
+Message-ID: <421058.r2969355770@nixpkgs.nixlore.dev>
+In-Reply-To: <421058@nixpkgs.nixlore.dev>
+References: <421058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421062#issuecomment-3016909041
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421058#pullrequestreview-2969355770
+X-GitHub-Login: nicolas-goudry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm also wondering if this is something that can be automated/enforced using treefmt, at some point? 🤔
-> 
-> Although, auto-formatting markdown isn't easy... Maybe we could use pandoc's lua filters to ensure we only check _paragraphs_ and ignore code-blocks (etc)? Or maybe there's an existing sentence-per-line formatter out there?
+Approved.
 
-Related PR / discussion: https://github.com/NixOS/nixpkgs/pull/406256#discussion_r2122790235
-
-> Would it be worth adding the change to git-blame-ignore-revs? If so, maybe squashing into a single `treewide` would make sense.
-
-Oh yeah, will do.
-
-> If you used a command to do this
-
-Nope, all manual labour.
+Reviewed-by: nicolas-goudry <nicolas-goudry@users.noreply.github.com>

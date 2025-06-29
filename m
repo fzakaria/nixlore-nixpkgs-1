@@ -1,27 +1,32 @@
-From: "Zahrun" <Zahrun@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] speedify: init at 15.6.4-12495
-Date: Sun, 29 Jun 2025 16:43:50 +0000
-Message-ID: <415937.rc2173826675@nixpkgs.nixlore.dev>
-In-Reply-To: <415937.rc2150013205@nixpkgs.nixlore.dev>
-References: <415937@nixpkgs.nixlore.dev> <415937.rc2150013205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.dendropy: 5.0.6 -> 5.0.8
+Date: Sun, 29 Jun 2025 19:11:10 +0000
+Message-ID: <415907.c3016999251@nixpkgs.nixlore.dev>
+In-Reply-To: <415907@nixpkgs.nixlore.dev>
+References: <415907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415937#discussion_r2173826675
-X-GitHub-Login: Zahrun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415907#issuecomment-3016999251
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sp/speedify/package.nix b/pkgs/by-name/sp/speedify/package.nix
-> @@ -0,0 +1,62 @@
-> [...]
-> +    runHook preInstall
-> +
-> +    substituteInPlace "usr/share/speedify/SpeedifyStartup.sh" \
-> +      --replace-fail '/usr/share/' "$out/share/"
-> +    substituteInPlace "usr/share/speedify/SpeedifyShutdown.sh" \
-> +      --replace-fail '/usr/share/' "$out/share/"
-> +    substituteInPlace "usr/share/speedify/GenerateLogs.sh" \
-> +      --replace-fail '/usr/share/' "$out/share/"
+## `nixpkgs-review` result
 
-Done
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 415907`
+Commit: `45d7516fb70f3a88e8692b76cd8c34561a161adb`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- phylophlan
+- phylophlan.dist
+- python312Packages.dendropy
+- python312Packages.dendropy.dist
+- python313Packages.dendropy
+- python313Packages.dendropy.dist

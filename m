@@ -1,29 +1,19 @@
 From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] memcached-exporter: init at 0.15.3
-Date: Sun, 29 Jun 2025 07:58:57 +0000
-Message-ID: <420752.rc2173638551@nixpkgs.nixlore.dev>
-In-Reply-To: <420752.patch.55d6bce7d86e@nixpkgs.nixlore.dev>
-References: <420752@nixpkgs.nixlore.dev> <420752.patch.55d6bce7d86e@nixpkgs.nixlore.dev>
+Date: Sun, 29 Jun 2025 07:59:30 +0000
+Message-ID: <420752.r2969124468@nixpkgs.nixlore.dev>
+In-Reply-To: <420752@nixpkgs.nixlore.dev>
+References: <420752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420752#discussion_r2173638551
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420752#pullrequestreview-2969124468
 X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/me/memcached-exporter/package.nix b/pkgs/by-name/me/memcached-exporter/package.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +buildGoModule rec {
-> +  pname = "memcached-exporter";
-> +  version = "0.15.3";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "prometheus";
-> +    repo = "memcached_exporter";
-> +    tag = "v${version}";
+Changes requested.
 
-```suggestion
-    tag = "v${finalAttrs.version}";
-```
+Moin. One thang tho.
+
+The rest looks great

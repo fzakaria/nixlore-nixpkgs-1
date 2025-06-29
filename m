@@ -1,80 +1,342 @@
 From: "Peter Becich" <peterbecich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] haskellPackages.cabal2nix: unstable-2025-04-30 -> unstable-2025-06-14
-Date: Sun, 29 Jun 2025 21:57:54 +0000
-Message-ID: <421127.patch.4d5170aadd8b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] haskellPackages: regenerate package set based on current config
+Date: Sun, 29 Jun 2025 21:57:55 +0000
+Message-ID: <421127.patch.5e6d29f0b21c@nixpkgs.nixlore.dev>
 In-Reply-To: <421127@nixpkgs.nixlore.dev>
 References: <421127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421127/commits/4d5170aadd8ba4618df97f6e235b6286c81a10d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421127/commits/5e6d29f0b21cd887a1e3920bd432a2de52f552fe
 X-GitHub-Login: peterbecich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This update fixes the `regenerate-hackage-packages` script.
-
 ```
-./maintainers/scripts/haskell/update-cabal2nix-unstable.sh
+./maintainers/scripts/haskell/regenerate-hackage-packages.sh
 ```
 
-Previously, `regenerate-hackage-packages` failed with:
-```
-...
-hackage2nix: user error (cannot parse cabal file /nix/store/kmz1d73l5k1nhv5269dl5i68yjwlbcir-unpacked-cabal-hashes/pms-application-service/0.0.3.0/pms-application-service.cabal)
-hackage2nix: thread blocked indefinitely in an MVar operation
-```
+No update of Hackage or Stackage.
 ---
- .../development/haskell-modules/cabal2nix-unstable.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ .../transitive-broken.yaml                    |   3 -
+ .../haskell-modules/hackage-packages.nix      | 258 ++++++++----------
+ 2 files changed, 119 insertions(+), 142 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/cabal2nix-unstable.nix b/pkgs/development/haskell-modules/cabal2nix-unstable.nix
-index 8a0cda37add8..7daf09ffe0dd 100644
---- a/pkgs/development/haskell-modules/cabal2nix-unstable.nix
-+++ b/pkgs/development/haskell-modules/cabal2nix-unstable.nix
-@@ -3,7 +3,6 @@
-   mkDerivation,
-   aeson,
-   ansi-terminal,
--  ansi-wl-pprint,
-   base,
-   bytestring,
-   Cabal,
-@@ -24,6 +23,7 @@
-   mtl,
-   optparse-applicative,
-   pretty,
-+  prettyprinter,
-   process,
-   split,
-   tasty,
-@@ -35,10 +35,10 @@
- }:
- mkDerivation {
-   pname = "cabal2nix";
--  version = "unstable-2025-04-30";
-+  version = "unstable-2025-06-14";
-   src = fetchzip {
--    url = "https://github.com/NixOS/cabal2nix/archive/fbe593fe71b916861b97117dfb91f7aae9c4fcce.tar.gz";
--    sha256 = "0sdyyawsz5zl2ffg4h4r3xcf73gfz9v0vgahccbp01if3m2g7p0y";
-+    url = "https://github.com/NixOS/cabal2nix/archive/e9e2ebd9ab5c89c6cd55dd2c568dd46086f2addb.tar.gz";
-+    sha256 = "0in0vab4vihamdhf0zs8y22dwm7h4fqzryq47cxb48cxg29rfz9y";
-   };
-   postUnpack = "sourceRoot+=/cabal2nix; echo source root reset to $sourceRoot";
-   isLibrary = true;
-@@ -46,7 +46,6 @@ mkDerivation {
-   libraryHaskellDepends = [
-     aeson
-     ansi-terminal
--    ansi-wl-pprint
-     base
-     bytestring
-     Cabal
-@@ -62,6 +61,7 @@ mkDerivation {
-     lens
-     optparse-applicative
-     pretty
-+    prettyprinter
-     process
-     split
-     text
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
+index 5acdf7a5a59c..a7d4dc95eb40 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
+@@ -277,7 +277,6 @@ dont-distribute-packages:
+  - bitcoin-api-extra
+  - bitcoin-block
+  - bitcoin-tx
+- - bitcoin-types
+  - bitcoind-regtest
+  - Bitly
+  - bitly-cli
+@@ -2205,7 +2204,6 @@ dont-distribute-packages:
+  - MFlow
+  - Mhailist
+  - Michelangelo
+- - micro-gateway
+  - microformats2-types
+  - MicroHs
+  - MicrosoftTranslator
+@@ -3148,7 +3146,6 @@ dont-distribute-packages:
+  - sibe
+  - sigma-ij
+  - signals
+- - signature
+  - signify-hs
+  - silvi
+  - simgi
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index 09ce986b32a2..757263097f4a 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -108139,7 +108139,6 @@ self: {
+       ];
+       description = "Provides consistent low-level types used commonly among Bitcoin implementations";
+       license = lib.licenses.mit;
+-      hydraPlatforms = lib.platforms.none;
+     }
+   ) { };
+ 
+@@ -421049,142 +421048,125 @@ self: {
+     }
+   ) { };
+ 
+-  "liquid-fixpoint" =
+-    callPackage
+-      (
+-        {
+-          mkDerivation,
+-          aeson,
+-          ansi-terminal,
+-          array,
+-          ascii-progress,
+-          async,
+-          attoparsec,
+-          base,
+-          binary,
+-          boxes,
+-          bytestring,
+-          cereal,
+-          cmdargs,
+-          containers,
+-          deepseq,
+-          directory,
+-          fgl,
+-          filepath,
+-          git,
+-          hashable,
+-          intern,
+-          lens-family,
+-          megaparsec,
+-          mtl,
+-          nettools,
+-          optparse-applicative,
+-          parallel,
+-          parser-combinators,
+-          pretty,
+-          process,
+-          rest-rewrite,
+-          smtlib-backends,
+-          smtlib-backends-process,
+-          stm,
+-          store,
+-          syb,
+-          tagged,
+-          tasty,
+-          tasty-ant-xml,
+-          tasty-hunit,
+-          tasty-quickcheck,
+-          tasty-rerun,
+-          text,
+-          transformers,
+-          unordered-containers,
+-          vector,
+-          z3,
+-        }:
+-        mkDerivation {
+-          pname = "liquid-fixpoint";
+-          version = "0.9.6.3.3";
+-          sha256 = "07dpgi5iwi1kf182vpcy5h3xq3bjxsvp16ayafbr0wv8wxg6l5ib";
+-          configureFlags = [ "-fbuild-external" ];
+-          isLibrary = true;
+-          isExecutable = true;
+-          libraryHaskellDepends = [
+-            aeson
+-            ansi-terminal
+-            array
+-            ascii-progress
+-            async
+-            attoparsec
+-            base
+-            binary
+-            boxes
+-            bytestring
+-            cereal
+-            cmdargs
+-            containers
+-            deepseq
+-            directory
+-            fgl
+-            filepath
+-            hashable
+-            intern
+-            lens-family
+-            megaparsec
+-            mtl
+-            parallel
+-            parser-combinators
+-            pretty
+-            process
+-            rest-rewrite
+-            smtlib-backends
+-            smtlib-backends-process
+-            stm
+-            store
+-            syb
+-            text
+-            transformers
+-            unordered-containers
+-            vector
+-          ];
+-          executableHaskellDepends = [ base ];
+-          testHaskellDepends = [
+-            base
+-            containers
+-            directory
+-            filepath
+-            hashable
+-            mtl
+-            optparse-applicative
+-            process
+-            stm
+-            tagged
+-            tasty
+-            tasty-ant-xml
+-            tasty-hunit
+-            tasty-quickcheck
+-            tasty-rerun
+-            text
+-            transformers
+-            unordered-containers
+-          ];
+-          testSystemDepends = [
+-            git
+-            nettools
+-            z3
+-          ];
+-          doCheck = false;
+-          description = "Predicate Abstraction-based Horn-Clause/Implication Constraint Solver";
+-          license = lib.licenses.bsd3;
+-          hydraPlatforms = lib.platforms.none;
+-          mainProgram = "fixpoint";
+-          broken = true;
+-        }
+-      )
+-      {
+-        inherit (pkgs) git;
+-        inherit (pkgs) nettools;
+-        inherit (pkgs) z3;
+-      };
++  "liquid-fixpoint" = callPackage (
++    {
++      mkDerivation,
++      aeson,
++      ansi-terminal,
++      array,
++      ascii-progress,
++      async,
++      attoparsec,
++      base,
++      binary,
++      boxes,
++      bytestring,
++      cereal,
++      cmdargs,
++      containers,
++      deepseq,
++      directory,
++      fgl,
++      filepath,
++      hashable,
++      intern,
++      lens-family,
++      megaparsec,
++      mtl,
++      optparse-applicative,
++      parallel,
++      parser-combinators,
++      pretty,
++      process,
++      rest-rewrite,
++      smtlib-backends,
++      smtlib-backends-process,
++      stm,
++      store,
++      syb,
++      tagged,
++      tasty,
++      tasty-ant-xml,
++      tasty-hunit,
++      tasty-quickcheck,
++      tasty-rerun,
++      text,
++      transformers,
++      unordered-containers,
++      vector,
++    }:
++    mkDerivation {
++      pname = "liquid-fixpoint";
++      version = "0.9.6.3.3";
++      sha256 = "07dpgi5iwi1kf182vpcy5h3xq3bjxsvp16ayafbr0wv8wxg6l5ib";
++      isLibrary = true;
++      isExecutable = true;
++      libraryHaskellDepends = [
++        aeson
++        ansi-terminal
++        array
++        ascii-progress
++        async
++        attoparsec
++        base
++        binary
++        boxes
++        bytestring
++        cereal
++        cmdargs
++        containers
++        deepseq
++        directory
++        fgl
++        filepath
++        hashable
++        intern
++        lens-family
++        megaparsec
++        mtl
++        parallel
++        parser-combinators
++        pretty
++        process
++        rest-rewrite
++        smtlib-backends
++        smtlib-backends-process
++        stm
++        store
++        syb
++        text
++        transformers
++        unordered-containers
++        vector
++      ];
++      executableHaskellDepends = [ base ];
++      testHaskellDepends = [
++        base
++        containers
++        directory
++        filepath
++        hashable
++        mtl
++        optparse-applicative
++        process
++        stm
++        tagged
++        tasty
++        tasty-ant-xml
++        tasty-hunit
++        tasty-quickcheck
++        tasty-rerun
++        text
++        transformers
++        unordered-containers
++      ];
++      description = "Predicate Abstraction-based Horn-Clause/Implication Constraint Solver";
++      license = lib.licenses.bsd3;
++      hydraPlatforms = lib.platforms.none;
++      mainProgram = "fixpoint";
++      broken = true;
++    }
++  ) { };
+ 
+   "liquid-ghc-prim" = callPackage (
+     {
+@@ -444398,7 +444380,6 @@ self: {
+       ];
+       description = "A Micro service gateway";
+       license = lib.licenses.bsd3;
+-      hydraPlatforms = lib.platforms.none;
+       mainProgram = "simple-gateway";
+     }
+   ) { };
+@@ -607253,7 +607234,6 @@ self: {
+       ];
+       description = "Hmac sha256 signature json and http payload";
+       license = lib.licenses.bsd3;
+-      hydraPlatforms = lib.platforms.none;
+     }
+   ) { };
+ 

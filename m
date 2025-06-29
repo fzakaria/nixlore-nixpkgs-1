@@ -1,17 +1,17 @@
-From: "wentasah" <wentasah@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] redmine: Move optional gems to Gemfile.local
-Date: Sun, 29 Jun 2025 06:44:16 +0000
-Message-ID: <412665.c3016351661@nixpkgs.nixlore.dev>
-In-Reply-To: <412665@nixpkgs.nixlore.dev>
-References: <412665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] duplicati: 2.1.0.2 -> 2.1.0.5
+Date: Sun, 29 Jun 2025 08:02:35 +0000
+Message-ID: <412906.c3016392998@nixpkgs.nixlore.dev>
+In-Reply-To: <412906@nixpkgs.nixlore.dev>
+References: <412906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412665#issuecomment-3016351661
-X-GitHub-Login: wentasah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412906#issuecomment-3016392998
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks. Deleting caches and restarting redmine didn't help. But then I tried to change the NixOS configuration and switch to it, than change and switch back and redmine started.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Update: The above is not true. I accidentally switched to older nixpkgs without this PR. After switching to the current nixpkgs, the problem still appears.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5623

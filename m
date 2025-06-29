@@ -1,38 +1,51 @@
-From: "r-vdp" <ramses@well-founded.dev>
+From: =?utf-8?q?Felix_Schr=C3=B6ter?= <dev@felschr.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 086/100] nixos/systemd-oomd: use the correct name for the top-level user slice
-Date: Sun, 29 Jun 2025 12:12:28 +0000
-Message-ID: <420968.patch.54f759989dd2@nixpkgs.nixlore.dev>
+Subject: [PATCH 087/100] tor-browser: 14.5.3 -> 14.5.4
+Date: Sun, 29 Jun 2025 12:12:29 +0000
+Message-ID: <420968.patch.3638879cfc9c@nixpkgs.nixlore.dev>
 In-Reply-To: <420968@nixpkgs.nixlore.dev>
 References: <420968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420968/commits/54f759989dd29b5b903387e5011ce719fd72705d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420968/commits/3638879cfc9c71580bde39df6f86dcb7f2de7a52
 X-GitHub-Login: zax71
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`user-.slice` does not seem to exist, and the config we generate for it is
-rejected by systemd (see `systemctl status user-.slice`).
-I suppose that what was really intended here, was to configure
-`user.slice`, which is the one that is documented in `man systemd.special`.
-
-Reported-by: Ian Sollars <Ian.Sollars@brussels.msf.org>
-(cherry picked from commit c28b3143da407c0208a8b57b60b0d236c3196790)
+https://blog.torproject.org/new-release-tor-browser-1454/
+(cherry picked from commit 53b2719cd353516b4426ab1749ca63e133848c6a)
 ---
- nixos/modules/system/boot/systemd/oomd.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/to/tor-browser/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/modules/system/boot/systemd/oomd.nix b/nixos/modules/system/boot/systemd/oomd.nix
-index bf162288c142..d7df8903367b 100644
---- a/nixos/modules/system/boot/systemd/oomd.nix
-+++ b/nixos/modules/system/boot/systemd/oomd.nix
-@@ -68,7 +68,7 @@ in
-       ManagedOOMMemoryPressure = "kill";
-       ManagedOOMMemoryPressureLimit = lib.mkDefault "80%";
-     };
--    systemd.slices."user-".sliceConfig = lib.mkIf cfg.enableUserSlices {
-+    systemd.slices."user".sliceConfig = lib.mkIf cfg.enableUserSlices {
-       ManagedOOMMemoryPressure = "kill";
-       ManagedOOMMemoryPressureLimit = lib.mkDefault "80%";
-     };
+diff --git a/pkgs/by-name/to/tor-browser/package.nix b/pkgs/by-name/to/tor-browser/package.nix
+index 2afc14771898..3d5241af75c0 100644
+--- a/pkgs/by-name/to/tor-browser/package.nix
++++ b/pkgs/by-name/to/tor-browser/package.nix
+@@ -109,7 +109,7 @@ lib.warnIf (useHardenedMalloc != null)
+         ++ lib.optionals mediaSupport [ ffmpeg ]
+       );
+ 
+-      version = "14.5.3";
++      version = "14.5.4";
+ 
+       sources = {
+         x86_64-linux = fetchurl {
+@@ -119,7 +119,7 @@ lib.warnIf (useHardenedMalloc != null)
+             "https://tor.eff.org/dist/torbrowser/${version}/tor-browser-linux-x86_64-${version}.tar.xz"
+             "https://tor.calyxinstitute.org/dist/torbrowser/${version}/tor-browser-linux-x86_64-${version}.tar.xz"
+           ];
+-          hash = "sha256-1MgXLdoRrmwFAG2JtkCUa2NQ/H3Xxd9+2jbV+fRRVXA=";
++          hash = "sha256-27Wq9VwFB85swQZIRQMKZgeUeb/SgQ04aaWmZtlpY9s=";
+         };
+ 
+         i686-linux = fetchurl {
+@@ -129,7 +129,7 @@ lib.warnIf (useHardenedMalloc != null)
+             "https://tor.eff.org/dist/torbrowser/${version}/tor-browser-linux-i686-${version}.tar.xz"
+             "https://tor.calyxinstitute.org/dist/torbrowser/${version}/tor-browser-linux-i686-${version}.tar.xz"
+           ];
+-          hash = "sha256-T6BdLhEXYzo3zIJZ2aREjAWmIRDV/xtVhVvkDUozoo4=";
++          hash = "sha256-OgexrnQWGYSf9g3Le/LyBcpGo3xFqpCMq1NUHF5fi9M=";
+         };
+       };
+ 

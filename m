@@ -1,39 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?=C2=B7=F0=90=91=91=F0=90=91=B4=F0=90=91=95=F0=90=91=91?= =?utf-8?q?=F0=90=91=A9=F0=90=91=A4?= <toastal@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] libxeddsa: 2.0.0 -> 2.0.1
-Date: Sun, 29 Jun 2025 12:11:38 +0000
-Message-ID: <420968.patch.8c1b297d9f97@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] factorPackages.buildFactorVocab: fix find directory typo
+Date: Sun, 29 Jun 2025 12:11:39 +0000
+Message-ID: <420968.patch.4910d5a8cc03@nixpkgs.nixlore.dev>
 In-Reply-To: <420968@nixpkgs.nixlore.dev>
 References: <420968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420968/commits/8c1b297d9f9738b4b4ba9689b4cf00e06360719b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420968/commits/4910d5a8cc03027ea188c2691e9a9af03d82edfe
 X-GitHub-Login: zax71
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0449b4bda4d91031193561d2a66c9fcc18c2ef02)
+(cherry picked from commit 0c84d34f95dbd0dd15eb47a93d2464a799f0cfb1)
 ---
- pkgs/by-name/li/libxeddsa/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/compilers/factor-lang/mk-vocab.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/li/libxeddsa/package.nix b/pkgs/by-name/li/libxeddsa/package.nix
-index 7b33a5a3f02a..123c8a070343 100644
---- a/pkgs/by-name/li/libxeddsa/package.nix
-+++ b/pkgs/by-name/li/libxeddsa/package.nix
-@@ -8,13 +8,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libxeddsa";
--  version = "2.0.0";
-+  version = "2.0.1";
- 
-   src = fetchFromGitHub {
-     owner = "Syndace";
-     repo = "libxeddsa";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-kdy+S51nQstRFGw5mIW3TW+WBNynHLpmFC1t6Mc02K4=";
-+    hash = "sha256-4xBZ3Ul2Mm5fz/vfulFQmWC6+CQB/egiw7NsC/GrUyw=";
-   };
- 
-   strictDeps = true;
+diff --git a/pkgs/development/compilers/factor-lang/mk-vocab.nix b/pkgs/development/compilers/factor-lang/mk-vocab.nix
+index 9d5925aa6de0..3d929498fbac 100644
+--- a/pkgs/development/compilers/factor-lang/mk-vocab.nix
++++ b/pkgs/development/compilers/factor-lang/mk-vocab.nix
+@@ -41,7 +41,7 @@ drvArgs:
+             base=$(basename "${finalAttrs.vocabName}")
+             root=''${fname%$base}
+             root=''${root:-.}
+-            find "$root" -mindepth 1 -maxdepth 1 -type -d \
++            find "$root" -mindepth 1 -maxdepth 1 -type d \
+                 -not \( -name bin -or -name doc -or -name lib \) -exec \
+                 cp -r -t "$out/lib/factor/${finalAttrs.vocabRoot}" {} \+
+         else

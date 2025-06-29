@@ -1,15 +1,18 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.requirements-parser: 0.11.0 -> 0.13.0
-Date: Sun, 29 Jun 2025 05:28:59 +0000
-Message-ID: <410485.merged.1751174939@nixpkgs.nixlore.dev>
-In-Reply-To: <410485@nixpkgs.nixlore.dev>
-References: <410485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neovim: Make it possible to configure using Lua
+Date: Sun, 29 Jun 2025 14:41:49 +0000
+Message-ID: <410308.c3016759723@nixpkgs.nixlore.dev>
+In-Reply-To: <410308@nixpkgs.nixlore.dev>
+References: <410308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410485
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410308#issuecomment-3016759723
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c7327b1796a390e2c4821db14737defb5490b714.
+This change introduces a breaking change for [users](https://github.com/search?q=lang%3Anix+luaRcContent&type=code) who pass `luaRcContent` directly to `makeNeovimConfig`.
+
+Their Lua configuration will no longer be loaded without any warning or error message.
+This is particularly problematic because users won't immediately know why their Neovim configuration stopped working.

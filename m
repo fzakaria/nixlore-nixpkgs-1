@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ifiokjr" <ifiokjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mattermost: disable MySQL tests
-Date: Sun, 29 Jun 2025 17:24:51 +0000
-Message-ID: <419777.c3016886051@nixpkgs.nixlore.dev>
-In-Reply-To: <419777@nixpkgs.nixlore.dev>
-References: <419777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gel: 7.3.0 -> 7.7.0
+Date: Sun, 29 Jun 2025 19:11:37 +0000
+Message-ID: <419762.c3016999989@nixpkgs.nixlore.dev>
+In-Reply-To: <419762@nixpkgs.nixlore.dev>
+References: <419762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419777#issuecomment-3016886051
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419762#issuecomment-3016999989
+X-GitHub-Login: ifiokjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #421064
+I think it should all be working now.

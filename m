@@ -1,72 +1,48 @@
-From: "Felix Kimmel" <felix.kimmel@web.de>
+From: "karstx" <karstx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.pkief.material-icon-theme: 5.23.0 -> 5.24.0 and moved to own directory
-Date: Sun, 29 Jun 2025 17:46:46 +0000
-Message-ID: <421075.patch.b49d9f84d4b7@nixpkgs.nixlore.dev>
-In-Reply-To: <421075@nixpkgs.nixlore.dev>
-References: <421075@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.cynthion: remove future dep
+Date: Sun, 29 Jun 2025 17:51:59 +0000
+Message-ID: <421076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421075/commits/b49d9f84d4b7e7ca3689ee8ca22d0c6338388732
-X-GitHub-Login: TheRobot2105
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421076
+X-GitHub-Login: karstx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../editors/vscode/extensions/default.nix     | 16 +---------------
- .../pkief.material-icon-theme/default.nix     | 19 +++++++++++++++++++
- 2 files changed, 20 insertions(+), 15 deletions(-)
- create mode 100644 pkgs/applications/editors/vscode/extensions/pkief.material-icon-theme/default.nix
+Fixes build for Python 3.13
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index fd53a475f4d9..b3b63b458e00 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -3899,21 +3899,7 @@ let
-         };
-       };
- 
--      pkief.material-icon-theme = buildVscodeMarketplaceExtension {
--        mktplcRef = {
--          name = "material-icon-theme";
--          publisher = "PKief";
--          version = "5.23.0";
--          hash = "sha256-numOqtLBqPKhlHXpdKtzg423vijR0p0a8f9niR2WrCc=";
--        };
--        meta = {
--          description = "Material Design Icons for Visual Studio Code";
--          downloadPage = "https://marketplace.visualstudio.com/items/?itemName=PKief.material-icon-theme";
--          homepage = "https://github.com/material-extensions/vscode-material-icon-theme/blob/main/README.md";
--          license = lib.licenses.mit;
--          maintainers = [ lib.maintainers.therobot2105 ];
--        };
--      };
-+      pkief.material-icon-theme = callPackage ./pkief.material-icon-theme { };
- 
-       pkief.material-product-icons = buildVscodeMarketplaceExtension {
-         mktplcRef = {
-diff --git a/pkgs/applications/editors/vscode/extensions/pkief.material-icon-theme/default.nix b/pkgs/applications/editors/vscode/extensions/pkief.material-icon-theme/default.nix
-new file mode 100644
-index 000000000000..f80e481949c1
---- /dev/null
-+++ b/pkgs/applications/editors/vscode/extensions/pkief.material-icon-theme/default.nix
-@@ -0,0 +1,19 @@
-+{
-+  lib,
-+  vscode-utils,
-+}:
-+vscode-utils.buildVscodeMarketplaceExtension {
-+  mktplcRef = {
-+    name = "material-icon-theme";
-+    publisher = "PKief";
-+    version = "5.24.0";
-+    hash = "sha256-Skc+ib3gY2cLVepOjbBkpwPuUG9C29bh5BOxQOAZNtc=";
-+  };
-+  meta = {
-+    description = "Material Design Icons for Visual Studio Code";
-+    downloadPage = "https://marketplace.visualstudio.com/items/?itemName=PKief.material-icon-theme";
-+    homepage = "https://github.com/material-extensions/vscode-material-icon-theme/blob/main/README.md";
-+    license = lib.licenses.mit;
-+    maintainers = [ lib.maintainers.therobot2105 ];
-+  };
-+}
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/421076
+base-commit: 7e1c0934b450ef57eae5f15692eea626e055f550

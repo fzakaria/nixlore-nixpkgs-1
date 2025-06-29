@@ -1,15 +1,17 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] mattermostLatest: 10.8.1 -> 10.9.1
-Date: Sun, 29 Jun 2025 19:53:52 +0000
-Message-ID: <419779.merged.1751226832@nixpkgs.nixlore.dev>
-In-Reply-To: <419779@nixpkgs.nixlore.dev>
-References: <419779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gel: 7.3.0 -> 7.7.0
+Date: Sun, 29 Jun 2025 20:26:52 +0000
+Message-ID: <419762.c3017074667@nixpkgs.nixlore.dev>
+In-Reply-To: <419762@nixpkgs.nixlore.dev>
+References: <419762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419779
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419762#issuecomment-3017074667
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 8cfba099482b969598b13c7b9c927fad5937ccaa.
+looks like hash in unstable and changed again, you can see CI checks failed https://github.com/NixOS/nixpkgs/pull/419762/checks?check_run_id=44980278747
+
+we'll need to investigate why or switch to an other mechanism for fetcing rust/cargo depndencies

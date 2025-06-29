@@ -1,83 +1,125 @@
 From: "Moraxyc" <i@qaq.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] gotify-server: modernize
-Date: Sun, 29 Jun 2025 17:39:39 +0000
-Message-ID: <421071.patch.ccfe83071390@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] gotify-server.ui: modernize
+Date: Sun, 29 Jun 2025 17:39:40 +0000
+Message-ID: <421071.patch.895138d1b713@nixpkgs.nixlore.dev>
 In-Reply-To: <421071@nixpkgs.nixlore.dev>
 References: <421071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421071/commits/ccfe830713908b04d7136dcc400a2b85818cddd6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421071/commits/895138d1b7131e15b5103587341d7c16ba70f5c6
 X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 - Use finalAttrs.
-- Add missing ldflags https://github.com/gotify/server/blob/v2.6.3/.github/workflows/build.yml#L33.
+- Use yarnConfigHook and yarnBuildHook.
+- nix-update specify ui subpackage.
 ---
- pkgs/by-name/go/gotify-server/package.nix | 22 ++++++++++++++--------
- 1 file changed, 14 insertions(+), 8 deletions(-)
+ pkgs/by-name/go/gotify-server/package.nix | 20 ++++++------
+ pkgs/by-name/go/gotify-server/ui.nix      | 40 ++++++++---------------
+ 2 files changed, 23 insertions(+), 37 deletions(-)
 
 diff --git a/pkgs/by-name/go/gotify-server/package.nix b/pkgs/by-name/go/gotify-server/package.nix
-index 9ffe22d027f6..70d5cea80d41 100644
+index 70d5cea80d41..7d972e514783 100644
 --- a/pkgs/by-name/go/gotify-server/package.nix
 +++ b/pkgs/by-name/go/gotify-server/package.nix
-@@ -8,19 +8,20 @@
-   nix-update-script,
- }:
- 
--buildGoModule rec {
-+buildGoModule (finalAttrs: {
-   pname = "gotify-server";
-   version = "2.6.3";
- 
-   src = fetchFromGitHub {
-     owner = "gotify";
-     repo = "server";
--    rev = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-9vIReA29dWf3QwUYEW8JhzF9o74JZqG4zGobgI+gIWE=";
-   };
- 
-   vendorHash = "sha256-rs6EfnJT6Jgif2TR5u5Tp5/Ozn+4uhSapksyKFnQiCo=";
- 
-+  # No test
-   doCheck = false;
- 
-   buildInputs = [
-@@ -39,7 +40,7 @@ buildGoModule rec {
-   passthru = {
-     # For nix-update to detect the location of this attribute from this
-     # derivation.
--    inherit (ui) offlineCache;
-+    inherit (finalAttrs.ui) offlineCache;
-     updateScript = nix-update-script { };
-     tests = {
-       nixos = nixosTests.gotify-server;
-@@ -50,16 +51,21 @@ buildGoModule rec {
-   # produce binaries which panic when executed and are not interesting at all
-   subPackages = [ "." ];
- 
-+  # Based on LD_FLAGS in upstream's .github/workflows/build.yml:
-+  # https://github.com/gotify/server/blob/v2.6.3/.github/workflows/build.yml#L33
-   ldflags = [
--    "-X main.Version=${version}"
-+    "-s"
-+    "-X main.Version=${finalAttrs.version}"
-     "-X main.Mode=prod"
-+    "-X main.Commit=refs/tags/v${finalAttrs.version}"
-+    "-X main.BuildDate=unknown"
+@@ -28,20 +28,20 @@ buildGoModule (finalAttrs: {
+     sqlite
    ];
  
--  meta = with lib; {
-+  meta = {
-     description = "Simple server for sending and receiving messages in real-time per WebSocket";
-     homepage = "https://gotify.net";
--    license = licenses.mit;
--    maintainers = with maintainers; [ doronbehar ];
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ doronbehar ];
-     mainProgram = "server";
+-  ui = callPackage ./ui.nix { };
++  ui = callPackage ./ui.nix { inherit (finalAttrs) src version; };
+ 
+-  preBuild = ''
+-    if [ -n "$ui" ] # to make the preBuild a no-op inside the goModules fixed-output derivation, where it would fail
+-    then
+-      cp -r $ui ui/build
+-    fi
++  # Use preConfigure instead of preBuild to keep goModules independent from ui
++  preConfigure = ''
++    cp -r ${finalAttrs.ui} ui/build
+   '';
+ 
+   passthru = {
+-    # For nix-update to detect the location of this attribute from this
+-    # derivation.
+-    inherit (finalAttrs.ui) offlineCache;
+-    updateScript = nix-update-script { };
++    updateScript = nix-update-script {
++      extraArgs = [
++        "--subpackage"
++        "ui"
++      ];
++    };
+     tests = {
+       nixos = nixosTests.gotify-server;
+     };
+diff --git a/pkgs/by-name/go/gotify-server/ui.nix b/pkgs/by-name/go/gotify-server/ui.nix
+index 104b5670b994..432aeedafd60 100644
+--- a/pkgs/by-name/go/gotify-server/ui.nix
++++ b/pkgs/by-name/go/gotify-server/ui.nix
+@@ -1,45 +1,31 @@
+ {
++  src,
++  version,
+   stdenv,
+-  yarn,
+-  fixup-yarn-lock,
++  yarnConfigHook,
++  yarnBuildHook,
+   nodejs-slim,
+   fetchYarnDeps,
+-  gotify-server,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "gotify-ui";
+-  inherit (gotify-server) version;
++  inherit version;
+ 
+-  src = gotify-server.src + "/ui";
++  src = src + "/ui";
+ 
+-  offlineCache = fetchYarnDeps {
+-    yarnLock = "${src}/yarn.lock";
++  yarnOfflineCache = fetchYarnDeps {
++    yarnLock = "${finalAttrs.src}/yarn.lock";
+     hash = "sha256-ejHzo6NHCMlNiYePWvfMY9Blb58pj3UQ5PFI0V84flI=";
    };
+ 
+   nativeBuildInputs = [
+-    yarn
+-    fixup-yarn-lock
++    yarnConfigHook
++    yarnBuildHook
+     nodejs-slim
+   ];
+ 
+-  postPatch = ''
+-    export HOME=$NIX_BUILD_TOP/fake_home
+-    yarn config --offline set yarn-offline-mirror $offlineCache
+-    fixup-yarn-lock yarn.lock
+-    yarn install --offline --frozen-lockfile --ignore-scripts --no-progress --non-interactive
+-    patchShebangs node_modules/
+-  '';
+-
+-  buildPhase = ''
+-    runHook preBuild
+-
+-    export NODE_OPTIONS=--openssl-legacy-provider
+-    yarn --offline build
+-
+-    runHook postBuild
+-  '';
++  env.NODE_OPTIONS = "--openssl-legacy-provider";
+ 
+   installPhase = ''
+     runHook preInstall
+@@ -48,4 +34,4 @@ stdenv.mkDerivation rec {
+ 
+     runHook postInstall
+   '';
 -}
 +})

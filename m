@@ -1,133 +1,48 @@
 From: "Hans Joachim Kliemeck" <h0nIg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/17] stdenv: pURL review suggestions - move all logic to mkDerivation
-Date: Sun, 29 Jun 2025 21:54:47 +0000
-Message-ID: <421125.patch.87977474f180@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/17] stdenv: pURL review suggestions - align naming
+Date: Sun, 29 Jun 2025 21:54:48 +0000
+Message-ID: <421125.patch.81dc446ee362@nixpkgs.nixlore.dev>
 In-Reply-To: <421125@nixpkgs.nixlore.dev>
 References: <421125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421125/commits/87977474f1802bb0a5dbc1e5ad60ce7f04624cc7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421125/commits/81dc446ee36274f737a05755af92b74e70e0c07d
 X-GitHub-Login: h0nIg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Philippe Ombredanne <pombredanne@gmail.com>
 ---
- doc/release-notes/rl-2511.section.md          |  2 +-
- pkgs/build-support/go/module.nix              |  6 ----
- .../python/mk-python-derivation.nix           |  6 ----
- pkgs/development/ruby-modules/gem/default.nix |  3 --
- pkgs/stdenv/generic/check-meta.nix            | 29 +++++++++++++++++--
- 5 files changed, 27 insertions(+), 19 deletions(-)
+ doc/stdenv/meta.chapter.md | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/doc/release-notes/rl-2511.section.md b/doc/release-notes/rl-2511.section.md
-index 1e88dfe174a4..93c5143f9679 100644
---- a/doc/release-notes/rl-2511.section.md
-+++ b/doc/release-notes/rl-2511.section.md
-@@ -176,7 +176,7 @@
+diff --git a/doc/stdenv/meta.chapter.md b/doc/stdenv/meta.chapter.md
+index fdf7712415b3..55727bb84b8b 100644
+--- a/doc/stdenv/meta.chapter.md
++++ b/doc/stdenv/meta.chapter.md
+@@ -322,19 +322,19 @@ A readonly attribute containing the list of guesses for what CPE for this packag
  
- <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
+ ### Package URL {#sec-meta-identifiers-purl}
  
--- Metadata identifier purl (Package URL, https://github.com/package-url/purl-spec) has been added for fetchgit, fetchpypi and fetchFromGithub fetchers and derivations for Perl, Python, Ruby and Golang derivations have been adjusted to reuse these informations. Package URL's enables a reliable identification and locatization of software packages. Maintainers of derivations using the adopted fetchers should rely on the `drv.src.meta.identifiers.v1.purl` default identifier and can enhance their `drv.meta.identifiers.v1.purls` list once they would like to have additional identifiers. Maintainers using fetchurl for `drv.src` are urged to adopt their `drv.meta.identifiers.purlParts` for proper identification.
-+- Metadata identifier purl (Package URL, https://github.com/package-url/purl-spec) has been added for fetchgit, fetchpypi and fetchFromGithub fetchers and mkDerivation has been adjusted to reuse these informations. Package URL's enables a reliable identification and locatization of software packages. Maintainers of derivations using the adopted fetchers should rely on the `drv.src.meta.identifiers.v1.purl` default identifier and can enhance their `drv.meta.identifiers.v1.purls` list once they would like to have additional identifiers. Maintainers using fetchurl for `drv.src` are urged to adopt their `drv.meta.identifiers.purlParts` for proper identification.
+-[Package URL](https://github.com/package-url/purl-spec) (pURL) is a specification to reliably identify and locate software packages. Through identification of software packages, additional (non-major) use cases are e.g. software license cross-verification via third party databases or initial vulnerability response management. Package URL's default to the mkDerivation.src, as the original consumed software package is the single point of truth.
++[Package-URL](https://github.com/package-url/purl-spec) (PURL) is a specification to reliably identify and locate software packages. Through identification of software packages, additional (non-major) use cases are e.g. software license cross-verification via third party databases or initial vulnerability response management. Package URL's default to the mkDerivation.src, as the original consumed software package is the single point of truth.
  
- - Added `rewriteURL` attribute to the nixpkgs `config`, to allow for rewriting the URLs downloaded by `fetchurl`.
+ #### `meta.identifiers.purlParts` {#var-meta-identifiers-purlParts}
  
-diff --git a/pkgs/build-support/go/module.nix b/pkgs/build-support/go/module.nix
-index 2ed86cb759c7..00ba03533e34 100644
---- a/pkgs/build-support/go/module.nix
-+++ b/pkgs/build-support/go/module.nix
-@@ -424,12 +424,6 @@ lib.extendMkDerivation {
-       meta = {
-         # Add default meta information.
-         platforms = go.meta.platforms or lib.platforms.all;
--        identifiers = {
--          ${if (finalAttrs.src.meta.identifiers.purl or null) != null then "purl" else null} =
--            finalAttrs.src.meta.identifiers.purl;
--          ${if (finalAttrs.src.meta.identifiers.purls or null) != null then "purls" else null} =
--            finalAttrs.src.meta.identifiers.purls;
--        };
-       }
-       // meta;
-     };
-diff --git a/pkgs/development/interpreters/python/mk-python-derivation.nix b/pkgs/development/interpreters/python/mk-python-derivation.nix
-index fa0916fa5a6e..eb8e76101c49 100644
---- a/pkgs/development/interpreters/python/mk-python-derivation.nix
-+++ b/pkgs/development/interpreters/python/mk-python-derivation.nix
-@@ -416,12 +416,6 @@ let
-         # default to python's platforms
-         platforms = python.meta.platforms;
-         isBuildPythonPackage = python.meta.platforms;
--        identifiers = {
--          ${if (finalAttrs.src.meta.identifiers.purl or null) != null then "purl" else null} =
--            finalAttrs.src.meta.identifiers.purl;
--          ${if (finalAttrs.src.meta.identifiers.purls or null) != null then "purls" else null} =
--            finalAttrs.src.meta.identifiers.purls;
--        };
-       }
-       // meta;
-     }
-diff --git a/pkgs/development/ruby-modules/gem/default.nix b/pkgs/development/ruby-modules/gem/default.nix
-index 8da6bd0d9f0c..7ea5a32d70cc 100644
---- a/pkgs/development/ruby-modules/gem/default.nix
-+++ b/pkgs/development/ruby-modules/gem/default.nix
-@@ -307,9 +307,6 @@ lib.makeOverridable (
-         platforms = ruby.meta.platforms;
-         mainProgram = gemName;
-       }
--      // (lib.optionalAttrs ((attrs.src.meta or { }) ? identifiers) {
--        inherit (attrs.src.meta) identifiers;
--      })
-       // meta;
-     }
-   )
-diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
-index cd690197939b..09d5362fc7fe 100644
---- a/pkgs/stdenv/generic/check-meta.nix
-+++ b/pkgs/stdenv/generic/check-meta.nix
-@@ -34,6 +34,7 @@ let
-     toList
-     isList
-     elem
-+    flatten
-     ;
+-This attribute contains an attribute set of all parts of the pURL for this package.
++This attribute contains an attribute set of all parts of the PURL for this package.
  
-   inherit (lib.meta)
-@@ -711,12 +712,34 @@ let
-                 }
-               ) possibleCPEPartsFuns;
+ * `type` mandatory [type](https://github.com/package-url/purl-spec/blob/18fd3e395dda53c00bc8b11fe481666dc7b3807a/docs/standard/summary.md) which needs to be provided
+-* `spec` specify the pURL in accordance with the [purl-spec](https://github.com/package-url/purl-spec/blob/18fd3e395dda53c00bc8b11fe481666dc7b3807a/purl-specification.md)
++* `spec` specify the PURL in accordance with the [purl-spec](https://github.com/package-url/purl-spec/blob/18fd3e395dda53c00bc8b11fe481666dc7b3807a/purl-specification.md)
  
-+          # search for a pURL in the following order:
-+          # - locally set
-+          # - src.meta.pURL
-+          # - srcs[].meta.pURL (for pURLs only)
-           purlParts = attrs.meta.identifiers.purlParts or { };
-           purl =
--            attrs.meta.identifiers.purl or (
--              if purlParts ? type && purlParts ? spec then "pkg:${purlParts.type}/${purlParts.spec}" else null
-+            if purlParts ? type && purlParts ? spec then
-+              "pkg:${purlParts.type}/${purlParts.spec}"
-+            else
-+              (attrs.src.meta.identifiers.purl or null);
-+          purls =
-+            attrs.meta.identifiers.purls or (
-+              if purl != null then
-+                [ purl ]
-+              else
-+                (attrs.src.meta.identifiers.purls or (
-+                  # some of the srcs may not have a pURL
-+                  builtins.filter (purl: purl != null) (
-+                    map
-+                      # get the pURLs from a single derivation
-+                      (derivation: derivation.meta.identifiers.purls or null)
-+
-+                      # sometimes srcs is a single derivation
-+                      (flatten (attrs.srcs or [ ]))
-+                  )
-+                )
-+                )
-             );
--          purls = attrs.meta.identifiers.purls or (optional (purl != null) purl);
+ #### `meta.identifiers.purl` {#var-meta-identifiers-purl}
  
-           v1 = {
-             inherit
+-An extendable attribute which is built based on purlParts. It is the main identifier, consumers should consider using the pURL's list interface to be prepared for edge cases.
++An extendable attribute which is built based on purlParts. It is the main identifier, consumers should consider using the PURL's list interface to be prepared for edge cases.
+ 
+ #### `meta.identifiers.purls` {#var-meta-identifiers-purls}
+ 
+-An extendable attribute list which defaults to a single element equal to the main pURL. It provides an interface for additional identifiers of mkDerivation.src and / or vendored dependencies inside mkDerivation.src, which maintainers can conciously decide to use on top. Identifiers different to the default src identifier are not recommended by default as they might cause maintenance overhead or may diverge (e.g. differences between source distribution pkg:github and binary distribution like pkg:pypi).
++An extendable attribute list which defaults to a single element equal to the main PURL. It provides an interface for additional identifiers of mkDerivation.src and / or vendored dependencies inside mkDerivation.src, which maintainers can conciously decide to use on top. Identifiers different to the default src identifier are not recommended by default as they might cause maintenance overhead or may diverge (e.g. differences between source distribution pkg:github and binary distribution like pkg:pypi).

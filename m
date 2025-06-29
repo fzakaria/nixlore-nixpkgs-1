@@ -1,36 +1,21 @@
-From: "x71c9" <108585118+x71c9@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: add x71c9
-Date: Sun, 29 Jun 2025 15:40:26 +0000
-Message-ID: <421031.patch.9d9056dccabe@nixpkgs.nixlore.dev>
-In-Reply-To: <421031@nixpkgs.nixlore.dev>
-References: <421031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librewolf-unwrapped: 139.0.4-1 -> 140.0.2-1
+Date: Sun, 29 Jun 2025 15:41:38 +0000
+Message-ID: <420920.r2969309596@nixpkgs.nixlore.dev>
+In-Reply-To: <420920@nixpkgs.nixlore.dev>
+References: <420920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421031/commits/9d9056dccabe4b5a836bee5233be90a6a6f15d8e
-X-GitHub-Login: x71c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420920#pullrequestreview-2969309596
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+Approved.
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index bc176bcdb0c3..23d783cf09fe 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -27285,6 +27285,13 @@
-     github = "x3rAx";
-     githubId = 2268851;
-   };
-+  x71c9 = {
-+    email = "mail@x71c9.com";
-+    github = "x71c9";
-+    githubId = 108585118;
-+    matrix = "@x71c9:matrix.org";
-+    name = "Andrea Reni";
-+  };
-   x807x = {
-     name = "x807x";
-     email = "s10855168@gmail.com";
+Seems to work.
+I did come accross a weird log output: `Crash Annotation GraphicsCriticalError: |[0][GFX1-]: RenderCompositorSWGL failed mapping default framebuffer, no dt (t=31.3251) [GFX1-]: RenderCompositorSWGL failed mapping default framebuffer, no dt`
+But i can't reproduce, don't know what exactly i did, and as far as i can tell nothing actually broken, so probably is nothing.
+
+Reviewed-by: GrimmTheShrimp <GrimmTheShrimp@users.noreply.github.com>

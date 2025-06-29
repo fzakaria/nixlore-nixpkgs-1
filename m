@@ -1,43 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grafana-alloy: 1.9.1 -> 1.9.2
-Date: Sun, 29 Jun 2025 22:04:49 +0000
-Message-ID: <421128.patch.80e74d26a5a4@nixpkgs.nixlore.dev>
-In-Reply-To: <421128@nixpkgs.nixlore.dev>
-References: <421128@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] python312Packages.aggregate6: 1.0.12 -> 1.0.14
+Date: Sun, 29 Jun 2025 22:09:48 +0000
+Message-ID: <421129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421128/commits/80e74d26a5a4a23c6076643914ecb70ed2208b8c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421129
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gr/grafana-alloy/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #383160.
 
-diff --git a/pkgs/by-name/gr/grafana-alloy/package.nix b/pkgs/by-name/gr/grafana-alloy/package.nix
-index c7847d1ed91f..878af99bd335 100644
---- a/pkgs/by-name/gr/grafana-alloy/package.nix
-+++ b/pkgs/by-name/gr/grafana-alloy/package.nix
-@@ -17,17 +17,17 @@
- 
- buildGoModule rec {
-   pname = "grafana-alloy";
--  version = "1.9.1";
-+  version = "1.9.2";
- 
-   src = fetchFromGitHub {
-     owner = "grafana";
-     repo = "alloy";
-     tag = "v${version}";
--    hash = "sha256-j3zuV+a3hLgHrb1jcPav9AhQpT8WT/cP4KSZ9gJY0p4=";
-+    hash = "sha256-ciM5DbP5OTvAPUNgBTuwb+hbVtKGgQzafLLOjDftPZQ=";
-   };
- 
-   proxyVendor = true;
--  vendorHash = "sha256-bePkYhKL8yNzVgX3Can9jyC1WKFQzHoX+L3qapZ0fjQ=";
-+  vendorHash = "sha256-zmNrnCaUrsYJ0S5MQrj07sV+ZCnXbGQmH8Z0pMpJZk4=";
- 
-   nativeBuildInputs = [
-     fixup-yarn-lock
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/421129
+base-commit: e410afb41ba16a2ceeaeff85c536d35f10bbbdcf

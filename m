@@ -1,91 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "definfo" <definfo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] signal-desktop: 7.58.0 -> 7.59.0
-Date: Sun, 29 Jun 2025 17:38:19 +0000
-Message-ID: <421069.patch.64d3cc1d439a@nixpkgs.nixlore.dev>
-In-Reply-To: <421069@nixpkgs.nixlore.dev>
-References: <421069@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] autocorrect: 2.14.0 -> 2.14.1, add definfo as maintainer
+Date: Sun, 29 Jun 2025 17:38:35 +0000
+Message-ID: <421070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421069/commits/64d3cc1d439a7fd8a8ce84faff644026d842b3c5
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421070
+X-GitHub-Login: definfo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c61e6e95e5bbfb7fe1ba97f941933b771eea76bd)
----
- pkgs/by-name/si/signal-desktop/libsignal-node.nix |  8 ++++----
- pkgs/by-name/si/signal-desktop/package.nix        | 10 +++++-----
- 2 files changed, 9 insertions(+), 9 deletions(-)
+This PR addresses a fix for autocorrect non-idempotence after I added it to treefmt-nix (See https://github.com/numtide/treefmt-nix/pull/372). Furthermore I would like to carry on its maintenance as well.
 
-diff --git a/pkgs/by-name/si/signal-desktop/libsignal-node.nix b/pkgs/by-name/si/signal-desktop/libsignal-node.nix
-index 3d2aee9a4498..3c61ab703de1 100644
---- a/pkgs/by-name/si/signal-desktop/libsignal-node.nix
-+++ b/pkgs/by-name/si/signal-desktop/libsignal-node.nix
-@@ -24,23 +24,23 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "libsignal-node";
--  version = "0.72.1";
-+  version = "0.74.1";
- 
-   src = fetchFromGitHub {
-     owner = "signalapp";
-     repo = "libsignal";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-A8EAHHcBFSD4ZlvFig64g4+eoZQCuqE/qv509hA3I4s=";
-+    hash = "sha256-ZMi+/d051CS7TcWVZnVItNpok0ac+vAvvZL/buNrtL0=";
-   };
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-+vJrywIi/RcGGGns42XlN6S63RBil3fB4XByTLsaFVc=";
-+  cargoHash = "sha256-pRMFWJSRjhZYfX7dmOQXK3BjhJKzPR1Pg+TZzTfPnd4=";
- 
-   npmRoot = "node";
-   npmDeps = fetchNpmDeps {
-     name = "${finalAttrs.pname}-npm-deps";
-     inherit (finalAttrs) version src;
-     sourceRoot = "${finalAttrs.src.name}/${finalAttrs.npmRoot}";
--    hash = "sha256-ZD0ZN2b7KReGbnvarqvGpOlQ5TsJfnaHmmOWQ42Y48E=";
-+    hash = "sha256-9x1oCzZLBeX0AN+R4qcyBNwsJ/AY6mebCEEfQ5JKpl8=";
-   };
- 
-   nativeBuildInputs = [
-diff --git a/pkgs/by-name/si/signal-desktop/package.nix b/pkgs/by-name/si/signal-desktop/package.nix
-index 1dd3a017068c..d45eb0ca4033 100644
---- a/pkgs/by-name/si/signal-desktop/package.nix
-+++ b/pkgs/by-name/si/signal-desktop/package.nix
-@@ -50,13 +50,13 @@ let
-     '';
-   });
- 
--  version = "7.58.0";
-+  version = "7.59.0";
- 
-   src = fetchFromGitHub {
-     owner = "signalapp";
-     repo = "Signal-Desktop";
-     tag = "v${version}";
--    hash = "sha256-0WO4cjbZLVaf/ju7PdfZJKOa7qGXsjWZHGY8lxOvr3w=";
-+    hash = "sha256-Brvr4SQ2TzAqrvXm9C7a1ejaP4kviJoQhgRBP3R3dIg=";
-   };
- 
-   sticker-creator = stdenv.mkDerivation (finalAttrs: {
-@@ -118,15 +118,15 @@ stdenv.mkDerivation (finalAttrs: {
-       ;
-     hash =
-       if withAppleEmojis then
--        "sha256-h2yaGRqAtVh/8Jv+YZAcXw3/b8+fi+cKFSqcRhMH2sM="
-+        "sha256-mVC7dOsBcBrOEuz7t4xMv1QX2ZgfA5EjnRYunZEx73E="
-       else
--        "sha256-1dkJBIQVJxpsd8IQIlRncDYHp+2j0fowlbEEWpQSPtI=";
-+        "sha256-9hvqLZGSrzJD5vMTdHoIpDeRM6fu2JSRNdHgyeSWmDY=";
-   };
- 
-   env = {
-     ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
-     SIGNAL_ENV = "production";
--    SOURCE_DATE_EPOCH = 1750276003;
-+    SOURCE_DATE_EPOCH = 1750885921;
-   };
- 
-   preBuild = ''
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/421070
+base-commit: b95255df2360a45ddbb03817a68869d5cb01bf96

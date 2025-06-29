@@ -1,15 +1,20 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] atar: init at 0.1.25
-Date: Sun, 29 Jun 2025 16:26:29 +0000
-Message-ID: <420955.r2969323835@nixpkgs.nixlore.dev>
-In-Reply-To: <420955@nixpkgs.nixlore.dev>
-References: <420955@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] git-stack: add zlib to build input to fix darwin build
+Date: Sun, 29 Jun 2025 16:27:54 +0000
+Message-ID: <421043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420955#pullrequestreview-2969323835
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421043
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A couple more thangs, otherwise looks fine
+Bot-based backport to `release-25.05`, triggered by a label in #419580.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/421043
+base-commit: b43c397f6c213918d6cfe6e3550abfe79b5d1c51

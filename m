@@ -1,48 +1,78 @@
 From: "Hans Joachim Kliemeck" <h0nIg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/17] stdenv: pURL review suggestions - align naming
-Date: Sun, 29 Jun 2025 21:54:48 +0000
-Message-ID: <421125.patch.81dc446ee362@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/17] stdenv: pURL review suggestions - part 5
+Date: Sun, 29 Jun 2025 21:54:49 +0000
+Message-ID: <421125.patch.3ddee85a1754@nixpkgs.nixlore.dev>
 In-Reply-To: <421125@nixpkgs.nixlore.dev>
 References: <421125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421125/commits/81dc446ee36274f737a05755af92b74e70e0c07d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421125/commits/3ddee85a175472d063063a3423524f668ed31b86
 X-GitHub-Login: h0nIg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Philippe Ombredanne <pombredanne@gmail.com>
 ---
- doc/stdenv/meta.chapter.md | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/stdenv/generic/check-meta.nix | 19 ++++++++++---------
+ 1 file changed, 10 insertions(+), 9 deletions(-)
 
-diff --git a/doc/stdenv/meta.chapter.md b/doc/stdenv/meta.chapter.md
-index fdf7712415b3..55727bb84b8b 100644
---- a/doc/stdenv/meta.chapter.md
-+++ b/doc/stdenv/meta.chapter.md
-@@ -322,19 +322,19 @@ A readonly attribute containing the list of guesses for what CPE for this packag
+diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
+index 09d5362fc7fe..873d75d26d7b 100644
+--- a/pkgs/stdenv/generic/check-meta.nix
++++ b/pkgs/stdenv/generic/check-meta.nix
+@@ -35,6 +35,7 @@ let
+     isList
+     elem
+     flatten
++    filter
+     ;
  
- ### Package URL {#sec-meta-identifiers-purl}
+   inherit (lib.meta)
+@@ -300,7 +301,7 @@ let
+     let
+       expectedOutputs = attrs.meta.outputsToInstall or [ ];
+       actualOutputs = attrs.outputs or [ "out" ];
+-      missingOutputs = builtins.filter (output: !builtins.elem output actualOutputs) expectedOutputs;
++      missingOutputs = filter (output: !builtins.elem output actualOutputs) expectedOutputs;
+     in
+     ''
+       The package ${getNameWithVersion attrs} has set meta.outputsToInstall to: ${builtins.concatStringsSep ", " expectedOutputs}
+@@ -476,7 +477,7 @@ let
+     let
+       expectedOutputs = attrs.meta.outputsToInstall or [ ];
+       actualOutputs = attrs.outputs or [ "out" ];
+-      missingOutputs = builtins.filter (output: !builtins.elem output actualOutputs) expectedOutputs;
++      missingOutputs = filter (output: !builtins.elem output actualOutputs) expectedOutputs;
+     in
+     if config.checkMeta then builtins.length missingOutputs > 0 else false;
  
--[Package URL](https://github.com/package-url/purl-spec) (pURL) is a specification to reliably identify and locate software packages. Through identification of software packages, additional (non-major) use cases are e.g. software license cross-verification via third party databases or initial vulnerability response management. Package URL's default to the mkDerivation.src, as the original consumed software package is the single point of truth.
-+[Package-URL](https://github.com/package-url/purl-spec) (PURL) is a specification to reliably identify and locate software packages. Through identification of software packages, additional (non-major) use cases are e.g. software license cross-verification via third party databases or initial vulnerability response management. Package URL's default to the mkDerivation.src, as the original consumed software package is the single point of truth.
+@@ -712,10 +713,10 @@ let
+                 }
+               ) possibleCPEPartsFuns;
  
- #### `meta.identifiers.purlParts` {#var-meta-identifiers-purlParts}
+-          # search for a pURL in the following order:
++          # search for a PURL in the following order:
+           # - locally set
+-          # - src.meta.pURL
+-          # - srcs[].meta.pURL (for pURLs only)
++          # - src.meta.PURL
++          # - srcs[].meta.PURL (for PURL only)
+           purlParts = attrs.meta.identifiers.purlParts or { };
+           purl =
+             if purlParts ? type && purlParts ? spec then
+@@ -728,11 +729,11 @@ let
+                 [ purl ]
+               else
+                 (attrs.src.meta.identifiers.purls or (
+-                  # some of the srcs may not have a pURL
+-                  builtins.filter (purl: purl != null) (
++                  # some of the srcs may not have a PURL
++                  filter (purl: purl != null) (
+                     map
+-                      # get the pURLs from a single derivation
+-                      (derivation: derivation.meta.identifiers.purls or null)
++                      # get the PURLs from a single derivation
++                      (drv: drv.meta.identifiers.purls or null)
  
--This attribute contains an attribute set of all parts of the pURL for this package.
-+This attribute contains an attribute set of all parts of the PURL for this package.
- 
- * `type` mandatory [type](https://github.com/package-url/purl-spec/blob/18fd3e395dda53c00bc8b11fe481666dc7b3807a/docs/standard/summary.md) which needs to be provided
--* `spec` specify the pURL in accordance with the [purl-spec](https://github.com/package-url/purl-spec/blob/18fd3e395dda53c00bc8b11fe481666dc7b3807a/purl-specification.md)
-+* `spec` specify the PURL in accordance with the [purl-spec](https://github.com/package-url/purl-spec/blob/18fd3e395dda53c00bc8b11fe481666dc7b3807a/purl-specification.md)
- 
- #### `meta.identifiers.purl` {#var-meta-identifiers-purl}
- 
--An extendable attribute which is built based on purlParts. It is the main identifier, consumers should consider using the pURL's list interface to be prepared for edge cases.
-+An extendable attribute which is built based on purlParts. It is the main identifier, consumers should consider using the PURL's list interface to be prepared for edge cases.
- 
- #### `meta.identifiers.purls` {#var-meta-identifiers-purls}
- 
--An extendable attribute list which defaults to a single element equal to the main pURL. It provides an interface for additional identifiers of mkDerivation.src and / or vendored dependencies inside mkDerivation.src, which maintainers can conciously decide to use on top. Identifiers different to the default src identifier are not recommended by default as they might cause maintenance overhead or may diverge (e.g. differences between source distribution pkg:github and binary distribution like pkg:pypi).
-+An extendable attribute list which defaults to a single element equal to the main PURL. It provides an interface for additional identifiers of mkDerivation.src and / or vendored dependencies inside mkDerivation.src, which maintainers can conciously decide to use on top. Identifiers different to the default src identifier are not recommended by default as they might cause maintenance overhead or may diverge (e.g. differences between source distribution pkg:github and binary distribution like pkg:pypi).
+                       # sometimes srcs is a single derivation
+                       (flatten (attrs.srcs or [ ]))

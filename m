@@ -1,66 +1,43 @@
-From: "Sizhe Zhao" <prc.zhao@outlook.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] barman: 3.13.3 -> 3.14.1
-Date: Sun, 29 Jun 2025 12:11:28 +0000
-Message-ID: <420968.patch.b39c9e09254d@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] firezone-headless-client: 1.4.7 -> 1.4.8
+Date: Sun, 29 Jun 2025 12:11:29 +0000
+Message-ID: <420968.patch.dc1ddd8527fb@nixpkgs.nixlore.dev>
 In-Reply-To: <420968@nixpkgs.nixlore.dev>
 References: <420968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420968/commits/b39c9e09254d9c78bf8fd5ae5818ad2c5135f5d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420968/commits/dc1ddd8527fbd88cbcd90572d0d42a54f5b34c0b
 X-GitHub-Login: zax71
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d00bf419a2822f8d9c23af5d76086d48978c74a4)
+(cherry picked from commit 1903092fe3f8c71110dc602d5b1d6a7e227225be)
 ---
- pkgs/by-name/ba/barman/package.nix | 16 +++++++++-------
- 1 file changed, 9 insertions(+), 7 deletions(-)
+ pkgs/by-name/fi/firezone-headless-client/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ba/barman/package.nix b/pkgs/by-name/ba/barman/package.nix
-index 5303f302fa88..22a7882acb61 100644
---- a/pkgs/by-name/ba/barman/package.nix
-+++ b/pkgs/by-name/ba/barman/package.nix
-@@ -4,20 +4,21 @@
-   fetchFromGitHub,
-   fetchpatch2,
-   python3Packages,
-+  rsync,
-   versionCheckHook,
-   nix-update-script,
+diff --git a/pkgs/by-name/fi/firezone-headless-client/package.nix b/pkgs/by-name/fi/firezone-headless-client/package.nix
+index 38b01292bb9c..ccb5c9dde5b9 100644
+--- a/pkgs/by-name/fi/firezone-headless-client/package.nix
++++ b/pkgs/by-name/fi/firezone-headless-client/package.nix
+@@ -6,16 +6,16 @@
  }:
- 
- python3Packages.buildPythonApplication rec {
-   pname = "barman";
--  version = "3.13.3";
-+  version = "3.14.1";
-   pyproject = true;
- 
+ rustPlatform.buildRustPackage rec {
+   pname = "firezone-headless-client";
+-  version = "1.4.7";
++  version = "1.4.8";
    src = fetchFromGitHub {
-     owner = "EnterpriseDB";
-     repo = "barman";
-     tag = "release/${version}";
--    hash = "sha256-ffedLH7b/Z1y+yL5EkFJIGdksQZEKc3uu3KOyNc2plw=";
-+    hash = "sha256-Z3+PgUJcyG/M05hMmIhRr3HttzHUDx7BGIs44LA/qE4=";
+     owner = "firezone";
+     repo = "firezone";
+     tag = "headless-client-${version}";
+-    hash = "sha256-2zRuOY8D6NEopKg13bvJoTR7uXZ4wm40VFvR3NRKqJc=";
++    hash = "sha256-JfsOiNTwwpO998mKA1ZGZTdZfzOgP6AKBkg8cuaqKr0=";
    };
  
-   patches = [
-@@ -49,12 +50,13 @@ python3Packages.buildPythonApplication rec {
-     python-snappy
-   ];
- 
--  nativeCheckInputs = with python3Packages; [
--    mock
--    pytestCheckHook
-+  nativeCheckInputs = [
-+    python3Packages.lz4
-+    python3Packages.mock
-+    python3Packages.pytestCheckHook
-+    python3Packages.zstandard
-+    rsync
-     versionCheckHook
--    zstandard
--    lz4
-   ];
- 
-   disabledTests =
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-YETCRhECbMTRmNsvOFl7R2YScY6ArjsOYJKdPVuUyGI=";
++  cargoHash = "sha256-Ok+pyGG5VHJbsKenKBr0mM1XRoOiAso0ebeQ5hDuwjM=";
+   sourceRoot = "${src.name}/rust";
+   buildAndTestSubdir = "headless-client";
+   RUSTFLAGS = "--cfg system_certs";

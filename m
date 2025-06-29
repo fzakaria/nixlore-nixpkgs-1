@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kodiPackages.sendtokodi: fix PYTHON_PATH conflict with Kodi and yt-dlp
-Date: Sat, 28 Jun 2025 23:39:24 +0000
-Message-ID: <420504.c3016151414@nixpkgs.nixlore.dev>
-In-Reply-To: <420504@nixpkgs.nixlore.dev>
-References: <420504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] euphonica: init at 0.94.1-alpha
+Date: Sun, 29 Jun 2025 00:05:20 +0000
+Message-ID: <420363.merged.1751155520@nixpkgs.nixlore.dev>
+In-Reply-To: <420363@nixpkgs.nixlore.dev>
+References: <420363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420504#issuecomment-3016151414
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420363
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #420884
+Merged into master as d8c8e2e4dbd0e66d532a769f54a7c21eb7fadacb.

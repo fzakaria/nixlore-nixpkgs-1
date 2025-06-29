@@ -1,27 +1,21 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "brianmay" <brianmay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swayimg: 4.2 -> 4.3
-Date: Sun, 29 Jun 2025 04:58:49 +0000
-Message-ID: <420902.c3016311482@nixpkgs.nixlore.dev>
-In-Reply-To: <420902@nixpkgs.nixlore.dev>
-References: <420902@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: grafana
+Date: Sun, 29 Jun 2025 05:02:05 +0000
+Message-ID: <420811.c3016312591@nixpkgs.nixlore.dev>
+In-Reply-To: <420811@nixpkgs.nixlore.dev>
+References: <420811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420902#issuecomment-3016311482
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/420811#issuecomment-3016312591
+X-GitHub-Login: brianmay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+I think this change broke it:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+https://github.com/NixOS/nixpkgs/commit/0301045671b13618d4cc4da9d3fe361dee8cab97
 
-Command: `nixpkgs-review pr 420902`
-Commit: `0ddae366f20aff648309b711183f0bfd8a8552a6`
+That change appears to change the requirements to go 1.24.4, but nixos 25.05 only has 1.24.3.
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- swayimg
+nixos unstable is fine, that does have go 1.24.4.

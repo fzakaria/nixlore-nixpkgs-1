@@ -1,28 +1,17 @@
-From: "dstremur" <dstremur@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mfaktc: init at 0.23.5
-Date: Sun, 29 Jun 2025 10:24:46 +0000
-Message-ID: <420832.rc2173706079@nixpkgs.nixlore.dev>
-In-Reply-To: <420832.rc2173697065@nixpkgs.nixlore.dev>
-References: <420832@nixpkgs.nixlore.dev> <420832.rc2173697065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [25.05] linux-firmware: 20250506 -> 20250627
+Date: Sun, 29 Jun 2025 10:25:07 +0000
+Message-ID: <420777.c3016561100@nixpkgs.nixlore.dev>
+In-Reply-To: <420777@nixpkgs.nixlore.dev>
+References: <420777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420832#discussion_r2173706079
-X-GitHub-Login: dstremur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420777#issuecomment-3016561100
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mf/mfaktc/package.nix b/pkgs/by-name/mf/mfaktc/package.nix
-> @@ -0,0 +1,59 @@
-> [...]
-> +    cudatoolkit
-> +    cudaPackages.cuda_cudart
-> +    autoAddDriverRunpath
-> +  ];
-> +
-> +  preBuild = ''
-> +    cd src
-> +  '';
+> Ah, in that case you only forgot the `-x` option for the commit reference in the commit.
 
-When using your suggestion, I still get the same error
-`/nix/store/z3za8hfc24wb117s50p8b10agjkgm039-binutils-2.44/bin/ld: cannot open output file ../mfaktc: Permission denied`
+Yes, I didn't do `-x` intentionally because it IMHO isn't the same commit (the final version is of course the same). So I actually intended this to be a new commit just for the stable branches. It's also fine by me if this should've been done with `-x` but my original thought was that this would qualify as a new commit.

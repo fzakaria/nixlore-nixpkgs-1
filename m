@@ -1,25 +1,17 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] dsym: init at 1.0.3
-Date: Sun, 29 Jun 2025 15:21:40 +0000
-Message-ID: <419494.rc2173794789@nixpkgs.nixlore.dev>
-In-Reply-To: <419494.patch.a1231cb1a959@nixpkgs.nixlore.dev>
-References: <419494@nixpkgs.nixlore.dev> <419494.patch.a1231cb1a959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jellyfin-tui:1.1.3->1.2.1
+Date: Sun, 29 Jun 2025 15:21:52 +0000
+Message-ID: <419402.c3016783417@nixpkgs.nixlore.dev>
+In-Reply-To: <419402@nixpkgs.nixlore.dev>
+References: <419402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419494#discussion_r2173794789
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419402#issuecomment-3016783417
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2511.section.md b/nixos/doc/manual/release-notes/rl-2511.section.md
-> @@ -50,7 +50,9 @@
->  
->  [dwl](https://codeberg.org/dwl/dwl), a compact, hackable compositor for Wayland based on wlroots. Available as [programs.dwl](#opt-programs.dwl.enable).
->  
-> -- [mautrix-discord](https://github.com/mautrix/discord), a Matrix-Discord puppeting/relay bridge. Available as [services.mautrix-discord](#opt-services.mautrix-discord.enable).
-> +[mautrix-discord](https://github.com/mautrix/discord), a Matrix-Discord puppeting/relay bridge. Available as [services.mautrix-discord](#opt-services.mautrix-discord.enable).
-> +
-> +[dsym](https://github.com/nerdbude/dsym), a small lightweight dotfile manager written in Python. Available as [programs.dsym](#opt-programs.dsym.enable).
+I was OK with the separate commits when they were logically minimal/moving forward in the same direction, but now commit 1 adds custom check phase that commit 2 undoes. That's unneeded "noise", and unrelated to the trivial version bump of commit 2.
 
-Those lines must be list items, format them accordingly
+I think a single commit is the easiest/most logical thing to do, but if you want to keep the separate commits, they should be on topic and not move in one direction and then change again in the same PR.

@@ -1,65 +1,21 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gotify-server{,.ui}: modernize; remove Go reference
-Date: Sun, 29 Jun 2025 17:58:57 +0000
-Message-ID: <421071.c3016924767@nixpkgs.nixlore.dev>
-In-Reply-To: <421071@nixpkgs.nixlore.dev>
-References: <421071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] **/README.md: one sentence per line
+Date: Sun, 29 Jun 2025 18:06:47 +0000
+Message-ID: <421062.c3016934795@nixpkgs.nixlore.dev>
+In-Reply-To: <421062@nixpkgs.nixlore.dev>
+References: <421062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421071#issuecomment-3016924767
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421062#issuecomment-3016934795
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+btw for reviewing, GitHub has a "rich diff" feature for markdown files:
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+![2025-06-29T20:05:47,707374069+02:00](https://github.com/user-attachments/assets/e4e4833e-fff4-47ef-bc38-599af87c9da4)
 
-Command: `nixpkgs-review pr 421071`
+(the right of those two buttons at the top of each file)
 
-Logs: https://github.com/Moraxyc/nixpkgs-review-gha/actions/runs/15957854374
-
----
-### `x86_64-linux` (sandbox = true)
-
-  :white_check_mark: 5 packages built:
-
-- gotify-server
-- python312Packages.gotify
-- python312Packages.gotify.dist
-- python313Packages.gotify
-- python313Packages.gotify.dist
-
----
-### `aarch64-linux` (sandbox = true)
-
-  :white_check_mark: 5 packages built:
-
-- gotify-server
-- python312Packages.gotify
-- python312Packages.gotify.dist
-- python313Packages.gotify
-- python313Packages.gotify.dist
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 5 packages built:
-
-- gotify-server
-- python312Packages.gotify
-- python312Packages.gotify.dist
-- python313Packages.gotify
-- python313Packages.gotify.dist
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 5 packages built:
-
-- gotify-server
-- python312Packages.gotify
-- python312Packages.gotify.dist
-- python313Packages.gotify
-- python313Packages.gotify.dist
+This will show immediately that all except two files in this PR don't contain visible changes after rendering.

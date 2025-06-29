@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [25.05] Lix CVE-2025-46415 (critical) bugfixes
-Date: Sun, 29 Jun 2025 23:25:00 +0000
-Message-ID: <421136.r2969582471@nixpkgs.nixlore.dev>
-In-Reply-To: <421136@nixpkgs.nixlore.dev>
-References: <421136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [24.11] Lix CVE-2025-46415 (critical) bug fixes
+Date: Sun, 29 Jun 2025 23:26:35 +0000
+Message-ID: <421137.r2969582913@nixpkgs.nixlore.dev>
+In-Reply-To: <421137@nixpkgs.nixlore.dev>
+References: <421137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421136#pullrequestreview-2969582471
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421137#pullrequestreview-2969582913
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,12 +21,6 @@ Please make sure to follow the [backporting guidelines](https://github.com/NixOS
 Occasionally, it is not possible to cherry-pick exactly the same patch. This most frequently happens when resolving merge conflicts while cherry-picking or when updating minor versions of packages which have already advanced to the next major on unstable. If you need to merge this PR despite the warnings, please [dismiss](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/dismissing-a-pull-request-review) this review.
 
 > [!WARNING]
-> Couldn't locate original commit hash in message of 9e05917adefe9352bde3d05b66c3bd31a53fdcb0.
+> Couldn't locate original commit hash in message of b79ee9f063c5205184201cab03005036a8d466ec.
 
-> [!WARNING]
-> Couldn't locate original commit hash in message of 4c84f5aad930cd33e79b5be0f7634748f97f00cb.
-
-> [!WARNING]
-> Couldn't locate original commit hash in message of ebb277cc05dd5c6ab07902851ceb00252200d49e.
-
-_Hint: The full diffs are also available in the [runner logs](https://github.com/NixOS/nixpkgs/actions/runs/15960445280/job/45012165973?pr=421136) with slightly better highlighting._
+_Hint: The full diffs are also available in the [runner logs](https://github.com/NixOS/nixpkgs/actions/runs/15960463333/job/45012205156?pr=421137) with slightly better highlighting._

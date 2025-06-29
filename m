@@ -1,31 +1,15 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "zax71" <zax71@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] which: add mdaniels5757 as maintainer
-Date: Sun, 29 Jun 2025 12:11:33 +0000
-Message-ID: <420968.patch.3b3b049396e2@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_032/100]_[Backport_release-25.05]_barman:_fix_changelog,?= =?utf-8?q?_fix_build,_add_update=E2=80=A6?=
+Date: Sun, 29 Jun 2025 12:11:34 +0000
+Message-ID: <420968.patch.0c69400f7c7c@nixpkgs.nixlore.dev>
 In-Reply-To: <420968@nixpkgs.nixlore.dev>
 References: <420968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420968/commits/3b3b049396e250d1fc9d0fc8d59ab2e8b69be7a6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420968/commits/0c69400f7c7c516c9927d618e3b99fe9b914c272
 X-GitHub-Login: zax71
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 91e5b8158cda97bfda7850039b4e8e643a548016)
----
- pkgs/by-name/wh/which/package.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/by-name/wh/which/package.nix b/pkgs/by-name/wh/which/package.nix
-index b58c7fa85ae7..c03d7a711da9 100644
---- a/pkgs/by-name/wh/which/package.nix
-+++ b/pkgs/by-name/wh/which/package.nix
-@@ -26,6 +26,7 @@ stdenv.mkDerivation (finalAttrs: {
-     homepage = "https://www.gnu.org/software/which/";
-     description = "Shows the full path of (shell) commands";
-     license = lib.licenses.gpl3Plus;
-+    maintainers = with lib.maintainers; [ mdaniels5757 ];
-     mainProgram = "which";
-     platforms = lib.platforms.all;
-   };
+[nixlore: commit 0c69400f7c7c516c9927d618e3b99fe9b914c272 is a merge and has no patch of its own.]

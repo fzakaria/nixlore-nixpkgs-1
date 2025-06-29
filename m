@@ -1,32 +1,20 @@
-From: "Stefan Wiehler" <me@sephalon.net>
+From: "importantblimp" <importantblimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] teams/kodi: remove sephalon
-Date: Sun, 29 Jun 2025 06:34:02 +0000
-Message-ID: <420931.patch.c82b750dd415@nixpkgs.nixlore.dev>
-In-Reply-To: <420931@nixpkgs.nixlore.dev>
-References: <420931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sdrpp: 1.1.0 -> 1.2.1
+Date: Sun, 29 Jun 2025 06:35:51 +0000
+Message-ID: <420930.c3016348077@nixpkgs.nixlore.dev>
+In-Reply-To: <420930@nixpkgs.nixlore.dev>
+References: <420930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420931/commits/c82b750dd41543c06e224bf726fb768eee38f4bc
-X-GitHub-Login: sephalon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420930#issuecomment-3016348077
+X-GitHub-Login: importantblimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I ended up only contributing once for the Kodi 18 update and
-InputStream Adaptive addon packaging.
----
- maintainers/team-list.nix | 1 -
- 1 file changed, 1 deletion(-)
+I had a look through the commits since the last update and couldn't see anything substantial.
 
-diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
-index d2c113d2402a..2cf64879652b 100644
---- a/maintainers/team-list.nix
-+++ b/maintainers/team-list.nix
-@@ -693,7 +693,6 @@ with lib.maintainers;
-       kazenyuk
-       minijackson
-       peterhoeg
--      sephalon
-     ];
-     scope = "Maintain Kodi and related packages.";
-     shortName = "Kodi";
+The program runs:
+![image](https://github.com/user-attachments/assets/f2ecdaf9-ec9f-4168-9398-b4bf84001bf2)
+
+Though I don't have hardware to test it. @sikmir or @dgramop I'd appreciate if you could help with that.

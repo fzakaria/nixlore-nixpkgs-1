@@ -1,13 +1,13 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] doc: update platform support
-Date: Sat, 28 Jun 2025 08:39:52 +0000
-Message-ID: <401821.rc2173174863@nixpkgs.nixlore.dev>
+Date: Sun, 29 Jun 2025 14:55:43 +0000
+Message-ID: <401821.rc2173786896@nixpkgs.nixlore.dev>
 In-Reply-To: <401821.rc2171299921@nixpkgs.nixlore.dev>
 References: <401821@nixpkgs.nixlore.dev> <401821.rc2171299921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401821#discussion_r2173174863
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401821#discussion_r2173786896
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +| Triple                        | Support Tier | Channel Blockers | User Adoption | Hydra Support | Ofborg Support | Bootstrap Tarballs | Cross Compiling Support |
 
-I don't see a good way of doing it at the moment, so I think we should omit it and reconsider it if in future we end up with some better data.
+I've omitted the field.

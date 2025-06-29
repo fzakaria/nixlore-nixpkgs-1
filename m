@@ -1,40 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pcffont: 0.0.20 -> 0.0.21
-Date: Sun, 29 Jun 2025 12:34:15 +0000
-Message-ID: <420970.patch.090c2fc08958@nixpkgs.nixlore.dev>
-In-Reply-To: <420970@nixpkgs.nixlore.dev>
-References: <420970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alpaca: 6.1.7 -> 7.7.5
+Date: Sun, 29 Jun 2025 12:37:43 +0000
+Message-ID: <420698.c3016661574@nixpkgs.nixlore.dev>
+In-Reply-To: <420698@nixpkgs.nixlore.dev>
+References: <420698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420970/commits/090c2fc089580504fef7108d2cca5d0d3381f3ca
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420698#issuecomment-3016661574
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pcffont/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The "live chat" isn't live, it requires me to click return after I finish speaking. And it prints `/nix/store/sd81bvmch7njdpwx3lkjslixcbj5mivz-python3-3.13.4/bin/python3: No module named pip` every time.
 
-diff --git a/pkgs/development/python-modules/pcffont/default.nix b/pkgs/development/python-modules/pcffont/default.nix
-index 6b1af865550d..b47ef5a246e7 100644
---- a/pkgs/development/python-modules/pcffont/default.nix
-+++ b/pkgs/development/python-modules/pcffont/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage rec {
-   pname = "pcffont";
--  version = "0.0.20";
-+  version = "0.0.21";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.10";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "pcffont";
-     inherit version;
--    hash = "sha256-dkf0irrrlSoj8TH+C/kmkVPJORWGl0EbgvckfPBes7I=";
-+    hash = "sha256-RWmR6shNFuJytOfRAVTiNdIJMRpkBchBj8zOy4ybE9o=";
-   };
- 
-   build-system = [ hatchling ];
+And it downloads a kokoro model in the first run.

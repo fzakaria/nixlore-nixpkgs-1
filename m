@@ -1,12 +1,12 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] opencode: 0.0.52 -> 0.1.194
-Date: Sun, 29 Jun 2025 14:51:50 +0000
-Message-ID: <419604.rc2173785798@nixpkgs.nixlore.dev>
-In-Reply-To: <419604.patch.4acc22caf616@nixpkgs.nixlore.dev>
-References: <419604@nixpkgs.nixlore.dev> <419604.patch.4acc22caf616@nixpkgs.nixlore.dev>
+Date: Sun, 29 Jun 2025 14:52:20 +0000
+Message-ID: <419604.rc2173785908@nixpkgs.nixlore.dev>
+In-Reply-To: <419604.rc2173785798@nixpkgs.nixlore.dev>
+References: <419604@nixpkgs.nixlore.dev> <419604.rc2173785798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419604#discussion_r2173785798
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419604#discussion_r2173785908
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    tag = "v${version}";
 > +    hash = "sha256-GNF7SWMh9FZjmL3EV0pT6gsR3HeEWZ+SpNWaParRwho=";
 
-Why did you move away from `finalAttrs`? It makes overriding easier.
+Ok my bad. Nevermind.

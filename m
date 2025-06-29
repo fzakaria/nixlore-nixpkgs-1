@@ -1,46 +1,45 @@
-From: "alois31" <alois31@users.noreply.github.com>
+From: "Alois Wohlschlager" <alois1@gmx-topmail.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] buildGoModule: do not emit broken position-independent executables
-Date: Sun, 29 Jun 2025 14:10:56 +0000
-Message-ID: <421003@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] buildGoModule: do not emit broken position-independent executables
+Date: Sun, 29 Jun 2025 14:10:57 +0000
+Message-ID: <421003.patch.5a6452951f35@nixpkgs.nixlore.dev>
+In-Reply-To: <421003@nixpkgs.nixlore.dev>
+References: <421003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421003
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421003/commits/5a6452951f350b3e95469b67f310eb90c2417e4f
 X-GitHub-Login: alois31
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+Unless cgo is enabled, the Go compiler uses a custom linker. PIEs built by this
+linker always use the dynamic loader, which defaults to the FHS path. Disable
+position-independent executables when static linkage is desired so that the
+output is actually statically linked. In addition try to specify the correct
+dynamic loader in the other cases.
 ---
+ pkgs/build-support/go/module.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/421003
-base-commit: dd083c5b6e328508bdca8f7913d2e753438d5c47
+diff --git a/pkgs/build-support/go/module.nix b/pkgs/build-support/go/module.nix
+index 9b692b4f6dec..7e551dcaaedd 100644
+--- a/pkgs/build-support/go/module.nix
++++ b/pkgs/build-support/go/module.nix
+@@ -99,6 +99,9 @@ lib.extendMkDerivation {
+ 
+             inherit (finalAttrs) src modRoot goSum;
+ 
++            # The Go linker does not support static PIE.
++            hardeningDisable = lib.optionals (!stdenv.hostPlatform.isStatic) [ "pie" ];
++
+             # The following inheritance behavior is not trivial to expect, and some may
+             # argue it's not ideal. Changing it may break vendor hashes in Nixpkgs and
+             # out in the wild. In anycase, it's documented in:
+@@ -273,6 +276,7 @@ lib.extendMkDerivation {
+             # this will respect the `hardening{Disable,Enable}` flags if set
+             if [[ $NIX_HARDENING_ENABLE =~ "pie" ]]; then
+               export GOFLAGS="-buildmode=pie $GOFLAGS"
++              export ldflags="-I $(cat $NIX_CC/nix-support/dynamic-linker) $ldflags"
+             fi
+ 
+             runHook postConfigure

@@ -1,17 +1,35 @@
-From: "make-42" <make-42@users.noreply.github.com>
+From: "Emin017" <Emin017@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_packet:_0.5.1_=E2=86=92_0.5.3?=
-Date: Sun, 29 Jun 2025 15:23:44 +0000
-Message-ID: <421020.r2969295160@nixpkgs.nixlore.dev>
-In-Reply-To: <421020@nixpkgs.nixlore.dev>
-References: <421020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ieda: 0-unstable-2025-05-30 -> 0-unstable-2025-06-30
+Date: Sun, 29 Jun 2025 15:24:46 +0000
+Message-ID: <420986.c3016786688@nixpkgs.nixlore.dev>
+In-Reply-To: <420986@nixpkgs.nixlore.dev>
+References: <420986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421020#pullrequestreview-2969295160
-X-GitHub-Login: make-42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420986#issuecomment-3016786688
+X-GitHub-Login: Emin017
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: make-42 <make-42@users.noreply.github.com>
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 420986`
+
+Logs: https://github.com/Emin017/nixpkgs-review-gha/actions/runs/15956355972
+
+---
+### `x86_64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- ieda
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- ieda

@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] [25.05] nushellPlugins.*: refactor, add checks, mark some as broken
-Date: Sun, 29 Jun 2025 23:23:58 +0000
-Message-ID: <421135.r2969582195@nixpkgs.nixlore.dev>
-In-Reply-To: <421135@nixpkgs.nixlore.dev>
-References: <421135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [25.05] Lix CVE-2025-46415 (critical) bugfixes
+Date: Sun, 29 Jun 2025 23:25:00 +0000
+Message-ID: <421136.r2969582471@nixpkgs.nixlore.dev>
+In-Reply-To: <421136@nixpkgs.nixlore.dev>
+References: <421136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421135#pullrequestreview-2969582195
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421136#pullrequestreview-2969582471
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,165 +21,12 @@ Please make sure to follow the [backporting guidelines](https://github.com/NixOS
 Occasionally, it is not possible to cherry-pick exactly the same patch. This most frequently happens when resolving merge conflicts while cherry-picking or when updating minor versions of packages which have already advanced to the next major on unstable. If you need to merge this PR despite the warnings, please [dismiss](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/dismissing-a-pull-request-review) this review.
 
 > [!WARNING]
-> Difference between c2fcc21741d015cfb113aec9505bb44b6eb81175 and original 7095018016f35d90c1bc65c2829bb36d0aec76c6 may warrant inspection.
-> Show diff
->
-> ```diff
-> @@ Metadata
->   ## Commit message ##
->      nushellPlugins.formats: refactor
->  
-> +    (cherry picked from commit 7095018016f35d90c1bc65c2829bb36d0aec76c6)
-> +
->   ## pkgs/shells/nushell/plugins/formats.nix ##
->  @@
->     nix-update-script,
-> @@ pkgs/shells/nushell/plugins/formats.nix
->     };
->  -}
->  +})
-> -
-> - ## pkgs/shells/nushell/plugins/hcl.nix ##
-> -@@ pkgs/shells/nushell/plugins/hcl.nix: rustPlatform.buildRustPackage rec {
-> -     tag = version;
-> -     hash = "sha256-V1RKZ0Tqq0LTGbHS2lLMyf6M4AgAgWSzkDeFUighO4k=";
-> -   };
-> --  useFetchCargoVendor = true;
-> -+
-> -   cargoHash = "sha256-UbqKfQxut+76yB9F1gT8FEapbX/kHvaShltHpWUdhgc=";
-> - 
-> -   nativeBuildInputs = [ pkg-config ] ++ lib.optionals stdenv.cc.isClang [ rustPlatform.bindgenHook ];
-> ```
->
+> Couldn't locate original commit hash in message of 9e05917adefe9352bde3d05b66c3bd31a53fdcb0.
 
 > [!WARNING]
-> Difference between 5f10f4208c2b7da8bd89ea1a44b811b41cdddc87 and original bd065b68884efe1bed308af1bc43c6db06bfe420 may warrant inspection.
-> Show diff
->
-> ```diff
-> @@ Commit message
->      - `versionCheckHook` cannot find the binaries without setting a special
->        variable
->  
-> +    (cherry picked from commit bd065b68884efe1bed308af1bc43c6db06bfe420)
-> +
->   ## pkgs/shells/nushell/plugins/formats.nix ##
->  @@
->   }:
-> @@ pkgs/shells/nushell/plugins/gstat.nix
->   
->     nativeBuildInputs = [ pkg-config ] ++ lib.optionals stdenv.cc.isClang [ rustPlatform.bindgenHook ];
->  
-> - ## pkgs/shells/nushell/plugins/hcl.nix ##
-> -@@
-> - }:
-> - 
-> - rustPlatform.buildRustPackage (finalAttrs: {
-> --  pname = "nushell_plugin_hcl";
-> -+  pname = "nu_plugin_hcl";
-> -   version = "0.105.1";
-> - 
-> -   src = fetchFromGitHub {
-> -
->   ## pkgs/shells/nushell/plugins/highlight.nix ##
->  @@
->   }:
-> @@ pkgs/shells/nushell/plugins/highlight.nix
->   rustPlatform.buildRustPackage (finalAttrs: {
->  -  pname = "nushell_plugin_highlight";
->  +  pname = "nu_plugin_highlight";
-> -   version = "1.4.7+0.105.1";
-> +   version = "1.4.5+0.104.0";
->   
->     src = fetchFromGitHub {
->  
-> @@ pkgs/shells/nushell/plugins/net.nix
->  @@
->   }:
->   
-> - rustPlatform.buildRustPackage (finalAttrs: {
-> + rustPlatform.buildRustPackage rec {
->  -  pname = "nushell_plugin_net";
->  +  pname = "nu_plugin_net";
->     version = "1.10.0";
-> ```
->
+> Couldn't locate original commit hash in message of 4c84f5aad930cd33e79b5be0f7634748f97f00cb.
 
 > [!WARNING]
-> Difference between 32675f47f4eab57869640856b35b6fd2fd3915a0 and original 8541ae6c6a08b21b2882452ccaaea490e8ac30b5 may warrant inspection.
-> Show diff
->
-> ```diff
-> @@ Commit message
->      Also because when new plugins get added or plugins get updated, problems
->      can be easily spotted because the errors are really loud.
->  
-> +    (cherry picked from commit 8541ae6c6a08b21b2882452ccaaea490e8ac30b5)
-> +
->   ## pkgs/shells/nushell/plugins/default.nix ##
->  @@
->     config,
-> @@ pkgs/shells/nushell/plugins/default.nix
->  -    };
->  -    skim = callPackage ./skim.nix { };
->  -    semver = callPackage ./semver.nix { };
-> --    hcl = callPackage ./hcl.nix { };
->  -  }
->  -  // lib.optionalAttrs config.allowAliases {
->  -    regex = throw "`nu_plugin_regex` is no longer compatible with the current Nushell release.";
-> @@ pkgs/shells/nushell/plugins/default.nix
->  +        };
->  +        skim = callPackage ./skim.nix { };
->  +        semver = callPackage ./semver.nix { };
-> -+        hcl = callPackage ./hcl.nix { };
->  +      }
->  +      // lib.optionalAttrs config.allowAliases {
->  +        regex = throw "`nu_plugin_regex` is no longer compatible with the current Nushell release.";
-> ```
->
+> Couldn't locate original commit hash in message of ebb277cc05dd5c6ab07902851ceb00252200d49e.
 
-> [!WARNING]
-> Difference between 4ccaab8ae5b0612697d2c038fc3fb29762467759 and original 94b1ae52c486c1e45a41123c48929f02a4156d8a may warrant inspection.
-> Show diff
->
-> ```diff
-> @@ Metadata
->   ## Commit message ##
->      nushellPlugins.*: `doCheck = false;` where applicable
->  
-> - ## pkgs/shells/nushell/plugins/hcl.nix ##
-> -@@ pkgs/shells/nushell/plugins/hcl.nix: rustPlatform.buildRustPackage (finalAttrs: {
-> - 
-> -   nativeBuildInputs = [ pkg-config ] ++ lib.optionals stdenv.cc.isClang [ rustPlatform.bindgenHook ];
-> - 
-> -+  # there are no tests
-> -+  doCheck = false;
-> -+
-> -   passthru.updateScript = nix-update-script { };
-> - 
-> -   meta = {
-> +    (cherry picked from commit 94b1ae52c486c1e45a41123c48929f02a4156d8a)
->  
->   ## pkgs/shells/nushell/plugins/highlight.nix ##
->  @@ pkgs/shells/nushell/plugins/highlight.nix: rustPlatform.buildRustPackage (finalAttrs: {
-> @@ pkgs/shells/nushell/plugins/highlight.nix: rustPlatform.buildRustPackage (finalA
->     meta = {
->  
->   ## pkgs/shells/nushell/plugins/net.nix ##
-> -@@ pkgs/shells/nushell/plugins/net.nix: rustPlatform.buildRustPackage (finalAttrs: {
-> +@@ pkgs/shells/nushell/plugins/net.nix: rustPlatform.buildRustPackage rec {
->   
-> -   nativeBuildInputs = lib.optionals stdenv.cc.isClang [ rustPlatform.bindgenHook ];
-> +   nativeBuildInputs = [ rustPlatform.bindgenHook ];
->   
->  +  # there are no tests
->  +  doCheck = false;
->  +
->     passthru.updateScript = nix-update-script { };
->   
-> -   meta = {
-> +   meta = with lib; {
-> ```
->
-
-_Hint: The full diffs are also available in the [runner logs](https://github.com/NixOS/nixpkgs/actions/runs/16183748509/job/45685440240?pr=421135) with slightly better highlighting._
+_Hint: The full diffs are also available in the [runner logs](https://github.com/NixOS/nixpkgs/actions/runs/15960445280/job/45012165973?pr=421136) with slightly better highlighting._

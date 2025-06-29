@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GKHWB" <GKHWB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.tree-diff: disable flaky test / failing on edge case
-Date: Sun, 29 Jun 2025 13:58:42 +0000
-Message-ID: <419207.c3016724271@nixpkgs.nixlore.dev>
-In-Reply-To: <419207@nixpkgs.nixlore.dev>
-References: <419207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jellyfin-tui:1.1.3->1.2.1
+Date: Sun, 29 Jun 2025 14:12:58 +0000
+Message-ID: <419402.c3016736196@nixpkgs.nixlore.dev>
+In-Reply-To: <419402@nixpkgs.nixlore.dev>
+References: <419402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419207#issuecomment-3016724271
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419402#issuecomment-3016736196
+X-GitHub-Login: GKHWB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-25.05`:
-- #421001
+> Btw, please squash commits and remove the unneeded messages from the squashing.
+
+Should even separate update commits be squashed into one? Can do if so, just thought maybe those should be separate commits so any changes can be viewed in stages

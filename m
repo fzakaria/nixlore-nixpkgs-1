@@ -1,156 +1,230 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "Jayman2000" <Jayman2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixVersions.nix_2_3: add knownVulnerabilities
-Date: Sun, 29 Jun 2025 12:43:17 +0000
-Message-ID: <420974.patch.16660826dac6@nixpkgs.nixlore.dev>
-In-Reply-To: <420974@nixpkgs.nixlore.dev>
-References: <420974@nixpkgs.nixlore.dev>
+Subject: Build failure: freeimage
+Date: Sun, 29 Jun 2025 12:46:49 +0000
+Message-ID: <420975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420974/commits/16660826dac6cf7394cb68d02504ff184c43f044
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/420975
+X-GitHub-Login: Jayman2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- ci/default.nix                                   |  4 +++-
- lib/tests/release.nix                            | 13 ++++++++++---
- .../package-management/nix/common-autoconf.nix   |  3 ++-
- pkgs/tools/package-management/nix/default.nix    |  9 +++++++++
- pkgs/top-level/make-tarball.nix                  |  8 +++++++-
- pkgs/top-level/release.nix                       | 16 +++++++++++++++-
- 6 files changed, 46 insertions(+), 7 deletions(-)
+### Nixpkgs version
 
-diff --git a/ci/default.nix b/ci/default.nix
-index 32e067133422..42eeadc67def 100644
---- a/ci/default.nix
-+++ b/ci/default.nix
-@@ -18,7 +18,9 @@ let
- 
-   pkgs = import nixpkgs' {
-     inherit system;
--    config = { };
-+    config = {
-+      permittedInsecurePackages = [ "nix-2.3.18" ];
-+    };
-     overlays = [ ];
-   };
- 
-diff --git a/lib/tests/release.nix b/lib/tests/release.nix
-index 51260ea0300b..5a1752010745 100644
---- a/lib/tests/release.nix
-+++ b/lib/tests/release.nix
-@@ -2,9 +2,16 @@
-   # The pkgs used for dependencies for the testing itself
-   # Don't test properties of pkgs.lib, but rather the lib in the parent directory
-   system ? builtins.currentSystem,
--  pkgs ? import ../.. { inherit system; } // {
--    lib = throw "pkgs.lib accessed, but the lib tests should use nixpkgs' lib path directly!";
--  },
-+  pkgs ?
-+    import ../.. {
-+      inherit system;
-+      config = {
-+        permittedInsecurePackages = [ "nix-2.3.18" ];
-+      };
-+    }
-+    // {
-+      lib = throw "pkgs.lib accessed, but the lib tests should use nixpkgs' lib path directly!";
-+    },
-   # For testing someone may edit impure.nix to return cross pkgs, use `pkgsBuildBuild` directly so everything here works.
-   pkgsBB ? pkgs.pkgsBuildBuild,
-   nix ? pkgs-nixVersions.stable,
-diff --git a/pkgs/tools/package-management/nix/common-autoconf.nix b/pkgs/tools/package-management/nix/common-autoconf.nix
-index 1d7ed8cba374..4ad05d61d01b 100644
---- a/pkgs/tools/package-management/nix/common-autoconf.nix
-+++ b/pkgs/tools/package-management/nix/common-autoconf.nix
-@@ -11,6 +11,7 @@
-     inherit hash;
-   },
-   patches ? [ ],
-+  knownVulnerabilities ? [ ],
-   maintainers ? [
-     lib.maintainers.lovesegfault
-     lib.maintainers.artturin
-@@ -335,7 +336,7 @@ let
-       '';
-       homepage = "https://nixos.org/";
-       license = licenses.lgpl21Plus;
--      inherit maintainers teams;
-+      inherit knownVulnerabilities maintainers teams;
-       platforms = platforms.unix;
-       outputsToInstall = [ "out" ] ++ optional enableDocumentation "man";
-       mainProgram = "nix";
-diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
-index 974532d99be4..10f93abf8f51 100644
---- a/pkgs/tools/package-management/nix/default.nix
-+++ b/pkgs/tools/package-management/nix/default.nix
-@@ -159,6 +159,15 @@ lib.makeExtensible (
-             patch-monitorfdhup
-           ];
-           self_attribute_name = "nix_2_3";
-+          knownVulnerabilities = [
-+            "CVE-2024-38531"
-+            "CVE-2024-47174"
-+            "CVE-2025-46415"
-+            "CVE-2025-46416"
-+            "CVE-2025-52991"
-+            "CVE-2025-52992"
-+            "CVE-2025-52993"
-+          ];
-           maintainers = with lib.maintainers; [ flokli ];
-           teams = [ ];
-         }).overrideAttrs
-diff --git a/pkgs/top-level/make-tarball.nix b/pkgs/top-level/make-tarball.nix
-index 1b90e4bfdb66..b1ddef188d93 100644
---- a/pkgs/top-level/make-tarball.nix
-+++ b/pkgs/top-level/make-tarball.nix
-@@ -3,7 +3,13 @@
-   officialRelease,
-   pkgs ? import nixpkgs.outPath { },
-   nix ? pkgs.nix,
--  lib-tests ? import ../../lib/tests/release.nix { inherit pkgs; },
-+  lib-tests ? import ../../lib/tests/release.nix {
-+    pkgs = import nixpkgs.outPath {
-+      config = {
-+        permittedInsecurePackages = [ "nix-2.3.18" ];
-+      };
-+    };
-+  },
- }:
- 
- pkgs.releaseTools.sourceTarball {
-diff --git a/pkgs/top-level/release.nix b/pkgs/top-level/release.nix
-index 21555a3e03d0..49ee9782ad53 100644
---- a/pkgs/top-level/release.nix
-+++ b/pkgs/top-level/release.nix
-@@ -86,6 +86,7 @@ let
-     id
-     isDerivation
-     optionals
-+    recursiveUpdate
-     ;
- 
-   inherit (release-lib.lib.attrsets) unionOfDisjoint;
-@@ -111,7 +112,20 @@ let
- 
-     manual = pkgs.nixpkgs-manual.override { inherit nixpkgs; };
-     metrics = import ./metrics.nix { inherit pkgs nixpkgs; };
--    lib-tests = import ../../lib/tests/release.nix { inherit pkgs; };
-+    lib-tests = import ../../lib/tests/release.nix {
-+      pkgs = import nixpkgs (
-+        recursiveUpdate
-+          (recursiveUpdate {
-+            inherit system;
-+            config.allowUnsupportedSystem = true;
-+          } nixpkgsArgs)
-+          {
-+            config.permittedInsecurePackages = nixpkgsArgs.config.permittedInsecurePackages or [ ] ++ [
-+              "nix-2.3.18"
-+            ];
-+          }
-+      );
-+    };
-     pkgs-lib-tests = import ../pkgs-lib/tests { inherit pkgs; };
- 
-     darwin-tested =
+- Unstable (25.11)
+
+### Steps to reproduce
+
+1. Create a file named `freeimage.nix` that contains this Nix expression:
+
+    ```nix
+    # This file is dedicated to the public domain using 🅭🄍1.0:
+    # <https://creativecommons.org/publicdomain/zero/1.0>.
+    let
+      nixpkgsCommit = "599c15307b9183452da3087c465de726ca969b47";
+      nixpkgsTarball = builtins.fetchTarball {
+        url = "https://github.com/NixOS/nixpkgs/archive/${nixpkgsCommit}.tar.gz";
+        sha256 = "16xqbpbp6snl22q5nxx4lhb4cn93kvd26c7fksy93pj23pd65f8x";
+      };
+      pkgs = import nixpkgsTarball {
+        config.permittedInsecurePackages = [
+          "freeimage-3.18.0-unstable-2024-04-18"
+        ];
+      };
+    in
+    pkgs.freeimage
+    ```
+1. Try to build that Nix expression by running this command:
+
+    ```bash
+    nix-build --show-trace <path to freeimage.nix>
+    ```
+### Can Hydra reproduce this build failure?
+
+Hydra doesn’t try to build the package.
+
+### Link to Hydra build job
+
+_No response_
+
+### Relevant log output
+```console
+$ nix-build --show-trace freeimage.nix 
+error:
+       … while calling the 'derivationStrict' builtin
+         at <nix/derivation-internal.nix>:37:12:
+           36|
+           37|   strict = derivationStrict drvAttrs;
+             |            ^
+           38|
+
+       … while evaluating derivation 'freeimage-3.18.0-unstable-2024-04-18'
+         whose name attribute is located at /nix/store/vp1sxscd7pqmndhx0g9zx3f79rriqir0-source/pkgs/stdenv/generic/make-derivation.nix:468:13
+
+       … while evaluating attribute 'buildInputs' of derivation 'freeimage-3.18.0-unstable-2024-04-18'
+         at /nix/store/vp1sxscd7pqmndhx0g9zx3f79rriqir0-source/pkgs/stdenv/generic/make-derivation.nix:523:13:
+          522|             depsHostHost = elemAt (elemAt dependencies 1) 0;
+          523|             buildInputs = elemAt (elemAt dependencies 1) 1;
+             |             ^
+          524|             depsTargetTarget = elemAt (elemAt dependencies 2) 0;
+
+       … while calling anonymous lambda
+         at /nix/store/vp1sxscd7pqmndhx0g9zx3f79rriqir0-source/pkgs/stdenv/generic/make-derivation.nix:430:19:
+          429|             (map (drv: getDev drv.__spliced.hostHost or drv) (checkDependencyList "depsHostHost" depsHostHost))
+          430|             (map (drv: getDev drv.__spliced.hostTarget or drv) (checkDependencyList "buildInputs" buildInputs'))
+             |                   ^
+          431|           ]
+
+       … from call site
+         at /nix/store/vp1sxscd7pqmndhx0g9zx3f79rriqir0-source/pkgs/stdenv/generic/make-derivation.nix:430:24:
+          429|             (map (drv: getDev drv.__spliced.hostHost or drv) (checkDependencyList "depsHostHost" depsHostHost))
+          430|             (map (drv: getDev drv.__spliced.hostTarget or drv) (checkDependencyList "buildInputs" buildInputs'))
+             |                        ^
+          431|           ]
+
+       … while calling 'getOutput'
+         at /nix/store/vp1sxscd7pqmndhx0g9zx3f79rriqir0-source/lib/attrsets.nix:1745:13:
+         1744|   getOutput =
+         1745|     output: pkg:
+             |             ^
+         1746|     if !pkg ? outputSpecified || !pkg.outputSpecified then pkg.${output} or pkg.out or pkg else pkg;
+
+       … while evaluating a branch condition
+         at /nix/store/vp1sxscd7pqmndhx0g9zx3f79rriqir0-source/lib/attrsets.nix:1746:5:
+         1745|     output: pkg:
+         1746|     if !pkg ? outputSpecified || !pkg.outputSpecified then pkg.${output} or pkg.out or pkg else pkg;
+             |     ^
+         1747|
+
+       … in the left operand of the OR (||) operator
+         at /nix/store/vp1sxscd7pqmndhx0g9zx3f79rriqir0-source/lib/attrsets.nix:1746:31:
+         1745|     output: pkg:
+         1746|     if !pkg ? outputSpecified || !pkg.outputSpecified then pkg.${output} or pkg.out or pkg else pkg;
+             |                               ^
+         1747|
+
+       … in the argument of the not operator
+         at /nix/store/vp1sxscd7pqmndhx0g9zx3f79rriqir0-source/lib/attrsets.nix:1746:9:
+         1745|     output: pkg:
+         1746|     if !pkg ? outputSpecified || !pkg.outputSpecified then pkg.${output} or pkg.out or pkg else pkg;
+             |         ^
+         1747|
+
+       … from call site
+         at /nix/store/vp1sxscd7pqmndhx0g9zx3f79rriqir0-source/pkgs/stdenv/generic/make-derivation.nix:430:31:
+          429|             (map (drv: getDev drv.__spliced.hostHost or drv) (checkDependencyList "depsHostHost" depsHostHost))
+          430|             (map (drv: getDev drv.__spliced.hostTarget or drv) (checkDependencyList "buildInputs" buildInputs'))
+             |                               ^
+          431|           ]
+
+       … while calling anonymous lambda
+         at /nix/store/vp1sxscd7pqmndhx0g9zx3f79rriqir0-source/lib/lists.nix:345:29:
+          344|   */
+          345|   imap1 = f: list: genList (n: f (n + 1) (elemAt list n)) (length list);
+             |                             ^
+          346|
+
+       … from call site
+         at /nix/store/vp1sxscd7pqmndhx0g9zx3f79rriqir0-source/lib/lists.nix:345:32:
+          344|   */
+          345|   imap1 = f: list: genList (n: f (n + 1) (elemAt list n)) (length list);
+             |                                ^
+          346|
+
+       … while calling anonymous lambda
+         at /nix/store/vp1sxscd7pqmndhx0g9zx3f79rriqir0-source/pkgs/stdenv/generic/make-derivation.nix:378:18:
+          377|         imap1 (
+          378|           index: dep:
+             |                  ^
+          379|           if dep == null || isDerivation dep || builtins.isString dep || builtins.isPath dep then
+
+       … while evaluating a branch condition
+         at /nix/store/vp1sxscd7pqmndhx0g9zx3f79rriqir0-source/pkgs/stdenv/generic/make-derivation.nix:379:11:
+          378|           index: dep:
+          379|           if dep == null || isDerivation dep || builtins.isString dep || builtins.isPath dep then
+             |           ^
+          380|             dep
+
+       … in the left operand of the OR (||) operator
+         at /nix/store/vp1sxscd7pqmndhx0g9zx3f79rriqir0-source/pkgs/stdenv/generic/make-derivation.nix:379:71:
+          378|           index: dep:
+          379|           if dep == null || isDerivation dep || builtins.isString dep || builtins.isPath dep then
+             |                                                                       ^
+          380|             dep
+
+       … in the left operand of the OR (||) operator
+         at /nix/store/vp1sxscd7pqmndhx0g9zx3f79rriqir0-source/pkgs/stdenv/generic/make-derivation.nix:379:46:
+          378|           index: dep:
+          379|           if dep == null || isDerivation dep || builtins.isString dep || builtins.isPath dep then
+             |                                              ^
+          380|             dep
+
+       … in the left operand of the OR (||) operator
+         at /nix/store/vp1sxscd7pqmndhx0g9zx3f79rriqir0-source/pkgs/stdenv/generic/make-derivation.nix:379:26:
+          378|           index: dep:
+          379|           if dep == null || isDerivation dep || builtins.isString dep || builtins.isPath dep then
+             |                          ^
+          380|             dep
+
+       … while calling the 'elemAt' builtin
+         at /nix/store/vp1sxscd7pqmndhx0g9zx3f79rriqir0-source/lib/lists.nix:345:43:
+          344|   */
+          345|   imap1 = f: list: genList (n: f (n + 1) (elemAt list n)) (length list);
+             |                                           ^
+          346|
+
+       … while evaluating the attribute 'dev_private'
+         at /nix/store/vp1sxscd7pqmndhx0g9zx3f79rriqir0-source/pkgs/by-name/li/libjpeg_turbo/package.nix:92:5:
+           91|     updateScript = nix-update-script { };
+           92|     dev_private = throw "not supported anymore";
+             |     ^
+           93|     tests = {
+
+       … while calling the 'throw' builtin
+         at /nix/store/vp1sxscd7pqmndhx0g9zx3f79rriqir0-source/pkgs/by-name/li/libjpeg_turbo/package.nix:92:19:
+           91|     updateScript = nix-update-script { };
+           92|     dev_private = throw "not supported anymore";
+             |                   ^
+           93|     tests = {
+
+       error: not supported anymore
+$
+```
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.14.11, NixOS, 25.05 (Warbler), 25.05.804936.a676066377a2`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.3`
+ - channels(root): `"nixos-25.05"`
+ - nixpkgs: `/nix/store/zlc6g9gnww4c7ab6pyl16abql29wi3df-nixos-25.05/nixos`
+
+### Notify maintainers
+
+@L-as
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/420975

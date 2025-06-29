@@ -1,35 +1,17 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.selda-json: unbreak
-Date: Sun, 29 Jun 2025 22:24:28 +0000
-Message-ID: <421130.patch.27bb24f65ef7@nixpkgs.nixlore.dev>
-In-Reply-To: <421130@nixpkgs.nixlore.dev>
-References: <421130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fix `regenerate-hackage-packages`
+Date: Sun, 29 Jun 2025 22:28:01 +0000
+Message-ID: <421127.c3017203565@nixpkgs.nixlore.dev>
+In-Reply-To: <421127@nixpkgs.nixlore.dev>
+References: <421127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421130/commits/27bb24f65ef70de502cf7878dcfdadb230859920
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421127#issuecomment-3017203565
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-common.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Currently your commit messages does not match our contributing guidelines.
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 29627ab88bd7..8f6d6feef86c 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1099,9 +1099,11 @@ with haskellLib;
-               }
-               sed -i ${name}.cabal \
-                 -e 's/\(bytestring\) .*/\1/w c1' \
--                -e 's/\(text\) .*/\1/w c2'
-+                -e 's/\(text\) .*/\1/w c2' \
-+                -e 's/\(aeson\) .*/\1/w c3'
-               check_sed c1 'bytestring .*'
-               check_sed c2 'text .*'
-+              ${lib.optionalString (name == "selda-json") "check_sed c3 'aeson .*'"}
-             '';
-           }) super.${name};
-       in
+Besides that I am slightly confused because we already had a cabal2nix-unstable bump quite recently. Wondering where that is and whether that will create a merge conflict or something at some point.

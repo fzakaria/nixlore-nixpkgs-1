@@ -1,122 +1,187 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nixos/networkmanager: drop default plugin list and toggle
-Date: Sun, 29 Jun 2025 16:26:01 +0000
-Message-ID: <421042.patch.ccdca43d8004@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] networkmanager-strongswan: rename from networkmanager_strongswan
+Date: Sun, 29 Jun 2025 16:26:02 +0000
+Message-ID: <421042.patch.312015eaafbc@nixpkgs.nixlore.dev>
 In-Reply-To: <421042@nixpkgs.nixlore.dev>
 References: <421042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421042/commits/ccdca43d80049e228f41b2a4159b704129b1a1be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421042/commits/312015eaafbc3af80571bd68c465a6929cf710de
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is unclear where this list originated, but it doesn't make sense to
-ship it with all networkmanager installations. The most excessive plugin
-is openconnect, that ships a 250 MB closure including webkitgtk.
-
-Instead users now have to specify the plugins they want explicitly. I
-updated the option to give hints on how to find them as best as I can.
+This is to follow the same structure as all other nm plugins.
 ---
- .../manual/release-notes/rl-2511.section.md   |  2 +
- .../services/networking/networkmanager.nix    | 46 +++++++++----------
- 2 files changed, 25 insertions(+), 23 deletions(-)
+ .../services/networking/networkmanager.nix    |  2 +-
+ .../ne/networkmanager-strongswan/package.nix  | 63 +++++++++++++++++++
+ .../ne/networkmanager_strongswan/package.nix  | 63 -------------------
+ pkgs/top-level/aliases.nix                    |  1 +
+ 4 files changed, 65 insertions(+), 64 deletions(-)
+ create mode 100644 pkgs/by-name/ne/networkmanager-strongswan/package.nix
+ delete mode 100644 pkgs/by-name/ne/networkmanager_strongswan/package.nix
 
-diff --git a/nixos/doc/manual/release-notes/rl-2511.section.md b/nixos/doc/manual/release-notes/rl-2511.section.md
-index 1d3c230e682d..9588ee334a50 100644
---- a/nixos/doc/manual/release-notes/rl-2511.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2511.section.md
-@@ -10,6 +10,8 @@
- 
- - The default PostgreSQL version for new NixOS installations (i.e. with `system.stateVersion >= 25.11`) is v17.
- 
-+- The NetworkManager module does not ship with a default set of VPN plugins anymore. All required VPN plugins must now be explicitly configured in [`networking.networkmanager.plugins`](#opt-networking.networkmanager.plugins).
-+
- ## New Modules {#sec-release-25.11-new-modules}
- 
- <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
 diff --git a/nixos/modules/services/networking/networkmanager.nix b/nixos/modules/services/networking/networkmanager.nix
-index 4200792bfa9b..2dfe39127cc8 100644
+index 2dfe39127cc8..f851f2428723 100644
 --- a/nixos/modules/services/networking/networkmanager.nix
 +++ b/nixos/modules/services/networking/networkmanager.nix
-@@ -225,30 +225,37 @@ in
-         type =
-           let
-             networkManagerPluginPackage = types.package // {
--              description = "NetworkManager plug-in";
-+              description = "NetworkManager plugin package";
-               check =
-                 p:
-                 lib.assertMsg
-                   (types.package.check p && p ? networkManagerPlugin && lib.isString p.networkManagerPlugin)
-                   ''
--                    Package ‘${p.name}’, is not a NetworkManager plug-in.
-+                    Package ‘${p.name}’, is not a NetworkManager plugin.
-                     Those need to have a ‘networkManagerPlugin’ attribute.
-                   '';
-             };
-           in
-           types.listOf networkManagerPluginPackage;
-         default = [ ];
--        description = ''
--          List of NetworkManager plug-ins to enable.
--          Some plug-ins are enabled by the NetworkManager module by default.
-+        example = literalExpression ''
-+          [
-+            networkmanager-fortisslvpn
-+            networkmanager-iodine
-+            networkmanager-l2tp
-+            networkmanager-openconnect
-+            networkmanager-openvpn
-+            networkmanager-sstp
-+            networkmanager-strongswan
-+            networkmanager-vpnc
-+          ]
-         '';
--      };
--
--      enableDefaultPlugins = mkOption {
--        type = types.bool;
--        default = true;
-         description = ''
--          Enable a set of recommended plugins.
-+          List of plugin packages to install.
-+
-+          See <https://search.nixos.org/packages?query=networkmanager-> for available plugin packages.
-+          and <https://networkmanager.dev/docs/vpn/> for an overview over builtin and external plugins
-+          and their support status.
-         '';
-       };
- 
-@@ -520,6 +527,11 @@ in
+@@ -526,7 +526,7 @@ in
+       "networking"
        "networkmanager"
        "enableStrongSwan"
-     ] "Pass `pkgs.networkmanager_strongswan` into `networking.networkmanager.plugins` instead.")
-+    (mkRemovedOptionModule [
-+      "networking"
-+      "networkmanager"
-+      "enableDefaultPlugins"
-+    ] "Configure the required plugins explicitly in `networking.networkmanager.plugins`.")
-   ];
- 
-   ###### implementation
-@@ -663,18 +675,6 @@ in
-         useDHCP = false;
-       })
- 
--      (mkIf cfg.enableDefaultPlugins {
--        networkmanager.plugins = with pkgs; [
--          networkmanager-fortisslvpn
--          networkmanager-iodine
--          networkmanager-l2tp
--          networkmanager-openconnect
--          networkmanager-openvpn
--          networkmanager-vpnc
--          networkmanager-sstp
--        ];
--      })
+-    ] "Pass `pkgs.networkmanager_strongswan` into `networking.networkmanager.plugins` instead.")
++    ] "Pass `pkgs.networkmanager-strongswan` into `networking.networkmanager.plugins` instead.")
+     (mkRemovedOptionModule [
+       "networking"
+       "networkmanager"
+diff --git a/pkgs/by-name/ne/networkmanager-strongswan/package.nix b/pkgs/by-name/ne/networkmanager-strongswan/package.nix
+new file mode 100644
+index 000000000000..5d0b6ae110e8
+--- /dev/null
++++ b/pkgs/by-name/ne/networkmanager-strongswan/package.nix
+@@ -0,0 +1,63 @@
++{
++  stdenv,
++  lib,
++  fetchurl,
++  intltool,
++  pkg-config,
++  networkmanager,
++  strongswanNM,
++  gtk3,
++  gtk4,
++  libsecret,
++  libnma,
++  libnma-gtk4,
++}:
++
++stdenv.mkDerivation rec {
++  pname = "NetworkManager-strongswan";
++  version = "1.6.2";
++
++  src = fetchurl {
++    url = "https://download.strongswan.org/NetworkManager/${pname}-${version}.tar.bz2";
++    sha256 = "sha256-jL8kf63MsCbTTvYn1M7YbpUOMXPl2h/ZY7Rpz2rAr34=";
++  };
++
++  nativeBuildInputs = [
++    intltool
++    pkg-config
++  ];
++
++  buildInputs = [
++    networkmanager
++    strongswanNM
++    libsecret
++    gtk3
++    gtk4
++    libnma
++    libnma-gtk4
++  ];
++
++  configureFlags = [
++    "--disable-more-warnings" # disables -Werror
++    "--with-charon=${strongswanNM}/libexec/ipsec/charon-nm"
++    "--with-nm-libexecdir=${placeholder "out"}/libexec"
++    "--with-nm-plugindir=${placeholder "out"}/lib/NetworkManager"
++    "--with-gtk4"
++  ];
++
++  PKG_CONFIG_LIBNM_VPNSERVICEDIR = "${placeholder "out"}/lib/NetworkManager/VPN";
++
++  passthru = {
++    networkManagerPlugin = "VPN/nm-strongswan-service.name";
++    networkManagerDbusDeps = [ strongswanNM ];
++    networkManagerTmpfilesRules = [
++      "d /etc/ipsec.d 0700 root root -"
++    ];
++  };
++
++  meta = with lib; {
++    description = "NetworkManager's strongswan plugin";
++    inherit (networkmanager.meta) platforms;
++    license = licenses.gpl2Plus;
++  };
++}
+diff --git a/pkgs/by-name/ne/networkmanager_strongswan/package.nix b/pkgs/by-name/ne/networkmanager_strongswan/package.nix
+deleted file mode 100644
+index 5d0b6ae110e8..000000000000
+--- a/pkgs/by-name/ne/networkmanager_strongswan/package.nix
++++ /dev/null
+@@ -1,63 +0,0 @@
+-{
+-  stdenv,
+-  lib,
+-  fetchurl,
+-  intltool,
+-  pkg-config,
+-  networkmanager,
+-  strongswanNM,
+-  gtk3,
+-  gtk4,
+-  libsecret,
+-  libnma,
+-  libnma-gtk4,
+-}:
 -
-       (mkIf enableIwd {
-         wireless.iwd.enable = true;
-       })
+-stdenv.mkDerivation rec {
+-  pname = "NetworkManager-strongswan";
+-  version = "1.6.2";
+-
+-  src = fetchurl {
+-    url = "https://download.strongswan.org/NetworkManager/${pname}-${version}.tar.bz2";
+-    sha256 = "sha256-jL8kf63MsCbTTvYn1M7YbpUOMXPl2h/ZY7Rpz2rAr34=";
+-  };
+-
+-  nativeBuildInputs = [
+-    intltool
+-    pkg-config
+-  ];
+-
+-  buildInputs = [
+-    networkmanager
+-    strongswanNM
+-    libsecret
+-    gtk3
+-    gtk4
+-    libnma
+-    libnma-gtk4
+-  ];
+-
+-  configureFlags = [
+-    "--disable-more-warnings" # disables -Werror
+-    "--with-charon=${strongswanNM}/libexec/ipsec/charon-nm"
+-    "--with-nm-libexecdir=${placeholder "out"}/libexec"
+-    "--with-nm-plugindir=${placeholder "out"}/lib/NetworkManager"
+-    "--with-gtk4"
+-  ];
+-
+-  PKG_CONFIG_LIBNM_VPNSERVICEDIR = "${placeholder "out"}/lib/NetworkManager/VPN";
+-
+-  passthru = {
+-    networkManagerPlugin = "VPN/nm-strongswan-service.name";
+-    networkManagerDbusDeps = [ strongswanNM ];
+-    networkManagerTmpfilesRules = [
+-      "d /etc/ipsec.d 0700 root root -"
+-    ];
+-  };
+-
+-  meta = with lib; {
+-    description = "NetworkManager's strongswan plugin";
+-    inherit (networkmanager.meta) platforms;
+-    license = licenses.gpl2Plus;
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index d10327ff4865..8a0631807799 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1384,6 +1384,7 @@ mapAliases {
+     or for all fonts
+       fonts.packages = [ ... ] ++ builtins.filter lib.attrsets.isDerivation (builtins.attrValues pkgs.nerd-fonts)
+   ''; # Added 2024-11-09
++  networkmanager_strongswan = networkmanager-strongswan; # added 2025-06-29
+   newlibCross = newlib; # Added 2024-09-06
+   newlib-nanoCross = newlib-nano; # Added 2024-09-06
+   nix-direnv-flakes = nix-direnv;

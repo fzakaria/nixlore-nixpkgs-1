@@ -1,17 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "djacu" <djacu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/installer: enable networkmanager by default
-Date: Sun, 29 Jun 2025 17:47:56 +0000
-Message-ID: <420923.c3016913889@nixpkgs.nixlore.dev>
-In-Reply-To: <420923@nixpkgs.nixlore.dev>
-References: <420923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: add idabzo
+Date: Sun, 29 Jun 2025 17:48:42 +0000
+Message-ID: <420819.c3016914608@nixpkgs.nixlore.dev>
+In-Reply-To: <420819@nixpkgs.nixlore.dev>
+References: <420819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420923#issuecomment-3016913889
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420819#issuecomment-3016914608
+X-GitHub-Login: djacu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Check #350199 for an approach to use PATH instead of hard-linking dependency binary nix store paths into the NetworkManager binary.
+> Would be easier to add them in the same PR where they are added to the team, but not a blocker for me in this specific case. (normally, we don't want to merge just maintainer entries, because they're stale)
 
-Thanks. We've looked into that and don't fully agree with the approach and the patching scope. I would prefer if we went with #421042 for now.
+@wolfgangwalther Thanks for the information. Can you explain what you mean by stale. I do not understand what it means in this context.

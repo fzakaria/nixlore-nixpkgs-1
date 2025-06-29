@@ -1,27 +1,17 @@
-From: "dstremur" <dstremur@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mfaktc: init at 0.23.5
-Date: Sun, 29 Jun 2025 11:14:52 +0000
-Message-ID: <420832.c3016600401@nixpkgs.nixlore.dev>
-In-Reply-To: <420832@nixpkgs.nixlore.dev>
-References: <420832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vectorcode: 0.6.12 -> 0.7.4
+Date: Sun, 29 Jun 2025 11:21:39 +0000
+Message-ID: <420770.c3016605236@nixpkgs.nixlore.dev>
+In-Reply-To: <420770@nixpkgs.nixlore.dev>
+References: <420770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420832#issuecomment-3016600401
-X-GitHub-Login: dstremur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420770#issuecomment-3016605236
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> I propose to mark `aarch64-linux` as broken. It's quite annoying to go around the onnxruntime issue.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 420832`
-Commit: `16e0d5c7c56fb3d8ba30e2a2bde6e142362dbf1a`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- mfaktc
+Why this issue does not exist on x86_64/darwin? Why only aarch64-linux? This seems too specific and suspicious

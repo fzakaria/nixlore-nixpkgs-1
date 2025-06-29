@@ -1,37 +1,39 @@
-From: "Gliczy" <129636582+Gliczy@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] proton-ge-bin: GE-Proton10-3 -> GE-Proton10-4
-Date: Sun, 29 Jun 2025 12:11:37 +0000
-Message-ID: <420968.patch.2e26b87f68d6@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] libxeddsa: 2.0.0 -> 2.0.1
+Date: Sun, 29 Jun 2025 12:11:38 +0000
+Message-ID: <420968.patch.8c1b297d9f97@nixpkgs.nixlore.dev>
 In-Reply-To: <420968@nixpkgs.nixlore.dev>
 References: <420968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420968/commits/2e26b87f68d6113b47149a796dcf3ddc22856464
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420968/commits/8c1b297d9f9738b4b4ba9689b4cf00e06360719b
 X-GitHub-Login: zax71
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 545535eb5c49af73789d58407fdf805723c4b005)
+(cherry picked from commit 0449b4bda4d91031193561d2a66c9fcc18c2ef02)
 ---
- pkgs/by-name/pr/proton-ge-bin/package.nix | 4 ++--
+ pkgs/by-name/li/libxeddsa/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/pr/proton-ge-bin/package.nix b/pkgs/by-name/pr/proton-ge-bin/package.nix
-index 3a24fa2ae7dd..d5bf56c940f4 100644
---- a/pkgs/by-name/pr/proton-ge-bin/package.nix
-+++ b/pkgs/by-name/pr/proton-ge-bin/package.nix
-@@ -9,11 +9,11 @@
+diff --git a/pkgs/by-name/li/libxeddsa/package.nix b/pkgs/by-name/li/libxeddsa/package.nix
+index 7b33a5a3f02a..123c8a070343 100644
+--- a/pkgs/by-name/li/libxeddsa/package.nix
++++ b/pkgs/by-name/li/libxeddsa/package.nix
+@@ -8,13 +8,13 @@
  }:
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "proton-ge-bin";
--  version = "GE-Proton10-3";
-+  version = "GE-Proton10-4";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libxeddsa";
+-  version = "2.0.0";
++  version = "2.0.1";
  
-   src = fetchzip {
-     url = "https://github.com/GloriousEggroll/proton-ge-custom/releases/download/${finalAttrs.version}/${finalAttrs.version}.tar.gz";
--    hash = "sha256-V4znOni53KMZ0rs7O7TuBst5kDSaEOyWUGgL7EESVAU=";
-+    hash = "sha256-Si/CQ2PINfhmsC+uW3iFBUoSczZdkqwCZ8FAFuipu68=";
+   src = fetchFromGitHub {
+     owner = "Syndace";
+     repo = "libxeddsa";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-kdy+S51nQstRFGw5mIW3TW+WBNynHLpmFC1t6Mc02K4=";
++    hash = "sha256-4xBZ3Ul2Mm5fz/vfulFQmWC6+CQB/egiw7NsC/GrUyw=";
    };
  
-   dontUnpack = true;
+   strictDeps = true;

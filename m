@@ -1,71 +1,74 @@
 From: "Tom van Dijk" <18gatenmaker6@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/13] nushellPlugins.dbus: refactor
-Date: Sun, 29 Jun 2025 23:19:22 +0000
-Message-ID: <421135.patch.05eb737f2ce2@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/13] nushellPlugins.skim: refactor
+Date: Sun, 29 Jun 2025 23:19:23 +0000
+Message-ID: <421135.patch.b9e46af9e746@nixpkgs.nixlore.dev>
 In-Reply-To: <421135@nixpkgs.nixlore.dev>
 References: <421135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421135/commits/05eb737f2ce2b54d516918a56f2884aeaab6b569
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421135/commits/b9e46af9e746ca496faaf1259f650b6565f1fac0
 X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a76d03be7dc17b00a967fe811e1ee3a8c96bb7ce)
+(cherry picked from commit d22a7867e0843d56db7b58f1adc46256ab15244e)
 ---
- pkgs/shells/nushell/plugins/dbus.nix | 19 +++++++++----------
- 1 file changed, 9 insertions(+), 10 deletions(-)
+ pkgs/shells/nushell/plugins/skim.nix | 20 +++++++++-----------
+ 1 file changed, 9 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/shells/nushell/plugins/dbus.nix b/pkgs/shells/nushell/plugins/dbus.nix
-index 91d63bb9f316..8e7e33ca47f0 100644
---- a/pkgs/shells/nushell/plugins/dbus.nix
-+++ b/pkgs/shells/nushell/plugins/dbus.nix
-@@ -11,18 +11,17 @@
-   nushell_plugin_dbus,
+diff --git a/pkgs/shells/nushell/plugins/skim.nix b/pkgs/shells/nushell/plugins/skim.nix
+index bdc459aec076..e66c78353274 100644
+--- a/pkgs/shells/nushell/plugins/skim.nix
++++ b/pkgs/shells/nushell/plugins/skim.nix
+@@ -9,21 +9,20 @@
+   skim,
  }:
  
 -rustPlatform.buildRustPackage rec {
 +rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "nu_plugin_dbus";
+   pname = "nu_plugin_skim";
    version = "0.14.0";
  
    src = fetchFromGitHub {
-     owner = "devyn";
+     owner = "idanarye";
 -    repo = pname;
--    rev = version;
-+    repo = "nu_plugin_dbus";
-+    tag = finalAttrs.version;
-     hash = "sha256-Ga+1zFwS/v+3iKVEz7TFmJjyBW/gq6leHeyH2vjawto=";
+-    tag = "v${version}";
++    repo = "nu_plugin_skim";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-bH+llby34lqnxZXdtTEBPiw50tvvY72h+YkRRdiXXTc=";
    };
  
 -  useFetchCargoVendor = true;
-   cargoHash = "sha256-7pD5LA1ytO7VqFnHwgf7vW9eS3olnZBgdsj+rmcHkbU=";
+   cargoHash = "sha256-VTnaEqIuvTalemVhc/GJnTCQh1DCWQrtoo7oGJBZMXs=";
  
-   nativeBuildInputs = [ pkg-config ] ++ lib.optionals stdenv.cc.isClang [ rustPlatform.bindgenHook ];
-@@ -35,19 +34,19 @@ rustPlatform.buildRustPackage rec {
+-  nativeBuildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ rustPlatform.bindgenHook ];
++  nativeBuildInputs = lib.optionals stdenv.cc.isClang [ rustPlatform.bindgenHook ];
+ 
+   passthru = {
+     updateScript = nix-update-script { };
+@@ -32,19 +31,18 @@ rustPlatform.buildRustPackage rec {
          nu = lib.getExe nushell;
-         plugin = lib.getExe nushell_plugin_dbus;
+         plugin = lib.getExe skim;
        in
 -      runCommand "${pname}-test" { } ''
 +      runCommand "${finalAttrs.pname}-test" { } ''
          touch $out
          ${nu} -n -c "plugin add --plugin-config $out ${plugin}"
-         ${nu} -n -c "plugin use --plugin-config $out dbus"
+         ${nu} -n -c "plugin use --plugin-config $out skim"
        '';
    };
  
 -  meta = with lib; {
 +  meta = {
-     description = "Nushell plugin for communicating with D-Bus";
-     mainProgram = "nu_plugin_dbus";
-     homepage = "https://github.com/devyn/nu_plugin_dbus";
+     description = "A nushell plugin that adds integrates the skim fuzzy finder";
+     mainProgram = "nu_plugin_skim";
+     homepage = "https://github.com/idanarye/nu_plugin_skim";
 -    license = licenses.mit;
 -    maintainers = with maintainers; [ aftix ];
--    platforms = with platforms; linux;
+-    platforms = platforms.all;
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ aftix ];
-+    platforms = lib.platforms.linux;
    };
 -}
 +})

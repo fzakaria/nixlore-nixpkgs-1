@@ -1,61 +1,122 @@
 From: "Hans Joachim Kliemeck" <h0nIg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/17] stdenv: pURL non-default adjustment examples
-Date: Sun, 29 Jun 2025 21:54:42 +0000
-Message-ID: <421125.patch.22dbee801075@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/17] stdenv: pURL review suggestions
+Date: Sun, 29 Jun 2025 21:54:43 +0000
+Message-ID: <421125.patch.1f173d017207@nixpkgs.nixlore.dev>
 In-Reply-To: <421125@nixpkgs.nixlore.dev>
 References: <421125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421125/commits/22dbee80107516b858abd3d7a45c149a316a78d8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421125/commits/1f173d017207dc039a1c2494fd88c20d757d864c
 X-GitHub-Login: h0nIg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- doc/release-notes/rl-2511.section.md | 2 +-
- pkgs/by-name/jq/jq/package.nix       | 4 ++++
- pkgs/by-name/po/popt/package.nix     | 4 ++++
- 3 files changed, 9 insertions(+), 1 deletion(-)
+ pkgs/build-support/fetchgithub/default.nix    | 10 ++++----
+ pkgs/build-support/go/module.nix              |  8 ++-----
+ .../python/mk-python-derivation.nix           |  8 ++-----
+ pkgs/development/ruby-modules/gem/default.nix | 23 ++++++++-----------
+ 4 files changed, 19 insertions(+), 30 deletions(-)
 
-diff --git a/doc/release-notes/rl-2511.section.md b/doc/release-notes/rl-2511.section.md
-index 44099ea8c8b8..1e88dfe174a4 100644
---- a/doc/release-notes/rl-2511.section.md
-+++ b/doc/release-notes/rl-2511.section.md
-@@ -176,7 +176,7 @@
+diff --git a/pkgs/build-support/fetchgithub/default.nix b/pkgs/build-support/fetchgithub/default.nix
+index caf82cf7de53..92a83de0f051 100644
+--- a/pkgs/build-support/fetchgithub/default.nix
++++ b/pkgs/build-support/fetchgithub/default.nix
+@@ -167,10 +167,12 @@ lib.makeOverridable (
+       // passthruAttrs
+       // {
+         inherit name;
+-      }
+-      # fetchurl / fetchzip is not a function, but fetchurlBoot is - ensure that the parameter is accepted and passed through
+-      // lib.optionalAttrs (!builtins.isFunction fetcher || (builtins.functionArgs fetcher) ? meta) {
+-        meta = newMeta;
++
++        # fetchurl / fetchzip is not a function, but fetchurlBoot is - ensure that the parameter is accepted and passed through
++        ${
++          if (!builtins.isFunction fetcher || (builtins.functionArgs fetcher) ? meta) then "meta" else null
++        } =
++          newMeta;
+       };
+   in
  
- <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
- 
--- Metadata identifier purl (Package URL, https://github.com/package-url/purl-spec) has been added for fetchgit, fetchpypi and fetchFromGithub fetchers and derivations for Perl, Python, Ruby and Golang derivations have been adjusted to reuse these informations. Package URL's enables a reliable identification and locatization of software packages. Maintainers should rely on the `drv.src.meta.identifiers.v1.purl` default identifier and can enhance their `drv.meta.identifiers.v1.purls` list once they would like to have additional identifiers.
-+- Metadata identifier purl (Package URL, https://github.com/package-url/purl-spec) has been added for fetchgit, fetchpypi and fetchFromGithub fetchers and derivations for Perl, Python, Ruby and Golang derivations have been adjusted to reuse these informations. Package URL's enables a reliable identification and locatization of software packages. Maintainers of derivations using the adopted fetchers should rely on the `drv.src.meta.identifiers.v1.purl` default identifier and can enhance their `drv.meta.identifiers.v1.purls` list once they would like to have additional identifiers. Maintainers using fetchurl for `drv.src` are urged to adopt their `drv.meta.identifiers.purlParts` for proper identification.
- 
- - Added `rewriteURL` attribute to the nixpkgs `config`, to allow for rewriting the URLs downloaded by `fetchurl`.
- 
-diff --git a/pkgs/by-name/jq/jq/package.nix b/pkgs/by-name/jq/jq/package.nix
-index b2a0941a79fe..5ad75de67faf 100644
---- a/pkgs/by-name/jq/jq/package.nix
-+++ b/pkgs/by-name/jq/jq/package.nix
-@@ -134,5 +134,9 @@ stdenv.mkDerivation (finalAttrs: {
-     ];
-     platforms = lib.platforms.unix;
-     mainProgram = "jq";
-+    identifiers.purlParts = {
-+      type = "github";
-+      spec = "jqlang/jq@jq-${finalAttrs.version}";
-+    };
-   };
- })
-diff --git a/pkgs/by-name/po/popt/package.nix b/pkgs/by-name/po/popt/package.nix
-index eb9e4f3685ed..c40e17228f54 100644
---- a/pkgs/by-name/po/popt/package.nix
-+++ b/pkgs/by-name/po/popt/package.nix
-@@ -49,5 +49,9 @@ stdenv.mkDerivation rec {
-     maintainers = with maintainers; [ qyliss ];
-     license = licenses.mit;
-     platforms = platforms.unix;
-+    identifiers.purlParts = {
-+      type = "github";
-+      spec = "rpm-software-management/popt@popt-${version}-release";
-+    };
-   };
- }
+diff --git a/pkgs/build-support/go/module.nix b/pkgs/build-support/go/module.nix
+index 2ed86cb759c7..a6d027c6bf06 100644
+--- a/pkgs/build-support/go/module.nix
++++ b/pkgs/build-support/go/module.nix
+@@ -424,12 +424,8 @@ lib.extendMkDerivation {
+       meta = {
+         # Add default meta information.
+         platforms = go.meta.platforms or lib.platforms.all;
+-        identifiers = {
+-          ${if (finalAttrs.src.meta.identifiers.purl or null) != null then "purl" else null} =
+-            finalAttrs.src.meta.identifiers.purl;
+-          ${if (finalAttrs.src.meta.identifiers.purls or null) != null then "purls" else null} =
+-            finalAttrs.src.meta.identifiers.purls;
+-        };
++        ${if (finalAttrs.src.meta.identifiers or null) != null then "identifiers" else null} =
++          finalAttrs.src.meta.identifiers;
+       }
+       // meta;
+     };
+diff --git a/pkgs/development/interpreters/python/mk-python-derivation.nix b/pkgs/development/interpreters/python/mk-python-derivation.nix
+index c153d2c01fc0..7450fc2b9bc3 100644
+--- a/pkgs/development/interpreters/python/mk-python-derivation.nix
++++ b/pkgs/development/interpreters/python/mk-python-derivation.nix
+@@ -416,12 +416,8 @@ let
+         # default to python's platforms
+         platforms = python.meta.platforms;
+         isBuildPythonPackage = python.meta.platforms;
+-        identifiers = {
+-          ${if (attrs.src.meta.identifiers.purl or null) != null then "purl" else null} =
+-            attrs.src.meta.identifiers.purl;
+-          ${if (attrs.src.meta.identifiers.purls or null) != null then "purls" else null} =
+-            attrs.src.meta.identifiers.purls;
+-        };
++        ${if (attrs.src.meta.identifiers or null) != null then "identifiers" else null} =
++          attrs.src.meta.identifiers;
+       }
+       // meta;
+     }
+diff --git a/pkgs/development/ruby-modules/gem/default.nix b/pkgs/development/ruby-modules/gem/default.nix
+index ec4777d1ee50..80ad8fa48413 100644
+--- a/pkgs/development/ruby-modules/gem/default.nix
++++ b/pkgs/development/ruby-modules/gem/default.nix
+@@ -77,6 +77,13 @@ lib.makeOverridable (
+               attrs.source.remotes or [ "https://rubygems.org" ]
+             );
+             inherit (attrs.source) sha256;
++            meta = {
++              identifiers.purlParts = {
++                type = "gem";
++                # https://github.com/package-url/purl-spec/blob/18fd3e395dda53c00bc8b11fe481666dc7b3807a/types-doc/gem-definition.md
++                spec = "${gemName}@${version}?platform=${platform}";
++              };
++            };
+           }
+         else if type == "git" then
+           fetchgit {
+@@ -299,21 +306,9 @@ lib.makeOverridable (
+         # default to Ruby's platforms
+         platforms = ruby.meta.platforms;
+         mainProgram = gemName;
++        ${if (attrs.src.meta.identifiers or null) != null then "identifiers" else null} =
++          attrs.src.meta.identifiers;
+       }
+-      // (lib.optionalAttrs (type == "gem") {
+-        identifiers.purlParts = {
+-          type = "gem";
+-          # https://github.com/package-url/purl-spec/blob/18fd3e395dda53c00bc8b11fe481666dc7b3807a/types-doc/gem-definition.md
+-          spec = "${gemName}@${version}?platform=${platform}";
+-        };
+-      })
+-      // (lib.optionalAttrs (type == "git") {
+-        identifiers = {
+-          ${if (src.meta.identifiers.purl or null) != null then "purl" else null} = src.meta.identifiers.purl;
+-          ${if (src.meta.identifiers.purls or null) != null then "purls" else null} =
+-            src.meta.identifiers.purls;
+-        };
+-      })
+       // meta;
+     }
+   )

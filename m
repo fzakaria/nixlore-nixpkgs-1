@@ -1,12 +1,12 @@
 From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_00/11]_darwin.libcxx:_(=E2=95=AF=C2=B0=E2=96=A1?= =?utf-8?q?=C2=B0=EF=BC=89=E2=95=AF=EF=B8=B5_=E2=94=BB=E2=94=81=E2=94=BB?=
-Date: Sun, 29 Jun 2025 20:36:09 +0000
-Message-ID: <398727.rc2173907749@nixpkgs.nixlore.dev>
+Date: Sun, 29 Jun 2025 22:17:27 +0000
+Message-ID: <398727.rc2173945426@nixpkgs.nixlore.dev>
 In-Reply-To: <398727.rc2173897851@nixpkgs.nixlore.dev>
 References: <398727@nixpkgs.nixlore.dev> <398727.rc2173897851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398727#discussion_r2173907749
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398727#discussion_r2173945426
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +- Darwin has switched to using the system libc++. This was done for improved compatibility and to avoid ODR violations.
 > +  If a newer C++ library feature is not available on the default deployment target, you will need to increase the deployment target or use libc++ from LLVM.
 
-Yeah, might just keep the deployment target note and also update the Darwin documentation not to mention it.
+I updated the Darwin documentation to mention that you can use libc++ from LLVM, but it’s not recommended.

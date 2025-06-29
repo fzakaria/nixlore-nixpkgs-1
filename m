@@ -1,23 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/installer: enable networkmanager by default
-Date: Sun, 29 Jun 2025 17:57:14 +0000
-Message-ID: <420923.rc2173846057@nixpkgs.nixlore.dev>
-In-Reply-To: <420923.rc2173637543@nixpkgs.nixlore.dev>
-References: <420923@nixpkgs.nixlore.dev> <420923.rc2173637543@nixpkgs.nixlore.dev>
+Subject: Re: kitty: Failed to find executable TERMINFO
+Date: Sun, 29 Jun 2025 17:59:51 +0000
+Message-ID: <420903.c3016925371@nixpkgs.nixlore.dev>
+In-Reply-To: <420903@nixpkgs.nixlore.dev>
+References: <420903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420923#discussion_r2173846057
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/420903#issuecomment-3016925371
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/installer/tools/tools.nix b/nixos/modules/installer/tools/tools.nix
-> @@ -110,7 +110,7 @@ let
->        # networking.hostName = "nixos"; # Define your hostname.
->        # Pick only one of the below networking options.
->        # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
-> -      # networking.networkmanager.enable = true;  # Easiest to use and most distros use this by default.
-> +      networking.networkmanager.enable = true;  # Easiest to use and the default on most distros.
+![Image](https://github.com/user-attachments/assets/c1c218c3-f9dd-45e6-944e-0edfec81a2f0)
 
-Removed.
+Unlikely. xfce4 terminal, alacritty, foot, xterm all work perfectly fine.
+
+There is also little reason why a terminal emulator should have any impact on the commands being run. If it were the shell, okay sure, but its the terminal emulator. If the terminal emulator can't run certain commands, something is very wrong.

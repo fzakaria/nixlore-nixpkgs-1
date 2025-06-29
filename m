@@ -1,15 +1,20 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [25.05] ci/README.md: one sentence per line
-Date: Sun, 29 Jun 2025 19:46:23 +0000
-Message-ID: <421096.merged.1751226383@nixpkgs.nixlore.dev>
-In-Reply-To: <421096@nixpkgs.nixlore.dev>
-References: <421096@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-24.11] ci/README.md: one sentence per line
+Date: Sun, 29 Jun 2025 19:47:04 +0000
+Message-ID: <421097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421096
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421097
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 2b37598e7c272aa81ed84cfa2e0024f0bad3b2db.
+Bot-based backport to `release-24.11`, triggered by a label in #421096.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/421097
+base-commit: 0ac77cd1ecb7504ee2ea66fa5bb40cf44eedf12d

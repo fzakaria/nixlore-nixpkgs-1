@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Workrave: Installed GNOME extension does not work with current GNOME shell
-Date: Sun, 29 Jun 2025 16:08:08 +0000
-Message-ID: <420671.c3016821240@nixpkgs.nixlore.dev>
-In-Reply-To: <420671@nixpkgs.nixlore.dev>
-References: <420671@nixpkgs.nixlore.dev>
+Subject: Re: pydbus: Broken, complains "cannot import name Gio, introspection typelib not found" on import
+Date: Sun, 29 Jun 2025 16:08:09 +0000
+Message-ID: <420899.c3016821245@nixpkgs.nixlore.dev>
+In-Reply-To: <420899@nixpkgs.nixlore.dev>
+References: <420899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/420671#issuecomment-3016821240
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/420899#issuecomment-3016821245
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

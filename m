@@ -1,15 +1,20 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "zimward" <zimward@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kitty: Failed to find executable TERMINFO
-Date: Sun, 29 Jun 2025 18:02:07 +0000
-Message-ID: <420903.c3016928312@nixpkgs.nixlore.dev>
-In-Reply-To: <420903@nixpkgs.nixlore.dev>
-References: <420903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] splitcode: 0.31.2 -> 0.31.3
+Date: Sun, 29 Jun 2025 18:04:38 +0000
+Message-ID: <421033.r2969361606@nixpkgs.nixlore.dev>
+In-Reply-To: <421033@nixpkgs.nixlore.dev>
+References: <421033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/420903#issuecomment-3016928312
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421033#pullrequestreview-2969361606
+X-GitHub-Login: zimward
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Side note: kitty also completely does not work when launched in a `nix-shell` (does not register any input) making testing basically impossible short of installing it on the system fully. That too is quite a serious (packaging) bug and does not help for debugging this particular issue...
+Approved.
+
+LGTM (tested binary functionality)
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: zimward <zimward@users.noreply.github.com>

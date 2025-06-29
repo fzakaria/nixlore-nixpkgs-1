@@ -1,15 +1,17 @@
-From: "c4patino" <c4patino@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] teamviewer: 15.54.3 -> 15.61.3
-Date: Fri, 27 Jun 2025 14:27:17 +0000
-Message-ID: <377171.c3013270543@nixpkgs.nixlore.dev>
-In-Reply-To: <377171@nixpkgs.nixlore.dev>
-References: <377171@nixpkgs.nixlore.dev>
+Subject: Re: codeblocks-full: BUILD FAILURE
+Date: Sun, 29 Jun 2025 05:03:10 +0000
+Message-ID: <377372.c3016313029@nixpkgs.nixlore.dev>
+In-Reply-To: <377372@nixpkgs.nixlore.dev>
+References: <377372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377171#issuecomment-3013270543
-X-GitHub-Login: c4patino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/377372#issuecomment-3016313029
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sorry, accidentally put the backport on the wrong pr. intended for another version update.
+I'm unable to reproduce this off of master on a Mac Mini M1 running nix-darwin via the command:
+
+`nix build github:nixos/nixpkgs#codeblocks --system "aarch64-darwin"` this bug was fixed in https://github.com/NixOS/nixpkgs/pull/400150 and just requires a backport to 24.11

@@ -1,35 +1,32 @@
 From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] crystal: add interpreter support
-Date: Fri, 27 Jun 2025 11:27:35 +0000
-Message-ID: <380842.rc2171701947@nixpkgs.nixlore.dev>
-In-Reply-To: <380842.rc2171419964@nixpkgs.nixlore.dev>
-References: <380842@nixpkgs.nixlore.dev> <380842.rc2171419964@nixpkgs.nixlore.dev>
+Date: Sun, 29 Jun 2025 13:46:15 +0000
+Message-ID: <380842.r2969264633@nixpkgs.nixlore.dev>
+In-Reply-To: <380842@nixpkgs.nixlore.dev>
+References: <380842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380842#discussion_r2171701947
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380842#pullrequestreview-2969264633
 X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/crystal/default.nix b/pkgs/development/compilers/crystal/default.nix
-> @@ -194,13 +197,16 @@ let
->            zlib
->            libxml2
->            openssl
-> +          pcre2
-> +          libffi
+It appears the AArch64 build is still failing. I'm unsure why. :bow:
 
-Extracted the failed log
+Please ensure the CI and build states are clean before requesting a review; the treefmt check failed again. I don't have an ARM macOS device and can only test on GHA, which you can also do. :pray:
+
+---
 ```
-building '/nix/store/bx7vzbsv2v4cckmnr8vggxlic08s4688-crystal-1.15.1.drv'...
-building '/nix/store/xbsnqs7sfhz32h9sn3b3w716yx98brx9-crystal-1.16.3.drv'...
-error: Cannot build '/nix/store/xbsnqs7sfhz32h9sn3b3w716yx98brx9-crystal-1.16.3.drv'.
+copying path '/nix/store/rc2ghg881pd2j4np3jq8plk7vdavx1xh-stdenv-darwin' from 'https://cache.nixos.org/'...
+building '/nix/store/rz18l47vfwn8gc0hadr6llndjka9cxlj-crystal-1.15.1.drv'...
+building '/nix/store/fkh17bi1pgd8dh9qw1ys4hzzg5jy0znv-crystal-1.16.3.drv'...
+error: Cannot build '/nix/store/fkh17bi1pgd8dh9qw1ys4hzzg5jy0znv-crystal-1.16.3.drv'.
        Reason: builder failed with exit code 2.
        Output paths:
-         /nix/store/137spqg0mwvajrrffkg6sxzj93vzrrvk-crystal-1.16.3-bin
-         /nix/store/n4zfrj61k8ps2f2dp8j5a0jazr8p4n7w-crystal-1.16.3
-         /nix/store/y1qrfmym1alflyahq31x81d7dssi3h9a-crystal-1.16.3-lib
+         /nix/store/154avj416wva5fppg7jb7njv44r7g4d5-crystal-1.16.3-lib
+         /nix/store/73hawpdx42js7cwl5x3f8s2pkf6d8cfv-crystal-1.16.3
+         /nix/store/w9xahlpc90hxnbs388skkgr5v8fafgy6-crystal-1.16.3-bin
        Last 25 log lines:
        >       _*Crystal::EnumType#ffi_type:Crystal::FFI::Type in _main.o
        >       _*Crystal::IntegerType#ffi_type:Crystal::FFI::Type in _main.o
@@ -54,32 +51,32 @@ error: Cannot build '/nix/store/xbsnqs7sfhz32h9sn3b3w716yx98brx9-crystal-1.16.3.
        >       _*Crystal::Type+@Crystal::Type#ffi_arg_type:Crystal::FFI::Type in _main.o
        > ld: symbol(s) not found for architecture arm64
        > clang: error: linker command failed with exit code 1 (use -v to see invocation)
-       > Error: execution of command failed with exit status 1: clang "${@}" -o /private/tmp/nix-build-crystal-1.16.3.drv-0/source/.build/crystal  -rdynamic -L/nix/store/y1qrfmym1alflyahq31x81d7dssi3h9a-crystal-1.16.3-lib/crystal -L/nix/store/zbvrh6hfv81prwjvwhz4n9adv4ri7p2a-crystal-binary-1.10.1/embedded/lib `/nix/store/avn4bhd8kbcfkrc36n0ms09bihpr3cca-llvm-18.1.8-dev/bin/llvm-config --libs --system-libs --ldflags 2> /dev/null` -lc++ -L/nix/store/a84v9np6fkwvpg0s9xjz8wbpakm1w9jf-pcre2-10.44/lib -lpcre2-8 -L/nix/store/knviywb6d8s3yq5n6qavc4rj5avs0pr6-boehm-gc-8.2.8/lib -lgc -lpthread -liconv -L/nix/store/6ga2sy8vk3m7pa6a6n4zbskrhgk1x7ak-libffi-39/lib -lffi
+       > Error: execution of command failed with exit status 1: clang "${@}" -o /private/tmp/nix-build-crystal-1.16.3.drv-0/source/.build/crystal  -rdynamic -L/nix/store/154avj416wva5fppg7jb7njv44r7g4d5-crystal-1.16.3-lib/crystal -L/nix/store/zbvrh6hfv81prwjvwhz4n9adv4ri7p2a-crystal-binary-1.10.1/embedded/lib `/nix/store/avn4bhd8kbcfkrc36n0ms09bihpr3cca-llvm-18.1.8-dev/bin/llvm-config --libs --system-libs --ldflags 2> /dev/null` -lc++ -L/nix/store/a84v9np6fkwvpg0s9xjz8wbpakm1w9jf-pcre2-10.44/lib -lpcre2-8 -L/nix/store/knviywb6d8s3yq5n6qavc4rj5avs0pr6-boehm-gc-8.2.8/lib -lgc -lpthread -liconv -lffi
        > make: *** [Makefile:254: .build/crystal] Error 1
        For full logs, run:
-         nix log /nix/store/xbsnqs7sfhz32h9sn3b3w716yx98brx9-crystal-1.16.3.drv
-error: Cannot build '/nix/store/ybbw1z8yn2cz099nqp35xxv1vks2cbnk-crystalline-0.15.0.drv'.
+         nix log /nix/store/fkh17bi1pgd8dh9qw1ys4hzzg5jy0znv-crystal-1.16.3.drv
+error: Cannot build '/nix/store/bfbq72b16g1aiv2mjazbjj2b779qhdf4-crystalline-0.15.0.drv'.
        Reason: 1 dependency failed.
        Output paths:
-         /nix/store/a801xyccqwmck6pklzn3vdvkclpndsri-crystalline-0.15.0
-error: Cannot build '/nix/store/b6x9zhrdzcikmswbz7nngkxvrlw15rmb-shards-0.19.1.drv'.
+         /nix/store/k4y9zfs227h8w91fi2c5bw3ai69wy11w-crystalline-0.15.0
+error: Cannot build '/nix/store/b7br4lda1wn0zr9faf0vqr3nc892qi4v-shards-0.19.1.drv'.
        Reason: 1 dependency failed.
        Output paths:
-         /nix/store/x00rlz01dgv0ap91h1fxvh494vj4889i-shards-0.19.1
-error: Cannot build '/nix/store/nsq52fhl0sx07ih2yh764jzpyzxzs31r-ameba-1.6.4.drv'.
+         /nix/store/2gfxb4ad67685v1rrlz856xrpkhfpiss-shards-0.19.1
+error: Cannot build '/nix/store/3z13cp2aanfada5ramgfhm4s1lvmg4mp-ameba-1.6.4.drv'.
        Reason: 2 dependencies failed.
        Output paths:
-         /nix/store/nnbf8f3znxi8xm5d089sy90x2py1bqan-ameba-1.6.4
-error: Cannot build '/nix/store/wfk0ji4c41700lzchw1iyrsa1kk2737x-mint-0.24.1.drv'.
+         /nix/store/9x7arzazjj3xwr0b8nhsp6fq5hiaq4qv-ameba-1.6.4
+error: Cannot build '/nix/store/2n75x29hwz3xaby5x8cfiypdc8qrwi2g-mint-0.24.1.drv'.
        Reason: 2 dependencies failed.
        Output paths:
-         /nix/store/6agl7smfgm4ayw7s8x1h8ywsymq3mh82-mint-0.24.1
-error: Cannot build '/nix/store/bx7vzbsv2v4cckmnr8vggxlic08s4688-crystal-1.15.1.drv'.
+         /nix/store/k8wdf39r5jxrjmmarb4zfwbi6447mm4d-mint-0.24.1
+error: Cannot build '/nix/store/rz18l47vfwn8gc0hadr6llndjka9cxlj-crystal-1.15.1.drv'.
        Reason: builder failed with exit code 2.
        Output paths:
-         /nix/store/3a1n75l1mx6lxszrlk9hb6gqm17fhwha-crystal-1.15.1-lib
-         /nix/store/r5vvhbwl9dgvzwwdcxfj1g0mzsl31sfs-crystal-1.15.1-bin
-         /nix/store/zhb43ygcz1j65ciw0q2sr93b2y6sbimh-crystal-1.15.1
+         /nix/store/5jj50v12zhynb4i6bmcmw1mkrxhgkq88-crystal-1.15.1-lib
+         /nix/store/ansyz6qzjjf5n8zd5z03d7ja1k3z2wfr-crystal-1.15.1-bin
+         /nix/store/j01qdrc0a8pjbqdqq48a4c008rkyp895-crystal-1.15.1
        Last 25 log lines:
        >       _*Crystal::EnumType#ffi_type:Crystal::FFI::Type in _main.o
        >       _*Crystal::IntegerType#ffi_type:Crystal::FFI::Type in _main.o
@@ -104,18 +101,16 @@ error: Cannot build '/nix/store/bx7vzbsv2v4cckmnr8vggxlic08s4688-crystal-1.15.1.
        >       _*Crystal::Type+@Crystal::Type#ffi_arg_type:Crystal::FFI::Type in _main.o
        > ld: symbol(s) not found for architecture arm64
        > clang: error: linker command failed with exit code 1 (use -v to see invocation)
-       > Error: execution of command failed with exit status 1: clang "${@}" -o /private/tmp/nix-build-crystal-1.15.1.drv-0/source/.build/crystal  -rdynamic -L/nix/store/3a1n75l1mx6lxszrlk9hb6gqm17fhwha-crystal-1.15.1-lib/crystal -L/nix/store/zbvrh6hfv81prwjvwhz4n9adv4ri7p2a-crystal-binary-1.10.1/embedded/lib `/nix/store/avn4bhd8kbcfkrc36n0ms09bihpr3cca-llvm-18.1.8-dev/bin/llvm-config --libs --system-libs --ldflags 2> /dev/null` -lc++ -L/nix/store/a84v9np6fkwvpg0s9xjz8wbpakm1w9jf-pcre2-10.44/lib -lpcre2-8 -L/nix/store/knviywb6d8s3yq5n6qavc4rj5avs0pr6-boehm-gc-8.2.8/lib -lgc -lpthread -liconv -lffi
+       > Error: execution of command failed with exit status 1: clang "${@}" -o /private/tmp/nix-build-crystal-1.15.1.drv-0/source/.build/crystal  -rdynamic -L/nix/store/5jj50v12zhynb4i6bmcmw1mkrxhgkq88-crystal-1.15.1-lib/crystal -L/nix/store/zbvrh6hfv81prwjvwhz4n9adv4ri7p2a-crystal-binary-1.10.1/embedded/lib `/nix/store/avn4bhd8kbcfkrc36n0ms09bihpr3cca-llvm-18.1.8-dev/bin/llvm-config --libs --system-libs --ldflags 2> /dev/null` -lc++ -L/nix/store/a84v9np6fkwvpg0s9xjz8wbpakm1w9jf-pcre2-10.44/lib -lpcre2-8 -L/nix/store/knviywb6d8s3yq5n6qavc4rj5avs0pr6-boehm-gc-8.2.8/lib -lgc -lpthread -liconv -lffi
        > make: *** [Makefile:246: .build/crystal] Error 1
        For full logs, run:
-         nix log /nix/store/bx7vzbsv2v4cckmnr8vggxlic08s4688-crystal-1.15.1.drv
-error: Cannot build '/nix/store/297v4lhqkjzdpzlgzh4lc0770w1gyhd6-ameba-ls-0.1.0.drv'.
+         nix log /nix/store/rz18l47vfwn8gc0hadr6llndjka9cxlj-crystal-1.15.1.drv
+error: Cannot build '/nix/store/5fdpcs7nz989i6j2g92plixjr9pfkbsp-ameba-ls-0.1.0.drv'.
        Reason: 2 dependencies failed.
        Output paths:
-         /nix/store/2lxlp9ymgfgqvlcak561ysnl6qxwaip3-ameba-ls-0.1.0
-error: Cannot build '/nix/store/f7cpxwmmnw2pzvfjg3viyqqp9knmxnii-review-shell.drv'.
+         /nix/store/f7gjgzrahc19qdfmjcd85f0407sv[577](https://github.com/kachick/nixpkgs-reviewing-workspace/actions/runs/15955581052/job/45001416435#step:10:578)4-ameba-ls-0.1.0
+error: Cannot build '/nix/store/cjbf9xkw8fg2vzrd5z70mca5pyk643r6-review-shell.drv'.
        Reason: 4 dependencies failed.
        Output paths:
-         /nix/store/pvjdhclvpjh2znc168smaq79i249p6mp-review-shell
-4 packages failed to build:
-ameba ameba-ls crystalline mint
+         /nix/store/fs9lqhv5iqm5p6sksqrg5hmlksx048l4-review-shell
 ```

@@ -1,73 +1,15 @@
-From: "Dom Rodriguez" <shymega@shymega.org.uk>
+From: "zax71" <zax71@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] buildstream: Add `buildbox` as a dependency
-Date: Sun, 29 Jun 2025 12:12:26 +0000
-Message-ID: <420968.patch.32cbafd22645@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] [Backport release-25.05] tauno-monitor: 0.2.0 -> 0.2.1 (#419450)
+Date: Sun, 29 Jun 2025 12:12:27 +0000
+Message-ID: <420968.patch.b7e441f6622b@nixpkgs.nixlore.dev>
 In-Reply-To: <420968@nixpkgs.nixlore.dev>
 References: <420968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420968/commits/32cbafd22645bca6c0435d83a57399f2d119c26e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420968/commits/b7e441f6622b35775e30e4a6b0c5017ef1e45e34
 X-GitHub-Login: zax71
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Buildbox is needed at runtime *and* during builds. Without `buildbox`
-available to the package, or otherwise in `$PATH`, Buildstream will not
-run.
-
-(cherry picked from commit b850eb81e21438f79928e9ce62a17c948db22ee1)
----
- pkgs/by-name/bu/buildstream/package.nix | 37 +++++++++++++------------
- 1 file changed, 19 insertions(+), 18 deletions(-)
-
-diff --git a/pkgs/by-name/bu/buildstream/package.nix b/pkgs/by-name/bu/buildstream/package.nix
-index cefd4f1f28c3..17e7b3a146d8 100644
---- a/pkgs/by-name/bu/buildstream/package.nix
-+++ b/pkgs/by-name/bu/buildstream/package.nix
-@@ -34,26 +34,27 @@ python3Packages.buildPythonApplication rec {
-     setuptools-scm
-   ];
- 
--  dependencies = with python3Packages; [
--    click
--    dulwich
--    grpcio
--    jinja2
--    markupsafe
--    packaging
--    pluginbase
--    protobuf
--    psutil
--    pyroaring
--    requests
--    ruamel-yaml
--    ruamel-yaml-clib
--    tomlkit
--    ujson
--  ];
-+  dependencies =
-+    [ buildbox ]
-+    ++ (with python3Packages; [
-+      click
-+      dulwich
-+      grpcio
-+      jinja2
-+      markupsafe
-+      packaging
-+      pluginbase
-+      protobuf
-+      psutil
-+      pyroaring
-+      requests
-+      ruamel-yaml
-+      ruamel-yaml-clib
-+      tomlkit
-+      ujson
-+    ]);
- 
-   buildInputs = [
--    buildbox
-     fuse3
-     lzip
-     patch
+[nixlore: commit b7e441f6622b35775e30e4a6b0c5017ef1e45e34 is a merge and has no patch of its own.]

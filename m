@@ -1,15 +1,16 @@
-From: "PandapipBot" <PandapipBot@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] vscode-extensions.chrischinchilla.vscode-pandoc: 0.6.2 -> 0.6.2
-Date: Sun, 29 Jun 2025 06:20:26 +0000
-Message-ID: <420701.closed.1751178026@nixpkgs.nixlore.dev>
-In-Reply-To: <420701@nixpkgs.nixlore.dev>
-References: <420701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librewolf-unwrapped: 139.0.4-1 -> 140.0.2-1
+Date: Sun, 29 Jun 2025 06:21:05 +0000
+Message-ID: <420920.c3016343032@nixpkgs.nixlore.dev>
+In-Reply-To: <420920@nixpkgs.nixlore.dev>
+References: <420920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420701
-X-GitHub-Login: PandapipBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420920#issuecomment-3016343032
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Oops, didn't get around to this yesterday evening anymore.
+I started a build, but i'll likely only be able to report back in ~7h when i am back home. I won't insist on you waiting for me.

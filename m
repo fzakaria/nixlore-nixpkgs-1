@@ -1,37 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.anyascii: 0.3.2 -> 0.3.3
-Date: Sun, 29 Jun 2025 05:49:20 +0000
-Message-ID: <420927.patch.74fc212df690@nixpkgs.nixlore.dev>
-In-Reply-To: <420927@nixpkgs.nixlore.dev>
-References: <420927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/installer: enable networkmanager by default
+Date: Sun, 29 Jun 2025 05:52:13 +0000
+Message-ID: <420923.c3016332720@nixpkgs.nixlore.dev>
+In-Reply-To: <420923@nixpkgs.nixlore.dev>
+References: <420923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420927/commits/74fc212df690cafced2496e801a84069d353e24c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420923#issuecomment-3016332720
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/anyascii/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The calamares-extensions seem to be ahead of the curve.
 
-diff --git a/pkgs/development/python-modules/anyascii/default.nix b/pkgs/development/python-modules/anyascii/default.nix
-index 6cd446695917..9304eec42f13 100644
---- a/pkgs/development/python-modules/anyascii/default.nix
-+++ b/pkgs/development/python-modules/anyascii/default.nix
-@@ -7,12 +7,12 @@
- 
- buildPythonPackage rec {
-   pname = "anyascii";
--  version = "0.3.2";
-+  version = "0.3.3";
-   format = "setuptools";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-nV0y74RP4iW4vHy6f5UFNPrk2iepvzpr6iyw6kbORzA=";
-+    hash = "sha256-yU6d2dR7PZSU7KMF/vlEfQC0vxoyr/hap0b6Psf7lcM=";
-   };
- 
-   nativeCheckInputs = [ pytestCheckHook ];
+https://github.com/NixOS/calamares-nixos-extensions/blob/63620df329c29fafc4928414fcde5d73f5b24f31/modules/nixos/main.py#L539-L542

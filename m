@@ -1,51 +1,83 @@
-From: "techknowlogick" <techknowlogick@gitea.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] consul: 1.21.2 -> 1.21.2
-Date: Sun, 29 Jun 2025 12:12:40 +0000
-Message-ID: <420968.patch.2d017613fa47@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] draupnir: 2.3.1 -> 2.4.1
+Date: Sun, 29 Jun 2025 12:12:41 +0000
+Message-ID: <420968.patch.dc59321ec1f7@nixpkgs.nixlore.dev>
 In-Reply-To: <420968@nixpkgs.nixlore.dev>
 References: <420968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420968/commits/2d017613fa470b7525cabafd4b552bfd8d000448
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420968/commits/dc59321ec1f7fe1f51ba7936637499cf091a6bbf
 X-GitHub-Login: zax71
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/hashicorp/consul/releases/tag/v1.21.2
-(cherry picked from commit 95e3cba4db03ce718d973fbec6f558e863df3593)
+https://github.com/the-draupnir-project/Draupnir/releases/tag/v2.4.0
+https://github.com/the-draupnir-project/Draupnir/releases/tag/v2.4.1
+(cherry picked from commit c37a519b01b118367ab60ddb6737694fe2b90cda)
 ---
- pkgs/by-name/co/consul/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/dr/draupnir/hashes.json  | 2 +-
+ pkgs/by-name/dr/draupnir/package.json | 7 ++++---
+ pkgs/by-name/dr/draupnir/package.nix  | 4 ++--
+ 3 files changed, 7 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/co/consul/package.nix b/pkgs/by-name/co/consul/package.nix
-index e6c24dbd212a..b40bd688b8ff 100644
---- a/pkgs/by-name/co/consul/package.nix
-+++ b/pkgs/by-name/co/consul/package.nix
-@@ -8,7 +8,7 @@
+diff --git a/pkgs/by-name/dr/draupnir/hashes.json b/pkgs/by-name/dr/draupnir/hashes.json
+index ad614b1cecb2..3bf0d669f051 100644
+--- a/pkgs/by-name/dr/draupnir/hashes.json
++++ b/pkgs/by-name/dr/draupnir/hashes.json
+@@ -1,3 +1,3 @@
+ {
+-  "yarn_offline_cache_hash": "sha256-no2bvBNM57JEk3nypsgnqvyuiHo3T1i8KCm887cP0Ak="
++  "yarn_offline_cache_hash": "sha256-OFzs3151Y5GGMS9VfV/Y7yUSqTOCns4QE+S/Cn3TN90="
+ }
+diff --git a/pkgs/by-name/dr/draupnir/package.json b/pkgs/by-name/dr/draupnir/package.json
+index 1bf1ad16bb2b..53de23a7ee30 100644
+--- a/pkgs/by-name/dr/draupnir/package.json
++++ b/pkgs/by-name/dr/draupnir/package.json
+@@ -1,6 +1,6 @@
+ {
+   "name": "draupnir",
+-  "version": "2.3.1",
++  "version": "2.4.1",
+   "description": "A moderation tool for Matrix",
+   "main": "lib/index.js",
+   "repository": "https://github.com/the-draupnir-project/Draupnir.git",
+@@ -53,6 +53,7 @@
+     "@sinclair/typebox": "0.34.13",
+     "@the-draupnir-project/interface-manager": "4.1.0",
+     "@the-draupnir-project/matrix-basic-types": "1.3.0",
++    "@the-draupnir-project/mps-interface-adaptor": "^0.4.1",
+     "better-sqlite3": "^9.4.3",
+     "body-parser": "^1.20.2",
+     "config": "^3.3.9",
+@@ -62,8 +63,8 @@
+     "jsdom": "^24.0.0",
+     "matrix-appservice-bridge": "^10.3.1",
+     "matrix-bot-sdk": "npm:@vector-im/matrix-bot-sdk@^0.7.1-element.6",
+-    "matrix-protection-suite": "npm:@gnuxie/matrix-protection-suite@3.4.0",
+-    "matrix-protection-suite-for-matrix-bot-sdk": "npm:@gnuxie/matrix-protection-suite-for-matrix-bot-sdk@3.1.4",
++    "matrix-protection-suite": "npm:@gnuxie/matrix-protection-suite@3.6.2",
++    "matrix-protection-suite-for-matrix-bot-sdk": "npm:@gnuxie/matrix-protection-suite-for-matrix-bot-sdk@3.6.6",
+     "pg": "^8.8.0",
+     "yaml": "^2.3.2"
+   },
+diff --git a/pkgs/by-name/dr/draupnir/package.nix b/pkgs/by-name/dr/draupnir/package.nix
+index 3670dd5d13bb..4693f34d9ba5 100644
+--- a/pkgs/by-name/dr/draupnir/package.nix
++++ b/pkgs/by-name/dr/draupnir/package.nix
+@@ -22,13 +22,13 @@ let
+ in
+ mkYarnPackage rec {
+   pname = "draupnir";
+-  version = "2.3.1";
++  version = "2.4.1";
  
- buildGoModule rec {
-   pname = "consul";
--  version = "1.21.1";
-+  version = "1.21.2";
- 
-   # Note: Currently only release tags are supported, because they have the Consul UI
-   # vendored. See
-@@ -22,7 +22,7 @@ buildGoModule rec {
-     owner = "hashicorp";
-     repo = pname;
+   src = fetchFromGitHub {
+     owner = "the-draupnir-project";
+     repo = "Draupnir";
      tag = "v${version}";
--    hash = "sha256-bkBjKvSJapkiqCKENR+mG3sWYTBUZf9klw2UHqgccdc=";
-+    hash = "sha256-ejslKLoZFxNKQiV9AH+djRIN1lUC4WvUBkaVOENsHwM=";
+-    hash = "sha256-bDesbwTGmrwFp7VQwhxam9WApbmHj1aUrbIdYHdL7YA=";
++    hash = "sha256-mH5SzguZq1H+njHxWLfjXF3y3/v34KUg45ELL+femNw=";
    };
  
-   # This corresponds to paths with package main - normally unneeded but consul
-@@ -32,7 +32,7 @@ buildGoModule rec {
-     "connect/certgen"
-   ];
- 
--  vendorHash = "sha256-06tLz04hFZ2HqpetKMRfFY2JJI4TgedzKYpwcVbemfU=";
-+  vendorHash = "sha256-Bmuc/nNNztd0wZqpLrFv4FZ/1CZ2lN1Bhob+grJJC8w=";
- 
-   doCheck = false;
- 
+   nativeBuildInputs = [

@@ -1,20 +1,65 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.05] postfix: add TLSRPT support
-Date: Sun, 29 Jun 2025 02:02:46 +0000
-Message-ID: <420898@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libtlsrpt: init at 0.5.0
+Date: Sun, 29 Jun 2025 02:02:47 +0000
+Message-ID: <420898.patch.1d3103c25451@nixpkgs.nixlore.dev>
+In-Reply-To: <420898@nixpkgs.nixlore.dev>
+References: <420898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420898
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420898/commits/1d3103c254517e85a3447f4903c1f5a95edba6cc
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #415460.
+A low-level C Library to implement TLSRPT into a MTA.
 
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 9e46b1f5148cdb461d4ca8b6e6a71d5dd133996b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/420898
-base-commit: dca05f7a67a1fb122d1f37274f7d41da9dd95573
+ pkgs/by-name/li/libtlsrpt/package.nix | 37 +++++++++++++++++++++++++++
+ 1 file changed, 37 insertions(+)
+ create mode 100644 pkgs/by-name/li/libtlsrpt/package.nix
+
+diff --git a/pkgs/by-name/li/libtlsrpt/package.nix b/pkgs/by-name/li/libtlsrpt/package.nix
+new file mode 100644
+index 000000000000..ba0a7670a037
+--- /dev/null
++++ b/pkgs/by-name/li/libtlsrpt/package.nix
+@@ -0,0 +1,37 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  autoreconfHook,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "libtlsrpt";
++  version = "0.5.0";
++
++  outputs = [
++    "out"
++    "dev"
++    "man"
++  ];
++
++  src = fetchFromGitHub {
++    owner = "sys4";
++    repo = "libtlsrpt";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-h7bWxxllKFj8+/FfC4yHSmz+Qij1BcgV4OCQZr1OkA8=";
++  };
++
++  nativeBuildInputs = [ autoreconfHook ];
++
++  separateDebugInfo = true;
++
++  meta = {
++    description = "Low-level C Library to implement TLSRPT into a MTA";
++    homepage = "https://github.com/sys4/libtlsrpt";
++    changelog = "https://github.com/sys4/libtlsrpt/blob/${finalAttrs.src.tag}/CHANGELOG.md";
++    license = lib.licenses.lgpl3Plus;
++    maintainers = with lib.maintainers; [ hexa ];
++    platforms = lib.platforms.all;
++  };
++})

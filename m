@@ -1,56 +1,50 @@
-From: "Adrien Cosson" <ad.cosson@gmail.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] git-stack: add zlib to build input to fix darwin build (#419580)
-Date: Sun, 29 Jun 2025 16:27:55 +0000
-Message-ID: <421043.patch.2639e8f1c4cf@nixpkgs.nixlore.dev>
-In-Reply-To: <421043@nixpkgs.nixlore.dev>
-References: <421043@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] marktext: fix typo
+Date: Sun, 29 Jun 2025 16:28:02 +0000
+Message-ID: <421044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421043/commits/2639e8f1c4cf9d8a3d6a6b970679dd701efa56b2
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421044
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* git-stack: add zlib to build input to fix darwin build
+Resolve #420935
 
-The version 0.10.18 of the package, introduced in 25.05, broke the build
-for `darwin` systems, due to a missing dependency on `zlib.h`.
+https://specifications.freedesktop.org/desktop-entry-spec/latest/file-naming.html#desktop-file-id
 
-Inspired by https://github.com/NixOS/nixpkgs/pull/366745
+## Things done
 
-* Take review into account
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
 
-(cherry picked from commit 64adabab6c724b654be6ae61c5cb152231fb2928)
 ---
- pkgs/by-name/gi/git-stack/package.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/gi/git-stack/package.nix b/pkgs/by-name/gi/git-stack/package.nix
-index f5e23de6893a..74208f43cdf7 100644
---- a/pkgs/by-name/gi/git-stack/package.nix
-+++ b/pkgs/by-name/gi/git-stack/package.nix
-@@ -4,8 +4,9 @@
-   rustPlatform,
-   testers,
-   git-stack,
-+  stdenv,
-+  zlib,
- }:
--
- rustPlatform.buildRustPackage rec {
-   pname = "git-stack";
-   version = "0.10.18";
-@@ -20,6 +21,12 @@ rustPlatform.buildRustPackage rec {
-   useFetchCargoVendor = true;
-   cargoHash = "sha256-338iRd6zoy2O55sZ0h+s6i8kg4yXFBowRQLge9R9Bqs=";
- 
-+  buildInputs =
-+    [ ]
-+    ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+      zlib
-+    ];
-+
-   # Many tests try to access the file system.
-   doCheck = false;
- 
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/421044
+base-commit: dcc4da22e1bf5ed04220e7c5ddaa80abc0dee646

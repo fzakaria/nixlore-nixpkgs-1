@@ -1,74 +1,63 @@
 From: "Tom van Dijk" <18gatenmaker6@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/13] nushellPlugins.skim: refactor
-Date: Sun, 29 Jun 2025 23:19:23 +0000
-Message-ID: <421135.patch.b9e46af9e746@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/13] nushellPlugins.formats: refactor
+Date: Sun, 29 Jun 2025 23:19:24 +0000
+Message-ID: <421135.patch.c2fcc21741d0@nixpkgs.nixlore.dev>
 In-Reply-To: <421135@nixpkgs.nixlore.dev>
 References: <421135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421135/commits/b9e46af9e746ca496faaf1259f650b6565f1fac0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421135/commits/c2fcc21741d015cfb113aec9505bb44b6eb81175
 X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d22a7867e0843d56db7b58f1adc46256ab15244e)
+(cherry picked from commit 7095018016f35d90c1bc65c2829bb36d0aec76c6)
 ---
- pkgs/shells/nushell/plugins/skim.nix | 20 +++++++++-----------
- 1 file changed, 9 insertions(+), 11 deletions(-)
+ pkgs/shells/nushell/plugins/formats.nix | 19 +++++++------------
+ 1 file changed, 7 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/shells/nushell/plugins/skim.nix b/pkgs/shells/nushell/plugins/skim.nix
-index bdc459aec076..e66c78353274 100644
---- a/pkgs/shells/nushell/plugins/skim.nix
-+++ b/pkgs/shells/nushell/plugins/skim.nix
-@@ -9,21 +9,20 @@
-   skim,
+diff --git a/pkgs/shells/nushell/plugins/formats.nix b/pkgs/shells/nushell/plugins/formats.nix
+index 5a9b2cc03e0d..82a056b96073 100644
+--- a/pkgs/shells/nushell/plugins/formats.nix
++++ b/pkgs/shells/nushell/plugins/formats.nix
+@@ -7,32 +7,27 @@
+   nix-update-script,
  }:
  
 -rustPlatform.buildRustPackage rec {
 +rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "nu_plugin_skim";
-   version = "0.14.0";
- 
-   src = fetchFromGitHub {
-     owner = "idanarye";
--    repo = pname;
--    tag = "v${version}";
-+    repo = "nu_plugin_skim";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-bH+llby34lqnxZXdtTEBPiw50tvvY72h+YkRRdiXXTc=";
-   };
- 
+   pname = "nushell_plugin_formats";
+   inherit (nushell) version src cargoHash;
 -  useFetchCargoVendor = true;
-   cargoHash = "sha256-VTnaEqIuvTalemVhc/GJnTCQh1DCWQrtoo7oGJBZMXs=";
  
--  nativeBuildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ rustPlatform.bindgenHook ];
-+  nativeBuildInputs = lib.optionals stdenv.cc.isClang [ rustPlatform.bindgenHook ];
+   nativeBuildInputs = [ pkg-config ] ++ lib.optionals stdenv.cc.isClang [ rustPlatform.bindgenHook ];
+-  cargoBuildFlags = [ "--package nu_plugin_formats" ];
  
-   passthru = {
-     updateScript = nix-update-script { };
-@@ -32,19 +31,18 @@ rustPlatform.buildRustPackage rec {
-         nu = lib.getExe nushell;
-         plugin = lib.getExe skim;
-       in
--      runCommand "${pname}-test" { } ''
-+      runCommand "${finalAttrs.pname}-test" { } ''
-         touch $out
-         ${nu} -n -c "plugin add --plugin-config $out ${plugin}"
-         ${nu} -n -c "plugin use --plugin-config $out skim"
-       '';
+-  checkPhase = ''
+-    cargo test --manifest-path crates/nu_plugin_formats/Cargo.toml
+-  '';
++  buildAndTestSubdir = "crates/nu_plugin_formats";
+ 
+   passthru.updateScript = nix-update-script {
+     # Skip the version check and only check the hash because we inherit version from nushell.
+     extraArgs = [ "--version=skip" ];
    };
  
 -  meta = with lib; {
 +  meta = {
-     description = "A nushell plugin that adds integrates the skim fuzzy finder";
-     mainProgram = "nu_plugin_skim";
-     homepage = "https://github.com/idanarye/nu_plugin_skim";
+     description = "Formats plugin for Nushell";
+     mainProgram = "nu_plugin_formats";
+-    homepage = "https://github.com/nushell/nushell/tree/${version}/crates/nu_plugin_formats";
 -    license = licenses.mit;
--    maintainers = with maintainers; [ aftix ];
--    platforms = platforms.all;
+-    maintainers = with maintainers; [
++    homepage = "https://github.com/nushell/nushell/tree/${finalAttrs.version}/crates/nu_plugin_formats";
 +    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ aftix ];
++    maintainers = with lib.maintainers; [
+       viraptor
+       aidalgol
+     ];
+-    platforms = with platforms; all;
    };
 -}
 +})

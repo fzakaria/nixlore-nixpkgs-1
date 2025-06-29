@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hdf5-blosc: 1.0.0 -> 1.0.1
-Date: Sun, 29 Jun 2025 15:31:07 +0000
-Message-ID: <414791.c3016790535@nixpkgs.nixlore.dev>
-In-Reply-To: <414791@nixpkgs.nixlore.dev>
-References: <414791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] vintagestory: 1.20.11 -> 1.20.12, improve perf, add dtomvan as maintainer
+Date: Sun, 29 Jun 2025 16:32:20 +0000
+Message-ID: <414847.c3016837630@nixpkgs.nixlore.dev>
+In-Reply-To: <414847@nixpkgs.nixlore.dev>
+References: <414847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414791#issuecomment-3016790535
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414847#issuecomment-3016837630
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #421028
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5627

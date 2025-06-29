@@ -1,15 +1,15 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] opencode: 0.0.52 -> 0.1.194
-Date: Sun, 29 Jun 2025 21:02:58 +0000
-Message-ID: <419604.c3017120090@nixpkgs.nixlore.dev>
-In-Reply-To: <419604@nixpkgs.nixlore.dev>
-References: <419604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloc: 2.04 -> 2.06
+Date: Sun, 29 Jun 2025 21:19:02 +0000
+Message-ID: <419796.merged.1751231942@nixpkgs.nixlore.dev>
+In-Reply-To: <419796@nixpkgs.nixlore.dev>
+References: <419796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419604#issuecomment-3017120090
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419796
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Indeed, the hash value differs across systems. I'm not sure why it worked on my aarch64-linux setup with the same hash. The latest update should resolve this issue.
+Merged into master as 4ccba35866ee2ce284a9f46509fd341b581c68a1.

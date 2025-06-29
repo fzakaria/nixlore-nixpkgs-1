@@ -1,15 +1,15 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "repparw" <repparw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] opencode: 0.0.52 -> 0.1.194
-Date: Sun, 29 Jun 2025 21:42:08 +0000
-Message-ID: <419604.c3017156413@nixpkgs.nixlore.dev>
+Date: Sun, 29 Jun 2025 21:44:58 +0000
+Message-ID: <419604.c3017157789@nixpkgs.nixlore.dev>
 In-Reply-To: <419604@nixpkgs.nixlore.dev>
 References: <419604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419604#issuecomment-3017156413
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419604#issuecomment-3017157789
+X-GitHub-Login: repparw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The output hash of `opencode-node-modules` has just changed, causing the build to fail. I need to investigate further to determine why the build process for this package is not reproducible.
+don't know how this gets created in upstream, but can't we get those node modules some other way? changing 6 hashes on package upgrade at this point looks wonky haha

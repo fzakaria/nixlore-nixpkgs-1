@@ -1,43 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] steamguard-cli: 0.17.0 -> 0.17.1
-Date: Sun, 29 Jun 2025 00:48:20 +0000
-Message-ID: <420892.patch.d60ac7eb5ea5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] steamguard-cli: 0.17.0 -> 0.17.1
+Date: Sun, 29 Jun 2025 00:57:21 +0000
+Message-ID: <420892.r2969049098@nixpkgs.nixlore.dev>
 In-Reply-To: <420892@nixpkgs.nixlore.dev>
 References: <420892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420892/commits/d60ac7eb5ea5f3ab0ac6dab7db7f0d256e87d29e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420892#pullrequestreview-2969049098
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/st/steamguard-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/st/steamguard-cli/package.nix b/pkgs/by-name/st/steamguard-cli/package.nix
-index e7faa8dc414f..849b69c5028c 100644
---- a/pkgs/by-name/st/steamguard-cli/package.nix
-+++ b/pkgs/by-name/st/steamguard-cli/package.nix
-@@ -8,17 +8,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "steamguard-cli";
--  version = "0.17.0";
-+  version = "0.17.1";
- 
-   src = fetchFromGitHub {
-     owner = "dyc3";
-     repo = "steamguard-cli";
-     rev = "v${version}";
--    hash = "sha256-o4hJ8+FsFLKJwifLP3pGbn35SOsTTnQosO4IejitUeI=";
-+    hash = "sha256-IoWLPpFPQC1QU1EgJSiiAQqMcDQnHa5WRLiya3WN+6w=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-OBftq8bPqmc77oeOStAeXZN5DHfASdOJCrmgDTgHFWc=";
-+  cargoHash = "sha256-7csGZp5dAz0j7pTxeex/yrgzNFU7Qz3zNcZ/K4dV7GE=";
- 
-   nativeBuildInputs = [ installShellFiles ];
-   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+Commit history shows only minor dependency bumps and fixes.
+
+Reviewed-by: SigmaSquadron <SigmaSquadron@users.noreply.github.com>

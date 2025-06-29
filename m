@@ -1,49 +1,26 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plemoljp-nf: 2.0.4 -> 3.0.0
-Date: Sun, 29 Jun 2025 00:03:54 +0000
-Message-ID: <420824.r2969041721@nixpkgs.nixlore.dev>
-In-Reply-To: <420824@nixpkgs.nixlore.dev>
-References: <420824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nitter: match about page's version string with upstream
+Date: Sun, 29 Jun 2025 00:04:47 +0000
+Message-ID: <420879.rc2173557362@nixpkgs.nixlore.dev>
+In-Reply-To: <420879.patch.56629ead4ce9@nixpkgs.nixlore.dev>
+References: <420879@nixpkgs.nixlore.dev> <420879.patch.56629ead4ce9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420824#pullrequestreview-2969041721
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420879#discussion_r2173557362
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ni/nitter/package.nix b/pkgs/by-name/ni/nitter/package.nix
+> @@ -8,9 +8,13 @@
+>  }:
+>  
+>  buildNimPackage (
+> -  finalAttrs: prevAttrs: {
+> +  finalAttrs: prevAttrs:
+> +  let
+> +    date = "2025-05-01";
+> +  in
 
-Font file size is now larger, as detailed in the release notes.
-
----
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 420824`
-Commit: `de209b3eada660390a4cc565c104ea0f30af40e1`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- plemoljp-nf
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- plemoljp-nf
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- plemoljp-nf
-
-Reviewed-by: kachick <kachick@users.noreply.github.com>
+Put this in `finalAttrs` scope

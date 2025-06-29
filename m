@@ -1,15 +1,18 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] release-python: drop lib-tests
-Date: Sun, 29 Jun 2025 15:11:54 +0000
-Message-ID: <421005.merged.1751209914@nixpkgs.nixlore.dev>
-In-Reply-To: <421005@nixpkgs.nixlore.dev>
-References: <421005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] atar: init at 0.1.25
+Date: Sun, 29 Jun 2025 15:12:41 +0000
+Message-ID: <420955.c3016778148@nixpkgs.nixlore.dev>
+In-Reply-To: <420955@nixpkgs.nixlore.dev>
+References: <420955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421005
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420955#issuecomment-3016778148
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e1e173ff9ac4d5b37e9187744d1dc218e607db25.
+Yup, and package that commit instead. Also re-read the docs linked in the last checklist item (and don't blindly check those you haven't done)
+Hint
+
+You should squash your edits, new files are supposed to be added in one go

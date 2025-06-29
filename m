@@ -1,15 +1,17 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.tree-sitter-grammars: address dynamic linking issue
-Date: Sun, 29 Jun 2025 11:43:25 +0000
-Message-ID: <420196.merged.1751197405@nixpkgs.nixlore.dev>
-In-Reply-To: <420196@nixpkgs.nixlore.dev>
-References: <420196@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/8]_speakersafetyd:_1.0.2_=E2=86=92_1.1.2;_refactor?= =?utf-8?q?_package;_add_myself_as_maintainer?=
+Date: Sun, 29 Jun 2025 13:40:07 +0000
+Message-ID: <420070.c3016708814@nixpkgs.nixlore.dev>
+In-Reply-To: <420070@nixpkgs.nixlore.dev>
+References: <420070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420196
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420070#issuecomment-3016708814
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dbbf70e0a873fc50d5e27d476220b9a16e840edf.
+The issue was the `User=` line in the `speakersafetyd.service` unit file shipped in the output, which got introduced.
+
+I'll send a re-apply of this PR, including the fix.

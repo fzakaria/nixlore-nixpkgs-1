@@ -1,56 +1,46 @@
-From: "Dmitry Bogatov" <kaction.cc@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] ncurses: fix build with gcc-15
-Date: Sun, 29 Jun 2025 20:58:18 +0000
-Message-ID: <421115.patch.7b9606965db1@nixpkgs.nixlore.dev>
-In-Reply-To: <421115@nixpkgs.nixlore.dev>
-References: <421115@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] burpsuite: 2025.6.1 -> 2025.6.2
+Date: Sun, 29 Jun 2025 21:04:24 +0000
+Message-ID: <421116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421115/commits/7b9606965db1764d6b473b64670535ccdbc75592
-X-GitHub-Login: KAction
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421116
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/libraries/ncurses/default.nix | 20 +++++++++++++++++++
- 1 file changed, 20 insertions(+)
+## Things done
 
-diff --git a/pkgs/development/libraries/ncurses/default.nix b/pkgs/development/libraries/ncurses/default.nix
-index df558034c7e0..6abb6e13acdb 100644
---- a/pkgs/development/libraries/ncurses/default.nix
-+++ b/pkgs/development/libraries/ncurses/default.nix
-@@ -33,6 +33,10 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
-   setOutputFlags = false; # some aren't supported
- 
-+  postPatch = ''
-+    sed -i '1i #include <stdbool.h>' include/curses.h.in
-+  '';
-+
-   # see other isOpenBSD clause below
-   configurePlatforms =
-     if stdenv.hostPlatform.isOpenBSD then
-@@ -95,6 +99,22 @@ stdenv.mkDerivation (finalAttrs: {
-       # which assumes that your openbsd is from the 90s, leading to a truly awful compiler/linker configuration.
-       # No, autoreconfHook doesn't work.
-       "--host=${stdenv.hostPlatform.config}${stdenv.cc.libc.version}"
-+    ]
-+    # Without this override, the upstream configure system results in
-+    #
-+    #     typedef unsigned char NCURSES_BOOL;
-+    #     #define bool NCURSES_BOOL;
-+    #
-+    # Which breaks C++ bindings:
-+    #
-+    #      > /nix/store/[...]-gcc-15.1.0/include/c++/15.1.0/cstddef:81:21: error: redefinition of 'struct std::__byte_operand<unsigned char>'
-+    #      >    81 |   template<> struct __byte_operand<unsigned char> { using __type = byte; };
-+    #      >       |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-+    #      > /nix/store/[...]-gcc-15.1.0/include/c++/15.1.0/cstddef:78:21: note: previous definition of 'struct std::__byte_operand<unsigned char>'
-+    #      >    78 |   template<> struct __byte_operand<bool> { using __type = byte; };
-+    #
-+    ++ [
-+      "cf_cv_type_of_bool=bool"
-     ];
- 
-   # Only the C compiler, and explicitly not C++ compiler needs this flag on solaris:
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/421116
+base-commit: 4783c2945f8c08948d623832e8e4b7ed3b84d791

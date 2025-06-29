@@ -1,62 +1,107 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Jasi" <normalc@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] m1n1: init at 1.4.21
-Date: Sun, 29 Jun 2025 00:10:19 +0000
-Message-ID: <420888@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] m1n1: init at 1.4.21
+Date: Sun, 29 Jun 2025 00:10:20 +0000
+Message-ID: <420888.patch.7dee852c0058@nixpkgs.nixlore.dev>
+In-Reply-To: <420888@nixpkgs.nixlore.dev>
+References: <420888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420888
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420888/commits/7dee852c0058312ff6b0596729e8bc6011f69069
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Part of upstreaming [nixos-apple-silicon](https://github.com/nix-community/nixos-apple-silicon/)'s m1n1 [pkg](https://github.com/nix-community/nixos-apple-silicon/blob/main/apple-silicon-support/packages/m1n1/default.nix "Link to m1n1 package code from nixos-apple-silicon repo"). There are some parts of the m1n1 package in `nixos-apple-silicon` that I didn't know how to replicate properly such as the cross-building (which I don't think is needed), custom logos, and this snippet:
-``` bash
-    for toolpath in $out/script/proxyclient/tools/*.py; do
-      tool=$(basename $toolpath .py)
-      script=$out/bin/m1n1-$tool
-      cat > $script <<EOF
-#!/bin/sh
-${pyenv}/bin/python $toolpath "\$@"
-EOF
-      chmod +x $script
-    done
-```
-Among others, there's probably a lot to revise here or remove if we don't need it.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/m1/m1n1/package.nix | 82 ++++++++++++++++++++++++++++++++
+ 1 file changed, 82 insertions(+)
+ create mode 100644 pkgs/by-name/m1/m1n1/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
-m1n1: init at 1.4.21
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/420888
-base-commit: fd61c702ff794d4064ad295757271a57f4a3f6b0
+diff --git a/pkgs/by-name/m1/m1n1/package.nix b/pkgs/by-name/m1/m1n1/package.nix
+new file mode 100644
+index 000000000000..229f6522cbbd
+--- /dev/null
++++ b/pkgs/by-name/m1/m1n1/package.nix
+@@ -0,0 +1,82 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  imagemagick,
++  source-code-pro,
++  nix-update-script,
++}:
++stdenv.mkDerivation (finalAttrs: {
++  pname = "m1n1";
++  version = "1.4.21";
++
++  src = fetchFromGitHub {
++    owner = "AsahiLinux";
++    repo = "m1n1";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-0ZnDexY/Sf2TJFfUv/YelCctFJVENffWqBU0r0azD0M=";
++  };
++
++  nativeBuildInputs = [
++    imagemagick
++  ];
++
++  postConfigure = ''
++    patchShebangs --build font/makefont.sh
++    FONT_PATH=${source-code-pro}/share/fonts/opentype/SourceCodePro-Bold.otf
++    rm font/{SourceCodePro-Bold.ttf,font.bin,font_retina.bin}
++    ./font/makefont.sh 8 16 12 $FONT_PATH font/font.bin
++    ./font/makefont.sh 16 32 25 $FONT_PATH font/font_retina.bin
++  '';
++
++  makeFlags = [
++    "ARCH=${stdenv.cc.targetPrefix}"
++    "RELEASE=1"
++  ];
++
++  enableParallelBuilding = true;
++
++  installPhase = ''
++    runHook preInstall
++
++    install -Dm644 build/m1n1.bin -t $out/lib/m1n1/
++
++    install -Dm644 3rdparty_licenses/LICENSE.* -t $out/share/doc/m1n1/licenses/
++    install -Dm644 LICENSE -t $out/share/doc/m1n1/licenses/
++
++    runHook postInstall
++  '';
++
++  passthru = {
++    updateScript = nix-update-script { };
++  };
++
++  meta = {
++    description = "Bootloader to bridge the Apple (XNU) boot to Linux boot";
++    homepage = "https://github.com/AsahiLinux/m1n1";
++    changelog = "https://github.com/AsahiLinux/m1n1/releases/tag/${finalAttrs.src.tag}";
++    license = with lib.licenses; [
++      # m1n1 embeds several libraries, all of which cannot be
++      # unvendored easily.
++
++      # m1n1, minlzma, musl-libc
++      mit
++      # libfdt: dual BSD2 and GPL-2-or-later
++      # tinf: zlib
++      # arm-trusted-firmware: BSD3
++      # dlmalloc: CC0
++      # PDCLib: CC0
++      # Source Code Pro: OFL1.1
++      # dwc3: BSD3 and GPL-2-or-later
++      cc0
++      ofl
++      zlib
++      bsd2
++      gpl2Plus
++      bsd3
++      asl20
++    ];
++    maintainers = with lib.maintainers; [ normalcea ];
++    platforms = lib.platforms.aarch64;
++  };
++})

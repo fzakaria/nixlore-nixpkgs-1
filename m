@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "eilvelia" <eilvelia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glab: 1.60.2 -> 1.61.0
-Date: Sun, 29 Jun 2025 08:41:05 +0000
-Message-ID: <420427.c3016422350@nixpkgs.nixlore.dev>
-In-Reply-To: <420427@nixpkgs.nixlore.dev>
-References: <420427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] check-sieve: 0.10-unstable-2025-05-06 -> 0.10
+Date: Sun, 29 Jun 2025 09:32:47 +0000
+Message-ID: <420410.closed.1751189567@nixpkgs.nixlore.dev>
+In-Reply-To: <420410@nixpkgs.nixlore.dev>
+References: <420410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420427#issuecomment-3016422350
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420410
+X-GitHub-Login: eilvelia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you!
+Closed without merging.

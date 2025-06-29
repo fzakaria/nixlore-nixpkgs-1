@@ -1,48 +1,68 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/wyoming/faster-whisper: fix eval
-Date: Sun, 29 Jun 2025 20:15:56 +0000
-Message-ID: <421107@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/wyoming/faster-whisper: fix eval
+Date: Sun, 29 Jun 2025 20:15:57 +0000
+Message-ID: <421107.patch.59f235c79d38@nixpkgs.nixlore.dev>
+In-Reply-To: <421107@nixpkgs.nixlore.dev>
+References: <421107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421107
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421107/commits/59f235c79d3844a5c8baa9b1c9eacfc934561283
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Various issues were introduced in the latest update that required module changes. This can be attributed to an apparent lack of attention for which I apologize.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+Various issues were introduced in the latest update that required module
+changes. This can be attributed to an apparent lack of attention for
+which I apologize.
 ---
+ .../wyoming/faster-whisper.nix                | 26 +++++++++----------
+ 1 file changed, 12 insertions(+), 14 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/421107
-base-commit: 92a2eb1d23280255a9b2702ce88b98100d3bf61f
+diff --git a/nixos/modules/services/home-automation/wyoming/faster-whisper.nix b/nixos/modules/services/home-automation/wyoming/faster-whisper.nix
+index 7c52cafac33a..26f7955d9b08 100644
+--- a/nixos/modules/services/home-automation/wyoming/faster-whisper.nix
++++ b/nixos/modules/services/home-automation/wyoming/faster-whisper.nix
+@@ -25,14 +25,6 @@ let
+   inherit (utils)
+     escapeSystemdExecArgs
+     ;
+-
+-  finalPackage = cfg.package.overridePythonAttrs (oldAttrs: {
+-    dependencies =
+-      oldAttrs.dependencies
+-      # for transformer model support
+-      ++ optionals cfg.useTransformers oldAttrs.optional-dependencies.transformers;
+-  });
+-
+ in
+ 
+ {
+@@ -280,15 +272,21 @@ in
+         ;
+     in
+     mkIf (cfg.servers != { }) {
+-      assertions = mapAttrsToList (
+-        server: options: {
+-          assertion = options.useTransformers -> options.initialPrompt == null;
+-          message = "wyoming-faster-whisper/${server}: Transformer models (`useTransformers`) do not currently support an `initialPrompt`.";
+-        }
+-      );
++      assertions = mapAttrsToList (server: options: {
++        assertion = options.useTransformers -> options.initialPrompt == null;
++        message = "wyoming-faster-whisper/${server}: Transformer models (`useTransformers`) do not currently support an `initialPrompt`.";
++      }) cfg.servers;
+ 
+       systemd.services = mapAttrs' (
+         server: options:
++        let
++          finalPackage = cfg.package.overridePythonAttrs (oldAttrs: {
++            dependencies =
++              oldAttrs.dependencies
++              # for transformer model support
++              ++ optionals options.useTransformers oldAttrs.optional-dependencies.transformers;
++          });
++        in
+         nameValuePair "wyoming-faster-whisper-${server}" {
+           inherit (options) enable;
+           description = "Wyoming faster-whisper server instance ${server}";

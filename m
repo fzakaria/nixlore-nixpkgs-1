@@ -1,121 +1,89 @@
 From: "Tom van Dijk" <18gatenmaker6@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/13] nushellPlugins.*: set pnames correctly
-Date: Sun, 29 Jun 2025 23:19:30 +0000
-Message-ID: <421135.patch.5f10f4208c2b@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/13] nushellPlugins.*: add `versionCheckHook`
+Date: Sun, 29 Jun 2025 23:19:31 +0000
+Message-ID: <421135.patch.32675f47f4ea@nixpkgs.nixlore.dev>
 In-Reply-To: <421135@nixpkgs.nixlore.dev>
 References: <421135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421135/commits/5f10f4208c2b7da8bd89ea1a44b811b41cdddc87
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421135/commits/32675f47f4eab57869640856b35b6fd2fd3915a0
 X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Because otherwise:
-- The names are inconsistent with the other nushell plugins
-- `versionCheckHook` cannot find the binaries without setting a special
-  variable
+Why for each all at the same time? Because all nushell plugins should
+respond in the same way with either no arguments passed or with
+`--help`, which contains their version.
 
-(cherry picked from commit bd065b68884efe1bed308af1bc43c6db06bfe420)
+Also because when new plugins get added or plugins get updated, problems
+can be easily spotted because the errors are really loud.
+
+(cherry picked from commit 8541ae6c6a08b21b2882452ccaaea490e8ac30b5)
 ---
- pkgs/shells/nushell/plugins/formats.nix   | 2 +-
- pkgs/shells/nushell/plugins/gstat.nix     | 2 +-
- pkgs/shells/nushell/plugins/highlight.nix | 2 +-
- pkgs/shells/nushell/plugins/net.nix       | 2 +-
- pkgs/shells/nushell/plugins/polars.nix    | 2 +-
- pkgs/shells/nushell/plugins/query.nix     | 2 +-
- pkgs/shells/nushell/plugins/units.nix     | 2 +-
- 7 files changed, 7 insertions(+), 7 deletions(-)
+ pkgs/shells/nushell/plugins/default.nix | 50 +++++++++++++++----------
+ 1 file changed, 31 insertions(+), 19 deletions(-)
 
-diff --git a/pkgs/shells/nushell/plugins/formats.nix b/pkgs/shells/nushell/plugins/formats.nix
-index 82a056b96073..77debd7f7107 100644
---- a/pkgs/shells/nushell/plugins/formats.nix
-+++ b/pkgs/shells/nushell/plugins/formats.nix
-@@ -8,7 +8,7 @@
+diff --git a/pkgs/shells/nushell/plugins/default.nix b/pkgs/shells/nushell/plugins/default.nix
+index 1305cd7183f4..f73b2d43b7d2 100644
+--- a/pkgs/shells/nushell/plugins/default.nix
++++ b/pkgs/shells/nushell/plugins/default.nix
+@@ -3,27 +3,39 @@
+   config,
+   newScope,
+   dbus,
++  versionCheckHook,
  }:
  
- rustPlatform.buildRustPackage (finalAttrs: {
--  pname = "nushell_plugin_formats";
-+  pname = "nu_plugin_formats";
-   inherit (nushell) version src cargoHash;
- 
-   nativeBuildInputs = [ pkg-config ] ++ lib.optionals stdenv.cc.isClang [ rustPlatform.bindgenHook ];
-diff --git a/pkgs/shells/nushell/plugins/gstat.nix b/pkgs/shells/nushell/plugins/gstat.nix
-index dbcac7d064b7..c39993e6c9d4 100644
---- a/pkgs/shells/nushell/plugins/gstat.nix
-+++ b/pkgs/shells/nushell/plugins/gstat.nix
-@@ -9,7 +9,7 @@
- }:
- 
- rustPlatform.buildRustPackage (finalAttrs: {
--  pname = "nushell_plugin_gstat";
-+  pname = "nu_plugin_gstat";
-   inherit (nushell) version src cargoHash;
- 
-   nativeBuildInputs = [ pkg-config ] ++ lib.optionals stdenv.cc.isClang [ rustPlatform.bindgenHook ];
-diff --git a/pkgs/shells/nushell/plugins/highlight.nix b/pkgs/shells/nushell/plugins/highlight.nix
-index c7cdbaa6f294..bb529570f7ce 100644
---- a/pkgs/shells/nushell/plugins/highlight.nix
-+++ b/pkgs/shells/nushell/plugins/highlight.nix
-@@ -8,7 +8,7 @@
- }:
- 
- rustPlatform.buildRustPackage (finalAttrs: {
--  pname = "nushell_plugin_highlight";
-+  pname = "nu_plugin_highlight";
-   version = "1.4.5+0.104.0";
- 
-   src = fetchFromGitHub {
-diff --git a/pkgs/shells/nushell/plugins/net.nix b/pkgs/shells/nushell/plugins/net.nix
-index 986dd9101f20..9eb9613cc854 100644
---- a/pkgs/shells/nushell/plugins/net.nix
-+++ b/pkgs/shells/nushell/plugins/net.nix
-@@ -6,7 +6,7 @@
- }:
- 
- rustPlatform.buildRustPackage rec {
--  pname = "nushell_plugin_net";
-+  pname = "nu_plugin_net";
-   version = "1.10.0";
- 
-   src = fetchFromGitHub {
-diff --git a/pkgs/shells/nushell/plugins/polars.nix b/pkgs/shells/nushell/plugins/polars.nix
-index e51a89ddcf58..bfd1aeba1821 100644
---- a/pkgs/shells/nushell/plugins/polars.nix
-+++ b/pkgs/shells/nushell/plugins/polars.nix
-@@ -9,7 +9,7 @@
- }:
- 
- rustPlatform.buildRustPackage (finalAttrs: {
--  pname = "nushell_plugin_polars";
-+  pname = "nu_plugin_polars";
-   inherit (nushell) version src cargoHash;
- 
-   nativeBuildInputs = [ pkg-config ] ++ lib.optionals stdenv.cc.isClang [ rustPlatform.bindgenHook ];
-diff --git a/pkgs/shells/nushell/plugins/query.nix b/pkgs/shells/nushell/plugins/query.nix
-index b99bf1ad8d3e..b840959fc93d 100644
---- a/pkgs/shells/nushell/plugins/query.nix
-+++ b/pkgs/shells/nushell/plugins/query.nix
-@@ -10,7 +10,7 @@
- }:
- 
- rustPlatform.buildRustPackage (finalAttrs: {
--  pname = "nushell_plugin_query";
-+  pname = "nu_plugin_query";
-   inherit (nushell) version src cargoHash;
- 
-   nativeBuildInputs = [ pkg-config ] ++ lib.optionals stdenv.cc.isClang [ rustPlatform.bindgenHook ];
-diff --git a/pkgs/shells/nushell/plugins/units.nix b/pkgs/shells/nushell/plugins/units.nix
-index 2c575a1233b5..fdcd47ab5fdd 100644
---- a/pkgs/shells/nushell/plugins/units.nix
-+++ b/pkgs/shells/nushell/plugins/units.nix
-@@ -8,7 +8,7 @@
- }:
- 
- rustPlatform.buildRustPackage (finalAttrs: {
--  pname = "nushell_plugin_units";
-+  pname = "nu_plugin_units";
-   version = "0.1.6";
- 
-   src = fetchFromGitHub {
+ lib.makeScope newScope (
+   self:
+-  with self;
+-  {
+-    gstat = callPackage ./gstat.nix { };
+-    formats = callPackage ./formats.nix { };
+-    polars = callPackage ./polars.nix { };
+-    query = callPackage ./query.nix { };
+-    net = callPackage ./net.nix { };
+-    units = callPackage ./units.nix { };
+-    highlight = callPackage ./highlight.nix { };
+-    dbus = callPackage ./dbus.nix {
+-      inherit dbus;
+-      nushell_plugin_dbus = self.dbus;
+-    };
+-    skim = callPackage ./skim.nix { };
+-    semver = callPackage ./semver.nix { };
+-  }
+-  // lib.optionalAttrs config.allowAliases {
+-    regex = throw "`nu_plugin_regex` is no longer compatible with the current Nushell release.";
+-  }
++
++  lib.mapAttrs
++    (
++      _n: p:
++      p.overrideAttrs {
++        doInstallCheck = true;
++        nativeInstallCheckInputs = [ versionCheckHook ];
++      }
++    )
++    (
++      with self;
++      {
++        gstat = callPackage ./gstat.nix { };
++        formats = callPackage ./formats.nix { };
++        polars = callPackage ./polars.nix { };
++        query = callPackage ./query.nix { };
++        net = callPackage ./net.nix { };
++        units = callPackage ./units.nix { };
++        highlight = callPackage ./highlight.nix { };
++        dbus = callPackage ./dbus.nix {
++          inherit dbus;
++          nushell_plugin_dbus = self.dbus;
++        };
++        skim = callPackage ./skim.nix { };
++        semver = callPackage ./semver.nix { };
++      }
++      // lib.optionalAttrs config.allowAliases {
++        regex = throw "`nu_plugin_regex` is no longer compatible with the current Nushell release.";
++      }
++    )
+ )

@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: add idabzo
-Date: Sun, 29 Jun 2025 17:50:51 +0000
-Message-ID: <420819.c3016916369@nixpkgs.nixlore.dev>
-In-Reply-To: <420819@nixpkgs.nixlore.dev>
-References: <420819@nixpkgs.nixlore.dev>
+Subject: Re: kitty: Failed to find executable TERMINFO
+Date: Sun, 29 Jun 2025 17:50:55 +0000
+Message-ID: <420903.c3016916439@nixpkgs.nixlore.dev>
+In-Reply-To: <420903@nixpkgs.nixlore.dev>
+References: <420903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420819#issuecomment-3016916369
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/420903#issuecomment-3016916439
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I meant "unused", sorry. For new package maintainers, we always want the maintainers-list addition to be a separate commit in the same PR - because we don't know when and if any of their package PRs will actually be merged. And it's a bit pointless to have a maintainer entry (which comes with privileges!) without actually maintaining anything.
+Sounds like entirely the run0-sudo-shim issue, keep it there

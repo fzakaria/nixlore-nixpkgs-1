@@ -1,63 +1,67 @@
 From: "Tom van Dijk" <18gatenmaker6@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/13] nushellPlugins.formats: refactor
-Date: Sun, 29 Jun 2025 23:19:24 +0000
-Message-ID: <421135.patch.c2fcc21741d0@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/13] nushellPlugins.highlight: refactor
+Date: Sun, 29 Jun 2025 23:19:25 +0000
+Message-ID: <421135.patch.8b531b8118e8@nixpkgs.nixlore.dev>
 In-Reply-To: <421135@nixpkgs.nixlore.dev>
 References: <421135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421135/commits/c2fcc21741d015cfb113aec9505bb44b6eb81175
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421135/commits/8b531b8118e898b00232d5eb99e60c10de9d2a64
 X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7095018016f35d90c1bc65c2829bb36d0aec76c6)
+(cherry picked from commit 17144a68f2e126598883c1aa0346be7e2805e3a9)
 ---
- pkgs/shells/nushell/plugins/formats.nix | 19 +++++++------------
- 1 file changed, 7 insertions(+), 12 deletions(-)
+ pkgs/shells/nushell/plugins/highlight.nix | 21 +++++++--------------
+ 1 file changed, 7 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/shells/nushell/plugins/formats.nix b/pkgs/shells/nushell/plugins/formats.nix
-index 5a9b2cc03e0d..82a056b96073 100644
---- a/pkgs/shells/nushell/plugins/formats.nix
-+++ b/pkgs/shells/nushell/plugins/formats.nix
-@@ -7,32 +7,27 @@
-   nix-update-script,
+diff --git a/pkgs/shells/nushell/plugins/highlight.nix b/pkgs/shells/nushell/plugins/highlight.nix
+index 12bb9e212f18..c7cdbaa6f294 100644
+--- a/pkgs/shells/nushell/plugins/highlight.nix
++++ b/pkgs/shells/nushell/plugins/highlight.nix
+@@ -7,36 +7,29 @@
+   fetchFromGitHub,
  }:
  
 -rustPlatform.buildRustPackage rec {
 +rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "nushell_plugin_formats";
-   inherit (nushell) version src cargoHash;
+   pname = "nushell_plugin_highlight";
+   version = "1.4.5+0.104.0";
+ 
+   src = fetchFromGitHub {
+-    repo = "nu-plugin-highlight";
+     owner = "cptpiepmatz";
+-    rev = "refs/tags/v${version}";
++    repo = "nu-plugin-highlight";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-B2CkdftlxczA6KHJsNmbPH7Grzq4MG7r6CRMvVTMkzQ=";
+     fetchSubmodules = true;
+   };
+ 
 -  useFetchCargoVendor = true;
+   cargoHash = "sha256-3bLATtK9r4iVpxdbg5eCvzeGpIqWMl/GTDGCORuQfgY=";
  
    nativeBuildInputs = [ pkg-config ] ++ lib.optionals stdenv.cc.isClang [ rustPlatform.bindgenHook ];
--  cargoBuildFlags = [ "--package nu_plugin_formats" ];
- 
+-  cargoBuildFlags = [ "--package nu_plugin_highlight" ];
+-
 -  checkPhase = ''
--    cargo test --manifest-path crates/nu_plugin_formats/Cargo.toml
+-    cargo test
 -  '';
-+  buildAndTestSubdir = "crates/nu_plugin_formats";
  
-   passthru.updateScript = nix-update-script {
-     # Skip the version check and only check the hash because we inherit version from nushell.
-     extraArgs = [ "--version=skip" ];
-   };
+   passthru.updateScript = nix-update-script { };
  
 -  meta = with lib; {
 +  meta = {
-     description = "Formats plugin for Nushell";
-     mainProgram = "nu_plugin_formats";
--    homepage = "https://github.com/nushell/nushell/tree/${version}/crates/nu_plugin_formats";
+     description = "A nushell plugin for syntax highlighting.";
+     mainProgram = "nu_plugin_highlight";
+     homepage = "https://github.com/cptpiepmatz/nu-plugin-highlight";
 -    license = licenses.mit;
--    maintainers = with maintainers; [
-+    homepage = "https://github.com/nushell/nushell/tree/${finalAttrs.version}/crates/nu_plugin_formats";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [
-       viraptor
-       aidalgol
-     ];
+-    maintainers = with maintainers; [ mgttlinger ];
 -    platforms = with platforms; all;
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ mgttlinger ];
    };
 -}
 +})

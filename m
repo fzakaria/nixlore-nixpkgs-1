@@ -1,48 +1,104 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.guidance: 0.2.1 -> 0.2.4
-Date: Sun, 29 Jun 2025 21:05:37 +0000
-Message-ID: <421117.patch.5606ccae434d@nixpkgs.nixlore.dev>
-In-Reply-To: <421117@nixpkgs.nixlore.dev>
-References: <421117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport 25.05] [python3Packages.]ruff: 0.11.10 -> 0.11.13
+Date: Sun, 29 Jun 2025 21:08:54 +0000
+Message-ID: <421101.c3017122926@nixpkgs.nixlore.dev>
+In-Reply-To: <421101@nixpkgs.nixlore.dev>
+References: <421101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421117/commits/5606ccae434d3a6db78cf2d2c6f3e40cd09c3d11
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421101#issuecomment-3017122926
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/guidance/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/guidance/default.nix b/pkgs/development/python-modules/guidance/default.nix
-index c08c56a68533..fb1d61c508f6 100644
---- a/pkgs/development/python-modules/guidance/default.nix
-+++ b/pkgs/development/python-modules/guidance/default.nix
-@@ -36,14 +36,14 @@
- 
- buildPythonPackage rec {
-   pname = "guidance";
--  version = "0.2.1";
-+  version = "0.2.4";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "guidance-ai";
-     repo = "guidance";
-     tag = version;
--    hash = "sha256-FBnND9kCIVmE/IEz3TNOww8x0EAH6TTBYfKTprqSbDg=";
-+    hash = "sha256-pjNQuiWJTt76jke8elSkOFydEwzRhq7xyTlSNXE/eLY=";
-   };
- 
-   build-system = [
-@@ -118,7 +118,7 @@ buildPythonPackage rec {
-   meta = {
-     description = "Guidance language for controlling large language models";
-     homepage = "https://github.com/guidance-ai/guidance";
--    changelog = "https://github.com/guidance-ai/guidance/releases/tag/v${version}";
-+    changelog = "https://github.com/guidance-ai/guidance/releases/tag/${src.tag}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ natsukium ];
-   };
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 421101`
+Commit: `e2e83dfc06ad03dbf477d46ac3519bd45985de7e`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 78 packages built:
+
+- dmarc-metrics-exporter
+- dmarc-metrics-exporter.dist
+- litellm
+- litellm.dist
+- marimo (python312Packages.marimo)
+- marimo.dist (python312Packages.marimo.dist)
+- nbqa
+- nbqa.dist
+- nixpkgs-openjdk-updater
+- nixpkgs-openjdk-updater.dist
+- openapi-python-client
+- openapi-python-client.dist
+- oterm
+- oterm.dist
+- python312Packages.gradio
+- python312Packages.gradio.dist
+- python312Packages.mcp
+- python312Packages.mcp.dist
+- python312Packages.mcpadapt
+- python312Packages.mcpadapt.dist
+- python312Packages.mypy-boto3-builder
+- python312Packages.mypy-boto3-builder.dist
+- python312Packages.pyhanko
+- python312Packages.pyhanko.dist
+- python312Packages.pytest-examples
+- python312Packages.pytest-examples.dist
+- python312Packages.pytest-ruff
+- python312Packages.pytest-ruff.dist
+- python312Packages.python-lsp-ruff
+- python312Packages.python-lsp-ruff.dist
+- python312Packages.reflex
+- python312Packages.reflex-chakra
+- python312Packages.reflex-chakra.dist
+- python312Packages.reflex.dist
+- python312Packages.ruff
+- python312Packages.ruff.dist
+- python312Packages.smolagents
+- python312Packages.smolagents.dist
+- python312Packages.xhtml2pdf
+- python312Packages.xhtml2pdf.dist
+- python312Packages.xsdata
+- python312Packages.xsdata.dist
+- python313Packages.gradio
+- python313Packages.gradio.dist
+- python313Packages.marimo
+- python313Packages.marimo.dist
+- python313Packages.mcp
+- python313Packages.mcp.dist
+- python313Packages.mcpadapt
+- python313Packages.mcpadapt.dist
+- python313Packages.mypy-boto3-builder
+- python313Packages.mypy-boto3-builder.dist
+- python313Packages.pyhanko
+- python313Packages.pyhanko.dist
+- python313Packages.pytest-examples
+- python313Packages.pytest-examples.dist
+- python313Packages.pytest-ruff
+- python313Packages.pytest-ruff.dist
+- python313Packages.python-lsp-ruff
+- python313Packages.python-lsp-ruff.dist
+- python313Packages.reflex
+- python313Packages.reflex-chakra
+- python313Packages.reflex-chakra.dist
+- python313Packages.reflex.dist
+- python313Packages.ruff
+- python313Packages.ruff.dist
+- python313Packages.smolagents
+- python313Packages.smolagents.dist
+- python313Packages.xhtml2pdf
+- python313Packages.xhtml2pdf.dist
+- python313Packages.xsdata
+- python313Packages.xsdata.dist
+- ruff
+- vectorcode
+- vectorcode.dist
+- vscode-extensions.charliermarsh.ruff
+- vunnel
+- vunnel.dist

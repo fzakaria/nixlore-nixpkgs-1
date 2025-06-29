@@ -1,17 +1,17 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] lmstudio: 0.3.16.8 -> 0.3.17.11
-Date: Sun, 29 Jun 2025 10:27:35 +0000
-Message-ID: <420947.c3016568783@nixpkgs.nixlore.dev>
-In-Reply-To: <420947@nixpkgs.nixlore.dev>
-References: <420947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11]: codeblocks: 20.03 -> 25.03
+Date: Sun, 29 Jun 2025 10:27:39 +0000
+Message-ID: <420921.c3016568805@nixpkgs.nixlore.dev>
+In-Reply-To: <420921@nixpkgs.nixlore.dev>
+References: <420921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420947#issuecomment-3016568783
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420921#issuecomment-3016568805
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, in any case, ofborg evaled it, CI refused to build it because it was unfree, and it worked locally.
+> As the automated review says, please cherry-pick with the `-x` option.
 
-Perfection. 👌
+The force push was to cherry pick with -x. However I'll force again to see if those eval errors are fixed

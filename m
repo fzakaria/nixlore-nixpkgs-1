@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] clamav: fix tests on sandboxed Darwin
-Date: Sun, 29 Jun 2025 13:29:26 +0000
-Message-ID: <419567.closed.1751203766@nixpkgs.nixlore.dev>
-In-Reply-To: <419567@nixpkgs.nixlore.dev>
-References: <419567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tanka: 0.32.0 -> 0.33.0
+Date: Sun, 29 Jun 2025 13:45:31 +0000
+Message-ID: <420009.merged.1751204731@nixpkgs.nixlore.dev>
+In-Reply-To: <420009@nixpkgs.nixlore.dev>
+References: <420009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419567
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420009
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 5ad9913fa2380b7e87049759c88217736c58ed20.

@@ -1,21 +1,27 @@
-From: "brianmay" <brianmay@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: grafana
-Date: Sun, 29 Jun 2025 05:02:05 +0000
-Message-ID: <420811.c3016312591@nixpkgs.nixlore.dev>
-In-Reply-To: <420811@nixpkgs.nixlore.dev>
-References: <420811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] m1n1: init at 1.4.21
+Date: Sun, 29 Jun 2025 05:03:22 +0000
+Message-ID: <420888.rc2173598752@nixpkgs.nixlore.dev>
+In-Reply-To: <420888.rc2173590240@nixpkgs.nixlore.dev>
+References: <420888@nixpkgs.nixlore.dev> <420888.rc2173590240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/420811#issuecomment-3016312591
-X-GitHub-Login: brianmay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420888#discussion_r2173598752
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this change broke it:
+> diff --git a/pkgs/by-name/m1/m1n1/package.nix b/pkgs/by-name/m1/m1n1/package.nix
+> @@ -0,0 +1,162 @@
+> [...]
+> +      - Device Trees (FDTs), with automatic selection based on the platform
+> +      - Initramfs images (compressed CPIO archives)
+> +      - Kernel images in Linux ARM64 boot format (optionally compressed)
+> +      - Configuration statements
+> +      - Chainloads another version of itself from a FAT32 partition (if configured to do so)
+> +    '';
+> +    homepage = "https://github.com/AsahiLinux/m1n1";
+> +    changelog = "https://github.com/AsahiLinux/m1n1/releases/tag/v${finalAttrs.src.tag}";
 
-https://github.com/NixOS/nixpkgs/commit/0301045671b13618d4cc4da9d3fe361dee8cab97
-
-That change appears to change the requirements to go 1.24.4, but nixos 25.05 only has 1.24.3.
-
-nixos unstable is fine, that does have go 1.24.4.
+Change applied.

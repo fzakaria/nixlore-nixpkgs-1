@@ -1,15 +1,15 @@
-From: "Kupac" <Kupac@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: invidious: Stopped working with inv-sig-helper?
-Date: Sun, 29 Jun 2025 06:09:31 +0000
-Message-ID: <415116.c3016339159@nixpkgs.nixlore.dev>
-In-Reply-To: <415116@nixpkgs.nixlore.dev>
-References: <415116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] gtkd: clean-up and 3.10.0 -> 3.11.0, tilix: fix build
+Date: Sun, 29 Jun 2025 08:05:49 +0000
+Message-ID: <415071.c3016394825@nixpkgs.nixlore.dev>
+In-Reply-To: <415071@nixpkgs.nixlore.dev>
+References: <415071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/415116#issuecomment-3016339159
-X-GitHub-Login: Kupac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415071#issuecomment-3016394825
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, you mean _that_ master! Yes, that was the first thing I tried, but it failed to compile. So downgrade was the next best option
+If you want (not a blocker), you may also switch to the `finalAttrs` pattern.

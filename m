@@ -1,48 +1,69 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] protobuf_26: remove
-Date: Sun, 29 Jun 2025 10:01:16 +0000
-Message-ID: <420953@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] protobuf_26: remove
+Date: Sun, 29 Jun 2025 10:01:17 +0000
+Message-ID: <420953.patch.b9b5b7471529@nixpkgs.nixlore.dev>
+In-Reply-To: <420953@nixpkgs.nixlore.dev>
+References: <420953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420953
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420953/commits/b9b5b7471529af11f2982ab83c0c9d07be4d5e76
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 No longer has any users, and fails to build on staging.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/development/libraries/protobuf/26.nix | 9 ---------
+ pkgs/top-level/aliases.nix                 | 1 +
+ pkgs/top-level/all-packages.nix            | 2 --
+ 3 files changed, 1 insertion(+), 11 deletions(-)
+ delete mode 100644 pkgs/development/libraries/protobuf/26.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/420953
-base-commit: 4f46aa8a7263281fa8b8409307f4cbf12e17216f
+diff --git a/pkgs/development/libraries/protobuf/26.nix b/pkgs/development/libraries/protobuf/26.nix
+deleted file mode 100644
+index 5751ef7c3217..000000000000
+--- a/pkgs/development/libraries/protobuf/26.nix
++++ /dev/null
+@@ -1,9 +0,0 @@
+-{ callPackage, ... }@args:
+-
+-callPackage ./generic.nix (
+-  {
+-    version = "26.1";
+-    hash = "sha256-9sA+MYeDqRZl1v6HV4mpy60vqTbVTtinp9er6zkg/Ng=";
+-  }
+-  // args
+-)
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 5ededf92d272..d10327ff4865 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1639,6 +1639,7 @@ mapAliases {
+   prometheus-minio-exporter = throw "'prometheus-minio-exporter' has been removed from nixpkgs, use Minio's built-in Prometheus integration instead"; # Added 2024-06-10
+   prometheus-tor-exporter = throw "'prometheus-tor-exporter' has been removed from nixpkgs, as it was broken and unmaintained"; # Added 2024-10-30
+   protobuf_23 = throw "'protobuf_23' has been removed from nixpkgs. Consider using a more recent version of the protobuf library"; # Added 2025-04-20
++  protobuf_26 = throw "'protobuf_26' has been removed from nixpkgs. Consider using a more recent version of the protobuf library"; # Added 2025-06-29
+   protobuf_28 = throw "'protobuf_28' has been removed from nixpkgs. Consider using a more recent version of the protobuf library"; # Added 2025-06-14
+   protobuf3_24 = protobuf_24;
+   protobuf3_23 = protobuf_23;
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d83ddc23d9e2..dc7671440a01 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9238,7 +9238,6 @@ with pkgs;
+       protobuf_30 = callPackage ../development/libraries/protobuf/30.nix { };
+       protobuf_29 = callPackage ../development/libraries/protobuf/29.nix { };
+       protobuf_27 = callPackage ../development/libraries/protobuf/27.nix { };
+-      protobuf_26 = callPackage ../development/libraries/protobuf/26.nix { };
+       protobuf_25 = callPackage ../development/libraries/protobuf/25.nix { };
+       protobuf_24 = callPackage ../development/libraries/protobuf/24.nix { };
+       protobuf_21 = callPackage ../development/libraries/protobuf/21.nix {
+@@ -9249,7 +9248,6 @@ with pkgs;
+     protobuf_30
+     protobuf_29
+     protobuf_27
+-    protobuf_26
+     protobuf_25
+     protobuf_24
+     protobuf_21

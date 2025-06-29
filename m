@@ -1,10 +1,12 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/installer: enable networkmanager by default
-Date: Sun, 29 Jun 2025 05:29:29 +0000
-Message-ID: <420923@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/installer: enable networkmanager by default
+Date: Sun, 29 Jun 2025 05:29:30 +0000
+Message-ID: <420923.patch.b05541933def@nixpkgs.nixlore.dev>
+In-Reply-To: <420923@nixpkgs.nixlore.dev>
+References: <420923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420923
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420923/commits/b05541933def8314368712dd1cff27449e8d6e58
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,41 +14,82 @@ Content-Transfer-Encoding: 8bit
 
 This is the easiest pick for new users to get their footing on NixOS.
 
-NetworkManager allows managing a wide variety of different network interface types interactively and with ease. It replaces `useDHCP` since its default profiles for Ethernet and WLAN come with DHCP enabled by default.
-
-This is a result from a discussion on #networking:nixos.org and the agreed upon approach to cut scripted networking out of default installs while improving the general networking experience.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+NetworKManager allows managing a wide variety of different network
+interface types interactively and with ease. It replaces `useDHCP` since
+its default profiles for Ethernet and WLAN come with DHCP enabled by
+default.
 ---
+ .../installer/tools/nixos-generate-config.pl  | 25 -------------------
+ nixos/modules/installer/tools/tools.nix       |  6 ++---
+ 2 files changed, 3 insertions(+), 28 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/420923
-base-commit: 8974d5be4c91859ee7b24b4ab7d8ddcf65ad7310
+diff --git a/nixos/modules/installer/tools/nixos-generate-config.pl b/nixos/modules/installer/tools/nixos-generate-config.pl
+index 1038fadec37d..80984c85ad5d 100644
+--- a/nixos/modules/installer/tools/nixos-generate-config.pl
++++ b/nixos/modules/installer/tools/nixos-generate-config.pl
+@@ -613,8 +613,6 @@ if (!$noFilesystems) {
+     $fsAndSwap .= "swapDevices =" . multiLineList("    ", @swapDevices) . ";\n";
+ }
+ 
+-my $networkingDhcpConfig = generateNetworkingDhcpConfig();
+-
+ my $hwConfig = <<EOF;
+ # Do not modify this file!  It was generated by ‘nixos-generate-config’
+ # and may be overwritten by future invocations.  Please make changes
+@@ -629,30 +627,9 @@ my $hwConfig = <<EOF;
+   boot.kernelModules = [$kernelModules ];
+   boot.extraModulePackages = [$modulePackages ];
+ $fsAndSwap
+-$networkingDhcpConfig
+ ${\join "", (map { "  $_\n" } (uniq @attrs))}}
+ EOF
+ 
+-sub generateNetworkingDhcpConfig {
+-    # FIXME disable networking.useDHCP by default when switching to networkd.
+-    my $config = <<EOF;
+-  # Enables DHCP on each ethernet and wireless interface. In case of scripted networking
+-  # (the default) this is the recommended approach. When using systemd-networkd it's
+-  # still possible to use this option, but it's recommended to use it in conjunction
+-  # with explicit per-interface declarations with `networking.interfaces.<interface>.useDHCP`.
+-  networking.useDHCP = lib.mkDefault true;
+-EOF
+-
+-    foreach my $path (glob "/sys/class/net/*") {
+-        my $dev = basename($path);
+-        if ($dev ne "lo") {
+-            $config .= "  # networking.interfaces.$dev.useDHCP = lib.mkDefault true;\n";
+-        }
+-    }
+-
+-    return $config;
+-}
+-
+ sub generateXserverConfig {
+     my $xserverEnabled = "@xserverEnabled@";
+ 
+@@ -737,8 +714,6 @@ EOF
+ EOF
+         }
+ 
+-        my $networkingDhcpConfig = generateNetworkingDhcpConfig();
+-
+         my $xserverConfig = generateXserverConfig();
+ 
+         (my $desktopConfiguration = <<EOF)=~s/^/  /gm;
+diff --git a/nixos/modules/installer/tools/tools.nix b/nixos/modules/installer/tools/tools.nix
+index b45c51e98192..aa3aaed54cea 100644
+--- a/nixos/modules/installer/tools/tools.nix
++++ b/nixos/modules/installer/tools/tools.nix
+@@ -108,9 +108,9 @@ let
+ 
+     $bootLoaderConfig
+       # networking.hostName = "nixos"; # Define your hostname.
+-      # Pick only one of the below networking options.
+-      # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
+-      # networking.networkmanager.enable = true;  # Easiest to use and most distros use this by default.
++
++      # Configure network connections interactively with nmcli or nmtui.
++      networking.networkmanager.enable = true;
+ 
+       # Set your time zone.
+       # time.timeZone = "Europe/Amsterdam";

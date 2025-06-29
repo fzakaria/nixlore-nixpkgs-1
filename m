@@ -1,13 +1,13 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "llakala" <llakala@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] yaziPlugins.wl-clipboard: init at 0-unstable-2025-05-22
-Date: Sun, 29 Jun 2025 00:38:38 +0000
-Message-ID: <410211.rc2173561289@nixpkgs.nixlore.dev>
-In-Reply-To: <410211.patch.220971dbaa93@nixpkgs.nixlore.dev>
-References: <410211@nixpkgs.nixlore.dev> <410211.patch.220971dbaa93@nixpkgs.nixlore.dev>
+Date: Sun, 29 Jun 2025 02:35:41 +0000
+Message-ID: <410211.rc2173577410@nixpkgs.nixlore.dev>
+In-Reply-To: <410211.rc2173561289@nixpkgs.nixlore.dev>
+References: <410211@nixpkgs.nixlore.dev> <410211.rc2173561289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410211#discussion_r2173561289
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410211#discussion_r2173577410
+X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  installPhase = ''
 
-Why is this before `src`?
+Little weird, but I wouldn't block a PR on this only, especially when I'm pretty sure it's an [undocumented standard](https://github.com/NixOS/nixpkgs/issues/387072).

@@ -1,42 +1,41 @@
 From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] trafficserver: 9.2.10 -> 9.2.11
-Date: Sun, 29 Jun 2025 12:11:16 +0000
-Message-ID: <420968.patch.f6e9b9e991ee@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] perlPackages.CryptX: 0.080 -> 0.087
+Date: Sun, 29 Jun 2025 12:11:17 +0000
+Message-ID: <420968.patch.4d4b38b1b355@nixpkgs.nixlore.dev>
 In-Reply-To: <420968@nixpkgs.nixlore.dev>
 References: <420968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420968/commits/f6e9b9e991ee5aae8c2c0739478491503df04dd2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420968/commits/4d4b38b1b355fbdf4db35bb42df2c66478693338
 X-GitHub-Login: zax71
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2025-31698 and CVE-2025-49763.
-https://www.openwall.com/lists/oss-security/2025/06/17/7
+Fixes CVE-2025-40914.
 
 Changes:
-https://raw.githubusercontent.com/apache/trafficserver/refs/tags/9.2.11/CHANGELOG-9.2.11
-(cherry picked from commit bd2a558f20ebd8a4cad9f108b0fce812e0c4521b)
+https://metacpan.org/release/MIK/CryptX-0.087/source/Changes
+(cherry picked from commit 48f276fab4e3bf3e8ea100cc0ed143cf4a99283b)
 ---
- pkgs/by-name/tr/trafficserver/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/perl-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/tr/trafficserver/package.nix b/pkgs/by-name/tr/trafficserver/package.nix
-index d484013d18e7..baab96e51fef 100644
---- a/pkgs/by-name/tr/trafficserver/package.nix
-+++ b/pkgs/by-name/tr/trafficserver/package.nix
-@@ -48,11 +48,11 @@
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 094e405a1d11..11d5dfaa9145 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -7910,10 +7910,10 @@ with self;
  
- stdenv.mkDerivation rec {
-   pname = "trafficserver";
--  version = "9.2.10";
-+  version = "9.2.11";
- 
-   src = fetchzip {
-     url = "mirror://apache/trafficserver/trafficserver-${version}.tar.bz2";
--    hash = "sha256-SS/xug6YwjGKjlZzuH/oqolrtYG03BER/52fCgBj/dw=";
-+    hash = "sha256-WFABr7+JsUbQagLFK0OXZ20t4QCuYrozeaV4fKO/c2s=";
-   };
- 
-   # NOTE: The upstream README indicates that flex is needed for some features,
+   CryptX = buildPerlPackage {
+     pname = "CryptX";
+-    version = "0.080";
++    version = "0.087";
+     src = fetchurl {
+-      url = "mirror://cpan/authors/id/M/MI/MIK/CryptX-0.080.tar.gz";
+-      hash = "sha256-tFe3khlKbJwT8G/goLXqFYllwygvOFypPh8AorM+fok=";
++      url = "mirror://cpan/authors/id/M/MI/MIK/CryptX-0.087.tar.gz";
++      hash = "sha256-gHDsKVFg1I83bY/xssvwvxUtqfIDOTk4LwDxP3SM030=";
+     };
+     meta = {
+       description = "Cryptographic toolkit";

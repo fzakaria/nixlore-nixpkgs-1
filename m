@@ -1,103 +1,49 @@
-From: "Kirill Elagin" <kirelagin@gmail.com>
+From: "Emin017" <Emin017@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libfdt: Rename the package to pylibfdt
-Date: Sun, 29 Jun 2025 13:21:33 +0000
-Message-ID: <420985.patch.7bee2301502c@nixpkgs.nixlore.dev>
-In-Reply-To: <420985@nixpkgs.nixlore.dev>
-References: <420985@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ieda: 0-unstable-2025-05-30 -> 0-unstable-2025-06-30
+Date: Sun, 29 Jun 2025 13:24:38 +0000
+Message-ID: <420986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420985/commits/7bee2301502cb01fe7dc2cfde5d89955871df439
-X-GitHub-Login: kirelagin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420986
+X-GitHub-Login: Emin017
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The “canonical” name of the Python libfdt package, i.e. the one used on
-PyPI and, hence, the one that is listed in the requirements of the
-dependent modules is `pylibfdt`, but the upstream build system produced
-a package called `libfdt`.
+* Bump to 0-unstable-2025-06-29
+* Remove glog lock (iEDA support glog 0.7.x now)
 
-Given that, realistically, everyone will be using `pylibfdt`, as seen on
-PyPI, our choices are to either patch / jailbreak the requirement in all
-dependent packages, or follow PyPI and rename the package itself.
+## Things done
 
-Rename the package once and for all, since it is easier than modifying
-every single dependent one.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
 ---
- pkgs/by-name/dt/dtc/package.nix                     |  3 +++
- pkgs/by-name/sn/snagboot/package.nix                |  3 +--
- .../development/python-modules/dtschema/default.nix |  5 -----
- .../python-modules/dtschema/fix_libfdt_name.patch   | 13 -------------
- 4 files changed, 4 insertions(+), 20 deletions(-)
- delete mode 100644 pkgs/development/python-modules/dtschema/fix_libfdt_name.patch
 
-diff --git a/pkgs/by-name/dt/dtc/package.nix b/pkgs/by-name/dt/dtc/package.nix
-index ed41487a81b2..04db038594ac 100644
---- a/pkgs/by-name/dt/dtc/package.nix
-+++ b/pkgs/by-name/dt/dtc/package.nix
-@@ -69,6 +69,9 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   postPatch = ''
-     patchShebangs setup.py
-+
-+    # Align the name with pypi
-+    sed -i "s/name='libfdt',/name='pylibfdt',/" setup.py
-   '';
- 
-   # Required for installation of Python library and is innocuous otherwise.
-diff --git a/pkgs/by-name/sn/snagboot/package.nix b/pkgs/by-name/sn/snagboot/package.nix
-index 2582f8ac3077..d13ad71332a8 100644
---- a/pkgs/by-name/sn/snagboot/package.nix
-+++ b/pkgs/by-name/sn/snagboot/package.nix
-@@ -26,7 +26,6 @@ python3Packages.buildPythonApplication rec {
-   ];
- 
-   pythonRemoveDeps = [
--    "pylibfdt"
-     "swig"
-   ];
- 
-@@ -40,7 +39,7 @@ python3Packages.buildPythonApplication rec {
-     pyserial
-     tftpy
-     crccheck
--    # pylibfdt
-+    libfdt
-     # swig
-     packaging
-   ];
-diff --git a/pkgs/development/python-modules/dtschema/default.nix b/pkgs/development/python-modules/dtschema/default.nix
-index 0550c0f481f5..73e982ae6079 100644
---- a/pkgs/development/python-modules/dtschema/default.nix
-+++ b/pkgs/development/python-modules/dtschema/default.nix
-@@ -25,11 +25,6 @@ buildPythonPackage rec {
-     sha256 = "sha256-UJU8b9BzuuUSHRjnA6hOd1bMPNOlk4LNtrQV5aZmGhI=";
-   };
- 
--  patches = [
--    # Change name of pylibfdt to libfdt
--    ./fix_libfdt_name.patch
--  ];
--
-   nativeBuildInputs = [ setuptools-scm ];
- 
-   propagatedBuildInputs = [
-diff --git a/pkgs/development/python-modules/dtschema/fix_libfdt_name.patch b/pkgs/development/python-modules/dtschema/fix_libfdt_name.patch
-deleted file mode 100644
-index 093b13023fb3..000000000000
---- a/pkgs/development/python-modules/dtschema/fix_libfdt_name.patch
-+++ /dev/null
-@@ -1,13 +0,0 @@
--diff --git a/pyproject.toml b/pyproject.toml
--index 2192a68..6a7ba95 100644
----- a/pyproject.toml
--+++ b/pyproject.toml
--@@ -27,7 +27,7 @@ dependencies = [
--     "ruamel.yaml>0.15.69",
--     "jsonschema>=4.1.2,<4.18",
--     "rfc3987",
---    "pylibfdt",
--+    "libfdt",
-- ]
-- 
-- [project.scripts]
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/420986
+base-commit: b95255df2360a45ddbb03817a68869d5cb01bf96

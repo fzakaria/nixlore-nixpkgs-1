@@ -1,17 +1,60 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "karstx" <karstx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] .git-blame-ignore-revs: add formatting change for READMEs
-Date: Sun, 29 Jun 2025 20:08:55 +0000
-Message-ID: <421095.c3017042385@nixpkgs.nixlore.dev>
-In-Reply-To: <421095@nixpkgs.nixlore.dev>
-References: <421095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cynthion: remove future dep
+Date: Sun, 29 Jun 2025 20:10:31 +0000
+Message-ID: <421076.c3017044546@nixpkgs.nixlore.dev>
+In-Reply-To: <421076@nixpkgs.nixlore.dev>
+References: <421076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421095#issuecomment-3017042385
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421076#issuecomment-3017044546
+X-GitHub-Login: karstx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah yeah.. those happen when merging while the workflows are still running. Which I did in this case, because none of the pipelines test *anything* about this file.
+## `nixpkgs-review` result
 
-I don't think it's worth to spend effort on with required status checks coming up - because that will disallow merging as quickly.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 421076`
+Commit: `9250532b6169f19093fd9286364557dee9a9c677`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- cynthion (python313Packages.cynthion)
+- cynthion.dist (python313Packages.cynthion.dist)
+- python312Packages.cynthion
+- python312Packages.cynthion.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- cynthion (python313Packages.cynthion)
+- cynthion.dist (python313Packages.cynthion.dist)
+- python312Packages.cynthion
+- python312Packages.cynthion.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- cynthion (python313Packages.cynthion)
+- cynthion.dist (python313Packages.cynthion.dist)
+- python312Packages.cynthion
+- python312Packages.cynthion.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- cynthion (python313Packages.cynthion)
+- cynthion.dist (python313Packages.cynthion.dist)
+- python312Packages.cynthion
+- python312Packages.cynthion.dist

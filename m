@@ -1,15 +1,17 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kitty: Failed to find executable TERMINFO
-Date: Sun, 29 Jun 2025 18:09:25 +0000
-Message-ID: <420903.c3016938585@nixpkgs.nixlore.dev>
-In-Reply-To: <420903@nixpkgs.nixlore.dev>
-References: <420903@nixpkgs.nixlore.dev>
+Subject: Re: arduino-ide: program not starting
+Date: Sun, 29 Jun 2025 18:13:46 +0000
+Message-ID: <421018.c3016941983@nixpkgs.nixlore.dev>
+In-Reply-To: <421018@nixpkgs.nixlore.dev>
+References: <421018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/420903#issuecomment-3016938585
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/421018#issuecomment-3016941983
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, its just rust+clap. Without arguments, nothing special is going on. The shim is extremely simple, and if this is broken then likely more rust apps are broken too... Though, as noted above, i can't really test anything right now...
+> ![Image](https://github.com/user/attachments/assets/83680efa-7ccb-4694-9ea5-80906c97ece5) It's shows this, idk how else I can debug it from here
+
+Everything seems fine… Maybe try deleting some config or cache files and see if that helps? Otherwise, I’m not sure what else to suggest, sorry.

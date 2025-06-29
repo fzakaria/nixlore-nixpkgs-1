@@ -1,15 +1,38 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kustomize: 5.6.0 -> 5.7.0
+Subject: [PATCH 1/1] mympd: 21.0.1 -> 22.0.0
 Date: Sun, 29 Jun 2025 13:43:34 +0000
-Message-ID: <420751.merged.1751204614@nixpkgs.nixlore.dev>
-In-Reply-To: <420751@nixpkgs.nixlore.dev>
-References: <420751@nixpkgs.nixlore.dev>
+Message-ID: <420990.patch.64ed234f0388@nixpkgs.nixlore.dev>
+In-Reply-To: <420990@nixpkgs.nixlore.dev>
+References: <420990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420751
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420990/commits/64ed234f0388bd6b1e6431e700490943ff399a62
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2b348a670ab2709d2e6bf0b7f8fa4d4580164dc2.
+---
+ pkgs/by-name/my/mympd/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/my/mympd/package.nix b/pkgs/by-name/my/mympd/package.nix
+index faeafc52ac60..411397f873ca 100644
+--- a/pkgs/by-name/my/mympd/package.nix
++++ b/pkgs/by-name/my/mympd/package.nix
+@@ -18,13 +18,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "mympd";
+-  version = "21.0.1";
++  version = "22.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "jcorporation";
+     repo = "myMPD";
+     rev = "v${finalAttrs.version}";
+-    sha256 = "sha256-A4wjnITpI9Cy5kIVljXvmnunsqJXFSi4CqBmlqVcqZM=";
++    sha256 = "sha256-yN+1TnYBRbKAkdzLG0ulMyH6sXQhlUK8d3neYxGsbKE=";
+   };
+ 
+   nativeBuildInputs = [

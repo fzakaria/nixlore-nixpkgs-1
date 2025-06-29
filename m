@@ -1,44 +1,20 @@
-From: "mksafavi" <mksafavi@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Module Request: nixos/lms
-Date: Sun, 29 Jun 2025 11:45:52 +0000
-Message-ID: <420735.c3016623823@nixpkgs.nixlore.dev>
-In-Reply-To: <420735@nixpkgs.nixlore.dev>
-References: <420735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vectorcode: 0.6.12 -> 0.7.4
+Date: Sun, 29 Jun 2025 11:47:21 +0000
+Message-ID: <420770.c3016624531@nixpkgs.nixlore.dev>
+In-Reply-To: <420770@nixpkgs.nixlore.dev>
+References: <420770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/420735#issuecomment-3016623823
-X-GitHub-Login: mksafavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420770#issuecomment-3016624531
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This will we nice to have. 
-Are there any specific options that you think it needs?
-I'll create a draft PR to discuss what options we should add to it.
+> > I propose to mark `aarch64-linux` as broken. It's quite annoying to go around the onnxruntime issue.
+> 
+> Why this issue does not exist on x86_64/darwin? Why only aarch64-linux? This seems too specific and suspicious
 
-
-This is the my current configuration for lms: 
-```nix
-  systemd.packages = with pkgs; [ lms ];
-  systemd.services.lmsd = {
-    enable = true;
-    wantedBy = [ "multi-user.target" ];
-  };
-  users.groups.lms = { };
-  users.users.lms = {
-    group = config.users.groups.lms.name;
-    isSystemUser = true;
-    createHome = true;
-    home = "/var/lms";
-  };
-  services.caddy = {
-    enable = true;
-    virtualHosts."http://${config.networking.hostName}.lan" = {
-      extraConfig = ''
-        handle_path  /lms* {
-          reverse_proxy http://localhost:5082
-        }
-      '';
-    };
-  };
-```
+No, we have known about this bug for a while now and it is indeed `aarch64-linux`-specific.
+See [this](https://github.com/NixOS/nixpkgs/pull/417811#issue-3156561055) for context.

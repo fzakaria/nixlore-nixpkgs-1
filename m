@@ -1,15 +1,27 @@
-From: "lunananananananana" <lunananananananana@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: linux: thunderbolt dock doesn't work on kernel 6.12.34
-Date: Sun, 29 Jun 2025 17:24:43 +0000
-Message-ID: <420730.c3016885924@nixpkgs.nixlore.dev>
-In-Reply-To: <420730@nixpkgs.nixlore.dev>
-References: <420730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] windsurf: 1.10.3 -> 1.10.5
+Date: Sun, 29 Jun 2025 17:26:26 +0000
+Message-ID: <421054.c3016887917@nixpkgs.nixlore.dev>
+In-Reply-To: <421054@nixpkgs.nixlore.dev>
+References: <421054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/420730#issuecomment-3016885924
-X-GitHub-Login: lunananananananana
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421054#issuecomment-3016887917
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not super familiar with how the mailing lists work so I feel like it would probably be easier if you reached out. But feel free to CC me at `linux at lunaa dot ch`
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 421054`
+Commit: `182efe799a4097e7dc797568c964f856f6a94752`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- windsurf

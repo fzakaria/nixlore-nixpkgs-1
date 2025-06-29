@@ -1,15 +1,17 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] XML::SAX: fix cross-compilation
-Date: Sun, 29 Jun 2025 22:13:27 +0000
-Message-ID: <419834.merged.1751235207@nixpkgs.nixlore.dev>
-In-Reply-To: <419834@nixpkgs.nixlore.dev>
-References: <419834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.haskore: fixed broken package (doJailbreak, dontCheck)
+Date: Sun, 29 Jun 2025 22:33:01 +0000
+Message-ID: <419877.c3017208693@nixpkgs.nixlore.dev>
+In-Reply-To: <419877@nixpkgs.nixlore.dev>
+References: <419877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419834
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419877#issuecomment-3017208693
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as c1f7c9562083e024fa094a9c133c8f23f1ae0abc.
+At this point this is maybe one of our best commented overrides. :laughing: 
+
+Thank you for your work.

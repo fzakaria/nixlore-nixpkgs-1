@@ -1,31 +1,48 @@
-From: "ilyagr" <ilyagr@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] unicode-paracode: 2.9 -> 3.2.1, make it work with Python 3.13, add test
-Date: Sun, 29 Jun 2025 05:39:31 +0000
-Message-ID: <420887.rc2173603854@nixpkgs.nixlore.dev>
-In-Reply-To: <420887.rc2173574080@nixpkgs.nixlore.dev>
-References: <420887@nixpkgs.nixlore.dev> <420887.rc2173574080@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] cryptsetup: 2.7.5 -> 2.8.0
+Date: Sun, 29 Jun 2025 05:40:07 +0000
+Message-ID: <420925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420887#discussion_r2173603854
-X-GitHub-Login: ilyagr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420925
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/un/unicode-paracode/package.nix b/pkgs/by-name/un/unicode-paracode/package.nix
-> @@ -9,18 +9,19 @@
->  
->  python3Packages.buildPythonApplication rec {
->    pname = "unicode";
+Changes: https://gitlab.com/cryptsetup/cryptsetup/-/compare/v2.7.5...v2.8.0?from_project_id=195655
 
-I'm not sure how this is supposed to work, so I kept it as it was.
+## Things done
 
-The repo garabik/unicode is meant to create two binaries called `unicode` and `paracode`. Of these, the former seems much more useful than the latter.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
 
-I'm not sure whether this package even installs `paracode`, but it does seem to install the `paracode.1` manpage. (I might test this more carefully) **Update:** `nix profile install nixpkgs#unicode-paracode` installs both `unicode` and `paracode` binaries. I guess this must be determined by setup.py or something like that.
+---
 
-I would like the `unicode` binary to continue be called `unicode` and not be renamed `unicode-paracode`.
+Add a :+1: [reaction] to [pull requests you find important].
 
-I'd also like `nix run nixpkgs#unicode-paracode -- z` to keep running the `unicode` binary, the same as running `unicode z` after `nix profile install nixpkgs#unicode-paracode`. I'm not sure what configures this.
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-I'm not sure what changing the `pname` would do, but I'm worried that one of the above things might change.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/420925
+base-commit: c8c5fdc884cbd919adf48484abaf624da50aa58c

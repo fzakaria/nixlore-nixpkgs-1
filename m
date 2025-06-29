@@ -1,64 +1,46 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "alois31" <alois31@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fetchurl: set SSL_CERT_FILE based on finalAttrs
-Date: Sun, 29 Jun 2025 14:05:18 +0000
-Message-ID: <420978.c3016729079@nixpkgs.nixlore.dev>
-In-Reply-To: <420978@nixpkgs.nixlore.dev>
-References: <420978@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] buildGoModule: do not emit broken position-independent executables
+Date: Sun, 29 Jun 2025 14:10:56 +0000
+Message-ID: <421003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420978#issuecomment-3016729079
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421003
+X-GitHub-Login: alois31
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-eval results:
+## Things done
 
-# Performance comparison
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
 
-This compares the performance of this branch against its pull request base branch (e.g., 'master')
+---
 
-For further help please refer to: [ci/README.md](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md)
+Add a :+1: [reaction] to [pull requests you find important].
 
-| metric | mean_before | mean_after | mean_diff | mean_%_change | p_value | t_stat |
-| - | - | - | - | - | - | - |
-| cpuTime | 34.6244 | 35.5173 | 0.8929 | 2.7654 | 0.0000 | 6.0484 |
-| envs.bytes | 722236245.7143 | 722238247.6190 | 2001.9048 | 0.0002 | 0.0262 | 2.3061 |
-| envs.elements | 52532706.7143 | 52532831.8333 | 125.1190 | 0.0001 | 0.0262 | 2.3061 |
-| envs.number | 37746824.0000 | 37746949.1190 | 125.1190 | 0.0002 | 0.0262 | 2.3061 |
-| gc.cycles | 10.0238 | 10.0238 | - | - | - | - |
-| gc.heapSize | 2919987590.0952 | 2930773040.7619 | 10785450.6667 | 0.4331 | 0.0201 | 2.4187 |
-| gc.totalBytes | 5428494059.8095 | 5446079020.9524 | 17584961.1429 | 0.3206 | 0.0000 | 11.3671 |
-| list.bytes | 101814500.1905 | 101814500.1905 | - | - | - | - |
-| list.concats | 2267136.1905 | 2267136.1905 | - | - | - | - |
-| list.elements | 12726812.5238 | 12726812.5238 | - | - | - | - |
-| nrAvoided | 41709734.8095 | 41773615.9762 | 63881.1667 | 0.1510 | 0.0000 | 10.8709 |
-| nrExprs | 1751179.6429 | 1751180.6429 | 1.0000 | 0.0001 | - | inf |
-| nrFunctionCalls | 34583653.9286 | 34583653.9286 | - | - | - | - |
-| nrLookups | 15902280.3333 | 15902405.4524 | 125.1190 | 0.0005 | 0.0262 | 2.3061 |
-| nrOpUpdateValuesCopied | 88463730.5000 | 89213917.9048 | 750187.4048 | 0.8395 | 0.0000 | 11.4927 |
-| nrOpUpdates | 3667181.5476 | 3698559.0714 | 31377.5238 | 0.8321 | 0.0000 | 11.3811 |
-| nrPrimOpCalls | 18657450.0476 | 18657450.0476 | - | - | - | - |
-| nrThunks | 44221401.9762 | 44222778.2857 | 1376.3095 | 0.0019 | 0.0262 | 2.3061 |
-| sets.bytes | 1975007129.9048 | 1989058200.7619 | 14051070.8571 | 0.7095 | 0.0000 | 11.3930 |
-| sets.elements | 116506831.5238 | 117322151.2857 | 815319.7619 | 0.6969 | 0.0000 | 11.3986 |
-| sets.number | 6931114.0952 | 6993986.2619 | 62872.1667 | 0.9495 | 0.0000 | 11.3210 |
-| sizes.Attr | 16.0000 | 16.0000 | - | - | - | - |
-| sizes.Bindings | 16.0000 | 16.0000 | - | - | - | - |
-| sizes.Env | 8.0000 | 8.0000 | - | - | - | - |
-| sizes.Value | 24.0000 | 24.0000 | - | - | - | - |
-| symbols.bytes | 1526738.8095 | 1526738.8095 | - | - | - | - |
-| symbols.number | 118400.5476 | 118400.5476 | - | - | - | - |
-| time.cpu | 34.6244 | 35.5173 | 0.8929 | 2.7654 | 0.0000 | 6.0484 |
-| time.gc | 5.7797 | 5.9958 | 0.2161 | 3.9642 | 0.0004 | 3.8551 |
-| time.gcFraction | 0.1929 | 0.1945 | 0.0016 | 1.1349 | 0.1975 | 1.3101 |
-| values.bytes | 1444959578.2857 | 1444992609.7143 | 33031.4286 | 0.0014 | 0.0262 | 2.3061 |
-| values.number | 60206649.0952 | 60208025.4048 | 1376.3095 | 0.0014 | 0.0262 | 2.3061 |
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-# Packages
-
- Added packages (0)
-
- Removed packages (0)
-
- Changed packages (0)
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/421003
+base-commit: dd083c5b6e328508bdca8f7913d2e753438d5c47

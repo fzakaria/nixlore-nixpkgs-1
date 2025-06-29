@@ -1,15 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "matt1432" <matt1432@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.rq: 2.3.3 -> 2.4
-Date: Sun, 29 Jun 2025 19:52:56 +0000
-Message-ID: <417521.merged.1751226776@nixpkgs.nixlore.dev>
-In-Reply-To: <417521@nixpkgs.nixlore.dev>
-References: <417521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wyoming-faster-whisper: 2.4.0 -> 2.5.0
+Date: Sun, 29 Jun 2025 20:08:02 +0000
+Message-ID: <417413.rc2173897926@nixpkgs.nixlore.dev>
+In-Reply-To: <417413.rc2173893527@nixpkgs.nixlore.dev>
+References: <417413@nixpkgs.nixlore.dev> <417413.rc2173893527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417521
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417413#discussion_r2173897926
+X-GitHub-Login: matt1432
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cc07d109c2d8a8904973005ae15e2f39d5c49292.
+> diff --git a/nixos/modules/services/home-automation/wyoming/faster-whisper.nix b/nixos/modules/services/home-automation/wyoming/faster-whisper.nix
+> @@ -256,6 +280,13 @@ in
+> [...]
+>      in
+>      mkIf (cfg.servers != { }) {
+> +      assertions = mapAttrsToList (
+> +        server: options: {
+> +          assertion = options.useTransformers -> options.initialPromt == null;
+> +          message = "wyoming-faster-whisper/${server}: Transformer models (`useTransformers`) do not currently support an `initialPrompt`.";
+> +        }
+> +      );
+
+You're right there's more problems

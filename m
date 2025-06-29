@@ -1,24 +1,17 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] lmstudio: 0.3.16.8 -> 0.3.17.11
-Date: Sun, 29 Jun 2025 09:46:47 +0000
-Message-ID: <420947.c3016494407@nixpkgs.nixlore.dev>
-In-Reply-To: <420947@nixpkgs.nixlore.dev>
-References: <420947@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [25.05] linux-firmware: fix eval
+Date: Sun, 29 Jun 2025 09:47:16 +0000
+Message-ID: <420948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420947#issuecomment-3016494407
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420948
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No idea what's up with that CI failure...
+Fixes https://github.com/NixOS/nixpkgs/pull/420777#issuecomment-3016491976
 
-```
-       >        error: undefined variable 'fetchFromGitLab'
-       >        at /nix/store/l1s95mvrq9ngkrxbjqblvbgqs4y1m9fp-source/pkgs/by-name/li/linux-firmware/package.nix:27:9:
-       >            26|
-       >            27|   src = fetchFromGitLab {
-       >              |         ^
-       >            28|     owner = "kernel-firmware";
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/420948
+base-commit: 48854ab741b5208dfdd7709b62f3e2df97da7451

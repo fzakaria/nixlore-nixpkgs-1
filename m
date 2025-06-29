@@ -1,8 +1,8 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [Backport release-25.05] lmstudio: 0.3.16.8 -> 0.3.17.11
-Date: Sun, 29 Jun 2025 10:05:55 +0000
-Message-ID: <420947.closed.1751191555@nixpkgs.nixlore.dev>
+Date: Sun, 29 Jun 2025 10:05:58 +0000
+Message-ID: <420947.reopened.1751191558@nixpkgs.nixlore.dev>
 In-Reply-To: <420947@nixpkgs.nixlore.dev>
 References: <420947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

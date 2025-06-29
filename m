@@ -1,27 +1,20 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cargoSetupHook, rustc: Force frame pointers for !isx86_32
-Date: Sun, 29 Jun 2025 18:19:29 +0000
-Message-ID: <420797.rc2173851204@nixpkgs.nixlore.dev>
-In-Reply-To: <420797.patch.e7815aa83ccc@nixpkgs.nixlore.dev>
-References: <420797@nixpkgs.nixlore.dev> <420797.patch.e7815aa83ccc@nixpkgs.nixlore.dev>
+Subject: Re: arduino-ide: program not starting
+Date: Sun, 29 Jun 2025 18:21:03 +0000
+Message-ID: <421018.c3016950686@nixpkgs.nixlore.dev>
+In-Reply-To: <421018@nixpkgs.nixlore.dev>
+References: <421018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420797#discussion_r2173851204
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/421018#issuecomment-3016950686
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/rust/hooks/default.nix b/pkgs/build-support/rust/hooks/default.nix
-> @@ -91,13 +91,21 @@
-> [...]
-> +            )
-> +          } ]
->          ''
->          + ''
->            [target."${stdenv.hostPlatform.rust.rustcTarget}"]
->            "linker" = "${stdenv.cc}/bin/${stdenv.cc.targetPrefix}cc"
-> +          "rustflags" = [ ${
-> +            lib.optionalString (!stdenv.hostPlatform.isx86_32) ''"-Cforce-frame-pointers=yes"''
+> > ![Image](https://github.com/user/attachments/assets/83680efa-7ccb-4694-9ea5-80906c97ece5) It's shows this, idk how else I can debug it from here
+> 
+> Everything seems fine… Maybe try deleting some config or cache files and see if that helps? Otherwise, I’m not sure what else to suggest, sorry.
 
-Is there any point enabling them for the host platform? What would the use case be?
+![Image](https://github.com/user-attachments/assets/aaec2aae-b8ca-4683-a382-1257cc42079e)
+I have these two folders in `.config` deleting them both didn't help though :(

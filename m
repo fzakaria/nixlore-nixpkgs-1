@@ -1,15 +1,47 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.awscrt: 0.27.2 -> 0.27.4
-Date: Sun, 29 Jun 2025 23:09:01 +0000
-Message-ID: <418787.merged.1751238541@nixpkgs.nixlore.dev>
-In-Reply-To: <418787@nixpkgs.nixlore.dev>
-References: <418787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.google-cloud-speech: 2.32.0 -> 2.33.0
+Date: Sun, 29 Jun 2025 23:39:58 +0000
+Message-ID: <418609.c3017277888@nixpkgs.nixlore.dev>
+In-Reply-To: <418609@nixpkgs.nixlore.dev>
+References: <418609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418787
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418609#issuecomment-3017277888
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4e94ba6b04672bb65a854ba2f6623311facdf701.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 418609`
+Commit: `14ca9b997a5ebb18f072a33e2f42c32015fc5864`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 21 packages built:
+
+- alpaca
+- home-assistant-component-tests.google_cloud
+- lacus
+- lacus.dist
+- newelle
+- python312Packages.google-cloud-speech
+- python312Packages.google-cloud-speech.dist
+- python312Packages.lacuscore
+- python312Packages.lacuscore.dist
+- python312Packages.markitdown
+- python312Packages.markitdown.dist
+- python312Packages.speechrecognition
+- python312Packages.speechrecognition.dist
+- python313Packages.google-cloud-speech
+- python313Packages.google-cloud-speech.dist
+- python313Packages.lacuscore
+- python313Packages.lacuscore.dist
+- python313Packages.markitdown
+- python313Packages.markitdown.dist
+- python313Packages.speechrecognition
+- python313Packages.speechrecognition.dist

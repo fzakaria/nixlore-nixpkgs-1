@@ -1,52 +1,99 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "Chris Moultrie" <821688+tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] homebox: 0.19.0 -> 0.20.2
-Date: Sun, 29 Jun 2025 20:07:28 +0000
-Message-ID: <421105@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] homebox: 0.19.0 -> 0.20.0
+Date: Sun, 29 Jun 2025 20:07:29 +0000
+Message-ID: <421105.patch.2e16d7034a6d@nixpkgs.nixlore.dev>
+In-Reply-To: <421105@nixpkgs.nixlore.dev>
+References: <421105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421105
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421105/commits/2e16d7034a6d90bb6b153859d043623cabbbe605
 X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 changelog: https://github.com/sysadminsmedia/homebox/releases/tag/v0.20.0
-changelog: https://github.com/sysadminsmedia/homebox/releases/tag/v0.20.1
-changelog: https://github.com/sysadminsmedia/homebox/releases/tag/v0.20.2
-Bugfix: Report version and commit as tag (with v${version}) as the app uses this to link to release notes.
-Maintainers: Add tebriel as maintainer
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ doc/release-notes/rl-2511.section.md |  2 ++
+ pkgs/by-name/ho/homebox/package.nix  | 20 ++++++++++++--------
+ 2 files changed, 14 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/421105
-base-commit: 150fe821ba60e6b1e769d9f9b23a87dc1cf014a9
+diff --git a/doc/release-notes/rl-2511.section.md b/doc/release-notes/rl-2511.section.md
+index dcb6c6555c15..c9a247070be7 100644
+--- a/doc/release-notes/rl-2511.section.md
++++ b/doc/release-notes/rl-2511.section.md
+@@ -56,6 +56,8 @@
+ 
+ - The systemd initrd will now respect `x-systemd.wants` and `x-systemd.requires` for reliably unlocking multi-disk bcachefs volumes.
+ 
++- [`homebox` 0.20.0](https://github.com/sysadminsmedia/homebox/releases/tag/v0.20.0) changed how assets are stored and hashed. It is recommended to back up your database before this update.
++
+ - New hardening flags, `strictflexarrays1` and `strictflexarrays3` were made available, corresponding to the gcc/clang options `-fstrict-flex-arrays=1` and `-fstrict-flex-arrays=3` respectively.
+ 
+ - `gramps` has been updated to 6.0.0
+diff --git a/pkgs/by-name/ho/homebox/package.nix b/pkgs/by-name/ho/homebox/package.nix
+index d3f0be14dfa1..8b3dfa3f00b7 100644
+--- a/pkgs/by-name/ho/homebox/package.nix
++++ b/pkgs/by-name/ho/homebox/package.nix
+@@ -1,34 +1,34 @@
+ {
+   lib,
+-  buildGo123Module,
++  buildGo124Module,
+   fetchFromGitHub,
+   pnpm_9,
+   nodejs,
+-  go_1_23,
++  go_1_24,
+   git,
+   cacert,
+   nixosTests,
+ }:
+ let
+   pname = "homebox";
+-  version = "0.19.0";
++  version = "0.20.1";
+   src = fetchFromGitHub {
+     owner = "sysadminsmedia";
+     repo = "homebox";
+     rev = "v${version}";
+-    hash = "sha256-98V2JnxHnMkW8YD8QekNgKeh9aPp0mcosmGh07GAFaU=";
++    hash = "sha256-QP9Tp9/ooRDVuP228cOqR8LAaSkrr9dumrw7Y9wZ51s=";
+   };
+ in
+-buildGo123Module {
++buildGo124Module {
+   inherit pname version src;
+ 
+-  vendorHash = "sha256-SkfYNOyRlcUSfga0g8o7yIvxgdL9SMxgVgRjIcPru0A=";
++  vendorHash = "sha256-GTSFpfql0ebXtZC3LeIZo8VbCZdsbemNK5EarDTRAf0=";
+   modRoot = "backend";
+   # the goModules derivation inherits our buildInputs and buildPhases
+   # Since we do pnpm thing in those it fails if we don't explicitly remove them
+   overrideModAttrs = _: {
+     nativeBuildInputs = [
+-      go_1_23
++      go_1_24
+       git
+       cacert
+     ];
+@@ -39,7 +39,7 @@ buildGo123Module {
+     inherit pname version;
+     src = "${src}/frontend";
+     fetcherVersion = 1;
+-    hash = "sha256-6Q+tIY5dl5jCQyv1F8btLdJg0oEUGs0Wyu/joVdVhf8=";
++    hash = "sha256-gHQ8Evo31SFmnBHtLDY5j5zZwwVS4fmkT+9VHZJWhfs=";
+   };
+   pnpmRoot = "../frontend";
+ 
+@@ -65,6 +65,10 @@ buildGo123Module {
+   env.CGO_ENABLED = 0;
+   doCheck = false;
+ 
++  tags = [
++    "nodynamic"
++  ];
++
+   ldflags = [
+     "-s"
+     "-w"

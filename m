@@ -1,48 +1,42 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] ci/README.md: one sentence per line
-Date: Sun, 29 Jun 2025 17:17:35 +0000
-Message-ID: <421062.patch.99f2e655d9db@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] ci/eval/README.md: one sentence per line
+Date: Sun, 29 Jun 2025 17:17:36 +0000
+Message-ID: <421062.patch.60e35e4ded6e@nixpkgs.nixlore.dev>
 In-Reply-To: <421062@nixpkgs.nixlore.dev>
 References: <421062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421062/commits/99f2e655d9db009ee0b4ede3edced5f6c882c7f4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421062/commits/60e35e4ded6e91524364a74b3b4ec233ed9321f2
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- ci/README.md | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ ci/eval/README.md | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
 
-diff --git a/ci/README.md b/ci/README.md
-index 7df3b1533e59..c55d0ca62d07 100644
---- a/ci/README.md
-+++ b/ci/README.md
-@@ -6,20 +6,21 @@ This is in contrast with [`maintainers/scripts`](../maintainers/scripts) which i
- ## Pinned Nixpkgs
+diff --git a/ci/eval/README.md b/ci/eval/README.md
+index 011f3dd74ed0..ec7429b7bc78 100644
+--- a/ci/eval/README.md
++++ b/ci/eval/README.md
+@@ -11,10 +11,15 @@ nix-build ci -A eval.full \
+   --arg evalSystems '["x86_64-linux" "aarch64-darwin"]'
+ ```
  
- CI may need certain packages from Nixpkgs.
--In order to ensure that the needed packages are generally available without building,
--[`pinned.json`](./pinned.json) contains a pinned Nixpkgs version tested by Hydra.
-+In order to ensure that the needed packages are generally available without building, [`pinned.json`](./pinned.json) contains a pinned Nixpkgs version tested by Hydra.
+-- `--max-jobs`: The maximum number of derivations to run at the same time. Only each [supported system](../supportedSystems.json) gets a separate derivation, so it doesn't make sense to set this higher than that number.
+-- `--cores`: The number of cores to use for each job. Recommended to set this to the amount of cores on your system divided by `--max-jobs`.
+-- `chunkSize`: The number of attributes that are evaluated simultaneously on a single core. Lowering this decreases memory usage at the cost of increased evaluation time. If this is too high, there won't be enough chunks to process them in parallel, and will also increase evaluation time.
+-- `evalSystems`: The set of systems for which `nixpkgs` should be evaluated. Defaults to the four official platforms (`x86_64-linux`, `aarch64-linux`, `x86_64-darwin` and `aarch64-darwin`).
++- `--max-jobs`: The maximum number of derivations to run at the same time.
++  Only each [supported system](../supportedSystems.json) gets a separate derivation, so it doesn't make sense to set this higher than that number.
++- `--cores`: The number of cores to use for each job.
++  Recommended to set this to the amount of cores on your system divided by `--max-jobs`.
++- `chunkSize`: The number of attributes that are evaluated simultaneously on a single core.
++  Lowering this decreases memory usage at the cost of increased evaluation time.
++  If this is too high, there won't be enough chunks to process them in parallel, and will also increase evaluation time.
++- `evalSystems`: The set of systems for which `nixpkgs` should be evaluated.
++  Defaults to the four official platforms (`x86_64-linux`, `aarch64-linux`, `x86_64-darwin` and `aarch64-darwin`).
  
- Run [`update-pinned.sh`](./update-pinned.sh) to update it.
- 
- ## `ci/nixpkgs-vet.sh BASE_BRANCH [REPOSITORY]`
- 
--Runs the [`nixpkgs-vet` tool](https://github.com/NixOS/nixpkgs-vet) on the HEAD commit, closely matching what CI does. This can't do exactly the same as CI, because CI needs to rely on GitHub's server-side Git history to compute the mergeability of PRs before the check can be started.
-+Runs the [`nixpkgs-vet` tool](https://github.com/NixOS/nixpkgs-vet) on the HEAD commit, closely matching what CI does.
-+This can't do exactly the same as CI, because CI needs to rely on GitHub's server-side Git history to compute the mergeability of PRs before the check can be started.
- In turn, when contributors are running this tool locally, we don't want to have to push commits to test them, and we can also rely on the local Git history to do the mergeability check.
- 
- Arguments:
- 
- - `BASE_BRANCH`: The base branch to use, e.g. master or release-24.05
--- `REPOSITORY`: The repository from which to fetch the base branch. Defaults to <https://github.com/NixOS/nixpkgs.git>.
-+- `REPOSITORY`: The repository from which to fetch the base branch.
-+  Defaults to <https://github.com/NixOS/nixpkgs.git>.
- 
- # Branch classification
+ A good default is to set `chunkSize` to 10000, which leads to about 3.6GB max memory usage per core, so suitable for fully utilising machines with 4 cores and 16GB memory, 8 cores and 32GB memory or 16 cores and 64GB memory.
  

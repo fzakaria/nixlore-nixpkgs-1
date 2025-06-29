@@ -1,17 +1,19 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "lunananananananana" <lunananananananana@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11]: codeblocks: 20.03 -> 25.03
-Date: Sun, 29 Jun 2025 10:36:44 +0000
-Message-ID: <420921.c3016575975@nixpkgs.nixlore.dev>
-In-Reply-To: <420921@nixpkgs.nixlore.dev>
-References: <420921@nixpkgs.nixlore.dev>
+Subject: Re: linux: thunderbolt dock doesn't work on kernel 6.12.34
+Date: Sun, 29 Jun 2025 10:39:16 +0000
+Message-ID: <420730.c3016577346@nixpkgs.nixlore.dev>
+In-Reply-To: <420730@nixpkgs.nixlore.dev>
+References: <420730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420921#issuecomment-3016575975
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/420730#issuecomment-3016577346
+X-GitHub-Login: lunananananananana
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The original commit removed plenty of patches - this one doesn't. Why?
+yep, looks like it's the same bug, reloading the thunderbolt module with the dock connected makes it connect
 
-Also Eval is failing.
+and my hardware is a framework 16 (with the 7840HS) and an HP thunderbolt dock G4 120W
+
+if I have the time I could try bisecting it later, no promises though as I've never done that before

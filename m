@@ -1,27 +1,46 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bird: print config file with line numbers to improve debugging
-Date: Sun, 29 Jun 2025 20:34:43 +0000
-Message-ID: <411578.rc2173907427@nixpkgs.nixlore.dev>
-In-Reply-To: <411578.patch.14d4a883e8b1@nixpkgs.nixlore.dev>
-References: <411578@nixpkgs.nixlore.dev> <411578.patch.14d4a883e8b1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.dlib: 19.24.9 -> 20.0
+Date: Sun, 29 Jun 2025 20:58:02 +0000
+Message-ID: <411915.c3017111078@nixpkgs.nixlore.dev>
+In-Reply-To: <411915@nixpkgs.nixlore.dev>
+References: <411915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411578#discussion_r2173907427
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411915#issuecomment-3017111078
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/bird.nix b/nixos/modules/services/networking/bird.nix
-> @@ -85,6 +85,7 @@ in
->        derivationArgs.nativeBuildInputs = lib.optional cfg.checkConfig cfg.package;
->        checkPhase = optionalString cfg.checkConfig ''
->          ln -s $out bird.conf
-> +        cat -n $out
->          ${cfg.preCheckConfig}
->          bird -d -p -c bird.conf
+## `nixpkgs-review` result
 
-```suggestion
-        ${cfg.preCheckConfig}
-        bird -d -p -c bird.conf || { exit=$?; cat -n $out; exit $exit }
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 411915`
+Commit: `a65c267047765b5ced6bd8b5dac29ac162fc16f1`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 20 packages built:
+
+- dlib
+- netdata
+- netdataCloud
+- openturns
+- php81Extensions.pdlib
+- php82Extensions.pdlib
+- php83Extensions.pdlib
+- php84Extensions.pdlib
+- python312Packages.dlib
+- python312Packages.dlib.dist
+- python312Packages.face-recognition
+- python312Packages.face-recognition.dist
+- python312Packages.openturns
+- python312Packages.viennarna
+- python313Packages.dlib
+- python313Packages.dlib.dist
+- python313Packages.face-recognition
+- python313Packages.face-recognition.dist
+- python313Packages.openturns
+- viennarna (python313Packages.viennarna)

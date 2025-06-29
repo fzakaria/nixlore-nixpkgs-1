@@ -1,17 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] networkmanager: drop hard dependency on openconnect and cleanup plugin handling
-Date: Sun, 29 Jun 2025 17:51:14 +0000
-Message-ID: <421042.r2969358159@nixpkgs.nixlore.dev>
-In-Reply-To: <421042@nixpkgs.nixlore.dev>
-References: <421042@nixpkgs.nixlore.dev>
+Subject: Re: linux: thunderbolt dock doesn't work on kernel 6.12.34
+Date: Sun, 29 Jun 2025 17:54:58 +0000
+Message-ID: <420730.c3016922054@nixpkgs.nixlore.dev>
+In-Reply-To: <420730@nixpkgs.nixlore.dev>
+References: <420730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421042#pullrequestreview-2969358159
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/420730#issuecomment-3016922054
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: emilazy <emilazy@users.noreply.github.com>
+https://lore.kernel.org/linux-usb/cavyeum32dd7kxj65argtem6xh2575oq3gcv3svd3ubnvdc6cr@6nv7ieimfc5e/

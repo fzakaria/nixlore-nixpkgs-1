@@ -1,19 +1,17 @@
-From: "sedlund" <sedlund@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix tailscaled-autoconnect blocking indefinitely when connection is unsuccessful
-Date: Sun, 29 Jun 2025 08:54:26 +0000
-Message-ID: <418285.c3016432213@nixpkgs.nixlore.dev>
-In-Reply-To: <418285@nixpkgs.nixlore.dev>
-References: <418285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chameleon-cli: init at 2.0.0-unstable-2025-08-04
+Date: Sun, 29 Jun 2025 10:11:36 +0000
+Message-ID: <418420.c3016535883@nixpkgs.nixlore.dev>
+In-Reply-To: <418420@nixpkgs.nixlore.dev>
+References: <418420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418285#issuecomment-3016432213
-X-GitHub-Login: sedlund
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418420#issuecomment-3016535883
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/396399
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Here I have switched to serviceType notify, so systemd will kill it after 90s.
-
-What happens for you if it doesnt come up?
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5625

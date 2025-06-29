@@ -1,15 +1,19 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "jonhermansen" <jonhermansen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] texlive: 2024-final -> 2025.20250603
-Date: Sat, 28 Jun 2025 16:56:21 +0000
-Message-ID: <413558.merged.1751129781@nixpkgs.nixlore.dev>
-In-Reply-To: <413558@nixpkgs.nixlore.dev>
-References: <413558@nixpkgs.nixlore.dev>
+Subject: Re: grub2.12 Hash mismatch in fixed output derivation '/nix/store/bymdgh24nqpbi25rqnl30krcmj2kkxfb-23_CVE-2024-49504.patch.drv
+Date: Sun, 29 Jun 2025 02:08:25 +0000
+Message-ID: <413965.c3016222410@nixpkgs.nixlore.dev>
+In-Reply-To: <413965@nixpkgs.nixlore.dev>
+References: <413965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413558
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/413965#issuecomment-3016222410
+X-GitHub-Login: jonhermansen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 45c94e36de5b40aa2bfb3738abb63332c11e7653.
+Thanks @terxw, I resolved my problem somehow.
+
+I have noticed some recent instability with git.savannah.gnu.org though
+
+The patch you sent and the one from cgit have completely different headings, interesting.

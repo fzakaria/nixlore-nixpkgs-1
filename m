@@ -1,19 +1,27 @@
-From: "botnk" <botnk@users.noreply.github.com>
+From: "JulienMalka" <JulienMalka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] shader-slang: 2025.8.1 -> 2025.12.1
-Date: Sun, 29 Jun 2025 09:14:16 +0000
-Message-ID: <416790.c3016452530@nixpkgs.nixlore.dev>
-In-Reply-To: <416790@nixpkgs.nixlore.dev>
-References: <416790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oku: init at 0.1.1
+Date: Sun, 29 Jun 2025 12:31:15 +0000
+Message-ID: <416833.rc2173742708@nixpkgs.nixlore.dev>
+In-Reply-To: <416833.patch.4c7425d14450@nixpkgs.nixlore.dev>
+References: <416833@nixpkgs.nixlore.dev> <416833.patch.4c7425d14450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416790#issuecomment-3016452530
-X-GitHub-Login: botnk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416833#discussion_r2173742708
+X-GitHub-Login: JulienMalka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+> diff --git a/pkgs/by-name/ok/oku/package.nix b/pkgs/by-name/ok/oku/package.nix
+> @@ -0,0 +1,69 @@
+> [...]
+> +
+> +  preFixup = ''
+> +    gappsWrapperArgs+=(
+> +      # The icon theme is hardcoded.
+> +      --prefix XDG_DATA_DIRS : "$out/share"
+> +    )
+> +  '';
+> +
 
-nix-build failed. Push commits to this branch and mark as "ready for review"
-once the build issues have been resolved.
-
-[Complete build log](https://github.com/niklaskorz/nixpkgs-upkeep/actions/runs/15953648729)
+I think this is not necessary, works without in my test.

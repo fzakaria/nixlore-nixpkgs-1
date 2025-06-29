@@ -1,15 +1,18 @@
-From: "x-zvf" <x-zvf@users.noreply.github.com>
+From: "gshpychka" <gshpychka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] zerotier: add zerotier-systemd-manager AND corresponding service option
-Date: Sun, 29 Jun 2025 14:32:56 +0000
-Message-ID: <417102.c3016753725@nixpkgs.nixlore.dev>
-In-Reply-To: <417102@nixpkgs.nixlore.dev>
-References: <417102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wyoming-faster-whisper: 2.4.0 -> 2.5.0
+Date: Sun, 29 Jun 2025 17:55:37 +0000
+Message-ID: <417413.c3016922502@nixpkgs.nixlore.dev>
+In-Reply-To: <417413@nixpkgs.nixlore.dev>
+References: <417413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417102#issuecomment-3016753725
-X-GitHub-Login: x-zvf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417413#issuecomment-3016922502
+X-GitHub-Login: gshpychka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Prince213 Can you remove the "needs-changes tag" then?
+> Built on platform(s)
+> [ x ] x86_64-linux
+
+Press X to doubt 😅

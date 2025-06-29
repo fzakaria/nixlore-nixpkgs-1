@@ -1,75 +1,58 @@
-From: "Dmitry Bogatov" <serenity@kaction.cc>
+From: "Dmitry Bogatov" <kaction.cc@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] pkg-config: Fix build with gcc-15
-Date: Sun, 29 Jun 2025 20:58:13 +0000
-Message-ID: <421115.patch.b57280ab08f2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] bash: Fix build with gcc-15
+Date: Sun, 29 Jun 2025 20:58:14 +0000
+Message-ID: <421115.patch.351b2b10c2ea@nixpkgs.nixlore.dev>
 In-Reply-To: <421115@nixpkgs.nixlore.dev>
 References: <421115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421115/commits/b57280ab08f2639b202315f89ce581052415fdbc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421115/commits/351b2b10c2ead903c71837b48990cfe880da2232
 X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../pk/pkg-config-unwrapped/gcc-15.patch      | 35 +++++++++++++++++++
- .../pk/pkg-config-unwrapped/package.nix       |  3 +-
- 2 files changed, 37 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/by-name/pk/pkg-config-unwrapped/gcc-15.patch
+ pkgs/shells/bash/5.nix | 29 +++++++++++++++++++++++++----
+ 1 file changed, 25 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/pk/pkg-config-unwrapped/gcc-15.patch b/pkgs/by-name/pk/pkg-config-unwrapped/gcc-15.patch
-new file mode 100644
-index 000000000000..b210395ef113
---- /dev/null
-+++ b/pkgs/by-name/pk/pkg-config-unwrapped/gcc-15.patch
-@@ -0,0 +1,35 @@
-+From 4444e3e5b7130c1664d7617e079e776ac0437661 Mon Sep 17 00:00:00 2001
-+From: Dmitry Bogatov <serenity@kaction.cc>
-+Date: Thu, 26 Jun 2025 00:26:31 +0000
-+Subject: [PATCH] Avoid using "bool" as identifier (was made a keyword in
-+ gcc-15)
-+
-+---
-+ glib/glib/goption.c | 4 ++--
-+ 1 file changed, 2 insertions(+), 2 deletions(-)
-+
-+diff --git a/glib/glib/goption.c b/glib/glib/goption.c
-+index 0a22f6f..bdd8837 100644
-+--- a/glib/glib/goption.c
-++++ b/glib/glib/goption.c
-+@@ -166,7 +166,7 @@ typedef struct
-+   gpointer arg_data;
-+   union
-+   {
-+-    gboolean bool;
-++    gboolean bool_value;
-+     gint integer;
-+     gchar *str;
-+     gchar **array;
-+@@ -1600,7 +1600,7 @@ free_changes_list (GOptionContext *context,
-+           switch (change->arg_type)
-+             {
-+             case G_OPTION_ARG_NONE:
-+-              *(gboolean *)change->arg_data = change->prev.bool;
-++              *(gboolean *)change->arg_data = change->prev.bool_value;
-+               break;
-+             case G_OPTION_ARG_INT:
-+               *(gint *)change->arg_data = change->prev.integer;
-+-- 
-+2.47.2
-+
-diff --git a/pkgs/by-name/pk/pkg-config-unwrapped/package.nix b/pkgs/by-name/pk/pkg-config-unwrapped/package.nix
-index bcd386b134b4..c11b6cbbf0aa 100644
---- a/pkgs/by-name/pk/pkg-config-unwrapped/package.nix
-+++ b/pkgs/by-name/pk/pkg-config-unwrapped/package.nix
-@@ -26,7 +26,8 @@ stdenv.mkDerivation rec {
-   # http://bugs.freedesktop.org/show_bug.cgi?id=4738, migrated to
-   # https://gitlab.freedesktop.org/pkg-config/pkg-config/issues/28
-   patches =
--    lib.optional (!vanilla) ./requires-private.patch
-+    [ ./gcc-15.patch ]
-+    ++ lib.optional (!vanilla) ./requires-private.patch
-     ++ lib.optional stdenv.hostPlatform.isCygwin ./2.36.3-not-win32.patch;
+diff --git a/pkgs/shells/bash/5.nix b/pkgs/shells/bash/5.nix
+index 66172bddd125..d11f363592f2 100644
+--- a/pkgs/shells/bash/5.nix
++++ b/pkgs/shells/bash/5.nix
+@@ -133,10 +133,31 @@ lib.warnIf (withDocs != null)
  
-   # These three tests fail due to a (desired) behavior change from our ./requires-private.patch
+     enableParallelBuilding = true;
+ 
+-    makeFlags = lib.optionals stdenv.hostPlatform.isCygwin [
+-      "LOCAL_LDFLAGS=-Wl,--export-all,--out-implib,libbash.dll.a"
+-      "SHOBJ_LIBS=-lbash"
+-    ];
++    makeFlags =
++      lib.optionals stdenv.hostPlatform.isCygwin [
++        "LOCAL_LDFLAGS=-Wl,--export-all,--out-implib,libbash.dll.a"
++        "SHOBJ_LIBS=-lbash"
++      ]
++      # GNU Bash extensively uses function prototypes with unspecified signature, like
++      #
++      #     extern void add_unwind_protect ()
++      #
++      # to implicitly cast all kinds of word-sized arguments. GCC-15 switched C standard
++      # from gnu17 to gnu23, which changed the meaning of the prototype above to
++      #
++      #     extern void add_unwind_protect (void)
++      #
++      # Note that Bash 5.3, quoting the release announcement:
++      #
++      # > The source code has been updated for C23 conformance. This means that bash
++      # > will no longer compile with K&R-style C compilers.
++      #
++      # So this workaround won't be necessary after upgrade to bash=5.3.
++      #
++      # => https://lists.gnu.org/archive/html/bug-bash/2025-07/msg00005.html
++      #
++      #      ~kaction 2025-07-19
++      ++ [ "LOCAL_CFLAGS=-std=c99" ];
+ 
+     nativeCheckInputs = [ util-linux ];
+     doCheck = false; # dependency cycle, needs to be interactive

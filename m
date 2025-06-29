@@ -1,27 +1,30 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixVersions.nix_2_3: add knownVulnerabilities
-Date: Sun, 29 Jun 2025 14:50:57 +0000
-Message-ID: <420974.rc2173785542@nixpkgs.nixlore.dev>
-In-Reply-To: <420974.rc2173783196@nixpkgs.nixlore.dev>
-References: <420974@nixpkgs.nixlore.dev> <420974.rc2173783196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.hcloud: 2.5.2 -> 2.5.3
+Date: Sun, 29 Jun 2025 14:51:36 +0000
+Message-ID: <420812.c3016765042@nixpkgs.nixlore.dev>
+In-Reply-To: <420812@nixpkgs.nixlore.dev>
+References: <420812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420974#discussion_r2173785542
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420812#issuecomment-3016765042
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/release.nix b/pkgs/top-level/release.nix
-> @@ -95,16 +96,36 @@ let
-> [...]
-> +    tarball = import ./make-tarball.nix {
-> +      inherit
-> +        pkgs
-> +        lib-tests
-> +        nixpkgs
-> +        officialRelease
-> +        ;
-> +    };
+## `nixpkgs-review` result
 
-It's now a separate commit.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 420812`
+Commit: `1d9f5399b3a672e6bc2a887319ce54cbbe536e19`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.hcloud
+- python312Packages.hcloud.dist
+- python313Packages.hcloud
+- python313Packages.hcloud.dist

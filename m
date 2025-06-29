@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "rawkode" <rawkode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] networkmanager: drop hard dependency on openconnect and cleanup plugin handling
-Date: Sun, 29 Jun 2025 21:22:31 +0000
-Message-ID: <421042.c3017136490@nixpkgs.nixlore.dev>
-In-Reply-To: <421042@nixpkgs.nixlore.dev>
-References: <421042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moon: 1.37.3 -> 1.38.0
+Date: Sun, 29 Jun 2025 21:25:29 +0000
+Message-ID: <420692.r2969465734@nixpkgs.nixlore.dev>
+In-Reply-To: <420692@nixpkgs.nixlore.dev>
+References: <420692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421042#issuecomment-3017136490
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420692#pullrequestreview-2969465734
+X-GitHub-Login: rawkode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/breaking-changes-announcement-for-unstable/17574/85
+Reviewed-by: rawkode <rawkode@users.noreply.github.com>

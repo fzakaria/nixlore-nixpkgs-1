@@ -1,20 +1,20 @@
-From: "zimward" <zimward@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] splitcode: 0.31.2 -> 0.31.3
-Date: Sun, 29 Jun 2025 18:04:38 +0000
-Message-ID: <421033.r2969361606@nixpkgs.nixlore.dev>
-In-Reply-To: <421033@nixpkgs.nixlore.dev>
-References: <421033@nixpkgs.nixlore.dev>
+Subject: Re: arduino-ide: program not starting
+Date: Sun, 29 Jun 2025 18:07:18 +0000
+Message-ID: <421018.c3016936884@nixpkgs.nixlore.dev>
+In-Reply-To: <421018@nixpkgs.nixlore.dev>
+References: <421018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421033#pullrequestreview-2969361606
-X-GitHub-Login: zimward
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/421018#issuecomment-3016936884
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Thanks for the report. Could you please try running it from the terminal and share the log? I’m unable to reproduce the issue on my end with latest nixos-unstable.
+> 
+> ![Running](https://github.com/user-attachments/assets/af74a8c2-b765-4aea-a3a0-6695e702fbdc)
 
-LGTM (tested binary functionality)
-@NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: zimward <zimward@users.noreply.github.com>
+![Image](https://github.com/user-attachments/assets/83680efa-7ccb-4694-9ea5-80906c97ece5)
+It's shows this, idk how else I can debug it from here

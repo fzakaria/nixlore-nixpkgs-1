@@ -1,27 +1,15 @@
-From: "eilvelia" <eilvelia@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] check-sieve: 0.10-unstable-2025-05-06 -> 0.11
-Date: Sun, 29 Jun 2025 09:43:24 +0000
-Message-ID: <420869.c3016489858@nixpkgs.nixlore.dev>
-In-Reply-To: <420869@nixpkgs.nixlore.dev>
-References: <420869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vectorcode: 0.6.12 -> 0.7.4
+Date: Sun, 29 Jun 2025 09:43:25 +0000
+Message-ID: <420770.c3016489877@nixpkgs.nixlore.dev>
+In-Reply-To: <420770@nixpkgs.nixlore.dev>
+References: <420770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420869#issuecomment-3016489858
-X-GitHub-Login: eilvelia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420770#issuecomment-3016489877
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 420869`
-Commit: `d6bd678fa8bca4c2c4d54dc4d93ff4fd2fa627c1`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- check-sieve
+I propose to mark `aarch64-linux` as broken. It's quite annoying to go around the onnxruntime issue.

@@ -1,27 +1,27 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "PatrickDaG" <PatrickDaG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/pangolin: init
-Date: Sun, 29 Jun 2025 14:08:23 +0000
-Message-ID: <416148.rc2173773379@nixpkgs.nixlore.dev>
-In-Reply-To: <416148.rc2172165673@nixpkgs.nixlore.dev>
-References: <416148@nixpkgs.nixlore.dev> <416148.rc2172165673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netbird-dashboard: 2.12.0 -> 2.14.0
+Date: Sun, 29 Jun 2025 14:46:00 +0000
+Message-ID: <416482.c3016761767@nixpkgs.nixlore.dev>
+In-Reply-To: <416482@nixpkgs.nixlore.dev>
+References: <416482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416148#discussion_r2173773379
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416482#issuecomment-3016761767
+X-GitHub-Login: PatrickDaG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/pangolin.nix b/nixos/modules/services/networking/pangolin.nix
-> @@ -0,0 +1,617 @@
-> [...]
-> +        };
-> +        log = {
-> +          level = "INFO";
-> +          format = "common";
-> +        };
-> +        certificatesResolvers = {
-> +          letsencrypt = {
-> +            acme =
+## `nixpkgs-review` result
 
-Not exactly. The assertion only prevents further evaluation if its condition is false. It doesn't allow a system that chooses option A to also evaluate shallowly what option B is supposed to do.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 416482`
+Commit: `975aa3db46aa012491359a4eda63b961fb04f2e5`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- netbird-dashboard

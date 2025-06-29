@@ -1,42 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] testkube: 2.1.157 -> 2.1.162
-Date: Sun, 29 Jun 2025 18:20:42 +0000
-Message-ID: <421081.patch.1f79135f5047@nixpkgs.nixlore.dev>
-In-Reply-To: <421081@nixpkgs.nixlore.dev>
-References: <421081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] **/README.md: one sentence per line
+Date: Sun, 29 Jun 2025 18:29:54 +0000
+Message-ID: <421062.rc2173853781@nixpkgs.nixlore.dev>
+In-Reply-To: <421062.patch.b4532efe9388@nixpkgs.nixlore.dev>
+References: <421062@nixpkgs.nixlore.dev> <421062.patch.b4532efe9388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421081/commits/1f79135f5047e56ac38d67702876c05e3d7f3d19
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421062#discussion_r2173853781
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/te/testkube/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/README.md b/pkgs/README.md
+> @@ -626,13 +681,15 @@ We use jbidwatcher as an example for a discontinued project here.
+>      ```
+>      jbidwatcher: remove
+>  
+> -    project was discontinued in march 2021. the program does not work anymore because ebay changed the login.
+> +    project was discontinued in march 2021.
+> +    the program does not work anymore because ebay changed the login.
 
-diff --git a/pkgs/by-name/te/testkube/package.nix b/pkgs/by-name/te/testkube/package.nix
-index 5f68c9c152c1..16ea31b15dc4 100644
---- a/pkgs/by-name/te/testkube/package.nix
-+++ b/pkgs/by-name/te/testkube/package.nix
-@@ -5,16 +5,16 @@
- }:
- buildGoModule rec {
-   pname = "testkube";
--  version = "2.1.157";
-+  version = "2.1.162";
- 
-   src = fetchFromGitHub {
-     owner = "kubeshop";
-     repo = "testkube";
-     rev = "v${version}";
--    hash = "sha256-VI03scPMjTwLEO07kFj9SwNx2NunBBrkxpwUiOZEkNE=";
-+    hash = "sha256-zLq+lytTwNXLiJPnWP+fb7j5dEXF4OuZ8B9ucN+26/I=";
-   };
- 
--  vendorHash = "sha256-gfJBj4LJRe/bHjWOrNrANdPKQ57AFpwzojxg5y0/Y2o=";
-+  vendorHash = "sha256-m1w8z0d02/NzGkWULAMy9Ktd3rULgiQ8f6eUP/t97Lo=";
- 
-   ldflags = [
-     "-X main.version=${version}"
+This is within a codeblock — an example commit message. Was the change intentional?
+
+I assume here, we'd normally do 72char wrapping, although idk if we have official guidance for how to write commit message _bodies_ in nixpkgs?
+
+Either way, I think it's unrelated to _this_ PR.

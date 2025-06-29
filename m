@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "wentasah" <wentasah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tldx: init at 1.2.6
-Date: Sun, 29 Jun 2025 01:24:22 +0000
-Message-ID: <412998.merged.1751160262@nixpkgs.nixlore.dev>
-In-Reply-To: <412998@nixpkgs.nixlore.dev>
-References: <412998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] redmine: Move optional gems to Gemfile.local
+Date: Sun, 29 Jun 2025 06:44:16 +0000
+Message-ID: <412665.c3016351661@nixpkgs.nixlore.dev>
+In-Reply-To: <412665@nixpkgs.nixlore.dev>
+References: <412665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412998
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412665#issuecomment-3016351661
+X-GitHub-Login: wentasah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3fd29d9d28e8536c827018bf5779488cfc2d8736.
+Thanks. Deleting caches and restarting redmine didn't help. But then I tried to change the NixOS configuration and switch to it, than change and switch back and redmine started.
+
+Update: The above is not true. I accidentally switched to older nixpkgs without this PR. After switching to the current nixpkgs, the problem still appears.

@@ -1,19 +1,26 @@
-From: "eduarrrd" <eduarrrd@users.noreply.github.com>
+From: "importantblimp" <importantblimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] marktext: fix typo
-Date: Sun, 29 Jun 2025 19:25:11 +0000
-Message-ID: <421044.r2969409668@nixpkgs.nixlore.dev>
-In-Reply-To: <421044@nixpkgs.nixlore.dev>
-References: <421044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sdrpp: 1.1.0 -> 1.2.1
+Date: Sun, 29 Jun 2025 19:31:00 +0000
+Message-ID: <420930.rc2173889959@nixpkgs.nixlore.dev>
+In-Reply-To: <420930.rc2173667301@nixpkgs.nixlore.dev>
+References: <420930@nixpkgs.nixlore.dev> <420930.rc2173667301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421044#pullrequestreview-2969409668
-X-GitHub-Login: eduarrrd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420930#discussion_r2173889959
+X-GitHub-Login: importantblimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/sd/sdrpp/package.nix b/pkgs/by-name/sd/sdrpp/package.nix
+> @@ -69,9 +69,10 @@ stdenv.mkDerivation rec {
+>    # SDR++ uses a rolling release model.
+>    # Choose a git hash from head and use the date from that commit as
+>    # version qualifier
+> -  git_hash = "27ab5bf3c194169ddf60ca312723fce96149cc8e";
+> -  git_date = "2024-01-22";
+> -  version = "1.1.0-unstable-" + git_date;
+> +  git_hash = "a94e2d6712a6e5c80d6f6f27052e38be8a2ae0a9";
+> +  git_date = "2024-06-25";
 
-LGTM
-
-Reviewed-by: eduarrrd <eduarrrd@users.noreply.github.com>
+Haha, oops, fixed

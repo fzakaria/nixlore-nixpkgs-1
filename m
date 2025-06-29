@@ -1,16 +1,23 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: geist-font: In italics when used as UI font
-Date: Sun, 29 Jun 2025 17:55:32 +0000
-Message-ID: <420802.c3016922457@nixpkgs.nixlore.dev>
-In-Reply-To: <420802@nixpkgs.nixlore.dev>
-References: <420802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/installer: enable networkmanager by default
+Date: Sun, 29 Jun 2025 17:57:14 +0000
+Message-ID: <420923.rc2173846057@nixpkgs.nixlore.dev>
+In-Reply-To: <420923.rc2173637543@nixpkgs.nixlore.dev>
+References: <420923@nixpkgs.nixlore.dev> <420923.rc2173637543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/420802#issuecomment-3016922457
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420923#discussion_r2173846057
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Already exists in the Geist repo, not related to Nixpkgs
-https://github.com/vercel/geist-font/issues/179
+> diff --git a/nixos/modules/installer/tools/tools.nix b/nixos/modules/installer/tools/tools.nix
+> @@ -110,7 +110,7 @@ let
+>        # networking.hostName = "nixos"; # Define your hostname.
+>        # Pick only one of the below networking options.
+>        # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
+> -      # networking.networkmanager.enable = true;  # Easiest to use and most distros use this by default.
+> +      networking.networkmanager.enable = true;  # Easiest to use and the default on most distros.
+
+Removed.

@@ -1,13 +1,13 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "Sylonin" <Sylonin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] tldx: init at 1.2.6
-Date: Sat, 28 Jun 2025 23:55:25 +0000
-Message-ID: <412998.rc2173555960@nixpkgs.nixlore.dev>
-In-Reply-To: <412998.patch.df69de18617a@nixpkgs.nixlore.dev>
-References: <412998@nixpkgs.nixlore.dev> <412998.patch.df69de18617a@nixpkgs.nixlore.dev>
+Date: Sun, 29 Jun 2025 00:38:05 +0000
+Message-ID: <412998.rc2173561221@nixpkgs.nixlore.dev>
+In-Reply-To: <412998.rc2173555960@nixpkgs.nixlore.dev>
+References: <412998@nixpkgs.nixlore.dev> <412998.rc2173555960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412998#discussion_r2173555960
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412998#discussion_r2173561221
+X-GitHub-Login: Sylonin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  meta = {
 > +    license = lib.licenses.apsl20;
 
-```suggestion
-    license = lib.licenses.asl20;
-```
+Oops, fixed.

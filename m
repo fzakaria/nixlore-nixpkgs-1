@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] deluge: Add option for web listening interface
-Date: Sun, 29 Jun 2025 20:55:54 +0000
-Message-ID: <398438.closed.1751230554@nixpkgs.nixlore.dev>
+Date: Sun, 29 Jun 2025 20:55:55 +0000
+Message-ID: <398438.reopened.1751230555@nixpkgs.nixlore.dev>
 In-Reply-To: <398438@nixpkgs.nixlore.dev>
 References: <398438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

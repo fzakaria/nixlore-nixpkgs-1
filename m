@@ -1,20 +1,35 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.05] mimir: 2.16.0 -> 2.16.1; replace pname with string
-Date: Sun, 29 Jun 2025 12:01:30 +0000
-Message-ID: <420964@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mimir: substitute pname for strings
+Date: Sun, 29 Jun 2025 12:01:31 +0000
+Message-ID: <420964.patch.00bd5be5fe83@nixpkgs.nixlore.dev>
+In-Reply-To: <420964@nixpkgs.nixlore.dev>
+References: <420964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420964
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420964/commits/00bd5be5fe83249d7b7a64a75e5a4f8dc5c30f94
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Manual backport of #410679 (partially) and #420821 to `release-25.05`.
-
-- [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-    * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+Mirrors c4f02ff31ef0163cf04bc0e08c6584ad7c631895.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/420964
-base-commit: 0db6ff90fbad3758d7ba27d904f2b86bfe7e3d2c
+ pkgs/by-name/mi/mimir/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/mi/mimir/package.nix b/pkgs/by-name/mi/mimir/package.nix
+index c4b335ba16c0..354d77be9b5d 100644
+--- a/pkgs/by-name/mi/mimir/package.nix
++++ b/pkgs/by-name/mi/mimir/package.nix
+@@ -10,9 +10,9 @@ buildGoModule rec {
+   version = "2.16.0";
+ 
+   src = fetchFromGitHub {
+-    rev = "${pname}-${version}";
++    rev = "mimir-${version}";
+     owner = "grafana";
+-    repo = pname;
++    repo = "mimir";
+     hash = "sha256-75KHS+jIPEvcB7SHBBcBi5uycwY7XR4RNc1khNYVZFE=";
+   };
+ 

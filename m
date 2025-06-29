@@ -1,17 +1,30 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jellyfin-tui:1.1.3->1.2.1
-Date: Sun, 29 Jun 2025 15:21:52 +0000
-Message-ID: <419402.c3016783417@nixpkgs.nixlore.dev>
-In-Reply-To: <419402@nixpkgs.nixlore.dev>
-References: <419402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] dsym: init at 1.0.3
+Date: Sun, 29 Jun 2025 15:24:04 +0000
+Message-ID: <419494.rc2173795521@nixpkgs.nixlore.dev>
+In-Reply-To: <419494.patch.372b488313b6@nixpkgs.nixlore.dev>
+References: <419494@nixpkgs.nixlore.dev> <419494.patch.372b488313b6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419402#issuecomment-3016783417
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419494#discussion_r2173795521
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was OK with the separate commits when they were logically minimal/moving forward in the same direction, but now commit 1 adds custom check phase that commit 2 undoes. That's unneeded "noise", and unrelated to the trivial version bump of commit 2.
+> diff --git a/nixos/modules/programs/dsym.nix b/nixos/modules/programs/dsym.nix
+> @@ -0,0 +1,60 @@
+> [...]
+> +
+> +    environment.etc."dsym/config.ini".source = iniFormat.generate "dsym-config.ini" {
+> +      Settings = {
+> +      machine_name = cfg.machineName;
+> +      dotfile_repo = cfg.dotfileRepo;
+> +      dotfile_path = toString cfg.dotfilePath;
+> +      dsym_path = toString cfg.dsymPath;
+> +    '';
 
-I think a single commit is the easiest/most logical thing to do, but if you want to keep the separate commits, they should be on topic and not move in one direction and then change again in the same PR.
+```suggestion
+    };
+```
+Next time check your files with a linter or set up an LSP in your editor

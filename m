@@ -1,32 +1,15 @@
-From: "invertedEcho" <invertedEcho@users.noreply.github.com>
+From: "komar007" <komar007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] beammp-launcher: init at 2.4.0
-Date: Sun, 29 Jun 2025 20:44:12 +0000
-Message-ID: <413940.c3017089516@nixpkgs.nixlore.dev>
-In-Reply-To: <413940@nixpkgs.nixlore.dev>
-References: <413940@nixpkgs.nixlore.dev>
+Subject: Re: linuxKernel.packages.linux: black screen/freeze after wake up from hibernate on amdgpu/framework laptop 13
+Date: Sun, 29 Jun 2025 20:44:16 +0000
+Message-ID: <413932.c3017089548@nixpkgs.nixlore.dev>
+In-Reply-To: <413932@nixpkgs.nixlore.dev>
+References: <413932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413940#issuecomment-3017089516
-X-GitHub-Login: invertedEcho
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/413932#issuecomment-3017089548
+X-GitHub-Login: komar007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ```
-> [29/6/2025 15:32:14] [INFO] BeamMP Launcher v2.4.0
-> [29/6/2025 15:32:15] [ERROR] GET to https://backend.beammp.com/sha/launcher?branch=&pk= failed: SSL peer certificate or SSH remote key was not OK
-> [29/6/2025 15:32:15] [ERROR] Curl error: SSL certificate problem: certificate rejected
-> [29/6/2025 15:32:15] [ERROR] GET to https://backend.beammp.com/version/launcher?branch=&pk= failed: SSL peer certificate or SSH remote key was not OK
-> [29/6/2025 15:32:15] [ERROR] Curl error: SSL certificate problem: certificate rejected
-> [29/6/2025 15:32:15] [INFO] Launcher version is up to date. Latest version:
-> [29/6/2025 15:32:15] [INFO] IMPORTANT: You MUST keep this window open to play BeamMP!
-> [29/6/2025 15:32:15] [ERROR] The game directory was not found.
-> [29/6/2025 15:32:15] [ERROR] Exception in main(): filesystem error: cannot get file size: No such file or directory [/integrity.json]
-> [29/6/2025 15:32:15] [INFO] Closing in 5 seconds
-> [29/6/2025 15:32:15] [INFO] If this keeps happening, contact us on either: Forum: https://forum.beammp.com, Discord: https://discord.gg/beammp
-> ```
-
-Yeah, the SSL errors are to expected, see https://github.com/BeamMP/BeamMP-Launcher/issues/186
-I haven't exactly looked what the issue is upstream, but perhaps not even an update will be required if they just fix their certificates/ or i guess cloudflare themself, i guess, probably unlikely that cloudflare itself is the issue.
-Either way, I guess one could just create another PR updating the tag specified when upstream fixed this issue.
-Unless upstream fixes the issue faster than this PR gets merged :sweat_smile:
+If anyone's interested, I've experienced a complete freeze after resume from hibernate on amdgpu, ryzen 5 7640U (framework 13 laptop) on 6.12.34, so I'm back to 6.12.31:) I guess something has been really unstable on the kernel side for AMD recently.

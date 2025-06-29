@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "luzpaz" <luzpaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] check-sieve: 0.10-unstable-2025-05-06 -> 0.11
-Date: Sun, 29 Jun 2025 13:28:25 +0000
-Message-ID: <420869.merged.1751203705@nixpkgs.nixlore.dev>
-In-Reply-To: <420869@nixpkgs.nixlore.dev>
-References: <420869@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_timeline_2.6.0_=E2=86=92_2.10.0?=
+Date: Sun, 29 Jun 2025 13:28:30 +0000
+Message-ID: <420987.c3016697039@nixpkgs.nixlore.dev>
+In-Reply-To: <420987@nixpkgs.nixlore.dev>
+References: <420987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420869
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/420987#issuecomment-3016697039
+X-GitHub-Login: luzpaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 716c3919dc0f512381e6abf3098f4809c54bb3b7.
+Apologies, this was already done in https://github.com/NixOS/nixpkgs/pull/415223

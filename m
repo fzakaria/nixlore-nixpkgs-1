@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zrythm: move to by-name
-Date: Sun, 29 Jun 2025 16:23:22 +0000
-Message-ID: <420311.merged.1751214202@nixpkgs.nixlore.dev>
-In-Reply-To: <420311@nixpkgs.nixlore.dev>
-References: <420311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xdg-user-dirs: fix build
+Date: Sun, 29 Jun 2025 18:44:05 +0000
+Message-ID: <420503.merged.1751222645@nixpkgs.nixlore.dev>
+In-Reply-To: <420503@nixpkgs.nixlore.dev>
+References: <420503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420311
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420503
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dcc4da22e1bf5ed04220e7c5ddaa80abc0dee646.
+Merged into staging as 270488d3681e2ed65f6ae8a5a40dac6da03f24da.

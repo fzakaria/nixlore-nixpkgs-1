@@ -1,28 +1,29 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pixel-font-knife: 0.0.12 -> 0.0.16
-Date: Sat, 28 Jun 2025 22:38:03 +0000
-Message-ID: <417445.rc2173543096@nixpkgs.nixlore.dev>
-In-Reply-To: <417445.patch.58bef8aedf3f@nixpkgs.nixlore.dev>
-References: <417445@nixpkgs.nixlore.dev> <417445.patch.58bef8aedf3f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.optuna-dashboard: init at 0.18.0
+Date: Sun, 29 Jun 2025 00:44:09 +0000
+Message-ID: <417487.rc2173562221@nixpkgs.nixlore.dev>
+In-Reply-To: <417487.patch.830188f8b5bc@nixpkgs.nixlore.dev>
+References: <417487@nixpkgs.nixlore.dev> <417487.patch.830188f8b5bc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417445#discussion_r2173543096
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417487#discussion_r2173562221
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pixel-font-knife/default.nix b/pkgs/development/python-modules/pixel-font-knife/default.nix
-> @@ -13,15 +13,15 @@
->  
->  buildPythonPackage rec {
->    pname = "pixel-font-knife";
-> -  version = "0.0.12";
-> +  version = "0.0.16";
->    pyproject = true;
->  
->    disabled = pythonOlder "3.10";
+> diff --git a/pkgs/development/python-modules/optuna-dashboard/default.nix b/pkgs/development/python-modules/optuna-dashboard/default.nix
+> @@ -0,0 +1,78 @@
+> [...]
+> +    "e2e_tests/test_dashboard/visual_regression_test.py"
+> +    "e2e_tests/test_standalone/test_study_list.py"
+> +  ];
+> +
+> +  pythonImportsCheck = [ "optuna_dashboard" ];
+> +
+> +  meta = {
+> +    description = "Real-time Web Dashboard for Optuna.";
 
 ```suggestion
-  disabled = pythonOlder "3.12";
+    description = "Real-time Web Dashboard for Optuna";
 ```

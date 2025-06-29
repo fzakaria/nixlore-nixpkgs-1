@@ -1,15 +1,16 @@
-From: "lunik1" <lunik1@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: floorp: floorp sometimes crashes when navigating youtube
-Date: Sun, 29 Jun 2025 11:54:58 +0000
-Message-ID: <418473.c3016628537@nixpkgs.nixlore.dev>
-In-Reply-To: <418473@nixpkgs.nixlore.dev>
-References: <418473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nexus: mark as insecure and remove inactive maintainers
+Date: Sun, 29 Jun 2025 16:36:57 +0000
+Message-ID: <418170.c3016840884@nixpkgs.nixlore.dev>
+In-Reply-To: <418170@nixpkgs.nixlore.dev>
+References: <418170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/418473#issuecomment-3016628537
-X-GitHub-Login: lunik1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418170#issuecomment-3016840884
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've also been having issues with floorp crashing frequently. I'm on GNOME wayland with a 5950X.
+Successfully created backport PR for `release-24.11`:
+- #421050

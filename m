@@ -1,13 +1,13 @@
-From: "matt1432" <matt1432@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] wyoming-faster-whisper: 2.4.0 -> 2.5.0
-Date: Sun, 29 Jun 2025 20:08:02 +0000
-Message-ID: <417413.rc2173897926@nixpkgs.nixlore.dev>
+Date: Sun, 29 Jun 2025 20:08:52 +0000
+Message-ID: <417413.rc2173898102@nixpkgs.nixlore.dev>
 In-Reply-To: <417413.rc2173893527@nixpkgs.nixlore.dev>
 References: <417413@nixpkgs.nixlore.dev> <417413.rc2173893527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417413#discussion_r2173897926
-X-GitHub-Login: matt1432
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417413#discussion_r2173898102
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        }
 > +      );
 
-You're right there's more problems
+Will look into this in 30 minutes. Sorry.

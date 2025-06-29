@@ -1,15 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ejson2env: 2.0.7 -> 2.0.8
-Date: Fri, 27 Jun 2025 22:03:42 +0000
-Message-ID: <410217.merged.1751061822@nixpkgs.nixlore.dev>
-In-Reply-To: <410217@nixpkgs.nixlore.dev>
-References: <410217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yaziPlugins.wl-clipboard: init at 0-unstable-2025-05-22
+Date: Sun, 29 Jun 2025 00:38:38 +0000
+Message-ID: <410211.rc2173561289@nixpkgs.nixlore.dev>
+In-Reply-To: <410211.patch.220971dbaa93@nixpkgs.nixlore.dev>
+References: <410211@nixpkgs.nixlore.dev> <410211.patch.220971dbaa93@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410217
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410211#discussion_r2173561289
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f7586d8640c7b2bc31eb1b0441e6a68d9778c226.
+> diff --git a/pkgs/by-name/ya/yazi/plugins/wl-clipboard/default.nix b/pkgs/by-name/ya/yazi/plugins/wl-clipboard/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +  fetchFromGitHub,
+> +  mkYaziPlugin,
+> +}:
+> +mkYaziPlugin {
+> +  pname = "wl-clipboard.yazi";
+> +  version = "0-unstable-2025-05-22";
+> +
+> +  installPhase = ''
+
+Why is this before `src`?

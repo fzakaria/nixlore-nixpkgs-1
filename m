@@ -1,12 +1,12 @@
 From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tplay: 0.6.0 -> 0.6.3
-Date: Sun, 29 Jun 2025 22:42:20 +0000
-Message-ID: <420683.rc2173988420@nixpkgs.nixlore.dev>
+Date: Sun, 29 Jun 2025 22:43:09 +0000
+Message-ID: <420683.rc2173988560@nixpkgs.nixlore.dev>
 In-Reply-To: <420683.rc2173948854@nixpkgs.nixlore.dev>
 References: <420683@nixpkgs.nixlore.dev> <420683.rc2173948854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420683#discussion_r2173988420
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420683#discussion_r2173988560
 X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,4 +20,6 @@ Content-Transfer-Encoding: 8bit
 > -    ffmpeg
 > +    ffmpeg_6
 
-I replaced `ffmpeg_6` with `ffmpeg-headless`. Thanks for the suggestion and link!
+I was able to remove it from nativeBuildInputs (which makes sense).
+
+It needs to be in the wrapper still though - I think `tplay` calls out to `ffprobe` :/

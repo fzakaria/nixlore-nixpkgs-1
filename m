@@ -1,17 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] haskell.compiler.ghc902Binary: init at 9.0.2
-Date: Sun, 29 Jun 2025 15:12:30 +0000
-Message-ID: <411397.c3016778065@nixpkgs.nixlore.dev>
+Date: Sun, 29 Jun 2025 23:11:38 +0000
+Message-ID: <411397.c3017254645@nixpkgs.nixlore.dev>
 In-Reply-To: <411397@nixpkgs.nixlore.dev>
 References: <411397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411397#issuecomment-3016778065
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411397#issuecomment-3017254645
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Did this regress since merging this PR?
+I think I tested haskell.packages.ghc94.hello on darwin, but couldn't tell you at which commit exactly. It is entirely possible that I rebased the branch at some point.
 
-I tried building `haskell.packages.ghc94.hello` on darwin on e941d4686f46202f15dfc9de19141e299ef7de7d (the commit that merged this PR), but at this stage I can't build some python dependencies, so hard to bisect.
+In any case, the FFI header problem doesn't look all that mysterious at least.

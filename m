@@ -1,15 +1,17 @@
-From: "jjramsey" <jjramsey@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pydbus: Broken, complains "cannot import name Gio, introspection typelib not found" on import
-Date: Sun, 29 Jun 2025 14:58:04 +0000
-Message-ID: <420899.closed.1751209084@nixpkgs.nixlore.dev>
-In-Reply-To: <420899@nixpkgs.nixlore.dev>
-References: <420899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] release-python: drop lib-tests
+Date: Sun, 29 Jun 2025 14:59:40 +0000
+Message-ID: <421005.r2969286949@nixpkgs.nixlore.dev>
+In-Reply-To: <421005@nixpkgs.nixlore.dev>
+References: <421005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/420899
-X-GitHub-Login: jjramsey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421005#pullrequestreview-2969286949
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>

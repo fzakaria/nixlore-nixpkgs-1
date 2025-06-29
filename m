@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.deap: 1.4.2 -> 1.4.3
-Date: Sun, 29 Jun 2025 11:29:19 +0000
-Message-ID: <407199.merged.1751196559@nixpkgs.nixlore.dev>
-In-Reply-To: <407199@nixpkgs.nixlore.dev>
-References: <407199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnupg: 2.4.7 -> 2.4.8
+Date: Sun, 29 Jun 2025 12:42:56 +0000
+Message-ID: <407484.merged.1751200976@nixpkgs.nixlore.dev>
+In-Reply-To: <407484@nixpkgs.nixlore.dev>
+References: <407484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407199
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407484
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f7fdaacb17aa5461f142c0b1ee150376fc6a12b5.
+Merged into staging as 4737e6f2e369b9322ad14959c1d98ffc6b3b7c3e.

@@ -1,37 +1,39 @@
-From: "transcaffeine" <transcaffeine@finally.coffee>
+From: "Alois Wohlschlager" <alois1@gmx-topmail.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 082/100] element-desktop: 1.11.103 -> 1.11.104
-Date: Sun, 29 Jun 2025 12:12:24 +0000
-Message-ID: <420968.patch.75c8cc0d6e3c@nixpkgs.nixlore.dev>
+Subject: [PATCH 083/100] lixPackageSets.*.lix: provide a knob to enable pasta for FODs
+Date: Sun, 29 Jun 2025 12:12:25 +0000
+Message-ID: <420968.patch.c7508a666f24@nixpkgs.nixlore.dev>
 In-Reply-To: <420968@nixpkgs.nixlore.dev>
 References: <420968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420968/commits/75c8cc0d6e3c1161381f22d0163d94346bf2a110
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420968/commits/c7508a666f24d2d625e300ba117a019b005d2710
 X-GitHub-Login: zax71
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes: https://github.com/element-hq/element-desktop/releases/tag/v1.11.104
-Full changelog: https://github.com/element-hq/element-desktop/compare/v1.11.103...v1.11.104
-
-(cherry picked from commit 99d8933424f9e72feb46de8fa3ce859070f8ec4e)
 ---
- pkgs/by-name/el/element-desktop/element-desktop-pin.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/package-management/lix/common-lix.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/by-name/el/element-desktop/element-desktop-pin.nix b/pkgs/by-name/el/element-desktop/element-desktop-pin.nix
-index a4d2d573ccc1..d32c69e661d8 100644
---- a/pkgs/by-name/el/element-desktop/element-desktop-pin.nix
-+++ b/pkgs/by-name/el/element-desktop/element-desktop-pin.nix
-@@ -1,7 +1,7 @@
- {
--  "version" = "1.11.103";
-+  "version" = "1.11.104";
-   "hashes" = {
--    "desktopSrcHash" = "sha256-GKuIwoco8O9EjXrE7jGdfTDfWTyhozDtzrJFVH+uvaQ=";
--    "desktopYarnHash" = "sha256-/Gy/sYk8EBWU07zXwPl0zsDW5ADRq1j5PH4lPFe8dxk=";
-+    "desktopSrcHash" = "sha256-y2lPa7Qj+y4XtfvGtJ8mJZ343syDquTqjkqeuqCUMYU=";
-+    "desktopYarnHash" = "sha256-L1Yha0o4T5HefoWdRcfqMB/gOPEoQoY4iSED1zWK40g=";
-   };
- }
+diff --git a/pkgs/tools/package-management/lix/common-lix.nix b/pkgs/tools/package-management/lix/common-lix.nix
+index 077c4617698c..5db09e129f55 100644
+--- a/pkgs/tools/package-management/lix/common-lix.nix
++++ b/pkgs/tools/package-management/lix/common-lix.nix
+@@ -87,6 +87,8 @@ assert lib.assertMsg (
+   # RISC-V support in progress https://github.com/seccomp/libseccomp/pull/50
+   withLibseccomp ? lib.meta.availableOn stdenv.hostPlatform libseccomp,
+   libseccomp,
++  pastaFod ? false,
++  passt,
+ 
+   confDir,
+   stateDir,
+@@ -171,6 +173,7 @@ stdenv.mkDerivation (finalAttrs: {
+       doxygen
+     ]
+     ++ lib.optionals (hasDtraceSupport && withDtrace) [ systemtap-sdt ]
++    ++ lib.optionals pastaFod [ passt ]
+     ++ lib.optionals parseToYAML [ yq ]
+     ++ lib.optionals stdenv.hostPlatform.isLinux [ util-linuxMinimal ];
+ 

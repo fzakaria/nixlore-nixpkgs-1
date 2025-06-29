@@ -1,27 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Chaostheorie" <Chaostheorie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cargoSetupHook, rustc: Force frame pointers for !isx86_32
-Date: Sun, 29 Jun 2025 18:42:02 +0000
-Message-ID: <420797.rc2173856709@nixpkgs.nixlore.dev>
-In-Reply-To: <420797.rc2173851204@nixpkgs.nixlore.dev>
-References: <420797@nixpkgs.nixlore.dev> <420797.rc2173851204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.netbox-{topology-views,floorplan-plugin}: enable python313 support
+Date: Sun, 29 Jun 2025 18:44:19 +0000
+Message-ID: <420644.c3016970342@nixpkgs.nixlore.dev>
+In-Reply-To: <420644@nixpkgs.nixlore.dev>
+References: <420644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420797#discussion_r2173856709
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420644#issuecomment-3016970342
+X-GitHub-Login: Chaostheorie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/rust/hooks/default.nix b/pkgs/build-support/rust/hooks/default.nix
-> @@ -91,13 +91,21 @@
-> [...]
-> +            )
-> +          } ]
->          ''
->          + ''
->            [target."${stdenv.hostPlatform.rust.rustcTarget}"]
->            "linker" = "${stdenv.cc}/bin/${stdenv.cc.targetPrefix}cc"
-> +          "rustflags" = [ ${
-> +            lib.optionalString (!stdenv.hostPlatform.isx86_32) ''"-Cforce-frame-pointers=yes"''
+At least netbox-floorplan-plugin builds for me when using `netbox` from this PR branch and works on my instance. That is with an override for the netbox package for a stable NixOS system  (plugin path `/nix/store/aidgk1j2g2530ff5pvav99lkljr7lr02-python3.13-netbox-floorplan-plugin-0.7.0`).
 
-Nope, that makes sense.
+Edit: Building the whole system based on this PR also works fine.

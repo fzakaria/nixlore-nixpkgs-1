@@ -1,31 +1,30 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/librenms: fix link
-Date: Sun, 29 Jun 2025 16:41:30 +0000
-Message-ID: <421053.patch.e3180b7675e4@nixpkgs.nixlore.dev>
-In-Reply-To: <421053@nixpkgs.nixlore.dev>
-References: <421053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] atar: init at 0.1.25
+Date: Sun, 29 Jun 2025 16:42:07 +0000
+Message-ID: <420955.rc2173826332@nixpkgs.nixlore.dev>
+In-Reply-To: <420955.patch.f1f5aea77499@nixpkgs.nixlore.dev>
+References: <420955@nixpkgs.nixlore.dev> <420955.patch.f1f5aea77499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421053/commits/e3180b7675e4aabdb425b24df02aa6271b4497c0
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420955#discussion_r2173826332
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/monitoring/librenms.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/at/atar/package.nix b/pkgs/by-name/at/atar/package.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +  };
+> +
+> +  cargoHash = "sha256-6q+0YQeY38tVQdnJw3x80binLw4dLQNGNMX0PH/+KjA=";
+> +
+> +  meta = {
+> +    description = "Ephemeral Terraform runner that applies a configuration on start, displays output variables, and automatically destroys all resources on exit or failure";
+> +    homepage = "https://github.com/x71c9/atar";
+> +    license = licenses.mit;
 
-diff --git a/nixos/modules/services/monitoring/librenms.nix b/nixos/modules/services/monitoring/librenms.nix
-index 06ee43f2a26d..042c43fd7b65 100644
---- a/nixos/modules/services/monitoring/librenms.nix
-+++ b/nixos/modules/services/monitoring/librenms.nix
-@@ -354,7 +354,7 @@ in
-       description = ''
-         Attrset of the LibreNMS configuration.
-         See <https://docs.librenms.org/Support/Configuration/> for reference.
--        All possible options are listed [here](https://github.com/librenms/librenms/blob/master/misc/config_definitions.json).
-+        All possible options are listed [here](https://github.com/librenms/librenms/blob/master/resources/definitions/config_definitions.json).
-         See <https://docs.librenms.org/Extensions/Authentication/> for setting other authentication methods.
-       '';
-       default = { };
+```suggestion
+    license = lib.licenses.mit;
+```
+Forgot this one (try building before pushing)

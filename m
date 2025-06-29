@@ -1,17 +1,15 @@
-From: "liff" <liff@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.hcloud: 2.5.2 -> 2.5.3
-Date: Sun, 29 Jun 2025 15:13:10 +0000
-Message-ID: <420812.r2969292076@nixpkgs.nixlore.dev>
-In-Reply-To: <420812@nixpkgs.nixlore.dev>
-References: <420812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-25.05] haskellPackages.tree-diff: disable flaky test / failing on edge case
+Date: Sun, 29 Jun 2025 15:13:27 +0000
+Message-ID: <421001.merged.1751210007@nixpkgs.nixlore.dev>
+In-Reply-To: <421001@nixpkgs.nixlore.dev>
+References: <421001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420812#pullrequestreview-2969292076
-X-GitHub-Login: liff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421001
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: liff <liff@users.noreply.github.com>
+Merged into staging-25.05 as 4c5ffda9847d6bb6c43ecf70a848c733d7373223.

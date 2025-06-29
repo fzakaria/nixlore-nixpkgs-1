@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shaperglot-cli: 0-unstable-2025-05-30 -> 0-unstable-2025-06-20
-Date: Sat, 28 Jun 2025 23:57:04 +0000
-Message-ID: <420886.c3016158885@nixpkgs.nixlore.dev>
-In-Reply-To: <420886@nixpkgs.nixlore.dev>
-References: <420886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesos-dns: remove aaronjheng from maintainers
+Date: Sun, 29 Jun 2025 00:01:13 +0000
+Message-ID: <420883.merged.1751155273@nixpkgs.nixlore.dev>
+In-Reply-To: <420883@nixpkgs.nixlore.dev>
+References: <420883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420886#issuecomment-3016158885
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420883
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Merged into master as d733a634a8a9a06bca00ed8270f30c72c9dd888c.

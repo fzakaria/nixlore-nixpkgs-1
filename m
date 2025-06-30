@@ -1,15 +1,27 @@
-From: "DavHau" <DavHau@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] patch-shebangs.sh: fix for macos sandbox
-Date: Mon, 30 Jun 2025 15:30:47 +0000
-Message-ID: <414448.c3019636163@nixpkgs.nixlore.dev>
-In-Reply-To: <414448@nixpkgs.nixlore.dev>
-References: <414448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/newt: init
+Date: Mon, 30 Jun 2025 17:42:26 +0000
+Message-ID: <414337.rc2175589213@nixpkgs.nixlore.dev>
+In-Reply-To: <414337.patch.9501130c3886@nixpkgs.nixlore.dev>
+References: <414337@nixpkgs.nixlore.dev> <414337.patch.9501130c3886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414448#issuecomment-3019636163
-X-GitHub-Login: DavHau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414337#discussion_r2175589213
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for letting me know. I will try to fix it tomorrow.
+> diff --git a/nixos/modules/services/networking/newt.nix b/nixos/modules/services/networking/newt.nix
+> @@ -0,0 +1,161 @@
+> [...]
+> +        '';
+> +      };
+> +    };
+> +  };
+> +
+> +  config = lib.mkIf cfg.enable {
+> +
+> +    assertions = [
+
+Could we drop this assertion and forbid the option being null? Or would that degrade usability to much?

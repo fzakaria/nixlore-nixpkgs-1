@@ -1,17 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Emin017" <Emin017@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] networkmanager: drop hard dependency on openconnect and cleanup plugin handling
-Date: Mon, 30 Jun 2025 06:40:28 +0000
-Message-ID: <421042.c3017979913@nixpkgs.nixlore.dev>
-In-Reply-To: <421042@nixpkgs.nixlore.dev>
-References: <421042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ieda: 0-unstable-2025-05-30 -> 0-unstable-2025-06-30
+Date: Mon, 30 Jun 2025 06:44:11 +0000
+Message-ID: <420986.c3017988428@nixpkgs.nixlore.dev>
+In-Reply-To: <420986@nixpkgs.nixlore.dev>
+References: <420986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421042#issuecomment-3017979913
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420986#issuecomment-3017988428
+X-GitHub-Login: Emin017
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> We definitely need to communicate this properly 
-
-Release notes and Discourse post, what else?
+Fix has been completed upstream, ready for review :)

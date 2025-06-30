@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qlementine-icons: 1.9.0 -> 1.10.0
-Date: Mon, 30 Jun 2025 18:48:38 +0000
-Message-ID: <421286.c3020338837@nixpkgs.nixlore.dev>
-In-Reply-To: <421286@nixpkgs.nixlore.dev>
-References: <421286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vault-bin: 1.19.5 -> 1.20.0
+Date: Mon, 30 Jun 2025 18:48:39 +0000
+Message-ID: <421306.c3020338868@nixpkgs.nixlore.dev>
+In-Reply-To: <421306@nixpkgs.nixlore.dev>
+References: <421306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421286#issuecomment-3020338837
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421306#issuecomment-3020338868
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+@NixOS/nixpkgs-merge-bot merge

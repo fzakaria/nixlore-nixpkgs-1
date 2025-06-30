@@ -1,21 +1,49 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] CONTRIBUTING.md: shorten for readability
-Date: Mon, 30 Jun 2025 07:44:44 +0000
-Message-ID: <421104.c3018134044@nixpkgs.nixlore.dev>
-In-Reply-To: <421104@nixpkgs.nixlore.dev>
-References: <421104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rundeck: 5.12.0 -> 5.13.0
+Date: Mon, 30 Jun 2025 07:47:46 +0000
+Message-ID: <421177.c3018142113@nixpkgs.nixlore.dev>
+In-Reply-To: <421177@nixpkgs.nixlore.dev>
+References: <421177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421104#issuecomment-3018134044
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421177#issuecomment-3018142113
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> After doing a narrow-focused "compression" pass we could then "zoom out" and rethink whether all paragraphs or sections are even needed at all in a followup PR.
+## `nixpkgs-review` result
 
-Yes, that would be good. First - I need to be aware of all the sections, so that's why I am trying to read them and shorten them as is.
- 
-> Stripping trailing `/` from urls may save a byte, but the resulting url is semantically different (A trailing slash usually implies `/index`). Stripping the trailing slash usually causes the server to have to redirect the user, increasing latency. Servers that don't rewrite the url and which make use of relative urls may even break.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-I had not considered redirects. Will revert those. Not a readability thing anyway, just my inner nerd...
+Command: `nixpkgs-review pr 421177`
+
+Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/15966914497
+
+---
+### `x86_64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- rundeck
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- rundeck
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- rundeck
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- rundeck

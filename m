@@ -1,20 +1,16 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] prometheus-blackbox-exporter: 0.26.0 -> 0.27.0
-Date: Mon, 30 Jun 2025 21:14:41 +0000
-Message-ID: <421342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-blackbox-exporter: 0.26.0 -> 0.27.0
+Date: Mon, 30 Jun 2025 21:14:42 +0000
+Message-ID: <421323.c3020773568@nixpkgs.nixlore.dev>
+In-Reply-To: <421323@nixpkgs.nixlore.dev>
+References: <421323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421342
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421323#issuecomment-3020773568
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #421323.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/421342
-base-commit: 32bd9b9bf9dd95eafff1e83da314c96719908657
+Successfully created backport PR for `release-25.05`:
+- #421342

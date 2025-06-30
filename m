@@ -1,27 +1,15 @@
-From: "dramforever" <dramforever@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cargoSetupHook, rustc: Force frame pointers for !isx86_32
-Date: Mon, 30 Jun 2025 10:29:03 +0000
-Message-ID: <420797.rc2174752416@nixpkgs.nixlore.dev>
-In-Reply-To: <420797.rc2174432284@nixpkgs.nixlore.dev>
-References: <420797@nixpkgs.nixlore.dev> <420797.rc2174432284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] googleearth-pro: fix build
+Date: Mon, 30 Jun 2025 10:40:31 +0000
+Message-ID: <420805.c3018659596@nixpkgs.nixlore.dev>
+In-Reply-To: <420805@nixpkgs.nixlore.dev>
+References: <420805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420797#discussion_r2174752416
-X-GitHub-Login: dramforever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420805#issuecomment-3018659596
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/rust/rustc.nix b/pkgs/development/compilers/rust/rustc.nix
-> @@ -105,8 +111,20 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +
-> +  ${
-> +    if stdenv.hostPlatform.rust.cargoEnvVarTarget != stdenv.targetPlatform.rust.cargoEnvVarTarget then
-> +      "CARGO_TARGET_${stdenv.targetPlatform.rust.cargoEnvVarTarget}_RUSTFLAGS"
-> +    else
-> +      null
-> +  } =
-> +    rustFlagsFor stdenv.targetPlatform;
-
-`rust.frame-pointers` does work, and integrates well with `fastCross`. I will change it to use that.
+Requesting security team review due to the pinned libxml2 with known vulnerabilities fixed in the default version.

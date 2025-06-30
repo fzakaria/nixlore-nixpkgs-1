@@ -1,17 +1,23 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "fugidev" <fugidev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.netbox-dns: 1.2.11 -> 1.3.4
-Date: Mon, 30 Jun 2025 17:05:54 +0000
-Message-ID: <404982.c3020041629@nixpkgs.nixlore.dev>
-In-Reply-To: <404982@nixpkgs.nixlore.dev>
-References: <404982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] linkding: init at 1.36.0
+Date: Mon, 30 Jun 2025 17:16:50 +0000
+Message-ID: <404962.rc2175551508@nixpkgs.nixlore.dev>
+In-Reply-To: <404962.patch.e3d17c100454@nixpkgs.nixlore.dev>
+References: <404962@nixpkgs.nixlore.dev> <404962.patch.e3d17c100454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404982#issuecomment-3020041629
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404962#discussion_r2175551508
+X-GitHub-Login: fugidev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@felbinger with netbox 4.3 in unstable, do you see a path for this version bump to be merged? With netbox 4.2 marked as unsafe/EOL, my expectation would be that it is not a supported version anymore. This also affects `netbox-qrcode`, which has yet to be updated to `0.0.18` and lacks netbox 4.3 support.
+> diff --git a/pkgs/by-name/li/linkding/package.nix b/pkgs/by-name/li/linkding/package.nix
+> @@ -0,0 +1,134 @@
+> +{
+> +  lib,
+> +  stdenvNoCC,
 
-I have tested this update for 1.3.3 on our 4.3 instance at `$work` and it works fine. However, for our build, I also needed to add `netaddr` as python dependencies.  `netbox-qrcode` just required a version bump of the source.
+```suggestion
+```
+unused

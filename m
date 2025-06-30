@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.sagemaker: 2.243.0 -> 2.244.0
-Date: Sat, 28 Jun 2025 09:29:19 +0000
-Message-ID: <406736.merged.1751102959@nixpkgs.nixlore.dev>
-In-Reply-To: <406736@nixpkgs.nixlore.dev>
-References: <406736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nordvpn: init at 5.2.0
+Date: Mon, 30 Jun 2025 10:39:52 +0000
+Message-ID: <406725.c3018657773@nixpkgs.nixlore.dev>
+In-Reply-To: <406725@nixpkgs.nixlore.dev>
+References: <406725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406736
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406725#issuecomment-3018657773
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a578af95eae1581e562ebd7ce212177a2e1e6f9a.
+Requesting security team review due to the pinned libxml2 with known vulnerabilities fixed in the default version.

@@ -1,17 +1,17 @@
-From: "MaikoTan" <MaikoTan@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gh-signoff: init at 0.2.1
-Date: Mon, 30 Jun 2025 07:00:32 +0000
-Message-ID: <420446.c3018025791@nixpkgs.nixlore.dev>
-In-Reply-To: <420446@nixpkgs.nixlore.dev>
-References: <420446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obs-studio-plugins.wlrobs: mark aarch64-linux as supported
+Date: Mon, 30 Jun 2025 07:08:57 +0000
+Message-ID: <420422.r2970138267@nixpkgs.nixlore.dev>
+In-Reply-To: <420422@nixpkgs.nixlore.dev>
+References: <420422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420446#issuecomment-3018025791
-X-GitHub-Login: MaikoTan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420422#pullrequestreview-2970138267
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please squash the third commit into the second
+Approved.
 
-Done, please check.
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>

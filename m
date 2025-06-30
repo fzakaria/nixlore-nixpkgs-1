@@ -1,29 +1,29 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] CONTRIBUTING.md: shorten for readability
-Date: Mon, 30 Jun 2025 00:42:29 +0000
-Message-ID: <421104.rc2174029875@nixpkgs.nixlore.dev>
+Date: Mon, 30 Jun 2025 00:44:54 +0000
+Message-ID: <421104.rc2174030733@nixpkgs.nixlore.dev>
 In-Reply-To: <421104.patch.b036b4565f4e@nixpkgs.nixlore.dev>
 References: <421104@nixpkgs.nixlore.dev> <421104.patch.b036b4565f4e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421104#discussion_r2174029875
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421104#discussion_r2174030733
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
-> @@ -185,31 +190,32 @@ Review uncommitted changes:
+> @@ -236,38 +242,38 @@ git push origin feature --force-with-lease
 > [...]
-> -From time to time, changes between branches must be rebased, for example, if the number of new rebuilds they would cause is too large for the target branch.
-> +Sometimes, changes must be rebased between branches.
-> +One example is, if the number of rebuilds is too large for the target branch.
+> -To manually create a backport pull request, follow [the standard pull request process][pr-create], with these notable differences:
+> +To manually create a backport, follow [the standard pull request process][pr-create], but:
 >  
-> -In the following example, we assume that the current branch, called `feature`, is based on `master`, and we rebase it onto the merge base between `master` and `staging` so that the PR can be retargeted to `staging`.
-> -The example uses `upstream` as the remote for `NixOS/nixpkgs.git` while `origin` is the remote you are pushing to.
-> +In the following, the current `feature` branch is based on `master`, and we rebase it to have the PR target `staging`.
-> +We rebase on the merge base between `master` and `staging` to avoid too many local rebuilds.
+>  - Use `release-YY.MM` for the base branch, both for the local branch and the pull request.
+>  
+>  > [!Warning]
+> -> Do not use the `nixos-YY.MM` branch, that is a branch pointing to the tested release channel commit
+> +> Do not use the `nixos-YY.MM` branch, which is pointing to the tested release channel commit.
 
 ```suggestion
-We rebase on the _merge base_ between `master` and `staging` to avoid too many local rebuilds.
+> Do not use the `nixos-YY.MM` branch. It points to the latest _tested_ release channel commit.
 ```

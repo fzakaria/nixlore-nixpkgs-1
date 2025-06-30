@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] signal-desktop: 7.58.0 -> 7.59.0
-Date: Mon, 30 Jun 2025 12:46:28 +0000
-Message-ID: <421069.merged.1751287588@nixpkgs.nixlore.dev>
-In-Reply-To: <421069@nixpkgs.nixlore.dev>
-References: <421069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] paisa: init at 0.7.3
+Date: Mon, 30 Jun 2025 12:49:43 +0000
+Message-ID: <421235.c3019030448@nixpkgs.nixlore.dev>
+In-Reply-To: <421235@nixpkgs.nixlore.dev>
+References: <421235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421069
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421235#issuecomment-3019030448
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 59edd2aac6c638b3529f14f171b4f661f7632546.
+If you want the issue to be closed automatically on merge, add `closes...` or `fixes...` to the PR body and/or the commit body

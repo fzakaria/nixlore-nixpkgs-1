@@ -1,15 +1,27 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] termshot: 0.5.0 -> 0.6.0
-Date: Mon, 30 Jun 2025 16:22:22 +0000
-Message-ID: <421284.merged.1751300542@nixpkgs.nixlore.dev>
-In-Reply-To: <421284@nixpkgs.nixlore.dev>
-References: <421284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] test-driver: Parallelize OCR
+Date: Mon, 30 Jun 2025 16:22:38 +0000
+Message-ID: <421233.rc2175463790@nixpkgs.nixlore.dev>
+In-Reply-To: <421233.rc2175275140@nixpkgs.nixlore.dev>
+References: <421233@nixpkgs.nixlore.dev> <421233.rc2175275140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421284
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421233#discussion_r2175463790
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as bd8e95f548d5bf7c965b7cbe311bb75a976df7f9.
+> diff --git a/nixos/lib/test-driver/src/test_driver/machine/ocr.py b/nixos/lib/test-driver/src/test_driver/machine/ocr.py
+> @@ -0,0 +1,110 @@
+> [...]
+> +import shutil
+> +import subprocess
+> +
+> +from test_driver.errors import MachineError
+> +
+> +
+> +def perform_ocr_on_screenshot(screenshot_path: str) -> str:
+> +    return perform_ocr_variants_on_screenshot(screenshot_path, False)[0]
+
+resolved in offline ocnversation

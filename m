@@ -1,21 +1,31 @@
-From: "thefossguy" <thefossguy@users.noreply.github.com>
+From: "keysmashes" <keysmashes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cosmic-protocols: 0-unstable-2025-06-19 -> 0-unstable-2025-06-24
-Date: Mon, 30 Jun 2025 17:05:31 +0000
-Message-ID: <421291.r2972037309@nixpkgs.nixlore.dev>
-In-Reply-To: <421291@nixpkgs.nixlore.dev>
-References: <421291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] fflogs: 8.17.13 -> 8.17.18
+Date: Mon, 30 Jun 2025 17:05:45 +0000
+Message-ID: <421295.r2972037978@nixpkgs.nixlore.dev>
+In-Reply-To: <421295@nixpkgs.nixlore.dev>
+References: <421295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421291#pullrequestreview-2972037309
-X-GitHub-Login: thefossguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421295#pullrequestreview-2972037978
+X-GitHub-Login: keysmashes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-> The tests defined in passthru.tests, if any, passed
+## `nixpkgs-review` result
 
-Since the nixosTests ran and the diff looks good, approved.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: thefossguy <thefossguy@users.noreply.github.com>
+Command: `nixpkgs-review pr 421295`
+Commit: `a017ed135f1e9988279512b6a7c4400d6a773ef5`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- fflogs
+
+Reviewed-by: keysmashes <keysmashes@users.noreply.github.com>

@@ -1,38 +1,19 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/30] theia-ide: init at 1.63.200
-Date: Mon, 30 Jun 2025 18:53:48 +0000
-Message-ID: <421273.rc2175693603@nixpkgs.nixlore.dev>
-In-Reply-To: <421273.patch.f71a9bda920e@nixpkgs.nixlore.dev>
-References: <421273@nixpkgs.nixlore.dev> <421273.patch.f71a9bda920e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/README.md: discourage overrideAttrs within Nixpkgs
+Date: Mon, 30 Jun 2025 18:54:22 +0000
+Message-ID: <421201.c3020352217@nixpkgs.nixlore.dev>
+In-Reply-To: <421201@nixpkgs.nixlore.dev>
+References: <421201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421273#discussion_r2175693603
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421201#issuecomment-3020352217
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/th/theia/package.nix b/pkgs/by-name/th/theia/package.nix
-> @@ -0,0 +1,305 @@
-> [...]
-> +    xorg.libXcomposite
-> +    xorg.libXdamage
-> +    xorg.libXext
-> +    xorg.libXfixes
-> +    xorg.libXrandr
-> +    libgbm
-> +    expat
-> +    xorg.libxcb  # DONE ABOVE
+Hmm. I've always thought the security-related aspect of this should be addressed by a good security scanner that can descend into more than just attr-accessible derivations.
 
-```suggestion
-    libX11  # DONE ABOVE
-    libXcomposite
-    libXdamage
-    libXext
-    libXfixes
-    libXrandr
-    libgbm
-    expat
-    libxcb  # DONE ABOVE
-```
-X libs are also at top-level inside `callPackage`, no need to prefix them with `xorg`
+As far as accidental breakage goes due to a maintainer not realising that their package is being overridden elsewhere, that's what `nixpkgs-review` is supposed to expose, and a package that doesn't expose its breakage at build time doesn't have enough tests.
+
+I think such a broad declaration is in danger of damaging something that I consider to be one of nix's superpowers - the ability to get awkward software with awkward dependencies packaged. Moving all variants of a package to be located with the package also surely means we'll have to expose it as an external attr, which means we'll end up with more `fooBar_20`, `fooBar_noBaz` attrs, which, other than being confusing and weird, may well encourage others to start depending on them. How are users going to know which attrs they're supposed to reference and which ones only exist to satisfy `weirdPackage123`?

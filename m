@@ -1,15 +1,15 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] paisa: init at 0.7.3
-Date: Mon, 30 Jun 2025 12:49:43 +0000
-Message-ID: <421235.c3019030448@nixpkgs.nixlore.dev>
-In-Reply-To: <421235@nixpkgs.nixlore.dev>
-References: <421235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] grafana-metricsdrilldown-app: init at 1.0.4
+Date: Mon, 30 Jun 2025 12:49:48 +0000
+Message-ID: <421110.merged.1751287788@nixpkgs.nixlore.dev>
+In-Reply-To: <421110@nixpkgs.nixlore.dev>
+References: <421110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421235#issuecomment-3019030448
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421110
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you want the issue to be closed automatically on merge, add `closes...` or `fixes...` to the PR body and/or the commit body
+Merged into release-25.05 as af3865cad003caa29f9222ec73269ccbc55d14fb.

@@ -1,17 +1,15 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: add knownVulnerabilities to old libxml2
-Date: Mon, 30 Jun 2025 10:49:11 +0000
-Message-ID: <421204.r2970772031@nixpkgs.nixlore.dev>
-In-Reply-To: <421204@nixpkgs.nixlore.dev>
-References: <421204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [25.05] prometheus: 3.1.0 -> 3.4.2
+Date: Mon, 30 Jun 2025 10:49:29 +0000
+Message-ID: <421210.reopened.1751280569@nixpkgs.nixlore.dev>
+In-Reply-To: <421210@nixpkgs.nixlore.dev>
+References: <421210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421204#pullrequestreview-2970772031
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421210
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>
+Reopened.

@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Package request] Qt Design Studio
-Date: Mon, 30 Jun 2025 20:40:31 +0000
-Message-ID: <419978.c3020620241@nixpkgs.nixlore.dev>
-In-Reply-To: <419978@nixpkgs.nixlore.dev>
-References: <419978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] opencode: 0.0.52 -> 0.1.194
+Date: Mon, 30 Jun 2025 20:42:55 +0000
+Message-ID: <419604.c3020627226@nixpkgs.nixlore.dev>
+In-Reply-To: <419604@nixpkgs.nixlore.dev>
+References: <419604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/419978#issuecomment-3020620241
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419604#issuecomment-3020627226
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/run-qt-design-studio-on-nixos/31974/9
+~@repparw could you try once more. I had `opencode-tui` commented out in commit [2d50aeb](https://github.com/NixOS/nixpkgs/pull/419604/commits/2d50aebee9d85a4d43a62259dcc42e6366ad65a3) to generate the node-module hashes faster, and forgot to uncomment it again. Maybe you used that commit. The latest push should fix that.~

@@ -1,15 +1,19 @@
-From: "e-v-o-l-v-e" <e-v-o-l-v-e@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] local-content-share: init at 31
-Date: Mon, 30 Jun 2025 19:50:28 +0000
-Message-ID: <420524.c3020500231@nixpkgs.nixlore.dev>
-In-Reply-To: <420524@nixpkgs.nixlore.dev>
-References: <420524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Update cross-compilation.chapter.md
+Date: Mon, 30 Jun 2025 20:09:48 +0000
+Message-ID: <420549.c3020544427@nixpkgs.nixlore.dev>
+In-Reply-To: <420549@nixpkgs.nixlore.dev>
+References: <420549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420524#issuecomment-3020500231
-X-GitHub-Login: e-v-o-l-v-e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420549#issuecomment-3020544427
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sorry, i totally messed up my git, github etc, + i had weird problems on my end (probably skill issues) anyway i opened a new PR : https://github.com/NixOS/nixpkgs/pull/421331 thank you everyone for your patience
+there was discussion over the glibc target triple in [the original PR for these docs](https://github.com/NixOS/nixpkgs/pull/166991#discussion_r841844677).
+
+`(bar, bar, *)` glibc does raise an eyebrow, because that would represent a derivation that the build machine may be incapable of realizing. i expect you're right in changing this to `(foo, bar, *)`.
+
+tagging @Ericson2314 to confirm or advise, per your involvement in the original docs here.

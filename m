@@ -1,18 +1,49 @@
-From: "cipharius" <cipharius@users.noreply.github.com>
+From: "cameronraysmith" <cameronraysmith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: arcan: disable tracy
-Date: Mon, 30 Jun 2025 05:47:36 +0000
-Message-ID: <421103.c3017882530@nixpkgs.nixlore.dev>
-In-Reply-To: <421103@nixpkgs.nixlore.dev>
-References: <421103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] star: add aarch64 and darwin support
+Date: Mon, 30 Jun 2025 05:59:52 +0000
+Message-ID: <421164.c3017902539@nixpkgs.nixlore.dev>
+In-Reply-To: <421164@nixpkgs.nixlore.dev>
+References: <421164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/421103#issuecomment-3017882530
-X-GitHub-Login: cipharius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421164#issuecomment-3017902539
+X-GitHub-Login: cameronraysmith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is there a doc somewhere that mentions the disabled by default stuff?
+## `nixpkgs-review` result
 
-Defaults are defined and documented in the CMakeLists so users see the configuration options and defaults when they run `cmake`.
-<https://chiselapp.com/user/letoram/repository/arcan/file?ci=tip&name=src/CMakeLists.txt&ln=184-195>
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 421164`
+
+Logs: https://github.com/cameronraysmith/nixpkgs-review-gha/actions/runs/15964982808
+
+---
+### `x86_64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- star
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- star
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- star
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- star

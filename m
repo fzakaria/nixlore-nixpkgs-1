@@ -1,19 +1,17 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] balsa: 2.6.4 -> 2.6.5, modernize
-Date: Mon, 30 Jun 2025 01:23:20 +0000
-Message-ID: <420401.r2969652308@nixpkgs.nixlore.dev>
-In-Reply-To: <420401@nixpkgs.nixlore.dev>
-References: <420401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openssh: fix compilation to static hosts
+Date: Mon, 30 Jun 2025 01:24:59 +0000
+Message-ID: <420469.c3017444733@nixpkgs.nixlore.dev>
+In-Reply-To: <420469@nixpkgs.nixlore.dev>
+References: <420469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420401#pullrequestreview-2969652308
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420469#issuecomment-3017444733
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> I'm going to tag @reckenrode in, since this is Darwin adjacent (and I believe I saw these eval failures on Darwin).
 
-LGTM
-
-Reviewed-by: romildo <romildo@users.noreply.github.com>
+What’s the eval error? When I `nix eval --raw -f . pkgsStatic.openssl --system aarch64-darwin` on Darwin on staging from earlier this evening, I don’t get an error.

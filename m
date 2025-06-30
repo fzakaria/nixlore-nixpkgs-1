@@ -1,27 +1,19 @@
-From: "Soveu" <Soveu@users.noreply.github.com>
+From: "Daholli" <Daholli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] microsoft-edge: refresh package
-Date: Mon, 30 Jun 2025 08:57:33 +0000
-Message-ID: <421185.rc2174575004@nixpkgs.nixlore.dev>
-In-Reply-To: <421185.rc2174570598@nixpkgs.nixlore.dev>
-References: <421185@nixpkgs.nixlore.dev> <421185.rc2174570598@nixpkgs.nixlore.dev>
+Date: Mon, 30 Jun 2025 08:58:29 +0000
+Message-ID: <421185.c3018348812@nixpkgs.nixlore.dev>
+In-Reply-To: <421185@nixpkgs.nixlore.dev>
+References: <421185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421185#discussion_r2174575004
-X-GitHub-Login: Soveu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421185#issuecomment-3018348812
+X-GitHub-Login: Daholli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mi/microsoft-edge/package.nix b/pkgs/by-name/mi/microsoft-edge/package.nix
-> @@ -1,300 +1,143 @@
-> [...]
-> +      url = "mirror://gnome/sources/libxml2/${lib.versions.majorMinor version}/libxml2-${version}.tar.xz";
-> +      hash = "sha256-J3KUyzMRmrcbK8gfL0Rem8lDW4k60VuyzSsOhZoO6Eo=";
-> +    };
-> +  };
->  in
-> -
-> -stdenvNoCC.mkDerivation (finalAttrs: {
-> +stdenv.mkDerivation rec {
+> > you can just change the PR to instead update to `138.0.3351.55` I was out for the weekend and didn't have time to update the version yet
+> 
+> There is a lot more going on for this package - basically I assumed it was still unmaintained and started from scratch, because the original derivation was... very convoluted to say the least
 
-dependency is needed for `stdenv.cc.cc` in `buildDependencies`
+Yeah there is a lot going on, but since presumably most of it was done deliberately I would be careful before just changing it

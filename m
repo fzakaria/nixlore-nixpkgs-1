@@ -1,47 +1,41 @@
 From: "goyalyashpal" <yashpalgoyal1304@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/30] theia-ide: from 1.62.200 -> 1.63.200
-Date: Mon, 30 Jun 2025 15:14:50 +0000
-Message-ID: <421273.patch.627c3fbfa052@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/30] build: Use electron_36
+Date: Mon, 30 Jun 2025 15:14:51 +0000
+Message-ID: <421273.patch.2fa0e4e0b24a@nixpkgs.nixlore.dev>
 In-Reply-To: <421273@nixpkgs.nixlore.dev>
 References: <421273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421273/commits/627c3fbfa0524dc838bb49de186af0e083494ec6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421273/commits/2fa0e4e0b24a530bb2102ccec53d6246754d8df2
 X-GitHub-Login: goyalyashpal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+*
+https://github.com/eclipse-theia/theia/commit/e9b853ea9ccf58dfa74f8204240f3238aa832f6a
 ---
- pkgs/by-name/th/theia-ide/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/th/theia-ide/package.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/th/theia-ide/package.nix b/pkgs/by-name/th/theia-ide/package.nix
-index 13193cd4714e..d892bfde9601 100644
+index d892bfde9601..2259b8195a3a 100644
 --- a/pkgs/by-name/th/theia-ide/package.nix
 +++ b/pkgs/by-name/th/theia-ide/package.nix
-@@ -63,7 +63,7 @@ in
- stdenv.mkDerivation rec {
-   # Do NOT use this anywhere other than nixpkgs related things
-   pname = "theia-ide";
--  version = "1.62.200";
-+  version = "1.63.200";
+@@ -13,7 +13,7 @@
+   ## Needed for Executing package.json scripts
+   nodejs_22,
+   python3,
+-  electron,
++  electron_36,
  
-   # executableName = artifactName;  # "TheiaIDE" ?
+   ## Needed for Compiling the native modules
+   pkg-config,
+@@ -57,6 +57,7 @@
  
-@@ -71,13 +71,13 @@ stdenv.mkDerivation rec {
-     owner = "eclipse-theia";
-     repo = "theia-ide";
-     tag = "v${version}";
--    hash = "sha256-hjg+UEu+c4Mt7M34KZGxoYcHVR6hzs38/vZzOYPttJs=";
-+    hash = "sha256-jVEJF1Z+NUf5UJEbRpinZVO/eZNVA3Y0iJw/QCvvS6g=";
-   };
-   # src = ./.;
+ let
+   nodejs = nodejs_22;
++  electron = electron_36;
+   artifactName = "theia-ide";
+ in
  
-   yarnOfflineCache = fetchYarnDeps {
-     yarnLock = src + "/yarn.lock";
--    hash = "sha256-/EdYMau3I+xgmbU6IuKRa6cNDyvqJLPVgHkPn0yS46I=";
-+    hash = "sha256-zbUegHSYrN3fDdlFBGh5DS1ohMuqb6GaaG67uQFDZJc=";
-   };
- 
-   env = {

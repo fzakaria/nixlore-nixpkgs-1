@@ -1,24 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signalbackup-tools: 20250626 -> 20250630-2
-Date: Mon, 30 Jun 2025 20:11:36 +0000
-Message-ID: <421311.c3020550645@nixpkgs.nixlore.dev>
-In-Reply-To: <421311@nixpkgs.nixlore.dev>
-References: <421311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pytensor: 2.31.4 -> 2.31.5
+Date: Mon, 30 Jun 2025 20:12:42 +0000
+Message-ID: <421271.merged.1751314362@nixpkgs.nixlore.dev>
+In-Reply-To: <421271@nixpkgs.nixlore.dev>
+References: <421271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421311#issuecomment-3020550645
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421271
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.05
-git worktree add -d .worktree/backport-421311-to-release-25.05 origin/release-25.05
-cd .worktree/backport-421311-to-release-25.05
-git switch --create backport-421311-to-release-25.05
-git cherry-pick -x 7db138cd3f949a141b94a081066e1f4d6860d552
-```
+Merged into master as 5f56e0e9d21549ec2268589d5239d407b09bf13a.

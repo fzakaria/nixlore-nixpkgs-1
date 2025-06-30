@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] release-python: drop lib-tests
-Date: Mon, 30 Jun 2025 08:38:32 +0000
-Message-ID: <421184.merged.1751272712@nixpkgs.nixlore.dev>
-In-Reply-To: <421184@nixpkgs.nixlore.dev>
-References: <421184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.05] nixVersions.nix_2_3: add knownVulnerabilities
+Date: Mon, 30 Jun 2025 08:39:19 +0000
+Message-ID: <421183.merged.1751272759@nixpkgs.nixlore.dev>
+In-Reply-To: <421183@nixpkgs.nixlore.dev>
+References: <421183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421184
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421183
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 7fb19dd55600158d01a896d083c38c6747590bdd.
+Merged into release-25.05 as b5ba0055ef7ec938cecb043b24f70a0a46308e93.

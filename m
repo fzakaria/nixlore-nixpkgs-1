@@ -1,13 +1,13 @@
-From: "Daholli" <Daholli@users.noreply.github.com>
+From: "Soveu" <Soveu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] microsoft-edge: refresh package
-Date: Mon, 30 Jun 2025 08:56:57 +0000
-Message-ID: <421185.rc2174573905@nixpkgs.nixlore.dev>
+Date: Mon, 30 Jun 2025 08:57:33 +0000
+Message-ID: <421185.rc2174575004@nixpkgs.nixlore.dev>
 In-Reply-To: <421185.rc2174570598@nixpkgs.nixlore.dev>
 References: <421185@nixpkgs.nixlore.dev> <421185.rc2174570598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421185#discussion_r2174573905
-X-GitHub-Login: Daholli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421185#discussion_r2174575004
+X-GitHub-Login: Soveu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -stdenvNoCC.mkDerivation (finalAttrs: {
 > +stdenv.mkDerivation rec {
 
-I think he started more or less from a blank file and was not aware we already took over maintaining the package
+dependency is needed for `stdenv.cc.cc` in `buildDependencies`

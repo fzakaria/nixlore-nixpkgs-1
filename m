@@ -1,27 +1,27 @@
-From: "mksafavi" <mksafavi@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-fast-build: added bashInteractive as runtime dependency
-Date: Mon, 30 Jun 2025 20:01:51 +0000
-Message-ID: <420988.rc2175797535@nixpkgs.nixlore.dev>
-In-Reply-To: <420988.rc2175738352@nixpkgs.nixlore.dev>
-References: <420988@nixpkgs.nixlore.dev> <420988.rc2175738352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-lighthouse: 12.6.0 -> 12.7.0
+Date: Mon, 30 Jun 2025 20:05:23 +0000
+Message-ID: <420757.c3020532898@nixpkgs.nixlore.dev>
+In-Reply-To: <420757@nixpkgs.nixlore.dev>
+References: <420757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420988#discussion_r2175797535
-X-GitHub-Login: mksafavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420757#issuecomment-3020532898
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nix-fast-build/package.nix b/pkgs/by-name/ni/nix-fast-build/package.nix
-> @@ -22,6 +23,8 @@ python3Packages.buildPythonApplication rec {
->  
->    build-system = [ python3Packages.setuptools ];
->  
-> +  propagatedBuildInputs = [ bashInteractive ];
-> +
->    makeWrapperArgs = [
->      "--prefix PATH : ${
->        lib.makeBinPath (
+## `nixpkgs-review` result
 
-Is there any reason for using `makeWrapperArgs` instead of `propagatedBuildInputs`?
-When I diffed the warped executable file, I think they're almost the same.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 420757`
+Commit: `a984d0b38318871311b02f5068c8c76e5b6e77d3`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- google-lighthouse

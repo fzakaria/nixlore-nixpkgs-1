@@ -1,28 +1,46 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gotify-server{,.ui}: modernize; remove Go reference
-Date: Mon, 30 Jun 2025 14:23:38 +0000
-Message-ID: <421071.rc2175204022@nixpkgs.nixlore.dev>
-In-Reply-To: <421071.rc2174921911@nixpkgs.nixlore.dev>
-References: <421071@nixpkgs.nixlore.dev> <421071.rc2174921911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] uv: 0.7.16 -> 0.7.17
+Date: Mon, 30 Jun 2025 14:24:59 +0000
+Message-ID: <421234.c3019375032@nixpkgs.nixlore.dev>
+In-Reply-To: <421234@nixpkgs.nixlore.dev>
+References: <421234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421071#discussion_r2175204022
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421234#issuecomment-3019375032
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/go/gotify-server/package.nix b/pkgs/by-name/go/gotify-server/package.nix
-> @@ -28,20 +28,19 @@ buildGoModule (finalAttrs: {
->      sqlite
->    ];
->  
-> -  ui = callPackage ./ui.nix { };
-> +  ui = callPackage ./ui.nix { inherit (finalAttrs) src version; };
->  
->    preBuild = ''
-> -    if [ -n "$ui" ] # to make the preBuild a no-op inside the goModules fixed-output derivation, where it would fail
+## `nixpkgs-review` result
 
-> How about putting these in `preConfigure`? This seems to avoid `goModules` depending on `ui`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-According to `nix derivation show -Lf. gotify-server.goModules | jq '.[].env'` the `configurePhase` runs it too :(.
+Command: `nixpkgs-review pr 421234 --skip-package-regex home-assistant.*`
+Commit: `26c2cd98df371cb0c7f7b61a1c2eb995bab6e4ad`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 20 packages built:
+
+- hatch
+- hatch.dist
+- heroic
+- prefect
+- prefect.dist
+- python312Packages.uv
+- python312Packages.uv-build
+- python312Packages.uv-build.dist
+- python312Packages.uv.dist
+- python313Packages.homeassistant-stubs
+- python313Packages.homeassistant-stubs.dist
+- python313Packages.uv
+- python313Packages.uv-build
+- python313Packages.uv-build.dist
+- python313Packages.uv.dist
+- servo
+- umu-launcher
+- umu-launcher-unwrapped
+- uv
+- windmill

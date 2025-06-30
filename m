@@ -1,12 +1,12 @@
 From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.custom-json-diff: init at 2.1.6
-Date: Mon, 30 Jun 2025 17:12:50 +0000
-Message-ID: <421298.patch.b1da3802fff1@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] blint: init at 2.4.1
+Date: Mon, 30 Jun 2025 17:12:51 +0000
+Message-ID: <421298.patch.6f7f67951f43@nixpkgs.nixlore.dev>
 In-Reply-To: <421298@nixpkgs.nixlore.dev>
 References: <421298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421298/commits/b1da3802fff122c4a118213ff5966734d8cc972d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421298/commits/6f7f67951f434fd81feb0b3bccdf42b0446d11e6
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,79 +14,83 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
- .../custom-json-diff/default.nix              | 52 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 54 insertions(+)
- create mode 100644 pkgs/development/python-modules/custom-json-diff/default.nix
+ pkgs/by-name/bl/blint/package.nix | 70 +++++++++++++++++++++++++++++++
+ 1 file changed, 70 insertions(+)
+ create mode 100644 pkgs/by-name/bl/blint/package.nix
 
-diff --git a/pkgs/development/python-modules/custom-json-diff/default.nix b/pkgs/development/python-modules/custom-json-diff/default.nix
+diff --git a/pkgs/by-name/bl/blint/package.nix b/pkgs/by-name/bl/blint/package.nix
 new file mode 100644
-index 000000000000..40f3769fd8e1
+index 000000000000..822d48b522b6
 --- /dev/null
-+++ b/pkgs/development/python-modules/custom-json-diff/default.nix
-@@ -0,0 +1,52 @@
++++ b/pkgs/by-name/bl/blint/package.nix
+@@ -0,0 +1,70 @@
 +{
 +  lib,
-+  buildPythonPackage,
++  python3Packages,
 +  fetchFromGitHub,
-+  setuptools,
-+  jinja2,
-+  json-flatten,
-+  packageurl-python,
-+  semver,
-+  toml,
-+  pytestCheckHook,
++  versionCheckHook,
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "custom-json-diff";
-+  version = "2.1.6";
++python3Packages.buildPythonApplication rec {
++  pname = "blint";
++  version = "2.4.1";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "appthreat";
-+    repo = "custom-json-diff";
++    owner = "owasp-dep-scan";
++    repo = "blint";
 +    tag = "v${version}";
-+    hash = "sha256-09kSj4fJHQHyzsCk0bSVlwAgkyzWOSjRKxU1rcMXacQ=";
++    hash = "sha256-mGeC7+YzQWSlT3sW2la/f21fN8V+YoFd4fwj/PBPCMI=";
 +  };
 +
 +  build-system = [
-+    setuptools
++    python3Packages.poetry-core
 +  ];
 +
-+  dependencies = [
-+    jinja2
-+    json-flatten
++  dependencies = with python3Packages; [
++    pyyaml
++    appdirs
++    apsw
++    ar
++    custom-json-diff
++    defusedxml
++    email-validator
++    lief
++    oras
++    orjson
 +    packageurl-python
-+    semver
-+    toml
++    pydantic
++    rich
++    symbolic
 +  ];
 +
-+  nativeCheckInputs = [
-+    pytestCheckHook
++  pythonRelaxDeps = [
++    "apsw"
++    "symbolic"
 +  ];
 +
 +  pythonImportsCheck = [
-+    "custom_json_diff"
++    "blint"
++  ];
++
++  nativeCheckInputs = with python3Packages; [
++    pytestCheckHook
++    pytest-cov-stub
++  ];
++
++  # only runs on windows and fails, obviously
++  disabledTests = [
++    "test_demangle"
 +  ];
 +
 +  meta = {
-+    description = "Utility to compare json documents containing dynamically-generated fields";
-+    homepage = "https://github.com/appthreat/custom-json-diff";
-+    license = lib.licenses.asl20;
++    description = "Binary Linter to check the security properties, and capabilities in executables";
++    homepage = "https://github.com/owasp-dep-scan/blint";
++    changelog = "https://github.com/owasp-dep-scan/blint/releases/tag/v${version}";
++    license = lib.licenses.mit;
++    platforms = lib.platforms.unix;
 +    maintainers = with lib.maintainers; [ ethancedwards8 ];
++    teams = with lib.teams; [ ngi ];
++    mainProgram = "blint";
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ced7ec904600..df522b8011fd 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -3124,6 +3124,8 @@ self: super: with self; {
- 
-   curvefitgui = callPackage ../development/python-modules/curvefitgui { };
- 
-+  custom-json-diff = callPackage ../development/python-modules/custom-json-diff { };
-+
-   customtkinter = callPackage ../development/python-modules/customtkinter { };
- 
-   cut-cross-entropy = callPackage ../development/python-modules/cut-cross-entropy { };

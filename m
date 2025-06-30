@@ -1,13 +1,13 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] duplicati: 2.1.0.2 -> 2.1.0.5
-Date: Mon, 30 Jun 2025 09:03:51 +0000
-Message-ID: <412906.rc2174587740@nixpkgs.nixlore.dev>
+Date: Mon, 30 Jun 2025 09:07:51 +0000
+Message-ID: <412906.rc2174595161@nixpkgs.nixlore.dev>
 In-Reply-To: <412906.rc2174576939@nixpkgs.nixlore.dev>
 References: <412906@nixpkgs.nixlore.dev> <412906.rc2174576939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412906#discussion_r2174587740
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412906#discussion_r2174595161
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +  channel = "stable";
 > +  buildDate = "2025-03-04";
 
-They use finalAttrs, through `url = with finalAttrs; "..."`
+Oooh... OK.
+
+I usually move out in `let/in` all the attributes that doesn't belong to `mkDerivation`, but that's fine too, even if I don't like it very much.

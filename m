@@ -1,82 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.glyphslib: 6.10.3 -> 6.11.0
-Date: Mon, 30 Jun 2025 07:11:52 +0000
-Message-ID: <419016.c3018051890@nixpkgs.nixlore.dev>
+Date: Mon, 30 Jun 2025 07:13:59 +0000
+Message-ID: <419016.merged.1751267639@nixpkgs.nixlore.dev>
 In-Reply-To: <419016@nixpkgs.nixlore.dev>
 References: <419016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419016#issuecomment-3018051890
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419016
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 419016`
-Commit: `f03c9c2ec1a19bd11d90dde4b1aa86f84ad8cd9c`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 56 packages built:
-
-- fira-math
-- fontbakery (python313Packages.fontbakery)
-- fontbakery.dist (python313Packages.fontbakery.dist)
-- jetbrains-mono
-- python312Packages.babelfont
-- python312Packages.babelfont.dist
-- python312Packages.bumpfontversion
-- python312Packages.bumpfontversion.dist
-- python312Packages.collidoscope
-- python312Packages.collidoscope.dist
-- python312Packages.diffenator2
-- python312Packages.diffenator2.dist
-- python312Packages.fontbakery
-- python312Packages.fontbakery.dist
-- python312Packages.fontfeatures
-- python312Packages.fontfeatures.dist
-- python312Packages.fontmake
-- python312Packages.fontmake.dist
-- python312Packages.gftools
-- python312Packages.gftools.dist
-- python312Packages.glyphsets
-- python312Packages.glyphsets.dist
-- python312Packages.glyphslib
-- python312Packages.glyphslib.dist
-- python312Packages.glyphtools
-- python312Packages.glyphtools.dist
-- python312Packages.notobuilder
-- python312Packages.notobuilder.dist
-- python312Packages.ufomerge
-- python312Packages.ufomerge.dist
-- python313Packages.babelfont
-- python313Packages.babelfont.dist
-- python313Packages.bumpfontversion
-- python313Packages.bumpfontversion.dist
-- python313Packages.collidoscope
-- python313Packages.collidoscope.dist
-- python313Packages.diffenator2
-- python313Packages.diffenator2.dist
-- python313Packages.fontfeatures
-- python313Packages.fontfeatures.dist
-- python313Packages.fontmake
-- python313Packages.fontmake.dist
-- python313Packages.gftools
-- python313Packages.gftools.dist
-- python313Packages.glyphsets
-- python313Packages.glyphsets.dist
-- python313Packages.glyphslib
-- python313Packages.glyphslib.dist
-- python313Packages.glyphtools
-- python313Packages.glyphtools.dist
-- python313Packages.notobuilder
-- python313Packages.notobuilder.dist
-- python313Packages.ufomerge
-- python313Packages.ufomerge.dist
-- smc-chilanka
-- smc-manjari
+Merged into master as cb2b716a15a9856e2f958e403153cce2a24effab.

@@ -1,40 +1,31 @@
-From: "Zexin Yuan" <git@yzx9.xyz>
+From: "zupo" <zupo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.aider-chat: 0.84.0 -> 0.85.0
-Date: Mon, 30 Jun 2025 14:50:45 +0000
-Message-ID: <421269.patch.0a335036b15e@nixpkgs.nixlore.dev>
-In-Reply-To: <421269@nixpkgs.nixlore.dev>
-References: <421269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] test-driver: Parallelize OCR
+Date: Mon, 30 Jun 2025 14:51:51 +0000
+Message-ID: <421233.rc2175271725@nixpkgs.nixlore.dev>
+In-Reply-To: <421233.patch.e6ea13f4ea9e@nixpkgs.nixlore.dev>
+References: <421233@nixpkgs.nixlore.dev> <421233.patch.e6ea13f4ea9e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421269/commits/0a335036b15e3747e4d27aec314c0232cbc20503
-X-GitHub-Login: yzx9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421233#discussion_r2175271725
+X-GitHub-Login: zupo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aider-chat/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/lib/test-driver/src/test_driver/machine/__init__.py b/nixos/lib/test-driver/src/test_driver/machine/__init__.py
+> @@ -919,17 +849,17 @@ def screenshot(self, filename: str) -> None:
+> [...]
+> -            if ret.returncode != 0:
+> -                raise MachineError("Cannot convert screenshot")
+> +            with self._managed_screenshot() as screenshot_path:
+> +                ret = subprocess.run(
+> +                    f"pnmtopng '{screenshot_path}' > '{filename}'", shell=True
+> +                )
+> +                if ret.returncode != 0:
+> +                    raise MachineError("Cannot convert screenshot")
 
-diff --git a/pkgs/development/python-modules/aider-chat/default.nix b/pkgs/development/python-modules/aider-chat/default.nix
-index 26d3acb8b1cb..50eec1e4db03 100644
---- a/pkgs/development/python-modules/aider-chat/default.nix
-+++ b/pkgs/development/python-modules/aider-chat/default.nix
-@@ -126,7 +126,7 @@ let
-     d.stopwords
-   ]);
- 
--  version = "0.84.0";
-+  version = "0.85.0";
-   aider-chat = buildPythonPackage {
-     pname = "aider-chat";
-     inherit version;
-@@ -139,7 +139,7 @@ let
-       owner = "Aider-AI";
-       repo = "aider";
-       tag = "v${version}";
--      hash = "sha256-TOlqwJM9wIAURSimuh9mysYDwgH9AfFev8jY9elLNk8=";
-+      hash = "sha256-ZYjDRu4dAOkmz+fMOG8KU6y27RI/t3iEoTSUebundqo=";
-     };
- 
-     pythonRelaxDeps = true;
+Can we provide more context into what went wrong? Does `ret` have access to `stdout` and/or `stderr`? At the minimum, we could include the returncode?
+
+```
+raise MachineError(f"Converting screenshot returned a non-zero status: {ret.returncode}")
+```

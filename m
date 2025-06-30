@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Redlonghead" <Redlonghead@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.flashinfer: Respect NIX_BUILD_CORES
-Date: Mon, 30 Jun 2025 01:46:45 +0000
-Message-ID: <421155.reopened.1751248005@nixpkgs.nixlore.dev>
-In-Reply-To: <421155@nixpkgs.nixlore.dev>
-References: <421155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pakku: init at 1.2.1
+Date: Mon, 30 Jun 2025 02:01:11 +0000
+Message-ID: <421153.c3017504309@nixpkgs.nixlore.dev>
+In-Reply-To: <421153@nixpkgs.nixlore.dev>
+References: <421153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421155
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421153#issuecomment-3017504309
+X-GitHub-Login: Redlonghead
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 421153`
+Commit: `ceb9cde7d10522fbfb29603e5e5efba90f2f5399`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pakku

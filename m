@@ -1,20 +1,43 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] flyctl: 0.3.144 -> 0.3.145
-Date: Mon, 30 Jun 2025 15:43:20 +0000
-Message-ID: <421278@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] flyctl: 0.3.144 -> 0.3.145
+Date: Mon, 30 Jun 2025 15:43:21 +0000
+Message-ID: <421278.patch.ed51b55eb4a8@nixpkgs.nixlore.dev>
+In-Reply-To: <421278@nixpkgs.nixlore.dev>
+References: <421278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421278
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421278/commits/ed51b55eb4a8586bc5a6f0b36c86e36b90aa3b60
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #420670.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 1c92c150882a4f67c1bc39839fee84535fa5f20d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/421278
-base-commit: 7de12fa58598281899b559007cee3227b4a0ad69
+ pkgs/by-name/fl/flyctl/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/fl/flyctl/package.nix b/pkgs/by-name/fl/flyctl/package.nix
+index 2b029b290541..52fbfab29283 100644
+--- a/pkgs/by-name/fl/flyctl/package.nix
++++ b/pkgs/by-name/fl/flyctl/package.nix
+@@ -9,16 +9,16 @@
+ 
+ buildGoModule rec {
+   pname = "flyctl";
+-  version = "0.3.144";
++  version = "0.3.145";
+ 
+   src = fetchFromGitHub {
+     owner = "superfly";
+     repo = "flyctl";
+     rev = "v${version}";
+-    hash = "sha256-Uk6XeqdNXDs9H1Dzxy2uiF1ulIPoOxtZSoe2XU/6f0Q=";
++    hash = "sha256-fMBKuIzycuBMtkaGZPJmfRhYntER+yFzAA6mTCLuhws=";
+   };
+ 
+-  vendorHash = "sha256-GWEEhn2O6Wxrd3y7w4h8Qz8/4GA1z++QsrOi9r58Rg8=";
++  vendorHash = "sha256-G+RT2teg1+AoLJRjYKnQtVcGH3sbtrxhklQfGMIod+0=";
+ 
+   subPackages = [ "." ];
+ 

@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tup: Fix static build
-Date: Mon, 30 Jun 2025 07:03:54 +0000
-Message-ID: <420878.merged.1751267034@nixpkgs.nixlore.dev>
-In-Reply-To: <420878@nixpkgs.nixlore.dev>
-References: <420878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] acsccid: 1.1.8 -> 1.1.11
+Date: Mon, 30 Jun 2025 07:04:24 +0000
+Message-ID: <420911.c3018034589@nixpkgs.nixlore.dev>
+In-Reply-To: <420911@nixpkgs.nixlore.dev>
+References: <420911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420878
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420911#issuecomment-3018034589
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b3cfc13ea753d9df2ab84827deb814728903a3bb.
+commits should be squashed into single commit or e49897a commit should be reworded `acsccid: use mirror` or something alike.

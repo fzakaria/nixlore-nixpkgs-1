@@ -1,46 +1,63 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buf: use finalAttrs
-Date: Mon, 30 Jun 2025 01:44:23 +0000
-Message-ID: <421156@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buf: use finalAttrs
+Date: Mon, 30 Jun 2025 01:44:24 +0000
+Message-ID: <421156.patch.24a74cc56223@nixpkgs.nixlore.dev>
+In-Reply-To: <421156@nixpkgs.nixlore.dev>
+References: <421156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421156
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421156/commits/24a74cc56223a9fee3010319e99fa1de7d367934
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/bu/buf/package.nix | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/421156
-base-commit: 25b40d755501e3e5c499723b0e5b401bd67e7830
+diff --git a/pkgs/by-name/bu/buf/package.nix b/pkgs/by-name/bu/buf/package.nix
+index eb93cae6c90d..b5bf7fd05713 100644
+--- a/pkgs/by-name/bu/buf/package.nix
++++ b/pkgs/by-name/bu/buf/package.nix
+@@ -5,18 +5,17 @@
+   protobuf,
+   git,
+   testers,
+-  buf,
+   installShellFiles,
+ }:
+ 
+-buildGoModule rec {
++buildGoModule (finalAttrs: {
+   pname = "buf";
+   version = "1.55.1";
+ 
+   src = fetchFromGitHub {
+     owner = "bufbuild";
+     repo = "buf";
+-    rev = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-41IY2P2s9kCV6aQh5vg7xVmu4Ovl9gakGmgcI/QSwfw=";
+   };
+ 
+@@ -81,11 +80,11 @@ buildGoModule rec {
+     runHook postInstall
+   '';
+ 
+-  passthru.tests.version = testers.testVersion { package = buf; };
++  passthru.tests.version = testers.testVersion { package = finalAttrs.finalPackage; };
+ 
+   meta = {
+     homepage = "https://buf.build";
+-    changelog = "https://github.com/bufbuild/buf/releases/tag/v${version}";
++    changelog = "https://github.com/bufbuild/buf/releases/tag/v${finalAttrs.version}";
+     description = "Create consistent Protobuf APIs that preserve compatibility and comply with design best-practices";
+     license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [
+@@ -95,4 +94,4 @@ buildGoModule rec {
+     ];
+     mainProgram = "buf";
+   };
+-}
++})

@@ -1,63 +1,28 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "definfo" <definfo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pytensor: 2.31.4 -> 2.31.5
-Date: Mon, 30 Jun 2025 16:29:16 +0000
-Message-ID: <421271.c3019871726@nixpkgs.nixlore.dev>
-In-Reply-To: <421271@nixpkgs.nixlore.dev>
-References: <421271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] autocorrect: 2.14.0 -> 2.14.1, add definfo as maintainer
+Date: Mon, 30 Jun 2025 16:32:14 +0000
+Message-ID: <421070.rc2175480331@nixpkgs.nixlore.dev>
+In-Reply-To: <421070.rc2175255896@nixpkgs.nixlore.dev>
+References: <421070@nixpkgs.nixlore.dev> <421070.rc2175255896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421271#issuecomment-3019871726
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421070#discussion_r2175480331
+X-GitHub-Login: definfo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/au/autocorrect/package.nix b/pkgs/by-name/au/autocorrect/package.nix
+> @@ -4,24 +4,19 @@
+> [...]
+> +  version = "2.14.1";
+>  
+>    src = fetchFromGitHub {
+>      owner = "huacnlee";
+>      repo = "autocorrect";
+> -    rev = "v${version}";
+> -    sha256 = "sha256-Tqg0awxRtzqAVTTVrmN0RDTQvYJllejx8V94jTreZyI=";
+> +    rev = "5af1bc295d48b0fd04f7dbc35ea99d479f682e78";
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 421271`
-
-Logs: https://github.com/GaetanLepage/nixpkgs-review-gha/actions/runs/15976859567
-
----
-### `x86_64-linux` (sandbox = true)
-
-  :white_check_mark: 8 packages built:
-
-- python312Packages.bambi
-- python312Packages.bambi.dist
-- python312Packages.nutpie
-- python312Packages.nutpie.dist
-- python312Packages.pymc
-- python312Packages.pymc.dist
-- python312Packages.pytensor
-- python312Packages.pytensor.dist
-
----
-### `aarch64-linux` (sandbox = true)
-
-  :white_check_mark: 8 packages built:
-
-- python312Packages.bambi
-- python312Packages.bambi.dist
-- python312Packages.nutpie
-- python312Packages.nutpie.dist
-- python312Packages.pymc
-- python312Packages.pymc.dist
-- python312Packages.pytensor
-- python312Packages.pytensor.dist
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 8 packages built:
-
-- python312Packages.bambi
-- python312Packages.bambi.dist
-- python312Packages.nutpie
-- python312Packages.nutpie.dist
-- python312Packages.pymc
-- python312Packages.pymc.dist
-- python312Packages.pytensor
-- python312Packages.pytensor.dist
+This is unavailable since there was no Cargo.lock at that time ...
+Whatever I will adopt this at the next release. Thanks.

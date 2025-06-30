@@ -1,27 +1,15 @@
 From: "carbolymer" <carbolymer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] duplicati: 2.1.0.2 -> 2.1.0.5
-Date: Mon, 30 Jun 2025 08:21:23 +0000
-Message-ID: <412906.rc2174504416@nixpkgs.nixlore.dev>
-In-Reply-To: <412906.rc2173642990@nixpkgs.nixlore.dev>
-References: <412906@nixpkgs.nixlore.dev> <412906.rc2173642990@nixpkgs.nixlore.dev>
+Date: Mon, 30 Jun 2025 08:21:52 +0000
+Message-ID: <412906.c3018240663@nixpkgs.nixlore.dev>
+In-Reply-To: <412906@nixpkgs.nixlore.dev>
+References: <412906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412906#discussion_r2174504416
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412906#issuecomment-3018240663
 X-GitHub-Login: carbolymer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/du/duplicati/package.nix b/pkgs/by-name/du/duplicati/package.nix
-> @@ -2,55 +2,83 @@
-> [...]
-> +    _fileName = with finalAttrs; "duplicati-${version}_${channel}_${buildDate}-${_platform}-cli";
-> +    # nix hash convert --to sri "sha256:`nix-prefetch-url --unpack https://updates.duplicati.com/stable/duplicati-2.1.0.5_stable_2025-03-04-linux-arm64-cli.zip`"
-> +    _fileHashForSystem = {
-> +      "armv7l-linux" = "sha256-FQQ07M0rwvxNkHPW6iK5WBTKgFrZ4LOP4vgINfmtq4k=";
-> +      "x86_64-linux" = "sha256-1QspF/A3hOtqd8bVbSqClJIHUN9gBrd18J5qvZJLkQE=";
-> +      "aarch64-linux" = "sha256-mSNInaCkNf1MBZK2M42SjJnYRtB5SyGMvSGSn5oH1Cs=";
-> +    };
-> +  in
-
-Good point. Updated the PR. Thanks!
+@drupol @GaetanLepage Do you know what else do I need to do here to have this merged?

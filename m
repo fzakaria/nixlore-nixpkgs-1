@@ -1,38 +1,101 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qlementine-icons: 1.9.0 -> 1.10.0
-Date: Mon, 30 Jun 2025 16:11:05 +0000
-Message-ID: <421286.patch.36b693e407d5@nixpkgs.nixlore.dev>
-In-Reply-To: <421286@nixpkgs.nixlore.dev>
-References: <421286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] apko: 0.27.9 -> 0.29.1
+Date: Mon, 30 Jun 2025 16:12:09 +0000
+Message-ID: <421282.c3019808087@nixpkgs.nixlore.dev>
+In-Reply-To: <421282@nixpkgs.nixlore.dev>
+References: <421282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421286/commits/36b693e407d53c938ab7d8216366cac34e17c282
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421282#issuecomment-3019808087
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ql/qlementine-icons/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ql/qlementine-icons/package.nix b/pkgs/by-name/ql/qlementine-icons/package.nix
-index fa4d171263e5..7e7ff4fee113 100644
---- a/pkgs/by-name/ql/qlementine-icons/package.nix
-+++ b/pkgs/by-name/ql/qlementine-icons/package.nix
-@@ -8,13 +8,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "qlementine-icons";
--  version = "1.9.0";
-+  version = "1.10.0";
- 
-   src = fetchFromGitHub {
-     owner = "oclero";
-     repo = "qlementine-icons";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Ef4WTay44rMp6A39p0DCc2fXc2y/wGZZaKyj7+wpMJc=";
-+    hash = "sha256-zsKlcHphTnz1EAjUD90bN+2W8OtGoict8TsIz/4dGyM=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 421282`
+
+Logs: https://github.com/06kellyjac/nixpkgs-review-gha/actions/runs/15977879406
+
+---
+### `x86_64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- apko
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- apko
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- apko
+
+---
+
+Error logs: `x86_64-darwin`
+
+apko
+<pre>testing.tRunner.func1.2({0x446db40, 0xc0003eb060})
+	/nix/store/n0gqcdpdk0ap2ikasi36r0szwpk2g35q-go-1.24.4/share/go/src/testing/testing.go:1734 +0x21c
+testing.tRunner.func1()
+	/nix/store/n0gqcdpdk0ap2ikasi36r0szwpk2g35q-go-1.24.4/share/go/src/testing/testing.go:1737 +0x35e
+panic({0x446db40?, 0xc0003eb060?})
+	/nix/store/n0gqcdpdk0ap2ikasi36r0szwpk2g35q-go-1.24.4/share/go/src/runtime/panic.go:792 +0x132
+net/http/httptest.newLocalListener()
+	/nix/store/n0gqcdpdk0ap2ikasi36r0szwpk2g35q-go-1.24.4/share/go/src/net/http/httptest/server.go:71 +0xda
+net/http/httptest.NewUnstartedServer(...)
+	/nix/store/n0gqcdpdk0ap2ikasi36r0szwpk2g35q-go-1.24.4/share/go/src/net/http/httptest/server.go:119
+net/http/httptest.NewServer({0x46aef20, 0xc0000b1240})
+	/nix/store/n0gqcdpdk0ap2ikasi36r0szwpk2g35q-go-1.24.4/share/go/src/net/http/httptest/server.go:106 +0x25
+chainguard.dev/apko/internal/cli_test.TestPublish(0xc000748700)
+	/private/tmp/nix-build-apko-0.28.0.drv-0/source/internal/cli/publish_test.go:56 +0xdf
+testing.tRunner(0xc000748700, 0x46a4948)
+	/nix/store/n0gqcdpdk0ap2ikasi36r0szwpk2g35q-go-1.24.4/share/go/src/testing/testing.go:1792 +0xf4
+created by testing.(*T).Run in goroutine 1
+	/nix/store/n0gqcdpdk0ap2ikasi36r0szwpk2g35q-go-1.24.4/share/go/src/testing/testing.go:1851 +0x413
+FAIL	chainguard.dev/apko/internal/cli	0.142s
+FAIL</pre>
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- apko
+
+---
+
+Error logs: `aarch64-darwin`
+
+apko
+<pre>testing.tRunner.func1.2({0x104f43a20, 0x1400049cb30})
+	/nix/store/rq7irijkj3nhapmjcv9d96xgkisj55x2-go-1.24.4/share/go/src/testing/testing.go:1734 +0x1ac
+testing.tRunner.func1()
+	/nix/store/rq7irijkj3nhapmjcv9d96xgkisj55x2-go-1.24.4/share/go/src/testing/testing.go:1737 +0x334
+panic({0x104f43a20?, 0x1400049cb30?})
+	/nix/store/rq7irijkj3nhapmjcv9d96xgkisj55x2-go-1.24.4/share/go/src/runtime/panic.go:792 +0x124
+net/http/httptest.newLocalListener()
+	/nix/store/rq7irijkj3nhapmjcv9d96xgkisj55x2-go-1.24.4/share/go/src/net/http/httptest/server.go:71 +0xdc
+net/http/httptest.NewUnstartedServer(...)
+	/nix/store/rq7irijkj3nhapmjcv9d96xgkisj55x2-go-1.24.4/share/go/src/net/http/httptest/server.go:119
+net/http/httptest.NewServer({0x105184ba0, 0x140003869c0})
+	/nix/store/rq7irijkj3nhapmjcv9d96xgkisj55x2-go-1.24.4/share/go/src/net/http/httptest/server.go:106 +0x28
+chainguard.dev/apko/internal/cli_test.TestPublish(0x140002cb180)
+	/private/tmp/nix-build-apko-0.28.0.drv-0/source/internal/cli/publish_test.go:56 +0xb8
+testing.tRunner(0x140002cb180, 0x10517a5c8)
+	/nix/store/rq7irijkj3nhapmjcv9d96xgkisj55x2-go-1.24.4/share/go/src/testing/testing.go:1792 +0xe4
+created by testing.(*T).Run in goroutine 1
+	/nix/store/rq7irijkj3nhapmjcv9d96xgkisj55x2-go-1.24.4/share/go/src/testing/testing.go:1851 +0x374
+FAIL	chainguard.dev/apko/internal/cli	0.095s
+FAIL</pre>

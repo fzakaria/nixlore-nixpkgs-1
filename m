@@ -1,15 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-rebuild-ng: improve error message on CalledProcessError
-Date: Sun, 29 Jun 2025 11:18:49 +0000
-Message-ID: <404765.c3016603421@nixpkgs.nixlore.dev>
-In-Reply-To: <404765@nixpkgs.nixlore.dev>
-References: <404765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.netbox-dns: 1.2.11 -> 1.3.4
+Date: Mon, 30 Jun 2025 17:05:54 +0000
+Message-ID: <404982.c3020041629@nixpkgs.nixlore.dev>
+In-Reply-To: <404982@nixpkgs.nixlore.dev>
+References: <404982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404765#issuecomment-3016603421
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404982#issuecomment-3020041629
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CC @r-vdp for review.
+@felbinger with netbox 4.3 in unstable, do you see a path for this version bump to be merged? With netbox 4.2 marked as unsafe/EOL, my expectation would be that it is not a supported version anymore. This also affects `netbox-qrcode`, which has yet to be updated to `0.0.18` and lacks netbox 4.3 support.
+
+I have tested this update for 1.3.3 on our 4.3 instance at `$work` and it works fine. However, for our build, I also needed to add `netaddr` as python dependencies.  `netbox-qrcode` just required a version bump of the source.

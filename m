@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] grayskull: init at 2.9.1
-Date: Mon, 30 Jun 2025 18:27:24 +0000
-Message-ID: <421301.closed.1751308044@nixpkgs.nixlore.dev>
+Date: Mon, 30 Jun 2025 18:27:25 +0000
+Message-ID: <421301.reopened.1751308045@nixpkgs.nixlore.dev>
 In-Reply-To: <421301@nixpkgs.nixlore.dev>
 References: <421301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

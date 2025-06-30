@@ -1,74 +1,60 @@
-From: "Dmitry Bogatov" <kaction.cc@gmail.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3.pkgs.sphinx-bootstrap-theme: init at 0.8.1
-Date: Mon, 30 Jun 2025 01:07:53 +0000
-Message-ID: <421149.patch.a5bc7ecec71e@nixpkgs.nixlore.dev>
-In-Reply-To: <421149@nixpkgs.nixlore.dev>
-References: <421149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Lix CVE-2025-46415 (critical) bugfixes
+Date: Mon, 30 Jun 2025 01:09:17 +0000
+Message-ID: <421138.c3017405483@nixpkgs.nixlore.dev>
+In-Reply-To: <421138@nixpkgs.nixlore.dev>
+References: <421138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421149/commits/a5bc7ecec71ebcac41c22bcf3b1e28ed16f5b351
-X-GitHub-Login: KAction
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421138#issuecomment-3017405483
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../sphinx-bootstrap-theme/default.nix        | 35 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/development/python-modules/sphinx-bootstrap-theme/default.nix
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/sphinx-bootstrap-theme/default.nix b/pkgs/development/python-modules/sphinx-bootstrap-theme/default.nix
-new file mode 100644
-index 000000000000..c9a55460727b
---- /dev/null
-+++ b/pkgs/development/python-modules/sphinx-bootstrap-theme/default.nix
-@@ -0,0 +1,35 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  setuptools,
-+  sphinx,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "sphinx-bootstrap-theme";
-+  version = "0.8.1";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "ryan-roemer";
-+    repo = "sphinx-bootstrap-theme";
-+    tag = "v${version}";
-+    hash = "sha256-T9quULA7cY+DtV74x3F7rIFxkljVndoSYC+nGF9m3Vk=";
-+  };
-+
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-+    sphinx
-+  ];
-+
-+  pythonImportsCheck = [ "sphinx_bootstrap_theme" ];
-+
-+  meta = {
-+    homepage = "https://github.com/ryan-roemer/sphinx-bootstrap-theme";
-+    description = "Sphinx theme that integrates the Bootstrap CSS / JavaScript framework";
-+    license = lib.licenses.bsd3;
-+    maintainers = with lib.maintainers; [ kaction ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5d3262b216a4..a42aaf0e9da8 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -16682,6 +16682,8 @@ self: super: with self; {
- 
-   sphinx-book-theme = callPackage ../development/python-modules/sphinx-book-theme { };
- 
-+  sphinx-bootstrap-theme = callPackage ../development/python-modules/sphinx-bootstrap-theme { };
-+
-   sphinx-click = callPackage ../development/python-modules/sphinx-click { };
- 
-   sphinx-codeautolink = callPackage ../development/python-modules/sphinx-codeautolink { };
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 421138`
+
+---
+### `aarch64-darwin`
+
+  :x: 2 packages failed to build:
+
+- lixStatic
+- lixStatic.dev
+
+  :white_check_mark: 30 packages built:
+
+- lix (lixPackageSets.lix_2_91.lix)
+- lix.dev (lixPackageSets.lix_2_91.lix.dev)
+- lix.devdoc (lixPackageSets.lix_2_91.lix.devdoc)
+- lix.doc (lixPackageSets.lix_2_91.lix.doc)
+- lix.man (lixPackageSets.lix_2_91.lix.man)
+- lixPackageSets.latest.colmena
+- lixPackageSets.latest.lix
+- lixPackageSets.latest.lix.dev
+- lixPackageSets.latest.lix.devdoc
+- lixPackageSets.latest.lix.doc
+- lixPackageSets.latest.lix.man
+- lixPackageSets.latest.nix-direnv
+- lixPackageSets.latest.nix-eval-jobs
+- lixPackageSets.latest.nix-fast-build
+- lixPackageSets.latest.nix-fast-build.dist
+- lixPackageSets.lix_2_91.colmena
+- lixPackageSets.lix_2_91.nix-direnv
+- lixPackageSets.lix_2_91.nix-eval-jobs
+- lixPackageSets.lix_2_91.nix-fast-build
+- lixPackageSets.lix_2_91.nix-fast-build.dist
+- lixPackageSets.lix_2_92.colmena
+- lixPackageSets.lix_2_92.lix
+- lixPackageSets.lix_2_92.lix.dev
+- lixPackageSets.lix_2_92.lix.devdoc
+- lixPackageSets.lix_2_92.lix.doc
+- lixPackageSets.lix_2_92.lix.man
+- lixPackageSets.lix_2_92.nix-direnv
+- lixPackageSets.lix_2_92.nix-eval-jobs
+- lixPackageSets.lix_2_92.nix-fast-build
+- lixPackageSets.lix_2_92.nix-fast-build.dist

@@ -1,12 +1,12 @@
 From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] duplicati: 2.1.0.2 -> 2.1.0.5
-Date: Mon, 30 Jun 2025 09:27:22 +0000
-Message-ID: <412906.rc2174634050@nixpkgs.nixlore.dev>
+Date: Mon, 30 Jun 2025 09:27:53 +0000
+Message-ID: <412906.rc2174635127@nixpkgs.nixlore.dev>
 In-Reply-To: <412906.rc2174576939@nixpkgs.nixlore.dev>
 References: <412906@nixpkgs.nixlore.dev> <412906.rc2174576939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412906#discussion_r2174634050
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412906#discussion_r2174635127
 X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,8 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +  channel = "stable";
 > +  buildDate = "2025-03-04";
 
-> Oooh... OK.
-> 
-> I usually move out in `let/in` all the attributes that doesn't belong to `mkDerivation`, but that's fine too, even if I don't like it very much.
+> Tbh I don't need to use finalAttrs to access it. Without `_fileHashForSystem` in the `finalAttrs` it's not very useful on its own. The original idea was to keep all things which change from release to release in one place and allow them to be overridden. But I can simplify this further.
 
-Makes it easier to override (so you don't have to override the fetchzip url too when pinning to a custom version), so I think it's fine
+I'd keep it as is, that's exactly the motivation behind finalAttrs

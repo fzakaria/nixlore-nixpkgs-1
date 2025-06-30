@@ -1,19 +1,15 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alpaca: 6.1.7 -> 7.7.5
-Date: Mon, 30 Jun 2025 06:16:18 +0000
-Message-ID: <420698.c3017932303@nixpkgs.nixlore.dev>
-In-Reply-To: <420698@nixpkgs.nixlore.dev>
-References: <420698@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_warp-terminal:_0.2025.06.20.22.47.stable=5F05_-?= =?utf-8?q?>_0.2025.06.25.08.12.sta=E2=80=A6?=
+Date: Mon, 30 Jun 2025 06:21:59 +0000
+Message-ID: <421039.merged.1751264519@nixpkgs.nixlore.dev>
+In-Reply-To: <421039@nixpkgs.nixlore.dev>
+References: <421039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420698#issuecomment-3017932303
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421039
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I found out that TTS works for languages that are not English. I added `spacy-models.en_core_web_sm` and now English TTS does work. `/nix/store/sd81bvmch7njdpwx3lkjslixcbj5mivz-python3-3.13.4/bin/python3: No module named pip` was caused by it being missing.
-
-That said, the TTS audio is very stuttery on my end (any languages), while it works fine on the flatpak build. Do you have any ideas about that?
-
-Also bumped to `7.0.1` https://github.com/Jeffser/Alpaca/compare/7.0.0...7.0.1.
+Merged into master as 3efba99a6dfed75dbf030b783a9195c0af16dcb4.
